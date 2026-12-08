@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-35p43eis/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-5z0abh6b/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.1,
-        "worst_dy": 6.6,
+        "worst_dy": 3.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -69,45 +69,45 @@
             "n_out": 6,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 6.65,
-            "worst_over_tolerance": 2.79
+            "worst_pt": 3.55,
+            "worst_over_tolerance": 1.49
           }
         ],
         "n_out": 6,
         "out_runs": [
           {
-            "abs_pt": 6.65,
-            "dy": 6.65,
+            "abs_pt": 3.55,
+            "dy": 3.55,
             "size": 7.4,
             "text": "EQUITY AND LIABILITIES"
           },
           {
-            "abs_pt": 6.65,
-            "dy": 6.65,
+            "abs_pt": 3.55,
+            "dy": 3.55,
             "size": 6.8,
             "text": "31.03.2026"
           },
           {
-            "abs_pt": 6.65,
-            "dy": 6.65,
+            "abs_pt": 3.55,
+            "dy": 3.55,
             "size": 6.8,
             "text": "31.03.2025"
           },
           {
-            "abs_pt": 6.65,
-            "dy": 6.65,
+            "abs_pt": 3.55,
+            "dy": 3.55,
             "size": 7.4,
             "text": "ASSETS"
           },
           {
-            "abs_pt": 6.65,
-            "dy": 6.65,
+            "abs_pt": 3.55,
+            "dy": 3.55,
             "size": 6.8,
             "text": "31.03.2026"
           },
           {
-            "abs_pt": 6.65,
-            "dy": 6.65,
+            "abs_pt": 3.55,
+            "dy": 3.55,
             "size": 6.8,
             "text": "31.03.2025"
           }
@@ -171,7 +171,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 6,
       "ok": true
     },
     "37_super_subscript": {
@@ -306,5 +306,5 @@
   },
   "document": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-35p43eis/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-5z0abh6b/balance-sheet-two-columns-of-figures.pdf"
 }

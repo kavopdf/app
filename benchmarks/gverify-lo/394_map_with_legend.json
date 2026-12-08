@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/394_map_with_legend.pdf",
-  "render": "/scratch/tmp/lo-one-y79kzwsm/394_map_with_legend.pdf",
+  "render": "/scratch/tmp/lo-one-pe0frs2a/394_map_with_legend.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -254,5 +254,5 @@
   },
   "document": "394_map_with_legend",
   "source_file": "/scratch/work/p2w/corpus/394_map_with_legend.pdf",
-  "render_file": "/scratch/tmp/lo-one-y79kzwsm/394_map_with_legend.pdf"
+  "render_file": "/scratch/tmp/lo-one-pe0frs2a/394_map_with_legend.pdf"
 }

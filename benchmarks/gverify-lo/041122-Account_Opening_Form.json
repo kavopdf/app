@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-bbcneub8/041122-Account_Opening_Form.pdf",
+  "render": "/scratch/tmp/lo-one-n8yjsmv0/041122-Account_Opening_Form.pdf",
   "passed": 27,
   "total": 47,
   "failed": [
@@ -25,7 +25,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,7 +65,7 @@
     },
     "17_matched_runs": {
       "source": 1344,
-      "render": 816,
+      "render": 815,
       "ok": false
     },
     "18_displacement": {
@@ -74,7 +74,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.7,
-        "worst_dy": 583.6,
+        "worst_dy": 583.9,
         "med_dx": 0.1,
         "bad_pages": [
           0,
@@ -85,7 +85,7 @@
           7,
           8
         ],
-        "runs_matched": 816,
+        "runs_matched": 815,
         "pages": [
           {
             "page": 1,
@@ -143,19 +143,19 @@
           },
           {
             "page": 9,
-            "runs": 4,
-            "n_out": 3,
+            "runs": 3,
+            "n_out": 2,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 583.65,
-            "worst_over_tolerance": 166.76
+            "worst_pt": 583.85,
+            "worst_over_tolerance": 166.81
           }
         ],
-        "n_out": 382,
+        "n_out": 381,
         "out_runs": [
           {
-            "abs_pt": 583.65,
-            "dy": -583.65,
+            "abs_pt": 583.85,
+            "dy": -583.85,
             "size": 10.0,
             "text": "9"
           },
@@ -453,7 +453,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 40,
+      "render": 26,
       "ok": true
     },
     "37_super_subscript": {
@@ -640,5 +640,5 @@
   },
   "document": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-bbcneub8/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-n8yjsmv0/041122-Account_Opening_Form.pdf"
 }

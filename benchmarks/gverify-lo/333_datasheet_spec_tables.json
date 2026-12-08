@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
-  "render": "/scratch/tmp/lo-one-xqr3pi9t/333_datasheet_spec_tables.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-nnfoe48n/333_datasheet_spec_tables.pdf",
+  "passed": 46,
   "total": 47,
   "failed": [
-    "18_displacement",
     "66_table_cell_width"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,270 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 0.7,
-        "worst_dy": 3.1,
+        "med_dy": 0.4,
+        "worst_dy": 0.7,
         "med_dx": 0.4,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 122,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 122,
-            "n_out": 46,
-            "budget": 7,
-            "every_run_out": false,
-            "worst_pt": 3.1,
-            "worst_over_tolerance": 1.23
-          }
-        ],
-        "n_out": 46,
-        "out_runs": [
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Supply current"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Continuous conversion"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "4.8"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "6.5"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "mA"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Standby current"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "CS high"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "2.0"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "8.0"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "uA"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "SPI clock frequency"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "20"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "24"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "MHz"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Parameter"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Test conditions"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Min"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Typ"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Max"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Unit"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Resolution"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "14"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "bits"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Integral non-linearity"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "VREF = 4.096 V"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "0.8"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "1.5"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "LSB"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Differential non-linearity"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "VREF = 4.096 V"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "0.5"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "1.0"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "LSB"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Offset error"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "1.2"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "3.0"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "mV"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "Gain error"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "0.4"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": 3.1,
-            "size": 7.2,
-            "text": "1.0"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -535,5 +281,5 @@
   },
   "document": "333_datasheet_spec_tables",
   "source_file": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
-  "render_file": "/scratch/tmp/lo-one-xqr3pi9t/333_datasheet_spec_tables.pdf"
+  "render_file": "/scratch/tmp/lo-one-nnfoe48n/333_datasheet_spec_tables.pdf"
 }

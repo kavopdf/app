@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render": "/scratch/tmp/lo-one-dxz1rc1i/eq-display-02.pdf",
+  "render": "/scratch/tmp/lo-one-y7cn55cn/eq-display-02.pdf",
   "passed": 31,
   "total": 42,
   "failed": [
@@ -16,7 +16,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
     },
     "17_matched_runs": {
       "source": 204,
-      "render": 175,
+      "render": 176,
       "ok": false
     },
     "18_displacement": {
@@ -70,19 +70,19 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 175,
+        "runs_matched": 176,
         "pages": [
           {
             "page": 1,
-            "runs": 175,
-            "n_out": 26,
+            "runs": 176,
+            "n_out": 27,
             "budget": 9,
             "every_run_out": false,
             "worst_pt": 19.01,
             "worst_over_tolerance": 6.79
           }
         ],
-        "n_out": 26,
+        "n_out": 27,
         "out_runs": [
           {
             "abs_pt": 19.01,
@@ -133,20 +133,26 @@
             "text": "n"
           },
           {
-            "abs_pt": 7.54,
-            "dy": 7.54,
+            "abs_pt": 8.9,
+            "dy": 8.9,
+            "size": 8.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 4.94,
+            "dy": 4.94,
             "size": 10.9,
             "text": "m"
           },
           {
-            "abs_pt": 7.54,
-            "dy": 7.54,
+            "abs_pt": 4.94,
+            "dy": 4.94,
             "size": 10.9,
             "text": "e"
           },
           {
-            "abs_pt": 7.54,
-            "dy": 7.54,
+            "abs_pt": 4.94,
+            "dy": 4.94,
             "size": 10.9,
             "text": "1"
           },
@@ -285,7 +291,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 99,
+      "render": 98,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -358,7 +364,7 @@
     },
     "47_margins": {
       "source": 2.6,
-      "render": 105,
+      "render": 106,
       "ok": false
     },
     "48_image_area": {
@@ -433,12 +439,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 2.6,
-      "worst_unregistered": 105,
+      "worst_unregistered": 106,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 105,
+          "unregistered": 106,
           "worst_pt": 36.2
         }
       ]
@@ -446,5 +452,5 @@
   },
   "document": "eq-display-02",
   "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-dxz1rc1i/eq-display-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-y7cn55cn/eq-display-02.pdf"
 }

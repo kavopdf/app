@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render": "/scratch/tmp/lo-one-0rdk6pmb/71_invoice_space_aligned_no_rules.pdf",
+  "render": "/scratch/tmp/lo-one-sao66318/71_invoice_space_aligned_no_rules.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.0,
-        "worst_dy": 6.7,
+        "worst_dy": 5.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,36 +68,12 @@
             "n_out": 29,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 6.71,
-            "worst_over_tolerance": 2.13
+            "worst_pt": 5.71,
+            "worst_over_tolerance": 1.81
           }
         ],
         "n_out": 29,
         "out_runs": [
-          {
-            "abs_pt": 6.71,
-            "dy": 6.71,
-            "size": 9.0,
-            "text": "CGST @ 9%"
-          },
-          {
-            "abs_pt": 6.71,
-            "dy": 6.71,
-            "size": 9.0,
-            "text": "35,831.52"
-          },
-          {
-            "abs_pt": 6.71,
-            "dy": 6.71,
-            "size": 9.0,
-            "text": "SGST @ 9%"
-          },
-          {
-            "abs_pt": 6.71,
-            "dy": 6.71,
-            "size": 9.0,
-            "text": "35,831.52"
-          },
           {
             "abs_pt": 5.71,
             "dy": 5.71,
@@ -223,6 +199,30 @@
             "dy": 3.61,
             "size": 8.0,
             "text": "Page 1"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": 3.61,
+            "size": 9.0,
+            "text": "CGST @ 9%"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": 3.61,
+            "size": 9.0,
+            "text": "35,831.52"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": 3.61,
+            "size": 9.0,
+            "text": "SGST @ 9%"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": 3.61,
+            "size": 9.0,
+            "text": "35,831.52"
           },
           {
             "abs_pt": 3.61,
@@ -443,5 +443,5 @@
   },
   "document": "71_invoice_space_aligned_no_rules",
   "source_file": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render_file": "/scratch/tmp/lo-one-0rdk6pmb/71_invoice_space_aligned_no_rules.pdf"
+  "render_file": "/scratch/tmp/lo-one-sao66318/71_invoice_space_aligned_no_rules.pdf"
 }

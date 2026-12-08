@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-931oa0cv/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-tedg8j8t/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 26,
   "total": 47,
   "failed": [
@@ -26,7 +26,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -95,7 +95,7 @@
             "budget": 4,
             "every_run_out": false,
             "worst_pt": 203.96,
-            "worst_over_tolerance": 90.68
+            "worst_over_tolerance": 91.82
           },
           {
             "page": 2,
@@ -350,20 +350,20 @@
             "text": "payload in type. Section 05."
           },
           {
-            "abs_pt": 199.96,
-            "dy": -199.96,
+            "abs_pt": 202.46,
+            "dy": -202.46,
             "size": 6.3,
             "text": "TYPE & GLYPHS"
           },
           {
-            "abs_pt": 199.96,
-            "dy": -199.96,
+            "abs_pt": 202.46,
+            "dy": -202.46,
             "size": 6.3,
             "text": "DATA & TABLES"
           },
           {
-            "abs_pt": 199.96,
-            "dy": -199.96,
+            "abs_pt": 202.46,
+            "dy": -202.46,
             "size": 6.3,
             "text": "CODES & SEALS"
           },
@@ -450,7 +450,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 11,
+      "render": 12,
       "ok": true
     },
     "37_super_subscript": {
@@ -642,5 +642,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-931oa0cv/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-tedg8j8t/Prakashan_Print_Fidelity_Handbook.pdf"
 }

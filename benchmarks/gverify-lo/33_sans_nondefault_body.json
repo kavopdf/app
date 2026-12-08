@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render": "/scratch/tmp/lo-one-2gidr27w/33_sans_nondefault_body.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-8wl57z22/33_sans_nondefault_body.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": false,
+  "failed": [],
+  "engine": "2603b0b2b3f1faaa",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,138 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 3.7,
-        "worst_dy": 4.4,
+        "med_dy": 0.0,
+        "worst_dy": 0.7,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 35,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 35,
-            "n_out": 18,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 4.41,
-            "worst_over_tolerance": 1.4
-          }
-        ],
-        "n_out": 18,
-        "out_runs": [
-          {
-            "abs_pt": 4.41,
-            "dy": 4.41,
-            "size": 9.0,
-            "text": "Failure to danger response"
-          },
-          {
-            "abs_pt": 4.41,
-            "dy": 4.41,
-            "size": 9.0,
-            "text": "not more than 0.5 s"
-          },
-          {
-            "abs_pt": 4.41,
-            "dy": 4.41,
-            "size": 9.0,
-            "text": "Power interruption test"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Parameter"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Requirement"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Test method"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Point detection to signal clearance"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "not less than 3.0 s"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Stopwatch, 20 trials"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Signal at danger to point release"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "not more than 1.5 s"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Event logger"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Track circuit response"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "not more than 0.8 s"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Shunt test, 0.15 ohm"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Indication lamp proving"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "continuous"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Visual, 8 hour soak"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -242,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 18,
+      "render": 3,
       "ok": true
     },
     "37_super_subscript": {
@@ -353,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 19,
-      "render": 1,
+      "render": 19,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -377,5 +254,5 @@
   },
   "document": "33_sans_nondefault_body",
   "source_file": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-2gidr27w/33_sans_nondefault_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-8wl57z22/33_sans_nondefault_body.pdf"
 }

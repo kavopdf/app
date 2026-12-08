@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-rgmugts7/68_journal_wide_table_spanning.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-zrinft__/68_journal_wide_table_spanning.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
-    "18_displacement"
+    "18_displacement",
+    "59_shape_anchor"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.3,
-        "worst_dy": 3.3,
+        "med_dy": -4.0,
+        "worst_dy": 4.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,86 +66,254 @@
           {
             "page": 1,
             "runs": 74,
-            "n_out": 12,
+            "n_out": 61,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 3.32,
-            "worst_over_tolerance": 1.25
+            "worst_pt": 4.12,
+            "worst_over_tolerance": 1.56
           }
         ],
-        "n_out": 12,
+        "n_out": 61,
         "out_runs": [
           {
-            "abs_pt": 3.32,
-            "dy": -3.32,
+            "abs_pt": 4.12,
+            "dy": -4.12,
             "size": 8.8,
             "text": "consecutive years."
           },
           {
-            "abs_pt": 3.3,
-            "dy": -3.3,
+            "abs_pt": 4.1,
+            "dy": -4.1,
             "size": 8.8,
             "text": "in loss fell steadily, though nine socie"
           },
           {
-            "abs_pt": 3.3,
-            "dy": -3.3,
+            "abs_pt": 4.1,
+            "dy": -4.1,
             "size": 8.8,
             "text": "both columns of the page."
           },
           {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 8.0,
-            "text": "Table 1. Performance indicators of funct"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 7.5,
             "text": "Karnataka Journal of Co-operation  \u2022  Vo"
           },
           {
-            "abs_pt": 3.29,
-            "dy": -3.29,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 7.5,
             "text": "Page 1"
           },
           {
-            "abs_pt": 3.28,
-            "dy": -3.28,
+            "abs_pt": 4.08,
+            "dy": -4.08,
             "size": 8.8,
             "text": "average quantity supplied per member. Th"
           },
           {
-            "abs_pt": 3.28,
-            "dy": -3.28,
+            "abs_pt": 4.08,
+            "dy": -4.08,
             "size": 8.8,
             "text": "change in the product mix towards cow mi"
           },
           {
-            "abs_pt": 3.26,
-            "dy": -3.26,
+            "abs_pt": 4.06,
+            "dy": -4.06,
             "size": 8.8,
             "text": "of the growth in membership, indicating "
           },
           {
-            "abs_pt": 3.26,
-            "dy": -3.26,
+            "abs_pt": 4.06,
+            "dy": -4.06,
             "size": 8.8,
             "text": "reflecting both the revision of the proc"
           },
           {
-            "abs_pt": 3.24,
-            "dy": -3.24,
+            "abs_pt": 4.04,
+            "dy": -4.04,
             "size": 8.8,
             "text": "Procurement grew at a compound rate of 8"
           },
           {
-            "abs_pt": 3.24,
-            "dy": -3.24,
+            "abs_pt": 4.04,
+            "dy": -4.04,
             "size": 8.8,
             "text": "Realisation per litre improved in every "
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "Indicator"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "2019-20"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "2020-21"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "2021-22"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "2022-23"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "2023-24"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "CAGR"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "Procurement (lakh litres)"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "318.4"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "341.2"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "362.8"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "402.1"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "434.2"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "8.1%"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "Member producers"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "21,480"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "22,910"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "24,110"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "25,860"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "27,412"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "6.3%"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "Realisation per litre (Rs.)"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "31.24"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "32.86"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "34.42"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "36.10"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "38.42"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "5.3%"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": -3.99,
+            "size": 8.2,
+            "text": "Functional societies"
           }
         ]
       }
@@ -206,7 +375,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 7,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -317,8 +486,8 @@
     },
     "59_shape_anchor": {
       "source": 49,
-      "render": 49,
-      "ok": true
+      "render": 7,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -341,5 +510,5 @@
   },
   "document": "68_journal_wide_table_spanning",
   "source_file": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-rgmugts7/68_journal_wide_table_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-zrinft__/68_journal_wide_table_spanning.pdf"
 }

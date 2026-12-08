@@ -7,8 +7,8 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Which engine each half was measured on
 
-    measured on        : 2f7bfc8ebb567e73
-    tree now           : 2f7bfc8ebb567e73
+    measured on        : 8f71d2d3e9039904
+    tree now           : 2603b0b2b3f1faaa  <- MOVED: this table is stale, re-run --matrix
     Google on the tree engine      : 54 of 54 pairs
     LibreOffice on the tree engine : 54 of 54 pairs
 
@@ -16,7 +16,7 @@ Same source PDF, same instrument. Only the renderer differs.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 7 | 45 | **Google** |
+| `18_displacement` | 6 | 45 | **Google** |
 | `23_line_pitch` | 0 | 33 | **Google** |
 | `04_chars_missing` | 1 | 20 | **Google** |
 | `17_matched_runs` | 2 | 19 | **Google** |
@@ -24,8 +24,8 @@ Same source PDF, same instrument. Only the renderer differs.
 | `44_header_footer` | 1 | 14 | **Google** |
 | `60_text_column_right_edge` | 4 | 15 | **Google** |
 | `13_text_colours` | 8 | 18 | **Google** |
+| `59_shape_anchor` | 3 | 11 | **Google** |
 | `25_invisible_text` | 0 | 8 | **Google** |
-| `59_shape_anchor` | 4 | 11 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
 | `47_margins` | 9 | 14 | **Google** |
 | `05_chars_extra` | 11 | 13 | **Google** |

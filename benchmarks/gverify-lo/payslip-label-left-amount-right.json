@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/payslip-label-left-amount-right.pdf",
-  "render": "/scratch/tmp/lo-one-r1v25e0o/payslip-label-left-amount-right.pdf",
+  "render": "/scratch/tmp/lo-one-y1a_yhjv/payslip-label-left-amount-right.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "53_embedded_faces"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.0,
-        "worst_dy": 5.3,
+        "med_dy": 0.8,
+        "worst_dy": 3.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,201 +66,15 @@
           {
             "page": 1,
             "runs": 117,
-            "n_out": 43,
+            "n_out": 27,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 5.35,
-            "worst_over_tolerance": 1.93
+            "worst_pt": 3.45,
+            "worst_over_tolerance": 1.33
           }
         ],
-        "n_out": 43,
+        "n_out": 27,
         "out_runs": [
-          {
-            "abs_pt": 5.35,
-            "dy": 5.35,
-            "size": 8.2,
-            "text": "Gross earnings"
-          },
-          {
-            "abs_pt": 5.35,
-            "dy": 5.35,
-            "size": 7.9,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.35,
-            "dy": 5.35,
-            "size": 8.6,
-            "text": "42,725.00"
-          },
-          {
-            "abs_pt": 5.35,
-            "dy": 5.35,
-            "size": 8.2,
-            "text": "Total deductions"
-          },
-          {
-            "abs_pt": 5.35,
-            "dy": 5.35,
-            "size": 7.9,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.35,
-            "dy": 5.35,
-            "size": 8.6,
-            "text": "8,155.00"
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": 4.35,
-            "size": 8.0,
-            "text": "Attendance incentive"
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": 4.35,
-            "size": 7.5,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": 4.35,
-            "size": 8.2,
-            "text": "1,500.00"
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": 4.35,
-            "size": 8.0,
-            "text": "Canteen recovery"
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": 4.35,
-            "size": 7.5,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": 4.35,
-            "size": 8.2,
-            "text": "480.00"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.6,
-            "text": "Gross earnings"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.6,
-            "text": "Total deductions"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.6,
-            "text": "TDS deducted"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.6,
-            "text": "Provident fund (employee)"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.6,
-            "text": "Professional tax"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.0,
-            "text": "Leave balance"
-          },
-          {
-            "abs_pt": 4.24,
-            "dy": 4.24,
-            "size": 7.6,
-            "text": "Net pay credited"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.8,
-            "text": "2,51,040.00"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.8,
-            "text": "48,930.00"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.8,
-            "text": "15,480.00"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.8,
-            "text": "1,200.00"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.8,
-            "text": "2,02,110.00"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 4.14,
-            "dy": 4.14,
-            "size": 7.8,
-            "text": "8,700.00"
-          },
           {
             "abs_pt": 3.45,
             "dy": 3.45,
@@ -286,6 +100,120 @@
             "text": "AKPPK4421L"
           },
           {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.6,
+            "text": "Gross earnings"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.6,
+            "text": "Total deductions"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.6,
+            "text": "TDS deducted"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.6,
+            "text": "Provident fund (employee)"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.6,
+            "text": "Professional tax"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.0,
+            "text": "Leave balance"
+          },
+          {
+            "abs_pt": 3.24,
+            "dy": 3.24,
+            "size": 7.6,
+            "text": "Net pay credited"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.2,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.8,
+            "text": "2,51,040.00"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.2,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.8,
+            "text": "48,930.00"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.2,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.8,
+            "text": "15,480.00"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.2,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.8,
+            "text": "1,200.00"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.2,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.8,
+            "text": "2,02,110.00"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.2,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 3.14,
+            "dy": 3.14,
+            "size": 7.8,
+            "text": "8,700.00"
+          },
+          {
             "abs_pt": 2.95,
             "dy": 2.95,
             "size": 7.4,
@@ -298,22 +226,16 @@
             "text": "PF number"
           },
           {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.0,
-            "text": "EARNINGS"
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.8,
+            "text": "30 of 30"
           },
           {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.0,
-            "text": "AMOUNT (RS)"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.0,
-            "text": "DEDUCTIONS"
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.8,
+            "text": "PN/PNG/0044512/000"
           }
         ]
       }
@@ -510,5 +432,5 @@
   },
   "document": "payslip-label-left-amount-right",
   "source_file": "/scratch/work/p2w/corpus/payslip-label-left-amount-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-r1v25e0o/payslip-label-left-amount-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-y1a_yhjv/payslip-label-left-amount-right.pdf"
 }

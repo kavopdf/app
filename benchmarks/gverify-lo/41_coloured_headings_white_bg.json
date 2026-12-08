@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render": "/scratch/tmp/lo-one-jlxdnqzl/41_coloured_headings_white_bg.pdf",
+  "render": "/scratch/tmp/lo-one-ce2477u0/41_coloured_headings_white_bg.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -323,5 +323,5 @@
   },
   "document": "41_coloured_headings_white_bg",
   "source_file": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render_file": "/scratch/tmp/lo-one-jlxdnqzl/41_coloured_headings_white_bg.pdf"
+  "render_file": "/scratch/tmp/lo-one-ce2477u0/41_coloured_headings_white_bg.pdf"
 }

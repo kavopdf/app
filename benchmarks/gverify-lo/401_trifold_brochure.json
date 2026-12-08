@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/401_trifold_brochure.pdf",
-  "render": "/scratch/tmp/lo-one-o_26t1__/401_trifold_brochure.pdf",
+  "render": "/scratch/tmp/lo-one-hwh7h2zm/401_trifold_brochure.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.5,
+        "med_dy": -0.0,
         "worst_dy": 7.5,
         "med_dx": 0.1,
         "bad_pages": [
@@ -299,5 +299,5 @@
   },
   "document": "401_trifold_brochure",
   "source_file": "/scratch/work/p2w/corpus/401_trifold_brochure.pdf",
-  "render_file": "/scratch/tmp/lo-one-o_26t1__/401_trifold_brochure.pdf"
+  "render_file": "/scratch/tmp/lo-one-hwh7h2zm/401_trifold_brochure.pdf"
 }

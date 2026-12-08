@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render": "/scratch/tmp/lo-one-gn8gkqwz/03_stamp_vertical_90deg.pdf",
+  "render": "/scratch/tmp/lo-one-ovsrre86/03_stamp_vertical_90deg.pdf",
   "passed": 38,
   "total": 44,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,7 @@
       "ok": false,
       "detail": {
         "med_dy": 5.9,
-        "worst_dy": 7.3,
+        "worst_dy": 6.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -73,48 +73,12 @@
             "n_out": 85,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 7.26,
-            "worst_over_tolerance": 2.59
+            "worst_pt": 6.66,
+            "worst_over_tolerance": 2.38
           }
         ],
         "n_out": 85,
         "out_runs": [
-          {
-            "abs_pt": 7.26,
-            "dy": 7.26,
-            "size": 8.0,
-            "text": "Date"
-          },
-          {
-            "abs_pt": 7.26,
-            "dy": 7.26,
-            "size": 8.0,
-            "text": "Particulars"
-          },
-          {
-            "abs_pt": 7.26,
-            "dy": 7.26,
-            "size": 8.0,
-            "text": "Chq / Ref"
-          },
-          {
-            "abs_pt": 7.26,
-            "dy": 7.26,
-            "size": 8.0,
-            "text": "Withdrawal"
-          },
-          {
-            "abs_pt": 7.26,
-            "dy": 7.26,
-            "size": 8.0,
-            "text": "Deposit"
-          },
-          {
-            "abs_pt": 7.26,
-            "dy": 7.26,
-            "size": 8.0,
-            "text": "Balance"
-          },
           {
             "abs_pt": 6.66,
             "dy": 6.66,
@@ -318,6 +282,42 @@
             "dy": 5.86,
             "size": 8.0,
             "text": "CHG"
+          },
+          {
+            "abs_pt": 5.86,
+            "dy": 5.86,
+            "size": 8.0,
+            "text": "59.00"
+          },
+          {
+            "abs_pt": 5.86,
+            "dy": 5.86,
+            "size": 8.0,
+            "text": "1,65,987.55"
+          },
+          {
+            "abs_pt": 5.86,
+            "dy": 5.86,
+            "size": 8.0,
+            "text": "03-06-2025"
+          },
+          {
+            "abs_pt": 5.86,
+            "dy": 5.86,
+            "size": 8.0,
+            "text": "NEFT CR \u2014 RENT FROM TENANT"
+          },
+          {
+            "abs_pt": 5.86,
+            "dy": 5.86,
+            "size": 8.0,
+            "text": "NEFT"
+          },
+          {
+            "abs_pt": 5.86,
+            "dy": 5.86,
+            "size": 8.0,
+            "text": "18,000.00"
           }
         ]
       }
@@ -379,7 +379,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 5,
+      "render": 11,
       "ok": true
     },
     "37_super_subscript": {
@@ -524,5 +524,5 @@
   },
   "document": "03_stamp_vertical_90deg",
   "source_file": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render_file": "/scratch/tmp/lo-one-gn8gkqwz/03_stamp_vertical_90deg.pdf"
+  "render_file": "/scratch/tmp/lo-one-ovsrre86/03_stamp_vertical_90deg.pdf"
 }

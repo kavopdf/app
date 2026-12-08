@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/383_api_docs_page.pdf",
-  "render": "/scratch/tmp/lo-one-e535a2y6/383_api_docs_page.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-bd2mft7w/383_api_docs_page.pdf",
+  "passed": 46,
   "total": 47,
   "failed": [
-    "18_displacement",
     "66_table_cell_width"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,174 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 1.4,
-        "worst_dy": 2.8,
+        "med_dy": 0.1,
+        "worst_dy": 1.4,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 58,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 58,
-            "n_out": 24,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 2.75,
-            "worst_over_tolerance": 1.05
-          }
-        ],
-        "n_out": 24,
-        "out_runs": [
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Name"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Type"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Required"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Description"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "id"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "string"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "yes"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Warehouse code, e.g. PUN-CHK"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "limit"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "integer"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "no"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Page size, 1-500, default 100"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Field"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Type"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Description"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "pallet_id"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "string"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Unique pallet identifier, 10 characters"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "capacity"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "integer"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Maximum units storable"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "temperature"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "number"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": 2.75,
-            "size": 7.5,
-            "text": "Target temperature in degrees C"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -439,5 +281,5 @@
   },
   "document": "383_api_docs_page",
   "source_file": "/scratch/work/p2w/corpus/383_api_docs_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-e535a2y6/383_api_docs_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-bd2mft7w/383_api_docs_page.pdf"
 }

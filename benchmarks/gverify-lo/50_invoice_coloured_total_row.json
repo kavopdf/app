@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-_0mg4vad/50_invoice_coloured_total_row.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-qqwf7w4a/50_invoice_coloured_total_row.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
-    "18_displacement",
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -53,125 +52,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 2.0,
-        "worst_dy": 3.9,
+        "med_dy": 0.0,
+        "worst_dy": 2.8,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 53,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 53,
-            "n_out": 15,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 3.91,
-            "worst_over_tolerance": 1.24
-          }
-        ],
-        "n_out": 15,
-        "out_runs": [
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "Sl"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "Description"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "Qty"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "Rate"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "Amount"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "Ball point pen, blue, pack of ten"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "90"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "95.00"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "8,550.00"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "White board marker, pack of four"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "40"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "148.00"
-          },
-          {
-            "abs_pt": 3.91,
-            "dy": 3.91,
-            "size": 9.0,
-            "text": "5,920.00"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 20.0,
-      "render": 20.0,
+      "render": 20.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -226,7 +122,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 25,
+      "render": 10,
       "ok": true
     },
     "37_super_subscript": {
@@ -337,7 +233,7 @@
     },
     "59_shape_anchor": {
       "source": 37,
-      "render": 17,
+      "render": 32,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -361,5 +257,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-_0mg4vad/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-qqwf7w4a/50_invoice_coloured_total_row.pdf"
 }

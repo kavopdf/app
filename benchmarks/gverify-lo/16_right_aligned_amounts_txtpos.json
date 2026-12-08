@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-ngisrjwx/16_right_aligned_amounts_txtpos.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-367_o44k/16_right_aligned_amounts_txtpos.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "2f7bfc8ebb567e73",
-  "ok": false,
+  "failed": [],
+  "engine": "2603b0b2b3f1faaa",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,125 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 1.9,
-        "worst_dy": 3.7,
+        "worst_dy": 1.9,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 64,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 64,
-            "n_out": 15,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 3.71,
-            "worst_over_tolerance": 1.18
-          }
-        ],
-        "n_out": 15,
-        "out_runs": [
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "29-05-2025"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "RTGS received"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "90,000.00"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "55,404.95"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "01-04-2025"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Opening balance b/f"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "84,210.55"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "12-04-2025"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "NEFT received UTR NUCB2524 1180"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "50,000.00"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "98,490.55"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "26-04-2025"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "Cheque 447102 cleared"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "35,000.00"
-          },
-          {
-            "abs_pt": 3.71,
-            "dy": 3.71,
-            "size": 9.0,
-            "text": "85,330.55"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 19.0,
-      "render": 19.0,
+      "render": 20.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -224,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 55,
+      "render": 40,
       "ok": true
     },
     "37_super_subscript": {
@@ -359,5 +254,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-ngisrjwx/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-367_o44k/16_right_aligned_amounts_txtpos.pdf"
 }

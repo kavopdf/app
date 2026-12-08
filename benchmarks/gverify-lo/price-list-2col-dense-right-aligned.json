@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-wqkstw1c/price-list-2col-dense-right-aligned.pdf",
+  "render": "/scratch/tmp/lo-one-wxwsqpua/price-list-2col-dense-right-aligned.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 4.4,
-        "worst_dy": 4.4,
+        "med_dy": 1.2,
+        "worst_dy": 2.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,254 +65,254 @@
           {
             "page": 1,
             "runs": 253,
-            "n_out": 239,
+            "n_out": 77,
             "budget": 13,
             "every_run_out": false,
-            "worst_pt": 4.42,
-            "worst_over_tolerance": 1.71
+            "worst_pt": 2.92,
+            "worst_over_tolerance": 1.13
           }
         ],
-        "n_out": 239,
+        "n_out": 77,
         "out_runs": [
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Anchor Fastener 12T, black oxide"
+            "text": "Cable Gland 20mm ID, hot dip galvanised"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "186.97"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "Anchor Fastener 18T, black oxide"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
             "text": "Box of 50"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 8.0,
-            "text": "992.70"
+            "text": "2,759.15"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Bearing IP65, nylon"
+            "text": "Cable Gland 25mm ID, hot dip galvanised"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.4,
+            "text": "Mtr"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "1,092.46"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Cable Gland 3/4 inch BSP, hot dip galvan"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "1,174.82"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Gasket Sheet 6205 ZZ, zinc plated"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.4,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "2,638.01"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Grease Nipple 63A, SS 304"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.4,
+            "text": "Pack of 10"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "616.18"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Hex Nut 20mm ID, black oxide"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
             "text": "Box of 100"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 8.0,
-            "text": "473.53"
+            "text": "1,180.62"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Chain Link C-curve, nylon"
+            "text": "MCB DIN 933, black oxide"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
             "text": "Nos"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 8.0,
-            "text": "3,162.98"
+            "text": "3,469.80"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Hex Bolt M10 x 60mm, zinc plated"
+            "text": "Machine Screw BS 3692, SS 304"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.4,
+            "text": "Mtr"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "875.45"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Machine Screw DIN 933, SS 304"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
             "text": "Pack of 25"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 8.0,
-            "text": "431.27"
+            "text": "2,494.34"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Hex Bolt M6 x 25mm, zinc plated"
+            "text": "Spring Washer IP68, hot dip galvanised"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.4,
+            "text": "Mtr"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "303.25"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Sprocket M8 x 40mm, hot dip galvanised"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.4,
+            "text": "Box of 100"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 8.0,
+            "text": "3,454.30"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
+            "size": 7.8,
+            "text": "Timing Belt IS 1367 Gr 8.8, black oxide"
+          },
+          {
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
             "text": "Nos"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 8.0,
-            "text": "1,081.40"
+            "text": "3,880.95"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Hex Nut 25mm ID, black oxide"
+            "text": "Dowel Pin 32mm ID, nylon"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
-            "text": "Nos"
+            "text": "Mtr"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 8.0,
-            "text": "1,410.35"
+            "text": "3,913.47"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.8,
-            "text": "Hose Clamp BS 3692, nylon"
+            "text": "Dowel Pin A-38, nylon"
           },
           {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.4,
-            "text": "Pack of 25"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "1,692.63"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "Hose Clamp M6 x 25mm, nylon"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
+            "abs_pt": 2.92,
+            "dy": 2.92,
             "size": 7.4,
             "text": "Pack of 10"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "621.09"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "Hose Clamp M8 x 40mm, nylon"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "4,105.15"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "Indicator Lamp 10 kA, zinc plated"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "2,682.27"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "Key Stock 6205 ZZ, hot dip galvanised"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.4,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "2,726.70"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "O-Ring 63A, black oxide"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.4,
-            "text": "Pack of 10"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "2,884.35"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 7.8,
-            "text": "Terminal Block IP65, zinc plated"
           }
         ]
       }
@@ -509,5 +509,5 @@
   },
   "document": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-wqkstw1c/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-wxwsqpua/price-list-2col-dense-right-aligned.pdf"
 }

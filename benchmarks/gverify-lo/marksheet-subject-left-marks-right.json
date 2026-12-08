@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render": "/scratch/tmp/lo-one-mjd38d1l/marksheet-subject-left-marks-right.pdf",
+  "render": "/scratch/tmp/lo-one-q762ayx7/marksheet-subject-left-marks-right.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "2f7bfc8ebb567e73",
+  "engine": "2603b0b2b3f1faaa",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -3.5,
+        "med_dy": -4.1,
         "worst_dy": 5.6,
         "med_dx": 0.6,
         "bad_pages": [
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 109,
-            "n_out": 67,
+            "n_out": 72,
             "budget": 6,
             "every_run_out": false,
             "worst_pt": 5.55,
             "worst_over_tolerance": 2.21
           }
         ],
-        "n_out": 67,
+        "n_out": 72,
         "out_runs": [
           {
             "abs_pt": 5.55,
@@ -109,6 +109,66 @@
             "dy": -5.55,
             "size": 7.8,
             "text": "B"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.0,
+            "text": "Percentage"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.4,
+            "text": "83.00 %"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.0,
+            "text": "Semester grade point average (SGPA)"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.4,
+            "text": "7.83"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.0,
+            "text": "Cumulative grade point average (CGPA)"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.4,
+            "text": "7.61"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.0,
+            "text": "Total credits earned"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.4,
+            "text": "26"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.0,
+            "text": "Total marks obtained"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 8.4,
+            "text": "415 out of 500"
           },
           {
             "abs_pt": 5.15,
@@ -253,66 +313,6 @@
             "dy": -4.65,
             "size": 7.0,
             "text": "GP 7"
-          },
-          {
-            "abs_pt": 4.65,
-            "dy": -4.65,
-            "size": 7.4,
-            "text": "C"
-          },
-          {
-            "abs_pt": 4.65,
-            "dy": -4.65,
-            "size": 7.0,
-            "text": "50 \u2013 59"
-          },
-          {
-            "abs_pt": 4.65,
-            "dy": -4.65,
-            "size": 7.0,
-            "text": "GP 6"
-          },
-          {
-            "abs_pt": 4.65,
-            "dy": -4.65,
-            "size": 7.4,
-            "text": "D"
-          },
-          {
-            "abs_pt": 4.65,
-            "dy": -4.65,
-            "size": 7.0,
-            "text": "40 \u2013 49"
-          },
-          {
-            "abs_pt": 4.55,
-            "dy": -4.55,
-            "size": 7.8,
-            "text": "CS407"
-          },
-          {
-            "abs_pt": 4.55,
-            "dy": -4.55,
-            "size": 7.8,
-            "text": "Database Laboratory"
-          },
-          {
-            "abs_pt": 4.55,
-            "dy": -4.55,
-            "size": 7.8,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.55,
-            "dy": -4.55,
-            "size": 7.8,
-            "text": "75"
-          },
-          {
-            "abs_pt": 4.55,
-            "dy": -4.55,
-            "size": 7.8,
-            "text": "68"
           }
         ]
       }
@@ -534,5 +534,5 @@
   },
   "document": "marksheet-subject-left-marks-right",
   "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-mjd38d1l/marksheet-subject-left-marks-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-q762ayx7/marksheet-subject-left-marks-right.pdf"
 }
