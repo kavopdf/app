@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "score-slice: scoring, 97 s in",
-  "fixer_doing_since": 1796757172.0375195,
   "fixer_engine_at_claim": "9f1027b9c",
-  "fixer_last_beat": 1796757172.0375197,
-  "fixer_started": 1796755603.8691428,
+  "fixer_last_beat": 1796757538.979463,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
