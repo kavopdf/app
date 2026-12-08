@@ -259,3 +259,42 @@ The engine has `LINE_FACTOR=1.15`, `w:line=1.38*size` with `lineRule="exact"`, a
 known to ignore `lineRule="exact"` and lay its own line height - so the first comparison is the
 engine's per-line charge against Google's per-line advance on this document. One document, one
 number, then the corpus.
+
+## The 232 pt, located line by line
+
+Same document, same render, block tops compared in order:
+
+```
+text                             src_y  goog_y   drift
+BILL OF LADING                    35.6    43.5     7.9
+Shreeji Logistics Pvt Ltd -       50.7    67.6    16.9
+B/L NO.                           66.8    92.6    25.8
+SHIPPER                           66.8   116.6    49.8
+SHJ/2024/00871                    76.7   155.5    78.8
+SHREEJI LOGISTICS PVT LTD         76.7   178.5   101.8
+Booking: 447112 | Date: 18...     102.7   204.5   101.8
+Plot 14, Chakan Industrial A...   102.7   228.5   125.8
+```
+
+The drift is not a constant offset and it is not a single bad paragraph: it **grows** from
+7.9 pt at the first line to 125.8 pt by the eighth, and the body ends 232.2 pt lower. Every
+block contributes a few more points than the engine budgeted.
+
+Two facts fall out of this:
+
+1. **Even the first line is 7.9 pt low.** That is a page-top or first-line box effect, not
+   accumulated line spacing - so there is more than one contributor.
+2. **The source has 32 text blocks and the render has 22.** Google is merging blocks the PDF
+   keeps separate, which is why a block-by-block comparison understates the per-line growth:
+   some of the 232 pt is inside merged blocks, not between them.
+
+## What this rules out
+
+A per-line constant cannot be the whole story (7.9 at line 1, 125.8 at line 8 - that is an
+average of about 17 pt per block, far more than any single line box). So the next run should
+not simply scale `LINE_FACTOR` or `w:line`: it should find, for one block at a time, why the
+block's top lands lower than the engine placed it, starting with the first block, which is
+wrong on its own by 7.9 pt before anything has accumulated.
+
+That first-block error is the cheapest thing to chase and it is the one that has never been
+measured before: it is independent of the rest of the page.
