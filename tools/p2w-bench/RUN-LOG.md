@@ -199,3 +199,4 @@
 | 08 Dec 20:13 | fixer | attempt 00_page_count -> error (0/? moved) |
 | 08 Dec 20:13 | fixer | attempt 00_page_count -> error (0/? moved) |
 | 08 Dec 20:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 08 Dec 20:21 | baseline | slot FORCED released - see INCIDENTS.md for why |

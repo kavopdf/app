@@ -4039,3 +4039,4 @@
 {"t": 1796741022.1663682, "ist": "20:13:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796741031.9198384, "ist": "20:13:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796741034.5012865, "ist": "20:13:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796741505.6305132, "ist": "20:21:45", "ev": "release", "d": "baseline released (forced)"}
