@@ -48,6 +48,40 @@
 
 ## Why nothing moved, in this run's own words
 
+> Nothing landed in the engine because the queue is not what the list says it is.
+>
+> `pending.py` orders 276 rows. Cross-reading every one against its committed Google verdict: 228 are
+> `page_count_refused` and are scored on nothing, 24 are scored and failing, none are scored and clean.
+> A refused document has no check to pass and no share5 to move — it is not a failing document, it is an
+> unscored one. Row 1, `10_stamp_as_image`, is one of the 228, and so is row 2, `eq-display-02`. Both
+> attempts this slot died on that, not on their own hypotheses: the eq fold is root-caused and a one-line
+> deletion is the test, but the document has no verdict to improve.
+>
+> So this run spent its slot finding out what the refusal actually is, and it is not the line box.
+>
+> Seven arms on `10_stamp_as_image`, each uploaded to Drive, converted to a Google Doc, exported as PDF and
+> page-counted: HEAD is two pages; shaving the footer paragraph's space-before by 5, 15, 30 or 100 pt is
+> still two pages; removing the trailing empty paragraph is still two pages; removing the footer paragraph
+> is one page. The engine writes the page footer as a body paragraph whose distance to the foot of the sheet
+> is `w:before="7027"` — 351.35 pt — and the body ends at 631.7 pt of an 842 pt sheet, so only 210.3 pt
+> remains. LibreOffice lets a space-before that overflows the sheet overflow. Google moves the paragraph to
+> the next page. That is the refusal, on this document, measured rather than argued.
+>
+> Two levers are refuted with numbers on the same document and must not be retried: `-Dp2w.lineRule=autoflow`
+> leaves the Google page count at two and takes the LibreOffice share5 from 5.90 to 15.76; `-Dp2w.pitchinline=1`
+> moves LibreOffice's own baselines by up to 70.3 pt. The line box is not this class's lever.
+>
+> The brief said `6fc88ecea` landed and moved zero of 243. It was reverted at 11:24 the same day, at
+> `7fe79a039`, for costing 92 documents, and `ctx.autoPage` does not exist in `DocxWriter.java` today.
+> `FIXER-BRIEF.md` now says so above the stale section, so the next run does not go looking for it.
+>
+> The fix is a real `w:footer` part or a framed paragraph — both stop the footer consuming body flow. The
+> tree writes `sectPr` with no `footerReference` at all, so that is an engine change of real size and it
+> needs the full-corpus gate. It did not fit this window, and a half-built footer part is worse than a
+> written finding. That is the honest account of a run that landed one finding and no engine change.
+
+### The run before this one said
+
 > # Why nothing moved: the eq family
 >
 > Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
@@ -76,9 +110,8 @@
 > **Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
 > doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
 > to the ratchet by construction - on exactly the documents closest to being fixed.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved: the eq family
 >
 > Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
@@ -188,14 +221,16 @@
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 27% of their significant words - a different account (the cut is 50%).
 
-Accounts share 27% of their significant words - a different account (the cut is 50%).
+Accounts share 14% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **57 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -215,10 +250,10 @@ Accounts share 27% of their significant words - a different account (the cut is 
 |:--|:--|
 | Slot window | 19:17 → 20:09 · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 220 |
+| Tool beats | 254 |
 | Longest silence | **32.9 min** — from 19:17:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **36 min of 52 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 52 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -227,8 +262,8 @@ Accounts share 27% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `###################` |
+| build - compiling the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `###################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 

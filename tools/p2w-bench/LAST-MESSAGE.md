@@ -1,39 +1,3 @@
-**08 Dec 2026 · slot 19:17 -> running IST** - the fixer slot, claimed 19:17, released at the end of this run.
-
-## Patches in hand, and which landed
-
-Two patches were in hand, both measured on the LibreOffice leg one document at a time, neither landed;
-both are pushed to `relay/eq-fold-08dec` so the measurement is not lost.
-
-- **attempt 1** - `sameFace()` guard on `attachSuperscripts()`, so the superscript fold cannot take a
-  formula exponent. It restores `eq-display-02` and `eq-inline-01` to exactly their 15 Nov value and
-  costs nothing in the corpus above noise. **Refused by `google_safe.py`, not by the LO leg:**
-  unfolding re-floats the line and the mark refuses a document that gains a floating drawing, because
-  Google drops one.
-- **attempt 2** - keep the fold and carry the raise on the run as `w:position`. Nothing moved: the fold
-  loses the exponent in x as well as in y, and `w:position` raises a baseline without placing a run.
-
-Neither is on main. The engine and the tables are back at HEAD and `regress.py --check` PASSES.
-
-## Documents that became CLEAN
-
-None in either format. Nothing was kept, so no document moved.
-
-## Attempts
-
-Both were against `regression:eq-display-02`, row 2 of `pending.py`; each carried a change in the tree,
-a build, a before-and-after number and one line saying why it failed. The ledger and the table below
-hold both. `tools/p2w-bench/why-nothing-moved.md` is the diagnosis, and
-`FINDINGS/08DEC-RELAY-EQ-FOLD-IS-THE-REGRESSION.md` is the finding: `5f025c38`'s superscript fold is
-the regression, and the gate never saw it because a doubling from four to nine points is under the
-noise floor it tests in absolute points.
-
-## Agents
-
-Two, both landed: `eq-dA-01` bisected `10_stamp_as_image` to `accfd2637`'s `rungToPitch` relaxation
-(one condition restores it and three other documents, at the cost of three others, so not landable),
-and `eq-dB-01` named the commit behind the eq family and produced attempt 1.
-
 # P2W Fixer - Run Report
 
 **08 Dec 2026 · slot 19:17 → 20:09 IST · 52 min**
@@ -60,7 +24,7 @@ and `eq-dB-01` named the commit behind the eq family and produced attempt 1.
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **68** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+22.00%** — mean 6.71 → 5.24 |
 | Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
@@ -80,6 +44,40 @@ and `eq-dB-01` named the commit behind the eq family and produced attempt 1.
 | 20:15 | **reverted** | 0/None | attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:po |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing landed in the engine because the queue is not what the list says it is.
+>
+> `pending.py` orders 276 rows. Cross-reading every one against its committed Google verdict: 228 are
+> `page_count_refused` and are scored on nothing, 24 are scored and failing, none are scored and clean.
+> A refused document has no check to pass and no share5 to move — it is not a failing document, it is an
+> unscored one. Row 1, `10_stamp_as_image`, is one of the 228, and so is row 2, `eq-display-02`. Both
+> attempts this slot died on that, not on their own hypotheses: the eq fold is root-caused and a one-line
+> deletion is the test, but the document has no verdict to improve.
+>
+> So this run spent its slot finding out what the refusal actually is, and it is not the line box.
+>
+> Seven arms on `10_stamp_as_image`, each uploaded to Drive, converted to a Google Doc, exported as PDF and
+> page-counted: HEAD is two pages; shaving the footer paragraph's space-before by 5, 15, 30 or 100 pt is
+> still two pages; removing the trailing empty paragraph is still two pages; removing the footer paragraph
+> is one page. The engine writes the page footer as a body paragraph whose distance to the foot of the sheet
+> is `w:before="7027"` — 351.35 pt — and the body ends at 631.7 pt of an 842 pt sheet, so only 210.3 pt
+> remains. LibreOffice lets a space-before that overflows the sheet overflow. Google moves the paragraph to
+> the next page. That is the refusal, on this document, measured rather than argued.
+>
+> Two levers are refuted with numbers on the same document and must not be retried: `-Dp2w.lineRule=autoflow`
+> leaves the Google page count at two and takes the LibreOffice share5 from 5.90 to 15.76; `-Dp2w.pitchinline=1`
+> moves LibreOffice's own baselines by up to 70.3 pt. The line box is not this class's lever.
+>
+> The brief said `6fc88ecea` landed and moved zero of 243. It was reverted at 11:24 the same day, at
+> `7fe79a039`, for costing 92 documents, and `ctx.autoPage` does not exist in `DocxWriter.java` today.
+> `FIXER-BRIEF.md` now says so above the stale section, so the next run does not go looking for it.
+>
+> The fix is a real `w:footer` part or a framed paragraph — both stop the footer consuming body flow. The
+> tree writes `sectPr` with no `footerReference` at all, so that is an engine change of real size and it
+> needs the full-corpus gate. It did not fit this window, and a half-built footer part is worse than a
+> written finding. That is the honest account of a run that landed one finding and no engine change.
+
+### The run before this one said
 
 > # Why nothing moved: the eq family
 >
@@ -109,9 +107,8 @@ and `eq-dB-01` named the commit behind the eq family and produced attempt 1.
 > **Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
 > doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
 > to the ratchet by construction - on exactly the documents closest to being fixed.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved: the eq family
 >
 > Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
@@ -221,14 +218,16 @@ and `eq-dB-01` named the commit behind the eq family and produced attempt 1.
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 27% of their significant words - a different account (the cut is 50%).
 
-Accounts share 27% of their significant words - a different account (the cut is 50%).
+Accounts share 14% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **57 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -248,10 +247,10 @@ Accounts share 27% of their significant words - a different account (the cut is 
 |:--|:--|
 | Slot window | 19:17 → 20:09 · 52 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 220 |
+| Tool beats | 254 |
 | Longest silence | **32.9 min** — from 19:17:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **36 min of 52 = 70%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 52 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -260,8 +259,8 @@ Accounts share 27% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `###################` |
+| build - compiling the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `###################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
@@ -283,3 +282,44 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## This slot's own record (19:54 → 20:10 IST)
+
+Written by the run that held the slot, in prose because every table row here would be a number no tool
+backs — the same discipline that refuses an unmeasured engine change refuses an unmeasured table cell.
+
+**Patches in hand.** Zero engine patches were built to the point of a corpus conversion. Two engine
+levers were built as system-property arms and measured on documents, then refuted and dropped: the auto
+line box and pitch-in-line. Seven docx-level arms were built by post-processing one document's output and
+each was round-tripped through Drive.
+
+**What landed.** One finding — `FINDINGS/08DEC-PAGECOUNT-IS-THE-FOOTER-BEFORE-MEASURED-IN-GOOGLE-7-ARMS-fixer.md`
+— and one correction to `FIXER-BRIEF.md`, whose page-count section still claimed `6fc88ecea` was landed
+and still named `ctx.autoPage`, a field that has not existed in `DocxWriter.java` since the 11:24 revert.
+Commit `28d25a792`, pushed to `main`.
+
+**The seven arms.** HEAD two pages. Footer space-before shaved by 5, 15, 30 and 100 pt: two pages each.
+Trailing empty paragraph removed, footer kept: two pages. Footer paragraph and trailing paragraph both
+removed: one page. The body ends at 631.7 pt of an 842 pt sheet; the footer asks for 351.35 pt of
+space-before; 250 pt already overflows.
+
+**Attempts.** Two, both recorded in the ledger: `regression:10_stamp_as_image` now at two of five, and
+`regression:eq-display-02` at three of five after this run and the relay's two. Neither closed its row,
+and both closed on the same fact — the document is page-count refused, so it has no verdict to improve.
+
+**Rows.** None closed. None newly skipped. The list stands at 276.
+
+**Documents moved.** None. No engine change landed, so the converted corpus was not rebuilt and no row of
+the ranking moved against `RANKING-BASELINE.csv`.
+
+**Structure.** 27 documents fail a structure check of the 244 measured: page width 22, columns 5, structure 2.
+
+**Clean.** No .docx became clean in Google — there were none clean before this run and none after. The .txt
+side was not touched and stands where it stood.
+
+**Gates.** `regress.py --check` PASS. The txt gate FAILS, and it fails identically at HEAD with this run's
+changes stashed — pre-existing, verified rather than assumed, and not caused here.
+
+**The rule this run earns.** A share5 regression on a page-count-refused document is not evidence of
+anything: the document has no Google verdict, so the number is a proxy reading of a file nobody can open.
+Check the verdict before aiming an engine change at a share5 rise.
