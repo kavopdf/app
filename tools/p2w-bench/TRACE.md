@@ -6,40 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot || 30 Nov 03:29 | fixer | build-engine | started |
-| 05 Dec 06:43 | fixer | build-engine | started |
-| 05 Dec 06:43 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 06:46 | fixer | build-engine | started |
-| 05 Dec 06:46 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 06:51 | fixer | build-engine | started |
-| 05 Dec 06:51 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 06:56 | fixer | build-engine | started |
-| 05 Dec 06:56 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 07:01 | fixer | build-engine | started |
-| 05 Dec 07:01 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 07:06 | fixer | build-engine | started |
-| 05 Dec 07:06 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 07:10 | fixer | build-engine | started |
-| 05 Dec 07:10 | fixer | build-engine | engine unchanged, compile skipped |
-| 05 Dec 07:14 | fixer | attempt | t13_amount_columns -> lead (0/244 moved) |
-| 05 Dec 07:50 | fixer | attempt | 27_text_off_page -> lead (0/244 moved) |
-| 05 Dec 07:51 | fixer | attempt | 27_text_off_page -> lead (0/244 moved) |
-| 05 Dec 07:51 | fixer | build-engine | started |
-| 05 Dec 07:52 | fixer | build-engine | engine built in 35s |
-| 05 Dec 07:53 | fixer | attempt | 27_text_off_page -> lead (0/244 moved) |
-| 05 Dec 08:01 | fixer | claim | fixer claimed the slot |
-| 05 Dec 08:13 | baseline | claim | baseline claimed the slot |
-| 05 Dec 08:13 | baseline | stale-claim | baseline slot was stale (61 min) - the previous run ended without releasing it |
-| 05 Dec 09:32 | baseline | build-engine | started |
-| 05 Dec 09:33 | baseline | build-engine | engine built in 36s |
-| 05 Dec 10:26 | fixer | claim | fixer claimed the slot |
-| 05 Dec 10:47 | fixer | build-engine | started |
-| 05 Dec 10:48 | fixer | build-engine | engine built in 37s |
-| 05 Dec 13:36 | fixer | build-engine | started |
-| 05 Dec 13:37 | fixer | build-engine | engine built in 37s |
-| 05 Dec 14:52 | fixer | attempt | 18_displacement -> lead (0/? moved) |
-| 05 Dec 16:06 | fixer | attempt | 18_displacement -> error (0/? moved) |
-| 05 Dec 16:54 | fixer | attempt | t01_word_accuracy -> kept (5/244 moved) |
-| 05 Dec 17:23 | fixer | claim | fixer claimed the slot |
 | 05 Dec 17:33 | fixer | attempt | t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:35 | fixer | build-engine | started |
 | 05 Dec 17:35 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +372,37 @@
 | 08 Dec 15:08 | fixer | build-engine | started |
 | 08 Dec 15:08 | fixer | build-engine | engine built in 7s |
 | 08 Dec 15:23 | fixer | claim | fixer claimed the slot |
+| 08 Dec 15:29 | fixer | build-engine | started |
+| 08 Dec 15:29 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 15:31 | fixer | build-engine | started |
+| 08 Dec 15:31 | fixer | build-engine | engine built in 8s |
+| 08 Dec 15:32 | fixer | build-engine | started |
+| 08 Dec 15:32 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:33 | fixer | build-engine | started |
+| 08 Dec 15:33 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:34 | fixer | build-engine | started |
+| 08 Dec 15:34 | fixer | build-engine | started |
+| 08 Dec 15:34 | fixer | build-engine | started |
+| 08 Dec 15:34 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:35 | fixer | build-engine | started |
+| 08 Dec 15:35 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:35 | fixer | build-engine | started |
+| 08 Dec 15:36 | fixer | build-engine | engine built in 8s |
+| 08 Dec 15:36 | fixer | build-engine | started |
+| 08 Dec 15:36 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:37 | fixer | build-engine | started |
+| 08 Dec 15:37 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:37 | fixer | build-engine | started |
+| 08 Dec 15:38 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:38 | fixer | build-engine | started |
+| 08 Dec 15:38 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:38 | fixer | build-engine | started |
+| 08 Dec 15:38 | fixer | build-engine | engine built in 8s |
+| 08 Dec 15:39 | fixer | build-engine | started |
+| 08 Dec 15:39 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:40 | fixer | build-engine | started |
+| 08 Dec 15:40 | fixer | build-engine | engine built in 7s |
+| 08 Dec 15:41 | fixer | build-engine | started |
+| 08 Dec 15:41 | fixer | build-engine | engine unchanged, compile skipped |
+| 08 Dec 15:41 | fixer | build-engine | started |
+| 08 Dec 15:41 | fixer | build-engine | engine built in 7s |
