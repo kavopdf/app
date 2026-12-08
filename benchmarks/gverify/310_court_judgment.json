@@ -1,132 +1,151 @@
 {
  "name": "310_court_judgment",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-08T10:01:11",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-08T12:04:32",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 2,
+   "chars": 9,
+   "drawings": 1,
+   "images": 0
+  }
  ],
- "displacement": {
-  "med_dy": 4.7,
-  "worst_dy": 11.6,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
+ "export": "310_court_judgment.refused.pdf",
+ "superseded": {
+  "name": "310_court_judgment",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T10:01:11",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
   ],
-  "runs_matched": 28,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 28,
-    "n_out": 16,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 11.56,
-    "worst_over_tolerance": 3.67
-   }
-  ],
-  "n_out": 16,
-  "out_runs": [
-   {
-    "abs_pt": 11.56,
-    "dy": 11.56,
-    "size": 9.0,
-    "text": "JUDGE"
-   },
-   {
-    "abs_pt": 11.11,
-    "dy": 11.11,
-    "size": 9.0,
-    "text": "Sd/-"
-   },
-   {
-    "abs_pt": 10.47,
-    "dy": 10.47,
-    "size": 10.0,
-    "text": "8. In the circumstances, there shall be "
-   },
-   {
-    "abs_pt": 9.97,
-    "dy": 9.97,
-    "size": 10.0,
-    "text": "matter is remitted to the respondent to "
-   },
-   {
-    "abs_pt": 9.47,
-    "dy": 9.47,
-    "size": 10.0,
-    "text": "7. Accordingly, the writ petition is all"
-   },
-   {
-    "abs_pt": 8.97,
-    "dy": 8.97,
-    "size": 10.0,
-    "text": "the transactions."
-   },
-   {
-    "abs_pt": 8.47,
-    "dy": 8.47,
-    "size": 10.0,
-    "text": "suppression. The credit was available an"
-   },
-   {
-    "abs_pt": 7.97,
-    "dy": 7.97,
-    "size": 10.0,
-    "text": "6. In the considered view of this Court,"
-   },
-   {
-    "abs_pt": 7.47,
-    "dy": 7.47,
-    "size": 10.0,
-    "text": "5. Heard the learned counsel for the par"
-   },
-   {
-    "abs_pt": 6.97,
-    "dy": 6.97,
-    "size": 10.0,
-    "text": "the rectification was made after the lim"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": 6.47,
-    "size": 10.0,
-    "text": "4. The respondent has filed a statement "
-   },
-   {
-    "abs_pt": 5.97,
-    "dy": 5.97,
-    "size": 10.0,
-    "text": "SCC 441, where the Court held that a pro"
-   },
-   {
-    "abs_pt": 5.47,
-    "dy": 5.47,
-    "size": 10.0,
-    "text": "since been rectified. Reliance is placed"
-   },
-   {
-    "abs_pt": 4.97,
-    "dy": 4.97,
-    "size": 10.0,
-    "text": "3. Learned counsel for the petitioner wo"
-   },
-   {
-    "abs_pt": 4.47,
-    "dy": 4.47,
-    "size": 10.0,
-    "text": "to June 2022."
-   },
-   {
-    "abs_pt": 3.97,
-    "dy": 3.97,
-    "size": 10.0,
-    "text": "respondent is that the petitioner failed"
-   }
-  ]
+  "displacement": {
+   "med_dy": 4.7,
+   "worst_dy": 11.6,
+   "med_dx": -0.1,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 28,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 28,
+     "n_out": 16,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 11.56,
+     "worst_over_tolerance": 3.67
+    }
+   ],
+   "n_out": 16,
+   "out_runs": [
+    {
+     "abs_pt": 11.56,
+     "dy": 11.56,
+     "size": 9.0,
+     "text": "JUDGE"
+    },
+    {
+     "abs_pt": 11.11,
+     "dy": 11.11,
+     "size": 9.0,
+     "text": "Sd/-"
+    },
+    {
+     "abs_pt": 10.47,
+     "dy": 10.47,
+     "size": 10.0,
+     "text": "8. In the circumstances, there shall be "
+    },
+    {
+     "abs_pt": 9.97,
+     "dy": 9.97,
+     "size": 10.0,
+     "text": "matter is remitted to the respondent to "
+    },
+    {
+     "abs_pt": 9.47,
+     "dy": 9.47,
+     "size": 10.0,
+     "text": "7. Accordingly, the writ petition is all"
+    },
+    {
+     "abs_pt": 8.97,
+     "dy": 8.97,
+     "size": 10.0,
+     "text": "the transactions."
+    },
+    {
+     "abs_pt": 8.47,
+     "dy": 8.47,
+     "size": 10.0,
+     "text": "suppression. The credit was available an"
+    },
+    {
+     "abs_pt": 7.97,
+     "dy": 7.97,
+     "size": 10.0,
+     "text": "6. In the considered view of this Court,"
+    },
+    {
+     "abs_pt": 7.47,
+     "dy": 7.47,
+     "size": 10.0,
+     "text": "5. Heard the learned counsel for the par"
+    },
+    {
+     "abs_pt": 6.97,
+     "dy": 6.97,
+     "size": 10.0,
+     "text": "the rectification was made after the lim"
+    },
+    {
+     "abs_pt": 6.47,
+     "dy": 6.47,
+     "size": 10.0,
+     "text": "4. The respondent has filed a statement "
+    },
+    {
+     "abs_pt": 5.97,
+     "dy": 5.97,
+     "size": 10.0,
+     "text": "SCC 441, where the Court held that a pro"
+    },
+    {
+     "abs_pt": 5.47,
+     "dy": 5.47,
+     "size": 10.0,
+     "text": "since been rectified. Reliance is placed"
+    },
+    {
+     "abs_pt": 4.97,
+     "dy": 4.97,
+     "size": 10.0,
+     "text": "3. Learned counsel for the petitioner wo"
+    },
+    {
+     "abs_pt": 4.47,
+     "dy": 4.47,
+     "size": 10.0,
+     "text": "to June 2022."
+    },
+    {
+     "abs_pt": 3.97,
+     "dy": 3.97,
+     "size": 10.0,
+     "text": "respondent is that the petitioner failed"
+    }
+   ]
+  },
+  "engine": "8f71d2d3e9039904",
+  "checks": "410325-1796723553"
  },
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796730979"
 }

@@ -1,150 +1,169 @@
 {
  "name": "313_power_of_attorney",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-08T10:01:11",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-08T12:04:36",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 10,
+   "chars": 113,
+   "drawings": 1,
+   "images": 0
+  }
  ],
- "displacement": {
-  "med_dy": 5.6,
-  "worst_dy": 12.8,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
+ "export": "313_power_of_attorney.refused.pdf",
+ "superseded": {
+  "name": "313_power_of_attorney",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T10:01:11",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
   ],
-  "runs_matched": 30,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 30,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 12.82,
-    "worst_over_tolerance": 3.66
-   }
-  ],
-  "n_out": 19,
-  "out_runs": [
-   {
-    "abs_pt": 12.82,
-    "dy": 12.82,
-    "size": 10.0,
-    "text": "Notary Public, Bengaluru"
-   },
-   {
-    "abs_pt": 12.32,
-    "dy": 12.32,
-    "size": 10.0,
-    "text": "__________________________"
-   },
-   {
-    "abs_pt": 11.82,
-    "dy": 11.82,
-    "size": 10.0,
-    "text": "Before me:"
-   },
-   {
-    "abs_pt": 11.32,
-    "dy": 11.32,
-    "size": 10.0,
-    "text": "2. __________________________"
-   },
-   {
-    "abs_pt": 10.82,
-    "dy": 10.82,
-    "size": 10.0,
-    "text": "1. __________________________"
-   },
-   {
-    "abs_pt": 10.32,
-    "dy": 10.32,
-    "size": 10.0,
-    "text": "WITNESSES"
-   },
-   {
-    "abs_pt": 9.82,
-    "dy": 9.82,
-    "size": 10.0,
-    "text": "ANANYA RAO"
-   },
-   {
-    "abs_pt": 9.32,
-    "dy": 9.32,
-    "size": 10.0,
-    "text": "__________________________"
-   },
-   {
-    "abs_pt": 8.82,
-    "dy": 8.82,
-    "size": 10.0,
-    "text": "PRINCIPAL"
-   },
-   {
-    "abs_pt": 8.32,
-    "dy": 8.32,
-    "size": 10.0,
-    "text": "written."
-   },
-   {
-    "abs_pt": 7.82,
-    "dy": 7.82,
-    "size": 10.0,
-    "text": "IN WITNESS WHEREOF the Principal has set"
-   },
-   {
-    "abs_pt": 7.32,
-    "dy": 7.32,
-    "size": 10.0,
-    "text": "structures standing thereon."
-   },
-   {
-    "abs_pt": 6.82,
-    "dy": 6.82,
-    "size": 10.0,
-    "text": "hectares, situated at Chakan, Taluka Khe"
-   },
-   {
-    "abs_pt": 6.32,
-    "dy": 6.32,
-    "size": 10.0,
-    "text": "All that piece and parcel of land bearin"
-   },
-   {
-    "abs_pt": 5.82,
-    "dy": 5.82,
-    "size": 10.0,
-    "text": "SCHEDULE"
-   },
-   {
-    "abs_pt": 5.32,
-    "dy": 5.32,
-    "size": 10.0,
-    "text": "4. This Power of Attorney shall remain i"
-   },
-   {
-    "abs_pt": 4.82,
-    "dy": 4.82,
-    "size": 10.0,
-    "text": "property, and any such act shall be void"
-   },
-   {
-    "abs_pt": 4.32,
-    "dy": 4.32,
-    "size": 10.0,
-    "text": "3. The Attorney shall not have the power"
-   },
-   {
-    "abs_pt": 3.82,
-    "dy": 3.82,
-    "size": 10.0,
-    "text": "agreement or renewal thereof, subject to"
-   }
-  ]
+  "displacement": {
+   "med_dy": 5.6,
+   "worst_dy": 12.8,
+   "med_dx": -0.1,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 30,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 30,
+     "n_out": 19,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 12.82,
+     "worst_over_tolerance": 3.66
+    }
+   ],
+   "n_out": 19,
+   "out_runs": [
+    {
+     "abs_pt": 12.82,
+     "dy": 12.82,
+     "size": 10.0,
+     "text": "Notary Public, Bengaluru"
+    },
+    {
+     "abs_pt": 12.32,
+     "dy": 12.32,
+     "size": 10.0,
+     "text": "__________________________"
+    },
+    {
+     "abs_pt": 11.82,
+     "dy": 11.82,
+     "size": 10.0,
+     "text": "Before me:"
+    },
+    {
+     "abs_pt": 11.32,
+     "dy": 11.32,
+     "size": 10.0,
+     "text": "2. __________________________"
+    },
+    {
+     "abs_pt": 10.82,
+     "dy": 10.82,
+     "size": 10.0,
+     "text": "1. __________________________"
+    },
+    {
+     "abs_pt": 10.32,
+     "dy": 10.32,
+     "size": 10.0,
+     "text": "WITNESSES"
+    },
+    {
+     "abs_pt": 9.82,
+     "dy": 9.82,
+     "size": 10.0,
+     "text": "ANANYA RAO"
+    },
+    {
+     "abs_pt": 9.32,
+     "dy": 9.32,
+     "size": 10.0,
+     "text": "__________________________"
+    },
+    {
+     "abs_pt": 8.82,
+     "dy": 8.82,
+     "size": 10.0,
+     "text": "PRINCIPAL"
+    },
+    {
+     "abs_pt": 8.32,
+     "dy": 8.32,
+     "size": 10.0,
+     "text": "written."
+    },
+    {
+     "abs_pt": 7.82,
+     "dy": 7.82,
+     "size": 10.0,
+     "text": "IN WITNESS WHEREOF the Principal has set"
+    },
+    {
+     "abs_pt": 7.32,
+     "dy": 7.32,
+     "size": 10.0,
+     "text": "structures standing thereon."
+    },
+    {
+     "abs_pt": 6.82,
+     "dy": 6.82,
+     "size": 10.0,
+     "text": "hectares, situated at Chakan, Taluka Khe"
+    },
+    {
+     "abs_pt": 6.32,
+     "dy": 6.32,
+     "size": 10.0,
+     "text": "All that piece and parcel of land bearin"
+    },
+    {
+     "abs_pt": 5.82,
+     "dy": 5.82,
+     "size": 10.0,
+     "text": "SCHEDULE"
+    },
+    {
+     "abs_pt": 5.32,
+     "dy": 5.32,
+     "size": 10.0,
+     "text": "4. This Power of Attorney shall remain i"
+    },
+    {
+     "abs_pt": 4.82,
+     "dy": 4.82,
+     "size": 10.0,
+     "text": "property, and any such act shall be void"
+    },
+    {
+     "abs_pt": 4.32,
+     "dy": 4.32,
+     "size": 10.0,
+     "text": "3. The Attorney shall not have the power"
+    },
+    {
+     "abs_pt": 3.82,
+     "dy": 3.82,
+     "size": 10.0,
+     "text": "agreement or renewal thereof, subject to"
+    }
+   ]
+  },
+  "engine": "8f71d2d3e9039904",
+  "checks": "410325-1796723553"
  },
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796730979"
 }
