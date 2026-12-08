@@ -218,3 +218,44 @@ rectangle will measure the same thing this session did and find nothing. The one
 worth a build is: why is the body 10 to 20 pt taller in Google than the sum of the line boxes
 the engine wrote, and it should be answered on one document (`340_bill_of_lading`, 5.9 pt) and
 then on `305_vaccination_certificate` (20.7 pt) to see the shape of the growth.
+
+## The growth, measured directly
+
+`340_bill_of_lading`, body content end, source against the Google render:
+
+```
+SOURCE   last body y = 392.8
+GOOGLE   last body y = 625.0
+growth              = 232.2 pt
+```
+
+`33_sans_nondefault_body` shows the same thing from the gap's side: 213 pt. Two documents, two
+methods, one number in the low 200s. **The body is about 210 to 230 pt taller in Google than in
+the source PDF**, and that is what pushes the footer off the sheet.
+
+Reducing `340`'s gap by the 5.9 pt the ratio suggested did **not** fix it - the render stayed at
+two pages - because 5.9 pt was the error in the gap, not the growth. The gap was never the
+problem on that document.
+
+## Where that leaves the class
+
+```
+58 refused on the current engine
+50 measurable by the per-paragraph rule
+ 10 have a gap more than 20 pt too large
+ 40 have a correct gap and overflow anyway
+```
+
+The dominant mechanism is the vertical model of the body, and the size of the error is now
+known: roughly 210-230 pt of accumulated extra height on a single-page document. On a page of
+about fifty lines that is 4-5 pt per line, which points at the line box rather than at any one
+paragraph.
+
+## The one experiment worth a build
+
+Do not build a corpus-wide change first. On `340_bill_of_lading` alone, bisect the vertical
+model: take the render, take the engine's own line boxes, and find where the 232 pt accumulates.
+The engine has `LINE_FACTOR=1.15`, `w:line=1.38*size` with `lineRule="exact"`, and Google is
+known to ignore `lineRule="exact"` and lay its own line height - so the first comparison is the
+engine's per-line charge against Google's per-line advance on this document. One document, one
+number, then the corpus.
