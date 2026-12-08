@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-08 08:03
+# Fixer report - 2026-12-08 11:43
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 08:03 → 09:07 IST · 1h 03m**
+**08 Dec 2026 · slot 11:43 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,8 +19,8 @@
 
 ## Progress
 
-| Check-instances passing | **2021** of 2275 (88.8%) on 53 documents |
-| Check-instances still failing | **254** |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
 | Kept attempts vs documents clean | **7** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -32,7 +32,8 @@
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
 | Regressions | **61** (a rise over 0.05 on share5) — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **53** re-measured on this engine - **0** of the 53 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **53** scored re-measured on this engine (b9590f6595cb44ad) - every row was measured on `c2fefda5ae0065bf` (53 of 53), newest 2026-12-08T06:01:26. **0** of the 53 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 53 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
@@ -45,6 +46,36 @@
 
 ### The run before this one said
 
+>
+> Row 1 of `pending.py` was worked to its fourth attempt of five, and the patch that fixes it was
+> built, converted over all 244 documents, scored on all 243, compared against HEAD, and refused.
+> It is committed as a finding (`9269cb2e1`), not as an engine change. The engine change was
+> reverted; `regress.py --check` passes on the tree as pushed.
+>
+> The patch was the removal of `accfd263`'s pitch-rung relaxation in `DocxWriter.java`. It does
+> exactly what it was aimed at and then some: row 1's document falls 14.14 to 2.16, pending row 2's
+> `365_recipe_card` falls 13.84 to 1.30, `marksheet-subject-left-marks-right` falls 10.71 to 2.15.
+> Eleven documents improve. Fifteen rise, and two of them were **clean** and stopped being clean -
+> `06_rect_paid_stamp_red_transparent` 0.00 to 6.90 and `30_mixed_font_sizes_one_baseline_txtpos`
+> 0.00 to 1.90. `71_invoice_space_aligned_no_rules` rises 14.32 to 26.99. Mean share5 over the 243
+> compared is flat: 5.765 to 5.772.
+>
+> So the relaxation is load-bearing, and there is no discriminator in the code between the ten-row
+> table that needs it and the ten-row table it damages. The instrument already records the quantity
+> that separates them - `benchmarks/DISP-TABLE.csv` `lo_per_row_growth_pt` is 1.74 for
+> `71_invoice_space_aligned_no_rules` and 0.13 for `41_coloured_headings_white_bg` - but the engine
+> has no equivalent input and the next attempt must compute one from `rowEdge`, not from a CSV.
+> `06_rect_paid_stamp_red_transparent` (growth 0.12) is the control that kills a row count as the
+> discriminator.
+>
+> A second, separate defect was proved and not yet tried: `ROW_RUNG_MAX_ROWS = 10` is derived from a
+> unit error. Its docstring says the metric scores a pixel wrong at 5 pt; the tolerance is 5 **px**,
+> which at 150 DPI is 2.4 pt, so the budget is 4 rows, not 10. Ten runged rows accumulate 5.0 pt =
+> 10.4 px at the foot of the table, which is exactly `41`'s `max_pt 4.80` and `365`'s `max_pt 5.28`.
+> Changing the constant was not attempted because it would also refuse the rung on `71`, which this
+> attempt has just shown needs it.
+>
+>
 >
 >
 >
@@ -98,7 +129,7 @@
 
 | | |
 |:--|:--|
-| Measured | **37 min ago** |
+| Measured | **3 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -113,12 +144,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 08:03 → 09:07 · 1h 03m |
+| Slot window | 11:43 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 165 |
-| Longest silence | **15.4 min** — from 08:14:31, after `baseline claimed the slot` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **29 min of 62 = 47%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 5 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -126,16 +156,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **9 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **47 min** | `#################` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 195 to go`
-- `score-slice: slice 1 starting, 130 to go`
+| setup - claim, housekeeping, reading the gate | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
