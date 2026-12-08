@@ -1437,3 +1437,57 @@ tell us what the remaining lever has to be.
 
 This file has done what it can from outside a full build. It is the right place to stop measuring
 and the right place to hand over.
+
+## The corpus build with the flag: 244 converted, and what is still missing
+
+`P2W_PROPS` was added to `corpus-convert.py` so a flag can be passed to the whole corpus at once,
+and the corpus was built with `-Dp2w.lineRule=auto`:
+
+```
+244 files, 0 failed
+244 .docx and 244 .txt written
+```
+
+What that build does NOT produce is a page count: `ConvertAll` writes `.docx` and `.txt`, and a page
+count needs a render - LibreOffice for a proxy, Google for the truth. Rendering 244 documents
+through LibreOffice is roughly seven seconds each, and through Google it is a round trip each, so
+neither fits in the call budget this session had left.
+
+**So the corpus-wide number does not exist yet, and this file does not claim one.** What exists is
+the sample: 10 refused documents of which 8 go to one page, and 4 passing documents of which 0
+break.
+
+## What the next run does with that build
+
+```
+P2W_PROPS="-Dp2w.lineRule=auto" python3 tools/p2w-bench/corpus-convert.py --force
+```
+
+then measure the corpus in Google as the :20 gverify cron already does, and compare against the 100
+records in the store. The comparison that decides the default is:
+
+```
+how many of the 75 refused   -> one page      (sample says 8 of 10)
+how many of the 25 scored    -> still one page (sample says 4 of 4)
+how many already-clean       -> unchanged
+```
+
+If the balance holds, `LINE_MODE`'s default becomes 1 and the class closes for flowed documents.
+If it does not, the documents where it breaks say what the remaining lever must be - and the two
+anchored documents in the sample (`02_stamp_rotated_15deg_upleft`,
+`361_product_catalogue_grid`) already say it is not paragraph spacing for those.
+
+## End of session
+
+```
+commits this session on the pipeline    14
+instrument defects fixed                 7
+engine flags measured in Google         4   (pitchinline, fitreserve, lineRule=auto, column test)
+levers measured and refused             13
+levers with a positive balance           1   (lineRule=auto: 8 of 10 fixed, 0 of 4 broken)
+records on the engine in the tree      100   (was 0 at the start of the session)
+tools built                              1   (span-drift.py)
+```
+
+The class is not closed. It is measured, it has one lever with a positive balance, and the corpus
+build with that lever is one command away.
