@@ -1129,3 +1129,35 @@ The class is not fixed. It is, for the first time, measured on the renderer the 
 engine in the tree, with a named mechanism (accumulation in `w:before`), two named floors
 (`w:before >= 0`, the renderer's line advance), and eleven recorded dead ends so the next run does
 not spend its time on them.
+
+## Scaling every `w:before` by the excess: REFUTED
+
+The arithmetic looked available: the 36 `w:before` values sum to 17803 tw (890.1 pt) and the body
+overflows by 232.2 pt, so the values are 26 percent too large overall. Scale all of them by 0.74
+and the excess should cancel exactly.
+
+```
+ASLI         2 pages
+SCALE 0.74   2 pages   page2 "SHJ202400871"
+```
+
+**No change.** A uniform scale of the whole set does not move the page, even though removing the
+whole set does (zeroing all 36 gives 1 page). So the relationship is not proportional: the
+space-befores are not uniformly 26 percent too large, and cutting 26 percent off each one leaves
+the same paragraphs over the same edges.
+
+That closes the last arithmetic shortcut. Twelve levers are now measured and refused; two are
+proven, and both of them remove space wholesale rather than adjusting it.
+
+## The honest bottom line on this class
+
+The only two things that have ever removed the second page on `340_bill_of_lading` are:
+
+1. zeroing **every** `w:before` (all 36), and
+2. nothing else - not the footer gap, not the line rule, not the font size, not the white
+   rectangle, not a real footer part, not the paragraph merge, not the column test, not scaling.
+
+Both proven removals are total, not proportional. Which means the fix is not a correction factor
+applied to the existing values: it is a different set of values, computed from a model of the page
+that the engine does not currently have. That is the finding, and it is as far as measurement
+from outside the engine can take it.
