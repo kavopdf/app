@@ -1,108 +1,127 @@
 {
  "name": "53_single_space_body_15_headings",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-08T10:17:26",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-08T12:58:25",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 16,
+   "chars": 77,
+   "drawings": 1,
+   "images": 0
+  }
  ],
- "displacement": {
-  "med_dy": 4.8,
-  "worst_dy": 16.0,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
+ "export": "53_single_space_body_15_headings.refused.pdf",
+ "superseded": {
+  "name": "53_single_space_body_15_headings",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T10:17:26",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
   ],
-  "runs_matched": 23,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 23,
-    "n_out": 12,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 16.01,
-    "worst_over_tolerance": 5.72
-   }
-  ],
-  "n_out": 12,
-  "out_runs": [
-   {
-    "abs_pt": 16.01,
-    "dy": 16.01,
-    "size": 8.0,
-    "text": "Sarvodaya Vidya Kendra  \u2022  PTM report 13"
-   },
-   {
-    "abs_pt": 16.01,
-    "dy": 16.01,
-    "size": 8.0,
-    "text": "Page 1"
-   },
-   {
-    "abs_pt": 12.77,
-    "dy": 12.77,
-    "size": 8.5,
-    "text": "Note: headings above are set with 1.5 li"
-   },
-   {
-    "abs_pt": 12.52,
-    "dy": 12.52,
-    "size": 9.5,
-    "text": "Principal"
-   },
-   {
-    "abs_pt": 12.42,
-    "dy": 12.42,
-    "size": 10.0,
-    "text": "The meeting concluded at 1:00 p.m. with "
-   },
-   {
-    "abs_pt": 12.39,
-    "dy": 12.39,
-    "size": 10.0,
-    "text": "inspect the kitchen and to record their "
-   },
-   {
-    "abs_pt": 10.87,
-    "dy": 10.87,
-    "size": 10.0,
-    "text": "of thirty five registrations. On the mid"
-   },
-   {
-    "abs_pt": 9.35,
-    "dy": 9.35,
-    "size": 10.0,
-    "text": "On transport, it was decided to add one "
-   },
-   {
-    "abs_pt": 9.33,
-    "dy": 9.33,
-    "size": 10.0,
-    "text": "teachers to review the assignments given"
-   },
-   {
-    "abs_pt": 7.81,
-    "dy": 7.81,
-    "size": 10.0,
-    "text": "school follows the CBSE circular limitin"
-   },
-   {
-    "abs_pt": 6.29,
-    "dy": 6.29,
-    "size": 10.0,
-    "text": "Hebbal and Sahakarnagar routes, and the "
-   },
-   {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 10.0,
-    "text": "recorded: the burden of homework in clas"
-   }
-  ]
+  "displacement": {
+   "med_dy": 4.8,
+   "worst_dy": 16.0,
+   "med_dx": -0.1,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 23,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 23,
+     "n_out": 12,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 16.01,
+     "worst_over_tolerance": 5.72
+    }
+   ],
+   "n_out": 12,
+   "out_runs": [
+    {
+     "abs_pt": 16.01,
+     "dy": 16.01,
+     "size": 8.0,
+     "text": "Sarvodaya Vidya Kendra  \u2022  PTM report 13"
+    },
+    {
+     "abs_pt": 16.01,
+     "dy": 16.01,
+     "size": 8.0,
+     "text": "Page 1"
+    },
+    {
+     "abs_pt": 12.77,
+     "dy": 12.77,
+     "size": 8.5,
+     "text": "Note: headings above are set with 1.5 li"
+    },
+    {
+     "abs_pt": 12.52,
+     "dy": 12.52,
+     "size": 9.5,
+     "text": "Principal"
+    },
+    {
+     "abs_pt": 12.42,
+     "dy": 12.42,
+     "size": 10.0,
+     "text": "The meeting concluded at 1:00 p.m. with "
+    },
+    {
+     "abs_pt": 12.39,
+     "dy": 12.39,
+     "size": 10.0,
+     "text": "inspect the kitchen and to record their "
+    },
+    {
+     "abs_pt": 10.87,
+     "dy": 10.87,
+     "size": 10.0,
+     "text": "of thirty five registrations. On the mid"
+    },
+    {
+     "abs_pt": 9.35,
+     "dy": 9.35,
+     "size": 10.0,
+     "text": "On transport, it was decided to add one "
+    },
+    {
+     "abs_pt": 9.33,
+     "dy": 9.33,
+     "size": 10.0,
+     "text": "teachers to review the assignments given"
+    },
+    {
+     "abs_pt": 7.81,
+     "dy": 7.81,
+     "size": 10.0,
+     "text": "school follows the CBSE circular limitin"
+    },
+    {
+     "abs_pt": 6.29,
+     "dy": 6.29,
+     "size": 10.0,
+     "text": "Hebbal and Sahakarnagar routes, and the "
+    },
+    {
+     "abs_pt": 4.77,
+     "dy": 4.77,
+     "size": 10.0,
+     "text": "recorded: the burden of homework in clas"
+    }
+   ]
+  },
+  "engine": "8f71d2d3e9039904",
+  "checks": "410325-1796723553"
  },
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796734328"
 }

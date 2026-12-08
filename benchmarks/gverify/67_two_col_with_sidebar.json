@@ -1,138 +1,157 @@
 {
  "name": "67_two_col_with_sidebar",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-08T10:17:33",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-08T12:58:29",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 14,
+   "chars": 51,
+   "drawings": 1,
+   "images": 4
+  }
  ],
- "displacement": {
-  "med_dy": -1.7,
-  "worst_dy": 40.6,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
+ "export": "67_two_col_with_sidebar.refused.pdf",
+ "superseded": {
+  "name": "67_two_col_with_sidebar",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T10:17:33",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
   ],
-  "runs_matched": 47,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 47,
-    "n_out": 17,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 40.58,
-    "worst_over_tolerance": 13.64
-   }
-  ],
-  "n_out": 17,
-  "out_runs": [
-   {
-    "abs_pt": 40.58,
-    "dy": 40.58,
-    "size": 8.5,
-    "text": "Assessment"
-   },
-   {
-    "abs_pt": 40.56,
-    "dy": 40.56,
-    "size": 8.5,
-    "text": "Module 5"
-   },
-   {
-    "abs_pt": 40.22,
-    "dy": 40.22,
-    "size": 8.8,
-    "text": "Continuous internal evaluation carries f"
-   },
-   {
-    "abs_pt": 39.86,
-    "dy": 39.86,
-    "size": 8.8,
-    "text": "the best two, and a laboratory component"
-   },
-   {
-    "abs_pt": 39.52,
-    "dy": 39.52,
-    "size": 8.8,
-    "text": "hundred marks and is conducted by the un"
-   },
-   {
-    "abs_pt": 32.17,
-    "dy": 32.17,
-    "size": 8.5,
-    "text": "Graphs: representations, traversal, span"
-   },
-   {
-    "abs_pt": 32.16,
-    "dy": 32.16,
-    "size": 8.5,
-    "text": "Module 4"
-   },
-   {
-    "abs_pt": 23.77,
-    "dy": 23.77,
-    "size": 8.5,
-    "text": "Trees: binary trees, traversals, binary "
-   },
-   {
-    "abs_pt": 23.76,
-    "dy": 23.76,
-    "size": 8.5,
-    "text": "Module 3"
-   },
-   {
-    "abs_pt": 15.37,
-    "dy": 15.37,
-    "size": 8.5,
-    "text": "Linked lists: singly, doubly and circula"
-   },
-   {
-    "abs_pt": 15.35,
-    "dy": 15.35,
-    "size": 8.5,
-    "text": "evaluation."
-   },
-   {
-    "abs_pt": 14.04,
-    "dy": 14.04,
-    "size": 8.5,
-    "text": "Module 2"
-   },
-   {
-    "abs_pt": 6.34,
-    "dy": 6.34,
-    "size": 8.0,
-    "text": "Note: the column on the right is a sideb"
-   },
-   {
-    "abs_pt": 6.26,
-    "dy": 6.26,
-    "size": 8.5,
-    "text": "Head of department: Dr. S. Vedavathi"
-   },
-   {
-    "abs_pt": 6.12,
-    "dy": 6.12,
-    "size": 9.0,
-    "text": "Course coordinator: Dr. H. S. Prakash"
-   },
-   {
-    "abs_pt": 5.65,
-    "dy": 5.65,
-    "size": 8.5,
-    "text": "Stacks and queues: array and linked repr"
-   },
-   {
-    "abs_pt": 5.64,
-    "dy": 5.64,
-    "size": 8.5,
-    "text": "Module 1"
-   }
-  ]
+  "displacement": {
+   "med_dy": -1.7,
+   "worst_dy": 40.6,
+   "med_dx": -0.1,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 47,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 47,
+     "n_out": 17,
+     "budget": 3,
+     "every_run_out": false,
+     "worst_pt": 40.58,
+     "worst_over_tolerance": 13.64
+    }
+   ],
+   "n_out": 17,
+   "out_runs": [
+    {
+     "abs_pt": 40.58,
+     "dy": 40.58,
+     "size": 8.5,
+     "text": "Assessment"
+    },
+    {
+     "abs_pt": 40.56,
+     "dy": 40.56,
+     "size": 8.5,
+     "text": "Module 5"
+    },
+    {
+     "abs_pt": 40.22,
+     "dy": 40.22,
+     "size": 8.8,
+     "text": "Continuous internal evaluation carries f"
+    },
+    {
+     "abs_pt": 39.86,
+     "dy": 39.86,
+     "size": 8.8,
+     "text": "the best two, and a laboratory component"
+    },
+    {
+     "abs_pt": 39.52,
+     "dy": 39.52,
+     "size": 8.8,
+     "text": "hundred marks and is conducted by the un"
+    },
+    {
+     "abs_pt": 32.17,
+     "dy": 32.17,
+     "size": 8.5,
+     "text": "Graphs: representations, traversal, span"
+    },
+    {
+     "abs_pt": 32.16,
+     "dy": 32.16,
+     "size": 8.5,
+     "text": "Module 4"
+    },
+    {
+     "abs_pt": 23.77,
+     "dy": 23.77,
+     "size": 8.5,
+     "text": "Trees: binary trees, traversals, binary "
+    },
+    {
+     "abs_pt": 23.76,
+     "dy": 23.76,
+     "size": 8.5,
+     "text": "Module 3"
+    },
+    {
+     "abs_pt": 15.37,
+     "dy": 15.37,
+     "size": 8.5,
+     "text": "Linked lists: singly, doubly and circula"
+    },
+    {
+     "abs_pt": 15.35,
+     "dy": 15.35,
+     "size": 8.5,
+     "text": "evaluation."
+    },
+    {
+     "abs_pt": 14.04,
+     "dy": 14.04,
+     "size": 8.5,
+     "text": "Module 2"
+    },
+    {
+     "abs_pt": 6.34,
+     "dy": 6.34,
+     "size": 8.0,
+     "text": "Note: the column on the right is a sideb"
+    },
+    {
+     "abs_pt": 6.26,
+     "dy": 6.26,
+     "size": 8.5,
+     "text": "Head of department: Dr. S. Vedavathi"
+    },
+    {
+     "abs_pt": 6.12,
+     "dy": 6.12,
+     "size": 9.0,
+     "text": "Course coordinator: Dr. H. S. Prakash"
+    },
+    {
+     "abs_pt": 5.65,
+     "dy": 5.65,
+     "size": 8.5,
+     "text": "Stacks and queues: array and linked repr"
+    },
+    {
+     "abs_pt": 5.64,
+     "dy": 5.64,
+     "size": 8.5,
+     "text": "Module 1"
+    }
+   ]
+  },
+  "engine": "8f71d2d3e9039904",
+  "checks": "410325-1796723553"
  },
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796734328"
 }

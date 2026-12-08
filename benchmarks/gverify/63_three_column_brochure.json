@@ -1,60 +1,79 @@
 {
  "name": "63_three_column_brochure",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-08T10:17:31",
- "passed": 41,
- "total": 42,
- "failed": [
-  "18_displacement"
+ "status": "page_count_refused",
+ "pages": 2,
+ "want": 1,
+ "at": "2026-12-08T12:58:28",
+ "extra_pages": [
+  {
+   "page": 2,
+   "words": 98,
+   "chars": 514,
+   "drawings": 1,
+   "images": 7
+  }
  ],
- "displacement": {
-  "med_dy": 1.4,
-  "worst_dy": 4.9,
-  "med_dx": -0.0,
-  "bad_pages": [
-   0
+ "export": "63_three_column_brochure.refused.pdf",
+ "superseded": {
+  "name": "63_three_column_brochure",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-08T10:17:31",
+  "passed": 41,
+  "total": 42,
+  "failed": [
+   "18_displacement"
   ],
-  "runs_matched": 45,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 45,
-    "n_out": 4,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 4.89,
-    "worst_over_tolerance": 1.75
-   }
-  ],
-  "n_out": 4,
-  "out_runs": [
-   {
-    "abs_pt": 4.89,
-    "dy": 4.89,
-    "size": 8.0,
-    "text": "Malnad Estates Private Limited  \u2022  Sakle"
-   },
-   {
-    "abs_pt": 4.89,
-    "dy": 4.89,
-    "size": 8.0,
-    "text": "Three columns on a landscape page"
-   },
-   {
-    "abs_pt": 4.54,
-    "dy": -4.54,
-    "size": 20.0,
-    "text": "MALNAD ESTATES"
-   },
-   {
-    "abs_pt": 4.54,
-    "dy": -4.54,
-    "size": 10.0,
-    "text": "CROP 2024-25"
-   }
-  ]
+  "displacement": {
+   "med_dy": 1.4,
+   "worst_dy": 4.9,
+   "med_dx": -0.0,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 45,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 45,
+     "n_out": 4,
+     "budget": 3,
+     "every_run_out": false,
+     "worst_pt": 4.89,
+     "worst_over_tolerance": 1.75
+    }
+   ],
+   "n_out": 4,
+   "out_runs": [
+    {
+     "abs_pt": 4.89,
+     "dy": 4.89,
+     "size": 8.0,
+     "text": "Malnad Estates Private Limited  \u2022  Sakle"
+    },
+    {
+     "abs_pt": 4.89,
+     "dy": 4.89,
+     "size": 8.0,
+     "text": "Three columns on a landscape page"
+    },
+    {
+     "abs_pt": 4.54,
+     "dy": -4.54,
+     "size": 20.0,
+     "text": "MALNAD ESTATES"
+    },
+    {
+     "abs_pt": 4.54,
+     "dy": -4.54,
+     "size": 10.0,
+     "text": "CROP 2024-25"
+    }
+   ]
+  },
+  "engine": "8f71d2d3e9039904",
+  "checks": "410325-1796723553"
  },
- "engine": "8f71d2d3e9039904",
- "checks": "410325-1796723553"
+ "engine": "2f7bfc8ebb567e73",
+ "checks": "410325-1796734328"
 }
