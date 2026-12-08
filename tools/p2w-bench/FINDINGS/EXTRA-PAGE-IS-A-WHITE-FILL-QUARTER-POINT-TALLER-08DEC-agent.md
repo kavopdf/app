@@ -50,16 +50,36 @@ page1 images max y     793.9
 page1 drawings max y   842.2      <- 0.25 pt past the page
 ```
 
-The drawing is a **filled white rectangle**, `('re', Rect(0.0, 0.0, 595.5, 842.25))`, fill
-`(1,1,1)`, no stroke. It covers the whole sheet and runs a quarter-point past its foot. The
-footer paragraph that follows it is pushed to page 2 by that quarter point, which is why
-changing the footer's own spacing does nothing - the page is already full before the footer
-is considered.
+The drawing is a filled white rectangle, `('re', Rect(0.0, 0.0, 595.5, 842.25))`, fill
+`(1,1,1)`, no stroke - a quarter point past the 842 pt sheet.
 
-That rectangle is not a `v:rect`, not a `w:pict`, not a `w:pBdr`, and its height is not a
-round twip value in `document.xml`. The next run should find which construct emits it - the
-shading path, a table cell, or a header part - rather than guessing. `w:shd` on a table row
-and a `wps` shape are the two candidates not yet eliminated.
+**REFUTED the same hour.** It is present in a ONE-page render too:
+
+```
+gv-410_form_xobject_reused (1 page)  full-page rect y1=842.25, fill (1,1,1)
+t-fb0                     (2 pages)  full-page rect y1=842.25, fill (1,1,1)
+```
+
+So that rectangle is Google's own page background and it pushes nothing. It is not a
+`v:rect`, not a `w:pict`, not a `w:pBdr`, `w:shd` count is 0, the single `wps` shape is
+483 x 18 pt, and the single table is six rows of 380 tw - none of them is the sheet.
+
+Do not chase it. Three levers are now refuted on this class and none of them is the cause.
+
+## Where the difference actually is
+
+Page-1 content extent, same two renders:
+
+```
+1 page    text max y 633.5   drawings -      images -
+2 pages   text max y 705.7   drawings 448.5  images 793.9
+```
+
+The 2-page document carries an image whose bottom is at 793.9 pt. The footer follows it and
+needs about 15 pt, which would end near 809 - still inside 842. Google sends it to page 2
+anyway, so the space it reserves after an image is larger than the image's own box, or the
+footer paragraph carries height the XML does not show. That is the next measurement, and it
+should be taken on the render rather than inferred from the .docx.
 
 ## What the next run should do
 
