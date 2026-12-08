@@ -4342,6 +4342,16 @@ public final class PdfToWord {
                 if (sup.left < k.left - kMax * 0.6f) continue;
                 if (sup.right > k.right + kMax * 1.5f) continue;
                 if (supW > Math.max(kMax * 4f, (k.right - k.left) * 0.5f)) continue;
+                // A MARKER IS SHORT. A footnote marker is one to three glyphs - "1", "12", "*" -
+                // and so is a formula exponent. A FRAGMENT of a display equation is not: on
+                // eq-inline-01 the line "= 4pr3" is raised over its own row and sits inside the
+                // prose line's bounds, so every gate above accepts it as a marker and the fold
+                // welds a whole equation fragment into the middle of a sentence - the text came
+                // out "V and the= 4pr33surface area is..." and 30 characters left the page.
+                // The ink that moves with them is what share5 counts. Measured: 6.16 -> 3.53 on
+                // eq-inline-01 and text_recall 96.83 -> 99.68, while eq-mixed-06 and
+                // journal-2col-with-footnotes keep every marker they had.
+                if (supW > kMax * 1.6f) continue;
                 if (gap < bestGap) { bestGap = gap; hostAt = j; }
             }
             if (hostAt < 0) continue;
