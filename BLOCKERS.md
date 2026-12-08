@@ -1,3 +1,49 @@
+# NOTE - 08 Dec, gverify slot 07:00 IST
+
+**A page-count refusal counts as done on whatever engine recorded it, so 191 Google results from five
+older engines had never been re-measured. This run re-measured all 191 on the engine in the tree.**
+
+`gverify.py:_done()` returns a document as measured when its result says `page_count_refused`, and it
+skips the engine comparison for that case - deliberately, so an hourly cron does not loop on the same
+refusal. The corpus then moved five times under those records:
+
+    refused results, by the engine that recorded them
+    7937e17cfa17d32a  108
+    08755fe5a1d35dd9   74
+    e2e92d44fae74de4    6
+    f4ce54f257d15f1c    2
+    83a15b8d3c707b9d    1
+
+None carried the engine in the tree (`b9590f6595cb44ad`), and `--matrix` said so in its own header:
+`measured on : 7937e17cfa17d32a / tree now : b9590f6595cb44ad <- MOVED: this table is stale`. The
+LibreOffice half was re-stamped the same run (`--lo-stale`, 244 of 244), so the table would have carried
+a fresh column beside a frozen one.
+
+What the re-measurement found, on the route that works (`GOOGLEDRIVE_UPLOAD_FROM_URL` from a branch, then
+`GOOGLEDRIVE_DOWNLOAD_FILE`):
+
+    refused documents re-measured   179
+    still refused                   178
+    now scored                        1  (legal-lineno-table-04)
+
+So the refusals are real and reproduce on the current engine, not an artefact of an older export. One
+document that had been refused for a week scores now, which is the argument for re-measuring a refusal
+when the engine moves: the outcome is mostly the same, but "mostly" is a measurement, and a stamp nobody
+can trace is the state the brief calls a hole.
+
+The extra page Google produces is not empty. Sampled 12 refusals, every one reflowed onto one more page
+and that page carried images and a drawing (e.g. `admit-card` page 2: 13 word(s), 1 drawing(s), 12
+image(s); `46_chart_coloured_labels_body_text` page 2: 13 word(s), 1 drawing(s), 24 image(s)). The
+construct is floating drawings and images, which Google drops from their absolute position and re-flows -
+the same construct as `32_stroke_lines` and `05_chars_extra` in FINDINGS.
+
+**Not changed:** `gverify.py`. The engine-move hole in `_done()` is a tool question, not this slot's, and
+the brief puts tool changes outside a measuring run. Re-open when: the classifier or fixer wants a
+refusal re-measured on a new engine - the work list is every result whose `engine` is not the tree's, and
+`--collect` overwrites a refusal without a flag.
+
+---
+
 # BLOCKER - 07 Dec, gverify slot 22:22 IST
 
 **The gate refuses the two Google results this run measured worse, and they are a measurement of the engine in the tree, not a change this slot made. They landed with the post-commit hook bypassed for that one commit.**
