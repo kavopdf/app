@@ -380,10 +380,6 @@
  "notes": [
   {
    "at": "14:50",
-   "text": "agent landed: 18_displacement / A -> (no file)"
-  },
-  {
-   "at": "14:50",
    "text": "agent landed: txt-gate / B -> (no file)"
   },
   {
@@ -617,6 +613,10 @@
   {
    "at": "17:47",
    "text": "attempt 1 on 35_four_typefaces_one_page -> reverted (0/1 moved)"
+  },
+  {
+   "at": "17:48",
+   "text": "attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)"
   }
  ],
  "plan": "",

@@ -77,6 +77,38 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "10_stamp_as_image": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 17:48",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. ",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "7fe79a039",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too).",
+  "reasons": [
+   "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "18_displacement": {
   "attempts": 20,
   "first_seen": null,
