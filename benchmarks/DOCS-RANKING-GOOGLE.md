@@ -8,7 +8,7 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
     clean, every check       0
     failing at least one     54
     not scored (page count)  190
-    engine                   2603b0b2b3f1faaa
+    engine                   8ed6314ca0c29f8c
 
 ## Distance to clean
 
@@ -19,8 +19,8 @@ A document with one check left is finished outright by one class fix. This is th
 | 1 | 4 |
 | 2 | 3 |
 | 3 | 18 |
-| 4 | 4 |
-| 5 | 6 |
+| 4 | 3 |
+| 5 | 7 |
 | 6 | 5 |
 | 7 | 4 |
 | 8 | 1 |
@@ -57,11 +57,11 @@ A document with one check left is finished outright by one class fix. This is th
 | `scan-form-shadow-06` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `scan-receipt-07` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `scan-tilted-08` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `324_loan_amortisation_schedule` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer` |
 | `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `601_fillable_admission_form` | **4** | `18_displacement`, `23_line_pitch`, `42_justification_edges`, `51_field_values` |
 | `checkbox-acroform-08` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `51_field_values` |
 | `311_fir_police_form` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `60_text_column_right_edge` |
+| `324_loan_amortisation_schedule` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer`, `61_blank_not_filled` |
 | `335_msds_safety_data_sheet` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `364_event_ticket` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `59_shape_anchor` |
 | `380_runbook_terminal_output` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `47_margins`, `59_shape_anchor` |
