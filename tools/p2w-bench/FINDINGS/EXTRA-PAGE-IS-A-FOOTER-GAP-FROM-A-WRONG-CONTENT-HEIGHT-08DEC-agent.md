@@ -1343,3 +1343,52 @@ sum was above the page height before anything else was tried.
    branch changes every paragraph's spacing, and a document that was already correct must not move.
 4. Only then decide whether `auto` becomes LINE_MODE's default. It is a one-flag change and the
    corpus is the only thing that can decide it.
+
+## The wider test: 8 of 10, not 10 of 10
+
+Six more refused documents built with `-Dp2w.lineRule=auto` and round-tripped through Google:
+
+```
+document                            source   AUTO
+01_stamp_rotated_15deg_upright         1       1     OK
+02_stamp_rotated_15deg_upleft          1       2     still two
+361_product_catalogue_grid             1       2     still two
+362_price_list_dense                   1       1     OK
+365_recipe_card                        1       1     OK
+373_leave_application_form             1       1     OK
+```
+
+Four of six. With the first four that is **8 of 10 documents going from two pages to one**, and two
+that the lever does not reach.
+
+So `auto` is a large improvement and not the whole fix. The honest statement is:
+
+```
+engine as built   0 of 10 refused documents render one page
+pitchinline       1 page but 386 pt out of position
+lineRule=auto     8 of 10 render one page, drift 2.8 to 26 pt on the ones measured
+```
+
+## The two that resist, and what they have in common
+
+`02_stamp_rotated_15deg_upleft` and `361_product_catalogue_grid` stay at two pages. Both are
+documents whose content is anchored rather than flowed - a rotated stamp and a catalogue grid whose
+cells are placed at their own coordinates. The auto branch changes the spacing of flowed paragraphs;
+if a document's overflow comes from anchored shapes and not from paragraph spacing, the branch has
+nothing to correct.
+
+That is a hypothesis, not a measurement, and the next run should confirm it before acting: build
+those two with `auto` and diff their `.docx` against the `exact` build to see which paragraphs
+actually changed. If the changed paragraphs are few, the overflow is elsewhere in those two.
+
+## What this means for the corpus
+
+The four-of-four and then four-of-six say the lever works on flowed documents and does not reach
+anchored ones. The corpus has both. So the next run should:
+
+1. Run all 244 with `-Dp2w.lineRule=auto` and measure them in Google. Expect the 75 refusals to fall
+   substantially, with a residue of anchored documents that need their own lever.
+2. Check the documents that are ALREADY one page today. `auto` changes every paragraph's spacing, so
+   a document that is correct now must not move. That is the regression risk and it is larger than
+   the gain if it is not checked first.
+3. Only then decide the default. This file has measured the gain; it has not measured the risk.
