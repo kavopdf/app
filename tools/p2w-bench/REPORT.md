@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 20:54 → running IST · 21 min**
+**08 Dec 2026 · slot 20:54 → 21:17 IST · 22 min**
 
 > **71_invoice_space_aligned_no_rules** improved — 12.53 → 6.56. Corpus ratchet clean across 244 documents.
 
@@ -50,47 +50,11 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
-> Nothing landed in the engine because the queue is not what the list says it is.
->
-> `pending.py` orders 276 rows. Cross-reading every one against its committed Google verdict: 228 are
-> `page_count_refused` and are scored on nothing, 24 are scored and failing, none are scored and clean.
-> A refused document has no check to pass and no share5 to move — it is not a failing document, it is an
-> unscored one. Row 1, `10_stamp_as_image`, is one of the 228, and so is row 2, `eq-display-02`. Both
-> attempts this slot died on that, not on their own hypotheses: the eq fold is root-caused and a one-line
-> deletion is the test, but the document has no verdict to improve.
->
-> So this run spent its slot finding out what the refusal actually is, and it is not the line box.
->
-> Seven arms on `10_stamp_as_image`, each uploaded to Drive, converted to a Google Doc, exported as PDF and
-> page-counted: HEAD is two pages; shaving the footer paragraph's space-before by 5, 15, 30 or 100 pt is
-> still two pages; removing the trailing empty paragraph is still two pages; removing the footer paragraph
-> is one page. The engine writes the page footer as a body paragraph whose distance to the foot of the sheet
-> is `w:before="7027"` — 351.35 pt — and the body ends at 631.7 pt of an 842 pt sheet, so only 210.3 pt
-> remains. LibreOffice lets a space-before that overflows the sheet overflow. Google moves the paragraph to
-> the next page. That is the refusal, on this document, measured rather than argued.
->
-> Two levers are refuted with numbers on the same document and must not be retried: `-Dp2w.lineRule=autoflow`
-> leaves the Google page count at two and takes the LibreOffice share5 from 5.90 to 15.76; `-Dp2w.pitchinline=1`
-> moves LibreOffice's own baselines by up to 70.3 pt. The line box is not this class's lever.
->
-> The brief said `6fc88ecea` landed and moved zero of 243. It was reverted at 11:24 the same day, at
-> `7fe79a039`, for costing 92 documents, and `ctx.autoPage` does not exist in `DocxWriter.java` today.
-> `FIXER-BRIEF.md` now says so above the stale section, so the next run does not go looking for it.
->
-> The fix is a real `w:footer` part or a framed paragraph — both stop the footer consuming body flow. The
-> tree writes `sectPr` with no `footerReference` at all, so that is an engine change of real size and it
-> needs the full-corpus gate. It did not fit this window, and a half-built footer part is worse than a
-> written finding. That is the honest account of a run that landed one finding and no engine change.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **57 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -105,12 +69,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:54 → running · 21 min |
+| Slot window | 20:54 → 21:17 · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 107 |
+| Tool beats | 114 |
 | Longest silence | **7.8 min** — from 21:03:54, after `p2w.py: scoring 041122-Account_Opening_Form (12 in this pass)` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 20 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 22 = 48%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,9 +82,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | build - compiling the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 

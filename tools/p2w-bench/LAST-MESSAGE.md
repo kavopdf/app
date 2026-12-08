@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 20:54 → running IST · 21 min**
+**08 Dec 2026 · slot 20:54 → 21:17 IST · 22 min**
 
 > **ONE PATCH LANDED: `3f6f45a6d` — a table's negative top gap is now charged to its first row.**
 > `71_invoice_space_aligned_no_rules` 12.53 → 6.56; 242 documents unchanged, **0 worse**, full corpus,
@@ -109,6 +109,12 @@ I then tried the two together, expecting the repaired top to survive the ramp's 
 * `measure1.py` and `p2w.py` disagree on `price-list-2col-dense-right-aligned` — 2.50 vs 6.67 — because
   `ConvertAll` passes an `OcrHook` and `ConvertOne` passes `null`. **The table is right; distrust
   `measure1.py` for a scored number.** Recorded in `FINDINGS/08DEC-TABLE-TOP-NEGATIVE-GAP-IS-ROW-0S-TO-PAY-fixer.md` §4.
+* **The two blockers are not table-top deficits.** Instrumented after the patch landed:
+  `03_stamp_vertical_90deg` takes the POSITIVE spacer path on both its tables (`spacerTw` 165 and 204)
+  and measures **22.32 → 22.32**, unchanged to the digit. Same for `406_passport_mrz_page` (677, 122)
+  and `10_stamp_as_image` (231). Their dependence on the rung is a different defect; on `03` it is
+  ~8 pt at the foot of a 16-row table whose spacer (10.2 pt) is computed for a table that follows a
+  table. **That spacer is the cheapest route to the two CLEAN documents arm 2 already produces.**
 * `bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` fails on `62_two_col_newsletter_pull_quote` and
   `magazine-2col-pullquote-spanning`. That is **not** this change: its `baseline.json` is from 6 Dec and
   `eeab1df6e` (7 Dec, *"magazine-2col now passes t16"*) moved the `.txt` engine after it. The baseline
@@ -154,7 +160,7 @@ I then tried the two together, expecting the repaired top to survive the ramp's 
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **57 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -169,12 +175,12 @@ I then tried the two together, expecting the repaired top to survive the ramp's 
 
 | | |
 |:--|:--|
-| Slot window | 20:54 → running · 20 min |
+| Slot window | 20:54 → 21:17 · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 107 |
+| Tool beats | 114 |
 | Longest silence | **7.8 min** — from 21:03:54, after `p2w.py: scoring 041122-Account_Opening_Form (12 in this pass)` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 20 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 22 = 48%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -182,9 +188,9 @@ I then tried the two together, expecting the repaired top to survive the ramp's 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | build - compiling the engine | **2 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
