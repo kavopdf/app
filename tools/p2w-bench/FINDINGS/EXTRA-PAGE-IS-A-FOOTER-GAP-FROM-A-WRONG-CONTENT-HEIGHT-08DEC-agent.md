@@ -873,3 +873,51 @@ is answerable from the code and one document, and it is not a rewrite.
 This is the state the next run should start from, and it is narrower than where this file began:
 not "the engine needs to merge fields", but "the predicate that merges them declines some pairs,
 and each decline costs a line".
+
+## Why the merge declines on `340` - found in the code, not guessed
+
+The narrowed question was: why does `sameRow()` / `addRowMates()` decline the pairs it declines.
+Read the two functions and the answer is a single early return, two levels up.
+
+`assignSegments()` gives every line a segment (a column) and only starts a new one when a line
+spans most of the page:
+
+```java
+boolean spans = !l.rotated && l.right - l.x > span * 0.62f;
+if (spans) { seg++; l.segment = seg; seg++; }
+else       { l.segment = seg; }
+```
+
+And `toParagraphs()` only considers a mate in a **different** column:
+
+```java
+if (b.column == a.column) continue;
+```
+
+`340_bill_of_lading` has no line that spans 62 percent of the sheet. Its widest is
+`BILL OF LADING` at 28.0..126.0 on a page whose text spans 24.0..567.3 - 98 pt of 543, or
+**18 percent**. So `assignSegments` never increments `seg`, every line on the page gets the same
+segment, every pair is skipped by `b.column == a.column`, no `rowMates` are ever set, and
+`addRowMates()` returns early on `line.rowMates == null`.
+
+**That is why 23 source lines become 36 paragraphs.** The merge is not refused by the size rule,
+the gap rule or the field cap - it is never reached, because the page has no column split to
+cross.
+
+## What this means for the fix, precisely
+
+The condition that would have to change is `if (b.column == a.column) continue;` in
+`toParagraphs()` - or the 0.62 threshold in `assignSegments()`. Both are engine changes with a
+real risk: the column test exists to stop two columns of running prose from being welded into one
+row, and relaxing it for pages with no column split is exactly the distinction the existing
+comment at that line is defending ("what tells that apart from two columns of running text is the
+white space").
+
+So the honest next step is a measurement, not an edit: for the pairs on `340` that SHOULD be one
+row (same baseline, wide gap, no rule between them), confirm that `sameRow()`'s own gap rule
+would accept them if the column test were not standing in front of it. If it would, the change is
+to let the gap rule decide on a page with a single segment; if it would not, the blocker is
+elsewhere and the column test is innocent.
+
+That is one script over the PDF's own line boxes, no build, and it is where the next run should
+start.
