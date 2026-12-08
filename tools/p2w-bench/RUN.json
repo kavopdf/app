@@ -3,11 +3,17 @@
   "Expl-01"
  ],
  "attempts": 1,
- "class": "",
- "docs_improved": 0,
+ "class": "00_page_count",
+ "counted": [
+  [
+   "00_page_count",
+   92
+  ]
+ ],
+ "docs_improved": 92,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "16:21",
