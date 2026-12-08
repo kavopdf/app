@@ -1,0 +1,137 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index a02a6ac41..96ca65373 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -3759,13 +3759,20 @@ public final class DocxWriter {
+         float pitch = !ctx.newPage && ctx.lastBaseline >= 0f ? first.y - ctx.lastBaseline : -1f;
+         // The hairline box, the same one flowFromBox writes: a row of fields is a line of the
+         // same flow, and two boxes for one flow is two rulers on one page.
+-        float linePt = hairlinePt(size);
++        float linePt = boxForPitch(hairlinePt(size), pitch);
++        // WHERE the line goes is the box TOP, measured from the page's own baseline less the part
++        // of the box above it. A tall box raises that top, and a top above the page's edge cannot
++        // be paid for - w:before has no negative. So the placement branches (first line on a page,
++        // first line after a table, first line of a new sheet) keep the hairline, whose only job
++        // there is to keep the top inside the sheet; the pitch branch is the one that needs the
++        // laid box, because there the box IS the advance.
++        float placeBoxPt = hairlinePt(size);
+         int beforeTw = 0;
+         float placeTopPt = flowTopPt(ctx);        // see flowFromBox: the edge is the placement
+         if (ctx.afterTablePt >= 0f) {
+             // Same rule as flowFromBox: the row is placed against the table's measured edge
+             // rather than spaced from a baseline that the table replaced.
+-            float topPt = first.y - LINE_BASE * linePt;
++            float topPt = first.y - LINE_BASE * placeBoxPt;
+             float edgeGap = topPt - ctx.afterTablePt;
+             placeTopPt = ctx.afterTablePt;
+             ctx.afterTablePt = -1f;
+@@ -3779,7 +3786,7 @@ public final class DocxWriter {
+             }
+             beforeTw = (int) Math.max(0L, Math.round(edgeGap * TWIPS_PER_PT));
+         } else if (ctx.newPage) {
+-            float topGap = first.y - LINE_BASE * linePt;
++            float topGap = first.y - LINE_BASE * placeBoxPt;
+             if (topGap > 0f) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+             } else if (first.y > 0f) {
+@@ -4271,8 +4278,62 @@ public final class DocxWriter {
+         return Math.max(1, Math.max(lines, floor));
+     }
+ 
+-    /** The hairline line box a flow line is written with: {@code w:line = 1.38 * size} twips. */
++    /**
++     * The line box Google actually lays when it ignores {@code lineRule="exact"}, as a multiple of
++     * the run size.
++     *
++     * <p>{@code w:line} with {@code lineRule="exact"} is a box LibreOffice and Word honour to the
++     * twentieth of a point and Google Docs does not implement at all. Google lays its own box,
++     * measured at 1.18 em across the faces this corpus substitutes (calibrate.py records 0.9583 at
++     * 10 pt Arial through 1.277 Liberation Serif as the {@code r} of the {@code auto} rule; the
++     * {@code exact} rule is laid as this em multiple and not as {@code r}). So the hairline below
++     * is a box only the local renderer honours: every line is written at {@code before + 0.069 em}
++     * and every line is LAID at {@code before + 1.18 em}, and the unpaid
++     * {@code 1.111 em} per line accumulates down the page. That is
++     * {@code 18_displacement} and {@code 23_line_pitch} on any document whose flow is longer than
++     * about one pitch.
++     *
++     * <p>Writing the box at the height Google lays it makes the two readers agree without moving
++     * either: the pitch solver spends {@code extra = pitch - (1-LINE_BASE)*prev - LINE_BASE*line},
++     * so a taller box is paid for by a shorter {@code w:before} and {@code before + line} - the
++     * only quantity LibreOffice reads - is unchanged for a run of one size. It moves only where the
++     * size changes between two lines, by {@code (1-LINE_BASE) * (line - prevLine)}.
++     *
++     * <p>{@code -Dp2w.hairline=1} restores the 0.069 em box for an A/B on one build.
++     */
++    private static final float GOOGLE_EXACT_EM = 1.18f;
++    /** {@code -Dp2w.hairline=1} writes the old 0.069 em box instead of the laid one. */
++    private static final boolean HAIRLINE_BOX =
++            "1".equals(System.getProperty("p2w.hairline"));
++
++    /**
++     * The box a flow line may actually be written with: never taller than the pitch the page used
++     * between this baseline and the one above it.
++     *
++     * <p>A box taller than the pitch cannot be paid for. The gap is
++     * {@code extra = pitch - (1-LINE_BASE)*prev - LINE_BASE*box}, and {@code w:before} cannot be
++     * negative, so an over-tall box is written with {@code before = 0} and the line advances by
++     * the whole box. Measured on the corpus at 1.18 em document-wide, unclamped: 107 documents
++     * worse, 19 better, net +983 share5 - {@code legal-pleading-us-01} 0.00 -> 66.16,
++     * {@code 12_stamp_across_page_break} 0.04 -> 65.05. Every one of them is a document whose
++     * pitch is under 1.18 em, which is most dense body text.
++     *
++     * <p>Clamped, the line advances by exactly the pitch in the renderer that honours
++     * {@code exact}, which is what the hairline already did, and by {@code max(box, 1.18 em)} in
++     * the one that ignores it - so the clamp can only help the second reader and cannot move the
++     * first.
++     */
++    private static float boxForPitch(float box, float pitch) {
++        return pitch > 0f ? Math.min(box, pitch) : box;
++    }
++
++    /** The line box a flow line is written with: {@code w:line = 1.38 * size} twips. */
+     private static float hairlinePt(float size) {
++        if (!HAIRLINE_BOX) {
++            // The box Google lays anyway. Never below 4 pt: a 1 pt spacer run would otherwise be
++            // written as a 1.18 pt box and the page's own slack would land on the next line.
++            return Math.max(4f, GOOGLE_EXACT_EM * Math.max(1f, size));
++        }
+         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
+         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
+         // measured face (Liberation Serif, r = 1.277). Above that the floor stops binding and
+@@ -4657,7 +4718,8 @@ public final class DocxWriter {
+         // The box is a hairline, not a fraction of the em: see HAIRLINE_EM. It is the same
+         // number for every renderer, so the gap below is the whole of the pitch and nothing
+         // accumulates down the page.
+-        float linePt = hairlinePt(b.size);
++        float linePt = boxForPitch(hairlinePt(b.size), pitch);
++        float placeBoxPt = hairlinePt(b.size);   // see flowRow: placement keeps the hairline
+         int beforeTw = 0;
+         // WHERE THIS PARAGRAPH IS ACTUALLY PUT, as an absolute y from the top of the sheet.
+         //
+@@ -4674,7 +4736,7 @@ public final class DocxWriter {
+             // table's height is decided by the renderer from its own line boxes, not by the
+             // page's baselines. So this line is placed against the measured edge: the gap is
+             // exactly what the page left between that edge and this line's box top.
+-            float topPt = b.y - LINE_BASE * linePt;
++            float topPt = b.y - LINE_BASE * placeBoxPt;
+             float edgeGap = topPt - ctx.afterTablePt;
+             placeTopPt = ctx.afterTablePt;
+             ctx.afterTablePt = -1f;
+@@ -4700,7 +4762,7 @@ public final class DocxWriter {
+             // four lines of the page. The lift is the part of the box above its baseline, and
+             // where the box is taller than the space the page leaves, the box is shortened to
+             // fit rather than the line being placed below its own y.
+-            float topGap = b.y - LINE_BASE * linePt;
++            float topGap = b.y - LINE_BASE * placeBoxPt;
+             if (topGap > 0f) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+             } else if (b.y > 0f) {
+@@ -4777,7 +4839,7 @@ public final class DocxWriter {
+             // page's first line follows.
+             breakPage(sb, ctx);
+             placeTopPt = flowTopPt(ctx);          // the new sheet starts at its own top
+-            float topGap = b.y - LINE_BASE * linePt;
++            float topGap = b.y - LINE_BASE * placeBoxPt;
+             if (topGap > 0f) {
+                 beforeTw = (int) Math.min((long) firstGapCapTw(ctx), Math.round(topGap * TWIPS_PER_PT));
+             } else {
