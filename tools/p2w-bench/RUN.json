@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "364_Explore-01",
+  "311_Explore-01"
+ ],
  "attempts": 3,
  "class": "364_event_ticket",
  "counted": [

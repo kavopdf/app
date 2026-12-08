@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| gateA-01 | gate | A | attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter t | 04:59 | a commit table with a verdict per carrier | running |  |
-| gateB-01 | gate | B | which engine produced GOOGLE-SAFE-MARK.json, and is RANKING.csv measur | 04:59 | the engine behind the mark and the table | running |  |
 | 18_dA-01 | 18_displacement | A | Does the whole-row-charge patch still move the corpus at HEAD (apply,  | 07:27 | 08:20 | landed | FINDINGS/18-WHOLE-ROW-CHARGE-PAGE-BASELINE-IS-THE-SAME-LEVER-06DEC-relay.md |
 | 18_dB-01 | 18_displacement | B | What exact procedure gives a trustworthy full-corpus fresh score store | 07:27 | 08:20 | running |  |
 | rungone-bucket predicate-01 | rung | one-bucket predicate | does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20 | 11:24 | exact old/new line and every variable's assignment site | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | Expl-01 | Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea |  |  | 16:36 |  | running |  |
 | eq-dA-01 | eq-display-02 | A | which commit after 15 Nov moved 10_stamp_as_image | 19:55 | 19:40 | landed | FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md |
 | eq-dB-01 | eq-display-02 | B | which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a min | 19:56 | 19:45 | landed | FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md |
+| 364_Explore-01 | 364_event_ticket | Explore | root-caused the four failing checks to two constructs; measured that t | 05:04 | 04:52 | running |  |
+| 311_Explore-01 | 311_fir_police_form | Explore | bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung),  | 05:04 | 05:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:53` agent deployed: regression:360_restaurant_menu / A - bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14
-- `23:24` relay 22:xx: gate unshut (construct mark re-based on proof, committed d8b3f356). 360_restaurant_menu rise pinned by bisect to 33863086. Attempt 1 (deficitTw<=60 tw bound) improves 16_right 3.83->0, 36_embedded 4.91->0, 360 50.18->43.78, no loss on 5 probes; full-corpus rebuild in progress, engine dirty in working tree.
 - `00:10` row1 360: rise pinned to 33863086 by 6-checkpoint bisect; attempt 2 on the cell-fill bound measured 24 better / 2 worse and was refused on 68+370 - reverted, finding committed. Next: bound at <=84 tw, then the residual 6.4-15.75 on 360 is a different construct.
 - `00:21` attempt 1 on 360_restaurant_menu -> reverted (24/243 moved)
 - `03:43` agent deployed: regression:price-list-2col-dense-right-aligned / A - which engine commit regressed price-list-2col-dense-right-aligned and can a mini
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:30` attempt 23 on 18_displacement -> kept (3/244 moved)
 - `05:02` attempt 2 on 364_event_ticket -> reverted
 - `05:02` attempt 3 on 364_event_ticket -> reverted
+- `05:04` agent deployed: 364_event_ticket / Explore - root-caused the four failing checks to two constructs; measured that the .docx i
+- `05:04` agent deployed: 311_fir_police_form / Explore - bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung), reproduced
 
 ## Where the rest of the state lives
 

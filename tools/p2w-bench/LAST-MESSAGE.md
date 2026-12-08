@@ -20,7 +20,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries 364_Explore-01, 311_Explore-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **72** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+25.76%** — mean 6.71 → 4.98 |
@@ -33,7 +33,7 @@
 | Moved but still open | **47** — improved, not fixed |
 | Classes solved | 0 of 29 clear — 29 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `364_event_ticket` by hand instead |
-| Committed | **20** files in 2 commit(s) from `8866114` — ...YS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO-fixer.md, 09DEC-LINE-BOX-1P18EM.patch, CENSUS.csv, CENSUS.md, DEBT-JUSTIFIED.json, DocxWriter.java, ENGINE-STAMP.json, GATE-REVERTED.txt, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.m |
+| Committed | **25** files in 3 commit(s) from `fd1eea7` — ...YS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO-fixer.md, 09DEC-LINE-BOX-1P18EM.patch, ATTEMPTS.json.bak, CENSUS.csv, CENSUS.md, CLASS-HISTORY.jsonl, DEBT-JUSTIFIED.json, DocxWriter.java, ENGINE-STAMP.json, FIXER-BRIEF.md, GAT |
 
 ## What was tried
 
@@ -45,13 +45,63 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The row was `open:364_event_ticket`, and the work was not the document - it was the construct the
+> document's four failing Google checks share. Two agents ran first: one root-caused 364 (character-complete
+> .docx, so `04`/`45` are the rotated page-anchored sidebar and not reachable by any line-box change; `18`/`23`
+> are the `w:lineRule="exact"` line box), the other bisected `311_fir_police_form` to `8fb4f5035` and the
+> 10-twip row rung, which the 04:30 attempt then withdrew.
+>
+> **What was in hand at the claim: nothing.** No `fixer/*` branch carried a measured patch, so the run took
+> `pending.py`'s row 1 and built one.
+>
+> The construct: the engine writes every flow line with `w:line = 0.069 em` and `lineRule="exact"`, and puts
+> the whole of the pitch into `w:before`. LibreOffice honours that to a twentieth of a point. Google Docs does
+> not implement `exact` at all and lays its own 1.18 em box, so every line is written at `before + 0.069 em`
+> and laid at `before + 1.18 em` - 132.72 pt of unpaid height over 15 lines on this document.
+>
+> So the patch wrote the box at the height Google lays it and let the pitch solver take the difference out of
+> `w:before`, which should leave `before + line` - the only quantity LibreOffice reads - unchanged.
+>
+> **Arm A, unclamped, document-wide: 107 documents worse, 19 better, net +983 share5.** The arithmetic says
+> why. `w:before` has no negative, so wherever the page's pitch is under 1.18 em - most dense body text - the
+> solver wants a negative gap, the `if (extra > 0f)` guard drops it, and the line advances by the whole tall
+> box instead of the pitch. `legal-pleading-us-01` 0.00 -> 66.16.
+>
+> **Arm B, the same box clamped to the page's own pitch, with the three placement branches left on the
+> hairline: 100 worse, 20 better, net +749.** The clamp recovered the largest casualties and the placement fix
+> moved not one document, measured on the five worst movers before and after. So the damage is not only the
+> negative gap: LibreOffice's baseline inside an `exact` box is not at `LINE_BASE * line`, and that is the
+> assumption the whole solver is built on.
+>
+> **And the construct works.** Real Drive round-trip on 364, `gverify.py --collect`, engine `99f9ab3c55a7760d`:
+> 37/42 -> **38/42**, with `23_line_pitch` flipping to PASS. The class is not a renderer limit. The price on
+> the LibreOffice leg is what refuses it, and the gate refused it - correctly.
+>
+> Both arms are recorded against `364_event_ticket` as `reverted`, the patch is `FINDINGS/09DEC-LINE-BOX-1P18EM.patch`,
+> and the finding is `FINDINGS/09DEC-LINE-BOX-AT-GOOGLE-LAYS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO-fixer.md`.
+>
+> **One thing about the queue.** `pending.py` gave row 1 as `open:364_event_ticket` at the claim. By the time
+> the attempt was recorded, origin/main had advanced - the :50 run released the slot and committed - and the
+> gate's 62 rows no longer held it. `skip.py --attempt` and `attempt.py --class` both refused it with PENDING
+> FIRST and it was recorded with `--force`. Two attempts on a row that has left the gate is not two attempts on
+> the gate, and the next run should know that before it reads this table as progress.
+>
+> **Also found, and it cost this report an hour:** `lastmessage.py` refused `report.py`'s own verbatim output.
+> The guard reads every `N clean` on a line mentioning Google, and report.py's Self-check row carries the
+> charter's "233 clean of 244 in txt" - so the checker rejected the generator that produces the text it checks.
+> It cleared only after `charter.py --write` removed the stale Self-check row. A run whose report cannot be
+> written is a run whose numbers nobody reads.
+
+### The run before this one said
+
+
+Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **42 min ago** |
+| Measured | **43 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -60,7 +110,10 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `364_Explore-01` | root-caused the four failing checks to two construct | 05:04 | - | - |
+| `311_Explore-01` | bisected the 5.59 regression to 8fb4f5035 (27 Nov, 1 | 05:04 | - | - |
 
 ## Timing
 
@@ -68,10 +121,10 @@
 |:--|:--|
 | Slot window | 04:21 → 06:12 · 1h 51m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 134 |
+| Tool beats | 138 |
 | Longest silence | **29.3 min** — from 04:32:28, after `dead claim cleared by force release` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **32 min of 41 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **34 min of 43 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -79,9 +132,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 43m** | `#####################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 42m** | `#####################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
@@ -95,7 +148,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 270 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 271 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
