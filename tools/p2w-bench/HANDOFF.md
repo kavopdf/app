@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 20:21 |
-| ended | 23:03 |
-| how it ended | forced |
+| started | 23:11 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:37` agent deployed: regression:very-long-single-column-table / A - which engine commit between 15 Nov and HEAD made the worst 14 share5 regressions
 - `14:37` agent deployed: 18_displacement / B - is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_hea
 - `14:50` attempt 17 on 18_displacement -> reverted (0/8 moved)
 - `14:50` attempt 18 on 18_displacement -> lead (0/1 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:13` attempt 3 on 00_page_count -> error
 - `20:13` attempt 4 on 00_page_count -> error
 - `21:15` attempt 21 on 18_displacement -> kept (1/243 moved)
+- `23:17` attempt 3 on 10_stamp_as_image -> reverted (0/243 moved)
 
 ## Where the rest of the state lives
 

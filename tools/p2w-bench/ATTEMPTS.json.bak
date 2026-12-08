@@ -123,7 +123,7 @@
   "status": "OPEN"
  },
  "10_stamp_as_image": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -137,51 +137,41 @@
     "outcome": "reverted",
     "reason": "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. ",
     "total": 1
+   },
+   {
+    "at": "2026-12-08 23:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "fix(docx): unruled table rows closer than their type take the measured pitch, not the type"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right",
+    "total": 243
    }
   ],
   "last": null,
-  "last_engine": "7fe79a039",
-  "last_moved": 1,
+  "last_engine": "9f1027b9c",
+  "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 1,
+  "last_total": 243,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too).",
+  "reason": "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row.",
   "reasons": [
-   "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too)."
+   "rung off on hRule=atLeast rows: this document 5.90 -> 0.00 (CLEAN) in the whole-corpus build; the corpus was 38 better / 11 worse so the patch was refused and kept on branch fixer/rung-atleast-08dec. The fill is not its construct (5.90 with the fill off too).",
+   "approach: gate the row rung on rungRepairs() so it is taken only where it repairs, never where it drifts. Measured on two bases. On 3a070a009 it moved exactly one document (price-list-2col-dense-right-aligned 6.67 -> 2.50, 0 worse), then could not be pushed - origin had moved. On the current base (53085d5f3, carrying the unruled-table type-floor change) the SAME patch is 23 better / 6 worse: 311_fir_police_form 5.59 -> 0.00, marksheet-university-consolidated 27.14 -> 4.48, mobile-bill 20.22 -> 6.39, salary-slip 35.15 -> 22.65; but itr-computation-with-slab-table 17.08 -> 45.85 (+28.77), table-inside-two-column-page 30.72 -> 36.86 (+6.14), 600_reviewed_invoice 49.97 -> 52.50, text-held-twice 29.15 -> 29.50, 64_newspaper 3.00 -> 3.46, 77_arabic 11.57 -> 11.89. REFUSED by the no-document-worse rule and reverted; tree left at HEAD. The predicate does not separate the sets: itr-slab and the marksheets are both ruled tables whose runged rows fail rungRepairs. Next approach must key on the table, not the row."
   ],
   "requeues": 0,
   "status": "OPEN"
  },
  "18_displacement": {
-  "attempts": 20,
+  "attempts": 22,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-05 14:52",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 tabl",
-    "total": null
-   },
-   {
-    "at": "2026-12-05 16:06",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "TxtWriter: line ab page se badi nahi ho sakti - 1,858 chars se 596"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "error",
-    "reason": "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) a",
-    "total": null
-   },
    {
     "at": "2026-12-05 18:50",
     "changed": {
@@ -402,13 +392,37 @@
     "outcome": "reverted",
     "reason": "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-",
     "total": 244
+   },
+   {
+    "at": "2026-12-08 21:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a table's negative top gap is charged to its first row"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules ",
+    "total": 243
+   },
+   {
+    "at": "2026-12-08 22:50",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a table's negative top gap is charged to its first row"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "error",
+    "reason": "",
+    "total": null
    }
   ],
   "last": "2026-12-06 07:40",
-  "last_engine": "4303f9a1",
-  "last_moved": 17,
-  "last_moved_from": "google",
-  "last_total": 244,
+  "last_engine": "3f6f45a6d",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 243,
   "outcomes": [
    "lead",
    "error",
@@ -429,13 +443,15 @@
    "reverted",
    "lead",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept",
+   "error"
   ],
   "park_reason": "no progress in the last 12 attempts (lead, error, lead, lead, lead, lead, failed, reverted, lead, lead, lead, lead)",
   "parked_at": "06 Dec 23:01",
   "ratchet_at": "07 Dec 21:10",
   "ratchet_docs": 0,
-  "reason": "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14.",
+  "reason": "(no reason recorded for this attempt)",
   "reasons": [
    "agent A: the 13 one-check documents are one mechanism - row height declared as the page row pitch plus cell baseline at the row foot, laid by Google on a 0.75pt staircase, so dy(k)=a+b*k; 6 of 10 table cases fit exactly; predicted clean with the pitch-exact rung: 320 only (FINDINGS/18-DISPLACEMENT-ONE-CHECK-DOCS-143815-b828.md, commit 108d0247); not landed - the carrier leg refuses every commit",
    "whole-row charge: the finding's tail-paragraph diff AND a narrower !cellPlaced variant both built and measured in Google on 15 documents; each fixed 74_balance_sheet_indented_subitems (41/42->42/42) and broke 362_price_list_dense (42/42->41/42 FAIL 18). Net zero plus a Google regression, so no engine change committed. FINDINGS/18-WHOLE-ROW-CHARGE-REFUTED-IN-GOOGLE-05DEC-fixer.md",
@@ -455,7 +471,9 @@
    "rung guard A1 (laidTw(h-10)<laidTw(h)) built on engine 2b07472a2b9381a7 and measured in GOOGLE for the first time - table-inside-two-column-page unchanged 46/47 same check; very-long-single-column-table page 1 0/181 -> 68/181 runs out, net +53 of 511, same 4 checks. LibreOffice: 6 better, 2 worse. Not landed: one document worse in the renderer the user opens. FINDINGS/07DEC-RUNG-GUARD-MEASURED-IN-GOOGLE-REFUTED-fixer.md",
    "page-by-page read of the source PDF against the Google export of the same .docx: row assignment correct (Google page 2 starts at row 35 as the source does), but the page header on page 2 is laid at y=-9.0pt in Google against 52.0 in the source, LibreOffice 52.2. Cause in the file: pgMar top=0/header=0/footer=0 and no w:headerReference - the header is a body paragraph carrying w:before=1210, and Google does not clip before-spacing at the text boundary. 18/27/44 on this document are a page-top defect, not a row-height one. FINDINGS/07DEC-VLSC-HEADER-AT-NEGATIVE-Y-NOT-THE-RUNG-fixer.md",
    "header before-spacing experiment, measured in Google without a build: took the HEAD .docx, set the three header paragraphs' w:before 1210 -> 0, uploaded, converted, exported. Result: HEAD page 1 first block y=51.2, pages 2-3 y=-9.3; with before=0 ALL THREE pages y=-9.3; source 52.5 on every page. So w:before is not the cause - the zero top margin is, and Google lays the page's first line above the page box on any page whose top is not page 1. No in-body trick fixes it: the header needs a real w:headerReference part or a real top margin, and pgMar=0 is load-bearing for anchored shapes (sectPrXml javadoc). Reverted.",
-   "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14."
+   "Attempt 1: guard the pitch rung so it fires only where it moves the laid height closer to the page pitch. Full corpus re-measured on ab454eb0aaf2faa6: 17 improved, 18 worse (itr-computation-with-slab-table 17.16->32.80, marksheet-subject-left-marks-right 10.71->23.23); 41_coloured_headings_white_bg did NOT move (14.14). Gate refused. Attempt 2: narrowed to 'the row is laid a bucket too tall to begin with' - 0 improved, 0 worse, mean 5.765 identical, RANKING.csv byte-identical to HEAD. Refutes the rung as the cause of 41's 2.16->14.14.",
+   "table-top deficit: a table whose measured top is ABOVE the flow's cursor (negative spacer gap) is charged that deficit to row 0, in both rowTopPagePt and w:trHeight. 71_invoice_space_aligned_no_rules 12.53 -> 6.56; 242 of 243 unchanged, 0 worse. regress.py --check PASS. Guarded to !ctx.lastWasTable (without it salary-slip-corporate 2.38 -> 3.56).",
+   ""
   ],
   "requeues": 0,
   "skipped_at": "05 Dec 20:28",
@@ -1169,7 +1187,7 @@
   "why": "reached 3 attempts without closing"
  },
  "regression:10_stamp_as_image": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-08 19:05",
@@ -1185,8 +1203,13 @@
     "reason": "attempt 1 of 5: NOT the cell-fill construct, measured and excluded. Built 8fb4f5035 and 338630864 and converted this document with each: 338630864 changes w:before 278 -> 348 in the table cells (shortfall 70 tw = 3.5 pt), which is ABOVE the MAX_FILL_TW=48 bound landed in cc0e28669, so the fill is already dropped for this document - and it still reads share5 5.90. The 48 build's .docx is not 8fb4f5035's either: the paragraph structure differs. Signature is a uniform ~0.5 pt shift, not displacement: median_pt 0.96 -> 1.44, p90 1.92 -> 2.88, max 2.40 -> 3.36, share10 0.0 -> 0.0, pages 1 -> 1, text_recall 100. Next candidate: 8fb4f5035 'table gap spent as w:before (70%)'. No patch - the construct is not identified yet."
    }
   ],
-  "last_attempt": "2026-12-08T15:44Z",
-  "state": "open"
+  "last_attempt": "2026-12-08T17:26Z",
+  "reason": "attempt 3 of 5 (rung gate): gated the row rung on rungRepairs(rowHeightTw, pitchTwHere) instead of pitchBinds alone, so the rung is taken only where it lands the row on the page's pitch. ONE-DOCUMENT MEASUREMENT: 10_stamp_as_image 5.90 -> 5.90 (unchanged - rungRepairs is TRUE on its rows, so the rung is kept), itr-computation-with-slab-table 17.08 -> 45.85 (much worse; the rung is harmful on rows rungRepairs rejects as well). REFUTED on the tree, reverted. Proves: the rung cannot be scoped by the pitch test, because the LO leg (what share5 measures) honours the declaration exactly while the rung exists for Google's staircase - the trade is LO against Google, not a bug.",
+  "reasons": [
+   "attempt 3 of 5 (rung gate): gated the row rung on rungRepairs(rowHeightTw, pitchTwHere) instead of pitchBinds alone, so the rung is taken only where it lands the row on the page's pitch. ONE-DOCUMENT MEASUREMENT: 10_stamp_as_image 5.90 -> 5.90 (unchanged - rungRepairs is TRUE on its rows, so the rung is kept), itr-computation-with-slab-table 17.08 -> 45.85 (much worse; the rung is harmful on rows rungRepairs rejects as well). REFUTED on the tree, reverted. Proves: the rung cannot be scoped by the pitch test, because the LO leg (what share5 measures) honours the declaration exactly while the rung exists for Google's staircase - the trade is LO against Google, not a bug."
+  ],
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "regression:33_sans_nondefault_body": {
   "attempts": 4,
@@ -1320,8 +1343,15 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
+ "regression:80_gstin_pan_cin_ifsc_table": {
+  "attempts": 1,
+  "reason": "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced.",
+  "reasons": [
+   "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced."
+  ]
+ },
  "regression:eq-display-02": {
-  "attempts": 3,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-08 20:02",
@@ -1336,6 +1366,21 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:position raises a baseline without placing a run. Parked on the same branch."
+   },
+   {
+    "at": "2026-12-08 22:57",
+    "best_drop": 29.0,
+    "engine": "4aa94e96eca2c907",
+    "moved": 6,
+    "outcome": "kept",
+    "reason": "attempt 4: KEPT AND COMMITTED 9f1027b9c. Where the page drew NO rule and its own row pitch is below the 1.25x type floor, the measured pitch is the floor. The floor exists so a RULED row's text never crosses its rule; an unruled display-equation table has no rule to cross and the page draws its rows closer than its type on purpose. eq-display-02 9.45->2.35 (15 Nov baseline 4.35), eq-fraction-03 31.75->2.75, 374_org_chart 8.84->5.82, price-list-2col 6.67->2.50, eq-matrix-05 25.94->23.67, newsletter-3col 0.33->0.05. Full corpus 244 converted / 243 scored: 6 better, 0 worse. regress.py --check PASS both formats. Google: not measured."
+   },
+   {
+    "at": "2026-12-08 23:04",
+    "engine": "555ae96b6a15e835",
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 5: HARDENING the landed rule with `rowParts == 1`, so an unruled table with a WRAPPED cell could not take the measured pitch (the predicted failure mode). REFUTED - the guard excludes exactly the rows the rule exists for: eq-display-02 2.35 -> 17.58 (worse than HEAD's 9.45), eq-fraction-03 2.75 -> 24.41, eq-matrix-05 23.67 -> 25.44, newsletter-3col 0.05 -> 0.33. The display-equation rows are NOT single-part rows. Reverted; engine back to cf218caa9b1a5164 and eq-display-02 re-measured at 2.35. The wrapped-cell risk the guard was meant to cover is not reachable through rowParts."
    }
   ],
   "last_attempt": "2026-12-08T14:40Z",

@@ -381,10 +381,6 @@
  "notes": [
   {
    "at": "04:59",
-   "text": "agent deployed: gate / A - attribute the +51 w:drawing / +44 w:before-any / +9 w:spacing-letter that three "
-  },
-  {
-   "at": "04:59",
    "text": "agent deployed: gate / B - which engine produced GOOGLE-SAFE-MARK.json, and is RANKING.csv measured on the "
   },
   {
@@ -618,6 +614,10 @@
   {
    "at": "21:15",
    "text": "attempt 21 on 18_displacement -> kept (1/243 moved)"
+  },
+  {
+   "at": "23:17",
+   "text": "attempt 3 on 10_stamp_as_image -> reverted (0/243 moved)"
   }
  ],
  "plan": "",

@@ -12,11 +12,11 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 20 | 0 |
+| content-loss | content-missing-partly-replaced | 19 | 0 |
 | content-loss | content-missing-nothing-in-its-place | 6 | 0 |
 | mixed | content-partly-lost-and-displaced | 9 | 2 |
 | mixed | content-partly-lost | 4 | 0 |
-| displacement | content-present-partly-displaced | 35 | 14 |
+| displacement | content-present-partly-displaced | 36 | 14 |
 | displacement | content-present-wholly-displaced | 25 | 19 |
 | clean | single-element-far-out | 3 | 0 |
 | clean | none | 0 | 106 |
@@ -73,7 +73,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 36 | `table-across-page-break-repeated-header` | content-present-wholly-displaced | 0.54 | 11.52 | 2 | FIXED | no defect |
 | 37 | `table-inside-two-column-page` | content-present-wholly-displaced | 30.72 | 23.52 | 1 | OPEN | - |
 | 38 | `mobile-bill` | content-present-wholly-displaced | 20.22 | 16.80 | 1 | OPEN | - |
-| 39 | `price-list-2col-dense-right-aligned` | content-present-partly-displaced | 6.67 | 8.16 | 1 | OPEN | - |
+| 39 | `price-list-2col-dense-right-aligned` | content-present-partly-displaced | 2.50 | 7.68 | 1 | OPEN | - |
 | 40 | `mutual-fund-statement` | content-present-wholly-displaced | 4.90 | 5.76 | 1 | OPEN | - |
 | 41 | `property-tax-receipt` | content-present-wholly-displaced | 0.98 | 15.36 | 1 | FIXED | no defect |
 | 42 | `marksheet-university-consolidated` | content-present-wholly-displaced | 27.14 | 8.64 | 1 | OPEN | - |
@@ -89,7 +89,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 52 | `payslip-label-left-amount-right` | content-present-partly-displaced | 4.44 | 4.80 | 1 | OPEN | - |
 | 53 | `table-with-rotated-header` | content-present-wholly-displaced | 0.12 | 3.36 | 1 | FIXED | no defect |
 | 54 | `35_four_typefaces_one_page` | content-missing-nothing-in-its-place | 2.19 | 36.48 | 1 | OPEN | - |
-| 55 | `374_org_chart` | content-present-wholly-displaced | 8.84 | 6.24 | 1 | OPEN | - |
+| 55 | `374_org_chart` | content-present-wholly-displaced | 5.82 | 6.24 | 1 | OPEN | - |
 | 56 | `73_marksheet_subject_marks_grade` | content-present-wholly-displaced | 0.41 | 2.88 | 1 | FIXED | no defect |
 | 57 | `80_gstin_pan_cin_ifsc_table` | content-present-wholly-displaced | 5.41 | 13.44 | 1 | OPEN | - |
 | 58 | `417_rotate180_and_mirrored` | content-present-wholly-displaced | 5.50 | 5.76 | 2 | OPEN | - |
@@ -174,7 +174,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 137 | `413_tagged_pdf_actualtext` | none | 0.38 | 3.84 | 1 | FIXED | no defect |
 | 138 | `gst-invoice-horizontal-rules-only` | none | 0.38 | 9.12 | 1 | FIXED | no defect |
 | 139 | `321_auditors_report` | none | 0.37 | 6.72 | 1 | FIXED | no defect |
-| 140 | `newsletter-3col-header-footer` | none | 0.33 | 7.68 | 1 | FIXED | no defect |
+| 140 | `newsletter-3col-header-footer` | none | 0.05 | 4.80 | 1 | FIXED | no defect |
 | 141 | `316_contract_with_schedules` | none | 0.26 | 7.20 | 1 | FIXED | no defect |
 | 142 | `343_air_waybill` | none | 0.23 | 15.36 | 1 | FIXED | no defect |
 | 143 | `372_timesheet_grid` | none | 0.22 | 3.36 | 1 | FIXED | no defect |
@@ -252,11 +252,11 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 215 | `checkbox-blank-05` | none | 0.00 | 0.96 | - | FIXED | no defect |
 | 216 | `checkbox-mixed-07` | none | 0.00 | 1.44 | - | FIXED | no defect |
 | 217 | `checkbox-ticked-06` | content-present-wholly-displaced | 1.02 | 3.36 | - | OPEN | - |
-| 218 | `eq-display-02` | content-missing-partly-replaced | 9.45 | 18.24 | - | OPEN | - |
-| 219 | `eq-fraction-03` | content-missing-partly-replaced | 31.75 | 17.76 | - | OPEN | - |
+| 218 | `eq-display-02` | content-missing-partly-replaced | 2.35 | 11.52 | - | OPEN | - |
+| 219 | `eq-fraction-03` | content-present-partly-displaced | 2.75 | 17.76 | - | OPEN | - |
 | 220 | `eq-inline-01` | content-missing-partly-replaced | 6.16 | 30.72 | - | OPEN | - |
 | 221 | `eq-integral-04` | content-missing-partly-replaced | 10.52 | 13.44 | - | OPEN | - |
-| 222 | `eq-matrix-05` | content-missing-partly-replaced | 25.94 | 40.80 | - | OPEN | - |
+| 222 | `eq-matrix-05` | content-missing-partly-replaced | 23.67 | 39.84 | - | OPEN | - |
 | 223 | `eq-mixed-06` | content-missing-partly-replaced | 8.25 | 12.00 | - | OPEN | - |
 | 224 | `hand-note-mixed-03` | none | 0.60 | 31.68 | - | FIXED | no defect |
 | 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 36.48 | - | OPEN | - |

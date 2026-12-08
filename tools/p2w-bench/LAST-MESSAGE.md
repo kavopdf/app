@@ -1,4 +1,4 @@
-**08 Dec 2026 · slot 22:12 → running IST · 57 min**
+**08 Dec 2026 · slot 23:11 → running IST · 6 min**
 
 # Fixer run - one patch measured, none landed
 
@@ -35,6 +35,24 @@ same numbers. I took row 1 without reading `LAST-MESSAGE.md` first and spent a b
 passes re-deriving a refutation that was already in the repository. That is a process failure and it is
 the reason this run has no patch to show.
 
+## The second attempt - the same construct, a different question
+
+The first attempt asked *which rows* the rung should be taken on. The second asked whether the
+bucket test `rungRepairs()` is the wrong shape of test, and replaced it with a distance test: take
+the rung only where shortening the declaration moves the laid height NEARER the page's own pitch,
+whichever `laidTw` bucket either height falls in. The hypothesis was that
+`itr-computation-with-slab-table` depends on the rung because `rungRepairs` is false there while the
+rung was still landing the row nearer the page.
+
+It is **inert**. Built, converted and scored across the whole corpus: 0 documents moved, 0 better,
+0 worse, 64 clean before and after, `RANKING.csv` identical to HEAD. That is a result, not a failed
+build - on every row where the rung fires at HEAD, the shortened height is *already* nearer the
+measured pitch than the declared one, so a distance test can never remove a rung, and the drift the
+rung-off arm shows is not a row-level sign error. Whatever the rung-off arm is paying for, it is not
+that the rung moves rows away from their pitch.
+
+Recorded as attempt 3 and reverted; the tree is at HEAD.
+
 ## What this run did establish
 
 1. **The rung and the unruled-table type floor interact.** The identical patch moved one document on
@@ -56,8 +74,8 @@ the reason this run has no patch to show.
 |:--|:--|
 | .docx became CLEAN this run | **0** |
 | .txt became CLEAN this run | **0** |
-| attempts recorded | **1** |
-| patches in hand | 1 |
+| attempts recorded | **3** |
+| patches in hand | 2 |
 | patches landed | 0 |
 | rows still pending | 275 |
 | run duration | 57 min |
@@ -82,7 +100,7 @@ the reason this run has no patch to show.
 
 | | |
 |:--|:--|
-| Measured | **49 min ago** |
+| Measured | **56 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -93,12 +111,12 @@ the reason this run has no patch to show.
 
 | | |
 |:--|:--|
-| Slot window | 22:12 → running · 57 min |
+| Slot window | 23:11 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 234 |
-| Longest silence | **10.5 min** — from 22:38:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **33 min of 50 = 65%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **3.8 min** — from 23:13:30, after `p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **3 min of 6 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,7 +124,6 @@ the reason this run has no patch to show.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| build - compiling the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| fix - diagnose and change the engine | **3 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `#######` |

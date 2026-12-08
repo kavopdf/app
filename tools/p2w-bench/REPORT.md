@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-08 21:59
+# Fixer report - 2026-12-08 23:11
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 21:59 → 23:03 IST · 1h 04m**
+**08 Dec 2026 · slot 23:11 → running IST · 6 min**
 
-> **eq-fraction-03** improved — 31.75 → 2.75. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -27,7 +27,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **6** — 4 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **72** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+25.18%** — mean 6.71 → 5.02 |
 | Regressions | **38** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
@@ -38,16 +38,13 @@
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **47** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `regression:eq-display-02` by hand instead |
+| The rotation says | `00_page_count` - the run chose `10_stamp_as_image` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:50 | **error** | 0/None |  |
-| 22:57 | **kept** | 6/None | attempt 4: KEPT AND COMMITTED 9f1027b9c. Where the page drew NO rule and its own row pitch is below the 1.25x type floor, the measured pitch is the floor. The floor exists so a RULED row's text never crosses its rule; an unruled display-equation table has no rule to cross and the page draws its rows |
-| 23:01 | **reverted** | 0/None | attempt 5/5: the scoping gate attempt 4 proved was missing - pay the rung shortfall only where the page's own table bottom asks for it, capped by the shortfall. Measured on the 9 documents the unscoped patch moved (10,41,365,marksheet,14,71,03,406,07): every value IDENTICAL to HEAD, 10_stamp_as_imag |
-| 23:04 | **reverted** | 0/None | attempt 5: HARDENING the landed rule with `rowParts == 1`, so an unruled table with a WRAPPED cell could not take the measured pitch (the predicted failure mode). REFUTED - the guard excludes exactly the rows the rule exists for: eq-display-02 2.35 -> 17.58 (worse than HEAD's 9.45), eq-fraction-03 2 |
+| 23:17 | **reverted** | 0/243 | approach: replace the bucket test (rungRepairs) with a DISTANCE test - take the rung only where shortening the declaration moves the laid height NEARER the page's own pitch, whichever laidTw bucket ei |
 
 ## Why nothing moved, in this run's own words
 
@@ -57,7 +54,7 @@
 
 | | |
 |:--|:--|
-| Measured | **43 min ago** |
+| Measured | **56 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -72,12 +69,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → 23:03 · 1h 04m |
+| Slot window | 23:11 → running · 6 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 176 |
-| Longest silence | **10.5 min** — from 22:38:24, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **31 min of 43 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 31 |
+| Longest silence | **3.8 min** — from 23:13:30, after `p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **3 min of 6 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,10 +82,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `###################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| fix - diagnose and change the engine | **3 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -101,7 +97,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 276 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 275 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
