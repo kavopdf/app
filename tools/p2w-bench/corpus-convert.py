@@ -76,6 +76,25 @@ KEYS = os.path.join(os.path.dirname(CACHE), ".keys")
 WORK = os.path.join(ROOT, "tools", "engine-verify")
 DEFAULT_CP = "out:libs/aar/classes.jar:libs/aar/assets:libs/bcprov.jar:libs/bcpkix.jar:libs/bcutil.jar"
 
+
+def _jvm_props():
+    """Extra -D flags for the conversion JVM, from P2W_PROPS.
+
+    WHY THIS EXISTS. The engine has flags that change how a page is laid out
+    (`-Dp2w.lineRule=auto`, `-Dp2w.pitchinline=1`, `-Dp2w.fitreserve=N`) and this tool had no way
+    to pass any of them, so a corpus-wide test of a flag meant converting 244 documents one
+    ConvertOne call at a time. Measured 08 Dec: `-Dp2w.lineRule=auto` takes 8 of 10 refused
+    documents from two pages to one and breaks none of 4 that already pass, and that result could
+    not be checked at corpus scale for want of this line.
+
+    Space-separated, and each flag must start with -D; anything else is ignored rather than
+    passed through, so a stray word cannot become a class name.
+    """
+    raw = os.environ.get("P2W_PROPS", "").strip()
+    if not raw:
+        return []
+    return [t for t in raw.split() if t.startswith("-D")]
+
 PDF_DIRS = (
     # corpus-fetch.sh unpacks here, and every other tool in this directory reads it here
     # (gverify.py, stage.py, benchmarks/census.py). This tool alone still looked in CORP/, so a pod
@@ -349,7 +368,7 @@ def convert_one(args):
         # `applicable = 0` in RANKING-TXT.csv for this reason, not because they have no text.
         if os.path.exists(_side):
             os.symlink(_side, os.path.join(shard, os.path.basename(_side)))
-        r = subprocess.run([java, "-cp", cp, "ConvertAll", shard, out],
+        r = subprocess.run([java] + _jvm_props() + ["-cp", cp, "ConvertAll", shard, out],
                            cwd=WORK, capture_output=True, text=True, timeout=280)
         if r.returncode != 0:
             return (name, False, time.time() - t0,
@@ -654,7 +673,7 @@ def convert_shard(args):
             _side = os.path.splitext(src)[0] + ".ocr.json"
             if os.path.exists(_side):
                 os.symlink(_side, os.path.join(shard, os.path.basename(_side)))
-        r = subprocess.run([java, "-cp", cp, "ConvertAll", shard, out],
+        r = subprocess.run([java] + _jvm_props() + ["-cp", cp, "ConvertAll", shard, out],
                            cwd=WORK, capture_output=True, text=True, timeout=280)
         msg = ""
         if r.returncode != 0:
