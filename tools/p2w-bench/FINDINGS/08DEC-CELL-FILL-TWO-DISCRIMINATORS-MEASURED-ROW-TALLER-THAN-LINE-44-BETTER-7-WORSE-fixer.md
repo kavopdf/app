@@ -119,3 +119,37 @@ with-slab-table` and `eq-matrix-05`, and the last three are already inside attem
 page-count-refused. That leaves **`600_reviewed_invoice_with_annotations`, one document, +1.26**,
 as the only thing standing between the conjunction and a corpus of 45 better / 7 worse - and it
 is one measurement away from being known rather than guessed.
+
+## Attempt 3 - the conjunction, measured on top of what landed - REFUSED, one document
+
+`&& rowHeightTw > rowLineTw && !(cellPlaced && t.ruled)` on top of `cc0e28669`'s
+`MAX_FILL_TW = 48`. Whole corpus, 244 converted / 243 scored, engine `01a4f06d3a38aa94`,
+against HEAD (which already carries the 48-tw bound):
+
+    better: 11        worse: 5
+    362_price_list_dense                 0.82 -> 0.03    the raise the 48-tw bound still spends
+    75_merged_header_cell_three_columns  7.74 -> 7.62
+    302_radiology_report                 1.36 -> 0.00
+    374_org_chart                        8.84 -> 8.02
+    newsletter-3col-header-footer        0.33 -> 0.20
+
+    REFUSED: 600_reviewed_invoice_with_annotations  49.97 -> 52.77
+        not page-count-refused -> it IS scored in Google -> the gate refuses it by name
+    page-count-refused, score nothing in Google:
+        itr-computation-with-slab-table  17.08 -> 28.38
+        salary-slip-corporate             2.38 ->  4.04
+        payslip-label-left-amount-right   4.44 ->  5.59
+        gst-invoice-3line-items           1.12 ->  1.42
+
+The prediction in the section above was exact: `600_reviewed_invoice_with_annotations` is the one
+document standing in the way, and it is the only casualty the Google leg can see. The conjunction
+is NOT landable and is NOT pushed to a branch: the post-commit gate reverts any commit that makes
+a document worse and is documented as "the gate that cannot be skipped", so the artefact cannot
+be created without defeating the charter. The numbers above are the artefact.
+
+**So the next run's question is one document wide and it is not about the bound:**
+`600_reviewed_invoice_with_annotations` 49.97 -> 52.77 when its cell fill stops overwriting a
+measured ruled placement. It is a ruled table with a placed cell whose text the fill is moving
+to the right place by accident, or the placement branch is wrong on it. Instrument it the way
+this run instrumented 35 (`-Dp2w.rowChgDbg=1` prints r, c, ruled, placed, rh, box, bef, def,
+rowLine, cellSz per cell) before choosing anything else - it is one document and one flag.
