@@ -2038,3 +2038,57 @@ gain intact.
 
 This is the end of what this file can establish. The class has a lever, a value, a cost, the branch
 that causes the cost, and the one-line correction that would remove it.
+
+## The pinning-test fix was built and REFUTED - the branch is elsewhere
+
+The previous section named the branch and the one-line correction: make the pinning test measure the
+box the mode actually writes (`AUTO_LINE_EM` under `auto`, `LINE_FACTOR` under `exact`). It was
+written, built clean (7 s), and measured:
+
+```java
+float lineEm = autoFlowLines() ? AUTO_LINE_EM : LINE_FACTOR;
+float linePt = Math.max(4f, b.size * lineEm);
+```
+
+```
+newsletter-3col-header-footer   pages=1  paragraphs=79
+
+before the fix   w:drawing=8  wp:anchor=8  wps:txbx=4  behindDoc=8
+after  the fix   w:drawing=8  wp:anchor=8  wps:txbx=4  behindDoc=8
+target           w:drawing=6  wp:anchor=6  wps:txbx=0  behindDoc=6
+```
+
+**Nothing moved.** So the pinning test is not the branch that emits the two text boxes. The change was
+reverted (`git checkout` on `DocxWriter.java`, engine rebuilt, tree clean).
+
+That is the second engine change this session that was built, measured and reverted - the column test
+and now this - and both were reasoned from the code rather than from a trace. The lesson is the same
+one this file keeps relearning: reading the code names a candidate, only the measurement decides.
+
+## What is now ruled out for the text boxes
+
+```
+spacing()             4 call sites, draws nothing                     ruled out
+pinning test          measured: no change after the fix              ruled out
+```
+
+What is left is the other anchored-box path - `pinnedBoxes()` and `shape()` - or a branch that decides
+a paragraph is not part of the flow for a reason other than the table band. The next run should not
+reason about it; it should build the document with and without the flag and diff the two `.docx`
+files paragraph by paragraph, which is what this file did for the drawings and should have done for
+the paragraphs first.
+
+## Final state of this class, end of session
+
+```
+the lever        -Dp2w.lineRule=auto
+its value        23 of 34 refused documents improve in Google, 0 worse, 0 of 4 passing broken
+its cost         two anchored wps:txbx text boxes on newsletter-3col-header-footer
+the branch       NOT the pinning test (measured); not spacing() (four sites, draws nothing)
+default          unchanged; two engine changes built, measured and reverted
+```
+
+The class is not fixed and the flag cannot land. But the position is far better than where this file
+started: the lever is found and valued, its cost is one reproducible document with a fingerprint
+(314.2 pt and 92.4 pt, 8.05 pt tall, `wps:txbx`), and two candidate branches have been measured out
+rather than argued out.
