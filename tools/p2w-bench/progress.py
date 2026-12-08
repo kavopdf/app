@@ -34,14 +34,21 @@ HEAD = """# Progress - one row per day
 Written by `tools/p2w-bench/progress.py`, which the watchdog runs. Each row is the committed state of
 the corpus on that date; nothing here is typed by hand.
 
-`docx open` is the number of documents whose share@5px is above 1.0 in RANKING.csv. `txt failing` is
-the number whose .txt fails a check. `google` is how many documents have been measured through Google's
-own renderer, and `google clean` how many of those pass every check offered checks.
+Google is the official and primary docx renderer - it is what the user opens - so it leads
+the row. `google clean` is how many documents pass every check offered in Google's own
+renderer, and `google measured` is how many have been measured through it at all; a document
+with no verdict is neither clean nor failing.
+
+`docx open` is the LibreOffice proxy: the number whose share@5px is above 1.0 in
+RANKING.csv. It is shown after Google, never instead of it, because LibreOffice draws
+constructs Google drops and reads better than the phone does. `txt failing` is the number
+whose .txt fails a check, and .txt is not a Google measurement at all.
 
 A row that does not move is the signal: it means a day of the pipeline produced no change, and the
 watchdog's job is to find out why.
 
-| date | docx open | txt failing | google | google clean | note |
+| date | google clean | google measured | docx open (proxy) | txt failing | note |
+|---|---:|---:|---:|---:|---|
 |---|---:|---:|---:|---:|---|
 """
 
@@ -200,17 +207,17 @@ def amend(t):
         c = [x.strip() for x in line.strip().strip("|").split("|")]
         if len(c) < 5:
             continue
-        if (c[1] == v(t["docx_open"]) and c[2] == v(t["txt_failing"])
-                and c[3] == str(t["google"]) and c[4] == str(t["google_clean"])):
+        if (c[1] == str(t["google_clean"]) and c[2] == str(t["google"])
+                and c[3] == v(t["docx_open"]) and c[4] == v(t["txt_failing"])):
             return "unchanged"
         hit = (i, c)
     if not hit:
         return "no row for today"
     i, c = hit
-    note = "amended: was docx %s, txt %s, google %s/%s" % (c[1], c[2], c[3], c[4])
-    lines[i] = ("| %s | %s | %s | %d | %d | %s |"
-                % (t["date"], v(t["docx_open"]), v(t["txt_failing"]),
-                   t["google"], t["google_clean"], note))
+    note = "amended: was google %s/%s, docx %s, txt %s" % (c[4], c[1], c[3], c[2])
+    lines[i] = ("| %s | %d | %d | %s | %s | %s |"
+                % (t["date"], t["google_clean"], t["google"],
+                   v(t["docx_open"]), v(t["txt_failing"]), note))
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -228,9 +235,9 @@ def append(t, note=""):
     def v(x):
         return "?" if x is None else str(x)
     with open(OUT, "a", encoding="utf-8") as f:
-        f.write("| %s | %s | %s | %d | %d | %s |\n"
-                % (t["date"], v(t["docx_open"]), v(t["txt_failing"]),
-                   t["google"], t["google_clean"], note))
+        f.write("| %s | %d | %d | %s | %s | %s |\n"
+                % (t["date"], t["google_clean"], t["google"],
+                   v(t["docx_open"]), v(t["txt_failing"]), note))
     return True
 
 
