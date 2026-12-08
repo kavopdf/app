@@ -4033,3 +4033,9 @@
 {"t": 1796740997.7367766, "ist": "20:13:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796741000.0704136, "ist": "20:13:20", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1796741001.4702184, "ist": "20:13:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796741013.7102406, "ist": "20:13:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796741022.122225, "ist": "20:13:42", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796741022.1470146, "ist": "20:13:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796741022.1663682, "ist": "20:13:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796741031.9198384, "ist": "20:13:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796741034.5012865, "ist": "20:13:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

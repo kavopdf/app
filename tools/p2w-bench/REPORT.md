@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 19:17 → 20:09 IST · 52 min**
+**08 Dec 2026 · slot 19:17 → 20:13 IST · 56 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -27,7 +27,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **68** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+22.00%** — mean 6.71 → 5.24 |
 | Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
@@ -37,13 +37,15 @@
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **43** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 20:02 | **reverted** | 0/None | attempt 1: sameFace() guard on attachSuperscripts so the superscript fold cannot take a formula exponent. eq-display-02 9.45->4.35, eq-inline-01 6.16->3.36, eq-fraction-03 31.75->31.65, eq-integral-04 10.57, eq-mixed-06 11.37, eq-matrix-05 34.71 (+0.79 vs the 15 Nov floor, noise 6.80). REFUSED by go |
+| 20:12 | **error** | 0/None | the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages |
+| 20:13 | **error** | 0/None | approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15. |
+| 20:13 | **error** | 0/None | approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg. |
 | 20:15 | **reverted** | 0/None | attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:po |
 
 ## Why nothing moved, in this run's own words
@@ -80,157 +82,11 @@
 > needs the full-corpus gate. It did not fit this window, and a half-built footer part is worse than a
 > written finding. That is the honest account of a run that landed one finding and no engine change.
 
-### The run before this one said
-
-> # Why nothing moved: the eq family
->
-> Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
-> (04 Dec): `attachSuperscripts()` at `PdfToWord.java:4220` folds a raised run into the line it
-> decorates. A `Line` carries one baseline and a `Run` carried no vertical offset, so an exponent is
-> folded onto the baseline and re-flowed: `E = mc²` reaches the .docx as `E = mc 2`.
->
-> **Attempt 1** - do not fold an exponent (`sameFace()` guard on the fold, because a marker annotates a
-> line in the line's own face and an exponent is set in the formula's face). Restores the construct:
-> eq-display-02 9.45 -> 4.35 and eq-inline-01 6.16 -> 3.36, both exactly their 15 Nov value; nothing in
-> the corpus above noise (eq-matrix-05 +0.79 against a noise floor of 6.80); journal-2col byte-identical.
-> **Refused by `google_safe.py`, not by the LO leg:** unfolding puts the line back inside a floating text
-> box (w:drawing 12 -> 29, wp:anchor 12 -> 29 on eq-display-02) and Google drops a floating drawing. The
-> refusal is correct - on the leg the user opens, the exponent would stop being text.
->
-> **Attempt 2** - keep the fold, carry the raise on the run: `Glyph.raisePt`/`Run.raisePt`, the raise in
-> the `runsOf()` key so the folded exponent becomes its own run, `<w:position>` before `w:sz` in
-> `runXml()`. eq-display-02 9.45 -> 9.36, eq-inline-01 6.16 -> 6.18, eq-mixed-06 8.25 -> 8.31. **Nothing
-> moved.** The fold loses the exponent in x as well as in y; `w:position` raises a baseline, it does not
-> place a run.
->
-> **Next:** give the folded run its drawn x - a tab stop or `w:ptab` inside the folded line, or an
-> inline (`wp:inline`) drawing instead of a floating one, which Google keeps. Both patches are on
-> `relay/eq-fold-08dec`; neither is on main.
->
-> **Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
-> doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
-> to the ratchet by construction - on exactly the documents closest to being fixed.
->
->
-> # Why nothing moved: the eq family
->
-> Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
-> (04 Dec): `attachSuperscripts()` at `PdfToWord.java:4220` folds a raised run into the line it
-> decorates. A `Line` carries one baseline and a `Run` carried no vertical offset, so an exponent is
-> folded onto the baseline and re-flowed: `E = mc²` reaches the .docx as `E = mc 2`.
->
-> **Attempt 1** - do not fold an exponent (`sameFace()` guard on the fold, because a marker annotates a
-> line in the line's own face and an exponent is set in the formula's face). Restores the construct:
-> eq-display-02 9.45 -> 4.35 and eq-inline-01 6.16 -> 3.36, both exactly their 15 Nov value; nothing in
-> the corpus above noise (eq-matrix-05 +0.79 against a noise floor of 6.80); journal-2col byte-identical.
-> **Refused by `google_safe.py`, not by the LO leg:** unfolding puts the line back inside a floating text
-> box (w:drawing 12 -> 29, wp:anchor 12 -> 29 on eq-display-02) and Google drops a floating drawing. The
-> refusal is correct - on the leg the user opens, the exponent would stop being text.
->
-> **Attempt 2** - keep the fold, carry the raise on the run: `Glyph.raisePt`/`Run.raisePt`, the raise in
-> the `runsOf()` key so the folded exponent becomes its own run, `<w:position>` before `w:sz` in
-> `runXml()`. eq-display-02 9.45 -> 9.36, eq-inline-01 6.16 -> 6.18, eq-mixed-06 8.25 -> 8.31. **Nothing
-> moved.** The fold loses the exponent in x as well as in y; `w:position` raises a baseline, it does not
-> place a run.
->
-> **Next:** give the folded run its drawn x - a tab stop or `w:ptab` inside the folded line, or an
-> inline (`wp:inline`) drawing instead of a floating one, which Google keeps. Both patches are on
-> `relay/eq-fold-08dec`; neither is on main.
->
-> **Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
-> doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
-> to the ratchet by construction - on exactly the documents closest to being fixed.
->
->
->
->
-> One engine change landed (`cc0e28669`) and 46 documents moved — 41 better, 5 worse. What follows is the diagnosis behind it, because the number that matters is not the 41: it is that `regression:35_four_typefaces_one_page` and `regression:33_sans_nondefault_body` both read the 15 Nov baseline row exactly again, and that the construct which damaged them was found by bisecting the ranking table rather than by reading code.
->
-> **The blame.** `benchmarks/RANKING.csv` carries `35_four_typefaces_one_page` at 2.19 continuously from 15 Nov (`1cd2ac341`) through 26 Nov (`6582e6a764`), and at 9.10 from 27 Nov (`560986db89`, "corpus: re-measure all 213 documents"). Two engine commits sit between those tables. `8fb4f5035` leaves the row at 2.19. `338630864` — "a single-line cell is written at its row's height, because Google lays the cell" — takes it to 9.10. `6fc88ecea` and `7fe79a039` (the auto-page line box and its revert) do not touch it: both leave it at 9.10. The `.txt` leg never moved; it reads 9/9 at both ends.
->
-> **Why the construct is right in general and wrong here.** `338630864` raises a one-line cell's `w:before` to `rowHeight − box` whenever the shortfall is under a quarter of the row, because Google does not honour `w:trHeight` as a floor — it lays the row at the cell's own content height, so a cell written short ramps the table. That is real: it took `362_price_list_dense` and `16_right_aligned_amounts_txtpos` from 41/42 to 42/42 on live Google. On `35_four_typefaces_one_page` the row is 380 tw, the cell is placed at before 294 with a 12-tw hairline box, and the shortfall is 74 tw — 3.7 pt of slack above and below text the page *did* place at its measured baseline. Filling it moved that text 3.7 pt off the baseline the page drew, and the document read 9.10.
->
-> **Why the obvious bounds fail.** The quarter-of-the-row bound cannot separate the two cases: 362 is 32 tw short of 168 (19.0 %) and 35 is 74 tw short of 380 (19.5 %). The share of the row is the same. So is `rowParts`, and so is the box size. What separates them is the **absolute** shortfall, and it separates all six documents that carry the raise with a clean gap — fill at 32, 38, 54, 54 tw; leave at 74, 83 tw. Any bound in (54, 74] splits the same six; 48 was tried first and is too low (it also drops `marksheet-subject-left` and `326_itr_computation` at 54 tw, deepening two already-frozen debt rows by 6.09 and 1.43 for nothing), and 64 keeps those two but loses the whole price-list family — 24 better against 48's 41.
->
-> **The five that rose, named.** `68_journal_wide_table_spanning` 5.29 → 12.09 (baseline 12.83, still below it) and `eq-matrix-05` 25.79 → 25.80 (baseline 33.92, below it) are inside their own baseline. The other three — `marksheet-subject-left-marks-right` 10.71 → 16.80, `326_itr_computation` 2.38 → 3.81, `370_offer_letter` 7.63 → 8.58 — are frozen debt that the patch deepens. The ratchet recorded all three JUSTIFIED and the gate passed, but the cost is real and is written down rather than left to be discovered.
->
-> **What is not claimed.** Google is blind on this engine: no Drive round-trip was possible, so no document is called clean and none of the 41 improvements has a Google verdict. And the txt gate fails on two documents for a reason this patch cannot cause — the `.txt` output is byte-identical at HEAD and at the patched tree, which I checked by rebuilding HEAD's engine and re-converting both documents rather than by trusting `scope.py`. The gate's baseline is stale against the tree's `txt_engine`.
->
->
->
->
->
->
->
->
->
->
-> ## What this run did
->
-> **One engine revert landed: `7fe79a039` — *engine: revert the auto-page construct - it cost 92 documents, not zero*.**
->
-> `6fc88ecea`, committed this morning at 09:10 UTC, rewrote a page in the auto line construct whenever its geometric test predicted a Google-side overrun. It claimed **"share5 moved: 0 of 243"** and **"regress.py --check: PASS"**. Both are false on the tree it landed in. Measured with every document rebuilt (`--force`, 244 converted / 243 scored): **92 documents worse** than the published table, 14 better, and **34 worse than the 15 Nov baseline**. After the revert: **1 worse** (justified, and not this diff), **2 better**.
->
-> Same pod, same source, one document at a time, three engines:
->
-> | document | at `df05af71e` | at `6fc88ecea` | now |
-> |---|---:|---:|---:|
-> | `12_stamp_across_page_break` | 0.04 | 77.34 | **0.04** |
-> | `78_mixed_english_devanagari_line` | 1.73 | 77.60 | **1.73** |
-> | `70_magazine_drop_cap_photo_caption` | 1.16 | 74.03 | **1.16** |
-> | `365_recipe_card` | 13.84 | 14.75 | **13.84** |
->
-> A 21.6 pt rigid shift: the auto construct lays every flow line at `LINE_FACTOR` instead of the hairline, so a page rewritten for an overrun LibreOffice never had drops two lines and takes the rest of the document with it.
->
->
-> The docx fingerprint does move for a `DocxWriter.java` change, so the fingerprint was not the hole. The hole is the staleness test: `p2w` compares each `.docx` mtime against the **compiled class**, and the class the previous run had already built was newer than the `.docx` it was about to describe. The corpus was never reconverted, so 121 rewritten documents were scored on output written by the engine before them — a `DocxWriter` change measured that way reports zero movement by construction.
->
-> The same trap caught this run twice: two corpus runs came back in 50 s claiming `243/243` on a tree that had converted nothing. What works, and is now in the commit message: touch the engine, rebuild, `--force`, then confirm that a document the change *should* move actually moved before believing a zero.
->
->
-> | # | Patch | Verdict |
-> |---|---|---|
-> | A | `rungRepairs()` must test the **declaration** (`rowHeightTw > pitchTw`), not Google's staircase, so the 0.5 pt row rung stops firing where the row already equals the pitch | **Built and measured, refused.** `365_recipe_card` 14.75 → **4.63** on that document alone, but the corpus put **92 documents worse** — measured on top of `6fc88ecea`, which was itself costing 92. Not attributable, not landed, and not disproved: it needs one clean measurement on today's base |
-> | B | Revert `6fc88ecea`'s auto-page construct | **LANDED** — `7fe79a039` |
->
->
-> | | |
-> |---|---|
-> | Rows closed on `pending.py` | **0** — 259 still open; this run restored documents to the scores the table already claimed, it did not close a pending row |
-> | Attempts | **2** — A on `regression:365_recipe_card`, B on `00_page_count` (kept) |
-> | Skipped | **0** new; the 13 already-skipped rows stay skipped |
-> | Documents moved | **92** back to their published score, **1** worse, **2** better |
-> | `.docx` documents that became CLEAN | **0** |
-> | `.txt` documents that became CLEAN | **0** — no `.txt` byte changed; md5-identical between `6fc88ecea` and this tree on two of the documents the txt gate names |
-> | Clean (share5 ≤ 1.0) | **127** of 243 — unchanged, because the revert restores what the table already claimed |
-> | Structure count | **27 failing** of 244 measured — `t15_page_width` 22, `t16_columns` 5, `t18_structure` 2 |
-> | Gaps vs `RANKING-BASELINE.csv` (15 Nov) | **64 worse · 68 better · 111 unchanged** of 243 |
-> | `regress-txt-gate.sh` | **FAILS identically at HEAD, before and after this commit** — the `.txt` output is byte-identical, so this commit cannot have caused it |
-> | `regress.py --check` | **PASS** — nothing worse in either format, table matches this engine |
->
->
-> `Prakashan_Print_Fidelity_Handbook` 85.40 → 100.00. It is not this diff: it measures 100.00 on `6fc88ecea`, on its parent `df05af71e` and on this tree. Every engine this pod builds renders **11 pages for a 10-page source** and the tail cascades. 85.40 was a measurement of output this pod does not reproduce; the document is 98.19 in the 15 Nov baseline already. The reason is written into `DEBT-JUSTIFIED.json` rather than left blank.
->
->
-> The construct was right for Google: `19_hanging_indent_txtpos` went 2 pages refused → **42/42**, `41_coloured_headings` 36/42 → **41/42**. Its **discriminator** is wrong — it fires on pages whose predicted Google overrun never turns a page. That is the next attempt: same construct, a test that only rewrites a page that actually spills, measured on today's clean base. Patch A waits on the same base, where `365_recipe_card` has 13.84 to give back.
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
->
-> Accounts share 18% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 27% of their significant words - a different account (the cut is 50%).
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **57 min ago** |
+| Measured | **59 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -248,12 +104,12 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 19:17 → 20:09 · 52 min |
+| Slot window | 19:17 → 20:13 · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 254 |
+| Tool beats | 280 |
 | Longest silence | **32.9 min** — from 19:17:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **36 min of 52 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 56 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -261,10 +117,10 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
 | build - compiling the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `###################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `##################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
