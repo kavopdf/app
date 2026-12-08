@@ -1,12 +1,13 @@
 {
  "agents": [],
- "attempts": 4,
- "class": "regression:eq-display-02",
- "docs_improved": 6,
- "ended": "23:03",
- "ended_ts": 1796751189.638665,
- "kept": 1,
- "started": "21:59",
- "started_ts": 1796747341.1932957,
- "window_for_claim": 1796747341.1932957
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
+ "obstacles_cleared": 0,
+ "started": "23:11",
+ "started_ts": 1796751666.8026583
 }
