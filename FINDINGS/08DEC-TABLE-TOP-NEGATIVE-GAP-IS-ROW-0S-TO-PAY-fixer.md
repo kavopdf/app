@@ -143,3 +143,32 @@ The gate's `baseline.json` was last recorded **6 Dec** (`43c308595`); the `.txt`
 moved after it in `eeab1df6e` (7 Dec) — *"txt: a prose right column passes the modal-edge
 test at 0.5, not 0.8 - magazine-2col now passes t16"* — which names one of the two
 failing documents. The baseline needs re-recording, not the engine reverting.
+
+---
+
+## 7. Why this repair does not reach the two documents that block the rung
+
+Instrumented the table loop (`-Dp2w.dbgTbl`, out-of-tree, print only) on the three documents
+the rung question turns on. All values are the engine's own, at HEAD plus this patch:
+
+```
+03_stamp_vertical_90deg   table 1  spacerTw=165  rowTopPt=108.40  lastWasTable=false  3 rows
+03_stamp_vertical_90deg   table 2  spacerTw=204  rowTopPt=154.15  lastWasTable=true  16 rows
+406_passport_mrz_page     table 1  spacerTw=677  rowTopPt=128.00  lastWasTable=false  5 rows
+406_passport_mrz_page     table 2  spacerTw=122  rowTopPt=209.20  lastWasTable=false  6 rows
+10_stamp_as_image         table 1  spacerTw=231  rowTopPt=191.65  lastWasTable=false  7 rows
+```
+
+Every one of them takes the **positive** spacer path, so `extraAbs > 0`, so the negative-gap
+construct is inert. Measured: `03_stamp_vertical_90deg` 22.32 → **22.32**, unchanged to the
+digit, with the rung still on.
+
+So their dependence on the rung is not a table-top deficit in the sense this patch repairs.
+On `03_stamp_vertical_90deg` the rung is worth ~8 pt: 16 rows × 0.5 pt at the foot of table 2,
+whose own spacer is 10.2 pt and is computed for a table that follows a table. **That spacer is
+the next thing to measure**, and it is the cheapest route to the two CLEAN documents arm 2
+already produces.
+
+`406_passport_mrz_page` is the smaller of the two (+1.42) and both its tables take the positive
+path on a document whose first table's spacer is 33.85 pt — the largest of the five — which is
+where a 1.42 pt error would hide.
