@@ -1,9 +1,9 @@
 {
- "fail": 27,
+ "fail": 29,
  "measured": 244,
  "per_check": {
   "t15_page_width": 22,
-  "t16_columns": 5,
+  "t16_columns": 7,
   "t17_token_split": 0,
   "t18_structure": 2
  }
