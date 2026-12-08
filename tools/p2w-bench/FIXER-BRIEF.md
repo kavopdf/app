@@ -900,7 +900,7 @@ and there is no override: if it refuses, the change is not ready. Measure with `
 then commit only after the full pass says PASS.
 
 **THE GATE'S SKIP IS NOT A HOLE.** When a commit cannot move the corpus, `regress.py` does not
-re-run 213 documents - but it now checks the table's ENGINE STAMP for BOTH formats unconditionally,
+re-run 244 documents - but it now checks the table's ENGINE STAMP for BOTH formats unconditionally,
 so a commit passes without re-measuring only when the published table is provably the full-corpus
 measurement of the exact engine in the tree. A stale stamp refuses. Do not treat "not re-measured"
 as "not checked".
@@ -1213,7 +1213,7 @@ The repository has two, and reading the wrong one is how a fixer run spends its 
 
     stage.py             THE MEASUREMENT PIPELINE. `measure-google` -> `matrix` -> `classify` -> `fix`.
                          NOT YOURS. It belongs to the gverify cron, which is still working through
-                         213 documents and will be for hours.
+                         244 documents and will be for hours.
 
 **They will disagree, and that is correct.** On 19 Nov `stage.py` said `measure-google` while
 `round.py` said `fix` - because the Google measurement is 90 of 213 done and the fix loop is ready.
