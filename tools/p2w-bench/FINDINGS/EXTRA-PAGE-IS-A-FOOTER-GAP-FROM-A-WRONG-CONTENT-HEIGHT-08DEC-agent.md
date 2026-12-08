@@ -1230,3 +1230,63 @@ absolute.
 
 **This is worth one engine build.** It is a change to how one number is computed, it has a
 one-line statement, and the corpus already carries 75 documents that would show whether it works.
+
+## `pitchinline` removes the page and loses the position - measured
+
+The engine already carries a flag for exactly the mechanism the number above describes.
+`spacing()` says it in its own comment: "THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE
+CHARGES BOTH ... the pitch becomes before + r*size ... That is 170 of the 191 page-count refusals."
+`-Dp2w.pitchinline=1` moves the pitch into `w:line` and leaves `before` at zero.
+
+Built `340_bill_of_lading` with it and measured the space:
+
+```
+w:before sum   890.1 pt  ->  27.8 pt        (32x less space on the page)
+```
+
+And through Google:
+
+```
+SOURCE       1 page    footer y = 807.0
+ASLI         2 pages
+PITCHINLINE  1 page    footer y = 420.8     <- 386.2 pt too high
+```
+
+**The page count is fixed and the layout is destroyed.** One page, and the footer sits 386 pt above
+where the source drew it - nearly half a sheet. So `pitchinline` is not a fix either: it trades the
+defect the user reports most often (a second page) for the defect they report next (everything
+displaced), which is exactly what the user has said must not happen.
+
+## What the two results say together
+
+```
+zero every w:before      1 page, footer position never checked
+pitchinline              1 page, footer 386 pt too high
+as built                 2 pages, footer on page 2
+```
+
+The page count and the position are now shown to be separable, and neither of the two available
+levers gets both. That is the real shape of the problem: the engine's vertical model has one error
+that the page count reads (too much space) and another that the position reads (where the space
+starts). `pitchinline` fixes the first by removing the space entirely, which breaks the second.
+
+**The fix has to move the pitch into `w:line` and then place each paragraph with a `before` equal to
+its own offset from the previous line** - not zero, which is what `pitchinline` does today. That is
+the same one-line statement the section above reaches, now with a working half in the engine: the
+`w:line` half exists and is correct, the `w:before` half is set to 0 where it should be the
+difference.
+
+## Session close, this class - final
+
+```
+records on the engine in the tree   100  (25 scored, 0 clean, 75 refused)
+w:before sum > page height          43 of 75 refused documents
+levers measured and refused         13
+levers proven to remove the page     2   (zero every w:before; pitchinline) - both lose position
+engine changes built and reverted    1
+tools built                          1   (span-drift.py)
+```
+
+The class is not fixed. It is measured: the space-before values are absolute page positions written
+as gaps, they sum above the page height on 43 of 75 refused documents, the engine already has the
+correct `w:line` half behind a flag, and the missing half is the `before` that flag zeroes.
