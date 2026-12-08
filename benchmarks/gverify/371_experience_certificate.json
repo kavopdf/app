@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T12:09:39",
+ "at": "2026-12-08T18:27:20",
  "extra_pages": [
   {
    "page": 2,
@@ -14,89 +14,6 @@
   }
  ],
  "export": "371_experience_certificate.refused.pdf",
- "superseded": {
-  "name": "371_experience_certificate",
-  "status": "ok",
-  "rc": 1,
-  "at": "2026-12-08T10:17:15",
-  "passed": 36,
-  "total": 42,
-  "failed": [
-   "04_chars_missing",
-   "13_text_colours",
-   "17_matched_runs",
-   "18_displacement",
-   "45_char_accuracy",
-   "59_shape_anchor"
-  ],
-  "displacement": {
-   "med_dy": 2.9,
-   "worst_dy": 7.7,
-   "med_dx": -0.4,
-   "bad_pages": [
-    0
-   ],
-   "runs_matched": 16,
-   "pages": [
-    {
-     "page": 1,
-     "runs": 16,
-     "n_out": 7,
-     "budget": 2,
-     "every_run_out": false,
-     "worst_pt": 7.7,
-     "worst_over_tolerance": 3.38
-    }
-   ],
-   "n_out": 7,
-   "out_runs": [
-    {
-     "abs_pt": 7.7,
-     "dy": 7.7,
-     "size": 6.5,
-     "text": "This certificate is issued on request fo"
-    },
-    {
-     "abs_pt": 6.88,
-     "dy": 6.88,
-     "size": 8.5,
-     "text": "Date: 18 March 2024"
-    },
-    {
-     "abs_pt": 6.3,
-     "dy": 6.3,
-     "size": 8.5,
-     "text": "Place: Pune"
-    },
-    {
-     "abs_pt": 5.82,
-     "dy": 5.82,
-     "size": 8.0,
-     "text": "S. Mehta, Director - Human Resources"
-    },
-    {
-     "abs_pt": 4.61,
-     "dy": 4.61,
-     "size": 10.0,
-     "text": "We wish her success in her future endeav"
-    },
-    {
-     "abs_pt": 4.11,
-     "dy": 4.11,
-     "size": 10.0,
-     "text": "during the period of employment was sati"
-    },
-    {
-     "abs_pt": 3.61,
-     "dy": 3.61,
-     "size": 10.0,
-     "text": "She was found to be sincere, diligent an"
-    }
-   ]
-  },
-  "engine": "8f71d2d3e9039904",
-  "checks": "410325-1796723553"
- },
- "engine": "2f7bfc8ebb567e73",
- "checks": "410325-1796730979"
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796748388"
 }

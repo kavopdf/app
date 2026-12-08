@@ -2,7 +2,7 @@
  "name": "364_event_ticket",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T16:02:39",
+ "at": "2026-12-08T18:27:20",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -14,7 +14,7 @@
  ],
  "displacement": {
   "med_dy": 85.9,
-  "worst_dy": 242.8,
+  "worst_dy": 245.3,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -27,45 +27,45 @@
     "n_out": 20,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 242.77,
-    "worst_over_tolerance": 81.6
+    "worst_pt": 245.32,
+    "worst_over_tolerance": 82.46
    }
   ],
   "n_out": 20,
   "out_runs": [
    {
-    "abs_pt": 242.77,
-    "dy": 242.77,
+    "abs_pt": 245.32,
+    "dy": 245.32,
     "size": 8.5,
     "text": "WS24-4471-0082"
    },
    {
-    "abs_pt": 145.18,
-    "dy": 145.18,
+    "abs_pt": 147.73,
+    "dy": 147.73,
     "size": 6.5,
     "text": "Carry a photo ID. Children below 12 not "
    },
    {
-    "abs_pt": 137.73,
-    "dy": 137.73,
+    "abs_pt": 140.28,
+    "dy": 140.28,
     "size": 6.5,
     "text": "Terms: entry subject to security screeni"
    },
    {
-    "abs_pt": 130.07,
-    "dy": 130.07,
+    "abs_pt": 132.62,
+    "dy": 132.62,
     "size": 7.5,
     "text": "ANANYA RAO | DELEGATE | 12-14 SEP 2024"
    },
    {
-    "abs_pt": 108.84,
-    "dy": 108.84,
+    "abs_pt": 111.39,
+    "dy": 111.39,
     "size": 7.0,
     "text": "TEAR-OFF STUB"
    },
    {
-    "abs_pt": 103.07,
-    "dy": 103.07,
+    "abs_pt": 104.97,
+    "dy": 104.97,
     "size": 8.5,
     "text": "HALL 3 / GA"
    },
@@ -142,8 +142,8 @@
     "text": "WAREHOUSE SUMMIT 2024"
    },
    {
-    "abs_pt": 18.93,
-    "dy": -18.93,
+    "abs_pt": 17.03,
+    "dy": -17.03,
     "size": 11.0,
     "text": "WS24-4471-0082"
    },
@@ -155,6 +155,6 @@
    }
   ]
  },
- "engine": "a0b1b9d305c45a43",
- "checks": "410325-1796745373"
+ "engine": "cf218caa9b1a5164",
+ "checks": "410325-1796748388"
 }
