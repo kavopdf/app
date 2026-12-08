@@ -986,8 +986,8 @@
   "why": "reached 5 attempts without closing"
  },
  "regression:79_inr_indian_digit_grouping_table": {
-  "attempts": 2,
-  "last_attempt": "2026-12-08T07:14Z",
+  "attempts": 3,
+  "last_attempt": "2026-12-08T09:41Z",
   "state": "open"
  },
  "regression:price-list-2col-dense-right-aligned": {

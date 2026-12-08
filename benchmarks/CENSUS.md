@@ -11,11 +11,11 @@ that cannot work.
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
-| images-mostly-missing | 1 | 98.2% | Prakashan_Print_Fidelity_Handbook 98.2%@5 p9 |
+| images-mostly-missing | 1 | 85.4% | Prakashan_Print_Fidelity_Handbook 85.4%@5 p9 |
 | rules-not-tables | 3 | 60.6% | checkbox-acroform-08 59.4%@5 p1 |
 | text-missing | 13 | 79.0% | eq-matrix-05 25.8%@5 p1 |
 | annotations-present | 1 | 51.2% | 600_reviewed_invoice_with_annotati 51.2%@5 p1 |
-| none-identified | 100 | 1086.4% | 041122-Account_Opening_Form 98.7%@5 p9 |
+| none-identified | 100 | 1088.1% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -26,8 +26,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | dx | dy | explains | still >20pt |
 |---|---|---|---|---|---|
 | 041122-Account_Opening_Form | 98.65 | 38.6 | -39.4 | 1.0 | 70.0% |
-| Prakashan_Print_Fidelity_Handbook | 98.19 | -0.1 | 11.6 | 0.0 | 27.0% |
-| Account_Opening_Form_Fillable_fill | 97.62 | 3.1 | -17.3 | 2.0 | 66.0% |
+| Account_Opening_Form_Fillable_fill | 98.65 | 10.3 | -23.4 | 2.0 | 69.0% |
+| Prakashan_Print_Fidelity_Handbook | 85.4 | -0.1 | -84.8 | 1.0 | 23.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
 | checkbox-acroform-08 | 59.42 | 0.0 | 36.0 | 51.0 | 5.0% |
 | 601_fillable_admission_form | 52.39 | 0.0 | 26.9 | 15.0 | 8.0% |
@@ -37,23 +37,23 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | eq-fraction-03 | 31.83 | 1.0 | 0.0 | 1.0 | 0.0% |
 | table-inside-two-column-page | 30.72 | 0.0 | 0.0 | 0.0 | 0.0% |
 | text-held-twice-shadow-text | 29.15 | 0.0 | 0.0 | 0.0 | 28.0% |
-| price-list-2col-dense-right-aligne | 27.89 | 0.0 | 0.0 | 0.0 | 0.0% |
+| price-list-2col-dense-right-aligne | 27.89 | 0.0 | 9.6 | 7.0 | 0.0% |
 | marksheet-university-consolidated | 27.14 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 75_merged_header_cell_three_column | 26.77 | 0.0 | 0.0 | 0.0 | 0.0% |
 | eq-matrix-05 | 25.8 | -1.4 | -0.5 | 3.0 | 6.0% |
 | 03_stamp_vertical_90deg | 23.28 | 0.0 | 0.0 | 0.0 | 0.0% |
-| mobile-bill | 20.22 | 0.0 | 0.0 | 0.0 | 0.0% |
+| mobile-bill | 20.22 | 0.0 | -2.4 | 8.0 | 0.0% |
 | scan-receipt-07 | 20.0 | 0.0 | -0.5 | 47.0 | 0.0% |
-| itr-computation-with-slab-table | 17.16 | 0.0 | -2.9 | 9.0 | 0.0% |
+| itr-computation-with-slab-table | 17.08 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 71_invoice_space_aligned_no_rules | 14.32 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
-| hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 45.0 | 0.0% |
-| 365_recipe_card | 13.84 | 0.0 | 0.0 | 0.0 | 0.0% |
+| hand-note-ruled-01 | 14.23 | 0.0 | -0.5 | 43.0 | 0.0% |
+| 41_coloured_headings_white_bg | 14.14 | 0.0 | -1.9 | 17.0 | 0.0% |
+| 365_recipe_card | 13.84 | 0.0 | -3.8 | 2.0 | 0.0% |
 | 363_warranty_card | 13.29 | 0.0 | 0.0 | 0.0 | 0.0% |
 | price-list-right-aligned-amounts | 12.37 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 77_arabic_rtl_document | 11.57 | 0.5 | -1.4 | 9.0 | 2.0% |
+| 77_arabic_rtl_document | 11.57 | 0.5 | 63.4 | 6.0 | 9.0% |
 | bus-timetable-station-left-times-r | 11.4 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 33_sans_nondefault_body | 10.73 | 0.0 | 0.0 | 0.0 | 1.0% |
+| 33_sans_nondefault_body | 10.73 | 0.0 | 0.0 | 0.0 | 6.0% |
 | marksheet-subject-left-marks-right | 10.71 | 0.0 | 0.0 | 0.0 | 0.0% |
 
 
@@ -61,7 +61,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| Prakashan_Print_Fidelity_Handbook | 98.19 | 9 | 300 | 33 | 23231 | 10999 | 1280 | 316 |
+| Prakashan_Print_Fidelity_Handbook | 85.4 | 9 | 300 | 33 | 23231 | 10999 | 1280 | 316 |
 
 ## rules-not-tables (3 documents)
 
@@ -100,7 +100,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
 | 041122-Account_Opening_Form | 98.65 | 9 | 1 | 1 | 48837 | 48573 | 2534 | 659 |
-| Account_Opening_Form_Fillable_fill | 97.62 | 7 | 1 | 1 | 48936 | 48649 | 2534 | 659 |
+| Account_Opening_Form_Fillable_fill | 98.65 | 9 | 1 | 1 | 48936 | 48649 | 2534 | 659 |
 | one-page-rotated-180-degrees | 81.64 | 2 | 0 | 0 | 1951 | 1923 | 42 | 59 |
 | 601_fillable_admission_form | 52.39 | 1 | 0 | 0 | 562 | 545 | 13 | 0 |
 | 360_restaurant_menu | 50.18 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
@@ -113,11 +113,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 75_merged_header_cell_three_column | 26.77 | 1 | 0 | 0 | 743 | 785 | 21 | 48 |
 | 03_stamp_vertical_90deg | 23.28 | 1 | 0 | 0 | 1611 | 1467 | 23 | 108 |
 | mobile-bill | 20.22 | 1 | 0 | 0 | 1659 | 1553 | 221 | 101 |
-| scan-receipt-07 | 20.0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
-| itr-computation-with-slab-table | 17.16 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
+| scan-receipt-07 | 20.0 | 1 | 1 | 1 | 0 | 336 | 0 | 0 |
+| itr-computation-with-slab-table | 17.08 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 71_invoice_space_aligned_no_rules | 14.32 | 1 | 0 | 0 | 1441 | 1464 | 2 | 58 |
+| hand-note-ruled-01 | 14.23 | 1 | 1 | 1 | 0 | 427 | 0 | 0 |
 | 41_coloured_headings_white_bg | 14.14 | 1 | 0 | 0 | 1031 | 997 | 2 | 24 |
-| hand-note-ruled-01 | 13.88 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | 365_recipe_card | 13.84 | 1 | 1 | 1 | 891 | 851 | 1 | 24 |
 | 363_warranty_card | 13.29 | 1 | 0 | 0 | 1093 | 1067 | 222 | 16 |
 | price-list-right-aligned-amounts | 12.37 | 1 | 0 | 0 | 2473 | 2320 | 42 | 152 |
