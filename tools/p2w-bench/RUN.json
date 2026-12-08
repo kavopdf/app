@@ -1,12 +1,10 @@
 {
- "agents": [],
- "attempts": 4,
- "class": "35_four_typefaces_one_page",
- "docs_improved": 0,
- "ended": "19:05",
- "ended_ts": 1796736942.1496153,
+ "started": "19:16",
+ "started_ts": 1796737596.559647,
+ "ended": null,
+ "ended_ts": null,
+ "attempts": 0,
  "kept": 0,
- "started": "18:21",
- "started_ts": 1796734297.284193,
- "window_for_claim": 1796734297.284193
+ "agents": [],
+ "docs_improved": 0
 }
