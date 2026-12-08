@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "relay: table-top patch landed at 3f6f45a6d, writing report",
-  "fixer_doing_since": 1796744702.4863575,
   "fixer_engine_at_claim": "cc0e28669",
   "fixer_last_beat": 1796744702.486358,
-  "fixer_started": 1796744713.9310775,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
