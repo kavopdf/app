@@ -426,3 +426,65 @@ line arithmetic, and both errors are consistent with each other until the page o
 3. Then measure the corpus. If the pitch was the only error, most of the 58 refusals close in
    one build - and this is the first time in this session that the class has a cause that
    predicts that.
+
+## The line-rule hypothesis, REFUTED in the same hour
+
+The root cause above said `w:line="13" w:lineRule="exact"` is a box Google discards. Converted
+all 36 paragraphs in `340_bill_of_lading` to `w:line="240" w:lineRule="auto"` (240 twentieths of
+a point = 12 pt, the source's own pitch) and round-tripped through Google:
+
+```
+SOURCE      1 page
+ASLI        2 pages
+FIX auto    2 pages
+```
+
+And the drift is **byte-for-byte identical** to the unfixed render:
+
+```
+BILL OF LADING                 10.56   (was 10.56)
+Shreeji Logistics              19.85   (was 19.85)
+SHIPPER                        31.59   (was 31.59)
+SHREEJI LOGISTICS              44.57   (was 44.57)
+Plot 14, Chakan                57.50   (was 57.50)
+```
+
+Not one point moved. So `w:line` and `lineRule` are not the lever either - Google lays the same
+pitch whatever they say.
+
+## And the font size is not the lever
+
+```
+source font sizes  [5.5, 6.0, 6.5, 7.0, 9.0, 11.0]
+render font sizes  [5.5, 6.0, 6.5, 7.0, 9.0, 11.0]
+docx w:sz          [1.0, 5.5, 6.0, 6.5, 7.0, 9.0, 11.0]
+```
+
+Identical. Same glyphs, same size, laid at roughly double the pitch.
+
+## What that leaves
+
+The text is the right size, the line rule does nothing, and the pitch is still doubled. The only
+remaining per-paragraph quantity Google charges 1:1 is **`w:before`**, and this document writes
+one paragraph per text span - 36 of them. If Google charges each paragraph its own line box at
+about 1.18 em *in addition to* the space-before, then 36 paragraphs at a 6.5-11 pt font is where
+232 pt of extra height lives, and `lineRule="exact"` was the engine's way of saying "do not do
+that" - which is exactly what Google ignores.
+
+**The next measurement is therefore: how much does one empty paragraph cost in Google, and does
+removing `w:before` from the spans inside a line bring the pitch back.** That is one document
+and two builds, and it is the first question in this file that has not already been answered no.
+
+## Honest tally for this class, end of session
+
+```
+footer gap        proven on 33_sans (5826 -> 1572 = 1 page, footer exact)
+line rule         refuted on 340 (identical drift after the change)
+font size         refuted on 340 (identical sizes)
+white rectangle   refuted (present in a 1-page render too)
+footer as body    refuted (real footer part gave 2 pages)
+```
+
+Five levers, one proven, four refused with numbers. The class is not solved and the next run
+starts from "one paragraph costs about 12 pt more than the source's pitch" rather than from
+any of the five.
