@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-08T07:20:45",
+ "at": "2026-12-08T20:09:00",
  "extra_pages": [
   {
    "page": 2,
    "words": 52,
    "chars": 244,
    "drawings": 1,
-   "images": 2
+   "images": 0
   }
  ],
  "export": "text-held-twice-shadow-text.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

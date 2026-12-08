@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 5,
  "want": 3,
- "at": "2026-12-08T07:20:51",
+ "at": "2026-12-08T20:09:00",
  "extra_pages": [
   {
    "page": 4,
@@ -21,6 +21,6 @@
   }
  ],
  "export": "very-long-single-column-table.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

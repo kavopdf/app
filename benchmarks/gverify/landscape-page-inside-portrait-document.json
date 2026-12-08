@@ -3,31 +3,31 @@
  "status": "page_count_refused",
  "pages": 6,
  "want": 3,
- "at": "2026-12-08T07:20:13",
+ "at": "2026-12-08T20:08:13",
  "extra_pages": [
   {
    "page": 4,
    "words": 1,
    "chars": 1,
    "drawings": 1,
-   "images": 1
+   "images": 0
   },
   {
    "page": 5,
    "words": 155,
    "chars": 817,
    "drawings": 1,
-   "images": 0
+   "images": 3
   },
   {
    "page": 6,
    "words": 11,
    "chars": 34,
    "drawings": 1,
-   "images": 3
+   "images": 0
   }
  ],
  "export": "landscape-page-inside-portrait-document.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

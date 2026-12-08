@@ -3,24 +3,24 @@
  "status": "page_count_refused",
  "pages": 4,
  "want": 2,
- "at": "2026-12-08T07:14:22",
+ "at": "2026-12-08T20:07:33",
  "extra_pages": [
   {
    "page": 3,
    "words": 222,
    "chars": 1130,
    "drawings": 22,
-   "images": 0
+   "images": 3
   },
   {
    "page": 4,
    "words": 16,
    "chars": 61,
    "drawings": 1,
-   "images": 3
+   "images": 0
   }
  ],
  "export": "form16-part-b.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }

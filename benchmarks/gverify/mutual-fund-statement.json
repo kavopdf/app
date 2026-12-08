@@ -3,24 +3,24 @@
  "status": "page_count_refused",
  "pages": 4,
  "want": 2,
- "at": "2026-12-08T07:20:16",
+ "at": "2026-12-08T20:08:18",
  "extra_pages": [
   {
    "page": 3,
    "words": 231,
    "chars": 1243,
    "drawings": 27,
-   "images": 0
+   "images": 17
   },
   {
    "page": 4,
    "words": 18,
    "chars": 77,
    "drawings": 1,
-   "images": 17
+   "images": 0
   }
  ],
  "export": "mutual-fund-statement.refused.pdf",
- "engine": "b9590f6595cb44ad",
- "checks": "410325-1796713060"
+ "engine": "8ed6314ca0c29f8c",
+ "checks": "410325-1796759604"
 }
