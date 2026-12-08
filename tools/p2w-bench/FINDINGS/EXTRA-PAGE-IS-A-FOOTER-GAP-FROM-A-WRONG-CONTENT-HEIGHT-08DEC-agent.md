@@ -550,3 +550,59 @@ accumulates over the page.
 3. Subtract it from every `w:before` in the writer and re-run `span-drift.py` on
    `340_bill_of_lading`. The target is a per-line drift near zero and one page, and both are now
    in reach with one number.
+
+## The one number that was missing, and the exact relationship
+
+The `before=0` render answers it without another build. Google's own advance, with every
+space-before removed:
+
+```
+NO-before render          SOURCE
+y= 11.06  size 11.0       y= 44.00  size  9.0
+y= 20.85  size  7.0  +9.79   y= 56.00  size  7.0  +12.00
+y= 32.99  size  5.5 +12.14   y= 71.00  size  5.5  +15.00
+y= 46.42  size  7.0 +13.43
+```
+
+Two facts, both exact:
+
+1. **The page top is 11.06 pt.** Content cannot start above it.
+2. **`render_y = 11.06 + before_pt`, to the hundredth.** Check it against the original render:
+   `before="870"` = 43.5 pt, and 11.06 + 43.5 = **54.56** - which is exactly where the original
+   render put `BILL OF LADING`. With `before="0"`, 11.06 + 0 = **11.06** - also exact.
+
+So `w:before` is charged 1:1 and the whole vertical position of every paragraph is
+`11.06 + its own before`. The engine writes `before` as the source gap measured from the
+previous line's **bottom in its own model**, and its model's line advance is smaller than
+Google's, so each paragraph's before is a few points too large and the error accumulates down
+the page - 10.56 pt at the first line, 232 pt by the footer.
+
+And Google's advance is *smaller* than the source pitch, not larger:
+
+```
+Google advance   9.79  12.14  13.43
+Source pitch    12.00  15.00
+```
+
+which is why zeroing `before` collapses the body upward instead of laying it correctly: the
+before values are doing the work the source's pitch needs, they are just measured from the wrong
+baseline.
+
+## The correction, stated as arithmetic
+
+For each paragraph, with `prev_y` the previous paragraph's source origin and `advance` the
+render's own advance for that line:
+
+```
+before_pt = source_y - prev_y - advance
+before_tw = round(before_pt * 20)
+```
+
+and for the first paragraph `before_pt = source_y - 11.06`. The engine already has
+`source_y` and `prev_y`; `advance` is the only value it does not have, and it is readable from a
+`before=0` render of the same document, or derivable from the font size once two sizes are
+calibrated.
+
+**This is the general rule the user asked for** - it is arithmetic on the PDF's own geometry, it
+has no document-specific constant except the 11.06 pt page top, and that one is a property of the
+renderer, not of any document.
