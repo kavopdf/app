@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 12:00 → running IST · 0 min**
+**08 Dec 2026 · slot 12:00 → running IST · 46 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,8 +19,8 @@
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
+| Check-instances passing | **2021** of 2275 (88.8%) on 53 documents |
+| Check-instances still failing | **254** |
 | Kept attempts vs documents clean | **7** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -32,8 +32,7 @@
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
 | Regressions | **61** (a rise over 0.05 on share5) — price-list-2col-dense-right-aligned, salary-slip-factory-wages, 360_restaurant_menu |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **53** scored re-measured on this engine (b9590f6595cb44ad) - every row was measured on `c2fefda5ae0065bf` (53 of 53), newest 2026-12-08T06:01:26. **0** of the 53 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 53 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **53** re-measured on this engine - **0** of the 53 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **191** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **42** — improved, not fixed |
@@ -42,10 +41,45 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Two patches were in hand and neither landed.
+>
+> The first was the 07 Dec costed attempt 2, `deficitTw <= 84` on the cell fill. It is refuted on
+> evidence: the 07 Dec finding costs it on the reading that `360_restaurant_menu` triggers at 90-98 tw,
+> and dumped from the engine's own guard on today's tree 360 triggers at 40 / 71 / 73 / 74 / 85. The
+> 90-98 population no longer exists, so the bound excludes two cells of 360 and nothing else. Full
+> corpus, 244 converted and 243 scored: 1 better, 4 worse, 238 unchanged.
+>
+> The second was the cell fill carried in `w:after` instead of `w:before`, and it is worth 15 documents.
+> `before + LINE_BASE*box` is the baseline's distance from the row's top edge, so `before = rowHeight -
+> box` does not fill the row, it parks the cell's text at the foot and discards the page's measured
+> baseline. `w:after` adds the same twips to the content height, which is what the row is laid at, and
+> adds nothing to the baseline. Measured on a 17-document probe, one JVM each: 15 better, 1 worse.
+> price-list-2col 27.89 to 2.69, bus-timetable 11.40 to 0.27, payslip 10.47 to 0.39, 35_four 9.10 to
+> 2.22, 73_marksheet 7.95 to 0.00, 79_inr 7.77 to 0.78, 74_balance 4.80 to 0.03, 16_right 3.83 to 0.00,
+> 362 0.82 to 0.03, 36 4.91 to 0.00, 33_sans 10.73 to 4.73, 75_merged 26.77 to 13.72, 370 7.63 to 6.94,
+> 360 50.18 to 43.75.
+>
+> `regress.py --check` refuses it on one document: `68_journal_wide_table_spanning` 5.29 to 9.60.
+>
+> No per-cell shape separates 68 from the rest. Its cells are rowTw=380 before=295 box=11 deficit=74,
+> identical to 16's second population (before=294 box=12 deficit=74) and to 360's (before=294/295
+> box=31/33 deficit=73/74), and the fill helps those two and hurts 68. What separates them is structure:
+> 68's table spans pages, so its row heights are a sum that has to be exact, where a single-page table
+> can lean on the page's own baseline. That is one guard for the next run.
+>
+> `365_recipe_card` was pinned separately and is a different construct: instrumented, its 12 rows are
+> rung rows (rowH=300 pitch=300 laidShort=300 rungRepairs=true), and with the rung off it returns to
+> 0.02 exactly, the whole +13.82. The rung is not revertible - ROW_RUNG_UNDER_TW = 0 is 4 better and 63
+> worse corpus-wide - and this run re-confirmed 4 of those 63 (79_inr, 35_four, bus-timetable, 362) at
+> their exact published values. The `w:after` patch does not touch 365 at all.
+>
+> Four attempts were made on three rows: 79_inr 2 of 5, 35_four 1 of 5, 365_recipe 1 of 5. No row
+> closed, none was skipped, 277 remain.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -127,11 +161,13 @@
 > **Row 1 of `pending.py` was worked. One patch was built, measured on the whole corpus, and refused by the
 > gate. Nothing was kept. One finding was committed and pushed (`2856cbe14`).**
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **19 min ago** |
+| Measured | **28 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -146,13 +182,29 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:00 → running · 0 min |
+| Slot window | 12:00 → running · 46 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 198 |
+| Longest silence | **11.8 min** — from 12:32:28, after `attempt2 rebuild on corpus engine` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **24 min of 45 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **5 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **33 min** | `#################` |
+| other - not attributed to a tool | **3 min** | `##` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `applying 18disp cell-before->after patch`
+- `baseline released (forced)`
+- `attempt2: deficitTw<=84, full corpus rebuild`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -165,7 +217,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 279 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 277 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
