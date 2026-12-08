@@ -960,7 +960,9 @@ def collect():
     # 0c. THE DOCUMENTS NOBODY CAN SEE. A page-count refusal is excluded from every clean count, so
     #     it is invisible in the one number the pipeline steers by; a .txt with no applicable check is
     #     the same. Together they are 16 documents that no other section of this list reaches.
-    # THE PAGE-COUNT CLASS IS A RENDERER LIMIT, NOT WORK. Decided 08 Dec.
+    # THE PAGE-COUNT CLASS IS WORK. It was called a renderer limit on 08 Dec and that was wrong:
+    # the scoped auto construct (6fc88ecea) closed the page on 14 of 14 refusals re-measured, 3 of
+    # them CLEAN, and moved 0 of 243 on the LibreOffice leg. The store is stale, not the class.
     #
     # Twelve levers were measured against the real renderer that day and none of them closes a
     # page: Google lays a line at w:before plus ITS OWN line height, and its own line height is a
@@ -1514,11 +1516,12 @@ def main(argv):
     # keeps curing. It is printed with its count and the reason it is not work.
     if _PAGE_COUNT_LIMIT:
         print("")
-        print("  %d document(s) are page-count refusals - a RENDERER LIMIT, not work. Google lays a"
+        print("  %d document(s) still carry a page-count refusal in the store. This is NOT a"
               % len(_PAGE_COUNT_LIMIT))
-        print("  line at w:before plus its own line height, and that height is a floor the .docx")
-        print("  cannot reach below. Twelve levers measured 08 Dec, none closes a page. See")
-        print("  FINDINGS/DECISION-page-count-class-accepted-as-renderer-limit-08DEC-agent.md.")
+        print("  renderer limit: the scoped auto construct (6fc88ecea) closed the page on 14 of 14")
+        print("  refusals re-measured 08 Dec, 3 of them CLEAN. The store is stale until")
+        print("  refresh-all.sh runs; re-measure before calling any of them refused. See")
+        print("  FINDINGS/08DEC-SCOPED-AUTOPAGE-PAGE-COUNT-AND-ONE-DOCUMENT-CLEAN-fixer.md.")
     if _n_skipped:
         print("")
         print("  %d row(s) SKIPPED by the skip rule and not counted above. They stay in"

@@ -13,39 +13,76 @@ That is the whole job. Everything below this charter is a means to it, and any m
 document towards 99% is wasted time however tidy it looks.
 
     corpus      244 PDFs
-    today       0 clean of 53 scored in Google;  233 clean of 244 in txt
+    today       3 clean of 53 scored in Google (14 of 190 refusals now score);  233 clean of 244 in txt
     the gap     244 documents, and they are the reason this exists
 
-## READ THIS FIRST: WHAT WAS MEASURED ON 08 DEC, SO YOU DO NOT REPEAT IT
+## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
-The agent spent 08 Dec measuring the page-count class against the real renderer. Twelve
-levers were tried and every one was measured, most of them through a real Drive round-trip
-(docx -> Google Doc -> PDF export -> page count). **None of them closes a page.** Read
-`FINDINGS/DECISION-page-count-class-accepted-as-renderer-limit-08DEC-agent.md` before you
-touch `w:before`, `w:line`, `docGrid`, `w:trHeight` or the page scale.
+**Corrected 08 Dec, 14:55, by measurement.** The section below this one used to say the page-count
+class was a renderer limit and told the fixer not to spend a run on it. That was wrong, and this
+run measured it wrong.
 
-**THE CLASS IS ACCEPTED AS A RENDERER LIMIT. DO NOT SPEND ANOTHER RUN ON IT.**
+The twelve levers were all measured **document-wide**, and every one of them was refused for the
+same reason: a page that was never in danger paid the same price as one that was. `autoflow` moved
+183 of 233 documents by a median -4.96 on the LibreOffice score; `pitch-in-line` moved 48 of 49 by
+-25.18. Both fix Google. Both wreck the LO leg. That is a scoping failure, not a renderer floor.
 
-Why, in one line: Google lays a line at `w:before` plus **its own** line height, and its own
-line height is a floor the .docx cannot reach below. The source draws a pitch tighter than
-that floor on these documents, so the page cannot be the same height in Google at any setting.
+**The construct, scoped to the page, landed at `6fc88ecea`.** `w:line="240" w:lineRule="auto"` with
+`before' = before + line - 1.15 em` reaches a line box the exact construct cannot, and LibreOffice
+lays `before' + 1.15 em = before + line`, so the pitch is unchanged for the reader that honours it.
+`DocxWriter` now applies it to ONE page when that page's own written height plus the excess Google
+will lay exceeds the paper (`ctx.autoPage`, `googleLineExcessTw`).
 
-What was tried, and what Google did with it:
+Measured, whole corpus, 244 converted / 243 scored:
 
-- `w:line` exact with a real value - ignored, it lays its own line height
-- `w:line` auto / a multiple - a multiple of its own face metric, not ours
-- `w:line` raised toward natural - pays back 12.3 pt of 48.1
+```
+share5 moved on the LO leg:   0 of 243  - not one document, up or down
+docx carrying the construct:  121 of 244
+regress.py --check:           PASS, both formats, no document worse
+```
+
+Google, real Drive round-trip, **14 refused documents re-measured**:
+
+```
+19_hanging_indent_txtpos            2 pages refused -> 42/42 PASS
+18_centred_heading_left_body        2 pages refused -> 42/42 PASS
+26_footnote_marker_bottom_note      2 pages refused -> 42/42 PASS
+41_coloured_headings_white_bg       36/42 -> 41/42
+24_address_block_indents            2 pages refused -> 41/42
+16_right_aligned_amounts            2 pages refused -> 38/42
+22_invoice_four_columns             2 pages refused -> 38/42
+17_three_column_widths              2 pages refused -> 37/42
+25_signature_block_underscores      2 pages refused -> 37/42
+72_bank_statement_no_rules          2 pages refused -> 37/42
+73_marksheet_subject_marks_grade    2 pages refused -> 37/42
+79_inr_indian_digit_grouping_table  2 pages refused -> 36/42
+35_four_typefaces_one_page          2 pages refused -> 36/42
+33_sans_nondefault_body             2 pages refused -> 36/42
+```
+
+**14 of 14 stopped being refused and started being scored. 3 of 14 are CLEAN.** A refused document
+scores nothing; a scored one is work that can be finished.
+
+### What the class still is not
+
+* The **stamp family** (16 of the 190) is a different defect and `365_recipe_card` is still two
+  pages. Its overflow is a table row and an image, not accumulated line drift, and the line box is
+  not its lever.
+* `GOOGLE_LINE_EM = 1.18` is one face on one document. Where a face's real box is under 1.18 the
+  test over-predicts and rewrites a page that did not need it - free on the LO leg as measured, not
+  free in principle.
+* The corpus-wide Google number still needs `refresh-all.sh`; 14 of 190 are measured here.
+
+### The levers that WERE measured and are still refused document-wide
+
+Kept, because a future run will be tempted by them:
+
+- `w:line` raised toward natural, document-wide - pays back 12.3 pt of 48.1, and the LO leg refuses
 - `w:before` removed by the shave - 0 pt of 48.1, measured -3.3 (the page moved the wrong way)
 - `docGrid type="lines"` - **ignored, output identical to the hundredth of a point**
 - `w:trHeight` - stored, not honoured as a height
-- anchored shapes - rasterised and painted at their coordinates
 - whole-page scale x0.95 and x0.93 - 23.85 pt and 30 pt of the 124 pt needed
 - footer gap corrected by the measured drift - still two pages
-
-The ledger work is done and it is honest: the measuring pass now charges the reader's line
-height and reports the real overflow (`overTw=866` on `16_right_aligned_amounts_txtpos`,
-against the 838 twips Google actually overflows by). The shave then fires and removes 962
-twips. Google's page does not move. That is the measurement, not an opinion.
 
 ### What landed on 08 Dec, and what it cost
 
