@@ -2420,3 +2420,55 @@ this file can assert is where the decision is made, which it now knows: `DocxWri
 `anchorBox` now prints its caller under `-Dp2w.debugAnchorSite`. It is six lines, it is behind a flag,
 it costs nothing when the flag is unset, and it answered in one run a question that four code reads got
 wrong. Any future question of the form "which of these nine call sites fired" is now one command.
+
+## The page-box fix was built and REFUTED too - fifth patch, fifth revert
+
+The previous section proposed computing `landY` and `thisBoxBottom` from the page's own box
+(`first.bottom - first.y`) rather than the flow's `lineTw`/`linePt`. Written at `flowRow` only (the
+string appears twice in the file - once in `flowRow`, once in `flowFromBox` - so the edit was
+line-targeted), built clean (7 s), measured:
+
+```
+newsletter-3col-header-footer   pages=1  paragraphs=79
+
+before the fix   w:drawing=8  wps:txbx=4  behindDoc=8
+after  the fix   w:drawing=8  wps:txbx=4  behindDoc=8
+target           w:drawing=6  wps:txbx=0  behindDoc=6
+```
+
+Nothing moved. Reverted. The `-Dp2w.debugAnchorSite` instrumentation survived (it is in the previous
+commit) and the failed arithmetic is gone - verified: `debugAnchorSite` present, `pageLinePt` absent.
+
+## Five patches, five reverts - and what that means about the next step
+
+```
+1  column test              built, 20 paragraphs, still 2 pages
+2  pinning top              built, no change        no-op (LINE_FACTOR == AUTO_LINE_EM)
+3  pinning all three tests  built, no change        no-op (same)
+4  landY from page box      built, no change
+5  landY + thisBoxBottom    built, no change        (this one)
+```
+
+The one measurement that DID work was `-Dp2w.debugAnchorSite`, which named `flowRow:3865` in one run
+after four code reads had named three other places. So the next step is not another arithmetic guess:
+it is to print, at that call site, the four numbers the two tests compare - `landY`, `first.y`,
+`thisBoxBottom`, `prevBoxTop` - under both modes, and see which one differs and by how much.
+
+That print is the same shape as the one that worked, it is behind a flag, and it will answer the
+question the way the last one did. Until it exists, this file should not propose a sixth patch.
+
+## Final state of the class, end of session
+
+```
+the lever        -Dp2w.lineRule=auto
+its value        23 of 34 refused documents improve in Google, 0 worse, 0 of 4 passing broken
+its cost         2 anchored wps:txbx on newsletter-3col-header-footer (header + footer rows)
+the call site    flowRow:3865, the ZERO_GAP_ANCHOR block          MEASURED
+the four numbers NOT yet printed; that is the next step
+default          unchanged
+instrumentation  -Dp2w.debugAnchorSite stays; it is what worked
+```
+
+The class is not fixed and the flag cannot land. What is better than at the start of the session: the
+lever exists and is valued at 23 of 34, the construct it costs is named, the exact call site is
+measured rather than guessed, and there is a debug flag that answers "which caller fired" in one run.
