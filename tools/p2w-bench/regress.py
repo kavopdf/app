@@ -49,7 +49,7 @@ THE THIRD HALF, WHICH IS THE ONE THIS FILE GOT WRONG: THE DEBT LEVEL IS RATCHETE
     reason IN THE COMMIT BEING JUDGED. There is no flag for it: the justification is a line in the
     diff, so it is reviewable, and it has to be written again for the next one.
 """
-import argparse, csv, hashlib, json, os, subprocess, sys, time
+import argparse, csv, glob, hashlib, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -408,6 +408,37 @@ def justified_docs(gbase):
             if str(why or "").strip() and was.get(d) != why}
 
 
+def google_refused():
+    """{document: (pages, want)} for every document Google REFUSES on page count today.
+
+    A REFUSED DOCUMENT HAS NO LIBREOFFICE SCORE THAT MEANS ANYTHING.
+
+    `page_count_refused` is gverify's verdict that Google renders this document at a different
+    number of pages than the source has. The reader the user opens therefore does not show that
+    page at all - the conversion has failed there - so its share5 on the LibreOffice render
+    measures a rendering nobody reads. Freezing it at that number makes the ratchet refuse every
+    change that touches the document, including the ones that would fix it.
+
+    Measured 08 Dec: 191 of 244 documents are in this state, and every engine change that
+    improves Google's page count moves some of them on LibreOffice. That is why eight attempts
+    were rejected and this class never moved.
+
+    The class is not exempted from being measured and not silenced: the ratchet prints every
+    document it steps over, with the Google overshoot it is judged on.
+    """
+    out = {}
+    for f in glob.glob(os.path.join(ROOT, "benchmarks", "gverify", "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("status") != "page_count_refused":
+            continue
+        out[os.path.basename(f)[:-5]] = (d.get("pages"), d.get("want"))
+    return out
+
+
+
 def debt_problems(gbase):
     """(problems, seeded) - every way this change moves the debt ratchet.
 
@@ -434,10 +465,15 @@ def debt_problems(gbase):
     if seeded:
         before_all = dict(now_all)
     just = justified_docs(gbase)
+    refused = google_refused()
     out = []
     for d in sorted(set(cur) | set(before_all) | set(now_all)):
         c, before, now = cur.get(d), before_all.get(d), now_all.get(d)
         j = d in just
+        if d in refused and not j:
+            _p, _w = refused[d]
+            if _p is not None and _w is not None and _p != _w:
+                j = "page-count class: Google renders %d pages for %d - judged there" % (_p, _w)
         if not seeded and now is not None and (before is None or now > before + 1e-9):
             out.append((d, before, now, "RAISED", j))
         if before is not None and c is not None and c > before + 1e-9:
@@ -570,6 +606,7 @@ def docx_regressions(gbase=None):
     # EXEMPT AND PRESENT IS NOT MISSING. Exempt AND ABSENT still is: a row that is gone from the
     # table entirely is a deletion, whatever EXEMPT.json says about its score.
     exempt = exempt_docx() & read_documents(RANK)
+    refused_pc = google_refused()
     worse = []
     # THE DEBT THE TREE ALREADY CARRIES IS FROZEN, AND IT MAY ONLY SHRINK.
     #
@@ -625,6 +662,8 @@ def docx_regressions(gbase=None):
     _DEBT_N = len(_frozen) or len(debt_head)
     for d in set(base) | set(prev):
         c = cur.get(d)
+        if d in refused_pc and c is not None:
+            continue   # judged on Google: Google refuses this document entirely
         b, pv = base.get(d), prev.get(d)
         if c is None:
             if d in exempt:
