@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render": "/scratch/tmp/lo-one-q0pvw4wg/08_two_overlapping_stamps.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-lf8v0p1s/08_two_overlapping_stamps.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
     "35_rotation"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,42 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -0.5,
-        "worst_dy": 88.4,
+        "worst_dy": 2.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 29,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 25,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 88.39,
-            "worst_over_tolerance": 31.57
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 88.39,
-            "dy": -88.39,
-            "size": 8.0,
-            "text": "Sri Lakshmi Fabrics  \u2022  Receipt SLF/PR/2"
-          },
-          {
-            "abs_pt": 88.39,
-            "dy": -88.39,
-            "size": 8.0,
-            "text": "Page 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -282,5 +256,5 @@
   },
   "document": "08_two_overlapping_stamps",
   "source_file": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render_file": "/scratch/tmp/lo-one-q0pvw4wg/08_two_overlapping_stamps.pdf"
+  "render_file": "/scratch/tmp/lo-one-lf8v0p1s/08_two_overlapping_stamps.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/48_form_coloured_border_coloured_values.pdf",
-  "render": "/scratch/tmp/lo-one-ts70di8e/48_form_coloured_border_coloured_values.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-iv1jwxs6/48_form_coloured_border_coloured_values.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 164.9,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 33,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 33,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 164.89,
-            "worst_over_tolerance": 58.89
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 164.89,
-            "dy": -164.89,
-            "size": 8.0,
-            "text": "Kaveri Grameena Bank  \u2022  Account opening"
-          },
-          {
-            "abs_pt": 164.89,
-            "dy": -164.89,
-            "size": 8.0,
-            "text": "Page 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -281,5 +254,5 @@
   },
   "document": "48_form_coloured_border_coloured_values",
   "source_file": "/scratch/work/p2w/corpus/48_form_coloured_border_coloured_values.pdf",
-  "render_file": "/scratch/tmp/lo-one-ts70di8e/48_form_coloured_border_coloured_values.pdf"
+  "render_file": "/scratch/tmp/lo-one-iv1jwxs6/48_form_coloured_border_coloured_values.pdf"
 }

@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/20_numbered_list_separate_column_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-tfsp8vi5/20_numbered_list_separate_column_txtpos.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-erh0m84o/20_numbered_list_separate_column_txtpos.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,179 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -17.7,
-        "worst_dy": 17.8,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 33,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 33,
-            "n_out": 24,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 17.79,
-            "worst_over_tolerance": 5.08
-          }
-        ],
-        "n_out": 24,
-        "out_runs": [
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "1."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "2."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "3."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "4."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "6."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "7."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "5."
-          },
-          {
-            "abs_pt": 17.79,
-            "dy": -17.79,
-            "size": 10.0,
-            "text": "8."
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "instruction facility or through the NACH"
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "account may be classified as dormant at "
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "communicated to the depositor by registe"
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "payment of a fee of one hundred rupees a"
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "closure before the said period shall att"
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "subject to the production of the passboo"
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "shall be referred to arbitration as prov"
-          },
-          {
-            "abs_pt": 17.77,
-            "dy": -17.77,
-            "size": 10.0,
-            "text": "Instalments falling due on a holiday may"
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "The depositor shall remit the monthly in"
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "A rebate of five rupees per instalment s"
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "Default in payment of three consecutive "
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "The depositor may close the account afte"
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "The company reserves the right to alter "
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "Nomination is mandatory at the time of o"
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "Loan against deposit to the extent of se"
-          },
-          {
-            "abs_pt": 17.71,
-            "dy": -17.71,
-            "size": 10.0,
-            "text": "All disputes arising out of this scheme "
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 38.6,
-      "render": 38.7,
+      "render": 38.6,
       "ok": true
     },
     "25_invisible_text": {
@@ -233,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -413,5 +254,5 @@
   },
   "document": "20_numbered_list_separate_column_txtpos",
   "source_file": "/scratch/work/p2w/corpus/20_numbered_list_separate_column_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-tfsp8vi5/20_numbered_list_separate_column_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-erh0m84o/20_numbered_list_separate_column_txtpos.pdf"
 }

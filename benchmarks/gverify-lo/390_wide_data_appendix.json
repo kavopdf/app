@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/390_wide_data_appendix.pdf",
-  "render": "/scratch/tmp/lo-one-wb8z38ho/390_wide_data_appendix.pdf",
+  "render": "/scratch/tmp/lo-one-hyyrwhjl/390_wide_data_appendix.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "66_table_cell_width"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.5,
-        "worst_dy": 6.4,
+        "worst_dy": 2.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,27 +66,15 @@
           {
             "page": 1,
             "runs": 403,
-            "n_out": 401,
+            "n_out": 399,
             "budget": 21,
             "every_run_out": false,
-            "worst_pt": 6.39,
-            "worst_over_tolerance": 3.04
+            "worst_pt": 2.49,
+            "worst_over_tolerance": 1.32
           }
         ],
-        "n_out": 401,
+        "n_out": 399,
         "out_runs": [
-          {
-            "abs_pt": 6.39,
-            "dy": -6.39,
-            "size": 6.0,
-            "text": "Below detection limit reported as < 0.01"
-          },
-          {
-            "abs_pt": 4.79,
-            "dy": -4.79,
-            "size": 6.0,
-            "text": "Units: Temp C, Cond uS/cm, TDS mg/L, Tur"
-          },
           {
             "abs_pt": 2.49,
             "dy": 2.49,
@@ -314,6 +302,18 @@
             "dy": 2.49,
             "size": 5.4,
             "text": "35.88"
+          },
+          {
+            "abs_pt": 2.49,
+            "dy": 2.49,
+            "size": 5.4,
+            "text": "24.65"
+          },
+          {
+            "abs_pt": 2.49,
+            "dy": 2.49,
+            "size": 5.4,
+            "text": "24.65"
           }
         ]
       }
@@ -535,5 +535,5 @@
   },
   "document": "390_wide_data_appendix",
   "source_file": "/scratch/work/p2w/corpus/390_wide_data_appendix.pdf",
-  "render_file": "/scratch/tmp/lo-one-wb8z38ho/390_wide_data_appendix.pdf"
+  "render_file": "/scratch/tmp/lo-one-hyyrwhjl/390_wide_data_appendix.pdf"
 }

@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render": "/scratch/tmp/lo-one-q4fo9gkm/purchase-order.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-c9xk6odf/purchase-order.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,60 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 146.9,
+        "worst_dy": 2.3,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 106,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 106,
-            "n_out": 5,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 146.87,
-            "worst_over_tolerance": 65.57
-          }
-        ],
-        "n_out": 5,
-        "out_runs": [
-          {
-            "abs_pt": 146.87,
-            "dy": -146.87,
-            "size": 6.4,
-            "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
-          },
-          {
-            "abs_pt": 146.87,
-            "dy": -146.87,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 14.78,
-            "dy": -14.78,
-            "size": 6.8,
-            "text": "Purchase manager"
-          },
-          {
-            "abs_pt": 6.28,
-            "dy": -6.28,
-            "size": 7.0,
-            "text": "For Kastura Home Products Pvt. Ltd."
-          },
-          {
-            "abs_pt": 6.28,
-            "dy": -6.28,
-            "size": 7.2,
-            "text": "M. Sathe"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -120,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 3,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 3,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -330,5 +279,5 @@
   },
   "document": "purchase-order",
   "source_file": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render_file": "/scratch/tmp/lo-one-q4fo9gkm/purchase-order.pdf"
+  "render_file": "/scratch/tmp/lo-one-c9xk6odf/purchase-order.pdf"
 }

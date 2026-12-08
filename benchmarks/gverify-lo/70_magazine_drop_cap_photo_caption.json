@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render": "/scratch/tmp/lo-one-2rkk1ldu/70_magazine_drop_cap_photo_caption.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-6bd2ngmr/70_magazine_drop_cap_photo_caption.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,66 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.1,
-        "worst_dy": 236.8,
+        "worst_dy": 0.6,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 24,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 24,
-            "n_out": 6,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 236.79,
-            "worst_over_tolerance": 90.21
-          }
-        ],
-        "n_out": 6,
-        "out_runs": [
-          {
-            "abs_pt": 236.79,
-            "dy": -236.79,
-            "size": 7.5,
-            "text": "Malnad  \u2022  Quarterly letter  \u2022  Winter 2"
-          },
-          {
-            "abs_pt": 236.79,
-            "dy": -236.79,
-            "size": 7.5,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 11.49,
-            "dy": -11.49,
-            "size": 8.0,
-            "text": "Malnad Estates  \u2022  Sakleshpur, Hassan di"
-          },
-          {
-            "abs_pt": 8.59,
-            "dy": -8.59,
-            "size": 8.0,
-            "text": "A drop capital opens the article\u037e the ph"
-          },
-          {
-            "abs_pt": 8.59,
-            "dy": -8.59,
-            "size": 9.2,
-            "text": "By the middle of January the beds are fu"
-          },
-          {
-            "abs_pt": 8.58,
-            "dy": -8.58,
-            "size": 9.2,
-            "text": "week of February, graded, and sent to th"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -126,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 4,
-      "ok": false,
-      "detail": {
-        "wrap": 2,
-        "line_on_line": 2,
-        "anchored": 0
-      }
+      "render": 2,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -311,5 +254,5 @@
   },
   "document": "70_magazine_drop_cap_photo_caption",
   "source_file": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-2rkk1ldu/70_magazine_drop_cap_photo_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-6bd2ngmr/70_magazine_drop_cap_photo_caption.pdf"
 }

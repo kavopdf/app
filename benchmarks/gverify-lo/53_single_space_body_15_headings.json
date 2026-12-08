@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
-  "render": "/scratch/tmp/lo-one-8z0wi_m3/53_single_space_body_15_headings.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-n_3j9lus/53_single_space_body_15_headings.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,83 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 197.6,
+        "worst_dy": 0.2,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 23,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 23,
-            "n_out": 8,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 197.59,
-            "worst_over_tolerance": 70.57
-          }
-        ],
-        "n_out": 8,
-        "out_runs": [
-          {
-            "abs_pt": 197.59,
-            "dy": -197.59,
-            "size": 8.0,
-            "text": "Sarvodaya Vidya Kendra  \u2022  PTM report 13"
-          },
-          {
-            "abs_pt": 197.59,
-            "dy": -197.59,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 38.19,
-            "dy": -38.19,
-            "size": 9.5,
-            "text": "Principal"
-          },
-          {
-            "abs_pt": 12.91,
-            "dy": -12.91,
-            "size": 10.0,
-            "text": "On transport, it was decided to add one "
-          },
-          {
-            "abs_pt": 12.89,
-            "dy": -12.89,
-            "size": 10.0,
-            "text": "The meeting concluded at 1:00 p.m. with "
-          },
-          {
-            "abs_pt": 12.89,
-            "dy": -12.89,
-            "size": 8.5,
-            "text": "Note: headings above are set with 1.5 li"
-          },
-          {
-            "abs_pt": 12.89,
-            "dy": -12.89,
-            "size": 10.0,
-            "text": "of thirty five registrations. On the mid"
-          },
-          {
-            "abs_pt": 12.87,
-            "dy": -12.87,
-            "size": 10.0,
-            "text": "inspect the kitchen and to record their "
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 14.0,
-      "render": 10.0,
+      "render": 14.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -137,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 12,
-      "render": 3,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -317,5 +254,5 @@
   },
   "document": "53_single_space_body_15_headings",
   "source_file": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
-  "render_file": "/scratch/tmp/lo-one-8z0wi_m3/53_single_space_body_15_headings.pdf"
+  "render_file": "/scratch/tmp/lo-one-n_3j9lus/53_single_space_body_15_headings.pdf"
 }

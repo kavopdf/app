@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/23_timetable_grid_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-20j09yzb/23_timetable_grid_txtpos.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-w14s_02j/23_timetable_grid_txtpos.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "59_shape_anchor"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -6.0,
-        "worst_dy": 55.1,
+        "med_dy": -1.2,
+        "worst_dy": 2.7,
         "med_dx": 0.9,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 66,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 66,
-            "n_out": 66,
-            "budget": 4,
-            "every_run_out": true,
-            "worst_pt": 55.09,
-            "worst_over_tolerance": 19.67
-          }
-        ],
-        "n_out": 66,
-        "out_runs": [
-          {
-            "abs_pt": 55.09,
-            "dy": -55.09,
-            "size": 8.0,
-            "text": "SVIT CSE  \u2022  Timetable III semester sect"
-          },
-          {
-            "abs_pt": 55.09,
-            "dy": -55.09,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 8.0,
-            "text": "SAT"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "M-III"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "DS"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "DE"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "CO"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "DS"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "\u2014"
-          },
-          {
-            "abs_pt": 7.51,
-            "dy": -7.51,
-            "size": 9.0,
-            "text": "\u2014"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 8.5,
-            "text": "DS \u2014 Data Structures   |   M-III \u2014 Mathe"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 8.5,
-            "text": "OE \u2014 Open Elective   |   LAB-A \u2014 Data St"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 8.5,
-            "text": "Break: 10:50 to 11:05 and 12:55 to 01:45"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "Principal"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 8.0,
-            "text": "FRI"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "DS"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "DE"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "CO"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "M-III"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "CO"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "OE"
-          },
-          {
-            "abs_pt": 7.01,
-            "dy": -7.01,
-            "size": 9.0,
-            "text": "OE"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 8.0,
-            "text": "THU"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "DE"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "CO"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "M-III"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "DS"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "DS"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "LAB-C"
-          },
-          {
-            "abs_pt": 6.51,
-            "dy": -6.51,
-            "size": 9.0,
-            "text": "LAB-C"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 8.0,
-            "text": "WED"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "CO"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "M-III"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "DS"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "DE"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "M-III"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "OE"
-          },
-          {
-            "abs_pt": 6.01,
-            "dy": -6.01,
-            "size": 9.0,
-            "text": "OE"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 8.0,
-            "text": "TUE"
-          },
-          {
-            "abs_pt": 5.51,
-            "dy": -5.51,
-            "size": 9.0,
-            "text": "M-III"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -486,8 +230,8 @@
     },
     "59_shape_anchor": {
       "source": 56,
-      "render": 0,
-      "ok": false
+      "render": 56,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -535,5 +279,5 @@
   },
   "document": "23_timetable_grid_txtpos",
   "source_file": "/scratch/work/p2w/corpus/23_timetable_grid_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-20j09yzb/23_timetable_grid_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-w14s_02j/23_timetable_grid_txtpos.pdf"
 }

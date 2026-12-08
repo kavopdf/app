@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-sbyzo988/04_stamp_180deg_upside_down.pdf",
+  "render": "/scratch/tmp/lo-one-jmn2rr_c/04_stamp_180deg_upside_down.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.1,
-        "worst_dy": 106.9,
+        "worst_dy": 10.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,27 +67,15 @@
           {
             "page": 1,
             "runs": 50,
-            "n_out": 4,
+            "n_out": 2,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 106.89,
-            "worst_over_tolerance": 38.17
+            "worst_pt": 10.89,
+            "worst_over_tolerance": 2.42
           }
         ],
-        "n_out": 4,
+        "n_out": 2,
         "out_runs": [
-          {
-            "abs_pt": 106.89,
-            "dy": -106.89,
-            "size": 8.0,
-            "text": "SVIT/FEE/25-26/11842  \u2022  Fee receipt  \u2022 "
-          },
-          {
-            "abs_pt": 106.89,
-            "dy": -106.89,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 10.89,
             "dy": 10.89,
@@ -295,5 +283,5 @@
   },
   "document": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-sbyzo988/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-jmn2rr_c/04_stamp_180deg_upside_down.pdf"
 }

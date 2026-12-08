@@ -1,16 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render": "/scratch/tmp/lo-one-tfvptljw/40_devanagari_shaping_font.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-wixn4j6a/40_devanagari_shaping_font.pdf",
+  "passed": 43,
   "total": 47,
   "failed": [
-    "18_displacement",
     "34a_span_size_match",
     "38_list_markers",
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,48 +54,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -1.0,
-        "worst_dy": 127.3,
+        "worst_dy": 2.0,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 59,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 59,
-            "n_out": 3,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 127.28,
-            "worst_over_tolerance": 45.46
-          }
-        ],
-        "n_out": 3,
-        "out_runs": [
-          {
-            "abs_pt": 127.28,
-            "dy": -127.28,
-            "size": 8.0,
-            "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"
-          },
-          {
-            "abs_pt": 127.28,
-            "dy": -127.28,
-            "size": 8.0,
-            "text": "KTB/2025/4471"
-          },
-          {
-            "abs_pt": 127.28,
-            "dy": -127.28,
-            "size": 8.0,
-            "text": "Page 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -322,5 +290,5 @@
   },
   "document": "40_devanagari_shaping_font",
   "source_file": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-tfvptljw/40_devanagari_shaping_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-wixn4j6a/40_devanagari_shaping_font.pdf"
 }

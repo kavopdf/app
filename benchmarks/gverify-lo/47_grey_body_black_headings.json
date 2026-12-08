@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/47_grey_body_black_headings.pdf",
-  "render": "/scratch/tmp/lo-one-ausbjar9/47_grey_body_black_headings.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-zvs1utg1/47_grey_body_black_headings.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,77 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 200.0,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 22,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 22,
-            "n_out": 7,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 199.99,
-            "worst_over_tolerance": 71.42
-          }
-        ],
-        "n_out": 7,
-        "out_runs": [
-          {
-            "abs_pt": 199.99,
-            "dy": -199.99,
-            "size": 8.0,
-            "text": "NIRD  \u2022  Working paper 47  \u2022  Grey body "
-          },
-          {
-            "abs_pt": 199.99,
-            "dy": -199.99,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 34.59,
-            "dy": -34.59,
-            "size": 9.0,
-            "text": "Keywords: rural livelihoods, indebtednes"
-          },
-          {
-            "abs_pt": 9.19,
-            "dy": -9.19,
-            "size": 10.5,
-            "text": "3.  Implications for policy"
-          },
-          {
-            "abs_pt": 9.16,
-            "dy": -9.16,
-            "size": 10.5,
-            "text": "materially different set of households, "
-          },
-          {
-            "abs_pt": 9.15,
-            "dy": -9.15,
-            "size": 10.5,
-            "text": "The findings suggest that the convention"
-          },
-          {
-            "abs_pt": 9.15,
-            "dy": -9.15,
-            "size": 10.5,
-            "text": "in this taluk. A composite indicator tha"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 19.9,
-      "render": 14.5,
+      "render": 19.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -131,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -311,5 +254,5 @@
   },
   "document": "47_grey_body_black_headings",
   "source_file": "/scratch/work/p2w/corpus/47_grey_body_black_headings.pdf",
-  "render_file": "/scratch/tmp/lo-one-ausbjar9/47_grey_body_black_headings.pdf"
+  "render_file": "/scratch/tmp/lo-one-zvs1utg1/47_grey_body_black_headings.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render": "/scratch/tmp/lo-one-yy304ykf/365_recipe_card.pdf",
+  "render": "/scratch/tmp/lo-one-eufupzi_/365_recipe_card.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -4.0,
-        "worst_dy": 107.6,
+        "worst_dy": 5.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,18 +70,12 @@
             "n_out": 30,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 107.58,
-            "worst_over_tolerance": 40.98
+            "worst_pt": 5.0,
+            "worst_over_tolerance": 1.82
           }
         ],
         "n_out": 30,
         "out_runs": [
-          {
-            "abs_pt": 107.58,
-            "dy": -107.58,
-            "size": 7.5,
-            "text": "Tip: add a pinch of sugar to balance the"
-          },
           {
             "abs_pt": 5.0,
             "dy": -5.0,
@@ -183,6 +177,12 @@
             "dy": -4.8,
             "size": 8.5,
             "text": "Add the koftas, crush the kasuri methi o"
+          },
+          {
+            "abs_pt": 4.78,
+            "dy": -4.78,
+            "size": 7.5,
+            "text": "Tip: add a pinch of sugar to balance the"
           },
           {
             "abs_pt": 4.77,
@@ -457,5 +457,5 @@
   },
   "document": "365_recipe_card",
   "source_file": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-yy304ykf/365_recipe_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-eufupzi_/365_recipe_card.pdf"
 }

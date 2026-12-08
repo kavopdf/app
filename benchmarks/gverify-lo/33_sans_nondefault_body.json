@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render": "/scratch/tmp/lo-one-d55e7xce/33_sans_nondefault_body.pdf",
+  "render": "/scratch/tmp/lo-one-mvwbxcpg/33_sans_nondefault_body.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.7,
-        "worst_dy": 125.0,
+        "worst_dy": 4.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 35,
-            "n_out": 20,
+            "n_out": 18,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 124.99,
-            "worst_over_tolerance": 44.64
+            "worst_pt": 4.41,
+            "worst_over_tolerance": 1.4
           }
         ],
-        "n_out": 20,
+        "n_out": 18,
         "out_runs": [
-          {
-            "abs_pt": 124.99,
-            "dy": -124.99,
-            "size": 8.0,
-            "text": "BMR/SIG/DSN/2025/0447 Rev C  \u2022  Bengalur"
-          },
-          {
-            "abs_pt": 124.99,
-            "dy": -124.99,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 4.41,
             "dy": 4.41,
@@ -389,5 +377,5 @@
   },
   "document": "33_sans_nondefault_body",
   "source_file": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-d55e7xce/33_sans_nondefault_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-mvwbxcpg/33_sans_nondefault_body.pdf"
 }

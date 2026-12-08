@@ -1,16 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render": "/scratch/tmp/lo-one-v2kkzjoo/text-held-twice-shadow-text.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-shl_k9oq/text-held-twice-shadow-text.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "13_text_colours",
-    "18_displacement",
     "25_invisible_text",
-    "26_text_overlap",
     "60_text_column_right_edge"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,60 +54,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.6,
-        "worst_dy": 150.7,
+        "worst_dy": 2.4,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 47,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 47,
-            "n_out": 5,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 150.67,
-            "worst_over_tolerance": 67.26
-          }
-        ],
-        "n_out": 5,
-        "out_runs": [
-          {
-            "abs_pt": 150.67,
-            "dy": -150.67,
-            "size": 6.4,
-            "text": "Circular SH/PR/2026/11  \u00b7  Sunrise Hardw"
-          },
-          {
-            "abs_pt": 150.67,
-            "dy": -150.67,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 68.68,
-            "dy": -68.68,
-            "size": 7.0,
-            "text": "For Sunrise Hardware & Tools  \u00b7  pricing"
-          },
-          {
-            "abs_pt": 54.18,
-            "dy": -54.18,
-            "size": 8.6,
-            "text": "304 line before the circular is released"
-          },
-          {
-            "abs_pt": 43.18,
-            "dy": -43.18,
-            "size": 8.6,
-            "text": "Internal note: do not circulate this rev"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -124,13 +79,8 @@
     },
     "26_text_overlap": {
       "source": 12,
-      "render": 17,
-      "ok": false,
-      "detail": {
-        "wrap": 12,
-        "line_on_line": 3,
-        "anchored": 2
-      }
+      "render": 12,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -334,5 +284,5 @@
   },
   "document": "text-held-twice-shadow-text",
   "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render_file": "/scratch/tmp/lo-one-v2kkzjoo/text-held-twice-shadow-text.pdf"
+  "render_file": "/scratch/tmp/lo-one-shl_k9oq/text-held-twice-shadow-text.pdf"
 }

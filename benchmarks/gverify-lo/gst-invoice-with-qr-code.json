@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-0veljy9s/gst-invoice-with-qr-code.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-49zqk0ci/gst-invoice-with-qr-code.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
-    "26_text_overlap",
     "66_table_cell_width"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.7,
-        "worst_dy": 138.7,
+        "worst_dy": 3.0,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -70,54 +69,12 @@
             "n_out": 22,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 138.67,
-            "worst_over_tolerance": 61.91
+            "worst_pt": 2.98,
+            "worst_over_tolerance": 1.33
           }
         ],
         "n_out": 22,
         "out_runs": [
-          {
-            "abs_pt": 138.67,
-            "dy": -138.67,
-            "size": 6.4,
-            "text": "Trinetra Chemicals Pvt. Ltd.  \u00b7  GSTIN 2"
-          },
-          {
-            "abs_pt": 138.67,
-            "dy": -138.67,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 26.48,
-            "dy": -26.48,
-            "size": 6.8,
-            "text": "Authorised signatory"
-          },
-          {
-            "abs_pt": 17.98,
-            "dy": -17.98,
-            "size": 7.0,
-            "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
-          },
-          {
-            "abs_pt": 17.98,
-            "dy": -17.98,
-            "size": 6.8,
-            "text": "Terms: 45 days. Goods once sold will not"
-          },
-          {
-            "abs_pt": 17.98,
-            "dy": -17.98,
-            "size": 7.0,
-            "text": "For Trinetra Chemicals Pvt. Ltd."
-          },
-          {
-            "abs_pt": 17.98,
-            "dy": -17.98,
-            "size": 7.2,
-            "text": "S. Iyer"
-          },
           {
             "abs_pt": 2.98,
             "dy": -2.98,
@@ -153,6 +110,48 @@
             "dy": -2.98,
             "size": 6.6,
             "text": "10,90,603.20"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "Terms: 45 days. Goods once sold will not"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.0,
+            "text": "For Trinetra Chemicals Pvt. Ltd."
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 7.2,
+            "text": "S. Iyer"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": -2.98,
+            "size": 6.8,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 6.4,
+            "text": "Trinetra Chemicals Pvt. Ltd.  \u00b7  GSTIN 2"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 6.4,
+            "text": "Page 1 of 1"
           },
           {
             "abs_pt": 2.48,
@@ -223,13 +222,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 3,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 3,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -433,5 +427,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-0veljy9s/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-49zqk0ci/gst-invoice-with-qr-code.pdf"
 }

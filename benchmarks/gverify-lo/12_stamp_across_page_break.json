@@ -1,17 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render": "/scratch/tmp/lo-one-q_6tz60e/12_stamp_across_page_break.pdf",
-  "passed": 36,
+  "render": "/scratch/tmp/lo-one-l_zi6qit/12_stamp_across_page_break.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
     "05_chars_extra",
-    "18_displacement",
-    "26_text_overlap",
-    "27_text_off_page",
-    "44_header_footer",
-    "59_shape_anchor"
+    "27_text_off_page"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,99 +52,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -0.1,
-        "worst_dy": 243.9,
+        "worst_dy": 0.5,
         "med_dx": 0.1,
-        "bad_pages": [
-          0,
-          1
-        ],
+        "bad_pages": [],
         "runs_matched": 48,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 25,
-            "n_out": 7,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 243.89,
-            "worst_over_tolerance": 87.1
-          },
-          {
-            "page": 2,
-            "runs": 23,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 176.79,
-            "worst_over_tolerance": 63.14
-          }
-        ],
-        "n_out": 9,
-        "out_runs": [
-          {
-            "abs_pt": 243.89,
-            "dy": -243.89,
-            "size": 8.0,
-            "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
-          },
-          {
-            "abs_pt": 243.89,
-            "dy": -243.89,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 228.52,
-            "dy": -228.52,
-            "size": 16.0,
-            "text": "KUNIGAL"
-          },
-          {
-            "abs_pt": 209.12,
-            "dy": -209.12,
-            "size": 16.0,
-            "text": "12 AUG 2025"
-          },
-          {
-            "abs_pt": 176.79,
-            "dy": -176.79,
-            "size": 8.0,
-            "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
-          },
-          {
-            "abs_pt": 176.79,
-            "dy": -176.79,
-            "size": 8.0,
-            "text": "Page 2"
-          },
-          {
-            "abs_pt": 171.89,
-            "dy": -171.89,
-            "size": 10.0,
-            "text": "WITNESS 1: Muniyappa K.    WITNESS 2: Ch"
-          },
-          {
-            "abs_pt": 156.49,
-            "dy": -156.49,
-            "size": 10.0,
-            "text": "PURCHASER: Ananya Rangappa"
-          },
-          {
-            "abs_pt": 141.19,
-            "dy": -141.19,
-            "size": 10.0,
-            "text": "SELLER: Rangappa Shivanna"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 16.0,
-      "render": 13.4,
+      "render": 16.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -158,13 +77,8 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 9,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 9,
-        "anchored": 0
-      }
+      "render": 2,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -208,7 +122,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -246,8 +160,8 @@
     },
     "44_header_footer": {
       "source": 8,
-      "render": 4,
-      "ok": false
+      "render": 8,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -319,8 +233,8 @@
     },
     "59_shape_anchor": {
       "source": 5,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -343,5 +257,5 @@
   },
   "document": "12_stamp_across_page_break",
   "source_file": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render_file": "/scratch/tmp/lo-one-q_6tz60e/12_stamp_across_page_break.pdf"
+  "render_file": "/scratch/tmp/lo-one-l_zi6qit/12_stamp_across_page_break.pdf"
 }

@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/58_header_rule_footer_rule.pdf",
-  "render": "/scratch/tmp/lo-one-oe2ch1v2/58_header_rule_footer_rule.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-snodg38p/58_header_rule_footer_rule.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "44_header_footer"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -52,64 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -0.0,
-        "worst_dy": 54.0,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0,
-          1
-        ],
+        "bad_pages": [],
         "runs_matched": 21,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 10,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 43.09,
-            "worst_over_tolerance": 15.39
-          },
-          {
-            "page": 2,
-            "runs": 11,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 53.99,
-            "worst_over_tolerance": 19.28
-          }
-        ],
-        "n_out": 4,
-        "out_runs": [
-          {
-            "abs_pt": 53.99,
-            "dy": -53.99,
-            "size": 8.0,
-            "text": "Registered under the Karnataka Co-operat"
-          },
-          {
-            "abs_pt": 53.99,
-            "dy": -53.99,
-            "size": 8.0,
-            "text": "Page 2 of 2"
-          },
-          {
-            "abs_pt": 43.09,
-            "dy": -43.09,
-            "size": 8.0,
-            "text": "Registered under the Karnataka Co-operat"
-          },
-          {
-            "abs_pt": 43.09,
-            "dy": -43.09,
-            "size": 8.0,
-            "text": "Page 1 of 2"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -207,8 +157,8 @@
     },
     "44_header_footer": {
       "source": 10,
-      "render": 6,
-      "ok": false
+      "render": 10,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -304,5 +254,5 @@
   },
   "document": "58_header_rule_footer_rule",
   "source_file": "/scratch/work/p2w/corpus/58_header_rule_footer_rule.pdf",
-  "render_file": "/scratch/tmp/lo-one-oe2ch1v2/58_header_rule_footer_rule.pdf"
+  "render_file": "/scratch/tmp/lo-one-snodg38p/58_header_rule_footer_rule.pdf"
 }

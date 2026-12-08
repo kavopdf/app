@@ -1,15 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render": "/scratch/tmp/lo-one-eds7twbx/39_small_caps_letter_spacing.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-8vtjeus7/39_small_caps_letter_spacing.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "26_text_overlap",
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,252 +52,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 50.4,
-        "med_dx": -2.5,
-        "bad_pages": [
-          0
-        ],
+        "med_dy": 0.0,
+        "worst_dy": 0.2,
+        "med_dx": -3.0,
+        "bad_pages": [],
         "runs_matched": 74,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 74,
-            "n_out": 37,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 50.39,
-            "worst_over_tolerance": 18.0
-          }
-        ],
-        "n_out": 37,
-        "out_runs": [
-          {
-            "abs_pt": 50.39,
-            "dy": -50.39,
-            "size": 8.0,
-            "text": "Mysore Chamber of Commerce and Industry "
-          },
-          {
-            "abs_pt": 50.39,
-            "dy": -50.39,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 23.89,
-            "dy": -23.89,
-            "size": 7.0,
-            "text": "SET"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": -9.99,
-            "size": 9.0,
-            "text": "Secretary General"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": -9.99,
-            "size": 9.0,
-            "text": "Mysuru, 06 September 2025"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": -9.99,
-            "size": 9.0,
-            "text": "Member's copy \u2014 please retain for the an"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "1.  "
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "Nomination forms may be had from the sec"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "2.  "
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "Duly filled nominations must reach the o"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "3.  "
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "A candidate must be a member in good sta"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "4.  "
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "The result will be declared at the annua"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 9.0,
-            "text": "H"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "EADINGS"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "ON"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "THIS"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "PAGE"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "ARE"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "IN"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "SMALL"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "CAPITALS"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "WITH"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "LETTER"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "SPACING"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "APPLIED"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "TO"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "EVERY"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "GLYPH"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 9.0,
-            "text": "\u037e "
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "BODY"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "TEXT"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "IS"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 7.0,
-            "text": "NORMALLY"
-          },
-          {
-            "abs_pt": 9.89,
-            "dy": -9.89,
-            "size": 10.0,
-            "text": "S. Vedavathi"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": 4.11,
-            "size": 7.0,
-            "text": "SET"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -314,13 +77,8 @@
     },
     "26_text_overlap": {
       "source": 3,
-      "render": 11,
-      "ok": false,
-      "detail": {
-        "wrap": 3,
-        "line_on_line": 3,
-        "anchored": 5
-      }
+      "render": 3,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -498,12 +256,12 @@
         {
           "page": 1,
           "unregistered": 40,
-          "worst_pt": 70.3
+          "worst_pt": 48.3
         }
       ]
     }
   },
   "document": "39_small_caps_letter_spacing",
   "source_file": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render_file": "/scratch/tmp/lo-one-eds7twbx/39_small_caps_letter_spacing.pdf"
+  "render_file": "/scratch/tmp/lo-one-8vtjeus7/39_small_caps_letter_spacing.pdf"
 }

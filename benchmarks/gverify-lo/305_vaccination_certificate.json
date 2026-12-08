@@ -1,14 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render": "/scratch/tmp/lo-one-dpeladww/305_vaccination_certificate.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-dmeg3izj/305_vaccination_certificate.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "18_displacement",
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -53,36 +52,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -0.2,
-        "worst_dy": 35.2,
+        "worst_dy": 1.2,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 82,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 41,
-            "n_out": 1,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 35.18,
-            "worst_over_tolerance": 15.46
-          }
-        ],
-        "n_out": 1,
-        "out_runs": [
-          {
-            "abs_pt": 35.18,
-            "dy": -35.18,
-            "size": 6.5,
-            "text": "This is a computer generated certificate"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -302,5 +282,5 @@
   },
   "document": "305_vaccination_certificate",
   "source_file": "/scratch/work/p2w/corpus/305_vaccination_certificate.pdf",
-  "render_file": "/scratch/tmp/lo-one-dpeladww/305_vaccination_certificate.pdf"
+  "render_file": "/scratch/tmp/lo-one-dmeg3izj/305_vaccination_certificate.pdf"
 }

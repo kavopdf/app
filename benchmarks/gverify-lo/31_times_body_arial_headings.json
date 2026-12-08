@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/31_times_body_arial_headings.pdf",
-  "render": "/scratch/tmp/lo-one-_9t4dsja/31_times_body_arial_headings.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-6cwfl_vb/31_times_body_arial_headings.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,101 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -1.0,
-        "worst_dy": 228.6,
+        "med_dy": 0.1,
+        "worst_dy": 1.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 29,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 29,
-            "n_out": 11,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 228.59,
-            "worst_over_tolerance": 81.64
-          }
-        ],
-        "n_out": 11,
-        "out_runs": [
-          {
-            "abs_pt": 228.59,
-            "dy": -228.59,
-            "size": 8.0,
-            "text": "United Coffee Estates Company Limited  \u00b7"
-          },
-          {
-            "abs_pt": 228.59,
-            "dy": -228.59,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 53.29,
-            "dy": -53.29,
-            "size": 9.0,
-            "text": "Note: Members are requested to bring the"
-          },
-          {
-            "abs_pt": 19.89,
-            "dy": -19.89,
-            "size": 10.0,
-            "text": "Bengaluru, 28 August 2025"
-          },
-          {
-            "abs_pt": 19.45,
-            "dy": -19.45,
-            "size": 10.5,
-            "text": "A member entitled to attend and vote at "
-          },
-          {
-            "abs_pt": 19.44,
-            "dy": -19.44,
-            "size": 10.5,
-            "text": "himself, and such proxy need not be a me"
-          },
-          {
-            "abs_pt": 19.42,
-            "dy": -19.42,
-            "size": 10.5,
-            "text": "stamped and signed, must be deposited at"
-          },
-          {
-            "abs_pt": 19.41,
-            "dy": -19.41,
-            "size": 10.5,
-            "text": "commencement of the meeting."
-          },
-          {
-            "abs_pt": 19.39,
-            "dy": -19.39,
-            "size": 10.5,
-            "text": "S. Vedavathi"
-          },
-          {
-            "abs_pt": 19.39,
-            "dy": -19.39,
-            "size": 10.0,
-            "text": "Company Secretary"
-          },
-          {
-            "abs_pt": 19.39,
-            "dy": -19.39,
-            "size": 10.5,
-            "text": "By order of the Board"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 28.0,
-      "render": 17.5,
+      "render": 26.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -156,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 2,
-      "render": 3,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 3,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -341,5 +254,5 @@
   },
   "document": "31_times_body_arial_headings",
   "source_file": "/scratch/work/p2w/corpus/31_times_body_arial_headings.pdf",
-  "render_file": "/scratch/tmp/lo-one-_9t4dsja/31_times_body_arial_headings.pdf"
+  "render_file": "/scratch/tmp/lo-one-6cwfl_vb/31_times_body_arial_headings.pdf"
 }

@@ -1,14 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render": "/scratch/tmp/lo-one-jaxh0qg_/checkbox-ticked-06.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-__0gw70o/checkbox-ticked-06.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "26_text_overlap",
     "59_shape_anchor"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -53,234 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -17.3,
-        "worst_dy": 89.1,
+        "med_dy": 0.0,
+        "worst_dy": 3.2,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 43,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 43,
-            "n_out": 34,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 89.08,
-            "worst_over_tolerance": 33.94
-          }
-        ],
-        "n_out": 34,
-        "out_runs": [
-          {
-            "abs_pt": 89.08,
-            "dy": -89.08,
-            "size": 7.5,
-            "text": "Verified by"
-          },
-          {
-            "abs_pt": 89.08,
-            "dy": -89.08,
-            "size": 7.5,
-            "text": "Remarks"
-          },
-          {
-            "abs_pt": 59.58,
-            "dy": -59.58,
-            "size": 7.5,
-            "text": "Received by"
-          },
-          {
-            "abs_pt": 59.58,
-            "dy": -59.58,
-            "size": 7.5,
-            "text": "Date of receipt"
-          },
-          {
-            "abs_pt": 35.18,
-            "dy": -35.18,
-            "size": 8.5,
-            "text": "For office use only"
-          },
-          {
-            "abs_pt": 19.18,
-            "dy": -19.18,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 19.18,
-            "dy": -19.18,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Payment mode:"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Cash"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Cheque"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 11.0,
-            "text": "Section 2 - Particulars"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Gender:"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Marital status:"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Single"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Valid passport held:"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Applied previously:"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 10.5,
-            "text": "Consent to verification:"
-          },
-          {
-            "abs_pt": 17.28,
-            "dy": -17.28,
-            "size": 13.8,
-            "text": "\u2713"
-          },
-          {
-            "abs_pt": 16.68,
-            "dy": -16.68,
-            "size": 10.5,
-            "text": "Male"
-          },
-          {
-            "abs_pt": 16.68,
-            "dy": -16.68,
-            "size": 10.5,
-            "text": "Female"
-          },
-          {
-            "abs_pt": 16.68,
-            "dy": -16.68,
-            "size": 10.5,
-            "text": "Other"
-          },
-          {
-            "abs_pt": 16.68,
-            "dy": -16.68,
-            "size": 10.5,
-            "text": "Married"
-          },
-          {
-            "abs_pt": 16.68,
-            "dy": -16.68,
-            "size": 10.5,
-            "text": "Demand Draft"
-          },
-          {
-            "abs_pt": 16.68,
-            "dy": -16.68,
-            "size": 10.5,
-            "text": "UPI"
-          },
-          {
-            "abs_pt": 15.98,
-            "dy": -15.98,
-            "size": 10.5,
-            "text": "Divorced"
-          },
-          {
-            "abs_pt": 14.78,
-            "dy": -14.78,
-            "size": 9.5,
-            "text": "I declare that the information furnished"
-          },
-          {
-            "abs_pt": 14.78,
-            "dy": -14.78,
-            "size": 10.5,
-            "text": "Signature of applicant: ________________"
-          },
-          {
-            "abs_pt": 14.78,
-            "dy": -14.78,
-            "size": 10.5,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 14.78,
-            "dy": -14.78,
-            "size": 10.5,
-            "text": "No"
-          },
-          {
-            "abs_pt": 14.08,
-            "dy": -14.08,
-            "size": 10.5,
-            "text": "Date: 09 May 2024"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -295,13 +76,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 5,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 5,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -345,7 +121,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 3,
+      "render": 7,
       "ok": true
     },
     "37_super_subscript": {
@@ -456,7 +232,7 @@
     },
     "59_shape_anchor": {
       "source": 8,
-      "render": 0,
+      "render": 3,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -480,5 +256,5 @@
   },
   "document": "checkbox-ticked-06",
   "source_file": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-jaxh0qg_/checkbox-ticked-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-__0gw70o/checkbox-ticked-06.pdf"
 }

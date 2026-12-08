@@ -1,17 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render": "/scratch/tmp/lo-one-lqos85uo/journal-2col-with-footnotes.pdf",
-  "passed": 36,
+  "render": "/scratch/tmp/lo-one-co29jo49/journal-2col-with-footnotes.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "04_chars_missing",
-    "17_matched_runs",
-    "18_displacement",
-    "26_text_overlap",
-    "27_text_off_page",
     "37_super_subscript"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -21,8 +16,8 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "05_chars_extra": {
       "source": 0,
@@ -51,273 +46,39 @@
     },
     "17_matched_runs": {
       "source": 75,
-      "render": 67,
-      "ok": false
+      "render": 72,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -164.2,
-        "worst_dy": 520.2,
+        "med_dy": -0.1,
+        "worst_dy": 4.4,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 67,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 67,
-            "n_out": 67,
-            "budget": 4,
-            "every_run_out": true,
-            "worst_pt": 520.24,
-            "worst_over_tolerance": 185.8
-          }
-        ],
-        "n_out": 67,
+        "bad_pages": [],
+        "runs_matched": 72,
+        "pages": [],
+        "n_out": 0,
         "out_runs": [
           {
-            "abs_pt": 520.24,
-            "dy": -520.24,
-            "size": 8.0,
-            "text": "118"
+            "abs_pt": 4.37,
+            "dy": 4.37,
+            "size": 7.1,
+            "text": "1"
           },
           {
-            "abs_pt": 383.18,
-            "dy": -383.18,
-            "size": 8.9,
-            "text": "enough to corrupt every downstream parag"
+            "abs_pt": 4.37,
+            "dy": 4.37,
+            "size": 7.1,
+            "text": "2"
           },
           {
-            "abs_pt": 372.28,
-            "dy": -372.28,
-            "size": 8.9,
-            "text": "emitted is still frequently wrong, and a"
-          },
-          {
-            "abs_pt": 361.38,
-            "dy": -361.38,
-            "size": 8.9,
-            "text": "reasonable accuracy, but the sequence in"
-          },
-          {
-            "abs_pt": 350.48,
-            "dy": -350.48,
-            "size": 8.9,
-            "text": "Contemporary engines segment the page in"
-          },
-          {
-            "abs_pt": 339.58,
-            "dy": -339.58,
-            "size": 8.9,
-            "text": "remains one of the least reliable steps "
-          },
-          {
-            "abs_pt": 328.68,
-            "dy": -328.68,
-            "size": 8.9,
-            "text": "The extraction of reading order from mul"
-          },
-          {
-            "abs_pt": 312.78,
-            "dy": -312.78,
-            "size": 8.9,
-            "text": "more than the headline number."
-          },
-          {
-            "abs_pt": 301.88,
-            "dy": -301.88,
-            "size": 8.9,
-            "text": "tangled together. In a production system"
-          },
-          {
-            "abs_pt": 290.98,
-            "dy": -290.98,
-            "size": 8.9,
-            "text": "single sentence, and leave the remaining"
-          },
-          {
-            "abs_pt": 280.08,
-            "dy": -280.08,
-            "size": 8.9,
-            "text": "failure cleanly, in a way that can be ex"
-          },
-          {
-            "abs_pt": 269.18,
-            "dy": -269.18,
-            "size": 8.9,
-            "text": "claim otherwise. What the model does is "
-          },
-          {
-            "abs_pt": 258.28,
-            "dy": -258.28,
-            "size": 8.9,
-            "text": "None of these are addressed by the band "
-          },
-          {
-            "abs_pt": 242.38,
-            "dy": -242.38,
-            "size": 8.9,
-            "text": "well defined even where it is hard."
-          },
-          {
-            "abs_pt": 237.93,
-            "dy": -237.93,
+            "abs_pt": 4.37,
+            "dy": 4.37,
             "size": 7.1,
             "text": "3"
-          },
-          {
-            "abs_pt": 231.48,
-            "dy": -231.48,
-            "size": 8.9,
-            "text": "0.97 by Cohen\u2019s kappa, which we take as "
-          },
-          {
-            "abs_pt": 220.58,
-            "dy": -220.58,
-            "size": 8.9,
-            "text": "resolved by a third. Inter-annotator agr"
-          },
-          {
-            "abs_pt": 198.78,
-            "dy": -198.78,
-            "size": 8.9,
-            "text": "from an internal conversion service. Gro"
-          },
-          {
-            "abs_pt": 195.98,
-            "dy": -195.98,
-            "size": 8.9,
-            "text": "Our evaluation corpus is drawn from thre"
-          },
-          {
-            "abs_pt": 195.98,
-            "dy": -195.98,
-            "size": 8.9,
-            "text": "of IEEE conference proceedings, a set of"
-          },
-          {
-            "abs_pt": 195.98,
-            "dy": -195.98,
-            "size": 8.9,
-            "text": "supplied by a publisher, and 215 busines"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "Error analysis shows three recurring pat"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "that is visually centred across the page"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "text objects, one per column, which no g"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "distinguish from ordinary body text. The"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "beside rather than below its figure. The"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "whose rule was drawn as a long thin rect"
-          },
-          {
-            "abs_pt": 180.08,
-            "dy": -180.08,
-            "size": 8.9,
-            "text": "which defeats the separator detection en"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "least one such element, and on those pag"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "accuracy fell from 96.1 per cent to 71.4"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "We therefore model the page as a sequenc"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "rather than a single column structure. W"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "detected independently; across bands, th"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "natural top-to-bottom order of the bands"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "element simply terminates the current ba"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "which is exactly how a human reader reso"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "We argue that the two families are compl"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "competing. A geometric pass establishes "
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "for the large majority of pages, and a s"
-          },
-          {
-            "abs_pt": 164.18,
-            "dy": -164.18,
-            "size": 8.9,
-            "text": "exceptions can then be applied only wher"
           }
         ]
       }
@@ -334,18 +95,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 47,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 47,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
-      "render": 14,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "28_clipped_at_edge": {
       "source": 0,
@@ -384,7 +140,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -519,5 +275,5 @@
   },
   "document": "journal-2col-with-footnotes",
   "source_file": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render_file": "/scratch/tmp/lo-one-lqos85uo/journal-2col-with-footnotes.pdf"
+  "render_file": "/scratch/tmp/lo-one-co29jo49/journal-2col-with-footnotes.pdf"
 }

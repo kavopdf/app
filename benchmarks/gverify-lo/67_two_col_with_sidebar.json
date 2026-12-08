@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render": "/scratch/tmp/lo-one-vxud26u5/67_two_col_with_sidebar.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-pan6ql51/67_two_col_with_sidebar.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "59_shape_anchor"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,275 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -16.6,
-        "worst_dy": 16.7,
+        "med_dy": 0.0,
+        "worst_dy": 0.2,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 47,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 47,
-            "n_out": 44,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 16.72,
-            "worst_over_tolerance": 6.58
-          }
-        ],
-        "n_out": 44,
-        "out_runs": [
-          {
-            "abs_pt": 16.72,
-            "dy": -16.72,
-            "size": 8.8,
-            "text": "and one laboratory session of two hours."
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.5,
-            "text": "Head of department: Dr. S. Vedavathi"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.8,
-            "text": "Technological University and is divided "
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.5,
-            "text": "Module 1"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "COURSE AT A GLANCE"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "CS403"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "4 (3:0:1)"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "III"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "4 theory + 2 lab"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "50"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "100"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "Horowitz and Sahni"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "Cormen, Leiserson, Rivest"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "Dr. H. S. Prakash"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "Note: the column on the right is a sideb"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 9.0,
-            "text": "Course coordinator: Dr. H. S. Prakash"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "SVIT CSE  \u2022  Course file CS403  \u2022  Body "
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 8.0,
-            "text": "40 in SEE, 40 aggregate"
-          },
-          {
-            "abs_pt": 16.67,
-            "dy": -16.67,
-            "size": 8.5,
-            "text": "Basic concepts of data structures, asymp"
-          },
-          {
-            "abs_pt": 16.67,
-            "dy": -16.67,
-            "size": 8.5,
-            "text": "Stacks and queues: array and linked repr"
-          },
-          {
-            "abs_pt": 16.64,
-            "dy": -16.64,
-            "size": 8.8,
-            "text": "The course is taught in the third semest"
-          },
-          {
-            "abs_pt": 16.62,
-            "dy": -16.62,
-            "size": 8.5,
-            "text": "evaluation."
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Course code"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Credits"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 8.5,
-            "text": "Module 2"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 8.5,
-            "text": "Module 3"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Semester"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Hours a week"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "CIE marks"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "SEE marks"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Passing"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Reference"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Coordinator"
-          },
-          {
-            "abs_pt": 16.59,
-            "dy": -16.59,
-            "size": 7.2,
-            "text": "Text"
-          },
-          {
-            "abs_pt": 16.57,
-            "dy": -16.57,
-            "size": 8.5,
-            "text": "Linked lists: singly, doubly and circula"
-          },
-          {
-            "abs_pt": 16.57,
-            "dy": -16.57,
-            "size": 8.5,
-            "text": "Trees: binary trees, traversals, binary "
-          },
-          {
-            "abs_pt": 16.52,
-            "dy": -16.52,
-            "size": 8.8,
-            "text": "the best two, and a laboratory component"
-          },
-          {
-            "abs_pt": 16.49,
-            "dy": -16.49,
-            "size": 8.5,
-            "text": "Module 4"
-          },
-          {
-            "abs_pt": 16.49,
-            "dy": -16.49,
-            "size": 8.8,
-            "text": "hundred marks and is conducted by the un"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 12.0,
-      "render": 12.1,
+      "render": 12.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -330,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -486,8 +230,8 @@
     },
     "59_shape_anchor": {
       "source": 21,
-      "render": 0,
-      "ok": false
+      "render": 21,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -510,5 +254,5 @@
   },
   "document": "67_two_col_with_sidebar",
   "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render_file": "/scratch/tmp/lo-one-vxud26u5/67_two_col_with_sidebar.pdf"
+  "render_file": "/scratch/tmp/lo-one-pan6ql51/67_two_col_with_sidebar.pdf"
 }

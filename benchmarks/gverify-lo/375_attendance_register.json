@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/375_attendance_register.pdf",
-  "render": "/scratch/tmp/lo-one-xalopygv/375_attendance_register.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-xgn_bump/375_attendance_register.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.4,
-        "worst_dy": 8.8,
+        "worst_dy": 0.4,
         "med_dx": 0.4,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 459,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 459,
-            "n_out": 2,
-            "budget": 23,
-            "every_run_out": false,
-            "worst_pt": 8.79,
-            "worst_over_tolerance": 3.59
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 8.79,
-            "dy": -8.79,
-            "size": 7.0,
-            "text": "Verified by: ____________________   Ware"
-          },
-          {
-            "abs_pt": 4.49,
-            "dy": -4.49,
-            "size": 6.5,
-            "text": "P = present, A = absent, L = leave, W = "
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -306,5 +279,5 @@
   },
   "document": "375_attendance_register",
   "source_file": "/scratch/work/p2w/corpus/375_attendance_register.pdf",
-  "render_file": "/scratch/tmp/lo-one-xalopygv/375_attendance_register.pdf"
+  "render_file": "/scratch/tmp/lo-one-xgn_bump/375_attendance_register.pdf"
 }

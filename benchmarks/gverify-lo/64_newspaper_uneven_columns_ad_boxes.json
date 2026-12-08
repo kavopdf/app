@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render": "/scratch/tmp/lo-one-7_ups575/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-kayi4m7n/64_newspaper_uneven_columns_ad_boxes.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -3.8,
-        "worst_dy": 12.4,
+        "med_dy": 1.0,
+        "worst_dy": 2.8,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 77,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 77,
-            "n_out": 70,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 12.39,
-            "worst_over_tolerance": 4.72
-          }
-        ],
-        "n_out": 70,
-        "out_runs": [
-          {
-            "abs_pt": 12.39,
-            "dy": -12.39,
-            "size": 7.5,
-            "text": "The Tumakuru Times  \u2022  19 September 2025"
-          },
-          {
-            "abs_pt": 12.39,
-            "dy": -12.39,
-            "size": 7.5,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 4.79,
-            "dy": -4.79,
-            "size": 22.0,
-            "text": "THE TUMKURU TIMES"
-          },
-          {
-            "abs_pt": 4.79,
-            "dy": -4.79,
-            "size": 8.0,
-            "text": "Friday, 19 September 2025  \u2022  Tumakuru  "
-          },
-          {
-            "abs_pt": 4.48,
-            "dy": -4.48,
-            "size": 8.4,
-            "text": "The long awaited drinking water supply"
-          },
-          {
-            "abs_pt": 4.48,
-            "dy": -4.48,
-            "size": 8.4,
-            "text": "Officials said the tender was"
-          },
-          {
-            "abs_pt": 4.46,
-            "dy": -4.46,
-            "size": 8.4,
-            "text": "scheme for Vinayaka Nagar will be taken "
-          },
-          {
-            "abs_pt": 4.46,
-            "dy": -4.46,
-            "size": 8.4,
-            "text": "completed in July and the contractor"
-          },
-          {
-            "abs_pt": 4.44,
-            "dy": -4.44,
-            "size": 8.4,
-            "text": "from the first week of October, the talu"
-          },
-          {
-            "abs_pt": 4.44,
-            "dy": -4.44,
-            "size": 8.4,
-            "text": "has been asked to finish within nine"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": -4.42,
-            "size": 8.4,
-            "text": "panchayat executive officer said on"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": -4.42,
-            "size": 8.4,
-            "text": "months. The ward councillor said a"
-          },
-          {
-            "abs_pt": 4.4,
-            "dy": -4.4,
-            "size": 8.4,
-            "text": "Thursday. The scheme was sanctioned in"
-          },
-          {
-            "abs_pt": 4.4,
-            "dy": -4.4,
-            "size": 8.4,
-            "text": "public consultation would be held"
-          },
-          {
-            "abs_pt": 4.38,
-            "dy": -4.38,
-            "size": 8.4,
-            "text": "2023 under the Jal Jeevan Mission at a c"
-          },
-          {
-            "abs_pt": 4.38,
-            "dy": -4.38,
-            "size": 8.4,
-            "text": "before the pipeline alignment is"
-          },
-          {
-            "abs_pt": 4.36,
-            "dy": -4.36,
-            "size": 8.4,
-            "text": "of one crore forty two lakh rupees, and "
-          },
-          {
-            "abs_pt": 4.35,
-            "dy": -4.35,
-            "size": 8.4,
-            "text": "serve four hundred and twelve households"
-          },
-          {
-            "abs_pt": 4.16,
-            "dy": -4.16,
-            "size": 8.4,
-            "text": "finalised."
-          },
-          {
-            "abs_pt": 4.13,
-            "dy": -4.13,
-            "size": 8.4,
-            "text": "in the ward."
-          },
-          {
-            "abs_pt": 4.13,
-            "dy": -4.13,
-            "size": 8.4,
-            "text": "A second phase covering Halagere"
-          },
-          {
-            "abs_pt": 4.11,
-            "dy": -4.11,
-            "size": 8.4,
-            "text": "and Yediyur is expected in the next"
-          },
-          {
-            "abs_pt": 4.09,
-            "dy": -4.09,
-            "size": 8.4,
-            "text": "Residents have drawn water from a single"
-          },
-          {
-            "abs_pt": 4.09,
-            "dy": -4.09,
-            "size": 8.4,
-            "text": "financial year. The panchayat has"
-          },
-          {
-            "abs_pt": 4.07,
-            "dy": -4.07,
-            "size": 8.4,
-            "text": "borewell behind the post office for six"
-          },
-          {
-            "abs_pt": 4.07,
-            "dy": -4.07,
-            "size": 8.4,
-            "text": "been asked to submit the detailed"
-          },
-          {
-            "abs_pt": 4.05,
-            "dy": -4.05,
-            "size": 8.4,
-            "text": "years. The borewell yields water for les"
-          },
-          {
-            "abs_pt": 4.05,
-            "dy": -4.05,
-            "size": 8.4,
-            "text": "project report by November. The"
-          },
-          {
-            "abs_pt": 4.03,
-            "dy": -4.03,
-            "size": 8.4,
-            "text": "than three hours a day in summer. The"
-          },
-          {
-            "abs_pt": 4.03,
-            "dy": -4.03,
-            "size": 8.4,
-            "text": "estimated cost of the second phase is"
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 8.4,
-            "text": "panchayat has proposed an overhead tank "
-          },
-          {
-            "abs_pt": 4.01,
-            "dy": -4.01,
-            "size": 8.4,
-            "text": "two crore ten lakh rupees, of which"
-          },
-          {
-            "abs_pt": 3.99,
-            "dy": -3.99,
-            "size": 8.4,
-            "text": "the state share is sixty per cent and th"
-          },
-          {
-            "abs_pt": 3.97,
-            "dy": -3.97,
-            "size": 8.4,
-            "text": "balance is to be met from the fifteenth"
-          },
-          {
-            "abs_pt": 3.89,
-            "dy": -3.89,
-            "size": 8.4,
-            "text": "2.5 lakh litres near the government scho"
-          },
-          {
-            "abs_pt": 3.85,
-            "dy": -3.85,
-            "size": 8.4,
-            "text": "The scheme provides for a 2.5 lakh litre"
-          },
-          {
-            "abs_pt": 3.85,
-            "dy": -3.85,
-            "size": 8.4,
-            "text": "finance commission grant."
-          },
-          {
-            "abs_pt": 3.83,
-            "dy": -3.83,
-            "size": 8.4,
-            "text": "overhead tank near the government school"
-          },
-          {
-            "abs_pt": 3.81,
-            "dy": -3.81,
-            "size": 8.4,
-            "text": "for which land has already been transfer"
-          },
-          {
-            "abs_pt": 3.81,
-            "dy": -3.81,
-            "size": 8.4,
-            "text": "Residents have been asked to pay a"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -485,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 12,
-      "render": 9,
+      "render": 12,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -509,5 +254,5 @@
   },
   "document": "64_newspaper_uneven_columns_ad_boxes",
   "source_file": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render_file": "/scratch/tmp/lo-one-7_ups575/64_newspaper_uneven_columns_ad_boxes.pdf"
+  "render_file": "/scratch/tmp/lo-one-kayi4m7n/64_newspaper_uneven_columns_ad_boxes.pdf"
 }

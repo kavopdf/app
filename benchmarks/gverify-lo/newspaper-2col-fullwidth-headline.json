@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "render": "/scratch/tmp/lo-one-07bbr4kw/newspaper-2col-fullwidth-headline.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-jwhmk3hg/newspaper-2col-fullwidth-headline.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -121.0,
-        "worst_dy": 121.0,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 62,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 62,
-            "n_out": 53,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 121.01,
-            "worst_over_tolerance": 49.39
-          }
-        ],
-        "n_out": 53,
-        "out_runs": [
-          {
-            "abs_pt": 121.01,
-            "dy": -121.01,
-            "size": 7.0,
-            "text": "The Morning Ledger  \u00b7  Mumbai"
-          },
-          {
-            "abs_pt": 121.01,
-            "dy": -121.01,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "The state transport department on Monday"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "December 2028. The project has been pend"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "Residents of the affected wards have bro"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "clearance, though traders along the mark"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "construction window will hit footfall. \u201c"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "be a service road, but nobody has shown "
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "rehabilitation package for 214 stalls, o"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "kilometres and underground for the remai"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "it passes beneath the heritage precinct."
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "8,760 crore."
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "Funding will come from a mix of state bu"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "commercial floor space has been sanction"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "month, with a completion window of 42 mo"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "Independent transport analysts point out"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "is not built, nobody walks through it.\u201d"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "management plan for the construction per"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "on the market road and the temporary rel"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "A public consultation is scheduled for t"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "and objections will be accepted until th"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "For the 38,000 people who commute from t"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "projected to do the same trip in twenty-"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "central interchange. Whether that number"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "kilometres towards the ring road has bee"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "ridership study. Officials said the exte"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "alignment for the eastern corridor of th"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "stretch that will connect the industrial"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "stations would begin before the monsoon,"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "by land acquisition disputes at two inte"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "shopkeeper near the old bus depot. The c"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "surveyed."
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "The corridor is being built on an elevat"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "deployed on the western line, which shou"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "an estimated 340 crore. The revised proj"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "from the National Bank for Infrastructur"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "if feeder services are ready at the same"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "extensions opened without their feeder r"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "a destination,\u201d one planner said. \u201cIt is"
-          },
-          {
-            "abs_pt": 120.99,
-            "dy": -120.99,
-            "size": 9.0,
-            "text": "The corporation has also been asked to s"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -330,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 3,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 3,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -380,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -515,5 +254,5 @@
   },
   "document": "newspaper-2col-fullwidth-headline",
   "source_file": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "render_file": "/scratch/tmp/lo-one-07bbr4kw/newspaper-2col-fullwidth-headline.pdf"
+  "render_file": "/scratch/tmp/lo-one-jwhmk3hg/newspaper-2col-fullwidth-headline.pdf"
 }

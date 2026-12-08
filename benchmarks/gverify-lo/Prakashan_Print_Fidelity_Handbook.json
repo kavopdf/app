@@ -1,9 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-ljdm_zcq/Prakashan_Print_Fidelity_Handbook.pdf",
-  "passed": 29,
+  "render": "/scratch/tmp/lo-one-b_qvodpz/Prakashan_Print_Fidelity_Handbook.pdf",
+  "passed": 26,
   "total": 47,
   "failed": [
+    "01_page_count",
     "04_chars_missing",
     "05_chars_extra",
     "10_font_sizes",
@@ -12,6 +13,7 @@
     "18_displacement",
     "25_invisible_text",
     "26_text_overlap",
+    "27_text_off_page",
     "32_stroke_lines",
     "37_super_subscript",
     "42_justification_edges",
@@ -20,20 +22,21 @@
     "47_margins",
     "52_outline",
     "53_embedded_faces",
+    "55_orientation_mix",
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
       "source": 10,
-      "render": 10,
-      "ok": true
+      "render": 11,
+      "ok": false
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 66,
+      "render": 67,
       "ok": false
     },
     "05_chars_extra": {
@@ -63,29 +66,27 @@
     },
     "17_matched_runs": {
       "source": 1110,
-      "render": 990,
+      "render": 810,
       "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 9,
+      "render": 7,
       "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 394.2,
+        "med_dy": 0.0,
+        "worst_dy": 368.5,
         "med_dx": 0.1,
         "bad_pages": [
           0,
           1,
           3,
-          4,
           5,
-          6,
           7,
           8,
           9
         ],
-        "runs_matched": 990,
+        "runs_matched": 810,
         "pages": [
           {
             "page": 1,
@@ -115,15 +116,6 @@
             "worst_over_tolerance": 154.81
           },
           {
-            "page": 5,
-            "runs": 160,
-            "n_out": 145,
-            "budget": 8,
-            "every_run_out": false,
-            "worst_pt": 48.42,
-            "worst_over_tolerance": 18.69
-          },
-          {
             "page": 6,
             "runs": 72,
             "n_out": 1,
@@ -133,50 +125,26 @@
             "worst_over_tolerance": 53.34
           },
           {
-            "page": 7,
-            "runs": 87,
-            "n_out": 80,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 273.51,
-            "worst_over_tolerance": 114.82
-          },
-          {
             "page": 8,
-            "runs": 115,
-            "n_out": 115,
-            "budget": 6,
-            "every_run_out": true,
-            "worst_pt": 58.01,
-            "worst_over_tolerance": 24.28
-          },
-          {
-            "page": 9,
-            "runs": 120,
-            "n_out": 115,
-            "budget": 6,
+            "runs": 129,
+            "n_out": 66,
+            "budget": 7,
             "every_run_out": false,
-            "worst_pt": 394.19,
-            "worst_over_tolerance": 156.42
+            "worst_pt": 36.86,
+            "worst_over_tolerance": 17.37
           },
           {
             "page": 10,
-            "runs": 80,
-            "n_out": 25,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 105.41,
-            "worst_over_tolerance": 44.29
+            "runs": 2,
+            "n_out": 2,
+            "budget": 2,
+            "every_run_out": true,
+            "worst_pt": 159.28,
+            "worst_over_tolerance": 66.92
           }
         ],
-        "n_out": 523,
+        "n_out": 111,
         "out_runs": [
-          {
-            "abs_pt": 394.19,
-            "dy": -394.19,
-            "size": 7.2,
-            "text": "\u2713"
-          },
           {
             "abs_pt": 368.45,
             "dy": -368.45,
@@ -328,116 +296,122 @@
             "text": "Note"
           },
           {
-            "abs_pt": 328.2,
-            "dy": -328.2,
-            "size": 7.2,
-            "text": "\u2713"
+            "abs_pt": 203.96,
+            "dy": -203.96,
+            "size": 6.8,
+            "text": "inventory of currency, maths, dingbat an"
           },
           {
-            "abs_pt": 284.71,
-            "dy": -284.71,
-            "size": 7.2,
-            "text": "\u2713"
+            "abs_pt": 203.96,
+            "dy": -203.96,
+            "size": 6.8,
+            "text": "and column spans, and the rules that kee"
           },
           {
-            "abs_pt": 273.51,
-            "dy": -273.51,
-            "size": 7.4,
-            "text": "7 / 10"
+            "abs_pt": 203.96,
+            "dy": -203.96,
+            "size": 6.8,
+            "text": "panel and three rubber stamps, each with"
           },
           {
-            "abs_pt": 273.28,
-            "dy": -273.28,
+            "abs_pt": 203.94,
+            "dy": -203.94,
+            "size": 6.8,
+            "text": "Three-column setting, drop capitals, an"
+          },
+          {
+            "abs_pt": 203.94,
+            "dy": -203.94,
+            "size": 6.8,
+            "text": "Seven figures, a merged register with ro"
+          },
+          {
+            "abs_pt": 203.94,
+            "dy": -203.94,
+            "size": 6.8,
+            "text": "Five QR symbols, five bar codes, a check"
+          },
+          {
+            "abs_pt": 203.08,
+            "dy": -203.08,
+            "size": 6.8,
+            "text": "Indic marks. Section 01."
+          },
+          {
+            "abs_pt": 203.08,
+            "dy": -203.08,
+            "size": 6.8,
+            "text": "both legible. Sections 02 and 03."
+          },
+          {
+            "abs_pt": 203.08,
+            "dy": -203.08,
+            "size": 6.8,
+            "text": "payload in type. Section 05."
+          },
+          {
+            "abs_pt": 199.96,
+            "dy": -199.96,
+            "size": 6.3,
+            "text": "TYPE & GLYPHS"
+          },
+          {
+            "abs_pt": 199.96,
+            "dy": -199.96,
+            "size": 6.3,
+            "text": "DATA & TABLES"
+          },
+          {
+            "abs_pt": 199.96,
+            "dy": -199.96,
+            "size": 6.3,
+            "text": "CODES & SEALS"
+          },
+          {
+            "abs_pt": 159.28,
+            "dy": -159.28,
             "size": 6.8,
             "text": "27 November 2026 \u00b711:42 IST"
           },
           {
-            "abs_pt": 244.57,
-            "dy": -244.57,
-            "size": 7.8,
-            "text": "\u2014 costs a week per title and finds the s"
+            "abs_pt": 128.82,
+            "dy": 128.82,
+            "size": 6.9,
+            "text": "Plate II"
           },
           {
-            "abs_pt": 244.29,
-            "dy": -244.29,
-            "size": 7.2,
-            "text": "Overprint of black text"
-          },
-          {
-            "abs_pt": 244.29,
-            "dy": -244.29,
-            "size": 7.2,
-            "text": "100 K"
-          },
-          {
-            "abs_pt": 244.26,
-            "dy": -244.26,
-            "size": 7.8,
-            "text": "the author's hands, because the alternat"
-          },
-          {
-            "abs_pt": 243.95,
-            "dy": -243.95,
-            "size": 7.8,
-            "text": "being drawn, and pre-press begins while "
-          },
-          {
-            "abs_pt": 243.64,
-            "dy": -243.64,
-            "size": 7.8,
-            "text": "The five stages overlap by design. Copy "
-          },
-          {
-            "abs_pt": 243.5,
-            "dy": -243.5,
-            "size": 7.2,
-            "text": "\u2717"
-          },
-          {
-            "abs_pt": 243.5,
-            "dy": -243.5,
-            "size": 7.2,
-            "text": "Hairline rules below"
-          },
-          {
-            "abs_pt": 243.5,
-            "dy": -243.5,
-            "size": 7.2,
-            "text": "0.25 pt"
-          },
-          {
-            "abs_pt": 242.7,
-            "dy": -242.7,
-            "size": 7.2,
-            "text": "Image resolution"
+            "abs_pt": 58.91,
+            "dy": 58.91,
+            "size": 9.2,
+            "text": "........................................"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 21.0,
-      "render": 20.5,
+      "render": 20.8,
       "ok": true
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 54,
+      "render": 53,
       "ok": false
     },
     "26_text_overlap": {
       "source": 35,
-      "render": 75,
+      "render": 63,
       "ok": false,
       "detail": {
         "wrap": 3,
-        "line_on_line": 63,
+        "line_on_line": 51,
         "anchored": 9
       }
     },
     "27_text_off_page": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "28_clipped_at_edge": {
       "source": 0,
@@ -451,7 +425,7 @@
     },
     "32_stroke_lines": {
       "source": 40,
-      "render": 11,
+      "render": 10,
       "ok": false
     },
     "34a_span_size_match": {
@@ -476,7 +450,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 18,
+      "render": 11,
       "ok": true
     },
     "37_super_subscript": {
@@ -494,7 +468,7 @@
     },
     "39_image_position": {
       "source": 33,
-      "render": 33,
+      "render": 27,
       "ok": true
     },
     "40_link_targets": {
@@ -503,8 +477,8 @@
       "ok": true
     },
     "42_justification_edges": {
-      "source": 16,
-      "render": 15,
+      "source": 13,
+      "render": 13,
       "ok": false
     },
     "43_within_10pt_x": {
@@ -514,7 +488,7 @@
     },
     "44_header_footer": {
       "source": 35,
-      "render": 31,
+      "render": 28,
       "ok": false
     },
     "45_char_accuracy": {
@@ -581,18 +555,18 @@
       ],
       "render": [
         0,
-        10
+        11
       ],
-      "ok": true
+      "ok": false
     },
     "59_shape_anchor": {
       "source": 756,
-      "render": 266,
+      "render": 218,
       "ok": false
     },
     "60_text_column_right_edge": {
       "source": 1,
-      "render": 2,
+      "render": 3,
       "ok": false
     },
     "61_blank_not_filled": {
@@ -630,7 +604,13 @@
     "47_margins": {
       "worst_median_pt": 1.1,
       "worst_unregistered": 22,
-      "margin_bad": [],
+      "margin_bad": [
+        {
+          "page": 9,
+          "source": 40,
+          "render": 288
+        }
+      ],
       "indent_bad": [
         {
           "page": 1,
@@ -656,21 +636,11 @@
           "page": 8,
           "unregistered": 6,
           "worst_pt": 229.9
-        },
-        {
-          "page": 9,
-          "unregistered": 16,
-          "worst_pt": 40.2
-        },
-        {
-          "page": 10,
-          "unregistered": 5,
-          "worst_pt": 27.9
         }
       ]
     }
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-ljdm_zcq/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-b_qvodpz/Prakashan_Print_Fidelity_Handbook.pdf"
 }

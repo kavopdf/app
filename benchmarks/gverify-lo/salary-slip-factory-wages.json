@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
-  "render": "/scratch/tmp/lo-one-ybdxtluq/salary-slip-factory-wages.pdf",
+  "render": "/scratch/tmp/lo-one-n_q96cl8/salary-slip-factory-wages.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -4.0,
-        "worst_dy": 87.3,
+        "worst_dy": 8.5,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,24 +68,12 @@
             "n_out": 61,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 87.27,
-            "worst_over_tolerance": 38.96
+            "worst_pt": 8.51,
+            "worst_over_tolerance": 3.78
           }
         ],
         "n_out": 61,
         "out_runs": [
-          {
-            "abs_pt": 87.27,
-            "dy": -87.27,
-            "size": 6.4,
-            "text": "Deccan Precision Works LLP  \u00b7  Wage slip"
-          },
-          {
-            "abs_pt": 87.27,
-            "dy": -87.27,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 8.51,
             "dy": -8.51,
@@ -133,6 +121,18 @@
             "dy": -8.51,
             "size": 7.2,
             "text": "Amount in words: Rupees Nineteen Thousan"
+          },
+          {
+            "abs_pt": 8.47,
+            "dy": -8.47,
+            "size": 6.4,
+            "text": "Deccan Precision Works LLP  \u00b7  Wage slip"
+          },
+          {
+            "abs_pt": 8.47,
+            "dy": -8.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
           },
           {
             "abs_pt": 8.01,
@@ -534,5 +534,5 @@
   },
   "document": "salary-slip-factory-wages",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
-  "render_file": "/scratch/tmp/lo-one-ybdxtluq/salary-slip-factory-wages.pdf"
+  "render_file": "/scratch/tmp/lo-one-n_q96cl8/salary-slip-factory-wages.pdf"
 }

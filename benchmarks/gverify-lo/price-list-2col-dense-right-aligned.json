@@ -1,14 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-8c0radyf/price-list-2col-dense-right-aligned.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-q2itl0i0/price-list-2col-dense-right-aligned.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "46_text_crossing_rule",
-    "59_shape_anchor"
+    "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.4,
-        "worst_dy": 19.1,
+        "med_dy": 4.4,
+        "worst_dy": 4.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,98 +65,254 @@
           {
             "page": 1,
             "runs": 253,
-            "n_out": 14,
+            "n_out": 239,
             "budget": 13,
             "every_run_out": false,
-            "worst_pt": 19.1,
-            "worst_over_tolerance": 8.03
+            "worst_pt": 4.42,
+            "worst_over_tolerance": 1.71
           }
         ],
-        "n_out": 14,
+        "n_out": 239,
         "out_runs": [
           {
-            "abs_pt": 19.1,
-            "dy": -19.1,
-            "size": 6.8,
-            "text": "Terms: payment 15 days from invoice  \u00b7  "
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Anchor Fastener 12T, black oxide"
           },
           {
-            "abs_pt": 19.1,
-            "dy": -19.1,
-            "size": 6.8,
-            "text": "Page 1 of 1"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
           },
           {
-            "abs_pt": 4.8,
-            "dy": -4.8,
-            "size": 7.9,
-            "text": "SH"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "186.97"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 13.0,
-            "text": "SUNRISE HARDWARE & TOOLS"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Anchor Fastener 18T, black oxide"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 7.0,
-            "text": "Shop 4, Lamington Road, Mumbai \u2013 400007 "
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Box of 50"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 11.0,
-            "text": "TRADE PRICE LIST"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "992.70"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 7.0,
-            "text": "Effective 01 October 2026  \u00b7  Supersedes"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Bearing IP65, nylon"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 7.0,
-            "text": "Prices are per unit, ex-shop, exclusive "
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Box of 100"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 6.4,
-            "text": "ITEM"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "473.53"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 6.4,
-            "text": "PACK"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Chain Link C-curve, nylon"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 6.4,
-            "text": "TRADE PRICE"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 6.4,
-            "text": "ITEM"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "3,162.98"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 6.4,
-            "text": "PACK"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Hex Bolt M10 x 60mm, zinc plated"
           },
           {
-            "abs_pt": 4.78,
-            "dy": -4.78,
-            "size": 6.4,
-            "text": "TRADE PRICE"
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Pack of 25"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "431.27"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Hex Bolt M6 x 25mm, zinc plated"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "1,081.40"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Hex Nut 25mm ID, black oxide"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "1,410.35"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Hose Clamp BS 3692, nylon"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Pack of 25"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "1,692.63"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Hose Clamp M6 x 25mm, nylon"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Pack of 10"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "621.09"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Hose Clamp M8 x 40mm, nylon"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "4,105.15"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Indicator Lamp 10 kA, zinc plated"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "2,682.27"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Key Stock 6205 ZZ, hot dip galvanised"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "2,726.70"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "O-Ring 63A, black oxide"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.4,
+            "text": "Pack of 10"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "2,884.35"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 7.8,
+            "text": "Terminal Block IP65, zinc plated"
           }
         ]
       }
@@ -220,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 6,
       "ok": true
     },
     "37_super_subscript": {
@@ -268,8 +422,8 @@
     },
     "46_text_crossing_rule": {
       "source": 0,
-      "render": 52,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "47_margins": {
       "source": 0.1,
@@ -331,8 +485,8 @@
     },
     "59_shape_anchor": {
       "source": 1,
-      "render": 0,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -355,5 +509,5 @@
   },
   "document": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-8c0radyf/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-q2itl0i0/price-list-2col-dense-right-aligned.pdf"
 }

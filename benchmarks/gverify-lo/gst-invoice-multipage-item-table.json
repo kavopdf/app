@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render": "/scratch/tmp/lo-one-cu1vv44c/gst-invoice-multipage-item-table.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-tztc99o2/gst-invoice-multipage-item-table.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "44_header_footer"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 4,
@@ -52,108 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 4,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 87.8,
+        "worst_dy": 1.9,
         "med_dx": 0.6,
-        "bad_pages": [
-          0,
-          1,
-          2,
-          3
-        ],
+        "bad_pages": [],
         "runs_matched": 373,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 116,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 84.27,
-            "worst_over_tolerance": 37.62
-          },
-          {
-            "page": 2,
-            "runs": 110,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 52.97,
-            "worst_over_tolerance": 23.65
-          },
-          {
-            "page": 3,
-            "runs": 110,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 52.97,
-            "worst_over_tolerance": 23.65
-          },
-          {
-            "page": 4,
-            "runs": 37,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 87.77,
-            "worst_over_tolerance": 39.18
-          }
-        ],
-        "n_out": 8,
-        "out_runs": [
-          {
-            "abs_pt": 87.77,
-            "dy": -87.77,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
-          },
-          {
-            "abs_pt": 87.77,
-            "dy": -87.77,
-            "size": 6.4,
-            "text": "Page 4 of 4"
-          },
-          {
-            "abs_pt": 84.27,
-            "dy": -84.27,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
-          },
-          {
-            "abs_pt": 84.27,
-            "dy": -84.27,
-            "size": 6.4,
-            "text": "Page 1 of 4"
-          },
-          {
-            "abs_pt": 52.97,
-            "dy": -52.97,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
-          },
-          {
-            "abs_pt": 52.97,
-            "dy": -52.97,
-            "size": 6.4,
-            "text": "Page 2 of 4"
-          },
-          {
-            "abs_pt": 52.97,
-            "dy": -52.97,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
-          },
-          {
-            "abs_pt": 52.97,
-            "dy": -52.97,
-            "size": 6.4,
-            "text": "Page 3 of 4"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -251,8 +157,8 @@
     },
     "44_header_footer": {
       "source": 40,
-      "render": 36,
-      "ok": false
+      "render": 40,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -373,5 +279,5 @@
   },
   "document": "gst-invoice-multipage-item-table",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-cu1vv44c/gst-invoice-multipage-item-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-tztc99o2/gst-invoice-multipage-item-table.pdf"
 }

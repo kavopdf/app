@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/32_serif_nondefault_body.pdf",
-  "render": "/scratch/tmp/lo-one-zbqzpfa0/32_serif_nondefault_body.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-_s27hh_x/32_serif_nondefault_body.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,78 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 187.4,
+        "med_dy": 0.1,
+        "worst_dy": 0.3,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 20,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 20,
-            "n_out": 8,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 187.39,
-            "worst_over_tolerance": 66.92
-          }
-        ],
-        "n_out": 8,
-        "out_runs": [
-          {
-            "abs_pt": 187.39,
-            "dy": -187.39,
-            "size": 8.0,
-            "text": "Chapter IV  \u2022  Preparation of the cherry"
-          },
-          {
-            "abs_pt": 187.39,
-            "dy": -187.39,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 4.6,
-            "dy": -4.6,
-            "size": 11.0,
-            "text": "It is the opinion of the oldest planters"
-          },
-          {
-            "abs_pt": 4.57,
-            "dy": -4.57,
-            "size": 11.0,
-            "text": "any manure that may be purchased, and th"
-          },
-          {
-            "abs_pt": 4.54,
-            "dy": -4.54,
-            "size": 11.0,
-            "text": "husbandry."
-          },
-          {
-            "abs_pt": 4.49,
-            "dy": -4.49,
-            "size": 8.5,
-            "text": "Printed at the Basel Mission Press, Mang"
-          },
-          {
-            "abs_pt": 4.49,
-            "dy": -4.49,
-            "size": 8.5,
-            "text": "Typeset in DejaVu Serif\u037e headings in Lat"
-          },
-          {
-            "abs_pt": 4.49,
-            "dy": -4.49,
-            "size": 10.5,
-            "text": "And of the curing and the sorting of the"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -317,5 +254,5 @@
   },
   "document": "32_serif_nondefault_body",
   "source_file": "/scratch/work/p2w/corpus/32_serif_nondefault_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-zbqzpfa0/32_serif_nondefault_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-_s27hh_x/32_serif_nondefault_body.pdf"
 }

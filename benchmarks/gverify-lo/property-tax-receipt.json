@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render": "/scratch/tmp/lo-one-uxsi05c7/property-tax-receipt.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-g5rne50k/property-tax-receipt.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -1.4,
-        "worst_dy": 71.7,
+        "worst_dy": 1.9,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 107,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 104,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 71.67,
-            "worst_over_tolerance": 32.0
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 71.67,
-            "dy": -71.67,
-            "size": 6.4,
-            "text": "PMC property tax receipt PMC/2026/441188"
-          },
-          {
-            "abs_pt": 71.67,
-            "dy": -71.67,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -306,5 +279,5 @@
   },
   "document": "property-tax-receipt",
   "source_file": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render_file": "/scratch/tmp/lo-one-uxsi05c7/property-tax-receipt.pdf"
+  "render_file": "/scratch/tmp/lo-one-g5rne50k/property-tax-receipt.pdf"
 }

@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/403_crossword_puzzle.pdf",
-  "render": "/scratch/tmp/lo-one-psvfvw9q/403_crossword_puzzle.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-k30jey1v/403_crossword_puzzle.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "14_filled_shapes",
-    "18_displacement"
+    "14_filled_shapes"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,35 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": 1.0,
-        "worst_dy": 31.1,
+        "med_dy": 1.1,
+        "worst_dy": 5.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 28,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 28,
-            "n_out": 3,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 31.08,
-            "worst_over_tolerance": 13.66
-          }
-        ],
-        "n_out": 3,
+        "pages": [],
+        "n_out": 0,
         "out_runs": [
-          {
-            "abs_pt": 31.08,
-            "dy": -31.08,
-            "size": 6.5,
-            "text": "Solutions in tomorrow's edition. Clue 9 "
-          },
           {
             "abs_pt": 5.1,
             "dy": 5.1,
@@ -288,5 +269,5 @@
   },
   "document": "403_crossword_puzzle",
   "source_file": "/scratch/work/p2w/corpus/403_crossword_puzzle.pdf",
-  "render_file": "/scratch/tmp/lo-one-psvfvw9q/403_crossword_puzzle.pdf"
+  "render_file": "/scratch/tmp/lo-one-k30jey1v/403_crossword_puzzle.pdf"
 }

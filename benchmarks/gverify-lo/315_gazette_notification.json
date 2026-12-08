@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/315_gazette_notification.pdf",
-  "render": "/scratch/tmp/lo-one-b5o9twka/315_gazette_notification.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-8k58tlnl/315_gazette_notification.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,210 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -14.6,
-        "worst_dy": 14.7,
+        "med_dy": 0.0,
+        "worst_dy": 0.5,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 35,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 35,
-            "n_out": 30,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 14.68,
-            "worst_over_tolerance": 6.99
-          }
-        ],
-        "n_out": 30,
-        "out_runs": [
-          {
-            "abs_pt": 14.68,
-            "dy": -14.68,
-            "size": 6.0,
-            "text": "Uploaded by Dte. of Printing at Governme"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.5,
-            "text": "(1)"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "MINISTRY OF COMMERCE AND INDUSTRY"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "Internal Trade) NOTIFICATION New Delhi, "
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "the powers conferred by sub-section (1) "
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "section 12 of the Warehousing Developmen"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "Government hereby makes the following ru"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "Amendment Rules, 2024. (2) They shall co"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.5,
-            "text": "(2)"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "publication in the Official Gazette. 2. "
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "following sub-rule shall be inserted, na"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "record of receipts in such form as may b"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "specified by the Authority, and such rec"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "years.\" 3. In rule 9, for the words \"thr"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "(Development and Regulation) Rules, 2009"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "namely:- 1. (1) These rules may be calle"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "Warehousing (Development and Regulation)"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "into force on the date of their"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "substituted."
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "(Department of Promotion of Industry and"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "18th March, 2024 G.S.R. 214(E).- In exer"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "Regulation Act, 2007 (42 of 2007), the C"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "further to amend the Warehousing"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "principal rules, in rule 4, after sub-ru"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "\"(3) Every warehouse shall maintain a di"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "be preserved for a period of not less th"
-          },
-          {
-            "abs_pt": 14.6,
-            "dy": -14.6,
-            "size": 6.8,
-            "text": "months\", the words \"one month\" shall be"
-          },
-          {
-            "abs_pt": 14.58,
-            "dy": -14.58,
-            "size": 7.0,
-            "text": "[No. 4/2/2024-WDRA]"
-          },
-          {
-            "abs_pt": 14.58,
-            "dy": -14.58,
-            "size": 7.0,
-            "text": "RAJESH KUMAR, Jt. Secy."
-          },
-          {
-            "abs_pt": 14.2,
-            "dy": -14.2,
-            "size": 6.5,
-            "text": "(3)"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -269,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -314,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 3,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -449,5 +254,5 @@
   },
   "document": "315_gazette_notification",
   "source_file": "/scratch/work/p2w/corpus/315_gazette_notification.pdf",
-  "render_file": "/scratch/tmp/lo-one-b5o9twka/315_gazette_notification.pdf"
+  "render_file": "/scratch/tmp/lo-one-8k58tlnl/315_gazette_notification.pdf"
 }

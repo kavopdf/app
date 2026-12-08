@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render": "/scratch/tmp/lo-one-12m0tx8w/invoice-line-items-qty-rate-amount.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-tf0wqze1/invoice-line-items-qty-rate-amount.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 104.0,
+        "worst_dy": 1.0,
         "med_dx": 0.5,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 87,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 87,
-            "n_out": 2,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 103.97,
-            "worst_over_tolerance": 45.01
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 103.97,
-            "dy": -103.97,
-            "size": 6.6,
-            "text": "This is a computer generated invoice."
-          },
-          {
-            "abs_pt": 103.97,
-            "dy": -103.97,
-            "size": 6.6,
-            "text": "Page 1 of 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -306,5 +279,5 @@
   },
   "document": "invoice-line-items-qty-rate-amount",
   "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render_file": "/scratch/tmp/lo-one-12m0tx8w/invoice-line-items-qty-rate-amount.pdf"
+  "render_file": "/scratch/tmp/lo-one-tf0wqze1/invoice-line-items-qty-rate-amount.pdf"
 }

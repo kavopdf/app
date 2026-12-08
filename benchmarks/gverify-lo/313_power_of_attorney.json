@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/313_power_of_attorney.pdf",
-  "render": "/scratch/tmp/lo-one-v99twze6/313_power_of_attorney.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-yy0hheju/313_power_of_attorney.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,215 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -34.8,
-        "worst_dy": 166.8,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 30,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 30,
-            "n_out": 30,
-            "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 166.77,
-            "worst_over_tolerance": 47.65
-          }
-        ],
-        "n_out": 30,
-        "out_runs": [
-          {
-            "abs_pt": 166.77,
-            "dy": -166.77,
-            "size": 10.0,
-            "text": "__________________________"
-          },
-          {
-            "abs_pt": 113.17,
-            "dy": -113.17,
-            "size": 10.0,
-            "text": "Notary Public, Bengaluru"
-          },
-          {
-            "abs_pt": 69.47,
-            "dy": -69.47,
-            "size": 10.0,
-            "text": "Before me:"
-          },
-          {
-            "abs_pt": 49.07,
-            "dy": -49.07,
-            "size": 10.0,
-            "text": "2. __________________________"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "1. The Attorney shall have the power to "
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "represent the Principal before all statu"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "2. The Attorney shall have the power to "
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "agreement or renewal thereof, subject to"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "3. The Attorney shall not have the power"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "property, and any such act shall be void"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "4. This Power of Attorney shall remain i"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "SCHEDULE"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "ANANYA RAO"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "WITNESSES"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "1. __________________________"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "All that piece and parcel of land bearin"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "hectares, situated at Chakan, Taluka Khe"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "structures standing thereon."
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "IN WITNESS WHEREOF the Principal has set"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "written."
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "PRINCIPAL"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "THIS POWER OF ATTORNEY is executed at Be"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "ANANYA RAO, daughter of S. Rao, residing"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "560066 (hereinafter called the \u201cPrincipa"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "residing at 12/3, 4th Cross, Kadugodi, B"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "WHEREAS the Principal is the absolute ow"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "and 142/3 situated at Chakan, Pune, more"
-          },
-          {
-            "abs_pt": 34.77,
-            "dy": -34.77,
-            "size": 10.0,
-            "text": "NOW THIS DEED WITNESSETH AS FOLLOWS:"
-          },
-          {
-            "abs_pt": 34.72,
-            "dy": -34.72,
-            "size": 13.0,
-            "text": "POWER OF ATTORNEY"
-          },
-          {
-            "abs_pt": 33.23,
-            "dy": 33.23,
-            "size": 10.0,
-            "text": "__________________________"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.5,
-      "render": 15.0,
+      "render": 18.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -270,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 5,
-      "ok": false,
-      "detail": {
-        "wrap": 1,
-        "line_on_line": 4,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -455,5 +254,5 @@
   },
   "document": "313_power_of_attorney",
   "source_file": "/scratch/work/p2w/corpus/313_power_of_attorney.pdf",
-  "render_file": "/scratch/tmp/lo-one-v99twze6/313_power_of_attorney.pdf"
+  "render_file": "/scratch/tmp/lo-one-yy0hheju/313_power_of_attorney.pdf"
 }

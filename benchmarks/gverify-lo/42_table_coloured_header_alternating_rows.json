@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render": "/scratch/tmp/lo-one-tnlrp8xx/42_table_coloured_header_alternating_rows.pdf",
+  "render": "/scratch/tmp/lo-one-f1lqp679/42_table_coloured_header_alternating_rows.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.9,
-        "worst_dy": 81.8,
+        "worst_dy": 4.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,27 +66,15 @@
           {
             "page": 1,
             "runs": 61,
-            "n_out": 44,
+            "n_out": 42,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 81.79,
-            "worst_over_tolerance": 29.21
+            "worst_pt": 4.61,
+            "worst_over_tolerance": 1.46
           }
         ],
-        "n_out": 44,
+        "n_out": 42,
         "out_runs": [
-          {
-            "abs_pt": 81.79,
-            "dy": -81.79,
-            "size": 8.0,
-            "text": "BESCOM  \u2022  RR No. 4471 221 889  \u2022  Billi"
-          },
-          {
-            "abs_pt": 81.79,
-            "dy": -81.79,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 4.61,
             "dy": 4.61,
@@ -314,6 +302,18 @@
             "dy": 3.91,
             "size": 9.0,
             "text": "402"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "2,773.80"
           }
         ]
       }
@@ -510,5 +510,5 @@
   },
   "document": "42_table_coloured_header_alternating_rows",
   "source_file": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render_file": "/scratch/tmp/lo-one-tnlrp8xx/42_table_coloured_header_alternating_rows.pdf"
+  "render_file": "/scratch/tmp/lo-one-f1lqp679/42_table_coloured_header_alternating_rows.pdf"
 }

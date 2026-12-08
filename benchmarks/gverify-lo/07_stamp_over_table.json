@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render": "/scratch/tmp/lo-one-9o47kxrq/07_stamp_over_table.pdf",
+  "render": "/scratch/tmp/lo-one-v6lupacb/07_stamp_over_table.pdf",
   "passed": 36,
   "total": 42,
   "failed": [
@@ -11,7 +11,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.9,
-        "worst_dy": 10.0,
+        "worst_dy": 4.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,98 +70,56 @@
           {
             "page": 1,
             "runs": 77,
-            "n_out": 26,
+            "n_out": 21,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 9.99,
-            "worst_over_tolerance": 3.57
+            "worst_pt": 4.49,
+            "worst_over_tolerance": 1.6
           }
         ],
-        "n_out": 26,
+        "n_out": 21,
         "out_runs": [
           {
-            "abs_pt": 9.99,
-            "dy": -9.99,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
           },
           {
-            "abs_pt": 9.99,
-            "dy": -9.99,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "Page 1"
           },
           {
-            "abs_pt": 9.99,
-            "dy": -9.99,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.5,
             "text": "For KAVERI TEXTILES"
           },
           {
-            "abs_pt": 9.99,
-            "dy": -9.99,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "Delivery: Ex-factory, Sarcarsamakulam.  "
           },
           {
-            "abs_pt": 9.99,
-            "dy": -9.99,
-            "size": 8.5,
-            "text": "Total job work charges"
-          },
-          {
-            "abs_pt": 9.99,
-            "dy": -9.99,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "E. & O.E.  Job work charges are exclusiv"
           },
           {
-            "abs_pt": 9.99,
-            "dy": -9.99,
+            "abs_pt": 4.49,
+            "dy": -4.49,
             "size": 8.0,
             "text": "Partner"
           },
           {
-            "abs_pt": 8.79,
-            "dy": -8.79,
+            "abs_pt": 4.39,
+            "dy": -4.39,
             "size": 8.5,
-            "text": "2,81,120.00"
-          },
-          {
-            "abs_pt": 8.79,
-            "dy": -8.79,
-            "size": 8.5,
-            "text": "CGST @ 6%"
-          },
-          {
-            "abs_pt": 7.59,
-            "dy": -7.59,
-            "size": 8.5,
-            "text": "SGST @ 6%"
-          },
-          {
-            "abs_pt": 7.59,
-            "dy": -7.59,
-            "size": 8.5,
-            "text": "16,867.20"
-          },
-          {
-            "abs_pt": 6.39,
-            "dy": -6.39,
-            "size": 8.5,
-            "text": "16,867.20"
-          },
-          {
-            "abs_pt": 6.39,
-            "dy": -6.39,
-            "size": 9.0,
-            "text": "Grand Total"
-          },
-          {
-            "abs_pt": 5.09,
-            "dy": -5.09,
-            "size": 9.5,
-            "text": "3,14,854.40"
+            "text": "Total job work charges"
           },
           {
             "abs_pt": 3.44,
@@ -234,6 +192,18 @@
             "dy": -3.24,
             "size": 8.5,
             "text": "4,800.00"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": -3.19,
+            "size": 8.5,
+            "text": "2,81,120.00"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": -3.19,
+            "size": 8.5,
+            "text": "CGST @ 6%"
           }
         ]
       }
@@ -411,7 +381,7 @@
     },
     "59_shape_anchor": {
       "source": 59,
-      "render": 51,
+      "render": 52,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -441,5 +411,5 @@
   },
   "document": "07_stamp_over_table",
   "source_file": "/scratch/work/p2w/corpus/07_stamp_over_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-9o47kxrq/07_stamp_over_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-v6lupacb/07_stamp_over_table.pdf"
 }

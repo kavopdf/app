@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/mobile-bill.pdf",
-  "render": "/scratch/tmp/lo-one-r66q7lx4/mobile-bill.pdf",
+  "render": "/scratch/tmp/lo-one-j7an6zds/mobile-bill.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -3.5,
-        "worst_dy": 61.6,
+        "worst_dy": 4.5,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -69,24 +69,12 @@
             "n_out": 63,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 61.57,
-            "worst_over_tolerance": 27.49
+            "worst_pt": 4.51,
+            "worst_over_tolerance": 1.89
           }
         ],
         "n_out": 63,
         "out_runs": [
-          {
-            "abs_pt": 61.57,
-            "dy": -61.57,
-            "size": 6.4,
-            "text": "Vistara Telecom  \u00b7  +91 98200 44112  \u00b7  "
-          },
-          {
-            "abs_pt": 61.57,
-            "dy": -61.57,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 4.51,
             "dy": -4.51,
@@ -314,6 +302,18 @@
             "dy": -4.01,
             "size": 7.4,
             "text": "5"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "Sub-total"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 7.4,
+            "text": "1,164.00"
           }
         ]
       }
@@ -535,5 +535,5 @@
   },
   "document": "mobile-bill",
   "source_file": "/scratch/work/p2w/corpus/mobile-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-r66q7lx4/mobile-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-j7an6zds/mobile-bill.pdf"
 }

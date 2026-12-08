@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render": "/scratch/tmp/lo-one-gbenfxpn/314_tender_rfp_boq.pdf",
+  "render": "/scratch/tmp/lo-one-xj13zexo/314_tender_rfp_boq.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.1,
-        "worst_dy": 80.5,
+        "worst_dy": 4.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,18 +70,12 @@
             "n_out": 17,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 80.48,
-            "worst_over_tolerance": 32.85
+            "worst_pt": 4.6,
+            "worst_over_tolerance": 1.83
           }
         ],
         "n_out": 17,
         "out_runs": [
-          {
-            "abs_pt": 80.48,
-            "dy": -80.48,
-            "size": 7.0,
-            "text": "Meridian Consulting Pvt Ltd, 14 Residenc"
-          },
           {
             "abs_pt": 4.6,
             "dy": -4.6,
@@ -117,6 +111,12 @@
             "dy": -4.55,
             "size": 9.0,
             "text": "Bids must be submitted in two covers. Co"
+          },
+          {
+            "abs_pt": 4.48,
+            "dy": -4.48,
+            "size": 7.0,
+            "text": "Meridian Consulting Pvt Ltd, 14 Residenc"
           },
           {
             "abs_pt": 4.1,
@@ -398,5 +398,5 @@
   },
   "document": "314_tender_rfp_boq",
   "source_file": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render_file": "/scratch/tmp/lo-one-gbenfxpn/314_tender_rfp_boq.pdf"
+  "render_file": "/scratch/tmp/lo-one-xj13zexo/314_tender_rfp_boq.pdf"
 }

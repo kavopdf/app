@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/334_patent_document.pdf",
-  "render": "/scratch/tmp/lo-one-0q2t1wax/334_patent_document.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-h98xe927/334_patent_document.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,36 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.1,
-        "worst_dy": 184.4,
+        "worst_dy": 0.4,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 32,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 32,
-            "n_out": 1,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 184.38,
-            "worst_over_tolerance": 75.26
-          }
-        ],
-        "n_out": 1,
-        "out_runs": [
-          {
-            "abs_pt": 184.38,
-            "dy": -184.38,
-            "size": 7.0,
-            "text": "Dated this 18th day of March 2024.  Appl"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -275,5 +254,5 @@
   },
   "document": "334_patent_document",
   "source_file": "/scratch/work/p2w/corpus/334_patent_document.pdf",
-  "render_file": "/scratch/tmp/lo-one-0q2t1wax/334_patent_document.pdf"
+  "render_file": "/scratch/tmp/lo-one-h98xe927/334_patent_document.pdf"
 }

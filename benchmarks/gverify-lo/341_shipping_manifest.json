@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render": "/scratch/tmp/lo-one-uohykoqg/341_shipping_manifest.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-ps5dzt3e/341_shipping_manifest.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.4,
-        "worst_dy": 26.3,
+        "worst_dy": 0.4,
         "med_dx": 0.4,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 304,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 304,
-            "n_out": 2,
-            "budget": 16,
-            "every_run_out": false,
-            "worst_pt": 26.29,
-            "worst_over_tolerance": 12.52
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 26.29,
-            "dy": -26.29,
-            "size": 6.0,
-            "text": "This manifest is generated from the vess"
-          },
-          {
-            "abs_pt": 16.69,
-            "dy": -16.69,
-            "size": 7.0,
-            "text": "Total packages: 4,412   |   Total gross "
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -101,7 +74,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 2,
+      "render": 0,
       "ok": true
     },
     "27_text_off_page": {
@@ -306,5 +279,5 @@
   },
   "document": "341_shipping_manifest",
   "source_file": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render_file": "/scratch/tmp/lo-one-uohykoqg/341_shipping_manifest.pdf"
+  "render_file": "/scratch/tmp/lo-one-ps5dzt3e/341_shipping_manifest.pdf"
 }

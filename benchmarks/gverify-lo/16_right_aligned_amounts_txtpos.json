@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-akc6zdgx/16_right_aligned_amounts_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-trkzr1vi/16_right_aligned_amounts_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.9,
-        "worst_dy": 48.1,
+        "worst_dy": 3.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 64,
-            "n_out": 17,
+            "n_out": 15,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 48.09,
-            "worst_over_tolerance": 17.17
+            "worst_pt": 3.71,
+            "worst_over_tolerance": 1.18
           }
         ],
-        "n_out": 17,
+        "n_out": 15,
         "out_runs": [
-          {
-            "abs_pt": 48.09,
-            "dy": -48.09,
-            "size": 8.0,
-            "text": "Sri Lakshmi Fabrics  \u2022  Ledger 2025-26 Q"
-          },
-          {
-            "abs_pt": 48.09,
-            "dy": -48.09,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 3.71,
             "dy": 3.71,
@@ -371,5 +359,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-akc6zdgx/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-trkzr1vi/16_right_aligned_amounts_txtpos.pdf"
 }

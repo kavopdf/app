@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/321_auditors_report.pdf",
-  "render": "/scratch/tmp/lo-one-uly580pp/321_auditors_report.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-lb74rl0v/321_auditors_report.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,234 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -53.7,
-        "worst_dy": 134.3,
+        "med_dy": 0.1,
+        "worst_dy": 0.2,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 34,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 34,
-            "n_out": 34,
-            "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 134.32,
-            "worst_over_tolerance": 40.4
-          }
-        ],
-        "n_out": 34,
-        "out_runs": [
-          {
-            "abs_pt": 134.32,
-            "dy": -134.32,
-            "size": 9.5,
-            "text": "Bengaluru, 18 March 2024"
-          },
-          {
-            "abs_pt": 121.02,
-            "dy": -121.02,
-            "size": 9.5,
-            "text": "Membership No. 214471"
-          },
-          {
-            "abs_pt": 107.62,
-            "dy": -107.62,
-            "size": 9.5,
-            "text": "Partner"
-          },
-          {
-            "abs_pt": 94.32,
-            "dy": -94.32,
-            "size": 9.5,
-            "text": "CA R. Iyer"
-          },
-          {
-            "abs_pt": 80.92,
-            "dy": -80.92,
-            "size": 9.5,
-            "text": "Sd/-"
-          },
-          {
-            "abs_pt": 53.77,
-            "dy": -53.77,
-            "size": 9.5,
-            "text": "To the Members of Shreeji Logistics Priv"
-          },
-          {
-            "abs_pt": 53.77,
-            "dy": -53.77,
-            "size": 9.5,
-            "text": "Report on the Audit of the Financial Sta"
-          },
-          {
-            "abs_pt": 53.74,
-            "dy": -53.74,
-            "size": 9.5,
-            "text": "Opinion"
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "statement of cash flows for the year the"
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "2. In our opinion and to the best of our"
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "the aforesaid financial statements give "
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "principles generally accepted in India."
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "Basis for Opinion"
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 11.0,
-            "text": "INDEPENDENT AUDITOR'S REPORT"
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "1. We have audited the accompanying fina"
-          },
-          {
-            "abs_pt": 53.72,
-            "dy": -53.72,
-            "size": 9.5,
-            "text": "which comprise the balance sheet as at 3"
-          },
-          {
-            "abs_pt": 53.69,
-            "dy": -53.69,
-            "size": 9.5,
-            "text": "3. We conducted our audit in accordance "
-          },
-          {
-            "abs_pt": 53.69,
-            "dy": -53.69,
-            "size": 9.5,
-            "text": "Chartered Accountants of India. We are i"
-          },
-          {
-            "abs_pt": 53.69,
-            "dy": -53.69,
-            "size": 9.5,
-            "text": "of Ethics issued by the ICAI."
-          },
-          {
-            "abs_pt": 53.69,
-            "dy": -53.69,
-            "size": 9.5,
-            "text": "Emphasis of Matter"
-          },
-          {
-            "abs_pt": 53.67,
-            "dy": -53.67,
-            "size": 9.5,
-            "text": "Key Audit Matters"
-          },
-          {
-            "abs_pt": 53.67,
-            "dy": -53.67,
-            "size": 9.5,
-            "text": "of this matter."
-          },
-          {
-            "abs_pt": 53.67,
-            "dy": -53.67,
-            "size": 9.5,
-            "text": "4. We draw attention to Note 27 to the f"
-          },
-          {
-            "abs_pt": 53.67,
-            "dy": -53.67,
-            "size": 9.5,
-            "text": "arising from a pending assessment order "
-          },
-          {
-            "abs_pt": 53.64,
-            "dy": -53.64,
-            "size": 9.5,
-            "text": "testing a sample of 60 contracts and rec"
-          },
-          {
-            "abs_pt": 53.64,
-            "dy": -53.64,
-            "size": 9.5,
-            "text": "system."
-          },
-          {
-            "abs_pt": 53.64,
-            "dy": -53.64,
-            "size": 9.5,
-            "text": "Other Information"
-          },
-          {
-            "abs_pt": 53.64,
-            "dy": -53.64,
-            "size": 9.5,
-            "text": "5. Revenue recognition for warehousing s"
-          },
-          {
-            "abs_pt": 53.64,
-            "dy": -53.64,
-            "size": 9.5,
-            "text": "the year end involves estimation, was id"
-          },
-          {
-            "abs_pt": 53.62,
-            "dy": -53.62,
-            "size": 9.5,
-            "text": "financial statements does not cover the "
-          },
-          {
-            "abs_pt": 53.62,
-            "dy": -53.62,
-            "size": 9.5,
-            "text": "For R. Iyer & Associates"
-          },
-          {
-            "abs_pt": 53.62,
-            "dy": -53.62,
-            "size": 9.5,
-            "text": "Chartered Accountants"
-          },
-          {
-            "abs_pt": 53.62,
-            "dy": -53.62,
-            "size": 9.5,
-            "text": "Firm Registration No. 004471N"
-          },
-          {
-            "abs_pt": 53.62,
-            "dy": -53.62,
-            "size": 9.5,
-            "text": "6. The Company's Board of Directors is r"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -294,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 6,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 6,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -479,5 +254,5 @@
   },
   "document": "321_auditors_report",
   "source_file": "/scratch/work/p2w/corpus/321_auditors_report.pdf",
-  "render_file": "/scratch/tmp/lo-one-uly580pp/321_auditors_report.pdf"
+  "render_file": "/scratch/tmp/lo-one-lb74rl0v/321_auditors_report.pdf"
 }

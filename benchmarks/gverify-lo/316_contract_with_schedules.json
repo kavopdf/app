@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/316_contract_with_schedules.pdf",
-  "render": "/scratch/tmp/lo-one-7afbkpj2/316_contract_with_schedules.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-2_mlthkc/316_contract_with_schedules.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,275 +49,22 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -29.9,
-        "worst_dy": 91.6,
+        "med_dy": -0.0,
+        "worst_dy": 1.7,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 42,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 42,
-            "n_out": 42,
-            "budget": 3,
-            "every_run_out": true,
-            "worst_pt": 91.62,
-            "worst_over_tolerance": 27.55
-          }
-        ],
-        "n_out": 42,
-        "out_runs": [
-          {
-            "abs_pt": 91.62,
-            "dy": -91.62,
-            "size": 9.5,
-            "text": "Authorised Signatory      Authorised Sig"
-          },
-          {
-            "abs_pt": 78.32,
-            "dy": -78.32,
-            "size": 9.5,
-            "text": "_________________________      _________"
-          },
-          {
-            "abs_pt": 50.92,
-            "dy": -50.92,
-            "size": 9.5,
-            "text": "For Shreeji Logistics Pvt Ltd      For M"
-          },
-          {
-            "abs_pt": 48.22,
-            "dy": -48.22,
-            "size": 8.0,
-            "text": "per pallet"
-          },
-          {
-            "abs_pt": 31.62,
-            "dy": -31.62,
-            "size": 8.0,
-            "text": "Loading / unloading"
-          },
-          {
-            "abs_pt": 31.62,
-            "dy": -31.62,
-            "size": 8.0,
-            "text": "per tonne"
-          },
-          {
-            "abs_pt": 31.62,
-            "dy": -31.62,
-            "size": 8.0,
-            "text": "1,250.00"
-          },
-          {
-            "abs_pt": 31.62,
-            "dy": -31.62,
-            "size": 9.5,
-            "text": "IN WITNESS WHEREOF the parties have exec"
-          },
-          {
-            "abs_pt": 31.12,
-            "dy": -31.12,
-            "size": 8.0,
-            "text": "Handling (outbound)"
-          },
-          {
-            "abs_pt": 31.12,
-            "dy": -31.12,
-            "size": 8.0,
-            "text": "92.00"
-          },
-          {
-            "abs_pt": 30.62,
-            "dy": -30.62,
-            "size": 8.0,
-            "text": "Handling (inbound)"
-          },
-          {
-            "abs_pt": 30.62,
-            "dy": -30.62,
-            "size": 8.0,
-            "text": "85.00"
-          },
-          {
-            "abs_pt": 30.12,
-            "dy": -30.12,
-            "size": 8.0,
-            "text": "Storage"
-          },
-          {
-            "abs_pt": 30.12,
-            "dy": -30.12,
-            "size": 8.0,
-            "text": "per pallet position per month"
-          },
-          {
-            "abs_pt": 30.12,
-            "dy": -30.12,
-            "size": 8.0,
-            "text": "412.00"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "This Agreement is made on 18 March 2024 "
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "incorporated under the Companies Act, 20"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "(the \u201cService Provider\u201d) and Meridian Co"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "Road, Bengaluru (the \u201cClient\u201d)."
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 10.0,
-            "text": "1. SERVICES"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 10.0,
-            "text": "3. TERM AND TERMINATION"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "3.1 This Agreement commences on 1 April "
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "earlier by 90 days' written notice."
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 10.0,
-            "text": "SCHEDULE A - FACILITY"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "Warehouse at Survey No. 142/2, Chakan, P"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "pallet positions and four temperature-co"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "in the aggregate in any contract year, s"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 10.0,
-            "text": "SCHEDULE C - CHARGES"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 10.0,
-            "text": "4. LIABILITY"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "4.1 The Service Provider's liability for"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "1.1 The Service Provider shall provide s"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "services at the facility described in Sc"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "1.2 The service levels set out in Schedu"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 10.0,
-            "text": "2. CHARGES AND PAYMENT"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "2.1 The Client shall pay the charges set"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "shall be charged at the prevailing rate."
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 9.5,
-            "text": "2.2 Invoices shall be raised monthly and"
-          },
-          {
-            "abs_pt": 29.92,
-            "dy": -29.92,
-            "size": 12.0,
-            "text": "WAREHOUSING SERVICES AGREEMENT"
-          },
-          {
-            "abs_pt": 29.62,
-            "dy": -29.62,
-            "size": 8.0,
-            "text": "Service"
-          },
-          {
-            "abs_pt": 29.62,
-            "dy": -29.62,
-            "size": 8.0,
-            "text": "Unit"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 17.1,
+      "render": 18.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -330,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 4,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 4,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -540,5 +279,5 @@
   },
   "document": "316_contract_with_schedules",
   "source_file": "/scratch/work/p2w/corpus/316_contract_with_schedules.pdf",
-  "render_file": "/scratch/tmp/lo-one-7afbkpj2/316_contract_with_schedules.pdf"
+  "render_file": "/scratch/tmp/lo-one-2_mlthkc/316_contract_with_schedules.pdf"
 }

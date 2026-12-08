@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/59_landscape_mixed_portrait.pdf",
-  "render": "/scratch/tmp/lo-one-z3vfne0o/59_landscape_mixed_portrait.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-pefydlb5/59_landscape_mixed_portrait.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "44_header_footer"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -52,64 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": -1.1,
-        "worst_dy": 129.7,
+        "worst_dy": 2.5,
         "med_dx": 0.1,
-        "bad_pages": [
-          0,
-          1
-        ],
+        "bad_pages": [],
         "runs_matched": 55,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 16,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 129.69,
-            "worst_over_tolerance": 46.32
-          },
-          {
-            "page": 2,
-            "runs": 39,
-            "n_out": 2,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 43.09,
-            "worst_over_tolerance": 15.39
-          }
-        ],
-        "n_out": 4,
-        "out_runs": [
-          {
-            "abs_pt": 129.69,
-            "dy": -129.69,
-            "size": 8.0,
-            "text": "SVIT Civil Engineering  \u2022  Site visit re"
-          },
-          {
-            "abs_pt": 129.69,
-            "dy": -129.69,
-            "size": 8.0,
-            "text": "Page 1"
-          },
-          {
-            "abs_pt": 43.09,
-            "dy": -43.09,
-            "size": 8.0,
-            "text": "SVIT Civil Engineering  \u2022  Site visit re"
-          },
-          {
-            "abs_pt": 43.09,
-            "dy": -43.09,
-            "size": 8.0,
-            "text": "Page 2"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -207,8 +157,8 @@
     },
     "44_header_footer": {
       "source": 2,
-      "render": 0,
-      "ok": false
+      "render": 2,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -304,5 +254,5 @@
   },
   "document": "59_landscape_mixed_portrait",
   "source_file": "/scratch/work/p2w/corpus/59_landscape_mixed_portrait.pdf",
-  "render_file": "/scratch/tmp/lo-one-z3vfne0o/59_landscape_mixed_portrait.pdf"
+  "render_file": "/scratch/tmp/lo-one-pefydlb5/59_landscape_mixed_portrait.pdf"
 }

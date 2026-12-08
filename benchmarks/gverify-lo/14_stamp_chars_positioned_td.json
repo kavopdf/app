@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render": "/scratch/tmp/lo-one-a0onh960/14_stamp_chars_positioned_td.pdf",
+  "render": "/scratch/tmp/lo-one-tcniinu8/14_stamp_chars_positioned_td.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.5,
-        "worst_dy": 93.0,
+        "worst_dy": 3.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,21 +68,21 @@
             "n_out": 5,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 92.99,
-            "worst_over_tolerance": 33.21
+            "worst_pt": 2.99,
+            "worst_over_tolerance": 1.07
           }
         ],
         "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 92.99,
-            "dy": -92.99,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.0,
             "text": "Inspection certificate QA/IC/2025/1147  "
           },
           {
-            "abs_pt": 92.99,
-            "dy": -92.99,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.0,
             "text": "Page 1"
           },
@@ -299,5 +299,5 @@
   },
   "document": "14_stamp_chars_positioned_td",
   "source_file": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
-  "render_file": "/scratch/tmp/lo-one-a0onh960/14_stamp_chars_positioned_td.pdf"
+  "render_file": "/scratch/tmp/lo-one-tcniinu8/14_stamp_chars_positioned_td.pdf"
 }

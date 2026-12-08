@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render": "/scratch/tmp/lo-one-r21eewni/10_stamp_as_image.pdf",
+  "render": "/scratch/tmp/lo-one-tyhl7f3a/10_stamp_as_image.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.5,
-        "worst_dy": 111.3,
+        "worst_dy": 3.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,21 +68,21 @@
             "n_out": 7,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 111.29,
-            "worst_over_tolerance": 39.75
+            "worst_pt": 2.99,
+            "worst_over_tolerance": 1.07
           }
         ],
         "n_out": 7,
         "out_runs": [
           {
-            "abs_pt": 111.29,
-            "dy": -111.29,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.0,
             "text": "Bharat Agencies  \u2022  Order BA/SO/2025/771"
           },
           {
-            "abs_pt": 111.29,
-            "dy": -111.29,
+            "abs_pt": 2.99,
+            "dy": -2.99,
             "size": 8.0,
             "text": "Page 1"
           },
@@ -311,5 +311,5 @@
   },
   "document": "10_stamp_as_image",
   "source_file": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-r21eewni/10_stamp_as_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-tyhl7f3a/10_stamp_as_image.pdf"
 }

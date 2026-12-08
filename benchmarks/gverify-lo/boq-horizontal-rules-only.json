@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-i5eqp_k3/boq-horizontal-rules-only.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-ah2mbwk9/boq-horizontal-rules-only.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "26_text_overlap"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -15.4,
-        "worst_dy": 235.4,
+        "med_dy": 0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 152,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 152,
-            "n_out": 152,
-            "budget": 8,
-            "every_run_out": true,
-            "worst_pt": 235.37,
-            "worst_over_tolerance": 105.08
-          }
-        ],
-        "n_out": 152,
-        "out_runs": [
-          {
-            "abs_pt": 235.37,
-            "dy": -235.37,
-            "size": 6.4,
-            "text": "Tender PWD/2026/118  \u00b7  Schedule B"
-          },
-          {
-            "abs_pt": 235.37,
-            "dy": -235.37,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
-          {
-            "abs_pt": 52.18,
-            "dy": -52.18,
-            "size": 7.0,
-            "text": "Sqm"
-          },
-          {
-            "abs_pt": 52.18,
-            "dy": -52.18,
-            "size": 7.0,
-            "text": "Sqm"
-          },
-          {
-            "abs_pt": 52.18,
-            "dy": -52.18,
-            "size": 7.0,
-            "text": "Cu.m"
-          },
-          {
-            "abs_pt": 48.38,
-            "dy": -48.38,
-            "size": 7.0,
-            "text": "Signature of bidder: ___________________"
-          },
-          {
-            "abs_pt": 34.88,
-            "dy": -34.88,
-            "size": 7.2,
-            "text": "Total in words: Rupees Forty Lakh Sevent"
-          },
-          {
-            "abs_pt": 33.78,
-            "dy": -33.78,
-            "size": 7.0,
-            "text": "Sqm"
-          },
-          {
-            "abs_pt": 33.78,
-            "dy": -33.78,
-            "size": 7.0,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 33.78,
-            "dy": -33.78,
-            "size": 7.0,
-            "text": "Nos"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "C.1"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Providing GI purlins and accessories for"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Kg"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "2,860"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "128.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "3,66,080.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "E.1"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Providing and fixing EWC with flush tank"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "12"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "9,450.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "1,13,400.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "D.3"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Copper armoured cable, 4 core, 16 sq mm,"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Rmt"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "320"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "745.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "2,38,400.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "C.4"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "PVC rainwater downtake pipes, 110 mm"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Rmt"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "148"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "385.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "56,980.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "D"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Electrical works"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "C.3"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "Waterproofing treatment on terrace with "
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "240"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "1,140.00"
-          },
-          {
-            "abs_pt": 15.38,
-            "dy": -15.38,
-            "size": 7.0,
-            "text": "2,73,600.00"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -330,13 +74,8 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 6,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 6,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -380,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 4,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -515,5 +254,5 @@
   },
   "document": "boq-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-i5eqp_k3/boq-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-ah2mbwk9/boq-horizontal-rules-only.pdf"
 }

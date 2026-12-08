@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render": "/scratch/tmp/lo-one-lq2xdv21/two-tables-stacked-with-no-gap.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-nt6tjef9/two-tables-stacked-with-no-gap.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 34.0,
+        "worst_dy": 0.9,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 72,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 72,
-            "n_out": 2,
-            "budget": 4,
-            "every_run_out": false,
-            "worst_pt": 33.97,
-            "worst_over_tolerance": 15.17
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 33.97,
-            "dy": -33.97,
-            "size": 6.4,
-            "text": "Packing list  \u00b7  invoice DPW/26-27/0418"
-          },
-          {
-            "abs_pt": 33.97,
-            "dy": -33.97,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -306,5 +279,5 @@
   },
   "document": "two-tables-stacked-with-no-gap",
   "source_file": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render_file": "/scratch/tmp/lo-one-lq2xdv21/two-tables-stacked-with-no-gap.pdf"
+  "render_file": "/scratch/tmp/lo-one-nt6tjef9/two-tables-stacked-with-no-gap.pdf"
 }

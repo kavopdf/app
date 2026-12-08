@@ -1,16 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
-  "render": "/scratch/tmp/lo-one-0n5cn9l3/brochure-3col-with-sidebar-box.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-37j7nhow/brochure-3col-with-sidebar-box.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "18_displacement",
-    "25_invisible_text",
-    "26_text_overlap",
-    "59_shape_anchor"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -54,270 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -15.6,
-        "worst_dy": 15.7,
+        "med_dy": -0.0,
+        "worst_dy": 0.0,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 87,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 87,
-            "n_out": 80,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 15.71,
-            "worst_over_tolerance": 6.97
-          }
-        ],
-        "n_out": 80,
-        "out_runs": [
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "food-grade stainless steel sourced from "
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "audited annually since 2011. The handles"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "is where a tool fails first. It costs us"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "is the reason the tools are still in kit"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "bought them in the nineties."
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "Our retail partners range from single-co"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "finds the same item at a different price"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "channel-specific promotions. If a custom"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "shops on the same street, we will hear a"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "it, and we would rather not."
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "hardware shops in district towns to nati"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "chains. We keep the same margin structur"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "for all of them, and we do not run"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "mills in Gujarat, both of which we have"
-          },
-          {
-            "abs_pt": 15.71,
-            "dy": -15.71,
-            "size": 8.8,
-            "text": "pressed, not welded, because a welded jo"
-          },
-          {
-            "abs_pt": 15.63,
-            "dy": -15.63,
-            "size": 6.6,
-            "text": "Kastura Home Products Pvt. Ltd.  \u00b7  Gat "
-          },
-          {
-            "abs_pt": 15.63,
-            "dy": -15.63,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "Kastura began in a two-room workshop in"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "1994 with a single product and a stubbor"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "has grown to one hundred and forty items"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "The warranty is ten years on the body an"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "three on moving parts, and it is honoure"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "we replaced 1,240 units under warranty,"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "Kastura does not advertise on television"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "the talking in the kitchen. It is a slow"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "know how to do it honestly."
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "The year under review was, in the plaine"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "terms, a year of consolidation. We grew "
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "at the beginning. I would rather report "
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "Revenue rose 9.4 per cent to 1,684 crore"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "company's history. This was not the resu"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "unglamorous work on procurement, plant"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "trade prices. Prices are ex-works Pune,"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "exclusive of GST, and are valid until 31"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "March 2027. For orders above five hundre"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "units, or for custom packaging, please s"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "to your regional representative."
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 8.8,
-            "text": "to accept."
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 7.4,
-            "text": "AT A GLANCE"
-          },
-          {
-            "abs_pt": 15.61,
-            "dy": -15.61,
-            "size": 7.0,
-            "text": "Range"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -327,18 +69,13 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 3,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 3,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -493,8 +230,8 @@
     },
     "59_shape_anchor": {
       "source": 27,
-      "render": 5,
-      "ok": false
+      "render": 27,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -517,5 +254,5 @@
   },
   "document": "brochure-3col-with-sidebar-box",
   "source_file": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
-  "render_file": "/scratch/tmp/lo-one-0n5cn9l3/brochure-3col-with-sidebar-box.pdf"
+  "render_file": "/scratch/tmp/lo-one-37j7nhow/brochure-3col-with-sidebar-box.pdf"
 }

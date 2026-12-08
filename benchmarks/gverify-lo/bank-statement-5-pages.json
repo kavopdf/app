@@ -1,14 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render": "/scratch/tmp/lo-one-8zkz0gh7/bank-statement-5-pages.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-q0a_vp41/bank-statement-5-pages.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement",
-    "44_header_footer"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 5,
@@ -52,130 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 5,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 59.7,
+        "worst_dy": 0.9,
         "med_dx": 0.6,
-        "bad_pages": [
-          0,
-          1,
-          2,
-          3,
-          4
-        ],
+        "bad_pages": [],
         "runs_matched": 585,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 117,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 59.67,
-            "worst_over_tolerance": 26.64
-          },
-          {
-            "page": 2,
-            "runs": 117,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 59.67,
-            "worst_over_tolerance": 26.64
-          },
-          {
-            "page": 3,
-            "runs": 117,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 59.67,
-            "worst_over_tolerance": 26.64
-          },
-          {
-            "page": 4,
-            "runs": 117,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 59.67,
-            "worst_over_tolerance": 26.64
-          },
-          {
-            "page": 5,
-            "runs": 117,
-            "n_out": 2,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 59.67,
-            "worst_over_tolerance": 26.64
-          }
-        ],
-        "n_out": 10,
-        "out_runs": [
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "Page 1 of 5"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "Page 2 of 5"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "Page 3 of 5"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "Page 4 of 5"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-          },
-          {
-            "abs_pt": 59.67,
-            "dy": -59.67,
-            "size": 6.4,
-            "text": "Page 5 of 5"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -273,8 +157,8 @@
     },
     "44_header_footer": {
       "source": 55,
-      "render": 45,
-      "ok": false
+      "render": 55,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -395,5 +279,5 @@
   },
   "document": "bank-statement-5-pages",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-8zkz0gh7/bank-statement-5-pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-q0a_vp41/bank-statement-5-pages.pdf"
 }

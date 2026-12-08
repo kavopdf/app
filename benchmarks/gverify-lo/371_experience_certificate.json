@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/371_experience_certificate.pdf",
-  "render": "/scratch/tmp/lo-one-8kxm3fcc/371_experience_certificate.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-vdn600am/371_experience_certificate.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "17_matched_runs",
-    "18_displacement"
+    "17_matched_runs"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,54 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.1,
-        "worst_dy": 92.8,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 39,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 19,
-            "n_out": 4,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 92.78,
-            "worst_over_tolerance": 40.78
-          }
-        ],
-        "n_out": 4,
-        "out_runs": [
-          {
-            "abs_pt": 92.78,
-            "dy": -92.78,
-            "size": 6.5,
-            "text": "This certificate is issued on request fo"
-          },
-          {
-            "abs_pt": 69.28,
-            "dy": -69.28,
-            "size": 8.5,
-            "text": "Date: 18 March 2024"
-          },
-          {
-            "abs_pt": 57.88,
-            "dy": -57.88,
-            "size": 8.5,
-            "text": "Place: Pune"
-          },
-          {
-            "abs_pt": 17.18,
-            "dy": -17.18,
-            "size": 8.0,
-            "text": "S. Mehta, Director - Human Resources"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -114,7 +76,7 @@
     },
     "26_text_overlap": {
       "source": 22,
-      "render": 17,
+      "render": 13,
       "ok": true
     },
     "27_text_off_page": {
@@ -294,5 +256,5 @@
   },
   "document": "371_experience_certificate",
   "source_file": "/scratch/work/p2w/corpus/371_experience_certificate.pdf",
-  "render_file": "/scratch/tmp/lo-one-8kxm3fcc/371_experience_certificate.pdf"
+  "render_file": "/scratch/tmp/lo-one-vdn600am/371_experience_certificate.pdf"
 }

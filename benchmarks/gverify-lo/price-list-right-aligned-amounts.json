@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render": "/scratch/tmp/lo-one-cerscv0f/price-list-right-aligned-amounts.pdf",
+  "render": "/scratch/tmp/lo-one-7sz73ejm/price-list-right-aligned-amounts.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "53_embedded_faces"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 3.0,
-        "worst_dy": 13.3,
+        "worst_dy": 3.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,27 +66,15 @@
           {
             "page": 1,
             "runs": 201,
-            "n_out": 90,
+            "n_out": 88,
             "budget": 11,
             "every_run_out": false,
-            "worst_pt": 13.3,
-            "worst_over_tolerance": 5.43
+            "worst_pt": 3.08,
+            "worst_over_tolerance": 1.19
           }
         ],
-        "n_out": 90,
+        "n_out": 88,
         "out_runs": [
-          {
-            "abs_pt": 13.3,
-            "dy": -13.3,
-            "size": 7.0,
-            "text": "Prices ex-works Pune, exclusive of 18% G"
-          },
-          {
-            "abs_pt": 12.8,
-            "dy": -12.8,
-            "size": 7.0,
-            "text": "For orders: sales@kastura.in  \u00b7  +91 20 "
-          },
           {
             "abs_pt": 3.08,
             "dy": 3.08,
@@ -314,6 +302,18 @@
             "dy": 2.98,
             "size": 8.3,
             "text": "Skimmer, 30 cm, SS 304"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.4,
+            "text": "12"
+          },
+          {
+            "abs_pt": 2.98,
+            "dy": 2.98,
+            "size": 8.1,
+            "text": "\u20b9"
           }
         ]
       }
@@ -510,5 +510,5 @@
   },
   "document": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-cerscv0f/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-7sz73ejm/price-list-right-aligned-amounts.pdf"
 }

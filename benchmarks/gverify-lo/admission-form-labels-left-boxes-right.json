@@ -1,18 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
-  "render": "/scratch/tmp/lo-one-aly744yz/admission-form-labels-left-boxes-right.pdf",
-  "passed": 36,
+  "render": "/scratch/tmp/lo-one-eibu7sxz/admission-form-labels-left-boxes-right.pdf",
+  "passed": 42,
   "total": 42,
-  "failed": [
-    "04_chars_missing",
-    "18_displacement",
-    "25_invisible_text",
-    "26_text_overlap",
-    "27_text_off_page",
-    "59_shape_anchor"
-  ],
-  "engine": "c2fefda5ae0065bf",
-  "ok": false,
+  "failed": [],
+  "engine": "b9590f6595cb44ad",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -21,8 +14,8 @@
     },
     "04_chars_missing": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "05_chars_extra": {
       "source": 0,
@@ -51,233 +44,22 @@
     },
     "17_matched_runs": {
       "source": 34,
-      "render": 33,
+      "render": 34,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
-        "med_dy": -56.9,
-        "worst_dy": 256.5,
+        "med_dy": 0.0,
+        "worst_dy": 0.1,
         "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 33,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 33,
-            "n_out": 33,
-            "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 256.45,
-            "worst_over_tolerance": 114.49
-          }
-        ],
-        "n_out": 33,
-        "out_runs": [
-          {
-            "abs_pt": 256.45,
-            "dy": -256.45,
-            "size": 6.4,
-            "text": "Signature of applicant"
-          },
-          {
-            "abs_pt": 256.45,
-            "dy": -256.45,
-            "size": 6.4,
-            "text": "Signature of parent / guardian"
-          },
-          {
-            "abs_pt": 241.8,
-            "dy": -241.8,
-            "size": 6.8,
-            "text": "Office use only: application received on"
-          },
-          {
-            "abs_pt": 211.35,
-            "dy": -211.35,
-            "size": 7.6,
-            "text": "I declare that the particulars furnished"
-          },
-          {
-            "abs_pt": 197.95,
-            "dy": -197.95,
-            "size": 8.4,
-            "text": "Declaration"
-          },
-          {
-            "abs_pt": 165.55,
-            "dy": -165.55,
-            "size": 8.2,
-            "text": "22.  Name of guardian and contact number"
-          },
-          {
-            "abs_pt": 139.05,
-            "dy": -139.05,
-            "size": 8.2,
-            "text": "21.  Hostel accommodation required  (Yes"
-          },
-          {
-            "abs_pt": 112.65,
-            "dy": -112.65,
-            "size": 8.2,
-            "text": "20.  Choice of branch *"
-          },
-          {
-            "abs_pt": 86.15,
-            "dy": -86.15,
-            "size": 8.2,
-            "text": "19.  Rank obtained"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "12.  Qualifying examination *"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "13.  Board / university"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "14.  Year of passing *"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "15.  Aggregate marks obtained *"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "16.  Aggregate percentage *"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "17.  Physics / Chemistry / Mathematics m"
-          },
-          {
-            "abs_pt": 61.85,
-            "dy": -61.85,
-            "size": 8.2,
-            "text": "18.  Entrance examination  (KCET / COMED"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 12.0,
-            "text": "MERIDIAN INSTITUTE OF TECHNOLOGY"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "1.  Full name of the applicant *"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "2.  Date of birth *  (DD / MM / YYYY)"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "3.  Gender *"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "4.  Category *  (GM / OBC / SC / ST)"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "5.  Nationality"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "6.  Aadhaar number"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "7.  Mobile number *"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "8.  E-mail address *"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "9.  Father\u2019s name *"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "10.  Mother\u2019s name *"
-          },
-          {
-            "abs_pt": 56.85,
-            "dy": -56.85,
-            "size": 8.2,
-            "text": "11.  Permanent address *"
-          },
-          {
-            "abs_pt": 56.79,
-            "dy": -56.79,
-            "size": 8.6,
-            "text": "MI"
-          },
-          {
-            "abs_pt": 56.75,
-            "dy": -56.75,
-            "size": 7.0,
-            "text": "Approved by AICTE  \u00b7  Affiliated to VTU "
-          },
-          {
-            "abs_pt": 56.75,
-            "dy": -56.75,
-            "size": 7.0,
-            "text": "Academic year 2027-28"
-          },
-          {
-            "abs_pt": 56.75,
-            "dy": -56.75,
-            "size": 14.0,
-            "text": "Application for admission to the first y"
-          },
-          {
-            "abs_pt": 56.75,
-            "dy": -56.75,
-            "size": 7.4,
-            "text": "Please write in block letters. Fields ma"
-          }
-        ]
+        "bad_pages": [],
+        "runs_matched": 34,
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -287,23 +69,18 @@
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 10,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 10,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
-      "render": 4,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "28_clipped_at_edge": {
       "source": 0,
@@ -453,8 +230,8 @@
     },
     "59_shape_anchor": {
       "source": 4,
-      "render": 0,
-      "ok": false
+      "render": 4,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -477,5 +254,5 @@
   },
   "document": "admission-form-labels-left-boxes-right",
   "source_file": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-aly744yz/admission-form-labels-left-boxes-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-eibu7sxz/admission-form-labels-left-boxes-right.pdf"
 }

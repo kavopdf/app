@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
-  "render": "/scratch/tmp/lo-one-4t44kc7y/72_bank_statement_no_rules_right_amounts.pdf",
+  "render": "/scratch/tmp/lo-one-zu9forha/72_bank_statement_no_rules_right_amounts.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.7,
-        "worst_dy": 48.3,
+        "worst_dy": 4.3,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 80,
-            "n_out": 7,
+            "n_out": 5,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 48.29,
-            "worst_over_tolerance": 17.25
+            "worst_pt": 4.31,
+            "worst_over_tolerance": 1.45
           }
         ],
-        "n_out": 7,
+        "n_out": 5,
         "out_runs": [
-          {
-            "abs_pt": 48.29,
-            "dy": -48.29,
-            "size": 8.0,
-            "text": "Nagar Urban Co-operative Bank  \u2022  Curren"
-          },
-          {
-            "abs_pt": 48.29,
-            "dy": -48.29,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 4.31,
             "dy": 4.31,
@@ -311,5 +299,5 @@
   },
   "document": "72_bank_statement_no_rules_right_amounts",
   "source_file": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-4t44kc7y/72_bank_statement_no_rules_right_amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-zu9forha/72_bank_statement_no_rules_right_amounts.pdf"
 }

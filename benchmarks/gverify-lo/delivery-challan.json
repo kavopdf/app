@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render": "/scratch/tmp/lo-one-jbewd93b/delivery-challan.pdf",
+  "render": "/scratch/tmp/lo-one-43zka2wz/delivery-challan.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c2fefda5ae0065bf",
+  "engine": "b9590f6595cb44ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.5,
-        "worst_dy": 137.1,
+        "worst_dy": 3.0,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,24 +68,12 @@
             "n_out": 12,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 137.07,
-            "worst_over_tolerance": 61.19
+            "worst_pt": 3.01,
+            "worst_over_tolerance": 1.33
           }
         ],
         "n_out": 12,
         "out_runs": [
-          {
-            "abs_pt": 137.07,
-            "dy": -137.07,
-            "size": 6.4,
-            "text": "Delivery challan DPW/DC/26-27/1102  \u00b7  D"
-          },
-          {
-            "abs_pt": 137.07,
-            "dy": -137.07,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 3.01,
             "dy": -3.01,
@@ -145,6 +133,18 @@
             "dy": -3.01,
             "size": 6.8,
             "text": "Received the above goods in good conditi"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 6.4,
+            "text": "Delivery challan DPW/DC/26-27/1102  \u00b7  D"
+          },
+          {
+            "abs_pt": 2.97,
+            "dy": -2.97,
+            "size": 6.4,
+            "text": "Page 1 of 1"
           }
         ]
       }
@@ -366,5 +366,5 @@
   },
   "document": "delivery-challan",
   "source_file": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render_file": "/scratch/tmp/lo-one-jbewd93b/delivery-challan.pdf"
+  "render_file": "/scratch/tmp/lo-one-43zka2wz/delivery-challan.pdf"
 }
