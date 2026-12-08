@@ -72,3 +72,46 @@ bash tools/p2w-bench/corpus-fetch.sh && bash tools/p2w-bench/build-engine.sh
 java -Dp2w.assets=tools/engine-verify/libs/aar/assets -cp "tools/engine-verify/out:tools/engine-verify/libs/*" ConvertOne <pdf> <outdir>
 python3 -c "import sys;sys.path.insert(0,'benchmarks');import p2w;print(p2w.measure_doc('<pdf>','<docx>')['share5'])"
 ```
+
+## 5. Full corpus (243/243, ConvertOne, engine 3ecb0bb99a1869dc + rung off): the blanket removal is REFUTED
+
+The 16-document sample under-counted the losers. Converting all 244 with `ConvertOne` and scoring all
+243 with `p2w.measure_doc` against the committed `RANKING.csv`:
+
+| | documents |
+|:--|--:|
+| share5 **better** | **36** |
+| share5 **worse** | **15** |
+| newly CLEAN (share5 <= 1.0) | **16** |
+| clean lost | **0** |
+| clean total | 127 -> **143** of 243 |
+| worse than the 15 Nov baseline | 63 -> **41** |
+
+The big wins are real: salary-slip 35.15 -> 0.73, marksheet-university-consolidated 27.14 -> 0.64,
+mobile-bill 20.22 -> 1.55, 41_coloured 14.14 -> 0.00, 365_recipe 13.84 -> 0.02, 56_table 7.82 -> 0.00,
+admit-card 9.31 -> 1.89.
+
+But fifteen documents get worse, and three of them badly:
+
+| document | HEAD | rung off | delta |
+|:--|--:|--:|--:|
+| itr-computation-with-slab-table | 17.16 | 39.87 | **+22.71** |
+| 71_invoice_space_aligned_no_rules | 14.32 | 25.27 | **+10.95** |
+| table-inside-two-column-page | 30.72 | 35.87 | **+5.15** |
+| 03_stamp_vertical_90deg | 23.28 | 26.15 | +2.87 |
+| 406_passport_mrz_page | 2.03 | 3.45 | +1.42 |
+| +10 smaller rises (0.33 to +1.14) | | | |
+
+`regress.py --check` refuses 15 documents worse, so the blanket removal cannot land. The cause is that
+the rung is a REPAIR on those fifteen: their engine-detected pitch is taller than the source's, so
+declaring the pitch (instead of pitch-10) lays the row too tall and the error accumulates to the foot.
+On the 36 winners the detected pitch is already the source's, so the rung was pure 0.5 pt/row loss.
+
+## 6. What the next attempt must do
+
+The rung is load-bearing on 15 documents and pure loss on 36. A landing needs a per-row guard that fires
+the removal only where the engine's pitch is the source's pitch — not a global constant. That
+discriminator is not in the code yet; `rungRepairs()` does not separate them (a row already at the pitch
+satisfies it). The next run should measure the losers' detected pitch vs their true row pitch
+(`itr-computation`, `71_invoice`, `table-inside-two-column`) and find the term that is ~0 on the 36 and
+~+10 tw on the 15. **Do not re-run the blanket removal: it is this table.**
