@@ -142,3 +142,39 @@ outright, which is 43 documents improved and 0 worse, instead of 43 improved and
 3. `tools/p2w-bench/spacer-probe.py` is the construct that lands once the drift is gone. It is
    committed so the next run does not have to re-derive it: measured 2.22 on this document against
    a 2.19 baseline, with the text left where the page drew it.
+
+## 5. THE CONTRADICTION THAT DECIDES ALL OF THIS - and it is not resolved
+
+`DocxWriter` carries two Google models that cannot both be true, and the fill and the rung are each
+paying for a different one.
+
+**The fill's model** (`DocxWriter.java:7588-7600`): "Google drops `w:trHeight` and lays the row at the
+cell's content height", so a short cell ramps the table - therefore raise `w:before` to the row's foot.
+Cited evidence: live renders on 27 Nov, `362_price_list_dense` 128 -> 160 and
+`16_right_aligned_amounts_txtpos` 152 -> 190, both 41/42 -> 42/42 on the 42-check set.
+
+**The rung's model** (`laidTw`, `DocxWriter.java:74-90`): Google HONOURS a declared `w:trHeight` and
+lays it at `laid_pt = (round(declared_pt / 0.75) + 1) * 0.75` - a 0.75 pt staircase. Cited evidence:
+four tables in three documents, exact to 0.00 pt, and a six-arm declaration sweep on
+`320_balance_sheet_statutory` in which 250 and 260 tw lay identically and 280 and 290 lay identically
+(`FINDINGS/18-LAID-HEIGHT-IS-THE-DECLARATION-ROUNDED-TO-PIXELS-04DEC-fixer.md`).
+
+They are not compatible. If the row is laid at the declaration, the fill moves the glyph DOWN inside a
+row Google already has at the right height - damage in the renderer that matters. If the row is laid
+at the content height, the rung is a declaration trick with no Google effect and a 0.5 pt-per-row
+LibreOffice cost - pure loss.
+
+**One of the two constructs is wrong in Google, and the tree has never tested them against each
+other.** That test is one document, two arms, and it settles 43 documents:
+
+    arm A  326_itr_computation as HEAD emits it (rung taken, fill taken)
+    arm B  the same .docx with every table row's w:trHeight raised by 10 tw (rung removed)
+           and every cell's w:before restored to the page's own value (fill removed)
+    measure both in Google: the row pitch of the exported PDF, and the 47-check set
+
+If A and B lay the same row pitch, the rung is a no-op in Google and its LibreOffice cost is pure
+loss. If they differ by a bucket, `laidTw` is right and the fill is damage. Either answer removes one
+of the two constructs, and either removal is a corpus-wide win in at least one leg.
+
+Do not guess between them from the LibreOffice leg - it honours the declaration in both arms, so it
+cannot see the difference that decides the question.
