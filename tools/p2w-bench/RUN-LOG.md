@@ -198,3 +198,4 @@
 | 08 Dec 17:47 | fixer | attempt 35_four_typefaces_one_page -> reverted (0/1 moved) |
 | 08 Dec 17:48 | fixer | attempt 33_sans_nondefault_body -> reverted (1/1 moved) |
 | 08 Dec 17:48 | fixer | attempt 10_stamp_as_image -> reverted (1/1 moved) |
+| 08 Dec 17:51 | classifier | slot claimed - classifier running |
