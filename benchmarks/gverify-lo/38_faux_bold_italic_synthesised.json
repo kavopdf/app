@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render": "/scratch/tmp/lo-one-tniw4tab/38_faux_bold_italic_synthesised.pdf",
+  "render": "/scratch/tmp/lo-one-qgwp35wm/38_faux_bold_italic_synthesised.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "04_chars_missing",
     "60_text_column_right_edge"
   ],
-  "engine": "a0b1b9d305c45a43",
+  "engine": "cf218caa9b1a5164",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -257,5 +257,5 @@
   },
   "document": "38_faux_bold_italic_synthesised",
   "source_file": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render_file": "/scratch/tmp/lo-one-tniw4tab/38_faux_bold_italic_synthesised.pdf"
+  "render_file": "/scratch/tmp/lo-one-qgwp35wm/38_faux_bold_italic_synthesised.pdf"
 }

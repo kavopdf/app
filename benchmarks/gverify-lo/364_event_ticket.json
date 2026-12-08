@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/364_event_ticket.pdf",
-  "render": "/scratch/tmp/lo-one-5kzyb6rt/364_event_ticket.pdf",
+  "render": "/scratch/tmp/lo-one-5b4hfusr/364_event_ticket.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "a0b1b9d305c45a43",
+  "engine": "cf218caa9b1a5164",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.0,
+        "med_dy": 1.9,
         "worst_dy": 3.2,
         "med_dx": 0.1,
         "bad_pages": [
@@ -293,5 +293,5 @@
   },
   "document": "364_event_ticket",
   "source_file": "/scratch/work/p2w/corpus/364_event_ticket.pdf",
-  "render_file": "/scratch/tmp/lo-one-5kzyb6rt/364_event_ticket.pdf"
+  "render_file": "/scratch/tmp/lo-one-5b4hfusr/364_event_ticket.pdf"
 }
