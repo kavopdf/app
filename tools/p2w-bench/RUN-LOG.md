@@ -1,3 +1,4 @@
+| 03 Dec 23:29 | fixer | attempt 18_displacement -> error (0/? moved) |
 | 03 Dec 23:35 | fixer | attempt 18_displacement -> error (0/? moved) |
 | 03 Dec 23:38 | fixer | attempt 18_displacement -> lead (0/? moved) |
 | 03 Dec 23:59 | fixer | slot claimed - fixer running |
