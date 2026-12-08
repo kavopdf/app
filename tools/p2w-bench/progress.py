@@ -139,7 +139,17 @@ def today_is_stale():
 
 
 def rows():
-    """Every committed row, in order. The table is the only history - read it, do not recompute it."""
+    """Every committed row, in order. The table is the only history - read it, do not recompute it.
+
+    COLUMN ORDER IS google clean, google measured, docx open, txt failing - the order the file's own
+    header and both writers use since a18415f74. This reader was left on the old order when that commit
+    reordered the data rows, so it read the google-clean column as `docx_open`, the google-measured
+    column as `txt_failing`, and so on down the line. Measured 09 Dec: the trend printed
+    ".docx open 0 -> 0, no change" over rows whose real values are 116 -> 100, and today_is_stale()
+    raised four false disagreements on a row that was correct. Two readers, one order - this is the
+    reader being brought to the order the file is actually in, not the numbers being changed to suit a
+    reader.
+    """
     out = []
     try:
         for line in open(OUT, encoding="utf-8"):
@@ -149,8 +159,8 @@ def rows():
             if len(c) < 5:
                 continue
             try:
-                out.append({"date": c[0], "docx_open": int(c[1]), "txt_failing": int(c[2]),
-                            "google": int(c[3]), "google_clean": int(c[4]),
+                out.append({"date": c[0], "google_clean": int(c[1]), "google": int(c[2]),
+                            "docx_open": int(c[3]), "txt_failing": int(c[4]),
                             "note": c[5] if len(c) > 5 else ""})
             except ValueError:
                 continue
@@ -173,8 +183,8 @@ def _today_row():
         _c = [x.strip() for x in _ln.strip().strip("|").split("|")]
         if len(_c) >= 5:
             try:
-                return {"docx_open": int(_c[1]), "txt_failing": int(_c[2]),
-                        "google": int(_c[3]), "google_clean": int(_c[4])}
+                return {"google_clean": int(_c[1]), "google": int(_c[2]),
+                        "docx_open": int(_c[3]), "txt_failing": int(_c[4])}
             except Exception:
                 return None
     return None

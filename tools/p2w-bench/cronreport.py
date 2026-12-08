@@ -658,8 +658,13 @@ def watchdog():
         cur, prev = rows[-1], rows[-2]
         L += ["## Trend", "",
               "| | %s | %s | |" % (prev[0], cur[0]), "|:--|--:|--:|:--|"]
-        for i, label in ((1, ".docx open"), (2, ".txt failing"), (3, "Google measured"),
-                         (4, "Google clean")):
+        # COLUMN POSITIONS FOLLOW THE FILE, AND THE FILE LEADS WITH GOOGLE. a18415f74 reordered every
+        # data row to `google clean | google measured | docx open | txt failing` and left this reader
+        # indexing the old order, so the trend printed ".docx open 0 -> 0 no change" over rows whose
+        # real values are 116 -> 100. A broken reader that reports "no change" is worse than no trend:
+        # it makes a sixteen-document regression read as a flat line.
+        for i, label in ((1, "Google clean"), (2, "Google measured"), (3, ".docx open"),
+                         (4, ".txt failing")):
             try:
                 a, b = int(prev[i]), int(cur[i])
                 delta = b - a

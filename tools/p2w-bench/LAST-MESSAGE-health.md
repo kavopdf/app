@@ -1,15 +1,51 @@
-## Watchdog, 08 Dec 21:03 IST — nothing is stopped; the Google column scores 54 documents and 0 are clean
+# P2W Watchdog - 09 Dec 2026, 00:04 IST
 
-**The five rows, from health.py.** measure-google done 244 of 244 at 1.3 h; matrix done 244 of 244 at 1.4 h with 244 carrying the engine in the tree; classify superseded at 1.3 h; fix moving, 10 attempt(s) in 3 h, at 0.8 h; txt moving, 233 clean and 11 failing, at 5.8 h. health.py --stalled exits 0: nothing is stopped.
+> Nothing is stopped.
 
-**The trend, and I repaired today's row before reading it.** progress.py refused to append because today already had a row, and warned that row disagreed with the live tables on docx open, google and google clean. progress.py --amend rewrote today's row and named what it used to say; no past row was touched. 2026-12-07 to 2026-12-08: docx open 116 to 100 (-16), txt failing 18 to 11 (-7), google 53 to 54 (+1), google clean 0 to 0.
+## Stages
 
-**The Google column, said plainly so the next pass does not misread it.** google is 54 of 244 and google clean is 0. Every other document in the store carries status page_count_refused, which gverify.py treats as a recorded outcome and never re-measures; of the 54 that are scoreable, none passes every check. measure-google reads done because a refusal is a result, not because 244 documents are scored. That is a coverage fact, not a stopped stage.
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | moving | 100 of 244 | 0.1 h |
+| matrix | done | 244 of 244 (160 on the engine in the tree) | 0.5 h |
+| classify | waiting |  | 0.8 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 233 clean, 11 failing | 8.8 h |
 
-**Round and slot.** round.py --phase reads fix: round 1 of 3, and open classes remain, so the round cannot close. status.py reads SILENT with the claim 10 min old and the last beacon 10 min ago, doing "corpus-slice: 16 of 16 converted". Ten minutes is not a dead run, and the fixer and the relay share one slot by design, so I pulled no lever and ran no --release-fixer.
+## Trend
 
-**STEP 4 C and D did not apply.** The phase is fix, not done, so --reopen was not run; no slot was held by a dead run, so --force was not run.
+| | 2026-12-07 | 2026-12-08 | |
+|:--|--:|--:|:--|
+| Google clean | 0 | 0 | no change |
+| Google measured | 53 | 54 | +1 |
+| .docx open | 116 | 100 | -16 |
+| .txt failing | 18 | 11 | -7 |
 
-**No cron was recreated, deleted or paused.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation: STEP 3 and STEP 4 A/B did not run and are not claimed to have run. The call I would have made, read from HEALTH-BRIEF's table, is cron(action="list"). On this evidence I would have made no other call — no stage is stopped, no run is over an hour old, and the slot is claimed and beating.
+Round phase is fix, round 1 of 3. Nothing needed moving.
 
-**STEP 5 is not owed.** docx open moved 116 to 100, txt failing moved 18 to 11, and attempts were recorded on 00\_page\_count and on 35\_four\_typefaces today, the last one kept. It becomes owed if a further row shows docx open flat with no attempt recorded, or if the round reaches 0 open classes while documents still fail.
+## The one thing that was broken was the instrument, and it is fixed
+
+This is why the trend above differs from every watchdog report since 08 Dec. The row order in
+benchmarks/PROGRESS.md was changed on 08 Dec so Google leads it. The data rows and the two writers moved
+to the new order; the column header, the explainer, and both readers of that file did not. The readers
+therefore named the wrong column for every line.
+
+What the broken reader printed: docx open 0 to 0, no change; txt failing 53 to 54; google 116 to 100;
+google clean 18 to 11. Every line was a different quantity from its label. The corrected reading is the
+table above: docx open 116 to 100, a fall of 16; txt failing 18 to 11; Google measured 53 to 54; Google
+clean 0 to 0. The same fault made the stale-row banner fire over a row that was not stale.
+
+Fixed in progress.py rows(), progress.py _today_row(), the Trend block of cronreport.py, and the header
+line and explainer of benchmarks/PROGRESS.md. No data row, no check, no verdict and no engine source was
+touched. The direction matters: the broken reader hid a 16-document fall as no change, so the corrected
+trend is the worse number, not the better one. Recorded in BLOCKERS.md with what would overturn it.
+
+## What I could not do
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. Step three and
+step four A and B did not run and are not claimed to have run. The calls I would have made are recorded in
+BLOCKERS.md with the ids from HEALTH-BRIEF. On this evidence I would have made neither runs call: no
+stage is stopped and status.py reads the fix slot WORKING, claimed 3 min ago with a beacon 3 min ago.
+
+Step four C did not apply, the phase is fix so the reopen refuses. Step four D did not apply, the slot is alive.
+Step five is not owed: nothing has been stopped for a day, and both columns that matter moved.

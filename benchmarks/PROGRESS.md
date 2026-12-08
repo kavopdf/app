@@ -3,14 +3,20 @@
 Written by `tools/p2w-bench/progress.py`, which the watchdog runs. Each row is the committed state of
 the corpus on that date; nothing here is typed by hand.
 
-`docx open` is the number of documents whose share@5px is above 1.0 in RANKING.csv. `txt failing` is
-the number whose .txt fails a check. `google` is how many documents have been measured through Google's
-own renderer, and `google clean` how many of those pass all 42 checks.
+Google is the official and primary docx renderer - it is what the user opens - so it leads the row.
+`google clean` is how many documents pass every check offered in Google's own renderer, and
+`google measured` is how many have been measured through it at all; a document with no verdict is
+neither clean nor failing.
+
+`docx open` is the LibreOffice proxy: the number whose share@5px is above 1.0 in RANKING.csv. It is
+shown after Google, never instead of it, because LibreOffice draws constructs Google drops and reads
+better than the phone does. `txt failing` is the number whose .txt fails a check, and .txt is not a
+Google measurement at all.
 
 A row that does not move is the signal: it means a day of the pipeline produced no change, and the
 watchdog's job is to find out why.
 
-| date | docx open | txt failing | google | google clean | note |
+| date | google clean | google measured | docx open (proxy) | txt failing | note |
 |---|---:|---:|---:|---:|---|
 | 2026-11-19 | 7 | 84 | 65 | 47 |  |
 | 2026-11-20 | 7 | 192 | 60 | 46 |  |

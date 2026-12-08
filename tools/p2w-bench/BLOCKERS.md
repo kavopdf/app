@@ -2566,3 +2566,76 @@ touched - this is the header of the table describing the table's own rows.
 
 Overturned by: a run that finds `measured on` disagreeing with both coverage lines again, which would mean
 the rows themselves are on two engines and the table genuinely is stale.
+
+## 09 Dec 00:04 IST - the trend reader was on the old column order, so a 16-document fall read as "no change"
+
+Nothing was stopped this pass. The entry is an instrument, not a stage.
+
+`a18415f74` (08 Dec 17:36 UTC) reordered every data row of `benchmarks/PROGRESS.md` to lead with Google -
+`google clean | google measured | docx open | txt failing` - because the user's instruction on 08 Dec was
+that Google is the official and primary renderer. It reordered the two writers and the data rows. It did
+not reorder three readers of that file: `progress.py:rows()`, `progress.py:_today_row()`, and the Trend
+block of `cronreport.py`. It also left the column header line and the explainer paragraph in the old
+order, so the file's own header described columns its rows no longer had.
+
+Consequence, measured this pass before the fix. `progress.py` printed:
+
+    docx open     0 -> 0     no change
+    txt failing  53 -> 54    +1
+    google      116 -> 100   -16
+    google clean 18 -> 11    -7
+
+Every line is a different quantity from the one it names: it read the google-clean column as `docx_open`,
+the google-measured column as `txt_failing`, and so on down. The two rows it was reading are
+`| 2026-12-07 | 0 | 53 | 116 | 18 |` and `| 2026-12-08 | 0 | 54 | 100 | 11 |`, which in the file's
+actual order say Google clean 0 -> 0, Google measured 53 -> 54, docx open 116 -> 100, txt failing
+18 -> 11. `cronreport.py --for watchdog` printed the same wrong table, so every watchdog report since
+17:36 has carried it. `today_is_stale()` also raised four false disagreements against a row that was
+correct, and `cronreport.py` printed a "Today's row is stale" banner over a row that was not stale.
+
+**The direction matters.** The broken reader made docx open read "no change" over a real fall from 116 to
+100. That is the failure mode the briefs name over and over - a number that looks better than the
+evidence - arriving through a reader instead of a writer.
+
+What I changed, and nothing else:
+
+* `progress.py:rows()` - parse `google_clean, google, docx_open, txt_failing` from c[1..4].
+* `progress.py:_today_row()` - the same order, so the stale warning stops comparing the wrong columns.
+* `cronreport.py` Trend block - positions 1..4 relabelled Google clean, Google measured, .docx open,
+  .txt failing.
+* `benchmarks/PROGRESS.md` header line and explainer paragraph - brought to the order the data rows are
+  already in. No data row was touched; the table stays append-only.
+
+Not changed: `amend()` and `append()` already wrote the new order, which is why the rows were right and
+only the readers were wrong. No check, no verdict, no engine source, and no number in any row.
+
+This is STEP 5's "the instrument is lying - fix the instrument", and it is not the prohibited edit: the
+corrected trend shows docx open falling sixteen documents, a worse number than the one the broken reader
+printed.
+
+Overturned by: a run that finds `progress.py` and the PROGRESS.md header disagreeing again, or a row
+appended in an order other than the header's - either would mean a writer was reordered without its
+reader, which is this same fault.
+
+**No cron tool - stated plainly, as the brief requires.** This watchdog has no cron tool, so a paused or
+zombie cron cannot be moved by automation. STEP 3 and STEP 4 A/B did not run and are not claimed to have
+run. The calls I would have made, read from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")     # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")     # :10 relay
+
+On this evidence I would have made neither `runs` call: no stage is stopped, and `status.py` reads the fix
+slot WORKING with a beacon 3 min old and 3 min elapsed. This is a missing tool, not a decision a person
+has to take.
+
+**STEP 4 C and D, both considered and neither owed.** The phase is `fix`, so `round.py --reopen` refuses
+correctly - there is nothing to reopen while a round is open. The slot is claimed three minutes ago and
+beating, so `--release-fixer --force` would put the silent-dead failure back; nothing was released.
+
+**STEP 5 is not owed, and what would make it owed.** Nothing has been stopped for a day: measure-google,
+fix and txt all carry ages under nine hours, the fixer recorded 6 attempt(s) in 3 h, and both columns that
+matter moved this row - txt failing 18 -> 11 and docx open 116 -> 100. It becomes owed if a further row
+shows docx open falling again with no attempt in `ATTEMPTS.json`, at which point the question is whether
+the construct the fixer is reverting is one the engine needs, and that is a `classpick.py --exhaust`
+question, not a coordination one.
