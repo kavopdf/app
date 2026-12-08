@@ -29,9 +29,9 @@ lay exceeds the paper, that one page is rewritten. A page that clears the test i
 
 | | |
 |---|---:|
-| **Attempts made** | **1** real attempt (5 of 5 criteria met), on `regression:365_recipe_card` |
-| **Patches in hand** | 3 — 2 stale, 1 built |
-| **Patches landed** | **1** (`6fc88ecea`) |
+| **Attempts made** | **2** real attempts (5 of 5 criteria each) — `regression:365_recipe_card` (landed) and `regression:79_inr_indian_digit_grouping_table` (refused, reverted) |
+| **Patches in hand** | 3 — 2 stale, 2 built |
+| **Patches landed** | **1** of 2 built (`6fc88ecea`); the cell half was measured and **refused** |
 | **Pending rows closed** | **0** |
 | **Pending rows remaining** | **278** (was 277) |
 | **Rows skipped** | **0** |
@@ -89,6 +89,29 @@ They were all measured **document-wide**. That is why they failed, and it was a 
 a renderer floor. The same construct, scoped to the page that overruns, closes 31 of 31. Both the
 brief and `pending.py` are corrected in `674e3d29b`, with the table above.
 
+## Attempt 2 — measured, refused, reverted
+
+The same construct applied to **table-cell** paragraphs. In Google it is the best result this
+construct has produced — `365_recipe_card` 34/42 → **39/42**, `79_inr` 36 → **40**, `33_sans` 36 →
+**40**, `10_stamp_as_image` refused → **40/42**, `35_four_typefaces` 36 → **39**. It reaches the
+table family the flow half could not.
+
+In LibreOffice it destroys five documents:
+
+```
+39_small_caps_letter_spacing          0.70 -> 57.37
+price-list-right-aligned-amounts     12.37 -> 68.50
+checkbox-mixed-07                     0.00 -> 54.82
+checkbox-ticked-06                    1.02 -> 52.62
+price-list-2col-dense-right-aligned  27.89 -> 72.27
+```
+
+**That is a trade, and a trade is not a fix.** Reverted; the flow half stays. The boundary is now
+known and written down: the transform is neutral only where the line box **is** the whole advance. In
+a cell the box is an input to the row height the engine derives (`paraBoxTw` → `rowTw` →
+`w:trHeight`), so changing it moves the row. The next attempt must decouple the row height from the
+cell's declared box, not just change the box.
+
 ## What it did not fix, and that is a finding
 
 `365_recipe_card` is still 34/42 and still two pages. Its second page is a **table row and an
@@ -115,7 +138,7 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 | | |
 |:--|:--|
-| Measured | **6 min ago** |
+| Measured | **27 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -124,16 +147,18 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 ---
 
+---
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 54 min |
+| Slot window | 13:57 → running · 1h 15m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 300 |
+| Tool beats | 413 |
 | Longest silence | **14.5 min** — from 13:59:18, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 47 = 55%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 7 |
+| Time with no tool call | **42 min of 74 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,12 +166,12 @@ attempt, and this run's attempt on it is recorded (2 of 5).
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| build - compiling the engine | **10 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##############` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **13 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###############` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `scoped per-page auto construct built; corpus measuring 192/243`
 - `classify stage: lo-stale then matrix`

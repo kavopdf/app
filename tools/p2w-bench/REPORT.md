@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 13:57 → running IST · 54 min**
+**08 Dec 2026 · slot 13:57 → running IST · 1h 15m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       5 clean of 85 scored in Google (31 of 190 refusals now score);  233 clean of 244 in txt vs the stores say: ['today       0 clean of 54 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **64** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.81%** — mean 6.71 → 5.72 |
@@ -48,7 +48,7 @@
 
 | | |
 |:--|:--|
-| Measured | **6 min ago** |
+| Measured | **27 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -63,12 +63,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:57 → running · 54 min |
+| Slot window | 13:57 → running · 1h 15m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 300 |
+| Tool beats | 413 |
 | Longest silence | **14.5 min** — from 13:59:18, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 47 = 55%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 7 |
+| Time with no tool call | **42 min of 74 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -76,12 +76,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| build - compiling the engine | **10 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##############` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **13 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###############` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `scoped per-page auto construct built; corpus measuring 192/243`
 - `classify stage: lo-stale then matrix`
