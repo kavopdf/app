@@ -7,8 +7,8 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Which engine each half was measured on
 
-    measured on        : a0b1b9d305c45a43
-    tree now           : a0b1b9d305c45a43
+    measured on        : 8ed6314ca0c29f8c
+    tree now           : 8ed6314ca0c29f8c
     Google on the tree engine      : 54 of 54 pairs
     LibreOffice on the tree engine : 54 of 54 pairs
 
@@ -32,6 +32,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `43_within_10pt_x` | 6 | 8 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `38_list_markers` | 0 | 1 | **Google** |
+| `61_blank_not_filled` | 0 | 1 | **Google** |
 | `28_clipped_at_edge` | 8 | 8 | same |
 | `51_field_values` | 2 | 2 | same |
 | `66_table_cell_width` | 2 | 2 | same |
@@ -55,6 +56,7 @@ Same source PDF, same instrument. Only the renderer differs.
 * `10_font_sizes` - 6 documents
 * `31_pages_lost_their_text` - 1 documents
 * `38_list_markers` - 1 documents
+* `61_blank_not_filled` - 1 documents
 
 ## Constructs Google honours and LibreOffice does not
 
