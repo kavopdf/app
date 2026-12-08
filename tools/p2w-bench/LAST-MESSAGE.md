@@ -1,52 +1,8 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 06:05 → running IST · 1h 43m**
+**08 Dec 2026 · slot 08:09 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
-
-## Headline
-
-**One patch in hand (the row rung), measured on the whole corpus and refused - 36 documents better and
-16 newly clean, but 15 worse. Reverted. Nothing landed; the diagnosis is committed as a finding.**
-
-| | |
-|---|---:|
-| Patches in hand | **1** - remove the row rung (`ROW_RUNG_MAX_ROWS = 10 -> 0`) |
-| Patches landed | **0** - the full-corpus check refused 15 documents worse |
-| Rows closed | **0** |
-| Attempts made | **1** - `regression:salary-slip-factory-wages`, now attempt **3/5** |
-| Rows skipped this run | **0** |
-| Pending rows remaining | **278** |
-| Documents moved (net, committed) | **0** |
-| Structure count (STRUCTURE-LAST.json) | **27** checks failing |
-| Regressions vs 15 Nov baseline (committed HEAD) | **61** - unchanged, nothing landed |
-| .docx became CLEAN this run | **0** (the experiment would have made **16** newly clean) |
-| .txt became CLEAN this run | **0** |
-| Run time | **1h 43m** |
-
-## The patch in hand and why it did not land
-
-Row 1 of `pending.py` is `regression:salary-slip-factory-wages`, share5 18.09 (15 Nov) -> 35.15 (HEAD).
-
-1. **The 15 Nov baseline reproduces exactly** on engine `ead0d0e` (share5 18.09, signature
-   content-loss, median line dy +1.0 pt against the source). The regression is real, not a measurement
-   artefact.
-2. **The one difference is the row rung.** HEAD declares each table row's `w:trHeight` at pitch-10 tw
-   (`ROW_RUNG_UNDER_TW`), i.e. 0.5 pt short per row, accumulating to -8.5 pt by the page foot in
-   LibreOffice. `ead0d0e` declared the pitch itself.
-3. **Removing the rung on the whole corpus (243/243, ConvertOne):** salary 35.15 -> **0.73**,
-   marksheet-university 27.14 -> 0.64, mobile-bill 20.22 -> 1.55, 41_coloured -> 0.00, 365_recipe ->
-   0.02, 56_table -> 0.00. **36 better, 16 newly clean, 0 clean lost** - but **15 worse**, worst
-   `itr-computation-with-slab-table` 17.16 -> 39.87, `71_invoice` 14.32 -> 25.27,
-   `table-inside-two-column-page` 30.72 -> 35.87.
-4. `regress.py` refuses any rise, so the blanket removal cannot land. The rung is a repair on those 15
-   (their engine-detected pitch is taller than the source's). The next attempt needs a per-row guard
-   that fires only where the detected pitch equals the source's - not a global constant.
-
-Committed: the finding `FINDINGS/ROW1-SALARY-RUNG-REMOVAL-35-TO-0-73-16DOC-SAMPLE-08DEC-fixer.md`
-(16-doc sample + full-corpus refutation) and attempt 3/5 in ATTEMPTS.json. Engine reverted to HEAD.
-
-
 
 ## Clean count
 
@@ -67,7 +23,7 @@ Committed: the finding `FINDINGS/ROW1-SALARY-RUNG-REMOVAL-35-TO-0-73-16DOC-SAMPL
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.8 h ago vs nothing re-measures it on a schedule |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 9.2 h ago vs nothing re-measures it on a schedule |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **67** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+14.13%** — mean 6.71 → 5.77 |
@@ -86,6 +42,8 @@ Committed: the finding `FINDINGS/ROW1-SALARY-RUNG-REMOVAL-35-TO-0-73-16DOC-SAMPL
 
 ### The run before this one said
 
+>
+>
 > **The patch was built, measured on the whole corpus and refused — see "The patch in hand" below.**
 >
 >
@@ -135,7 +93,7 @@ Committed: the finding `FINDINGS/ROW1-SALARY-RUNG-REMOVAL-35-TO-0-73-16DOC-SAMPL
 
 | | |
 |:--|:--|
-| Measured | **8.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -150,22 +108,10 @@ Committed: the finding `FINDINGS/ROW1-SALARY-RUNG-REMOVAL-35-TO-0-73-16DOC-SAMPL
 
 | | |
 |:--|:--|
-| Slot window | 06:05 → running · 1h 43m |
+| Slot window | 08:09 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
-| Longest silence | **91.5 min** — from 06:15:00, after `heartbeat before any claim: corpus-slice: 114 of 114 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **96 min of 100 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **7 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 31m** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -184,5 +130,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

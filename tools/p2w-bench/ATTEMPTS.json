@@ -970,8 +970,8 @@
   "state": "open"
  },
  "regression:41_coloured_headings_white_bg": {
-  "attempts": 3,
-  "last_attempt": "2026-12-07T16:27Z",
+  "attempts": 4,
+  "last_attempt": "2026-12-08T03:35Z",
   "state": "open"
  },
  "regression:price-list-2col-dense-right-aligned": {
