@@ -47,7 +47,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | itr-computation-with-slab-table | 17.16 | 0.0 | -2.9 | 9.0 | 0.0% |
 | 71_invoice_space_aligned_no_rules | 14.32 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
-| hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 43.0 | 0.0% |
+| hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 45.0 | 0.0% |
 | 365_recipe_card | 13.84 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 363_warranty_card | 13.29 | 0.0 | 0.0 | 0.0 | 0.0% |
 | price-list-right-aligned-amounts | 12.37 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -113,11 +113,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 75_merged_header_cell_three_column | 26.77 | 1 | 0 | 0 | 743 | 785 | 21 | 48 |
 | 03_stamp_vertical_90deg | 23.28 | 1 | 0 | 0 | 1611 | 1467 | 23 | 108 |
 | mobile-bill | 20.22 | 1 | 0 | 0 | 1659 | 1553 | 221 | 101 |
-| scan-receipt-07 | 20.0 | 1 | 1 | 1 | 0 | 336 | 0 | 0 |
+| scan-receipt-07 | 20.0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | itr-computation-with-slab-table | 17.16 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 71_invoice_space_aligned_no_rules | 14.32 | 1 | 0 | 0 | 1441 | 1464 | 2 | 58 |
 | 41_coloured_headings_white_bg | 14.14 | 1 | 0 | 0 | 1031 | 997 | 2 | 24 |
-| hand-note-ruled-01 | 13.88 | 1 | 1 | 1 | 0 | 427 | 0 | 0 |
+| hand-note-ruled-01 | 13.88 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | 365_recipe_card | 13.84 | 1 | 1 | 1 | 891 | 851 | 1 | 24 |
 | 363_warranty_card | 13.29 | 1 | 0 | 0 | 1093 | 1067 | 222 | 16 |
 | price-list-right-aligned-amounts | 12.37 | 1 | 0 | 0 | 2473 | 2320 | 42 | 152 |
