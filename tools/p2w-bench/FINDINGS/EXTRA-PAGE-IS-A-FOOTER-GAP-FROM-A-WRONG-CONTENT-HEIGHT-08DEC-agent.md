@@ -971,3 +971,66 @@ withdrawn  "the footer gap is the class" - true on 33_sans, not on the corpus
 
 The next run starts from one engine change with a named condition, a measured expectation (19
 merged pairs on `340`, 1 page) and a named set of documents that must not change.
+
+## The column-test change was BUILT and REFUTED - reverted
+
+The fix this file arrived at was made, built and measured:
+
+```java
+// toParagraphs(), before the rowMates loop
+java.util.Set<Integer> segs = new java.util.HashSet<>();
+for (Line l : lines) segs.add(l.segment);
+final boolean singleSegment = segs.size() <= 1;
+...
+if (!singleSegment && b.column == a.column) continue;
+```
+
+Built clean (7 s). Converted `340_bill_of_lading` with it:
+
+```
+340_bill_of_lading   pages=1   paragraphs=20      (was 36)
+tabs written: 15
+```
+
+So it did exactly what it was designed to do - 16 paragraphs merged, 15 tab stops written -
+and the Google round-trip says:
+
+```
+SOURCE         1 page
+old engine     2 pages   page2 "SHJ202400871"
+new engine     2 pages   page2 "SHJ202400871"
+```
+
+**The page did not move.** Sixteen fewer paragraphs, the same two pages. So the paragraph count
+is not what the page overflow is made of, and the whole chain of reasoning that led here - "fewer
+paragraphs means fewer line advances means less height" - is wrong on this document.
+
+The change was reverted (`git checkout` on `PdfToWord.java`, engine rebuilt, tree clean). It is
+not in the tree and it must not be re-applied.
+
+## What that leaves, honestly
+
+Every lever this file has tried, with its measured outcome:
+
+```
+footer gap (5826 -> 1572) on 33_sans   1 page, footer exact      PROVEN, one document
+footer gap on 340                       no change
+lineRule exact -> auto                  no change
+w:line 180 exact                        0.5 pt of drift
+font size                               identical already
+white page rectangle                    present in a 1-page render too
+real w:footerReference                  no change
+zero every w:before on 340              1 page                   PROVEN
+before-iteration                        stalls at 16.5 pt mean
+span merge from outside                 inconclusive, damages text
+column test relaxed in the engine       20 paragraphs, still 2 pages   REFUTED
+```
+
+Two things remove the page on `340` - zeroing every `w:before`, and nothing else tried. The
+paragraph count, the line rule, the footer construct and the merge all leave it at two pages.
+
+So the only measured lever that works is `w:before` itself, and the reason zeroing it works while
+every partial correction fails is still unexplained. That is the question the next run should
+attack, and it should start by zeroing `w:before` on **one paragraph at a time** on `340` and
+bisecting which single value removes the page - a bisect that needs no engine build, only the
+docx and the Google round-trip, and that has not been done.
