@@ -30,16 +30,39 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 GVERIFY = os.path.join(ROOT, "benchmarks", "gverify")
 
 
+ENGINE_DIR = os.path.join(ROOT, "app", "src", "main", "java", "com", "kavopdf", "app", "engine")
+# The .docx half's engine is every engine source except the .txt writer - the same exclusion
+# regress.py uses, so this hash is the quantity the verdict store is stamped with.
+DOCX_EXCLUDES = ("TxtWriter.java",)
+
+
 def _engine_now():
-    """The engine commit the corpus is built from right now."""
-    import subprocess
-    try:
-        r = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%h", "--",
-                            "app/src/main/java/com/kavopdf/app/engine/"],
-                           capture_output=True, text=True, timeout=20)
-        return (r.stdout or "").strip()
-    except Exception:
+    """The engine the corpus is built from right now - THE SAME QUANTITY THE STORE IS STAMPED WITH.
+
+    THIS WAS A COMMIT ABBREVIATION AND IT COULD NEVER MATCH. It answered
+    `git log -1 --format=%h -- engine/` (9 chars, e.g. 7bcfc6ea9) while every gverify record is
+    stamped with `sha256(name+bytes of every engine/*.java, TxtWriter excluded)[:16]` (16 chars,
+    e.g. 8ed6314ca0c29f8c). `scored()` compares the two with `==`, so the comparison matched nothing
+    and this tool printed "no scored documents - run gverify first" over 244 scored records.
+    Measured 09 Dec 03:20 IST: gverify held 244 files, 8ed6314ca0c29f8c WAS this tree's docx
+    fingerprint, and docpick called the store empty. report.py had the identical bug and was fixed
+    on 25 Nov; docpick.py was not, and it is the tool the brief names for "the one thing to do now".
+
+    A commit cannot be the key anyway: it moves for a FINDINGS file or a claim, which cannot change
+    a converted byte, and it cannot see an uncommitted engine edit. The source hash moves only when
+    the engine changes.
+    """
+    import hashlib
+    if not os.path.isdir(ENGINE_DIR):
         return ""
+    h = hashlib.sha256()
+    for name in sorted(os.listdir(ENGINE_DIR)):
+        if not name.endswith(".java") or name in DOCX_EXCLUDES:
+            continue
+        h.update(name.encode())
+        with open(os.path.join(ENGINE_DIR, name), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:16]
 
 
 def scored(current_only=True):
