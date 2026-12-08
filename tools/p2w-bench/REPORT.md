@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-08 18:21
+# Fixer report - 2026-12-08 19:17
 
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 18:21 → running IST · 43 min**
+**08 Dec 2026 · slot 19:17 → running IST · 51 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -19,42 +19,68 @@
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
+| Check-instances passing | **2060** of 2322 (88.7%) on 54 documents |
+| Check-instances still failing | **262** |
 | Kept attempts vs documents clean | **9** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **68** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+22.00%** — mean 6.71 → 5.24 |
 | Regressions | **41** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (2603b0b2b3f1faaa) - every row was measured on `2f7bfc8ebb567e73` (54 of 54), newest 2026-12-08T13:00:35. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **54** re-measured on this engine - **0** of the 54 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 25 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **43** — improved, not fixed |
 | Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `35_four_typefaces_one_page` by hand instead |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:49 | **kept** | 46/None | LANDED cc0e28669. New approach: neither fill-on (43 better / 9 worse, refused twice today) nor fill-off, but a BOUND on the fill: MAX_FILL_TW = 48 tw (2.4 pt). Cell by cell the six documents that carry the raise split at the ABSOLUTE shortfall - fill at 32 tw (362_price_list_dense) and 38 tw (16_rig |
-| 18:49 | **kept** | 46/None | LANDED cc0e28669. New approach: neither fill-on (43 better / 9 worse, refused twice today) nor fill-off, but a BOUND on the fill: MAX_FILL_TW = 48 tw (2.4 pt). Cell by cell the six documents that carry the raise split at the ABSOLUTE shortfall - fill at 32 tw (362_price_list_dense) and 38 tw (16_rig |
-| 18:56 | **kept** | 44/None | row-taller-than-line guard: 44 better / 7 worse, both targets restored to baseline exactly; landed by cc0e28669 as the absolute 48-tw bound, patch on branch fixer/fill-row-taller-than-line-08dec |
-| 19:04 | **reverted** | 11/None | conjunction (rowHeightTw>rowLineTw AND !(cellPlaced&&t.ruled)) on top of MAX_FILL_TW: 11 better, 5 worse, refused on 600_reviewed_invoice_with_annotations 49.97->52.77 which is NOT page-count-refused |
+| 20:02 | **reverted** | 0/None | attempt 1: sameFace() guard on attachSuperscripts so the superscript fold cannot take a formula exponent. eq-display-02 9.45->4.35, eq-inline-01 6.16->3.36, eq-fraction-03 31.75->31.65, eq-integral-04 10.57, eq-mixed-06 11.37, eq-matrix-05 34.71 (+0.79 vs the 15 Nov floor, noise 6.80). REFUSED by go |
+| 20:15 | **reverted** | 0/None | attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:po |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved: the eq family
+>
+> Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
+> (04 Dec): `attachSuperscripts()` at `PdfToWord.java:4220` folds a raised run into the line it
+> decorates. A `Line` carries one baseline and a `Run` carried no vertical offset, so an exponent is
+> folded onto the baseline and re-flowed: `E = mc²` reaches the .docx as `E = mc 2`.
+>
+> **Attempt 1** - do not fold an exponent (`sameFace()` guard on the fold, because a marker annotates a
+> line in the line's own face and an exponent is set in the formula's face). Restores the construct:
+> eq-display-02 9.45 -> 4.35 and eq-inline-01 6.16 -> 3.36, both exactly their 15 Nov value; nothing in
+> the corpus above noise (eq-matrix-05 +0.79 against a noise floor of 6.80); journal-2col byte-identical.
+> **Refused by `google_safe.py`, not by the LO leg:** unfolding puts the line back inside a floating text
+> box (w:drawing 12 -> 29, wp:anchor 12 -> 29 on eq-display-02) and Google drops a floating drawing. The
+> refusal is correct - on the leg the user opens, the exponent would stop being text.
+>
+> **Attempt 2** - keep the fold, carry the raise on the run: `Glyph.raisePt`/`Run.raisePt`, the raise in
+> the `runsOf()` key so the folded exponent becomes its own run, `<w:position>` before `w:sz` in
+> `runXml()`. eq-display-02 9.45 -> 9.36, eq-inline-01 6.16 -> 6.18, eq-mixed-06 8.25 -> 8.31. **Nothing
+> moved.** The fold loses the exponent in x as well as in y; `w:position` raises a baseline, it does not
+> place a run.
+>
+> **Next:** give the folded run its drawn x - a tab stop or `w:ptab` inside the folded line, or an
+> inline (`wp:inline`) drawing instead of a floating one, which Google keeps. Both patches are on
+> `relay/eq-fold-08dec`; neither is on main.
+>
+> **Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
+> doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
+> to the ratchet by construction - on exactly the documents closest to being fixed.
 
 ### The run before this one said
 
+>
+>
 > One engine change landed (`cc0e28669`) and 46 documents moved — 41 better, 5 worse. What follows is the diagnosis behind it, because the number that matters is not the 41: it is that `regression:35_four_typefaces_one_page` and `regression:33_sans_nondefault_body` both read the 15 Nov baseline row exactly again, and that the construct which damaged them was found by bisecting the ranking table rather than by reading code.
 >
 > **The blame.** `benchmarks/RANKING.csv` carries `35_four_typefaces_one_page` at 2.19 continuously from 15 Nov (`1cd2ac341`) through 26 Nov (`6582e6a764`), and at 9.10 from 27 Nov (`560986db89`, "corpus: re-measure all 213 documents"). Two engine commits sit between those tables. `8fb4f5035` leaves the row at 2.19. `338630864` — "a single-line cell is written at its row's height, because Google lays the cell" — takes it to 9.10. `6fc88ecea` and `7fe79a039` (the auto-page line box and its revert) do not touch it: both leave it at 9.10. The `.txt` leg never moved; it reads 9/9 at both ends.
@@ -131,11 +157,13 @@
 >
 > Accounts share 18% of their significant words - a different account (the cut is 50%).
 
+Accounts share 12% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **43 min ago** |
+| Measured | **55 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -144,18 +172,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `eq-dA-01` | which commit after 15 Nov moved 10_stamp_as_image | 19:55 | 20:06 | 11 min |
+| `eq-dB-01` | which commit after 15 Nov moved eq-display-02 4.35-> | 19:56 | 20:12 | 16 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:21 → running · 43 min |
+| Slot window | 19:17 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 217 |
-| Longest silence | **24.9 min** — from 18:23:43, after `baseline released (forced)` |
+| Tool beats | 215 |
+| Longest silence | **32.9 min** — from 19:17:17, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **29 min of 41 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 50 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -163,9 +194,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **12 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `###################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
@@ -179,7 +210,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 281 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 276 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

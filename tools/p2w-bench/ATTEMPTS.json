@@ -1278,7 +1278,23 @@
  "regression:eq-display-02": {
   "attempts": 2,
   "last_attempt": "2026-12-08T14:34Z",
-  "state": "open"
+  "state": "open",
+  "history": [
+   {
+    "at": "2026-12-08 20:02",
+    "outcome": "reverted",
+    "moved": 0,
+    "engine": "bcb180d4d4e834ff",
+    "reason": "attempt 1: sameFace() guard on attachSuperscripts so the superscript fold cannot take a formula exponent. eq-display-02 9.45->4.35, eq-inline-01 6.16->3.36, eq-fraction-03 31.75->31.65, eq-integral-04 10.57, eq-mixed-06 11.37, eq-matrix-05 34.71 (+0.79 vs the 15 Nov floor, noise 6.80). REFUSED by google_safe.py: w:drawing 12->29 and wp:anchor 12->29 on eq-display-02 - unfolding re-floats the line and Google drops a floating drawing. Parked on branch relay/eq-fold-08dec."
+   },
+   {
+    "at": "2026-12-08 20:15",
+    "outcome": "reverted",
+    "moved": 0,
+    "engine": "bcb180d4d4e834ff",
+    "reason": "attempt 2: keep the fold and carry the raise on the run (Glyph.raisePt / Run.raisePt, raise in the runsOf key, <w:position> in runXml). eq-display-02 9.45->9.36, eq-inline-01 6.16->6.18, eq-mixed-06 8.25->8.31, journal 6.31->6.34. Nothing moved: the fold loses the exponent in x as well as y and w:position raises a baseline without placing a run. Parked on the same branch."
+   }
+  ]
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,

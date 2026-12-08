@@ -1,18 +1,6 @@
 {
  "agents": [
   {
-   "id": "TXT_paths-01",
-   "class": "TXT_DRAWN_MARKS",
-   "angle": "paths",
-   "question": "are the tick marks separate stroke paths inside the 8x8 squares, and what column does each land in?",
-   "expected": "8 squares 8.00x8.00 stroke-only, 16 small strokes merging to 8 ticks 5.40x5.00, each tick 3.85pt above its row baseline; patched build emits 8 checkbox glyphs at columns 107,84,84,107,63,95,74,63",
-   "deployed": "22:31",
-   "status": "landed",
-   "finding": "81 paths on 391_survey page 1: 8 squares (re, 8.00x8.00, stroke, never filled) + 16 stroke segments merging into 8 ticks (5.40x5.00). All 8 squares ticked, 0 unticked. Fill does not separate them - both are strokes; size/no-rect/no-curve/not-closed does. Working patch emits 8 marks at columns 107,84,84,107,63,95,74,63; it also moved 7 other .txt (eq-*, 65_two_col, 318, 330, 382) and the .docx diff was NOT verified, so it is not landable as-is. /scratch/input/candidate.patch",
-   "deployed_at": "2026-12-05T22:31",
-   "landed_at": "2026-12-05T22:31"
-  },
-  {
    "id": "gateA-01",
    "class": "gate",
    "angle": "A",
@@ -256,10 +244,9 @@
    "question": "",
    "expected": "",
    "deployed": "16:36",
-   "status": "landed",
-   "finding": "FINDINGS/08DEC-RELAY-AGENT-B-EQ-DISPLAY-02-BISECT.md",
-   "deployed_at": "2026-12-08T16:36",
-   "landed_at": "2026-12-08T20:06"
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-08T16:36"
   },
   {
    "id": "eq-dA-01",
@@ -267,10 +254,23 @@
    "angle": "A",
    "question": "which commit after 15 Nov moved 10_stamp_as_image",
    "expected": "19:40",
-   "deployed": "20:06",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-08T20:06"
+   "deployed": "19:55",
+   "status": "landed",
+   "finding": "FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md",
+   "deployed_at": "2026-12-08T19:55",
+   "landed_at": "2026-12-08T20:06"
+  },
+  {
+   "id": "eq-dB-01",
+   "class": "eq-display-02",
+   "angle": "B",
+   "question": "which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a minimal patch restore it",
+   "expected": "19:45",
+   "deployed": "19:56",
+   "status": "landed",
+   "finding": "FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md",
+   "deployed_at": "2026-12-08T19:56",
+   "landed_at": "2026-12-08T20:12"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -376,21 +376,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 278 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 277 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "17:33",
-   "text": "attempt 1 on t01_word_accuracy -> kept (5/244 moved)"
-  },
-  {
-   "at": "18:52",
-   "text": "attempt 3 on 18_displacement -> lead (8/12 moved)"
-  },
-  {
-   "at": "19:04",
-   "text": "attempt 3 on content-present-wholly-displaced -> reverted"
-  },
   {
    "at": "20:28",
    "text": "attempt 4 on 18_displacement -> lead (0/1 moved)"
@@ -618,6 +606,18 @@
   {
    "at": "20:06",
    "text": "agent landed: Expl-01 /  -> FINDINGS/08DEC-RELAY-AGENT-B-EQ-DISPLAY-02-BISECT.md"
+  },
+  {
+   "at": "20:07",
+   "text": "agent deployed: eq-display-02 / B - which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a minimal patch"
+  },
+  {
+   "at": "20:07",
+   "text": "agent landed: eq-dA-01 /  -> FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md"
+  },
+  {
+   "at": "20:07",
+   "text": "agent landed: eq-display-02 / B -> FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md"
   }
  ],
  "plan": "",

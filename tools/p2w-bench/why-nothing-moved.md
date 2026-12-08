@@ -1,11 +1,28 @@
-One engine change landed (`cc0e28669`) and 46 documents moved — 41 better, 5 worse. What follows is the diagnosis behind it, because the number that matters is not the 41: it is that `regression:35_four_typefaces_one_page` and `regression:33_sans_nondefault_body` both read the 15 Nov baseline row exactly again, and that the construct which damaged them was found by bisecting the ranking table rather than by reading code.
+# Why nothing moved: the eq family
 
-**The blame.** `benchmarks/RANKING.csv` carries `35_four_typefaces_one_page` at 2.19 continuously from 15 Nov (`1cd2ac341`) through 26 Nov (`6582e6a764`), and at 9.10 from 27 Nov (`560986db89`, "corpus: re-measure all 213 documents"). Two engine commits sit between those tables. `8fb4f5035` leaves the row at 2.19. `338630864` — "a single-line cell is written at its row's height, because Google lays the cell" — takes it to 9.10. `6fc88ecea` and `7fe79a039` (the auto-page line box and its revert) do not touch it: both leave it at 9.10. The `.txt` leg never moved; it reads 9/9 at both ends.
+Row 2 of `pending.py`, `regression:eq-display-02` (share5 4.35 -> 9.45). The commit is `5f025c38`
+(04 Dec): `attachSuperscripts()` at `PdfToWord.java:4220` folds a raised run into the line it
+decorates. A `Line` carries one baseline and a `Run` carried no vertical offset, so an exponent is
+folded onto the baseline and re-flowed: `E = mc²` reaches the .docx as `E = mc 2`.
 
-**Why the construct is right in general and wrong here.** `338630864` raises a one-line cell's `w:before` to `rowHeight − box` whenever the shortfall is under a quarter of the row, because Google does not honour `w:trHeight` as a floor — it lays the row at the cell's own content height, so a cell written short ramps the table. That is real: it took `362_price_list_dense` and `16_right_aligned_amounts_txtpos` from 41/42 to 42/42 on live Google. On `35_four_typefaces_one_page` the row is 380 tw, the cell is placed at before 294 with a 12-tw hairline box, and the shortfall is 74 tw — 3.7 pt of slack above and below text the page *did* place at its measured baseline. Filling it moved that text 3.7 pt off the baseline the page drew, and the document read 9.10.
+**Attempt 1** - do not fold an exponent (`sameFace()` guard on the fold, because a marker annotates a
+line in the line's own face and an exponent is set in the formula's face). Restores the construct:
+eq-display-02 9.45 -> 4.35 and eq-inline-01 6.16 -> 3.36, both exactly their 15 Nov value; nothing in
+the corpus above noise (eq-matrix-05 +0.79 against a noise floor of 6.80); journal-2col byte-identical.
+**Refused by `google_safe.py`, not by the LO leg:** unfolding puts the line back inside a floating text
+box (w:drawing 12 -> 29, wp:anchor 12 -> 29 on eq-display-02) and Google drops a floating drawing. The
+refusal is correct - on the leg the user opens, the exponent would stop being text.
 
-**Why the obvious bounds fail.** The quarter-of-the-row bound cannot separate the two cases: 362 is 32 tw short of 168 (19.0 %) and 35 is 74 tw short of 380 (19.5 %). The share of the row is the same. So is `rowParts`, and so is the box size. What separates them is the **absolute** shortfall, and it separates all six documents that carry the raise with a clean gap — fill at 32, 38, 54, 54 tw; leave at 74, 83 tw. Any bound in (54, 74] splits the same six; 48 was tried first and is too low (it also drops `marksheet-subject-left` and `326_itr_computation` at 54 tw, deepening two already-frozen debt rows by 6.09 and 1.43 for nothing), and 64 keeps those two but loses the whole price-list family — 24 better against 48's 41.
+**Attempt 2** - keep the fold, carry the raise on the run: `Glyph.raisePt`/`Run.raisePt`, the raise in
+the `runsOf()` key so the folded exponent becomes its own run, `<w:position>` before `w:sz` in
+`runXml()`. eq-display-02 9.45 -> 9.36, eq-inline-01 6.16 -> 6.18, eq-mixed-06 8.25 -> 8.31. **Nothing
+moved.** The fold loses the exponent in x as well as in y; `w:position` raises a baseline, it does not
+place a run.
 
-**The five that rose, named.** `68_journal_wide_table_spanning` 5.29 → 12.09 (baseline 12.83, still below it) and `eq-matrix-05` 25.79 → 25.80 (baseline 33.92, below it) are inside their own baseline. The other three — `marksheet-subject-left-marks-right` 10.71 → 16.80, `326_itr_computation` 2.38 → 3.81, `370_offer_letter` 7.63 → 8.58 — are frozen debt that the patch deepens. The ratchet recorded all three JUSTIFIED and the gate passed, but the cost is real and is written down rather than left to be discovered.
+**Next:** give the folded run its drawn x - a tab stop or `w:ptab` inside the folded line, or an
+inline (`wp:inline`) drawing instead of a floating one, which Google keeps. Both patches are on
+`relay/eq-fold-08dec`; neither is on main.
 
-**What is not claimed.** Google is blind on this engine: no Drive round-trip was possible, so no document is called clean and none of the 41 improvements has a Google verdict. And the txt gate fails on two documents for a reason this patch cannot cause — the `.txt` output is byte-identical at HEAD and at the patched tree, which I checked by rebuilding HEAD's engine and re-converting both documents rather than by trusting `scope.py`. The gate's baseline is stale against the tree's `txt_engine`.
+**Also learned:** `5f025c38` landed because the gate tests `delta > 6.80` in absolute points. A
+doubling from 4.35 to 9.45 is +5.10 and eq-inline-01's 3.36 -> 6.16 is +2.80, so both were invisible
+to the ratchet by construction - on exactly the documents closest to being fixed.
