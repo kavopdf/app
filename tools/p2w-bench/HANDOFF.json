@@ -381,10 +381,6 @@
  "notes": [
   {
    "at": "07:55",
-   "text": "agent landed: 18_displacement / A -> (no file)"
-  },
-  {
-   "at": "07:55",
    "text": "attempt 1 on 04_chars_missing -> lead (0/2 moved)"
   },
   {
@@ -618,6 +614,10 @@
   {
    "at": "05:02",
    "text": "attempt 2 on 364_event_ticket -> reverted"
+  },
+  {
+   "at": "05:02",
+   "text": "attempt 3 on 364_event_ticket -> reverted"
   }
  ],
  "plan": "",

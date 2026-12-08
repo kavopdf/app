@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:50` attempt 18 on 18_displacement -> lead (0/1 moved)
-- `14:51` attempt 19 on 18_displacement -> reverted (0/1 moved)
 - `22:53` agent deployed: regression:360_restaurant_menu / A - bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14
 - `23:24` relay 22:xx: gate unshut (construct mark re-based on proof, committed d8b3f356). 360_restaurant_menu rise pinned by bisect to 33863086. Attempt 1 (deficitTw<=60 tw bound) improves 16_right 3.83->0, 36_embedded 4.91->0, 360 50.18->43.78, no loss on 5 probes; full-corpus rebuild in progress, engine dirty in working tree.
 - `00:10` row1 360: rise pinned to 33863086 by 6-checkpoint bisect; attempt 2 on the cell-fill bound measured 24 better / 2 worse and was refused on 68+370 - reverted, finding committed. Next: bound at <=84 tw, then the residual 6.4-15.75 on 360 is a different construct.
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:17` attempt 3 on 10_stamp_as_image -> reverted (0/243 moved)
 - `23:18` released the fixer slot with --force: the guard measures the claim's age, and a git reset --hard onto origin at 23:11 dropped the local claim file, so the re-claim restarted that clock. The run itself began 22:12 and recorded 3 attempts.
 - `04:30` attempt 23 on 18_displacement -> kept (3/244 moved)
+- `05:02` attempt 2 on 364_event_ticket -> reverted
+- `05:02` attempt 3 on 364_event_ticket -> reverted
 
 ## Where the rest of the state lives
 

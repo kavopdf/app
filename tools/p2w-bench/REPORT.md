@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-09 02:56
+# Fixer report - 2026-12-09 04:21
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 02:56 → running IST · 1h 35m**
+**09 Dec 2026 · slot 04:21 → 06:12 IST · 1h 51m**
 
-> **311_fir_police_form** improved — 5.59 → 0.00. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -23,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 54 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 0 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **3** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **72** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+25.76%** — mean 6.71 → 4.98 |
 | Regressions | **34** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
@@ -35,30 +35,26 @@
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **47** — improved, not fixed |
 | Classes solved | 0 of 29 clear — 29 class(es) still have an OPEN document |
-| The rotation says | `00_page_count` - the run chose `18_displacement` by hand instead |
-| Committed | **18** files in 1 commit(s) from `5de0d24` — CENSUS.csv, CENSUS.md, DEBT-JUSTIFIED.json, DocxWriter.java, ENGINE-STAMP.json, GATE-REVERTED.txt, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.md, RANKING.csv, REPORT.md, RUN-HISTORY.json, RUN-LOG.md, RUN.json, STATE.json, TI |
+| The rotation says | `00_page_count` - the run chose `364_event_ticket` by hand instead |
+| Committed | **20** files in 2 commit(s) from `8866114` — ...YS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO-fixer.md, 09DEC-LINE-BOX-1P18EM.patch, CENSUS.csv, CENSUS.md, DEBT-JUSTIFIED.json, DocxWriter.java, ENGINE-STAMP.json, GATE-REVERTED.txt, HANDOFF.json, HANDOFF.md, LAST-MESSAGE.m |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:34 | **reverted** | 3/8 | one-line table cell box, hairline -> min(rowLineTw, LINE_FACTOR*cellSz), so a renderer with no exact line spacing lays before+natural instead of before+a hairline. 8 table documents vs HEAD: better 36 |
-| 03:34 | **kept** | 3/3 | the 0.5 prose-column edge test (eeab1df6e) measured as a trade over the whole corpus: it buys one t16_columns pass (magazine-2col-pullquote-spanning) and breaks the rows of three documents - 315_gazet |
 | 04:30 | **kept** | 3/244 | row rung withdrawn on uniform grids (5de0d2407): 311_fir_police_form 5.59->0.00, 404_sudoku_grid 3.63->0.27, 372_timesheet_grid 0.22->0.00; 244 converted / 243 scored; regress PASS both formats |
+| 05:02 | **reverted** | None/None | 1.18em exact line box clamped to pitch: 100 docs worse, 20 better, net +749 share5; Google 37/42->38/42 on 364_event_ticket with 23_line_pitch flipping to PASS. Row left the gate's 62 rows when origin |
+| 05:02 | **reverted** | None/None | 1.18em exact line box unclamped, document-wide: 107 docs worse, 19 better, net +983 share5. A box taller than the pitch cannot be paid for - w:before has no negative, so the line advances by the whole |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **10 min ago** |
+| Measured | **42 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -73,12 +69,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:56 → running · 1h 35m |
+| Slot window | 04:21 → 06:12 · 1h 51m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 623 |
-| Longest silence | **10.8 min** — from 02:56:21, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 14 |
-| Time with no tool call | **47 min of 94 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 134 |
+| Longest silence | **29.3 min** — from 04:32:28, after `dead claim cleared by force release` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **32 min of 41 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -86,18 +82,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **14 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **57 min** | `##############` |
-| record - attempt, handoff, class rows | **4 min** | `#` |
-| other - not attributed to a tool | **5 min** | `#` |
-
-The unattributed row is 12 distinct beat(s) that matched no phase. They said:
-
-- `baseline released (forced)`
-- `docpick.py engine key fixed: store had 244 records, tool said empty; committing`
-- `attempt 1 on 364_event_ticket: one-line cell box = page line advance; corpus pass running`
+| measure or build - a conversion, screen or compile writes no beacon | **1h 43m** | `#####################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
