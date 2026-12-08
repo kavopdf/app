@@ -606,3 +606,42 @@ calibrated.
 **This is the general rule the user asked for** - it is arithmetic on the PDF's own geometry, it
 has no document-specific constant except the 11.06 pt page top, and that one is a property of the
 renderer, not of any document.
+
+## Both corrective formulas were tried and both failed - do not retry them
+
+The arithmetic above looks clean and does not work. Two versions were built and measured:
+
+**Attempt 1 - absolute.** `before_i = source_y_i - noBefore_y_i`, applied to all 23 matched
+paragraphs at once:
+
+```
+SOURCE 1 page | ASLI 2 pages | RULE 3 pages
+drift 43.50, 55.24, 68.22, 81.15   (worse than ASLI's 10.56 ... 57.50)
+```
+
+Three pages. Every `before` also shifts everything below it, so applying all the corrections
+together compounds them.
+
+**Attempt 2 - incremental.** `before_i = (source_y_i - source_y_{i-1}) - (noBefore_y_i -
+noBefore_y_{i-1})`, which is the form that should not compound:
+
+```
+SOURCE 1 page | ASLI 2 pages | RULE2 2 pages
+drift 10.56, 43.50, 55.24, 68.22, 81.15   (identical to ASLI)
+```
+
+Identical drift to the untouched document, which means the rewrite did not move the paragraphs
+it thought it moved. 23 paragraphs were matched by text and rewritten, so the values changed -
+but the render did not. Either the text matching picked the wrong paragraphs, or `w:before` on
+these paragraphs is not what positions them once the document also carries the line spacing.
+
+**Neither attempt should be retried as-is.** What is solid is the diagnostic, not the cure:
+
+- zeroing every `w:before` gives **1 page** on `340` (measured twice),
+- `render_y = 11.06 + before_pt` holds exactly on two independent points,
+- the source pitch (12, 15) is larger than Google's own advance (9.79, 12.14, 13.43).
+
+So the vertical position is a function of `w:before` and the renderer's advance, and the engine's
+`w:before` values are what accumulate. Turning that into a working rewrite needs the per-paragraph
+advance read from the render rather than assumed from a global difference, and it needs a
+one-paragraph-at-a-time verification rather than a whole-document rewrite.
