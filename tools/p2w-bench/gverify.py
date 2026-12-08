@@ -264,7 +264,7 @@ def _done():
             _e = str(d.get("engine") or "")
             if now and _e and (_e == now or now.startswith(_e) or _e.startswith(now)):
                 out.add(name)
-        continue
+            continue   # inside the refused branch: only a refusal skips the rest
         # THE ENGINE ID IS A GIT ABBREVIATION, AND ITS LENGTH IS NOT THE SAME EVERYWHERE.
         #
         # `git log --format=%h` prints 7 characters in a repository that has never needed 8 and 8
@@ -901,9 +901,25 @@ def matrix():
 
 def report():
     done = _done()
-    if not done:
+    # AN EMPTY _done() IS NOT AN EMPTY STORE, AND SAYING SO WAS A LIE.
+    #
+    # _done() answers "which rows are measured on the engine in the tree". After a refusal was
+    # made engine-aware, a store full of rows from older engines answers with nothing - and this
+    # branch then printed "no results yet" over 244 records. Measured 08 Dec: the store held 244
+    # files, _done() returned 0, and the report said there were no results at all.
+    #
+    # The store is what exists; the engine is what it was measured on. When those differ the
+    # report says so and prints the rows, because a reader cannot tell "nothing measured" from
+    # "measured on another engine" if both print the same sentence.
+    _store = [f[:-5] for f in os.listdir(RES) if f.endswith(".json")] if os.path.isdir(RES) else []
+    if not done and not _store:
         print("no results yet")
         return 0
+    if not done and _store:
+        print("  %d record(s) in the store, 0 of them measured on the engine in the tree (%s)"
+              % (len(_store), _engine_now()[:16]))
+        print("  they are listed below; every count that follows is over the rows that are current")
+        done = set(_store)
     from collections import Counter
     fails, full, refused, partial = Counter(), [], [], []
     for n in sorted(done):
@@ -978,6 +994,27 @@ def report():
     print("  page count: %d of %d scored carry the numbers; the other %d record the match as"
           % (_with_pages, _scored, max(0, _scored - _with_pages)))
     print("              status ok - a zero read off a missing field is not a failed comparison")
+
+    # THE REFUSALS DID NOT DISAPPEAR BECAUSE THEY STOPPED COUNTING.
+    #
+    # Once a refusal is engine-aware, a stale one leaves `done` and the summary line stops
+    # mentioning it - so the report read "0 refused (page count)" over a store that still holds
+    # 190 refusals. A reader takes that as "nothing is refused", which is the opposite of the
+    # fact: they are refused, on an older engine, and queued to be measured again.
+    _stale = {}
+    for _n in _store:
+        if _n in done:
+            continue
+        try:
+            _sd = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
+        except Exception:
+            continue
+        _k = _sd.get("status") or "unknown"
+        _stale[_k] = _stale.get(_k, 0) + 1
+    if _stale:
+        print("  %d record(s) in the store are on an older engine and are queued for re-measure:"
+              % sum(_stale.values()))
+        print("    " + ", ".join("%s %d" % (k, v) for k, v in sorted(_stale.items())))
     print()
     if fails:
         print("  failures by check - fix the class, not the document:")
