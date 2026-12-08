@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 17:48 → running IST · 0 min**
+**08 Dec 2026 · slot 17:48 → running IST · 1 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -54,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -115,7 +117,7 @@
 
 | | |
 |:--|:--|
-| Measured | **29 min ago** |
+| Measured | **30 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -130,7 +132,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:48 → running · 0 min |
+| Slot window | 17:48 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 6 |
 | Silences over 2 min | 0 |

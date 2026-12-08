@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 17:48 → running IST · 0 min**
+**08 Dec 2026 · slot 17:48 → running IST · 1 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -51,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -112,7 +114,7 @@
 
 | | |
 |:--|:--|
-| Measured | **29 min ago** |
+| Measured | **30 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -127,7 +129,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:48 → running · 0 min |
+| Slot window | 17:48 → running · 1 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 6 |
 | Silences over 2 min | 0 |
@@ -152,9 +154,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
----
-
 # What the 17:15 run actually did
 
 
@@ -207,8 +206,8 @@ The three probe Docs were trashed by exact file id; nothing was left in the Driv
 `pending.py` row 1, `35_four_typefaces_one_page` (9.10 against a 2.19 baseline), and row 2,
 `33_sans_nondefault_body` (10.73 against 4.49). Both are the single-line cell fill of `33863086` and
 nothing else — with the fill off they land on their baselines to the hundredth, as do
-`02_stamp_rotated_15deg_upleft` (3.68 -> 0.00) and `374_org_chart` (8.84 -> 5.92). **2 attempts
-recorded; neither row closed.**
+`02_stamp_rotated_15deg_upleft` (3.68 -> 0.00) and `374_org_chart` (8.84 -> 5.92). **3 attempts
+recorded; none of the rows closed, and nothing landed.**
 
 Row 1 is not a threshold problem and must not be attempted as one again: its own cells carry deficits
 60, 74 and 80 tw, which is the whole load-bearing range of the construct, so any bound that excludes
@@ -217,8 +216,9 @@ this document also drops a fill another document needs. That is now three indepe
 
 ## Attempts
 
-2 — one on `regression:35_four_typefaces_one_page` (now 4 of 5) and one on
-`regression:33_sans_nondefault_body` (now 3 of 5). Plus one whole-corpus build for the rung patch.
+3 — `35_four_typefaces_one_page` (the share bound, 0 of 1 moved), `33_sans_nondefault_body` (the fill
+off, 1 of 1 moved to its baseline) and `10_stamp_as_image` (the rung off, 1 of 1 moved to 0.00 CLEAN).
+The third was measured inside the whole-corpus build the gate then refused.
 
 ## What the next run should do
 
@@ -232,5 +232,6 @@ this document also drops a fill another document needs. That is now three indepe
    itr 45.85, 71_invoice 14.32) — do not retry it.
 3. `mobile-bill` is the rung's own founding document and removing the rung takes it 20.22 -> 1.55.
    The construct's own evidence argues for its removal.
-4. `10_stamp_as_image` is **not** the fill and **not** the rung (5.90 in both arms) — it is untouched
-   work at zero attempts.
+4. `10_stamp_as_image` (row 3) is **not** the fill — it reads 5.90 with the fill off — but it **is**
+   the rung: 5.90 -> **0.00, CLEAN** with the rung off. It is the cheapest document in the corpus to
+   finish, and the rung patch already finishes it.
