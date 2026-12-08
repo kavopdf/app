@@ -391,6 +391,38 @@
   "last_attempt": "2026-12-07T06:40Z",
   "state": "open"
  },
+ "35_four_typefaces_one_page": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-08 17:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with ",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "7fe79a039",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly.",
+  "reasons": [
+   "attempt 4 of 5: cell-fill share bound 25%->20% moved no document; the doc's own cells carry deficits 60/74/80 tw - the whole load-bearing range of the construct. The rise is 33863086's fill, and with the fill off the document returns to its 2.19 baseline exactly."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "360_restaurant_menu": {
   "attempts": 1,
   "first_seen": null,
