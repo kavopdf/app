@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render": "/scratch/tmp/lo-one-3gfm5zk_/03_stamp_vertical_90deg.pdf",
+  "render": "/scratch/tmp/lo-one-0a2kys1_/03_stamp_vertical_90deg.pdf",
   "passed": 38,
   "total": 44,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "cf218caa9b1a5164",
+  "engine": "8ed6314ca0c29f8c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -524,5 +524,5 @@
   },
   "document": "03_stamp_vertical_90deg",
   "source_file": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render_file": "/scratch/tmp/lo-one-3gfm5zk_/03_stamp_vertical_90deg.pdf"
+  "render_file": "/scratch/tmp/lo-one-0a2kys1_/03_stamp_vertical_90deg.pdf"
 }

@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/scan-form-shadow-06.pdf",
-  "render": "/scratch/tmp/lo-one-24wj9g1h/scan-form-shadow-06.pdf",
+  "render": "/scratch/tmp/lo-one-oivojwff/scan-form-shadow-06.pdf",
   "passed": 38,
   "total": 41,
   "failed": [
@@ -8,7 +8,7 @@
     "13_text_colours",
     "28_clipped_at_edge"
   ],
-  "engine": "a0b1b9d305c45a43",
+  "engine": "8ed6314ca0c29f8c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -253,5 +253,5 @@
   },
   "document": "scan-form-shadow-06",
   "source_file": "/scratch/work/p2w/corpus/scan-form-shadow-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-24wj9g1h/scan-form-shadow-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-oivojwff/scan-form-shadow-06.pdf"
 }

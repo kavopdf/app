@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render": "/scratch/tmp/lo-one-7xstqx2e/journal-2col-with-footnotes.pdf",
+  "render": "/scratch/tmp/lo-one-nfnup708/journal-2col-with-footnotes.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "37_super_subscript"
   ],
-  "engine": "a0b1b9d305c45a43",
+  "engine": "8ed6314ca0c29f8c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -275,5 +275,5 @@
   },
   "document": "journal-2col-with-footnotes",
   "source_file": "/scratch/work/p2w/corpus/journal-2col-with-footnotes.pdf",
-  "render_file": "/scratch/tmp/lo-one-7xstqx2e/journal-2col-with-footnotes.pdf"
+  "render_file": "/scratch/tmp/lo-one-nfnup708/journal-2col-with-footnotes.pdf"
 }

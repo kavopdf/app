@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render": "/scratch/tmp/lo-one-blhs2m0x/08_two_overlapping_stamps.pdf",
+  "render": "/scratch/tmp/lo-one-4byjhrzx/08_two_overlapping_stamps.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "35_rotation"
   ],
-  "engine": "cf218caa9b1a5164",
+  "engine": "8ed6314ca0c29f8c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -256,5 +256,5 @@
   },
   "document": "08_two_overlapping_stamps",
   "source_file": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render_file": "/scratch/tmp/lo-one-blhs2m0x/08_two_overlapping_stamps.pdf"
+  "render_file": "/scratch/tmp/lo-one-4byjhrzx/08_two_overlapping_stamps.pdf"
 }

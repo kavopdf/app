@@ -1,11 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render": "/scratch/tmp/lo-one-msoxkitv/eq-display-02.pdf",
-  "passed": 31,
+  "render": "/scratch/tmp/lo-one-xbbo485k/eq-display-02.pdf",
+  "passed": 32,
   "total": 42,
   "failed": [
     "05_chars_extra",
-    "17_matched_runs",
     "18_displacement",
     "26_text_overlap",
     "34c_span_weight_match",
@@ -16,7 +15,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "a0b1b9d305c45a43",
+  "engine": "8ed6314ca0c29f8c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +55,8 @@
     },
     "17_matched_runs": {
       "source": 204,
-      "render": 176,
-      "ok": false
+      "render": 193,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
@@ -65,96 +64,54 @@
       "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 19.0,
+        "worst_dy": 6.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 176,
+        "runs_matched": 193,
         "pages": [
           {
             "page": 1,
-            "runs": 176,
-            "n_out": 27,
-            "budget": 9,
+            "runs": 193,
+            "n_out": 21,
+            "budget": 10,
             "every_run_out": false,
-            "worst_pt": 19.01,
-            "worst_over_tolerance": 6.79
+            "worst_pt": 6.83,
+            "worst_over_tolerance": 2.44
           }
         ],
-        "n_out": 27,
+        "n_out": 21,
         "out_runs": [
           {
-            "abs_pt": 19.01,
-            "dy": 19.01,
+            "abs_pt": 6.83,
+            "dy": 6.83,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": 6.61,
             "size": 8.0,
             "text": "e"
           },
           {
-            "abs_pt": 17.24,
-            "dy": 17.24,
+            "abs_pt": 5.49,
+            "dy": 5.49,
             "size": 8.0,
-            "text": "0"
+            "text": "2"
           },
           {
-            "abs_pt": 17.23,
-            "dy": 17.23,
-            "size": 10.9,
-            "text": "r"
-          },
-          {
-            "abs_pt": 17.19,
-            "dy": 17.19,
-            "size": 8.0,
-            "text": "n"
-          },
-          {
-            "abs_pt": 13.26,
-            "dy": 13.26,
-            "size": 10.9,
-            "text": " \u2212"
-          },
-          {
-            "abs_pt": 13.26,
-            "dy": 13.26,
-            "size": 10.9,
-            "text": "\u00b7"
-          },
-          {
-            "abs_pt": 13.26,
-            "dy": 13.26,
-            "size": 10.9,
-            "text": "(4)"
-          },
-          {
-            "abs_pt": 11.63,
-            "dy": 11.63,
-            "size": 8.0,
-            "text": "n"
-          },
-          {
-            "abs_pt": 8.9,
-            "dy": 8.9,
+            "abs_pt": 5.3,
+            "dy": 5.3,
             "size": 8.0,
             "text": "4"
           },
           {
-            "abs_pt": 4.94,
-            "dy": 4.94,
-            "size": 10.9,
-            "text": "m"
-          },
-          {
-            "abs_pt": 4.94,
-            "dy": 4.94,
-            "size": 10.9,
-            "text": "e"
-          },
-          {
-            "abs_pt": 4.94,
-            "dy": 4.94,
-            "size": 10.9,
-            "text": "1"
+            "abs_pt": 5.03,
+            "dy": 5.03,
+            "size": 8.0,
+            "text": "2"
           },
           {
             "abs_pt": 4.79,
@@ -163,14 +120,26 @@
             "text": "2"
           },
           {
-            "abs_pt": 4.53,
-            "dy": 4.53,
+            "abs_pt": 4.63,
+            "dy": 4.63,
             "size": 8.0,
             "text": "2"
           },
           {
             "abs_pt": 4.5,
             "dy": 4.5,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.42,
+            "dy": 4.42,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.07,
+            "dy": 4.07,
             "size": 8.0,
             "text": "2"
           },
@@ -235,12 +204,6 @@
             "text": "1"
           },
           {
-            "abs_pt": 3.19,
-            "dy": 3.19,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
             "abs_pt": 3.13,
             "dy": 3.13,
             "size": 8.0,
@@ -261,11 +224,11 @@
     },
     "26_text_overlap": {
       "source": 4,
-      "render": 10,
+      "render": 8,
       "ok": false,
       "detail": {
         "wrap": 4,
-        "line_on_line": 6,
+        "line_on_line": 4,
         "anchored": 0
       }
     },
@@ -291,7 +254,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 98,
+      "render": 97,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -301,7 +264,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 78,
+      "render": 77,
       "ok": false
     },
     "35_rotation": {
@@ -311,7 +274,7 @@
     },
     "36_underline_rules": {
       "source": 2,
-      "render": 3,
+      "render": 6,
       "ok": true
     },
     "37_super_subscript": {
@@ -344,7 +307,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 86,
+      "render": 88,
       "ok": false
     },
     "44_header_footer": {
@@ -363,8 +326,8 @@
       "ok": false
     },
     "47_margins": {
-      "source": 2.6,
-      "render": 106,
+      "source": 2.5,
+      "render": 113,
       "ok": false
     },
     "48_image_area": {
@@ -438,13 +401,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 2.6,
-      "worst_unregistered": 106,
+      "worst_median_pt": 2.5,
+      "worst_unregistered": 113,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 106,
+          "unregistered": 113,
           "worst_pt": 36.2
         }
       ]
@@ -452,5 +415,5 @@
   },
   "document": "eq-display-02",
   "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-msoxkitv/eq-display-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-xbbo485k/eq-display-02.pdf"
 }
