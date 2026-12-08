@@ -2206,3 +2206,63 @@ flag that already existed, and `33_sans`'s footer gap was found by bisecting a d
 code to name a candidate; never to conclude.** The next run should trace with the document in hand -
 build it with and without the flag and diff - and not write another patch until the diff names the
 line that changed.
+
+## CORRECTION: both pinning "fixes" were no-ops by construction
+
+The two sections above conclude that the pinning test is ruled out because two fixes changed nothing.
+That conclusion is wrong, and the reason is one line:
+
+```java
+private static final float LINE_FACTOR = 1.15f;                                    // line 159
+private static final float AUTO_LINE_EM = Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));  // line 227
+```
+
+**`LINE_FACTOR` and `AUTO_LINE_EM` are both 1.15.** So `autoFlowLines() ? AUTO_LINE_EM : LINE_FACTOR`
+returns 1.15 in both branches, and both patches were arithmetically identical to the code they
+replaced. Nothing could have moved, and nothing did.
+
+That is my error, twice, and it invalidates the "pinning test is ruled out" claim. The pinning test was
+never actually changed.
+
+## The path, traced end to end
+
+The trace is complete now, from the `.docx` backwards:
+
+```
+wps:txbx in the output
+  <- anchorShape()            DocxWriter:6158  (relHeight 251658240 + id)
+  <- anchor()                 :5302  <- called at :3008 inside anchorBox()
+  <- anchorBox()              :2986  "One line as a text box at the position the page drew it"
+  <- pinnedBoxes()            :3700  loops p.boxes and calls anchorBox for each
+  <- p.pinned == true         :3643  set by the table-band test
+```
+
+So the path is exactly what the previous sections said: **pinned -> pinnedBoxes -> anchorBox ->
+anchorShape -> wps:txbx.** The branch was found. What was wrong was the attempt to change it.
+
+## Why the pinning flips, and it is not the box arithmetic
+
+Since both modes compute the same box, the test's inputs that CAN differ are `b.y`, `b.bottom`,
+`t.rowTopPt` and `t.bottom` - and none of those come from the flow. What does come from the flow is
+**which page a line is written on**: the pinning test runs per page, against the tables on that page.
+
+So the mechanism is: `auto` changes the flow, the flow changes where the page breaks, a line that was
+on the same page as a table is now on a different page (or the reverse), and the band test answers
+differently. `Circulation: 4,120 employees` and `www.meridiantextiles.in` are a header and a footer -
+the two lines whose page assignment is most sensitive to where the flow breaks.
+
+That is testable in one step and it is the next thing to measure: log the page number and the table
+band for those two lines under both modes, and see whether the page or the band is what moved.
+
+## What this session's three reverted patches actually teach
+
+```
+column test        built, 20 paragraphs, still 2 pages       reasoned from code, wrong
+pinning top fix    built, no change                          no-op: both ems are 1.15
+pinning all-tests  built, no change                          no-op: same reason
+```
+
+Two of the three were not wrong hypotheses - they were patches that could not change anything, and I
+did not check the constants before writing them. The lesson is narrower and more useful than the last
+one this file wrote: **before patching an expression, print both sides of it.** `LINE_FACTOR` and
+`AUTO_LINE_EM` being equal is a one-command check that would have saved two builds.
