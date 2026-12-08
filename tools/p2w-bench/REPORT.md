@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 16:21 → running IST · 33 min**
+**08 Dec 2026 · slot 16:21 → 16:55 IST · 34 min**
 
 > **Account_Opening_Form_Fillable_filled** improved — 98.65 → 97.62. Corpus ratchet clean across 244 documents.
 
@@ -103,6 +103,56 @@
 
 ### The run before this one said
 
+> ## What this run did
+>
+> **One engine revert landed: `7fe79a039` — *engine: revert the auto-page construct - it cost 92 documents, not zero*.**
+>
+> `6fc88ecea`, committed this morning at 09:10 UTC, rewrote a page in the auto line construct whenever its geometric test predicted a Google-side overrun. It claimed **"share5 moved: 0 of 243"** and **"regress.py --check: PASS"**. Both are false on the tree it landed in. Measured with every document rebuilt (`--force`, 244 converted / 243 scored): **92 documents worse** than the published table, 14 better, and **34 worse than the 15 Nov baseline**. After the revert: **1 worse** (justified, and not this diff), **2 better**.
+>
+> Same pod, same source, one document at a time, three engines:
+>
+> | document | at `df05af71e` | at `6fc88ecea` | now |
+> |---|---:|---:|---:|
+> | `12_stamp_across_page_break` | 0.04 | 77.34 | **0.04** |
+> | `78_mixed_english_devanagari_line` | 1.73 | 77.60 | **1.73** |
+> | `70_magazine_drop_cap_photo_caption` | 1.16 | 74.03 | **1.16** |
+> | `365_recipe_card` | 13.84 | 14.75 | **13.84** |
+>
+> A 21.6 pt rigid shift: the auto construct lays every flow line at `LINE_FACTOR` instead of the hairline, so a page rewritten for an overrun LibreOffice never had drops two lines and takes the rest of the document with it.
+>
+>
+> The docx fingerprint does move for a `DocxWriter.java` change, so the fingerprint was not the hole. The hole is the staleness test: `p2w` compares each `.docx` mtime against the **compiled class**, and the class the previous run had already built was newer than the `.docx` it was about to describe. The corpus was never reconverted, so 121 rewritten documents were scored on output written by the engine before them — a `DocxWriter` change measured that way reports zero movement by construction.
+>
+> The same trap caught this run twice: two corpus runs came back in 50 s claiming `243/243` on a tree that had converted nothing. What works, and is now in the commit message: touch the engine, rebuild, `--force`, then confirm that a document the change *should* move actually moved before believing a zero.
+>
+>
+> | # | Patch | Verdict |
+> |---|---|---|
+> | A | `rungRepairs()` must test the **declaration** (`rowHeightTw > pitchTw`), not Google's staircase, so the 0.5 pt row rung stops firing where the row already equals the pitch | **Built and measured, refused.** `365_recipe_card` 14.75 → **4.63** on that document alone, but the corpus put **92 documents worse** — measured on top of `6fc88ecea`, which was itself costing 92. Not attributable, not landed, and not disproved: it needs one clean measurement on today's base |
+> | B | Revert `6fc88ecea`'s auto-page construct | **LANDED** — `7fe79a039` |
+>
+>
+> | | |
+> |---|---|
+> | Rows closed on `pending.py` | **0** — 259 still open; this run restored documents to the scores the table already claimed, it did not close a pending row |
+> | Attempts | **2** — A on `regression:365_recipe_card`, B on `00_page_count` (kept) |
+> | Skipped | **0** new; the 13 already-skipped rows stay skipped |
+> | Documents moved | **92** back to their published score, **1** worse, **2** better |
+> | `.docx` documents that became CLEAN | **0** |
+> | `.txt` documents that became CLEAN | **0** — no `.txt` byte changed; md5-identical between `6fc88ecea` and this tree on two of the documents the txt gate names |
+> | Clean (share5 ≤ 1.0) | **127** of 243 — unchanged, because the revert restores what the table already claimed |
+> | Structure count | **27 failing** of 244 measured — `t15_page_width` 22, `t16_columns` 5, `t18_structure` 2 |
+> | Gaps vs `RANKING-BASELINE.csv` (15 Nov) | **64 worse · 68 better · 111 unchanged** of 243 |
+> | `regress-txt-gate.sh` | **FAILS identically at HEAD, before and after this commit** — the `.txt` output is byte-identical, so this commit cannot have caused it |
+> | `regress.py --check` | **PASS** — nothing worse in either format, table matches this engine |
+>
+>
+> `Prakashan_Print_Fidelity_Handbook` 85.40 → 100.00. It is not this diff: it measures 100.00 on `6fc88ecea`, on its parent `df05af71e` and on this tree. Every engine this pod builds renders **11 pages for a 10-page source** and the tail cascades. 85.40 was a measurement of output this pod does not reproduce; the document is 98.19 in the 15 Nov baseline already. The reason is written into `DEBT-JUSTIFIED.json` rather than left blank.
+>
+>
+> The construct was right for Google: `19_hanging_indent_txtpos` went 2 pages refused → **42/42**, `41_coloured_headings` 36/42 → **41/42**. Its **discriminator** is wrong — it fires on pages whose predicted Google overrun never turns a page. That is the next attempt: same construct, a test that only rewrites a page that actually spills, measured on today's clean base. Patch A waits on the same base, where `365_recipe_card` has 13.84 to give back.
+>
+>
 > The patch I was looking for was in the auto line box, and it does not exist as a constant.
 >
 > `spacing()` writes `w:line="240" w:lineRule="auto"` with `before' = before + line - AUTO_LINE_EM*size`,
@@ -126,14 +176,16 @@
 > for half the documents it touches is not worth the minute a branch costs. What landed is the finding
 > that measures it - `FINDINGS/08DEC-1630-AUTOPAGE-BOX-EM-IS-THE-FACE-AND-THE-TABLE-UNDERSTATES-IT-fixer.md`
 > - plus four attempt records in `ATTEMPTS.json`.
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **38 min ago** |
+| Measured | **39 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -150,12 +202,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 16:21 → running · 33 min |
+| Slot window | 16:21 → 16:55 · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
+| Tool beats | 30 |
 | Longest silence | **17.4 min** — from 16:36:49, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **31 min of 33 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **31 min of 34 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -163,7 +215,7 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#####################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round

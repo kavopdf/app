@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**08 Dec 2026 · slot 16:21 → running IST · 33 min**
+**08 Dec 2026 · slot 16:21 → 16:55 IST · 34 min**
 
 > **Account_Opening_Form_Fillable_filled** improved — 98.65 → 97.62. Corpus ratchet clean across 244 documents.
 
@@ -98,39 +98,15 @@
 >
 > The construct was right for Google: `19_hanging_indent_txtpos` went 2 pages refused → **42/42**, `41_coloured_headings` 36/42 → **41/42**. Its **discriminator** is wrong — it fires on pages whose predicted Google overrun never turns a page. That is the next attempt: same construct, a test that only rewrites a page that actually spills, measured on today's clean base. Patch A waits on the same base, where `365_recipe_card` has 13.84 to give back.
 
-### The run before this one said
-
-> The patch I was looking for was in the auto line box, and it does not exist as a constant.
->
-> `spacing()` writes `w:line="240" w:lineRule="auto"` with `before' = before + line - AUTO_LINE_EM*size`,
-> `AUTO_LINE_EM = 1.15`. Every reader lays that box at the substituted face's own line height `r*size`,
-> so the pitch it produces is `pitch_written - (1.15 - r) * size`: one sign, every line, accumulating
-> down the page. That is the failure the file's own comment describes for the hairline construct, and
-> the auto construct reintroduced it with the face ratio left as a constant.
->
-> Two patches were built, and each was refused by its own measurement on the row that asked for it:
->
-> - **Patch A - `AUTO_LINE_EM` 1.15 → 1.36, plus a bail that returns a page to its exact construct when
-> the auto remainder floors.** Built, measured, refused: `33_sans_nondefault_body` 34.86 → **43.36**.
-> A larger box tightens the written pitch, so the reader drifts further, not less. The bail never
-> fired because the remainder never floored at 1.36 em. Reverted in full.
-> - **Patch B - `AUTO_LINE_EM` 1.15 → 0.95.** Built, measured on five documents, refused: it restores
-> `33_sans_nondefault_body` to **10.73** and `35_four_typefaces_one_page` to **9.10**, and wrecks
-> `41_coloured_headings_white_bg` (19.72 → **77.82**) and `365_recipe_card` (14.75 → **28.03**). One
-> constant cannot serve two faces, which is what the construct's own doc comment says.
->
-> **Patches in hand: 2. Patches landed: 0.** Neither is on a branch: a constant that is measurably wrong
-> for half the documents it touches is not worth the minute a branch costs. What landed is the finding
-> that measures it - `FINDINGS/08DEC-1630-AUTOPAGE-BOX-EM-IS-THE-FACE-AND-THE-TABLE-UNDERSTATES-IT-fixer.md`
-> - plus four attempt records in `ATTEMPTS.json`.
-
 Accounts share 12% of their significant words - a different account (the cut is 50%).
+
+Accounts share 77% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **38 min ago** |
+| Measured | **39 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -141,18 +117,17 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `Expl-01` | Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea | 16:36 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:21 → running · 33 min |
+| Slot window | 16:21 → 16:55 · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
+| Tool beats | 30 |
 | Longest silence | **17.4 min** — from 16:36:49, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **31 min of 33 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **31 min of 34 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -160,7 +135,7 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **31 min** | `#####################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
