@@ -488,3 +488,65 @@ footer as body    refuted (real footer part gave 2 pages)
 Five levers, one proven, four refused with numbers. The class is not solved and the next run
 starts from "one paragraph costs about 12 pt more than the source's pitch" rather than from
 any of the five.
+
+## THE MECHANISM, FOUND: `w:before` is what accumulates
+
+Set **every** `w:before` in `340_bill_of_lading` to 0 - all 36 of them - and round-trip through
+Google:
+
+```
+SOURCE      1 page
+ASLI        2 pages
+NO before   1 page        <- the extra page is gone
+```
+
+That is the first change in this session that removes the page rather than moving it. And the
+drift says why:
+
+```
+text                              source   render    drift
+BILL OF LADING                     44.00    11.06   -32.94
+Shreeji Logistics Pvt Ltd - NVOCC  56.00    20.85   -35.15
+SHIPPER                            71.00    32.99   -38.01
+SHREEJI LOGISTICS PVT LTD          82.00    46.42   -35.58
+Plot 14, Chakan Industrial Area   108.00    59.85   -48.15
+```
+
+The drift is now **negative and roughly constant** (-33 to -48) instead of growing +10 to +57.
+That is the signature of a constant offset, not accumulation: the whole body moved up by about
+35 pt and then lays at close to the source's own pitch.
+
+So the growth was never in the line box. It is in the **space-before of every paragraph**: the
+engine writes each paragraph's `w:before` as the gap from the previous line, and Google charges
+that gap on top of a line advance it has already made. The engine's arithmetic assumes its line
+height is the whole advance; Google's advance is larger, so each paragraph double-counts the
+difference, and 36 paragraphs at a few points each is the 232 pt.
+
+## Why every earlier lever failed
+
+- The **footer gap** is one of these `w:before` values, the largest one. Fixing it alone moved
+  one document (33_sans) because its footer was most of its error. On 340 the footer is a small
+  part and the other 35 paragraphs carry the rest - which is why 8283 instead of 8402 changed
+  nothing.
+- The **line rule** and the **font size** changed nothing because the advance Google uses is not
+  set by either; it is set by the renderer.
+- The **white rectangle** and the **real footer part** were never involved.
+
+## The rule that follows, and it is general
+
+For each paragraph, `w:before` must be the source gap **minus** the advance the renderer will
+already have made for the previous line. The engine has both numbers - the source gap from the
+PDF, the line advance from its own model - but it is currently writing the gap without
+subtracting the advance, and Google's advance is bigger than the model's, so the difference
+accumulates over the page.
+
+## What the next run should do
+
+1. Do not zero `w:before` globally. It removes the page and collapses the body 35 pt upward,
+   which trades one defect for another.
+2. Measure the advance Google actually makes for one paragraph: write two paragraphs, one with
+   `w:before="0"` and one with a known value, and read the difference in their origins. That
+   number is the only missing input.
+3. Subtract it from every `w:before` in the writer and re-run `span-drift.py` on
+   `340_bill_of_lading`. The target is a per-line drift near zero and one page, and both are now
+   in reach with one number.
