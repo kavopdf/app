@@ -988,6 +988,14 @@ def collect():
     # and carries no row is a document no run will ever fix, which is the failure the user named:
     # fixing used to happen on every document and it has to keep happening on every document.
     _covered = set(r.get("who") for r in items if r.get("who"))
+    # THE EXEMPTION IS READ, NOT REMEMBERED. EXEMPT.json is the one place that says which
+    # documents are parked and why; a name written into this file would drift from it.
+    try:
+        import json as _json
+        _exempt_docx = set((_json.load(open(os.path.join(HERE, "EXEMPT.json"),
+                                            encoding="utf-8")).get("docx") or {}).keys())
+    except Exception:
+        _exempt_docx = set()
     try:
         import csv as _csv
         _cur_rows = list(_csv.DictReader(open(RANKING, encoding="utf-8")))
@@ -997,14 +1005,20 @@ def collect():
         _d = _r.get("document")
         if not _d or _d in _covered:
             continue
-        # A BLANK SCORE IS NOT A PASSING SCORE.
+        # AN EXEMPT DOCUMENT IS PARKED ON PURPOSE, AND A BLANK SCORE IS NOT A PASSING ONE.
         #
-        # `float(_r.get("share5") or 0)` turned an absent score into 0.0, and the next line
-        # skips anything at or below 1.0 - so an EXEMPT document, whose score is deliberately
-        # blank, read as clean and got no row at all. Measured 08 Dec: 416_many_tiny_pages has
-        # a blank share5 because EXEMPT.json parks it at 300 pages, it fails 3 checks in
-        # Google, and it was in no row, so no run would ever touch it. A document with no
-        # score is unmeasured, and unmeasured is not clean.
+        # These are two different facts and the old line could not tell them apart:
+        # `float(_r.get("share5") or 0)` turned an absent score into 0.0, and the next line skips
+        # anything at or below 1.0 - so a document with no score read as clean and got no row.
+        #
+        # EXEMPT.json is the deliberate case: 416_many_tiny_pages is 300 pages, needs three
+        # 290-second calls, and the user's decision on 08 Dec is to leave it parked so it does not
+        # slow every measurement. It stays out of the work list.
+        #
+        # Every other blank score is a document nobody measured, and that must not be invisible.
+        # The two are separated here rather than by a hard-coded name.
+        if _d in _exempt_docx:
+            continue
         try:
             _raw5 = (_r.get("share5") or "").strip()
             _s5 = float(_raw5) if _raw5 else None
