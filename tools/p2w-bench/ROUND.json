@@ -17,8 +17,10 @@
       }
     ]
   },
-  "fixer_engine_at_claim": "6fc88ecea",
-  "fixer_last_beat": 1796727946.9420164,
+  "fixer_doing": "relay: attempt 4 on row 1 refuted, finding written, committing",
+  "fixer_doing_since": 1796730806.220482,
+  "fixer_engine_at_claim": "7fe79a039",
+  "fixer_last_beat": 1796730806.2204823,
   "fixer_started": 1796730319.538893,
   "history": [
     {

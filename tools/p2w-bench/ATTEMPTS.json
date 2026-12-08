@@ -1002,7 +1002,7 @@
   "state": "open"
  },
  "regression:35_four_typefaces_one_page": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-08 15:42",
@@ -1018,7 +1018,7 @@
     "reason": "cell fill's OUTER guard tightened from a quarter of the row to an eighth: 35 27.15 -> 9.53, 79 7.75 -> 2.12, but five documents rise - price-list 61.22 -> 74.55, 68_journal 9.60 -> 16.37, marksheet 10.71 -> 16.80, 370_offer_letter 7.63 -> 8.58, gst-invoice 1.12 -> 1.46. A trade, refused."
    }
   ],
-  "last_attempt": "2026-12-08T11:05Z",
+  "last_attempt": "2026-12-08T11:53Z",
   "state": "open"
  },
  "regression:360_restaurant_menu": {
