@@ -4093,3 +4093,5 @@
 {"t": 1796785236.1267526, "ist": "08:30:36", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (12 in this pass)"}
 {"t": 1796785272.2586896, "ist": "08:31:12", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (2 in this pass)"}
 {"t": 1796785286.171231, "ist": "08:31:26", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (4 in this pass)"}
+{"t": 1796786049.8995566, "ist": "08:44:09", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1796786073.2161896, "ist": "08:44:33", "ev": "release", "d": "classifier released"}
