@@ -3147,3 +3147,34 @@ a row planned as though landing were free.**
 **Never print one where the other belongs, and never let 214 appear.** If a count comes out 214, a document has
 been counted twice.
 
+
+---
+
+## Indic txt split - what is already done, and what NOT to re-try
+
+Read `FINDINGS/TXT-INDIC-SPLIT-IS-THE-GLYPH-ADVANCE-NOT-THE-WRITER-09DEC-agent.md`
+before touching `script-tamil-01`, `script-bengali`, `script-kannada`,
+`script-malayalam` or `script-telugu`.
+
+**Done in fe6d8f0bc - do not redo.** `textOf` now asks whether the glyph a space
+would go BEFORE advances, not only the one before it. A combining mark has no
+advance, so no space is written inside a word. Proof: `script-tamil-01` .txt
+word count 146 -> 129, and the source has exactly 129 words. docx and txt clean
+counts unchanged, `regress.py --check` PASS.
+
+**Three levers already measured and REJECTED - do not spend a run on them:**
+
+1. em-relative line-cut floor at 0.75 em - fixes the Tamil line split but takes
+   `journal-2col-with-footnotes` from 2 `w:drawing` to 40.
+2. the same zero-width guard on the line cut alone - makes Tamil worse
+   (`சென்னை` -> `செ்ன` + `னை`).
+3. floor at 0.60 em - journal stays at 2 but Tamil is not fixed, because the
+   average glyph size is under 11 pt so the floor stays below the 6.19 pt gap.
+
+**The cause still open, and where to attack it:** the reported glyph `width` is
+the ink box, not the text-space advance. The base `ப` reports 9.878 but the
+virama sits 15.8 pt after the base's start, so a base+mark cluster always shows
+a 5-6 pt false gap and every gap test downstream inherits it. Fix the advance in
+the glyph collector, not the thresholds. A second symptom from the same family:
+`ஆண்டில்` arrives as `ஆ்ண` - the virama sorts before its base because the two
+share an x to 0.08 pt.
