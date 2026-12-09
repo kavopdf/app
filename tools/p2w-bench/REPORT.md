@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 03:54 → running IST · 37 min**
+**10 Dec 2026 · slot 03:54 → 04:32 IST · 38 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -42,6 +42,10 @@
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 > Hard rule 0 held the whole run on `[page-count]`: `gverify.py --report` printed **121 refused**, so
 > no other kind of row was touched. The class was censused from `benchmarks/gverify/*.json`
 > `extra_pages` before anything was built: 113 of the 121 are one surplus sheet, 84 of those carry 25
@@ -55,28 +59,28 @@
 > LibreOffice measurement.
 >
 > 1. **Keep the rewrite, reserve 96 tw - refuted.** The shortest-page ladder discards a page's own
->    Google-safe rewrite because `f = budget/needTw` is computed from the flow *before* the rewrite,
->    so the first candidate is the ORIGINAL layout and the original is shorter. Measured on
->    `353_admit_card`: `AUTOPAGE exact=15841 google=19438 extra=3597 budget=16836 auto=16840` and the
->    document emitted 15841. Keeping the rewrite emits 16740. Google still 2 pages, 39/47.
+> Google-safe rewrite because `f = budget/needTw` is computed from the flow *before* the rewrite,
+> so the first candidate is the ORIGINAL layout and the original is shorter. Measured on
+> `353_admit_card`: `AUTOPAGE exact=15841 google=19438 extra=3597 budget=16836 auto=16840` and the
+> document emitted 15841. Keeping the rewrite emits 16740. Google still 2 pages, 39/47.
 >
 > 2. **Keep the rewrite, 400-twip reserve on a rewritten page that overruns the paper - fixes Google,
->    wrecks LibreOffice.** Swept on a real Drive round trip: 0/96/160 tw still 2 pages, 176 tw is the
->    first that fits, 400 and 800 give the same page. Then 8 documents of the class: **7 stop being
->    refused** (`353_admit_card` 2->1 pages 39/47->41/47, `electricity-bill` 44->46,
->    `insurance-policy-schedule` 44->46, `marksheet-university-consolidated` 42->45,
->    `invoice-line-items-qty-rate-amount` 42->45, `salary-slip-factory-wages`, `55_sidebar_box_beside_body`)
->    and **not one loses a check**. Scope is exact and provable: converting the corpus twice and
->    hashing the unpacked `.docx` entries gives 40 documents whose bytes changed and **all 40 are
->    already `page_count_refused`; zero documents Google measures today change by a byte.** It cannot
->    land because LibreOffice share5 goes 0.00 -> 27.54 on `55_sidebar_box_beside_body`, 1.11 -> 9.71
->    on `insurance-policy-schedule`, 0.66 -> 24.33 on `invoice-line-items-qty-rate-amount`, and
->    `rank.py` prints `REGRESSION: 42 document(s) worse than baseline` and refuses to publish.
+> wrecks LibreOffice.** Swept on a real Drive round trip: 0/96/160 tw still 2 pages, 176 tw is the
+> first that fits, 400 and 800 give the same page. Then 8 documents of the class: **7 stop being
+> refused** (`353_admit_card` 2->1 pages 39/47->41/47, `electricity-bill` 44->46,
+> `insurance-policy-schedule` 44->46, `marksheet-university-consolidated` 42->45,
+> `invoice-line-items-qty-rate-amount` 42->45, `salary-slip-factory-wages`, `55_sidebar_box_beside_body`)
+> and **not one loses a check**. Scope is exact and provable: converting the corpus twice and
+> hashing the unpacked `.docx` entries gives 40 documents whose bytes changed and **all 40 are
+> already `page_count_refused`; zero documents Google measures today change by a byte.** It cannot
+> land because LibreOffice share5 goes 0.00 -> 27.54 on `55_sidebar_box_beside_body`, 1.11 -> 9.71
+> on `insurance-policy-schedule`, 0.66 -> 24.33 on `invoice-line-items-qty-rate-amount`, and
+> `rank.py` prints `REGRESSION: 42 document(s) worse than baseline` and refuses to publish.
 >
 > 3. **The footer pays the page's own overrun and nothing else - refuted.** 0 of 6 documents fixed and
->    3 of 6 lost a check, because Google breaks these pages *before* the footer gap: the body's own
->    accumulated line excess (3597 twips on `353_admit_card`) already crosses the paper, so moving the
->    footer up cannot prevent a break that already happened above it.
+> 3 of 6 lost a check, because Google breaks these pages *before* the footer gap: the body's own
+> accumulated line excess (3597 twips on `353_admit_card`) already crosses the paper, so moving the
+> footer up cannot prevent a break that already happened above it.
 >
 > So nothing moved, and the reason is not the engine. `regress.py` allows a LibreOffice regression only
 > when Google improved on the same document, and both `google_failed_committed()` and
@@ -92,9 +96,8 @@
 > between HEAD and the patched build, so the table is stale - `rank.py` re-measuring the tree at HEAD
 > reports 42 documents worse than the baseline they are compared against, and `install-gate.sh` passes
 > because it checks a stamp, not a re-measurement.
-
-### The run before this one said
-
+>
+>
 > The only patch in hand was `09DEC-THE-LADDER-KEEPS-THE-REWRITE.patch`, saved by the previous run
 > unmeasured. Hard Rule 1 made applying it the job. I applied it, rebuilt the engine, reconverted all
 > 244 documents with the rebuilt binary and re-scored all 243 non-exempt documents. It is a regression
@@ -105,14 +108,14 @@
 > returns `REGRESSION: 59 document(s) worse than baseline`. The patch is therefore reverted, not
 > committed, and the 46-line diff stays in FINDINGS as a `.patch` with its full measured table beside it.
 > No document became clean in Google: 10 clean and 121 refused, both unchanged.
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.0 h ago** |
+| Measured | **3.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -127,12 +130,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:54 → running · 37 min |
+| Slot window | 03:54 → 04:32 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 136 |
+| Tool beats | 142 |
 | Longest silence | **20.9 min** — from 03:54:42, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **25 min of 37 = 69%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **25 min of 38 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -140,11 +143,11 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `#####################` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 - `score-slice: slice 1 starting, 243 to go`
 - `score-slice: slice 1 starting, 117 to go`
@@ -161,7 +164,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 286 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 285 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
