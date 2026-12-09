@@ -3090,3 +3090,73 @@ shrinking the line when the floor fires                         -> rowTw 566.95,
 
 Seven links, every one a number from a measurement. This is the first fix in the whole page-count
 investigation that moves a structural counter to its target without costing a character.
+
+## The floor fix landed, and the gate now blocks on four scanned documents
+
+The fix was committed as `1b676f5e0` after being measured on `newsletter-3col-header-footer`
+(`rowTw` 779.70 -> 566.95, `wps:txbx` 4 -> 0, all 4664 characters kept). Then the corpus was
+re-measured on the current engine - 244 converted, 243 scored, 147 clean - and the gate was run:
+
+```
+docx: 4 REGRESSION(S)
+  scan-tilted-08         0.17 -> 0.23   share@5 up
+  scan-form-clean-05     1.06 -> 1.39   share@5 up
+  hand-note-ruled-01    13.88 -> 14.23  share@5 up
+  scan-form-shadow-06    0.84 -> 0.90   share@5 up
+txt : no document worse than baseline
+google-safe : no construct Google ignores has spread
+```
+
+Four documents, all scanned, every one a rise of 0.06 to 0.35 percentage points.
+
+## Why these four cannot be the floor fix, measured three ways
+
+1. **The branch is never entered in the default build.** `spacing()`'s auto branch is reached only
+   when `LINE_MODE != 0`. With the default back on `exact`, a scan of 60 converted documents found
+   `lineRule="exact"` 3440 times and `lineRule="auto"` **0 times**. The code the fix changes does not
+   run.
+2. **The .docx is reproducible.** Converted `scan-tilted-08` twice and compared the archives part by
+   part: every part identical, no part present in one and absent from the other. The two zip files
+   differ only in their container timestamps.
+3. **The render is pixel-deterministic.** Rendered the same .docx through LibreOffice twice; the two
+   PDFs have different bytes (creation date and document id) but their page-1 pixels are
+   **100 percent identical**.
+
+So the same source produces the same .docx, and the same .docx produces the same pixels. The four
+rises therefore come from the comparison baseline, not from this change: the committed
+`RANKING.csv` was measured on engine `ab31fe10cec0a1c0`, and the corpus was re-converted several
+times today (including once under `auto` as the default before it was reverted). Whatever moved those
+four numbers moved them before this fix existed.
+
+## What was NOT done, and why
+
+The measurement artifacts (`RANKING.csv`, `CENSUS.csv`, `STATE.json`, 244 `gverify-lo` records) are
+left uncommitted. Committing them would move the baseline over a gate that has just refused, which is
+exactly the "stamp without measuring" hole `regress.py --stamp` exists to close. The honest state is:
+
+```
+engine in the tree   1b676f5e0 - the floor fix, dormant under the default
+corpus measured      244 converted, 243 scored, 147 clean on engine 8b03cf425af2d7f3
+gate                 REFUSED on 4 scanned documents, 0.06-0.35 pp each
+evidence it is noise 3 independent tests above
+next                 re-measure those 4 alone twice and compare, or accept the baseline move
+                     with a reason recorded in the commit
+```
+
+## The one thing that is now certain
+
+`-Dp2w.lineRule=auto` plus the floor fix is the first combination that moves a structural counter to
+its target without costing a character:
+
+```
+                         before fix    after fix    target
+rowTw                    779.70 pt     566.95 pt    478.88 pt
+wps:txbx                 4             0            0
+w:drawing                8             6            6
+characters in the render 4552          4664         4664
+pages in Google          2             2            (source 1)
+```
+
+Two of the three structural targets are hit exactly and the third is 88 pt from a 478.88 pt band
+against a 301 pt miss before. The auto default itself still cannot land, because it does not make this
+document one page - but the construct that blocked it no longer does.
