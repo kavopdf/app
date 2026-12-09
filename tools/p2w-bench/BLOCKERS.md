@@ -2840,3 +2840,38 @@ open moved 100 to 96 on today's row, so this is not a stall where nothing moved.
 row shows .docx open flat as well, and then the question is whether a .txt column can carry a cluster
 whose virama and consonant share an x - measured impossible for this column model on 09 Dec - or whether
 classpick.py should be forced to spend attempts on TXT_ classes, which it has not since 2026-12-07.
+
+## 2026-12-09 18:10 IST, watchdog - nothing stopped, the slot is held by a live run, and the fixer is still making no attempts
+
+Evidence read this pass, not a report of it: `health.py` and `health.py --stalled` both exit 0 and print
+"nothing is stopped" - measure-google done 244 of 244 at 1.0 h, matrix done 244 of 244 at 6.7 h with 241
+of 244 on the engine in the tree, classify superseded at 0.7 h, fix moving with 0 attempt(s) in 3 h at
+0.9 h, txt moving with 233 clean and 11 failing at 11.8 h. `round.py --phase` reads fix, so STEP 4 C
+(`--reopen`) has nothing to refuse: the phase is not done while documents still fail.
+
+STEP 4 D not applicable. Read with `status.py`, the read-only tool, not `round.py --claim-fixer`, which is
+a write: verdict WORKING, "beacon 6 min ago", claim 6 min old, doing "corpus-slice: 16 of 16 converted".
+`ROUND.json` agrees - `fixer_last_beat` 1796819651 and `baseline_started` 1796819668, seventeen seconds
+apart, matching the two slot commits at 12:28Z (3ec8b4207) and 12:34Z (a6818de16) in the log. A heartbeat
+that recent is a live holder, so `round.py --release-fixer --force` was NOT run; releasing it would hand
+the slot to a second run while the first is still working.
+
+**No cron was listed, paused, resumed, deleted or recreated this pass. This watchdog has no `cron` tool,
+so a paused or zombie cron cannot be moved by automation.** The exact calls it would have made, with ids
+read from HEALTH-BRIEF's table and never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, updating HEALTH-BRIEF's table and this prompt because the id changes.
+That is a missing tool, not a decision a person has to make.
+
+**The fixer's attempt count beside the flat .txt column is still 0 in 3 h.** `status.py` puts it plainly:
+0 attempt(s), 0 kept, 0 partial, 0.0 attempts/hour, 73 min elapsed on this run. .docx open moved 100 to 96
+on today's row, so STEP 5 is still not owed - something moved. It becomes owed when a row shows .docx open
+flat as well, and then the question is whether a .txt column can carry a cluster whose virama and consonant
+share an x, measured impossible for this column model on 09 Dec, or whether `classpick.py` should be forced
+to spend attempts on TXT_ classes, which it has not done since 2026-12-07. What would overturn that read: a
+row where .txt failing falls, or a kept attempt in the ledger against a TXT_ class.
