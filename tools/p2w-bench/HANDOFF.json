@@ -381,10 +381,6 @@
  "notes": [
   {
    "at": "12:05",
-   "text": "agent deployed: 18_displacement / A - does the page-baseline arm separate the 8 fixed from the 6 broken"
-  },
-  {
-   "at": "12:05",
    "text": "agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-PAGE-BASELINE-IS-THE-SAME-LEVER-06DEC-relay.md"
   },
   {
@@ -618,6 +614,10 @@
   {
    "at": "06:11",
    "text": "attempt 1 on 51_field_values -> kept (2/243 moved)"
+  },
+  {
+   "at": "06:44",
+   "text": "attempt 2 on content-partly-lost-and-displaced -> kept (1/1 moved)"
   }
  ],
  "plan": "",

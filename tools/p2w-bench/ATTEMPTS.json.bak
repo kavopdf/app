@@ -796,6 +796,38 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "51_field_values": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-09 06:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "form values: read a text field's /AP when /V is the only copy of it"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "read a text field's /AP when /V is the only copy of the answer: checkbox-acroform-08 59.42->0.32 and 601_fillable_admission_form 52.39->0.00, both clean; full corpus regress PASS, no document worse",
+    "total": 243
+   }
+  ],
+  "last": null,
+  "last_engine": "85f05ff87",
+  "last_moved": 2,
+  "last_moved_from": "proxy",
+  "last_total": 243,
+  "outcomes": [
+   "kept"
+  ],
+  "reason": "read a text field's /AP when /V is the only copy of the answer: checkbox-acroform-08 59.42->0.32 and 601_fillable_admission_form 52.39->0.00, both clean; full corpus regress PASS, no document worse",
+  "reasons": [
+   "read a text field's /AP when /V is the only copy of the answer: checkbox-acroform-08 59.42->0.32 and 601_fillable_admission_form 52.39->0.00, both clean; full corpus regress PASS, no document worse"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "59_shape_anchor": {
   "attempts": 1,
   "first_seen": null,

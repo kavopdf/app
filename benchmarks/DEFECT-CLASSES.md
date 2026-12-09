@@ -12,9 +12,9 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 17 | 2 |
+| content-loss | content-missing-partly-replaced | 18 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 6 | 0 |
-| mixed | content-partly-lost-and-displaced | 9 | 2 |
+| mixed | content-partly-lost-and-displaced | 8 | 2 |
 | mixed | content-partly-lost | 4 | 0 |
 | displacement | content-present-partly-displaced | 34 | 16 |
 | displacement | content-present-wholly-displaced | 25 | 19 |
@@ -54,7 +54,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 17 | `352_certificate_ornate_border` | content-missing-partly-replaced | 3.00 | 5.28 | 1 | OPEN | - |
 | 18 | `11_stamp_with_signature_image` | content-missing-partly-replaced | 2.77 | 25.92 | 1 | OPEN | - |
 | 19 | `38_faux_bold_italic_synthesised` | content-missing-partly-replaced | 0.01 | 2.88 | 1 | OPEN | - |
-| 20 | `600_reviewed_invoice_with_annotations` | content-partly-lost-and-displaced | 49.97 | 36.48 | 1 | OPEN | - |
+| 20 | `600_reviewed_invoice_with_annotations` | content-missing-partly-replaced | 8.22 | 6.72 | 1 | OPEN | - |
 | 21 | `boq-tender-bill-of-quantities` | content-partly-lost-and-displaced | 0.63 | 12.96 | 1 | FIXED | no defect |
 | 22 | `itr-computation-with-slab-table` | content-present-partly-displaced | 17.08 | 12.48 | 1 | OPEN | - |
 | 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 0.21 | 6.72 | 2 | FIXED | no defect |

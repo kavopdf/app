@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 06:15 → running IST · 2 min**
+**09 Dec 2026 · slot 06:15 → running IST · 30 min**
 
-> No change was kept this run. The numbers below say what was tried.
+> **600_reviewed_invoice_with_annotations** improved — 49.97 → 8.22. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -15,18 +15,18 @@
 
 | Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
 | Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **11** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **12** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **73** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **+32.59%** — mean 6.71 → 4.53 |
+| Corpus improvement vs 15 Nov | **+35.15%** — mean 6.71 → 4.35 |
 | Regressions | **34** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (c89c268b3654d046) - every row was measured on `8ed6314ca0c29f8c` (42 of 54), newest 2026-12-09T00:18:10. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (ab31fe10cec0a1c0) - every row was measured on `c89c268b3654d046` (28 of 54), newest 2026-12-09T01:09:43. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
 | Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 27 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
@@ -34,78 +34,97 @@
 | Classes solved | 0 of 29 clear — 29 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
-## Why nothing moved, in this run's own words
+## The patch: what was in hand, and what landed
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+Two changes were in hand at the claim. **One engine change landed**, with its evidence, and one tool
+bug that blocked every .txt stamp was fixed in the same commit (`68c53c86e`, pushed).
 
-### The run before this one said
+**Landed - `PdfToWord` stamp caption.** `600_reviewed_invoice_with_annotations`, the corpus's only
+annotated document, hoisted the stamp's `/Contents` `Approved` as a paragraph at `p.top = 0` - the top
+of the page - although the stamp's own `/AP /N` already prints the word. That one paragraph cost the
+document twice: 8 characters the page never draws twice, and a 38 pt push on every run below it.
 
->
->
-> The row was `defect-group-big:field`, and the patch was in hand before the attempt: one ~10-line gate
-> in `PdfToWord.readAnnotationAppearances()`. A filled text field keeps its value in `/V` and the place
-> that value is DRAWN in `/AP /N`; the engine read only `/V`, and a string has no position, so it was
-> hoisted as a paragraph at `p.top = 0` - the page's top-left corner. `checkbox-acroform-08` had both
-> answers 121.5 pt and 112.5 pt from where the page draws them, and the two stray paragraphs pushed the
-> whole body 36 pt down the sheet, which is five failing checks from one cause.
->
-> **It measured clean and it did not land.** `measure1.py`, own engine build: checkbox-acroform-08
-> share5 59.42 -> 0.00 and 601_fillable_admission_form 52.39 -> 0.00, `verify_google` 37/42 -> 42/42 and
-> 38/42 -> 42/42, 225 of the other 228 converted documents byte-identical.
->
-> `regress.py --check` refused it twice, and both refusals were right in their own terms.
->
-> **Refusal 1, the appearance's shapes.** Reading the appearance whole also reads the field's own grey
-> panel and border as `apRules.shapes`, which land as anchored drawings: `w:drawing`/`wp:anchor` 44 -> 48
-> on checkbox-acroform-08. Google drops a floating drawing on import, so the rise had no pixel behind it -
-> a panel that is not drawn today either. A words-only guard (`if (wordsOnly) break;` before the shape
-> loop) removed it and the score stayed at 0.00.
->
-> **Refusal 2, and this is the real one.** After that guard the only rises left were gaps:
-> `w:before-any` 16 -> 18 on checkbox-acroform-08, and `w:before-first-para` 0 -> 1 on all three widget
-> documents. Neither is damage. The first two are the two answer paragraphs, and `w:before-any` is the
-> one construct in `google_safe.py` whose own description says it is not a defect - "not a defect on its
-> own (Google honours it 1:1 except at a page top)". The `w:before-first-para` rise is a consequence, not
-> an addition: the misplaced hoist used to be the first body paragraph with `w:before="0"`, so removing it
-> promoted the page's own first paragraph, which carries a gap, into that slot.
->
-> **What that means, and it is bigger than this patch.** The page carries `w:pgMar w:top="0"` and every
-> vertical offset in every document is a `w:before` on a paragraph. So this engine has exactly one way to
-> put a line where the source puts it: add a paragraph and give it a `w:before`. Every such fix raises
-> `w:before-any` by one, and the mark may only fall. The construct ratchet, as configured, therefore
-> forbids the only operation the engine has for fixing position - which is the whole job. That is why a
-> patch that takes two documents to 0.00 could not be committed, and it will refuse the next one for the
-> same reason until `w:before-any` is narrowed to what its own description says it is.
->
-> The next two steps are in the finding: land `PATCHES/pagetop-guarded-27NOV.patch` (the page-top gap in
-> `w:pgMar w:top`, which Google honours 1:1 - it is in PATCHES/ unmeasured and no longer applies to HEAD,
-> so it needs a port) and narrow `w:before-any` so it stops counting `w:before="0"`, which is a no-op that
-> matches the pattern today.
+| 600, LibreOffice leg (`verify_google.py` on the converted .docx) | before | after |
+|:--|--:|--:|
+| checks passing | 39/44 | **40/44** |
+| `05_chars_extra` | 8 extra | **0** |
+| `18_displacement` runs out (budget 3) | 56 of 56 | **24 of 56** |
+| `18_displacement` median / worst | 152.6 / 234.9 pt | **2.7 / 22.0 pt** |
+| share5 (RANKING.csv) | 49.97 | **8.22** |
+
+The case is taken from the `/Contents` on the glyphs, so the .docx carries the exact string
+`50_annotation_text` asks for; each glyph keeps its drawn characters in `Glyph.origText` so the .txt
+still says `APPROVED` and `txt-rows.py` keeps 600 at 21/21 rows. Without that, 600's row integrity
+went to 20/21 on the case alone - measured, not assumed.
+
+**Landed with it - `restamp_txt.py`.** `_stamp_engine()` read `.stamp`'s *docx* fingerprint, so
+`STATE-TXT.json` could never equal `regress.engine_fingerprint("txt")` and `--stamp` refused every
+.txt table it had just measured. It now asks `regress` for the .txt id.
+
+**Not taken, and written down so the next run does not re-derive it:** rewriting the glyphs to the
+`/Contents` case also satisfies `50_annotation_text` (2/3 -> 3/3) but moves the .txt row `APPROVED` to
+`Approved`, and `txt-rows.py` compares a row case-sensitively - one document worse on the .txt leg for
+a check the document cannot pass anyway (see the finding).
+
+`regress.py --check`: **PASS**, both formats, full 244-document corpus, no document worse.
+`txt-gate`: the 3 documents that differ from its 06 Dec baseline (`601_fillable_admission_form`,
+`Account_Opening_Form_Fillable_filled`, `checkbox-acroform-08`) differ by population only, every
+verdict unchanged, and the same 3 fail on the pristine HEAD engine - the baseline is stale, not this
+change. 600 no longer appears in it.
+
+**Google leg: blind.** No gverify result carries the engine in the tree, so every number above is the
+LibreOffice proxy. The :20 gverify cron re-measures.
+
+## Attempts and findings
+
+**1 attempt, 1 kept.** `content-partly-lost-and-displaced`, recorded in `ATTEMPTS.json` as kept,
+moved 1, completed 0 - 600 improved but is not clean (4 checks still fail).
+
+**0 .docx and 0 .txt documents became CLEAN this run.** The .txt is unchanged at 233 of 244 clean; the
+.docx gained one improved document, not a clean one.
+
+**A finding, because two checks cannot both pass on this document.** `50_annotation_text` wants every
+annotation `/Contents` in the .docx; the sticky note's `Rate for HSN 8536 confirmed with PO.` is 39
+characters no page prints, and `05_chars_extra` charges exactly those 39 as invented. Measured both
+arrangements: note hoisted -> 50 reads 3/3 and 05 reads 39 extra; not hoisted -> 50 reads 2/3 and 05
+reads 0. Narrowing 50 to the subtypes a reader actually paints (`FreeText`, `Stamp`) - the allow-list
+`annotationTextOf` and `verify_txt.py`'s `glyph_truth` already use - is what would take 600 to 3/3
+without moving 05. Recorded in
+`FINDINGS/09DEC-50-ANNOTATION-TEXT-AND-05-CHARS-EXTRA-CANNOT-BOTH-PASS-fixer.md`, not done: a check is
+the measurement, not a fixer's to edit for a number.
+
+The next row, `scan-receipt-07` (share5 20.00), was diagnosed but not attempted: its receipt image is
+placed correctly and the failing ink is the source's own garbage OCR text layer, emitted as body
+paragraphs beside the image. That needs its own run.
+
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 06:44 | **kept** | 1/1 | 600: stamp /Contents was hoisted at page top although its /AP already prints the word; now skipped when the appearance draws the same words (case-insensitive for stamps, exact for free-text). share5 4 |
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9 min ago** |
+| Measured | **2 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:15 → running · 2 min |
+| Slot window | 06:15 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 161 |
+| Longest silence | **13.1 min** — from 06:30:46, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **17 min of 28 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,22 +132,21 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `######################` |
-## Best results this round
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **13 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `######` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 38/42, failing 18_displacement, 23_line_pitch |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 38/42, failing 18_displacement, 23_line_pitch |
-| `itr-computation-with-slab-table` | 68.82 | 17.08 | -51.74 | page count did not match |
-| `411_nested_xobject_transforms` | 31.05 | 0.00 | -31.05 | 39/42, failing 04_chars_missing, 17_matched_runs |
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `baseline released (forced)`
+- `content-partly-lost-and-displaced -> kept`
+- `600 landed (40/44, share5 49.97->8.22); next row: scan-receipt-07`
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 269 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+1. `scan-receipt-07` - the scanned receipt whose text layer is garbage; the image is right, the text
+   layer is emitted beside it as body paragraphs.
+2. `hand-note-ruled-01`, `hand-note-plain-02` - the next two rows in the queue's own order.
+3. 600 is one instrument change from clean (see the finding). Do not spend another attempt on its code.

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:36` agent deployed: Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea /  - 
 - `16:54` attempt 1 on 00_page_count -> kept (92/243 moved)
 - `17:47` attempt 1 on 35_four_typefaces_one_page -> reverted (0/1 moved)
 - `17:48` attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:38` agent deployed: field / A - does gating readAnnotationAppearances on a text widget's non-empty /V place the 
 - `05:38` agent landed: field / A -> FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md
 - `06:11` attempt 1 on 51_field_values -> kept (2/243 moved)
+- `06:44` attempt 2 on content-partly-lost-and-displaced -> kept (1/1 moved)
 
 ## Where the rest of the state lives
 
