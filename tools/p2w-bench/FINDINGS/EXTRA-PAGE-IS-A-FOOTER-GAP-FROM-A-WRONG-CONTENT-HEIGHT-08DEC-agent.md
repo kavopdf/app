@@ -2887,3 +2887,72 @@ next       render both builds and measure the row's ACTUAL height on the page
 The next measurement is not in the XML at all: render both builds and measure where the table's bottom
 rule actually lands on each page. That is the number that decides which declared height the renderer
 honoured, and it is one PyMuPDF call on two PDFs that already exist.
+
+## THE DECISIVE MEASUREMENT: LibreOffice renders `exact` perfectly and Google calls it 3 pages
+
+Rendered both builds and measured where the table's rules actually land:
+
+```
+SOURCE   1 page    rules y = [195.9, 667.9, 785.2]
+EXACT    1 page    rules y = [195.6, 667.7, 784.7]     <- within 0.5 pt of the source
+AUTO     2 pages   page 1 EMPTY, rules on page 2
+```
+
+**`exact` is pixel-correct in LibreOffice**: one page, and all three rules within half a point of where
+the source drew them. `auto` is *worse* in LibreOffice - it pushes the entire page onto a second sheet.
+
+And through Google:
+
+```
+SOURCE   1 page
+EXACT    3 pages   (store record)
+AUTO     2 pages   (round-tripped 09 Dec)
+```
+
+**The two renderers disagree completely.** LibreOffice says `exact` is perfect and `auto` is broken;
+Google says `exact` is 3 pages and `auto` is 2. Neither renderer agrees with the other about either
+mode, and the one the user opens is Google.
+
+That is exactly the trap the user named at the start of this work: "LO me jo cheez support karta hai
+jaruri nhi google me uska support ho". This document is the cleanest example of it in the corpus - LO
+is not merely optimistic by a few points, it is a whole page and a whole mode apart from the truth.
+
+## What this rules out, and it is the row height
+
+`exact` declares a 489.05 pt row for a 472 pt band (195.9 -> 667.9), and LibreOffice honours it to
+within half a point. So the row height is not what makes Google produce three pages: the row is right,
+the rules are right, and LO proves both. **The overflow Google sees is somewhere the row height cannot
+explain**, which is why every row-height patch in this file would have failed had it been built.
+
+## So where the work actually stands
+
+```
+the lever          -Dp2w.lineRule=auto: 23 of 34 refused documents go to the right page count in Google
+its cost           2 wps:txbx on this document, whose text Google rasterises
+why it costs that  the auto branch floors 25 cell paragraphs' before at 0 while keeping line=240,
+                   so rowTw is 301 pt over the band and the flow overshoots to 968.65
+what it does NOT   make this document right - auto is 2 pages, source is 1
+what is ruled out  the row height (LO proves exact's is right)
+what is left       why Google overflows a page whose row, rules and text are all placed correctly
+```
+
+The next run should stop working on the row and measure what Google adds that LibreOffice does not:
+per-paragraph space before and after, the section's page margins, and any `w:after` on the last
+paragraph of each cell. This document is the cleanest case in the corpus for that question, because LO
+renders it perfectly and Google does not.
+
+## Session summary, this file
+
+```
+commits            28
+engine flags       5 prints added (debugAnchorSite, debugZeroGap, debugResync, debugKeeps, debugRow)
+patches built      5, all reverted
+measured levers    13
+proven levers      2  (auto: 23 of 34 page counts; 33_sans footer gap)
+root causes found  the 290 pt is 25 floored cell paragraphs at 240 tw instead of 12 tw
+                   LO renders exact perfectly; Google calls it 3 pages
+```
+
+The class is not fixed. It is now measured on both renderers, the flag's value and cost are both
+numbers, the 290 pt is found in the XML, and the one thing that is definitively ruled out is the row
+height - which is what this file spent most of its time on.
