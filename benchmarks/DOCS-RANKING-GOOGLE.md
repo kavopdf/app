@@ -5,13 +5,10 @@
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
     documents in the store   244
-    clean, every check       0
-    failing at least one     44
-    not scored (page count)  166
-    on another engine        34   <- their verdict is not this engine's
-    of which clean           4   <- no failing check on their own engine
-        18_centred_heading_left_body_txtpos, 19_hanging_indent_txtpos, 26_footnote_marker_bottom_note_txtpos, 32_serif_nondefault_body
-    engine                   c0113d357b6d8add
+    clean, every check       10
+    failing at least one     113
+    not scored (page count)  121
+    engine                   0ef903d28c9bf6dd
 
 ## Distance to clean
 
@@ -19,65 +16,151 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 4 |
-| 2 | 3 |
-| 3 | 17 |
-| 4 | 2 |
-| 5 | 5 |
-| 6 | 3 |
-| 7 | 4 |
-| 8 | 1 |
-| 9 | 3 |
-| 10 | 2 |
+| 1 | 24 |
+| 2 | 14 |
+| 3 | 30 |
+| 4 | 5 |
+| 5 | 12 |
+| 6 | 5 |
+| 7 | 6 |
+| 8 | 3 |
+| 9 | 7 |
+| 10 | 3 |
+| 11 | 2 |
+| 12 | 2 |
 
 ## Every failing document, cheapest first
 
 | document | checks left | which checks |
 |---|---:|---|
+| `24_address_block_indents_txtpos` | **1** | `18_displacement` |
+| `27_two_column_left_short_txtpos` | **1** | `18_displacement` |
+| `310_court_judgment` | **1** | `18_displacement` |
+| `313_power_of_attorney` | **1** | `18_displacement` |
+| `315_gazette_notification` | **1** | `18_displacement` |
+| `316_contract_with_schedules` | **1** | `18_displacement` |
+| `31_times_body_arial_headings` | **1** | `18_displacement` |
+| `321_auditors_report` | **1** | `18_displacement` |
+| `402_calendar_month_grid` | **1** | `18_displacement` |
 | `413_tagged_pdf_actualtext` | **1** | `18_displacement` |
 | `414_transparency_softmask` | **1** | `18_displacement` |
 | `415_inline_images` | **1** | `18_displacement` |
 | `417_rotate180_and_mirrored` | **1** | `18_displacement` |
+| `41_coloured_headings_white_bg` | **1** | `18_displacement` |
+| `53_single_space_body_15_headings` | **1** | `18_displacement` |
+| `61_two_col_abstract_spanning` | **1** | `18_displacement` |
+| `62_two_col_newsletter_pull_quote` | **1** | `18_displacement` |
+| `63_three_column_brochure` | **1** | `18_displacement` |
+| `70_magazine_drop_cap_photo_caption` | **1** | `18_displacement` |
+| `annual-review-2col-uneven-columns` | **1** | `18_displacement` |
+| `checkbox-mixed-07` | **1** | `18_displacement` |
+| `legal-pleading-us-01` | **1** | `18_displacement` |
+| `table-with-merged-cells` | **1** | `18_displacement` |
+| `two-tables-stacked-with-no-gap` | **1** | `18_displacement` |
+| `23_timetable_grid_txtpos` | **2** | `18_displacement`, `59_shape_anchor` |
+| `303_discharge_summary` | **2** | `18_displacement`, `23_line_pitch` |
+| `304_package_insert_small_print` | **2** | `18_displacement`, `23_line_pitch` |
+| `342_packing_list` | **2** | `18_displacement`, `23_line_pitch` |
+| `361_product_catalogue_grid` | **2** | `18_displacement`, `59_shape_anchor` |
+| `373_leave_application_form` | **2** | `18_displacement`, `60_text_column_right_edge` |
 | `393_spectrum_peak_table` | **2** | `18_displacement`, `23_line_pitch` |
 | `410_form_xobject_reused` | **2** | `18_displacement`, `23_line_pitch` |
+| `57_centred_title_page_left_body_pages` | **2** | `18_displacement`, `44_header_footer` |
+| `58_header_rule_footer_rule` | **2** | `18_displacement`, `44_header_footer` |
+| `64_newspaper_uneven_columns_ad_boxes` | **2** | `18_displacement`, `59_shape_anchor` |
 | `checkbox-acroform-08` | **2** | `18_displacement`, `51_field_values` |
+| `checkbox-ticked-06` | **2** | `18_displacement`, `59_shape_anchor` |
+| `legal-indian-court-03` | **2** | `18_displacement`, `44_header_footer` |
+| `12_stamp_across_page_break` | **3** | `05_chars_extra`, `18_displacement`, `27_text_off_page` |
+| `28_value_overflows_cell_txtpos` | **3** | `18_displacement`, `47_margins`, `59_shape_anchor` |
+| `302_radiology_report` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
+| `306_clinical_protocol_synopsis` | **3** | `18_displacement`, `23_line_pitch`, `25_invisible_text` |
+| `317_rti_response` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
 | `372_timesheet_grid` | **3** | `18_displacement`, `23_line_pitch`, `25_invisible_text` |
+| `375_attendance_register` | **3** | `18_displacement`, `43_within_10pt_x`, `47_margins` |
+| `391_survey_questionnaire_grid` | **3** | `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `392_statistical_console_output` | **3** | `18_displacement`, `23_line_pitch`, `47_margins` |
 | `407_id_card_front_back` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
 | `411_nested_xobject_transforms` | **3** | `04_chars_missing`, `17_matched_runs`, `18_displacement` |
 | `412_page_labels_roman` | **3** | `18_displacement`, `23_line_pitch`, `44_header_footer` |
 | `416_many_tiny_pages` | **3** | `18_displacement`, `23_line_pitch`, `44_header_footer` |
+| `44_coloured_underlined_hyperlinks` | **3** | `18_displacement`, `36_underline_rules`, `40_link_targets` |
 | `601_fillable_admission_form` | **3** | `18_displacement`, `23_line_pitch`, `51_field_values` |
 | `602_bookmarked_annual_report` | **3** | `18_displacement`, `23_line_pitch`, `52_outline` |
+| `67_two_col_with_sidebar` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
+| `79_inr_indian_digit_grouping_table` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
+| `brochure-3col-with-sidebar-box` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
 | `checkbox-blank-05` | **3** | `18_displacement`, `23_line_pitch`, `47_margins` |
 | `hand-note-mixed-03` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `hand-note-plain-02` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `hand-note-ruled-01` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `hand-note-stamp-04` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `legal-pleading-us-02` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
 | `scan-form-clean-05` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `scan-form-shadow-06` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `scan-receipt-07` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `scan-tilted-08` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
+| `table-of-contents-dot-leaders` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
+| `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
+| `324_loan_amortisation_schedule` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer` |
 | `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
+| `405_sheet_music_lyrics` | **4** | `18_displacement`, `45_char_accuracy`, `46_text_crossing_rule`, `60_text_column_right_edge` |
 | `600_reviewed_invoice_with_annotations` | **4** | `18_displacement`, `23_line_pitch`, `50_annotation_text`, `62_table_columns` |
+| `11_stamp_with_signature_image` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation`, `45_char_accuracy` |
+| `311_fir_police_form` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `60_text_column_right_edge` |
+| `312_affidavit_stamp_paper` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `60_text_column_right_edge` |
 | `335_msds_safety_data_sheet` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `352_certificate_ornate_border` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy` |
 | `364_event_ticket` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `59_shape_anchor` |
 | `380_runbook_terminal_output` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `47_margins`, `59_shape_anchor` |
+| `39_small_caps_letter_spacing` | **5** | `18_displacement`, `25_invisible_text`, `26_text_overlap`, `43_within_10pt_x`, `47_margins` |
+| `43_red_stamp_over_black_text` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `35_rotation` |
+| `60_page_border` | **5** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `script-malayalam-06` | **5** | `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `script-mixed-indian-07` | **5** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch` |
+| `20_numbered_list_separate_column_txtpos` | **6** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
+| `371_experience_certificate` | **6** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `gst-invoice-horizontal-rules-only` | **6** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `script-bengali-02` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
+| `05_round_company_seal_curved_text` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `383_api_docs_page` | **7** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `400_comic_page_speech_bubbles` | **7** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `66_two_col_footnotes_bottom` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
+| `eq-display-02` | **7** | `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `legal-lineno-table-04` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
+| `78_mixed_english_devanagari_line` | **8** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `magazine-2col-pullquote-spanning` | **8** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
+| `script-tamil-01` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `47_margins`, `53_embedded_faces`, `60_text_column_right_edge` |
+| `15_stamp_on_scanned_page` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `31_pages_lost_their_text`, `35_rotation`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
+| `305_vaccination_certificate` | **9** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34b_span_colour_match`, `34c_span_weight_match`, `43_within_10pt_x`, `45_char_accuracy` |
+| `331_pid_diagram` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `65_two_col_full_width_figure_caption` | **9** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `eq-fraction-03` | **9** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `policy-2col-spanning-section-heading` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `script-gujarati-04` | **9** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `44_header_footer`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `322_mutual_fund_factsheet` | **10** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `69_two_col_legal_numbered_clauses` | **10** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `eq-inline-01` | **10** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
+| `323_credit_card_statement` | **11** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
+| `eq-mixed-06` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
+| `318_court_summons_form` | **12** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34b_span_colour_match`, `34c_span_weight_match`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `eq-integral-04` | **12** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
+
+## Clean
+
+| document |
+|---|
+| `18_centred_heading_left_body_txtpos` |
+| `19_hanging_indent_txtpos` |
+| `26_footnote_marker_bottom_note_txtpos` |
+| `32_serif_nondefault_body` |
+| `37_font_not_embedded_substitution` |
+| `45_coloured_callout_box` |
+| `47_grey_body_black_headings` |
+| `49_coloured_background_block_paragraph` |
+| `51_two_cm_margins` |
+| `54_two_column_body_full_width_header_footer` |
 
 ## Not scored — the page count did not match
 
@@ -116,66 +199,38 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `33_sans_nondefault_body` |
 | `340_bill_of_lading` |
 | `341_shipping_manifest` |
-| `342_packing_list` |
 | `343_air_waybill` |
 | `344_customs_declaration` |
 | `34_monospace_document` |
 | `350_question_paper` |
 | `351_omr_answer_sheet` |
-| `352_certificate_ornate_border` |
 | `353_admit_card` |
 | `35_four_typefaces_one_page` |
 | `360_restaurant_menu` |
-| `361_product_catalogue_grid` |
 | `362_price_list_dense` |
 | `363_warranty_card` |
 | `365_recipe_card` |
 | `36_embedded_subset_font` |
 | `370_offer_letter` |
-| `371_experience_certificate` |
-| `373_leave_application_form` |
 | `374_org_chart` |
-| `375_attendance_register` |
-| `37_font_not_embedded_substitution` |
 | `381_incident_report_timeline` |
 | `382_architecture_diagram` |
 | `38_faux_bold_italic_synthesised` |
 | `390_wide_data_appendix` |
-| `391_survey_questionnaire_grid` |
 | `394_map_with_legend` |
-| `39_small_caps_letter_spacing` |
 | `401_trifold_brochure` |
-| `402_calendar_month_grid` |
 | `403_crossword_puzzle` |
-| `405_sheet_music_lyrics` |
 | `406_passport_mrz_page` |
 | `40_devanagari_shaping_font` |
 | `42_table_coloured_header_alternating_rows` |
-| `43_red_stamp_over_black_text` |
-| `44_coloured_underlined_hyperlinks` |
-| `45_coloured_callout_box` |
 | `46_chart_coloured_labels_body_text` |
-| `47_grey_body_black_headings` |
 | `48_form_coloured_border_coloured_values` |
-| `49_coloured_background_block_paragraph` |
 | `50_invoice_coloured_total_row` |
-| `51_two_cm_margins` |
 | `52_one_cm_margin_wide_body` |
-| `53_single_space_body_15_headings` |
-| `54_two_column_body_full_width_header_footer` |
 | `55_sidebar_box_beside_body` |
 | `56_table_indented_from_margin` |
-| `57_centred_title_page_left_body_pages` |
-| `58_header_rule_footer_rule` |
 | `59_landscape_mixed_portrait` |
-| `60_page_border` |
-| `61_two_col_abstract_spanning` |
-| `62_two_col_newsletter_pull_quote` |
-| `63_three_column_brochure` |
-| `64_newspaper_uneven_columns_ad_boxes` |
-| `67_two_col_with_sidebar` |
 | `68_journal_wide_table_spanning` |
-| `70_magazine_drop_cap_photo_caption` |
 | `71_invoice_space_aligned_no_rules` |
 | `72_bank_statement_no_rules_right_amounts` |
 | `73_marksheet_subject_marks_grade` |
@@ -183,31 +238,21 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `75_merged_header_cell_three_columns` |
 | `76_devanagari_table` |
 | `77_arabic_rtl_document` |
-| `78_mixed_english_devanagari_line` |
-| `79_inr_indian_digit_grouping_table` |
 | `80_gstin_pan_cin_ifsc_table` |
 | `academic-paper-ieee-2col-abstract` |
 | `Account_Opening_Form_Fillable_filled` |
 | `admission-form-labels-left-boxes-right` |
 | `admit-card` |
-| `annual-review-2col-uneven-columns` |
 | `balance-sheet-and-profit-loss` |
 | `balance-sheet-two-columns-of-figures` |
 | `bank-statement-5-pages` |
 | `bank-statement-horizontal-rules-only` |
 | `boq-horizontal-rules-only` |
 | `boq-tender-bill-of-quantities` |
-| `brochure-3col-with-sidebar-box` |
 | `bus-timetable-station-left-times-right` |
-| `checkbox-mixed-07` |
-| `checkbox-ticked-06` |
 | `delivery-challan` |
 | `electricity-bill` |
-| `eq-display-02` |
-| `eq-fraction-03` |
-| `eq-integral-04` |
 | `eq-matrix-05` |
-| `eq-mixed-06` |
 | `eway-bill` |
 | `form16-part-b` |
 | `gst-invoice-3line-items` |
@@ -218,9 +263,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `itr-computation-with-slab-table` |
 | `journal-2col-with-footnotes` |
 | `landscape-page-inside-portrait-document` |
-| `legal-indian-court-03` |
-| `legal-pleading-us-01` |
-| `legal-pleading-us-02` |
 | `marksheet-subject-left-marks-right` |
 | `marksheet-university-consolidated` |
 | `mobile-bill` |
@@ -241,53 +283,10 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `salary-slip-factory-wages` |
 | `script-devanagari-heavy-08` |
 | `script-kannada-05` |
-| `script-tamil-01` |
 | `table-across-page-break-repeated-header` |
 | `table-inside-two-column-page` |
-| `table-of-contents-dot-leaders` |
-| `table-with-merged-cells` |
 | `table-with-no-header-row` |
 | `table-with-rotated-header` |
 | `text-held-twice-shadow-text` |
-| `two-tables-stacked-with-no-gap` |
 | `very-long-single-column-table` |
-
-## On another engine — do not read as this engine's
-
-| document | engine |
-|---|---|
-| `05_round_company_seal_curved_text` | `0ef903d28c9bf6dd` |
-| `09_stamp_font_not_embedded` | `0ef903d28c9bf6dd` |
-| `11_stamp_with_signature_image` | `0ef903d28c9bf6dd` |
-| `12_stamp_across_page_break` | `0ef903d28c9bf6dd` |
-| `15_stamp_on_scanned_page` | `0ef903d28c9bf6dd` |
-| `18_centred_heading_left_body_txtpos` | `0ef903d28c9bf6dd` |
-| `19_hanging_indent_txtpos` | `0ef903d28c9bf6dd` |
-| `20_numbered_list_separate_column_txtpos` | `0ef903d28c9bf6dd` |
-| `23_timetable_grid_txtpos` | `0ef903d28c9bf6dd` |
-| `24_address_block_indents_txtpos` | `0ef903d28c9bf6dd` |
-| `26_footnote_marker_bottom_note_txtpos` | `0ef903d28c9bf6dd` |
-| `27_two_column_left_short_txtpos` | `0ef903d28c9bf6dd` |
-| `28_value_overflows_cell_txtpos` | `0ef903d28c9bf6dd` |
-| `302_radiology_report` | `0ef903d28c9bf6dd` |
-| `303_discharge_summary` | `0ef903d28c9bf6dd` |
-| `304_package_insert_small_print` | `0ef903d28c9bf6dd` |
-| `305_vaccination_certificate` | `0ef903d28c9bf6dd` |
-| `306_clinical_protocol_synopsis` | `0ef903d28c9bf6dd` |
-| `310_court_judgment` | `0ef903d28c9bf6dd` |
-| `311_fir_police_form` | `0ef903d28c9bf6dd` |
-| `312_affidavit_stamp_paper` | `0ef903d28c9bf6dd` |
-| `313_power_of_attorney` | `0ef903d28c9bf6dd` |
-| `315_gazette_notification` | `0ef903d28c9bf6dd` |
-| `316_contract_with_schedules` | `0ef903d28c9bf6dd` |
-| `317_rti_response` | `0ef903d28c9bf6dd` |
-| `318_court_summons_form` | `0ef903d28c9bf6dd` |
-| `31_times_body_arial_headings` | `0ef903d28c9bf6dd` |
-| `321_auditors_report` | `0ef903d28c9bf6dd` |
-| `322_mutual_fund_factsheet` | `0ef903d28c9bf6dd` |
-| `323_credit_card_statement` | `0ef903d28c9bf6dd` |
-| `324_loan_amortisation_schedule` | `0ef903d28c9bf6dd` |
-| `32_serif_nondefault_body` | `0ef903d28c9bf6dd` |
-| `331_pid_diagram` | `0ef903d28c9bf6dd` |
-| `41_coloured_headings_white_bg` | `0ef903d28c9bf6dd` |
 
