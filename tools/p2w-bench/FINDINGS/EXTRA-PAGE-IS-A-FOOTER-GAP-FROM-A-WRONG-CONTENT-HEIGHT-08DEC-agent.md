@@ -4545,3 +4545,58 @@ commits        pushed through bf19a32ed
 
 Everything above is measured. The next run has the mechanism, the two numbers that prove it (x=74.86
 and x=74.78), and the place to fix it.
+
+## Third hypothesis on the Indic split: built, measured, unchanged, reverted
+
+The column-collision rule was the one the measurements supported: `sameRow` requires `pad > rowEnd`,
+and the virama (x=74.86) and the next consonant (x=74.78) share a column, so a new row opens. The rule
+added was "a row whose last character is a NON_SPACING_MARK has not ended - the next cell joins it
+whatever its column". Built clean, converted `script-tamil-01`, measured:
+
+```
+                    words   source words missing
+before the patch     146            49
+after  the patch     146            49
+source               129             -
+```
+
+**Not one word moved.** The patch was reverted and the engine rebuilt.
+
+So the break is not in `sameRow` either. Three hypotheses have now been tested and all three are wrong:
+
+```
+1  space insertion in textOf        guard built, words 146 -> 141, missing 49 -> 49, reverted
+2  line grouping on baseline y      engine's own numbers put both glyphs at y=97.00079, so not it
+3  row joining in TxtWriter         rule built, words 146 -> 146, missing 49 -> 49, reverted
+```
+
+The measurements that are solid and will still be true for the next run:
+
+```
+the glyphs of the split word are all at y = 97.00
+ப 51.10   ள 60.99   ் 74.86   ள 74.78   ி 88.68
+the virama and the consonant that follows it are 0.08 pt apart in x
+the output breaks between them, every time
+129 source words become 146 in the .txt
+```
+
+What is left to try is the one place not yet instrumented: print, inside TxtWriter, the `pad` and
+`rowEnd` values for the two lines that carry `பள்` and `ளி`. If `pad > rowEnd` is already true there,
+`sameRow` was never the guard and the split is in `emitRow` or in how the paragraph's lines were split
+before TxtWriter saw them.
+
+## State at the end of this turn
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook INSTALLED and PASSING
+scorer         orientation normalised, one known false positive fixed 81.64 -> 20.07
+docx           144 clean of 244
+txt            233 clean of 244, 11 failing
+              5 Indic: three hypotheses tested and all three wrong; the glyph numbers above stand
+commits        pushed through a2a6cb491
+```
+
+Eight engine patches have been built and reverted this session. The two that landed - the floor fix and
+the scorer's orientation normalisation - both came from a measurement that named the line. Every patch
+written from reading the code changed nothing, which is now eight for eight.
