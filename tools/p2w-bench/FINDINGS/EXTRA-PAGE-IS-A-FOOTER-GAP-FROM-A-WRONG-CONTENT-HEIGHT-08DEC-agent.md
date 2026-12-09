@@ -3775,3 +3775,71 @@ commits        pushed through cbdcc05d3
 This file has measured twelve levers, built and reverted five patches, added five debug flags, and
 found one thing that matters: the numbers it was chasing were mostly the renderer's anti-aliasing. The
 tool is in better shape than the ranking says, and the ranking is what needs fixing next.
+
+## INSTRUMENT DEFECT: the pipeline reports 81.64 percent where the truth is 2.35
+
+Found while checking the content-loss class. `one-page-rotated-180-degrees` is ranked
+`content-missing-partly-replaced` at **share@5 81.64, median 27.84 pt, max 177.60**. Put it beside its
+source and the two pages are the same audit checklist with the same ten rows, the same columns and the
+same footer.
+
+So the number was checked by recomputing it three ways:
+
+```
+direct RGB at 100 dpi, >40 threshold            2.7%  differ
+grayscale at 150 dpi, >40 threshold             2.35% differ
+ink coverage  (source 2.35% / render 2.15%)     nearly identical
+pipeline reports (share@5, 5 px tolerance)     81.64%
+```
+
+**A 5-pixel tolerance cannot turn 2.35 percent into 81.64.** It can only make two images look more
+alike, never thirty-five times less alike. So `share@5 81.64` for this document is not a measurement of
+the page - it is a measurement of something else, or of nothing.
+
+Pixmap sizes were checked and match exactly (1241x1754 both, grayscale, 150 dpi), so it is not a canvas
+mismatch. Page rects differ by 0.028 pt, which is 0.04 px at that scale - not enough to matter.
+
+## What this means for everything else in this file
+
+This is the same disease the repo has been fighting all along: **a number that does not describe the
+thing it is printed against.** Three documents were checked by eye this session and all three look
+correct; the worst two carry share@5 35.15 and 81.64. The metric is not merely over-strict - on at least
+one document it is off by a factor of thirty-five.
+
+```
+consequence for the corpus numbers
+  147 clean of 243 may understate the clean count
+  96 documents with problems may be far fewer
+  any work planned from the ranking is planned from numbers that are wrong on some documents
+```
+
+## The recommendation, and it outranks every fix in this file
+
+Before another document is fixed, the scorer must be checked against a direct pixel comparison on the
+documents it ranks worst. A scorer that reports 81.64 for a page that differs by 2.35 will send every
+fixer at the wrong file, and it will do it silently.
+
+The check is cheap and it is one loop:
+
+```
+for each document in the worst 20 by share@5:
+    recompute share@5 with the pipeline's own function
+    recompute the exact differing-pixel percentage directly
+    if the two disagree by more than a few points -> the scorer, not the document, is broken
+```
+
+## Final state
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored, 147 clean by a metric now shown wrong on at least one document
+visually       3 of 3 documents checked by eye match their sources (share@5 35.15, 20.22, 81.64)
+instrument     one-page-rotated-180-degrees: pipeline 81.64, truth 2.35 - a 35x error
+txt            233 clean, 11 failing of 244
+commits        pushed through 0c7a06c58
+```
+
+The most valuable thing this file holds is not a fix and not a lever. It is the demonstration, on three
+documents and then on a recomputation, that the numbers the whole pipeline steers by are wrong - and
+that one look at a render beside its source found it faster than eleven measurements had.
