@@ -1,33 +1,19 @@
 {
  "name": "landscape-page-inside-portrait-document",
  "status": "page_count_refused",
- "pages": 6,
+ "pages": 4,
  "want": 3,
- "at": "2026-12-09T05:11:08",
+ "at": "2026-12-09T16:24:00",
  "extra_pages": [
   {
    "page": 4,
-   "words": 1,
-   "chars": 1,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 5,
-   "words": 155,
-   "chars": 817,
+   "words": 166,
+   "chars": 851,
    "drawings": 1,
    "images": 3
-  },
-  {
-   "page": 6,
-   "words": 11,
-   "chars": 34,
-   "drawings": 1,
-   "images": 0
   }
  ],
  "export": "landscape-page-inside-portrait-document.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

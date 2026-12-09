@@ -1,26 +1,19 @@
 {
  "name": "newsletter-3col-header-footer",
  "status": "page_count_refused",
- "pages": 3,
+ "pages": 2,
  "want": 1,
- "at": "2026-12-09T05:11:14",
+ "at": "2026-12-09T16:24:07",
  "extra_pages": [
   {
    "page": 2,
-   "words": 599,
-   "chars": 2855,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 3,
-   "words": 142,
-   "chars": 686,
+   "words": 29,
+   "chars": 171,
    "drawings": 1,
    "images": 6
   }
  ],
  "export": "newsletter-3col-header-footer.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

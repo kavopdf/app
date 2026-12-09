@@ -1,19 +1,276 @@
 {
  "name": "two-tables-stacked-with-no-gap",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:11:55",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 10,
-   "chars": 42,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:25:49",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
  ],
- "export": "two-tables-stacked-with-no-gap.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 14.7,
+  "worst_dy": 50.5,
+  "med_dx": 0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 72,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 72,
+    "n_out": 69,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 50.46,
+    "worst_over_tolerance": 19.48
+   }
+  ],
+  "n_out": 69,
+  "out_runs": [
+   {
+    "abs_pt": 50.46,
+    "dy": 50.46,
+    "size": 7.4,
+    "text": "500"
+   },
+   {
+    "abs_pt": 18.76,
+    "dy": 18.76,
+    "size": 6.4,
+    "text": "Packing list  \u00b7  invoice DPW/26-27/0418"
+   },
+   {
+    "abs_pt": 18.76,
+    "dy": 18.76,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 17.51,
+    "dy": 17.51,
+    "size": 7.4,
+    "text": "Pallet count"
+   },
+   {
+    "abs_pt": 17.51,
+    "dy": 17.51,
+    "size": 7.4,
+    "text": "Pallet type"
+   },
+   {
+    "abs_pt": 17.51,
+    "dy": 17.51,
+    "size": 7.4,
+    "text": "Dimensions (mm)"
+   },
+   {
+    "abs_pt": 17.51,
+    "dy": 17.51,
+    "size": 7.4,
+    "text": "Chargeable weight (kg)"
+   },
+   {
+    "abs_pt": 17.51,
+    "dy": 17.51,
+    "size": 7.4,
+    "text": "Freight class"
+   },
+   {
+    "abs_pt": 17.31,
+    "dy": 17.31,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 17.31,
+    "dy": 17.31,
+    "size": 7.4,
+    "text": "Wooden, ISPM 15"
+   },
+   {
+    "abs_pt": 17.31,
+    "dy": 17.31,
+    "size": 7.4,
+    "text": "1200 x 1000 x 900"
+   },
+   {
+    "abs_pt": 17.31,
+    "dy": 17.31,
+    "size": 7.4,
+    "text": "112.40"
+   },
+   {
+    "abs_pt": 17.31,
+    "dy": 17.31,
+    "size": 7.4,
+    "text": "LTL \u2014 class 70"
+   },
+   {
+    "abs_pt": 16.86,
+    "dy": 16.86,
+    "size": 7.4,
+    "text": "8"
+   },
+   {
+    "abs_pt": 16.86,
+    "dy": 16.86,
+    "size": 7.4,
+    "text": "Pressure Gauge 0-16 bar"
+   },
+   {
+    "abs_pt": 16.86,
+    "dy": 16.86,
+    "size": 7.4,
+    "text": "40"
+   },
+   {
+    "abs_pt": 16.86,
+    "dy": 16.86,
+    "size": 7.4,
+    "text": "10.80"
+   },
+   {
+    "abs_pt": 16.86,
+    "dy": 16.86,
+    "size": 7.4,
+    "text": "11.75"
+   },
+   {
+    "abs_pt": 16.36,
+    "dy": 16.36,
+    "size": 7.4,
+    "text": "7"
+   },
+   {
+    "abs_pt": 16.36,
+    "dy": 16.36,
+    "size": 7.4,
+    "text": "Hydraulic Hose 1/2 inch"
+   },
+   {
+    "abs_pt": 16.36,
+    "dy": 16.36,
+    "size": 7.4,
+    "text": "120"
+   },
+   {
+    "abs_pt": 16.36,
+    "dy": 16.36,
+    "size": 7.4,
+    "text": "11.40"
+   },
+   {
+    "abs_pt": 16.36,
+    "dy": 16.36,
+    "size": 7.4,
+    "text": "12.30"
+   },
+   {
+    "abs_pt": 15.96,
+    "dy": 15.96,
+    "size": 7.4,
+    "text": "Total cartons"
+   },
+   {
+    "abs_pt": 15.96,
+    "dy": 15.96,
+    "size": 7.4,
+    "text": "Total quantity"
+   },
+   {
+    "abs_pt": 15.96,
+    "dy": 15.96,
+    "size": 7.4,
+    "text": "Net weight (kg)"
+   },
+   {
+    "abs_pt": 15.96,
+    "dy": 15.96,
+    "size": 7.4,
+    "text": "Gross weight (kg)"
+   },
+   {
+    "abs_pt": 15.96,
+    "dy": 15.96,
+    "size": 7.4,
+    "text": "Volumetric weight (kg)"
+   },
+   {
+    "abs_pt": 15.66,
+    "dy": 15.66,
+    "size": 7.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 15.66,
+    "dy": 15.66,
+    "size": 7.4,
+    "text": "Gear Oil EP-90, 5 litre"
+   },
+   {
+    "abs_pt": 15.66,
+    "dy": 15.66,
+    "size": 7.4,
+    "text": "60"
+   },
+   {
+    "abs_pt": 15.66,
+    "dy": 15.66,
+    "size": 7.4,
+    "text": "14.10"
+   },
+   {
+    "abs_pt": 15.66,
+    "dy": 15.66,
+    "size": 7.4,
+    "text": "15.20"
+   },
+   {
+    "abs_pt": 14.71,
+    "dy": 14.71,
+    "size": 7.4,
+    "text": "5"
+   },
+   {
+    "abs_pt": 14.71,
+    "dy": 14.71,
+    "size": 7.4,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 14.71,
+    "dy": 14.71,
+    "size": 7.4,
+    "text": "80"
+   },
+   {
+    "abs_pt": 14.71,
+    "dy": 14.71,
+    "size": 7.4,
+    "text": "14.20"
+   },
+   {
+    "abs_pt": 14.71,
+    "dy": 14.71,
+    "size": 7.4,
+    "text": "15.05"
+   },
+   {
+    "abs_pt": 14.36,
+    "dy": 14.36,
+    "size": 7.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 14.36,
+    "dy": 14.36,
+    "size": 7.4,
+    "text": "Bearing 6205 ZZ, sealed"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

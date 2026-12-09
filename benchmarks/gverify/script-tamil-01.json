@@ -1,19 +1,217 @@
 {
  "name": "script-tamil-01",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:11:53",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 49,
-   "chars": 271,
-   "drawings": 12,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:24:47",
+ "passed": 39,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "38_list_markers",
+  "47_margins",
+  "53_embedded_faces",
+  "60_text_column_right_edge"
  ],
- "export": "script-tamil-01.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 89.0,
+  "worst_dy": 324.6,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 31,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 31,
+    "n_out": 29,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 324.65,
+    "worst_over_tolerance": 84.32
+   }
+  ],
+  "n_out": 29,
+  "out_runs": [
+   {
+    "abs_pt": 324.65,
+    "dy": 324.65,
+    "size": 11.0,
+    "text": " \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1 "
+   },
+   {
+    "abs_pt": 156.87,
+    "dy": 156.87,
+    "size": 10.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 124.85,
+    "dy": 124.85,
+    "size": 10.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 102.52,
+    "dy": 102.52,
+    "size": 11.0,
+    "text": "\u0bae\u0bca\u0ba4\u0bcd\u0ba4\u0bae\u0bcd"
+   },
+   {
+    "abs_pt": 101.99,
+    "dy": 101.99,
+    "size": 10.5,
+    "text": "125"
+   },
+   {
+    "abs_pt": 101.99,
+    "dy": 101.99,
+    "size": 10.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 101.99,
+    "dy": 101.99,
+    "size": 10.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 99.5,
+    "dy": 99.5,
+    "size": 11.0,
+    "text": "\u0b8e\u0b9f\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 98.97,
+    "dy": 98.97,
+    "size": 10.5,
+    "text": "45"
+   },
+   {
+    "abs_pt": 98.97,
+    "dy": 98.97,
+    "size": 10.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 96.38,
+    "dy": 96.38,
+    "size": 11.0,
+    "text": "\u0b8f\u0bb4\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 95.85,
+    "dy": 95.85,
+    "size": 10.5,
+    "text": "38"
+   },
+   {
+    "abs_pt": 95.85,
+    "dy": 95.85,
+    "size": 10.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 93.26,
+    "dy": 93.26,
+    "size": 11.0,
+    "text": "\u0b86\u0bb1\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 92.73,
+    "dy": 92.73,
+    "size": 10.5,
+    "text": "42"
+   },
+   {
+    "abs_pt": 89.04,
+    "dy": 89.04,
+    "size": 11.0,
+    "text": "\u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 89.04,
+    "dy": 89.04,
+    "size": 11.0,
+    "text": "\u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bcd"
+   },
+   {
+    "abs_pt": 89.04,
+    "dy": 89.04,
+    "size": 11.0,
+    "text": "\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bcd"
+   },
+   {
+    "abs_pt": 64.62,
+    "dy": 64.62,
+    "size": 11.0,
+    "text": "\u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bae\u0bcd"
+   },
+   {
+    "abs_pt": 63.73,
+    "dy": 63.73,
+    "size": 10.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 60.1,
+    "dy": 60.1,
+    "size": 11.0,
+    "text": "\u0bb5\u0b95\u0bc1\u0ba4\u0bcd\u0ba4\u0ba9\u0bb0\u0bcd."
+   },
+   {
+    "abs_pt": 56.03,
+    "dy": 56.03,
+    "size": 11.0,
+    "text": "\u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0ba4\u0bcd"
+   },
+   {
+    "abs_pt": 51.4,
+    "dy": 51.4,
+    "size": 11.0,
+    "text": " \u0b95\u0bc0\u0bb4\u0bc7"
+   },
+   {
+    "abs_pt": 49.91,
+    "dy": 49.91,
+    "size": 11.0,
+    "text": "\u0b95\u0bbe\u0ba3\u0bb2\u0bbe\u0bae\u0bcd."
+   },
+   {
+    "abs_pt": 34.83,
+    "dy": 34.83,
+    "size": 10.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 19.82,
+    "dy": 19.82,
+    "size": 11.0,
+    "text": "\u0b87\u0bb2\u0bb5\u0b9a\u0baa\u0bcd"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 11.0,
+    "text": "\u0bb5\u0bbf\u0bb4\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd,"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 11.0,
+    "text": " \u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1"
+   },
+   {
+    "abs_pt": 10.6,
+    "dy": -10.6,
+    "size": 11.0,
+    "text": "\u0bae\u0bc8"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

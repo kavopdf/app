@@ -1,26 +1,186 @@
 {
  "name": "legal-pleading-us-01",
- "status": "page_count_refused",
- "pages": 4,
- "want": 2,
- "at": "2026-12-09T05:11:09",
- "extra_pages": [
-  {
-   "page": 3,
-   "words": 236,
-   "chars": 1199,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 4,
-   "words": 72,
-   "chars": 400,
-   "drawings": 1,
-   "images": 4
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:24:01",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "legal-pleading-us-01.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": -2.4,
+  "worst_dy": 7.7,
+  "med_dx": 0.1,
+  "bad_pages": [
+   1
+  ],
+  "runs_matched": 112,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 56,
+    "n_out": 25,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 7.67,
+    "worst_over_tolerance": 2.19
+   }
+  ],
+  "n_out": 25,
+  "out_runs": [
+   {
+    "abs_pt": 7.67,
+    "dy": -7.67,
+    "size": 10.0,
+    "text": "28"
+   },
+   {
+    "abs_pt": 7.49,
+    "dy": -7.49,
+    "size": 10.0,
+    "text": "27"
+   },
+   {
+    "abs_pt": 7.32,
+    "dy": -7.32,
+    "size": 10.0,
+    "text": "26"
+   },
+   {
+    "abs_pt": 7.15,
+    "dy": -7.15,
+    "size": 10.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 6.98,
+    "dy": -6.98,
+    "size": 10.0,
+    "text": "24"
+   },
+   {
+    "abs_pt": 6.81,
+    "dy": -6.81,
+    "size": 10.0,
+    "text": "23"
+   },
+   {
+    "abs_pt": 6.63,
+    "dy": -6.63,
+    "size": 10.0,
+    "text": "22"
+   },
+   {
+    "abs_pt": 6.46,
+    "dy": -6.46,
+    "size": 10.0,
+    "text": "21"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": -6.29,
+    "size": 10.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 6.12,
+    "dy": -6.12,
+    "size": 10.0,
+    "text": "19"
+   },
+   {
+    "abs_pt": 5.95,
+    "dy": -5.95,
+    "size": 10.0,
+    "text": "18"
+   },
+   {
+    "abs_pt": 5.77,
+    "dy": -5.77,
+    "size": 10.0,
+    "text": "17"
+   },
+   {
+    "abs_pt": 5.6,
+    "dy": -5.6,
+    "size": 10.0,
+    "text": "16"
+   },
+   {
+    "abs_pt": 5.43,
+    "dy": -5.43,
+    "size": 10.0,
+    "text": "15"
+   },
+   {
+    "abs_pt": 5.26,
+    "dy": -5.26,
+    "size": 10.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": -5.09,
+    "size": 10.0,
+    "text": "13"
+   },
+   {
+    "abs_pt": 4.92,
+    "dy": -4.92,
+    "size": 10.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 4.74,
+    "dy": -4.74,
+    "size": 10.0,
+    "text": "11"
+   },
+   {
+    "abs_pt": 4.57,
+    "dy": -4.57,
+    "size": 10.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 10.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 4.23,
+    "dy": -4.23,
+    "size": 10.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 4.06,
+    "dy": -4.06,
+    "size": 10.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 3.88,
+    "dy": -3.88,
+    "size": 10.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 3.71,
+    "dy": -3.71,
+    "size": 10.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 3.54,
+    "dy": -3.54,
+    "size": 10.0,
+    "text": "4"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

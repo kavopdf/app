@@ -1,19 +1,140 @@
 {
  "name": "table-of-contents-dot-leaders",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:11:54",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 409,
-   "chars": 632,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:24:48",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "47_margins",
+  "60_text_column_right_edge"
  ],
- "export": "table-of-contents-dot-leaders.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 1.3,
+  "worst_dy": 5.8,
+  "med_dx": -0.7,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 76,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 76,
+    "n_out": 17,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 5.78,
+    "worst_over_tolerance": 1.59
+   }
+  ],
+  "n_out": 17,
+  "out_runs": [
+   {
+    "abs_pt": 5.78,
+    "dy": 5.78,
+    "size": 10.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 5.73,
+    "dy": 5.73,
+    "size": 10.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 5.69,
+    "dy": 5.69,
+    "size": 10.4,
+    "text": "11"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": 5.09,
+    "size": 10.4,
+    "text": "Board of Directors and key managerial pe"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": 5.09,
+    "size": 10.4,
+    "text": ". . . . . . . . . . . . . . . . . . . . "
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 10.4,
+    "text": "Chairman\u2019s statement to shareholders"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": 5.04,
+    "size": 10.4,
+    "text": ". . . . . . . . . . . . . . . . . . . . "
+   },
+   {
+    "abs_pt": 5.0,
+    "dy": 5.0,
+    "size": 10.4,
+    "text": "Management discussion and analysis"
+   },
+   {
+    "abs_pt": 5.0,
+    "dy": 5.0,
+    "size": 10.4,
+    "text": ". . . . . . . . . . . . . . . . . . . . "
+   },
+   {
+    "abs_pt": 4.62,
+    "dy": 4.62,
+    "size": 9.4,
+    "text": "11"
+   },
+   {
+    "abs_pt": 4.14,
+    "dy": 4.14,
+    "size": 9.4,
+    "text": "15"
+   },
+   {
+    "abs_pt": 3.72,
+    "dy": 3.72,
+    "size": 10.4,
+    "text": "24"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 10.4,
+    "text": "33"
+   },
+   {
+    "abs_pt": 3.66,
+    "dy": 3.66,
+    "size": 9.4,
+    "text": "18"
+   },
+   {
+    "abs_pt": 2.94,
+    "dy": 2.94,
+    "size": 7.6,
+    "text": "01"
+   },
+   {
+    "abs_pt": 2.89,
+    "dy": 2.89,
+    "size": 7.6,
+    "text": "02"
+   },
+   {
+    "abs_pt": 2.85,
+    "dy": 2.85,
+    "size": 7.6,
+    "text": "03"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

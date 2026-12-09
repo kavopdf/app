@@ -1,16 +1,16 @@
 {
  "name": "gst-invoice-multipage-item-table",
  "status": "page_count_refused",
- "pages": 8,
+ "pages": 6,
  "want": 4,
- "at": "2026-12-09T05:10:29",
+ "at": "2026-12-09T16:23:21",
  "extra_pages": [
   {
    "page": 5,
-   "words": 207,
-   "chars": 1094,
-   "drawings": 24,
-   "images": 4
+   "words": 127,
+   "chars": 647,
+   "drawings": 14,
+   "images": 6
   },
   {
    "page": 6,
@@ -18,23 +18,9 @@
    "chars": 58,
    "drawings": 1,
    "images": 0
-  },
-  {
-   "page": 7,
-   "words": 127,
-   "chars": 647,
-   "drawings": 14,
-   "images": 6
-  },
-  {
-   "page": 8,
-   "words": 13,
-   "chars": 58,
-   "drawings": 1,
-   "images": 0
   }
  ],
  "export": "gst-invoice-multipage-item-table.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

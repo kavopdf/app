@@ -1,26 +1,19 @@
 {
  "name": "one-page-rotated-180-degrees",
  "status": "page_count_refused",
- "pages": 4,
+ "pages": 3,
  "want": 2,
- "at": "2026-12-09T05:11:14",
+ "at": "2026-12-09T16:24:07",
  "extra_pages": [
   {
    "page": 3,
-   "words": 181,
-   "chars": 831,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 4,
-   "words": 11,
-   "chars": 28,
+   "words": 192,
+   "chars": 859,
    "drawings": 1,
    "images": 21
   }
  ],
  "export": "one-page-rotated-180-degrees.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

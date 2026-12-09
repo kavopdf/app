@@ -1,19 +1,287 @@
 {
  "name": "eq-integral-04",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:10:28",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 46,
-   "chars": 157,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:23:20",
+ "passed": 30,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "10_font_sizes",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "34c_span_weight_match",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
  ],
- "export": "eq-integral-04.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 2.4,
+  "worst_dy": 29.3,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 122,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 122,
+    "n_out": 47,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 29.33,
+    "worst_over_tolerance": 8.92
+   }
+  ],
+  "n_out": 47,
+  "out_runs": [
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 10.9,
+    "text": "1"
+   },
+   {
+    "abs_pt": 24.97,
+    "dy": 24.97,
+    "size": 8.0,
+    "text": "N"
+   },
+   {
+    "abs_pt": 18.2,
+    "dy": 18.2,
+    "size": 8.0,
+    "text": "k"
+   },
+   {
+    "abs_pt": 15.95,
+    "dy": 15.95,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 15.84,
+    "dy": 15.84,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 15.04,
+    "dy": 15.04,
+    "size": 8.0,
+    "text": "n"
+   },
+   {
+    "abs_pt": 14.98,
+    "dy": 14.98,
+    "size": 8.0,
+    "text": "\u221e"
+   },
+   {
+    "abs_pt": 14.47,
+    "dy": 14.47,
+    "size": 10.9,
+    "text": " \u2212"
+   },
+   {
+    "abs_pt": 14.47,
+    "dy": 14.47,
+    "size": 10.9,
+    "text": "r"
+   },
+   {
+    "abs_pt": 14.44,
+    "dy": 14.44,
+    "size": 10.9,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 13.82,
+    "dy": 13.82,
+    "size": 8.0,
+    "text": "k"
+   },
+   {
+    "abs_pt": 13.82,
+    "dy": 13.82,
+    "size": 8.0,
+    "text": "=0"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": "r"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": ","
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": "|"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": "r"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": "|"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 10.9,
+    "text": "(5)"
+   },
+   {
+    "abs_pt": 13.61,
+    "dy": 13.61,
+    "size": 10.9,
+    "text": "a"
+   },
+   {
+    "abs_pt": 13.61,
+    "dy": 13.61,
+    "size": 10.9,
+    "text": "(6)"
+   },
+   {
+    "abs_pt": 13.5,
+    "dy": 13.5,
+    "size": 10.9,
+    "text": "1"
+   },
+   {
+    "abs_pt": 12.11,
+    "dy": 12.11,
+    "size": 10.9,
+    "text": "6"
+   },
+   {
+    "abs_pt": 11.59,
+    "dy": 11.59,
+    "size": 8.0,
+    "text": "n"
+   },
+   {
+    "abs_pt": 11.59,
+    "dy": 11.59,
+    "size": 8.0,
+    "text": "=1"
+   },
+   {
+    "abs_pt": 11.34,
+    "dy": 11.34,
+    "size": 10.9,
+    "text": "="
+   },
+   {
+    "abs_pt": 11.34,
+    "dy": 11.34,
+    "size": 10.9,
+    "text": "(4)"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": 9.97,
+    "size": 10.9,
+    "text": "and"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": 9.97,
+    "size": 10.9,
+    "text": "the"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": 9.97,
+    "size": 10.9,
+    "text": "geometric"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": 9.97,
+    "size": 10.9,
+    "text": "series"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": 9.97,
+    "size": 10.9,
+    "text": "is"
+   },
+   {
+    "abs_pt": 9.78,
+    "dy": 9.78,
+    "size": 6.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 8.05,
+    "dy": -8.05,
+    "size": 8.0,
+    "text": "\u03c0"
+   },
+   {
+    "abs_pt": 7.59,
+    "dy": 7.59,
+    "size": 10.9,
+    "text": "The"
+   },
+   {
+    "abs_pt": 7.59,
+    "dy": 7.59,
+    "size": 10.9,
+    "text": "sum"
+   },
+   {
+    "abs_pt": 7.59,
+    "dy": 7.59,
+    "size": 10.9,
+    "text": "of"
+   },
+   {
+    "abs_pt": 7.59,
+    "dy": 7.59,
+    "size": 10.9,
+    "text": "N"
+   },
+   {
+    "abs_pt": 7.59,
+    "dy": 7.59,
+    "size": 10.9,
+    "text": "squares"
+   },
+   {
+    "abs_pt": 6.97,
+    "dy": 6.97,
+    "size": 8.0,
+    "text": "\u2212"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }
