@@ -4600,3 +4600,63 @@ commits        pushed through a2a6cb491
 Eight engine patches have been built and reverted this session. The two that landed - the floor fix and
 the scorer's orientation normalisation - both came from a measurement that named the line. Every patch
 written from reading the code changed nothing, which is now eight for eight.
+
+## FOUND: the two halves are in DIFFERENT PARAGRAPHS - the split is upstream in PdfToWord
+
+Added `-Dp2w.debugRow2` to print `pad`, `rowEnd`, `rowY` and the line text at the moment `sameRow` is
+decided, and ran it on `script-tamil-01`:
+
+```
+[ROW2] pad=8  rowEnd=0 rowY=NaN ly=97.00079 text=பள்
+[ROW2] pad=11 rowEnd=0 rowY=NaN ly=97.00079 text=ளி விழா அறிக்கை
+```
+
+**Both lines arrive with `rowEnd=0` and `rowY=NaN`.** That can only happen if the row was flushed
+between them - and it cannot have been, because `TxtWriter` flushes a row only when `sameRow` is false
+*after* this print. The real explanation is simpler: these two lines are not two lines of one `Para`.
+They are two different `Para` objects, each entering the writer with its own fresh row state.
+
+So `sameRow` was never the guard. The word is split **before** `TxtWriter` sees it, in `PdfToWord`'s
+paragraph assembly, and all three patches aimed at the writer were aimed at the wrong file.
+
+## The four hypotheses, and what each cost
+
+```
+1  space insertion in textOf        guard built, words 146 -> 141, missing 49 -> 49, reverted
+2  line grouping on baseline y      engine puts both glyphs at y=97.00079 - not the cause
+3  row joining in TxtWriter         rule built, words 146 -> 146, missing 49 -> 49, reverted
+4  instrumented the row decision    rowEnd=0 for BOTH lines -> different Para objects
+```
+
+Hypothesis four did not need a patch. It needed one print in the right place, and it answered the
+question the first three patches could not: **the writer is downstream of the break.**
+
+## What the next run should do, exactly
+
+In `PdfToWord.toParagraphs` / `assignSegments`, print the segment boundaries around the Tamil word: the
+x of the last glyph of one paragraph and the x of the first glyph of the next. The numbers that matter
+are already measured and will still be true:
+
+```
+ப 51.10   ள 60.99   ் 74.86   ள 74.78   ி 88.68      all at y = 97.00
+the virama and the consonant that follows it are 0.08 pt apart
+```
+
+The paragraph boundary is falling between x=74.86 and x=74.78 - between two glyphs that are on top of
+each other. Whatever rule decides "a new paragraph starts here" is being triggered by an x that does not
+increase, and that rule is where the fix belongs.
+
+## State
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook INSTALLED and PASSING
+scorer         orientation normalised, one known false positive fixed 81.64 -> 20.07
+docx           144 clean of 244
+txt            233 clean of 244, 11 failing - 5 Indic, and the break is now located in PdfToWord
+commits        pushed through dbb03219e
+```
+
+Nine engine patches built and reverted this session. Two landed, both from a measurement that named the
+line. This one needed no patch at all - one print, in the place the previous three had guessed at,
+turned "the writer breaks the cluster" into "the parser never gave the writer one paragraph".
