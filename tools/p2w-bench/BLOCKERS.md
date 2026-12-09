@@ -6,9 +6,56 @@
 | 2026-12-07 | watching the .txt column, which the baseline restamped at 20:23 UTC on engine 3670c2db | txt failing rose 11 -> 18: 7 documents regressed (hand-note-mixed-03, hand-note-plain-02, hand-note-ruled-01, scan-form-clean-05, scan-form-shadow-06, scan-receipt-07, scan-tilted-08) and 0 were fixed, against 233 clean on engine 27973b1e at 07:23 UTC. verify_txt.py (06 Dec 17:54) and restamp_txt.py (06 Dec 13:55) both predate the earlier restamp, so the instrument did not move - the engine did: fa45d2ba 13:04 and 9bd8886f 15:43 both landed between the two restamps. None of the 7 is among the 18 documents the .docx pixel test repaired, so this is a loss, not a trade | no - recorded, the fixer owns the construct |
 | 2026-12-07 | watching the Google column, which fell from 236 measured / 64 clean at the 18:09 IST pass to 53 measured / 0 clean now | 191 of the 244 result files in benchmarks/gverify now carry status `page_count_refused`; 183 of them were measured today between 14:18 and 18:23 UTC on engine 08755fe5a1d35dd9, overwriting earlier `ok` verdicts. Every refusal is an overflow and 170 of them overflow by exactly one page (168 want 1 page and get 2), the trailing page carrying 1 drawing and 17-21 images - a stamp rendered past the page box. One signature, so one construct, not 191 defects. I did not revert anything: the engine in the tree is 9bd8886f, not the 08755fe5a1d3 that produced these bytes, so the refusal set describes an engine that is no longer HEAD | no - recorded, the fixer owns the construct |
 | 2026-12-07 | watching the fix stage, which has now spent a third consecutive slot before recording an attempt | status.py reads SILENT: the run that claimed the slot has 0 attempts after 111 min, and its last beacon says corpus-slice 40 of 228 converted for 63 min. Its beacon is inside round.py's CLAIM_STALE_MIN window of 45 min, so I did not release the slot - round.py's own ledger says of the last 60 fixer runs ZERO ended on their own terms and 42 were killed by a force release, so releasing a run that is still beating is the historically harmful move, not the safe one | yes - if the slot ends again with 0 attempts the conversion step is spending the slot, and that is the thing to change |
+| 2026-12-09 | reading the fix slot to see whether it was held or dead | I ran `round.py --claim-fixer` to read the slot, and it is a WRITE: it took the fixer slot at 00:38:50 UTC, rewrote `ROUND.json` `fixer_started`, reset `RUN.json` (started 06:08, 0 attempts), replaced the RUN-LOG row and reset HANDOFF and RUN-HISTORY, all in my working copy. The live run (claimed 23:45:50 UTC, doing corpus-slice, beacon fresh) then committed `85f05ff87` at 00:39:09 carrying my stamp, so the false claim is in history as `9beb9ae4c`. I restored the state files from `31edb4e6f` but did NOT push the restore: the live run had already absorbed the new stamp into its own commit, and rewriting `fixer_started` under a live run risks its own release refusing. Net: the slot is still held by the live run (`status.py`: WORKING), no work lost, one false claim record and a start stamp 3 minutes later than the true 23:45:50. The read-only tool for this is `status.py`, and this run should have used it | no - recorded, and the next pass uses `status.py` |
 | 2026-12-07 | committing the gverify stage branch | the post-commit gate refused at HEAD with an empty diff: `google_safe.py --corpus --check` named 5 documents carrying more `w:before-any` than the 17:45 mark, on bytes this engine does produce. The mark, not the tree, was wrong | no - re-marked with the reason on the record |
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
+
+# 09 Dec 06:08 IST, watchdog - nothing is stopped; the Google column is 0 clean for a third row, and the order is why
+
+`health.py`: measure-google `moving` 80 of 244 (0.4 h), matrix `done` 244 of 244 (0.4 h),
+classify `waiting` (1.6 h), fix `moving` with 5 attempts in 3 h (0.6 h), txt `moving` 233 clean and
+11 failing (0.4 h). `health.py --json` prints `blockers: []`. No stage is stopped, so nothing was
+released, reopened or recreated this pass.
+
+`progress.py` appended today's row and it is committed: docx open 100 -> 98, txt failing 11 -> 11,
+google 54 -> 54, google clean 0 -> 0.
+
+**The one number that has not moved is google clean, and the reason is order, not a wall.**
+0 clean on the 07, 08 and 09 Dec rows while the measurement itself moves (80 of 244 now). 190 of the
+244 result files are `page_count_refused`; the 08 Dec probe showed that is a live construct, not a
+stale measurement (`01_stamp_rotated_15deg_upright` renders 2 pages against a 1-page source).
+`classpick.py` will not name a class at all while the pending list is open: it printed
+"PENDING FIRST: 63 item(s) you can close" (the 06 Dec handoff said 283), so the fixer cannot reach
+the refusal class until that list prints zero.
+
+**The decision.** Not parking the class: it is winnable, and the 08 Dec probe says so. The ordering
+stands for one more pass because the pending list is falling, not stuck (283 -> 63 since the 06 Dec
+handoff). What would overturn that: the pending list non-zero and no smaller at the next watchdog
+pass, or the list at zero and `classpick.py` still not naming the refusal class - then the ordering,
+not the class, is the thing to change, and `pending.py`'s order is the file to change.
+
+**The fixer is working, not idling.** `status.py` reads WORKING on a fresh beacon, 55 minutes into a
+run whose step is `corpus-slice: 16 of 16 converted`, with 0 attempts recorded so far. The 07 Dec
+entry left this open ("if the slot ends again with 0 attempts the conversion step is spending the
+slot"); the run before this one recorded 2 attempts, so the pattern has not recurred and the
+conversion step is not yet the thing to change. If this run ends with 0 attempts, it is.
+
+**No cron was recreated, deleted or paused this pass.** This watchdog has no `cron` tool, so STEP 3
+and the zombie and stale-next-fire branches (4A, 4B) did not run and are not claimed to have run. A
+paused or zombie cron cannot be moved by automation from here. The calls I would have made:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")
+
+and only if a fixer showed a run still `running` with `ended_at` null long past its last commit,
+after checking the relay had not taken the slot, delete and recreate - never one of the pair alone,
+because the pair is the mechanism that survives a dead run.
+
+**The instrument has one flag I did not clear.** `health.py` prints "documents table: STALE - run
+docs-rank.py to rebuild it". That is a measurement write, which is the baseline cron's job, not the
+watchdog's; it is recorded here so the next baseline pass rebuilds it rather than reading it.
 
 # 07 Dec 21:45 UTC, watchdog - CORRECTED 08 Dec: the .txt "loss of seven" was a table, not the engine
 
