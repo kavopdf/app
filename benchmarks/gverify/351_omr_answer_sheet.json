@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T03:59:37",
+ "at": "2026-12-09T14:25:18",
  "extra_pages": [
   {
    "page": 2,
-   "words": 8,
-   "chars": 62,
+   "words": 1,
+   "chars": 19,
    "drawings": 1,
    "images": 0
   }
  ],
  "export": "351_omr_answer_sheet.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796788244"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796824507"
 }

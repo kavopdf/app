@@ -1,19 +1,276 @@
 {
  "name": "402_calendar_month_grid",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:01:30",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 78,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T14:25:57",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
  ],
- "export": "402_calendar_month_grid.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 14.0,
+  "worst_dy": 23.6,
+  "med_dx": 0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 46,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 46,
+    "n_out": 44,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 23.55,
+    "worst_over_tolerance": 7.27
+   }
+  ],
+  "n_out": 44,
+  "out_runs": [
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "11"
+   },
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "13"
+   },
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "15"
+   },
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "16"
+   },
+   {
+    "abs_pt": 23.55,
+    "dy": 23.55,
+    "size": 11.0,
+    "text": "17"
+   },
+   {
+    "abs_pt": 21.55,
+    "dy": 21.55,
+    "size": 11.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 21.55,
+    "dy": 21.55,
+    "size": 11.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 21.55,
+    "dy": 21.55,
+    "size": 11.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 16.1,
+    "dy": 16.1,
+    "size": 7.0,
+    "text": "Holidays: 8 (Holi), 29 (Good Friday). Re"
+   },
+   {
+    "abs_pt": 15.27,
+    "dy": 15.27,
+    "size": 6.0,
+    "text": "Board meeting"
+   },
+   {
+    "abs_pt": 15.27,
+    "dy": 15.27,
+    "size": 6.0,
+    "text": "Good Friday"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": 15.05,
+    "size": 11.0,
+    "text": "26"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": 15.05,
+    "size": 11.0,
+    "text": "27"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": 15.05,
+    "size": 11.0,
+    "text": "28"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": 15.05,
+    "size": 11.0,
+    "text": "30"
+   },
+   {
+    "abs_pt": 15.05,
+    "dy": 15.05,
+    "size": 11.0,
+    "text": "31"
+   },
+   {
+    "abs_pt": 14.85,
+    "dy": 14.85,
+    "size": 11.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 14.85,
+    "dy": 14.85,
+    "size": 11.0,
+    "text": "29"
+   },
+   {
+    "abs_pt": 14.27,
+    "dy": 14.27,
+    "size": 6.0,
+    "text": "Audit"
+   },
+   {
+    "abs_pt": 14.27,
+    "dy": 14.27,
+    "size": 6.0,
+    "text": "Review"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 11.0,
+    "text": "19"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 11.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 11.0,
+    "text": "22"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 11.0,
+    "text": "23"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 11.0,
+    "text": "24"
+   },
+   {
+    "abs_pt": 13.85,
+    "dy": 13.85,
+    "size": 11.0,
+    "text": "18"
+   },
+   {
+    "abs_pt": 13.85,
+    "dy": 13.85,
+    "size": 11.0,
+    "text": "21"
+   },
+   {
+    "abs_pt": 12.27,
+    "dy": 12.27,
+    "size": 6.0,
+    "text": "Holi"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 11.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 11.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 11.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 11.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 11.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 12.05,
+    "dy": 12.05,
+    "size": 11.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 11.85,
+    "dy": 11.85,
+    "size": 11.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 4.55,
+    "dy": 4.55,
+    "size": 7.0,
+    "text": "MON"
+   },
+   {
+    "abs_pt": 4.55,
+    "dy": 4.55,
+    "size": 7.0,
+    "text": "TUE"
+   },
+   {
+    "abs_pt": 4.55,
+    "dy": 4.55,
+    "size": 7.0,
+    "text": "WED"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796824507"
 }

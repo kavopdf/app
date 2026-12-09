@@ -1,19 +1,229 @@
 {
  "name": "361_product_catalogue_grid",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T03:59:38",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 79,
-   "drawings": 1,
-   "images": 86
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T14:25:23",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "361_product_catalogue_grid.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796788244"
+ "displacement": {
+  "med_dy": 4.9,
+  "worst_dy": 6.2,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 33,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 33,
+    "n_out": 32,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 6.2,
+    "worst_over_tolerance": 2.73
+   }
+  ],
+  "n_out": 32,
+  "out_runs": [
+   {
+    "abs_pt": 6.2,
+    "dy": 6.2,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.2,
+    "dy": 6.2,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.2,
+    "dy": 6.2,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 5.75,
+    "dy": 5.75,
+    "size": 6.5,
+    "text": "Code PT-4865"
+   },
+   {
+    "abs_pt": 5.75,
+    "dy": 5.75,
+    "size": 6.5,
+    "text": "Code WP-1210"
+   },
+   {
+    "abs_pt": 5.75,
+    "dy": 5.75,
+    "size": 6.5,
+    "text": "Code PC-1214"
+   },
+   {
+    "abs_pt": 5.7,
+    "dy": 5.7,
+    "size": 6.5,
+    "text": "Code BW-500"
+   },
+   {
+    "abs_pt": 5.7,
+    "dy": 5.7,
+    "size": 6.5,
+    "text": "Code SF-2300"
+   },
+   {
+    "abs_pt": 5.7,
+    "dy": 5.7,
+    "size": 6.5,
+    "text": "Code CC-5440"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 8.5,
+    "text": "MRP 38.00"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 8.5,
+    "text": "MRP 1,250.00"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 8.5,
+    "text": "MRP 210.00"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MRP 340.00"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MRP 620.00"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MRP 78.00"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 7.0,
+    "text": "48 mm x 65 m, clear"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 7.0,
+    "text": "1200 x 1000 mm, heat treated"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 7.0,
+    "text": "LDPE, 1200 x 1000 x 1400"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 7.0,
+    "text": "500 mm x 100 m"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 7.0,
+    "text": "500 mm x 300 m, 23 mic"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 7.0,
+    "text": "5-ply, 600x400x400 mm"
+   },
+   {
+    "abs_pt": 4.14,
+    "dy": 4.14,
+    "size": 6.5,
+    "text": "Meridian Industrial Supplies Pvt Ltd | P"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": 3.73,
+    "size": 9.0,
+    "text": "Packing Tape"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": 3.73,
+    "size": 9.0,
+    "text": "Wooden Pallet"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": 3.73,
+    "size": 9.0,
+    "text": "Pallet Cover"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 9.0,
+    "text": "Bubble Wrap Roll"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 9.0,
+    "text": "Stretch Film"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 9.0,
+    "text": "Corrugated Carton"
+   },
+   {
+    "abs_pt": 3.41,
+    "dy": 3.41,
+    "size": 7.5,
+    "text": "Product catalogue - Q1 2024 | Prices exc"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796824507"
 }
