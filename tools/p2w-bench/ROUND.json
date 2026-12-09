@@ -17,11 +17,11 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
+  "fixer_doing": "relay: cloned, about to claim",
   "fixer_doing_since": 1796776512.143812,
   "fixer_engine_at_claim": "7bcfc6ea9",
   "fixer_last_beat": 1796776512.1438122,
-  "fixer_started": 1796776900.6640635,
+  "fixer_started": 1796777135.344317,
   "history": [
     {
       "at": "2026-12-04 22:08",
