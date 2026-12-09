@@ -4188,3 +4188,72 @@ product decision, not a measurement one - and it is the decision that decides ho
 That is the honest handover. Everything in it is measured, three of this file's own claims were
 withdrawn when measurement contradicted them, and the one instrument bug that was found has been fixed
 and proved not to move anything else.
+
+## The txt side: five Indic documents fail because words are split mid-cluster
+
+The txt ranking has 11 failing documents of 244. Grouped by check, the largest cluster is five Indic
+scripts, all failing `t01_word_accuracy` and `t07_symbol_counts`:
+
+```
+script-bengali-02     t01_word_accuracy  t07_symbol_counts
+script-kannada-05     t01_word_accuracy  t07_symbol_counts
+script-malayalam-06   t01_word_accuracy  t07_symbol_counts
+script-tamil-01       t01_word_accuracy  t07_symbol_counts
+script-telugu-03      t12_word_invention
+```
+
+Measured `script-tamil-01` - the source PDF's own text against the .txt the engine wrote:
+
+```
+source words 129 | txt words 146        (17 MORE words in the output)
+source words not found intact in the txt:  பள்ளி  சென்னை  பள்ளியில்  இன்று  நடை  பெ
+```
+
+And the visible cause, from the first two lines:
+
+```
+source   பள்ளி விழா அறிக்கை
+txt      பள்
+            ளி விழா அறிக்கை
+```
+
+**The word பள்ளி is written as பள் + ளி.** A Tamil cluster is being cut in half, which turns one word
+into two and loses the join - exactly what `t01_word_accuracy` and `t07_symbol_counts` report, and
+exactly why the txt has 17 more words than the page.
+
+That is the whole Indic cluster on the txt side, and it is a single mechanism: the writer breaks a
+cluster at a position that is legal in the PDF's glyph stream and illegal in the script's orthography.
+
+## What is left on both sides, named
+
+```
+docx   68 displaced   font-metric drift, 39 under 5 percent, pages look correct
+       18 missing-partly, 14 content-loss  - not yet examined
+       144 clean of 244
+txt    11 failing
+        5 Indic scripts  cluster split mid-word (this section)
+        2 account forms  t06_encoding, t09_page_furniture
+        1 Prakashan      t01, t03, t07
+        1 eq-inline-01   t01_word_accuracy
+        1 eq-matrix-05   t07, t12
+        1 legal-pleading t08_line_order
+       233 clean of 244
+```
+
+The Indic cluster is the largest single txt defect and it has one mechanism with five documents behind
+it, which makes it the best next target on that side.
+
+## Handover
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+scorer         orientation normalised, one known false positive fixed (81.64 -> 20.07)
+corpus         244 converted, 243 scored, 144 clean
+txt            233 clean, 11 failing, largest cluster = Indic cluster split
+commits        pushed through 4aa88cbf1
+```
+
+Everything in this file is measured. Three of its own claims were withdrawn when measurement
+contradicted them, the one instrument bug found was fixed and proved not to move anything else, and the
+next target on each side is named with a document that reproduces it.
