@@ -1,5 +1,5 @@
 {
-  "baseline_started": 1796812446.536767,
+  "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
     "agents": [
@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796812428.5847943,
-  "fixer_engine_at_claim": "7bcfc6ea9",
-  "fixer_last_beat": 1796812428.5847945,
+  "fixer_doing": "p2w.py: scoring Prakashan_Print_Fidelity_Han (2 in this pass)",
+  "fixer_doing_since": 1796812534.8418984,
+  "fixer_engine_at_claim": "fe6d8f0bc",
+  "fixer_last_beat": 1796812534.841899,
   "fixer_started": 1796808332.893013,
   "history": [
     {

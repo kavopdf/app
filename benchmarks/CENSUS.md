@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 2 | 1.1% | checkbox-ticked-06 1.0%@5 p1 |
 | text-missing | 10 | 58.5% | eq-matrix-05 23.7%@5 p1 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 85 | 804.2% | 041122-Account_Opening_Form 98.7%@5 p9 |
+| none-identified | 85 | 802.5% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -40,8 +40,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | scan-receipt-07 | 20.0 | 0.0 | -0.5 | 47.0 | 0.0% |
 | itr-computation-with-slab-table | 17.08 | 0.0 | -2.4 | 8.0 | 0.0% |
 | marksheet-subject-left-marks-right | 16.8 | 0.0 | 0.0 | 0.0 | 0.0% |
-| hand-note-ruled-01 | 14.23 | 0.0 | -0.5 | 43.0 | 0.0% |
 | 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
+| hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 43.0 | 0.0% |
 | 365_recipe_card | 13.84 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 68_journal_wide_table_spanning | 12.09 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 77_arabic_rtl_document | 11.57 | 0.5 | -1.4 | 9.0 | 2.0% |
@@ -108,8 +108,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | scan-receipt-07 | 20.0 | 1 | 1 | 1 | 0 | 336 | 0 | 0 |
 | itr-computation-with-slab-table | 17.08 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | marksheet-subject-left-marks-right | 16.8 | 1 | 0 | 0 | 1294 | 1221 | 24 | 80 |
-| hand-note-ruled-01 | 14.23 | 1 | 1 | 1 | 0 | 427 | 0 | 0 |
 | 41_coloured_headings_white_bg | 14.14 | 1 | 0 | 0 | 1031 | 997 | 2 | 24 |
+| hand-note-ruled-01 | 13.88 | 1 | 1 | 1 | 0 | 427 | 0 | 0 |
 | 365_recipe_card | 13.84 | 1 | 1 | 1 | 891 | 851 | 1 | 24 |
 | 68_journal_wide_table_spanning | 12.09 | 1 | 0 | 0 | 1779 | 1723 | 14 | 49 |
 | 77_arabic_rtl_document | 11.57 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |

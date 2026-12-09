@@ -242,4 +242,3 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 241,414_transparency_softmask,clean,none,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,100.0,0,1,1,,0,96.76,100.00,100.00
 242,361_product_catalogue_grid,clean,none,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,100.0,0,1,1,99.78,128984,99.83,100.00,100.00
 243,412_page_labels_roman,clean,none,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,100.0,0,1,5,,0,91.71,100.00,100.00
-244,416_many_tiny_pages,,exempt,,,,,,,,,,,,,,,,,
