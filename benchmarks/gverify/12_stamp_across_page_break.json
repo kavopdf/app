@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 4,
  "want": 2,
- "at": "2026-12-08T19:59:26",
+ "at": "2026-12-09T00:06:57",
  "extra_pages": [
   {
    "page": 3,
@@ -21,6 +21,6 @@
   }
  ],
  "export": "12_stamp_across_page_break.refused.pdf",
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "dd21d45cfe8859ad",
+ "checks": "410325-1796774423"
 }

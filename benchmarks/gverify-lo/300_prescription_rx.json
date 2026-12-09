@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
-  "render": "/scratch/tmp/lo-one-h16pgs3x/300_prescription_rx.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-c59dfz04/300_prescription_rx.pdf",
+  "passed": 46,
   "total": 47,
   "failed": [
-    "18_displacement",
-    "59_shape_anchor"
+    "18_displacement"
   ],
-  "engine": "8ed6314ca0c29f8c",
+  "engine": "dd21d45cfe8859ad",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.2,
+        "med_dy": -0.7,
         "worst_dy": 2.7,
         "med_dx": 0.3,
         "bad_pages": [
@@ -66,14 +65,14 @@
           {
             "page": 1,
             "runs": 50,
-            "n_out": 7,
+            "n_out": 4,
             "budget": 3,
             "every_run_out": false,
             "worst_pt": 2.7,
-            "worst_over_tolerance": 1.13
+            "worst_over_tolerance": 1.1
           }
         ],
-        "n_out": 7,
+        "n_out": 4,
         "out_runs": [
           {
             "abs_pt": 2.7,
@@ -98,31 +97,13 @@
             "dy": 2.7,
             "size": 7.0,
             "text": "UHID"
-          },
-          {
-            "abs_pt": 2.58,
-            "dy": -2.58,
-            "size": 6.5,
-            "text": "MBBS, MD - Reg. KMC/44821/2009"
-          },
-          {
-            "abs_pt": 2.58,
-            "dy": -2.58,
-            "size": 6.5,
-            "text": "Not valid for medico-legal purposes. Ple"
-          },
-          {
-            "abs_pt": 2.58,
-            "dy": -2.58,
-            "size": 6.5,
-            "text": "pharmacy along with a photo ID. Medicine"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 17.0,
-      "render": 16.5,
+      "render": 17.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -288,8 +269,8 @@
     },
     "59_shape_anchor": {
       "source": 39,
-      "render": 34,
-      "ok": false
+      "render": 39,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -337,5 +318,5 @@
   },
   "document": "300_prescription_rx",
   "source_file": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
-  "render_file": "/scratch/tmp/lo-one-h16pgs3x/300_prescription_rx.pdf"
+  "render_file": "/scratch/tmp/lo-one-c59dfz04/300_prescription_rx.pdf"
 }

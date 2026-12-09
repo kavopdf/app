@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/353_admit_card.pdf",
-  "render": "/scratch/tmp/lo-one-uw7lqf6c/353_admit_card.pdf",
+  "render": "/scratch/tmp/lo-one-tm3ctl4k/353_admit_card.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "8ed6314ca0c29f8c",
+  "engine": "dd21d45cfe8859ad",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,7 +52,7 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
+        "med_dy": 0.4,
         "worst_dy": 2.0,
         "med_dx": 0.1,
         "bad_pages": [],
@@ -279,5 +279,5 @@
   },
   "document": "353_admit_card",
   "source_file": "/scratch/work/p2w/corpus/353_admit_card.pdf",
-  "render_file": "/scratch/tmp/lo-one-uw7lqf6c/353_admit_card.pdf"
+  "render_file": "/scratch/tmp/lo-one-tm3ctl4k/353_admit_card.pdf"
 }

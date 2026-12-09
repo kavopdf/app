@@ -2,15 +2,14 @@
  "name": "324_loan_amortisation_schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T19:59:44",
- "passed": 42,
+ "at": "2026-12-09T00:07:38",
+ "passed": 43,
  "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch",
   "25_invisible_text",
-  "44_header_footer",
-  "61_blank_not_filled"
+  "44_header_footer"
  ],
  "displacement": {
   "med_dy": 107.4,
@@ -335,6 +334,6 @@
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "dd21d45cfe8859ad",
+ "checks": "410325-1796774423"
 }

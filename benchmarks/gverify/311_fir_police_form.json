@@ -2,7 +2,7 @@
  "name": "311_fir_police_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T19:59:35",
+ "at": "2026-12-09T00:07:29",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -14,7 +14,7 @@
  ],
  "displacement": {
   "med_dy": 76.6,
-  "worst_dy": 165.4,
+  "worst_dy": 164.4,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -27,165 +27,165 @@
     "n_out": 67,
     "budget": 4,
     "every_run_out": true,
-    "worst_pt": 165.41,
-    "worst_over_tolerance": 72.71
+    "worst_pt": 164.41,
+    "worst_over_tolerance": 72.27
    }
   ],
   "n_out": 67,
   "out_runs": [
    {
-    "abs_pt": 165.41,
-    "dy": 165.41,
+    "abs_pt": 164.41,
+    "dy": 164.41,
     "size": 6.5,
     "text": "Signature / thumb impression of informan"
    },
    {
-    "abs_pt": 157.4,
-    "dy": 157.4,
+    "abs_pt": 156.4,
+    "dy": 156.4,
     "size": 8.0,
     "text": "available for the period."
    },
    {
-    "abs_pt": 148.35,
-    "dy": 148.35,
+    "abs_pt": 147.35,
+    "dy": 147.35,
     "size": 8.0,
     "text": "morning he found the shutter lock broken"
    },
    {
-    "abs_pt": 139.3,
-    "dy": 139.3,
+    "abs_pt": 138.3,
+    "dy": 138.3,
     "size": 8.0,
     "text": "The complainant states that on 17/03/202"
    },
    {
-    "abs_pt": 130.49,
-    "dy": 130.49,
+    "abs_pt": 129.49,
+    "dy": 129.49,
     "size": 8.0,
     "text": "7. Brief facts of the case"
    },
    {
-    "abs_pt": 125.33,
-    "dy": 125.33,
+    "abs_pt": 124.83,
+    "dy": 124.83,
     "size": 7.5,
     "text": "3"
    },
    {
-    "abs_pt": 125.33,
-    "dy": 125.33,
+    "abs_pt": 124.83,
+    "dy": 124.83,
     "size": 7.5,
     "text": "Cash"
    },
    {
-    "abs_pt": 125.33,
-    "dy": 125.33,
+    "abs_pt": 124.83,
+    "dy": 124.83,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 125.33,
-    "dy": 125.33,
+    "abs_pt": 124.83,
+    "dy": 124.83,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 125.33,
-    "dy": 125.33,
+    "abs_pt": 124.83,
+    "dy": 124.83,
     "size": 7.5,
     "text": "12,500"
    },
    {
-    "abs_pt": 121.11,
-    "dy": 121.11,
+    "abs_pt": 120.61,
+    "dy": 120.61,
     "size": 7.5,
     "text": "2"
    },
    {
-    "abs_pt": 121.11,
-    "dy": 121.11,
+    "abs_pt": 120.61,
+    "dy": 120.61,
     "size": 7.5,
     "text": "Mobile phone"
    },
    {
-    "abs_pt": 121.11,
-    "dy": 121.11,
+    "abs_pt": 120.61,
+    "dy": 120.61,
     "size": 7.5,
     "text": "Samsung S23"
    },
    {
-    "abs_pt": 121.11,
-    "dy": 121.11,
+    "abs_pt": 120.61,
+    "dy": 120.61,
     "size": 7.5,
     "text": "IMEI 351234567890123"
    },
    {
-    "abs_pt": 121.11,
-    "dy": 121.11,
+    "abs_pt": 120.61,
+    "dy": 120.61,
     "size": 7.5,
     "text": "62,000"
    },
    {
-    "abs_pt": 116.9,
-    "dy": 116.9,
+    "abs_pt": 116.4,
+    "dy": 116.4,
     "size": 7.5,
     "text": "1"
    },
    {
-    "abs_pt": 116.9,
-    "dy": 116.9,
+    "abs_pt": 116.4,
+    "dy": 116.4,
     "size": 7.5,
     "text": "Laptop"
    },
    {
-    "abs_pt": 116.9,
-    "dy": 116.9,
+    "abs_pt": 116.4,
+    "dy": 116.4,
     "size": 7.5,
     "text": "Dell Latitude 5440"
    },
    {
-    "abs_pt": 116.9,
-    "dy": 116.9,
+    "abs_pt": 116.4,
+    "dy": 116.4,
     "size": 7.5,
     "text": "SN-4471A91B"
    },
    {
-    "abs_pt": 116.9,
-    "dy": 116.9,
+    "abs_pt": 116.4,
+    "dy": 116.4,
     "size": 7.5,
     "text": "78,000"
    },
    {
-    "abs_pt": 112.68,
-    "dy": 112.68,
+    "abs_pt": 112.18,
+    "dy": 112.18,
     "size": 7.5,
     "text": "Sr."
    },
    {
-    "abs_pt": 112.68,
-    "dy": 112.68,
+    "abs_pt": 112.18,
+    "dy": 112.18,
     "size": 7.5,
     "text": "Description"
    },
    {
-    "abs_pt": 112.68,
-    "dy": 112.68,
+    "abs_pt": 112.18,
+    "dy": 112.18,
     "size": 7.5,
     "text": "Make / Model"
    },
    {
-    "abs_pt": 112.68,
-    "dy": 112.68,
+    "abs_pt": 112.18,
+    "dy": 112.18,
     "size": 7.5,
     "text": "Serial / IMEI"
    },
    {
-    "abs_pt": 112.68,
-    "dy": 112.68,
+    "abs_pt": 112.18,
+    "dy": 112.18,
     "size": 7.5,
     "text": "Value (INR)"
    },
    {
-    "abs_pt": 99.34,
-    "dy": 99.34,
+    "abs_pt": 98.84,
+    "dy": 98.84,
     "size": 8.0,
     "text": "6. Details of property stolen"
    },
@@ -275,6 +275,6 @@
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "dd21d45cfe8859ad",
+ "checks": "410325-1796774423"
 }
