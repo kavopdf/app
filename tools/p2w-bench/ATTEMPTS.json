@@ -1328,8 +1328,8 @@
   "why": "reached 1 attempts without closing"
  },
  "defect-group:page-count": {
-  "attempts": 1,
-  "last_attempt": "2026-12-09T10:26Z",
+  "attempts": 2,
+  "last_attempt": "2026-12-09T11:41Z",
   "state": "open"
  },
  "open:364_event_ticket": {
