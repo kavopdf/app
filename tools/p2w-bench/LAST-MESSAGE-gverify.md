@@ -4,7 +4,7 @@
 
 > 80 of 244 measured in Google (12 scored, 68 refused on page count). Google passes every check on 0 of the 12 scored; LibreOffice on 9 of the 12 pairs measured on the same engine.
 
-This run took the next batch through Google and closed the LibreOffice half in the same slot, so every document in the corpus now carries a LibreOffice verdict taken on the engine in the tree and each new Google row has a partner to be read against. Most of the new Google verdicts are page-count refusals rather than scores: Google reflows a single-sheet document onto a second sheet, which is a recorded outcome and never a pass. The generator was also over-counting refusals taken on older engines, and now counts them the way the planner does.
+This run took the next batch through Google and closed the LibreOffice half in the same slot. The batch was the larger one, because the smaller finished with room to spare in the slot and the LibreOffice backlog cleared without using it up. Every document in the corpus now carries a LibreOffice verdict taken on the engine in the tree, so each new Google row has a partner to be read against. Most of the new Google verdicts are page-count refusals rather than scores: Google reflows a single-sheet document onto a second sheet, which is a recorded outcome and never a pass. The generator was also over-counting refusals taken on older engines, and now counts them the way the planner does.
 
 
 | checks applied | **42, 47 (mixed - a document is clean only against its own set)** |
