@@ -1060,6 +1060,25 @@ def position(src,our):
     d,_=edt(om,sm.shape)
     un=sm&(d>1)
     shares={t:round(float((sm&(d>t)).sum())/n*100,2) for t in SWEEP}
+    # ORIENTATION NORMALISATION - A PAGE THE ENGINE TURNS UPRIGHT IS NOT 81 PERCENT DISPLACED.
+    #
+    # _pix() neutralises /Rotate, which handles a page whose DICTIONARY says it is turned. It does not
+    # handle a page whose CONTENT is drawn rotated while /Rotate is 0 - the realistic case for a scanned
+    # sheet, and the case of one-page-rotated-180-degrees, whose own note reads "This page was scanned
+    # upside down. Rotating it by 180 degrees restores the reading order."
+    #
+    # Measured 09 Dec: the engine rotates that page back, which is correct and which the reader sees as
+    # a right-way-up page. share@5px then compared upright ink against upside-down ink and reported
+    # 81.64 percent - every glyph on the opposite side of the sheet - while page 1 of the same document
+    # scored 1.81. So the comparison is repeated with `our` turned 180 degrees and the BETTER orientation
+    # is kept. A page that is already upright wins on the first pass and nothing about it changes, which
+    # is why this cannot move any other document.
+    if no:
+        _om180=np.rot90(om,2)
+        _d180,_=edt(_om180,sm.shape)
+        _sh180={t:round(float((sm&(_d180>t)).sum())/n*100,2) for t in SWEEP}
+        if _sh180[5]<shares[5]:
+            shares=_sh180; d=_d180; un=sm&(d>1)
     if un.sum()==0:
         return dict(state="matched",shares=shares,median_pt=0.0,p90_pt=0.0,max_pt=0.0,n=n,n_ours=no)
     dv=d[un]
