@@ -1,0 +1,148 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index a7f2537fc..5b88a9097 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -179,6 +179,24 @@ public final class DocxWriter {
+     private static final int SHAPE_ID_BASE = 100000;
+     /** Line box height as a multiple of the font size. Generous: a tight exact height clips. */
+     private static final float LINE_FACTOR = 1.15f;
++    /**
++     * The line box Google actually LAYS for a flowed line, as a multiple of its font size.
++     *
++     * <p>Measured through Drive on 41_coloured_headings_white_bg (08 Dec): a 13 pt run occupies
++     * a glyph box of 61.9..77.2 = 15.3 pt, i.e. 1.18 em, whatever {@code w:line} says. So the
++     * page height Google renders is the declared height PLUS, for every flowed line, the
++     * difference between this box and the hairline the file writes. That difference is what
++     * the writer's own page budget could not see, and it is why a page the writer measures as
++     * fitting renders two sheets in Google. Prediction only - this number is never written into
++     * the XML, it is added to the page's measured height so the existing fit can act on it.
++     */
++    private static final float GOOGLE_LINE_EM = 1.18f;
++    /**
++     * Slack, in twips, on the Google page budget. Google's own renderer tolerates a page that
++     * runs a fraction of a point past the paper; rewriting such a page buys nothing and spends
++     * a squeeze, so the excess is only allowed to force a rewrite past this tolerance (1 pt).
++     */
++    private static final int GOOGLE_BUDGET_SLACK_TW = 20;
+     /**
+      * The line box a flow line is written with, as a multiple of its font size: a HAIRLINE.
+      *
+@@ -978,6 +996,13 @@ public final class DocxWriter {
+         boolean newPage = true;
+         /** Flow height already spent on this page, in twips. */
+         int flowTw;
++        /**
++         * How much taller Google will lay this page's flowed lines than the hairline boxes the
++         * file declares, in twips. Accumulated per line as {@code GOOGLE_LINE_EM * size - linePt};
++         * reset with the page. Added to the page's measured height so the fit sees the page
++         * Google renders, not the page the writer modelled.
++         */
++        int googleExtraTw;
+         /** The page's own height in twips - the budget the flow must not exceed. */
+         int budgetTw;
+         /**
+@@ -1392,10 +1417,16 @@ public final class DocxWriter {
+             StringBuilder pg = new StringBuilder(1 << 12);
+ 
+             ctx.measuring = true;
++            ctx.googleExtraTw = 0;
+             pageBody(pg, page, ctx, pw, ph, secGap);
+             ctx.measuring = false;
+             int needTw = ctx.flowTw;
+             int writtenTw = spacingTw(pg);
++            // The height Google will lay, not the height the file declares: the declared
++            // w:before + w:line + w:trHeight plus, for every flowed line, the box Google lays
++            // beyond the hairline. A page that fits here but not there is the page that renders
++            // as two sheets - so the fit below is driven by this, while the XML stays hairline.
++            int googleTw = writtenTw + ctx.googleExtraTw;
+             // What the page carries that the flow is not charged for. Kept out of the budget the
+             // guard works to, so that the page's own w:before + w:line + w:trHeight is what
+             // ends at the paper's edge and not the model's idea of it.
+@@ -1403,6 +1434,12 @@ public final class DocxWriter {
+             float usedF = 1f;
+ 
+             if (writtenTw > pageBudgetTw) {
++                // The page already overruns the model's own budget - HEAD's path, untouched, so
++                // a page that was squeezed before is squeezed to exactly the same factor now.
++                googleTw = writtenTw;
++                ctx.googleExtraTw = 0;
++            }
++            if (googleTw > pageBudgetTw + GOOGLE_BUDGET_SLACK_TW) {
+                 // budget/height first, then corrected by what the pass really wrote, because a
+                 // squeezed page also gives up less of its own gap and the two do not scale quite
+                 // alike. Each attempt is kept only if it is the best one: the corrections are not
+@@ -1419,8 +1456,9 @@ public final class DocxWriter {
+                 // than the one it emitted, so the guard could never see the overrun it was
+                 // supposed to remove and the renderer answered with a page break.
+                 String bestXml = pg.toString();
+-                int bestWritten = writtenTw;
+-                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR, (float) pageBudgetTw / (float) needTw));
++                int bestWritten = googleTw;
++                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR,
++                        (float) pageBudgetTw / (float) (needTw + ctx.googleExtraTw)));
+                 for (int attempt = 0; attempt < 3; attempt++) {
+                     ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                     ctx.shapeSeq = shapeMark;
+@@ -1446,14 +1484,17 @@ public final class DocxWriter {
+                     ctx.cellRightPt = 0f;
+                     ctx.afterTablePt = -1f;
+                     ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
++                    ctx.googleExtraTw = 0;
+                     pageBody(pg, page, ctx, pw, ph, secGap);
+-                    int w = spacingTw(pg);
++                    // Compare what Google will lay, not what the file declares: a squeeze that
++                    // only shortened the declared height would still leave the page over-full.
++                    int w = spacingTw(pg) + ctx.googleExtraTw;
+                     if (w < bestWritten) {
+                         bestWritten = w;
+                         bestXml = pg.toString();
+                         usedF = f;
+                     }
+-                    if (w <= pageBudgetTw) break;
++                    if (w <= pageBudgetTw + GOOGLE_BUDGET_SLACK_TW) break;
+                     float next = Math.min(1f, f * (float) pageBudgetTw / (float) w);
+                     if (next <= SQUEEZE_FLOOR) {
+                         if (f == SQUEEZE_FLOOR) break;
+@@ -1464,7 +1505,6 @@ public final class DocxWriter {
+                 if (bestXml != null) {
+                     pg.setLength(0);
+                     pg.append(bestXml);
+-                    writtenTw = bestWritten;
+                 }
+                 ctx.squeeze = 1f;
+                 ctx.budgetTw = pageBudgetTw;
+@@ -3924,6 +3964,9 @@ public final class DocxWriter {
+             }
+         }
+         int lineTw = (int) Math.max(1L, Math.round(linePt * TWIPS_PER_PT));
++        // What Google lays for this line beyond the hairline the file declares. Charged to the
++        // page so the fit below sees the sheet Google renders, not the one the model wrote.
++        ctx.googleExtraTw += googleExcessTw(size, linePt);
+         // The squeeze factor is 1 on every page whose own flow already fits the paper; on the
+         // pages it is not, the guard is handed the heights the page will really be written with,
+         // so its accounting is the document's own w:before + w:line and not an estimate of it.
+@@ -4390,6 +4433,16 @@ public final class DocxWriter {
+         return Math.min(HAIRLINE_EM * Math.max(1f, size), 0.6485f);
+     }
+ 
++    /**
++     * How much taller, in twips, Google lays one flowed line of {@code size} than the hairline
++     * box the file declares for it. Zero when Google's box is not taller than the hairline, and
++     * never negative.
++     */
++    private static int googleExcessTw(float size, float linePt) {
++        float em = Math.max(1f, size) * GOOGLE_LINE_EM;
++        return (int) Math.max(0L, Math.round((em - linePt) * TWIPS_PER_PT));
++    }
++
+     private static float flowLinePt(float pitch, float size, float prevLinePt) {
+         float natural = Math.max(4f, size * LINE_FACTOR);
+         if (pitch <= 0f) return natural;
+@@ -4892,6 +4945,7 @@ public final class DocxWriter {
+             beforeTw = absBeforeTw;
+         }
+         int lineTw = (int) Math.max(1L, Math.round(linePt * TWIPS_PER_PT));
++        ctx.googleExtraTw += googleExcessTw(b.size, linePt);
+         // A page's flow must end where the paper does. The gap above is clamped per line, but
+         // 43 of them add up, and a page whose flow overruns by a few points sends its last line
+         // - and every anchored shape after it - to a second sheet. Give up the gap first, then

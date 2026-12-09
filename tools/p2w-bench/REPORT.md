@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-09 14:55
+# Fixer report - 2026-12-09 16:58
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 14:55 → running IST · 1h 12m**
+**09 Dec 2026 · slot 16:58 → running IST · 18 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -41,6 +41,10 @@
 
 ## Why nothing moved, in this run's own words
 
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 > No patch was in hand, so this run spent its slot on the row that opens Google: the 190
 > page-count refusals, which HARD RULE 0 makes the only work until they read zero.
 >
@@ -73,9 +77,8 @@
 > remaining candidate is the trailing block's `w:before` - the footer gap the 08 Dec finding
 > measured at 5826 twips against a needed 1572 - because it moves one block instead of every line,
 > so it cannot compound down the page.
-
-### The run before this one said
-
+>
+>
 > One patch was in hand and it works; it could not land, and the reason is not the patch.
 >
 > The patch removes the OCR paragraphs from a scanned page's .docx. Measured with a synthetic
@@ -101,14 +104,14 @@
 >
 >
 > Accounts share 4% of their significant words - a different account (the cut is 50%).
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.8 h ago** |
+| Measured | **1.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -123,12 +126,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 14:55 → running · 1h 12m |
+| Slot window | 16:58 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 425 |
-| Longest silence | **15.0 min** — from 15:26:30, after `corpus-slice: 16 of 16 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **31 min of 70 = 44%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 24 |
+| Longest silence | **3.0 min** — from 17:13:41, after `corpus-slice: 228 of 228 converted` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **3 min of 4 = 74%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,15 +139,7 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **8 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **57 min** | `##################` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `scoped pitch-in-line landed: 3/3 Google page counts recovered, running full corpus regression`
-- `pitch-in-line scoped to non-first lines of overrunning pages; verifying Google + corpus`
+| build - compiling the engine | **4 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -157,7 +152,7 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 302 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 304 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
