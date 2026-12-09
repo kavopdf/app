@@ -1,16 +1,3 @@
-What this run actually did before releasing: corpus rebuilt and confirmed (244/244 .docx, 243/243
-measured on engine 08755fe5a1d35dd9, 1 exempt), `restamp_txt.py --run` rescored all 244, `--apply`
-wrote RANKING-TXT.csv (244 rows, 233 clean / 11 failing, 0 changed) and STATE-TXT.json on engine
-3670c2db2bda7252, committed as txt/RESTAMP-TXT.jsonl only. `regress.py --check` passes on both
-formats. Released with force so the claim (06:15) does not hold the slot for its 45-minute window.
-
-## 08 Dec 08:14 IST - baseline .txt refresh: the same unreachable guard, twice in one morning
-
-Same run shape as 06:51, on a fresh sandbox, and it hit the same two walls. Recorded so the next
-baseline run does not spend its first ten minutes rediscovering them.
-
-**The claim was refused by dirt this run did not create.** `round.py --claim-baseline` printed
-"the claim never reached origin (error: please commit or stash them.)" because `TIMELINE.jsonl` was
 already modified in the clone: `claim()` commits ROUND.json before `git pull --rebase`, and the pull
 then refuses on the dirty timeline. The timeline is written by every tool, so it is dirty on almost
 every fresh clone. The previous run left it uncommitted. Committing the two state files let the

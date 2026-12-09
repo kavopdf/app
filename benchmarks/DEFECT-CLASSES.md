@@ -42,7 +42,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 5 | `391_survey_questionnaire_grid` | content-missing-nothing-in-its-place | 0.11 | 4.32 | 1 | OPEN | ink absent, position clean |
 | 6 | `041122-Account_Opening_Form` | content-missing-partly-replaced | 98.65 | 937.92 | 9 | OPEN | - |
 | 7 | `Account_Opening_Form_Fillable_filled` | content-missing-partly-replaced | 97.62 | 358.08 | 7 | OPEN | - |
-| 8 | `one-page-rotated-180-degrees` | content-missing-partly-replaced | 81.64 | 177.60 | 2 | OPEN | - |
+| 8 | `one-page-rotated-180-degrees` | content-missing-partly-replaced | 20.07 | 60.96 | 2 | OPEN | - |
 | 9 | `601_fillable_admission_form` | content-missing-partly-replaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 10 | `360_restaurant_menu` | content-partly-lost-and-displaced | 43.78 | 46.08 | 1 | OPEN | - |
 | 11 | `text-held-twice-shadow-text` | content-missing-partly-replaced | 29.15 | 60.00 | 1 | OPEN | - |
@@ -274,8 +274,8 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 237 | `script-devanagari-heavy-08` | content-present-partly-displaced | 1.69 | 21.12 | - | OPEN | - |
 | 238 | `script-gujarati-04` | none | 0.01 | 2.88 | - | FIXED | no defect |
 | 239 | `script-kannada-05` | single-element-far-out | 5.23 | 31.68 | - | OPEN | - |
-| 240 | `script-malayalam-06` | content-present-wholly-displaced | 6.54 | 29.76 | - | OPEN | - |
+| 240 | `script-malayalam-06` | content-present-wholly-displaced | 5.29 | 27.36 | - | OPEN | - |
 | 241 | `script-mixed-indian-07` | single-element-far-out | 2.80 | 38.40 | - | OPEN | - |
-| 242 | `script-tamil-01` | content-present-wholly-displaced | 4.04 | 12.96 | - | OPEN | - |
+| 242 | `script-tamil-01` | content-present-wholly-displaced | 4.26 | 12.96 | - | OPEN | - |
 | 243 | `script-telugu-03` | content-present-wholly-displaced | 3.67 | 27.84 | - | OPEN | - |
 

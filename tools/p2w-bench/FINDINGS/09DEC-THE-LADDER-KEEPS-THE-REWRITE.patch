@@ -1,0 +1,83 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 3ba2beb4d..9ee18200e 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1449,8 +1449,11 @@ public final class DocxWriter {
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            boolean autoRewrote = false;
++            boolean keepAuto = false;
+             if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+                     && writtenTw + googleExtraTwSeen > pageBudgetTw) {
++                autoRewrote = true;
+                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                 ctx.shapeSeq = shapeMark;
+                 ctx.anchorCount = anchorMark;
+@@ -1507,9 +1510,31 @@ public final class DocxWriter {
+                 // the page actually in pg 16902 - the writer believed a page 42 twips shorter
+                 // than the one it emitted, so the guard could never see the overrun it was
+                 // supposed to remove and the renderer answered with a page break.
++                // THE LADDER SQUEEZES THE CONSTRUCT THE PAGE ACTUALLY CHOSE, NOT THE ONE IT
++                // REFUSED. When the auto-page pass above rewrote the page, pg holds the
++                // Google-safe construct and writtenTw is ITS height; squeezing from needTw (the
++                // pre-rewrite flow) makes f = budget/needTw >= 1, so the first attempt writes the
++                // ORIGINAL layout again. That layout is shorter in the writer's model and so it
++                // won the "shortest page" rule and replaced the rewrite - while Google, which
++                // charges w:before plus a full line box, answers with the second sheet the rewrite
++                // existed to remove. Measured on 353_admit_card: rewrite 16840 tw against a 16836
++                // budget (four twips over), ladder replaced it with the refused 15841 layout, the
++                // shave then saw 15841 under its 16740 trigger and paid nothing. Squeezing from
++                // bestWritten keeps every attempt on the rewritten construct, so the four twips
++                // reach shaveToFit and Google gets a page that fits.
++                // SCOPED TO A REWRITE THAT IS WITHIN A RESERVE OF THE PAPER. A rewrite far over the
++                // budget is a page that does not fit in the Google-safe construct at all; there the
++                // ladder's squeeze of the original layout is what the page needs, and keeping the
++                // rewrite would only move a page that is refused either way. Measured: keeping it
++                // unconditionally moved 041122-Account_Opening_Form 1272 -> 1273 and
++                // Account_Opening_Form_Fillable_filled 1305 -> 1307 on the google-safe w:before
++                // census, and the gate refused the commit. Within a reserve it is pure gain: 353's
++                // rewrite is 4 tw over the budget and discarding it is the whole of that document's
++                // defect.
++                keepAuto = autoRewrote && writtenTw - pageBudgetTw <= 300;
+                 String bestXml = pg.toString();
+                 int bestWritten = writtenTw;
+-                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR, (float) pageBudgetTw / (float) needTw));
++                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR, (float) pageBudgetTw / (float) Math.max(1, keepAuto ? bestWritten : needTw)));
+                 for (int attempt = 0; attempt < 3; attempt++) {
+                     ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                     ctx.shapeSeq = shapeMark;
+@@ -1536,7 +1561,9 @@ public final class DocxWriter {
+                     ctx.cellRightPt = 0f;
+                     ctx.afterTablePt = -1f;
+                     ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
++                    ctx.autoPage = keepAuto;
+                     pageBody(pg, page, ctx, pw, ph, secGap);
++                    ctx.autoPage = false;
+                     int w = spacingTw(pg);
+                     if (w < bestWritten) {
+                         bestWritten = w;
+@@ -1575,7 +1602,22 @@ public final class DocxWriter {
+             // the reserve applied to every page: 2, 12, 24, 48, 96 and 144 twips all still
+             // render 10 pages, 300 renders 5. So the renderer needs more than 7.2 pt of slack on
+             // a sheet the model calls full, and 15 pt is the first value that holds.
+-            int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "96"));
++            // 96 WAS THE OLD DEFAULT AND IT IS FOUR POINT EIGHT POINTS, WHICH GOOGLE DOES NOT HONOUR
++            // ON A PAGE IT LAYS TALLER THAN WE DO. Measured 09 Dec in Google on 353_admit_card,
++            // built three ways from this tree: the page written at the 96 reserve's 16740 tw (97 tw
++            // under the paper) still renders TWO pages; the same page at a 300 reserve's 16536 tw
++            // (300 tw under) renders ONE page, 41/47, and 01_page_count passes. So a page carrying
++            // the auto-page construct needs 300 tw of slack, which is the same 300 the comment above
++            // already recorded from LibreOffice on bank-statement-5-pages.
++            //
++            // SCOPED TO THE REWRITTEN PAGE, and that scoping is measured, not cautious. Raising the
++            // reserve for EVERY page moved 041122-Account_Opening_Form 1272 -> 1273 and
++            // Account_Opening_Form_Fillable_filled 1305 -> 1307 on the google-safe w:before census,
++            // and the gate refused the commit - correctly: those pages were never rewritten, so
++            // Google lays them 1:1 and the 96 they were measured at is still right. Only a page the
++            // auto-page pass rewrote is laid taller than the model, so only that page pays 300.
++            int fitReserveTw = Integer.parseInt(
++                    System.getProperty("p2w.fitreserve", keepAuto ? "300" : "96"));
+             if (writtenTw > pageBudgetTw - fitReserveTw
+                     && !"1".equals(System.getProperty("p2w.noshave"))) {
+                 // Still over the paper after squeezing: the residue is the part of the flow the

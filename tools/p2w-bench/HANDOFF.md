@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 19:59 |
+| started | 22:53 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 283 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 217 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dB-01 | 18_displacement | B | What exact procedure gives a trustworthy full-corpus fresh score store | 07:27 | 08:20 | running |  |
-| rungone-bucket predicate-01 | rung | one-bucket predicate | does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20 | 11:24 | exact old/new line and every variable's assignment site | running |  |
 | rung20-worse trait-01 | rung | 20-worse trait | what distinguishes the 20 worse from the 51 better | 11:24 | counts per feature and a predicate that separates them | running |  |
 | 18_dA-02 | 18_displacement | A | does the page-baseline arm separate the 8 fixed from the 6 broken | 12:05 | 11:36 | landed | FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md |
 | stagA-02 | stage0 | A | per-document share5 diff vs 15 Nov baseline: 84 worse 56 better 103 sa | 16:21 | 16:33 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 364_Explore-01 | 364_event_ticket | Explore | root-caused the four failing checks to two constructs; measured that t | 05:04 | 04:52 | running |  |
 | 311_Explore-01 | 311_fir_police_form | Explore | bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung),  | 05:04 | 05:15 | running |  |
 | fielA-01 | field | A | does gating readAnnotationAppearances on a text widget's non-empty /V  | 05:38 | 05:22 | landed | FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md |
+| 01_sA-01 | 01_stamp_rotated_15deg_upright | A | census of the 121 refusals: 108 are one drawing on one surplus sheet | 23:36 | 22:58 | landed | FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md |
+| 01_sB-01 | 01_stamp_rotated_15deg_upright | B | ranked lever list for the extra-sheet class, with the refuted arms | 23:36 | 22:58 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:54` attempt 1 on 00_page_count -> kept (92/243 moved)
-- `17:47` attempt 1 on 35_four_typefaces_one_page -> reverted (0/1 moved)
-- `17:48` attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)
-- `17:48` attempt 1 on 10_stamp_as_image -> reverted (1/1 moved)
 - `19:04` attempt 3 on 35_four_typefaces_one_page -> reverted
 - `20:06` agent deployed: eq-display-02 / A - which commit after 15 Nov moved 10_stamp_as_image
 - `20:06` agent landed: Expl-01 /  -> FINDINGS/08DEC-RELAY-AGENT-B-EQ-DISPLAY-02-BISECT.md
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:38` agent landed: field / A -> FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md
 - `06:11` attempt 1 on 51_field_values -> kept (2/243 moved)
 - `06:44` attempt 2 on content-partly-lost-and-displaced -> kept (1/1 moved)
+- `23:35` attempt 1 on 01_stamp_rotated_15deg_upright -> reverted (0/1 moved)
+- `23:36` agent deployed: 01_stamp_rotated_15deg_upright / A - census of the 121 refusals: 108 are one drawing on one surplus sheet
+- `23:36` agent deployed: 01_stamp_rotated_15deg_upright / B - ranked lever list for the extra-sheet class, with the refuted arms
+- `23:36` agent landed: 01_stamp_rotated_15deg_upright / A -> FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md
 
 ## Where the rest of the state lives
 

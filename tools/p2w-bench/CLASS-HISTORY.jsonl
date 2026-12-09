@@ -545,3 +545,4 @@
 {"at": "2026-12-09 05:02", "attempt": 3, "class": "364_event_ticket", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-09 06:11", "attempt": 1, "class": "51_field_values", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-09 06:44", "attempt": 2, "class": "content-partly-lost-and-displaced", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-09 23:35", "attempt": 1, "class": "01_stamp_rotated_15deg_upright", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

@@ -1,28 +1,12 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: e9aab538f gverify: 244 of 244 through both renderers, matrix 123 pairs; script-tamil-01 debt justified (re-measure on the tree engine, no code change)
-date:   2026-12-09T16:26Z
+commit: cd0d00e9e p2w fixer 09dec 22:53: the ladder squeezed the layout the page had just refused
+date:   2026-12-09T18:09Z
 
-  engine fingerprint : 2bb00c3c21ffb143
-  scope of the change: docx, txt   (scope.py: both)
-  docx: no document got worse, and no new one joined the debt
-  docx: 63 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
-  txt : no document worse than baseline
-  debt ratchet: 63 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  07_stamp_over_table                2.66 -> 2.70   DEEPENED   (08 Dec: +0.04 share5 from the anchor-carrier fold - inside t)
-  debt: JUSTIFIED  326_itr_computation                2.38 -> 3.81   DEEPENED   ()
-  debt: JUSTIFIED  370_offer_letter                   7.63 -> 8.58   DEEPENED   ()
-  debt: JUSTIFIED  Prakashan_Print_Fidelity_Handbook  98.19 -> 100.00   JOINED   (08 Dec: 85.40 -> 100.00 is NOT caused by this diff. Revertin)
-  debt: JUSTIFIED  marksheet-subject-left-marks-right 10.71 -> 16.80   DEEPENED   ()
-  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
-    script-tamil-01                          JOINED   4.04 -> 4.26
-               A stamp may record a new engine. It may not record a new debt: a
-               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
-               commit with the reason, and the level is frozen with --freeze-debt.
-
-  google-safe : no construct Google ignores has spread
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 1 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/ROUND.json                           line 21
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

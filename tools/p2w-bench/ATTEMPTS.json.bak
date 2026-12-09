@@ -1147,7 +1147,7 @@
   "why": "Cycle 4: three more attempts, all measured against a HEAD baseline recorded on this pod (rows 8410/9572, t02 220/0/24, t08 223/1/20, pushed 1258/70). All three fail; the third restores row integrity to parity and still costs 2 t02 FAILs and 28 t08 partners. Cause is a FORMAT fact measured twice over: gate_metrics.py's cell separator is two or more spaces, so a .txt line cannot say 'this word sits 6 columns further right' without also saying 'a new column starts here'. Padding a word = inventing a table cell. NEW fact from attempt 3: the page's space glyph is NARROWER than the writer's cell (2.6 pt vs 3.60), so the page's own word x rounds to the previous word's end and words must be floored one column apart or they are written joined. Re-opening needs a format decision (a tab, or a fixed-width convention both sides agree on), not a fifth writer patch."
  },
  "content-partly-lost-and-displaced": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -1161,16 +1161,33 @@
     "outcome": "reverted",
     "reason": "",
     "total": null
+   },
+   {
+    "at": "2026-12-09 06:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "stamp: a stamp's caption is hoisted to the page top only when its appearance does not prin"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "600: stamp /Contents was hoisted at page top although its /AP already prints the word; now skipped when the appearance draws the same words (case-insensitive for stamps, exact for free-text). share5 4",
+    "total": 1
    }
   ],
   "last": null,
-  "last_engine": "eeab1df6",
+  "last_engine": "68c53c86e",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 1,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
-  "reason": "(no reason recorded for this attempt)",
+  "reason": "600: stamp /Contents was hoisted at page top although its /AP already prints the word; now skipped when the appearance draws the same words (case-insensitive for stamps, exact for free-text). share5 49.97->8.22, 05_chars_extra extra 8->0, 18_displacement 56->24 runs out, median 152.6->2.7pt",
   "reasons": [
-   ""
+   "",
+   "600: stamp /Contents was hoisted at page top although its /AP already prints the word; now skipped when the appearance draws the same words (case-insensitive for stamps, exact for free-text). share5 49.97->8.22, 05_chars_extra extra 8->0, 18_displacement 56->24 runs out, median 152.6->2.7pt"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -1297,6 +1314,22 @@
  "defect-group-big:field": {
   "attempts": 2,
   "last_attempt": "2026-12-09T00:06Z",
+  "state": "open"
+ },
+ "defect-group-big:ocr": {
+  "attempts": 1,
+  "last_attempt": "2026-12-09T02:53Z",
+  "state": "open"
+ },
+ "defect-group-closed:ocr": {
+  "attempts": 1,
+  "last_attempt": "2026-12-09T05:57Z",
+  "state": "skipped",
+  "why": "reached 1 attempts without closing"
+ },
+ "defect-group:page-count": {
+  "attempts": 4,
+  "last_attempt": "2026-12-09T14:55Z",
   "state": "open"
  },
  "open:364_event_ticket": {
