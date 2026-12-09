@@ -1,32 +1,31 @@
 # P2W Baseline - Run Report
 
-**09 Dec 2026 · 01:21 IST**
+**09 Dec 2026 · 11:22 IST**
 
-> 144 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 25.5% closer to the 15 Nov baseline than it started.
+> 148 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 39.2% closer to the 15 Nov baseline than it started.
 
-
-This run came up in the `fix` phase, so it measured no new work of its own: it rebuilt the corpus from the four release zips (244 of 244) and measured the .docx side to completion, with nothing left remaining. It restamped the .txt half (244 scored, 233 clean, 11 failing, 244 unchanged) and committed only those .txt files. It also spent the run on the regression debt: `gverify.py --lo-stale` re-measured the LibreOffice side of the corpus onto the engine in the tree, pass after pass until 0 were still stale, with 0 failed. The gate no longer reads the LO leg as blind, no document got worse, and no new one joined the debt.
+This run did not measure. The phase is `fix`, so the baseline slot was taken only to refresh the `.txt` half: the corpus was already complete on the engine in the tree, so no .docx score moved. All 244 .txt files were re-scored against the verifier in the tree - 0 newly clean, 0 newly failing, 244 unchanged, 233 clean and 11 failing - and only the .txt files were committed. No `--lo-stale` pass runs outside a measure phase, so 0 regression rows were cleared this run.
 
 ## Corpus
 
 | | |
 |:--|--:|
 | Documents | **244** |
-| .docx at or under 1% share@5px (LibreOffice) | **144** |
-| .docx still open | **100** |
+| .docx at or under 1% share@5px (LibreOffice) | **148** |
+| .docx still open | **96** |
 | .txt clean | **233** |
 | .txt failing | **11** |
-| Google measured | **0** of 244 |
+| Google measured | **54** of 244 |
 | Google clean | **0** |
 
 ## Against the 15 Nov baseline
 
 | | baseline | now | change |
 |:--|--:|--:|--:|
-| mean share@5 | 6.71 | **5.00** | -25.48% |
-| documents improved at all (any fall) | | **78** | |
-| documents worse than the 15 Nov baseline (frozen debt) | | **41** | LOOK |
-| of those, new since the last measurement (what the gate refuses) | | **0** | none |
+| mean share@5 | 6.71 | **4.08** | -39.24% |
+| documents improved at all (any fall) | | **82** | |
+| documents worse than the 15 Nov baseline (frozen debt) | | **38** | LOOK |
+| of those, new since the last measurement (what the gate refuses) | | **190** | STOP |
 
 Regressions are a defect, not a result:
 
