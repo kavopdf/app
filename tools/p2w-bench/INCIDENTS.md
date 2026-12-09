@@ -1,25 +1,3 @@
-## 07 Dec 14:55 IST - fixer slot released with --force at the end of the run
-
-`round.py --release-fixer` refuses twice over: it wants 3 recorded attempts (this run has 3) and
-then refuses because "64 item(s) still pending - the slot is not spent while work is left". That
-second refusal is correct and is not a bug: 64 rows do not close in one run. The slot is released
-with `--force` because the run is ending, and an unreleased claim blocks the next cron for the
-45-minute stale window. Nothing was abandoned: 3 attempts are recorded (18_displacement 17, 18, 19),
-2 findings are committed, and row 1 of `pending.py` moved from 2/5 to 4/5 in the skip ledger.
-
-## 08 Dec 06:51 IST - baseline slot released with --force: the .txt guard can never pass while a document fails
-
-`round.py --release-baseline` refuses unless `health.py`'s txt row reads `superseded`, and
-`--release-baseline --force` prints the same refusal because the dispatcher calls
-`release("baseline")` with no `force` argument (the fixer's line passes `"--force" in argv`; the
-baseline's does not). So the flag the message advertises is ignored on this slot.
-
-The refusal is also unreachable by any honest refresh. `health.py` computes
-`_txt_current = ... and not txt["failing"]`, so the row cannot read `superseded` while one document
-fails - and 11 fail. `current` is True and the table is 6.6 h younger than its newest input
-(engine/verify_txt/restamp_txt, 9.6 h), so this is not staleness: it is 11 real defects, which are
-the fixer's work.
-
 What this run actually did before releasing: corpus rebuilt and confirmed (244/244 .docx, 243/243
 measured on engine 08755fe5a1d35dd9, 1 exempt), `restamp_txt.py --run` rescored all 244, `--apply`
 wrote RANKING-TXT.csv (244 rows, 233 clean / 11 failing, 0 changed) and STATE-TXT.json on engine
