@@ -30,13 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 270 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 271 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dA-01 | 18_displacement | A | Does the whole-row-charge patch still move the corpus at HEAD (apply,  | 07:27 | 08:20 | landed | FINDINGS/18-WHOLE-ROW-CHARGE-PAGE-BASELINE-IS-THE-SAME-LEVER-06DEC-relay.md |
 | 18_dB-01 | 18_displacement | B | What exact procedure gives a trustworthy full-corpus fresh score store | 07:27 | 08:20 | running |  |
 | rungone-bucket predicate-01 | rung | one-bucket predicate | does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20 | 11:24 | exact old/new line and every variable's assignment site | running |  |
 | rung20-worse trait-01 | rung | 20-worse trait | what distinguishes the 20 worse from the 51 better | 11:24 | counts per feature and a predicate that separates them | running |  |
@@ -60,14 +59,13 @@ unfinished work, not as a result.
 | eq-dB-01 | eq-display-02 | B | which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a min | 19:56 | 19:45 | landed | FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md |
 | 364_Explore-01 | 364_event_ticket | Explore | root-caused the four failing checks to two constructs; measured that t | 05:04 | 04:52 | running |  |
 | 311_Explore-01 | 311_fir_police_form | Explore | bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung),  | 05:04 | 05:15 | running |  |
+| fielA-01 | field | A | does gating readAnnotationAppearances on a text widget's non-empty /V  | 05:38 | 05:22 | landed | FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:10` row1 360: rise pinned to 33863086 by 6-checkpoint bisect; attempt 2 on the cell-fill bound measured 24 better / 2 worse and was refused on 68+370 - reverted, finding committed. Next: bound at <=84 tw, then the residual 6.4-15.75 on 360 is a different construct.
-- `00:21` attempt 1 on 360_restaurant_menu -> reverted (24/243 moved)
 - `03:43` agent deployed: regression:price-list-2col-dense-right-aligned / A - which engine commit regressed price-list-2col-dense-right-aligned and can a mini
 - `16:36` agent deployed: Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea /  - 
 - `16:54` attempt 1 on 00_page_count -> kept (92/243 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:02` attempt 3 on 364_event_ticket -> reverted
 - `05:04` agent deployed: 364_event_ticket / Explore - root-caused the four failing checks to two constructs; measured that the .docx i
 - `05:04` agent deployed: 311_fir_police_form / Explore - bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung), reproduced
+- `05:38` agent deployed: field / A - does gating readAnnotationAppearances on a text widget's non-empty /V place the 
+- `05:38` agent landed: field / A -> FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md
 
 ## Where the rest of the state lives
 
