@@ -2,13 +2,13 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 25 of 54 pass every check offered
+    LibreOffice : 27 of 54 pass every check offered
     Google Docs : 0 of 54 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 8ed6314ca0c29f8c
-    tree now           : 8ed6314ca0c29f8c
+    measured on        : c0113d357b6d8add
+    tree now           : c0113d357b6d8add
     Google on the tree engine      : 54 of 54 pairs
     LibreOffice on the tree engine : 54 of 54 pairs
 
@@ -16,31 +16,29 @@ Same source PDF, same instrument. Only the renderer differs.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 6 | 45 | **Google** |
-| `23_line_pitch` | 0 | 33 | **Google** |
+| `18_displacement` | 3 | 45 | **Google** |
+| `23_line_pitch` | 0 | 32 | **Google** |
 | `04_chars_missing` | 1 | 20 | **Google** |
 | `17_matched_runs` | 2 | 19 | **Google** |
 | `45_char_accuracy` | 1 | 16 | **Google** |
 | `44_header_footer` | 1 | 14 | **Google** |
 | `60_text_column_right_edge` | 4 | 15 | **Google** |
 | `13_text_colours` | 8 | 18 | **Google** |
-| `59_shape_anchor` | 3 | 11 | **Google** |
+| `59_shape_anchor` | 1 | 11 | **Google** |
 | `25_invisible_text` | 0 | 8 | **Google** |
 | `10_font_sizes` | 0 | 6 | **Google** |
-| `47_margins` | 9 | 14 | **Google** |
-| `05_chars_extra` | 11 | 13 | **Google** |
+| `47_margins` | 8 | 13 | **Google** |
 | `43_within_10pt_x` | 6 | 8 | **Google** |
+| `51_field_values` | 0 | 2 | **Google** |
+| `05_chars_extra` | 10 | 11 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `38_list_markers` | 0 | 1 | **Google** |
-| `61_blank_not_filled` | 0 | 1 | **Google** |
 | `28_clipped_at_edge` | 8 | 8 | same |
-| `51_field_values` | 2 | 2 | same |
 | `66_table_cell_width` | 2 | 2 | same |
 | `34c_span_weight_match` | 1 | 1 | same |
 | `35_rotation` | 1 | 1 | same |
 | `36_underline_rules` | 1 | 1 | same |
 | `37_super_subscript` | 1 | 1 | same |
-| `42_justification_edges` | 1 | 1 | same |
 | `50_annotation_text` | 1 | 1 | same |
 | `52_outline` | 1 | 1 | same |
 | `62_table_columns` | 1 | 1 | same |
@@ -51,12 +49,12 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Constructs LibreOffice honours and Google does not
 
-* `23_line_pitch` - 33 documents
+* `23_line_pitch` - 32 documents
 * `25_invisible_text` - 8 documents
 * `10_font_sizes` - 6 documents
+* `51_field_values` - 2 documents
 * `31_pages_lost_their_text` - 1 documents
 * `38_list_markers` - 1 documents
-* `61_blank_not_filled` - 1 documents
 
 ## Constructs Google honours and LibreOffice does not
 
