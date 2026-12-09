@@ -3960,3 +3960,15 @@
 {"t": 1796784216.6643057, "ist": "08:13:36", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (2 in this pass)"}
 {"t": 1796784225.713238, "ist": "08:13:45", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (4 in this pass)"}
 {"t": 1796784824.10588, "ist": "08:23:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796784853.6581514, "ist": "08:24:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796784856.3679695, "ist": "08:24:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796784864.4733555, "ist": "08:24:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796784867.1651897, "ist": "08:24:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796784870.7013998, "ist": "08:24:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796784873.3712497, "ist": "08:24:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796784876.244063, "ist": "08:24:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796784878.9229014, "ist": "08:24:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796784881.3992627, "ist": "08:24:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796784884.0889049, "ist": "08:24:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796784888.8674872, "ist": "08:24:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796784891.61365, "ist": "08:24:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

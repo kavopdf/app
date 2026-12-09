@@ -1,11 +1,11 @@
-# Fixer report - 2026-12-09 06:15
+# Fixer report - 2026-12-09 08:00
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 06:15 → running IST · 30 min**
+**09 Dec 2026 · slot 08:00 → running IST · 24 min**
 
-> **600_reviewed_invoice_with_annotations** improved — 49.97 → 8.22. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -13,91 +13,42 @@
 |---|---:|
 | **Documents clean in Google** | **0** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **0** documents - one class fix finishes each outright |
+| 2 checks from clean | 0 documents |
+| 3 or more | 1 documents |
 
 ## Progress
 
-| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
-| Check-instances still failing | **unknown** - the same reason |
+| Check-instances passing | **42** of 47 (89.4%) on 1 documents |
+| Check-instances still failing | **5** |
 | Kept attempts vs documents clean | **12** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **73** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **+35.15%** — mean 6.71 → 4.35 |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 0 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 1 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **69** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **+35.10%** — mean 6.71 → 4.36 |
 | Regressions | **34** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **54** scored re-measured on this engine (ab31fe10cec0a1c0) - every row was measured on `c89c268b3654d046` (28 of 54), newest 2026-12-09T01:09:43. **0** of the 54 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 54 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **0** of the **1** re-measured on this engine - **53** of the 54 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 53 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 27 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **190** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **46** — improved, not fixed |
-| Classes solved | 0 of 29 clear — 29 class(es) still have an OPEN document |
+| Moved but still open | **42** — improved, not fixed |
+| Classes solved | 0 of 28 clear — 28 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 06:44 | **kept** | 1/1 | 600: stamp /Contents was hoisted at page top although its /AP already prints the word; now skipped when the appearance draws the same words (case-insensitive for stamps, exact for free-text). share5 4 |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
->
->
-> The row was `defect-group-big:field`, and the patch was in hand before the attempt: one ~10-line gate
-> in `PdfToWord.readAnnotationAppearances()`. A filled text field keeps its value in `/V` and the place
-> that value is DRAWN in `/AP /N`; the engine read only `/V`, and a string has no position, so it was
-> hoisted as a paragraph at `p.top = 0` - the page's top-left corner. `checkbox-acroform-08` had both
-> answers 121.5 pt and 112.5 pt from where the page draws them, and the two stray paragraphs pushed the
-> whole body 36 pt down the sheet, which is five failing checks from one cause.
->
-> **It measured clean and it did not land.** `measure1.py`, own engine build: checkbox-acroform-08
-> share5 59.42 -> 0.00 and 601_fillable_admission_form 52.39 -> 0.00, `verify_google` 37/42 -> 42/42 and
-> 38/42 -> 42/42, 225 of the other 228 converted documents byte-identical.
->
-> `regress.py --check` refused it twice, and both refusals were right in their own terms.
->
-> **Refusal 1, the appearance's shapes.** Reading the appearance whole also reads the field's own grey
-> panel and border as `apRules.shapes`, which land as anchored drawings: `w:drawing`/`wp:anchor` 44 -> 48
-> on checkbox-acroform-08. Google drops a floating drawing on import, so the rise had no pixel behind it -
-> a panel that is not drawn today either. A words-only guard (`if (wordsOnly) break;` before the shape
-> loop) removed it and the score stayed at 0.00.
->
-> **Refusal 2, and this is the real one.** After that guard the only rises left were gaps:
-> `w:before-any` 16 -> 18 on checkbox-acroform-08, and `w:before-first-para` 0 -> 1 on all three widget
-> documents. Neither is damage. The first two are the two answer paragraphs, and `w:before-any` is the
-> one construct in `google_safe.py` whose own description says it is not a defect - "not a defect on its
-> own (Google honours it 1:1 except at a page top)". The `w:before-first-para` rise is a consequence, not
-> an addition: the misplaced hoist used to be the first body paragraph with `w:before="0"`, so removing it
-> promoted the page's own first paragraph, which carries a gap, into that slot.
->
-> **What that means, and it is bigger than this patch.** The page carries `w:pgMar w:top="0"` and every
-> vertical offset in every document is a `w:before` on a paragraph. So this engine has exactly one way to
-> put a line where the source puts it: add a paragraph and give it a `w:before`. Every such fix raises
-> `w:before-any` by one, and the mark may only fall. The construct ratchet, as configured, therefore
-> forbids the only operation the engine has for fixing position - which is the whole job. That is why a
-> patch that takes two documents to 0.00 could not be committed, and it will refuse the next one for the
-> same reason until `w:before-any` is narrowed to what its own description says it is.
->
-> The next two steps are in the finding: land `PATCHES/pagetop-guarded-27NOV.patch` (the page-top gap in
-> `w:pgMar w:top`, which Google honours 1:1 - it is in PATCHES/ unmeasured and no longer applies to HEAD,
-> so it needs a port) and narrow `w:before-any` so it stops counting `w:before="0"`, which is a no-op that
-> matches the pattern today.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2 min ago** |
+| Measured | **1.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -112,12 +63,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:15 → running · 30 min |
+| Slot window | 08:00 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 161 |
-| Longest silence | **13.1 min** — from 06:30:46, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **17 min of 28 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 274 |
+| Longest silence | **10.0 min** — from 08:13:45, after `p2w.py: scoring 041122-Account_Opening_Form (4 in this pass)` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **10 min of 23 = 43%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,17 +76,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **13 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `######` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `baseline released (forced)`
-- `content-partly-lost-and-displaced -> kept`
-- `600 landed (40/44, share5 49.97->8.22); next row: scan-receipt-07`
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
