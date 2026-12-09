@@ -68,3 +68,44 @@ zero-width one must not sort ahead of the base it attaches to.
 Measured glyph x on the same page: `'ப' 51.10, 'ள' 60.99, '்' 74.86, 'ள' 74.78,
 'ி' 88.68` — the virama and the next consonant share an x to 0.08 pt, so a
 plain x sort decides the order by a rounding error.
+
+## FOURTH LEVER MEASURED AND REJECTED - the pen rule
+
+The most promising idea, and it is wrong. Measured on the real glyph dump of
+`பள்ளி` at y=97.00079:
+
+    ப  x=51.100  w=9.878
+    ள  x=60.989  w=13.871   ends at 74.860
+    ்  x=68.590  w=0.000    the virama, drawn INSIDE the ள above
+    ள  x=74.783  w=13.871
+
+The gap was measured from the mark (74.783 - 68.590 = 6.193 pt, over the 6.0 pt
+floor). From the last glyph that actually advanced it is 74.783 - 74.860 =
+-0.077 pt, one word. So the rule "a zero-width glyph does not move the pen"
+looked exactly right, and it DID fix Tamil: `பள்ளி விழா அறிக்கை` came back as
+one line and `சென்னை ... இன்று` lost every false space, with journal-2col still
+at 2 `w:drawing` and Tamil still at its baseline 10.
+
+**It is still refused, because it costs more than it pays.**
+
+- First cut, applied to every zero-width glyph: txt went **233 clean -> 225**.
+  Eight documents broke, `scan-form-clean-05` among them (t01/t03/t07), because
+  a scanned form carries empty and zero-advance glyphs that are not marks.
+- Narrowed to Unicode mark categories only (Mn/Mc): txt back to **232**, still
+  one short. `417_rotate180_and_mirrored` fell 8/8 -> 7/8 on t04_structure.
+- Mirrored path restored to its old expression: txt back to **233 clean** and
+  docx 147 clean, so it finally looked clean - and `regress.py --check` then
+  refused on `script-malayalam-06`: `w:before-any` 17 against a mark of 16.
+
+The Malayalam diff is the reason to stop. HEAD keeps one row:
+
+    'നൽകണമെന്ന്. \t ജൈവമാലിന്യം കമ്പോസ്റ്റ് ആക്കി ...'
+
+and the pen rule splits it into two paragraphs, 16 -> 17, and the word count
+falls 95 -> 94. One word lost on a document that was clean.
+
+So the pen rule is reverted and the engine is left at `97cad7584`. Do not
+re-try it in this shape. The gap at a mark is a symptom of the advance being
+the ink box; fixing it there, in the collector, is still the way in - but any
+such change must be checked against `script-malayalam-06` and
+`417_rotate180_and_mirrored` as well as Tamil.
