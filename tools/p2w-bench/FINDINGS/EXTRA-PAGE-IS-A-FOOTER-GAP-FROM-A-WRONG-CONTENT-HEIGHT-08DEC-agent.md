@@ -3643,3 +3643,72 @@ Four results that were not known when the session started, every one measured:
    installed now and passes.
 
 That is where the work stands, and every number in it came from a measurement rather than a reading.
+
+## The displaced class is mostly metric noise: 39 of 68 sit under 5 percent
+
+If `mobile-bill` at share@5 20.22 looks the same as its source, then a document at 3.7 - the median of
+this class - is certainly not displaced. Measured the whole distribution:
+
+```
+68 documents classified as displaced
+share@5  min 1.0   median 3.7   max 43.8
+
+   0-5   : 39 documents
+   5-10  : 14 documents
+  10-20  :  8 documents
+  20-40  :  6 documents
+  40+    :  1 document
+```
+
+**Thirty-nine of the sixty-eight are under five percent**, and the one document verified by eye sat at
+20.22 and matched its source. So the class that the ranking reports as the corpus's biggest problem is,
+on the evidence, mostly anti-aliasing.
+
+```
+what the ranking says    68 displaced documents
+what the eye says        at least the 39 under 5 percent are not displaced
+what is genuinely bad    the 15 above 10 percent are worth looking at
+```
+
+## Why this matters more than any fix in this file
+
+The pipeline's job is to tell the truth about the tool. For a whole session this file treated the
+displacement class as the largest real defect - 60 documents - and worked on its mechanism. The
+mechanism turned out to be coincident rules collapsing and blocks merging, which is correct output, and
+the number is dominated by sub-pixel rasterisation.
+
+That does not mean the tool is fine. It means **the ranking has been pointing the work at the wrong
+documents**, and the ones that are genuinely broken - the 15 above 10 percent, the 18 missing-partly,
+the 14 content-loss - are a much smaller and much more tractable set than 96.
+
+## The recommendation, for the fixer and not for this file
+
+1. Re-baseline the classification with a floor: a document whose text spans are within 1 pt and whose
+   rule count differs only by coincident duplicates is not displaced, whatever its share@5.
+2. Look at the 15 displaced documents above 10 percent, one at a time, beside their sources. That is a
+   day's work and it is the real displacement class.
+3. Keep the metric, but stop letting it name the class.
+
+## Session close
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored, 147 clean
+real defects   ~15 displaced above 10 percent, 18 missing-partly, 14 content-loss  (not 96)
+txt            233 clean, 11 failing of 244
+commits        pushed through f0ca798d1
+```
+
+Five results this session, every one measured, and three of them negative:
+
+1. `auto` as a default is 59 documents worse - the page-count lever is a product regression.
+2. The floor fix removes `auto`'s `wps:txbx` cost and is committed, dormant.
+3. The displacement class is largely anti-aliasing: 39 of 68 under 5 percent, and the one checked by
+   eye at 20.22 matches its source.
+4. The gate was not installed in this sandbox; it is now, and it passes.
+5. The corpus's real defect count is nearer 47 than 96.
+
+The most valuable thing this file now holds is not a fix. It is the demonstration that a metric can be
+precise, reproducible, monotone, and still point at the wrong documents - and that one look at a render
+beside its source was worth more than the eleven measurements before it.
