@@ -1,0 +1,77 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index ef7d44216..b780160cd 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -2336,23 +2336,56 @@ public final class PdfToWord {
+             return;
+         }
+         if (anns == null || anns.isEmpty()) return;
++        // THE PAGE'S OWN WORDS, READ BEFORE ANY APPEARANCE IS ADDED. A text field's answer is
++        // skipped below when the content stream already draws it, and once the first
++        // appearance has been read `glyphs` no longer describes the page.
++        StringBuilder ownText = new StringBuilder();
++        for (Glyph g : glyphs) if (g.text != null) ownText.append(g.text);
++        final String pageOwn = ownText.toString().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+         for (PDAnnotation ann : anns) {
+             if (ann == null) continue;
+             try {
+-                // A TEXT field's appearance is the field's /V, and that value is already read
+-                // from /V and written by the caller; drawing the appearance as well would put
+-                // the answer on the page twice. So a widget is read here only when the value
+-                // path has nothing to write - which is exactly a button field: /V is a STATE
+-                // NAME ("Yes"/"Off"), widgetValue() returns null for it (a state is form
+-                // structure, not text), and the only copy of the mark the reader sees is the
+-                // glyph in the state's own appearance stream. Measured on
++                // A BUTTON field's mark is only in its appearance, and so is a TEXT field's
++                // ANSWER'S POSITION.
++                //
++                // A button's /V is a STATE NAME ("Yes"/"Off"), widgetValue() returns null for
++                // it (a state is form structure, not text), and the only copy of the mark the
++                // reader sees is the glyph in the state's own appearance stream. Measured on
+                 // 601_fillable_admission_form: two ticked boxes draw ZapfDingbats "3" from
+                 // /AP /N /Yes, the .txt carried neither, and the page's own content stream
+                 // holds no tick at all - "3 Class X marksheet" arrived as "Class X mark sheet".
++                //
++                // A text field's /V is a string, and the caller writes it as a paragraph of
++                // its own - at the TOP of the page, because a string carries no position. The
++                // position is in /AP /N and nowhere else: on checkbox-acroform-08 the two
++                // answers are drawn by their own appearances at the widget's /Rect (Helv 10,
++                // Tm 2.8 6.6, inside a .96 grey panel the appearance also fills), and the two
++                // paragraphs the value path wrote instead put them at the page's top-left
++                // corner, 121.5 pt and 112.5 pt from where the page draws them, while charging
++                // the flow for two lines and pushing the whole body 36 pt down the sheet -
++                // 51_field_values, 47_margins, 14_filled_shapes and 18_displacement on that one
++                // document. The hoist that writes the value is skipped when this appearance
++                // draws it (drawnByAppearance), so the answer arrives once, where the reader
++                // sees it, and a field whose appearance draws nothing still gets its hoist.
+                 if (ann.isHidden()) continue;
++                // A text field's appearance is read for its WORDS ONLY. Its words carry the
++                // position the /V hoist cannot; its SHAPES (the field's own grey panel, its
++                // border) are a floating drawing, and Google drops a floating drawing on
++                // import - measured: adding them raised w:drawing/wp:anchor 44 -> 48 on
++                // checkbox-acroform-08 for a panel Google then renders as nothing, so the
++                // gate refused the commit and was right to. The words alone take the document
++                // to 42/42 without one construct the corpus did not already carry.
++                boolean wordsOnly = false;
+                 if (ann instanceof PDAnnotationWidget) {
+                     String v = widgetValue(ann);
+-                    if (v != null && !v.trim().isEmpty()) continue;
++                    if (v != null && !v.trim().isEmpty()) {
++                        wordsOnly = true;
++                        // Unless the page draws the answer itself: then the appearance is a
++                        // second copy of words already read, and adding them here would put
++                        // the answer on the page twice.
++                        String want = v.replaceAll("\\s+", " ").trim().toLowerCase(Locale.ROOT);
++                        if (want.isEmpty() || pageOwn.contains(want)) continue;
++                    }
+                 }
+                 PDAppearanceDictionary apd = ann.getAppearance();
+                 if (apd == null) continue;
+@@ -2463,6 +2496,7 @@ public final class PdfToWord {
+ 
+                 float stroke = (sx + sy) / 2f;
+                 for (DocxWriter.Shape s : apRules.shapes) {
++                    if (wordsOnly) break;   // see wordsOnly: a text field contributes words, not shapes
+                     float topUp = -s.topPt;              // stored as the negated PDF y
+                     s.xPt = rllx + s.xPt * sx;
+                     s.topPt = -(rlly + topUp * sy);
