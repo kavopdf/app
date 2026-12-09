@@ -12,7 +12,7 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 19 | 0 |
+| content-loss | content-missing-partly-replaced | 17 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 6 | 0 |
 | mixed | content-partly-lost-and-displaced | 9 | 2 |
 | mixed | content-partly-lost | 4 | 0 |
@@ -43,7 +43,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 6 | `041122-Account_Opening_Form` | content-missing-partly-replaced | 98.65 | 937.92 | 9 | OPEN | - |
 | 7 | `Account_Opening_Form_Fillable_filled` | content-missing-partly-replaced | 97.62 | 358.08 | 7 | OPEN | - |
 | 8 | `one-page-rotated-180-degrees` | content-missing-partly-replaced | 81.64 | 177.60 | 2 | OPEN | - |
-| 9 | `601_fillable_admission_form` | content-missing-partly-replaced | 52.39 | 27.84 | 1 | OPEN | - |
+| 9 | `601_fillable_admission_form` | content-missing-partly-replaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 10 | `360_restaurant_menu` | content-partly-lost-and-displaced | 43.78 | 46.08 | 1 | OPEN | - |
 | 11 | `text-held-twice-shadow-text` | content-missing-partly-replaced | 29.15 | 60.00 | 1 | OPEN | - |
 | 12 | `77_arabic_rtl_document` | content-missing-partly-replaced | 11.57 | 18.72 | 1 | OPEN | - |
@@ -248,7 +248,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 211 | `602_bookmarked_annual_report` | none | 0.00 | 0.96 | 1 | FIXED | no defect |
 | 212 | `62_two_col_newsletter_pull_quote` | none | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 213 | `63_three_column_brochure` | none | 0.00 | 2.40 | 1 | FIXED | no defect |
-| 214 | `checkbox-acroform-08` | content-missing-partly-replaced | 59.42 | 58.08 | - | OPEN | - |
+| 214 | `checkbox-acroform-08` | content-missing-partly-replaced | 0.32 | 3.36 | - | FIXED | no defect |
 | 215 | `checkbox-blank-05` | none | 0.00 | 0.96 | - | FIXED | no defect |
 | 216 | `checkbox-mixed-07` | none | 0.00 | 1.44 | - | FIXED | no defect |
 | 217 | `checkbox-ticked-06` | content-present-wholly-displaced | 1.02 | 3.36 | - | OPEN | - |

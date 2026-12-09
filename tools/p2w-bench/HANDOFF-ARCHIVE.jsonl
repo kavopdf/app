@@ -1106,3 +1106,4 @@
 {"_list": "notes", "_entry": {"at": "11:24", "text": "agent deployed: rung / one-bucket predicate - does laidTw(decl) - laidTw(pitch) == 15 keep the 51 and release the 20"}}
 {"_list": "agents", "_entry": {"id": "18_dA-01", "class": "18_displacement", "angle": "A", "question": "Does the whole-row-charge patch still move the corpus at HEAD (apply, compile, convert, verify-change)", "expected": "08:20", "deployed": "07:27", "status": "landed", "finding": "FINDINGS/18-WHOLE-ROW-CHARGE-PAGE-BASELINE-IS-THE-SAME-LEVER-06DEC-relay.md", "deployed_at": "2026-12-06T07:27", "landed_at": "2026-12-06T12:05"}}
 {"_list": "notes", "_entry": {"at": "11:24", "text": "agent deployed: rung / 20-worse trait - what distinguishes the 20 worse from the 51 better"}}
+{"_list": "notes", "_entry": {"at": "12:04", "text": "attempt 8 on 18_displacement -> reverted"}}
