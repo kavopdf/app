@@ -107,8 +107,14 @@ def _is_current(j, now):
     not counted: nobody can say which engine it measured. No stamp on this pod (no corpus built yet)
     means nothing can be checked, so the legacy count is kept rather than printing a false zero.
     """
-    if j.get("status") == "page_count_refused":
-        return True          # a recorded outcome, not a measurement of an engine - gverify.py:_done()
+    # A REFUSAL IS A RECORDED OUTCOME - ON THE ENGINE THAT RECORDED IT. This returned True
+    # unconditionally and so kept counting every refusal ever taken, while gverify.py:_done() was
+    # fixed on 08 Dec to stamp-check them too. Measured 09 Dec: this generator printed
+    # "202 of 244 measured in Google (12 scored, 190 refused)" over a store in which 122 of those
+    # 190 refusals described an engine the tree no longer contains, while gverify.py --report and
+    # stage.py both read 80 (12 scored, 68 refused). The headline said three-quarters done and the
+    # plan said two-thirds to go. The rule below is gverify.py:_done()'s, copied rather than
+    # re-derived, because two counters of the same store must not disagree.
     if not now:
         return True
     e = j.get("engine") or ""

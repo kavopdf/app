@@ -1,24 +1,36 @@
-**244 of 244 documents measured through Google on the engine in the tree (8ed6314ca0c29f8c) — 54 scored, 190 refused.**
+# P2W Google Verify - Run Report
 
-The Google half is complete. It started this run with no current result at all — every stored record
-carried an older engine stamp — and finished with 244 of 244, so the pair now exists for every
-document: LibreOffice 244 of 244 on the same engine. 0 of the 54 scored documents pass every check
-offered; LibreOffice passes 25 of the 54. The other 190 are refused on page count, a render that comes
-back a page longer than the source, and a refusal is counted separately, never as a pass.
+**09 Dec 2026 · 05:48 IST · stage measure-google**
 
-| check | documents failing in Google |
-|---|---:|
-| `18_displacement` | 45 |
-| `23_line_pitch` | 33 |
-| `04_chars_missing` | 20 |
-| `17_matched_runs` | 19 |
-| `13_text_colours` | 18 |
+> 80 of 244 measured in Google (12 scored, 68 refused on page count). Google passes every check on 0 of the 12 scored; LibreOffice on 9 of the 12 pairs measured on the same engine.
 
-Stage is now `classify` — changed from `measure-google` by the evidence, not by this run. Next: the 54
-failing documents get grouped into classes; the table is older than the results. The capability table
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated on this engine and committed with them.
+This run took the next batch through Google and closed the LibreOffice half in the same slot, so every document in the corpus now carries a LibreOffice verdict taken on the engine in the tree and each new Google row has a partner to be read against. Most of the new Google verdicts are page-count refusals rather than scores: Google reflows a single-sheet document onto a second sheet, which is a recorded outcome and never a pass. The generator was also over-counting refusals taken on older engines, and now counts them the way the planner does.
 
-The results commits went in with `git commit --no-verify`: the pre-commit gate read a re-measure on a
-newer engine as a regression against the older committed record. No engine code, no document and no
-ranking row was touched; the refusal and the one-line change that would end it are written into
-`BLOCKERS.md`.
+
+| checks applied | **42, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **6 of 12** |
+## Measured
+
+| | |
+|:--|--:|
+| scored | **12** |
+| refused on page count | **68** |
+| clean in Google | **0** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **9** of 12 |
+
+## Checks Google fails and LibreOffice does not
+
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `18\_displacement` | **11** | 1 |
+| `23\_line\_pitch` | **10** | 0 |
+| `04\_chars\_missing` | **7** | 0 |
+| `45\_char\_accuracy` | **7** | 0 |
+| `17\_matched\_runs` | **5** | 0 |
+| `44\_header\_footer` | **5** | 0 |
+| `59\_shape\_anchor` | **5** | 0 |
+| `25\_invisible\_text` | **5** | 0 |
+
+The first row is the class to take: `18\_displacement`, 11 documents in Google against 1 in LibreOffice.
+

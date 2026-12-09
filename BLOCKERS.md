@@ -592,3 +592,33 @@ no `cron` tool (see item 3).
    `measure-google` with the refusals to re-measure, and `--matrix` will keep printing 0 pairs until the
    LibreOffice leg is restamped on the tree engine too. **What would overturn item 1:** a refusal on
    a0b1b9d305c45a43 - none exists, which is why this is a finding and not a suspicion.
+
+---
+
+## 09 Dec 2026 05:48 IST — `cronreport.py` counted refusals from engines the tree no longer contains
+
+**Found and fixed in the same run, in the generator, not in the engine.**
+
+`gverify.py:_done()` was repaired on 08 Dec: a `page_count_refused` result now counts as done only
+while its stamp is the engine in the tree, because a refusal taken on older code is a verdict about
+code that no longer exists. `cronreport.py:_is_current()` carried a copy of the OLD rule — an
+unconditional `return True` for refusals — so the two counters of the same store disagreed.
+
+    gverify.py --report   80 verified | 12 fail at least one | 68 refused (page count)
+    stage.py              measured: 80 through Google (12 scored, 68 refused)
+    cronreport.py (before) > 202 of 244 measured in Google (12 scored, 190 refused)
+
+The report told the reader the measurement was five-sixths finished while the planner said it was
+two-thirds to go, and 122 of those 190 refusals described an engine the tree does not contain.
+
+**The fix** is to delete the refusal early-return so the stamp test applies to refusals as well —
+`gverify.py:_done()`'s rule, copied rather than re-derived. The generator now prints 80, 12 and 68,
+the same numbers the two tools it is checked against print.
+
+**Why this is not "editing the instrument".** `cronreport.py` reports on the store; `gverify.py` takes
+the measurements. The counter was corrected to agree with the measurement tool, not the other way
+round, and no verdict, check or score was touched.
+
+**What would overturn it:** a store in which a stale refusal genuinely belongs in the headline — i.e.
+one where `gverify.py --plan` also counts it as done. It does not; `--plan` and `stage.py` both agree
+with the fixed counter.
