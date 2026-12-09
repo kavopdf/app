@@ -180,6 +180,17 @@ public final class DocxWriter {
     /** Line box height as a multiple of the font size. Generous: a tight exact height clips. */
     private static final float LINE_FACTOR = 1.15f;
     /**
+     * THE LINE BOX GOOGLE ACTUALLY LAYS, as a multiple of the font size.
+     *
+     * <p>Not our declaration: Google Docs does not implement {@code lineRule="exact"}, so a flow
+     * line written as {@code w:before=pitch + w:line=hairline} is laid by Google at
+     * {@code pitch + its own line height} and the page runs long. Measured on
+     * 41_coloured_headings_white_bg, one page: a 13 pt run's glyph box is 61.9..77.2, i.e.
+     * 15.3 pt = 1.18 em. This constant is only ever used to PREDICT the overrun on a page that
+     * would otherwise be refused for its page count - it is never written into the XML.
+     */
+    private static final float GOOGLE_LINE_EM = 1.18f;
+    /**
      * The line box a flow line is written with, as a multiple of its font size: a HAIRLINE.
      *
      * <p>Google Docs and Word read {@code w:line} differently, and only one value of it means
@@ -843,6 +854,7 @@ public final class DocxWriter {
                 .append("<w:r><w:br w:type=\"page\"/></w:r></w:p>");
         ctx.brokePage++;
         ctx.flowTw = 0;
+        ctx.googleExtraTw = 0;
         ctx.newPage = true;
         ctx.lastBaseline = -1f;
         ctx.lastLinePt = 0f;
@@ -978,6 +990,22 @@ public final class DocxWriter {
         boolean newPage = true;
         /** Flow height already spent on this page, in twips. */
         int flowTw;
+        /**
+         * Twips Google will lay on this page beyond what {@link #flowTw} charged it: the sum of
+         * {@link #googleLineExcessTw} over the page's flow lines. Zero unless a page is being
+         * tested for a Google-side overrun.
+         */
+        int googleExtraTw;
+        /**
+         * Write THIS PAGE in the auto construct, because its flow overruns the paper in Google
+         * while the writer's own model says it fits.
+         *
+         * <p>The construct is scoped to the page and never to the document: a page that fits
+         * comfortably is written exactly as it was before this field existed, so its bytes - and
+         * therefore its LibreOffice score - cannot move. Only a page that is refused today for
+         * its page count, and therefore scores nothing at all, is rewritten.
+         */
+        boolean autoPage;
         /** The page's own height in twips - the budget the flow must not exceed. */
         int budgetTw;
         /**
@@ -1328,6 +1356,7 @@ public final class DocxWriter {
             ctx.cellRightPt = 0f;
             ctx.afterTablePt = -1f;
             ctx.flowTw = 0;
+            ctx.googleExtraTw = 0;
             ctx.budgetTw = (int) Math.max(1L, Math.round(ph * TWIPS_PER_PT) - PAGE_ROUNDING_TW);
             // pageFits is the measurement; hasColumnBands was a proxy for it and it over-fired.
             // A form page has vertical gutters between its field columns, so the column pass
@@ -1402,6 +1431,66 @@ public final class DocxWriter {
             int overheadTw = Math.max(0, writtenTw - ctx.flowTw);
             float usedF = 1f;
 
+            // A PAGE THAT FITS OUR MODEL AND NOT GOOGLE'S IS REWRITTEN, ALONE.
+            //
+            // The engine writes the pitch as w:before plus a HAIRLINE w:line and relies on
+            // lineRule="exact". LibreOffice and Word honour it; Google Docs does not implement
+            // "exact" and lays the line at its own height, so it charges w:before PLUS a full line
+            // box and the sheet runs long by 1.18 em minus the hairline on every line. Measured
+            // 08 Dec on 19_hanging_indent_txtpos: pitch 13.15 + 11.5 = 24.65 pt against the 13.80
+            // the page drew, 10.85 pt a line, ~40 lines, 434 pt against an 841.89 pt sheet. That
+            // is 170 of the 191 page-count refusals, and a refused document is scored on nothing.
+            //
+            // Switching the construct document-wide is measured and rejected: autoflow moves 183
+            // of 233 documents by a median -4.96 on the LibreOffice score, and pitch-in-line by a
+            // median -25.18, because a page that was never in danger pays the same price as one
+            // that was. So the construct is scoped to THE PAGE, on a geometric test: the page's
+            // own written height plus the excess Google will lay, against the paper. A page that
+            // clears it is not touched - not one byte - and only a page that is refused today,
+            // and therefore scores nothing, is written differently.
+            int googleExtraTwSeen = ctx.googleExtraTw;
+            if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+                    && writtenTw + googleExtraTwSeen > pageBudgetTw) {
+                ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                ctx.shapeSeq = shapeMark;
+                ctx.anchorCount = anchorMark;
+                ctx.flowCount = flowMark;
+                ctx.fitted = fittedMark;
+                ctx.brokePage = brokeMark;
+                for (int i = 0; i < outlines.size(); i++) {
+                    outlines.get(i).consumed = consumedMark.get(i);
+                }
+                pg.setLength(0);
+                ctx.autoPage = true;
+                ctx.squeeze = 1f;
+                ctx.flowTw = 0;
+                ctx.googleExtraTw = 0;
+                ctx.lastBaseline = -1f;
+                ctx.lastLinePt = 0f;
+                ctx.flowY = -1f;
+                ctx.flowBoxPt = 0f;
+                ctx.positioned = false;
+                ctx.newPage = true;
+                ctx.lastWasTable = false;
+                ctx.inColumn = false;
+                ctx.cellLeftPt = 0f;
+                ctx.cellRightPt = 0f;
+                ctx.afterTablePt = -1f;
+                int googleTw = writtenTw + googleExtraTwSeen;
+                ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
+                ctx.measuring = true;
+                pageBody(pg, page, ctx, pw, ph, secGap);
+                ctx.measuring = false;
+                int autoTw = spacingTw(pg);
+                ctx.budgetTw = pageBudgetTw;
+                ctx.autoPage = false;
+                if (System.getProperty("p2w.debugFlow") != null) {
+                    System.err.println("AUTOPAGE exact=" + writtenTw + " google="
+                            + googleTw + " extra=" + googleExtraTwSeen + " budget=" + pageBudgetTw + " auto=" + autoTw);
+                }
+                writtenTw = autoTw;
+            }
+
             if (writtenTw > pageBudgetTw) {
                 // budget/height first, then corrected by what the pass really wrote, because a
                 // squeezed page also gives up less of its own gap and the two do not scale quite
@@ -1434,6 +1523,7 @@ public final class DocxWriter {
                     pg.setLength(0);
                     ctx.squeeze = f;
                     ctx.flowTw = 0;
+                    ctx.googleExtraTw = 0;
                     ctx.lastBaseline = -1f;
                     ctx.lastLinePt = 0f;
                     ctx.flowY = -1f;
@@ -4076,13 +4166,14 @@ public final class DocxWriter {
             tabs.append("<w:tab w:val=\"left\" w:pos=\"").append(posTw).append("\"/>");
         }
 
+        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size);
         sb.append("<w:p><w:pPr>")
                 // w:tabs comes first, before w:snapToGrid. CT_PPr defines a sequence and tabs
                 // precedes snapToGrid in it; written last - which it was - every one of these
                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, size, autoFlowLines(), ctx.newPage))
+                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -4376,6 +4467,18 @@ public final class DocxWriter {
     }
 
     /** The hairline line box a flow line is written with: {@code w:line = 1.38 * size} twips. */
+    /**
+     * Twips Google will lay on one flow line BEYOND the height this writer charged for it.
+     *
+     * <p>The writer charges {@code before + hairline}; Google lays {@code before + 1.18 em}. The
+     * difference is what a page's own model never sees, and it is why a page the ledger calls
+     * "36 pt of room" overruns by 434 pt on forty lines.
+     */
+    private static int googleLineExcessTw(float size) {
+        float real = Math.max(4f, size * GOOGLE_LINE_EM);
+        return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+    }
+
     private static float hairlinePt(float size) {
         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
@@ -4992,8 +5095,9 @@ public final class DocxWriter {
             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
         }
+        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
         sb.append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines(), ctx.newPage))
+                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
