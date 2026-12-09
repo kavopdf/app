@@ -2,18 +2,17 @@
  "name": "601_fillable_admission_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T20:05:17",
- "passed": 38,
+ "at": "2026-12-09T05:01:48",
+ "passed": 39,
  "total": 42,
  "failed": [
   "18_displacement",
   "23_line_pitch",
-  "42_justification_edges",
   "51_field_values"
  ],
  "displacement": {
-  "med_dy": 126.4,
-  "worst_dy": 235.4,
+  "med_dy": 107.5,
+  "worst_dy": 195.8,
   "med_dx": -0.5,
   "bad_pages": [
    0
@@ -26,152 +25,152 @@
     "n_out": 23,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 235.41,
-    "worst_over_tolerance": 76.66
+    "worst_pt": 195.8,
+    "worst_over_tolerance": 69.93
    }
   ],
   "n_out": 23,
   "out_runs": [
    {
-    "abs_pt": 235.41,
-    "dy": -235.41,
-    "size": 15.0,
-    "text": "General"
-   },
-   {
-    "abs_pt": 214.66,
-    "dy": 214.66,
+    "abs_pt": 195.8,
+    "dy": 195.8,
     "size": 8.0,
     "text": "Signature of applicant"
    },
    {
-    "abs_pt": 214.66,
-    "dy": 214.66,
+    "abs_pt": 195.8,
+    "dy": 195.8,
     "size": 8.0,
     "text": "Date"
    },
    {
-    "abs_pt": 202.84,
-    "dy": 202.84,
+    "abs_pt": 183.98,
+    "dy": 183.98,
     "size": 8.0,
     "text": "I understand that any false statement ma"
    },
    {
-    "abs_pt": 194.19,
-    "dy": 194.19,
+    "abs_pt": 175.33,
+    "dy": 175.33,
     "size": 8.0,
     "text": "I declare that the information given abo"
    },
    {
-    "abs_pt": 185.33,
-    "dy": 185.33,
+    "abs_pt": 166.47,
+    "dy": 166.47,
     "size": 9.0,
     "text": "Declaration"
    },
    {
-    "abs_pt": 179.24,
-    "dy": 179.24,
+    "abs_pt": 160.38,
+    "dy": 160.38,
     "size": 9.0,
     "text": "3"
    },
    {
-    "abs_pt": 175.79,
-    "dy": 175.79,
+    "abs_pt": 156.93,
+    "dy": 156.93,
     "size": 8.0,
     "text": "Caste certificate (if applicable)"
    },
    {
-    "abs_pt": 167.14,
-    "dy": 167.14,
+    "abs_pt": 148.28,
+    "dy": 148.28,
     "size": 8.0,
     "text": "Transfer certificate"
    },
    {
-    "abs_pt": 157.44,
-    "dy": 157.44,
+    "abs_pt": 138.58,
+    "dy": 138.58,
     "size": 8.0,
     "text": "Class XII marksheet"
    },
    {
-    "abs_pt": 144.61,
-    "dy": 144.61,
+    "abs_pt": 125.75,
+    "dy": 125.75,
     "size": 8.0,
     "text": "Class X marksheet"
    },
    {
-    "abs_pt": 132.84,
-    "dy": 132.84,
+    "abs_pt": 113.98,
+    "dy": 113.98,
     "size": 8.0,
     "text": "Documents enclosed"
    },
    {
-    "abs_pt": 126.41,
-    "dy": 126.41,
+    "abs_pt": 107.55,
+    "dy": 107.55,
     "size": 9.0,
     "text": "3"
    },
    {
-    "abs_pt": 124.19,
-    "dy": 124.19,
+    "abs_pt": 105.33,
+    "dy": 105.33,
     "size": 8.0,
     "text": "Address for correspondence"
    },
    {
-    "abs_pt": 115.54,
-    "dy": 115.54,
+    "abs_pt": 95.2,
+    "dy": 95.2,
     "size": 8.0,
     "text": "Category"
    },
    {
-    "abs_pt": 106.89,
-    "dy": 106.89,
+    "abs_pt": 94.2,
+    "dy": 94.2,
+    "size": 15.0,
+    "text": "General"
+   },
+   {
+    "abs_pt": 80.08,
+    "dy": 80.08,
     "size": 8.0,
     "text": "Email address"
    },
    {
-    "abs_pt": 98.24,
-    "dy": 98.24,
+    "abs_pt": 71.43,
+    "dy": 71.43,
     "size": 8.0,
     "text": "Mobile number"
    },
    {
-    "abs_pt": 89.59,
-    "dy": 89.59,
+    "abs_pt": 62.78,
+    "dy": 62.78,
     "size": 8.0,
     "text": "Date of birth (DD/MM/YYYY)"
    },
    {
-    "abs_pt": 80.94,
-    "dy": 80.94,
+    "abs_pt": 54.13,
+    "dy": 54.13,
     "size": 8.0,
     "text": "Father's / Guardian's name"
    },
    {
-    "abs_pt": 72.29,
-    "dy": 72.29,
+    "abs_pt": 45.48,
+    "dy": 45.48,
     "size": 8.0,
     "text": "Full name of applicant"
    },
    {
-    "abs_pt": 63.64,
-    "dy": 63.64,
+    "abs_pt": 36.83,
+    "dy": 36.83,
     "size": 8.0,
     "text": "Academic Year 2026-27        Form No. __"
    },
    {
-    "abs_pt": 54.57,
-    "dy": 54.57,
+    "abs_pt": 27.76,
+    "dy": 27.76,
     "size": 10.0,
     "text": "Sunrise Institute of Technology, Pune"
    },
    {
-    "abs_pt": 42.66,
-    "dy": 42.66,
+    "abs_pt": 15.03,
+    "dy": 15.03,
     "size": 15.0,
     "text": "ADMISSION FORM"
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }
