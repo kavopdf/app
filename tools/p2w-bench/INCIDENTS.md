@@ -118,3 +118,25 @@ cannot move past the engine's 15:44 UTC commit. Two independent confirmations th
 numbers still hold on this engine: scope.py proved the 15:44 engine change is docx-only and cannot
 move a .txt score, and a full rescore of all 244 moved none of them. No docx-side table, no CENSUS,
 no app/ touched.
+
+## 09 Dec 18:16 IST - baseline, sixth `.txt` refresh: scores reproduced, release forced again
+
+Phase `fix`, so BASELINE-BRIEF.md section 0 applied. Slot claimed 18:04, released 18:16 with
+`--force`; the unforced release refused with `the .txt table is moving, not superseded`.
+
+What ran: `p2w.py --validate` printed GATE PASS (14/14 calibration rows); `p2w.py --budget 250`
+built the corpus from an empty pod - corpus 244/244, docx 244/244, measured 243/243 (1 exempt) in
+three passes - so the engine built from `/scratch/work/p2w/repo` (engine dir fe6d8f0bc, the same
+commit as the tree) is the engine that was measured. `restamp_txt.py --run` rescored all 244 in
+13 s, `--report` said `244 scored | 0 newly clean, 0 newly failing, 244 unchanged`, so `--apply`
+wrote a byte-identical RANKING-TXT.csv (244 rows, 233 clean / 11 failing, 0 not measured) and moved
+STATE-TXT.json to engine d4a98ed8996f9fa1, instrument 48cac55d97742147 - both recomputed against the
+live tree and matching. Committed only the .txt evidence as be143aa31; the push was rejected once
+(a watchdog commit) and landed after `git -c rebase.autoStash=true pull --rebase`.
+
+The refusal is the same structural one recorded on 08 Dec, not this run's failure. `health.py`
+defines `superseded` as `current AND not failing`, and 11 .txt checks genuinely fail, so no honest
+refresh can reach it; independently, `current` is false because RANKING-TXT.csv has no diff and so
+its commit date (00:54 UTC) cannot move past the engine directory's (03:48 UTC). Two confirmations
+that the published numbers still hold on this engine: the rescore moved none of the 244, and the
+stamp now names the tree's engine and verifier. No docx-side table, no CENSUS, no app/ touched.

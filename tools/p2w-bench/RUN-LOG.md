@@ -1,4 +1,3 @@
-| 04 Dec 16:37 | fixer | slot claimed - fixer running |
 | 04 Dec 16:38 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 16:57 | fixer | slot claimed - fixer running |
 | 04 Dec 17:22 | fixer | attempt t01_word_accuracy -> lead (0/? moved) |
@@ -199,3 +198,5 @@
 | 09 Dec 14:55 | fixer | slot claimed - fixer running |
 | 09 Dec 16:04 | baseline | slot claimed - baseline running |
 | 09 Dec 16:22 | fixer | slot claimed - fixer running |
+| 09 Dec 18:04 | baseline | slot claimed - baseline running |
+| 09 Dec 18:16 | baseline | slot FORCED released - see INCIDENTS.md for why |
