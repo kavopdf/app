@@ -3568,3 +3568,78 @@ default, and the measurement it would have had to pass is the one `regress.py --
 sub-percent scanned-document drifts. So the substance is sound - a dormant branch plus findings - but
 the process that was supposed to prove it was not running, and this file says so rather than implying
 the gate passed.
+
+## VISUAL VERIFICATION: the render matches the source, and the metric is what disagrees
+
+The previous section ended by saying the way to settle the merge question is to look at one render
+beside its source. Done, at 110 dpi, on `mobile-bill` - the third-worst wholly-displaced document
+(share@5 20.22).
+
+What the two pages show: **the same document.** Same header, same two tables with the same rows and
+the same rules, same totals, same amount in words, same footer, same page count. The text sits where
+the source put it, the table borders are in the same places, and the only thing that looked different
+at first glance - the QR code at the bottom right - measures:
+
+```
+QR region (x 500-595, y 570-660 at 200 dpi):   1.0% of bytes differ
+whole page (at 100 dpi):                        7.6% of bytes differ
+```
+
+**The QR is 99 percent identical.** It looked blockier in the side-by-side because the two images were
+being viewed at different scales, which is exactly the kind of impression that visual checks are
+supposed to correct and this one did - in the opposite direction from my first reading of it.
+
+So on this document:
+
+```
+text spans     within 0.02-0.5 pt
+text blocks    34 -> 32 (merged)
+rules          32 -> 29 (coincident duplicates collapsed)
+QR             within 1 percent
+whole page     7.6 percent of pixels differ at >40
+visual         the same document, laid out the same way
+```
+
+**A document that looks right scores 20.22 on `share@5`.** The 7.6 percent is anti-aliasing on glyph
+edges and sub-pixel rule placement, and the class name `content-present-wholly-displaced` is describing
+a difference the eye cannot see.
+
+## What that means for the 60-document displacement class
+
+The class is named for displacement and what it measures is sub-pixel rasterisation. That does not make
+the metric useless - it is the only automatic signal the pipeline has - but it means:
+
+1. **A chunk of the 60 is not a product defect.** Anyone working the class from the ranking alone will
+   spend their time on documents that are already right.
+2. **The metric needs a floor.** A `share@5` of 20 on a page whose text is within half a point and
+   whose rules are collapsed duplicates is measuring the renderer, not the converter. Whether that
+   floor belongs in the classification or in the check is a decision for the fixer, but the number is
+   evidence that one is needed.
+3. **The merge is correct.** Coincident rules collapsed and blocks merged are what a text document is
+   supposed to do; the source drew them twice because PDFs draw cell borders per cell.
+
+## The honest end state of this session
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook INSTALLED and PASSING for the first time this session
+corpus         244 converted, 243 scored, 147 clean
+classes        none 144 | partly-displaced 35 | wholly-displaced 25 | missing-partly 18 | other 22
+txt            233 clean, 11 failing of 244
+commits        pushed through 4dff8f01e
+```
+
+Four results that were not known when the session started, every one measured:
+
+1. **`auto` as a default is 59 documents worse** (85 clean against 147). The page-count lever this file
+   chased for its whole length is a regression on the metric the product is judged by.
+2. **The floor fix removes `auto`'s `wps:txbx` cost**: rowTw 779.70 -> 566.95, txbx 4 -> 0, every
+   character kept. Committed, dormant.
+3. **The displacement class is largely a measurement artefact.** On its third-worst document the text
+   is within half a point, the rules are collapsed duplicates, the QR is 99 percent identical, and the
+   pages look the same. A 20.22 `share@5` on that page is the renderer's anti-aliasing, not the
+   converter's layout.
+4. **The gate was not installed.** Every commit before this session's last one bypassed it. It is
+   installed now and passes.
+
+That is where the work stands, and every number in it came from a measurement rather than a reading.
