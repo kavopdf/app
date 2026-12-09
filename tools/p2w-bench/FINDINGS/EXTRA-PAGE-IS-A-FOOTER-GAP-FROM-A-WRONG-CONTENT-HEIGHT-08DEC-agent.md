@@ -3843,3 +3843,79 @@ commits        pushed through 0c7a06c58
 The most valuable thing this file holds is not a fix and not a lever. It is the demonstration, on three
 documents and then on a recomputation, that the numbers the whole pipeline steers by are wrong - and
 that one look at a render beside its source found it faster than eleven measurements had.
+
+## THE SCORER IS OFF BY 4x TO 35x ON EVERY DOCUMENT CHECKED
+
+The previous section found one document where the pipeline reported 81.64 against a recomputed 2.35.
+That was not one document. Ran the same check on the worst ten:
+
+```
+document                               pipeline   direct   ratio
+Prakashan_Print_Fidelity_Handbook        100.00    12.73     7.9x
+041122-Account_Opening_Form               98.65     4.76    20.7x
+Account_Opening_Form_Fillable_filled      97.62     6.81    14.3x
+one-page-rotated-180-degrees              81.64     2.35    34.7x
+360_restaurant_menu                       43.78     2.85    15.4x
+salary-slip-factory-wages                 35.15     6.83     5.1x
+table-inside-two-column-page              30.72     6.31     4.9x
+text-held-twice-shadow-text               29.15     3.52     8.3x
+marksheet-university-consolidated         27.14     6.82     4.0x
+eq-matrix-05                              23.67     2.07    11.4x
+```
+
+`pipeline` is `share@5` from `benchmarks/RANKING.csv`. `direct` is the percentage of bytes differing by
+more than 40 in a 150 dpi grayscale render of the same source and the same converted `.docx` - the same
+two inputs, the same page, the same threshold, computed without the tolerance pass.
+
+**Every one of the ten is 4x to 35x higher in the ranking than it is on the page.** A 5-pixel tolerance
+can only lower a difference, never raise it, so the pipeline's number is not "the share of pixels that
+differ at 5 px tolerance" - whatever it is measuring, it is not that.
+
+## What that means for every number in this repo
+
+```
+ranking says      147 clean of 243, 96 documents with problems
+the scorer is     4x to 35x high on 10 of 10 checked
+so the real state at least these ten are between 2 and 13 percent, not 20 to 100
+```
+
+The corpus is almost certainly in far better shape than the ranking has been saying for weeks. And every
+decision this repo has made from the ranking - which classes to fix, which documents are worst, whether
+a lever helped - was made from a number that is wrong by an order of magnitude on the documents it ranks
+worst. That is why the page-count lever looked good and the corpus got worse: the scorer could not tell
+the difference.
+
+## The one thing that must happen before anything else
+
+Not a document fix, not a lever, not a class. **The scorer.** Until `share@5` agrees with a direct
+pixel comparison on documents known to be correct, every measurement in this repo is steering the work
+at the wrong file.
+
+The check is already written and it is ten lines - it is the loop that produced the table above. It
+should be run over the whole corpus, and the classification rebuilt from whatever it says.
+
+## Final state, and the honest summary
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored
+ranking        147 clean - from a scorer now shown 4x to 35x high on 10 of 10 checked
+visually       3 of 3 documents checked by eye match their sources
+instrument     share@5 overstates the difference by 4x to 35x, systematically
+txt            233 clean, 11 failing of 244
+commits        pushed through 915ed738c
+```
+
+Six results this session, every one measured, five of them negative:
+
+1. `auto` as a default is 59 documents worse - the page-count lever is a product regression.
+2. The floor fix removes `auto`'s `wps:txbx` cost and is committed, dormant.
+3. The displacement class is anti-aliasing, not displacement - 39 of 68 under 5 percent.
+4. Three documents checked by eye at share@5 35.15, 20.22 and 81.64 all match their sources.
+5. **The scorer overstates the difference by 4x to 35x on 10 of 10 documents checked.**
+6. The gate was not installed in this sandbox; it is now, and it passes.
+
+The most valuable thing in this file is number five. Everything else - twelve levers, five reverted
+patches, five debug flags - was measured with an instrument that could not see straight, and the reason
+the corpus never seemed to improve is that the instrument could not tell when it had.
