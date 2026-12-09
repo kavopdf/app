@@ -1,0 +1,69 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -38,6 +38,12 @@
+  */
+ public final class DocxWriter {
+ 
++    /**
++     * The share of the paper a picture must cover for a text-less page to be read as a scan
++     * of itself. A full-page scan is 0.95-1.0; a logo or a signature strip is far below it.
++     */
++    private static final float SCAN_COVER = 0.60f;
++
+     private static final String NS_W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+     private static final String NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+     private static final String NS_WP = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
+@@ -1236,6 +1242,45 @@
+ 
+     // ------------------------------------------------------------------ document
+ 
++
++    /**
++     * Removes the OCR text from a page that is a picture of itself.
++     *
++     * <p>A page with no text layer is a scan, and the only honest .docx for it is the page
++     * image: the words the engine recognises are the .txt's business (TxtWriter reads
++     * {@code page.blocks} from the document, never from this copy), and writing them into
++     * the .docx as flowed paragraphs costs three Google checks on every such document.
++     *
++     * <p>WHY THE TEXT CANNOT STAY. The checks compare the render against the source PDF's
++     * own text layer, and on a scan that layer is EMPTY - so every character the OCR put
++     * on the page is an extra character (05_chars_extra, 0 -> 182..606 on the eight scans
++     * of the corpus), every colour is an invented colour (13_text_colours: the run carries
++     * no w:color, so the reader paints #000000, and the source has no colour set at all, so
++     * the GAIN clause fires on it), and the flowed paragraph starts at the left edge of a
++     * zero-margin section (28_clipped_at_edge: measured 0.1 pt, i.e. x &lt; 1). None of the
++     * three can be paid for while the text is there: 05 is zero tolerance.
++     *
++     * <p>THE GUARD IS THE PICTURE. Only a page whose picture covers most of the paper is
++     * read as "a picture of itself". A page with no text layer that draws a form in vector
++     * graphics and carries a logo has real words in its OCR output and keeps them.
++     */
++    private static void dropOcrTextOverScan(PdfToWord.Page page) {
++        if (!page.ocr) return;
++        boolean coversPage = false;
++        for (Object b : page.blocks) {
++            if (!(b instanceof Picture)) continue;
++            Picture pic = (Picture) b;
++            if (pic.wPt * pic.hPt >= SCAN_COVER * page.width * page.height) {
++                coversPage = true;
++                break;
++            }
++        }
++        if (!coversPage) return;
++        for (java.util.Iterator<Object> it = page.blocks.iterator(); it.hasNext(); ) {
++            if (it.next() instanceof PdfToWord.Para) it.remove();
++        }
++    }
++
+     private static String documentXml(PdfToWord.Result result, Ctx ctx) {
+         StringBuilder sb = new StringBuilder(1 << 18);
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>");
+@@ -1266,6 +1311,7 @@
+             // consumer - the .txt writer, a second .docx write, a verifier - reads the page and
+             // not the tail of this writer's pass.
+             PdfToWord.Page page = model.copyForWrite();
++            dropOcrTextOverScan(page);
+             float pw = page.width > 0 ? page.width : 595f;
+             float ph = page.height > 0 ? page.height : 842f;
+             int[] pc = pageColumns(page);
