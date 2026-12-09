@@ -1,36 +1,40 @@
-**classify - done. Stage is now fix.**
+# gverify - the capability table
 
-The defect-class table was regenerated from the Google results and committed; stage.py now reads `fix`.
+The stage at the start of this run was `classify`: the class table was older than the results it
+summarises. I regenerated it and the capability table, committed both, and released the classifier
+slot. The evidence now reads `fix`, which is the fixer's stage, not this cron's.
 
-| | |
+| what | number |
 |---|---:|
-| documents measured through Google | 244 |
+| documents in the corpus | 244 |
+| measured through Google | 244 |
+| scored | 54 |
+| refused on page count | 190 |
 | pass every check offered | 0 |
 | fail at least one check | 54 |
-| refused (page count) | 190 |
 
-Google and LibreOffice halves are both complete on the tree engine: 244 of 244 each. In the paired capability table, LibreOffice passes 27 of 54 and Google passes 0 of 54.
+The capability table, on the 54 scored documents:
 
-Failures by check, worst first - fix the class, not the document:
-
-| check | docs |
+| renderer | pass every check offered |
 |---|---:|
-| `18_displacement` | 45 |
-| `23_line_pitch` | 32 |
-| `04_chars_missing` | 20 |
-| `17_matched_runs` | 19 |
-| `13_text_colours` | 18 |
-| `45_char_accuracy` | 16 |
-| `60_text_column_right_edge` | 15 |
-| `44_header_footer` | 14 |
-| `47_margins` | 13 |
-| `59_shape_anchor` | 11 |
-| `05_chars_extra` | 11 |
-| `25_invisible_text` | 8 |
-| `43_within_10pt_x` | 8 |
-| `28_clipped_at_edge` | 8 |
-| `10_font_sizes` | 6 |
+| LibreOffice | 30 of 54 |
+| Google Docs | 0 of 54 |
 
-The remaining checks cost 2 or 1 documents each: `66_table_cell_width`, `51_field_values`, `31_pages_lost_their_text`, `35_rotation`, `50_annotation_text`, `62_table_columns`, `52_outline`, `38_list_markers`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`.
+Both halves are on the engine in the tree, c0113d357b6d8add, for 54 of 54 Google pairs and 51 of 54
+LibreOffice pairs; the remaining LibreOffice halves describe a .docx an older engine wrote.
 
-Next: the fixer takes one class at a time; 54 documents still fail a check.
+Where Google is stricter, by documents failing:
+
+| check | documents |
+|---|---:|
+| `18\_displacement` | 45 |
+| `23\_line\_pitch` | 32 |
+| `04\_chars\_missing` | 20 |
+| `17\_matched\_runs` | 19 |
+| `13\_text\_colours` | 18 |
+| `45\_char\_accuracy` | 16 |
+| `60\_text\_column\_right\_edge` | 15 |
+| `44\_header\_footer` | 14 |
+
+Next: stage `fix` - fix one class at a time; 54 documents still fail a check. No engine code was
+touched by this run.
