@@ -198,3 +198,4 @@
 | 09 Dec 18:16 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 17:58 | fixer | slot claimed - fixer running |
 | 09 Dec 19:59 | fixer | slot claimed - fixer running |
+| 09 Dec 23:09 | baseline | slot claimed - baseline running |
