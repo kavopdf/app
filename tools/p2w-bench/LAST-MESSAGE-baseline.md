@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**09 Dec 2026 · 15:15 IST**
+**10 Dec 2026 · 04:56 IST**
 
 > 148 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 39.2% closer to the 15 Nov baseline than it started.
 
-This run was outside the measure phase, so it did no fixing: it rebuilt the corpus, re-converted every PDF, and refreshed the .txt half of the table against the engine in the tree. The .txt verdict came back unchanged - no document newly clean, none newly failing - and the published .txt numbers now carry this engine's fingerprint. Nothing was claimed for the docx side.
+This run was outside the measure phase, so it did no fixing: it rebuilt the corpus from the release zips, re-converted every PDF, and re-scored the whole .txt half against the engine in the tree. Every verdict came back unchanged - no document newly clean, none newly failing - and the published .txt table now carries this engine's fingerprint. Nothing is claimed here for the docx or Google side.
 
 ## Corpus
 
@@ -15,8 +15,8 @@ This run was outside the measure phase, so it did no fixing: it rebuilt the corp
 | .docx still open | **96** |
 | .txt clean | **233** |
 | .txt failing | **11** |
-| Google measured | **54** of 244 |
-| Google clean | **0** |
+| Google measured | **123** of 244 |
+| Google clean | **10** |
 
 ## Against the 15 Nov baseline
 
@@ -25,7 +25,7 @@ This run was outside the measure phase, so it did no fixing: it rebuilt the corp
 | mean share@5 | 6.71 | **4.08** | -39.24% |
 | documents improved at all (any fall) | | **82** | |
 | documents worse than the 15 Nov baseline (frozen debt) | | **38** | LOOK |
-| of those, new since the last measurement (what the gate refuses) | | **190** | STOP |
+| of those, new since the last measurement (what the gate refuses) | | **121** | STOP |
 
 Regressions are a defect, not a result:
 
