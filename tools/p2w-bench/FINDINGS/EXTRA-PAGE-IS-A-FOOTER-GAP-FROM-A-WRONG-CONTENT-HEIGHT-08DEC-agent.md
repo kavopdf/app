@@ -3456,3 +3456,78 @@ what is left   whether the writer drops rules, merges them, or splits them - mea
 This is the largest class in the corpus and the first time it has a mechanism instead of a name. The
 remaining question is one comparison of rule geometry on five documents whose renders already exist in
 `/tmp/d5`, and it belongs to the next run.
+
+## The geometry says MERGE, on rules and on text blocks alike
+
+Compared rule geometry rather than counts, on the four documents whose renders exist:
+
+```
+marksheet-university-consolidated   30 -> 27
+   SOURCE only: (91.7, 515.9) (99.7, 504.6) (118.1, 504.6) x2
+   RENDER only: (91.2, 515.9) (100.3, 504.5) (118.0, 503.5) (135.3, 504.5)
+
+mobile-bill                         32 -> 29
+   SOURCE only: (68.5, 510.2) (74.5, 510.2) (92.9, 510.2) x2
+   RENDER only: (68.1, 510.3) (75.3, 509.5) (93.0, 508.5) (110.3, 508.5)
+
+03_stamp_vertical_90deg             19 -> 20
+   positions shift ~0.5 pt, one extra rule appears
+
+marksheet-subject-left-marks-right  16 -> 18
+   positions shift, two extra rules appear
+```
+
+**The source draws the same rule twice at the same y and the render draws it once.** `(92.9, 510.2)`
+appears twice in the source and once in the render; `(118.1, 504.6)` the same. So the "missing" rules
+are coincident rules being collapsed - which is visually harmless, because two identical lines at the
+same y look exactly like one.
+
+And the same thing happens to text blocks. On `mobile-bill`:
+
+```
+SOURCE  34 text blocks   spans at y 42.4, 57.6, 44.8
+RENDER  32 text blocks   spans at y 42.1, 43.7, 44.5, 57.7, 53.7
+```
+
+Two fewer blocks, same content (recall was 100 percent on the document measured end to end). So blocks
+that sit on one baseline are being written as one, which is what `addRowMates` does by design and what
+this file spent an early section trying to build from outside the engine.
+
+## So the displacement class is, on the evidence, mostly a MERGE
+
+```
+text          within 0.02-0.5 pt on every document measured
+text blocks   34 -> 32, 2 merged
+rules         coincident duplicates collapsed, 0.5 pt position drift
+pixels        7.5-7.6 percent differ at >40 on a 100 dpi render
+```
+
+A coincident rule collapsed and a block merged are both **visually correct** and both score as
+difference. That means a large part of the 60-document displacement class may be the metric counting
+correct merges as displacement - not the engine getting the layout wrong.
+
+That is the most consequential thing this file has found, because it changes what "fix the displacement
+class" means: if the merges are right, the fix is in the measurement, not the writer. The way to settle
+it is to look at one of these renders beside its source with eyes rather than pixels - the check this
+file has never done and the one the user asks for every time.
+
+## Handover
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+corpus         244 converted, 243 scored, 147 clean
+classes        none 144 | partly-displaced 35 | wholly-displaced 25 | missing-partly 18 | other 22
+txt            233 clean, 11 failing of 244
+gate           4 sub-percent drifts on scanned documents, 0 class changes, refused
+displacement   text within 0.5 pt; rules and text blocks MERGE; 7.5 percent of pixels differ
+next           LOOK at one render beside its source before changing either the writer or the metric
+```
+
+Three results this session, all measured:
+
+1. `auto` as a default is **59 documents worse** (85 clean against 147) - the page-count lever is a
+   regression on the metric that matters.
+2. The floor fix removes `auto`'s `wps:txbx` cost: rowTw 779.70 -> 566.95, txbx 4 -> 0, every
+   character kept.
+3. The displacement class is a **merge** class on the evidence - text within 0.5 pt, coincident rules
+   collapsed, blocks merged - which may be the metric misreading correct output.
