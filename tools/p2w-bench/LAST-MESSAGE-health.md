@@ -1,19 +1,19 @@
 # P2W Watchdog - Run Report
 
-**10 Dec 2026 · 00:06 IST**
+**10 Dec 2026, watchdog pass**
 
-> Nothing is stopped. All five stages are inside their thresholds, and the corpus moved on both axes
-> that matter yesterday: Google clean 0 to 10, .docx open 100 to 96.
+> **1 stage(s) stopped: fix**
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 2.0 h |
-| matrix | done | 244 of 244 | 2.2 h |
-| classify | superseded |  | 0.2 h |
-| fix | moving | 1 attempt(s) in 3 h | 0.4 h |
-| txt | moving | 233 clean, 11 failing | 2.6 h |
+| measure-google | done | 244 of 244 | 5.5 h |
+| matrix | done | 244 of 244 | 5.8 h |
+| classify | superseded |  | 3.8 h |
+| fix | **stopped** | 0 attempt(s) in 3 h | 1.3 h |
+| txt | moving | 233 clean, 11 failing | 6.1 h |
 
 ## Trend
 
@@ -24,24 +24,18 @@
 | .docx open | 100 | **96** | -4 |
 | .txt failing | 11 | **11** | no change |
 
+## Round
+
+round.py --phase reads fix.
+
 ## What this pass did
 
-* Amended today's trend row. It had been written before the last Google pass landed, so it read
-  lower on both Google columns than the store does; the note in the row records what it replaced.
-  No earlier row was touched.
-* Touched no cron, because this watchdog has no cron tool. A paused or zombie cron cannot be moved
-  by automation from here. The exact calls it would have made are in BLOCKERS.md, item 1. This is a
-  missing tool, not a decision waiting for a person.
-* Left the fix slot alone. ROUND.json holds a claim four minutes older than this read, so it is a run
-  that just started, not a corpse holding the slot. Releasing it would have been the destructive
-  direction on no evidence.
-* Reopen not applicable: the phase is fix, round 1 of 3, so no phase has finished with documents
-  still failing.
+* Read health.py, health.py --stalled, status.py, progress.py and round.py --phase.
+* The fix stage read stopped: the run holding the fixer slot had not spoken for longer than the stale
+  window status.py reads, its verdict was LIKELY DEAD, and it had recorded 0 attempt(s).
+* Ran round.py --release-fixer --force to free that dead claim, with the reason written into
+  BLOCKERS.md. The slot now reads IDLE, so the next scheduled run can claim it.
+* No cron was listed, paused, resumed, deleted or recreated. This watchdog has no cron tool, so a paused
+  or zombie cron cannot be moved by automation. The calls it would have made are in BLOCKERS.md.
+* STEP 4 C does not apply: the phase is fix, not done, so there is nothing to reopen.
 
-## The one flat column
-
-.txt failing is 11 on this row and on the row before it, with the fixer's attempt count at 1 in 3 h.
-The .docx and Google columns moved on the same rows, so this is one axis the class rotation has not
-reached rather than a pipeline that has stopped: classpick ranks by what a class costs in Google, so a
-.txt-only class is never the pick while docx classes are open. Recorded in BLOCKERS.md, item 4, with
-what would overturn it.

@@ -2932,3 +2932,41 @@ flat as well, and then the question is whether a .txt column can carry a cluster
 share an x, measured impossible for this column model on 09 Dec, or whether `classpick.py` should be forced
 to spend attempts on TXT_ classes, which it has not done since 2026-12-07. What would overturn that read: a
 row where .txt failing falls, or a kept attempt in the ledger against a TXT_ class.
+
+## 2026-12-10 03:10 IST, watchdog - nothing stopped, and the txt column is flat with no fixer attempts
+
+This pass read the evidence directly. `health.py` and `health.py --stalled` both exit 0 and print
+"nothing is stopped": measure-google done 244 of 244 at 5.1 h, matrix done 244 of 244 at 5.3 h,
+classify superseded at 3.3 h, fix moving with 0 attempt(s) in 3 h at 0.8 h, txt moving with 233 clean
+and 11 failing at 5.7 h. `round.py --phase` reads fix.
+
+STEP 4 C does not apply: the phase is fix, not done, so there is nothing to reopen.
+
+STEP 4 D applied and was run. At the start of this pass `status.py` showed a claim 32 min old with the
+run started at 00:55, inside the stale window, so no release was made then. Twenty-five minutes later
+the same run had still not spoken, `status.py` returned verdict LIKELY DEAD with the silence past the
+stale window and 0 attempt(s) recorded, and `health.py --stalled` named fix as STOPPED and exited 1.
+A dead run was holding the fixer slot, so:
+
+    python3 tools/p2w-bench/round.py --release-fixer --force
+
+printed "fixer: releasing after 54 minute(s) with 0 attempt(s), FORCED" and "fixer released (forced)".
+`status.py` now returns verdict IDLE, so the next scheduled fixer run can claim the slot without waiting
+for the window. The engine tree was clean before the release and no engine file was touched by it.
+
+No cron was listed, paused, resumed, deleted or recreated. This watchdog has no `cron` tool, so a paused
+or zombie cron cannot be moved by automation. The exact calls it would have made, ids from
+HEALTH-BRIEF's table and not from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+
+and for a zombie, delete then create with the same name, schedule and prompt, then update HEALTH-BRIEF's
+table and this prompt because the id changes. That is a missing tool, not a decision for a person.
+
+**The flat column, with the fixer's attempt count beside it.** `.txt failing` printed 11 on the 2026-12-08
+row and 11 again on the 2026-12-09 row, and the fixer has 0 attempt(s) in 3 h. `.docx open` moved 100 to
+96 on that row, so STEP 5 is not owed yet: something did move. It becomes owed when `.docx open` is flat
+as well. What would overturn this read: a row where `.txt failing` falls, or a kept attempt in the ledger
+against a TXT_ class.
