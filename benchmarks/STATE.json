@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-09T01:09:18",
- "engine": "85f05ff87+d4d9462083",
+ "ran_at": "2026-12-09T02:40:18",
+ "engine": "1b676f5e0",
  "layers": {
   "ground_truth": {
    "status": "pass",
@@ -33,9 +33,9 @@
   }
  },
  "signatures": [
-  "[01:10:59]   content-loss    14 docs  median share@1px  39.4%",
-  "[01:10:59]   displacement    68 docs  median share@1px  29.0%",
-  "[01:10:59]   clean          147 docs  median share@1px   2.6%"
+  "[02:41:09]   content-loss    14 docs  median share@1px  39.4%",
+  "[02:41:09]   displacement    68 docs  median share@1px  29.0%",
+  "[02:41:09]   clean          147 docs  median share@1px   2.6%"
  ],
  "round": 1,
  "ratchet": {
@@ -43,14 +43,7 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [
-   {
-    "document": "600_reviewed_invoice_with_annotations",
-    "was": 49.97,
-    "now": 8.22,
-    "delta": -41.75
-   }
-  ],
+  "improvements": [],
   "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
