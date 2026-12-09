@@ -4493,6 +4493,13 @@ public final class DocxWriter {
      */
     private static void anchorKeepsFlow(Ctx ctx, float placeTopPt, int beforeTw, int lineTw,
                                         String who) {
+        if (System.getProperty("p2w.debugKeeps") != null) {
+            System.err.println("KEEPS who=" + who
+                    + " placeTop=" + String.format(java.util.Locale.ROOT, "%.2f", placeTopPt)
+                    + " beforeTw=" + beforeTw + " lineTw=" + lineTw
+                    + " prevFlowY=" + String.format(java.util.Locale.ROOT, "%.2f", ctx.flowY)
+                    + " mode=" + LINE_MODE);
+        }
         if (!ANCHOR_KEEPS_FLOW) return;
         float y = placeTopPt + beforeTw / (float) TWIPS_PER_PT
                 + LINE_BASE * (lineTw / (float) TWIPS_PER_PT);

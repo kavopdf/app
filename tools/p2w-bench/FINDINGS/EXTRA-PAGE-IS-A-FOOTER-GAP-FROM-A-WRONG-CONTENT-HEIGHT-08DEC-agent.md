@@ -2644,3 +2644,64 @@ with a call counter, and see whether call #101's `top` came from it.
 2. Compare the counter position against resync #101 to see which function produced `top=968.65`.
 3. Only then decide the change. Six patches and six hypotheses have failed here; the two prints have
    both answered in one run each.
+
+## The anchor is a SYMPTOM: the flow is already at 969 before it runs
+
+Added `-Dp2w.debugKeeps` and ran both modes:
+
+```
+exact KEEPS: 0 | auto KEEPS: 2
+
+KEEPS who=flowRow-anchor placeTop=969.15 beforeTw=0 lineTw=10 prevFlowY=969.05 mode=2
+KEEPS who=flowRow-anchor placeTop=909.35 beforeTw=0 lineTw=9  prevFlowY=909.26 mode=2
+```
+
+Two things, both decisive:
+
+1. **`anchorKeepsFlow` never runs under `exact` and runs twice under `auto`.** So the anchor path is
+   taken only when the mode changes - consistent with everything measured so far.
+2. **`prevFlowY` is already 969.05 when the first anchor runs.** The flow had reached 969 pt before
+   any anchor was placed. So the anchor did not move the flow past the page; it arrived after the
+   flow was already there. `anchorKeepsFlow` is a symptom, not the cause.
+
+That closes the third of the three candidates that set `flowY`: `resync` (measured identical through
+call #100), `anchorKeepsFlow` (measured - runs after the overflow), and the row/table path at
+`ctx.flowY = rowEndPt` (line 2457), which is what is left.
+
+## Where the 378 pt jump lives
+
+Put the two measurements together:
+
+```
+resync #100   y = 590.53        (both modes, identical)
+resync #101   top = 968.65      (auto)  /  678.00 (exact)
+KEEPS #1      prevFlowY = 969.05  (auto only)
+```
+
+So between resync #100 and #101 the flow moved 590.53 -> 968.65 under `auto`: **378 pt in one step**,
+while `exact` moved 590.53 -> 678.00: 87.5 pt. Nothing in `resync` and nothing in `anchorKeepsFlow`
+produced that jump, and both are now measured out. The remaining writer of `flowY` is the row/table
+path:
+
+```java
+ctx.flowY = rowEndPt;      // DocxWriter:2457
+```
+
+That is the one thing left to instrument, and it is the same shape of step that has worked four times:
+print `rowEndPt` and the table's geometry there, both modes, and see which table produces 378 pt.
+
+## Status of this file's hypotheses
+
+```
+resync arithmetic        WITHDRAWN - sequences identical to call #100
+anchorKeepsFlow          WITHDRAWN - runs after the overflow, prevFlowY 969.05
+pinning test             WITHDRAWN - debugPin prints nothing
+spendGaps                WITHDRAWN - debugGaps prints spend=false in both modes
+column test              WITHDRAWN - built, 20 paragraphs, still 2 pages
+ZERO_GAP_ANCHOR rule     MEASURED to fire, but on input that is already wrong
+row/table path           NOT YET INSTRUMENTED - this is the next step
+```
+
+Six withdrawn, one measured, one to go. The measured one (`flowRow:3865` as the call site) came from a
+print; all six withdrawn ones came from reading. That is the whole method lesson of this file, and it
+now has six data points behind it instead of one.
