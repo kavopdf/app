@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/43_red_stamp_over_black_text.pdf",
-  "render": "/scratch/tmp/lo-one-n5g11or7/43_red_stamp_over_black_text.pdf",
+  "render": "/scratch/tmp/lo-one-e0ghsdzw/43_red_stamp_over_black_text.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "35_rotation"
   ],
-  "engine": "8b03cf425af2d7f3",
+  "engine": "c0113d357b6d8add",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -256,5 +256,5 @@
   },
   "document": "43_red_stamp_over_black_text",
   "source_file": "/scratch/work/p2w/corpus/43_red_stamp_over_black_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-n5g11or7/43_red_stamp_over_black_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-e0ghsdzw/43_red_stamp_over_black_text.pdf"
 }
