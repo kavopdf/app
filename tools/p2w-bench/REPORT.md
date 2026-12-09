@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-09 16:58
+# Fixer report - 2026-12-09 16:22
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 16:58 → running IST · 18 min**
+**09 Dec 2026 · slot 16:22 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -111,7 +111,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.0 h ago** |
+| Measured | **1.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -126,12 +126,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:58 → running · 18 min |
+| Slot window | 16:22 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **3.0 min** — from 17:13:41, after `corpus-slice: 228 of 228 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **3 min of 4 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 245 |
+| Longest silence | **17.3 min** — from 16:38:47, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **32 min of 49 = 65%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,7 +139,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **4 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 16:58 → running IST · 18 min**
+**09 Dec 2026 · slot 16:22 → running IST · 55 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -108,7 +108,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.0 h ago** |
+| Measured | **1.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -123,12 +123,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:58 → running · 18 min |
+| Slot window | 16:22 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 24 |
-| Longest silence | **3.0 min** — from 17:13:41, after `corpus-slice: 228 of 228 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **3 min of 4 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 245 |
+| Longest silence | **17.3 min** — from 16:38:47, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **32 min of 49 = 65%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,7 +136,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **4 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -155,3 +156,42 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## What this run did, in its own words
+
+The refusal is not the pitch rung. It is `lineRule="exact"`, which Google Docs does not
+implement: it lays its own 12.00 pt line box and charges the whole `w:before` - the pitch - on
+top. Measured through the real Drive round-trip on `313_power_of_attorney`, a document with no
+table in it at all: LibreOffice advances 15.00 pt, Google 26.35 pt, 11.35 pt a line, five lines
+pushed onto a second page. 172 of the 190 refused documents write that construct on more than
+half their paragraphs, and the median refused document overflows by 16 words - one to five
+lines, which is exactly what 11.35 pt a line buys.
+
+That also refutes the attribution in the 10 Dec finding: `fa45d2bad` changed no byte of that
+no-table document, yet it went `ok` -> `page_count_refused` between engine `fcd536d1c5423b13`
+(8 refused) and `7937e17cfa17d32a` (191). A commit that cannot reach a document cannot have
+refused it.
+
+Tried and reverted: the engine's own `-Dp2w.lineRule=auto` as the default, with `autoEm` at
+1.15 and then 1.16. Google went 2 -> 1 page on four of five refused documents probed
+(`313_power_of_attorney` 26.35 -> 15.50 pt pitch, `340_bill_of_lading`, `353_admit_card`,
+`76_devanagari_table`, `19_hanging_indent_txtpos`; `07_stamp_over_table` unchanged). LibreOffice
+went the other way: 181 of 243 documents worse at 1.15, 202 at 1.16, worst
+`legal-indian-court-03` 0.01 -> 93.34. The constant must be the reader's own box and the readers
+disagree - LibreOffice 1.16 em (1.15 -> 15.1 pt advance, 1.16 -> 15.0 exact, 1.20 -> 14.6),
+Google 1.20 em - so no single value is exact in both, and a hundredth of an em a line
+accumulates past the 5 pt tolerance.
+
+Nothing landed on the engine. `RANKING.csv` is unchanged, 0 documents worse, 0 better.
+The finding is committed as
+`tools/p2w-bench/FINDINGS/09DEC-GOOGLE-CHARGES-BEFORE-ON-TOP-OF-ITS-OWN-LINE-fixer.md`, with the
+narrowing the next attempt needs: a per-paragraph test, not a document-wide flag - `auto` only
+where the pitch is at least one full box and `before` really is carrying it, exact everywhere
+the paragraph already sits at a hairline pitch.
+
+**Refusals: 190 at the start, 190 at the end. Google clean 0 of 244.** Nothing was made worse
+either: the engine in the tree is the engine the table was measured on, and `regress.py --check`
+PASSES.
+
+The slot: claimed 16:22, and the `:50` run claimed it again at 17:41 and was alive at the last
+check (beat 7.2 minutes old), so this run released nothing - a quiet slot is not a dead one.
