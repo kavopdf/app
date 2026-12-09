@@ -2705,3 +2705,63 @@ row/table path           NOT YET INSTRUMENTED - this is the next step
 Six withdrawn, one measured, one to go. The measured one (`flowRow:3865` as the call site) came from a
 print; all six withdrawn ones came from reading. That is the whole method lesson of this file, and it
 now has six data points behind it instead of one.
+
+## THE ROOT CAUSE: the table row height is wrong in BOTH modes, in opposite directions
+
+Traced `flowY` to its last writer (`ctx.flowY = rowEndPt`, line 2529) and printed the row height
+itself. Then measured the source's own table band for comparison.
+
+```
+SOURCE table band   589.3 pt   (rules at y=195.9 and y=785.2 on a 841.9 pt page)
+
+EXACT  rowTw        489.05 pt   -> 100.3 pt TOO SHORT
+AUTO   rowTw        779.70 pt   -> 190.4 pt TOO TALL
+```
+
+**Both modes declare a row height that does not match the page, and they miss it in opposite
+directions.** That single fact explains everything this file has been chasing:
+
+- `exact` declares 489.05 for a 589.3 pt band, so the renderer's content overflows the declared row
+  and the document becomes **3 pages** (store record: `pages=3`).
+- `auto` declares 779.70, so the row carries 190 pt of white space, everything below it starts at
+  968.65 instead of 785.2, `ZERO_GAP_ANCHOR` fires on the header and footer rows, and those two
+  lines become `wps:txbx` - which Google rasterises, so their text is lost. It renders **2 pages**.
+
+Measured through Google on this document:
+
+```
+SOURCE  1 page
+EXACT   3 pages   (store record)
+AUTO    2 pages   (round-tripped 09 Dec)
+```
+
+So `auto` is a real improvement here (3 -> 2) and it buys that improvement by over-declaring the row
+and then losing two lines of text. Neither mode is right. **The correct rowTw is ~11786 tw
+(589.3 pt), and the engine produces 9781 or 14966.**
+
+## Why the two modes miss it
+
+`cellTw[c] = flowTwOf(cellXml[c]) + ctx.wrapDebtTotalTw` - the row is as tall as what the cells
+WRITE, by design ("The row is as tall as what the cell WRITES", the comment at that line). But what a
+cell writes is not what the page drew:
+
+- `exact` writes `w:line` as a hairline and the pitch as `w:before`. `flowTwOf` sums those, which
+  comes to 489 pt for a band the page drew 589 pt tall - the cell content is compressed by 100 pt.
+- `auto` writes `w:line="240"` (12 pt) per cell paragraph and floors the `before` at zero. `flowTwOf`
+  sums 12 pt per line, which comes to 779 pt - the cell content is inflated by 190 pt.
+
+The page's own band is the number neither mode reads, and `subTop`/`subBottom` - the band the code
+already has in hand two lines above the cell loop - is exactly that number.
+
+## The fix this points at, and the number it must hit
+
+`rowTw` should be the source's band height (`subBottom - subTop`) when that is larger than what the
+cells write, or a clamp of the two. The target is measured and unambiguous:
+
+```
+rowTw should be ~11786 tw (589.3 pt) for newsletter-3col-header-footer
+today: 9781 tw (exact) or 14966 tw (auto)
+```
+
+That is the next thing to build and measure - and this time the expected output is a number from the
+source, not a guess from the code.

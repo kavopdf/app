@@ -2508,6 +2508,12 @@ public final class DocxWriter {
                         .append(cellXml[c]).append("</w:tc>");
             }
             sb.append("</w:tr>");
+            if (System.getProperty("p2w.debugRow") != null) {
+                System.err.println("ROWHEIGHT rowTw=" + rowTw
+                        + " = " + String.format(java.util.Locale.ROOT, "%.2f", rowTw / (float) TWIPS_PER_PT)
+                        + " pt, rowTop=" + String.format(java.util.Locale.ROOT, "%.2f", rowEndPt)
+                        + " cols=" + n + " mode=" + LINE_MODE);
+            }
             rowEndPt = rowEndPt + rowTw / (float) TWIPS_PER_PT;
         }
         sb.append("</w:tbl>");
@@ -2526,6 +2532,15 @@ public final class DocxWriter {
         // The row is written with hRule="exact" (see the trHeight note above), so its bottom is
         // rowEndPt to the twip and this is not an estimate: it is the same edge afterTablePt
         // already carries, given to the one reader that was looking somewhere else.
+        // WHERE THE ROW PATH PUTS THE FLOW. Measured 08 Dec: -Dp2w.lineRule=auto leaves the flow
+        // 378 pt further down than exact between resync call #100 and #101 on
+        // newsletter-3col-header-footer, and every other writer of flowY is measured out - resync
+        // identical to #100, anchorKeepsFlow running only after the overflow. This is the last one.
+        if (System.getProperty("p2w.debugRow") != null) {
+            System.err.println("ROW flowY " + String.format(java.util.Locale.ROOT, "%.2f", ctx.flowY)
+                    + " -> rowEndPt " + String.format(java.util.Locale.ROOT, "%.2f", rowEndPt)
+                    + " mode=" + LINE_MODE);
+        }
         ctx.flowY = rowEndPt;
         ctx.flowBoxPt = 0f;
         ctx.lastBaseline = -1f;
