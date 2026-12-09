@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 16:22 → running IST · 55 min**
+**09 Dec 2026 · slot 16:58 → running IST · 20 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 16:58 vs TIMELINE.jsonl records the claim at 16:22, so the window was reset and the duration is short |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **75** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+38.99%** — mean 6.71 → 4.10 |
@@ -35,13 +35,42 @@
 | Moved but still open | **48** — improved, not fixed |
 | Classes solved | 0 of 27 clear — 27 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
+| Committed | **10** files in 1 commit(s) from `120a1b5` — ...AGE-COUNT-google-line-excess-budget-09DEC.patch, ...GE-COUNT-IT-DOES-NOT-SCALE-GOOGLES-BOX-agent.md, ATTEMPTS.json, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-LOG.md, RUN.json, TIMELINE.jsonl, TRACE.md |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The only work HARD RULE 0 permits while refusals are above zero is a `[page-count]` row, and
+> refusals read 190 at the claim. This run took `defect-group:page-count` (19 items, attempt 2 of 6).
+>
+> The lever was the 08 Dec measurement that Google lays a 1.18 em line box whatever `w:line` says,
+> so a page the writer measures as fitting renders as two sheets. I taught the existing EX-B page
+> budget that excess and let its squeeze act on it. The LibreOffice leg came back clean - no
+> document worse, the .txt half untouched - and the only gate refusal was a `w:before` rise on four
+> documents that are all already `page_count_refused`.
+>
+> Google refuted it, measured on three of those documents through a real Drive round-trip:
+>
+>     71_invoice_space_aligned_no_rules   1 -> 2 pages, still refused
+>     41_coloured_headings_white_bg       1 -> 2 pages, still refused
+>     041122-Account_Opening_Form         9 -> 19 pages
+>
+> So the change was reverted. The reason is mechanical and it closes this direction: the squeeze
+> scales `w:before` to bring the DECLARED height under the paper, but Google does not lay
+> `w:before + w:line` - it lays its own 1.18 em box, which the squeeze never touches. The height
+> that overflows is not the height the squeeze scales. A clean proxy and a broken page is exactly
+> the trap HARD RULE 0 exists to catch, and here the proxy was clean and Google got worse.
+>
+> What is left, and the only direction the evidence supports, is the one the 08 Dec finding already
+> named: DECLARE the box Google lays (`hairlinePt -> max(4, size * LINE_FACTOR)`, measured 36/42 ->
+> 41/42 and page 2 -> 1 on 41_coloured_headings_white_bg), and build the guard that lets `fitPage`
+> take the overrun before `anchorBox` does, so `marksheet-subject-left-marks-right` and
+> `report-2col-table-spanning-both-columns` stop discharging their overflow as drawings. That guard
+> is still unbuilt and is the next attempt.
 
 ### The run before this one said
 
+>
+>
 > No patch was in hand, so this run spent its slot on the row that opens Google: the 190
 > page-count refusals, which HARD RULE 0 makes the only work until they read zero.
 >
@@ -104,11 +133,13 @@
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.1 h ago** |
+| Measured | **3 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -123,12 +154,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 55 min |
+| Slot window | 16:58 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 245 |
-| Longest silence | **17.3 min** — from 16:38:47, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **32 min of 49 = 65%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 105 |
+| Longest silence | **5.4 min** — from 17:06:20, after `p2w.py: scoring Account_Opening_Form_Fillabl (4 in this pass)` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **10 min of 18 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,8 +167,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **4 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -157,41 +189,38 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-## What this run did, in its own words
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 
-The refusal is not the pitch rung. It is `lineRule="exact"`, which Google Docs does not
-implement: it lays its own 12.00 pt line box and charges the whole `w:before` - the pitch - on
-top. Measured through the real Drive round-trip on `313_power_of_attorney`, a document with no
-table in it at all: LibreOffice advances 15.00 pt, Google 26.35 pt, 11.35 pt a line, five lines
-pushed onto a second page. 172 of the 190 refused documents write that construct on more than
-half their paragraphs, and the median refused document overflows by 16 words - one to five
-lines, which is exactly what 11.35 pt a line buys.
+## What this run did, in numbers
 
-That also refutes the attribution in the 10 Dec finding: `fa45d2bad` changed no byte of that
-no-table document, yet it went `ok` -> `page_count_refused` between engine `fcd536d1c5423b13`
-(8 refused) and `7937e17cfa17d32a` (191). A commit that cannot reach a document cannot have
-refused it.
+| | |
+|---|---|
+| Patches in hand at the start | **1** — the 08 Dec hairline direction, unbuilt |
+| Patches built and measured this run | **1** — `patches/PAGE-COUNT-google-line-excess-budget-09DEC.patch` |
+| Patches that landed | **0** — refuted in Google, reverted; kept as a refuted reference |
+| Rows closed | **0** |
+| Attempts made | **1** — attempt 2 of 6 on `defect-group:page-count` |
+| Rows skipped | **0** — no row was skipped this run |
+| Rows still pending | **305** — of which **224** blocked on a page-count refusal and **52** closeable by a patch |
+| Documents moved (proxy) | **0** |
+| Documents moved (Google) | **0** |
+| Structure | **28** documents failing at least one check, **244** measured |
+| share5 against `RANKING-BASELINE.csv` | **112** of 243 documents differ from the 15 Nov baseline — all inherited, **0** moved this run; mean 6.71 → 4.10 |
+| `.docx` became clean, Google | **0** — and **190** documents are refused on page count, the number this run was told to move |
+| `.txt` became clean | **0** — the .txt half is unchanged (233 clean / 11 failing) |
+| Slot window | **16:58 → 17:24 IST · 26 min** |
 
-Tried and reverted: the engine's own `-Dp2w.lineRule=auto` as the default, with `autoEm` at
-1.15 and then 1.16. Google went 2 -> 1 page on four of five refused documents probed
-(`313_power_of_attorney` 26.35 -> 15.50 pt pitch, `340_bill_of_lading`, `353_admit_card`,
-`76_devanagari_table`, `19_hanging_indent_txtpos`; `07_stamp_over_table` unchanged). LibreOffice
-went the other way: 181 of 243 documents worse at 1.15, 202 at 1.16, worst
-`legal-indian-court-03` 0.01 -> 93.34. The constant must be the reader's own box and the readers
-disagree - LibreOffice 1.16 em (1.15 -> 15.1 pt advance, 1.16 -> 15.0 exact, 1.20 -> 14.6),
-Google 1.20 em - so no single value is exact in both, and a hundredth of an em a line
-accumulates past the 5 pt tolerance.
+## The verdict on the one idea
 
-Nothing landed on the engine. `RANKING.csv` is unchanged, 0 documents worse, 0 better.
-The finding is committed as
-`tools/p2w-bench/FINDINGS/09DEC-GOOGLE-CHARGES-BEFORE-ON-TOP-OF-ITS-OWN-LINE-fixer.md`, with the
-narrowing the next attempt needs: a per-paragraph test, not a document-wide flag - `auto` only
-where the pitch is at least one full box and `before` really is carrying it, exact everywhere
-the paragraph already sits at a hairline pitch.
+**Squeeze the declared page height with Google's 1.18 em box — REFUTED.** It is clean on the
+LibreOffice proxy and wrong in Google on all three documents measured, one of them badly
+(9 pages → 19). The squeeze scales `w:before`; Google lays its own line box and never reads it, so
+the height that overflows is not the height the squeeze can shorten. The patch stays in
+`patches/` marked refuted, and the reasoning is in
+`FINDINGS/09DEC-SQUEEZE-CANNOT-FIX-GOOGLE-PAGE-COUNT-IT-DOES-NOT-SCALE-GOOGLES-BOX-agent.md`.
 
-**Refusals: 190 at the start, 190 at the end. Google clean 0 of 244.** Nothing was made worse
-either: the engine in the tree is the engine the table was measured on, and `regress.py --check`
-PASSES.
-
-The slot: claimed 16:22, and the `:50` run claimed it again at 17:41 and was alive at the last
-check (beat 7.2 minutes old), so this run released nothing - a quiet slot is not a dead one.
+**Refusals did not move: 190 before, 190 after.** The work that was asked for is not done, and the
+honest statement is that this run narrowed the page-count problem rather than solved it: two of the
+three candidate mechanisms are now measured and excluded (`pitch-in-line` costs the pixel leg 147 →
+46; squeeze cannot scale Google's box). The third — declaring the box Google lays, with a guard that
+lets `fitPage` take the overrun before `anchorBox` does — is unbuilt and is the next attempt.

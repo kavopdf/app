@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-09 16:22
+# Fixer report - 2026-12-09 16:58
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 16:22 → running IST · 55 min**
+**09 Dec 2026 · slot 16:58 → running IST · 20 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 16:58 vs TIMELINE.jsonl records the claim at 16:22, so the window was reset and the duration is short |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **75** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+38.99%** — mean 6.71 → 4.10 |
@@ -38,13 +38,42 @@
 | Moved but still open | **48** — improved, not fixed |
 | Classes solved | 0 of 27 clear — 27 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
+| Committed | **10** files in 1 commit(s) from `120a1b5` — ...AGE-COUNT-google-line-excess-budget-09DEC.patch, ...GE-COUNT-IT-DOES-NOT-SCALE-GOOGLES-BOX-agent.md, ATTEMPTS.json, LAST-MESSAGE.md, REPORT.md, ROUND.json, RUN-LOG.md, RUN.json, TIMELINE.jsonl, TRACE.md |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The only work HARD RULE 0 permits while refusals are above zero is a `[page-count]` row, and
+> refusals read 190 at the claim. This run took `defect-group:page-count` (19 items, attempt 2 of 6).
+>
+> The lever was the 08 Dec measurement that Google lays a 1.18 em line box whatever `w:line` says,
+> so a page the writer measures as fitting renders as two sheets. I taught the existing EX-B page
+> budget that excess and let its squeeze act on it. The LibreOffice leg came back clean - no
+> document worse, the .txt half untouched - and the only gate refusal was a `w:before` rise on four
+> documents that are all already `page_count_refused`.
+>
+> Google refuted it, measured on three of those documents through a real Drive round-trip:
+>
+>     71_invoice_space_aligned_no_rules   1 -> 2 pages, still refused
+>     41_coloured_headings_white_bg       1 -> 2 pages, still refused
+>     041122-Account_Opening_Form         9 -> 19 pages
+>
+> So the change was reverted. The reason is mechanical and it closes this direction: the squeeze
+> scales `w:before` to bring the DECLARED height under the paper, but Google does not lay
+> `w:before + w:line` - it lays its own 1.18 em box, which the squeeze never touches. The height
+> that overflows is not the height the squeeze scales. A clean proxy and a broken page is exactly
+> the trap HARD RULE 0 exists to catch, and here the proxy was clean and Google got worse.
+>
+> What is left, and the only direction the evidence supports, is the one the 08 Dec finding already
+> named: DECLARE the box Google lays (`hairlinePt -> max(4, size * LINE_FACTOR)`, measured 36/42 ->
+> 41/42 and page 2 -> 1 on 41_coloured_headings_white_bg), and build the guard that lets `fitPage`
+> take the overrun before `anchorBox` does, so `marksheet-subject-left-marks-right` and
+> `report-2col-table-spanning-both-columns` stop discharging their overflow as drawings. That guard
+> is still unbuilt and is the next attempt.
 
 ### The run before this one said
 
+>
+>
 > No patch was in hand, so this run spent its slot on the row that opens Google: the 190
 > page-count refusals, which HARD RULE 0 makes the only work until they read zero.
 >
@@ -107,11 +136,13 @@
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.1 h ago** |
+| Measured | **3 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -126,12 +157,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 55 min |
+| Slot window | 16:58 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 245 |
-| Longest silence | **17.3 min** — from 16:38:47, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **32 min of 49 = 65%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 105 |
+| Longest silence | **5.4 min** — from 17:06:20, after `p2w.py: scoring Account_Opening_Form_Fillabl (4 in this pass)` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **10 min of 18 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,8 +170,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **44 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **4 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
