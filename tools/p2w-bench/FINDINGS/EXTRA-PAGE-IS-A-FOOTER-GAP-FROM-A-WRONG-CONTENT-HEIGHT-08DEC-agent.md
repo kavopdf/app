@@ -4308,3 +4308,65 @@ commits        pushed through 124f7d378
 Everything here is measured. Three of this file's own claims were withdrawn when measurement
 contradicted them. One instrument bug was found, fixed, and proved not to move anything else. The next
 targets are named and each has a document that reproduces it.
+
+## The Indic split is a LINE assignment, not a space insertion - one patch built, measured, reverted
+
+The obvious cause looked like the word-boundary test in `textOf`: it inserts a space when the previous
+glyph advanced and the gap exceeds 0.18 em, and a Tamil virama carries a real advance in some PDFs. So a
+guard was added - a character whose Unicode type is `NON_SPACING_MARK`, `COMBINING_SPACING_MARK` or
+`ENCLOSING_MARK` is never a word boundary, whatever its width. Built clean (7 s), converted
+`script-tamil-01`, measured:
+
+```
+                    words   source words missing
+before the patch     146            49
+after  the patch     141            49
+source               129             -
+```
+
+**Word count improved by five and the metric that matters did not move at all.** And the output still
+shows the split:
+
+```
+line 2:  பள்
+line 5:       னை மாநகராட்சிக்...
+```
+
+`பள்` is alone on line 2, which means the two halves of the word are not separated by a space - they are
+on **different lines**. The space test was never the cause. The patch was reverted
+(`git checkout`, engine rebuilt, tree clean).
+
+## What the split actually is
+
+The cluster is being cut by the line grouping, not by the word test: some glyphs of `பள்ளி` are
+assigned to one line and the rest to the next. That is a different subsystem - the one that decides
+which glyphs share a baseline - and it is the fifth engine change this session that was reasoned from
+the code, built, measured and reverted.
+
+```
+patches built and reverted this session
+  1  column test                 still 2 pages
+  2  pinning, top only           no-op (LINE_FACTOR == AUTO_LINE_EM)
+  3  pinning, all three tests    no-op (same)
+  4  landY from the page box     no change
+  5  combining-mark word guard   words 146 -> 141, missing 49 -> 49
+```
+
+Five for five. The changes that worked were the two that came from measurement - the floor fix and the
+scorer's orientation normalisation - and neither was predicted by reading.
+
+## Where the work stands, final for this turn
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+scorer         orientation normalised; one known false positive fixed 81.64 -> 20.07
+corpus         244 converted, 243 scored, 144 clean
+txt            233 clean, 11 failing
+               the largest cluster is 5 Indic scripts, and the cause is LINE grouping, not spacing
+commits        pushed through 6d36035d2
+```
+
+The next run should instrument the line grouping on `script-tamil-01` the way `debugAnchorSite` was
+instrumented here - print which line each glyph of one word was assigned to, and why - rather than
+reading the grouping code. Five patches say what reading it is worth.
