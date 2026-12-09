@@ -6035,3 +6035,8 @@
 {"t": 1796856959.8789947, "ist": "04:25:59", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)"}
 {"t": 1796856996.060642, "ist": "04:26:36", "ev": "beat", "d": "score-slice: scoring, 96 s in"}
 {"t": 1796857265.9844437, "ist": "04:31:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796857287.2661939, "ist": "04:31:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796857301.870566, "ist": "04:31:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796857304.709043, "ist": "04:31:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796857322.7608624, "ist": "04:32:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796857325.5825193, "ist": "04:32:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
