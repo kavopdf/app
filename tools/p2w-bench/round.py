@@ -441,6 +441,30 @@ def sh(cmd, timeout=290):
         return 1, str(e)
 
 
+def _engine_diff_of_commit(commit, root):
+    """The sha1 of one commit's engine diff, in the same shape `git diff | sha1sum` gives.
+
+    engine_id() hashes the WORKING diff. A run that measured an uncommitted engine change
+    and then committed it leaves a state file whose identity is "<commit>+<that diff's sha1>"
+    and a tree whose identity is the new commit with no diff. Comparing the two strings is
+    comparing a diff to a commit, so it can only ever say "not measured".
+
+    This returns the committed diff's sha1 in the same form, which is what makes the two
+    comparable: the diff body is everything from the first `diff --git` line, because the
+    working-tree form has no commit header and `git show` does.
+    """
+    try:
+        import subprocess as _sp
+        r = _sp.run(["bash", "-lc",
+                     "git show %s -- app/src/main/java/com/kavopdf/app/engine/ "
+                     "| sed -n '/^diff --git/,$p' | sha1sum" % commit],
+                    cwd=root, capture_output=True, text=True)
+        out = (r.stdout or "").split()
+        return out[0][:10] if out else ""
+    except Exception:
+        return ""
+
+
 def claim(name):
     """Return 0 if this run may proceed, 1 if a previous one is still working.
 
@@ -1084,6 +1108,29 @@ def release(name, force=False):
                 if (_st.get("engine") or "").strip():
                     _have_state = True
                     _kept = (_st.get("engine") or "").strip() == _now
+                    # COMMITTING THE CHANGE IS NOT UN-MEASURING IT.
+                    #
+                    # engine_id() is "last commit touching engine/" plus, when the tree is
+                    # dirty, "+" and the sha1 of the working diff. A run measures its engine
+                    # change while it is UNCOMMITTED - that is the only moment it can, because
+                    # the corpus must be built from the change before the commit that carries
+                    # it - so the state file records "<old-engine-commit>+<diffsha>". The
+                    # moment the run commits that diff, the same source has a new identity:
+                    # "<new-engine-commit>" with a clean tree. The two strings never match and
+                    # _kept stayed False, so --release-fixer would revert a measured, committed,
+                    # passing fix.
+                    #
+                    # Measured 09 Dec: STATE.json held 1b676f5e0+5424e92418 while engine_id()
+                    # read fe6d8f0bc. `git show fe6d8f0bc -- engine/ | sed -n '/^diff --git/,$p'
+                    # | sha1sum` is 5424e92418d65430... - the same diff, now committed. Same
+                    # source, so the measurement still describes this tree.
+                    #
+                    # Only when the tree is CLEAN (_now carries no "+"): a dirty tree has its
+                    # own diff and must be compared as it stands, which is what the line above
+                    # already does.
+                    if not _kept and "+" not in _now and "+" in (_st.get("engine") or ""):
+                        _kept = _engine_diff_of_commit(_now, _root) == \
+                            (_st.get("engine") or "").split("+", 1)[1].strip()
             except Exception:
                 pass
             # THE .TXT HALF HAS ITS OWN STATE RECORD, AND IT IS THE ONLY ONE THAT CAN PROVE A .TXT
