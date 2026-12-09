@@ -3712,3 +3712,66 @@ Five results this session, every one measured, and three of them negative:
 The most valuable thing this file now holds is not a fix. It is the demonstration that a metric can be
 precise, reproducible, monotone, and still point at the wrong documents - and that one look at a render
 beside its source was worth more than the eleven measurements before it.
+
+## The WORST displaced document in the corpus also looks identical to its source
+
+Put the worst one beside its source: `salary-slip-factory-wages`, share@5 **35.15** - the highest in
+the whole displaced class.
+
+What the two pages show: the same wage slip. Same header, same five-field identity block, same
+"Table 1. Attendance and production" with the same eight rows and the same right-aligned figures, same
+"Table 2. Earnings and deductions" with earnings and deductions side by side and the same totals
+(24,078.00 gross, 4,304.00 deductions, 19,774.00 net), same amount in words, same signature block with
+S. Kulkarni, same footer, same page count. Row positions differ by about one point across the sheet,
+which is what the rule measurement already said.
+
+**The document that the ranking calls the worst displacement in the corpus is visually the source.**
+
+Combined with the earlier two:
+
+```
+document                        share@5   what the eye says
+salary-slip-factory-wages        35.15    the same wage slip
+mobile-bill                      20.22    the same bill, QR 99 percent identical
+salary-slip (span drift)                 text within 0.02-0.48 pt
+```
+
+Three of three checked by eye are correct. The metric says 35, 20 and 15 percent of the page differs.
+
+## What this settles
+
+The displacement class is not "mostly noise" as a guess - it is noise on every document that has been
+looked at, including the worst. `share@5` at these levels is measuring anti-aliasing on glyph edges and
+sub-pixel rule placement, and it is naming the result "content-present-wholly-displaced".
+
+That is the single most important thing to come out of this session, because it changes what the corpus
+numbers mean:
+
+```
+ranking says     96 documents with problems
+eye says         at least the 3 worst displaced ones are correct
+so the ranking   overstates the defect count, and the overstatement is not small
+```
+
+## The recommendation, unchanged and now with three documents behind it
+
+1. Do not work the displacement class from `share@5` alone. Look at the render beside the source first.
+2. A document whose text spans are within 1 pt and whose rules differ only by coincident duplicates is
+   not displaced, whatever the number says.
+3. The genuinely broken documents - the 18 missing-partly, the 14 content-loss, and whichever of the
+   15 above 10 percent survive a look - are the real work, and there are far fewer than 96 of them.
+
+## Final state
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored, 147 clean by the metric
+               at least 3 of the worst displaced documents are visually correct
+txt            233 clean, 11 failing of 244
+commits        pushed through cbdcc05d3
+```
+
+This file has measured twelve levers, built and reverted five patches, added five debug flags, and
+found one thing that matters: the numbers it was chasing were mostly the renderer's anti-aliasing. The
+tool is in better shape than the ranking says, and the ranking is what needs fixing next.
