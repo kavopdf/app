@@ -4479,3 +4479,69 @@ and has a debug flag to prove it: `-Dp2w.debugGlyph`.
 Everything in this file is measured. Six engine patches were built and reverted this session; two
 changes landed and both came from measurement. The gate is installed and passing, which it was not when
 the session began.
+
+## FOUND: the virama and the next consonant sit at the SAME x, and a .txt column holds one character
+
+Measured the glyph positions of the split word straight from the page:
+
+```
+'ப'  x=51.10  y=97.00
+'ள'  x=60.99  y=97.00
+'்'  x=74.86  y=97.00      <- virama
+'ள'  x=74.78  y=97.00      <- next consonant, 0.08 pt to the LEFT of the virama
+'ி'  x=88.68  y=97.00
+```
+
+**The virama and the consonant that follows it are drawn at the same x.** `்` at 74.86 and `ள` at
+74.78 - they overlap on the page, which is what a conjunct looks like. The first `ள` is 13.9 pt earlier
+at 60.99, and the vowel sign 13.9 pt later at 88.68.
+
+A .txt line is one character per column. Two glyphs at the same x want the same column. The writer
+cannot put two characters in one column, so it opens a new line - and that is the break, between the
+virama and the consonant, exactly where the output splits:
+
+```
+2: '        பள்'          <- ப ள ்   (x 51.10, 60.99, 74.86)
+3: '           ளி விழா'   <- ள ி      (x 74.78, 88.68)
+```
+
+## The rule, and why it is the right one
+
+A break may not fall between two glyphs that share a column. On a Latin page that never happens - two
+letters never occupy the same x - so the rule costs nothing there. On an Indic page it happens for
+every conjunct, because that is how the script is drawn: the mark is placed back over the consonant it
+belongs to.
+
+So the fix is: when the next glyph's column equals the current column, it belongs to the same cluster -
+write it immediately after, in the same line, and let the line be one character wider than the ruler
+says. That is the same trade the writer already makes elsewhere for a cell whose content is wider than
+its columns ("the only way to keep every character is to write that cell one column past the end of the
+one before it").
+
+## What this session established on the txt side
+
+```
+5 of the 11 failing txt documents are Indic scripts, all t01_word_accuracy + t07_symbol_counts
+the split is at the virama, on a line break
+the virama and the next consonant share an x, which is what a conjunct is
+the .txt writer cannot put two characters in one column and opens a line instead
+```
+
+Three hypotheses were tried before this one and two were withdrawn - the space test (guard built, words
+146 -> 141, metric unmoved, reverted) and the line grouping (the engine's own numbers put both glyphs on
+one baseline). The third is the one the measurements support, and the fix is a column-collision rule in
+the .txt writer, not in the PDF parse.
+
+## State
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook INSTALLED and PASSING
+scorer         orientation normalised, one known false positive fixed 81.64 -> 20.07
+docx           144 clean of 244
+txt            233 clean of 244, 11 failing - 5 Indic, cause now measured
+commits        pushed through bf19a32ed
+```
+
+Everything above is measured. The next run has the mechanism, the two numbers that prove it (x=74.86
+and x=74.78), and the place to fix it.
