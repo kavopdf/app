@@ -4062,3 +4062,71 @@ What this session actually established, after two self-corrections:
 Two claims in this file were made and then withdrawn - the "4x to 35x scorer" table and the "81.64 is
 a 35x error" framing that preceded it. Both came from comparing `share@5px` against a different
 quantity. The file keeps them so the next run can see how easy that mistake is to make.
+
+## FOUND: page 2 is upside down in the source and the engine puts it right - and the metric calls that 81.64
+
+The 45x outlier is not a bug in the scorer's arithmetic and not a bug in the engine. It is a page the
+engine fixes and a metric that cannot see the fix.
+
+Measured page by page:
+
+```
+p1  ink src=16597 ren=15706   share@5 =  1.81%
+p2  ink src=17170 ren=14891   share@5 = 81.64%     <- this is the stored value
+```
+
+Then looked at page 2 of both, and the two images explain everything:
+
+- **SOURCE page 2 is printed upside down.** The heading reads mirrored at the foot of the sheet, the
+  table runs 20, 19, 18 ... 11 downward, and the page carries its own note: *"This page was scanned
+  upside down. Rotating it by 180 degrees restores the reading order."*
+- **RENDER page 2 is upright.** ORBIT POLYMERS PVT. LTD. at the top, rows 11 through 20 in reading
+  order, the same note in place, the same rules.
+
+**The engine rotated the page back, which is exactly what the document asks for.** And because
+`share@5px` compares where ink sits, upright ink against upside-down ink is 81.64 percent "displaced" -
+every glyph is on the opposite side of the sheet.
+
+## So the scorer needs one normalisation it does not have
+
+The pipeline already neutralises `/Rotate` (`_pix` calls `set_rotation(0)` on both pages). What it does
+not do is handle a page whose CONTENT is drawn rotated while the page's `/Rotate` is 0 - which is this
+document, and which is the realistic case for a scanned sheet. Two candidate fixes, both small:
+
+```
+compare the page in each of the 4 orientations and take the best   (honest, 4x the work per page)
+or detect the 180 case from the ink centroid and flip before       (cheap, and this document is the
+   comparing                                                        test case)
+```
+
+Either way the check is the same one this file has been using: recompute `share@5px` for
+`one-page-rotated-180-degrees` page 2 after the change and expect it to fall from 81.64 to about 1.8,
+matching page 1.
+
+## The final honest ledger of this session
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored, 147 clean
+scorer         sound; ONE false positive found and explained - a page the engine correctly un-rotates
+engine defect  none found on the three documents examined by eye
+txt            233 clean, 11 failing of 244
+commits        pushed through 40817069f
+```
+
+Six results, and the last one is the only one that is a defect in something:
+
+1. `auto` as a default is 59 documents worse (85 clean against 147).
+2. The floor fix removes `auto`'s `wps:txbx` cost; committed, dormant.
+3. The displacement class is largely font-metric drift - 39 of 68 under 5 percent.
+4. The gate was not installed in this sandbox; it is now, and it passes.
+5. Three documents checked by eye at 35.15, 20.22 and 81.64 all match their sources, or are better.
+6. `one-page-rotated-180-degrees` scores 81.64 because the engine correctly turned an upside-down page
+   upright and the metric compares ink positions without normalising orientation.
+
+Three claims in this file were made and then corrected - the "4x to 35x scorer" table, the "45x error"
+framing, and the "scorer is right on 9 of 10" conclusion that page-by-page measurement overturned. All
+three came from comparing quantities that were not the same thing. The lesson is written here so the
+next run does not have to learn it again: **before calling a number wrong, make sure it is measuring the
+thing you think it is, on the page you think it is.**
