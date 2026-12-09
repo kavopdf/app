@@ -4812,9 +4812,27 @@ public final class PdfToWord {
                 // than how tall the glyph is; rounding it keeps the grouping stable.
                 float gs = g.sizePt > 0f ? g.sizePt : Math.max(1f, Math.round(g.size));
                 boolean prevAdvances = prev.width > prev.size * 0.05f;
-                if (prevAdvances
+                // THE SAME TEST, ON THE GLYPH THE SPACE WOULD GO BEFORE.
+                //
+                // The comment above states the rule - "a glyph with no advance of its own is
+                // not a word boundary" - but the code only ever asked it of the glyph on the
+                // LEFT. A combining mark is zero-width and is placed over or after the cluster
+                // it belongs to, so the distance measured before it is not a word boundary
+                // either, and a space put there lands INSIDE the word.
+                //
+                // Measured on script-tamil-01 at 11 pt, with the space test instrumented: every
+                // real word gap on the page is an actual space character (width 2.86 pt), and
+                // the only two gaps that produced a space without one were
+                //   [ப] width 9.878 -> [்] width 0.0, gap 5.907
+                //   [ம] width 10.164 -> [்] width 0.0, gap 6.127
+                // - the virama, a zero-width mark. They wrote "இலவசப ்" and "பாடநூல்களும ்"
+                // where the page prints "இலவசப்" and "பாடநூல்களும்". The same test the code
+                // already applies to the left glyph, applied to the right one, removes both.
+                boolean nextAdvances = g.width > g.size * 0.05f;
+                boolean willSpace = prevAdvances && nextAdvances
                         && (gap > gs * 0.18f || gap < -gs * 0.6f)
-                        && !endsWithSpace(sb)) {
+                        && !endsWithSpace(sb);
+                if (willSpace) {
                     sb.append(' ');
                 }
             }

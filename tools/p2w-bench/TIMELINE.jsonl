@@ -4128,3 +4128,8 @@
 {"t": 1796787662.3808343, "ist": "09:11:02", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1796787668.924987, "ist": "09:11:08", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1796787669.4191916, "ist": "09:11:09", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1796787950.7025094, "ist": "09:15:50", "ev": "beat", "d": "p2w.py: scoring hand-note-plain-02 (2 in this pass)"}
+{"t": 1796787953.1020877, "ist": "09:15:53", "ev": "beat", "d": "p2w.py: scoring hand-note-stamp-04 (4 in this pass)"}
+{"t": 1796787955.826912, "ist": "09:15:55", "ev": "beat", "d": "p2w.py: scoring scan-form-shadow-06 (6 in this pass)"}
+{"t": 1796787958.4104378, "ist": "09:15:58", "ev": "beat", "d": "p2w.py: scoring scan-tilted-08 (8 in this pass)"}
+{"t": 1796787960.6154423, "ist": "09:16:00", "ev": "beat", "d": "p2w.py: scoring script-tamil-01 (10 in this pass)"}
