@@ -2822,3 +2822,68 @@ previous claim "exact under-counts"       WITHDRAWN - exact is 10 pt over, essen
 measured now  source band 478.88, exact 489.05, auto 779.70
 next          print one cell's w:spacing under both modes
 ```
+
+## The 290 pt, found in the XML: the paragraphs whose auto `before` floors at zero
+
+`flowTwOf` sums every `w:before` and every `w:line` outside a nested table, so the row height is
+literally the sum of what the cells carry. Grepped the cell spacings out of both builds:
+
+```
+EXACT cells=14 spacing=108
+   ('228','12','exact') x35     -> 240 tw
+   ('0',  '12','exact') x25     ->  12 tw     <- 0.6 pt
+   ('216','12','exact') x25     -> 228 tw
+
+AUTO  cells=14 spacing=108
+   ('0',  '240','auto') x93     -> 240 tw     <- 12 pt
+   ('70', '240','auto') x4
+   ('53', '240','auto') x4
+```
+
+**The same 25 paragraphs that cost 12 tw under `exact` cost 240 tw under `auto`.** 25 x 228 tw = 5700 tw
+= **285 pt**, against the 290.65 pt difference in `rowTw`. That is the 290 pt, found in the file.
+
+The mechanism is the floor in `spacing()`'s auto branch:
+
+```java
+int boxTw = round(AUTO_LINE_EM * max(1, size) * TWIPS_PER_PT);
+long b = (long) beforeTw + lineTw - boxTw;
+if (b < 0) { b = 0; autoFloorHits++; }
+return ... w:before="b" w:line="240" w:lineRule="auto"
+```
+
+A cell paragraph with a small `beforeTw` computes a negative `b`, the floor takes it to 0, and the line
+stays at 240 tw. So the paragraph's cost jumps from `beforeTw + lineTw` (12 tw here) to a full 240 tw.
+Twenty-five of them make the row 285 pt taller than the page drew it.
+
+## What that means, and the one thing it does not explain
+
+`exact`'s rowTw is 489.05 pt against a 478.88 pt band - 10 pt over, essentially right. `auto`'s is
+779.70 - 301 pt over. So on the row height, **`exact` is the correct one and `auto` over-charges the
+floored paragraphs.**
+
+But `auto` renders 2 pages against `exact`'s 3. So a row declared 301 pt too tall renders one page
+fewer than a row declared 10 pt too tall. That is the fact this file cannot yet explain, and it is the
+next question - not the row height.
+
+The most likely shape, stated as a question rather than a claim: `exact` declares 489 pt but its cells
+carry `w:line="12"` with `lineRule="exact"`, which Google does not implement below its own advance - so
+the renderer lays ~11.3 pt per line where the engine declared 0.6, the real cell content is ~450 pt
+against a 489 pt row, and the row is fine; while `auto` declares 779 and the renderer lays ~12 pt per
+line, leaving ~300 pt of white space inside the row. Both would then render one page, and neither does.
+That reasoning does not survive contact with the page counts, so it is written here as a rejected
+candidate, not a finding.
+
+## Where this leaves the work
+
+```
+measured   the 290 pt is 25 floored cell paragraphs at 240 tw instead of 12 tw
+measured   source band 478.88 | exact 489.05 | auto 779.70
+measured   source 1 page | exact 3 pages | auto 2 pages
+unknown    why the row height and the page count move in opposite directions
+next       render both builds and measure the row's ACTUAL height on the page
+```
+
+The next measurement is not in the XML at all: render both builds and measure where the table's bottom
+rule actually lands on each page. That is the number that decides which declared height the renderer
+honoured, and it is one PyMuPDF call on two PDFs that already exist.
