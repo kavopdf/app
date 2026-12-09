@@ -3418,3 +3418,41 @@ Three results this session that were not known when it started:
    missing and drifting 1-2 pt per row.
 
 That is the state a next run inherits, and every number in it is measured.
+
+## The hypothesis, checked on five more: the rule count is wrong on all five, in both directions
+
+The previous section's hypothesis was "the displacement class is a table-rule class". Rendered the
+next five worst `content-present-wholly-displaced` documents and compared their thin-wide rule count
+against the source:
+
+```
+document                             source   render   delta
+table-inside-two-column-page            10        9      -1
+marksheet-university-consolidated       30       27      -3
+03_stamp_vertical_90deg                 19       20      +1
+mobile-bill                             32       29      -3
+marksheet-subject-left-marks-right      16       18      +2
+```
+
+**Five of five are wrong, and not in one direction.** Three lose rules (-1, -3, -3) and two gain them
+(+1, +2). So the class is confirmed to be about the table's rules rather than about text - the text was
+within 0.5 pt on the document measured - but the error is not "rules go missing". It is "the rule set
+does not match the page", and it errs both ways.
+
+That is a more useful statement than the first one. A missing-rule fix would not touch the two
+documents that gain rules; a rule-merge or rule-split in the writer would explain both. The next run
+should compare the rule *positions and spans* rather than the counts, on the two that gain and the
+three that lose, because the pattern in the geometry will say which of the two it is.
+
+## Where this leaves the displacement class
+
+```
+60 documents   35 content-present-partly-displaced, 25 content-present-wholly-displaced
+text           within 0.5 pt on the one measured end to end
+rules          wrong count on 5 of 5, -3 to +2
+what is left   whether the writer drops rules, merges them, or splits them - measure the spans
+```
+
+This is the largest class in the corpus and the first time it has a mechanism instead of a name. The
+remaining question is one comparison of rule geometry on five documents whose renders already exist in
+`/tmp/d5`, and it belongs to the next run.
