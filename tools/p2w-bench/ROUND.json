@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "relay: finding committed and pushed, writing the report",
-  "fixer_doing_since": 1796774831.5843077,
+  "fixer_doing": "gverify: 60 measured; closing LibreOffice backlog",
+  "fixer_doing_since": 1796774884.634958,
   "fixer_engine_at_claim": "7bcfc6ea9",
-  "fixer_last_beat": 1796774831.584308,
+  "fixer_last_beat": 1796774884.6349583,
   "fixer_started": 1796773550.268806,
   "history": [
     {

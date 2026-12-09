@@ -2719,3 +2719,5 @@
 {"t": 1796774913.2780316, "ist": "05:38:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796774932.8913653, "ist": "05:38:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796774935.5414572, "ist": "05:38:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796774583.8985338, "ist": "05:33:03", "ev": "beat", "d": "gverify: staging 60 documents for Google measurement"}
+{"t": 1796774884.6347034, "ist": "05:38:04", "ev": "beat", "d": "gverify: 60 measured; closing LibreOffice backlog"}
