@@ -3224,3 +3224,59 @@ answering their question in one run. What came out of it:
 That is where this file stops. The next run has a lever with a measured value, a fix with a measured
 effect, a cause measured on both renderers, and a gate that needs a baseline brought forward before
 anything else can land.
+
+## DECISIVE: `auto` as the default is corpus-wide WORSE - 85 clean against exact's 144
+
+Every section above judged `-Dp2w.lineRule=auto` on page counts. Measured it corpus-wide today, with
+the floor fix in, and the answer is the opposite of what the page counts said:
+
+```
+                        clean documents (of 243 scored)
+exact (the default)     144
+auto  (as a default)     85        -59 documents
+```
+
+The auto build was made the default, the corpus converted (`engine f08e144e8ceaf4ac`), and the whole
+corpus measured through the same pipeline: 241 of 243 scored, and the classification printed
+
+```
+mixed   24 docs   median share@1px 60.7%
+clean   85 docs   median share@1px 21.0%
+```
+
+**Fifty-nine documents that are clean under `exact` are not clean under `auto`.** The page-count gain
+that this file spent its whole length measuring - 23 of 34 refused documents to the right page count -
+is real and it is bought at a price the page counts could not show: the layout inside those pages
+moves, and `share@1px` rises.
+
+That closes the question. `auto` must not be the default, and the fix that removed its `wps:txbx` cost
+does not change that - it removed one defect from a mode that has a much larger one. The default was
+reverted to `exact` and the corpus re-converted on `8b03cf425af2d7f3`.
+
+## The correction this file owes
+
+Six times in this file a lever was declared good on one measurement and turned out bad on another.
+This is the seventh, and it is the largest: the sentence "23 of 34 refused documents improve, 0 worse,
+0 of 4 passing documents broken" was true of page counts and false of the product. A document that
+reaches the right page count with its content displaced is not an improvement, and the corpus-wide
+clean count is the only number that says so.
+
+The rule that follows is worth more than the finding: **never judge a lever on the check it was
+designed to move.** Measure the whole corpus on the whole check set, or the lever will look good while
+the product gets worse.
+
+## Where the page-count class now stands
+
+```
+the cause       Google charges ~11.3 pt/line where the engine declares 0.6   MEASURED both ends
+the lever       -Dp2w.lineRule=auto: 23 of 34 page counts, -59 corpus clean   REJECTED as a default
+the fix         shrink w:line when the auto floor fires: txbx 4 -> 0         committed, dormant
+the default     exact, unchanged, 144 clean of 244
+what is left    the engine must declare the source's own line pitch per paragraph, not one mode
+                for all of them - that is the change neither `exact` nor `auto` is
+```
+
+The class is not fixed. It is now measured on the only metric that matters - clean documents - and the
+one lever that looked best is the one that makes the product worse. That is a real result, even though
+it is a negative one, and it is the first time this file has had a corpus-wide number for the lever
+rather than a page-count proxy.
