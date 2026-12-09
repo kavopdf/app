@@ -1500,7 +1500,57 @@ public final class DocxWriter {
         sb.append("<w:sectPr>").append(sectPrXml(secW <= 0 ? 595f : secW, secH <= 0 ? 842f : secH, secCols, secGap))
                 .append("</w:sectPr>");
         sb.append("</w:body></w:document>");
-        return sb.toString();
+        String xml = sb.toString();
+        return result.pages.size() == 1 ? foldTopGapIntoMargin(xml) : xml;
+    }
+
+    /**
+     * PAGE ONE HAS NO PRECEDING BREAK, SO ITS TOP GAP IS THE PAGE TOP - AND GOOGLE DROPS IT.
+     *
+     * <p>Google Docs does not charge a {@code w:before} on the first paragraph of the body: the
+     * paragraph is placed at the top of the sheet and the gap is simply not applied, while Word
+     * and LibreOffice charge it. A document whose first block sits 41 pt down the sheet therefore
+     * renders at 41 pt here and at 0 pt there, and every line below inherits the difference. The
+     * corpus carries this as {@code w:before-first-para} and fails {@code 18_displacement} on it
+     * ({@code 72_bank_statement}).
+     *
+     * <p>The gap cannot be moved to a spacer paragraph: a paragraph has a line box with a floor
+     * (0.83 pt at sz=2), and measured over the corpus that floor moved 38 documents up by 0.05 to
+     * 0.70 share5 - a trade the gate refuses, and it is right to. It can be moved to the page's
+     * own top margin instead, which every renderer honours and which is EXACTLY equivalent when
+     * the document has one page: paragraph one starts at top + before either way, and there is no
+     * page two to be moved. So this is applied only when the document is a single page; a
+     * multi-page document keeps its gap where it is, because there the margin would shift every
+     * later page too.
+     */
+    private static String foldTopGapIntoMargin(String xml) {
+        int b = xml.indexOf("<w:body>");
+        if (b < 0) return xml;
+        int at = b + "<w:body>".length();
+        int p = xml.indexOf("<w:p ", at), q = xml.indexOf("<w:p>", at);
+        if (p < 0 || (q >= 0 && q < p)) p = q;
+        if (p < 0 || xml.substring(at, p).indexOf("<w:tbl") >= 0) return xml;
+        int gt = xml.indexOf('>', p);
+        int end = xml.indexOf("</w:pPr>", p);
+        if (gt < 0 || end < 0 || end < gt) return xml;
+        String pPr = xml.substring(gt, end);
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"([1-9]\\d*)\"").matcher(pPr);
+        if (!m.find()) return xml;
+        int before = Integer.parseInt(m.group(1));
+        java.util.regex.Matcher pm = java.util.regex.Pattern
+                .compile("<w:pgMar\\b[^>]*w:top=\"(\\d+)\"").matcher(xml);
+        if (!pm.find()) return xml;
+        int top = Integer.parseInt(pm.group(1));
+        String newMar = pm.group(0).replace("w:top=\"" + pm.group(1) + "\"", "w:top=\"" + (top + before) + "\"");
+        String out = xml.substring(0, pm.start()) + newMar + xml.substring(pm.end());
+        // the paragraph is now placed by the margin; its own gap must be zero or it is charged twice
+        int shift = newMar.length() - pm.group(0).length();
+        int p2 = p + shift;
+        String head = out.substring(0, p2);
+        String tail = out.substring(p2);
+        tail = tail.replaceFirst("w:before=\"" + before + "\"", "w:before=\"0\"");
+        return head + tail;
     }
 
     /**

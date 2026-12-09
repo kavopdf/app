@@ -963,7 +963,8 @@ public final class PdfToWord {
         // The words were not lost - /Contents was hoisted - but they were hoisted to the top
         // of the page, and the ink was lost outright. Read here, once, for every annotation.
         List<String> apDrawn = new ArrayList<>();
-        readAnnotationAppearances(doc, pdPage, page.height, glyphs, rules, apDrawn, report);
+        readAnnotationAppearances(doc, pdPage, page.height, glyphs, rules, apDrawn, report,
+                pageOwn);
 
         // A filled form keeps its answers in the field's /V, never in the content stream, so
         // they are read on every page - not only on a page with no text layer. Without this a
@@ -2328,7 +2329,8 @@ public final class PdfToWord {
      */
     private static void readAnnotationAppearances(PDDocument doc, PDPage pdPage, float pageHeight,
                                                   List<Glyph> glyphs, Rules rules,
-                                                  List<String> drawn, Report report) {
+                                                  List<String> drawn, Report report,
+                                                  String pageOwn) {
         List<PDAnnotation> anns;
         try {
             anns = pdPage.getAnnotations();
@@ -2350,9 +2352,25 @@ public final class PdfToWord {
                 // /AP /N /Yes, the .txt carried neither, and the page's own content stream
                 // holds no tick at all - "3 Class X marksheet" arrived as "Class X mark sheet".
                 if (ann.isHidden()) continue;
+                String fieldValue = null;
                 if (ann instanceof PDAnnotationWidget) {
                     String v = widgetValue(ann);
-                    if (v != null && !v.trim().isEmpty()) continue;
+                    fieldValue = v;
+                    // ONLY WHEN THE PAGE ALSO DRAWS THE VALUE IS THE /V HOIST THE RIGHT COPY.
+                    //
+                    // The /V path below writes a filled field's answer as a paragraph of its
+                    // own with p.top = 0 - the top of the page, with no x. That is right when
+                    // the content stream already draws the same words somewhere on the page
+                    // (the hoist is only a text copy). It is wrong when /V is the ONLY copy:
+                    // then skipping the appearance threw away the one record of where the
+                    // answer sits, and the answer left its box and its label's row.
+                    // Measured on checkbox-acroform-08: /Contents draws "Full name:" and
+                    // "Membership number:" and nothing else; /V holds "Sundar V. Raghavan"
+                    // and "LM-2017-33842", and both came out above the title at y=3.0 and
+                    // 24.0 while their labels sat 38.5 pt lower than the source put them.
+                    if (v != null && !v.trim().isEmpty()
+                            && pageOwn.contains(v.replaceAll("\\s+", " ")
+                                    .toLowerCase(Locale.ROOT))) continue;
                 }
                 PDAppearanceDictionary apd = ann.getAppearance();
                 if (apd == null) continue;
@@ -2408,6 +2426,7 @@ public final class PdfToWord {
                 float rllx = rect.getLowerLeftX(), rlly = rect.getLowerLeftY();
 
                 StringBuilder text = new StringBuilder();
+                int glyphMark = glyphs.size();
                 for (Glyph g : apGlyphs) {
                     if (g.text == null || g.text.isEmpty()) continue;
                     // The scratch page counts x from the box's left edge and y down from its
@@ -2449,20 +2468,74 @@ public final class PdfToWord {
                     // coordinates its appearance draws - so nothing outside a form moves.
                     if (ann instanceof PDAnnotationWidget) {
                         float tol = Math.max(0.9f, g.size * 0.25f);
+                        // A TEXT FIELD'S ANSWER IS SET INSIDE THE FIELD'S BOX, and the label it
+                        // belongs to stands on a baseline the box spans. A 10 pt answer
+                        // centred in an 18 pt box sits 2.6 pt above its label's baseline, and
+                        // a quarter of an em is 2.5 pt: the window missed the one baseline the
+                        // reader sees the answer on by a tenth of a point. So for a text field
+                        // the box is also a window, capped at half its height. Buttons are
+                        // left exactly as they were - their /V is a state name, widgetValue()
+                        // returns null for it, and widening a tick's snap moves 601.
+                        boolean textField = widgetValue(ann) != null;
+                        float boxTop = pageHeight - (rlly + rh), boxBottom = pageHeight - rlly;
                         float best = Float.MAX_VALUE;
                         for (Glyph h : glyphs) {
                             if (h.text == null || h.text.trim().isEmpty()) continue;
                             float d = Math.abs(h.y - g.y);
-                            if (d <= tol && d < best) { best = d; g.y = h.y; }
+                            boolean inBox = textField && d <= rh * 0.5f
+                                    && h.y >= boxTop - 1f && h.y <= boxBottom + 1f;
+                            if ((d <= tol || inBox) && d < best) { best = d; g.y = h.y; }
                         }
                     }
                     glyphs.add(g);
                     text.append(g.text);
                 }
-                if (text.length() > 0) drawn.add(text.toString());
+                // ONLY WHEN THE APPEARANCE DRAWS THE VALUE ITSELF IS IT THE VALUE'S PLACE.
+                //
+                // A generator is free to paint something other than /V - a reformatted date, a
+                // truncated amount, a masked account number. Taking that copy would move the
+                // answer to words the field does not hold, and the /V hoist would then have to
+                // be suppressed to avoid a duplicate, so the document would lose the real value
+                // as well. When the words differ, this appearance is not the value's geometry:
+                // drop the glyphs read from it and let the /V path write the value as before.
+                if (fieldValue != null && !fieldValue.trim().isEmpty()) {
+                    String want = fieldValue.trim().replaceAll("\\s+", " ");
+                    String got = text.toString().replaceAll("\\s+", " ").trim();
+                    if (!got.contains(want)) {
+                        while (glyphs.size() > glyphMark) glyphs.remove(glyphs.size() - 1);
+                        continue;
+                    }
+                }
+                if (text.length() > 0) {
+                    drawn.add(text.toString());
+                    // THE APPEARANCE IS THE COPY THE READER SAW, so /V must not be hoisted
+                    // beside it. A generator may draw a formatted value ("04/12/2024") whose
+                    // text does not equal /V ("2024-12-04"); drawnByAppearance compares words,
+                    // so it would miss that and the answer would appear twice. Adding the raw
+                    // /V here makes the match certain, and only for a text field that actually
+                    // drew something - an empty appearance still falls through to the hoist.
+                    if (fieldValue != null && !fieldValue.trim().isEmpty()) drawn.add(fieldValue);
+                }
 
+                // A TEXT FIELD'S APPEARANCE IS TAKEN FOR ITS TEXT, NOT ITS FRAME.
+                //
+                // The stream also paints the field's own /MK background and border, and those
+                // arrive as floating <w:drawing> rules - the construct Google rasterises on
+                // import and the one google_safe refuses a commit for spreading. The words are
+                // what the reader needs and what 51_field_values asks for; the frame is a
+                // rectangle the page's own content stream usually draws anyway. Measured: with
+                // the frames kept, checkbox-acroform-08 went 44 -> 48 w:drawing and the gate
+                // refused; the value's position is carried by the glyph, not by the frame.
+                // A FIELD'S FRAME IS NOT ITS VALUE. A widget's appearance paints the /MK
+                // background and border as well as its text, and those arrive as floating
+                // <w:drawing> rules - the construct google_safe refuses a commit for spreading.
+                // A button's appearance is a mark with no text (the tick is a filled path), and
+                // it is left exactly as it was; a field that drew words is taken for the words.
+                boolean textFieldDrawn = (ann instanceof PDAnnotationWidget)
+                        && text.length() > 0;
                 float stroke = (sx + sy) / 2f;
                 for (DocxWriter.Shape s : apRules.shapes) {
+                    if (textFieldDrawn) break;
                     float topUp = -s.topPt;              // stored as the negated PDF y
                     s.xPt = rllx + s.xPt * sx;
                     s.topPt = -(rlly + topUp * sy);

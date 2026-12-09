@@ -1,3 +1,4 @@
+| 04 Dec 12:24 | fixer | attempt 46_text_crossing_rule -> lead (0/? moved) |
 | 04 Dec 12:26 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 13:46 | fixer | attempt 18_displacement -> lead (0/2 moved) |
 | 04 Dec 13:55 | fixer | slot claimed - fixer running |
@@ -199,3 +200,4 @@
 | 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
 | 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
 | 09 Dec 05:17 | baseline | slot FORCED released - see INCIDENTS.md for why |
+| 09 Dec 04:56 | fixer | slot claimed - fixer running |

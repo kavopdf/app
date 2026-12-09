@@ -1,22 +1,5 @@
 [
  {
-  "started_ts": 1796511280.5621407,
-  "started": "04:24",
-  "ended_ts": null,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [
-   "gateA-01",
-   "gateB-01"
-  ],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "agents": [
    {
     "goal": "share5 baseline diff",
@@ -832,5 +815,17 @@
   "started": "02:56",
   "started_ts": 1796765167.6697237,
   "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started": "04:56",
+  "started_ts": 1796772374.0081117,
+  "ended": "(never)",
+  "ended_ts": 1796772379.236178,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
  }
 ]
