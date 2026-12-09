@@ -2,19 +2,17 @@
  "name": "checkbox-acroform-08",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T20:05:24",
- "passed": 38,
+ "at": "2026-12-09T05:06:16",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
-  "47_margins",
   "51_field_values"
  ],
  "displacement": {
-  "med_dy": 127.7,
-  "worst_dy": 222.7,
-  "med_dx": -0.5,
+  "med_dy": 99.0,
+  "worst_dy": 194.1,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
@@ -26,206 +24,206 @@
     "n_out": 32,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 222.73,
-    "worst_over_tolerance": 84.85
+    "worst_pt": 194.05,
+    "worst_over_tolerance": 73.92
    }
   ],
   "n_out": 32,
   "out_runs": [
    {
-    "abs_pt": 222.73,
-    "dy": 222.73,
+    "abs_pt": 194.05,
+    "dy": 194.05,
     "size": 7.5,
     "text": "Verified by"
    },
    {
-    "abs_pt": 222.73,
-    "dy": 222.73,
+    "abs_pt": 194.05,
+    "dy": 194.05,
     "size": 7.5,
     "text": "Remarks"
    },
    {
-    "abs_pt": 209.8,
-    "dy": 209.8,
+    "abs_pt": 181.12,
+    "dy": 181.12,
     "size": 7.5,
     "text": "Received by"
    },
    {
-    "abs_pt": 209.8,
-    "dy": 209.8,
+    "abs_pt": 181.12,
+    "dy": 181.12,
     "size": 7.5,
     "text": "Date of receipt"
    },
    {
-    "abs_pt": 197.87,
-    "dy": 197.87,
+    "abs_pt": 169.19,
+    "dy": 169.19,
     "size": 8.5,
     "text": "For office use only - membership cell"
    },
    {
-    "abs_pt": 187.75,
-    "dy": 187.75,
+    "abs_pt": 159.07,
+    "dy": 159.07,
     "size": 10.5,
     "text": "Signature: ______________________"
    },
    {
-    "abs_pt": 187.75,
-    "dy": 187.75,
+    "abs_pt": 159.07,
+    "dy": 159.07,
     "size": 10.5,
     "text": "Date: 04 December 2024"
    },
    {
-    "abs_pt": 175.7,
-    "dy": 175.7,
+    "abs_pt": 147.03,
+    "dy": 147.03,
     "size": 9.5,
     "text": "I confirm that the particulars furnished"
    },
    {
-    "abs_pt": 165.22,
-    "dy": 165.22,
+    "abs_pt": 136.54,
+    "dy": 136.54,
     "size": 10.5,
     "text": "PART 3 - DECLARATION"
    },
    {
-    "abs_pt": 153.27,
-    "dy": 153.27,
+    "abs_pt": 124.59,
+    "dy": 124.59,
     "size": 10.5,
     "text": "Consent to e-mail notices:"
    },
    {
-    "abs_pt": 153.27,
-    "dy": 153.27,
+    "abs_pt": 124.59,
+    "dy": 124.59,
     "size": 10.5,
     "text": "Yes"
    },
    {
-    "abs_pt": 153.27,
-    "dy": 153.27,
+    "abs_pt": 124.59,
+    "dy": 124.59,
     "size": 10.5,
     "text": "No"
    },
    {
-    "abs_pt": 140.49,
-    "dy": 140.49,
+    "abs_pt": 111.82,
+    "dy": 111.82,
     "size": 10.5,
     "text": "Directory listing:"
    },
    {
-    "abs_pt": 140.49,
-    "dy": 140.49,
+    "abs_pt": 111.82,
+    "dy": 111.82,
     "size": 10.5,
     "text": "Include my details"
    },
    {
-    "abs_pt": 140.49,
-    "dy": 140.49,
+    "abs_pt": 111.82,
+    "dy": 111.82,
     "size": 10.5,
     "text": "Do not include"
    },
    {
-    "abs_pt": 127.71,
-    "dy": 127.71,
+    "abs_pt": 99.04,
+    "dy": 99.04,
     "size": 10.5,
     "text": "Payment mode:"
    },
    {
-    "abs_pt": 127.71,
-    "dy": 127.71,
+    "abs_pt": 99.04,
+    "dy": 99.04,
     "size": 10.5,
     "text": "Net banking"
    },
    {
-    "abs_pt": 127.71,
-    "dy": 127.71,
+    "abs_pt": 99.04,
+    "dy": 99.04,
     "size": 10.5,
     "text": "Credit card"
    },
    {
-    "abs_pt": 127.71,
-    "dy": 127.71,
+    "abs_pt": 99.04,
+    "dy": 99.04,
     "size": 10.5,
     "text": "Cheque"
    },
    {
-    "abs_pt": 127.71,
-    "dy": 127.71,
+    "abs_pt": 99.04,
+    "dy": 99.04,
     "size": 10.5,
     "text": "UPI"
    },
    {
-    "abs_pt": 124.23,
-    "dy": -124.23,
-    "size": 10.0,
-    "text": "LM-2017-33842"
-   },
-   {
-    "abs_pt": 114.94,
-    "dy": 114.94,
+    "abs_pt": 86.26,
+    "dy": 86.26,
     "size": 10.5,
     "text": "Renewal period:"
    },
    {
-    "abs_pt": 114.94,
-    "dy": 114.94,
+    "abs_pt": 86.26,
+    "dy": 86.26,
     "size": 10.5,
     "text": "One year"
    },
    {
-    "abs_pt": 114.94,
-    "dy": 114.94,
+    "abs_pt": 86.26,
+    "dy": 86.26,
     "size": 10.5,
     "text": "Two years"
    },
    {
-    "abs_pt": 114.94,
-    "dy": 114.94,
+    "abs_pt": 86.26,
+    "dy": 86.26,
     "size": 10.5,
     "text": "Five years"
    },
    {
-    "abs_pt": 113.66,
-    "dy": -113.66,
-    "size": 10.0,
-    "text": "Sundar V. Raghavan"
-   },
-   {
-    "abs_pt": 102.68,
-    "dy": 102.68,
+    "abs_pt": 74.01,
+    "dy": 74.01,
     "size": 10.5,
     "text": "PART 2 - RENEWAL OPTIONS"
    },
    {
-    "abs_pt": 91.37,
-    "dy": 91.37,
+    "abs_pt": 64.66,
+    "dy": 64.66,
+    "size": 10.0,
+    "text": "LM-2017-33842"
+   },
+   {
+    "abs_pt": 62.06,
+    "dy": 62.06,
     "size": 10.0,
     "text": "Membership number:"
    },
    {
-    "abs_pt": 80.52,
-    "dy": 80.52,
+    "abs_pt": 51.88,
+    "dy": 51.88,
+    "size": 10.0,
+    "text": "Sundar V. Raghavan"
+   },
+   {
+    "abs_pt": 49.28,
+    "dy": 49.28,
     "size": 10.0,
     "text": "Full name:"
    },
    {
-    "abs_pt": 69.56,
-    "dy": 69.56,
+    "abs_pt": 37.03,
+    "dy": 37.03,
     "size": 10.5,
     "text": "PART 1 - MEMBER DETAILS"
    },
    {
-    "abs_pt": 58.24,
-    "dy": 58.24,
+    "abs_pt": 25.71,
+    "dy": 25.71,
     "size": 10.0,
     "text": "Fillable PDF   |   Membership year 2025 "
    },
    {
-    "abs_pt": 46.34,
-    "dy": 46.34,
+    "abs_pt": 13.48,
+    "dy": 13.48,
     "size": 15.0,
     "text": "MEMBERSHIP RENEWAL FORM"
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }
