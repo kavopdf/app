@@ -289,9 +289,22 @@ public final class DocxWriter {
         // the first line stays on its own y; the pitch below it is set by the NEXT
         // paragraph's own before, so nothing else moves.
         if (pageFirst) b += Math.round((1f - LINE_BASE) * (boxTw - lineTw));
-        if (b < 0) { b = 0; autoFloorHits++; }
+        // A PARAGRAPH WHOSE PITCH IS UNDER ONE BOX MUST NOT KEEP A WHOLE BOX.
+        //
+        // Flooring `before` at zero while leaving `w:line="240"` charges the paragraph a full 12 pt
+        // even when the page drew it with no gap of its own - a continuation fragment on the same
+        // baseline. Measured 08 Dec on newsletter-3col-header-footer: 25 cell paragraphs cost 12 tw
+        // under exact and 240 tw here, 25 x 228 tw = 285 pt, which is the whole 290.65 pt by which
+        // rowTw (779.70) overshot the page's own 478.88 pt band and pushed the flow past the sheet.
+        // So when the floor fires, the line shrinks to the pitch the page actually drew.
+        int lineOut = 240;
+        if (b < 0) {
+            lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);
+            b = 0;
+            autoFloorHits++;
+        }
         return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
-                + b + "\" w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/>";
+                + b + "\" w:after=\"0\" w:line=\"" + lineOut + "\" w:lineRule=\"auto\"/>";
     }
 
     /** How many paragraphs the auto construct could not place without a floor. */

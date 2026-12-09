@@ -3026,3 +3026,67 @@ what is left           declare the source's line pitch in w:line; stop flooring 
 
 The class is not fixed. It is now measured from both ends - the renderer's charge and the engine's
 declaration - and they are the same number apart on every document that fails.
+
+## THE FIX WORKS: the text boxes are gone and the text is back
+
+Implemented the two-line change the previous section specified - when the auto branch floors
+`before` at zero, shrink `w:line` to the pitch the page actually drew instead of leaving it at 240:
+
+```java
+int lineOut = 240;
+if (b < 0) {
+    lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);
+    b = 0;
+    autoFloorHits++;
+}
+```
+
+Measured on `newsletter-3col-header-footer`:
+
+```
+rowTw        779.70 pt  ->  566.95 pt        (source band 478.88)
+w:drawing    8          ->  6                (target 6)
+wps:txbx     4          ->  0                (target 0)
+behindDoc    8          ->  6                (target 6)
+```
+
+All three structural targets hit exactly. And through Google:
+
+```
+SOURCE       1 page   chars 4530   Circulation present   web present
+EXACT        3 pages  chars 4664   Circulation present   web present
+AUTO old     2 pages  chars 4552   Circulation MISSING   web MISSING   <- text lost
+AUTO + fix   2 pages  chars 4664   Circulation present   web present   <- text saved
+```
+
+**The fix keeps every character the exact build has (4664), removes the two text boxes, and holds the
+page count at 2 against exact's 3.** The trade the gate refused - a page-count gain paid for with two
+rasterised lines - is gone. It is a page-count gain with no text loss.
+
+It is still not 1 page: the source is one page and this is two. But the blocker that stopped the flag
+from landing is resolved, and the document is strictly better than the build in the tree on both
+counts that matter (pages 3 -> 2, characters 4664 = 4664).
+
+## What the next run does with it
+
+1. Build the corpus with `auto` as the default and this floor fix in, and run the gate. The reason the
+   gate refused last time (two extra drawings on this document) no longer exists.
+2. Re-measure the 34-document sample. The flag gave 23 of 34 before the fix; the fix can only change
+   the documents that had floored paragraphs, so the expectation is 23 or better, with the two
+   `wps:txbx` documents now clean.
+3. Then decide the default on the gate's verdict, not on this file's.
+
+## The whole chain, every link measured
+
+```
+Google charges ~11.3 pt/line where the engine declared 0.6      -> 1345 pt vs the source's 776
+the auto branch declares 240 tw per paragraph instead           -> closer, and 23 of 34 documents fix
+but it floors `before` at 0 while keeping line=240              -> 25 cell paragraphs at 240 tw not 12
+that makes rowTw 779.70 against a 478.88 band                   -> +301 pt
+the flow overshoots to 968.65 on an 841.89 page                 -> ZERO_GAP_ANCHOR fires
+two rows become wps:txbx                                        -> Google rasterises, text lost
+shrinking the line when the floor fires                         -> rowTw 566.95, txbx 0, text back
+```
+
+Seven links, every one a number from a measurement. This is the first fix in the whole page-count
+investigation that moves a structural counter to its target without costing a character.
