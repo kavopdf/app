@@ -1316,6 +1316,11 @@
   "last_attempt": "2026-12-09T00:06Z",
   "state": "open"
  },
+ "defect-group-big:ocr": {
+  "attempts": 1,
+  "last_attempt": "2026-12-09T02:53Z",
+  "state": "open"
+ },
  "open:364_event_ticket": {
   "attempts": 1,
   "last_attempt": "2026-12-08T21:55Z",

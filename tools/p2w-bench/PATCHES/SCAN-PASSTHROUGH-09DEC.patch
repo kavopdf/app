@@ -1,0 +1,40 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index a8426afac..89f25bfb1 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -1035,7 +1035,24 @@ public final class PdfToWord {
+                 } catch (Throwable ignored) {
+                 }
+             }
+-            if (ocrText != null && !ocrText.trim().isEmpty()) {
++            // A SCAN IS ITS OWN TEXT. When the page carries ONE picture that covers the sheet, the
++            // OCR text is a second printing of the same page: it is laid into the flow at the top
++            // of the sheet and runs over the scan, so the reader sees OCR noise on top of the
++            // receipt instead of the receipt. Measured 09 Dec on scan-receipt-07: the .docx holds a
++            // 2481x3507 image at exactly the page box AND 14 paragraphs of OCR text; the render
++            // carries 12652 px of ink the source has no counterpart for (invent5 99.91) against a
++            // source whose darkest pixel is 63/255 - there is no text on that page to be read.
++            // The picture is the page; nothing is added on top of it.
++            boolean scanPage = false;
++            if (rules != null) {
++                for (DocxWriter.Picture pic : rules.pictures) {
++                    if (pic.wPt >= 0.9f * page.width && pic.hPt >= 0.9f * page.height) {
++                        scanPage = true;
++                        break;
++                    }
++                }
++            }
++            if (ocrText != null && !ocrText.trim().isEmpty() && !scanPage) {
+                 page.ocr = true;
+                 report.ocrPages++;
+                 for (String block : ocrText.split("\\n\\s*\\n")) {
+@@ -1047,6 +1064,9 @@ public final class PdfToWord {
+                     page.blocks.add(p);
+                     report.paragraphs++;
+                 }
++            } else if (scanPage) {
++                report.notes.add("page " + (index + 1)
++                        + " is one full-page picture; its OCR text is not laid over the scan");
+             } else if (!readAnnotations) {
+                 // Only a page that produced nothing at all is skipped. A page read from its
+                 // annotations has text and must not be reported as empty.
