@@ -1,19 +1,24 @@
 {
   "source": "/scratch/work/p2w/corpus/table-of-contents-dot-leaders.pdf",
-  "render": "/scratch/tmp/lo-one-gvn887g1/table-of-contents-dot-leaders.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-j0w9zw2r/table-of-contents-dot-leaders.pdf",
+  "passed": 35,
   "total": 42,
   "failed": [
+    "01_page_count",
+    "18_displacement",
+    "23_line_pitch",
+    "44_header_footer",
     "47_margins",
+    "55_orientation_mix",
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
-      "render": 1,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "04_chars_missing": {
       "source": 0,
@@ -47,28 +52,281 @@
     },
     "17_matched_runs": {
       "source": 76,
-      "render": 76,
+      "render": 74,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 1.2,
+        "med_dy": 71.2,
+        "worst_dy": 147.7,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 76,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 74,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 74,
+            "n_out": 70,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 147.74,
+            "worst_over_tolerance": 51.03
+          }
+        ],
+        "n_out": 70,
+        "out_runs": [
+          {
+            "abs_pt": 147.74,
+            "dy": 147.74,
+            "size": 10.4,
+            "text": "144"
+          },
+          {
+            "abs_pt": 141.94,
+            "dy": 141.94,
+            "size": 10.4,
+            "text": "Shareholder information and investor gri"
+          },
+          {
+            "abs_pt": 141.94,
+            "dy": 141.94,
+            "size": 10.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 137.64,
+            "dy": 137.64,
+            "size": 10.4,
+            "text": "141"
+          },
+          {
+            "abs_pt": 135.74,
+            "dy": 135.74,
+            "size": 7.6,
+            "text": "11"
+          },
+          {
+            "abs_pt": 131.84,
+            "dy": 131.84,
+            "size": 10.4,
+            "text": "Five year financial highlights"
+          },
+          {
+            "abs_pt": 131.84,
+            "dy": 131.84,
+            "size": 10.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 127.54,
+            "dy": 127.54,
+            "size": 10.4,
+            "text": "132"
+          },
+          {
+            "abs_pt": 125.64,
+            "dy": 125.64,
+            "size": 7.6,
+            "text": "10"
+          },
+          {
+            "abs_pt": 121.74,
+            "dy": 121.74,
+            "size": 10.4,
+            "text": "Notice of the annual general meeting"
+          },
+          {
+            "abs_pt": 121.74,
+            "dy": 121.74,
+            "size": 10.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 117.44,
+            "dy": 117.44,
+            "size": 10.4,
+            "text": "108"
+          },
+          {
+            "abs_pt": 115.54,
+            "dy": 115.54,
+            "size": 7.6,
+            "text": "09"
+          },
+          {
+            "abs_pt": 111.64,
+            "dy": 111.64,
+            "size": 10.4,
+            "text": "Consolidated financial statements"
+          },
+          {
+            "abs_pt": 111.64,
+            "dy": 111.64,
+            "size": 10.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 106.84,
+            "dy": 106.84,
+            "size": 9.4,
+            "text": "71"
+          },
+          {
+            "abs_pt": 105.44,
+            "dy": 105.44,
+            "size": 7.6,
+            "text": "08"
+          },
+          {
+            "abs_pt": 102.74,
+            "dy": 102.74,
+            "size": 9.4,
+            "text": "69"
+          },
+          {
+            "abs_pt": 100.74,
+            "dy": 100.74,
+            "size": 9.4,
+            "text": "Notes to the financial statements"
+          },
+          {
+            "abs_pt": 100.74,
+            "dy": 100.74,
+            "size": 9.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 98.74,
+            "dy": 98.74,
+            "size": 9.4,
+            "text": "67"
+          },
+          {
+            "abs_pt": 96.74,
+            "dy": 96.74,
+            "size": 9.4,
+            "text": "Cash flow statement"
+          },
+          {
+            "abs_pt": 96.74,
+            "dy": 96.74,
+            "size": 9.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 94.64,
+            "dy": 94.64,
+            "size": 9.4,
+            "text": "66"
+          },
+          {
+            "abs_pt": 92.64,
+            "dy": 92.64,
+            "size": 9.4,
+            "text": "Statement of profit and loss"
+          },
+          {
+            "abs_pt": 92.64,
+            "dy": 92.64,
+            "size": 9.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 90.64,
+            "dy": 90.64,
+            "size": 9.4,
+            "text": "59"
+          },
+          {
+            "abs_pt": 88.64,
+            "dy": 88.64,
+            "size": 9.4,
+            "text": "Balance sheet"
+          },
+          {
+            "abs_pt": 88.64,
+            "dy": 88.64,
+            "size": 9.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 87.04,
+            "dy": 87.04,
+            "size": 10.4,
+            "text": "58"
+          },
+          {
+            "abs_pt": 84.54,
+            "dy": 84.54,
+            "size": 9.4,
+            "text": "Independent auditor\u2019s report"
+          },
+          {
+            "abs_pt": 84.54,
+            "dy": 84.54,
+            "size": 9.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 81.34,
+            "dy": 81.34,
+            "size": 10.4,
+            "text": "Standalone financial statements"
+          },
+          {
+            "abs_pt": 81.34,
+            "dy": 81.34,
+            "size": 10.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 76.94,
+            "dy": 76.94,
+            "size": 10.4,
+            "text": "47"
+          },
+          {
+            "abs_pt": 75.14,
+            "dy": 75.14,
+            "size": 7.6,
+            "text": "07"
+          },
+          {
+            "abs_pt": 71.24,
+            "dy": 71.24,
+            "size": 10.4,
+            "text": "Business responsibility and sustainabili"
+          },
+          {
+            "abs_pt": 71.24,
+            "dy": 71.24,
+            "size": 10.4,
+            "text": ". . . . . . . . . . . . . . . . . . . . "
+          },
+          {
+            "abs_pt": 66.84,
+            "dy": 66.84,
+            "size": 10.4,
+            "text": "33"
+          },
+          {
+            "abs_pt": 65.04,
+            "dy": 65.04,
+            "size": 7.6,
+            "text": "06"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 25.0,
-      "render": 25.0,
-      "ok": true
+      "render": 36.1,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 0,
@@ -102,7 +360,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 100,
+      "render": 99,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -160,8 +418,8 @@
     },
     "44_header_footer": {
       "source": 4,
-      "render": 4,
-      "ok": true
+      "render": 3,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -227,9 +485,9 @@
       ],
       "render": [
         0,
-        1
+        2
       ],
-      "ok": true
+      "ok": false
     },
     "59_shape_anchor": {
       "source": 0,
@@ -237,8 +495,8 @@
       "ok": true
     },
     "60_text_column_right_edge": {
-      "source": 1,
-      "render": 0,
+      "source": 0,
+      "render": 1,
       "ok": false
     },
     "61_blank_not_filled": {
@@ -263,5 +521,5 @@
   },
   "document": "table-of-contents-dot-leaders",
   "source_file": "/scratch/work/p2w/corpus/table-of-contents-dot-leaders.pdf",
-  "render_file": "/scratch/tmp/lo-one-gvn887g1/table-of-contents-dot-leaders.pdf"
+  "render_file": "/scratch/tmp/lo-one-j0w9zw2r/table-of-contents-dot-leaders.pdf"
 }

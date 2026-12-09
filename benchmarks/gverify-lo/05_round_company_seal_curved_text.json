@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/05_round_company_seal_curved_text.pdf",
-  "render": "/scratch/tmp/lo-one-annq8se9/05_round_company_seal_curved_text.pdf",
+  "render": "/scratch/tmp/lo-one-s3cuxe3l/05_round_company_seal_curved_text.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.9,
+        "med_dy": -1.8,
+        "worst_dy": 2.6,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 81,
@@ -256,5 +256,5 @@
   },
   "document": "05_round_company_seal_curved_text",
   "source_file": "/scratch/work/p2w/corpus/05_round_company_seal_curved_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-annq8se9/05_round_company_seal_curved_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-s3cuxe3l/05_round_company_seal_curved_text.pdf"
 }

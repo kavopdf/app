@@ -1,16 +1,17 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-pnjhw2oh/one-page-rotated-180-degrees.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-o720blpf/one-page-rotated-180-degrees.pdf",
+  "passed": 41,
   "total": 47,
   "failed": [
+    "18_displacement",
     "43_within_10pt_x",
     "59_shape_anchor",
     "60_text_column_right_edge",
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,17 +56,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.8,
+        "med_dy": -1.7,
+        "worst_dy": 6.2,
         "med_dx": 0.2,
-        "bad_pages": [],
+        "bad_pages": [
+          1
+        ],
         "runs_matched": 122,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 2,
+            "runs": 61,
+            "n_out": 45,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 6.25,
+            "worst_over_tolerance": 2.41
+          }
+        ],
+        "n_out": 45,
+        "out_runs": [
+          {
+            "abs_pt": 6.25,
+            "dy": -6.25,
+            "size": 7.4,
+            "text": "20"
+          },
+          {
+            "abs_pt": 6.25,
+            "dy": -6.25,
+            "size": 7.4,
+            "text": "Corrective actions closed within 30 days"
+          },
+          {
+            "abs_pt": 6.25,
+            "dy": -6.25,
+            "size": 7.4,
+            "text": "SOP-15.1"
+          },
+          {
+            "abs_pt": 6.25,
+            "dy": -6.25,
+            "size": 7.4,
+            "text": "Two actions open beyond 30 days"
+          },
+          {
+            "abs_pt": 6.25,
+            "dy": -6.25,
+            "size": 7.4,
+            "text": "Major"
+          },
+          {
+            "abs_pt": 5.85,
+            "dy": -5.85,
+            "size": 7.4,
+            "text": "19"
+          },
+          {
+            "abs_pt": 5.85,
+            "dy": -5.85,
+            "size": 7.4,
+            "text": "Calibration of gauges within schedule"
+          },
+          {
+            "abs_pt": 5.85,
+            "dy": -5.85,
+            "size": 7.4,
+            "text": "SOP-14.5"
+          },
+          {
+            "abs_pt": 5.85,
+            "dy": -5.85,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 5.85,
+            "dy": -5.85,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.4,
+            "text": "18"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.4,
+            "text": "Operator training records current"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.4,
+            "text": "SOP-14.2"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.4,
+            "text": "Three overdue"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.4,
+            "text": "Minor"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.4,
+            "text": "17"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.4,
+            "text": "Rejection analysis for the top three def"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.4,
+            "text": "SOP-13.1"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "16"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "Daily production meeting held"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "SOP-12.6"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 4.45,
+            "dy": -4.45,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 7.4,
+            "text": "15"
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 7.4,
+            "text": "Downtime reasons captured in the log"
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 7.4,
+            "text": "SOP-12.4"
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 7.4,
+            "text": "Partly filled"
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 7.4,
+            "text": "Minor"
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 7.4,
+            "text": "14"
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 7.4,
+            "text": "Changeover time recorded for each batch"
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 7.4,
+            "text": "SOP-12.2"
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 3.55,
+            "dy": -3.55,
+            "size": 7.4,
+            "text": "OK"
+          },
+          {
+            "abs_pt": 3.15,
+            "dy": -3.15,
+            "size": 7.4,
+            "text": "13"
+          },
+          {
+            "abs_pt": 3.15,
+            "dy": -3.15,
+            "size": 7.4,
+            "text": "Material availability confirmed before r"
+          },
+          {
+            "abs_pt": 3.15,
+            "dy": -3.15,
+            "size": 7.4,
+            "text": "SOP-11.5"
+          },
+          {
+            "abs_pt": 3.15,
+            "dy": -3.15,
+            "size": 7.4,
+            "text": "Compliant"
+          },
+          {
+            "abs_pt": 3.15,
+            "dy": -3.15,
+            "size": 7.4,
+            "text": "OK"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -285,5 +539,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-pnjhw2oh/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-o720blpf/one-page-rotated-180-degrees.pdf"
 }

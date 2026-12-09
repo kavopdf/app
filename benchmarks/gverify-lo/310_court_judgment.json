@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/310_court_judgment.pdf",
-  "render": "/scratch/tmp/lo-one-2upn0lrh/310_court_judgment.pdf",
+  "render": "/scratch/tmp/lo-one-a21b5dvm/310_court_judgment.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 0.2,
+        "med_dy": 0.4,
+        "worst_dy": 2.6,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 30,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 16.0,
-      "render": 16.1,
+      "render": 16.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +254,5 @@
   },
   "document": "310_court_judgment",
   "source_file": "/scratch/work/p2w/corpus/310_court_judgment.pdf",
-  "render_file": "/scratch/tmp/lo-one-2upn0lrh/310_court_judgment.pdf"
+  "render_file": "/scratch/tmp/lo-one-a21b5dvm/310_court_judgment.pdf"
 }

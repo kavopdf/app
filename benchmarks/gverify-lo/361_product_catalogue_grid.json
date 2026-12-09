@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/361_product_catalogue_grid.pdf",
-  "render": "/scratch/tmp/lo-one-z17l_3hr/361_product_catalogue_grid.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-j2o_vatc/361_product_catalogue_grid.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,113 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.0,
+        "med_dy": 2.4,
+        "worst_dy": 2.9,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 33,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 33,
+            "n_out": 13,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 2.9,
+            "worst_over_tolerance": 1.27
+          }
+        ],
+        "n_out": 13,
+        "out_runs": [
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.5,
+            "text": "Min order: 10 units"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.5,
+            "text": "Min order: 10 units"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.5,
+            "text": "Min order: 10 units"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.5,
+            "text": "Min order: 10 units"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.5,
+            "text": "Min order: 10 units"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": 2.9,
+            "size": 6.5,
+            "text": "Min order: 10 units"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 6.5,
+            "text": "Code BW-500"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 6.5,
+            "text": "Code SF-2300"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 6.5,
+            "text": "Code CC-5440"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 6.5,
+            "text": "Code PT-4865"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 6.5,
+            "text": "Code WP-1210"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 6.5,
+            "text": "Code PC-1214"
+          },
+          {
+            "abs_pt": 2.42,
+            "dy": 2.42,
+            "size": 6.5,
+            "text": "Meridian Industrial Supplies Pvt Ltd | P"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.0,
+      "render": 17.8,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +347,5 @@
   },
   "document": "361_product_catalogue_grid",
   "source_file": "/scratch/work/p2w/corpus/361_product_catalogue_grid.pdf",
-  "render_file": "/scratch/tmp/lo-one-z17l_3hr/361_product_catalogue_grid.pdf"
+  "render_file": "/scratch/tmp/lo-one-j2o_vatc/361_product_catalogue_grid.pdf"
 }

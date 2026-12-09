@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-waac_1ra/351_omr_answer_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-2okz157_/351_omr_answer_sheet.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -0.7,
-        "worst_dy": 0.7,
+        "med_dy": -0.3,
+        "worst_dy": 2.0,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 66,
@@ -254,5 +254,5 @@
   },
   "document": "351_omr_answer_sheet",
   "source_file": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-waac_1ra/351_omr_answer_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-2okz157_/351_omr_answer_sheet.pdf"
 }

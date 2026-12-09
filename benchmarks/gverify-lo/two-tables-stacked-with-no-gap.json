@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render": "/scratch/tmp/lo-one-xq_lz5sz/two-tables-stacked-with-no-gap.pdf",
+  "render": "/scratch/tmp/lo-one-w_nql91k/two-tables-stacked-with-no-gap.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,7 +53,7 @@
       "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 0.9,
+        "worst_dy": 2.6,
         "med_dx": 0.6,
         "bad_pages": [],
         "runs_matched": 72,
@@ -279,5 +279,5 @@
   },
   "document": "two-tables-stacked-with-no-gap",
   "source_file": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render_file": "/scratch/tmp/lo-one-xq_lz5sz/two-tables-stacked-with-no-gap.pdf"
+  "render_file": "/scratch/tmp/lo-one-w_nql91k/two-tables-stacked-with-no-gap.pdf"
 }

@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-n9pjhmvk/22_invoice_four_columns_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-ty5_uqj0/22_invoice_four_columns_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 1.9,
-        "worst_dy": 2.4,
+        "med_dy": 2.0,
+        "worst_dy": 2.7,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 71,
@@ -119,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 8,
+      "render": 4,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +254,5 @@
   },
   "document": "22_invoice_four_columns_txtpos",
   "source_file": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-n9pjhmvk/22_invoice_four_columns_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-ty5_uqj0/22_invoice_four_columns_txtpos.pdf"
 }

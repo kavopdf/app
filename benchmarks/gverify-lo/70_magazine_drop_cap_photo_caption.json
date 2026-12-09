@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render": "/scratch/tmp/lo-one-utsphcy6/70_magazine_drop_cap_photo_caption.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-kei9ac9j/70_magazine_drop_cap_photo_caption.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,155 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.6,
+        "med_dy": 15.0,
+        "worst_dy": 17.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 24,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 24,
+            "n_out": 20,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 17.3,
+            "worst_over_tolerance": 6.14
+          }
+        ],
+        "n_out": 20,
+        "out_runs": [
+          {
+            "abs_pt": 17.3,
+            "dy": 17.3,
+            "size": 9.2,
+            "text": "list of gangs and the plots assigned to "
+          },
+          {
+            "abs_pt": 16.91,
+            "dy": 16.91,
+            "size": 9.2,
+            "text": "made over each plot, eight days apart, a"
+          },
+          {
+            "abs_pt": 16.61,
+            "dy": 16.61,
+            "size": 34.0,
+            "text": "T"
+          },
+          {
+            "abs_pt": 16.61,
+            "dy": 16.61,
+            "size": 9.2,
+            "text": "cherry is taken."
+          },
+          {
+            "abs_pt": 16.41,
+            "dy": 16.41,
+            "size": 9.2,
+            "text": "The pickers are paid by the basket, and "
+          },
+          {
+            "abs_pt": 16.12,
+            "dy": 16.12,
+            "size": 7.5,
+            "text": "Pickers begin at half past five, while t"
+          },
+          {
+            "abs_pt": 16.12,
+            "dy": 16.12,
+            "size": 9.2,
+            "text": "count in a notebook that is checked agai"
+          },
+          {
+            "abs_pt": 16.03,
+            "dy": 16.03,
+            "size": 7.5,
+            "text": "valley and the cherry is firm from the n"
+          },
+          {
+            "abs_pt": 15.93,
+            "dy": 15.93,
+            "size": 9.2,
+            "text": "day."
+          },
+          {
+            "abs_pt": 15.51,
+            "dy": 15.51,
+            "size": 9.2,
+            "text": "The pulping house runs from six in the e"
+          },
+          {
+            "abs_pt": 15.22,
+            "dy": 15.22,
+            "size": 9.2,
+            "text": "light fruit, pulped on the disc pulper, "
+          },
+          {
+            "abs_pt": 15.01,
+            "dy": 15.01,
+            "size": 8.0,
+            "text": "A drop capital opens the article\u037e the ph"
+          },
+          {
+            "abs_pt": 15.01,
+            "dy": 15.01,
+            "size": 9.2,
+            "text": "By the middle of January the beds are fu"
+          },
+          {
+            "abs_pt": 15.01,
+            "dy": 15.01,
+            "size": 8.0,
+            "text": "Malnad Estates  \u2022  Sakleshpur, Hassan di"
+          },
+          {
+            "abs_pt": 15.01,
+            "dy": 15.01,
+            "size": 7.5,
+            "text": "Malnad  \u2022  Quarterly letter  \u2022  Winter 2"
+          },
+          {
+            "abs_pt": 15.01,
+            "dy": 15.01,
+            "size": 7.5,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 14.82,
+            "dy": 14.82,
+            "size": 9.2,
+            "text": "week of February, graded, and sent to th"
+          },
+          {
+            "abs_pt": 4.99,
+            "dy": -4.99,
+            "size": 24.0,
+            "text": "MALNAD"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": 4.31,
+            "size": 9.0,
+            "text": "A quarterly letter from the Baba Budan h"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 8.0,
+            "text": "Picking on the southern slope, December "
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 13.4,
-      "render": 13.4,
+      "render": 13.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +389,5 @@
   },
   "document": "70_magazine_drop_cap_photo_caption",
   "source_file": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-utsphcy6/70_magazine_drop_cap_photo_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-kei9ac9j/70_magazine_drop_cap_photo_caption.pdf"
 }

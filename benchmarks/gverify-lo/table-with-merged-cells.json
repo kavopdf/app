@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render": "/scratch/tmp/lo-one-kd2xiwjc/table-with-merged-cells.pdf",
+  "render": "/scratch/tmp/lo-one-mevtgee2/table-with-merged-cells.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,13 +53,26 @@
       "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 0.6,
+        "worst_dy": 3.8,
         "med_dx": 0.6,
         "bad_pages": [],
         "runs_matched": 87,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 3.77,
+            "dy": -3.77,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  man"
+          },
+          {
+            "abs_pt": 3.77,
+            "dy": -3.77,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +292,5 @@
   },
   "document": "table-with-merged-cells",
   "source_file": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render_file": "/scratch/tmp/lo-one-kd2xiwjc/table-with-merged-cells.pdf"
+  "render_file": "/scratch/tmp/lo-one-mevtgee2/table-with-merged-cells.pdf"
 }

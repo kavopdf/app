@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-ztfo_519/price-list-2col-dense-right-aligned.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-27f0lly8/price-list-2col-dense-right-aligned.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "46_text_crossing_rule"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -52,14 +54,69 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.6,
+        "med_dy": -1.3,
+        "worst_dy": 2.9,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 253,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 2.9,
+            "dy": -2.9,
+            "size": 6.8,
+            "text": "Terms: payment 15 days from invoice  \u00b7  "
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": -2.9,
+            "size": 6.8,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 2.58,
+            "dy": -2.58,
+            "size": 7.0,
+            "text": "Prices are per unit, ex-shop, exclusive "
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.4,
+            "text": "ITEM"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.4,
+            "text": "PACK"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.4,
+            "text": "TRADE PRICE"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.4,
+            "text": "ITEM"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.4,
+            "text": "PACK"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.4,
+            "text": "TRADE PRICE"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -167,8 +224,8 @@
     },
     "46_text_crossing_rule": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 104,
+      "ok": false
     },
     "47_margins": {
       "source": 0.1,
@@ -254,5 +311,5 @@
   },
   "document": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-ztfo_519/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-27f0lly8/price-list-2col-dense-right-aligned.pdf"
 }

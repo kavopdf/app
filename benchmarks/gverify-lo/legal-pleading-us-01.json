@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/legal-pleading-us-01.pdf",
-  "render": "/scratch/tmp/lo-one-vjf9b98s/legal-pleading-us-01.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-mlpves1_/legal-pleading-us-01.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,17 +51,280 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 2,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.7,
+        "med_dy": -2.4,
+        "worst_dy": 53.6,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1
+        ],
         "runs_matched": 112,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 56,
+            "n_out": 54,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 53.6,
+            "worst_over_tolerance": 14.63
+          },
+          {
+            "page": 2,
+            "runs": 56,
+            "n_out": 24,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 7.0,
+            "worst_over_tolerance": 2.0
+          }
+        ],
+        "n_out": 78,
+        "out_runs": [
+          {
+            "abs_pt": 53.6,
+            "dy": 53.6,
+            "size": 12.0,
+            "text": "                      Defendants."
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "California 90026 (the \"Premises\")."
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "2. Defendant NORTHGATE PROPERTY MANAGEME"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "relevant hereto was, a corporation organ"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "California, with its principal place of "
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "manages, operates and controls the Premi"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "3. The true names and capacities of Defe"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "COMES NOW Plaintiff MARIA DELGADO, by an"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "counsel, and for her causes of action ag"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "MANAGEMENT, INC. and DOES 1 through 20, "
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "GENERAL ALLEGATIONS"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "1. Plaintiff MARIA DELGADO is, and at al"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "residing in the County of Los Angeles, S"
+          },
+          {
+            "abs_pt": 51.6,
+            "dy": 51.6,
+            "size": 12.0,
+            "text": "residential premises located at 1428 Wes"
+          },
+          {
+            "abs_pt": 51.2,
+            "dy": 51.2,
+            "size": 10.0,
+            "text": "15"
+          },
+          {
+            "abs_pt": 51.0,
+            "dy": 51.0,
+            "size": 10.0,
+            "text": "16"
+          },
+          {
+            "abs_pt": 50.9,
+            "dy": 50.9,
+            "size": 10.0,
+            "text": "17"
+          },
+          {
+            "abs_pt": 50.7,
+            "dy": 50.7,
+            "size": 10.0,
+            "text": "18"
+          },
+          {
+            "abs_pt": 50.6,
+            "dy": 50.6,
+            "size": 10.0,
+            "text": "19"
+          },
+          {
+            "abs_pt": 50.4,
+            "dy": 50.4,
+            "size": 10.0,
+            "text": "20"
+          },
+          {
+            "abs_pt": 50.3,
+            "dy": 50.3,
+            "size": 10.0,
+            "text": "21"
+          },
+          {
+            "abs_pt": 50.1,
+            "dy": 50.1,
+            "size": 10.0,
+            "text": "22"
+          },
+          {
+            "abs_pt": 50.0,
+            "dy": 50.0,
+            "size": 10.0,
+            "text": "23"
+          },
+          {
+            "abs_pt": 49.8,
+            "dy": 49.8,
+            "size": 10.0,
+            "text": "24"
+          },
+          {
+            "abs_pt": 49.7,
+            "dy": 49.7,
+            "size": 10.0,
+            "text": "25"
+          },
+          {
+            "abs_pt": 49.5,
+            "dy": 49.5,
+            "size": 10.0,
+            "text": "26"
+          },
+          {
+            "abs_pt": 49.4,
+            "dy": 49.4,
+            "size": 10.0,
+            "text": "27"
+          },
+          {
+            "abs_pt": 49.2,
+            "dy": 49.2,
+            "size": 10.0,
+            "text": "28"
+          },
+          {
+            "abs_pt": 47.1,
+            "dy": 47.1,
+            "size": 12.0,
+            "text": "and DOES 1 through 20, inclusive,"
+          },
+          {
+            "abs_pt": 45.1,
+            "dy": 45.1,
+            "size": 10.0,
+            "text": "14"
+          },
+          {
+            "abs_pt": 45.1,
+            "dy": 45.1,
+            "size": 12.0,
+            "text": "JURY TRIAL DEMANDED"
+          },
+          {
+            "abs_pt": 44.7,
+            "dy": 44.7,
+            "size": 10.0,
+            "text": "13"
+          },
+          {
+            "abs_pt": 40.4,
+            "dy": 40.4,
+            "size": 12.0,
+            "text": "INC., a California corporation;"
+          },
+          {
+            "abs_pt": 38.6,
+            "dy": 38.6,
+            "size": 10.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 38.6,
+            "dy": 38.6,
+            "size": 12.0,
+            "text": "3. Violation of Civ. Code"
+          },
+          {
+            "abs_pt": 33.8,
+            "dy": 33.8,
+            "size": 12.0,
+            "text": "NORTHGATE PROPERTY MANAGEMENT,"
+          },
+          {
+            "abs_pt": 31.9,
+            "dy": 31.9,
+            "size": 10.0,
+            "text": "11"
+          },
+          {
+            "abs_pt": 31.9,
+            "dy": 31.9,
+            "size": 12.0,
+            "text": "2. Negligence"
+          },
+          {
+            "abs_pt": 27.3,
+            "dy": 27.3,
+            "size": 12.0,
+            "text": "        v."
+          },
+          {
+            "abs_pt": 25.3,
+            "dy": 25.3,
+            "size": 10.0,
+            "text": "10"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +519,5 @@
   },
   "document": "legal-pleading-us-01",
   "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-01.pdf",
-  "render_file": "/scratch/tmp/lo-one-vjf9b98s/legal-pleading-us-01.pdf"
+  "render_file": "/scratch/tmp/lo-one-mlpves1_/legal-pleading-us-01.pdf"
 }

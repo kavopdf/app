@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-0xqmqyfy/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-kd3a3u8i/30_mixed_font_sizes_one_baseline_txtpos.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +52,89 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 2.5,
+        "med_dy": 1.6,
+        "worst_dy": 4.6,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 38,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 38,
+            "n_out": 9,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 4.61,
+            "worst_over_tolerance": 1.46
+          }
+        ],
+        "n_out": 9,
+        "out_runs": [
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "Particulars"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": 4.61,
+            "size": 9.0,
+            "text": "Amount (Rs.)"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": 4.21,
+            "size": 9.0,
+            "text": "B.E. / B.Tech. \u2014 First Year"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": 4.01,
+            "size": 9.0,
+            "text": "Tuition fee \u2014 first year"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": 4.01,
+            "size": 9.0,
+            "text": "58,750.00"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "University fee (VTU)"
+          },
+          {
+            "abs_pt": 3.51,
+            "dy": 3.51,
+            "size": 9.0,
+            "text": "6,120.00"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 7.5,
+            "text": "Kengeri Campus, Bengaluru 560 060"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": 3.01,
+            "size": 7.5,
+            "text": "Application No. SVIT/ADM/2025/"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 18.0,
-      "render": 18.2,
+      "render": 21.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -119,7 +189,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 12,
       "ok": true
     },
     "37_super_subscript": {
@@ -230,8 +300,8 @@
     },
     "59_shape_anchor": {
       "source": 12,
-      "render": 12,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +324,5 @@
   },
   "document": "30_mixed_font_sizes_one_baseline_txtpos",
   "source_file": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-0xqmqyfy/30_mixed_font_sizes_one_baseline_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-kd3a3u8i/30_mixed_font_sizes_one_baseline_txtpos.pdf"
 }

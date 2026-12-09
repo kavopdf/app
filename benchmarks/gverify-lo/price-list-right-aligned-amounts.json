@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render": "/scratch/tmp/lo-one-3ug62l_6/price-list-right-aligned-amounts.pdf",
+  "render": "/scratch/tmp/lo-one-k44p0x1w/price-list-right-aligned-amounts.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "53_embedded_faces"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,14 +54,57 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 1.6,
+        "med_dy": -2.2,
+        "worst_dy": 3.6,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 201,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 7.0,
+            "text": "Prices ex-works Pune, exclusive of 18% G"
+          },
+          {
+            "abs_pt": 3.42,
+            "dy": -3.42,
+            "size": 6.6,
+            "text": "ITEM"
+          },
+          {
+            "abs_pt": 3.42,
+            "dy": -3.42,
+            "size": 6.6,
+            "text": "CODE"
+          },
+          {
+            "abs_pt": 3.42,
+            "dy": -3.42,
+            "size": 6.6,
+            "text": "MOQ"
+          },
+          {
+            "abs_pt": 3.42,
+            "dy": -3.42,
+            "size": 6.6,
+            "text": "TRADE PRICE (RS)"
+          },
+          {
+            "abs_pt": 2.72,
+            "dy": -2.72,
+            "size": 7.0,
+            "text": "Gat No. 214, Chakan, Pune 410501  \u00b7  GST"
+          },
+          {
+            "abs_pt": 2.72,
+            "dy": -2.72,
+            "size": 7.0,
+            "text": "Edition 2026  \u00b7  w.e.f. 01 April 2026"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -256,5 +299,5 @@
   },
   "document": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-3ug62l_6/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-k44p0x1w/price-list-right-aligned-amounts.pdf"
 }

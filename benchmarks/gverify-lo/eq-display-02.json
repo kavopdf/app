@@ -1,21 +1,21 @@
 {
   "source": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render": "/scratch/tmp/lo-one-rrwncrlq/eq-display-02.pdf",
+  "render": "/scratch/tmp/lo-one-x0y8ln5k/eq-display-02.pdf",
   "passed": 32,
   "total": 42,
   "failed": [
     "05_chars_extra",
+    "17_matched_runs",
     "18_displacement",
     "26_text_overlap",
     "34c_span_weight_match",
     "37_super_subscript",
     "42_justification_edges",
     "43_within_10pt_x",
-    "46_text_crossing_rule",
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,159 +55,273 @@
     },
     "17_matched_runs": {
       "source": 204,
-      "render": 193,
-      "ok": true
+      "render": 110,
+      "ok": false
     },
     "18_displacement": {
       "source": 0,
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 6.8,
-        "med_dx": 0.1,
+        "med_dy": 8.4,
+        "worst_dy": 122.3,
+        "med_dx": 2.5,
         "bad_pages": [
           0
         ],
-        "runs_matched": 193,
+        "runs_matched": 110,
         "pages": [
           {
             "page": 1,
-            "runs": 193,
-            "n_out": 21,
-            "budget": 10,
+            "runs": 110,
+            "n_out": 79,
+            "budget": 6,
             "every_run_out": false,
-            "worst_pt": 6.83,
-            "worst_over_tolerance": 2.44
+            "worst_pt": 122.33,
+            "worst_over_tolerance": 43.69
           }
         ],
-        "n_out": 21,
+        "n_out": 79,
         "out_runs": [
           {
-            "abs_pt": 6.83,
-            "dy": 6.83,
+            "abs_pt": 122.33,
+            "dy": 122.33,
+            "size": 8.0,
+            "text": "n"
+          },
+          {
+            "abs_pt": 74.33,
+            "dy": 74.33,
             "size": 8.0,
             "text": "2"
           },
           {
-            "abs_pt": 6.61,
-            "dy": 6.61,
+            "abs_pt": 69.83,
+            "dy": 69.83,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 69.83,
+            "dy": 69.83,
+            "size": 10.9,
+            "text": "n"
+          },
+          {
+            "abs_pt": 69.83,
+            "dy": 69.83,
+            "size": 10.9,
+            "text": "."
+          },
+          {
+            "abs_pt": 69.83,
+            "dy": 69.83,
+            "size": 10.9,
+            "text": "(5)"
+          },
+          {
+            "abs_pt": 57.33,
+            "dy": 57.33,
+            "size": 10.9,
+            "text": "r"
+          },
+          {
+            "abs_pt": 51.04,
+            "dy": 51.04,
+            "size": 10.9,
+            "text": "1"
+          },
+          {
+            "abs_pt": 50.56,
+            "dy": 50.56,
+            "size": 10.9,
+            "text": " \u2212"
+          },
+          {
+            "abs_pt": 50.56,
+            "dy": 50.56,
+            "size": 10.9,
+            "text": "\u00b7"
+          },
+          {
+            "abs_pt": 50.56,
+            "dy": 50.56,
+            "size": 10.9,
+            "text": "(4)"
+          },
+          {
+            "abs_pt": 40.5,
+            "dy": 40.5,
+            "size": 8.0,
+            "text": "0"
+          },
+          {
+            "abs_pt": 39.69,
+            "dy": 39.69,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 36.54,
+            "dy": 36.54,
+            "size": 10.9,
+            "text": "r"
+          },
+          {
+            "abs_pt": 34.9,
+            "dy": 34.9,
+            "size": 8.0,
+            "text": "0"
+          },
+          {
+            "abs_pt": 27.72,
+            "dy": 27.72,
+            "size": 10.9,
+            "text": "E"
+          },
+          {
+            "abs_pt": 27.72,
+            "dy": 27.72,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 27.72,
+            "dy": 27.72,
+            "size": 10.9,
+            "text": "(3)"
+          },
+          {
+            "abs_pt": 25.1,
+            "dy": 25.1,
+            "size": 10.9,
+            "text": "1"
+          },
+          {
+            "abs_pt": 25.1,
+            "dy": 25.1,
+            "size": 10.9,
+            "text": "q"
+          },
+          {
+            "abs_pt": 23.93,
+            "dy": 23.93,
+            "size": 10.9,
+            "text": "."
+          },
+          {
+            "abs_pt": 19.39,
+            "dy": -19.39,
             "size": 8.0,
             "text": "e"
           },
           {
-            "abs_pt": 5.49,
-            "dy": 5.49,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 5.3,
-            "dy": 5.3,
-            "size": 8.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 5.03,
-            "dy": 5.03,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.79,
-            "dy": 4.79,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.63,
-            "dy": 4.63,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.5,
-            "dy": 4.5,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.42,
-            "dy": 4.42,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 4.07,
-            "dy": 4.07,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "\u2212"
           },
           {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "11"
           },
           {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "3"
           },
           {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "\u2212"
           },
           {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "1"
           },
           {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "\u2212"
           },
           {
-            "abs_pt": 3.99,
-            "dy": 3.99,
+            "abs_pt": 19.09,
+            "dy": 19.09,
             "size": 8.0,
             "text": "2"
           },
           {
-            "abs_pt": 3.95,
-            "dy": 3.95,
+            "abs_pt": 17.23,
+            "dy": 17.23,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 15.13,
+            "dy": 15.13,
+            "size": 10.9,
+            "text": "m"
+          },
+          {
+            "abs_pt": 15.13,
+            "dy": 15.13,
+            "size": 10.9,
+            "text": "kg"
+          },
+          {
+            "abs_pt": 15.13,
+            "dy": 15.13,
+            "size": 10.9,
+            "text": "s"
+          },
+          {
+            "abs_pt": 14.08,
+            "dy": 14.08,
+            "size": 10.9,
+            "text": "r"
+          },
+          {
+            "abs_pt": 12.76,
+            "dy": 12.76,
+            "size": 10.9,
+            "text": "(2)"
+          },
+          {
+            "abs_pt": 11.91,
+            "dy": -11.91,
+            "size": 8.0,
+            "text": "n"
+          },
+          {
+            "abs_pt": 10.55,
+            "dy": 10.55,
             "size": 8.0,
             "text": "8"
           },
           {
-            "abs_pt": 3.95,
-            "dy": 3.95,
+            "abs_pt": 10.55,
+            "dy": 10.55,
             "size": 8.0,
             "text": "\u2212"
           },
           {
-            "abs_pt": 3.95,
-            "dy": 3.95,
+            "abs_pt": 10.55,
+            "dy": 10.55,
             "size": 8.0,
             "text": "1"
           },
           {
-            "abs_pt": 3.13,
-            "dy": 3.13,
-            "size": 8.0,
-            "text": "2"
+            "abs_pt": 10.14,
+            "dy": 10.14,
+            "size": 10.9,
+            "text": "G m"
           }
         ]
       }
@@ -224,11 +338,11 @@
     },
     "26_text_overlap": {
       "source": 4,
-      "render": 8,
+      "render": 6,
       "ok": false,
       "detail": {
         "wrap": 4,
-        "line_on_line": 4,
+        "line_on_line": 2,
         "anchored": 0
       }
     },
@@ -254,7 +368,7 @@
     },
     "34a_span_size_match": {
       "source": 100,
-      "render": 97,
+      "render": 98,
       "ok": true
     },
     "34b_span_colour_match": {
@@ -264,7 +378,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 77,
+      "render": 75,
       "ok": false
     },
     "35_rotation": {
@@ -274,7 +388,7 @@
     },
     "36_underline_rules": {
       "source": 2,
-      "render": 6,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -307,7 +421,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 88,
+      "render": 79,
       "ok": false
     },
     "44_header_footer": {
@@ -322,12 +436,12 @@
     },
     "46_text_crossing_rule": {
       "source": 0,
-      "render": 1,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "47_margins": {
-      "source": 2.5,
-      "render": 113,
+      "source": 4.1,
+      "render": 72,
       "ok": false
     },
     "48_image_area": {
@@ -401,13 +515,13 @@
   },
   "detail": {
     "47_margins": {
-      "worst_median_pt": 2.5,
-      "worst_unregistered": 113,
+      "worst_median_pt": 4.1,
+      "worst_unregistered": 72,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 113,
+          "unregistered": 72,
           "worst_pt": 36.2
         }
       ]
@@ -415,5 +529,5 @@
   },
   "document": "eq-display-02",
   "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-rrwncrlq/eq-display-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-x0y8ln5k/eq-display-02.pdf"
 }

@@ -1,20 +1,26 @@
 {
   "source": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "render": "/scratch/tmp/lo-one-alqhw_x5/newsletter-3col-header-footer.pdf",
-  "passed": 39,
+  "render": "/scratch/tmp/lo-one-d8vr1rsp/newsletter-3col-header-footer.pdf",
+  "passed": 33,
   "total": 42,
   "failed": [
+    "01_page_count",
+    "14_filled_shapes",
     "18_displacement",
-    "26_text_overlap",
+    "23_line_pitch",
+    "25_invisible_text",
+    "32_stroke_lines",
+    "44_header_footer",
+    "55_orientation_mix",
     "59_shape_anchor"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
-      "render": 1,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "04_chars_missing": {
       "source": 0,
@@ -44,11 +50,11 @@
     "14_filled_shapes": {
       "source": 101728,
       "render": 103022,
-      "ok": true
+      "ok": false
     },
     "17_matched_runs": {
       "source": 129,
-      "render": 129,
+      "render": 127,
       "ok": true
     },
     "18_displacement": {
@@ -56,96 +62,283 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 28.5,
+        "med_dy": 26.3,
+        "worst_dy": 93.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
         ],
-        "runs_matched": 129,
+        "runs_matched": 127,
         "pages": [
           {
             "page": 1,
-            "runs": 129,
-            "n_out": 8,
+            "runs": 127,
+            "n_out": 123,
             "budget": 7,
             "every_run_out": false,
-            "worst_pt": 28.53,
-            "worst_over_tolerance": 11.64
+            "worst_pt": 93.9,
+            "worst_over_tolerance": 31.2
           }
         ],
-        "n_out": 8,
+        "n_out": 123,
         "out_runs": [
           {
-            "abs_pt": 28.53,
-            "dy": 28.53,
-            "size": 7.0,
-            "text": "Meridian Textiles Ltd.  \u00b7  Plot 14, GIDC"
+            "abs_pt": 93.9,
+            "dy": 93.9,
+            "size": 8.6,
+            "text": "days against a target of 45."
           },
           {
-            "abs_pt": 28.53,
-            "dy": 28.53,
-            "size": 7.0,
-            "text": "Page 1 of 1"
+            "abs_pt": 92.4,
+            "dy": 92.4,
+            "size": 8.6,
+            "text": "utilisation and the mix of business we c"
           },
           {
-            "abs_pt": 14.86,
-            "dy": 14.86,
-            "size": 7.0,
-            "text": "Circulation: 4,120 employees and channel"
+            "abs_pt": 92.2,
+            "dy": 92.2,
+            "size": 8.6,
+            "text": "to accept."
           },
           {
-            "abs_pt": 14.86,
-            "dy": 14.86,
-            "size": 7.0,
-            "text": "www.meridiantextiles.in"
+            "abs_pt": 89.8,
+            "dy": 89.8,
+            "size": 8.6,
+            "text": "market, with an average time to hire of "
           },
           {
-            "abs_pt": 3.2,
-            "dy": 3.2,
+            "abs_pt": 88.3,
+            "dy": 88.3,
+            "size": 8.6,
+            "text": "unglamorous work on procurement, plant"
+          },
+          {
+            "abs_pt": 85.7,
+            "dy": 85.7,
+            "size": 8.6,
+            "text": "engineering function remains the tightes"
+          },
+          {
+            "abs_pt": 84.2,
+            "dy": 84.2,
+            "size": 8.6,
+            "text": "any single initiative but of four years "
+          },
+          {
+            "abs_pt": 81.6,
+            "dy": 81.6,
+            "size": 8.6,
+            "text": "14.1 per cent in the same period last ye"
+          },
+          {
+            "abs_pt": 80.1,
+            "dy": 80.1,
+            "size": 8.6,
+            "text": "company's history. This was not the resu"
+          },
+          {
+            "abs_pt": 77.5,
+            "dy": 77.5,
+            "size": 8.6,
+            "text": "per cent on an annualised basis, down fr"
+          },
+          {
+            "abs_pt": 76.0,
+            "dy": 76.0,
+            "size": 8.6,
+            "text": "points to 16.1 per cent, the highest in "
+          },
+          {
+            "abs_pt": 73.4,
+            "dy": 73.4,
+            "size": 8.6,
+            "text": "112. Attrition in the first six months w"
+          },
+          {
+            "abs_pt": 71.9,
+            "dy": 71.9,
+            "size": 8.6,
+            "text": "EBITDA margin expanded by 180 basis"
+          },
+          {
+            "abs_pt": 71.1,
+            "dy": 71.1,
             "size": 6.8,
             "text": "Revenue"
           },
           {
-            "abs_pt": 3.2,
-            "dy": 3.2,
+            "abs_pt": 71.1,
+            "dy": 71.1,
             "size": 6.8,
             "text": "EBITDA margin"
           },
           {
-            "abs_pt": 3.2,
-            "dy": 3.2,
+            "abs_pt": 71.1,
+            "dy": 71.1,
             "size": 6.8,
             "text": "Working capital"
           },
           {
-            "abs_pt": 3.2,
-            "dy": 3.2,
+            "abs_pt": 71.1,
+            "dy": 71.1,
             "size": 6.8,
             "text": "Order book"
+          },
+          {
+            "abs_pt": 70.6,
+            "dy": 70.6,
+            "size": 8.6,
+            "text": "September."
+          },
+          {
+            "abs_pt": 69.8,
+            "dy": 69.8,
+            "size": 6.4,
+            "text": "+3.5% vs plan"
+          },
+          {
+            "abs_pt": 69.8,
+            "dy": 69.8,
+            "size": 6.4,
+            "text": "\u221240 bps vs plan"
+          },
+          {
+            "abs_pt": 69.8,
+            "dy": 69.8,
+            "size": 6.4,
+            "text": "receivables led"
+          },
+          {
+            "abs_pt": 69.8,
+            "dy": 69.8,
+            "size": 6.4,
+            "text": "+12% YoY"
+          },
+          {
+            "abs_pt": 69.1,
+            "dy": 69.1,
+            "size": 8.6,
+            "text": "the reverse."
+          },
+          {
+            "abs_pt": 68.9,
+            "dy": 68.9,
+            "size": 12.0,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 68.9,
+            "dy": 68.9,
+            "size": 13.0,
+            "text": "412 cr"
+          },
+          {
+            "abs_pt": 68.9,
+            "dy": 68.9,
+            "size": 13.0,
+            "text": "14.2%"
+          },
+          {
+            "abs_pt": 68.9,
+            "dy": 68.9,
+            "size": 13.0,
+            "text": "\u221211 days"
+          },
+          {
+            "abs_pt": 68.9,
+            "dy": 68.9,
+            "size": 12.0,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 68.9,
+            "dy": 68.9,
+            "size": 13.0,
+            "text": "214 cr"
+          },
+          {
+            "abs_pt": 68.7,
+            "dy": 68.7,
+            "size": 8.6,
+            "text": "Headcount closed at 2,847, a net additio"
+          },
+          {
+            "abs_pt": 67.8,
+            "dy": 67.8,
+            "size": 8.6,
+            "text": "Revenue rose 9.4 per cent to 1,684 crore"
+          },
+          {
+            "abs_pt": 66.5,
+            "dy": 66.5,
+            "size": 8.6,
+            "text": "days without a lost-time incident on 12"
+          },
+          {
+            "abs_pt": 65.0,
+            "dy": 65.0,
+            "size": 8.6,
+            "text": "the beginning. I would rather report tha"
+          },
+          {
+            "abs_pt": 62.4,
+            "dy": 62.4,
+            "size": 8.6,
+            "text": "hours worked. The Pune plant completed 2"
+          },
+          {
+            "abs_pt": 60.9,
+            "dy": 60.9,
+            "size": 8.6,
+            "text": "balance sheet is stronger at the end of "
+          },
+          {
+            "abs_pt": 58.3,
+            "dy": 58.3,
+            "size": 8.6,
+            "text": "lost-time injury rate is now 0.31 per mi"
+          },
+          {
+            "abs_pt": 56.8,
+            "dy": 56.8,
+            "size": 8.6,
+            "text": "more profitably than we expected, and th"
+          },
+          {
+            "abs_pt": 54.2,
+            "dy": 54.2,
+            "size": 8.6,
+            "text": "against five in the same quarter last ye"
+          },
+          {
+            "abs_pt": 52.7,
+            "dy": 52.7,
+            "size": 8.6,
+            "text": "slowly than we planned and considerably"
+          },
+          {
+            "abs_pt": 50.1,
+            "dy": 50.1,
+            "size": 8.6,
+            "text": "recordable incidents in the period, both"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 12.0,
-      "render": 12.0,
-      "ok": true
+      "render": 16.1,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 2,
+      "ok": false
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 4,
-      "ok": false,
-      "detail": {
-        "wrap": 0,
-        "line_on_line": 4,
-        "anchored": 0
-      }
+      "render": 0,
+      "ok": true
     },
     "27_text_off_page": {
       "source": 0,
@@ -164,8 +357,8 @@
     },
     "32_stroke_lines": {
       "source": 3,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false
     },
     "34a_span_size_match": {
       "source": 100,
@@ -227,8 +420,8 @@
     },
     "44_header_footer": {
       "source": 9,
-      "render": 9,
-      "ok": true
+      "render": 7,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -294,13 +487,13 @@
       ],
       "render": [
         0,
-        1
+        2
       ],
-      "ok": true
+      "ok": false
     },
     "59_shape_anchor": {
       "source": 9,
-      "render": 5,
+      "render": 0,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -324,5 +517,5 @@
   },
   "document": "newsletter-3col-header-footer",
   "source_file": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "render_file": "/scratch/tmp/lo-one-alqhw_x5/newsletter-3col-header-footer.pdf"
+  "render_file": "/scratch/tmp/lo-one-d8vr1rsp/newsletter-3col-header-footer.pdf"
 }

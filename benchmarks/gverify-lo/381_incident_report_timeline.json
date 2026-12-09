@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/381_incident_report_timeline.pdf",
-  "render": "/scratch/tmp/lo-one-6621z37c/381_incident_report_timeline.pdf",
+  "render": "/scratch/tmp/lo-one-ylwwpt63/381_incident_report_timeline.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -2.1,
-        "worst_dy": 4.3,
+        "med_dy": 2.1,
+        "worst_dy": 4.8,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -65,164 +65,146 @@
           {
             "page": 1,
             "runs": 65,
-            "n_out": 25,
+            "n_out": 22,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 4.28,
-            "worst_over_tolerance": 1.88
+            "worst_pt": 4.8,
+            "worst_over_tolerance": 1.83
           }
         ],
-        "n_out": 25,
+        "n_out": 22,
         "out_runs": [
           {
-            "abs_pt": 4.28,
-            "dy": -4.28,
-            "size": 6.5,
-            "text": "Distribution: Operations, Engineering, C"
-          },
-          {
-            "abs_pt": 4.25,
-            "dy": -4.25,
+            "abs_pt": 4.8,
+            "dy": 4.8,
             "size": 7.5,
-            "text": "3"
+            "text": "Time (IST)"
           },
           {
-            "abs_pt": 4.25,
-            "dy": -4.25,
+            "abs_pt": 4.8,
+            "dy": 4.8,
             "size": 7.5,
-            "text": "Alert on any batch abort within 2 minute"
+            "text": "Event"
           },
           {
-            "abs_pt": 4.25,
-            "dy": -4.25,
-            "size": 7.5,
-            "text": "T. Rao"
-          },
-          {
-            "abs_pt": 4.25,
-            "dy": -4.25,
-            "size": 7.5,
-            "text": "22-03-2024"
-          },
-          {
-            "abs_pt": 3.75,
-            "dy": -3.75,
-            "size": 7.5,
-            "text": "2"
-          },
-          {
-            "abs_pt": 3.75,
-            "dy": -3.75,
-            "size": 7.5,
-            "text": "Reject duplicate consignment ids at the "
-          },
-          {
-            "abs_pt": 3.75,
-            "dy": -3.75,
-            "size": 7.5,
-            "text": "A. Bose"
-          },
-          {
-            "abs_pt": 3.75,
-            "dy": -3.75,
-            "size": 7.5,
-            "text": "05-04-2024"
-          },
-          {
-            "abs_pt": 3.25,
-            "dy": -3.25,
-            "size": 7.5,
-            "text": "1"
-          },
-          {
-            "abs_pt": 3.25,
-            "dy": -3.25,
-            "size": 7.5,
-            "text": "Add ON CONFLICT DO NOTHING to the pallet"
-          },
-          {
-            "abs_pt": 3.25,
-            "dy": -3.25,
-            "size": 7.5,
-            "text": "R. Iyer"
-          },
-          {
-            "abs_pt": 3.25,
-            "dy": -3.25,
-            "size": 7.5,
-            "text": "29-03-2024"
-          },
-          {
-            "abs_pt": 3.15,
-            "dy": -3.15,
-            "size": 8.5,
-            "text": "The upstream feed re-sent a consignment "
-          },
-          {
-            "abs_pt": 3.15,
-            "dy": -3.15,
-            "size": 7.0,
-            "text": "ROOT CAUSE"
-          },
-          {
-            "abs_pt": 3.12,
-            "dy": -3.12,
-            "size": 8.5,
-            "text": "the whole batch on the first conflict."
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": -3.1,
-            "size": 7.5,
-            "text": "05:40"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": -3.1,
-            "size": 7.5,
-            "text": "Incident closed"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": -3.1,
-            "size": 7.5,
-            "text": "R. Iyer"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": -3.1,
-            "size": 7.5,
-            "text": "Post-incident review scheduled"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": -3.1,
-            "size": 7.0,
-            "text": "ACTION ITEMS"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": -2.75,
-            "size": 7.5,
-            "text": "#"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": -2.75,
-            "size": 7.5,
-            "text": "Action"
-          },
-          {
-            "abs_pt": 2.75,
-            "dy": -2.75,
+            "abs_pt": 4.8,
+            "dy": 4.8,
             "size": 7.5,
             "text": "Owner"
           },
           {
-            "abs_pt": 2.75,
-            "dy": -2.75,
+            "abs_pt": 4.8,
+            "dy": 4.8,
             "size": 7.5,
-            "text": "Due"
+            "text": "Action"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": 4.3,
+            "size": 7.5,
+            "text": "03:12"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": 4.3,
+            "size": 7.5,
+            "text": "Loader failed on batch 7"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": 4.3,
+            "size": 7.5,
+            "text": "Automated"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": 4.3,
+            "size": 7.5,
+            "text": "Alert raised to on-call"
+          },
+          {
+            "abs_pt": 3.8,
+            "dy": 3.8,
+            "size": 7.5,
+            "text": "03:14"
+          },
+          {
+            "abs_pt": 3.8,
+            "dy": 3.8,
+            "size": 7.5,
+            "text": "Alert acknowledged"
+          },
+          {
+            "abs_pt": 3.8,
+            "dy": 3.8,
+            "size": 7.5,
+            "text": "R. Iyer"
+          },
+          {
+            "abs_pt": 3.8,
+            "dy": 3.8,
+            "size": 7.5,
+            "text": "Checked service status"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "03:26"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Root cause identified"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "R. Iyer"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": 3.3,
+            "size": 7.5,
+            "text": "Duplicate pallet_id PUN-044711"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.0,
+            "text": "TIMELINE"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 7.5,
+            "text": "03:41"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 7.5,
+            "text": "Conflicting rows cleared"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 7.5,
+            "text": "R. Iyer"
+          },
+          {
+            "abs_pt": 2.8,
+            "dy": 2.8,
+            "size": 7.5,
+            "text": "DELETE 1 row in wh_pallet"
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": 2.5,
+            "size": 7.0,
+            "text": "SUMMARY"
           }
         ]
       }
@@ -444,5 +426,5 @@
   },
   "document": "381_incident_report_timeline",
   "source_file": "/scratch/work/p2w/corpus/381_incident_report_timeline.pdf",
-  "render_file": "/scratch/tmp/lo-one-6621z37c/381_incident_report_timeline.pdf"
+  "render_file": "/scratch/tmp/lo-one-ylwwpt63/381_incident_report_timeline.pdf"
 }

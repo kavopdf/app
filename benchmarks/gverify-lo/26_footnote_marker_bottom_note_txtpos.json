@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/26_footnote_marker_bottom_note_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-acb4lyeb/26_footnote_marker_bottom_note_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-aadu1voi/26_footnote_marker_bottom_note_txtpos.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "med_dy": -1.7,
+        "worst_dy": 2.4,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 23,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 13.1,
-      "render": 13.2,
+      "render": 13.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +254,5 @@
   },
   "document": "26_footnote_marker_bottom_note_txtpos",
   "source_file": "/scratch/work/p2w/corpus/26_footnote_marker_bottom_note_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-acb4lyeb/26_footnote_marker_bottom_note_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-aadu1voi/26_footnote_marker_bottom_note_txtpos.pdf"
 }

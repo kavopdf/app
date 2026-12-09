@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/60_page_border.pdf",
-  "render": "/scratch/tmp/lo-one-fpt3b8lg/60_page_border.pdf",
+  "render": "/scratch/tmp/lo-one-ujya6czi/60_page_border.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.1,
+        "med_dy": -1.9,
+        "worst_dy": 4.1,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 58,
@@ -232,7 +232,7 @@
     },
     "59_shape_anchor": {
       "source": 64,
-      "render": 22,
+      "render": 21,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -256,5 +256,5 @@
   },
   "document": "60_page_border",
   "source_file": "/scratch/work/p2w/corpus/60_page_border.pdf",
-  "render_file": "/scratch/tmp/lo-one-fpt3b8lg/60_page_border.pdf"
+  "render_file": "/scratch/tmp/lo-one-ujya6czi/60_page_border.pdf"
 }

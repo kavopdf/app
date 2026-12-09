@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
-  "render": "/scratch/tmp/lo-one-gndn0u3d/53_single_space_body_15_headings.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-z6sm1j37/53_single_space_body_15_headings.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,96 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.2,
+        "med_dy": -3.5,
+        "worst_dy": 5.7,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 23,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 23,
+            "n_out": 11,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 5.69,
+            "worst_over_tolerance": 1.89
+          }
+        ],
+        "n_out": 11,
+        "out_runs": [
+          {
+            "abs_pt": 5.69,
+            "dy": -5.69,
+            "size": 10.0,
+            "text": "The meeting concluded at 1:00 p.m. with "
+          },
+          {
+            "abs_pt": 5.59,
+            "dy": -5.59,
+            "size": 9.5,
+            "text": "Principal"
+          },
+          {
+            "abs_pt": 5.57,
+            "dy": -5.57,
+            "size": 10.0,
+            "text": "inspect the kitchen and to record their "
+          },
+          {
+            "abs_pt": 5.29,
+            "dy": -5.29,
+            "size": 8.5,
+            "text": "Note: headings above are set with 1.5 li"
+          },
+          {
+            "abs_pt": 5.29,
+            "dy": -5.29,
+            "size": 8.0,
+            "text": "Sarvodaya Vidya Kendra  \u2022  PTM report 13"
+          },
+          {
+            "abs_pt": 5.29,
+            "dy": -5.29,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 5.09,
+            "dy": -5.09,
+            "size": 10.0,
+            "text": "of thirty five registrations. On the mid"
+          },
+          {
+            "abs_pt": 4.91,
+            "dy": -4.91,
+            "size": 10.0,
+            "text": "On transport, it was decided to add one "
+          },
+          {
+            "abs_pt": 4.73,
+            "dy": -4.73,
+            "size": 10.0,
+            "text": "teachers to review the assignments given"
+          },
+          {
+            "abs_pt": 4.35,
+            "dy": -4.35,
+            "size": 10.0,
+            "text": "school follows the CBSE circular limitin"
+          },
+          {
+            "abs_pt": 3.87,
+            "dy": -3.87,
+            "size": 10.0,
+            "text": "Hebbal and Sahakarnagar routes, and the "
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +335,5 @@
   },
   "document": "53_single_space_body_15_headings",
   "source_file": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
-  "render_file": "/scratch/tmp/lo-one-gndn0u3d/53_single_space_body_15_headings.pdf"
+  "render_file": "/scratch/tmp/lo-one-z6sm1j37/53_single_space_body_15_headings.pdf"
 }

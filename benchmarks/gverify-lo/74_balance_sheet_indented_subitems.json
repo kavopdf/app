@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
-  "render": "/scratch/tmp/lo-one-xiwxu5jr/74_balance_sheet_indented_subitems.pdf",
+  "render": "/scratch/tmp/lo-one-943mv57o/74_balance_sheet_indented_subitems.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.7,
+        "med_dy": -0.5,
+        "worst_dy": 2.4,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 54,
@@ -254,5 +254,5 @@
   },
   "document": "74_balance_sheet_indented_subitems",
   "source_file": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
-  "render_file": "/scratch/tmp/lo-one-xiwxu5jr/74_balance_sheet_indented_subitems.pdf"
+  "render_file": "/scratch/tmp/lo-one-943mv57o/74_balance_sheet_indented_subitems.pdf"
 }

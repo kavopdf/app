@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/405_sheet_music_lyrics.pdf",
-  "render": "/scratch/tmp/lo-one-gg0o21i6/405_sheet_music_lyrics.pdf",
+  "render": "/scratch/tmp/lo-one-tepkf3xj/405_sheet_music_lyrics.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.1,
+        "med_dy": -0.4,
+        "worst_dy": 4.5,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 37,
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 120.0,
-      "render": 120.0,
+      "render": 120.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -119,7 +119,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 3,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +254,5 @@
   },
   "document": "405_sheet_music_lyrics",
   "source_file": "/scratch/work/p2w/corpus/405_sheet_music_lyrics.pdf",
-  "render_file": "/scratch/tmp/lo-one-gg0o21i6/405_sheet_music_lyrics.pdf"
+  "render_file": "/scratch/tmp/lo-one-tepkf3xj/405_sheet_music_lyrics.pdf"
 }

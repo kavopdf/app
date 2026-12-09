@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/23_timetable_grid_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-wheqp5sn/23_timetable_grid_txtpos.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-lbt04qob/23_timetable_grid_txtpos.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,66 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -1.2,
-        "worst_dy": 2.7,
+        "med_dy": -1.6,
+        "worst_dy": 4.0,
         "med_dx": 0.9,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 66,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 66,
+            "n_out": 6,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 4.01,
+            "worst_over_tolerance": 1.35
+          }
+        ],
+        "n_out": 6,
+        "out_runs": [
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 8.5,
+            "text": "Break: 10:50 to 11:05 and 12:55 to 01:45"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 9.0,
+            "text": "Principal"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 8.5,
+            "text": "DS \u2014 Data Structures   |   M-III \u2014 Mathe"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 8.5,
+            "text": "OE \u2014 Open Elective   |   LAB-A \u2014 Data St"
+          },
+          {
+            "abs_pt": 3.79,
+            "dy": -3.79,
+            "size": 8.0,
+            "text": "SVIT CSE  \u2022  Timetable III semester sect"
+          },
+          {
+            "abs_pt": 3.79,
+            "dy": -3.79,
+            "size": 8.0,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +330,5 @@
   },
   "document": "23_timetable_grid_txtpos",
   "source_file": "/scratch/work/p2w/corpus/23_timetable_grid_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-wheqp5sn/23_timetable_grid_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-lbt04qob/23_timetable_grid_txtpos.pdf"
 }

@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render": "/scratch/tmp/lo-one-jl9ll9tn/question-paper-marks-right-margin.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-p9fx_lfb/question-paper-marks-right-margin.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
+    "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,17 +52,72 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.7,
+        "med_dy": -3.1,
+        "worst_dy": 4.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 65,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 65,
+            "n_out": 7,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 4.49,
+            "worst_over_tolerance": 1.64
+          }
+        ],
+        "n_out": 7,
+        "out_runs": [
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "Calculate the total time and the time pe"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "10."
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "A batch of 500 components is to be produ"
+          },
+          {
+            "abs_pt": 4.49,
+            "dy": -4.49,
+            "size": 9.0,
+            "text": "(7)"
+          },
+          {
+            "abs_pt": 4.36,
+            "dy": -4.36,
+            "size": 7.6,
+            "text": "*** End of question paper ***"
+          },
+          {
+            "abs_pt": 4.36,
+            "dy": -4.36,
+            "size": 7.6,
+            "text": "Total: 100 marks"
+          },
+          {
+            "abs_pt": 4.09,
+            "dy": -4.09,
+            "size": 9.0,
+            "text": "consequences for work-in-progress invent"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -76,7 +132,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -256,5 +312,5 @@
   },
   "document": "question-paper-marks-right-margin",
   "source_file": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-jl9ll9tn/question-paper-marks-right-margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-p9fx_lfb/question-paper-marks-right-margin.pdf"
 }

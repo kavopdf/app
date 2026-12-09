@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render": "/scratch/tmp/lo-one-9lp5um4i/bank-statement-5-pages.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-ly7buuqm/bank-statement-5-pages.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 5,
@@ -49,17 +51,190 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 5,
+      "ok": false,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 0.9,
+        "med_dy": -0.3,
+        "worst_dy": 7.1,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
         "runs_matched": 585,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 117,
+            "n_out": 4,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 7.07,
+            "worst_over_tolerance": 3.16
+          },
+          {
+            "page": 2,
+            "runs": 117,
+            "n_out": 4,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 7.07,
+            "worst_over_tolerance": 3.16
+          },
+          {
+            "page": 3,
+            "runs": 117,
+            "n_out": 4,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 7.07,
+            "worst_over_tolerance": 3.16
+          },
+          {
+            "page": 4,
+            "runs": 117,
+            "n_out": 4,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 7.07,
+            "worst_over_tolerance": 3.16
+          },
+          {
+            "page": 5,
+            "runs": 117,
+            "n_out": 4,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 7.07,
+            "worst_over_tolerance": 3.16
+          }
+        ],
+        "n_out": 20,
+        "out_runs": [
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "Page 1 of 5"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "Page 2 of 5"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "Page 3 of 5"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "Page 4 of 5"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+          },
+          {
+            "abs_pt": 7.07,
+            "dy": -7.07,
+            "size": 6.4,
+            "text": "Page 5 of 5"
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": -3.08,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": -3.08,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": -3.08,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": -3.08,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 3.08,
+            "dy": -3.08,
+            "size": 6.4,
+            "text": "This is a computer generated statement. "
+          },
+          {
+            "abs_pt": 2.88,
+            "dy": -2.88,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 2.88,
+            "dy": -2.88,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 2.88,
+            "dy": -2.88,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 2.88,
+            "dy": -2.88,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          },
+          {
+            "abs_pt": 2.88,
+            "dy": -2.88,
+            "size": 7.4,
+            "text": "Closing balance as on 31 August 2026: 10"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +454,5 @@
   },
   "document": "bank-statement-5-pages",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-9lp5um4i/bank-statement-5-pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-ly7buuqm/bank-statement-5-pages.pdf"
 }

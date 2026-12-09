@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-g34a27ej/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-oe2pp0s_/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 2.1,
-        "worst_dy": 3.5,
+        "med_dy": 1.3,
+        "worst_dy": 3.3,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,48 +66,84 @@
           {
             "page": 1,
             "runs": 94,
-            "n_out": 6,
+            "n_out": 12,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 3.55,
-            "worst_over_tolerance": 1.49
+            "worst_pt": 3.3,
+            "worst_over_tolerance": 1.43
           }
         ],
-        "n_out": 6,
+        "n_out": 12,
         "out_runs": [
           {
-            "abs_pt": 3.55,
-            "dy": 3.55,
+            "abs_pt": 3.3,
+            "dy": -3.3,
+            "size": 6.6,
+            "text": "Kaveri Mills Limited  \u00b7  Annual Report 2"
+          },
+          {
+            "abs_pt": 3.3,
+            "dy": -3.3,
+            "size": 7.0,
+            "text": "66"
+          },
+          {
+            "abs_pt": 3.25,
+            "dy": -3.25,
+            "size": 6.8,
+            "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
+          },
+          {
+            "abs_pt": 3.25,
+            "dy": -3.25,
+            "size": 6.8,
+            "text": "V. Ranganathan, Chairman  \u00b7  S. Meenaksh"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "For R. Subramanian & Co."
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": -2.95,
+            "size": 7.4,
+            "text": "For and on behalf of the Board"
+          },
+          {
+            "abs_pt": 2.75,
+            "dy": 2.75,
             "size": 7.4,
             "text": "EQUITY AND LIABILITIES"
           },
           {
-            "abs_pt": 3.55,
-            "dy": 3.55,
+            "abs_pt": 2.75,
+            "dy": 2.75,
             "size": 6.8,
             "text": "31.03.2026"
           },
           {
-            "abs_pt": 3.55,
-            "dy": 3.55,
+            "abs_pt": 2.75,
+            "dy": 2.75,
             "size": 6.8,
             "text": "31.03.2025"
           },
           {
-            "abs_pt": 3.55,
-            "dy": 3.55,
+            "abs_pt": 2.75,
+            "dy": 2.75,
             "size": 7.4,
             "text": "ASSETS"
           },
           {
-            "abs_pt": 3.55,
-            "dy": 3.55,
+            "abs_pt": 2.75,
+            "dy": 2.75,
             "size": 6.8,
             "text": "31.03.2026"
           },
           {
-            "abs_pt": 3.55,
-            "dy": 3.55,
+            "abs_pt": 2.75,
+            "dy": 2.75,
             "size": 6.8,
             "text": "31.03.2025"
           }
@@ -306,5 +342,5 @@
   },
   "document": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-g34a27ej/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-oe2pp0s_/balance-sheet-two-columns-of-figures.pdf"
 }

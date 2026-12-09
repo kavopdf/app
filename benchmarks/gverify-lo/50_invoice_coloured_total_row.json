@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-1s3ga32u/50_invoice_coloured_total_row.pdf",
+  "render": "/scratch/tmp/lo-one-3xyxid7v/50_invoice_coloured_total_row.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,14 +55,27 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 2.8,
+        "med_dy": 0.6,
+        "worst_dy": 3.7,
         "med_dx": 0.1,
         "bad_pages": [],
         "runs_matched": 53,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 9.5,
+            "text": "TOTAL PAYABLE"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": 3.71,
+            "size": 10.0,
+            "text": "1,09,043.80"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -233,7 +246,7 @@
     },
     "59_shape_anchor": {
       "source": 37,
-      "render": 32,
+      "render": 30,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -257,5 +270,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-1s3ga32u/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-3xyxid7v/50_invoice_coloured_total_row.pdf"
 }

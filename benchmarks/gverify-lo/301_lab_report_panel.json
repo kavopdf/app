@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/301_lab_report_panel.pdf",
-  "render": "/scratch/tmp/lo-one-3n21sx87/301_lab_report_panel.pdf",
+  "render": "/scratch/tmp/lo-one-peh9664h/301_lab_report_panel.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,8 +52,8 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.3,
-        "worst_dy": 1.0,
+        "med_dy": 1.1,
+        "worst_dy": 2.7,
         "med_dx": 0.4,
         "bad_pages": [],
         "runs_matched": 88,
@@ -230,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 64,
-      "render": 64,
+      "render": 63,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -279,5 +279,5 @@
   },
   "document": "301_lab_report_panel",
   "source_file": "/scratch/work/p2w/corpus/301_lab_report_panel.pdf",
-  "render_file": "/scratch/tmp/lo-one-3n21sx87/301_lab_report_panel.pdf"
+  "render_file": "/scratch/tmp/lo-one-peh9664h/301_lab_report_panel.pdf"
 }

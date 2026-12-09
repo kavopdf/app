@@ -1,12 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render": "/scratch/tmp/lo-one-7ynqlw0h/checkbox-ticked-06.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-5hudzt8q/checkbox-ticked-06.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
+    "18_displacement",
+    "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,22 +53,233 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 3.2,
+        "med_dy": 19.8,
+        "worst_dy": 53.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 43,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 43,
+            "n_out": 33,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 53.32,
+            "worst_over_tolerance": 18.14
+          }
+        ],
+        "n_out": 33,
+        "out_runs": [
+          {
+            "abs_pt": 53.32,
+            "dy": 53.32,
+            "size": 10.5,
+            "text": "Yes"
+          },
+          {
+            "abs_pt": 53.32,
+            "dy": 53.32,
+            "size": 10.5,
+            "text": "No"
+          },
+          {
+            "abs_pt": 48.62,
+            "dy": 48.62,
+            "size": 10.5,
+            "text": "Date: 09 May 2024"
+          },
+          {
+            "abs_pt": 47.62,
+            "dy": 47.62,
+            "size": 7.5,
+            "text": "Received by"
+          },
+          {
+            "abs_pt": 47.62,
+            "dy": 47.62,
+            "size": 7.5,
+            "text": "Verified by"
+          },
+          {
+            "abs_pt": 47.62,
+            "dy": 47.62,
+            "size": 7.5,
+            "text": "Date of receipt"
+          },
+          {
+            "abs_pt": 47.62,
+            "dy": 47.62,
+            "size": 7.5,
+            "text": "Remarks"
+          },
+          {
+            "abs_pt": 47.52,
+            "dy": 47.52,
+            "size": 8.5,
+            "text": "For office use only"
+          },
+          {
+            "abs_pt": 42.62,
+            "dy": 42.62,
+            "size": 10.5,
+            "text": "Yes"
+          },
+          {
+            "abs_pt": 42.62,
+            "dy": 42.62,
+            "size": 10.5,
+            "text": "No"
+          },
+          {
+            "abs_pt": 41.82,
+            "dy": 41.82,
+            "size": 9.5,
+            "text": "I declare that the information furnished"
+          },
+          {
+            "abs_pt": 41.62,
+            "dy": 41.62,
+            "size": 10.5,
+            "text": "Signature of applicant: ________________"
+          },
+          {
+            "abs_pt": 34.32,
+            "dy": 34.32,
+            "size": 13.8,
+            "text": "\u2713"
+          },
+          {
+            "abs_pt": 29.32,
+            "dy": 29.32,
+            "size": 10.5,
+            "text": "Demand Draft"
+          },
+          {
+            "abs_pt": 29.32,
+            "dy": 29.32,
+            "size": 10.5,
+            "text": "UPI"
+          },
+          {
+            "abs_pt": 27.72,
+            "dy": 27.72,
+            "size": 10.5,
+            "text": "Consent to verification:"
+          },
+          {
+            "abs_pt": 22.22,
+            "dy": 22.22,
+            "size": 10.5,
+            "text": "Payment mode:"
+          },
+          {
+            "abs_pt": 22.22,
+            "dy": 22.22,
+            "size": 10.5,
+            "text": "Cash"
+          },
+          {
+            "abs_pt": 22.22,
+            "dy": 22.22,
+            "size": 10.5,
+            "text": "Cheque"
+          },
+          {
+            "abs_pt": 22.02,
+            "dy": 22.02,
+            "size": 10.5,
+            "text": "Divorced"
+          },
+          {
+            "abs_pt": 21.32,
+            "dy": 21.32,
+            "size": 10.5,
+            "text": "Applied previously:"
+          },
+          {
+            "abs_pt": 19.82,
+            "dy": 19.82,
+            "size": 10.5,
+            "text": "Valid passport held:"
+          },
+          {
+            "abs_pt": 19.42,
+            "dy": 19.42,
+            "size": 13.8,
+            "text": "\u2713"
+          },
+          {
+            "abs_pt": 16.02,
+            "dy": 16.02,
+            "size": 10.5,
+            "text": "Married"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 10.5,
+            "text": "Yes"
+          },
+          {
+            "abs_pt": 12.18,
+            "dy": -12.18,
+            "size": 10.5,
+            "text": "No"
+          },
+          {
+            "abs_pt": 10.72,
+            "dy": 10.72,
+            "size": 10.5,
+            "text": "Male"
+          },
+          {
+            "abs_pt": 10.72,
+            "dy": 10.72,
+            "size": 10.5,
+            "text": "Female"
+          },
+          {
+            "abs_pt": 10.72,
+            "dy": 10.72,
+            "size": 10.5,
+            "text": "Other"
+          },
+          {
+            "abs_pt": 8.02,
+            "dy": 8.02,
+            "size": 10.5,
+            "text": "Marital status:"
+          },
+          {
+            "abs_pt": 8.02,
+            "dy": 8.02,
+            "size": 10.5,
+            "text": "Single"
+          },
+          {
+            "abs_pt": 6.12,
+            "dy": 6.12,
+            "size": 13.8,
+            "text": "\u2713"
+          },
+          {
+            "abs_pt": 5.22,
+            "dy": 5.22,
+            "size": 11.0,
+            "text": "Ananya S. Iyer"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 32.0,
-      "render": 32.0,
+      "render": 33.8,
       "ok": true
     },
     "25_invisible_text": {
@@ -121,7 +334,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 7,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -174,8 +387,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
-      "ok": true
+      "render": 4,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -232,7 +445,7 @@
     },
     "59_shape_anchor": {
       "source": 8,
-      "render": 3,
+      "render": 0,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -249,12 +462,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 4,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 4,
+          "worst_pt": 6.0
+        }
+      ]
     }
   },
   "document": "checkbox-ticked-06",
   "source_file": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
-  "render_file": "/scratch/tmp/lo-one-7ynqlw0h/checkbox-ticked-06.pdf"
+  "render_file": "/scratch/tmp/lo-one-5hudzt8q/checkbox-ticked-06.pdf"
 }

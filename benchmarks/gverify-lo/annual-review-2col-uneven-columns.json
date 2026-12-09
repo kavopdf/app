@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
-  "render": "/scratch/tmp/lo-one-uv9b_u3g/annual-review-2col-uneven-columns.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-0dsu3b4n/annual-review-2col-uneven-columns.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,245 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "med_dy": -5.2,
+        "worst_dy": 11.7,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 44,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 44,
+            "n_out": 35,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 11.75,
+            "worst_over_tolerance": 3.61
+          }
+        ],
+        "n_out": 35,
+        "out_runs": [
+          {
+            "abs_pt": 11.75,
+            "dy": -11.75,
+            "size": 9.3,
+            "text": "people deciding, repeatedly, to do the d"
+          },
+          {
+            "abs_pt": 11.35,
+            "dy": -11.35,
+            "size": 9.3,
+            "text": "That is not a management achievement. It"
+          },
+          {
+            "abs_pt": 11.05,
+            "dy": -11.05,
+            "size": 9.3,
+            "text": "supplier failures without missing a sing"
+          },
+          {
+            "abs_pt": 10.65,
+            "dy": -10.65,
+            "size": 9.3,
+            "text": "Pune ran through a difficult monsoon, a "
+          },
+          {
+            "abs_pt": 10.35,
+            "dy": -10.35,
+            "size": 9.3,
+            "text": "possible, and I want to avoid the usual "
+          },
+          {
+            "abs_pt": 9.95,
+            "dy": -9.95,
+            "size": 9.3,
+            "text": "I want to say something about the people"
+          },
+          {
+            "abs_pt": 9.65,
+            "dy": -9.65,
+            "size": 9.3,
+            "text": "first production from those lines in the"
+          },
+          {
+            "abs_pt": 9.25,
+            "dy": -9.25,
+            "size": 9.3,
+            "text": "been acquired and environmental clearanc"
+          },
+          {
+            "abs_pt": 8.95,
+            "dy": -8.95,
+            "size": 9.3,
+            "text": "will fund the two greenfield lines at Ho"
+          },
+          {
+            "abs_pt": 8.55,
+            "dy": -8.55,
+            "size": 9.3,
+            "text": "per share and a buyback of up to 45 cror"
+          },
+          {
+            "abs_pt": 8.25,
+            "dy": -8.25,
+            "size": 9.3,
+            "text": "On capital allocation, the board has app"
+          },
+          {
+            "abs_pt": 7.85,
+            "dy": -7.85,
+            "size": 9.3,
+            "text": "numbers above it."
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 9.3,
+            "text": "popular internally. It was correct, and "
+          },
+          {
+            "abs_pt": 7.15,
+            "dy": -7.15,
+            "size": 9.3,
+            "text": "improved margin by 70 basis points. The "
+          },
+          {
+            "abs_pt": 6.85,
+            "dy": -6.85,
+            "size": 9.3,
+            "text": "reduced revenue by roughly 40 crore on a"
+          },
+          {
+            "abs_pt": 6.45,
+            "dy": -6.45,
+            "size": 9.3,
+            "text": "We exited two low-margin contracts in th"
+          },
+          {
+            "abs_pt": 6.15,
+            "dy": -6.15,
+            "size": 9.3,
+            "text": "utilisation and the mix of business we c"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 9.3,
+            "text": "but of four years of unglamorous work on"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 9.3,
+            "text": "wrong as well as what went right."
+          },
+          {
+            "abs_pt": 5.45,
+            "dy": -5.45,
+            "size": 9.3,
+            "text": "company's history. This was not the resu"
+          },
+          {
+            "abs_pt": 5.45,
+            "dy": -5.45,
+            "size": 9.3,
+            "text": "numbers and, as always, with an honest a"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 22.0,
+            "text": "A year of consolidation"
+          },
+          {
+            "abs_pt": 5.05,
+            "dy": -5.05,
+            "size": 9.3,
+            "text": "expanded by 180 basis points to 16.1 per"
+          },
+          {
+            "abs_pt": 5.05,
+            "dy": -5.05,
+            "size": 9.3,
+            "text": "confidence. We will write to you again a"
+          },
+          {
+            "abs_pt": 4.75,
+            "dy": -4.75,
+            "size": 9.3,
+            "text": "Revenue rose 9.4 per cent to 1,684 crore"
+          },
+          {
+            "abs_pt": 4.75,
+            "dy": -4.75,
+            "size": 9.3,
+            "text": "Finally, on behalf of the board, thank y"
+          },
+          {
+            "abs_pt": 4.35,
+            "dy": -4.35,
+            "size": 9.3,
+            "text": "rather report that than the reverse."
+          },
+          {
+            "abs_pt": 4.35,
+            "dy": -4.35,
+            "size": 9.3,
+            "text": "timing."
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 9.3,
+            "text": "sheet is stronger at the end of it than "
+          },
+          {
+            "abs_pt": 4.05,
+            "dy": -4.05,
+            "size": 9.3,
+            "text": "and we have the balance sheet to absorb "
+          },
+          {
+            "abs_pt": 3.65,
+            "dy": -3.65,
+            "size": 9.3,
+            "text": "considerably more profitably than we exp"
+          },
+          {
+            "abs_pt": 3.65,
+            "dy": -3.65,
+            "size": 9.3,
+            "text": "We have planned for a flat first half an"
+          },
+          {
+            "abs_pt": 3.35,
+            "dy": -3.35,
+            "size": 9.3,
+            "text": "consolidation. We grew more slowly than "
+          },
+          {
+            "abs_pt": 3.35,
+            "dy": -3.35,
+            "size": 9.3,
+            "text": "markets we serve are uncertain, and the "
+          },
+          {
+            "abs_pt": 2.44,
+            "dy": -2.44,
+            "size": 6.8,
+            "text": "Annual Review 2025-26  \u00b7  3"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 13.0,
-      "render": 13.0,
+      "render": 12.7,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +479,5 @@
   },
   "document": "annual-review-2col-uneven-columns",
   "source_file": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-uv9b_u3g/annual-review-2col-uneven-columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-0dsu3b4n/annual-review-2col-uneven-columns.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render": "/scratch/tmp/lo-one-_nhgdc2r/341_shipping_manifest.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-tjmyqx3_/341_shipping_manifest.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.4,
-        "worst_dy": 0.4,
+        "med_dy": 4.0,
+        "worst_dy": 4.0,
         "med_dx": 0.4,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 304,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 304,
+            "n_out": 302,
+            "budget": 16,
+            "every_run_out": false,
+            "worst_pt": 3.99,
+            "worst_over_tolerance": 1.84
+          }
+        ],
+        "n_out": 302,
+        "out_runs": [
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "10"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ4471010"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "20'"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "GP"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SL71010"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ/2024/0810"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "176"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "12,508"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "54.76"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "Corrugated cartons"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "INNSA"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "LKCMB"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "11"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ4471011"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "20'"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "GP"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SL71011"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ/2024/0811"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "256"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "13,189"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "37.13"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "Auto components"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "INNSA"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "LKCMB"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "12"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ4471012"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "40'"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "GP"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SL71012"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ/2024/0812"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "364"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "10,408"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "9.99"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "Machine parts"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "INNSA"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "LKCMB"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "13"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "SHJ4471013"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "40'"
+          },
+          {
+            "abs_pt": 3.99,
+            "dy": 3.99,
+            "size": 6.2,
+            "text": "HC"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -230,7 +485,7 @@
     },
     "59_shape_anchor": {
       "source": 302,
-      "render": 302,
+      "render": 290,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -279,5 +534,5 @@
   },
   "document": "341_shipping_manifest",
   "source_file": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render_file": "/scratch/tmp/lo-one-_nhgdc2r/341_shipping_manifest.pdf"
+  "render_file": "/scratch/tmp/lo-one-tjmyqx3_/341_shipping_manifest.pdf"
 }

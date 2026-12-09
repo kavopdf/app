@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render": "/scratch/tmp/lo-one-ussgvmyr/12_stamp_across_page_break.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-57e93q5q/12_stamp_across_page_break.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
     "05_chars_extra",
+    "18_displacement",
     "27_text_off_page"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,17 +53,162 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 0.5,
+        "med_dy": -1.4,
+        "worst_dy": 16.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          1
+        ],
         "runs_matched": 48,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 2,
+            "runs": 23,
+            "n_out": 22,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 16.52,
+            "worst_over_tolerance": 3.67
+          }
+        ],
+        "n_out": 22,
+        "out_runs": [
+          {
+            "abs_pt": 16.52,
+            "dy": -16.52,
+            "size": 16.0,
+            "text": "U"
+          },
+          {
+            "abs_pt": 16.52,
+            "dy": -16.52,
+            "size": 16.0,
+            "text": "G"
+          },
+          {
+            "abs_pt": 8.91,
+            "dy": 8.91,
+            "size": 8.0,
+            "text": "AGREEMENT OF SALE \u2014 SY. NO. 44/2, HALAGE"
+          },
+          {
+            "abs_pt": 8.91,
+            "dy": 8.91,
+            "size": 8.0,
+            "text": "Draft No. KAV/AGR/2025/0091"
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.0,
+            "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
+          },
+          {
+            "abs_pt": 7.91,
+            "dy": 7.91,
+            "size": 8.0,
+            "text": "Page 2"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Witness 1: Muniyappa K., Halagere Villag"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Witness 2: Chikkanna D., Halagere Villag"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "RTC No. 4417/2024-25  \u2022  Mutation No. M/"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "SELLER"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Rangappa Shivanna"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "PURCHASER"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": 7.71,
+            "size": 9.0,
+            "text": "Ananya Rangappa"
+          },
+          {
+            "abs_pt": 7.49,
+            "dy": 7.49,
+            "size": 10.0,
+            "text": "by the Tahsildar, Kunigal."
+          },
+          {
+            "abs_pt": 7.46,
+            "dy": 7.46,
+            "size": 10.0,
+            "text": "land revenue of Rs. 74.50 per annum, sta"
+          },
+          {
+            "abs_pt": 7.43,
+            "dy": 7.43,
+            "size": 10.0,
+            "text": "Village, Kunigal Taluk, Tumakuru Distric"
+          },
+          {
+            "abs_pt": 7.39,
+            "dy": 7.39,
+            "size": 10.0,
+            "text": "All that piece and parcel of agricultura"
+          },
+          {
+            "abs_pt": 7.31,
+            "dy": 7.31,
+            "size": 10.5,
+            "text": "SCHEDULE OF PROPERTY"
+          },
+          {
+            "abs_pt": 7.29,
+            "dy": 7.29,
+            "size": 10.0,
+            "text": "1957."
+          },
+          {
+            "abs_pt": 7.26,
+            "dy": 7.26,
+            "size": 10.0,
+            "text": "number KA-4471-2025 has been affixed to "
+          },
+          {
+            "abs_pt": 7.23,
+            "dy": 7.23,
+            "size": 10.0,
+            "text": "of the witnesses. The agreement is execu"
+          },
+          {
+            "abs_pt": 7.19,
+            "dy": 7.19,
+            "size": 10.0,
+            "text": "IN WITNESS WHEREOF the parties have set "
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -122,7 +268,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 1,
+      "render": 0,
       "ok": true
     },
     "37_super_subscript": {
@@ -155,7 +301,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "44_header_footer": {
@@ -175,7 +321,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 1,
+      "render": 2,
       "ok": true
     },
     "48_image_area": {
@@ -250,12 +396,12 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 1,
+      "worst_unregistered": 2,
       "margin_bad": [],
       "indent_bad": []
     }
   },
   "document": "12_stamp_across_page_break",
   "source_file": "/scratch/work/p2w/corpus/12_stamp_across_page_break.pdf",
-  "render_file": "/scratch/tmp/lo-one-ussgvmyr/12_stamp_across_page_break.pdf"
+  "render_file": "/scratch/tmp/lo-one-57e93q5q/12_stamp_across_page_break.pdf"
 }

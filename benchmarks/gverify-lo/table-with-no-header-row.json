@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render": "/scratch/tmp/lo-one-7f_xx9b7/table-with-no-header-row.pdf",
+  "render": "/scratch/tmp/lo-one-z55jiye8/table-with-no-header-row.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -53,13 +53,26 @@
       "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 0.5,
+        "worst_dy": 2.6,
         "med_dx": 0.6,
         "bad_pages": [],
         "runs_matched": 215,
         "pages": [],
         "n_out": 0,
-        "out_runs": []
+        "out_runs": [
+          {
+            "abs_pt": 2.47,
+            "dy": -2.47,
+            "size": 6.4,
+            "text": "Vehicle log sheet  \u00b7  MH-12-KT-4471  \u00b7  "
+          },
+          {
+            "abs_pt": 2.47,
+            "dy": -2.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +292,5 @@
   },
   "document": "table-with-no-header-row",
   "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render_file": "/scratch/tmp/lo-one-7f_xx9b7/table-with-no-header-row.pdf"
+  "render_file": "/scratch/tmp/lo-one-z55jiye8/table-with-no-header-row.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render": "/scratch/tmp/lo-one-7i8e3_xb/71_invoice_space_aligned_no_rules.pdf",
+  "render": "/scratch/tmp/lo-one-h2mc3kc1/71_invoice_space_aligned_no_rules.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 4.2,
+        "med_dy": -1.9,
+        "worst_dy": 5.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,123 +68,123 @@
             "n_out": 19,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 4.21,
-            "worst_over_tolerance": 1.34
+            "worst_pt": 5.09,
+            "worst_over_tolerance": 1.62
           }
         ],
         "n_out": 19,
         "out_runs": [
           {
-            "abs_pt": 4.21,
-            "dy": 4.21,
+            "abs_pt": 5.09,
+            "dy": -5.09,
             "size": 9.0,
-            "text": "Cable Gland 25 mm brass, nickel platedCo"
+            "text": "Havells"
           },
           {
-            "abs_pt": 4.21,
-            "dy": 4.21,
+            "abs_pt": 5.09,
+            "dy": -5.09,
             "size": 9.0,
-            "text": "60"
+            "text": "8"
           },
           {
-            "abs_pt": 4.21,
-            "dy": 4.21,
+            "abs_pt": 5.09,
+            "dy": -5.09,
             "size": 9.0,
-            "text": "142.00"
+            "text": "2,860.00"
           },
           {
-            "abs_pt": 4.21,
-            "dy": 4.21,
+            "abs_pt": 5.09,
+            "dy": -5.09,
             "size": 9.0,
-            "text": "8,520.00"
+            "text": "22,880.00"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.59,
+            "dy": -4.59,
             "size": 9.0,
-            "text": "Junction Box 4-way, IP65, PVC"
+            "text": "Industrial Socket 32A 5-pin, IP67"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.59,
+            "dy": -4.59,
             "size": 9.0,
-            "text": "Legrand"
+            "text": "Schneider"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.59,
+            "dy": -4.59,
             "size": 9.0,
-            "text": "36"
+            "text": "16"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.59,
+            "dy": -4.59,
             "size": 9.0,
-            "text": "384.00"
+            "text": "1,240.00"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.59,
+            "dy": -4.59,
             "size": 9.0,
-            "text": "13,824.00"
+            "text": "19,840.00"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 9.0,
-            "text": "Taxable value"
+            "text": "Modular Switch 6A one-way, white"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 9.0,
-            "text": "3,98,128.00"
+            "text": "Anchor"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 9.0,
-            "text": "Total"
+            "text": "300"
           },
           {
-            "abs_pt": 3.71,
-            "dy": 3.71,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 9.0,
-            "text": "4,69,791.04"
+            "text": "58.00"
           },
           {
-            "abs_pt": 3.21,
-            "dy": 3.21,
+            "abs_pt": 4.09,
+            "dy": -4.09,
             "size": 9.0,
-            "text": "GI Pipe 25 mm, class B, 6 m length"
+            "text": "17,400.00"
           },
           {
-            "abs_pt": 3.21,
-            "dy": 3.21,
+            "abs_pt": 3.59,
+            "dy": -3.59,
             "size": 9.0,
-            "text": "Tata"
+            "text": "Copper Flexible Wire 2.5 sq mm, 90 mPoly"
           },
           {
-            "abs_pt": 3.21,
-            "dy": 3.21,
+            "abs_pt": 3.59,
+            "dy": -3.59,
             "size": 9.0,
             "text": "24"
           },
           {
-            "abs_pt": 3.21,
-            "dy": 3.21,
+            "abs_pt": 3.59,
+            "dy": -3.59,
             "size": 9.0,
-            "text": "1,186.00"
+            "text": "8,420.00"
           },
           {
-            "abs_pt": 3.21,
-            "dy": 3.21,
+            "abs_pt": 3.59,
+            "dy": -3.59,
             "size": 9.0,
-            "text": "28,464.00"
+            "text": "2,02,080.00"
           },
           {
-            "abs_pt": 3.21,
-            "dy": 3.21,
+            "abs_pt": 3.39,
+            "dy": -3.39,
             "size": 8.0,
             "text": " ---------------------------------------"
           }
@@ -383,5 +383,5 @@
   },
   "document": "71_invoice_space_aligned_no_rules",
   "source_file": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render_file": "/scratch/tmp/lo-one-7i8e3_xb/71_invoice_space_aligned_no_rules.pdf"
+  "render_file": "/scratch/tmp/lo-one-h2mc3kc1/71_invoice_space_aligned_no_rules.pdf"
 }

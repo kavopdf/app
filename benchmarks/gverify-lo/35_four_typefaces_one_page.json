@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/35_four_typefaces_one_page.pdf",
-  "render": "/scratch/tmp/lo-one-5lkmraha/35_four_typefaces_one_page.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-jqy0e74w/35_four_typefaces_one_page.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "c0113d357b6d8add",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "0ef903d28c9bf6dd",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +52,66 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.7,
+        "med_dy": 2.1,
+        "worst_dy": 7.8,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 52,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 52,
+            "n_out": 6,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 7.81,
+            "worst_over_tolerance": 2.79
+          }
+        ],
+        "n_out": 6,
+        "out_runs": [
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 8.0,
+            "text": "KSOU  \u2022  Provisional statement of marks "
+          },
+          {
+            "abs_pt": 7.81,
+            "dy": 7.81,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 9.5,
+            "text": "Controller of Examinations"
+          },
+          {
+            "abs_pt": 6.41,
+            "dy": 6.41,
+            "size": 9.5,
+            "text": "Registrar (Evaluation)"
+          },
+          {
+            "abs_pt": 5.81,
+            "dy": 5.81,
+            "size": 9.0,
+            "text": "DejaVu Sans Mono \u2014 summary line"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": 3.91,
+            "size": 9.0,
+            "text": "Noto Sans \u2014 table and programme line"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -119,7 +171,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 5,
+      "render": 35,
       "ok": true
     },
     "37_super_subscript": {
@@ -230,8 +282,8 @@
     },
     "59_shape_anchor": {
       "source": 35,
-      "render": 35,
-      "ok": true
+      "render": 30,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +306,5 @@
   },
   "document": "35_four_typefaces_one_page",
   "source_file": "/scratch/work/p2w/corpus/35_four_typefaces_one_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-5lkmraha/35_four_typefaces_one_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-jqy0e74w/35_four_typefaces_one_page.pdf"
 }

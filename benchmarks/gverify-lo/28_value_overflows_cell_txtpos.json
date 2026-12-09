@@ -1,14 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-rp7ysusk/28_value_overflows_cell_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-j8y3w6u6/28_value_overflows_cell_txtpos.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
-    "43_within_10pt_x",
+    "18_displacement",
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "c0113d357b6d8add",
+  "engine": "0ef903d28c9bf6dd",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -48,27 +48,184 @@
     },
     "17_matched_runs": {
       "source": 45,
-      "render": 45,
+      "render": 42,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.2,
-        "worst_dy": 0.8,
+        "med_dy": 4.1,
+        "worst_dy": 12.7,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 45,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 42,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 42,
+            "n_out": 24,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 12.66,
+            "worst_over_tolerance": 4.26
+          }
+        ],
+        "n_out": 24,
+        "out_runs": [
+          {
+            "abs_pt": 12.66,
+            "dy": 12.66,
+            "size": 8.5,
+            "text": "9,600.00"
+          },
+          {
+            "abs_pt": 11.31,
+            "dy": 11.31,
+            "size": 8.5,
+            "text": "The description in column 2 is longer th"
+          },
+          {
+            "abs_pt": 11.31,
+            "dy": 11.31,
+            "size": 8.5,
+            "text": "begins before the previous cell has ende"
+          },
+          {
+            "abs_pt": 11.31,
+            "dy": 11.31,
+            "size": 8.5,
+            "text": "Authorised Signatory"
+          },
+          {
+            "abs_pt": 11.11,
+            "dy": 11.11,
+            "size": 9.0,
+            "text": "Terms: 40% advance with order, 50% again"
+          },
+          {
+            "abs_pt": 11.11,
+            "dy": 11.11,
+            "size": 9.0,
+            "text": "Delivery: 21 days from receipt of advanc"
+          },
+          {
+            "abs_pt": 11.11,
+            "dy": 11.11,
+            "size": 9.0,
+            "text": "Warranty: 24 months from the date of com"
+          },
+          {
+            "abs_pt": 11.11,
+            "dy": 11.11,
+            "size": 9.0,
+            "text": "For BHARAT AGENCIES"
+          },
+          {
+            "abs_pt": 11.01,
+            "dy": 11.01,
+            "size": 9.5,
+            "text": "Total: Rs. 4,23,400.00   |   GST @ 18%: "
+          },
+          {
+            "abs_pt": 8.36,
+            "dy": 8.36,
+            "size": 8.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 8.36,
+            "dy": 8.36,
+            "size": 8.5,
+            "text": "Set"
+          },
+          {
+            "abs_pt": 8.36,
+            "dy": 8.36,
+            "size": 8.5,
+            "text": "17,000.00"
+          },
+          {
+            "abs_pt": 7.21,
+            "dy": 7.21,
+            "size": 8.0,
+            "text": "Bharat Agencies  \u2022  Proforma BA/PI/2025/"
+          },
+          {
+            "abs_pt": 7.21,
+            "dy": 7.21,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 6.96,
+            "dy": 6.96,
+            "size": 8.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 6.96,
+            "dy": 6.96,
+            "size": 8.5,
+            "text": "Installation, testing and commissioning "
+          },
+          {
+            "abs_pt": 6.96,
+            "dy": 6.96,
+            "size": 8.5,
+            "text": "1"
+          },
+          {
+            "abs_pt": 6.96,
+            "dy": 6.96,
+            "size": 8.5,
+            "text": "Job"
+          },
+          {
+            "abs_pt": 6.96,
+            "dy": 6.96,
+            "size": 8.5,
+            "text": "12,000.00"
+          },
+          {
+            "abs_pt": 6.96,
+            "dy": 6.96,
+            "size": 8.5,
+            "text": "5"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Diesel Generator 15 kVA, single phase, s"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "2"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 4.06,
+            "dy": 4.06,
+            "size": 8.5,
+            "text": "3,68,000.00"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 30.0,
-      "render": 29.5,
+      "render": 28.6,
       "ok": true
     },
     "25_invisible_text": {
@@ -123,7 +280,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 3,
       "ok": true
     },
     "37_super_subscript": {
@@ -156,8 +313,8 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 87,
-      "ok": false
+      "render": 90,
+      "ok": true
     },
     "44_header_footer": {
       "source": 4,
@@ -176,7 +333,7 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 6,
+      "render": 4,
       "ok": false
     },
     "48_image_area": {
@@ -234,7 +391,7 @@
     },
     "59_shape_anchor": {
       "source": 30,
-      "render": 20,
+      "render": 11,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -251,18 +408,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 6,
+      "worst_unregistered": 4,
       "margin_bad": [],
       "indent_bad": [
         {
           "page": 1,
-          "unregistered": 6,
-          "worst_pt": 70.2
+          "unregistered": 4,
+          "worst_pt": 63.5
         }
       ]
     }
   },
   "document": "28_value_overflows_cell_txtpos",
   "source_file": "/scratch/work/p2w/corpus/28_value_overflows_cell_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-rp7ysusk/28_value_overflows_cell_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-j8y3w6u6/28_value_overflows_cell_txtpos.pdf"
 }
