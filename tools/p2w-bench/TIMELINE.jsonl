@@ -5861,3 +5861,6 @@
 {"t": 1796849238.5071802, "ist": "02:17:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796849252.684205, "ist": "02:17:32", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1796849253.3849716, "ist": "02:17:33", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1796849304.428532, "ist": "02:18:24", "ev": "release", "d": "fixer released"}
+{"t": 1796849304.4474223, "ist": "02:18:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796849304.466264, "ist": "02:18:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
