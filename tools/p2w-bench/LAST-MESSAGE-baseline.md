@@ -1,10 +1,10 @@
 # P2W Baseline - Run Report
 
-**09 Dec 2026 · 11:22 IST**
+**09 Dec 2026 · 15:15 IST**
 
 > 148 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 39.2% closer to the 15 Nov baseline than it started.
 
-This run did not measure. The phase is `fix`, so the baseline slot was taken only to refresh the `.txt` half: the corpus was already complete on the engine in the tree, so no .docx score moved. All 244 .txt files were re-scored against the verifier in the tree - 0 newly clean, 0 newly failing, 244 unchanged, 233 clean and 11 failing - and only the .txt files were committed. No `--lo-stale` pass runs outside a measure phase, so 0 regression rows were cleared this run.
+This run was outside the measure phase, so it did no fixing: it rebuilt the corpus, re-converted every PDF, and refreshed the .txt half of the table against the engine in the tree. The .txt verdict came back unchanged - no document newly clean, none newly failing - and the published .txt numbers now carry this engine's fingerprint. Nothing was claimed for the docx side.
 
 ## Corpus
 
