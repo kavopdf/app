@@ -622,3 +622,25 @@ round, and no verdict, check or score was touched.
 **What would overturn it:** a store in which a stale refusal genuinely belongs in the headline — i.e.
 one where `gverify.py --plan` also counts it as done. It does not; `--plan` and `stage.py` both agree
 with the fixed counter.
+
+---
+
+# GVERIFY - 09 Dec 2026 (measurement pass)
+
+**The create is batchable; only the platform `upload` is not.** The 3 Dec entry measured
+`GOOGLEDRIVE_CREATE_FILE` inside `run_program` failing to read an `upload` s3key, and the brief turned
+that into "upload and create must both be direct tool calls, one document each". The first half is
+right and the second is not:
+
+    upload                 platform tool, not importable, ONE call per document   <- the real limit
+    GOOGLEDRIVE_CREATE_FILE  direct tool call, 20 in one response, all 20 returned an id
+    GOOGLEDRIVE_EXPORT...    importable, 60 in one program with a semaphore of 6, 60 of 60 exported
+
+Measured this run on 60 documents: 60 uploads, then 20 creates per response, then one program for
+all 60 exports, then 60 local `--collect` calls. Zero create failures, zero export failures. So a
+60-document pass is 60 sequential upload calls, not 120 sequential tool calls.
+
+**Not a contradiction of 3 Dec:** that entry is about a create inside `run_program` reading a staged
+key. A create issued as a direct tool call reads it fine, in parallel with 19 others. What stays
+unknown is whether a create in `run_program` would work now - nobody has re-measured it, and this run
+did not need to.
