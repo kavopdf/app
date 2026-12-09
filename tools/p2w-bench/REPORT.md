@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 05:15 → running IST · 22 min**
+**09 Dec 2026 · slot 05:15 → running IST · 23 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -79,61 +79,6 @@
 > so it needs a port) and narrow `w:before-any` so it stops counting `w:before="0"`, which is a no-op that
 > matches the pattern today.
 
-### The run before this one said
-
-> The row was `open:364_event_ticket`, and the work was not the document - it was the construct the
-> document's four failing Google checks share. Two agents ran first: one root-caused 364 (character-complete
-> .docx, so `04`/`45` are the rotated page-anchored sidebar and not reachable by any line-box change; `18`/`23`
-> are the `w:lineRule="exact"` line box), the other bisected `311_fir_police_form` to `8fb4f5035` and the
-> 10-twip row rung, which the 04:30 attempt then withdrew.
->
-> **What was in hand at the claim: nothing.** No `fixer/*` branch carried a measured patch, so the run took
-> `pending.py`'s row 1 and built one.
->
-> The construct: the engine writes every flow line with `w:line = 0.069 em` and `lineRule="exact"`, and puts
-> the whole of the pitch into `w:before`. LibreOffice honours that to a twentieth of a point. Google Docs does
-> not implement `exact` at all and lays its own 1.18 em box, so every line is written at `before + 0.069 em`
-> and laid at `before + 1.18 em` - 132.72 pt of unpaid height over 15 lines on this document.
->
-> So the patch wrote the box at the height Google lays it and let the pitch solver take the difference out of
-> `w:before`, which should leave `before + line` - the only quantity LibreOffice reads - unchanged.
->
-> **Arm A, unclamped, document-wide: 107 documents worse, 19 better, net +983 share5.** The arithmetic says
-> why. `w:before` has no negative, so wherever the page's pitch is under 1.18 em - most dense body text - the
-> solver wants a negative gap, the `if (extra > 0f)` guard drops it, and the line advances by the whole tall
-> box instead of the pitch. `legal-pleading-us-01` 0.00 -> 66.16.
->
-> **Arm B, the same box clamped to the page's own pitch, with the three placement branches left on the
-> hairline: 100 worse, 20 better, net +749.** The clamp recovered the largest casualties and the placement fix
-> moved not one document, measured on the five worst movers before and after. So the damage is not only the
-> negative gap: LibreOffice's baseline inside an `exact` box is not at `LINE_BASE * line`, and that is the
-> assumption the whole solver is built on.
->
-> **And the construct works.** Real Drive round-trip on 364, `gverify.py --collect`, engine `99f9ab3c55a7760d`:
-> 37/42 -> **38/42**, with `23_line_pitch` flipping to PASS. The class is not a renderer limit. The price on
-> the LibreOffice leg is what refuses it, and the gate refused it - correctly.
->
-> Both arms are recorded against `364_event_ticket` as `reverted`, the patch is `FINDINGS/09DEC-LINE-BOX-1P18EM.patch`,
-> and the finding is `FINDINGS/09DEC-LINE-BOX-AT-GOOGLE-LAYS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO-fixer.md`.
->
-> **One thing about the queue.** `pending.py` gave row 1 as `open:364_event_ticket` at the claim. By the time
-> the attempt was recorded, origin/main had advanced - the :50 run released the slot and committed - and the
-> gate's 62 rows no longer held it. `skip.py --attempt` and `attempt.py --class` both refused it with PENDING
-> FIRST and it was recorded with `--force`. Two attempts on a row that has left the gate is not two attempts on
-> the gate, and the next run should know that before it reads this table as progress.
->
-> **Also found, and it cost this report an hour:** `lastmessage.py` refused `report.py`'s own verbatim output.
-> The guard reads every `N clean` on a line mentioning Google, and report.py's Self-check row carries the
-> charter's "233 clean of 244 in txt" - so the checker rejected the generator that produces the text it checks.
-> It cleared only after `charter.py --write` removed the stale Self-check row. A run whose report cannot be
-> written is a run whose numbers nobody reads.
->
->
->
-> Accounts share 4% of their significant words - a different account (the cut is 50%).
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -155,7 +100,7 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 05:15 → running · 22 min |
+| Slot window | 05:15 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 10 |
 | Longest silence | **19.6 min** — from 05:17:38, after `baseline released (forced)` |

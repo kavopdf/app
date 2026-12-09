@@ -52,8 +52,12 @@ byte.
 **Documents clean this run: 0 `.docx` and 0 `.txt`.** Two `.docx` measured clean on the LibreOffice
 proxy and are not counted, because the engine change that made them clean is not in the tree.
 
-**Attempts: two**, both recorded against `defect-group-big:field` in `ATTEMPTS.json`, both a
-different approach (the appearance read whole; the appearance read for its words only).
+**Attempts: two**, both against `defect-group-big:field` in `ATTEMPTS.json`, both a different
+approach (the appearance read whole; the appearance read for its words only). The Progress table's
+"0 attempt(s)" is `RUN.json`'s counter, and it reads 0 for a recorder reason worth knowing:
+`skip.py` increments the class counter in `ATTEMPTS.json` without appending the history record
+`report.py` derives that counter from, so a `skip.py` attempt is invisible to the report even when it
+is in the ledger. Read `ATTEMPTS.json`, not the table row, for this run's attempt count.
 
 **How long the run took:** 22 minutes, slot claimed 05:15 IST.
 
