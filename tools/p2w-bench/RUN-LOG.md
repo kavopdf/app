@@ -198,3 +198,4 @@
 | 09 Dec 05:17 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 04:56 | fixer | slot claimed - fixer running |
 | 09 Dec 06:11 | fixer | attempt 51_field_values -> kept (2/243 moved) |
+| 09 Dec 06:24 | baseline | slot FORCED released - see INCIDENTS.md for why |
