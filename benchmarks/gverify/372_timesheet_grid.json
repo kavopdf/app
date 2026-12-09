@@ -2,7 +2,7 @@
  "name": "372_timesheet_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T20:02:17",
+ "at": "2026-12-09T01:09:25",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -86,8 +86,8 @@
     "text": "-"
    },
    {
-    "abs_pt": 81.87,
-    "dy": 81.87,
+    "abs_pt": 81.37,
+    "dy": 81.37,
     "size": 7.0,
     "text": "Note: hours are to be entered in increme"
    },
@@ -116,14 +116,14 @@
     "text": "-"
    },
    {
-    "abs_pt": 73.66,
-    "dy": 73.66,
+    "abs_pt": 73.16,
+    "dy": 73.16,
     "size": 8.0,
     "text": "Employee signature: ____________________"
    },
    {
-    "abs_pt": 64.48,
-    "dy": 64.48,
+    "abs_pt": 63.98,
+    "dy": 63.98,
     "size": 8.0,
     "text": "Overtime claimed: 3.5 hrs (Sat) | Comp-o"
    },
@@ -273,6 +273,6 @@
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c89c268b3654d046",
+ "checks": "410325-1796777824"
 }

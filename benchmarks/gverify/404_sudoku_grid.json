@@ -2,7 +2,7 @@
  "name": "404_sudoku_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T20:02:23",
+ "at": "2026-12-09T01:09:31",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -51,8 +51,8 @@
     "text": "9"
    },
    {
-    "abs_pt": 128.99,
-    "dy": 128.99,
+    "abs_pt": 128.49,
+    "dy": 128.49,
     "size": 7.0,
     "text": "Difficulty: medium | Puzzle no. 4471 | A"
    },
@@ -232,6 +232,6 @@
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c89c268b3654d046",
+ "checks": "410325-1796777824"
 }
