@@ -1135,6 +1135,23 @@ run can build on, and the next run is the only reason the agent existed.
 two because one agent per run was the measured failure, not because two is a law. What is a law: do not claim
 what you did not record.
 
+**THE AGENT'S ID GOES IN THE FINDINGS FILENAME, NOT ONLY IN HANDOFF.json.**
+
+    FINDINGS/<agent-id>-<WHAT-IT-PROVED>-<DDMMM>-<role>.md
+    e.g. 364Explore-01-LINE-BOX-IS-THE-LEVER-09DEC-agent.md
+
+`report.py`'s self-check asks whether a FINDINGS filename carries each agent id it
+recorded, and that is the only fact about an agent that survives a `git checkout`.
+Measured 26 Nov: two agents deployed as R-01 and R-02, both landed, and their work
+was written as `18-displacement-PAGE-BREAK-IS-UNEARNED-26NOV-relay.md` - real
+findings, invisible to a check that looks for the id, so the next run re-deployed
+the same two questions. Measured again 09 Dec: `364Explore-01` and `311Explore-01`
+were deployed and no filename carried either id, so the self-check reported
+"2 deployed, no FINDINGS filename carries ..." and the work was only findable by
+reading every file.
+
+The id is what the next run searches for. A topic name is not an id.
+
 **ALWAYS `background=true`. NEVER WAIT.**
 
 This is not a preference, it is the rule that stops runs dying. A subagent deployed with
