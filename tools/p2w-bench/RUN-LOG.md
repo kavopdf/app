@@ -199,3 +199,4 @@
 | 09 Dec 08:44 | classifier | slot claimed - classifier running |
 | 09 Dec 10:59 | fixer | slot claimed - fixer running |
 | 09 Dec 15:05 | baseline | slot claimed - baseline running |
+| 09 Dec 15:20 | baseline | slot FORCED released - see INCIDENTS.md for why |
