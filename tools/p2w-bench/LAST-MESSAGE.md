@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 00:55 → running IST · 50 min**
+**10 Dec 2026 · slot 00:55 → running IST · 1h 21m**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -23,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       6 clean of 66 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       10 clean of 123 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **75** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **+38.99%** — mean 6.71 → 4.10 |
@@ -38,13 +38,22 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The only patch in hand was `09DEC-THE-LADDER-KEEPS-THE-REWRITE.patch`, saved by the previous run
+> unmeasured. Hard Rule 1 made applying it the job. I applied it, rebuilt the engine, reconverted all
+> 244 documents with the rebuilt binary and re-scored all 243 non-exempt documents. It is a regression
+> at corpus scale: 125 documents worse, 6 better, 45 documents lost their share5 <= 1.0 status and none
+> gained it. The 300-twip reserve that makes `353_admit_card` fit on one page in Google is the same
+> reserve that squeezes the pitch of the other 55 scored documents - it moves 55 documents Google does
+> not refuse, which is exactly what `regress.py --check` exists to refuse. `rank.py` independently
+> returns `REGRESSION: 59 document(s) worse than baseline`. The patch is therefore reverted, not
+> committed, and the 46-line diff stays in FINDINGS as a `.patch` with its full measured table beside it.
+> No document became clean in Google: 10 clean and 121 refused, both unchanged.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.5 h ago** |
+| Measured | **2.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -59,12 +68,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 50 min |
+| Slot window | 00:55 → running · 1h 21m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 29 |
-| Longest silence | **8.3 min** — from 01:16:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 11 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 181 |
+| Longest silence | **21.9 min** — from 00:55:23, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **63 min of 77 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -72,8 +81,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **3 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 08m** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -92,3 +102,46 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## This run in numbers
+
+**Patches in hand: 1. Landed: 0. Reverted: 1.** The patch was
+`09DEC-THE-LADDER-KEEPS-THE-REWRITE.patch`, applied, built and measured on the full corpus; it is a
+regression and was reverted, so the tree and `benchmarks/RANKING.csv` are unchanged from HEAD.
+
+| | |
+|:--|:--|
+| Rows closed this run | **0** - the page-count row took its 5th of 6 attempts and stays open |
+| Attempts made | **1**, on `defect-group:page-count` (now 5/6) |
+| Rows skipped this run | **0** - nothing reached its attempt limit |
+| Rows still pending | **216** - 39 closeable by a patch, 152 blocked on a Google measurement, 26 with no verdict |
+| Documents moved in the committed table | **0** - the patch that would have moved them was reverted |
+| Structure count | **28** of 244 documents fail a structure check - `t15_page_width` 21, `t16_columns` 7, `t18_structure` 2 |
+
+## The patch, and the per-document share5 against RANKING-BASELINE.csv
+
+The committed table against `benchmarks/RANKING-BASELINE.csv` (15 Nov): **75 documents improved,
+35 regressed, 133 unchanged** of 243 compared. Best improvements: `415_inline_images` 89.04 -> 0.00,
+`one-page-rotated-180-degrees` 81.64 -> 20.07, `checkbox-acroform-08` 59.75 -> 0.32. Worst
+regressions: `salary-slip-factory-wages` 18.09 -> 35.15, `41_coloured_headings_white_bg` 0.00 -> 14.14,
+`365_recipe_card` 0.02 -> 13.84.
+
+The rejected patch's table against the same baseline: **125 documents worse, 50 better, 68 unchanged**
+of 243 compared; 60 of the worse ones rise by more than the 6.8 pt noise floor. Its worst movers against
+the baseline were `legal-indian-court-03` 0.01 -> 94.04, `newsletter-3col-header-footer` 3.45 -> 90.37,
+`newspaper-2col-fullwidth-headline` 3.46 -> 89.20. Against HEAD's own table it is 125 worse / 6 better;
+55 of the worse are documents Google does not refuse, so `regress.py --check` cannot pass it.
+The full table is committed beside the finding as
+`FINDINGS/LADDER-KEEPS-THE-REWRITE-FULL-CORPUS-10DEC.csv`.
+
+## Documents clean
+
+**.docx: 0 became clean this run.** Google's own count is unchanged at **10 clean of 244, 121 refused**
+on engine `0ef903d28c9bf6dd` - the refusal count is the number that has to reach zero and it did not
+move. **.txt: 0 became clean this run**, unchanged at 233 of 244.
+
+## Duration
+
+**1h 21m** - claimed 00:55 IST, still running. One attempt: applied the saved patch, rebuilt, converted
+all 244, scored all 243, compared per document, reverted. The 80 minutes are mostly the full-corpus
+conversion and score, which is the cost of measuring a page-count change honestly.

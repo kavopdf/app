@@ -1,5 +1,3 @@
-| 04 Dec 18:33 | fixer | attempt 60_text_column_right_edge -> reverted (0/? moved) |
-| 04 Dec 18:34 | fixer | attempt 18_displacement -> reverted (0/? moved) |
 | 04 Dec 18:34 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 04 Dec 20:13 | fixer | attempt 18_displacement -> kept (3/? moved) |
 | 04 Dec 20:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +197,4 @@
 | 09 Dec 22:53 | fixer | slot claimed - fixer running |
 | 09 Dec 23:35 | fixer | attempt 01_stamp_rotated_15deg_upright -> reverted (0/1 moved) |
 | 09 Dec 23:47 | classifier | slot claimed - classifier running |
+| 10 Dec 00:55 | fixer | slot claimed - fixer running |

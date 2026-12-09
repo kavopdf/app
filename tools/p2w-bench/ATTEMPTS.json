@@ -1362,8 +1362,8 @@
   "why": "reached 1 attempts without closing"
  },
  "defect-group:page-count": {
-  "attempts": 4,
-  "last_attempt": "2026-12-09T14:55Z",
+  "attempts": 5,
+  "last_attempt": "2026-12-09T20:43Z",
   "state": "open"
  },
  "open:364_event_ticket": {
