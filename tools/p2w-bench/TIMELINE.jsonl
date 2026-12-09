@@ -5359,3 +5359,29 @@
 {"t": 1796822210.2644587, "ist": "18:46:50", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796822210.3202164, "ist": "18:46:50", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796822210.3598619, "ist": "18:46:50", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796826551.5334902, "ist": "19:59:11", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796826551.5689435, "ist": "19:59:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796826551.589158, "ist": "19:59:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796826557.3477561, "ist": "19:59:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796826562.6065605, "ist": "19:59:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796826565.1660163, "ist": "19:59:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796826573.8528733, "ist": "19:59:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796826835.5601254, "ist": "20:03:55", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796827911.7097185, "ist": "20:21:51", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796827912.7062988, "ist": "20:21:52", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796827913.5495143, "ist": "20:21:53", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796827980.212355, "ist": "20:23:00", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796827981.0319207, "ist": "20:23:01", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796827981.912619, "ist": "20:23:01", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796828014.9929016, "ist": "20:23:34", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796828015.8627267, "ist": "20:23:35", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796828016.7020984, "ist": "20:23:36", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1796828131.3903077, "ist": "20:25:31", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
+{"t": 1796828137.9412937, "ist": "20:25:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796828156.476723, "ist": "20:25:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796828196.6109817, "ist": "20:26:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796828199.3835158, "ist": "20:26:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796828203.9313493, "ist": "20:26:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796828206.749132, "ist": "20:26:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796828208.367355, "ist": "20:26:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796828211.139339, "ist": "20:26:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

@@ -1,20 +1,5 @@
 [
  {
-  "started_ts": 1796527261.7305999,
-  "started": "08:51",
-  "window_for_claim": 1796527261.7305999,
-  "ended_ts": null,
-  "ended": "(never)",
-  "attempts": 0,
-  "kept": 0,
-  "agents": [
-   "rungone-bucket predicate-01",
-   "rung20-worse trait-01"
-  ],
-  "docs_improved": 0,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "11:32",
   "started_ts": 1796536968.353346,
   "ended": "(never)",
@@ -802,6 +787,18 @@
   "started_ts": 1796819281.676267,
   "ended": "(never)",
   "ended_ts": 1796819287.191181,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "19:58",
+  "started_ts": 1796826532.4519975,
+  "ended": "(never)",
+  "ended_ts": 1796826551.5423357,
   "attempts": 0,
   "kept": 0,
   "agents": [],

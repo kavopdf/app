@@ -6,18 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 08 Dec 13:57 | fixer | claim | fixer claimed the slot |
-| 08 Dec 14:08 | fixer | build-engine | started |
-| 08 Dec 14:08 | fixer | build-engine | engine built in 7s |
-| 08 Dec 14:09 | fixer | build-engine | started |
-| 08 Dec 14:09 | fixer | build-engine | engine built in 7s |
-| 08 Dec 14:25 | fixer | build-engine | started |
-| 08 Dec 14:25 | fixer | build-engine | engine unchanged, compile skipped |
-| 08 Dec 14:27 | fixer | build-engine | started |
-| 08 Dec 14:27 | fixer | build-engine | engine built in 8s |
-| 08 Dec 14:28 | fixer | build-engine | started |
-| 08 Dec 14:28 | fixer | build-engine | engine built in 7s |
-| 08 Dec 14:28 | fixer | build-engine | started |
 | 08 Dec 14:28 | fixer | build-engine | engine built in 7s |
 | 08 Dec 14:28 | fixer | build-engine | started |
 | 08 Dec 14:28 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +394,15 @@
 | 09 Dec 18:22 | fixer | build-engine | engine built in 7s |
 | 09 Dec 18:24 | fixer | build-engine | started |
 | 09 Dec 18:24 | fixer | build-engine | engine built in 7s |
+| 09 Dec 19:59 | fixer | claim | fixer claimed the slot |
+| 09 Dec 19:59 | fixer | stale-claim | fixer slot was stale (48 min) - the previous run ended without releasing it |
+| 09 Dec 20:03 | fixer | build-engine | started |
+| 09 Dec 20:03 | fixer | build-engine | engine built in 7s |
+| 09 Dec 20:21 | fixer | build-engine | started |
+| 09 Dec 20:21 | fixer | build-engine | engine built in 8s |
+| 09 Dec 20:22 | fixer | build-engine | started |
+| 09 Dec 20:22 | fixer | build-engine | engine built in 7s |
+| 09 Dec 20:23 | fixer | build-engine | started |
+| 09 Dec 20:23 | fixer | build-engine | engine built in 7s |
+| 09 Dec 20:25 | fixer | build-engine | started |
+| 09 Dec 20:25 | fixer | build-engine | engine built in 7s |
