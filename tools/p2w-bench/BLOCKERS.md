@@ -2718,3 +2718,55 @@ succeeded immediately, and twelve creates per response all succeeded.
 So the rule is: create as a direct tool call, batched up to twelve per response; do not create inside a
 program. Uploads and exports batch freely (60 exports in one program, 60 of 60). What would overturn it:
 a create inside `run_program` at concurrency 1-2 succeeding on a key older than the call.
+
+## 2026-12-09, watchdog - this watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation
+
+Read before anything else, as the brief requires: the tool list of this run holds no `cron` operation.
+So STEP 3 and STEP 4 A/B of the watchdog brief cannot run here, and no claim is made that they did.
+
+The calls that would have been made, in order, had the tool existed:
+
+    cron(action="list")                              # read next_fire_at and the newest run per cron
+    cron(action="runs", cron_id="<id from HEALTH-BRIEF table>")   # for any stage health.py calls stopped
+    cron(action="pause", cron_id="<id>")             # STEP 4 B, stale next_fire_at
+    cron(action="resume", cron_id="<id>")            # once per stalled stage, never left paused
+    cron(action="delete", cron_id="<id>")            # STEP 4 A, zombie: delete then recreate
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
+
+This is a missing tool, not a decision a person has to make. Nothing about it is ambiguous: a cron that
+stalls between now and the next watchdog pass cannot be repaired by any run of this cron. It needs the
+tool added to this agent's tool list. Nothing else in this pass was blocked by it - health.py reports
+`blockers: []` and no stage is stopped, so there was nothing to move this time.
+
+## 2026-12-09, watchdog - `.txt failing` is the one column that did not move, and the fixer has 2 attempt(s) in 3 h
+
+`progress.py` appended today's row before this pass started, so this run appended nothing and edited no
+past row. Against 2026-12-08: `.docx open` 100 -> 96 (-4), `Google measured` 54 -> 54, `Google clean`
+0 -> 0, `.txt failing` 11 -> 11. So the fixer's work is landing on the .docx side and not on .txt, and
+`.txt failing` has now read 11 on every row since 2026-12-06.
+
+Beside that: `health.py` puts the fix stage at moving with 2 attempt(s) in 3 h, and the txt stage at
+moving with an age of 2.7 h - results are being written, they are just not reducing the failing count.
+`ATTEMPTS.json` says why: the newest attempt on any TXT_ class is TXT_INDIC_CLUSTER_SPLIT on 2026-12-07
+06:15Z (2 attempts, still open), and every other TXT_ class was last touched on 2026-12-05 or 2026-12-06
+and is `skipped` - TXT_WORD_PLACEMENT 3 attempts, last 2026-12-06 10:17Z; TXT_PAGE_WIDTH 3, last 2026-12-06
+01:00Z; TXT_COLUMN_REORDER 1, last 2026-12-05 17:01Z; TXT_DRAWN_MARKS 4, last 2026-12-06 15:53Z, kept.
+So no .txt class has been attempted for about two days while the fixer's 2 attempt(s) in 3 h went to
+.docx classes: the flat .txt column is `classpick.py` ranking docx classes by Google cost and not
+choosing txt, not a proven wall in the engine.
+
+STEP 5 is not owed yet and here is why: something did move this row (-4 .docx open), so this is not a
+stall where nothing moved. It becomes owed if a further row shows `.docx open` flat as well while the
+attempt count stays above zero, at which point the txt question is a `classpick.py --exhaust` question -
+whether a .txt column can carry a cluster whose virama and consonant share an x, which the 09 Dec finding
+commit already measured as impossible for this column model - and not something a watchdog slot can fix
+by moving a cron.
+
+## 2026-12-09, watchdog - the fixer slot is held by a live run; nothing was released
+
+`ROUND.json` has the fixer claimed with `fixer_doing` "corpus-slice: 16 of 16 converted", claimed 2.39 h
+ago and beating 0.4 h ago. A heartbeat that recent means the holder is alive, so `round.py --release-fixer
+--force` was NOT run - releasing it would put the silent-dead failure back by handing the slot to a second
+run while the first is still working. `round.py --phase` reads fix, round 1 of 3, 243 of 244 scored,
+136 open classes, so STEP 4 C (`--reopen`) does not apply either: the phase is not done while documents
+still fail, and there is nothing to reopen.
