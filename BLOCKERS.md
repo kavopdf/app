@@ -644,3 +644,67 @@ all 60 exports, then 60 local `--collect` calls. Zero create failures, zero expo
 key. A create issued as a direct tool call reads it fine, in parallel with 19 others. What stays
 unknown is whether a create in `run_program` would work now - nobody has re-measured it, and this run
 did not need to.
+
+---
+
+# WATCHDOG - 10 Dec 00:05 IST (09 Dec 18:35 UTC)
+
+**Nothing is stopped.** measure-google done 2.0 h (244 of 244), matrix done 2.2 h (244 of 244),
+classify superseded 0.2 h, fix moving 0.4 h with 1 attempt(s) in 3 h, txt moving 2.6 h (233 clean,
+11 failing). Every stage is inside its threshold and `round.py --phase` reads `fix`, round 1 of 3,
+243 of 243 scored, 141 open classes. No cron was touched: this watchdog has no `cron` tool (item 1).
+
+1. **NO CRON TOOL.** This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by
+   automation. STEP 3 and STEP 4 A/B did not run and are not claimed to have run. The calls it would
+   have made, with the ids read from HEALTH-BRIEF's table and never from memory:
+
+       cron(action="list")
+       cron(action="runs", cron_id="<the :50 fixer>")
+       cron(action="runs", cron_id="<the :10 relay>")
+
+   and, only on a zombie or a stale `next_fire_at`, `cron(action="delete", cron_id=...)` then
+   `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, or `cron(action="pause", ...)`
+   then `cron(action="resume", ...)`. None of it can run here. This is a missing tool, not a decision a
+   person has to make. Confirmed this pass: `tool_search` over 331 available operations returns no cron
+   service.
+
+2. **Today's trend row was stale, and the tool asked for the correction.** The committed 2026-12-09 row
+   read google 92 measured / 6 clean; the same module's `today()` computed 123 / 10 from
+   `benchmarks/gverify/`, and `progress.py` printed the disagreement itself. Amended with
+   `progress.py --amend`, which only ever rewrites a row whose date is today and names what the row used
+   to say in its note. No past row was touched: 2026-12-08 and earlier are byte-identical. The row now
+   reads Google clean 10, Google measured 123, .docx open 96, .txt failing 11, and the trend against
+   2026-12-08 is +10 clean, +69 measured, -4 .docx open, .txt unchanged.
+
+3. **The fix slot is live and was NOT force-released.** `ROUND.json` holds a claim at 18:27:00 UTC -
+   four minutes before this pass read it - with `fixer_engine_at_claim` e3d0ac784, and HEAD is the claim
+   commit `23c619622`. A claim inside the stale window is a run that has just started, not a corpse
+   holding the slot, so `round.py --release-fixer --force` would be the destructive direction on
+   evidence that does not support it. STEP 4 C also does not apply: `--reopen` reopens a finished phase,
+   and the phase is `fix`. **What would overturn this:** the same claim standing with no newer beat and
+   no commit from the run after the stale window closes - then the :10 relay has also missed it and the
+   slot is genuinely wedged.
+
+4. **The .txt column is flat at 11 with the fixer's attempt count beside it: 1 attempt(s) in 3 h.** The
+   2026-12-06, 2026-12-08 and 2026-12-09 rows all read 11, and a rescore on 09 Dec confirmed all 11
+   genuinely fail rather than being stale verdicts (233 clean, 11 failing, 0 changed). The .docx and
+   Google axes moved on the same rows - .docx 100 -> 96, Google clean 0 -> 10, measured 54 -> 123 - so
+   this is not a pipeline that has stopped, it is one axis that the class rotation has not reached.
+   `classpick.py` ranks by what a class costs in GOOGLE, so a .txt-only class is never the pick while
+   docx classes are open. **Not acted on:** the rotation is the fixer's instrument and changing it from
+   the watchdog would be the watchdog doing the fixer's job. **What would overturn this:** the .txt
+   column still at 11 on two more rows while the .docx column is also flat - then the rotation has
+   stopped reaching both, which is a class-choice question, not a coordination one.
+
+5. **The refusal wall is the biggest number in the store, and it is not a 24-hour stall.** On the engine
+   in the tree `gverify.py --report` reads 244 verified, 10 pass every check, 113 fail at least one and
+   121 refused on page count; `pending.py` reads 286 pending, of which 152 are blocked on a Google
+   measurement and 110 are closeable by a patch. `classpick.py` therefore refuses to pick a class at all
+   ("PENDING FIRST"), which is the user's 07 Dec instruction working, not a fault. It moved this pass:
+   the whole store was re-measured onto 0ef903d28c9bf6dd 2.0 h ago, which is why 190 stale refusals
+   became 121 current ones and Google clean went 0 -> 10. STEP 5 therefore does not fire - the stall
+   test needs something that has not moved for 24 hours, and the measurement, the .docx column and the
+   clean count all moved today. **What would overturn this:** two more rows with Google clean flat
+   while the refusal count also stays put - then the wall is the refusal itself, and the repair already
+   written up at the top of this file (move the stamp test above the `page_count_refused` early return
+   in `gverify.py`) becomes the work rather than a finding.

@@ -38,4 +38,4 @@ watchdog's job is to find out why.
 | 2026-12-06 | 62 | 236 | 134 | 11 | amended: was docx 134, txt 11, google 236/71 |
 | 2026-12-07 | 0 | 53 | 116 | 18 | amended: was docx 116, txt 11, google 53/0 |
 | 2026-12-08 | 0 | 54 | 100 | 11 | amended: was docx 116, txt 11, google 75/6 |
-| 2026-12-09 | 6 | 92 | 96 | 11 | amended: was google 11/0, docx 96, txt 54 |
+| 2026-12-09 | 10 | 123 | 96 | 11 | amended: was google 11/6, docx 96, txt 92 |
