@@ -1,32 +1,12 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: a4043a4f3 p2w fixer 09dec: withdraw the row rung on uniform grids - three documents clean that 15 Nov had clean
-date:   2026-12-08T22:59Z
+commit: 50b36d133 baseline run log: fix phase, txt restamp pass (0 moved)
+date:   2026-12-09T10:45Z
 
-  engine fingerprint : da85a1f7fbb1d85f
-  scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 8ed6314ca0c29f8c, the tree is dd21d45cfe8859ad
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  google-leg : BLIND - no Google result is newer than the engine source
-               (newest result 1.6 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: no document got worse, and no new one joined the debt
-  docx: 63 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
-  txt : no document worse than baseline
-  debt ratchet: 63 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  07_stamp_over_table                2.66 -> 2.70   DEEPENED   (08 Dec: +0.04 share5 from the anchor-carrier fold - inside t)
-  debt: JUSTIFIED  326_itr_computation                2.38 -> 3.81   DEEPENED   ()
-  debt: JUSTIFIED  370_offer_letter                   7.63 -> 8.58   DEEPENED   ()
-  debt: JUSTIFIED  Prakashan_Print_Fidelity_Handbook  98.19 -> 100.00   JOINED   (08 Dec: 85.40 -> 100.00 is NOT caused by this diff. Revertin)
-  debt: JUSTIFIED  marksheet-subject-left-marks-right 10.71 -> 16.80   DEEPENED   ()
-  debt ratchet: 5 movement(s), every one justified in this commit - allowed
-
-  google-safe : no construct Google ignores has spread
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 1 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/TRACE.md                             line 9
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.
