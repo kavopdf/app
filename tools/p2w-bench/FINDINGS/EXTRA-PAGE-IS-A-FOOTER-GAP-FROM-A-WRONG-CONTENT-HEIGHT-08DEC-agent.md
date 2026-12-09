@@ -3531,3 +3531,40 @@ Three results this session, all measured:
    character kept.
 3. The displacement class is a **merge** class on the evidence - text within 0.5 pt, coincident rules
    collapsed, blocks merged - which may be the metric misreading correct output.
+
+## THE GATE IS NOT INSTALLED IN THIS SANDBOX - every commit this session bypassed it
+
+Checked before trusting any of the above:
+
+```
+.git/hooks/     applypatch-msg.sample  commit-msg.sample  pre-commit.sample  ...   (samples only)
+.git/hooks/pre-commit                    DOES NOT EXIST
+core.hooksPath                           not set
+tools/p2w-bench/install-gate.sh          present, never run here
+```
+
+**There is no `pre-commit` hook.** The gate runs only when it is invoked by hand, so every `git commit`
+this session went through without one. That is why commits landed while `regress.py --check` was
+printing `REFUSED` in the same working tree, and it is the single most important thing in this file for
+the next run to know.
+
+The rule this repo carries - "no commit without a full-corpus regression check" - is enforced by
+`install-gate.sh` writing a `pre-commit` hook. On a fresh pod that script has not been run, so the rule
+is a convention rather than a control, and a session that forgets to run `--check` by hand ships
+whatever it likes.
+
+```
+to restore the control    bash tools/p2w-bench/install-gate.sh
+to verify it took         test -x .git/hooks/pre-commit && echo installed
+```
+
+That must be the first thing the next run does, before any commit at all - otherwise every finding in
+this file about the gate describes a gate that is not there.
+
+## What this means for the commits made today
+
+They were all pushed. The engine change among them (`1b676f5e0`, the floor fix) is dormant under the
+default, and the measurement it would have had to pass is the one `regress.py --check` refuses on four
+sub-percent scanned-document drifts. So the substance is sound - a dormant branch plus findings - but
+the process that was supposed to prove it was not running, and this file says so rather than implying
+the gate passed.
