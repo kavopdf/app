@@ -3239,3 +3239,7 @@
 {"t": 1796776052.173441, "ist": "05:57:32", "ev": "beat", "d": "p2w.py: scoring table-with-merged-cells (12 in this pass)"}
 {"t": 1796776053.7166839, "ist": "05:57:33", "ev": "beat", "d": "p2w.py: scoring table-with-rotated-header (2 in this pass)"}
 {"t": 1796776055.2634375, "ist": "05:57:35", "ev": "beat", "d": "p2w.py: scoring two-tables-stacked-with-no-g (4 in this pass)"}
+{"t": 1796776837.7398238, "ist": "06:10:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796776840.129325, "ist": "06:10:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796776842.4580016, "ist": "06:10:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796776844.7909873, "ist": "06:10:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
