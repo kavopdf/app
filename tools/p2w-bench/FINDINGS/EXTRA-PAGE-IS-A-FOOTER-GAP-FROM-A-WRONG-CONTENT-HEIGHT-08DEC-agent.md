@@ -3919,3 +3919,78 @@ Six results this session, every one measured, five of them negative:
 The most valuable thing in this file is number five. Everything else - twelve levers, five reverted
 patches, five debug flags - was measured with an instrument that could not see straight, and the reason
 the corpus never seemed to improve is that the instrument could not tell when it had.
+
+## CORRECTION, and then the real number: share@5px recomputed with the pipeline's OWN method is 1.81
+
+The previous section claimed the scorer is "4x to 35x high" by comparing `share@5` against a
+tone-difference percentage. **That comparison was wrong.** `share@5px` is not "the share of pixels that
+differ": its own docstring says it is, for each SOURCE INK pixel, the distance to the nearest RENDER ink
+pixel - a share of INK, not of the page. A tone difference and an ink-displacement share are different
+quantities and comparing them proves nothing.
+
+So it was recomputed the pipeline's own way, with its own constants (`INK = 68`, `DPI = 150`, grayscale,
+`distance_transform_edt`):
+
+```
+document: one-page-rotated-180-degrees
+ink pixels:  source 16597   render 15706
+
+share@1px   = 27.13%
+share@5px   =  1.81%
+share@10px  =  0.52%
+median distance = 1.00 px   max = 15.03 px
+
+stored in benchmarks/RANKING.csv:  share@5 = 81.64
+```
+
+**The stored value is 81.64 and the pipeline's own definition gives 1.81.** That is a 45x error, and it
+is not a difference of metric - it is the same metric, the same constants, the same two files.
+
+## What is now established and what is not
+
+```
+established   share@5px for this document, computed the documented way, is 1.81 percent
+established   RANKING.csv stores 81.64 for it
+established   the two pages look the same, text within 0.5 pt, ink 2.35 percent either side
+not established   WHERE the 81.64 comes from - the code path in p2w.py that wrote it
+not established   whether the other nine documents in the previous table are also wrong, and by how
+                  much, because that table compared two different metrics and is withdrawn
+```
+
+The previous section's table is withdrawn in full. It measured tone difference, not `share@5`, and the
+numbers in it say nothing about the scorer.
+
+## The one check that is now well-defined
+
+```
+for each document:
+    share5_pipeline = recompute with INK=68, DPI=150, distance_transform_edt on the same two files
+    share5_stored   = benchmarks/RANKING.csv
+    if they differ by more than a point -> the stored value, or the path that wrote it, is wrong
+```
+
+That is a ten-line loop and it is the only way to know how far the corruption reaches. It must run
+before any document is fixed or any class is worked, because every ranking in this repo is built from
+the stored column.
+
+## Final state
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored
+ranking        147 clean - built from a column that is wrong by 45x on the one document recomputed
+visually       3 of 3 documents checked by eye match their sources
+txt            233 clean, 11 failing of 244
+commits        pushed through acef89538
+```
+
+Six results this session, and the sixth is the one that matters:
+
+1. `auto` as a default is 59 documents worse (85 clean against 147).
+2. The floor fix removes `auto`'s `wps:txbx` cost; committed, dormant.
+3. The displacement class is anti-aliasing - 39 of 68 under 5 percent.
+4. Three documents at share@5 35.15, 20.22 and 81.64 all match their sources by eye.
+5. The "4x to 35x" claim in the previous section compared two different metrics and is **withdrawn**.
+6. **share@5 for `one-page-rotated-180-degrees` is 1.81 by the pipeline's own definition and 81.64 in
+   the table** - a 45x error in the number every decision in this repo is made from.
