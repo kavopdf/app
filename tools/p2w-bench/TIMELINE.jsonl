@@ -5604,3 +5604,17 @@
 {"t": 1796840231.1766834, "ist": "23:47:11", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 16 of 16 converted"}
 {"t": 1796840247.3828368, "ist": "23:47:27", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1796840266.666529, "ist": "23:47:46", "ev": "release", "d": "classifier released"}
+{"t": 1796841066.788328, "ist": "00:01:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796841069.196675, "ist": "00:01:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796841071.5470858, "ist": "00:01:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796841073.8784018, "ist": "00:01:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796841078.4940662, "ist": "00:01:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796841080.9867015, "ist": "00:01:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796841132.1438205, "ist": "00:02:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841134.1197228, "ist": "00:02:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841134.1485927, "ist": "00:02:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841136.1060643, "ist": "00:02:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841140.0890706, "ist": "00:02:20", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841142.0472925, "ist": "00:02:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841142.0764813, "ist": "00:02:22", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796841144.026892, "ist": "00:02:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
