@@ -1,28 +1,6 @@
 [
  {
   "agents": [
-   {
-    "goal": "share5 baseline diff",
-    "result": "243 docs compared, mean 7.65 vs 6.71; produced the per-document worse/better tables; found 415_inline_images and 411_nested_xobject_transforms at exactly 0.00, which look like hard failures rather than quality slides"
-   },
-   {
-    "goal": "drawn marks spec",
-    "result": "confirmed TxtWriter.Marks/Ticks already exist (8c2eef47) and read the patch; its four-defect analysis of the classifier (shortS/longS>0.75) does NOT hold at HEAD - measured 8 of 8 X marks on 391, so the mechanism is live and correct"
-   }
-  ],
-  "attempts": 3,
-  "class": "TXT_PAGE_WIDTH",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "05:52",
-  "started_ts": 1796516554.8958552,
-  "window_for_claim": 1796516554.8958552,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
-  "agents": [
    "18_dA-01",
    "18_dB-01"
   ],
@@ -821,6 +799,18 @@
   "started_ts": 1796772374.0081117,
   "ended": "(never)",
   "ended_ts": 1796772379.236178,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "10:59",
+  "started_ts": 1796794153.2231388,
+  "ended": "(never)",
+  "ended_ts": 1796794158.519367,
   "attempts": 0,
   "kept": 0,
   "agents": [],
