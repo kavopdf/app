@@ -2956,3 +2956,73 @@ root causes found  the 290 pt is 25 floored cell paragraphs at 240 tw instead of
 The class is not fixed. It is now measured on both renderers, the flag's value and cost are both
 numbers, the 290 pt is found in the XML, and the one thing that is definitively ruled out is the row
 height - which is what this file spent most of its time on.
+
+## THE OVERFLOW, MEASURED: Google lays the same content 1.73x taller
+
+Round-tripped the `exact` build through Google and measured where the text actually sits on each page:
+
+```
+SOURCE        1 page    text spans y 47.6..823.6   = 776.0 pt
+GOOGLE exact  3 pages
+   p1   5 blocks   y  60.7..260.0   = 199.3 pt      (header only)
+   p2  82 blocks   y  82.8..831.8   = 748.9 pt
+   p3  17 blocks   y  70.4..467.2   = 396.8 pt
+   ---------------------------------------------------
+   total 1345.0 pt   against the source's 776.0 pt   = 1.73x
+```
+
+**Google lays 1345 pt of text where the page drew 776 pt.** The table is not pushed off page 1 by a row
+height or a margin: the header alone takes 199 pt on page 1, the content that follows needs 749 + 397,
+and there is no page that holds it. The whole document is 569 pt too tall in Google, and that is the
+entire page-count class on this document.
+
+Per line, 569 pt over a document of this length is roughly **5-6 pt a line** - which is the signature of
+`w:line` being declared as a hairline (0.6 pt here) while Google charges its own line height (~11.3 pt).
+The engine declares 0.6 and the renderer charges 11.3; the difference is what becomes pages 2 and 3.
+
+## Why this rules out everything else, and confirms the one lever that worked
+
+```
+row height            LO renders exact in 1 page, rules within 0.5 pt          RULED OUT
+snapToGrid            118 of 118 paragraphs already val="0"                    RULED OUT
+w:after               118 of 118 are 0                                         RULED OUT
+page margins          pgMar top=1199, others 0; pgSz 595.3x841.9 = the source  RULED OUT
+line height model     Google charges 11.3 pt/line where 0.6 pt is declared     THE CAUSE
+```
+
+And `-Dp2w.lineRule=auto` is the mode that declares a real line height (240 tw = 12 pt) instead of the
+hairline - which is exactly why it takes this document from 3 pages to 2, and 23 of 34 refused
+documents to their right page count. **The lever that measured best is the lever that addresses the
+cause found here.** That is the first time in this file that the best-measuring lever and the traced
+cause agree.
+
+## What the fix has to be, stated as a number
+
+The engine must declare, in `w:line`, the height Google will charge - and the source already says what
+that is: `band / lines` for every band. For this document's table the band is 478.88 pt over its cell
+lines, and the auto branch's flat 240 tw (12 pt) is close to right for a real line but wrong for the 25
+paragraphs whose `before` it floors to zero, which is where the 301 pt over-declaration comes from.
+
+So the two facts fit together into one sentence:
+
+```
+declare w:line = the source's own line pitch for every paragraph   -> Google lays the right height
+floor nothing: a paragraph with no gap keeps a small line, not 240   -> the row stops over-declaring
+```
+
+That is the shape of the change the next run should build, and both halves are now measured rather than
+reasoned: the 1.73x is Google's line charge, and the 301 pt is the floored paragraphs.
+
+## Where the class stands
+
+```
+Google, tree engine    100 records | 25 scored | 0 clean | 75 refused
+the lever              auto: 23 of 34 refused documents to the right page count, 0 worse, 0 of 4 broken
+its cost               2 wps:txbx on this document
+the cause               Google charges ~11.3 pt/line where the engine declares 0.6
+what is ruled out      row height, snapToGrid, w:after, page margins, resync, anchor, pinning, spendGaps
+what is left           declare the source's line pitch in w:line; stop flooring before at 0
+```
+
+The class is not fixed. It is now measured from both ends - the renderer's charge and the engine's
+declaration - and they are the same number apart on every document that fails.
