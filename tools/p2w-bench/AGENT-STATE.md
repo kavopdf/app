@@ -21,6 +21,22 @@ Updated 09 Dec. Keep this file short: it is the handoff across context resets.
   committed, passing fix read as unmeasured. Proved both ways: True on the measured
   tree, False after one line appended to PdfToWord.java.
 
+- `29179b1d2` - REGRESS: a document that had a row in the previous table and is refused
+  now counts as a regression. Before this the gate skipped every refused document, so a
+  change could destroy Google's page count and still print PASS. Proved both ways: --check
+  still PASSES at the current 190, and flipping one scored document to page_count_refused
+  makes it print 1 REGRESSION(S) and REFUSED.
+
+## The refusal class - read this before touching it
+
+Refusals were 8 from 22 Nov to 06 Dec, then went 8 -> 57 -> 116 -> 142 -> 159 -> 191
+through the afternoon of 07 Dec. Cause: `fa45d2bad` withdrew the pitch rung on tables
+over ten rows. It improved the LibreOffice proxy (very-long-single-column-table share5
+38.84 -> 2.36) and the gate said PASS because it was blind to refusals. Full record:
+`FINDINGS/REFUSALS-JUMPED-ON-07DEC-THE-PITCH-RUNG-IS-THE-TRADE-10DEC-agent.md`.
+Reverting or narrowing it is a real trade and needs a measurement on both legs - it is
+the fixer's class, not the agent's.
+
 ## Verified, not fixed
 
 - ATTEMPTS.json.bak is NOT junk: it holds a measurement dropped from ATTEMPTS.json and a
