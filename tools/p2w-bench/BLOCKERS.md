@@ -11,6 +11,45 @@
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
 
+## 2026-12-09 15:03 IST, watchdog - nothing stopped, nothing moved by me, and the .txt column flat while the fixer works a queue
+
+Evidence read this pass, not a report of it: `health.py` and `health.py --stalled` both print "nothing
+is stopped" - measure-google done 244 of 244 at 4.4 h, matrix done 244 of 244 at 3.6 h with 241 of 244
+on the engine in the tree, classify superseded at 2.2 h, fix moving with 0 attempt(s) in 3 h at 3.6 h,
+txt moving with 233 clean and 11 failing at 8.7 h. `round.py --phase` reads fix, round 1 of 3, 243 of
+244 scored, 135 open classes.
+
+STEP 4 C not applicable: the phase is fix, not done, so `round.py --reopen` has nothing to refuse.
+STEP 4 D not applicable: `ROUND.json` holds a fixer claim committed at 09:25Z today (13a3754ca), inside
+round.py's stale window, so it reads as a live run and `round.py --release-fixer --force` was NOT run.
+If that holder is dead the stale window frees the slot and the :10 relay takes it, which is the whole
+point of the pair. I did not read the slot with `round.py --claim-fixer` - that is a write, and the
+00:38 entry above records what that cost; `status.py` is the read-only tool.
+
+**The .txt column has now read 11 failing on four consecutive rows (06 to 09 Dec) while .docx open
+moved 100 to 96 on today's row, and the fixer's attempt count beside it is 0 in 3 h.** That is the STEP 2
+signal, and this is the STEP 5 decision on it: not parked, and not a coordination failure.
+`classpick.py` refuses to pick a class at all - it prints "PENDING FIRST: ... item(s) you can close" and
+will not start anything new until that list prints zero. So the fixer is not idle and the .txt cluster
+is not being skipped by the chooser; it is queued behind a pending list that is being worked. Parking a
+class with `--exhaust` while the chooser cannot choose anything new would record a proof nobody has
+made and remove a class that has not had its turn.
+What would overturn this: a pass where the pending list prints zero and .txt failing is still 11 with
+the fixer choosing non-TXT classes. Then the chooser is the defect, and the answer is to force a TXT
+class rather than to wait.
+
+No cron was listed, paused, resumed, deleted or recreated. **This watchdog has no `cron` tool, so a
+paused or zombie cron cannot be moved by automation**, and that is a missing tool, not a decision for a
+person. The exact calls it would have made: `cron(action="list")`; for a stopped stage
+`cron(action="runs", cron_id="<id>")` with the id read from HEALTH-BRIEF's table and never from memory;
+for a zombie `cron(action="delete", cron_id="<id>")` then
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, updating HEALTH-BRIEF's table and
+the prompt afterwards because the id changes. For a stale next_fire_at, `cron(action="pause",
+cron_id="<id>")` then `cron(action="resume", cron_id="<id>")`, never left paused. None of these ran.
+
+`progress.py` did not append a row - today already has one, and it already carries today's numbers
+(docx open 96 of 243, txt failing 11 of 244, google 54 measured with 0 clean). No past row was touched.
+
 # 09 Dec 06:08 IST, watchdog - nothing is stopped; the Google column is 0 clean for a third row, and the order is why
 
 `health.py`: measure-google `moving` 80 of 244 (0.4 h), matrix `done` 244 of 244 (0.4 h),
