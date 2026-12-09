@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796845090.728972,
+  "fixer_doing": "relay: refusals=121, taking page-count rows",
+  "fixer_doing_since": 1796845601.6849828,
   "fixer_engine_at_claim": "e3d0ac784",
-  "fixer_last_beat": 1796845090.7289722,
+  "fixer_last_beat": 1796845601.684983,
   "fixer_started": 1796844318.1740994,
   "history": [
     {

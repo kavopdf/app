@@ -1,109 +1,94 @@
-# P2W Fixer — 09 Dec 2026 · slot 22:53 → running IST
+# P2W Fixer - Run Report
 
-**Refusals are the only work, and one of them is now proven fixable — but not landed.** Google clean **10** of 244, **refused 121**.
+**10 Dec 2026 · slot 00:55 → running IST · 50 min**
 
-## The one line that matters
+> No change was kept this run. The numbers below say what was tried.
 
-| | before | after |
-|---|---:|---:|
-| Documents clean in Google | 10 | **10** (landed 0) |
-| Refused (`gverify.py --report`, corpus 244) | 121 | **121** (landed 0) |
-| `353_admit_card`, measured in Google | 2 pages, REFUSED | **1 page, 41/47, `01_page_count` PASS** |
-
-The patch that produces that last row is measured and committed to `fixer/page-count-ladder-keeps-rewrite-0912`. It is **not on main**: `regress.py --check` passes the docx leg and the google-safe leg and refuses only on the engine stamp, because the LibreOffice table has not been re-scored for this engine in the slot. Per FIXER-BRIEF that is a patch pushed to a branch, not a lost one.
-
-## Patches in hand, and which landed
-
-| patch | measured | landed |
-|:--|:--|:--|
-| Ladder squeezes the construct the page chose (`f` from `bestWritten`, attempts written with `ctx.autoPage`) + reserve 300 on a rewritten page within a reserve of the paper | Google: `353_admit_card` 2 pages REFUSED → 1 page 41/47 | **no** — branch `fixer/page-count-ladder-keeps-rewrite-0912` |
-
-Three versions were built and measured; two were refused by the gate and narrowed away.
-
-## Rows
+## Clean count
 
 | | |
 |---|---:|
-| Rows closed | **0** |
-| Attempts recorded | **1** — `page-count:01_stamp_rotated_15deg_upright`, `reverted` |
-| Rows skipped | **0** |
-| Rows remaining in the queue | **216** (39 closeable by a patch, 152 blocked on a Google measurement, 26 no verdict) |
-| Documents moved in Google | **1** (`353_admit_card`), 0 in the committed table |
+| **Documents clean in Google** | **10** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **24** documents - one class fix finishes each outright |
+| 2 checks from clean | 14 documents |
+| 3 or more | 75 documents |
 
-## The defect, in one paragraph
+## Progress
 
-`pageBody` is written twice on a refused page — once in measuring mode, then again by the auto-page pass with the Google-safe construct. If the rewrite is over the paper, the squeeze ladder then computes `f = budget / needTw` where `needTw` is the **pre-rewrite** flow. The rewrite is always taller in the writer's model, so `f ≥ 1`, the first attempt re-writes the **original** layout, and because that layout is shorter it wins the shortest-page rule and **replaces** the rewrite. The shave then measures the replaced page and sees nothing to pay. On `353_admit_card` the rewrite lands at **16 840 tw against a 16 836 budget — four twips** — and the document emitted the 15 841 layout Google refuses.
+| Check-instances passing | **4823** of 5280 (91.3%) on 123 documents |
+| Check-instances still failing | **457** |
+| Kept attempts vs documents clean | **12** classes with a kept attempt, **10** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 10 were scored on the full 47-check set; the other 10 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       6 clean of 66 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       10 clean of 123 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **75** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **+38.99%** — mean 6.71 → 4.10 |
+| Regressions | **35** (a rise over 0.05 on share5) — salary-slip-factory-wages, 41_coloured_headings_white_bg, 365_recipe_card |
+| Exempt from the LibreOffice comparison | **0** — none |
+| **Fixed - Google, every applicable check** | **10** of the **123** re-measured on this engine - **0** of the 123 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 27 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **121** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **48** — improved, not fixed |
+| Classes solved | 0 of 33 clear — 33 class(es) still have an OPEN document |
+| The rotation says | `00_page_count` - the run chose `-` by hand instead |
 
-## Attempts, and what each proved wrong
+## Why nothing moved, in this run's own words
 
-1. **Ladder keeps the rewrite, reserve left at 96** — `353` emits 16 740 and is **still 2 pages in Google**. Proved: keeping the rewrite is necessary and not sufficient; Google needs the 300 tw of slack the code's own comment already recorded.
-2. **Reserve 300 on every page** — `regress.py --check` REFUSED: `041122-Account_Opening_Form` 1272 → 1273 and `Account_Opening_Form_Fillable_filled` 1305 → 1307 on the google-safe `w:before` census. Proved: pages that were never rewritten are laid 1:1 by Google and must keep 96.
-3. **Ladder change unconditional** — the same two documents, the same refusal. Proved: the scope must be on the rewrite's overrun, not on the fact of rewriting.
-4. **The narrowed change** — docx leg PASS, google-safe clean, `353` 1 page 41/47. The row itself (`01_stamp_rotated_15deg_upright`) is **unchanged at 2 pages, 34/42**: the stamp family's overflow is an image and a table row, not line drift.
-
-## Why the class is 121
-
-A read-only census of every refused record on this engine: **108 of those 121** are Δ=1 with exactly one surplus sheet carrying exactly one drawing, and 90 of those carry 12–174 chars — one to three lines, 13–50 pt. 113 are Δ=1. The 13 that are not (led by `041122-Account_Opening_Form`, +8 sheets, 16 708 chars) are three different defects wearing the same status.
-
-## Measurement in the code, before and after
-
-```
-353_admit_card   AUTOPAGE exact=15841 google=19438 extra=3597 budget=16836 auto=16840
-                 before: emits 15841 (the rewrite discarded for being 4 tw over the paper)
-                 after : SHAVE over=301 left=0 writtenTw=16536  -> 1 page in Google
-340_bill_of_lading  unchanged at 16221 (rewrite is 1084 tw over, outside the scope)
-350 / 36 / 07       unchanged
-```
-
-## Structure count
-
-244 measured, **28 fail** (`STRUCTURE-LAST.json`): `t15_page_width` 21, `t16_columns` 7, `t18_structure` 2.
-
-## Per-document share5 against RANKING-BASELINE.csv
-
-**Not measured this run.** `RANKING.csv` was not re-scored on this engine — the corpus was reconverted (244 of 244, stamp `b636a5bde9b607be`) but `score-slice.py` was not run, so the only share5 diff available is against a table measured on `0ef903d28c9bf6dd`. Quoting it would be quoting the previous engine. The docx leg that did run says: **no document worse, no document joined or deepened the debt, 65 frozen**.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.3 h ago** |
+| Measured | **1.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
+| Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
-
-## Clean counts
-
-| | |
-|---|---:|
-| `.docx` clean — **Google's number** (`gverify.py --report`) | **10** of 244, **refused 121** |
-| `.txt` clean | **233** of 244 |
-| Became clean this run | `.docx` **0**, `.txt` **0** — one document is proven clean in Google, the patch is not landed |
 
 ## Subagents
 
-Two, both read-only, both in the first ten minutes, neither touched the tree: a census of all 121 refusals (`01_sA-01`, 88 s) and a ranked lever list with the refuted arms (`01_sB-01`, 358 s).
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 22:53 → running · 42 min |
-| Tool beats | 104 |
-| Longest silence | **16.3 min** — from 23:02:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **34 min of 42 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Slot window | 00:55 → running · 50 min |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 29 |
+| Longest silence | **8.3 min** — from 01:16:41, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **8 min of 11 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| build - compiling the engine | **3 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `################` |
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `one-page-rotated-180-degrees` | 81.64 | 20.07 | -61.57 | page count did not match |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
 
 ## Next run
 
-1. **Land this patch**: re-score the corpus on this engine, `--stamp`, commit. Worth one document in Google and it removes a real bug — a page's own Google-safe rewrite being discarded by the pass meant to finish it.
-2. **Widen the 300 tw scope, measured**: `340` (1084 over) and `350` (2796 over) are the next candidates; the 041122 pair sets the ceiling.
-3. **The stamp family needs its own lever** — 10 of the 121, all `want 1 got 2`, 50–83 chars, exactly one drawing. Line drift does not reach them.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 286 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
-**Run time: 52 minutes.** Slot released at the end.
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
