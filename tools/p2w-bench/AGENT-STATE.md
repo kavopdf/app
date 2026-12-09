@@ -12,7 +12,10 @@ Updated 09 Dec. Keep this file short: it is the handoff across context resets.
   exist, so the except always fired and `next` was always "docx" - the .txt half could not be
   picked for as long as one .docx class had a document, which is always. Newest TXT_ attempt was
   2026-12-06 23:24 while .docx ran to 2026-12-09 06:44. Now `ranking()` answers it, and every
-  fourth slot goes to the .txt.
+  fourth slot goes to the .txt. DORMANT UNTIL PENDING IS ZERO: decide() returns
+  "PENDING FIRST" before it reaches the rotation, so no class is picked at all while
+  pending.py has rows. The fix is correct and will fire the first time pending prints
+  zero - it does not make the .txt move today.
 - `9d31e7e83` - ROUND: --release-fixer compared engine_id() with STATE.json's engine and
   they are taken at different moments (uncommitted vs committed), so a measured,
   committed, passing fix read as unmeasured. Proved both ways: True on the measured
