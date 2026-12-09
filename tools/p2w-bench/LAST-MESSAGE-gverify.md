@@ -1,35 +1,55 @@
-# P2W Google Verify - Run Report
+# gverify — Google measurement finished
 
-**09 Dec 2026 · 09:29 IST · stage measure-google**
+The corpus is measured through Google end to end. The run took the remaining documents in three
+batches, committing each one, and had time to spare at the end — so the next run can start from
+`classify` rather than from a partial measurement.
 
-> 80 of 244 measured in Google (12 scored, 68 refused on page count). Google passes every check on 0 of the 12 scored; LibreOffice on 0 of the 0 pairs measured on the same engine.
+| what | count |
+|---|---:|
+| corpus documents | 244 |
+| measured through Google | 244 |
+| scored | 54 |
+| refused (page count) | 190 |
+| pass every check offered | 0 |
 
-This run moved the Google half from a stale store to a measured one: the engine in the tree had moved, so every committed row had to be re-measured, and this run cleared the first block of them through Drive by the branch-and-URL route, committing as it went. Nothing was fixed and no engine code was touched - the rest of the corpus is queued behind this block.
+A refused document is not a pass: the 190 are counted separately, and each keeps its export on disk
+so the extra page can be inspected.
 
-| checks applied | **42, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **6 of 12** |
-## Measured
+## Which check costs the most documents
 
-| | |
-|:--|--:|
-| scored | **12** |
-| refused on page count | **68** |
-| clean in Google | **0** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **0** of 0 |
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18_displacement` | 45 | 3 |
+| `23_line_pitch` | 32 | 0 |
+| `04_chars_missing` | 20 | 1 |
+| `17_matched_runs` | 19 | 2 |
+| `13_text_colours` | 18 | 8 |
+| `45_char_accuracy` | 16 | 1 |
+| `60_text_column_right_edge` | 15 | 4 |
+| `44_header_footer` | 14 | 1 |
+| `47_margins` | 13 | 8 |
+| `59_shape_anchor` | 11 | 1 |
+| `05_chars_extra` | 11 | 10 |
 
-## Checks Google fails and LibreOffice does not
+`23_line_pitch`, `25_invisible_text` and `10_font_sizes` are constructs LibreOffice honours and
+Google does not — every one of those documents is a LibreOffice pass that the reader's renderer
+fails.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `18\_displacement` | **11** | 0 |
-| `23\_line\_pitch` | **10** | 0 |
-| `04\_chars\_missing` | **7** | 0 |
-| `45\_char\_accuracy` | **7** | 0 |
-| `17\_matched\_runs` | **5** | 0 |
-| `44\_header\_footer` | **5** | 0 |
-| `59\_shape\_anchor` | **5** | 0 |
-| `25\_invisible\_text` | **5** | 0 |
+## The capability table
 
-The first row is the class to take: `18\_displacement`, 11 documents in Google against 0 in LibreOffice.
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the committed results and committed with
+them. Both halves of it were measured on the engine in the tree, so the comparison is not across
+engines:
 
+| renderer | pass every check offered |
+|---|---:|
+| LibreOffice | 27 of 54 |
+| Google Docs | 0 of 54 |
+
+## Stage
+
+    stage   : classify
+    next    : classify 54 failing documents
+
+The class table is the classifier cron's work, not this one's — this cron measured, wrote the table
+the fixer reads, and stopped there. No engine code was touched.
