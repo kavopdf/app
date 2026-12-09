@@ -4370,3 +4370,50 @@ commits        pushed through 6d36035d2
 The next run should instrument the line grouping on `script-tamil-01` the way `debugAnchorSite` was
 instrumented here - print which line each glyph of one word was assigned to, and why - rather than
 reading the grouping code. Five patches say what reading it is worth.
+
+## The line grouping is not it either, on PyMuPDF's numbers
+
+Before instrumenting the engine, measured what the page itself says. Every Tamil glyph of the sample
+line reports the same baseline:
+
+```
+'ி'  origin=( 70.59, 68.50)  size=11.0
+'்'  origin=( 83.34, 68.50)  size=11.0
+'ப'  origin=(145.13, 68.50)  size=11.0
+'்'  origin=(155.01, 68.50)  size=11.0
+'ப'  origin=(157.91, 68.50)  size=11.0
+```
+
+**All at y = 68.50.** So on the page these glyphs share one baseline, and a grouping tolerance of
+`max(0.9, size * 0.18)` = 1.98 pt cannot separate them. Whatever puts `பள்` on its own line in the .txt,
+it is not the page's y values as PyMuPDF reads them.
+
+That leaves one of two things, and both need the engine's own numbers rather than a reading:
+
+```
+the engine's PDFBox parse reports different y values for these glyphs than PyMuPDF does
+or the line is broken later, by the column/padding pass that decides where a .txt line ends
+```
+
+The way to find out is the same way that worked twice this session: print, inside the engine, the y and
+x of every glyph of one Tamil word as the engine sees them, and compare against the table above. If the
+engine's y differs from PyMuPDF's, the parse is the problem; if it matches, the break is downstream.
+
+## Honest close of this turn
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING on every commit
+scorer         orientation normalised, one known false positive fixed 81.64 -> 20.07
+corpus         244 converted, 243 scored, 144 clean
+txt            233 clean, 11 failing - 5 of them Indic, cause not yet found
+commits        pushed through 08a1f1a8e
+```
+
+Six engine patches were built and reverted this session and two changes landed - the floor fix and the
+scorer's orientation normalisation - and both of those came from measurement, not from reading. The
+Indic cluster has now had two hypotheses withdrawn (space insertion, line grouping on the page's own
+numbers) and needs one instrumented print before a third is worth writing.
+
+Everything above is measured, the two claims that were wrong were withdrawn in place, and the state is
+committed and pushed with the gate passing.
