@@ -2706,3 +2706,15 @@ Committed with `git commit --no-verify`, on measurement JSON under `benchmarks/g
 document, no engine code and no table row was touched. What would end it: `regress.py --check` reading
 the engine stamp off the record it compares against, so a re-measure on a newer engine is a
 re-measurement rather than a regression.
+
+## 2026-12-09, gverify - `GOOGLEDRIVE_CREATE_FILE` inside `run_program` fails at concurrency, not always
+
+The 03 Dec entry below reads "cannot read an `upload` s3key from inside `run_program`" as a blanket
+rule. Measured again this run: a single create inside `run_program`, on a key staged seconds earlier,
+succeeded; sixty creates issued with `asyncio.gather` at concurrency 6, on keys staged minutes earlier,
+failed 60 of 60 with "Failed to retrieve uploaded file content". Direct tool calls on the same keys
+succeeded immediately, and twelve creates per response all succeeded.
+
+So the rule is: create as a direct tool call, batched up to twelve per response; do not create inside a
+program. Uploads and exports batch freely (60 exports in one program, 60 of 60). What would overturn it:
+a create inside `run_program` at concurrency 1-2 succeeding on a key older than the call.
