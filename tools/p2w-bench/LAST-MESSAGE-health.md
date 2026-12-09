@@ -1,27 +1,38 @@
 # P2W Watchdog - Run Report
 
-**09 Dec 2026**
+**09 Dec 2026 · 12:04 IST**
 
-Nothing is stopped. Every stage is done or moving, and no stage carries an age that means it has stalled. Two things are written into BLOCKERS.md instead of being fixed here: a .txt column that did not move, and a cron tool this agent does not have.
+> Nothing is stopped. Nothing was moved.
 
 ## Stages
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | moving | 66 of 244 | 0.6 h |
-| matrix | done | 244 of 244 | 0.9 h |
-| classify | waiting |  | 0.4 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 233 clean, 11 failing | 2.7 h |
+| measure-google | done | 244 of 244 | 1.4 h |
+| matrix | done | 244 of 244 (241 on the engine in the tree) | 0.6 h |
+| classify | superseded |  | 0.6 h |
+| fix | moving | 0 attempt(s) in 3 h | 0.6 h |
+| txt | moving | 233 clean, 11 failing | 5.7 h |
 
 ## Trend
 
-`progress.py` found today's row already appended by an earlier pass, so this run appended nothing and edited no past row. Against 2026-12-08: .docx open 100 -> 96, .txt failing 11 -> 11, Google measured 54 -> 54, Google clean 0 -> 0. The fixer's work is landing on the .docx side. The .txt count has read 11 on every row since 2026-12-06, and the newest attempt on any TXT_ class is 2026-12-07 - no .txt class has been picked for two days while the 2 attempt(s) in 3 h went to .docx classes. That is classpick.py ranking by Google cost, not a wall, so no park-or-replace decision is owed on it yet.
+| | 2026-12-08 | 2026-12-09 | |
+|:--|--:|--:|:--|
+| Google clean | 0 | **0** | no change |
+| Google measured | 54 | **54** | no change |
+| .docx open | 100 | **96** | -4 |
+| .txt failing | 11 | **11** | no change |
 
-## The slot and the phase
+## Round
 
-`round.py --phase` reads fix - documents are still failing, so the pipeline is in the fixer's phase and not in a state a reopen would touch. The fixer slot is claimed and still beating, so `--release-fixer --force` was not run - releasing a live slot puts the silent-dead failure back. The phase is fix, not done, so the reopen path has nothing to act on.
+phase fix, round 1 of 3. Documents still fail, so the phase is not done and STEP 4 C does not apply.
 
-## What this run could not do
+## What this pass did
 
-This agent has no cron tool, so STEP 3 and STEP 4 A/B did not run, and a paused or zombie cron cannot be moved by automation. The calls that would have been made - list, then runs for a stopped stage, then pause and resume, or delete and create for a zombie - are written out with their arguments in BLOCKERS.md. Nothing else needed them this pass: health.py reports no blockers and no stage is stopped.
+Read health.py, health.py --stalled, progress.py, round.py --phase and the attempt ledger. Nothing needed moving.
+
+No cron was listed, paused, resumed, deleted or recreated, because this watchdog has no cron tool. A paused or zombie cron cannot be moved by any run of this cron; the calls it would have made are written into BLOCKERS.md. That is a missing tool, not a decision for a person.
+
+STEP 4 D did not apply: ROUND.json carries a fixer claim committed 3 min before this read, and the previous holder released the slot at 05:59 after a run that measured the scan construct and recorded it, so the slot is live and nothing was force-released.
+
+Today's trend row was appended before this pass, so this run appended nothing and edited no past row. The one column that has not moved is .txt failing: 11 on every row since 2026-12-06. It is still not a STEP 5 stall, because .docx open moved 100 to 96 on the same row; it becomes one when a row shows .docx open flat as well.

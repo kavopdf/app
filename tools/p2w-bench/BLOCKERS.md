@@ -2770,3 +2770,34 @@ ago and beating 0.4 h ago. A heartbeat that recent means the holder is alive, so
 run while the first is still working. `round.py --phase` reads fix, round 1 of 3, 243 of 244 scored,
 136 open classes, so STEP 4 C (`--reopen`) does not apply either: the phase is not done while documents
 still fail, and there is nothing to reopen.
+
+## 2026-12-09, watchdog - nothing stopped, nothing moved, and the txt column is still the one flat column
+
+Evidence read this pass, not a report of it: health.py --stalled exits 0 with "nothing is stopped";
+measure-google done 244 of 244 at 1.4 h, matrix done 244 of 244 at 0.6 h, classify superseded at 0.6 h,
+fix moving with 0 attempt(s) in 3 h at 0.6 h, txt moving with 233 clean and 11 failing at 5.7 h.
+round.py --phase reads fix, round 1 of 3.
+
+STEP 4 C not applicable - the phase is fix, not done, and documents still fail, so --reopen has nothing
+to refuse. STEP 4 D not applicable - ROUND.json holds a fixer claim committed at 06:30Z, 3 min before
+this read, and the previous holder released the slot at 05:59Z after a run that measured the scan
+construct (commit 43f28f125). A claim that young is a live run, not a dead one, so
+round.py --release-fixer --force was NOT run; releasing it would hand the slot to a second run while
+the first is still working.
+
+No cron was listed, paused, resumed, deleted or recreated. This watchdog has no `cron` tool, so a paused
+or zombie cron cannot be moved by any run of this cron; the exact calls are recorded above in the 2026-12-09
+entry at the head of this section. That is a missing tool, not a decision for a person.
+
+The ledger says why the fix stage shows zero attempts: the newest entries are skipped group records, not
+kept attempts - defect-group-closed:ocr at 05:57Z (state skipped), defect-group-big:ocr at 02:53Z (open),
+defect-group-big:field at 00:06Z (open). Note for the next reader: health.py's counter reads only the
+ledger's IST wall-time stamps ("%Y-%m-%d %H:%M"); the defect-group entries above are ISO-stamped, so they
+are invisible to it. They are skipped records here, so the zero does not hide a landed change - but a
+future KEPT attempt written in ISO form would be, and that would read as a stalled fixer that is working.
+
+.txt failing has now read 11 on every row since 2026-12-06, four rows. STEP 5 is still not owed: .docx
+open moved 100 to 96 on today's row, so this is not a stall where nothing moved. It becomes owed when a
+row shows .docx open flat as well, and then the question is whether a .txt column can carry a cluster
+whose virama and consonant share an x - measured impossible for this column model on 09 Dec - or whether
+classpick.py should be forced to spend attempts on TXT_ classes, which it has not since 2026-12-07.
