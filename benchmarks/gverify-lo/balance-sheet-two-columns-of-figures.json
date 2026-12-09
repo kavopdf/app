@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-yc02ocpc/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-g34a27ej/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "8b03cf425af2d7f3",
+  "engine": "c0113d357b6d8add",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -306,5 +306,5 @@
   },
   "document": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-yc02ocpc/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-g34a27ej/balance-sheet-two-columns-of-figures.pdf"
 }

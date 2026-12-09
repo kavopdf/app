@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
-  "render": "/scratch/tmp/lo-one-va5iagc3/65_two_col_full_width_figure_caption.pdf",
+  "render": "/scratch/tmp/lo-one-gqf3j2_5/65_two_col_full_width_figure_caption.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "8b03cf425af2d7f3",
+  "engine": "c0113d357b6d8add",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -254,5 +254,5 @@
   },
   "document": "65_two_col_full_width_figure_caption",
   "source_file": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-va5iagc3/65_two_col_full_width_figure_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-gqf3j2_5/65_two_col_full_width_figure_caption.pdf"
 }
