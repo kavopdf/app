@@ -1,51 +1,68 @@
-# P2W Watchdog - 09 Dec 2026, 00:04 IST
+# 09 Dec, 06:08 IST - all five stages are moving; the fixer's engine change has reset the Google store, and nothing is stopped
 
-> Nothing is stopped.
+Nothing was released, reopened or recreated this pass. The fixer is landing changes and the .docx
+column moved. One correction of my own is recorded at the end.
 
-## Stages
+## The five stages
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | moving | 100 of 244 | 0.1 h |
-| matrix | done | 244 of 244 (160 on the engine in the tree) | 0.5 h |
-| classify | waiting |  | 0.8 h |
-| fix | moving | 6 attempt(s) in 3 h | 0.8 h |
-| txt | moving | 233 clean, 11 failing | 8.8 h |
+|---|---|---|---|
+| measure-google | moving | 0 of 244 | 0.4 h |
+| matrix | done | 244 of 244 | 0.4 h |
+| classify | waiting | - | 1.7 h |
+| fix | moving | 6 attempt(s) in 3 h | 0.0 h |
+| txt | moving | 233 clean, 11 failing | 0.4 h |
 
-## Trend
+measure-google reads 0 of 244 because the engine moved twice in this hour: the fixer landed
+85f05ff87 and then kept an attempt at 700f184da. Every Google and LibreOffice result in the store is
+now stamped on an older engine, so nothing counts as measured on the tree engine until gverify
+re-measures. That is a reset, not a stop - the stage reads moving, and the matrix is done on the tree
+engine.
 
-| | 2026-12-07 | 2026-12-08 | |
-|:--|--:|--:|:--|
-| Google clean | 0 | 0 | no change |
-| Google measured | 53 | 54 | +1 |
-| .docx open | 116 | 100 | -16 |
-| .txt failing | 18 | 11 | -7 |
+## The trend
 
-Round phase is fix, round 1 of 3. Nothing needed moving.
+| | today | against 08 Dec |
+|---|---|---|
+| docx open | 96 | 100 -> 96, -4 |
+| txt failing | 11 | 11 -> 11, no change |
+| google measured | 54 | 54 -> 54, no change |
+| google clean | 0 | 0 -> 0, no change |
 
-## The one thing that was broken was the instrument, and it is fixed
+The .docx column is the one that moved, and the fixer caused it: the form-value attempt was kept and
+2 documents improved. I amended today's row to the live tables after the engine change, because the
+row I first appended was read on the ranking that predates it.
 
-This is why the trend above differs from every watchdog report since 08 Dec. The row order in
-benchmarks/PROGRESS.md was changed on 08 Dec so Google leads it. The data rows and the two writers moved
-to the new order; the column header, the explainer, and both readers of that file did not. The readers
-therefore named the wrong column for every line.
+## The round
 
-What the broken reader printed: docx open 0 to 0, no change; txt failing 53 to 54; google 116 to 100;
-google clean 18 to 11. Every line was a different quantity from its label. The corrected reading is the
-table above: docx open 116 to 100, a fall of 16; txt failing 18 to 11; Google measured 53 to 54; Google
-clean 0 to 0. The same fault made the stale-row banner fire over a row that was not stale.
+round.py --phase reads fix. status.py reads WORKING on a fresh beacon: the run is an hour in, its
+step is corpus-slice, and it is now recording attempts rather than only converting. The slot is held
+by a live run, so there was nothing to release.
 
-Fixed in progress.py rows(), progress.py _today_row(), the Trend block of cronreport.py, and the header
-line and explainer of benchmarks/PROGRESS.md. No data row, no check, no verdict and no engine source was
-touched. The direction matters: the broken reader hid a 16-document fall as no change, so the corrected
-trend is the worse number, not the better one. Recorded in BLOCKERS.md with what would overturn it.
+## What I decided about the Google column
 
-## What I could not do
+google clean has read 0 on the 08 and 09 Dec rows and the one before them, while the measurement
+itself keeps moving. Most of the corpus is refused on page count rather than scored, and that refusal
+is one construct, already probed as live rather than stale. The class is not the problem: classpick
+will not name any class while the pending list is open, and the pending list is falling but not yet
+empty, so the fixer cannot reach the refusal class at all.
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. Step three and
-step four A and B did not run and are not claimed to have run. The calls I would have made are recorded in
-BLOCKERS.md with the ids from HEALTH-BRIEF. On this evidence I would have made neither runs call: no
-stage is stopped and status.py reads the fix slot WORKING, claimed 3 min ago with a beacon 3 min ago.
+So the order stands for one more pass - the list is shrinking, and the run before this one recorded
+attempts. What would overturn it: the pending list no smaller at the next watchdog pass, or the list
+empty and classpick still not naming the refusal class. Either of those makes pending.py's order the
+thing to change, not the class.
 
-Step four C did not apply, the phase is fix so the reopen refuses. Step four D did not apply, the slot is alive.
-Step five is not owed: nothing has been stopped for a day, and both columns that matter moved.
+## One correction, recorded in BLOCKERS.md
+
+I ran round.py --claim-fixer to read whether the slot was held, and it is a write: it took the fixer
+claim, reset the run ledger and rewrote the handoff. The live run's next commit carried my stamp, so
+the false claim is in history. I restored the state files in my tree but did not push the restore,
+because the live run had already absorbed the stamp and rewriting it under a live run risks its own
+release refusing. No work was lost and the slot is still the live run's. status.py is the read this
+pass should have used, and the next pass uses it.
+
+## No cron tool
+
+This watchdog has no cron tool, so STEP 3 and the zombie and stale-next-fire branches did not run and
+are not claimed to have run. A paused or zombie cron cannot be moved by automation from here. The
+calls I would have made are in BLOCKERS.md, in order, with the fixer's two ids read from the brief's
+table.
