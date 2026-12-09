@@ -2765,3 +2765,60 @@ today: 9781 tw (exact) or 14966 tw (auto)
 
 That is the next thing to build and measure - and this time the expected output is a number from the
 source, not a guess from the code.
+
+## CORRECTION: the source band is 478.88 pt, so EXACT is nearly right and AUTO is 301 pt wrong
+
+The previous section said the source table band was 589.3 pt, measured from the rules at y=195.9 and
+y=785.2. **That was the wrong pair of rules** - those span the header and the footer, not the table.
+Printed the band the engine itself computes (`subTop`/`subBottom`, two lines above the cell loop):
+
+```
+ROWBAND subTop=205.63 subBottom=684.51 bandPt=478.88     (identical in both modes)
+```
+
+So the correct comparison is:
+
+```
+SOURCE band   478.88 pt
+EXACT rowTw   489.05 pt   ->  10.2 pt TOO TALL   (essentially right)
+AUTO  rowTw   779.70 pt   -> 300.8 pt TOO TALL   (the defect)
+```
+
+**This reverses the conclusion of the previous section.** `exact` is within 10 pt of the page's own
+band; `auto` is 301 pt over it. The over-declaration is `auto`'s, not a shared error, and it is not
+`exact` under-counting.
+
+## What that means for the whole class
+
+`auto` renders this document in 2 pages against `exact`'s 3 - so it still improves the page count -
+but it does so while declaring a row 301 pt taller than the page drew it. The 301 pt is exactly the
+distance by which the flow then overshoots (`prevTop` 968.65 against a band bottom of 684.51), which
+is what triggers `ZERO_GAP_ANCHOR` and turns the header and footer rows into `wps:txbx`.
+
+So the chain is now complete and every link is measured:
+
+```
+auto mode
+  -> cellTw sums 240 tw (12 pt) per cell paragraph instead of the source's ~12.2 pt pitch
+  -> rowTw 779.70 pt against a 478.88 pt band          +300.8
+  -> rowEndPt 968.65 instead of 678.00                  +290.6
+  -> prevTop 968.65 on an 841.89 pt page
+  -> ZERO_GAP_ANCHOR test 1 passes (147.50 >= 6.0)
+  -> header and footer rows become wps:txbx
+  -> Google rasterises them, their text is lost
+```
+
+The remaining question is narrow and measurable: why does a cell paragraph cost 240 tw in `auto` when
+the source's pitch is 12.2 pt? Either `spacing()` is not applying `autoCellBoxes()` to these cells, or
+`flowTwOf` is reading a `w:line` that the renderer does not charge. The way to settle it is to print
+one cell's actual `w:spacing` under both modes - which is the next step and is one grep of the output
+XML, not another patch.
+
+## Tally
+
+```
+previous claim "source band 589.3"        WITHDRAWN - measured the wrong rules
+previous claim "exact under-counts"       WITHDRAWN - exact is 10 pt over, essentially right
+measured now  source band 478.88, exact 489.05, auto 779.70
+next          print one cell's w:spacing under both modes
+```

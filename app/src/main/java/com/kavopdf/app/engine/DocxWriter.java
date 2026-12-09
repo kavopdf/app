@@ -2509,6 +2509,10 @@ public final class DocxWriter {
             }
             sb.append("</w:tr>");
             if (System.getProperty("p2w.debugRow") != null) {
+                System.err.println("ROWBAND subTop=" + String.format(java.util.Locale.ROOT, "%.2f", subs.get(band)[0])
+                        + " subBottom=" + String.format(java.util.Locale.ROOT, "%.2f", subs.get(band)[1])
+                        + " bandPt=" + String.format(java.util.Locale.ROOT, "%.2f", subs.get(band)[1] - subs.get(band)[0])
+                        + " mode=" + LINE_MODE);
                 System.err.println("ROWHEIGHT rowTw=" + rowTw
                         + " = " + String.format(java.util.Locale.ROOT, "%.2f", rowTw / (float) TWIPS_PER_PT)
                         + " pt, rowTop=" + String.format(java.util.Locale.ROOT, "%.2f", rowEndPt)
