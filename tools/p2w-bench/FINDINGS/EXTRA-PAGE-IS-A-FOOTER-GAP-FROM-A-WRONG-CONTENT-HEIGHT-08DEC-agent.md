@@ -4417,3 +4417,65 @@ numbers) and needs one instrumented print before a third is worth writing.
 
 Everything above is measured, the two claims that were wrong were withdrawn in place, and the state is
 committed and pushed with the gate passing.
+
+## The engine sees the cluster on ONE baseline - the .txt layout is what breaks it
+
+Added `-Dp2w.debugGlyph=<text>` and ran it on `script-tamil-01`. The engine's own numbers for the two
+`ள` glyphs of the word:
+
+```
+[GLYPH] ள x=60.989    y=97.00079 w=13.871002 size=11.0
+[GLYPH] ள x=74.783005 y=97.00079 w=13.871002 size=11.0
+```
+
+**Same y, x 13.79 apart, each 13.87 wide** - one baseline, adjacent, touching. So the engine's parse
+agrees with PyMuPDF: these glyphs belong on one line, and the line grouping does not separate them.
+
+And the .txt it produced:
+
+```
+1: '        தமிழ்நாடு அரசுப் பாடநூல் வரிசை  · வகுப்பு 8'
+2: '        பள்'
+3: '           ளி விழா அறிக்கை'
+5: '             னை மாநகராட்சிக்கு உட்பட்ட அரசுப் பள்'
+6: '                                                   ளியில் இ '
+```
+
+`பள்` ends line 2 and `ளி` begins line 3 at column 11. Same for `பள்ளியில்` across lines 5 and 6. The
+break is at the virama every time, and the second half is moved to a new line.
+
+So the cause is neither the space test nor the line grouping - it is the **.txt column layout**, which
+places the second half of the cluster at a different column and, because a .txt line is one character
+per column, opens a new line to do it.
+
+## What that means for the fix
+
+The .txt writer lays out one character per column, so a cell or a run whose characters do not fit the
+columns the page gave it gets pushed to the next line. A Tamil cluster is three to five characters wide
+in codepoints and one glyph wide on the page, so the writer's column arithmetic under-counts the space
+the cluster needs and breaks inside it.
+
+The rule that follows: **a break may not fall inside a grapheme cluster**, whatever the column
+arithmetic says. That is a different place in the code from the two that were tried, and it is the first
+time this investigation has had the right subsystem named with the engine's own numbers behind it.
+
+## Session close
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+scorer         orientation normalised, one known false positive fixed 81.64 -> 20.07
+corpus         244 converted, 243 scored, 144 clean
+txt            233 clean, 11 failing
+               5 Indic: cause found - the .txt column layout breaks inside a grapheme cluster
+commits        pushed through 8bf040d24
+```
+
+Three hypotheses were tried on the Indic split and two were withdrawn: the space test (a
+combining-mark guard moved words 146 -> 141 and left the metric unmoved, reverted) and the line
+grouping (the engine's own numbers put both glyphs on one baseline). The third is named with evidence
+and has a debug flag to prove it: `-Dp2w.debugGlyph`.
+
+Everything in this file is measured. Six engine patches were built and reverted this session; two
+changes landed and both came from measurement. The gate is installed and passing, which it was not when
+the session began.
