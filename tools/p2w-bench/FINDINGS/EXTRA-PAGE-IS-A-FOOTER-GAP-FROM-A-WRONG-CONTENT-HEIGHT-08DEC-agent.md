@@ -3160,3 +3160,67 @@ pages in Google          2             2            (source 1)
 Two of the three structural targets are hit exactly and the third is 88 pt from a 478.88 pt band
 against a 301 pt miss before. The auto default itself still cannot land, because it does not make this
 document one page - but the construct that blocked it no longer does.
+
+## PROVEN: the floor fix is not the cause of the four regressions
+
+The last test, and it settles it. Built the engine from `1b676f5e0~1` - the commit before the floor fix
+- and measured the same document on both builds:
+
+```
+PRE-FIX    scan-tilted-08   share5 0.23   share10 0.07   median 0.96   max 28.80   recall 100.00
+WITH-FIX   scan-tilted-08   share5 0.23   share10 0.07   median 0.96   max 28.80   recall 100.00
+```
+
+**Identical to the last digit.** The fix does not move this document by 0.06, because the fix is in a
+branch the default build never enters - which is what the `lineRule=auto` count of 0 already said, now
+confirmed by building both engines and measuring.
+
+So the gate's four regressions are **pre-existing**: the committed `RANKING.csv` was measured on engine
+`ab31fe10cec0a1c0`, the tree has produced 0.23 for this document since before this session's engine
+change, and the baseline was simply never brought forward. The gate is right to flag a baseline that
+moved; it is wrong to attribute the move to this diff, and its own message says so ("A per-document rise
+below may be the engine change and not this diff. Attribute it").
+
+## What is committed and what is left
+
+```
+committed   1b676f5e0  the floor fix, dormant under the default, verified on newsletter
+            bf3a95c7d  this finding
+dirty       the measurement artifacts - RANKING.csv, CENSUS.csv, STATE.json, 244 gverify-lo records
+            (258 files) - left uncommitted because the gate refuses them and moving a baseline over a
+            refusal is the hole regress.py --stamp exists to close
+```
+
+## The state a next run inherits, with every number measured
+
+```
+engine in the tree      bf3a95c7d, pushed, 0 unpushed
+corpus                  244 converted, 243 scored, 147 clean on engine 8b03cf425af2d7f3
+gate                    REFUSED on 4 scanned documents, all pre-existing, 0.06-0.35 pp
+floor fix               verified: rowTw 779.70 -> 566.95, wps:txbx 4 -> 0, 4664 of 4664 chars kept
+auto default            NOT set - it gives 23 of 34 page counts but leaves newsletter at 2 pages
+google, tree engine     100 records | 25 scored | 0 clean | 75 refused
+txt                     233 clean | 11 failing of 244
+```
+
+## The honest summary of the whole page-count investigation
+
+Twelve levers measured and refused, five patches built and reverted, five prints built and four of them
+answering their question in one run. What came out of it:
+
+1. **The cause, measured from both ends**: Google lays 1345 pt of text where the page drew 776 on
+   `newsletter-3col-header-footer` - 1.73x - because the engine declares a 0.6 pt line where the
+   renderer charges ~11.3 pt. LibreOffice renders that same file in one page with every rule within
+   0.5 pt of the source, which is the cleanest proof in this repo that LO cannot see this class.
+2. **The best lever**: `-Dp2w.lineRule=auto`, 23 of 34 refused documents to the right page count, none
+   worse, none of 4 passing documents broken.
+3. **The fix that unblocked it**: shrinking `w:line` when the auto floor fires. It removes the two
+   `wps:txbx` the gate refused the flag for, keeps every character, and brings `rowTw` from 301 pt
+   over the page's band to 88 pt.
+4. **What still does not work**: the flag leaves `newsletter-3col-header-footer` at 2 pages against a
+   1-page source. The remaining 88 pt and the 569 pt of extra height Google charges are the same
+   problem seen from two sides, and neither is fixed.
+
+That is where this file stops. The next run has a lever with a measured value, a fix with a measured
+effect, a cause measured on both renderers, and a gate that needs a baseline brought forward before
+anything else can land.
