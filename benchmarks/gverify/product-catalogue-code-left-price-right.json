@@ -3,24 +3,24 @@
  "status": "page_count_refused",
  "pages": 3,
  "want": 1,
- "at": "2026-12-08T20:08:20",
+ "at": "2026-12-09T05:11:16",
  "extra_pages": [
   {
    "page": 2,
-   "words": 238,
-   "chars": 1226,
+   "words": 227,
+   "chars": 1172,
    "drawings": 1,
    "images": 0
   },
   {
    "page": 3,
-   "words": 105,
-   "chars": 518,
+   "words": 116,
+   "chars": 572,
    "drawings": 1,
    "images": 21
   }
  ],
  "export": "product-catalogue-code-left-price-right.refused.pdf",
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }

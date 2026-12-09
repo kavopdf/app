@@ -2,7 +2,7 @@
  "name": "gst-invoice-horizontal-rules-only",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T20:07:34",
+ "at": "2026-12-09T05:10:29",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }

@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 8,
  "want": 4,
- "at": "2026-12-08T20:07:34",
+ "at": "2026-12-09T05:10:29",
  "extra_pages": [
   {
    "page": 5,
@@ -35,6 +35,6 @@
   }
  ],
  "export": "gst-invoice-multipage-item-table.refused.pdf",
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }

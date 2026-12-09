@@ -3,24 +3,24 @@
  "status": "page_count_refused",
  "pages": 3,
  "want": 1,
- "at": "2026-12-08T20:08:18",
+ "at": "2026-12-09T05:11:14",
  "extra_pages": [
   {
    "page": 2,
-   "words": 519,
-   "chars": 2582,
+   "words": 511,
+   "chars": 2544,
    "drawings": 1,
    "images": 0
   },
   {
    "page": 3,
-   "words": 7,
-   "chars": 25,
+   "words": 15,
+   "chars": 63,
    "drawings": 1,
    "images": 5
   }
  ],
  "export": "newspaper-2col-fullwidth-headline.refused.pdf",
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }

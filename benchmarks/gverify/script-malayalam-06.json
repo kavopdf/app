@@ -2,11 +2,10 @@
  "name": "script-malayalam-06",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-08T20:08:58",
- "passed": 36,
+ "at": "2026-12-09T05:11:53",
+ "passed": 37,
  "total": 42,
  "failed": [
-  "05_chars_extra",
   "17_matched_runs",
   "18_displacement",
   "43_within_10pt_x",
@@ -14,145 +13,139 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 79.3,
-  "worst_dy": 531.5,
+  "med_dy": 91.0,
+  "worst_dy": 529.7,
   "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 34,
+  "runs_matched": 33,
   "pages": [
    {
     "page": 1,
-    "runs": 34,
-    "n_out": 33,
+    "runs": 33,
+    "n_out": 32,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 531.53,
-    "worst_over_tolerance": 121.49
+    "worst_pt": 529.66,
+    "worst_over_tolerance": 121.07
    }
   ],
-  "n_out": 33,
+  "n_out": 32,
   "out_runs": [
    {
-    "abs_pt": 531.53,
-    "dy": 531.53,
+    "abs_pt": 529.66,
+    "dy": 529.66,
     "size": 12.5,
     "text": ". "
    },
    {
-    "abs_pt": 332.19,
-    "dy": 332.19,
+    "abs_pt": 330.32,
+    "dy": 330.32,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 223.03,
-    "dy": 223.03,
+    "abs_pt": 221.16,
+    "dy": 221.16,
     "size": 11.0,
     "text": "\u0d2a\u0d30\u0d3f\u0d2a\u0d3e\u0d1f\u0d3f\u0d15\u0d7e \u0d28\u0d1f\u0d24\u0d4d\u0d24\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d \u0d05\u0d35\u0d7c \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d3f"
    },
    {
-    "abs_pt": 208.67,
-    "dy": 208.67,
+    "abs_pt": 206.8,
+    "dy": 206.8,
     "size": 11.0,
     "text": "\u0d35\u0d30\u0d41\u0d02 \u0d26\u0d3f\u0d35\u0d38\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d7d \u0d38\u0d4d\u0d15\u0d42\u0d33\u0d41\u0d15\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d06\u0d36\u0d41\u0d2a\u0d24\u0d4d\u0d30"
    },
    {
-    "abs_pt": 208.67,
-    "dy": 208.67,
+    "abs_pt": 206.8,
+    "dy": 206.8,
     "size": 11.0,
     "text": "\u0d3f \u0d2a\u0d30\u0d3f\u0d38\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d3f\u0d32\u0d41\u0d02 \u0d38\u0d2e\u0d3e\u0d28\u0d2e\u0d3e\u0d2f \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
    },
    {
-    "abs_pt": 195.03,
-    "dy": 195.03,
+    "abs_pt": 193.16,
+    "dy": 193.16,
     "size": 11.0,
     "text": "\u0d35\u0d7c\u0d24\u0d4d\u0d24\u0d15\u0d7c\u0d15\u0d4d\u0d15\u0d4d \u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d4d \u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d28\u0d28\u0d4d\u0d26\u0d3f \u0d05\u0d31\u0d3f"
    },
    {
-    "abs_pt": 195.03,
-    "dy": 195.03,
+    "abs_pt": 193.16,
+    "dy": 193.16,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 180.09,
-    "dy": 180.09,
+    "abs_pt": 178.22,
+    "dy": 178.22,
     "size": 11.0,
     "text": "\u0d05\u0d35\u0d7c \u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 180.09,
-    "dy": 180.09,
+    "abs_pt": 178.22,
+    "dy": 178.22,
     "size": 11.0,
     "text": "\u0d24\u0d4d\u0d2f\u0d3e\u0d36 \u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 180.09,
-    "dy": 180.09,
+    "abs_pt": 178.22,
+    "dy": 178.22,
     "size": 11.0,
     "text": "\u0d15\u0d1f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
    },
    {
-    "abs_pt": 165.15,
-    "dy": 165.15,
+    "abs_pt": 163.28,
+    "dy": 163.28,
     "size": 11.0,
     "text": "\u0d05\u0d27\u0d3f\u0d15\u0d43\u0d24\u0d7c \u0d05\u0d31\u0d3f\u0d2f\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
    },
    {
-    "abs_pt": 165.15,
-    "dy": 165.15,
+    "abs_pt": 163.28,
+    "dy": 163.28,
     "size": 11.0,
     "text": "\u0d2a\u0d2a\u0d4a\u0d24\u0d41\u0d1c\u0d28\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d38\u0d39\u0d15\u0d30\u0d23\u0d02 \u0d09\u0d23\u0d4d\u0d1f\u0d3e\u0d2f\u0d3e\u0d7d \u0d2a\u0d26\u0d4d\u0d27\u0d24\u0d3f \u0d35\u0d3f"
    },
    {
-    "abs_pt": 150.79,
-    "dy": 150.79,
+    "abs_pt": 148.92,
+    "dy": 148.92,
     "size": 11.0,
     "text": "\u0d19\u0d4d\u0d19\u0d7e \u0d06\u0d30\u0d02\u0d2d\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
    },
    {
-    "abs_pt": 137.15,
-    "dy": 137.15,
+    "abs_pt": 135.28,
+    "dy": 135.28,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 122.21,
-    "dy": 122.21,
+    "abs_pt": 120.34,
+    "dy": 120.34,
     "size": 11.0,
     "text": "\u0d38\u0d28\u0d4d\u0d28\u0d26\u0d4d\u0d27\u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 107.28,
-    "dy": 107.28,
+    "abs_pt": 105.4,
+    "dy": 105.4,
     "size": 11.0,
     "text": "\u0d28\u0d7d\u0d15\u0d23\u0d2e\u0d46\u0d28\u0d4d\u0d28\u0d4d"
    },
    {
-    "abs_pt": 79.27,
-    "dy": 79.27,
+    "abs_pt": 91.04,
+    "dy": 91.04,
+    "size": 11.0,
+    "text": "\u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d4d \u0d2a\u0d4d\u0d30"
+   },
+   {
+    "abs_pt": 77.4,
+    "dy": 77.4,
     "size": 11.0,
     "text": "\u0d2a\u0d4d\u0d30"
    },
    {
-    "abs_pt": 79.27,
-    "dy": 79.27,
+    "abs_pt": 77.4,
+    "dy": 77.4,
     "size": 12.5,
     "text": "."
-   },
-   {
-    "abs_pt": 64.33,
-    "dy": 64.33,
-    "size": 11.0,
-    "text": "\u0d2f\u0d1c\u0d4d\u0d1e\u0d02 \u0d38\u0d02\u0d18\u0d1f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d1a\u0d4d\u0d1a\u0d41"
-   },
-   {
-    "abs_pt": 64.33,
-    "dy": 64.33,
-    "size": 12.5,
-    "text": ". "
    },
    {
     "abs_pt": 49.97,
@@ -161,8 +154,8 @@
     "text": "\u0d3e\u0d2e\u0d2a\u0d1e\u0d4d\u0d1a\u0d3e\u0d2f\u0d24\u0d4d\u0d24\u0d3f\u0d7d \u0d15\u0d34\u0d3f\u0d1e\u0d4d\u0d1e \u0d06\u0d34\u0d4d\u0d1a \u0d12\u0d30\u0d41 \u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23"
    },
    {
-    "abs_pt": 44.35,
-    "dy": 44.35,
+    "abs_pt": 42.48,
+    "dy": 42.48,
     "size": 12.5,
     "text": "."
    },
@@ -197,14 +190,14 @@
     "text": "\u0d36\u0d41\u0d1a\u0d40\u0d15\u0d30\u0d23 \u0d2f\u0d1c\u0d4d\u0d1e\u0d02 \u0d35\u0d3f\u0d1c\u0d2f\u0d15\u0d30\u0d2e\u0d3e\u0d2f\u0d3f \u0d2a\u0d42\u0d7c\u0d24\u0d4d\u0d24\u0d3f\u0d2f\u0d3e\u0d2f\u0d3f"
    },
    {
-    "abs_pt": 15.53,
-    "dy": -15.53,
+    "abs_pt": 17.4,
+    "dy": -17.4,
     "size": 12.5,
     "text": "."
    },
    {
-    "abs_pt": 15.22,
-    "dy": -15.22,
+    "abs_pt": 17.1,
+    "dy": -17.1,
     "size": 12.5,
     "text": ". "
    },
@@ -234,6 +227,6 @@
    }
   ]
  },
- "engine": "8ed6314ca0c29f8c",
- "checks": "410325-1796759604"
+ "engine": "c0113d357b6d8add",
+ "checks": "410325-1796792041"
 }
