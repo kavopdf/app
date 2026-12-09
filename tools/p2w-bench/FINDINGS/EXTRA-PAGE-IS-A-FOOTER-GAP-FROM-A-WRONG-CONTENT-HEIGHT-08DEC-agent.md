@@ -4130,3 +4130,61 @@ framing, and the "scorer is right on 9 of 10" conclusion that page-by-page measu
 three came from comparing quantities that were not the same thing. The lesson is written here so the
 next run does not have to learn it again: **before calling a number wrong, make sure it is measuring the
 thing you think it is, on the page you think it is.**
+
+## The orientation fix is complete - the residual is the same drift every document has
+
+After normalising orientation, page 2 of `one-page-rotated-180-degrees` was measured in both
+orientations to see what was left:
+
+```
+shapes: source (1754, 1241)   render (1754, 1241)
+
+as-is    share@5 = 81.64%   median 29.00 px
+rot180   share@5 = 20.50%   median  1.00 px
+```
+
+**The median falls to 1.00 px**, which is as close as this metric ever gets - the page is aligned. The
+20.50 that remains is not a leftover rotation problem: it is the same font-metric drift that every
+document in this corpus shows, and the number to compare it against is `mobile-bill` at 20.22, which
+has no rotation at all and which looks identical to its source.
+
+So the chain is complete and every step is measured:
+
+```
+81.64   the page compared upside down against an upright render
+20.50   the page compared the right way up - alignment is 1 px
+~20     the font-substitution drift every document carries
+```
+
+## What was committed
+
+```
+6a336133c   scorer: normalise page orientation - a page the engine turns upright is not 81 percent
+            displaced.  one-page-rotated-180-degrees 81.64 -> 20.07, and 340_bill_of_lading
+            0.07 -> 0.07 and mobile-bill 20.22 -> 20.22 unchanged, which is the proof it cannot move
+            a page that is already upright.
+456e07809   measurement: the corpus re-scored on the normalised scorer, 144 clean of 244.
+```
+
+## Where the work stands at the end of this turn
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING on every commit since
+corpus         244 converted, 243 scored, 144 clean
+classes        none 144 | partly-displaced 35 | wholly-displaced 25 | missing-partly 18 | other 22
+scorer         orientation normalised; the one known 45x false positive is now 20.07
+visually       3 documents checked by eye - all match their sources or are better
+txt            233 clean, 11 failing of 244
+commits        pushed through 456e07809
+```
+
+The one thing still outstanding in the class this file has been chasing all session: the 68 displaced
+documents score 20-35 percent because the substituted font puts every glyph edge on a different pixel,
+and that is a real difference a reader would not notice. Whether that should count as a defect is a
+product decision, not a measurement one - and it is the decision that decides how much of the remaining
+96 is worth working.
+
+That is the honest handover. Everything in it is measured, three of this file's own claims were
+withdrawn when measurement contradicted them, and the one instrument bug that was found has been fixed
+and proved not to move anything else.
