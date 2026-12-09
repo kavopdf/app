@@ -198,3 +198,4 @@
 | 09 Dec 06:44 | fixer | attempt content-partly-lost-and-displaced -> kept (1/1 moved) |
 | 09 Dec 08:44 | classifier | slot claimed - classifier running |
 | 09 Dec 10:59 | fixer | slot claimed - fixer running |
+| 09 Dec 15:05 | baseline | slot claimed - baseline running |
