@@ -12,6 +12,62 @@
 | 2026-12-06 | deploying the two agents the brief asks for, in this run's first ten minutes | a sub-agent from an unattended cron run starts with an empty list of prerequisites - its own `/scratch/work` has no corpus, no JDK and no compiled engine, and `pod-prep.sh` is a multi-minute build it would repeat before it could measure one document; and `delegate_task` on a scheduled run blocks the parent turn (27, 38.7, 30.6 and 49 min held across four runs), which is the corpus pass this slot needed | yes |
 | 2026-12-07 | watching the fix stage, which went from moving at 03:01 IST to stopped by 12:07 IST | the fixer run that claimed the slot at 10:58 IST never beaconed and never recorded an attempt; the slot went stale at 11:43 IST, and the run that owns it is still marked running on the platform, so the :50 fixer cron cannot fire while its own run is listed running - only the :10 relay can take the slot, and clearing a zombie needs `cron delete`/`cron create`, which this watchdog does not have | yes |
 
+## 2026-12-09 21:09 IST, watchdog - nothing stopped, the Google column moved for the first time in four rows, and the .txt column is the one thing that did not
+
+Evidence read this pass, not reported to me: `health.py` and `health.py --stalled` both print "nothing is
+stopped" - measure-google moving 122 of 244 at 1.2 h, matrix done 244 of 244 at 9.7 h, classify waiting at
+2.4 h, fix moving with 0 attempt(s) in 3 h at 0.7 h, txt moving 233 clean / 11 failing at 2.5 h.
+`round.py --phase` reads fix, round 1. `status.py` reads WORKING, claim 1 min old, beacon 1 min ago, run
+started 19:59, 69 min elapsed, 0 attempts, doing `corpus-slice: 16 of 16 converted`. The slot is held by a
+live run, not a zombie, so STEP 4 D was NOT run.
+
+STEP 4 C not applicable: the phase is fix, not done, so `round.py --reopen` has nothing to refuse.
+STEP 4 D not applicable, as above.
+
+**The trend row needed amending and that is recorded, not hidden.** `progress.py` printed today already
+had a row carrying google 54 measured with 0 clean while the live tables read 92 measured with 6 clean;
+`progress.py --amend` rewrote today's row to 6 / 92 / 96 / 11. The committed row now agrees with the
+tables, and no past row was touched. 08 -> 09 Dec: docx open 100 -> 96, txt failing 11 -> 11 (no change),
+google measured 54 -> 92, google clean 0 -> 6.
+
+**STEP 5, on the .txt column: not parked, and the chooser is not skipping it.** .txt failing has read 11
+on the 06, 07, 08 and 09 Dec rows - four consecutive rows - with the fixer's attempt count beside it at 0
+in 3 h. The 15:03 pass said what would overturn its "ordering, not a wall" decision: the pending list
+non-zero and no smaller at the next pass, or the list at zero and `classpick.py` still not naming the
+refusal class. Read today: `pending.py` prints 283 items (152 `[page-count]`, 71 `[open]`, 33
+`[regression]`, the rest smaller groups) against 63 at the 06:08 pass. So the list grew. It grew because
+the fixer re-measured the refused documents at 14:25 today and each refusal is now enumerated as a
+page-count defect - new evidence arriving, not the same list stalling. The Google column moving 0 -> 6
+clean on the same day is the first movement it has shown in four rows, so the ordering is producing
+documents, just not .txt ones yet.
+Decision: keep the order, do not park the class, do not force a TXT class this slot.
+What would overturn it: a pass where `pending.py` prints zero and .txt failing is still 11 with the fixer
+choosing non-TXT classes - then the chooser is the defect and the answer is to force a TXT class. Second
+overturn: .txt failing still 11 at the next pass *and* google clean still 6, which would mean the fixer's
+attempts are landing nowhere at all.
+
+**A measurement caveat, not a stopped stage.** `health.py` reports matrix done 244 of 244 while only 0 of
+244 LibreOffice results carry the engine in the tree - yesterday that line read 241 of 244. The engine has
+moved since the LO half was stamped, so the .docx column is a proxy measured off RANKING.csv and the LO
+store is stale against HEAD. `gverify.py --lo-stale` is the gverify cron's job and I did not run it; I may
+not touch the verify tools, and re-measuring is not a watchdog action.
+
+**The fixer's rate is the thing to watch, and it is the known one.** 0 attempts in 69 min while
+`corpus-slice` reports 16 of 16 converted. The 07 Dec entry recorded the same shape: the conversion step
+spends the slot. I did not release the slot - `round.py`'s own ledger says of the last 60 fixer runs ZERO
+ended on their own terms and 42 were killed by a force release, so releasing a beating run is the
+historically harmful move.
+
+**No cron tool.** This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by
+automation, and STEP 3 and STEP 4 A/B could not run. That is a missing tool, not a decision for a person.
+The exact calls it would have made: `cron(action="list")`; for a stopped stage `cron(action="runs",
+cron_id="<id>")` with the id read from HEALTH-BRIEF's table and never from memory; for a zombie
+`cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`, updating HEALTH-BRIEF's table and the prompt afterwards because the id changes; for a
+stale `next_fire_at`, `cron(action="pause", cron_id="<id>")` then `cron(action="resume", cron_id="<id>")`,
+never left paused. None of these ran. The pair of fixer crons (:50 fixer, :10 relay) was not touched, and
+must not be: it is the mechanism that survives a zombie.
+
 ## 2026-12-09 15:03 IST, watchdog - nothing stopped, nothing moved by me, and the .txt column flat while the fixer works a queue
 
 Evidence read this pass, not a report of it: `health.py` and `health.py --stalled` both print "nothing
