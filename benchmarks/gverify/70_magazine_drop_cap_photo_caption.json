@@ -1,19 +1,54 @@
 {
  "name": "70_magazine_drop_cap_photo_caption",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:12",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 10,
-   "chars": 42,
-   "drawings": 1,
-   "images": 1
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:19",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "70_magazine_drop_cap_photo_caption.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 1.1,
+  "worst_dy": 5.1,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 24,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 24,
+    "n_out": 3,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 5.09,
+    "worst_over_tolerance": 1.68
+   }
+  ],
+  "n_out": 3,
+  "out_runs": [
+   {
+    "abs_pt": 5.09,
+    "dy": -5.09,
+    "size": 24.0,
+    "text": "MALNAD"
+   },
+   {
+    "abs_pt": 4.42,
+    "dy": 4.42,
+    "size": 7.5,
+    "text": "Malnad  \u2022  Quarterly letter  \u2022  Winter 2"
+   },
+   {
+    "abs_pt": 4.42,
+    "dy": 4.42,
+    "size": 7.5,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

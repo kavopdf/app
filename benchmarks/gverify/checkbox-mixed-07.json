@@ -1,19 +1,138 @@
 {
  "name": "checkbox-mixed-07",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:16",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 15,
-   "chars": 87,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:25",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "checkbox-mixed-07.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 2.8,
+  "worst_dy": 6.8,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 37,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 37,
+    "n_out": 17,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 6.83,
+    "worst_over_tolerance": 2.05
+   }
+  ],
+  "n_out": 17,
+  "out_runs": [
+   {
+    "abs_pt": 6.83,
+    "dy": 6.83,
+    "size": 9.5,
+    "text": "Date: 27/09/2024"
+   },
+   {
+    "abs_pt": 6.83,
+    "dy": 6.83,
+    "size": 9.5,
+    "text": "Place: Pune"
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.5,
+    "text": "Yes"
+   },
+   {
+    "abs_pt": 5.71,
+    "dy": 5.71,
+    "size": 10.5,
+    "text": "No"
+   },
+   {
+    "abs_pt": 5.39,
+    "dy": 5.39,
+    "size": 13.8,
+    "text": "\u2713"
+   },
+   {
+    "abs_pt": 5.09,
+    "dy": 5.09,
+    "size": 9.5,
+    "text": "Vikram Nair, Head - Human Resources"
+   },
+   {
+    "abs_pt": 4.96,
+    "dy": 4.96,
+    "size": 10.0,
+    "text": "Employee served the full notice period. "
+   },
+   {
+    "abs_pt": 4.96,
+    "dy": 4.96,
+    "size": 10.0,
+    "text": "All company property has been returned a"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": 4.9,
+    "size": 10.5,
+    "text": "Signature of authorised signatory:"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 10.5,
+    "text": "PART 4 - AUTHORISATION"
+   },
+   {
+    "abs_pt": 4.86,
+    "dy": 4.86,
+    "size": 10.5,
+    "text": "PART 3 - REMARKS"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.5,
+    "text": "Exit interview conducted:"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.5,
+    "text": "Yes"
+   },
+   {
+    "abs_pt": 4.31,
+    "dy": 4.31,
+    "size": 10.5,
+    "text": "No"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 10.5,
+    "text": "Permanent"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 10.5,
+    "text": "Contract"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 10.5,
+    "text": "Probation"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

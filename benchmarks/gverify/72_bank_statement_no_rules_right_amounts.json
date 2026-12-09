@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T05:06:12",
+ "at": "2026-12-09T16:09:19",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "72_bank_statement_no_rules_right_amounts.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

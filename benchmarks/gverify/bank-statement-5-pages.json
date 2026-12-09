@@ -1,47 +1,19 @@
 {
  "name": "bank-statement-5-pages",
  "status": "page_count_refused",
- "pages": 10,
+ "pages": 6,
  "want": 5,
- "at": "2026-12-09T05:06:15",
+ "at": "2026-12-09T16:09:22",
  "extra_pages": [
   {
    "page": 6,
-   "words": 11,
-   "chars": 39,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 7,
-   "words": 217,
-   "chars": 1955,
+   "words": 253,
+   "chars": 1973,
    "drawings": 33,
    "images": 15
-  },
-  {
-   "page": 8,
-   "words": 11,
-   "chars": 39,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 9,
-   "words": 242,
-   "chars": 1934,
-   "drawings": 33,
-   "images": 15
-  },
-  {
-   "page": 10,
-   "words": 11,
-   "chars": 39,
-   "drawings": 1,
-   "images": 0
   }
  ],
  "export": "bank-statement-5-pages.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

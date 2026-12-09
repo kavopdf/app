@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T05:06:13",
+ "at": "2026-12-09T16:09:19",
  "extra_pages": [
   {
    "page": 2,
-   "words": 42,
-   "chars": 120,
+   "words": 14,
+   "chars": 29,
    "drawings": 1,
    "images": 0
   }
  ],
  "export": "77_arabic_rtl_document.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

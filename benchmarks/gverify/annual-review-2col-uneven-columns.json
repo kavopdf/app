@@ -1,19 +1,276 @@
 {
  "name": "annual-review-2col-uneven-columns",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:14",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 61,
-   "drawings": 1,
-   "images": 3
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:22",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "annual-review-2col-uneven-columns.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": -6.6,
+  "worst_dy": 13.1,
+  "med_dx": -0.7,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 44,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 44,
+    "n_out": 41,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 13.14,
+    "worst_over_tolerance": 4.04
+   }
+  ],
+  "n_out": 41,
+  "out_runs": [
+   {
+    "abs_pt": 13.14,
+    "dy": -13.14,
+    "size": 9.3,
+    "text": "people deciding, repeatedly, to do the d"
+   },
+   {
+    "abs_pt": 12.79,
+    "dy": -12.79,
+    "size": 9.3,
+    "text": "That is not a management achievement. It"
+   },
+   {
+    "abs_pt": 12.44,
+    "dy": -12.44,
+    "size": 9.3,
+    "text": "supplier failures without missing a sing"
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": -12.09,
+    "size": 9.3,
+    "text": "Pune ran through a difficult monsoon, a "
+   },
+   {
+    "abs_pt": 11.74,
+    "dy": -11.74,
+    "size": 9.3,
+    "text": "possible, and I want to avoid the usual "
+   },
+   {
+    "abs_pt": 11.39,
+    "dy": -11.39,
+    "size": 9.3,
+    "text": "I want to say something about the people"
+   },
+   {
+    "abs_pt": 11.04,
+    "dy": -11.04,
+    "size": 9.3,
+    "text": "first production from those lines in the"
+   },
+   {
+    "abs_pt": 10.68,
+    "dy": -10.68,
+    "size": 9.3,
+    "text": "been acquired and environmental clearanc"
+   },
+   {
+    "abs_pt": 10.33,
+    "dy": -10.33,
+    "size": 9.3,
+    "text": "will fund the two greenfield lines at Ho"
+   },
+   {
+    "abs_pt": 9.98,
+    "dy": -9.98,
+    "size": 9.3,
+    "text": "per share and a buyback of up to 45 cror"
+   },
+   {
+    "abs_pt": 9.63,
+    "dy": -9.63,
+    "size": 9.3,
+    "text": "On capital allocation, the board has app"
+   },
+   {
+    "abs_pt": 9.28,
+    "dy": -9.28,
+    "size": 9.3,
+    "text": "numbers above it."
+   },
+   {
+    "abs_pt": 8.93,
+    "dy": -8.93,
+    "size": 9.3,
+    "text": "popular internally. It was correct, and "
+   },
+   {
+    "abs_pt": 8.58,
+    "dy": -8.58,
+    "size": 9.3,
+    "text": "improved margin by 70 basis points. The "
+   },
+   {
+    "abs_pt": 8.23,
+    "dy": -8.23,
+    "size": 9.3,
+    "text": "reduced revenue by roughly 40 crore on a"
+   },
+   {
+    "abs_pt": 7.88,
+    "dy": -7.88,
+    "size": 9.3,
+    "text": "We exited two low-margin contracts in th"
+   },
+   {
+    "abs_pt": 7.53,
+    "dy": -7.53,
+    "size": 9.3,
+    "text": "utilisation and the mix of business we c"
+   },
+   {
+    "abs_pt": 7.18,
+    "dy": -7.18,
+    "size": 9.3,
+    "text": "but of four years of unglamorous work on"
+   },
+   {
+    "abs_pt": 7.18,
+    "dy": -7.18,
+    "size": 9.3,
+    "text": "wrong as well as what went right."
+   },
+   {
+    "abs_pt": 6.82,
+    "dy": -6.82,
+    "size": 9.3,
+    "text": "company's history. This was not the resu"
+   },
+   {
+    "abs_pt": 6.82,
+    "dy": -6.82,
+    "size": 9.3,
+    "text": "numbers and, as always, with an honest a"
+   },
+   {
+    "abs_pt": 6.7,
+    "dy": -6.7,
+    "size": 22.0,
+    "text": "A year of consolidation"
+   },
+   {
+    "abs_pt": 6.47,
+    "dy": -6.47,
+    "size": 9.3,
+    "text": "expanded by 180 basis points to 16.1 per"
+   },
+   {
+    "abs_pt": 6.47,
+    "dy": -6.47,
+    "size": 9.3,
+    "text": "confidence. We will write to you again a"
+   },
+   {
+    "abs_pt": 6.12,
+    "dy": -6.12,
+    "size": 9.3,
+    "text": "Revenue rose 9.4 per cent to 1,684 crore"
+   },
+   {
+    "abs_pt": 6.12,
+    "dy": -6.12,
+    "size": 9.3,
+    "text": "Finally, on behalf of the board, thank y"
+   },
+   {
+    "abs_pt": 5.77,
+    "dy": -5.77,
+    "size": 9.3,
+    "text": "rather report that than the reverse."
+   },
+   {
+    "abs_pt": 5.77,
+    "dy": -5.77,
+    "size": 9.3,
+    "text": "timing."
+   },
+   {
+    "abs_pt": 5.42,
+    "dy": -5.42,
+    "size": 9.3,
+    "text": "sheet is stronger at the end of it than "
+   },
+   {
+    "abs_pt": 5.42,
+    "dy": -5.42,
+    "size": 9.3,
+    "text": "and we have the balance sheet to absorb "
+   },
+   {
+    "abs_pt": 5.07,
+    "dy": -5.07,
+    "size": 9.3,
+    "text": "considerably more profitably than we exp"
+   },
+   {
+    "abs_pt": 5.07,
+    "dy": -5.07,
+    "size": 9.3,
+    "text": "We have planned for a flat first half an"
+   },
+   {
+    "abs_pt": 4.72,
+    "dy": -4.72,
+    "size": 9.3,
+    "text": "consolidation. We grew more slowly than "
+   },
+   {
+    "abs_pt": 4.72,
+    "dy": -4.72,
+    "size": 9.3,
+    "text": "markets we serve are uncertain, and the "
+   },
+   {
+    "abs_pt": 4.4,
+    "dy": -4.4,
+    "size": 9.0,
+    "text": "V. Ranganathan"
+   },
+   {
+    "abs_pt": 4.37,
+    "dy": -4.37,
+    "size": 9.3,
+    "text": "The year under review was, in the plaine"
+   },
+   {
+    "abs_pt": 4.37,
+    "dy": -4.37,
+    "size": 9.3,
+    "text": "The year ahead will be harder. Input cos"
+   },
+   {
+    "abs_pt": 4.13,
+    "dy": -4.13,
+    "size": 9.6,
+    "text": "Chairman\u2019s statement to shareholders, 28"
+   },
+   {
+    "abs_pt": 3.96,
+    "dy": -3.96,
+    "size": 6.8,
+    "text": "Annual Review 2025-26  \u00b7  3"
+   },
+   {
+    "abs_pt": 3.94,
+    "dy": -3.94,
+    "size": 7.0,
+    "text": "Chairman, Kaveri Mills Limited"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

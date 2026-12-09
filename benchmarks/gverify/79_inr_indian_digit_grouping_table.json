@@ -1,19 +1,278 @@
 {
  "name": "79_inr_indian_digit_grouping_table",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:13",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 69,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:20",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "59_shape_anchor"
  ],
- "export": "79_inr_indian_digit_grouping_table.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 25.8,
+  "worst_dy": 65.8,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 47,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 47,
+    "n_out": 42,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 65.85,
+    "worst_over_tolerance": 22.4
+   }
+  ],
+  "n_out": 42,
+  "out_runs": [
+   {
+    "abs_pt": 65.85,
+    "dy": 65.85,
+    "size": 8.4,
+    "text": "\u0000 6.40"
+   },
+   {
+    "abs_pt": 32.76,
+    "dy": 32.76,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Job work stateme"
+   },
+   {
+    "abs_pt": 32.76,
+    "dy": 32.76,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "56"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "5,55,580"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "\u0000 35,55,712.00"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "\u0000 4,26,685.44"
+   },
+   {
+    "abs_pt": 31.3,
+    "dy": 31.3,
+    "size": 8.4,
+    "text": "\u0000 39,82,397.44"
+   },
+   {
+    "abs_pt": 28.58,
+    "dy": 28.58,
+    "size": 9.0,
+    "text": "For SRI LAKSHMI FABRICS"
+   },
+   {
+    "abs_pt": 28.58,
+    "dy": 28.58,
+    "size": 9.0,
+    "text": "Verified: R. Sundaram"
+   },
+   {
+    "abs_pt": 27.39,
+    "dy": 27.39,
+    "size": 8.5,
+    "text": "Note the Indian digit grouping: 1,23,456"
+   },
+   {
+    "abs_pt": 27.37,
+    "dy": 27.37,
+    "size": 8.5,
+    "text": "Amount in words: Rupees Thirty Nine Lakh"
+   },
+   {
+    "abs_pt": 27.29,
+    "dy": 27.29,
+    "size": 9.0,
+    "text": "Bank details for remittance"
+   },
+   {
+    "abs_pt": 27.07,
+    "dy": 27.07,
+    "size": 8.8,
+    "text": "Nagar Urban Co-operative Bank, Basavanag"
+   },
+   {
+    "abs_pt": 26.74,
+    "dy": 26.74,
+    "size": 8.8,
+    "text": "A/c No. 0189 2210 4471   \u2022   IFSC NUCB00"
+   },
+   {
+    "abs_pt": 26.42,
+    "dy": 26.42,
+    "size": 8.8,
+    "text": "Please quote the invoice numbers in the "
+   },
+   {
+    "abs_pt": 25.85,
+    "dy": 25.85,
+    "size": 8.4,
+    "text": "June 2025"
+   },
+   {
+    "abs_pt": 25.85,
+    "dy": 25.85,
+    "size": 8.4,
+    "text": "16"
+   },
+   {
+    "abs_pt": 25.85,
+    "dy": 25.85,
+    "size": 8.4,
+    "text": "1,62,880"
+   },
+   {
+    "abs_pt": 25.85,
+    "dy": 25.85,
+    "size": 8.4,
+    "text": "\u0000 10,42,432.00"
+   },
+   {
+    "abs_pt": 25.85,
+    "dy": 25.85,
+    "size": 8.4,
+    "text": "\u0000 1,25,091.84"
+   },
+   {
+    "abs_pt": 25.85,
+    "dy": 25.85,
+    "size": 8.4,
+    "text": "\u0000 11,67,523.84"
+   },
+   {
+    "abs_pt": 21.16,
+    "dy": 21.16,
+    "size": 8.4,
+    "text": "May 2025"
+   },
+   {
+    "abs_pt": 21.16,
+    "dy": 21.16,
+    "size": 8.4,
+    "text": "22"
+   },
+   {
+    "abs_pt": 21.16,
+    "dy": 21.16,
+    "size": 8.4,
+    "text": "2,08,460"
+   },
+   {
+    "abs_pt": 21.16,
+    "dy": 21.16,
+    "size": 8.4,
+    "text": "\u0000 13,34,144.00"
+   },
+   {
+    "abs_pt": 21.16,
+    "dy": 21.16,
+    "size": 8.4,
+    "text": "\u0000 1,60,097.28"
+   },
+   {
+    "abs_pt": 21.16,
+    "dy": 21.16,
+    "size": 8.4,
+    "text": "\u0000 14,94,241.28"
+   },
+   {
+    "abs_pt": 16.46,
+    "dy": 16.46,
+    "size": 8.4,
+    "text": "April 2025"
+   },
+   {
+    "abs_pt": 16.46,
+    "dy": 16.46,
+    "size": 8.4,
+    "text": "18"
+   },
+   {
+    "abs_pt": 16.46,
+    "dy": 16.46,
+    "size": 8.4,
+    "text": "1,84,240"
+   },
+   {
+    "abs_pt": 16.46,
+    "dy": 16.46,
+    "size": 8.4,
+    "text": "\u0000 11,79,136.00"
+   },
+   {
+    "abs_pt": 16.46,
+    "dy": 16.46,
+    "size": 8.4,
+    "text": "\u0000 1,41,496.32"
+   },
+   {
+    "abs_pt": 16.46,
+    "dy": 16.46,
+    "size": 8.4,
+    "text": "\u0000 13,20,632.32"
+   },
+   {
+    "abs_pt": 11.79,
+    "dy": 11.79,
+    "size": 8.4,
+    "text": "Month"
+   },
+   {
+    "abs_pt": 11.79,
+    "dy": 11.79,
+    "size": 8.4,
+    "text": "Lots"
+   },
+   {
+    "abs_pt": 11.79,
+    "dy": 11.79,
+    "size": 8.4,
+    "text": "Amount"
+   },
+   {
+    "abs_pt": 11.79,
+    "dy": 11.79,
+    "size": 8.4,
+    "text": "GST @ 12%"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

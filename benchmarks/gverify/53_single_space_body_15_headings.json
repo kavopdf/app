@@ -1,19 +1,78 @@
 {
  "name": "53_single_space_body_15_headings",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:01:46",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 77,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:09",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "53_single_space_body_15_headings.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": -2.1,
+  "worst_dy": 4.8,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 23,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 23,
+    "n_out": 7,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 4.83,
+    "worst_over_tolerance": 1.51
+   }
+  ],
+  "n_out": 7,
+  "out_runs": [
+   {
+    "abs_pt": 4.83,
+    "dy": -4.83,
+    "size": 10.0,
+    "text": "The meeting concluded at 1:00 p.m. with "
+   },
+   {
+    "abs_pt": 4.72,
+    "dy": -4.72,
+    "size": 9.5,
+    "text": "Principal"
+   },
+   {
+    "abs_pt": 4.5,
+    "dy": -4.5,
+    "size": 10.0,
+    "text": "inspect the kitchen and to record their "
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": -4.48,
+    "size": 8.5,
+    "text": "Note: headings above are set with 1.5 li"
+   },
+   {
+    "abs_pt": 4.1,
+    "dy": -4.1,
+    "size": 10.0,
+    "text": "of thirty five registrations. On the mid"
+   },
+   {
+    "abs_pt": 4.06,
+    "dy": -4.06,
+    "size": 10.0,
+    "text": "On transport, it was decided to add one "
+   },
+   {
+    "abs_pt": 3.72,
+    "dy": -3.72,
+    "size": 10.0,
+    "text": "teachers to review the assignments given"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

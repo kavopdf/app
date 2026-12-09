@@ -1,19 +1,223 @@
 {
  "name": "78_mixed_english_devanagari_line",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:13",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 45,
-   "chars": 207,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:20",
+ "passed": 34,
+ "total": 42,
+ "failed": [
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "26_text_overlap",
+  "43_within_10pt_x",
+  "47_margins",
+  "60_text_column_right_edge"
  ],
- "export": "78_mixed_english_devanagari_line.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": 22.6,
+  "worst_dy": 46.4,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 34,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 34,
+    "n_out": 30,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 46.36,
+    "worst_over_tolerance": 12.04
+   }
+  ],
+  "n_out": 30,
+  "out_runs": [
+   {
+    "abs_pt": 46.36,
+    "dy": 46.36,
+    "size": 11.0,
+    "text": "\u0936\u094d\u0930\u0940 \u090f\u091a. \u090f\u0938. \u092a\u094d\u0930\u0915\u093e\u0936, \u092a\u0902\u091c\u0940\u0915\u0943\u0924 \u0905\u0928\u0941\u0935\u093e\u0926\u0915 \u0938\u0902\u0916"
+   },
+   {
+    "abs_pt": 45.5,
+    "dy": 45.5,
+    "size": 11.0,
+    "text": ": "
+   },
+   {
+    "abs_pt": 44.23,
+    "dy": 44.23,
+    "size": 11.0,
+    "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917, \u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941 \u096b\u096c\u0966"
+   },
+   {
+    "abs_pt": 42.53,
+    "dy": 42.53,
+    "size": 11.0,
+    "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
+   },
+   {
+    "abs_pt": 41.68,
+    "dy": 41.68,
+    "size": 11.0,
+    "text": "Translator"
+   },
+   {
+    "abs_pt": 40.22,
+    "dy": 40.22,
+    "size": 11.0,
+    "text": "\u0926\u093f\u0928\u093e\u0902\u0915 \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
+   },
+   {
+    "abs_pt": 39.35,
+    "dy": 39.35,
+    "size": 11.0,
+    "text": "/8891 "
+   },
+   {
+    "abs_pt": 38.08,
+    "dy": 38.08,
+    "size": 11.0,
+    "text": "\u092f\u0939 \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942\u0932 \u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c \u0915\u0947 \u0905\u0928\u0941\u0930\u0942\u092a \u0939\u0948 \u0914\u0930 \u0907"
+   },
+   {
+    "abs_pt": 36.39,
+    "dy": 36.39,
+    "size": 11.0,
+    "text": "\u0918\u094b\u0937\u0923\u093e"
+   },
+   {
+    "abs_pt": 34.28,
+    "dy": 34.28,
+    "size": 11.0,
+    "text": ". "
+   },
+   {
+    "abs_pt": 31.95,
+    "dy": 31.95,
+    "size": 11.0,
+    "text": "translation Hindi"
+   },
+   {
+    "abs_pt": 31.95,
+    "dy": 31.95,
+    "size": 11.0,
+    "text": " \u092e\u0947\u0902\u0964"
+   },
+   {
+    "abs_pt": 26.76,
+    "dy": 26.76,
+    "size": 11.0,
+    "text": "Original document Kannada"
+   },
+   {
+    "abs_pt": 26.76,
+    "dy": 26.76,
+    "size": 11.0,
+    "text": " \u092e\u0947\u0902 \u0939\u0948, "
+   },
+   {
+    "abs_pt": 24.69,
+    "dy": 24.69,
+    "size": 11.0,
+    "text": "\u0915\u0947\u0935\u0932 \u091a\u093e\u0930 \u0939\u091c\u093e\u0930 \u0926\u094b \u0938\u094c \u0930\u0941\u092a\u092f\u0947"
+   },
+   {
+    "abs_pt": 23.83,
+    "dy": 23.83,
+    "size": 11.0,
+    "text": ". 4,200.00 "
+   },
+   {
+    "abs_pt": 23.04,
+    "dy": 23.04,
+    "size": 11.0,
+    "text": "Rs"
+   },
+   {
+    "abs_pt": 22.07,
+    "dy": 22.07,
+    "size": 11.0,
+    "text": ": "
+   },
+   {
+    "abs_pt": 21.47,
+    "dy": 21.47,
+    "size": 11.0,
+    "text": "Certified copy"
+   },
+   {
+    "abs_pt": 21.47,
+    "dy": 21.47,
+    "size": 11.0,
+    "text": " \u091c\u093e\u0930\u0940 \u0915\u093f\u092f\u093e \u0917\u092f\u093e"
+   },
+   {
+    "abs_pt": 19.52,
+    "dy": 19.52,
+    "size": 11.0,
+    "text": "\u0926\u093f\u0928\u093e\u0902\u0915 \u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
+   },
+   {
+    "abs_pt": 18.25,
+    "dy": 18.25,
+    "size": 11.0,
+    "text": "Amount paid"
+   },
+   {
+    "abs_pt": 14.45,
+    "dy": 14.45,
+    "size": 11.0,
+    "text": ". "
+   },
+   {
+    "abs_pt": 14.45,
+    "dy": 14.45,
+    "size": 11.0,
+    "text": "/2025/4471 "
+   },
+   {
+    "abs_pt": 10.85,
+    "dy": 10.85,
+    "size": 11.0,
+    "text": "\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u0940 \u0914\u0930 \u0926\u0947\u0935\u0928\u093e\u0917\u0930\u0940 \u090f\u0915 \u0939\u0940 \u092a\u0902\u0915\u094d\u0924\u093f"
+   },
+   {
+    "abs_pt": 10.85,
+    "dy": 10.85,
+    "size": 11.0,
+    "text": " \u092e\u0947\u0902"
+   },
+   {
+    "abs_pt": 9.15,
+    "dy": 9.15,
+    "size": 11.0,
+    "text": "\u0915\u0941\u0932 \u0930\u093e\u0936\u093f \u091a\u093e\u0930 \u0939\u091c\u093e\u0930 \u0926\u094b \u0938\u094c \u0930\u0941\u092a\u092f\u0947"
+   },
+   {
+    "abs_pt": 7.46,
+    "dy": 7.46,
+    "size": 11.0,
+    "text": "\u092a\u094d\u0930\u092e\u093e\u0923\u0940\u0915\u0930\u0923 \u0936\u0941\u0932\u094d\u0915 \u092a\u093e\u0901\u091a \u0938\u094c \u0930\u0941\u092a\u092f\u0947"
+   },
+   {
+    "abs_pt": 5.77,
+    "dy": 5.77,
+    "size": 11.0,
+    "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u0936\u0941\u0932\u094d\u0915 \u092c\u093e\u0930\u0939 \u092a\u0943\u0937\u094d\u0920 \u0915\u0947 \u0932\u093f\u090f \u0924\u0940\u0928 \u0939\u091c\u093e\u0930 "
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": 4.07,
+    "size": 11.0,
+    "text": "\u0935\u093f\u0935\u0930\u0923"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

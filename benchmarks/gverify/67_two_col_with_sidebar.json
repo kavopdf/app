@@ -1,19 +1,218 @@
 {
  "name": "67_two_col_with_sidebar",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:11",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 51,
-   "drawings": 1,
-   "images": 4
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:17",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor"
  ],
- "export": "67_two_col_with_sidebar.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": -4.7,
+  "worst_dy": 24.7,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 47,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 47,
+    "n_out": 30,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 24.71,
+    "worst_over_tolerance": 9.06
+   }
+  ],
+  "n_out": 30,
+  "out_runs": [
+   {
+    "abs_pt": 24.71,
+    "dy": -24.71,
+    "size": 8.0,
+    "text": "Dr. H. S. Prakash"
+   },
+   {
+    "abs_pt": 22.82,
+    "dy": -22.82,
+    "size": 7.2,
+    "text": "Coordinator"
+   },
+   {
+    "abs_pt": 22.36,
+    "dy": -22.36,
+    "size": 8.0,
+    "text": "Cormen, Leiserson, Rivest"
+   },
+   {
+    "abs_pt": 20.47,
+    "dy": -20.47,
+    "size": 7.2,
+    "text": "Reference"
+   },
+   {
+    "abs_pt": 20.01,
+    "dy": -20.01,
+    "size": 8.0,
+    "text": "Horowitz and Sahni"
+   },
+   {
+    "abs_pt": 18.12,
+    "dy": -18.12,
+    "size": 7.2,
+    "text": "Text"
+   },
+   {
+    "abs_pt": 17.66,
+    "dy": -17.66,
+    "size": 8.0,
+    "text": "40 in SEE, 40 aggregate"
+   },
+   {
+    "abs_pt": 15.77,
+    "dy": -15.77,
+    "size": 7.2,
+    "text": "Passing"
+   },
+   {
+    "abs_pt": 15.31,
+    "dy": -15.31,
+    "size": 8.0,
+    "text": "100"
+   },
+   {
+    "abs_pt": 13.42,
+    "dy": -13.42,
+    "size": 7.2,
+    "text": "SEE marks"
+   },
+   {
+    "abs_pt": 12.96,
+    "dy": -12.96,
+    "size": 8.0,
+    "text": "50"
+   },
+   {
+    "abs_pt": 11.07,
+    "dy": -11.07,
+    "size": 7.2,
+    "text": "CIE marks"
+   },
+   {
+    "abs_pt": 10.61,
+    "dy": -10.61,
+    "size": 8.0,
+    "text": "4 theory + 2 lab"
+   },
+   {
+    "abs_pt": 8.72,
+    "dy": -8.72,
+    "size": 7.2,
+    "text": "Hours a week"
+   },
+   {
+    "abs_pt": 8.25,
+    "dy": -8.25,
+    "size": 8.0,
+    "text": "III"
+   },
+   {
+    "abs_pt": 6.37,
+    "dy": -6.37,
+    "size": 7.2,
+    "text": "Semester"
+   },
+   {
+    "abs_pt": 6.34,
+    "dy": -6.34,
+    "size": 8.8,
+    "text": "hundred marks and is conducted by the un"
+   },
+   {
+    "abs_pt": 5.99,
+    "dy": -5.99,
+    "size": 8.8,
+    "text": "the best two, and a laboratory component"
+   },
+   {
+    "abs_pt": 5.9,
+    "dy": -5.9,
+    "size": 8.0,
+    "text": "4 (3:0:1)"
+   },
+   {
+    "abs_pt": 5.64,
+    "dy": -5.64,
+    "size": 8.8,
+    "text": "Continuous internal evaluation carries f"
+   },
+   {
+    "abs_pt": 5.27,
+    "dy": -5.27,
+    "size": 8.5,
+    "text": "Assessment"
+   },
+   {
+    "abs_pt": 5.1,
+    "dy": -5.1,
+    "size": 8.5,
+    "text": "Graphs: representations, traversal, span"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": -4.9,
+    "size": 8.5,
+    "text": "Trees: binary trees, traversals, binary "
+   },
+   {
+    "abs_pt": 4.71,
+    "dy": -4.71,
+    "size": 8.5,
+    "text": "Linked lists: singly, doubly and circula"
+   },
+   {
+    "abs_pt": 4.19,
+    "dy": -4.19,
+    "size": 8.5,
+    "text": "evaluation."
+   },
+   {
+    "abs_pt": 4.01,
+    "dy": -4.01,
+    "size": 7.2,
+    "text": "Credits"
+   },
+   {
+    "abs_pt": 3.71,
+    "dy": -3.71,
+    "size": 8.5,
+    "text": "Module 5"
+   },
+   {
+    "abs_pt": 3.55,
+    "dy": -3.55,
+    "size": 8.0,
+    "text": "CS403"
+   },
+   {
+    "abs_pt": 3.52,
+    "dy": -3.52,
+    "size": 8.5,
+    "text": "Module 4"
+   },
+   {
+    "abs_pt": 3.32,
+    "dy": -3.32,
+    "size": 8.5,
+    "text": "Module 3"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

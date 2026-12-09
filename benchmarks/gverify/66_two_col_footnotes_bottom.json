@@ -2,7 +2,7 @@
  "name": "66_two_col_footnotes_bottom",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-09T05:06:11",
+ "at": "2026-12-09T16:09:17",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -175,6 +175,6 @@
    }
   ]
  },
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }

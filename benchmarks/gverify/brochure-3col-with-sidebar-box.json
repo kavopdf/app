@@ -1,19 +1,278 @@
 {
  "name": "brochure-3col-with-sidebar-box",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T05:06:15",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 74,
-   "chars": 305,
-   "drawings": 1,
-   "images": 16
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T16:09:23",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor"
  ],
- "export": "brochure-3col-with-sidebar-box.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796792041"
+ "displacement": {
+  "med_dy": -7.6,
+  "worst_dy": 47.5,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 87,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 87,
+    "n_out": 82,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 47.46,
+    "worst_over_tolerance": 21.19
+   }
+  ],
+  "n_out": 82,
+  "out_runs": [
+   {
+    "abs_pt": 47.46,
+    "dy": 47.46,
+    "size": 6.4,
+    "text": "Prices ex-works Pune, exclusive of GST."
+   },
+   {
+    "abs_pt": 46.43,
+    "dy": 46.43,
+    "size": 7.0,
+    "text": "Turnover"
+   },
+   {
+    "abs_pt": 46.43,
+    "dy": 46.43,
+    "size": 7.0,
+    "text": "Rs 124 cr"
+   },
+   {
+    "abs_pt": 41.06,
+    "dy": 41.06,
+    "size": 7.0,
+    "text": "Employees"
+   },
+   {
+    "abs_pt": 41.06,
+    "dy": 41.06,
+    "size": 7.0,
+    "text": "340"
+   },
+   {
+    "abs_pt": 35.68,
+    "dy": 35.68,
+    "size": 7.0,
+    "text": "Exports to"
+   },
+   {
+    "abs_pt": 35.68,
+    "dy": 35.68,
+    "size": 7.0,
+    "text": "9 countries"
+   },
+   {
+    "abs_pt": 30.3,
+    "dy": 30.3,
+    "size": 7.0,
+    "text": "Trade partners"
+   },
+   {
+    "abs_pt": 30.3,
+    "dy": 30.3,
+    "size": 7.0,
+    "text": "612"
+   },
+   {
+    "abs_pt": 24.92,
+    "dy": 24.92,
+    "size": 7.0,
+    "text": "Warranty rate"
+   },
+   {
+    "abs_pt": 24.92,
+    "dy": 24.92,
+    "size": 7.0,
+    "text": "0.4% of units"
+   },
+   {
+    "abs_pt": 19.54,
+    "dy": 19.54,
+    "size": 7.0,
+    "text": "Mills audited"
+   },
+   {
+    "abs_pt": 19.54,
+    "dy": 19.54,
+    "size": 7.0,
+    "text": "2, since 2011"
+   },
+   {
+    "abs_pt": 14.97,
+    "dy": -14.97,
+    "size": 8.8,
+    "text": "it, and we would rather not."
+   },
+   {
+    "abs_pt": 14.64,
+    "dy": -14.64,
+    "size": 8.8,
+    "text": "shops on the same street, we will hear a"
+   },
+   {
+    "abs_pt": 14.31,
+    "dy": -14.31,
+    "size": 8.8,
+    "text": "finds the same item at a different price"
+   },
+   {
+    "abs_pt": 14.17,
+    "dy": 14.17,
+    "size": 7.0,
+    "text": "Warranty"
+   },
+   {
+    "abs_pt": 14.17,
+    "dy": 14.17,
+    "size": 7.0,
+    "text": "10 years, body"
+   },
+   {
+    "abs_pt": 13.99,
+    "dy": -13.99,
+    "size": 8.8,
+    "text": "channel-specific promotions. If a custom"
+   },
+   {
+    "abs_pt": 13.66,
+    "dy": -13.66,
+    "size": 8.8,
+    "text": "for all of them, and we do not run"
+   },
+   {
+    "abs_pt": 13.34,
+    "dy": -13.34,
+    "size": 8.8,
+    "text": "chains. We keep the same margin structur"
+   },
+   {
+    "abs_pt": 13.01,
+    "dy": -13.01,
+    "size": 8.8,
+    "text": "hardware shops in district towns to nati"
+   },
+   {
+    "abs_pt": 12.68,
+    "dy": -12.68,
+    "size": 8.8,
+    "text": "Our retail partners range from single-co"
+   },
+   {
+    "abs_pt": 12.36,
+    "dy": -12.36,
+    "size": 8.8,
+    "text": "bought them in the nineties."
+   },
+   {
+    "abs_pt": 12.17,
+    "dy": -12.17,
+    "size": 8.8,
+    "text": "to your regional representative."
+   },
+   {
+    "abs_pt": 12.03,
+    "dy": -12.03,
+    "size": 8.8,
+    "text": "is the reason the tools are still in kit"
+   },
+   {
+    "abs_pt": 11.85,
+    "dy": -11.85,
+    "size": 8.8,
+    "text": "units, or for custom packaging, please s"
+   },
+   {
+    "abs_pt": 11.71,
+    "dy": -11.71,
+    "size": 8.8,
+    "text": "is where a tool fails first. It costs us"
+   },
+   {
+    "abs_pt": 11.52,
+    "dy": -11.52,
+    "size": 8.8,
+    "text": "March 2027. For orders above five hundre"
+   },
+   {
+    "abs_pt": 11.38,
+    "dy": -11.38,
+    "size": 8.8,
+    "text": "pressed, not welded, because a welded jo"
+   },
+   {
+    "abs_pt": 11.2,
+    "dy": -11.2,
+    "size": 8.8,
+    "text": "exclusive of GST, and are valid until 31"
+   },
+   {
+    "abs_pt": 11.06,
+    "dy": -11.06,
+    "size": 8.8,
+    "text": "audited annually since 2011. The handles"
+   },
+   {
+    "abs_pt": 10.87,
+    "dy": -10.87,
+    "size": 8.8,
+    "text": "trade prices. Prices are ex-works Pune,"
+   },
+   {
+    "abs_pt": 10.87,
+    "dy": -10.87,
+    "size": 8.8,
+    "text": "to accept."
+   },
+   {
+    "abs_pt": 10.73,
+    "dy": -10.73,
+    "size": 8.8,
+    "text": "mills in Gujarat, both of which we have"
+   },
+   {
+    "abs_pt": 10.54,
+    "dy": -10.54,
+    "size": 8.8,
+    "text": "This brochure lists the current range wi"
+   },
+   {
+    "abs_pt": 10.54,
+    "dy": -10.54,
+    "size": 8.8,
+    "text": "utilisation and the mix of business we c"
+   },
+   {
+    "abs_pt": 10.22,
+    "dy": -10.22,
+    "size": 8.8,
+    "text": "know how to do it honestly."
+   },
+   {
+    "abs_pt": 10.22,
+    "dy": -10.22,
+    "size": 8.8,
+    "text": "unglamorous work on procurement, plant"
+   },
+   {
+    "abs_pt": 9.97,
+    "dy": -9.97,
+    "size": 8.8,
+    "text": "food-grade stainless steel sourced from "
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796831978"
 }
