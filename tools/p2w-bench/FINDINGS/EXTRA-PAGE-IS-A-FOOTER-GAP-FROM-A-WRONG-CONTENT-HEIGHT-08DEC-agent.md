@@ -2601,3 +2601,46 @@ prints built            2, both answered in one run
 
 The class is not fixed. It is, for the first time, located: not in the anchor rule, not in the pinning
 test, not in `spendGaps`, but in the flow cursor's own accounting under the new line model.
+
+## The resync print: the flow diverges at call #101, and resync's own arithmetic is innocent
+
+Added `-Dp2w.debugResync` and compared the two sequences line by line:
+
+```
+exact resyncs 412 | auto resyncs 204
+first real divergence at index 101
+
+[100] EXACT  top=578.65  beforeTw=228   lineTw=12  y=590.53
+[100] AUTO   top=578.65  beforeTw=228   lineTw=12  y=590.53     <- identical
+[101] EXACT  top=678.00  beforeTw=2348  lineTw=10  y=795.80
+[101] AUTO   top=968.65  beforeTw=0     lineTw=10  y=969.05     <- 290 pt apart
+```
+
+Two facts, both measured:
+
+1. **Resync's arithmetic is not the cause.** Through index 100 the two sequences are identical to the
+   twip - same `top`, same `beforeTw`, same `lineTw`, same `y`. The suspicion the previous section
+   recorded ("resync advances by a before that was never written") is **wrong**, and it is the sixth
+   code-read hypothesis this file has had to withdraw.
+2. **The flow advances differently BETWEEN two calls, not inside one.** At index 100 both are at
+   `y=590.53`. At index 101 EXACT is passed `top=678.00` (+87.5) and AUTO is passed `top=968.65`
+   (+378.2). So something between those two lines moved the flow by 378 pt under `auto` and 87 pt
+   under `exact`.
+
+Also visible: AUTO makes **204** resync calls against EXACT's **412**. Half the paragraphs never reach
+resync under `auto`, which means they take a different path entirely - consistent with the two rows
+that become `wps:txbx`, but far larger than two.
+
+## So the next question is narrow and named
+
+What sits between resync #100 and #101 in `newsletter-3col-header-footer`, and why does it advance the
+flow by 378 pt under `auto`? The candidates are `anchorKeepsFlow` (which also sets `flowY`) and the
+row/table paths. The way to find out is the same way that worked twice: print in `anchorKeepsFlow`
+with a call counter, and see whether call #101's `top` came from it.
+
+## What the next run does
+
+1. Print `anchorKeepsFlow`'s calls with a counter and its `placeTopPt`/`beforeTw`/`lineTw`.
+2. Compare the counter position against resync #101 to see which function produced `top=968.65`.
+3. Only then decide the change. Six patches and six hypotheses have failed here; the two prints have
+   both answered in one run each.

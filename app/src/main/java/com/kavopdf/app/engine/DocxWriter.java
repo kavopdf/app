@@ -4450,7 +4450,22 @@ public final class DocxWriter {
      * actually emitted. The next paragraph is measured from here.
      */
     private static void resync(Ctx ctx, float topPt, int beforeTw, int lineTw) {
+        // DOES THE FLOW ADVANCE BY WHAT WAS WRITTEN?
+        //
+        // This records the flow's position from the NOMINAL beforeTw and lineTw. spacing() in auto
+        // mode does not write those: it writes before = beforeTw + lineTw - boxTw and line = 240.
+        // Measured 08 Dec: -Dp2w.lineRule=auto leaves flowY ~173 pt higher than exact on
+        // newsletter-3col-header-footer by the footer row (prevTop 795.40 -> 968.65 on an 841.89 pt
+        // page), which then trips flowRow's ZERO_GAP_ANCHOR rule and turns two flowed lines into
+        // wps:txbx. This print exists to say where the two sequences diverge, before anything is
+        // patched - five patches written from reading this code all changed nothing.
         float y = topPt + beforeTw / (float) TWIPS_PER_PT + LINE_BASE * (lineTw / (float) TWIPS_PER_PT);
+        if (System.getProperty("p2w.debugResync") != null) {
+            System.err.println("RESYNC top=" + String.format(java.util.Locale.ROOT, "%.2f", topPt)
+                    + " beforeTw=" + beforeTw + " lineTw=" + lineTw
+                    + " y=" + String.format(java.util.Locale.ROOT, "%.2f", y)
+                    + " mode=" + LINE_MODE);
+        }
         if (ctx.inColumn) ctx.cenCellFlowY++; else cenSetY(ctx, y, false, "resync");
         ctx.flowY = y;
         ctx.flowBoxPt = lineTw / (float) TWIPS_PER_PT;
