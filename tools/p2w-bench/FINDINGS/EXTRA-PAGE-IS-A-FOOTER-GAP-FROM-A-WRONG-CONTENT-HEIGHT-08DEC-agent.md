@@ -3280,3 +3280,61 @@ The class is not fixed. It is now measured on the only metric that matters - cle
 one lever that looked best is the one that makes the product worse. That is a real result, even though
 it is a negative one, and it is the first time this file has had a corpus-wide number for the lever
 rather than a page-count proxy.
+
+## The four gate regressions do not change a single document's class
+
+The gate refuses on four documents. Compared the committed row against the current one for each, on
+the column that decides the product - `problem`:
+
+```
+scan-tilted-08        committed none                               current none
+scan-form-clean-05    committed content-partly-lost-and-displaced   current content-partly-lost-and-displaced
+scan-form-shadow-06   committed none                               current none
+hand-note-ruled-01    committed content-present-partly-displaced    current content-present-partly-displaced
+```
+
+**Every one is in the same class as before.** No document became a content-loss document, none became
+a displacement document, none lost its clean status. What moved is `share@5`, by 0.06 to 0.35
+percentage points:
+
+```
+committed  139,scan-tilted-08,clean,none,3.04,1.43,0.87,0.17,0.05,...
+current    135,scan-tilted-08,clean,none,3.18,1.52,0.94,0.23,0.07,...
+```
+
+And the rank column moved from 139 to 135, which means four documents got *better* and pushed this one
+down. So the corpus improved overall while four sub-percent pixel measurements drifted up.
+
+## What that means about the gate
+
+The ratchet is comparing `share@5` to three significant figures and refusing on a 0.06 pp rise on a
+document that is still `none`. That is stricter than the product needs - the class is what a user
+feels, and no class moved. It is also not wrong in principle: a rise is a rise, and the gate cannot
+know that this one is noise. But it means the baseline can never be refreshed without either fixing
+sub-percent drift on scanned documents or freezing those four as accepted debt.
+
+Given the user's own instruction that scanned documents are parked while normal documents are the
+focus, the honest resolution is the second one - and it belongs to the fixer, not to this file.
+
+## Where the corpus stands, measured end to end today
+
+```
+engine            8b03cf425af2d7f3 (exact default, floor fix in but dormant)
+corpus            244 converted, 243 scored
+clean             147  (problem = none)
+content-loss      14
+displacement      68
+mixed             14
+txt               233 clean, 11 failing of 244
+gate              4 sub-percent drifts on scanned documents, 0 class changes
+```
+
+And the number that matters most, measured for the first time today:
+
+```
+exact (default)   147 clean
+auto  (rejected)   85 clean
+```
+
+That is why the default stays `exact`. The page-count lever this file chased for its whole length is a
+59-document regression on the only metric the product is judged by.
