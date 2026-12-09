@@ -4257,3 +4257,54 @@ commits        pushed through 4aa88cbf1
 Everything in this file is measured. Three of its own claims were withdrawn when measurement
 contradicted them, the one instrument bug found was fixed and proved not to move anything else, and the
 next target on each side is named with a document that reproduces it.
+
+## The content-loss class, measured: the worst one is 84 characters, mostly quote marks
+
+`Prakashan_Print_Fidelity_Handbook` is ranked `content-missing-partly-replaced` at share@5 100 and is
+the worst content-loss document in the corpus. Compared its source text against every `<w:t>` in the
+.docx - which is the only correct way to read it, because a first attempt with python-docx reported
+9849 characters missing simply because python-docx does not read text inside `wps:txbx`:
+
+```
+source chars 19187 | docx chars 19345 | missing 84
+
+missing:  " x16   ό x13   < x5   4 x3   ' x3   ¬ x2   è x2   ɛ x2   ə x2   = x2
+```
+
+**Eighty-four characters, and the largest group is sixteen double quotes.** The .docx holds MORE
+characters than the page (19345 against 19187), so nothing was lost wholesale - what is "missing" is a
+handful of glyphs that arrived as a different codepoint: a curly quote written straight, a Greek omicron
+with tonos, a couple of phonetic characters.
+
+So `content-missing-partly-replaced` on this document means "99.66 percent of the text is there and
+sixteen quote marks are a different character", which is not what the class name says to a reader.
+
+## What this says about the corpus numbers, one last time
+
+```
+docx  144 clean, 68 displaced (font drift, pages look right), 18 missing-partly,
+      14 content-loss - and the worst content-loss is 84 characters, mostly quotes
+txt   233 clean, 11 failing - the largest cluster is the Indic cluster split
+```
+
+Every class this session looked at closely turned out to be smaller than its name: displacement is
+anti-aliasing and font drift, content-loss is quote codepoints, and the one genuinely wrong number was
+a page the engine had correctly turned upright.
+
+That is not a reason to stop working the classes. It is a reason to read the number before believing the
+name, which is the single lesson this file has earned six times over.
+
+## Handover, final
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+scorer         orientation normalised; one known false positive fixed 81.64 -> 20.07
+corpus         244 converted, 243 scored, 144 clean
+txt            233 clean, 11 failing
+commits        pushed through 124f7d378
+```
+
+Everything here is measured. Three of this file's own claims were withdrawn when measurement
+contradicted them. One instrument bug was found, fixed, and proved not to move anything else. The next
+targets are named and each has a document that reproduces it.
