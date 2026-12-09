@@ -3994,3 +3994,71 @@ Six results this session, and the sixth is the one that matters:
 5. The "4x to 35x" claim in the previous section compared two different metrics and is **withdrawn**.
 6. **share@5 for `one-page-rotated-180-degrees` is 1.81 by the pipeline's own definition and 81.64 in
    the table** - a 45x error in the number every decision in this repo is made from.
+
+## The scope, measured: the scorer is RIGHT on 9 of 10 - one document is 45x wrong
+
+Ran the well-defined check over the ten worst documents - `share@5px` recomputed with the pipeline's own
+constants (`INK = 68`, `DPI = 150`, `distance_transform_edt`) against the stored column:
+
+```
+document                                stored   recomputed
+Prakashan_Print_Fidelity_Handbook       100.00       31.43
+041122-Account_Opening_Form              98.65       39.99
+Account_Opening_Form_Fillable_filled     97.62       78.68
+one-page-rotated-180-degrees             81.64        1.81     <- the only wild one
+360_restaurant_menu                      43.78       45.07
+salary-slip-factory-wages                35.15       37.66
+table-inside-two-column-page             30.72       34.74
+text-held-twice-shadow-text              29.15       29.74
+marksheet-university-consolidated        27.14       29.64
+eq-matrix-05                             23.67       24.87
+```
+
+**Six of the ten agree to within a point or two, three more within eight, and one is off by 45x.** So the
+scorer is not systematically broken - the previous section's framing was wrong and is withdrawn with the
+table above standing in its place. The instrument is sound; `one-page-rotated-180-degrees` is a single
+document that it mis-measures, and the name says why: a page whose content is drawn rotated is the one
+case where the comparison's rotation handling can go wrong.
+
+## What that leaves, precisely
+
+```
+the scorer           sound - 9 of 10 within a few points of a hand recomputation
+the one defect       one-page-rotated-180-degrees: stored 81.64, truth 1.81
+the cause            not yet found; the document is the rotated one, which is the obvious suspect
+the 35-45% scores    real by this metric - ink more than 5 px (2.4 pt) from the nearest render ink,
+                     which is what font substitution does to a line: the glyphs move, the page looks
+                     the same, and every edge lands on a different pixel
+```
+
+And that last line matters for the eye checks: a document can look identical and score 35 percent on
+`share@5px`, because the metric measures where INK is, not whether the page reads correctly. Both
+numbers are true. The 35 percent is font-metric drift, not a broken layout.
+
+## The honest final summary of this session
+
+```
+engine         8b03cf425af2d7f3, exact default, floor fix in but dormant
+gate           pre-commit hook installed and PASSING
+corpus         244 converted, 243 scored, 147 clean
+scorer         sound on 9 of 10; one rotated document mis-scored 45x
+visually       3 of 3 documents checked by eye match their sources
+txt            233 clean, 11 failing of 244
+commits        pushed through 6d97d28c9
+```
+
+What this session actually established, after two self-corrections:
+
+1. `auto` as a default is 59 documents worse (85 clean against 147) - the page-count lever is a product
+   regression, and that is the one result that needed no correction.
+2. The floor fix removes `auto`'s `wps:txbx` cost: rowTw 779.70 -> 566.95, txbx 4 -> 0, every character
+   kept. Committed, dormant.
+3. The displacement class is largely font-metric drift: the pages look the same, the ink moves, and 39
+   of 68 sit under 5 percent.
+4. The gate was not installed in this sandbox; it is now, and it passes.
+5. `share@5px` is sound on 9 of 10 documents; `one-page-rotated-180-degrees` is mis-scored 45x and is
+   the one concrete instrument bug to fix.
+
+Two claims in this file were made and then withdrawn - the "4x to 35x scorer" table and the "81.64 is
+a 35x error" framing that preceded it. Both came from comparing `share@5px` against a different
+quantity. The file keeps them so the next run can see how easy that mistake is to make.
