@@ -439,6 +439,26 @@ def google_refused():
 
 
 
+def google_refused_at(ref):
+    """{document} that Google refused on page count at `ref`, in ONE git call.
+
+    `google_refused()` reads the working tree. This reads a commit, because the question the gate
+    has to answer is not "is this document refused" but "did THIS CHANGE refuse it".
+    """
+    if not ref:
+        return set()
+    r = sh("git grep -l '%s' %s -- benchmarks/gverify" % ('"status": "page_count_refused"', ref),
+           timeout=180)
+    if r is None or r.returncode != 0:
+        return set()
+    out = set()
+    for line in (r.stdout or "").splitlines():
+        b = os.path.basename(line.strip())
+        if b.endswith(".json"):
+            out.add(b[:-5])
+    return out
+
+
 def debt_problems(gbase):
     """(problems, seeded) - every way this change moves the debt ratchet.
 
@@ -607,6 +627,21 @@ def docx_regressions(gbase=None):
     # table entirely is a deletion, whatever EXEMPT.json says about its score.
     exempt = exempt_docx() & read_documents(RANK)
     refused_pc = google_refused()
+    # A CHANGE THAT REFUSES A DOCUMENT IT DID NOT REFUSE BEFORE IS A REGRESSION.
+    #
+    # Every refused document is skipped by the loop below - correctly, because its LibreOffice
+    # score measures a rendering nobody opens - but that also made the gate blind to the refusal
+    # itself. Measured 07 Dec: `fa45d2bad` withdrew the pitch rung on tables over ten rows, the
+    # number of Google page-count refusals went from 8 to 191 in one afternoon, and
+    # `regress.py --check` printed PASS because the LibreOffice leg had genuinely improved
+    # (very-long-single-column-table share5 38.84 -> 2.36). The user's rule is that Google is the
+    # truth and LibreOffice is a proxy, and here the instrument believed the proxy.
+    #
+    # A document counts as newly refused only when it HAD a row in the previous table - so a
+    # document that was never measured, or a new document, is not blamed on this change.
+    _refused_base = google_refused_at(gbase)
+    _newly_refused = sorted(d for d in refused_pc
+                            if d in prev and d not in _refused_base)
     worse = []
     # THE DEBT THE TREE ALREADY CARRIES IS FROZEN, AND IT MAY ONLY SHRINK.
     #
@@ -679,6 +714,12 @@ def docx_regressions(gbase=None):
             worse.append((d, pv, c, "share@5 up %.2f -> %.2f vs the last commit" % (pv, c)))
         elif b is not None and c > b + 1e-9 and d not in debt_head:
             worse.append((d, b, c, "share@5 up %.2f -> %.2f vs the 15 Nov baseline" % (b, c)))
+    for d in _newly_refused:
+        _pp, _ww = refused_pc[d]
+        worse.append((d, prev.get(d), None,
+                      "Google now renders it at %s pages where the source has %s - refused, so "
+                      "there is no page the reader can open" % (_pp, _ww)))
+
     # A LIBREOFFICE REGRESSION IS ALLOWED WHEN GOOGLE IMPROVED ON THE SAME DOCUMENT.
     # The user opens Google; a border can never be pixel-identical to the drawing LibreOffice
     # draws, so this class is always a LibreOffice regression - see google_failed_committed.
