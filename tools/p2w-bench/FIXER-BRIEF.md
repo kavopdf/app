@@ -3195,3 +3195,45 @@ a 5-6 pt false gap and every gap test downstream inherits it. Fix the advance in
 the glyph collector, not the thresholds. A second symptom from the same family:
 `ஆண்டில்` arrives as `ஆ்ண` - the virama sorts before its base because the two
 share an x to 0.08 pt.
+
+
+===================================================================
+GOOGLE REFUSALS FIRST. NOTHING ELSE UNTIL THEY READ ZERO.
+===================================================================
+
+User, 09 Dec: "jab tak google render par ek bhi document refuse ho rahe hai tab tak koi dusra kaam
+nahi hoga, pahle inko fix karo. jab google render par 244 me se 243 - kyunki ek exception hai - nhi
+measurement hota hai aur refuse zero nhi hota hai tab tak koi dusra kaam nahi hoga. aur kitne docx
+clean huye yeh google render se decide hoga. jab sabhi refusal zero ho jaayega tabhi dusre kaam hoga."
+
+Check this first, every run, before any other row:
+
+    python3 tools/p2w-bench/gverify.py --report | head -3
+
+    refused  >  0   -> THE ONLY WORK IS A [page-count] ROW. Nothing else.
+    refused  == 0   -> the gate is open; pending.py's order then applies as written.
+
+A refused document is not measured and cannot pass a check: Google renders it at the wrong number of
+pages, so it is never compared line by line, and the page the user opens is the wrong number of
+pages. 190 documents are in that state and 110 of them are already clean on the pixel measurement -
+the page count is the entire defect for those 110.
+
+Why this outranks every other row: the user asked for docx clean ON GOOGLE RENDER. The LibreOffice
+proxy is not that number. Google clean was 71 on 04-06 Dec and is 0 now; 56 of those 71 are refused
+today, so the refusal is what took them.
+
+So while `refused` is above zero: no regression row, no defect-group, no defect-group-closed, no txt
+class, no matrix work, no report polish, no new class. Take the first [page-count] row; when one is
+skipped or exhausted take the next [page-count] row - never a different kind.
+
+`fa45d2bad` (07 Dec 13:03) is what moved refusals from 8 to 191: it withdrew the pitch rung on
+tables over ten rows. It improved the proxy and the gate printed PASS because it was blind to
+refusals. That hole is closed in 29179b1d2 - regress.py now refuses a change that makes a document
+refused that was not refused before. Read
+FINDINGS/REFUSALS-JUMPED-ON-07DEC-THE-PITCH-RUNG-IS-THE-TRADE-10DEC-agent.md before touching the
+rung: reverting it wholesale puts 37 clean docx back into failure, so narrow it, do not revert it,
+and measure on both legs.
+
+THE CLEAN COUNT YOU REPORT IS GOOGLE'S: `gverify.py --report`, never RANKING.csv. If you quote the
+proxy, say that it is the proxy.
+
