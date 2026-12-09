@@ -1,19 +1,260 @@
 {
  "name": "28_value_overflows_cell_txtpos",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T03:56:52",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 67,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T13:06:29",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "47_margins",
+  "59_shape_anchor"
  ],
- "export": "28_value_overflows_cell_txtpos.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796788244"
+ "displacement": {
+  "med_dy": 10.1,
+  "worst_dy": 19.3,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 42,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 42,
+    "n_out": 37,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 19.32,
+    "worst_over_tolerance": 6.49
+   }
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 19.32,
+    "dy": 19.32,
+    "size": 8.5,
+    "text": "9,600.00"
+   },
+   {
+    "abs_pt": 17.14,
+    "dy": 17.14,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 17.12,
+    "dy": 17.12,
+    "size": 8.5,
+    "text": "begins before the previous cell has ende"
+   },
+   {
+    "abs_pt": 17.1,
+    "dy": 17.1,
+    "size": 8.5,
+    "text": "The description in column 2 is longer th"
+   },
+   {
+    "abs_pt": 17.01,
+    "dy": 17.01,
+    "size": 9.0,
+    "text": "For BHARAT AGENCIES"
+   },
+   {
+    "abs_pt": 17.01,
+    "dy": 17.01,
+    "size": 9.0,
+    "text": "Warranty: 24 months from the date of com"
+   },
+   {
+    "abs_pt": 17.01,
+    "dy": 17.01,
+    "size": 9.0,
+    "text": "Terms: 40% advance with order, 50% again"
+   },
+   {
+    "abs_pt": 17.01,
+    "dy": 17.01,
+    "size": 9.0,
+    "text": "Delivery: 21 days from receipt of advanc"
+   },
+   {
+    "abs_pt": 16.86,
+    "dy": 16.86,
+    "size": 9.5,
+    "text": "Total: Rs. 4,23,400.00   |   GST @ 18%: "
+   },
+   {
+    "abs_pt": 16.84,
+    "dy": 16.84,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 16.31,
+    "dy": 16.31,
+    "size": 8.0,
+    "text": "Bharat Agencies  \u2022  Proforma BA/PI/2025/"
+   },
+   {
+    "abs_pt": 16.31,
+    "dy": 16.31,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 15.91,
+    "dy": 15.91,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 15.91,
+    "dy": 15.91,
+    "size": 8.5,
+    "text": "Installation, testing and commissioning "
+   },
+   {
+    "abs_pt": 15.91,
+    "dy": 15.91,
+    "size": 8.5,
+    "text": "Job"
+   },
+   {
+    "abs_pt": 15.91,
+    "dy": 15.91,
+    "size": 8.5,
+    "text": "12,000.00"
+   },
+   {
+    "abs_pt": 15.36,
+    "dy": 15.36,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 15.36,
+    "dy": 15.36,
+    "size": 8.5,
+    "text": "Set"
+   },
+   {
+    "abs_pt": 15.36,
+    "dy": 15.36,
+    "size": 8.5,
+    "text": "17,000.00"
+   },
+   {
+    "abs_pt": 14.09,
+    "dy": -14.09,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 11.97,
+    "dy": 11.97,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 11.97,
+    "dy": 11.97,
+    "size": 8.5,
+    "text": "Chemical earthing electrode with backfil"
+   },
+   {
+    "abs_pt": 8.3,
+    "dy": 8.3,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 8.3,
+    "dy": 8.3,
+    "size": 8.5,
+    "text": "Change-over switch 63A, 4-pole, manual w"
+   },
+   {
+    "abs_pt": 8.3,
+    "dy": 8.3,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 8.3,
+    "dy": 8.3,
+    "size": 8.5,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 8.3,
+    "dy": 8.3,
+    "size": 8.5,
+    "text": "16,800.00"
+   },
+   {
+    "abs_pt": 7.75,
+    "dy": 7.75,
+    "size": 8.5,
+    "text": "Diesel Generator 15 kVA, single phase, s"
+   },
+   {
+    "abs_pt": 7.75,
+    "dy": 7.75,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 7.75,
+    "dy": 7.75,
+    "size": 8.5,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 7.75,
+    "dy": 7.75,
+    "size": 8.5,
+    "text": "3,68,000.00"
+   },
+   {
+    "abs_pt": 5.27,
+    "dy": 5.27,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 4.34,
+    "dy": 4.34,
+    "size": 8.5,
+    "text": "Sl"
+   },
+   {
+    "abs_pt": 4.34,
+    "dy": 4.34,
+    "size": 8.5,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 4.34,
+    "dy": 4.34,
+    "size": 8.5,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 4.34,
+    "dy": 4.34,
+    "size": 8.5,
+    "text": "Unit"
+   },
+   {
+    "abs_pt": 4.34,
+    "dy": 4.34,
+    "size": 8.5,
+    "text": "Amount"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796821065"
 }

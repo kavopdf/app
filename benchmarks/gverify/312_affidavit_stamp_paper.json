@@ -1,19 +1,172 @@
 {
  "name": "312_affidavit_stamp_paper",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T03:56:55",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 29,
-   "chars": 144,
-   "drawings": 1,
-   "images": 28
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T13:06:35",
+ "passed": 37,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "60_text_column_right_edge"
  ],
- "export": "312_affidavit_stamp_paper.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796788244"
+ "displacement": {
+  "med_dy": 28.8,
+  "worst_dy": 37.4,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 25,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 25,
+    "n_out": 22,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 37.44,
+    "worst_over_tolerance": 16.46
+   }
+  ],
+  "n_out": 22,
+  "out_runs": [
+   {
+    "abs_pt": 37.44,
+    "dy": 37.44,
+    "size": 6.5,
+    "text": "Note: affidavits must be executed on sta"
+   },
+   {
+    "abs_pt": 36.78,
+    "dy": 36.78,
+    "size": 7.5,
+    "text": "Notary Public, Bengaluru"
+   },
+   {
+    "abs_pt": 36.42,
+    "dy": 36.42,
+    "size": 7.0,
+    "text": "BEFORE ME"
+   },
+   {
+    "abs_pt": 35.17,
+    "dy": 35.17,
+    "size": 9.5,
+    "text": "Bengaluru on this the 18th day of March,"
+   },
+   {
+    "abs_pt": 34.69,
+    "dy": 34.69,
+    "size": 9.5,
+    "text": "best of my knowledge and belief and noth"
+   },
+   {
+    "abs_pt": 34.22,
+    "dy": 34.22,
+    "size": 9.5,
+    "text": "I, the above named deponent, do verify t"
+   },
+   {
+    "abs_pt": 33.89,
+    "dy": 33.89,
+    "size": 9.0,
+    "text": "VERIFICATION"
+   },
+   {
+    "abs_pt": 32.85,
+    "dy": 32.85,
+    "size": 9.0,
+    "text": "DEPONENT"
+   },
+   {
+    "abs_pt": 32.85,
+    "dy": 32.85,
+    "size": 9.0,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 30.26,
+    "dy": 30.26,
+    "size": 9.5,
+    "text": "5. I further state that I have not been "
+   },
+   {
+    "abs_pt": 29.79,
+    "dy": 29.79,
+    "size": 9.5,
+    "text": "best of my knowledge."
+   },
+   {
+    "abs_pt": 29.31,
+    "dy": 29.31,
+    "size": 9.5,
+    "text": "4. I state that I have no other source o"
+   },
+   {
+    "abs_pt": 28.84,
+    "dy": 28.84,
+    "size": 9.5,
+    "text": "forty two thousand only), as reflected i"
+   },
+   {
+    "abs_pt": 28.36,
+    "dy": 28.36,
+    "size": 9.5,
+    "text": "3. I state that my annual income for the"
+   },
+   {
+    "abs_pt": 27.89,
+    "dy": 27.89,
+    "size": 9.5,
+    "text": "April 2021."
+   },
+   {
+    "abs_pt": 27.41,
+    "dy": 27.41,
+    "size": 9.5,
+    "text": "2. I state that I am employed as a Senio"
+   },
+   {
+    "abs_pt": 26.94,
+    "dy": 26.94,
+    "size": 9.5,
+    "text": "competent to swear this affidavit."
+   },
+   {
+    "abs_pt": 26.46,
+    "dy": 26.46,
+    "size": 9.5,
+    "text": "1. I am the deponent herein and am fully"
+   },
+   {
+    "abs_pt": 25.99,
+    "dy": 25.99,
+    "size": 9.5,
+    "text": "Bengaluru 560066, do hereby solemnly aff"
+   },
+   {
+    "abs_pt": 25.51,
+    "dy": 25.51,
+    "size": 9.5,
+    "text": "I, ANANYA RAO, aged 34 years, daughter o"
+   },
+   {
+    "abs_pt": 25.27,
+    "dy": 25.27,
+    "size": 6.5,
+    "text": "Serial No. KA/2024/0447171"
+   },
+   {
+    "abs_pt": 24.22,
+    "dy": 24.22,
+    "size": 13.0,
+    "text": "AFFIDAVIT"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796821065"
 }

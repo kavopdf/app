@@ -1,19 +1,254 @@
 {
  "name": "305_vaccination_certificate",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T03:56:53",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 71,
-   "drawings": 1,
-   "images": 48
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T13:06:32",
+ "passed": 38,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "34b_span_colour_match",
+  "34c_span_weight_match",
+  "43_within_10pt_x",
+  "45_char_accuracy"
  ],
- "export": "305_vaccination_certificate.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796788244"
+ "displacement": {
+  "med_dy": 27.1,
+  "worst_dy": 74.2,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 46,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 37,
+    "n_out": 35,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 74.15,
+    "worst_over_tolerance": 26.48
+   }
+  ],
+  "n_out": 35,
+  "out_runs": [
+   {
+    "abs_pt": 74.15,
+    "dy": 74.15,
+    "size": 8.0,
+    "text": "COVISHIELD"
+   },
+   {
+    "abs_pt": 53.13,
+    "dy": 53.13,
+    "size": 8.0,
+    "text": "PHC Whitefield"
+   },
+   {
+    "abs_pt": 53.13,
+    "dy": 53.13,
+    "size": 8.0,
+    "text": "A. Kulkarni"
+   },
+   {
+    "abs_pt": 42.15,
+    "dy": 42.15,
+    "size": 8.0,
+    "text": "Precaution"
+   },
+   {
+    "abs_pt": 42.15,
+    "dy": 42.15,
+    "size": 8.0,
+    "text": "18-03-2022"
+   },
+   {
+    "abs_pt": 42.15,
+    "dy": 42.15,
+    "size": 8.0,
+    "text": "4121A114"
+   },
+   {
+    "abs_pt": 42.15,
+    "dy": 42.15,
+    "size": 8.0,
+    "text": "BMC Hall 4"
+   },
+   {
+    "abs_pt": 42.15,
+    "dy": 42.15,
+    "size": 8.0,
+    "text": "S. Bose"
+   },
+   {
+    "abs_pt": 39.7,
+    "dy": 39.7,
+    "size": 6.5,
+    "text": "This is a computer generated certificate"
+   },
+   {
+    "abs_pt": 39.23,
+    "dy": 39.23,
+    "size": 6.5,
+    "text": "Verify online"
+   },
+   {
+    "abs_pt": 38.57,
+    "dy": 38.57,
+    "size": 7.5,
+    "text": "This certificate is digitally signed and"
+   },
+   {
+    "abs_pt": 37.13,
+    "dy": 37.13,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 37.13,
+    "dy": 37.13,
+    "size": 8.0,
+    "text": "COVISHIELD"
+   },
+   {
+    "abs_pt": 37.13,
+    "dy": 37.13,
+    "size": 8.0,
+    "text": "10-08-2021"
+   },
+   {
+    "abs_pt": 37.13,
+    "dy": 37.13,
+    "size": 8.0,
+    "text": "4120Z037"
+   },
+   {
+    "abs_pt": 32.1,
+    "dy": 32.1,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 32.1,
+    "dy": 32.1,
+    "size": 8.0,
+    "text": "12-06-2021"
+   },
+   {
+    "abs_pt": 32.1,
+    "dy": 32.1,
+    "size": 8.0,
+    "text": "4120Z012"
+   },
+   {
+    "abs_pt": 27.08,
+    "dy": 27.08,
+    "size": 8.0,
+    "text": "Dose"
+   },
+   {
+    "abs_pt": 27.08,
+    "dy": 27.08,
+    "size": 8.0,
+    "text": "Vaccine"
+   },
+   {
+    "abs_pt": 27.08,
+    "dy": 27.08,
+    "size": 8.0,
+    "text": "Date given"
+   },
+   {
+    "abs_pt": 27.08,
+    "dy": 27.08,
+    "size": 8.0,
+    "text": "Batch"
+   },
+   {
+    "abs_pt": 27.08,
+    "dy": 27.08,
+    "size": 8.0,
+    "text": "Centre"
+   },
+   {
+    "abs_pt": 27.08,
+    "dy": 27.08,
+    "size": 8.0,
+    "text": "Administered by"
+   },
+   {
+    "abs_pt": 16.1,
+    "dy": 16.1,
+    "size": 8.0,
+    "text": "PHC Whitefield"
+   },
+   {
+    "abs_pt": 16.1,
+    "dy": 16.1,
+    "size": 8.0,
+    "text": "A. Kulkarni"
+   },
+   {
+    "abs_pt": 11.89,
+    "dy": 11.89,
+    "size": 9.5,
+    "text": "12-07-1990"
+   },
+   {
+    "abs_pt": 11.89,
+    "dy": 11.89,
+    "size": 9.5,
+    "text": "FEMALE"
+   },
+   {
+    "abs_pt": 11.89,
+    "dy": 11.89,
+    "size": 9.5,
+    "text": "8842 1177 0291"
+   },
+   {
+    "abs_pt": 9.41,
+    "dy": 9.41,
+    "size": 8.0,
+    "text": "DATE OF BIRTH"
+   },
+   {
+    "abs_pt": 9.41,
+    "dy": 9.41,
+    "size": 8.0,
+    "text": "GENDER"
+   },
+   {
+    "abs_pt": 9.41,
+    "dy": 9.41,
+    "size": 8.0,
+    "text": "BENEFICIARY REFERENCE ID"
+   },
+   {
+    "abs_pt": 4.35,
+    "dy": 4.35,
+    "size": 11.5,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 10.0,
+    "text": "NAME"
+   },
+   {
+    "abs_pt": 3.51,
+    "dy": 3.51,
+    "size": 7.5,
+    "text": "Government of India  |  Certificate of C"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796821065"
 }

@@ -1,26 +1,98 @@
 {
  "name": "12_stamp_across_page_break",
- "status": "page_count_refused",
- "pages": 4,
- "want": 2,
- "at": "2026-12-09T03:56:06",
- "extra_pages": [
-  {
-   "page": 3,
-   "words": 173,
-   "chars": 906,
-   "drawings": 1,
-   "images": 6
-  },
-  {
-   "page": 4,
-   "words": 13,
-   "chars": 48,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-09T13:04:20",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "05_chars_extra",
+  "18_displacement",
+  "27_text_off_page"
  ],
- "export": "12_stamp_across_page_break.refused.pdf",
- "engine": "c0113d357b6d8add",
- "checks": "410325-1796788244"
+ "displacement": {
+  "med_dy": 1.9,
+  "worst_dy": 13.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   1
+  ],
+  "runs_matched": 48,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 23,
+    "n_out": 8,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 13.42,
+    "worst_over_tolerance": 4.79
+   }
+  ],
+  "n_out": 8,
+  "out_runs": [
+   {
+    "abs_pt": 13.42,
+    "dy": 13.42,
+    "size": 8.0,
+    "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
+   },
+   {
+    "abs_pt": 13.42,
+    "dy": 13.42,
+    "size": 8.0,
+    "text": "Page 2"
+   },
+   {
+    "abs_pt": 9.24,
+    "dy": 9.24,
+    "size": 9.0,
+    "text": "Witness 1: Muniyappa K., Halagere Villag"
+   },
+   {
+    "abs_pt": 9.24,
+    "dy": 9.24,
+    "size": 9.0,
+    "text": "Witness 2: Chikkanna D., Halagere Villag"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 9.0,
+    "text": "Rangappa Shivanna"
+   },
+   {
+    "abs_pt": 6.17,
+    "dy": 6.17,
+    "size": 9.0,
+    "text": "Ananya Rangappa"
+   },
+   {
+    "abs_pt": 5.48,
+    "dy": 5.48,
+    "size": 8.0,
+    "text": "Agreement of Sale  \u2022  KAV/AGR/2025/0091 "
+   },
+   {
+    "abs_pt": 5.48,
+    "dy": 5.48,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": 3.18,
+    "size": 8.0,
+    "text": "AGREEMENT OF SALE \u2014 SY. NO. 44/2, HALAGE"
+   },
+   {
+    "abs_pt": 3.18,
+    "dy": 3.18,
+    "size": 8.0,
+    "text": "Draft No. KAV/AGR/2025/0091"
+   }
+  ]
+ },
+ "engine": "0ef903d28c9bf6dd",
+ "checks": "410325-1796821065"
 }
