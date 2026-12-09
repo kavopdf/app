@@ -3338,3 +3338,83 @@ auto  (rejected)   85 clean
 
 That is why the default stays `exact`. The page-count lever this file chased for its whole length is a
 59-document regression on the only metric the product is judged by.
+
+## The displacement class, measured on its worst document: table rules drift and three go missing
+
+Took the worst `content-present-wholly-displaced` document (`salary-slip-factory-wages`, share@5
+35.15) and measured it rather than reading the class name.
+
+Text first, with `span-drift.py`:
+
+```
+source spans 102 | render spans 102 | matched 102 | unmatched 0 | render-only 0
+DECCAN PRECISION WORKS LLP      drift -0.02
+Plot 22, MIDC Bhosari, Pune     drift -0.02
+WAGE SLIP                       drift -0.02
+Worker name                     drift +0.48
+RAMESH BHAGWAN SALUNKE          drift +0.48
+```
+
+**Every span is on the page and every one is within half a point.** So the displacement is not text
+position on this document - which is what the class name says and what this file has been assuming.
+
+Then the pixels, by horizontal band:
+
+```
+page 827x1170 | pixels differing >40: 7.5%
+band 1 (y   0-195):  6.5%
+band 2 (y 195-390):  9.3%
+band 3 (y 390-585): 13.9%     <- worst
+band 4 (y 585-780): 11.8%
+band 5 (y 780-975):  2.7%
+band 6 (y 975-1170): 0.9%
+```
+
+And the drawings that live in those bands:
+
+```
+SOURCE  49 drawings, 32 thin-wide rules   y: 66.5, 74.5, 92.9, 92.9, 111.3, 129.7, 148.1, 166.5
+RENDER  46 drawings, 29 thin-wide rules   y: 66.0, 75.3, 93.0,      110.3, 128.8, 146.3, 164.8, 185.8
+```
+
+Three rules are **missing** and the survivors drift by a growing amount: -1.0, -0.9, -1.8, -1.7, and
+then the render's next rule is at 185.8 where the source's is at 166.5 - a 19 pt jump. So the table's
+rows are each a point or two short, the error compounds down the sheet, and three rules are never
+written at all.
+
+**That is the displacement class on this document: not text, not position, but the table's own rules.**
+The text sits where the page drew it and the lines between the rows do not, so a third of the pixels
+differ while every character is correct.
+
+## What this changes about the class
+
+`content-present-wholly-displaced` was read as "the content is in the wrong place". On its worst
+document the content is in the right place to half a point and the RULES are what moved. If that holds
+across the 25 wholly-displaced documents, the class is a table-rule class wearing a displacement name,
+and the fix is in how `w:trHeight` and the cell rules are written - not in text placement.
+
+That is a hypothesis from one document and it needs the same treatment this file has learned to give
+everything: measure the rules on five more of the 25 before believing it. But it is the first time the
+displacement class has had a mechanism rather than a name.
+
+## Where the session ends
+
+```
+engine            8b03cf425af2d7f3 (exact default; the floor fix is in but dormant)
+corpus            244 converted, 243 scored, 147 clean
+classes           none 144 | partly-displaced 35 | wholly-displaced 25 | missing-partly 18 | other 22
+txt               233 clean, 11 failing of 244
+gate              4 sub-percent drifts on scanned documents, 0 class changes, refused
+commits pushed    694f79d20 and everything before it
+```
+
+Three results this session that were not known when it started:
+
+1. **`auto` as the default is 59 documents worse** (85 clean against 147) - the page-count lever this
+   file chased for its whole length is a regression on the metric the product is judged by.
+2. **The floor fix removes the `wps:txbx` cost** that blocked that lever: rowTw 779.70 -> 566.95,
+   txbx 4 -> 0, 4664 of 4664 characters kept.
+3. **The displacement class is a table-rule class on its worst document** - text within 0.5 pt, rules
+   missing and drifting 1-2 pt per row.
+
+That is the state a next run inherits, and every number in it is measured.

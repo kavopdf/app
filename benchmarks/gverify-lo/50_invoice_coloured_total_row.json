@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-3o6r0qmq/50_invoice_coloured_total_row.pdf",
+  "render": "/scratch/tmp/lo-one-lhbn8b2_/50_invoice_coloured_total_row.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "dd21d45cfe8859ad",
+  "engine": "8b03cf425af2d7f3",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -257,5 +257,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-3o6r0qmq/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-lhbn8b2_/50_invoice_coloured_total_row.pdf"
 }

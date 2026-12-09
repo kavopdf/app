@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/400_comic_page_speech_bubbles.pdf",
-  "render": "/scratch/tmp/lo-one-s2clpn5v/400_comic_page_speech_bubbles.pdf",
+  "render": "/scratch/tmp/lo-one-2b264xa9/400_comic_page_speech_bubbles.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "14_filled_shapes"
   ],
-  "engine": "dd21d45cfe8859ad",
+  "engine": "8b03cf425af2d7f3",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -256,5 +256,5 @@
   },
   "document": "400_comic_page_speech_bubbles",
   "source_file": "/scratch/work/p2w/corpus/400_comic_page_speech_bubbles.pdf",
-  "render_file": "/scratch/tmp/lo-one-s2clpn5v/400_comic_page_speech_bubbles.pdf"
+  "render_file": "/scratch/tmp/lo-one-2b264xa9/400_comic_page_speech_bubbles.pdf"
 }

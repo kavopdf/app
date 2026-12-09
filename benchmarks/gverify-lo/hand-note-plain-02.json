@@ -1,15 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/hand-note-plain-02.pdf",
-  "render": "/scratch/tmp/lo-one-_ceg6dcu/hand-note-plain-02.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-3t99t1h4/hand-note-plain-02.pdf",
+  "passed": 41,
   "total": 41,
-  "failed": [
-    "05_chars_extra",
-    "13_text_colours",
-    "28_clipped_at_edge"
-  ],
-  "engine": "dd21d45cfe8859ad",
-  "ok": false,
+  "failed": [],
+  "engine": "8b03cf425af2d7f3",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -23,8 +19,8 @@
     },
     "05_chars_extra": {
       "source": 0,
-      "render": 411,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "08_image_count": {
       "source": 1,
@@ -39,7 +35,7 @@
     "13_text_colours": {
       "source": 0,
       "render": 0,
-      "ok": false
+      "ok": true
     },
     "14_filled_shapes": {
       "source": 0,
@@ -88,8 +84,8 @@
     },
     "28_clipped_at_edge": {
       "source": 0,
-      "render": 10,
-      "ok": false
+      "render": 0,
+      "ok": true
     },
     "31_pages_lost_their_text": {
       "source": 0,
@@ -253,5 +249,5 @@
   },
   "document": "hand-note-plain-02",
   "source_file": "/scratch/work/p2w/corpus/hand-note-plain-02.pdf",
-  "render_file": "/scratch/tmp/lo-one-_ceg6dcu/hand-note-plain-02.pdf"
+  "render_file": "/scratch/tmp/lo-one-3t99t1h4/hand-note-plain-02.pdf"
 }
