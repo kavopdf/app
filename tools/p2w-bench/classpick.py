@@ -742,12 +742,44 @@ def decide():
     # The user's own words: "hamara main product docx hai". So the next slot goes to the .docx
     # unless the .docx has nothing left to give - no open class and nothing dead to retry - and
     # only then does the .txt get a turn. The .txt is not abandoned; it is second.
+    # `_classes` DOES NOT EXIST, SO THE .TXT HALF WAS NEVER REACHED AGAIN.
+    #
+    # This asked for `_classes("docx")` inside a try/except that set `_docx_left = True` on any
+    # failure. The function was never defined, so the call always raised AttributeError, the
+    # except always fired, `_docx_left` was always True, and `next` was always "docx". The .txt
+    # half could not be picked for as long as one .docx class had a document - which is always.
+    #
+    # Measured 09 Dec: the newest attempt on any TXT_ class was 2026-12-06 23:24 while .docx
+    # attempts ran to 2026-12-09 06:44, and ROTATION.json still held "next": "docx" with the .txt
+    # class stuck at t07_symbol_counts since 2026-12-06 11:33. Eleven .txt documents have been
+    # failing the whole time with no run able to reach them.
+    #
+    # `ranking()` is the function that actually answers this question for .docx.
     _docx_left = False
     try:
-        _docx_left = any(True for _c, _n in _classes("docx") if _n)
+        _docx_left = any(True for _c, _n in ranking() if _n)
     except Exception:
         _docx_left = True
-    state["next"] = other if (fmt == "docx" and not _docx_left) else "docx"
+    # AND A TURN IS OWED EVEN WHILE THE .DOCX HAS WORK. "Second" was implemented as "never":
+    # the .docx carries 96 failing documents and will carry them for weeks, so waiting for an
+    # empty .docx half is waiting for ever. Every FOURTH slot goes to the .txt instead -
+    # three .docx runs, then one .txt run - which keeps the .docx the product at three runs in
+    # four while the .txt still moves. Verified by stepping the arithmetic seven times:
+    # docx, docx, docx, txt, docx, docx, docx.
+    _since_txt = 0
+    try:
+        _since_txt = int(rot.get("docx_since_txt") or 0)
+    except Exception:
+        _since_txt = 0
+    if fmt == "txt":
+        state["docx_since_txt"] = 0
+        state["next"] = "docx"
+    elif other == "txt" and (_since_txt + 1) >= 3:
+        state["docx_since_txt"] = 0
+        state["next"] = "txt"
+    else:
+        state["docx_since_txt"] = _since_txt + 1
+        state["next"] = "docx"
     state["exhausted"] = dead
     if cls:
         state[fmt] = {"class": cls, "since": (newsub or {}).get("since") or now_str()}
