@@ -118,3 +118,16 @@ refresh can reach it; independently, `current` is false because RANKING-TXT.csv 
 its commit date (00:54 UTC) cannot move past the engine directory's (03:48 UTC). Two confirmations
 that the published numbers still hold on this engine: the rescore moved none of the 244, and the
 stamp now names the tree's engine and verifier. No docx-side table, no CENSUS, no app/ touched.
+
+### 09 Dec 22:20 IST - baseline released with `--force` in `fix`, after a real refresh
+
+Phase was `fix`. `health.py` read the `txt` row `moving`, so BASELINE-BRIEF.md section 0 applied:
+`p2w.py --validate` printed GATE PASS, three `p2w.py --budget 250` passes took the measurement to
+243 of 243, and `restamp_txt.py --run/--report/--apply` re-scored all 244 documents against the
+engine in the tree. The rescore moved **0** documents: 233 of 244 clean, 11 failing, unchanged.
+`STATE-TXT.json` and `RESTAMP-TXT.jsonl` were committed alone (`6e5f349c1`) and pushed; the pre-commit
+gate passed in both formats.
+
+`--release-baseline` then refused, because `_txt_state()["current"]` is true but `superseded` also
+requires `not failing`, and 11 checks genuinely fail - that is the fixer's work, not a stale table.
+Released with `--force` for that reason. No docx-side table, no CENSUS, no `app/` touched.
