@@ -8,6 +8,11 @@ Updated 09 Dec. Keep this file short: it is the handoff across context resets.
   returned 80. Refreshed with stage.py. DOCS-RANKING-GOOGLE.md rebuilt with docs-rank.py.
 - `d7050eea5` - FIXER-BRIEF: the agent id goes in the FINDINGS filename. report.py's
   self-check asks for it and the rule existed only as its error message.
+- `69556fa67` - CLASSPICK: the rotation asked `_classes("docx")`, a function that does not
+  exist, so the except always fired and `next` was always "docx" - the .txt half could not be
+  picked for as long as one .docx class had a document, which is always. Newest TXT_ attempt was
+  2026-12-06 23:24 while .docx ran to 2026-12-09 06:44. Now `ranking()` answers it, and every
+  fourth slot goes to the .txt.
 - `9d31e7e83` - ROUND: --release-fixer compared engine_id() with STATE.json's engine and
   they are taken at different moments (uncommitted vs committed), so a measured,
   committed, passing fix read as unmeasured. Proved both ways: True on the measured
