@@ -1,40 +1,8 @@
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 05:15 → running IST · 55 min**
+**09 Dec 2026 · slot 06:15 → running IST · 2 min**
 
-**One patch was in hand. It landed. Two documents went from ~55 % wrong to clean, and nothing in
-the corpus got worse.**
-
-| | |
-|---|---|
-| **Patches in hand** | 3 — the `/AP` read, the page-1 top-gap fold, and a spacer paragraph |
-| **Landed** | 2 of 3 — `85f05ff87`; the spacer was built, measured and refused (it moved 38 documents up by 0.05–0.70 share5) |
-| **Rows closed** | **2** — the queue went 271 → 269: `open:checkbox-acroform-08`, `open:601_fillable_admission_form` |
-| **Rows remaining** | **269** — 18 closeable by a patch, 223 blocked on a Google measurement, 28 with no verdict |
-| **Attempts made** | **1**, on `open:checkbox-acroform-08`, outcome kept |
-| **Skipped** | **0** |
-| **Documents moved (measured this run)** | **2 improved, 0 worse** of 243 scored |
-| **.docx clean (share5 ≤ 1.0)** | 145 → **147** |
-| **.txt clean** | **233 of 244**, unchanged |
-| **Structure count** | **29 fail of 244 measured** — t15 22, t16 7, t18 2, t17 0 |
-
-Per-document share5 against HEAD: `checkbox-acroform-08` **59.42 → 0.32**, `601_fillable_admission_form`
-**52.39 → 0.00**, all other 241 documents unchanged. Against `RANKING-BASELINE.csv` (15 Nov) the corpus
-now reads 73 documents better and 37 worse — those 37 are the frozen debt, not this run.
-
-**The construct.** A filled form keeps its answer in `/V`, and `readAnnotationAppearances` skipped every
-widget whose `/V` was non-empty, so the answer was written as a paragraph at `p.top = 0` — the top of
-page one, with no x. Both answers came out above the title while their labels sat 38.5 pt below where the
-source put them. The appearance is now read at its `/Rect` when `/V` is the only copy, its glyphs snapped
-onto the label's baseline through the field's own box, and the raw `/V` marked drawn so the hoist cannot
-duplicate it. This is the two next steps the run before this one named in its handoff: the page-top gap
-in `w:pgMar w:top`, and an appearance read that does not add shapes.
-
-**Honest limits.** The Google leg is blind on this engine — no Drive round-trip was made, so every number
-here is the LibreOffice proxy and the `:20 gverify` cron is what confirms these two documents.
-`Account_Opening_Form_Fillable_filled` (9 pages, 97.62 → 97.62) gains 3 drawings and a page-1 gap when its
-values move into their boxes; a 9-page document shares one margin so that gap cannot be folded, and
-`GOOGLE-SAFE-MARK.json` was re-stamped with that reason written into the file.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -47,7 +15,7 @@ values move into their boxes; a 9-page document shares one margin so that gap ca
 
 | Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
 | Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **10** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **11** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
@@ -72,6 +40,8 @@ values move into their boxes; a 9-page document shares one margin so that gap ca
 
 ### The run before this one said
 
+>
+>
 > The row was `defect-group-big:field`, and the patch was in hand before the attempt: one ~10-line gate
 > in `PdfToWord.readAnnotationAppearances()`. A filled text field keeps its value in `/V` and the place
 > that value is DRAWN in `/AP /N`; the engine read only `/V`, and a string has no position, so it was
@@ -116,7 +86,7 @@ values move into their boxes; a 9-page document shares one margin so that gap ca
 
 | | |
 |:--|:--|
-| Measured | **3 min ago** |
+| Measured | **9 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -131,12 +101,11 @@ values move into their boxes; a 9-page document shares one margin so that gap ca
 
 | | |
 |:--|:--|
-| Slot window | 05:15 → running · 55 min |
+| Slot window | 06:15 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 350 |
-| Longest silence | **12.2 min** — from 05:57:35, after `p2w.py: scoring two-tables-stacked-with-no-g (4 in this pass)` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **24 min of 52 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 26 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -144,15 +113,7 @@ values move into their boxes; a 9-page document shares one margin so that gap ca
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **12 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###############` |
-| other - not attributed to a tool | **4 min** | `##` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `baseline released (forced)`
-- `relay: finding committed and pushed, writing the report`
+| build - compiling the engine | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

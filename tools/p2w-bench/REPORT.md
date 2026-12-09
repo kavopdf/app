@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-09 05:15
+# Fixer report - 2026-12-09 06:15
 
 ```
 # P2W Fixer - Run Report
 
-**09 Dec 2026 · slot 05:15 → running IST · 55 min**
+**09 Dec 2026 · slot 06:15 → running IST · 2 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -18,7 +18,7 @@
 
 | Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
 | Check-instances still failing | **unknown** - the same reason |
-| Kept attempts vs documents clean | **10** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| Kept attempts vs documents clean | **11** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
@@ -43,6 +43,8 @@
 
 ### The run before this one said
 
+>
+>
 > The row was `defect-group-big:field`, and the patch was in hand before the attempt: one ~10-line gate
 > in `PdfToWord.readAnnotationAppearances()`. A filled text field keeps its value in `/V` and the place
 > that value is DRAWN in `/AP /N`; the engine read only `/V`, and a string has no position, so it was
@@ -87,7 +89,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3 min ago** |
+| Measured | **9 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -102,12 +104,11 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:15 → running · 55 min |
+| Slot window | 06:15 → running · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 350 |
-| Longest silence | **12.2 min** — from 05:57:35, after `p2w.py: scoring two-tables-stacked-with-no-g (4 in this pass)` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **24 min of 52 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 26 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -115,15 +116,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **12 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **34 min** | `###############` |
-| other - not attributed to a tool | **4 min** | `##` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `baseline released (forced)`
-- `relay: finding committed and pushed, writing the report`
+| build - compiling the engine | **1 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

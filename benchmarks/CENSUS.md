@@ -14,7 +14,7 @@ that cannot work.
 | images-mostly-missing | 1 | 100.0% | Prakashan_Print_Fidelity_Handbook 100.0%@5 p9 |
 | rules-not-tables | 2 | 1.1% | checkbox-ticked-06 1.0%@5 p1 |
 | text-missing | 10 | 58.5% | eq-matrix-05 23.7%@5 p1 |
-| annotations-present | 1 | 50.0% | 600_reviewed_invoice_with_annotati 50.0%@5 p1 |
+| annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
 | none-identified | 85 | 865.1% | 041122-Account_Opening_Form 98.7%@5 p9 |
 
 ## Where the ink went, in points
@@ -29,7 +29,6 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 041122-Account_Opening_Form | 98.65 | 38.6 | -39.4 | 1.0 | 70.0% |
 | Account_Opening_Form_Fillable_fill | 97.62 | 10.3 | -23.4 | 2.0 | 71.0% |
 | one-page-rotated-180-degrees | 81.64 | 0.0 | 0.0 | 0.0 | 23.0% |
-| 600_reviewed_invoice_with_annotati | 49.97 | 0.0 | 35.5 | 10.0 | 0.0% |
 | 360_restaurant_menu | 43.78 | 0.0 | 0.0 | 0.0 | 16.0% |
 | salary-slip-factory-wages | 35.15 | 0.0 | 0.0 | 0.0 | 0.0% |
 | table-inside-two-column-page | 30.72 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -52,6 +51,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | admit-card | 9.31 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 370_offer_letter | 8.58 | 0.0 | 0.0 | 0.0 | 0.0% |
 | eq-mixed-06 | 8.25 | 0.0 | 0.0 | 0.0 | 0.0% |
+| 600_reviewed_invoice_with_annotati | 8.22 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 76_devanagari_table | 8.1 | 0.0 | -1.4 | 13.0 | 0.0% |
 | 56_table_indented_from_margin | 7.82 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 75_merged_header_cell_three_column | 7.74 | 0.0 | 0.0 | 0.0 | 0.0% |
@@ -89,7 +89,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| 600_reviewed_invoice_with_annotati | 49.97 | 1 | 0 | 0 | 776 | 730 | 23 | 50 |
+| 600_reviewed_invoice_with_annotati | 8.22 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
 ## none-identified (85 documents)
 

@@ -40,6 +40,26 @@ def _stamp_engine():
     fourth copy of the same wrong question.
     """
     try:
+        # THE .txt FINGERPRINT, NOT THE .docx ONE. This read `.stamp`'s "engine", which
+        # corpus-convert.py writes for the .docx half - a hash over EVERY engine source. The .txt
+        # half excludes DocxWriter (regress.TXT_EXCLUDES), so the two ids are different numbers for
+        # the same tree, and regress.py --stamp compares STATE-TXT.json's "engine" against the .txt
+        # one. Measured 09 Dec: this wrote 11f0dad23f85d2d8 where the tree's .txt id was
+        # 0fc48e588021e808, so `--apply` published a table and `regress.py --stamp --only txt`
+        # refused it with "RANKING-TXT.csv is older than the last engine change" - and no amount of
+        # re-scoring could satisfy it, because the id written here could never equal the id read
+        # there. The canonical function is regress.engine_fingerprint("txt"); asking it is the same
+        # question the gate asks.
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("_rg", os.path.join(HERE, "regress.py"))
+        _rg = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_rg)
+        v = (_rg.engine_fingerprint("txt") or "").strip()
+        if v:
+            return v
+    except Exception:
+        pass
+    try:
         import json as _json
         with open(os.path.join(REPO, "..", ".stamp"), encoding="utf-8") as fh:
             v = (_json.load(fh).get("engine") or "").strip()

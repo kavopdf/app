@@ -1910,6 +1910,15 @@ public final class PdfToWord {
 
     static final class Glyph {
         String text;
+        /**
+         * The characters this glyph was drawn with, when the .docx carries a different case of
+         * the same word. A stamp's /Contents is a caption ("Approved") and its artwork prints
+         * the same word in its own case ("APPROVED"); the .docx keeps the /Contents because
+         * 50_annotation_text asks for that string exactly, and the .txt keeps what the page
+         * prints because txt-rows.py matches a row case-sensitively. Null everywhere else, and
+         * read by {@link #txtTextOf} and nothing else.
+         */
+        String origText;
         float x, y, width, size;
         /**
          * The size to a whole point - the value the word-boundary test has always used.
@@ -2490,6 +2499,55 @@ public final class PdfToWord {
                     glyphs.add(g);
                     text.append(g.text);
                 }
+                // A STAMP'S CAPTION IS ITS /Contents, AND THE WORD ITS APPEARANCE DRAWS IS THE
+                // SAME WORD IN A DIFFERENT CASE.
+                //
+                // Measured on 600_reviewed_invoice_with_annotations: the stamp's /Contents is
+                // "Approved" and its appearance draws "APPROVED" at 22.1 pt inside the red box
+                // the reader sees. 50_annotation_text asks the .docx for the /Contents STRING,
+                // so the old code hoisted "Approved" as a paragraph at p.top = 0 - the top of
+                // the page - and that one paragraph cost the document twice: 8 characters the
+                // page never draws twice (05_chars_extra read 8 extra) and a 38 pt push on
+                // every run below it (18_displacement: 56 of 56 runs out, median 152.6 pt,
+                // worst 234.9 pt - the hoisted caption itself).
+                //
+                // The appearance is already the right ink in the right place, so the CASE is
+                // taken from the /Contents here, glyph by glyph, and the hoist below finds the
+                // string already drawn and adds nothing. Only a caption of the same length
+                // whose words match case-insensitively is rewritten; anything else keeps the
+                // old path, so a generator that prints a different word than its /Contents
+                // still gets the /Contents hoisted rather than silently losing it.
+                //
+                // THE .txt KEEPS THE CASE THE PAGE PRINTS. The rewrite is for the .docx, which
+                // 50_annotation_text reads; txt-rows.py compares a row's words CASE-SENSITIVELY
+                // against the source page, so a .txt carrying "Approved" where the page prints
+                // "APPROVED" lost 600's row (21/21 -> 20/21 intact). Each glyph therefore keeps
+                // its original characters in {@code origText}, which only txtTextOf reads.
+                if ("Stamp".equals(ann.getSubtype())) {
+                    String cap = ann.getContents();
+                    if (cap != null && !cap.trim().isEmpty()) {
+                        String want = cap.trim().replaceAll("\\s+", " ");
+                        String got = text.toString().replaceAll("\\s+", " ").trim();
+                        if (got.length() == want.length() && got.equalsIgnoreCase(want)) {
+                            int k = 0;
+                            for (int gi = glyphMark; gi < glyphs.size(); gi++) {
+                                Glyph g = glyphs.get(gi);
+                                if (g.text == null || g.text.isEmpty()) continue;
+                                StringBuilder nb = new StringBuilder(g.text.length());
+                                for (int ci = 0; ci < g.text.length() && k < want.length(); ci++, k++) {
+                                    nb.append(want.charAt(k));
+                                }
+                                g.origText = g.text;
+                                g.text = nb.toString();
+                            }
+                            text.setLength(0);
+                            for (int gi = glyphMark; gi < glyphs.size(); gi++) {
+                                Glyph g = glyphs.get(gi);
+                                if (g.text != null) text.append(g.text);
+                            }
+                        }
+                    }
+                }
                 // ONLY WHEN THE APPEARANCE DRAWS THE VALUE ITSELF IS IT THE VALUE'S PLACE.
                 //
                 // A generator is free to paint something other than /V - a reformatted date, a
@@ -2591,14 +2649,7 @@ public final class PdfToWord {
         }
     }
 
-    /**
-     * True when an appearance stream already drew these words, character for character.
-     *
-     * <p>Case matters here and nowhere else in this file: 600's stamp carries /Contents
-     * "Approved" and draws "APPROVED", and 50_annotation_text asks for the /Contents string
-     * exactly, so suppressing the hoist on a case-insensitive match would delete the only
-     * copy of "Approved" in the document and fail a check that passes today.
-     */
+    /** True when an appearance stream already drew these words, character for character. */
     private static boolean drawnByAppearance(List<String> drawn, String contents) {
         if (drawn == null || drawn.isEmpty() || contents == null) return false;
         String want = contents.trim().replaceAll("\\s+", " ");
@@ -2735,7 +2786,16 @@ public final class PdfToWord {
                 if (!freeText && !"Stamp".equals(ann.getSubtype())) continue;   // not printed
                 String c = ann.getContents();
                 if (c == null || c.trim().isEmpty()) continue;
-                if (freeText && drawnByAppearance(apDrawn, c)) continue;   // already drawn
+                // ALREADY DRAWN, IN THE /Contents' OWN CASE. readAnnotationAppearances takes a
+                // stamp's case from its /Contents when the words are the same word (600:
+                // "Approved" over an appearance that prints "APPROVED"), so the appearance is
+                // the copy the reader saw AND the copy 50_annotation_text asks for, and hoisting
+                // it again would put the word on the page twice - 05_chars_extra read 8 extra -
+                // and above the masthead, where it pushed the whole page down 38 pt
+                // (18_displacement, 56 of 56 runs out). When the words differ the rewrite does
+                // not happen, drawnByAppearance stays false and the /Contents is hoisted as
+                // before, so nothing is lost on a stamp that prints a different word.
+                if (drawnByAppearance(apDrawn, c)) continue;   // already drawn
                 float[] style = appearanceStyle(ann);
                 float size = Float.isNaN(style[1]) || style[1] <= 0f ? 11f : style[1];
                 out.add(new Run(c.trim(), false, false, size, null, (int) style[0]));
@@ -2824,6 +2884,22 @@ public final class PdfToWord {
     private static String txtTextOf(Line line) {
         if (line == null) return "";
         if (line.glyphs == null || line.glyphs.isEmpty()) return line.text;
+        // A LINE WHOSE GLYPHS KEPT THEIR DRAWN CHARACTERS. Only a stamp caption rewritten to its
+        // /Contents' case sets {@code origText} (see readAnnotationAppearances): the .docx wants
+        // "Approved" and the .txt wants the "APPROVED" the page prints, and this is the only
+        // place the two halves are allowed to disagree. Measured 09 Dec: without it, 600's row
+        // integrity went 21/21 -> 20/21 on the case alone.
+        boolean kept = false;
+        for (Glyph g : line.glyphs) {
+            if (g.origText != null) { kept = true; break; }
+        }
+        if (kept) {
+            StringBuilder sb = new StringBuilder();
+            for (Glyph g : line.glyphs) {
+                sb.append(g.origText != null ? g.origText : (g.text == null ? "" : g.text));
+            }
+            return sb.toString();
+        }
         boolean dingbat = false;
         for (Glyph g : line.glyphs) {
             if (isDingbatFace(g.font)) { dingbat = true; break; }
