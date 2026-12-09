@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T01:05:30",
+ "at": "2026-12-09T03:03:53",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "10_stamp_as_image.refused.pdf",
- "engine": "c89c268b3654d046",
- "checks": "410325-1796777824"
+ "engine": "8b03cf425af2d7f3",
+ "checks": "410325-1796784929"
 }

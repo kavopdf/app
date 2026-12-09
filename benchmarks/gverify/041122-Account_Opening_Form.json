@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 17,
  "want": 9,
- "at": "2026-12-09T01:05:30",
+ "at": "2026-12-09T03:03:52",
  "extra_pages": [
   {
    "page": 10,
@@ -30,8 +30,8 @@
    "page": 13,
    "words": 648,
    "chars": 3351,
-   "drawings": 10,
-   "images": 26
+   "drawings": 12,
+   "images": 25
   },
   {
    "page": 14,
@@ -51,8 +51,8 @@
    "page": 16,
    "words": 125,
    "chars": 259,
-   "drawings": 142,
-   "images": 665
+   "drawings": 146,
+   "images": 663
   },
   {
    "page": 17,
@@ -63,6 +63,6 @@
   }
  ],
  "export": "041122-Account_Opening_Form.refused.pdf",
- "engine": "c89c268b3654d046",
- "checks": "410325-1796777824"
+ "engine": "8b03cf425af2d7f3",
+ "checks": "410325-1796784929"
 }
