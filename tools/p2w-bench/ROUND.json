@@ -1,6 +1,6 @@
 {
   "baseline_started": 0,
-  "classifier_started": 0,
+  "classifier_started": 1796779174.4502234,
   "fixer": {
     "agents": [
       {
@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "600 landed (40/44, share5 49.97->8.22); next row: scan-receipt-07",
-  "fixer_doing_since": 1796778867.513535,
+  "fixer_doing": "corpus-slice: 16 of 16 converted",
+  "fixer_doing_since": 1796779166.464171,
   "fixer_engine_at_claim": "7bcfc6ea9",
-  "fixer_last_beat": 1796778867.5135353,
+  "fixer_last_beat": 1796779166.4641712,
   "fixer_started": 1796778851.4195254,
   "history": [
     {
