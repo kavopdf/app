@@ -1,55 +1,36 @@
-# gverify — Google measurement finished
+**classify - done. Stage is now fix.**
 
-The corpus is measured through Google end to end. The run took the remaining documents in three
-batches, committing each one, and had time to spare at the end — so the next run can start from
-`classify` rather than from a partial measurement.
+The defect-class table was regenerated from the Google results and committed; stage.py now reads `fix`.
 
-| what | count |
+| | |
 |---|---:|
-| corpus documents | 244 |
-| measured through Google | 244 |
-| scored | 54 |
-| refused (page count) | 190 |
+| documents measured through Google | 244 |
 | pass every check offered | 0 |
+| fail at least one check | 54 |
+| refused (page count) | 190 |
 
-A refused document is not a pass: the 190 are counted separately, and each keeps its export on disk
-so the extra page can be inspected.
+Google and LibreOffice halves are both complete on the tree engine: 244 of 244 each. In the paired capability table, LibreOffice passes 27 of 54 and Google passes 0 of 54.
 
-## Which check costs the most documents
+Failures by check, worst first - fix the class, not the document:
 
-| check | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18_displacement` | 45 | 3 |
-| `23_line_pitch` | 32 | 0 |
-| `04_chars_missing` | 20 | 1 |
-| `17_matched_runs` | 19 | 2 |
-| `13_text_colours` | 18 | 8 |
-| `45_char_accuracy` | 16 | 1 |
-| `60_text_column_right_edge` | 15 | 4 |
-| `44_header_footer` | 14 | 1 |
-| `47_margins` | 13 | 8 |
-| `59_shape_anchor` | 11 | 1 |
-| `05_chars_extra` | 11 | 10 |
-
-`23_line_pitch`, `25_invisible_text` and `10_font_sizes` are constructs LibreOffice honours and
-Google does not — every one of those documents is a LibreOffice pass that the reader's renderer
-fails.
-
-## The capability table
-
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated from the committed results and committed with
-them. Both halves of it were measured on the engine in the tree, so the comparison is not across
-engines:
-
-| renderer | pass every check offered |
+| check | docs |
 |---|---:|
-| LibreOffice | 27 of 54 |
-| Google Docs | 0 of 54 |
+| `18_displacement` | 45 |
+| `23_line_pitch` | 32 |
+| `04_chars_missing` | 20 |
+| `17_matched_runs` | 19 |
+| `13_text_colours` | 18 |
+| `45_char_accuracy` | 16 |
+| `60_text_column_right_edge` | 15 |
+| `44_header_footer` | 14 |
+| `47_margins` | 13 |
+| `59_shape_anchor` | 11 |
+| `05_chars_extra` | 11 |
+| `25_invisible_text` | 8 |
+| `43_within_10pt_x` | 8 |
+| `28_clipped_at_edge` | 8 |
+| `10_font_sizes` | 6 |
 
-## Stage
+The remaining checks cost 2 or 1 documents each: `66_table_cell_width`, `51_field_values`, `31_pages_lost_their_text`, `35_rotation`, `50_annotation_text`, `62_table_columns`, `52_outline`, `38_list_markers`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`.
 
-    stage   : classify
-    next    : classify 54 failing documents
-
-The class table is the classifier cron's work, not this one's — this cron measured, wrote the table
-the fixer reads, and stopped there. No engine code was touched.
+Next: the fixer takes one class at a time; 54 documents still fail a check.
