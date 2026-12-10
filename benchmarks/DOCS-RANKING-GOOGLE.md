@@ -6,8 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   243
     clean, every check       10
-    failing at least one     176
-    not scored (page count)  57
+    failing at least one     169
+    not scored (page count)  52
+    on another engine        12   <- their verdict is not this engine's
     engine                   6e8d25367905235e
 
 ## Distance to clean
@@ -16,12 +17,12 @@ A document with one check left is finished outright by one class fix. This is th
 
 | checks left | documents |
 |---:|---:|
-| 1 | 34 |
+| 1 | 31 |
 | 2 | 32 |
 | 3 | 39 |
-| 4 | 16 |
-| 5 | 19 |
-| 6 | 9 |
+| 4 | 15 |
+| 5 | 17 |
+| 6 | 8 |
 | 7 | 7 |
 | 8 | 6 |
 | 9 | 7 |
@@ -33,8 +34,6 @@ A document with one check left is finished outright by one class fix. This is th
 
 | document | checks left | which checks |
 |---|---:|---|
-| `16_right_aligned_amounts_txtpos` | **1** | `18_displacement` |
-| `22_invoice_four_columns_txtpos` | **1** | `18_displacement` |
 | `24_address_block_indents_txtpos` | **1** | `18_displacement` |
 | `27_two_column_left_short_txtpos` | **1** | `18_displacement` |
 | `310_court_judgment` | **1** | `18_displacement` |
@@ -66,7 +65,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `report-2col-table-spanning-both-columns` | **1** | `18_displacement` |
 | `table-with-merged-cells` | **1** | `18_displacement` |
 | `table-with-no-header-row` | **1** | `18_displacement` |
-| `two-tables-stacked-with-no-gap` | **1** | `18_displacement` |
 | `23_timetable_grid_txtpos` | **2** | `18_displacement`, `59_shape_anchor` |
 | `25_signature_block_underscores_txtpos` | **2** | `18_displacement`, `23_line_pitch` |
 | `303_discharge_summary` | **2** | `18_displacement`, `23_line_pitch` |
@@ -140,7 +138,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `very-long-single-column-table` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
 | `324_loan_amortisation_schedule` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer` |
-| `326_itr_computation` | **4** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge`, `63_table_rows` |
 | `332_bom_on_drawing` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `60_text_column_right_edge` |
 | `340_bill_of_lading` | **4** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `381_incident_report_timeline` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `60_text_column_right_edge` |
@@ -169,12 +166,9 @@ A document with one check left is finished outright by one class fix. This is th
 | `75_merged_header_cell_three_columns` | **5** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `64_table_span_across`, `65_table_span_down` |
 | `admit-card` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `mutual-fund-statement` | **5** | `18_displacement`, `25_invisible_text`, `44_header_footer`, `59_shape_anchor`, `66_table_cell_width` |
-| `one-page-rotated-180-degrees` | **5** | `18_displacement`, `43_within_10pt_x`, `60_text_column_right_edge`, `62_table_columns`, `63_table_rows` |
 | `script-malayalam-06` | **5** | `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
-| `script-mixed-indian-07` | **5** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch` |
 | `text-held-twice-shadow-text` | **5** | `13_text_colours`, `18_displacement`, `25_invisible_text`, `47_margins`, `60_text_column_right_edge` |
 | `01_stamp_rotated_15deg_upright` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `35_rotation`, `59_shape_anchor` |
-| `02_stamp_rotated_15deg_upleft` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `35_rotation`, `59_shape_anchor` |
 | `06_rect_paid_stamp_red_transparent` | **6** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `35_rotation`, `59_shape_anchor` |
 | `20_numbered_list_separate_column_txtpos` | **6** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
 | `353_admit_card` | **6** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `44_header_footer`, `59_shape_anchor` |
@@ -249,7 +243,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `341_shipping_manifest` |
 | `343_air_waybill` |
 | `344_customs_declaration` |
-| `351_omr_answer_sheet` |
 | `35_four_typefaces_one_page` |
 | `360_restaurant_menu` |
 | `362_price_list_dense` |
@@ -257,7 +250,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `365_recipe_card` |
 | `36_embedded_subset_font` |
 | `370_offer_letter` |
-| `374_org_chart` |
 | `38_faux_bold_italic_synthesised` |
 | `390_wide_data_appendix` |
 | `401_trifold_brochure` |
@@ -267,7 +259,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `52_one_cm_margin_wide_body` |
 | `59_landscape_mixed_portrait` |
 | `68_journal_wide_table_spanning` |
-| `76_devanagari_table` |
 | `77_arabic_rtl_document` |
 | `80_gstin_pan_cin_ifsc_table` |
 | `Account_Opening_Form_Fillable_filled` |
@@ -277,7 +268,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `delivery-challan` |
 | `eq-matrix-05` |
 | `itr-computation-with-slab-table` |
-| `landscape-page-inside-portrait-document` |
 | `newsletter-3col-header-footer` |
 | `newspaper-2col-fullwidth-headline` |
 | `payslip-label-left-amount-right` |
@@ -286,6 +276,22 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `price-list-right-aligned-amounts` |
 | `question-paper-marks-right-margin` |
 | `script-devanagari-heavy-08` |
-| `script-kannada-05` |
 | `table-with-rotated-header` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `02_stamp_rotated_15deg_upleft` | `807d2127417fe090` |
+| `16_right_aligned_amounts_txtpos` | `807d2127417fe090` |
+| `22_invoice_four_columns_txtpos` | `807d2127417fe090` |
+| `326_itr_computation` | `807d2127417fe090` |
+| `351_omr_answer_sheet` | `807d2127417fe090` |
+| `374_org_chart` | `807d2127417fe090` |
+| `76_devanagari_table` | `807d2127417fe090` |
+| `landscape-page-inside-portrait-document` | `807d2127417fe090` |
+| `one-page-rotated-180-degrees` | `807d2127417fe090` |
+| `script-kannada-05` | `807d2127417fe090` |
+| `script-mixed-indian-07` | `807d2127417fe090` |
+| `two-tables-stacked-with-no-gap` | `807d2127417fe090` |
 

@@ -3275,3 +3275,47 @@ fingerprint"), and it is recorded again here rather than fixed, because the fix 
 `round.py:release()` and was not the work this slot was for.
 
 Released with `--force` on that evidence, with three attempts recorded and all three reverted.
+
+## 10 Dec 18:00 — no cron tool on this watchdog, so the platform calls could not be made
+
+This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation. That is a
+missing tool, not a decision for a person. Verified, not assumed: `cron` is not in this run's tool list,
+and a search of the connected tools for cron list / pause / resume / runs returns nothing of the kind.
+
+What STEP 3 and STEP 4 A/B would have called, with the ids read from HEALTH-BRIEF's own table:
+
+    cron(action="list")                                    # never ran
+    cron(action="runs", cron_id="01M7T5WNJ9E0N78KRHX2TRJGQ6")   # fixer, hourly :50   - never ran
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay, :10    - never ran
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify, hourly :20 - never ran
+
+So this run cannot say whether any cron is enabled, firing, paused, or wedged above the repository, and
+it did not pause or recreate one. The evidence that a run is alive is therefore the repository only: a
+fixer claimed the slot after the previous run released it and before this run began, the fixer's attempt
+count moved, and the .txt table was restamped on the tree engine during the day. Those are consistent
+with a live pair, and they cannot prove the cron platform is firing. If a later run has the tool, it
+should read `cron(action="list")` before trusting the repository alone.
+
+## 10 Dec 18:00 — the .txt column is still flat at 11, with the fixer's attempt count beside it
+
+STEP 2 asks for this when the column has not moved. Today's row against the last: txt failing 11 -> 11,
+no change, on the same day the fixer recorded 6 attempt(s) in 3 h and the .txt table was restamped on
+the tree engine several times (233 clean, 11 failing, unchanged verdicts). The flat column is not
+neglect: OWNERSHIP puts refusals first, and while a refusal stands the only row a run may take is
+page-count, so the fixer is working the Google refusal arm and the .txt class is correctly not its
+target this stage. The construct that would move it was already named on evidence earlier today (the
+gap measured from the glyph's ink box rather than its advance, with the floor test left alone), so the
+class is not parked and `classpick.py --exhaust` was not run.
+
+## 10 Dec 18:00 — the fixer slot was not released, and why
+
+The slot was claimed by a fixer after the previous run released it and before this run started, so it is
+inside `round.py`'s stale window and is not a dead run. `round.py --release-fixer` was not run: releasing
+a run that is still inside the window is the move this ledger already records as the most expensive one
+(10 Dec 16:50). No forced release was needed or made.
+
+## 10 Dec 18:00 — the documents table was stale again and has been rebuilt
+
+`health.py` reported the documents table STALE, `docs-rank.py --check` agreed, and `docs-rank.py` has
+regenerated it from the store; `--check` now prints up to date. It went stale because the Google store
+moved during the day, which is expected while measure-google is moving, not an instrument defect.
