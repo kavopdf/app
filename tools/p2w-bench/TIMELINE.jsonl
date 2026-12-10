@@ -9249,3 +9249,6 @@
 {"t": 1796933389.8629866, "ist": "01:39:49", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796933391.4566784, "ist": "01:39:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796933935.9379973, "ist": "01:48:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796933954.4449089, "ist": "01:49:14", "ev": "beat", "d": "stage A: committed the footPart guard fix; diagnosing the 23 remaining refusals"}
+{"t": 1796933978.5458004, "ist": "01:49:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796933980.7128513, "ist": "01:49:40", "ev": "beat", "d": "attempt.py: recording an attempt"}

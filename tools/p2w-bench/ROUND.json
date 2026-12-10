@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "stage A: LO table re-measured on the new engine, then the Google leg on the 37 touched",
-  "fixer_doing_since": 1796932777.417182,
+  "fixer_doing": "stage A: committed the footPart guard fix; diagnosing the 23 remaining refusals",
+  "fixer_doing_since": 1796933954.444972,
   "fixer_engine_at_claim": "316ddf9d3",
-  "fixer_last_beat": 1796932777.4171824,
+  "fixer_last_beat": 1796933954.4449725,
   "fixer_started": 1796931132.2544315,
   "history": [
     {
