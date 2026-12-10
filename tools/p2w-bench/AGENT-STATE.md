@@ -11,6 +11,23 @@ defect and you fix it in the same run.
 
 Updated 09 Dec. Keep this file short: it is the handoff across context resets.
 
+## Ownership - the one rule that outranks the rest
+
+`tools/p2w-bench/OWNERSHIP.md` (commit `f1c5a9929`) says the pipeline has exactly one owner:
+the fixer cron. It lists the full access that owner has, the three-stage order, and the
+"what you must NOT do" list. No date and no day count - the work ends when the goal is met.
+
+Wired so it cannot be skipped, not merely written down:
+
+  - `round.py --claim-fixer` prints the demand in its own output on every successful claim.
+    Claiming the slot is the one call every run makes before it does anything.
+  - the top of FIXER-BRIEF.md, COORDINATION.md, AGENT-STATE.md and HANDOFF.md carries the
+    pointer.
+  - both cron prompts open with it, before STEP 0.
+
+Watchdog untouched: it has no ownership claim to conflict with, and the existing split
+("the watchdog finds what has stopped and reports it; you fix it") already matches.
+
 ## Fixed and pushed
 
 - `91a52fa5d` - STAGE.json held measured 0 / scored 0 / refused 0 while gverify._done()
