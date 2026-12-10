@@ -76,6 +76,40 @@
   "status": "OPEN",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
+ "01_stamp_rotated_15deg_upright": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-09 23:35",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: re-land the auto line box, scoped to the page - the 92-worse was a stale corpus"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "e3d0ac784+550a9e1b9d",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/42) - the stamp family's overflow is the stamp image and its table row, not line drift",
+  "reasons": [
+   "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/42) - the stamp family's overflow is the stamp image and its table row, not line drift"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "04_chars_missing": {
   "attempts": 2,
   "first_seen": null,
@@ -1328,13 +1362,19 @@
   "why": "reached 1 attempts without closing"
  },
  "defect-group:page-count": {
-  "attempts": 4,
-  "last_attempt": "2026-12-09T14:55Z",
-  "state": "open"
+  "attempts": 6,
+  "last_attempt": "2026-12-09T23:01Z",
+  "state": "skipped",
+  "why": "reached 6 attempts without closing"
  },
  "open:364_event_ticket": {
   "attempts": 1,
   "last_attempt": "2026-12-08T21:55Z",
+  "state": "open"
+ },
+ "page-count:041122-Account_Opening_Form": {
+  "attempts": 1,
+  "last_attempt": "2026-12-10T01:11Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {

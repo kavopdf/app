@@ -1,0 +1,94 @@
+Subject: [PATCH] the foot-band paragraph becomes a real footer part
+
+NOT COMPILED, NOT CONVERTED, NOT REGRESSED. Written by the 10 Dec relay, whose pod has no `java`
+and no `javac` (verify_requirements: binary:java unavailable, binary:javac unavailable). It is a
+specification with the code, not an applied diff: apply it, build it, convert all 244, and keep it
+only if regress.py --check passes and the Google page count holds. The measurement it rests on is
+tools/p2w-bench/FINDINGS/10DEC-THE-REFUSAL-IS-THE-FOOTER-PARAGRAPH-AND-A-REAL-FOOTER-CLOSES-IT-agent.md
+
+WHY. The running foot is written as the last body paragraph with w:before = the page's own gap to
+the foot (5174 tw = 258.7 pt on 01_stamp_rotated_15deg_upright). LibreOffice lets a space-before
+that overflows the sheet overflow; Google moves the paragraph to the next page. The body is 78.4 pt
+taller in Google than the model says (cells lay w:before + natural line, not w:before + hairline),
+so the gap no longer fits and the document comes back 2 pages where the source has 1. Five of five
+page-count rows re-measured today are this, with nothing but the foot line on page 2.
+
+WHAT. After documentXml is built and before the zip is written, if the document has exactly one page
+(no <w:br w:type="page"/> and no explicit break the writer emitted) and its last <w:p> sits in the
+foot band, move that paragraph into word/footer1.xml, add <w:footerReference w:type="default"
+r:id="rIdFtr1"/> as the first child of <w:sectPr>, and set the section's w:footer distance to
+pageHeightTw - footBottomTw. Placing it by the section, not by a space-before, is what removes the
+overflow; the distance is what keeps LibreOffice's y exactly where the page drew it.
+
+MEASURED ON ONE DOCUMENT, with this transform applied by a Python prototype (same bytes, same
+paragraph, same section):
+
+    LibreOffice  share5 4.05 -> 4.05 (identical), max_pt 10.08 -> 10.08, 1 page,
+                 foot line 797.1-808.1 against the source's 798.8-807.6
+    Google       1 page (was 2), foot line 795.2-808.0, verdict 36/42 instead of refused
+
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ write(), beside the other parts
+         put(zip, "word/document.xml", documentXml);
+         put(zip, "word/styles.xml", stylesXml());
++        if (footXml != null) put(zip, "word/footer1.xml", footXml);
+
+@@ new private static final class Foot / or three locals
++    /** The foot-band paragraph moved out of the body into a real footer part, or null. */
++    private static final class Foot {
++        final String docXml, footerXml; final int distanceTw;
++        Foot(String d, String f, int t) { docXml = d; footerXml = f; distanceTw = t; }
++    }
++
++    /**
++     * THE RUNNING FOOT IS A SECTION FOOTER, NOT A BODY PARAGRAPH.
++     *
++     * <p>A foot line written as a body paragraph is placed by {@code w:before}, and a
++     * space-before larger than the room left on the sheet is laid by LibreOffice (it overflows)
++     * and answered by Google with a page break. On 01_stamp_rotated_15deg_upright the gap is
++     * 5174 tw = 258.7 pt, the source's body ends 222 pt above the paper in Google, and the
++     * document comes back 2 pages. Moving the same paragraph into a footer part places it by the
++     * section's {@code w:footer} distance, which cannot overflow: measured 1 page in Google and
++     * the identical LibreOffice score (4.05 -> 4.05).
++     *
++     * <p>Single-page only. On a multi-page document the foot line repeats and the body copy of
++     * it is the only record of where the writer put it; this transform is not measured there.
++     */
++    private static Foot footPart(String docXml, int pageHeightTw) {
++        if (docXml.contains("<w:br w:type=\"page\"/>")) return null;
++        int end = docXml.lastIndexOf("</w:p>");
++        if (end < 0) return null;
++        int start = docXml.lastIndexOf("<w:p>", end);
++        if (start < 0) return null;
++        String para = docXml.substring(start, end + 6);
++        int before = intAttr(para, "w:before");
++        // the foot band, the same fraction inFootBand() uses: 0.90 of the page
++        if (before < (int) (0.04 * pageHeightTw)) return null;
++        int footBottomTw = spacingTw(docXml.substring(0, start)) + before + 240;
++        String fpara = para.replaceFirst("w:before=\"\\d+\"", "w:before=\"0\"");
++        String footer = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
++                + "<w:ftr xmlns:w=\"" + NS_W + "\" xmlns:r=\"" + NS_R + "\">" + fpara + "</w:ftr>";
++        String body = docXml.substring(0, start) + docXml.substring(end + 6);
++        body = body.replace("<w:sectPr>",
++                "<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rIdFtr1\"/>");
++        body = body.replaceFirst("w:footer=\"\\d+\"",
++                "w:footer=\"" + Math.max(0, pageHeightTw - footBottomTw) + "\"");
++        return new Foot(body, footer, Math.max(0, pageHeightTw - footBottomTw));
++    }
++
+@@ rels() and contentTypes(): one entry each
+         .append("<Relationship Id=\"rIdStyles\" ... Target=\"styles.xml\"/>")
++        .append("<Relationship Id=\"rIdFtr1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/>")
+         .append("<Override PartName=\"/word/styles.xml\" .../>")
++        .append("<Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/>")
+
+NOTES FOR WHOEVER APPLIES IT
+  * `intAttr(String, String)` may not exist; `digits()` already reads an attribute value and
+    `spacingTw()` already computes the page's written height with the rule that matters (cells and
+    text boxes excluded). Reuse both rather than adding a second arithmetic.
+  * pageHeightTw is the section's `w:pgSz w:h` (16838 on these documents), not ctx.pageHeightPt*20.
+  * The 0.04*pageHeight floor is 673 tw on an 842 pt sheet; the measured foot gaps are 5174 and up.
+  * Do not also clamp `w:before` on these paragraphs — the distance replaces it, and a clamp on top
+    moves the line up by the difference (that was refuted by measurement: shaving 5, 15, 30 and
+    100 pt off the gap left the Google page count at 2).
