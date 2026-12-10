@@ -1,19 +1,279 @@
 {
  "name": "381_incident_report_timeline",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:05:28",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 8,
-   "chars": 74,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:04:04",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "60_text_column_right_edge"
  ],
- "export": "381_incident_report_timeline.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 46.9,
+  "worst_dy": 135.9,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 65,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 65,
+    "n_out": 63,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 135.92,
+    "worst_over_tolerance": 51.78
+   }
+  ],
+  "n_out": 63,
+  "out_runs": [
+   {
+    "abs_pt": 135.92,
+    "dy": 135.92,
+    "size": 7.5,
+    "text": "R. Iyer"
+   },
+   {
+    "abs_pt": 85.58,
+    "dy": 85.58,
+    "size": 7.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 85.58,
+    "dy": 85.58,
+    "size": 7.5,
+    "text": "Alert on any batch abort within 2 minute"
+   },
+   {
+    "abs_pt": 85.58,
+    "dy": 85.58,
+    "size": 7.5,
+    "text": "T. Rao"
+   },
+   {
+    "abs_pt": 85.58,
+    "dy": 85.58,
+    "size": 7.5,
+    "text": "22-03-2024"
+   },
+   {
+    "abs_pt": 81.59,
+    "dy": 81.59,
+    "size": 7.5,
+    "text": "R. Iyer"
+   },
+   {
+    "abs_pt": 80.97,
+    "dy": 80.97,
+    "size": 7.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 80.97,
+    "dy": 80.97,
+    "size": 7.5,
+    "text": "Reject duplicate consignment ids at the "
+   },
+   {
+    "abs_pt": 80.97,
+    "dy": 80.97,
+    "size": 7.5,
+    "text": "A. Bose"
+   },
+   {
+    "abs_pt": 80.97,
+    "dy": 80.97,
+    "size": 7.5,
+    "text": "05-04-2024"
+   },
+   {
+    "abs_pt": 76.35,
+    "dy": 76.35,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 76.35,
+    "dy": 76.35,
+    "size": 7.5,
+    "text": "Add ON CONFLICT DO NOTHING to the pallet"
+   },
+   {
+    "abs_pt": 76.35,
+    "dy": 76.35,
+    "size": 7.5,
+    "text": "R. Iyer"
+   },
+   {
+    "abs_pt": 76.35,
+    "dy": 76.35,
+    "size": 7.5,
+    "text": "29-03-2024"
+   },
+   {
+    "abs_pt": 71.74,
+    "dy": 71.74,
+    "size": 7.5,
+    "text": "#"
+   },
+   {
+    "abs_pt": 71.74,
+    "dy": 71.74,
+    "size": 7.5,
+    "text": "Action"
+   },
+   {
+    "abs_pt": 71.74,
+    "dy": 71.74,
+    "size": 7.5,
+    "text": "Owner"
+   },
+   {
+    "abs_pt": 71.74,
+    "dy": 71.74,
+    "size": 7.5,
+    "text": "Due"
+   },
+   {
+    "abs_pt": 60.92,
+    "dy": 60.92,
+    "size": 7.5,
+    "text": "05:40"
+   },
+   {
+    "abs_pt": 60.92,
+    "dy": 60.92,
+    "size": 7.5,
+    "text": "Incident closed"
+   },
+   {
+    "abs_pt": 60.92,
+    "dy": 60.92,
+    "size": 7.5,
+    "text": "Post-incident review scheduled"
+   },
+   {
+    "abs_pt": 59.43,
+    "dy": 59.43,
+    "size": 7.0,
+    "text": "ACTION ITEMS"
+   },
+   {
+    "abs_pt": 58.44,
+    "dy": 58.44,
+    "size": 8.5,
+    "text": "the whole batch on the first conflict."
+   },
+   {
+    "abs_pt": 58.03,
+    "dy": 58.03,
+    "size": 7.0,
+    "text": "ROOT CAUSE"
+   },
+   {
+    "abs_pt": 57.96,
+    "dy": 57.96,
+    "size": 8.5,
+    "text": "The upstream feed re-sent a consignment "
+   },
+   {
+    "abs_pt": 56.25,
+    "dy": 56.25,
+    "size": 7.5,
+    "text": "04:10"
+   },
+   {
+    "abs_pt": 56.25,
+    "dy": 56.25,
+    "size": 7.5,
+    "text": "Backlog dispatched"
+   },
+   {
+    "abs_pt": 56.25,
+    "dy": 56.25,
+    "size": 7.5,
+    "text": "S. Bose"
+   },
+   {
+    "abs_pt": 56.25,
+    "dy": 56.25,
+    "size": 7.5,
+    "text": "412 consignments released"
+   },
+   {
+    "abs_pt": 51.59,
+    "dy": 51.59,
+    "size": 7.5,
+    "text": "03:44"
+   },
+   {
+    "abs_pt": 51.59,
+    "dy": 51.59,
+    "size": 7.5,
+    "text": "Loader restarted"
+   },
+   {
+    "abs_pt": 51.59,
+    "dy": 51.59,
+    "size": 7.5,
+    "text": "Batch 7 completed: 412 rows"
+   },
+   {
+    "abs_pt": 46.92,
+    "dy": 46.92,
+    "size": 7.5,
+    "text": "03:41"
+   },
+   {
+    "abs_pt": 46.92,
+    "dy": 46.92,
+    "size": 7.5,
+    "text": "Conflicting rows cleared"
+   },
+   {
+    "abs_pt": 46.92,
+    "dy": 46.92,
+    "size": 7.5,
+    "text": "DELETE 1 row in wh_pallet"
+   },
+   {
+    "abs_pt": 42.26,
+    "dy": 42.26,
+    "size": 7.5,
+    "text": "03:26"
+   },
+   {
+    "abs_pt": 42.26,
+    "dy": 42.26,
+    "size": 7.5,
+    "text": "Root cause identified"
+   },
+   {
+    "abs_pt": 42.26,
+    "dy": 42.26,
+    "size": 7.5,
+    "text": "Duplicate pallet_id PUN-044711"
+   },
+   {
+    "abs_pt": 37.59,
+    "dy": 37.59,
+    "size": 7.5,
+    "text": "03:14"
+   },
+   {
+    "abs_pt": 37.59,
+    "dy": 37.59,
+    "size": 7.5,
+    "text": "Alert acknowledged"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

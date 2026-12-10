@@ -2,15 +2,15 @@
  "name": "41_coloured_headings_white_bg",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T02:05:52",
+ "at": "2026-12-10T05:04:20",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 11.9,
-  "worst_dy": 31.9,
+  "med_dy": 11.2,
+  "worst_dy": 101.9,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,21 +23,21 @@
     "n_out": 31,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 31.86,
-    "worst_over_tolerance": 11.38
+    "worst_pt": 101.94,
+    "worst_over_tolerance": 36.41
    }
   ],
   "n_out": 31,
   "out_runs": [
    {
-    "abs_pt": 31.86,
-    "dy": 31.86,
+    "abs_pt": 101.94,
+    "dy": -101.94,
     "size": 8.0,
     "text": "Prakriti Organic Farms  \u2022  Price list 20"
    },
    {
-    "abs_pt": 31.86,
-    "dy": 31.86,
+    "abs_pt": 101.94,
+    "dy": -101.94,
     "size": 8.0,
     "text": "Page 1"
    },
@@ -217,6 +217,6 @@
    }
   ]
  },
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

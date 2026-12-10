@@ -2,7 +2,7 @@
  "name": "402_calendar_month_grid",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T02:05:36",
+ "at": "2026-12-10T05:04:13",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
  ],
  "displacement": {
   "med_dy": 14.0,
-  "worst_dy": 23.6,
+  "worst_dy": 65.6,
   "med_dx": 0.4,
   "bad_pages": [
    0
@@ -23,12 +23,18 @@
     "n_out": 44,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 23.55,
-    "worst_over_tolerance": 7.27
+    "worst_pt": 65.6,
+    "worst_over_tolerance": 26.78
    }
   ],
   "n_out": 44,
   "out_runs": [
+   {
+    "abs_pt": 65.6,
+    "dy": -65.6,
+    "size": 7.0,
+    "text": "Holidays: 8 (Holi), 29 (Good Friday). Re"
+   },
    {
     "abs_pt": 23.55,
     "dy": 23.55,
@@ -88,12 +94,6 @@
     "dy": 21.55,
     "size": 11.0,
     "text": "3"
-   },
-   {
-    "abs_pt": 16.1,
-    "dy": 16.1,
-    "size": 7.0,
-    "text": "Holidays: 8 (Holi), 29 (Good Friday). Re"
    },
    {
     "abs_pt": 15.27,
@@ -271,6 +271,6 @@
    }
   ]
  },
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }
