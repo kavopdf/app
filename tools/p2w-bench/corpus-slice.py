@@ -70,10 +70,40 @@ def beat(doing):
     """
     try:
         import subprocess
-        subprocess.run([sys.executable, os.path.join(HERE, "round.py"), "--heartbeat", "--doing", doing],
+        subprocess.run([sys.executable, os.path.join(HERE, "round.py"), "--heartbeat",
+                        "--slot", _beat_slot(), "--doing", doing],
                        timeout=10, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
+
+
+def _beat_slot():
+    """WHICH SLOT THIS CONVERSION BELONGS TO.
+
+    `round.py --heartbeat` writes the FIXER's fields when it is given no `--slot`, and this call never
+    gave one. So every baseline conversion stamped `fixer_last_beat` / `fixer_doing`. Measured on the
+    remote 10 Dec: `baseline_started` 18:38:03Z and `fixer_last_beat` 18:37:49Z - fourteen seconds
+    apart, the beacon carrying "corpus-slice: 16 of 16 converted" - which is the same signature
+    BLOCKERS.md records at 16:50 for a fixer that had been dead 26 minutes. `status.py` then answers
+    "verdict: WORKING, beacon 2 min ago" about a slot whose only beat is another run's, and the relay
+    stands aside from a slot nobody holds.
+
+    The slot is the one that holds a claim: a run that is converting corpus is a run that claimed
+    first. Newest claim wins, because the run that just claimed is the one doing the work. With no
+    claim at all the beat names a slot nobody holds, which round.py answers with a timeline entry and
+    no state - correct, because an unclaimed conversion has no slot to refresh.
+    """
+    try:
+        import json, time
+        d = json.load(open(os.path.join(HERE, "ROUND.json"), encoding="utf-8"))
+        claimed = [(d.get("%s_started" % n) or 0, n)
+                   for n in ("fixer", "baseline", "classifier", "gverify")]
+        claimed = [c for c in claimed if c[0]]
+        if not claimed:
+            return "unclaimed"
+        return max(claimed)[1]
+    except Exception:
+        return "unclaimed"
 
 import importlib.util
 
