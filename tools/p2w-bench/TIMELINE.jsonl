@@ -9393,3 +9393,9 @@
 {"t": 1796938780.327073, "ist": "03:09:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796938780.347514, "ist": "03:09:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796938783.0805306, "ist": "03:09:43", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796938826.9154894, "ist": "03:10:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796938829.8189292, "ist": "03:10:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796938839.5134835, "ist": "03:10:39", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796938839.5492733, "ist": "03:10:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796938839.5725667, "ist": "03:10:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796938842.45763, "ist": "03:10:42", "ev": "killed", "d": "dead claim cleared by force release"}
