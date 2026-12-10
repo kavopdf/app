@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 06:58 → running IST · 19 min**
+**10 Dec 2026 · slot 06:58 → 07:22 IST · 24 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -39,7 +39,7 @@
 | Moved but still open | **28** — improved, not fixed |
 | Classes solved | 0 of 33 clear — 33 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
-| Committed | **27** files in 2 commit(s) from `fc49089` — ...ABLE-ROW-HEIGHT-16-OF-16-STILL-REFUSED-fixer.md, .cursor, 01_stamp_rotated_15deg_upright.json, 02_stamp_rotated_15deg_upleft.json, 03_stamp_vertical_90deg.json, 04_stamp_180deg_upside_down.json, 06_rect_paid_stamp_red |
+| Committed | **29** files in 4 commit(s) from `688e82b` — ...ABLE-ROW-HEIGHT-16-OF-16-STILL-REFUSED-fixer.md, .cursor, 01_stamp_rotated_15deg_upright.json, 02_stamp_rotated_15deg_upleft.json, 03_stamp_vertical_90deg.json, 04_stamp_180deg_upside_down.json, 06_rect_paid_stamp_red |
 
 ## Why nothing moved, in this run's own words
 
@@ -47,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing was parked this run: the page-count lever landed and 7 of 9 documents re-measured in Google
 > left the refused class. What did NOT move is the row's own document and the corpus-wide refusal count,
 > and both for the same reason - measurement, not engineering.
@@ -71,7 +73,7 @@
 
 | | |
 |:--|:--|
-| Measured | **12 min ago** |
+| Measured | **18 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -86,12 +88,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 19 min |
+| Slot window | 06:58 → 07:22 · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 8 |
-| Longest silence | **9.5 min** — from 06:58:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **9 min of 9 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 14 |
+| Longest silence | **14.6 min** — from 07:07:58, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **24 min of 24 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,7 +101,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -112,7 +115,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 283 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 282 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
