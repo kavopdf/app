@@ -1,6 +1,3 @@
-| 05 Dec 16:06 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 05 Dec 16:54 | fixer | attempt t01_word_accuracy -> kept (5/244 moved) |
-| 05 Dec 17:33 | fixer | attempt t01_word_accuracy -> kept (5/244 moved) |
 | 05 Dec 17:58 | fixer | slot claimed - fixer running |
 | 05 Dec 19:16 | baseline | slot claimed - baseline running |
 | 05 Dec 20:18 | fixer | slot claimed - fixer running |
@@ -199,3 +196,5 @@
 | 10 Dec 16:59 | fixer | attempt 00_page_count -> reverted (0/2 moved) |
 | 10 Dec 17:01 | fixer | attempt 00_page_count -> reverted (0/5 moved) |
 | 10 Dec 17:02 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 10 Dec 17:20 | fixer | slot claimed - fixer running |
+| 10 Dec 17:33 | fixer | attempt 00_page_count -> reverted |
