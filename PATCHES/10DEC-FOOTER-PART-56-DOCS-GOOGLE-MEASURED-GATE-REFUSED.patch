@@ -1,0 +1,204 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index dfddf5798..3a215b81b 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1085,14 +1085,15 @@ public final class DocxWriter {
+             System.err.println("FLOWDOC " + out.getName() + " fitted=" + ctx.fitted
+                     + " broke=" + ctx.brokePage);
+         }
+-        String rels = documentRels(ctx.media);
+-        String contentTypes = contentTypes(ctx.media.size());
++        String rels = documentRels(ctx.media, ctx.footXml != null);
++        String contentTypes = contentTypes(ctx.media.size(), ctx.footXml != null);
+ 
+         try (OutputStream fos = new FileOutputStream(out);
+              ZipOutputStream zip = new ZipOutputStream(fos)) {
+             put(zip, "[Content_Types].xml", contentTypes);
+             put(zip, "_rels/.rels", rootRels());
+             put(zip, "word/document.xml", documentXml);
++            if (ctx.footXml != null) put(zip, "word/footer1.xml", ctx.footXml);
+             put(zip, "word/styles.xml", stylesXml());
+             put(zip, "word/theme/theme1.xml", themeXml());
+             put(zip, "word/settings.xml", settingsXml());
+@@ -1117,6 +1118,11 @@ public final class DocxWriter {
+     /** Mutable state for one write: the shape id counter and the images collected. */
+     private static final class Ctx {
+         final List<byte[]> media = new ArrayList<>();
++        /**
++         * The foot-band paragraph, moved out of the body flow into a real {@code word/footer1.xml},
++         * or null when the document keeps it as a body paragraph. Filled by {@link #footPart}.
++         */
++        String footXml;
+         /**
+          * The page's TICKED CHECKBOXES, {@code {x of the box, centre y, 0xRRGGBB of the ink}},
+          * in points from the
+@@ -1948,7 +1954,129 @@ public final class DocxWriter {
+                 .append("</w:sectPr>");
+         sb.append("</w:body></w:document>");
+         String xml = sb.toString();
+-        return result.pages.size() == 1 ? foldTopGapIntoMargin(xml) : xml;
++        if (result.pages.size() != 1) return xml;
++        xml = foldTopGapIntoMargin(xml);
++        if (System.getProperty("p2w.nofootpart") != null) return xml;
++        return footPart(xml, (int) Math.round((secH <= 0 ? 842f : secH) * TWIPS_PER_PT), ctx);
++    }
++
++    /**
++     * THE RUNNING FOOT IS A SECTION FOOTER, NOT A BODY PARAGRAPH.
++     *
++     * <p>A foot line written as a body paragraph is placed by {@code w:before}, and a space-before
++     * larger than the room left on the sheet is laid by LibreOffice (it overflows the sheet) and
++     * answered by Google with a page break - so the source's one page comes back as two and the
++     * document is refused, never compared line by line. Measured on 01_stamp_rotated_15deg_upright:
++     * the gap is 5174 tw (258.7 pt) and Google returned 2 pages; the same paragraph placed by the
++     * section's {@code w:footer} distance returns 1 page, with LibreOffice's share5 unchanged
++     * (4.05 -> 4.05) and the foot line at y 797.1-808.1 against the source's 798.8-807.6.
++     *
++     * <p>So: take the last text-bearing paragraph whose space-before puts it in the foot band (the
++     * same 0.90-of-the-sheet test {@code inFootBand} uses), require that nothing after it carries
++     * text, move it into a footer part with its gap zeroed, add the {@code footerReference} to the
++     * section and set the section's {@code w:footer} distance so the line lands where the page drew
++     * it. A footer placed by the section cannot overflow, which is the whole point.
++     *
++     * <p>Single-page documents only. On a multi-page document the foot repeats and the body copy of
++     * it is the only record of where the writer put it on each page; that is not measured here, so
++     * this returns the document unchanged.
++     */
++    private static String footPart(String xml, int pageHeightTw, Ctx ctx) {
++        if (xml.contains("<w:br w:type=\"page\"/>")) return xml;
++        int sec = xml.lastIndexOf("<w:sectPr>");
++        if (sec < 0) return xml;
++        java.util.List<int[]> paras = topParas(xml, sec);
++        if (paras.isEmpty()) return xml;
++        int pick = -1;
++        for (int i = paras.size() - 1; i >= 0; i--) {
++            String para = xml.substring(paras.get(i)[0], paras.get(i)[1]);
++            if (!hasText(para)) continue;
++            pick = i;
++            break;
++        }
++        if (pick < 0) return xml;
++        String foot = xml.substring(paras.get(pick)[0], paras.get(pick)[1]);
++        // Nothing after the foot line may carry text: a paragraph below it means the foot band is
++        // not where the page's last words are, and this transform has no measurement there.
++        for (int i = pick + 1; i < paras.size(); i++) {
++            if (hasText(xml.substring(paras.get(i)[0], paras.get(i)[1]))) return xml;
++        }
++        java.util.regex.Matcher mb = java.util.regex.Pattern.compile("w:before=\"(\\d+)\"").matcher(foot);
++        int before = mb.find() ? Integer.parseInt(mb.group(1)) : 0;
++        // the foot band: the same 0.90 of the sheet inFootBand() uses, and the same floor the
++        // 10 Dec arms used so that a body line 41 pt down the sheet is never taken for a foot line
++        if (before < (int) (0.04 * pageHeightTw)) return xml;
++        // THE BODY MUST NOT BE EMPTIED. 413_tagged_pdf_actualtext is one paragraph, and moving
++        // the only paragraph of the body into the footer leaves a page with no body at all
++        // (measured: share5 0.38 -> 100.00). A foot line is furniture ABOVE body text.
++        boolean anyAbove = false;
++        for (int i = 0; i < pick && !anyAbove; i++) {
++            anyAbove = hasText(xml.substring(paras.get(i)[0], paras.get(i)[1]));
++        }
++        if (!anyAbove) return xml;
++        int footBottomTw = spacingTw(xml.substring(0, paras.get(pick)[0])) + before + 240;
++        int distanceTw = pageHeightTw - footBottomTw;
++        // AND THE LINE MUST LAND IN THE FOOT BAND - the bottom 10 % of the sheet, the same
++        // 0.90 {@code inFootBand} uses. Without this the transform took a body line with a
++        // merely large gap: 410_form_xobject_reused (foot 460 pt up the sheet) went 0.00 -> 44.32
++        // and 601_fillable_admission_form (375 pt up) 0.00 -> 9.11, because a footer is placed
++        // from the sheet's bottom edge and those lines are not near it.
++        if (distanceTw < 0 || footBottomTw < (int) (0.90 * pageHeightTw)) return xml;
++        String fpara = before == 0 ? foot
++                : foot.replaceFirst("w:before=\"\\d+\"", "w:before=\"0\"");
++        ctx.footXml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
++                + "<w:ftr xmlns:w=\"" + NS_W + "\" xmlns:r=\"" + NS_R + "\">" + fpara + "</w:ftr>";
++        String body = xml.substring(0, paras.get(pick)[0]) + xml.substring(paras.get(pick)[1]);
++        int sec2 = body.lastIndexOf("<w:sectPr>") + "<w:sectPr>".length();
++        String head = body.substring(0, sec2)
++                + "<w:footerReference w:type=\"default\" r:id=\"rIdFtr1\"/>";
++        String tail = body.substring(sec2);
++        int fr = tail.indexOf("w:footer=\"");
++        if (fr >= 0) {
++            int q = tail.indexOf('"', fr + 10);
++            tail = tail.substring(0, fr) + "w:footer=\"" + distanceTw + "\"" + tail.substring(q + 1);
++        }
++        return head + tail;
++    }
++
++    /**
++     * The top-level {@code w:p} spans in {@code xml} before {@code end}, as {@code [start,end)}.
++     *
++     * <p>A paragraph can hold a text box, and a text box holds paragraphs, so a plain
++     * {@code lastIndexOf("</w:p>")} lands inside the box and takes half a run for a paragraph. The
++     * nesting depth is what tells the two apart.
++     */
++    private static java.util.List<int[]> topParas(String xml, int end) {
++        java.util.List<int[]> out = new java.util.ArrayList<>();
++        int depth = 0, start = -1, i = 0;
++        while (i < end) {
++            if (startsWith(xml, "<w:p>", i) || startsWith(xml, "<w:p ", i)) {
++                if (depth == 0) start = i;
++                depth++;
++                i += 5;
++            } else if (startsWith(xml, "</w:p>", i)) {
++                if (depth == 1 && start >= 0) out.add(new int[] {start, i + 6});
++                if (depth > 0) depth--;
++                i += 6;
++            } else {
++                i++;
++            }
++        }
++        return out;
++    }
++
++    /** Does this paragraph carry words? A run of {@code w:t} with nothing but space is not words. */
++    private static boolean hasText(String para) {
++        int i = 0;
++        while ((i = para.indexOf("<w:t", i)) >= 0) {
++            int gt = para.indexOf('>', i);
++            if (gt < 0) return false;
++            int close = para.indexOf("</w:t>", gt);
++            if (close < 0) return false;
++            if (para.substring(gt + 1, close).trim().length() > 0) return true;
++            i = close + 6;
++        }
++        return false;
+     }
+ 
+     /**
+@@ -9041,7 +9169,9 @@ public final class DocxWriter {
+ 
+     // ------------------------------------------------------------------ package parts
+ 
+-    private static String contentTypes(int images) {
++    private static String contentTypes(int images) { return contentTypes(images, false); }
++
++    private static String contentTypes(int images, boolean foot) {
+         StringBuilder sb = new StringBuilder();
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
+                 .append("<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">")
+@@ -9054,6 +9184,7 @@ public final class DocxWriter {
+                 .append("<Override PartName=\"/word/settings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml\"/>")
+                 .append("<Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/>")
+                 .append("<Override PartName=\"/docProps/app.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.extended-properties+xml\"/>")
++                .append(foot ? "<Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/>" : "")
+                 .append("</Types>");
+         return sb.toString();
+     }
+@@ -9067,13 +9198,18 @@ public final class DocxWriter {
+                 + "</Relationships>";
+     }
+ 
+-    private static String documentRels(List<byte[]> media) {
++    private static String documentRels(List<byte[]> media) { return documentRels(media, false); }
++
++    private static String documentRels(List<byte[]> media, boolean foot) {
+         StringBuilder sb = new StringBuilder();
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
+                 .append("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">")
+                 .append("<Relationship Id=\"rIdStyles\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>")
+                 .append("<Relationship Id=\"rIdTheme\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"theme/theme1.xml\"/>")
+                 .append("<Relationship Id=\"rIdSettings\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings\" Target=\"settings.xml\"/>");
++        if (foot) {
++            sb.append("<Relationship Id=\"rIdFtr1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/>");
++        }
+         for (int i = 0; i < media.size(); i++) {
+             sb.append("<Relationship Id=\"rIdImg").append(i + 1)
+                     .append("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/image")

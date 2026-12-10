@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 2,
- "class": "36_embedded_subset_font",
- "docs_improved": 0,
- "ended": "18:59",
- "ended_ts": 1796909369.430166,
+ "started_ts": 1796910610.77603,
+ "started": "19:20",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "18:56",
- "started_ts": 1796909191.2928255
+ "needs_human": 0
 }
