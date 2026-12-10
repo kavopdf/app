@@ -1471,6 +1471,11 @@
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
+ "regression:07_stamp_over_table": {
+  "attempts": 1,
+  "last_attempt": "2026-12-10T09:08Z",
+  "state": "open"
+ },
  "regression:10_stamp_as_image": {
   "attempts": 5,
   "history": [
