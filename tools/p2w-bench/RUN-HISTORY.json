@@ -1,44 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "class": "59_shape_anchor",
-  "counted": [],
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "01:29",
-  "started_ts": 1796587212.621065,
-  "window_for_claim": 1796587212.621065,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
-  "agents": [
-   {
-    "role": "Explore",
-    "title": "Pending findings triage",
-    "result": "triaged all pending items; 6 already landed/refuted, 31 regressions ranked, 5 highest-value named"
-   },
-   {
-    "role": "Explore",
-    "title": "Instrument defect check",
-    "result": "rank.py:175 mtime-vs-content-key CONFIRMED; conversion cache compares .docx size not bytes (corpus-convert.py:542)"
-   }
-  ],
-  "attempts": 2,
-  "class": "47_margins",
-  "docs_improved": 1,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "04:18",
-  "started_ts": 1796592381.1040163,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "06:19",
   "started_ts": 1796604559.0689197,
   "ended": "(never)",
@@ -804,5 +765,31 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "13:57",
+  "started_ts": 1796891263.0289738,
+  "ended": "(never)",
+  "ended_ts": 1796891282.5646641,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started_ts": 1796891291.0612087,
+  "started": "13:58",
+  "ended_ts": null,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]
