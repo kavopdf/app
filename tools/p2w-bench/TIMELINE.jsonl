@@ -6730,3 +6730,4 @@
 {"t": 1796876439.7815304, "ist": "09:50:39", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1796876440.3909822, "ist": "09:50:40", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
 {"t": 1796876458.7311847, "ist": "09:50:58", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1796876892.7692587, "ist": "09:58:12", "ev": "release", "d": "classifier released"}
