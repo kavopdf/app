@@ -2,7 +2,7 @@
  "name": "316_contract_with_schedules",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T20:57:17",
+ "at": "2026-12-10T23:06:04",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -217,6 +217,6 @@
    }
   ]
  },
- "engine": "077d6e8750ab51e4",
- "checks": "410325-1796935909"
+ "engine": "689aeca8027c0078",
+ "checks": "410325-1796943504"
 }

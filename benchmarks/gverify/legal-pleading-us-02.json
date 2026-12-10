@@ -1,479 +1,242 @@
 {
-  "source": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render": "/scratch/work/renders-new37/legal-pleading-us-02.pdf",
-  "passed": 39,
-  "total": 42,
-  "failed": [
-    "04_chars_missing",
-    "18_displacement",
-    "45_char_accuracy"
+ "name": "legal-pleading-us-02",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T23:16:00",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "45_char_accuracy"
+ ],
+ "displacement": {
+  "med_dy": -0.3,
+  "worst_dy": 65.7,
+  "med_dx": 0.2,
+  "bad_pages": [
+   1
   ],
-  "engine": "077d6e8750ab51e4",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 111,
-      "ok": false
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 11,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 0,
-      "render": 969408,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 83,
-      "render": 80,
-      "ok": true
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": -0.3,
-        "worst_dy": 65.7,
-        "med_dx": 0.2,
-        "bad_pages": [
-          1
-        ],
-        "runs_matched": 80,
-        "pages": [
-          {
-            "page": 2,
-            "runs": 33,
-            "n_out": 33,
-            "budget": 2,
-            "every_run_out": true,
-            "worst_pt": 65.68,
-            "worst_over_tolerance": 18.77
-          }
-        ],
-        "n_out": 33,
-        "out_runs": [
-          {
-            "abs_pt": 65.68,
-            "dy": -65.68,
-            "size": 10.0,
-            "text": "25"
-          },
-          {
-            "abs_pt": 65.5,
-            "dy": -65.5,
-            "size": 10.0,
-            "text": "24"
-          },
-          {
-            "abs_pt": 65.33,
-            "dy": -65.33,
-            "size": 10.0,
-            "text": "23"
-          },
-          {
-            "abs_pt": 65.16,
-            "dy": -65.16,
-            "size": 10.0,
-            "text": "22"
-          },
-          {
-            "abs_pt": 64.99,
-            "dy": -64.99,
-            "size": 10.0,
-            "text": "21"
-          },
-          {
-            "abs_pt": 64.97,
-            "dy": -64.97,
-            "size": 10.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 64.82,
-            "dy": -64.82,
-            "size": 10.0,
-            "text": "20"
-          },
-          {
-            "abs_pt": 64.8,
-            "dy": -64.8,
-            "size": 10.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 64.8,
-            "dy": -64.8,
-            "size": 12.0,
-            "text": "VERIFICATION"
-          },
-          {
-            "abs_pt": 64.73,
-            "dy": -64.73,
-            "size": 10.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 64.73,
-            "dy": -64.73,
-            "size": 10.0,
-            "text": "5"
-          },
-          {
-            "abs_pt": 64.72,
-            "dy": -64.72,
-            "size": 10.0,
-            "text": "6"
-          },
-          {
-            "abs_pt": 64.65,
-            "dy": -64.65,
-            "size": 10.0,
-            "text": "19"
-          },
-          {
-            "abs_pt": 64.56,
-            "dy": -64.56,
-            "size": 10.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 64.56,
-            "dy": -64.56,
-            "size": 12.0,
-            "text": "I, ANTHONY R. VELLA, declare under penal"
-          },
-          {
-            "abs_pt": 64.49,
-            "dy": -64.49,
-            "size": 10.0,
-            "text": "8"
-          },
-          {
-            "abs_pt": 64.47,
-            "dy": -64.47,
-            "size": 10.0,
-            "text": "18"
-          },
-          {
-            "abs_pt": 64.32,
-            "dy": -64.32,
-            "size": 10.0,
-            "text": "7"
-          },
-          {
-            "abs_pt": 64.32,
-            "dy": -64.32,
-            "size": 12.0,
-            "text": "Executed on 11 March 2024, at Chicago, I"
-          },
-          {
-            "abs_pt": 64.3,
-            "dy": -64.3,
-            "size": 10.0,
-            "text": "17"
-          },
-          {
-            "abs_pt": 64.13,
-            "dy": -64.13,
-            "size": 10.0,
-            "text": "16"
-          },
-          {
-            "abs_pt": 64.08,
-            "dy": -64.08,
-            "size": 10.0,
-            "text": "9"
-          },
-          {
-            "abs_pt": 64.08,
-            "dy": -64.08,
-            "size": 12.0,
-            "text": "_______________________________"
-          },
-          {
-            "abs_pt": 63.96,
-            "dy": -63.96,
-            "size": 10.0,
-            "text": "15"
-          },
-          {
-            "abs_pt": 63.79,
-            "dy": -63.79,
-            "size": 10.0,
-            "text": "14"
-          },
-          {
-            "abs_pt": 63.68,
-            "dy": -63.68,
-            "size": 10.0,
-            "text": "10"
-          },
-          {
-            "abs_pt": 63.68,
-            "dy": -63.68,
-            "size": 12.0,
-            "text": "ANTHONY R. VELLA, Plaintiff"
-          },
-          {
-            "abs_pt": 63.61,
-            "dy": -63.61,
-            "size": 10.0,
-            "text": "13"
-          },
-          {
-            "abs_pt": 63.44,
-            "dy": -63.44,
-            "size": 10.0,
-            "text": "12"
-          },
-          {
-            "abs_pt": 63.27,
-            "dy": -63.27,
-            "size": 10.0,
-            "text": "11"
-          },
-          {
-            "abs_pt": 63.27,
-            "dy": -63.27,
-            "size": 12.0,
-            "text": "Declarant"
-          },
-          {
-            "abs_pt": 61.06,
-            "dy": -61.06,
-            "size": 12.0,
-            "text": "true and correct to the best of my knowl"
-          },
-          {
-            "abs_pt": 61.05,
-            "dy": -61.05,
-            "size": 12.0,
-            "text": "alleged on information and belief, and a"
-          },
-          {
-            "abs_pt": 4.61,
-            "dy": 4.61,
-            "size": 12.0,
-            "text": "Point Logistics, Inc. from 4 April 2019 "
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 24.0,
-      "render": 24.0,
-      "ok": true
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 2,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 4,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "37_super_subscript": {
-      "source": [
-        0,
-        0
-      ],
-      "render": 0,
-      "ok": true
-    },
-    "38_list_markers": {
-      "source": 3,
-      "render": 3,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 11,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "44_header_footer": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 92,
-      "ok": false
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 0.2,
-      "render": 0,
-      "ok": true
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 16294,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": "neither side carries an outline"
-    },
-    "53_embedded_faces": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        2
-      ],
-      "render": [
-        0,
-        2
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    }
-  },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 0.2,
-      "worst_unregistered": 0,
-      "margin_bad": [],
-      "indent_bad": []
-    }
-  },
-  "document": "legal-pleading-us-02",
-  "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
-  "render_file": "/scratch/work/renders-new37/legal-pleading-us-02.pdf"
+  "runs_matched": 80,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 33,
+    "n_out": 33,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 65.68,
+    "worst_over_tolerance": 18.77
+   }
+  ],
+  "n_out": 33,
+  "out_runs": [
+   {
+    "abs_pt": 65.68,
+    "dy": -65.68,
+    "size": 10.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 65.5,
+    "dy": -65.5,
+    "size": 10.0,
+    "text": "24"
+   },
+   {
+    "abs_pt": 65.33,
+    "dy": -65.33,
+    "size": 10.0,
+    "text": "23"
+   },
+   {
+    "abs_pt": 65.16,
+    "dy": -65.16,
+    "size": 10.0,
+    "text": "22"
+   },
+   {
+    "abs_pt": 64.99,
+    "dy": -64.99,
+    "size": 10.0,
+    "text": "21"
+   },
+   {
+    "abs_pt": 64.97,
+    "dy": -64.97,
+    "size": 10.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 64.82,
+    "dy": -64.82,
+    "size": 10.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 64.8,
+    "dy": -64.8,
+    "size": 10.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 64.8,
+    "dy": -64.8,
+    "size": 12.0,
+    "text": "VERIFICATION"
+   },
+   {
+    "abs_pt": 64.73,
+    "dy": -64.73,
+    "size": 10.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 64.73,
+    "dy": -64.73,
+    "size": 10.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 64.72,
+    "dy": -64.72,
+    "size": 10.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 64.65,
+    "dy": -64.65,
+    "size": 10.0,
+    "text": "19"
+   },
+   {
+    "abs_pt": 64.56,
+    "dy": -64.56,
+    "size": 10.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 64.56,
+    "dy": -64.56,
+    "size": 12.0,
+    "text": "I, ANTHONY R. VELLA, declare under penal"
+   },
+   {
+    "abs_pt": 64.49,
+    "dy": -64.49,
+    "size": 10.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 64.47,
+    "dy": -64.47,
+    "size": 10.0,
+    "text": "18"
+   },
+   {
+    "abs_pt": 64.32,
+    "dy": -64.32,
+    "size": 10.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 64.32,
+    "dy": -64.32,
+    "size": 12.0,
+    "text": "Executed on 11 March 2024, at Chicago, I"
+   },
+   {
+    "abs_pt": 64.3,
+    "dy": -64.3,
+    "size": 10.0,
+    "text": "17"
+   },
+   {
+    "abs_pt": 64.13,
+    "dy": -64.13,
+    "size": 10.0,
+    "text": "16"
+   },
+   {
+    "abs_pt": 64.08,
+    "dy": -64.08,
+    "size": 10.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 64.08,
+    "dy": -64.08,
+    "size": 12.0,
+    "text": "_______________________________"
+   },
+   {
+    "abs_pt": 63.96,
+    "dy": -63.96,
+    "size": 10.0,
+    "text": "15"
+   },
+   {
+    "abs_pt": 63.79,
+    "dy": -63.79,
+    "size": 10.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 63.68,
+    "dy": -63.68,
+    "size": 10.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 63.68,
+    "dy": -63.68,
+    "size": 12.0,
+    "text": "ANTHONY R. VELLA, Plaintiff"
+   },
+   {
+    "abs_pt": 63.61,
+    "dy": -63.61,
+    "size": 10.0,
+    "text": "13"
+   },
+   {
+    "abs_pt": 63.44,
+    "dy": -63.44,
+    "size": 10.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 63.27,
+    "dy": -63.27,
+    "size": 10.0,
+    "text": "11"
+   },
+   {
+    "abs_pt": 63.27,
+    "dy": -63.27,
+    "size": 12.0,
+    "text": "Declarant"
+   },
+   {
+    "abs_pt": 61.06,
+    "dy": -61.06,
+    "size": 12.0,
+    "text": "true and correct to the best of my knowl"
+   },
+   {
+    "abs_pt": 61.05,
+    "dy": -61.05,
+    "size": 12.0,
+    "text": "alleged on information and belief, and a"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 12.0,
+    "text": "Point Logistics, Inc. from 4 April 2019 "
+   }
+  ]
+ },
+ "engine": "689aeca8027c0078",
+ "checks": "410325-1796943504"
 }

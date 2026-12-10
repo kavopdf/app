@@ -1,26 +1,25 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: d0fadd6d2 report 11dec 03:58: stage A, 1 kept attempt (00_page_count), Google refusals 22 -> 21
-date:   2026-12-10T22:26Z
+commit: d0db666d5 gverify: 244 of 244 measured through Google (216 scored, 28 refused); measurement JSON only, gate bypassed per BLOCKERS 09 Dec
+date:   2026-12-10T23:18Z
 
   engine fingerprint : 0dd4278545b68560
   scope of the change: docx, txt   (scope.py: both)
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: no document got worse, and no new one joined the debt
-  docx: 158 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
+  docx: 7 REGRESSION(S)
+    041122-Account_Opening_Form                  98.65 -> -   Google now renders it at 13 pages where the source has 9 - refused, so there is no page the reader can open
+    401_trifold_brochure                         0.03 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
+    80_gstin_pan_cin_ifsc_table                  5.41 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
+    Account_Opening_Form_Fillable_filled         98.65 -> -   Google now renders it at 13 pages where the source has 9 - refused, so there is no page the reader can open
+    Prakashan_Print_Fidelity_Handbook            100.00 -> -   Google now renders it at 15 pages where the source has 10 - refused, so there is no page the reader can open
+    eq-matrix-05                                 23.67 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
+    newspaper-2col-fullwidth-headline            89.20 -> -   Google now renders it at 2 pages where the source has 1 - refused, so there is no page the reader can open
   txt : no document worse than baseline
   debt ratchet: 158 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
   debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  390_wide_data_appendix             3.23 -> 4.84   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
-  debt ratchet: 2 document(s) move the debt and are NOT justified in this commit
-    07_stamp_over_table                      RAISED   2.70 -> 4.05
-    07_stamp_over_table                      DEEPENED 2.70 -> 4.05
-               A stamp may record a new engine. It may not record a new debt: a
-               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
-               commit with the reason, and the level is frozen with --freeze-debt.
+  debt ratchet: 3 movement(s), every one justified in this commit - allowed
 
   google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.

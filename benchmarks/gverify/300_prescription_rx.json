@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T20:56:38",
+ "at": "2026-12-10T23:05:35",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "300_prescription_rx.refused.pdf",
- "engine": "077d6e8750ab51e4",
- "checks": "410325-1796935909"
+ "engine": "689aeca8027c0078",
+ "checks": "410325-1796943504"
 }

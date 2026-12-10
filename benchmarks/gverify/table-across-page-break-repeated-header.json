@@ -2,7 +2,7 @@
  "name": "table-across-page-break-repeated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T21:07:52",
+ "at": "2026-12-10T23:17:37",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -293,6 +293,6 @@
    }
   ]
  },
- "engine": "077d6e8750ab51e4",
- "checks": "410325-1796935909"
+ "engine": "689aeca8027c0078",
+ "checks": "410325-1796943504"
 }

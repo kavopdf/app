@@ -2,7 +2,7 @@
  "name": "product-catalogue-code-left-price-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T21:06:41",
+ "at": "2026-12-10T23:16:30",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -274,6 +274,6 @@
    }
   ]
  },
- "engine": "077d6e8750ab51e4",
- "checks": "410325-1796935909"
+ "engine": "689aeca8027c0078",
+ "checks": "410325-1796943504"
 }
