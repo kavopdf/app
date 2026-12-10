@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "relay: building HEAD engine to measure the surplus sheet",
-  "fixer_doing_since": 1796896326.0371633,
   "fixer_engine_at_claim": "ffa0440e3",
-  "fixer_last_beat": 1796896326.0371635,
-  "fixer_started": 1796891263.0287364,
+  "fixer_last_beat": 1796896479.2620606,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
