@@ -111,10 +111,22 @@ refusals were real. They are. Also unlanded: nothing. In hand: nothing.
 
 ## A pre-existing gate failure the next run must know about
 
-`bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` **FAILS on the unmodified tree** (exit 1), on
-`checkbox-acroform-08`: `[t08] population 10 -> 8 (fewer partners can be judged); lines in order 10 -> 8`.
-No engine source and no txt source was changed by this run (`git status` carries only measurement records and run
-state), so this is a discrepancy between the txt corpus built in the pod and the gate's baseline, not a
-regression from a patch. It still blocks the txt leg of any patch: the gate will refuse a change for a reason
-that predates it. Diagnose the population 10 -> 8 before attempting to land anything else, or a legitimate docx
-patch will be rejected for a txt failure it did not cause.
+`bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` **FAILS on the unmodified tree** (exit 1, run twice, both times),
+on three documents, over four check rows. Every row still reads pass or abstain in both the baseline and the run -
+what shrank is the number of items the check could judge, and the gate treats a shrinking population as a failure
+so a patch cannot quietly stop judging what it used to fail:
+
+```
+601_fillable_admission_form          t08  18 -> 17   (source 18/txt 18 -> 17/17, pass -> pass)
+Account_Opening_Form_Fillable_filled t02 532 -> 527  (source 532/txt 0 -> 527/0, abstain -> abstain)
+Account_Opening_Form_Fillable_filled t08 264 -> 261  (source 264/txt 264 -> 261/261, pass -> pass)
+checkbox-acroform-08                 t08  10 -> 8    (source 10/txt 10 -> 8/8, pass -> pass)
+```
+
+All three are fillable-form documents and every failing metric is `t02` (pairs) or `t08` (lines in order). No engine
+source and no txt source was changed by this run - `git status` before the commit carried only measurement records
+and run state - and `regress.py --check` (a different checker, run post-commit) prints `txt : no document worse than
+baseline`. So the two txt checkers disagree about the same corpus: regress.py says the txt leg is unchanged,
+regress-txt-gate.sh says three documents judge fewer items than its baseline. Until that is resolved, the txt gate
+will refuse a legitimate docx patch for a reason that predates it, and the next run should compare
+`tools/p2w-bench/txt/STATE-TXT.json` and the gate baseline for these three documents BEFORE it starts measuring.
