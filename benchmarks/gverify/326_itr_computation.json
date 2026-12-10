@@ -1,19 +1,279 @@
 {
  "name": "326_itr_computation",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:02:50",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 18,
-   "chars": 83,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:15:52",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "60_text_column_right_edge",
+  "63_table_rows"
  ],
- "export": "326_itr_computation.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 88.1,
+  "worst_dy": 176.5,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 73,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 73,
+    "n_out": 71,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 176.52,
+    "worst_over_tolerance": 63.04
+   }
+  ],
+  "n_out": 71,
+  "out_runs": [
+   {
+    "abs_pt": 176.52,
+    "dy": 176.52,
+    "size": 8.0,
+    "text": "3,00,000"
+   },
+   {
+    "abs_pt": 142.04,
+    "dy": 142.04,
+    "size": 8.0,
+    "text": "3,00,000"
+   },
+   {
+    "abs_pt": 141.05,
+    "dy": 141.05,
+    "size": 8.5,
+    "text": "Place: Bengaluru    Date: 18-03-2024"
+   },
+   {
+    "abs_pt": 141.05,
+    "dy": 141.05,
+    "size": 8.5,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 138.06,
+    "dy": 138.06,
+    "size": 8.5,
+    "text": "and complete and that the amount of tota"
+   },
+   {
+    "abs_pt": 137.58,
+    "dy": 137.58,
+    "size": 8.5,
+    "text": "I, ANANYA RAO, solemnly declare that to "
+   },
+   {
+    "abs_pt": 137.49,
+    "dy": 137.49,
+    "size": 8.0,
+    "text": "Verification"
+   },
+   {
+    "abs_pt": 135.9,
+    "dy": 135.9,
+    "size": 8.0,
+    "text": "Total tax payable"
+   },
+   {
+    "abs_pt": 135.9,
+    "dy": 135.9,
+    "size": 8.0,
+    "text": "1,89,384"
+   },
+   {
+    "abs_pt": 131.67,
+    "dy": 131.67,
+    "size": 8.0,
+    "text": "Health and education cess @ 4%"
+   },
+   {
+    "abs_pt": 131.67,
+    "dy": 131.67,
+    "size": 8.0,
+    "text": "7,284"
+   },
+   {
+    "abs_pt": 127.45,
+    "dy": 127.45,
+    "size": 8.0,
+    "text": "Tax before cess"
+   },
+   {
+    "abs_pt": 127.45,
+    "dy": 127.45,
+    "size": 8.0,
+    "text": "1,82,100"
+   },
+   {
+    "abs_pt": 126.99,
+    "dy": 126.99,
+    "size": 8.0,
+    "text": "Above 15,00,000"
+   },
+   {
+    "abs_pt": 126.99,
+    "dy": 126.99,
+    "size": 8.0,
+    "text": "30%"
+   },
+   {
+    "abs_pt": 126.99,
+    "dy": 126.99,
+    "size": 8.0,
+    "text": "1,07,000"
+   },
+   {
+    "abs_pt": 126.99,
+    "dy": 126.99,
+    "size": 8.0,
+    "text": "32,100"
+   },
+   {
+    "abs_pt": 120.52,
+    "dy": 120.52,
+    "size": 8.0,
+    "text": "12,00,001 to 15,00,000"
+   },
+   {
+    "abs_pt": 120.52,
+    "dy": 120.52,
+    "size": 8.0,
+    "text": "20%"
+   },
+   {
+    "abs_pt": 120.52,
+    "dy": 120.52,
+    "size": 8.0,
+    "text": "60,000"
+   },
+   {
+    "abs_pt": 114.04,
+    "dy": 114.04,
+    "size": 8.0,
+    "text": "9,00,001 to 12,00,000"
+   },
+   {
+    "abs_pt": 114.04,
+    "dy": 114.04,
+    "size": 8.0,
+    "text": "15%"
+   },
+   {
+    "abs_pt": 114.04,
+    "dy": 114.04,
+    "size": 8.0,
+    "text": "45,000"
+   },
+   {
+    "abs_pt": 112.92,
+    "dy": 112.92,
+    "size": 8.0,
+    "text": "VI-A"
+   },
+   {
+    "abs_pt": 107.57,
+    "dy": 107.57,
+    "size": 8.0,
+    "text": "6,00,001 to 9,00,000"
+   },
+   {
+    "abs_pt": 107.57,
+    "dy": 107.57,
+    "size": 8.0,
+    "text": "10%"
+   },
+   {
+    "abs_pt": 107.57,
+    "dy": 107.57,
+    "size": 8.0,
+    "text": "3,00,000"
+   },
+   {
+    "abs_pt": 107.57,
+    "dy": 107.57,
+    "size": 8.0,
+    "text": "30,000"
+   },
+   {
+    "abs_pt": 101.1,
+    "dy": 101.1,
+    "size": 8.0,
+    "text": "3,00,001 to 6,00,000"
+   },
+   {
+    "abs_pt": 101.1,
+    "dy": 101.1,
+    "size": 8.0,
+    "text": "5%"
+   },
+   {
+    "abs_pt": 101.1,
+    "dy": 101.1,
+    "size": 8.0,
+    "text": "15,000"
+   },
+   {
+    "abs_pt": 94.63,
+    "dy": 94.63,
+    "size": 8.0,
+    "text": "Up to 3,00,000"
+   },
+   {
+    "abs_pt": 94.63,
+    "dy": 94.63,
+    "size": 8.0,
+    "text": "Nil"
+   },
+   {
+    "abs_pt": 94.63,
+    "dy": 94.63,
+    "size": 8.0,
+    "text": "0"
+   },
+   {
+    "abs_pt": 88.15,
+    "dy": 88.15,
+    "size": 8.0,
+    "text": "Slab"
+   },
+   {
+    "abs_pt": 88.15,
+    "dy": 88.15,
+    "size": 8.0,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 88.15,
+    "dy": 88.15,
+    "size": 8.0,
+    "text": "Taxable amount"
+   },
+   {
+    "abs_pt": 88.15,
+    "dy": 88.15,
+    "size": 8.0,
+    "text": "Tax"
+   },
+   {
+    "abs_pt": 78.96,
+    "dy": 78.96,
+    "size": 8.0,
+    "text": "Total income"
+   },
+   {
+    "abs_pt": 78.96,
+    "dy": 78.96,
+    "size": 8.0,
+    "text": "16,07,000"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

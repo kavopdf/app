@@ -1,19 +1,193 @@
 {
  "name": "25_signature_block_underscores_txtpos",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:02:38",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 59,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:15:32",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
  ],
- "export": "25_signature_block_underscores_txtpos.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 11.8,
+  "worst_dy": 74.3,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 39,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 39,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 74.26,
+    "worst_over_tolerance": 24.96
+   }
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 74.26,
+    "dy": 74.26,
+    "size": 8.5,
+    "text": "Place: Erode"
+   },
+   {
+    "abs_pt": 74.26,
+    "dy": 74.26,
+    "size": 8.5,
+    "text": "Place: Coimbatore"
+   },
+   {
+    "abs_pt": 71.63,
+    "dy": 71.63,
+    "size": 8.5,
+    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
+   },
+   {
+    "abs_pt": 71.52,
+    "dy": 71.52,
+    "size": 9.0,
+    "text": "______________________________"
+   },
+   {
+    "abs_pt": 67.78,
+    "dy": 67.78,
+    "size": 8.5,
+    "text": "Date: 28-08-2025"
+   },
+   {
+    "abs_pt": 67.78,
+    "dy": 67.78,
+    "size": 8.5,
+    "text": "Date: 28-08-2025"
+   },
+   {
+    "abs_pt": 61.31,
+    "dy": 61.31,
+    "size": 8.5,
+    "text": "Name: R. Sundaram"
+   },
+   {
+    "abs_pt": 61.31,
+    "dy": 61.31,
+    "size": 8.5,
+    "text": "Name: S. Prakash"
+   },
+   {
+    "abs_pt": 58.83,
+    "dy": 58.83,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 58.83,
+    "dy": 58.83,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 48.84,
+    "dy": 48.84,
+    "size": 10.0,
+    "text": "________________________________________"
+   },
+   {
+    "abs_pt": 48.84,
+    "dy": 48.84,
+    "size": 10.0,
+    "text": "________________________________________"
+   },
+   {
+    "abs_pt": 13.67,
+    "dy": 13.67,
+    "size": 9.5,
+    "text": "Calendering and rolling"
+   },
+   {
+    "abs_pt": 13.67,
+    "dy": 13.67,
+    "size": 9.5,
+    "text": "0.95"
+   },
+   {
+    "abs_pt": 13.11,
+    "dy": 13.11,
+    "size": 9.5,
+    "text": "For SRI LAKSHMI FABRICS"
+   },
+   {
+    "abs_pt": 13.11,
+    "dy": 13.11,
+    "size": 9.5,
+    "text": "For KAVERI TEXTILES"
+   },
+   {
+    "abs_pt": 12.25,
+    "dy": 12.25,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
+   },
+   {
+    "abs_pt": 12.25,
+    "dy": 12.25,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 11.75,
+    "dy": 11.75,
+    "size": 9.5,
+    "text": "Stentering and finishing"
+   },
+   {
+    "abs_pt": 11.75,
+    "dy": 11.75,
+    "size": 9.5,
+    "text": "1.85"
+   },
+   {
+    "abs_pt": 9.82,
+    "dy": 9.82,
+    "size": 9.5,
+    "text": "Reactive dyeing, dark shade"
+   },
+   {
+    "abs_pt": 9.82,
+    "dy": 9.82,
+    "size": 9.5,
+    "text": "9.85"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 9.5,
+    "text": "Reactive dyeing, medium shade"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 9.5,
+    "text": "8.60"
+   },
+   {
+    "abs_pt": 5.98,
+    "dy": 5.98,
+    "size": 9.5,
+    "text": "Desizing and scouring"
+   },
+   {
+    "abs_pt": 5.98,
+    "dy": 5.98,
+    "size": 9.5,
+    "text": "2.40"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

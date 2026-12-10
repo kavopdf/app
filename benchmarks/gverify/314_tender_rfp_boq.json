@@ -1,19 +1,280 @@
 {
  "name": "314_tender_rfp_boq",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:02:46",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 81,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:15:44",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "42_justification_edges",
+  "60_text_column_right_edge",
+  "63_table_rows"
  ],
- "export": "314_tender_rfp_boq.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 76.7,
+  "worst_dy": 122.3,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 78,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 78,
+    "n_out": 72,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 122.34,
+    "worst_over_tolerance": 46.61
+   }
+  ],
+  "n_out": 72,
+  "out_runs": [
+   {
+    "abs_pt": 122.34,
+    "dy": 122.34,
+    "size": 7.5,
+    "text": "Grand total"
+   },
+   {
+    "abs_pt": 122.34,
+    "dy": 122.34,
+    "size": 7.5,
+    "text": "9,90,84,128"
+   },
+   {
+    "abs_pt": 121.34,
+    "dy": 121.34,
+    "size": 9.0,
+    "text": "employer reserves the right to accept or"
+   },
+   {
+    "abs_pt": 120.89,
+    "dy": 120.89,
+    "size": 9.0,
+    "text": "Cover 2 shall contain only the priced bi"
+   },
+   {
+    "abs_pt": 120.44,
+    "dy": 120.44,
+    "size": 9.0,
+    "text": "Bids must be submitted in two covers. Co"
+   },
+   {
+    "abs_pt": 120.36,
+    "dy": 120.36,
+    "size": 8.5,
+    "text": "3. INSTRUCTIONS TO BIDDERS"
+   },
+   {
+    "abs_pt": 117.45,
+    "dy": 117.45,
+    "size": 7.5,
+    "text": "lot"
+   },
+   {
+    "abs_pt": 117.45,
+    "dy": 117.45,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 116.63,
+    "dy": 116.63,
+    "size": 7.5,
+    "text": "GST @ 18%"
+   },
+   {
+    "abs_pt": 116.63,
+    "dy": 116.63,
+    "size": 7.5,
+    "text": "1,51,14,528"
+   },
+   {
+    "abs_pt": 110.91,
+    "dy": 110.91,
+    "size": 7.5,
+    "text": "Sub-total"
+   },
+   {
+    "abs_pt": 110.91,
+    "dy": 110.91,
+    "size": 7.5,
+    "text": "8,39,69,600"
+   },
+   {
+    "abs_pt": 109.59,
+    "dy": 109.59,
+    "size": 7.5,
+    "text": "cum"
+   },
+   {
+    "abs_pt": 106.02,
+    "dy": 106.02,
+    "size": 7.5,
+    "text": "sqm"
+   },
+   {
+    "abs_pt": 102.45,
+    "dy": 102.45,
+    "size": 7.5,
+    "text": "7"
+   },
+   {
+    "abs_pt": 102.45,
+    "dy": 102.45,
+    "size": 7.5,
+    "text": "Electrical: LT panels, cabling, lighting"
+   },
+   {
+    "abs_pt": 102.45,
+    "dy": 102.45,
+    "size": 7.5,
+    "text": "1,18,00,000"
+   },
+   {
+    "abs_pt": 102.45,
+    "dy": 102.45,
+    "size": 7.5,
+    "text": "1,18,00,000"
+   },
+   {
+    "abs_pt": 96.74,
+    "dy": 96.74,
+    "size": 7.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 96.74,
+    "dy": 96.74,
+    "size": 7.5,
+    "text": "Firefighting: hydrant, sprinkler, pump r"
+   },
+   {
+    "abs_pt": 96.74,
+    "dy": 96.74,
+    "size": 7.5,
+    "text": "1,42,00,000"
+   },
+   {
+    "abs_pt": 96.74,
+    "dy": 96.74,
+    "size": 7.5,
+    "text": "1,42,00,000"
+   },
+   {
+    "abs_pt": 91.02,
+    "dy": 91.02,
+    "size": 7.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 91.02,
+    "dy": 91.02,
+    "size": 7.5,
+    "text": "Trimix flooring 150 mm with hardener"
+   },
+   {
+    "abs_pt": 91.02,
+    "dy": 91.02,
+    "size": 7.5,
+    "text": "8,400"
+   },
+   {
+    "abs_pt": 91.02,
+    "dy": 91.02,
+    "size": 7.5,
+    "text": "1,180.00"
+   },
+   {
+    "abs_pt": 91.02,
+    "dy": 91.02,
+    "size": 7.5,
+    "text": "99,12,000"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 7.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 7.5,
+    "text": "PEB structure including sheeting"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 7.5,
+    "text": "9,600"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 7.5,
+    "text": "2,140.00"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 7.5,
+    "text": "2,05,44,000"
+   },
+   {
+    "abs_pt": 81.74,
+    "dy": 81.74,
+    "size": 7.5,
+    "text": "lot"
+   },
+   {
+    "abs_pt": 81.74,
+    "dy": 81.74,
+    "size": 7.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 79.59,
+    "dy": 79.59,
+    "size": 7.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 79.59,
+    "dy": 79.59,
+    "size": 7.5,
+    "text": "RCC M25 in foundations and columns"
+   },
+   {
+    "abs_pt": 79.59,
+    "dy": 79.59,
+    "size": 7.5,
+    "text": "2,240"
+   },
+   {
+    "abs_pt": 79.59,
+    "dy": 79.59,
+    "size": 7.5,
+    "text": "7,850.00"
+   },
+   {
+    "abs_pt": 79.59,
+    "dy": 79.59,
+    "size": 7.5,
+    "text": "1,75,84,000"
+   },
+   {
+    "abs_pt": 73.88,
+    "dy": 73.88,
+    "size": 7.5,
+    "text": "2"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

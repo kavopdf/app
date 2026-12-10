@@ -1,12 +1,46 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: cd0d00e9e p2w fixer 09dec 22:53: the ladder squeezed the layout the page had just refused
-date:   2026-12-09T18:09Z
+commit: 3cc48318a gverify: 60 more documents measured through Google on the tree engine
+date:   2026-12-10T04:16Z
 
-  conflict markers: 1 tracked file(s) carry a committed merge marker
-    tools/p2w-bench/ROUND.json                           line 21
-             A marker makes a .jsonl invalid and a .json unparseable, and the
-             state files it lands in are what every other tool reads.
-             Resolve the conflict and keep BOTH sides - never pick one.
-  REFUSED. A committed conflict marker is a regression.
+  engine fingerprint : d4dcc6c496448d24
+  scope of the change: docx, txt   (scope.py: both)
+  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  docx: no document got worse, and no new one joined the debt
+  docx: 156 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
+        baseline - frozen, not forgiven: the table may pay that debt down,
+        never up, and the freeze does not move when the table does
+  txt : no document worse than baseline
+  debt ratchet: 156 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
+  debt: JUSTIFIED  07_stamp_over_table                2.70 -> 4.05   DEEPENED   (09 Dec, gverify (freeze): the level is frozen at the value m)
+  debt: JUSTIFIED  10_stamp_as_image                  5.90 -> 15.76   DEEPENED   ()
+  debt: JUSTIFIED  14_stamp_chars_positioned_td       5.08 -> 6.84   DEEPENED   ()
+  debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   ()
+  debt: JUSTIFIED  33_sans_nondefault_body            10.73 -> 41.24   DEEPENED   ()
+  debt: JUSTIFIED  351_omr_answer_sheet               0.01 -> 0.98   DEEPENED   ()
+  debt: JUSTIFIED  35_four_typefaces_one_page         9.10 -> 9.53   DEEPENED   ()
+  debt: JUSTIFIED  365_recipe_card                    13.84 -> 14.75   DEEPENED   ()
+  debt: JUSTIFIED  390_wide_data_appendix             3.23 -> 4.84   DEEPENED   ()
+  debt: JUSTIFIED  50_invoice_coloured_total_row      0.09 -> 0.10   DEEPENED   ()
+  debt: JUSTIFIED  56_table_indented_from_margin      7.82 -> 12.08   DEEPENED   ()
+  debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   ()
+  debt: JUSTIFIED  72_bank_statement_no_rules_right_a 0.16 -> 0.23   DEEPENED   ()
+  debt: JUSTIFIED  73_marksheet_subject_marks_grade   0.41 -> 0.42   DEEPENED   ()
+  debt: JUSTIFIED  74_balance_sheet_indented_subitems 0.17 -> 0.23   DEEPENED   ()
+  debt: JUSTIFIED  balance-sheet-two-columns-of-figur 1.61 -> 2.32   DEEPENED   ()
+  debt: JUSTIFIED  marksheet-subject-left-marks-right 16.80 -> 30.59   DEEPENED   (09 Dec, gverify (freeze): 10.71 -> 16.80 measured on the tre)
+  debt: JUSTIFIED  mobile-bill                        20.22 -> 29.56   DEEPENED   ()
+  debt: JUSTIFIED  question-paper-marks-right-margin  0.62 -> 13.49   DEEPENED   ()
+  debt ratchet: 3 document(s) move the debt and are NOT justified in this commit
+    03_stamp_vertical_90deg                  DEEPENED 22.32 -> 22.80
+    22_invoice_four_columns_txtpos           DEEPENED 0.01 -> 0.32
+    326_itr_computation                      DEEPENED 3.81 -> 4.03
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
+
+  google-safe : no construct Google ignores has spread
+  REFUSED. This commit would land a regression or an unmeasured engine.
+  There is no override. Fix the change or revert it.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

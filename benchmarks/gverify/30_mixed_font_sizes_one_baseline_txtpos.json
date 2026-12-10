@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T01:43:45",
+ "at": "2026-12-10T04:15:37",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "30_mixed_font_sizes_one_baseline_txtpos.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796865709"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

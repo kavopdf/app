@@ -1,19 +1,276 @@
 {
  "name": "22_invoice_four_columns_txtpos",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:02:37",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 12,
-   "chars": 71,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:15:31",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "22_invoice_four_columns_txtpos.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 21.7,
+  "worst_dy": 108.3,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 71,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 71,
+    "n_out": 65,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 108.32,
+    "worst_over_tolerance": 38.69
+   }
+  ],
+  "n_out": 65,
+  "out_runs": [
+   {
+    "abs_pt": 108.32,
+    "dy": -108.32,
+    "size": 8.0,
+    "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
+   },
+   {
+    "abs_pt": 108.32,
+    "dy": -108.32,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 71.12,
+    "dy": 71.12,
+    "size": 9.5,
+    "text": "19,689.30"
+   },
+   {
+    "abs_pt": 53.25,
+    "dy": 53.25,
+    "size": 9.5,
+    "text": "Invoice total"
+   },
+   {
+    "abs_pt": 53.25,
+    "dy": 53.25,
+    "size": 9.5,
+    "text": "2,58,148.60"
+   },
+   {
+    "abs_pt": 53.12,
+    "dy": 53.12,
+    "size": 9.5,
+    "text": "SGST @ 9%"
+   },
+   {
+    "abs_pt": 50.56,
+    "dy": 50.56,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 50.54,
+    "dy": 50.54,
+    "size": 8.5,
+    "text": "Amount in words: Rupees Two Lakh Seventy"
+   },
+   {
+    "abs_pt": 50.43,
+    "dy": 50.43,
+    "size": 9.0,
+    "text": "For DECCAN OFFICE SUPPLIES"
+   },
+   {
+    "abs_pt": 46.3,
+    "dy": 46.3,
+    "size": 9.5,
+    "text": "CGST @ 9%"
+   },
+   {
+    "abs_pt": 39.47,
+    "dy": 39.47,
+    "size": 9.5,
+    "text": "Taxable value"
+   },
+   {
+    "abs_pt": 39.47,
+    "dy": 39.47,
+    "size": 9.5,
+    "text": "2,18,770.00"
+   },
+   {
+    "abs_pt": 32.77,
+    "dy": 32.77,
+    "size": 9.0,
+    "text": "Certificate folder, leatherette, A4"
+   },
+   {
+    "abs_pt": 32.77,
+    "dy": 32.77,
+    "size": 9.0,
+    "text": "400"
+   },
+   {
+    "abs_pt": 32.77,
+    "dy": 32.77,
+    "size": 9.0,
+    "text": "96.00"
+   },
+   {
+    "abs_pt": 32.77,
+    "dy": 32.77,
+    "size": 9.0,
+    "text": "38,400.00"
+   },
+   {
+    "abs_pt": 31.17,
+    "dy": 31.17,
+    "size": 9.0,
+    "text": "Dust free chalk, box of fifty pieces"
+   },
+   {
+    "abs_pt": 31.17,
+    "dy": 31.17,
+    "size": 9.0,
+    "text": "90"
+   },
+   {
+    "abs_pt": 31.17,
+    "dy": 31.17,
+    "size": 9.0,
+    "text": "58.00"
+   },
+   {
+    "abs_pt": 31.17,
+    "dy": 31.17,
+    "size": 9.0,
+    "text": "5,220.00"
+   },
+   {
+    "abs_pt": 28.3,
+    "dy": 28.3,
+    "size": 9.5,
+    "text": "19,689.30"
+   },
+   {
+    "abs_pt": 25.12,
+    "dy": 25.12,
+    "size": 9.0,
+    "text": "Cartridge for laser printer, black"
+   },
+   {
+    "abs_pt": 25.12,
+    "dy": 25.12,
+    "size": 9.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 25.12,
+    "dy": 25.12,
+    "size": 9.0,
+    "text": "1,840.00"
+   },
+   {
+    "abs_pt": 25.12,
+    "dy": 25.12,
+    "size": 9.0,
+    "text": "22,080.00"
+   },
+   {
+    "abs_pt": 24.28,
+    "dy": 24.28,
+    "size": 9.0,
+    "text": "Transparent tape, 24 mm x 65 m"
+   },
+   {
+    "abs_pt": 24.28,
+    "dy": 24.28,
+    "size": 9.0,
+    "text": "240"
+   },
+   {
+    "abs_pt": 24.28,
+    "dy": 24.28,
+    "size": 9.0,
+    "text": "42.00"
+   },
+   {
+    "abs_pt": 24.28,
+    "dy": 24.28,
+    "size": 9.0,
+    "text": "10,080.00"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 9.0,
+    "text": "Self adhesive label sheet, A4, pack of t"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 9.0,
+    "text": "80"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 9.0,
+    "text": "176.00"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 9.0,
+    "text": "14,080.00"
+   },
+   {
+    "abs_pt": 22.58,
+    "dy": 22.58,
+    "size": 9.0,
+    "text": "Stapler with 24/6 pins, heavy duty"
+   },
+   {
+    "abs_pt": 22.58,
+    "dy": 22.58,
+    "size": 9.0,
+    "text": "45"
+   },
+   {
+    "abs_pt": 22.58,
+    "dy": 22.58,
+    "size": 9.0,
+    "text": "268.00"
+   },
+   {
+    "abs_pt": 22.58,
+    "dy": 22.58,
+    "size": 9.0,
+    "text": "12,060.00"
+   },
+   {
+    "abs_pt": 21.73,
+    "dy": 21.73,
+    "size": 9.0,
+    "text": "Box file with lever arch, laminated"
+   },
+   {
+    "abs_pt": 21.73,
+    "dy": 21.73,
+    "size": 9.0,
+    "text": "200"
+   },
+   {
+    "abs_pt": 21.73,
+    "dy": 21.73,
+    "size": 9.0,
+    "text": "124.50"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

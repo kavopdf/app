@@ -1,19 +1,283 @@
 {
  "name": "03_stamp_vertical_90deg",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T01:43:45",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 18,
-   "chars": 83,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:12:30",
+ "passed": 36,
+ "total": 44,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "59_shape_anchor",
+  "62_table_columns",
+  "63_table_rows"
  ],
- "export": "03_stamp_vertical_90deg.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796865709"
+ "displacement": {
+  "med_dy": 56.7,
+  "worst_dy": 203.5,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 95,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 95,
+    "n_out": 93,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 203.48,
+    "worst_over_tolerance": 72.67
+   }
+  ],
+  "n_out": 93,
+  "out_runs": [
+   {
+    "abs_pt": 203.48,
+    "dy": 203.48,
+    "size": 8.0,
+    "text": "UPI"
+   },
+   {
+    "abs_pt": 101.72,
+    "dy": -101.72,
+    "size": 8.0,
+    "text": "Nagar Urban Co-operative Bank Ltd  \u2022  A/"
+   },
+   {
+    "abs_pt": 101.72,
+    "dy": -101.72,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 86.02,
+    "dy": 86.02,
+    "size": 8.0,
+    "text": "1,60,412.55"
+   },
+   {
+    "abs_pt": 70.52,
+    "dy": 70.52,
+    "size": 8.0,
+    "text": "30-06-2025"
+   },
+   {
+    "abs_pt": 70.52,
+    "dy": 70.52,
+    "size": 8.0,
+    "text": "C/F \u2014 Closing Balance"
+   },
+   {
+    "abs_pt": 68.32,
+    "dy": 68.32,
+    "size": 8.0,
+    "text": "21-06-2025"
+   },
+   {
+    "abs_pt": 68.32,
+    "dy": 68.32,
+    "size": 8.0,
+    "text": "SI \u2014 LIC OF INDIA PREMIUM"
+   },
+   {
+    "abs_pt": 68.32,
+    "dy": 68.32,
+    "size": 8.0,
+    "text": "SI"
+   },
+   {
+    "abs_pt": 68.32,
+    "dy": 68.32,
+    "size": 8.0,
+    "text": "3,174.00"
+   },
+   {
+    "abs_pt": 67.64,
+    "dy": 67.64,
+    "size": 7.5,
+    "text": "This is a system generated statement. Pl"
+   },
+   {
+    "abs_pt": 67.61,
+    "dy": 67.61,
+    "size": 7.5,
+    "text": "Interest credited during the period: Rs."
+   },
+   {
+    "abs_pt": 66.87,
+    "dy": 66.87,
+    "size": 8.0,
+    "text": "12-06-2025"
+   },
+   {
+    "abs_pt": 66.87,
+    "dy": 66.87,
+    "size": 8.0,
+    "text": "ATM WDL \u2014 GANDHI BAZAAR"
+   },
+   {
+    "abs_pt": 66.87,
+    "dy": 66.87,
+    "size": 8.0,
+    "text": "ATM"
+   },
+   {
+    "abs_pt": 66.87,
+    "dy": 66.87,
+    "size": 8.0,
+    "text": "15,000.00"
+   },
+   {
+    "abs_pt": 66.87,
+    "dy": 66.87,
+    "size": 8.0,
+    "text": "1,63,586.55"
+   },
+   {
+    "abs_pt": 65.42,
+    "dy": 65.42,
+    "size": 8.0,
+    "text": "03-06-2025"
+   },
+   {
+    "abs_pt": 65.42,
+    "dy": 65.42,
+    "size": 8.0,
+    "text": "NEFT CR \u2014 RENT FROM TENANT"
+   },
+   {
+    "abs_pt": 65.42,
+    "dy": 65.42,
+    "size": 8.0,
+    "text": "NEFT"
+   },
+   {
+    "abs_pt": 65.42,
+    "dy": 65.42,
+    "size": 8.0,
+    "text": "18,000.00"
+   },
+   {
+    "abs_pt": 65.42,
+    "dy": 65.42,
+    "size": 8.0,
+    "text": "1,78,586.55"
+   },
+   {
+    "abs_pt": 63.98,
+    "dy": 63.98,
+    "size": 8.0,
+    "text": "28-05-2025"
+   },
+   {
+    "abs_pt": 63.98,
+    "dy": 63.98,
+    "size": 8.0,
+    "text": "UPI/DR/AMAZON PAY INDIA"
+   },
+   {
+    "abs_pt": 63.98,
+    "dy": 63.98,
+    "size": 8.0,
+    "text": "1,299.00"
+   },
+   {
+    "abs_pt": 63.98,
+    "dy": 63.98,
+    "size": 8.0,
+    "text": "1,60,586.55"
+   },
+   {
+    "abs_pt": 62.53,
+    "dy": 62.53,
+    "size": 8.0,
+    "text": "15-05-2025"
+   },
+   {
+    "abs_pt": 62.53,
+    "dy": 62.53,
+    "size": 8.0,
+    "text": "TD RENEWAL \u2014 INT CREDIT"
+   },
+   {
+    "abs_pt": 62.53,
+    "dy": 62.53,
+    "size": 8.0,
+    "text": "TD"
+   },
+   {
+    "abs_pt": 62.53,
+    "dy": 62.53,
+    "size": 8.0,
+    "text": "6,180.00"
+   },
+   {
+    "abs_pt": 62.53,
+    "dy": 62.53,
+    "size": 8.0,
+    "text": "1,61,885.55"
+   },
+   {
+    "abs_pt": 61.08,
+    "dy": 61.08,
+    "size": 8.0,
+    "text": "09-05-2025"
+   },
+   {
+    "abs_pt": 61.08,
+    "dy": 61.08,
+    "size": 8.0,
+    "text": "ECS DR \u2014 KAVERI GRAMEENA BANK EMI"
+   },
+   {
+    "abs_pt": 61.08,
+    "dy": 61.08,
+    "size": 8.0,
+    "text": "ECS"
+   },
+   {
+    "abs_pt": 61.08,
+    "dy": 61.08,
+    "size": 8.0,
+    "text": "7,442.00"
+   },
+   {
+    "abs_pt": 61.08,
+    "dy": 61.08,
+    "size": 8.0,
+    "text": "1,55,705.55"
+   },
+   {
+    "abs_pt": 59.63,
+    "dy": 59.63,
+    "size": 8.0,
+    "text": "02-05-2025"
+   },
+   {
+    "abs_pt": 59.63,
+    "dy": 59.63,
+    "size": 8.0,
+    "text": "UPI/DR/BESCOM ELECTRICITY"
+   },
+   {
+    "abs_pt": 59.63,
+    "dy": 59.63,
+    "size": 8.0,
+    "text": "2,840.00"
+   },
+   {
+    "abs_pt": 59.63,
+    "dy": 59.63,
+    "size": 8.0,
+    "text": "1,63,147.55"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

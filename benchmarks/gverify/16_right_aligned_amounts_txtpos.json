@@ -1,19 +1,276 @@
 {
  "name": "16_right_aligned_amounts_txtpos",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T01:43:45",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 15,
-   "chars": 61,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:15:28",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "16_right_aligned_amounts_txtpos.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796865709"
+ "displacement": {
+  "med_dy": 31.4,
+  "worst_dy": 84.0,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 64,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 64,
+    "n_out": 60,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 84.02,
+    "worst_over_tolerance": 30.01
+   }
+  ],
+  "n_out": 60,
+  "out_runs": [
+   {
+    "abs_pt": 84.02,
+    "dy": -84.02,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Ledger 2025-26 Q"
+   },
+   {
+    "abs_pt": 84.02,
+    "dy": -84.02,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 61.5,
+    "dy": 61.5,
+    "size": 9.0,
+    "text": "1,47,264.95"
+   },
+   {
+    "abs_pt": 42.5,
+    "dy": 42.5,
+    "size": 9.0,
+    "text": "30-06-2025"
+   },
+   {
+    "abs_pt": 42.5,
+    "dy": 42.5,
+    "size": 9.0,
+    "text": "Closing balance c/f"
+   },
+   {
+    "abs_pt": 41.75,
+    "dy": 41.75,
+    "size": 8.5,
+    "text": "Prepared by: Accounts Section"
+   },
+   {
+    "abs_pt": 41.75,
+    "dy": 41.75,
+    "size": 8.5,
+    "text": "Verified: R. Sundaram"
+   },
+   {
+    "abs_pt": 41.65,
+    "dy": 41.65,
+    "size": 9.0,
+    "text": "24-06-2025"
+   },
+   {
+    "abs_pt": 41.65,
+    "dy": 41.65,
+    "size": 9.0,
+    "text": "Invoice KT/JW/2025/1290 \u2014 finishing"
+   },
+   {
+    "abs_pt": 41.65,
+    "dy": 41.65,
+    "size": 9.0,
+    "text": "26,870.00"
+   },
+   {
+    "abs_pt": 40.8,
+    "dy": 40.8,
+    "size": 9.0,
+    "text": "15-06-2025"
+   },
+   {
+    "abs_pt": 40.8,
+    "dy": 40.8,
+    "size": 9.0,
+    "text": "Debit note DN/2025/044 \u2014 shade rejection"
+   },
+   {
+    "abs_pt": 40.8,
+    "dy": 40.8,
+    "size": 9.0,
+    "text": "8,460.00"
+   },
+   {
+    "abs_pt": 40.8,
+    "dy": 40.8,
+    "size": 9.0,
+    "text": "1,20,394.95"
+   },
+   {
+    "abs_pt": 39.95,
+    "dy": 39.95,
+    "size": 9.0,
+    "text": "07-06-2025"
+   },
+   {
+    "abs_pt": 39.95,
+    "dy": 39.95,
+    "size": 9.0,
+    "text": "Invoice KT/JW/2025/1251 \u2014 dyeing charges"
+   },
+   {
+    "abs_pt": 39.95,
+    "dy": 39.95,
+    "size": 9.0,
+    "text": "73,450.00"
+   },
+   {
+    "abs_pt": 39.95,
+    "dy": 39.95,
+    "size": 9.0,
+    "text": "1,28,854.95"
+   },
+   {
+    "abs_pt": 39.1,
+    "dy": 39.1,
+    "size": 9.0,
+    "text": "29-05-2025"
+   },
+   {
+    "abs_pt": 39.1,
+    "dy": 39.1,
+    "size": 9.0,
+    "text": "RTGS received"
+   },
+   {
+    "abs_pt": 39.1,
+    "dy": 39.1,
+    "size": 9.0,
+    "text": "90,000.00"
+   },
+   {
+    "abs_pt": 39.1,
+    "dy": 39.1,
+    "size": 9.0,
+    "text": "55,404.95"
+   },
+   {
+    "abs_pt": 38.98,
+    "dy": 38.98,
+    "size": 8.5,
+    "text": "Closing balance as on 30-06-2025: Rs. 1,"
+   },
+   {
+    "abs_pt": 33.05,
+    "dy": 33.05,
+    "size": 9.0,
+    "text": "21-05-2025"
+   },
+   {
+    "abs_pt": 33.05,
+    "dy": 33.05,
+    "size": 9.0,
+    "text": "Invoice KT/JW/2025/1214 \u2014 packing"
+   },
+   {
+    "abs_pt": 33.05,
+    "dy": 33.05,
+    "size": 9.0,
+    "text": "42,600.00"
+   },
+   {
+    "abs_pt": 33.05,
+    "dy": 33.05,
+    "size": 9.0,
+    "text": "1,45,404.95"
+   },
+   {
+    "abs_pt": 32.21,
+    "dy": 32.21,
+    "size": 9.0,
+    "text": "11-05-2025"
+   },
+   {
+    "abs_pt": 32.21,
+    "dy": 32.21,
+    "size": 9.0,
+    "text": "TDS credit 194C (Q4 FY 2024-25)"
+   },
+   {
+    "abs_pt": 32.21,
+    "dy": 32.21,
+    "size": 9.0,
+    "text": "1,285.60"
+   },
+   {
+    "abs_pt": 32.21,
+    "dy": 32.21,
+    "size": 9.0,
+    "text": "1,02,804.95"
+   },
+   {
+    "abs_pt": 31.36,
+    "dy": 31.36,
+    "size": 9.0,
+    "text": "03-05-2025"
+   },
+   {
+    "abs_pt": 31.36,
+    "dy": 31.36,
+    "size": 9.0,
+    "text": "Invoice KT/JW/2025/1188 \u2014 calendering"
+   },
+   {
+    "abs_pt": 31.36,
+    "dy": 31.36,
+    "size": 9.0,
+    "text": "18,760.00"
+   },
+   {
+    "abs_pt": 31.36,
+    "dy": 31.36,
+    "size": 9.0,
+    "text": "1,04,090.55"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": 30.51,
+    "size": 9.0,
+    "text": "26-04-2025"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": 30.51,
+    "size": 9.0,
+    "text": "Cheque 447102 cleared"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": 30.51,
+    "size": 9.0,
+    "text": "35,000.00"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": 30.51,
+    "size": 9.0,
+    "text": "85,330.55"
+   },
+   {
+    "abs_pt": 24.46,
+    "dy": 24.46,
+    "size": 9.0,
+    "text": "19-04-2025"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }

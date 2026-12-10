@@ -1,19 +1,281 @@
 {
  "name": "06_rect_paid_stamp_red_transparent",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T01:43:45",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 58,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T04:15:24",
+ "passed": 36,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "59_shape_anchor"
  ],
- "export": "06_rect_paid_stamp_red_transparent.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796865709"
+ "displacement": {
+  "med_dy": 45.0,
+  "worst_dy": 226.9,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 108,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 108,
+    "n_out": 102,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 226.9,
+    "worst_over_tolerance": 81.04
+   }
+  ],
+  "n_out": 102,
+  "out_runs": [
+   {
+    "abs_pt": 226.9,
+    "dy": 226.9,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 187.7,
+    "dy": 187.7,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 144.4,
+    "dy": 144.4,
+    "size": 8.0,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 99.75,
+    "dy": 99.75,
+    "size": 8.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 89.11,
+    "dy": 89.11,
+    "size": 8.5,
+    "text": "72.48"
+   },
+   {
+    "abs_pt": 78.4,
+    "dy": 78.4,
+    "size": 8.0,
+    "text": "11"
+   },
+   {
+    "abs_pt": 78.4,
+    "dy": 78.4,
+    "size": 8.0,
+    "text": "Face Mask, 3-ply (Pack of 50)"
+   },
+   {
+    "abs_pt": 78.4,
+    "dy": 78.4,
+    "size": 8.0,
+    "text": "FM-2201"
+   },
+   {
+    "abs_pt": 78.4,
+    "dy": 78.4,
+    "size": 8.0,
+    "text": "145.00"
+   },
+   {
+    "abs_pt": 78.4,
+    "dy": 78.4,
+    "size": 8.0,
+    "text": "145.00"
+   },
+   {
+    "abs_pt": 78.24,
+    "dy": 78.24,
+    "size": 7.0,
+    "text": "Goods once sold are not returnable. Keep"
+   },
+   {
+    "abs_pt": 78.21,
+    "dy": 78.21,
+    "size": 8.5,
+    "text": "Discount 5%"
+   },
+   {
+    "abs_pt": 78.21,
+    "dy": 78.21,
+    "size": 8.5,
+    "text": "63.58"
+   },
+   {
+    "abs_pt": 78.15,
+    "dy": 78.15,
+    "size": 7.5,
+    "text": "Amount in words: Rupees One Thousand Thr"
+   },
+   {
+    "abs_pt": 77.91,
+    "dy": 77.91,
+    "size": 8.5,
+    "text": "Sub Total"
+   },
+   {
+    "abs_pt": 77.91,
+    "dy": 77.91,
+    "size": 8.5,
+    "text": "1,271.50"
+   },
+   {
+    "abs_pt": 77.53,
+    "dy": 77.53,
+    "size": 8.5,
+    "text": "CGST 6%"
+   },
+   {
+    "abs_pt": 77.2,
+    "dy": 77.2,
+    "size": 8.0,
+    "text": "Pharmacist: K. Ramesh, D.Pharm  \u2022  Reg. "
+   },
+   {
+    "abs_pt": 76.97,
+    "dy": 76.97,
+    "size": 9.0,
+    "text": "NET AMOUNT"
+   },
+   {
+    "abs_pt": 76.97,
+    "dy": 76.97,
+    "size": 9.5,
+    "text": "1,352.88"
+   },
+   {
+    "abs_pt": 76.11,
+    "dy": 76.11,
+    "size": 8.5,
+    "text": "SGST 6%"
+   },
+   {
+    "abs_pt": 75.6,
+    "dy": 75.6,
+    "size": 7.5,
+    "text": "Prescription No. 4471 dt. 02-09-2025 \u2014 D"
+   },
+   {
+    "abs_pt": 75.57,
+    "dy": 75.57,
+    "size": 7.5,
+    "text": "Store timing: 8:00 AM to 10:00 PM, all d"
+   },
+   {
+    "abs_pt": 72.2,
+    "dy": 72.2,
+    "size": 8.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 72.2,
+    "dy": 72.2,
+    "size": 8.0,
+    "text": "Glucometer Test Strips (Pack of 25)"
+   },
+   {
+    "abs_pt": 72.2,
+    "dy": 72.2,
+    "size": 8.0,
+    "text": "GTS-9917"
+   },
+   {
+    "abs_pt": 72.2,
+    "dy": 72.2,
+    "size": 8.0,
+    "text": "10/26"
+   },
+   {
+    "abs_pt": 72.2,
+    "dy": 72.2,
+    "size": 8.0,
+    "text": "645.00"
+   },
+   {
+    "abs_pt": 72.2,
+    "dy": 72.2,
+    "size": 8.0,
+    "text": "645.00"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 8.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 8.0,
+    "text": "Tab. Clopidogrel 75 mg (Strip of 15)"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 8.0,
+    "text": "CLP-7741"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 8.0,
+    "text": "03/27"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 8.0,
+    "text": "112.50"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 8.0,
+    "text": "112.50"
+   },
+   {
+    "abs_pt": 64.53,
+    "dy": 64.53,
+    "size": 8.5,
+    "text": "72.48"
+   },
+   {
+    "abs_pt": 61.3,
+    "dy": 61.3,
+    "size": 8.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 61.3,
+    "dy": 61.3,
+    "size": 8.0,
+    "text": "Tab. Atorvastatin 10 mg (Strip of 15)"
+   },
+   {
+    "abs_pt": 61.3,
+    "dy": 61.3,
+    "size": 8.0,
+    "text": "ATV-5521"
+   },
+   {
+    "abs_pt": 61.3,
+    "dy": 61.3,
+    "size": 8.0,
+    "text": "06/27"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796874749"
 }
