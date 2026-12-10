@@ -183,3 +183,44 @@ which is where it lands today on the documents that fit - so pages that fit toda
 Both legs must be measured. `regress.py --check` first (LO, full corpus, after a full reconvert), then Google on
 these 15 plus the 7 already scored on this engine, plus 041122-Account_Opening_Form - whose extra pages carry 665
 images and are a different construct - to see whether the frame also fixes that one.
+
+---
+
+# THE FRAME ARM: LibreOffice honours framePr, GOOGLE DOCS DOES NOT. Refuted as the construct.
+
+The attempt spec above proposed a page-anchored frame. It was probed before porting it into the engine, on the same
+document (`01`), by moving the footer paragraph into `w:framePr w:vAnchor="page" w:y="15976"` (798.8 pt from the
+sheet top) with the flow spacing zeroed. Two legs, two answers:
+
+```
+                          pages   footer y (source: 798.8 - 807.6)
+source PDF                  1      798.8 - 807.6
+LibreOffice (soffice)       1      797.5 - 808.5      <- framePr honoured, position right to 1.3 pt
+Google Docs (Drive)         1      619.9 - 632.6      <- framePr IGNORED, footer dropped at the flow position
+```
+
+**Google converts the frame to inline text.** Its y is not an absolute position there; it is simply the next line
+after `Authorised Signatory` (620.2). So the frame does remove the refusal - the document is 1 page in Google - but
+it puts the footer 180 pt above where the source drew it, on every page of every document, including the 10
+documents that render their footer correctly in Google today. Trading a refusal for a 180 pt displacement on the
+whole corpus is a document getting worse, and regress would refuse it.
+
+**Refuted, with numbers, at a cost of one local soffice render and one Drive round trip.** Do not port frames.
+
+## What survives, and the next construct to probe
+
+The gap arm stands: the footer's `w:before` minus the growth its own table adds gives 1 page on 4 of 4 documents.
+The remaining question is which XML construct can hold an absolute position in BOTH renderers, because the flow
+cannot. Frames are out. The next candidate is the construct the corpus already writes for every stamp - an anchored
+text box - probed the same way: emit the footer as a text box at its source y, anchored to the last body paragraph,
+and check that BOTH legs draw it at 798.8-807.6 pt. Two facts to establish in that probe, both cheap and both
+measured the same way as above:
+
+1. Google's y for an anchored text box (the stamps already exercise this path in all 244 documents, and on 01 the
+   stamp block `SUNRISE FASTENERS / AUTHORISED SIGNATORY` at source 444.3-518.7 does not appear in Google's blocks
+   at all, so this path is not known-good either - check the rendered text list, not just the page count);
+2. what Google does when the box's computed y would fall below the sheet (879 pt for a footer anchored to a
+   paragraph that itself sits 80 pt lower than the source): clamp, ignore, or push a new page.
+
+Until one of those is settled, the honest state of the fix is: cause proven, gap size measured, no construct yet
+that carries the position on both legs.
