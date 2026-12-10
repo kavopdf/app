@@ -3045,3 +3045,79 @@ and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="cre
 schedule=<same>, prompt=<same>)`, then update HEALTH-BRIEF's table and the watchdog prompt because the id
 changes. Whether the :50 and :10 crons are still firing cannot be read from the repository, and the
 three dead claims tonight are consistent with both crons firing and both finding the slot held.
+
+## 2026-12-10 12:02 IST, watchdog - nothing is stopped, the fixer is live and landing, and the .txt column is flat for a fifth row
+
+Evidence read this pass, not reported to me. `health.py`: measure-google done 244 of 244 at 1.3 h,
+matrix done 244 of 244 at 1.1 h, classify superseded at 0.3 h, fix moving with 1 attempt(s) in 3 h at
+0.4 h, txt moving 233 clean / 11 failing at 4.1 h, and its blocker list is empty. `round.py --phase`
+reads fix, round 1 of 3, 243 of 244 scored, 145 open classes. `status.py` reads WORKING, claim 6 min old,
+beacon 6 min ago - the slot is held by a live run, so STEP 4 D was NOT run. STEP 4 C does not apply
+either: the phase is fix, not done, so `round.py --reopen` has nothing to refuse.
+
+**The fix stage that was stopped at 00:36 IST is running again.** Last pass released a dead claim with
+`--force`; this pass the slot is held by a run that is beaconing, and the engine has moved twice since
+01:11 (the page-count lever) and 03:45 (the footer gap). Three commits today carry measurements, and the
+Google measurement finished 244 of 244.
+
+**Today's trend row was amended, not appended.** `progress.py` refused to append because a row for
+2026-12-10 already existed, and it printed the disagreement: the committed row said docx open 96, google
+123, while the live tables say 154 and 184. `progress.py --amend` rewrote today's row from the live
+tables and named what it used to say. No past row was touched. The row now reads: docx open 96 -> 154
+(+58), txt failing 11 -> 11 (no change), google measured 123 -> 184 (+61), google clean 10 -> 10 (no
+change).
+
+**The +58 on the docx proxy is bisected, and it is the page-count lever.** `progress.py`'s docx column
+counts rows in `benchmarks/RANKING.csv` whose share5 is above 1.0. Read at four revisions: 96 at
+`dff80fb5f` and at `e46dc8b21^`, 154 at `e46dc8b21` and 154 now. So every one of those 58 documents moved
+at the page-count commit, not before it and not after it. That commit justified them into
+`DEBT-JUSTIFIED.json` - the entries read "the level is frozen at the tree's 98.65 so the ratchet describes
+the page that exists" - so this is the debt route the last pass named doing what it says, not an
+unrecorded regression. It is still a trade, and it should be read as one: the LibreOffice proxy gave up 58
+documents and google clean did not move with it, 10 -> 10. The Google half of that trade is the thing to
+watch, because LibreOffice is the proxy and Google is the renderer the users open.
+
+**The .txt column is unchanged from the previous row, with the fixer's attempt count beside it: 11
+failing, 1 attempt(s) in 3 h.** It has now been 11 on five consecutive rows (06, 07, 08, 09, 10 Dec) and
+the table was re-scored twice today, at 02:28 and again on engine d4a98ed8, "233 of 244 clean, 11
+failing, 0 changed". A re-score that changes nothing is the instrument agreeing with the last one, not a
+run that did not happen.
+
+**STEP 5 is owed on that column and is decided here, not deferred.** Five of the eleven are the
+`script-*` cluster (`script-bengali-02`, `script-kannada-05`, `script-malayalam-06`, `script-tamil-01`,
+`script-telugu-03`), four of them failing the same pair, `t01_word_accuracy` and `t07_symbol_counts`. The
+mechanism is already named in `FINDINGS/TXT-INDIC-CLUSTER-SPLIT-IS-A-TXTLINE-NOT-A-TOLINES-CUT-04DEC-fixer.md`:
+a zero-advance mark placed ahead of its successor, and the break lands downstream of `toLines` in
+whatever splits a Para's line, because the second fragment's indent tracks the mark's x rather than the
+pen. One candidate was built, measured (t01 60.5 -> 59.7) and refuted, and the finding names the next
+step as cheap and decisive: dump `PdfToWord.Result` for `script-tamil-01` and read whether the two
+fragments are one Para with two `lineY` entries or two Paras.
+
+So the decision is that the class IS winnable with what the engine emits - a named mechanism, a refuted
+candidate that narrowed it, and a probe that costs one slot - and it is NOT parked. `classpick.py
+--exhaust` was not run and must not be: writing off the only construct that would move five documents
+would be doing it to stop looking. What actually stalled is the ranking, not the wall: `classpick.py`
+ranks by how many documents a class costs in GOOGLE and rotates, 145 classes are open, and a
+five-document `.txt`-only class has not come to the front while a 58-document Google row was open.
+
+What would overturn this, stated so the next pass can check it: that Para/lineY probe run and measured
+with 0 documents moved; or a measurement showing the remaining six non-script failures - the two
+`Account_Opening_Form`s on `t06_encoding` and `t09_page_furniture`, `Prakashan_Print_Fidelity_Handbook`,
+`eq-inline-01`, `eq-matrix-05`, `legal-pleading-us-02` on `t08_line_order` - share one construct, in
+which case the eleven are not one class and the ranking is right to leave them.
+
+**No cron was listed, paused, resumed, deleted or recreated this pass. This watchdog has no `cron`
+tool, so a paused or zombie cron cannot be moved by automation.** That is a missing tool, not a decision
+for a person. The exact calls it would have made, ids read from HEALTH-BRIEF's table and never from
+memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")      # gverify, hourly :20
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, then HEALTH-BRIEF's table and the watchdog prompt because the id
+changes. Whether the :50 and :10 crons are still firing cannot be read from the repository. Nothing here
+suggests they are not: the slot was claimed at 06:26 UTC and the classifier claimed and released it at
+06:15 UTC, which is a pair of crons taking their turns.

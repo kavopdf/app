@@ -1,33 +1,69 @@
-Watchdog, 10 Dec 2026, 00:36 IST. Nothing was measured and nothing was fixed. One question: is the pipeline moving? No.
+Watchdog, 10 Dec 2026, 12:02 IST. The pipeline is moving. Nothing is stopped, the fixer holds its slot
+with a fresh beacon, and the engine moved twice since midnight. One column did not move, and the
+decision that owes on it is made below.
 
 ## The five stages
 
 | stage | state | progress | age |
 |---|---|---|---|
-| measure-google | done | 244 of 244 | 8.1 h |
-| matrix | done | 244 of 244 | 8.3 h |
-| classify | superseded | | 6.3 h |
-| fix | stopped | 0 attempt(s) in 3 h | 1.6 h |
-| txt | moving | 233 clean, 11 failing | 8.7 h |
+| measure-google | done | 244 of 244 | 1.3 h |
+| matrix | done | 244 of 244 | 1.1 h |
+| classify | superseded | | 0.3 h |
+| fix | moving | 1 attempt in 3 h | 0.4 h |
+| txt | moving | 233 clean, 11 failing | 4.1 h |
 
-## The trend, and it is flat
+## The trend
 
-Today's row against yesterday's: docx open 96 to 96, txt failing 11 to 11, google measured 123 to 123, google clean 10 to 10. This is the first row in the table where every column is unchanged, and the fixer's attempt count beside it is 0 in 3 h. The round phase is fix.
+Today's row against yesterday's: docx open 96 to 154, txt failing 11 to 11, google measured 123 to 184,
+google clean 10 to 10. The .txt column is unchanged from the previous row with the fixer's attempt
+count beside it - 11 failing, 1 attempt in 3 h.
 
 ## What I did
 
-The fixer slot was held by a run that claimed it and never beaconed once. status.py read LIKELY DEAD, with the silence past the stale window and 0 attempts recorded. I released it: round.py --release-fixer --force printed "fixer released (forced)", and status.py now reads IDLE, so the next scheduled fixer can claim the slot without waiting for the window. No engine file was touched.
+progress.py refused to append, because a row for today already existed, and it printed the
+disagreement: the committed row said docx open 96 and google 123 against the live 154 and 184. I ran
+progress.py --amend, which rewrote today's row from the live tables and named what it used to say. No
+past row was touched.
+
+I bisected the 58-document move on the docx proxy, because a jump that size is either the engine or
+the table. Read at four revisions, RANKING.csv holds 96 rows above the share5 line at dff80fb5f and at
+e46dc8b21^, and 154 at e46dc8b21 and 154 now. Every one of those documents moved at the page-count
+commit, and that commit justified them into DEBT-JUSTIFIED.json with the reason that the level is
+frozen so the ratchet describes the page that exists. That is the debt route working as documented,
+and it is still a trade: google clean did not move with it, 10 to 10. That is the number to watch,
+because LibreOffice is the proxy and Google is the renderer the users open.
+
+The two actions I could take were read and neither applied. The phase is fix, not done, so
+round.py --reopen has nothing to refuse. The slot is held by a run that is beaconing, so
+--release-fixer --force would have killed live work, and the brief says a wedged fixer is survivable
+anyway because the relay takes the slot.
 
 ## The decision this pass owed
 
-A day flat on every column is where coordination stops explaining anything, so the long-stall decision is owed and it is made here, not deferred.
+The .txt column has been 11 failing on five consecutive rows, and it was re-scored twice today, "0
+changed" both times. Five of the eleven are the script-* documents, four of them failing the same pair,
+t01\_word\_accuracy and t07\_symbol\_counts. The mechanism is already named in a finding: a zero-advance
+mark placed ahead of its successor, and the break lands downstream of toLines, in whatever splits a
+Para's line, because the second fragment's indent tracks the mark rather than the pen. One candidate
+was built, measured and refuted, and the finding names the next step as a cheap one - dump
+PdfToWord.Result for script-tamil-01 and read whether the two fragments are one Para with two lineY
+entries or two Paras.
 
-Last night's fixer measured a real lever: the page-count rewrite fixed Google's page count on the documents it probed without losing a check. It could not land it, because regress.py skips page\_count\_refused when it reads both the committed and the current Google verdicts - I read both skips and they are there - so a document leaving the refused class has no "before" entry and its first real score is printed as a regression.
+So the class is winnable with what the engine emits, and it is not parked. classpick.py --exhaust was
+not run: writing off the one construct that would move five documents, in order to stop looking, is
+what parking means. What stalled is the ranking, not the wall - classpick ranks by Google cost and
+rotates, and a five-document .txt-only class has not come to the front while a 58-document Google row
+was open.
 
-The conclusion recorded there, that every page-count fix is unlandable by construction, is wrong. The same file documents the way through: a document may join the debt when DEBT-JUSTIFIED.json names it, with a reason, in the commit being judged. That is a data file, not regress.py. So the class is winnable, the lever stands, and what replaces the reverted approach is landing the patch with a justification per document whose only movement is from an unmeasured baseline to its first real score.
-
-I did not exhaust the class. Parking the one lever that moved documents in Google this week would write the class off in order to avoid a gate that has a way through. I did not edit regress.py, verify\_google.py, verify\_txt.py or progress.py. The full evidence, and what would overturn the decision, is in BLOCKERS.md.
+What would overturn it: that probe run and measured with nothing moved; or a measurement showing the
+six non-script failures share one construct, in which case the eleven are not one class and the
+ranking is right to leave them. The evidence and the reasoning are in BLOCKERS.md.
 
 ## No cron tool
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation - a missing tool, not a decision for a person. The calls it would have made, ids from the brief's table: cron list, cron runs on the fixer and on the relay, and for a zombie a delete then a create with the same name, schedule and prompt, updating the table because the id changes. Whether the two fixer crons are still firing cannot be read from the repository.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation - a missing
+tool, not a decision for a person. The calls it would have made, ids from the brief's table: cron list;
+cron runs on the fixer, on the relay and on gverify; and for a zombie a delete then a create with the
+same name, schedule and prompt, updating the brief's table because the id changes. Nothing here
+suggests either fixer cron has stopped: the classifier claimed the slot at 06:15 and released it, and
+a fixer claimed it at 06:26 and is beaconing.
