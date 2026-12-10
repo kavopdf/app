@@ -1,4 +1,3 @@
-| 05 Dec 05:51 | fixer | attempt t13_amount_columns -> lead (0/? moved) |
 | 05 Dec 05:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 05 Dec 06:02 | fixer | slot claimed - fixer running |
 | 05 Dec 07:14 | fixer | attempt t13_amount_columns -> lead (0/244 moved) |
@@ -199,3 +198,4 @@
 | 10 Dec 11:56 | fixer | slot claimed - fixer running |
 | 10 Dec 12:37 | fixer | attempt 00_page_count -> kept (1/? moved) |
 | 10 Dec 12:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 10 Dec 12:46 | classifier | slot claimed - classifier running |

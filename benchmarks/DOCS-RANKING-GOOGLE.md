@@ -4,10 +4,10 @@
 
 Every number here is read out of the store at generation time. `docs-rank.py --verify` re-derives all of it and compares this file against that derivation line by line.
 
-    documents in the store   244
+    documents in the store   243
     clean, every check       10
     failing at least one     174
-    not scored (page count)  60
+    not scored (page count)  59
     engine                   7691733082f4f389
 
 ## Distance to clean
@@ -240,7 +240,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `29_dot_leaders_txtpos` |
 | `300_prescription_rx` |
 | `301_lab_report_panel` |
-| `30_mixed_font_sizes_one_baseline_txtpos` |
 | `320_balance_sheet_statutory` |
 | `325_demat_holdings_statement` |
 | `330_cad_drawing_sheet` |
