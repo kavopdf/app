@@ -1,22 +1,13 @@
 {
- "agents": [
-  "pagepitch rung + refusal census-01",
-  "pagemixed-font page overflow-01"
- ],
+ "agents": [],
  "attempts": 1,
- "class": "00_page_count",
- "counted": [
-  [
-   "00_page_count",
-   1
-  ]
- ],
- "docs_improved": 1,
- "ended": "12:39",
- "ended_ts": 1796886578.779616,
- "kept": 1,
+ "class": "07_stamp_over_table",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "11:56",
- "started_ts": 1796883984.311262
+ "started": "13:00",
+ "started_ts": 1796887807.4469147
 }

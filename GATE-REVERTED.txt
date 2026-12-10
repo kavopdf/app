@@ -1,43 +1,12 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: a3f9b05ca engine: the top gap is not the page margin - Google charges the first paragraph's before
-date:   2026-12-10T06:06Z
+commit: 1b5a3312b attempt: 07_stamp_over_table -> reverted (None of None)
+date:   2026-12-10T07:44Z
 
-  engine fingerprint : 4fff26500a3b440e
-  scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 7691733082f4f389, the tree is a101c6ff26fc8335
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  google-leg : BLIND - no Google result is newer than the engine source
-               (newest result 0.3 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: no document got worse, and no new one joined the debt
-  docx: 156 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
-  txt : no document worse than baseline
-  debt ratchet: 156 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  07_stamp_over_table                2.70 -> 4.05   DEEPENED   (09 Dec, gverify (freeze): the level is frozen at the value m)
-  debt: JUSTIFIED  10_stamp_as_image                  5.90 -> 15.76   DEEPENED   ()
-  debt: JUSTIFIED  14_stamp_chars_positioned_td       5.08 -> 6.84   DEEPENED   ()
-  debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   ()
-  debt: JUSTIFIED  33_sans_nondefault_body            10.73 -> 41.24   DEEPENED   ()
-  debt: JUSTIFIED  351_omr_answer_sheet               0.01 -> 0.98   DEEPENED   ()
-  debt: JUSTIFIED  35_four_typefaces_one_page         9.10 -> 9.53   DEEPENED   ()
-  debt: JUSTIFIED  365_recipe_card                    13.84 -> 14.75   DEEPENED   ()
-  debt: JUSTIFIED  390_wide_data_appendix             3.23 -> 4.84   DEEPENED   ()
-  debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   ()
-  debt: JUSTIFIED  question-paper-marks-right-margin  0.62 -> 13.49   DEEPENED   ()
-  debt ratchet: 11 movement(s), every one justified in this commit - allowed
-
-  table-of-contents-dot-leaders: w:before-first-para 1 now, the mark has 0 for this document
-  table-with-merged-cells: w:before-first-para 1 now, the mark has 0 for this document
-  table-with-no-header-row: w:before-first-para 1 now, the mark has 0 for this document
-  table-with-rotated-header: w:before-first-para 1 now, the mark has 0 for this document
-  text-held-twice-shadow-text: w:before-first-para 1 now, the mark has 0 for this document
-  two-tables-stacked-with-no-gap: w:before-first-para 1 now, the mark has 0 for this document
-  REFUSED. This commit would land a regression or an unmeasured engine.
-  There is no override. Fix the change or revert it.
+  conflict markers: 1 tracked file(s) carry a committed merge marker
+    tools/p2w-bench/ROUND.json                           line 20
+             A marker makes a .jsonl invalid and a .json unparseable, and the
+             state files it lands in are what every other tool reads.
+             Resolve the conflict and keep BOTH sides - never pick one.
+  REFUSED. A committed conflict marker is a regression.
 
 The change is still in your working tree (soft reset). Fix it, then commit again.

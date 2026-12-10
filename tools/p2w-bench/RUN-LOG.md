@@ -1,6 +1,3 @@
-| 05 Dec 05:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 05 Dec 06:02 | fixer | slot claimed - fixer running |
-| 05 Dec 07:14 | fixer | attempt t13_amount_columns -> lead (0/244 moved) |
 | 05 Dec 07:50 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
 | 05 Dec 07:51 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
 | 05 Dec 07:53 | fixer | attempt 27_text_off_page -> lead (0/244 moved) |
@@ -199,3 +196,5 @@
 | 10 Dec 12:37 | fixer | attempt 00_page_count -> kept (1/? moved) |
 | 10 Dec 12:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 12:46 | classifier | slot claimed - classifier running |
+| 10 Dec 13:00 | fixer | slot claimed - fixer running |
+| 10 Dec 13:14 | fixer | attempt 07_stamp_over_table -> reverted |

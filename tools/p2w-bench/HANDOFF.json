@@ -380,10 +380,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "17:40",
-   "text": "agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md"
-  },
-  {
    "at": "17:41",
    "text": "agent landed: ROW_RUNG / B -> FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md"
   },
@@ -618,13 +614,17 @@
   {
    "at": "12:38",
    "text": "agent deployed: page-count:30_mixed / mixed-font page overflow - why 30_mixed draws 2 pages in Google and the scoped auto line box that closes it"
+  },
+  {
+   "at": "13:14",
+   "text": "attempt 1 on 07_stamp_over_table -> reverted"
   }
  ],
  "plan": "",
  "run": {
-  "started": "11:56",
-  "ended": "12:39",
-  "ended_how": "forced"
+  "started": "13:00",
+  "ended": null,
+  "ended_how": null
  },
  "needs_human": [
   {

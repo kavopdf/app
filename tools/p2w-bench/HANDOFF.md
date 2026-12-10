@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 11:56 |
-| ended | 12:39 |
-| how it ended | forced |
+| started | 13:00 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:07` agent deployed: eq-display-02 / B - which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a minimal patch
 - `20:07` agent landed: eq-dA-01 /  -> FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md
 - `20:07` agent landed: eq-display-02 / B -> FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md
 - `20:12` attempt 2 on 00_page_count -> error
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:37` attempt 5 on 00_page_count -> kept
 - `12:38` agent deployed: page-count:30_mixed / pitch rung + refusal census - which of the 60 refused can the >10-row rung gate even touch, and the exact narr
 - `12:38` agent deployed: page-count:30_mixed / mixed-font page overflow - why 30_mixed draws 2 pages in Google and the scoped auto line box that closes it
+- `13:14` attempt 1 on 07_stamp_over_table -> reverted
 
 ## Where the rest of the state lives
 

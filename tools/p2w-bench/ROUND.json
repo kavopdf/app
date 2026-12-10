@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796888052.8191488,
-  "fixer_engine_at_claim": "ad7004ec6",
-  "fixer_last_beat": 1796888052.819149,
+  "fixer_doing": "59 refused re-measured in Google: 57 still refused, 2 cleared",
+  "fixer_doing_since": 1796888505.3108144,
+  "fixer_engine_at_claim": "ffa0440e3",
+  "fixer_last_beat": 1796888505.3108149,
   "fixer_started": 1796887802.8289857,
   "history": [
     {

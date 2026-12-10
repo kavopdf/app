@@ -1,8 +1,8 @@
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 11:56 → running IST · 42 min**
+**10 Dec 2026 · slot 13:00 → running IST · 14 min**
 
-> **admission-form-labels-left-boxes-right** improved — 21.79 → 20.96. Corpus ratchet clean across 244 documents.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -12,38 +12,43 @@
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **0** documents - one class fix finishes each outright |
 | 2 checks from clean | 0 documents |
-| 3 or more | 1 documents |
+| 3 or more | 3 documents |
 
 ## Progress
 
-| Check-instances passing | **39** of 42 (92.9%) on 1 documents |
-| Check-instances still failing | **3** |
+| Check-instances passing | **115** of 131 (87.8%) on 3 documents |
+| Check-instances still failing | **16** |
 | Kept attempts vs documents clean | **12** classes with a kept attempt, **10** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 10 were scored on the full 47-check set; the other 10 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries pagepitch rung +, pagemixed-font p - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 1 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 3 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
 | Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **1** re-measured on this engine - **184** of the 185 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **3** re-measured on this engine - **184** of the 187 scored are still on an older engine, and **10** of those were clean on the engine they were measured with |
 | Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 184 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 12 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **59** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Not scored - page count did not match | **57** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `07_stamp_over_table` by hand instead |
+| Committed | **59** files in 1 commit(s) from `84af73d` — 041122-Account_Opening_Form.json, 07_stamp_over_table.json, 08_two_overlapping_stamps.json, 10_stamp_as_image.json, 13_stamp_non_english.json, 14_stamp_chars_positioned_td.json, 17_three_column_widths_txtpos.json, 21_for |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:37 | **kept** | 1/None | ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the reco |
+| 13:14 | **reverted** | None/None | Rewrote the page-rewrite trigger to include ctx.cellGrowTw (accumulated in table() but never read by the break test). Built and ran ConvertOne -Dp2w.debugFlow on 320_balance_sheet_statutory: no FOOTER |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why the proxy moved nothing while Google moved one document
 >
@@ -89,9 +94,8 @@
 > the 49 documents that flipped on 07 Dec, and 33 of the 60 refused carry ≤10 table rows where it
 > provably cannot act. The class is page-boundary micro-overflow — median 14 words, 55 of 60 exactly
 > one page over — so the next lever is per-construct, not one rung.
-
-### The run before this one said
-
+>
+>
 >
 >
 > Hard rule 0 held the whole run on `[page-count]` rows because `refused` never reached zero (60 of 244
@@ -138,14 +142,14 @@
 > DEBT-JUSTIFIED.json - and not a revert, which would have left 55 refusals standing and fixed nothing.
 >
 > Accounts share 15% of their significant words - a different account (the cut is 50%).
-
-Accounts share 19% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 19% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **22 min ago** |
+| Measured | **9 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -154,21 +158,18 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pagepitch rung + refusal census-01` | which of the 60 refused can the >10-row rung gate ev | 12:38 | - | - |
-| `pagemixed-font page overflow-01` | why 30_mixed draws 2 pages in Google and the scoped  | 12:38 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → running · 42 min |
+| Slot window | 13:00 → running · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 225 |
-| Longest silence | **14.6 min** — from 11:56:36, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **14 min of 41 = 35%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 44 |
+| Longest silence | **4.7 min** — from 13:02:38, after `corpus-slice: 16 of 16 converted` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **11 min of 14 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -176,17 +177,15 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **8 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **6 min** | `#########` |
+| fix - diagnose and change the engine | **2 min** | `####` |
+| other - not attributed to a tool | **4 min** | `#######` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 111 to go`
-- `score-slice: slice 1 starting, 15 to go`
+- `page-count: re-measuring 59 refused docs in Google on engine 6e8d253`
+- `07_stamp_over_table -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -205,44 +204,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-## Patches in hand, and which one landed
-
-Two patches, the same construct; the difference between them is the finding.
-
-**Patch 1 — the relay patch. Measured, refused by the gate, did not land.** It charged the page's
-mixed-size line-box deficit into `shaveToFit()`, which takes the LARGEST `w:before` on the page. On
-`30_mixed` the largest gap is the footer, so it looked right. On `very-long-single-column-table`
-(99 rows, no footer) the largest top-level gap IS the top margin: `shaveToFit` took `w:before=970`
-off the first paragraph, translated every row down-page, and the document went share5 2.36 -> 70.09.
-`rank.py` refused the table. I isolated it by rebuilding at HEAD and byte-comparing: the long
-table's `document.xml` differed under patch 1, so patch 1 was the cause, not a stale table.
-
-**Patch 2 — the corrected patch. LANDED as `ffa0440e3`.** Same term, paid by `shaveLastGap()` — the
-last paragraph outside a table, the only one placed by an absolute gap from the bottom of the sheet —
-and capped at the residue that takes the page past the guard, never the whole term. `shaveToFit()` is
-left exactly as it was, so no page without the construct computes a different number.
-
-| document | share5 | document.xml |
-|---|---:|---|
-| very-long-single-column-table | 2.36 -> 2.36 | byte-identical to HEAD |
-| price-list-right-aligned-amounts | 2.08 -> 2.08 | untouched |
-| bus-timetable-station-left-times-right | 8.55 -> 8.55 | untouched |
-| 30_mixed_font_sizes_one_baseline_txtpos | footer w:before 4414 -> 3702 | 35.6 pt shaved |
-
-The 35.6 pt is past the recorded arm ladder, where S700 = 3714 measured one page in Google and 4214
-still measured two. LibreOffice renders one page either way, footer y 797.7 -> 762.1.
-
-## Google, measured through Drive
-
-Upload, convert to a Google Doc, export as PDF, count the pages: **one page**. Source: **one page**.
-`01_page_count` is now `ok`. The Drive document was moved out of the user's Drive root into the
-existing `p2w2-batch` folder; nothing was deleted.
-
-**What this does not fix.** The >10-row rung gate can only touch 10 of the 49 documents that flipped
-on 07 Dec, and 33 of the 60 refused carry ten or fewer table rows where it provably cannot act. The
-class is page-boundary micro-overflow — median 14 words, 55 of 60 exactly one page over — so the next
-lever is per-construct, not one rung. The rung narrowing is written up and ready but would recover
-only a handful on its own.

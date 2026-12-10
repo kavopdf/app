@@ -184,6 +184,35 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "07_stamp_over_table": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-10 13:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "scoped auto line box: pay the mixed-size deficit from the LAST gap only"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "Rewrote the page-rewrite trigger to include ctx.cellGrowTw (accumulated in table() but never read by the break test). Built and ran ConvertOne -Dp2w.debugFlow on 320_balance_sheet_statutory: no FOOTER",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "ffa0440e3",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "Rewrote the page-rewrite trigger to include ctx.cellGrowTw (accumulated in table() but never read by the break test). Built and ran ConvertOne -Dp2w.debugFlow on 320_balance_sheet_statutory: no FOOTERGAP/AUTOSCOPE printed, so the trigger still did not fire; cell growth is not what puts that page over. Measurement that refutes the footer-shave reading of this class: the EMITTED page sums to 07_stamp_over_table 50147 twips vs a 15923 budget (+34224), 325_demat_holdings_statement 29268/16488 (+12780), 360_restaurant_menu 38101/15648 (+22453), 363_warranty_card 28844/15934 (+12910). These pages are not model-fitting pages spilling one footer line; the writer emits them 600-1700 pt taller than their own sheet and the squeeze ladder leaves them over. No 0.5-40 pt gap shave closes that.",
+  "reasons": [
+   "Rewrote the page-rewrite trigger to include ctx.cellGrowTw (accumulated in table() but never read by the break test). Built and ran ConvertOne -Dp2w.debugFlow on 320_balance_sheet_statutory: no FOOTERGAP/AUTOSCOPE printed, so the trigger still did not fire; cell growth is not what puts that page over. Measurement that refutes the footer-shave reading of this class: the EMITTED page sums to 07_stamp_over_table 50147 twips vs a 15923 budget (+34224), 325_demat_holdings_statement 29268/16488 (+12780), 360_restaurant_menu 38101/15648 (+22453), 363_warranty_card 28844/15934 (+12910). These pages are not model-fitting pages spilling one footer line; the writer emits them 600-1700 pt taller than their own sheet and the squeeze ladder leaves them over. No 0.5-40 pt gap shave closes that."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "10_stamp_as_image": {
   "attempts": 3,
   "first_seen": null,
