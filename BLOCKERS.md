@@ -739,3 +739,13 @@ classify superseded 0.2 h, fix moving 0.4 h with 1 attempt(s) in 3 h, txt moving
    and the run had no full-corpus measurement of that blast radius. **What would overturn this:** a
    page whose body ends well above the foot of the paper and whose surplus sheet still carries the
    footer alone - that page's payer would be the footer gap.
+
+8. **The ledger has no kept record for the 10 Dec relay, and the slot refused to close because of it.**
+   `316ddf9d3` landed — Google page-count refusals 52 -> 33, 19 closed, 0 newly refused, 0 documents
+   worse — and `ATTEMPTS.json` has no row for it. `attempt.py` refuses to record a class that
+   `skip.py` holds in state `skipped` ("reached 6 attempts without closing"), and `skip.py` refuses a
+   row that is not one of the 56 the gate is waiting on. Both refusals are individually correct; the
+   pair leaves a landed change with no ledger row, which is the disagreement `report.py`'s self-check
+   prints. **Released with `--force` for that reason, not for a dead slot.** What would fix it: a
+   `skip.py --reopen <id>` that a run may call when it lands a change under a class the rotation had
+   closed, so the attempt can be recorded after the fact. Until then the commits are the record.

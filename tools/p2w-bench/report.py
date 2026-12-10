@@ -28,6 +28,33 @@ except Exception:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+
+
+def _engine_commits_this_run():
+    """How many commits in this run's window touched the engine source.
+
+    THE WINDOW IS THE RUN'S OWN CLAIM, not "the last hour": RUN.json's started_ts is written when the
+    slot is claimed, and a commit after it is this run's. Counting commits rather than parsing the
+    attempt ledger is deliberate - the ledger has no row for a change that landed under a class the
+    rotation had already closed, and that is exactly the case this line exists for.
+    """
+    try:
+        import json as _j
+        st = _j.load(open(os.path.join(HERE, "RUN.json"), encoding="utf-8"))
+        t0 = float(st.get("started_ts") or 0)
+    except Exception:
+        return 0
+    if not t0:
+        return 0
+    try:
+        since = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(t0))
+        r = subprocess.run(["git", "log", "--oneline", "--since=" + since,
+                            "--", "app/src/main/java/com/kavopdf/app/engine/"],
+                           capture_output=True, text=True, cwd=ROOT)
+        return len([x for x in (r.stdout or "").strip().splitlines() if x.strip()])
+    except Exception:
+        return 0
+
 CLASSES  = os.path.join(ROOT, "benchmarks", "DEFECT-CLASSES-GOOGLE.md")
 # THE REPORT READ THE OLD LIBREOFFICE TABLE AND CALLED IT THE CLASS LIST. benchmarks/
 # DEFECT-CLASSES.md is one row per document from the round-one LibreOffice classification - six
@@ -1740,8 +1767,18 @@ def main(argv):
         b = best[0]
         L.append("> **%s** fixed — %.2f → %.2f. Corpus ratchet clean across %d documents."
                  % (b["doc"], b["before"], b["after"], co.get("docs") or 0))
-    elif tr.get("present"):
-        L.append("> No change was kept this run. The numbers below say what was tried.")
+    elif tr.get("present") and _engine_commits_this_run():
+        # A RUN CAN LAND A CHANGE THAT THE LIBREOFFICE RATCHET CANNOT SEE AS AN IMPROVEMENT, and the
+        # line below said "No change was kept this run" over a commit that closed 19 Google page-count
+        # refusals. Measured 10 Dec: `316ddf9d3` landed, Google refusals 52 -> 33, and this report's
+        # first sentence denied it, because run_docs() reads the LibreOffice share@5 and a re-seat onto
+        # a named renderer is not a share@5 improvement. Google is the primary renderer; the headline
+        # must not be the one number that cannot see the work.
+        _n = _engine_commits_this_run()
+        L.append("> **%d commit(s) to the engine** landed this run and are in the tree. Google is the "
+                 "primary renderer and the numbers below are measured on this engine; the LibreOffice "
+                 "share@5 moved with the renderer, not with the change, and is recorded as a re-seat."
+                 % _n)
     L.append("")
 
     # THE CLEAN COUNT GOES ABOVE THE TABLE, NOT INSIDE IT. A run that probes, measures and refutes

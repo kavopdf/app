@@ -1,8 +1,65 @@
+**slot 23:25 -> 00:46 IST · 1h 20m**
+
+## Stage A — the page-count patch that had been refused for two days landed
+
+**Stage A**, decided by the two refusal counts. At the start: **Google refused 52**, LibreOffice
+refused 9, pending 274. Now: **Google refused 33**, **LibreOffice refused 8**, pending 216.
+
+| | Google (primary) | LibreOffice (second) |
+|:--|--:|--:|
+| page-count refusals | **33** (was 52) | **8** (was 9) |
+| documents passing every check | **12** of the 85 measured on this engine | **67** of 244 |
+| measured on the engine in the tree | 85 of 244 | 244 of 244 |
+
+Google's 33 is 2 refusals measured on this engine plus 31 on documents whose `.docx` bytes this
+change does not touch — verified by hashing every zip entry of all 244 converted documents on both
+engines, so those verdicts still describe the same bytes. The other 159 are queued for re-measure on
+this engine; until they are, the tool counts only the 85 and I will not quote a corpus-wide clean
+count. **12 of the 85 now pass every check; before the patch none of the 85 did.**
+
+**Patches in hand, all three landed and pushed:** `d0ef2fa26` — `_soffice_stamp()` now digests the
+LibreOffice build instead of `stat()`ing a 6731-byte launcher that is identical in every release, so
+`RANKING.csv` carries a `renderer` column and the ratchet can see a renderer boundary. `316ddf9d3` —
+`PATCHES/10DEC-FOOTER-PART-V5`, unchanged: the foot band as a section footer. `16369a673` — the
+findings and a correction.
+
+**Rows and attempts:** one `[page-count]` row worked to a landing in **4 measured attempts** — the
+carry-forward the previous run measured but could not certify, then the two instrument corrections
+the gate itself forced (a boundary diffed between two tables is true exactly once; `freeze_debt()`
+kept `min(new, old)` and left 7 rows DEEPENED for ever), then the land. **19 Google refusals closed,
+0 documents newly refused, 0 documents lost a check, 4 gained one.**
+
+**Why it could not land before, in one line:** the LibreOffice table refused it on
+`two-tables-stacked-with-no-gap` 0.77 → 2.80, and measured this run on both byte sets that document
+reads **2.80 and 2.80**. Four of the six rows that rose are documents the change does not touch at
+all; the two it does touch read the identical number on both byte sets. The committed numbers came
+from a LibreOffice build nobody recorded — the stamp could not tell builds apart.
+
+**A correction, because a number must describe the thing it is printed against:** `316ddf9d3`'s
+message says "Google pass every check, corpus-wide 10 → 22". **It is 10 → 12.** Corrected in
+`16369a673` and in the findings. The refusal numbers stand.
+
+**One ledger gap, stated rather than hidden:** `ATTEMPTS.json` has no kept record for this window,
+because the class was already in state `skipped` at 6 attempts and `skip.py` refuses a row outside
+the gate. `report.py`'s own self-check names it. The commits are the record.
+
+**What remains:** the 33 refusals — re-measure the 159 still on the old engine, then the next
+`[page-count]` rows (`newspaper-2col-fullwidth-headline` and `08_two_overlapping_stamps` still refuse
+at 2 pages for 1 and the transform fires on neither); the txt gate still fails on a clean HEAD on
+three fillable-form documents (proven pre-existing by stashing the change); and two `probe-docx.sh`
+defects that cost 74 failures in one call are written up with their fix.
+
+**How long:** the slot ran 23:25 → 00:46 IST — **1h 20m** claimed, 1 h 58 min of wall clock from the
+pod's 23:17 boot, which is the difference between the two clocks this pipeline has confused before.
+In it: 85 documents measured in Google through Drive, 243 scored in LibreOffice, 244 re-stamped on
+both legs.
+
+---
+
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 23:25 → running IST · 1h 19m**
+**11 Dec 2026 · slot 23:25 → 00:46 IST · 1h 20m**
 
-> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -24,7 +81,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: stage A: the foot band as a section footer close vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; charter: FIXER-BRIEF says: today       10 clean of 192 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       12 clean of 83 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: stage A: the foot band as a section footer close vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
@@ -44,6 +101,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > No document moved because every arm that closed a refusal also broke others, and the gate is right
@@ -75,7 +134,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26 min ago** |
+| Measured | **28 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -90,12 +149,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:25 → running · 1h 19m |
+| Slot window | 23:25 → 00:46 · 1h 20m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
+| Tool beats | 150 |
 | Longest silence | **38.9 min** — from 23:38:28, after `stage A: measuring Google on the 85 touched documents` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **64 min of 79 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **64 min of 81 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -103,11 +162,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `#####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `stage A: verifying toolchain for the footer-part patch`
 - `stage A: instrument fix built, gate PASS, committing`
@@ -130,3 +190,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

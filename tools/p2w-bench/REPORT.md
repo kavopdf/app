@@ -3,9 +3,8 @@
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 23:25 → running IST · 1h 19m**
+**11 Dec 2026 · slot 23:25 → 00:46 IST · 1h 20m**
 
-> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -27,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: stage A: the foot band as a section footer close vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; charter: FIXER-BRIEF says: today       10 clean of 192 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       12 clean of 83 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: stage A: the foot band as a section footer close vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
@@ -47,6 +46,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > No document moved because every arm that closed a refusal also broke others, and the gate is right
@@ -78,7 +79,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26 min ago** |
+| Measured | **28 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -93,12 +94,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:25 → running · 1h 19m |
+| Slot window | 23:25 → 00:46 · 1h 20m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
+| Tool beats | 150 |
 | Longest silence | **38.9 min** — from 23:38:28, after `stage A: measuring Google on the 85 touched documents` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **64 min of 79 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **64 min of 81 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,11 +107,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `#####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
 
 - `stage A: verifying toolchain for the footer-part patch`
 - `stage A: instrument fix built, gate PASS, committing`
