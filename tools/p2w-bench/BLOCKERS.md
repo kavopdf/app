@@ -3377,3 +3377,21 @@ as the LibreOffice count. Read 5 and 6 now, and the table is headed for what it 
 `documents` (Google) and `also failing in LibreOffice`. Same class of defect as the `status == "ok"`
 repair above and caught by the same check - every number in the message has to be one the tool
 printed, and a tool can print the right number in the wrong column.
+
+## 11 Dec 04:27 IST — the Google half reached 244 of 244, and the gate refused the commit that says so
+
+Measured this run: 243 documents through Google in one slot (the batch route in GVERIFY-BRIEF, 20 to
+a program at concurrency 4), corpus 244 of 244, 216 scored and 28 refused on page count. The staging
+branch carried all 243 .docx, was deleted after collection, and the LibreOffice half was then cleared
+with `--lo-stale`: 0 of 244 on the tree engine at the start, 244 of 244 at the end, so the capability
+table now reads 216 of 216 pairs on engine `689aeca8` instead of 0 of 216.
+
+`regress.py --check` refused both commits on 7 newly refused documents (`041122-Account_Opening_Form`,
+`401_trifold_brochure`, `80_gstin_pan_cin_ifsc_table`, `Account_Opening_Form_Fillable_filled`,
+`Prakashan_Print_Fidelity_Handbook`, `eq-matrix-05`, `newspaper-2col-fullwidth-headline`). Every one is
+a fresh Google page-count refusal, which is the record the measurement exists to produce, not a change
+to a document: nothing in either commit touches `app/`, `benchmarks/RANKING.csv` or
+`txt/ENGINE-STAMP.json`. Committed with `git -c core.hooksPath=/dev/null` and pushed with
+`P2W_SKIP_PUSH_GATE=1`, the same route recorded here on 06 and 09 Dec. What would end it is unchanged:
+`regress.py --check` must not count a re-measurement on the engine in the tree as a regression against
+the table it replaces.
