@@ -4,7 +4,7 @@
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
-  "03_stamp_vertical_90deg": 22.32,
+  "03_stamp_vertical_90deg": 22.8,
   "04_stamp_180deg_upside_down": 3.28,
   "05_round_company_seal_curved_text": 0.78,
   "06_rect_paid_stamp_red_transparent": 3.66,
@@ -18,7 +18,7 @@
   "16_right_aligned_amounts_txtpos": 0.03,
   "18_centred_heading_left_body_txtpos": 0.66,
   "21_form_labels_x60_values_x300_txtpos": 1.49,
-  "22_invoice_four_columns_txtpos": 0.01,
+  "22_invoice_four_columns_txtpos": 0.32,
   "23_timetable_grid_txtpos": 10.51,
   "24_address_block_indents_txtpos": 0.01,
   "25_signature_block_underscores_txtpos": 2.05,
@@ -36,7 +36,7 @@
   "31_times_body_arial_headings": 4.28,
   "323_credit_card_statement": 0.09,
   "325_demat_holdings_statement": 0.53,
-  "326_itr_computation": 3.81,
+  "326_itr_computation": 4.03,
   "32_serif_nondefault_body": 1.06,
   "330_cad_drawing_sheet": 7.08,
   "332_bom_on_drawing": 10.67,
@@ -159,5 +159,5 @@
   "table-with-no-header-row": 0.72,
   "text-held-twice-shadow-text": 56.12
  },
- "taken_at": "2026-12-10 03:45"
+ "taken_at": "2026-12-10 04:17"
 }
