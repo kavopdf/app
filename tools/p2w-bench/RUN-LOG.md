@@ -1,5 +1,3 @@
-| 04 Dec 23:39 | fixer | attempt 18_displacement -> lead (0/1 moved) |
-| 04 Dec 23:40 | fixer | attempt 18_displacement -> lead (0/1 moved) |
 | 04 Dec 23:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 05 Dec 00:25 | fixer | slot claimed - fixer running |
 | 05 Dec 00:57 | fixer | attempt t02_position -> lead (0/? moved) |
@@ -200,3 +198,4 @@
 | 10 Dec 07:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 07:47 | baseline | slot claimed - baseline running |
 | 10 Dec 07:58 | baseline | slot FORCED released - see INCIDENTS.md for why |
+| 10 Dec 08:00 | classifier | slot claimed - classifier running |

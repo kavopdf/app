@@ -6352,3 +6352,4 @@
 {"t": 1796869051.8417816, "ist": "07:47:31", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 16 of 16 converted"}
 {"t": 1796869056.807881, "ist": "07:47:36", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796869731.5877886, "ist": "07:58:51", "ev": "release", "d": "baseline released (forced)"}
+{"t": 1796869809.723923, "ist": "08:00:09", "ev": "claim", "d": "classifier claimed the slot"}
