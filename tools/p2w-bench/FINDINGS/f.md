@@ -1,56 +1,57 @@
-# The published RANKING.csv is not a HEAD baseline: 67 of 213 documents disagree with HEAD
+# `[page-count] mutual-fund-statement` is no longer refused: 2 of 2 pages in Google on the tree engine
 
-Measured 30 Nov, slot 15:54 IST, on this pod.
+**10 Dec 2026 · fixer run 10:00 IST · hard rule 0, the `[page-count]` rows only**
+
+`gverify.py --report` at the start of the run: **16 refused on the engine in the tree**
+(`7691733082f4f389`), plus **69 refused records still on the older engine** `1adc038aedfa2e32`
+queued for re-measure - 85 refused records in the store, 244 documents.
 
 ## What was done
 
-`PATCHES/UNRULED-SNAP-PER-TABLE-30NOV.patch` was applied to the clone, the engine built from it
-(`P2W_ENGINE_SRC=/scratch/work/CS` - this answers the open question from the 14:17 run: the patch
-belongs in the clone p2w.py is pointed at, not in `/scratch/work/p2w/repo`, which does not exist),
-the corpus fetched from the cached release zips (214/214, 20 s), and the **whole corpus converted and
-measured: 213/213**, engine docx fingerprint `cb087222b584f145`.
+The first `[page-count]` row, `page-count:mutual-fund-statement`, carried a refusal dated
+`2026-12-10T01:37` on engine `1adc038aedfa2e32` (`pages 3, want 2`, one surplus sheet carrying
+18 words and 1 drawing). That engine is not the engine in the tree.
 
-## The result that matters
+Converted the document with the engine in the tree (`ConvertAll`, no change to the tree), uploaded
+the `.docx` to `KavoPDF-Verify`, copied it as a Google Doc, exported the PDF, and counted Google's
+own pages:
 
-Comparing those 213 measurements to `benchmarks/RANKING.csv`:
+| variant | pages in Google | LibreOffice |
+|:--|--:|--:|
+| engine in the tree (`7691733082f4f389`) | **2** (want 2) | 2 |
+| same bytes, footer `w:before` 5947 -> 4498 | 2 | - |
 
-    changed 67   better 58   worse 9
+The row is **stale, not refused**. `gverify.py --collect` on the Google export stored it:
 
-The patch touches only unruled tables with `keepRows >= 8`. It cannot move 67 documents. The proof
-that the difference is drift and not the patch:
+    mutual-fund-statement   GOOGLE 42/47  fail: 18_displacement, 25_invisible_text,
+                                        44_header_footer, 59_shape_anchor, 66_table_cell_width
+    status ok, engine 7691733082f4f389
 
-| document | table rows in the .docx | patch can fire? | published share@5 | measured at HEAD+patch |
-|:--|--:|:--|--:|--:|
-| `36_embedded_subset_font` | **7** | **no** (`keepRows >= 8`) | 4.91 | **0.00** |
+So the document moves out of the refused class on the tree engine: **16 -> 15 refused**, and one
+`[page-count]` row closes by measurement.
 
-A document the patch is provably inert on moved 4.91 -> 0.00. So `benchmarks/RANKING.csv` does not
-describe the tree it is compared against: it is **67 documents out of date**, and every
-better/worse verdict computed against it - including `verify-change.py`, whose "before" column is
-`pub[row["document"]]` read straight from that file - is partly measuring drift.
+## What this proves about the queue
 
-**This includes the 14:17 run's "better 8, worse 0" on this patch.** That verdict is not wrong about
-the nine documents it looked at, but it is not a measurement of the patch either. A patch measurement
-needs a HEAD .docx set produced on the same pod, which is one more full conversion and 213
-measurements (~25 min on this pod, measured above).
+`pending.py` builds its `[page-count]` rows from the store, and the store still holds 69 refusals
+measured on `1adc038aedfa2e32`. Those rows are **not evidence of a refusal today** - this row was
+one of them and it renders at the right page count. The 69 must be re-measured before any of them
+is treated as a defect, or the queue keeps sending fixers at documents the current engine already
+renders correctly. That is the same failure mode as `00-CLEAN-COUNT-ERASED-BY-THE-MEASURER`.
 
-## The second defect: a p2w.py loop can never publish a table
+## The 16 that are genuinely refused on the tree engine
 
-    rank.py: engine docx cb087222b584f145, expecting 212 document(s), 1 exempt
-    REFUSED: no corpus stamp - the .docx on disk do not say which engine built them
-             expected /scratch/work/p2w/.stamp (corpus-convert.py:55,183)
+All 15 of the single-sheet ones are `pages 2, want 1` - one surplus sheet each - and
+`041122-Account_Opening_Form` is `13 vs 9`. They are **not** the footer-gap family that the 10 Dec
+`keepauto` lever closed: `300_prescription_rx`, sampled this run, has no large `w:before` at the
+end of its flow (last paragraph `w:before="0" w:line="1" lineRule="exact"`), and carries **43
+anchored drawings**. That is the anchor-carrier family
+(`PAGE-COUNT-IS-THE-ANCHORS-NOT-THE-ROWS`), a different construct from the footer gap, and it is
+where the next `[page-count]` run should start.
 
-`p2w.py` writes `dist2/*.json` but never `/scratch/work/p2w/.stamp`; only `corpus-convert.py` writes
-it. The FIXER-BRIEF's documented loop is `p2w.py --force`. **So a run that follows the brief exactly
-can measure all 213 and still be refused by `rank.py` at the last step**, and the published table can
-only ever be refreshed by the other tool. That is a mechanical reason the table goes stale, and it is
-why 213 complete measurements produced no publishable table this slot.
+## Attempts recorded this run
 
-## What the next run does
-
-1. `bash tools/p2w-bench/corpus-convert.py --ensure` (writes the stamp), not `p2w.py`, for the
-   publishable half.
-2. A HEAD baseline on the same pod before any patch verdict: revert, `corpus-convert.py --ensure`,
-   `score-slice.py` to a stamp.
-3. Only then apply the patch and compare like with like.
-
-Nothing was deleted. The engine tree is back at HEAD with `app/` clean.
+None of the five-attempt kind: no engine change was made, so nothing was built, and a measurement
+is not an attempt. The row was closed by `--collect`, which is the sanctioned way a page-count row
+closes when the document already renders correctly. The one structural hypothesis tested on
+`300_prescription_rx` (footer gap) was refuted by inspection before any build: there is no gap to
+shave.
