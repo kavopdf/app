@@ -1,44 +1,49 @@
-## The pipeline is moving - nothing is stopped
+# The pipeline is moving - nothing is stopped
 
-Five stages, read from health.py, not from a report. measure-google is done, 244 of 244, at 1.2 h. matrix
-is done, 244 of 244, at 1.2 h. classify is superseded at 0.3 h. fix is moving, 2 attempt(s) in 3 h, at
-0.4 h. txt is moving, 233 clean and 11 failing, at 0.9 h. The blocker list health.py carries is empty.
+Five stages, read from health.py and not from a report. measure-google is moving, 12 of 244, at 0.2 h.
+matrix is done, 244 of 244, at 4.1 h. classify is waiting, at 1.0 h. fix is moving, 6 attempt(s) in 3 h,
+at 0.2 h. txt is moving, 233 clean and 11 failing, at 3.7 h.
 
 ## Trend
 
 Today's row against the last: docx open 96 -> 154 (+58), txt failing 11 -> 11 (no change), google
-measured 123 -> 187 (+64), google clean 10 -> 10 (no change). The row already existed and disagreed with
-the live tables, so progress.py --amend rewrote today's row from the tables and named what it used to
-say. No past row was touched.
+123 -> 192 (+69), google clean 10 -> 10 (no change). The row already existed and disagreed with the live
+tables, so progress.py --amend rewrote today's row from the tables and named what it used to say. No past
+row was touched.
 
-So the Google measurement is still filling and google clean has not moved with it. The docx proxy gave up
-58 documents and the renderer the users open did not gain one, which is the trade to keep watching.
+So the Google measurement is filling and google clean has not moved with it. The docx proxy gave up 58
+documents and the renderer the users open gained none. That is the trade to keep watching, and it is the
+second row in a row where it has held.
 
 ## Round
 
-Phase is fix, round 1 of 3. round.py --phase prints the phase and nothing else, so the scored and
-open-class counts are not in the report rather than typed from memory.
+Phase is fix, round 1 of 3. The scored and open-class counts that round.py --phase prints are not in
+the health output, so they are not in this report rather than typed from memory.
 
-## What I did, and what I deliberately did not
+## The .txt column, and why it is still flat
 
-The phase is fix, not done, so round.py --reopen has nothing to refuse and was not run. The fixer slot
-is held by a run that is still beaconing and is inside round.py's stale window, so it is not a dead run
-and round.py --release-fixer was not run: releasing a run that is still beating is the move round.py's
-own ledger says has cost the most work.
+11 failing against 233 clean, unchanged from the previous row, while the fixer recorded 6 attempt(s) in
+3 h and the .txt table was restamped on the tree engine several times during the day with no verdict
+changed. This is not neglect: refusals come first, and while a refusal stands the only row a run may take
+is page-count, so the .txt class is correctly not the fixer's target at this stage. The construct that
+would move it was named on evidence earlier today and is in BLOCKERS.md beside the attempt count.
 
-The .txt column is flat at 11 on every row of this month. That is past a day, so step five is owed on it
-again, and the evidence moved since the last pass decided it. The probe the last pass asked for has now
-been run and measured: the pen rule was built, it fixed Tamil, and it cost the Malayalam script document
-one word, so it was reverted. Three further levers are refuted in the same finding. The way in is now
-named precisely - the gap is measured from the glyph's ink box rather than its advance, so the fix
-belongs in the glyph collector and the floor test must be left alone. That is a named construct with a
-named guard, not a wall, so the class is not parked and classpick.py --exhaust was not run.
+## What I did not do, and why
+
+The phase is fix, not done, so round.py --reopen had nothing to refuse and was not run. The fixer slot
+was claimed after the previous run released it and before this run started, so it sits inside round.py's
+stale window and is not a dead run: round.py --release-fixer was not run, because releasing a run that is
+still inside that window is the move this ledger records as its most expensive.
 
 ## No cron tool, so no cron was touched
 
 This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. That is a
-missing tool, not a decision for a person. The calls it would have made are recorded in BLOCKERS.md with
-the ids read from HEALTH-BRIEF's table.
+missing tool, not a decision for a person. STEP 3 and both the pause/resume and the delete/recreate routes
+could not run; the exact calls and the cron ids read from HEALTH-BRIEF's table are in BLOCKERS.md.
+Nothing was paused, and nothing is left paused by this run.
 
-One instrument was lying and is fixed: health.py reported the documents table stale, docs-rank.py --check
-agreed, and the table has been regenerated from the store and now reads up to date.
+## Instrument
+
+health.py reported the documents table stale and docs-rank.py --check agreed, so the table was rebuilt
+from the store; --check now prints up to date. It went stale because the Google store moved while
+measure-google was moving, not because the instrument is lying.
