@@ -2,7 +2,7 @@
  "name": "09_stamp_font_not_embedded",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-09T13:04:19",
+ "at": "2026-12-10T02:02:34",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -34,6 +34,6 @@
    }
   ]
  },
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796821065"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

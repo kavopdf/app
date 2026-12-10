@@ -1,19 +1,145 @@
 {
  "name": "334_patent_document",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T13:06:48",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 18,
-   "chars": 95,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:02:53",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "334_patent_document.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796821065"
+ "displacement": {
+  "med_dy": 4.3,
+  "worst_dy": 13.6,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 32,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 32,
+    "n_out": 18,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 13.65,
+    "worst_over_tolerance": 5.57
+   }
+  ],
+  "n_out": 18,
+  "out_runs": [
+   {
+    "abs_pt": 13.65,
+    "dy": -13.65,
+    "size": 7.0,
+    "text": "Dated this 18th day of March 2024.  Appl"
+   },
+   {
+    "abs_pt": 13.1,
+    "dy": 13.1,
+    "size": 8.5,
+    "text": "twenty-four hours."
+   },
+   {
+    "abs_pt": 13.08,
+    "dy": 13.08,
+    "size": 8.5,
+    "text": "5. A system comprising a memory and a pr"
+   },
+   {
+    "abs_pt": 12.98,
+    "dy": 12.98,
+    "size": 8.5,
+    "text": "occupancy."
+   },
+   {
+    "abs_pt": 12.95,
+    "dy": 12.95,
+    "size": 8.5,
+    "text": "3. The method of claim 1, wherein the al"
+   },
+   {
+    "abs_pt": 12.93,
+    "dy": 12.93,
+    "size": 8.5,
+    "text": "4. The method of claim 2, wherein the we"
+   },
+   {
+    "abs_pt": 12.83,
+    "dy": 12.83,
+    "size": 8.5,
+    "text": "positions; and allocating the consignmen"
+   },
+   {
+    "abs_pt": 12.8,
+    "dy": 12.8,
+    "size": 8.5,
+    "text": "2. The method of claim 1, wherein the sc"
+   },
+   {
+    "abs_pt": 12.79,
+    "dy": 12.79,
+    "size": 8.0,
+    "text": "CLAIMS"
+   },
+   {
+    "abs_pt": 12.65,
+    "dy": 12.65,
+    "size": 8.5,
+    "text": "comprising a temperature class and a dwe"
+   },
+   {
+    "abs_pt": 12.48,
+    "dy": 12.48,
+    "size": 8.5,
+    "text": "1. A method for allocating pallet positi"
+   },
+   {
+    "abs_pt": 11.55,
+    "dy": 11.55,
+    "size": 6.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 11.55,
+    "dy": 11.55,
+    "size": 6.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 11.55,
+    "dy": 11.55,
+    "size": 6.0,
+    "text": "14"
+   },
+   {
+    "abs_pt": 5.92,
+    "dy": 5.92,
+    "size": 6.0,
+    "text": "PROFILE"
+   },
+   {
+    "abs_pt": 5.92,
+    "dy": 5.92,
+    "size": 6.0,
+    "text": "SCORING"
+   },
+   {
+    "abs_pt": 5.92,
+    "dy": 5.92,
+    "size": 6.0,
+    "text": "ALLOCATION"
+   },
+   {
+    "abs_pt": 2.63,
+    "dy": 2.63,
+    "size": 7.0,
+    "text": "FIG. 1"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }
