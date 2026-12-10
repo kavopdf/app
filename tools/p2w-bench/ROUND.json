@@ -17,9 +17,12 @@
       }
     ]
   },
+  "fixer_doing": "writing capability table (classify stage)",
+  "fixer_doing_since": 1796893027.4188273,
   "fixer_engine_at_claim": "ffa0440e3",
-  "fixer_last_beat": 1796894069.6199503,
-  "fixer_started": 0,
+
+  "fixer_last_beat": 1796893027.4188275,
+  "fixer_started": 1796891263.0287364,
   "history": [
     {
       "at": "2026-12-04 22:08",

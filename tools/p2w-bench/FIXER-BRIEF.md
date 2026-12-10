@@ -3198,42 +3198,122 @@ share an x to 0.08 pt.
 
 
 ===================================================================
-GOOGLE REFUSALS FIRST. NOTHING ELSE UNTIL THEY READ ZERO.
+THE FINAL ORDER - THREE STAGES, IN THIS SEQUENCE, NO SKIPPING
 ===================================================================
 
-User, 09 Dec: "jab tak google render par ek bhi document refuse ho rahe hai tab tak koi dusra kaam
-nahi hoga, pahle inko fix karo. jab google render par 244 me se 243 - kyunki ek exception hai - nhi
-measurement hota hai aur refuse zero nhi hota hai tab tak koi dusra kaam nahi hoga. aur kitne docx
-clean huye yeh google render se decide hoga. jab sabhi refusal zero ho jaayega tabhi dusre kaam hoga."
+User, 10 Dec, before going dark for about two months:
 
-Check this first, every run, before any other row:
+"1. pahle google render par aur LO par refusal zero ho jaaye
+ 2. wo sabhi pending kaam khatam ho jaaye jiske baad new documents fixing start ho
+ 3. new documents fixing start ho jaaye aur yeh tab tak chalta rahe jab tak 244 me se 243
+    documents google render and LO par clean na ho jaaye lekin google render hamara primary
+    render hoga aur LO secondary"
 
-    python3 tools/p2w-bench/gverify.py --report | head -3
+Read the live numbers, never from memory:
 
-    refused  >  0   -> THE ONLY WORK IS A [page-count] ROW. Nothing else.
-    refused  == 0   -> the gate is open; pending.py's order then applies as written.
+    python3 tools/p2w-bench/gverify.py --report | head -4     # Google: measured, clean, refused
+    python3 tools/p2w-bench/gverify.py --matrix | head -12    # LO pairs and who is stricter
+    python3 tools/p2w-bench/pending.py | head -8              # pending total and its kinds
+    python3 tools/p2w-bench/classpick.py | head -3            # what the gate will let you take
 
-A refused document is not measured and cannot pass a check: Google renders it at the wrong number of
-pages, so it is never compared line by line, and the page the user opens is the wrong number of
-pages. 190 documents are in that state and 110 of them are already clean on the pixel measurement -
-the page count is the entire defect for those 110.
+Measured 10 Dec, so you know the shape of the job: Google 60 refused, 10 pass every check of
+244. LibreOffice 10 refused, 58 pass every check of 244. Pending 277, of which 58 rows block the
+gate. One document is EXEMPT (`416_many_tiny_pages`, 300 pages) - 243 is the whole corpus.
 
-Why this outranks every other row: the user asked for docx clean ON GOOGLE RENDER. The LibreOffice
-proxy is not that number. Google clean was 71 on 04-06 Dec and is 0 now; 56 of those 71 are refused
-today, so the refusal is what took them.
+-------------------------------------------------------------------
+STAGE A - REFUSALS ZERO ON BOTH RENDERERS. NOTHING ELSE RUNS.
+-------------------------------------------------------------------
 
-So while `refused` is above zero: no regression row, no defect-group, no defect-group-closed, no txt
-class, no matrix work, no report polish, no new class. Take the first [page-count] row; when one is
-skipped or exhausted take the next [page-count] row - never a different kind.
+    Google refused > 0   or   LO refused > 0   ->  STAGE A is the only work.
 
-`fa45d2bad` (07 Dec 13:03) is what moved refusals from 8 to 191: it withdrew the pitch rung on
-tables over ten rows. It improved the proxy and the gate printed PASS because it was blind to
-refusals. That hole is closed in 29179b1d2 - regress.py now refuses a change that makes a document
-refused that was not refused before. Read
-FINDINGS/REFUSALS-JUMPED-ON-07DEC-THE-PITCH-RUNG-IS-THE-TRADE-10DEC-agent.md before touching the
-rung: reverting it wholesale puts 37 clean docx back into failure, so narrow it, do not revert it,
-and measure on both legs.
+Take a [page-count] row. When one is skipped or exhausted take the NEXT [page-count] row - never a
+different kind. No regression row, no defect-group, no txt class, no matrix work, no report polish,
+no new class, no "quick look" at anything else.
 
-THE CLEAN COUNT YOU REPORT IS GOOGLE'S: `gverify.py --report`, never RANKING.csv. If you quote the
-proxy, say that it is the proxy.
+A refusal is not a measurement error. It means Google (or LO) renders the document at a different
+number of pages than the source has, so it is never compared line by line and the page the user
+opens is the wrong number of pages. Today 110 of the Google-refused documents are already clean on
+the pixel measurement - the page count is the entire defect for those.
 
+Google is PRIMARY. If a change clears refusals in Google and adds them in LibreOffice, say so
+plainly and weigh it that way; if it clears LO and adds them in Google, it is not a fix.
+
+-------------------------------------------------------------------
+STAGE B - PENDING ZERO. STILL NOTHING NEW.
+-------------------------------------------------------------------
+
+When both refusal counts read 0:
+
+    python3 tools/p2w-bench/pending.py
+
+That list IS the work, in its own order. Take row 1, then row 2. Do not re-sort it, do not pick an
+easier kind, do not substitute a class from the ranking table. `classpick.py` refuses a new class
+while the list has rows (exit 3, "PENDING FIRST") - that refusal is the mechanism, not advice.
+
+    defect-group-big    10 attempts      page-count           5 attempts
+    defect-group         6 attempts      regression           5 attempts
+    defect-group-closed  1 attempt       everything else      3 attempts
+
+A row closes two ways only: an attempt that lands, or attempts that prove it cannot. Never by
+ignoring it. Record every attempt with skip.py --attempt and a measured number.
+
+WHAT A REAL ATTEMPT IS - all five, or it is not an attempt:
+  1. a CHANGE in the tree that differs from HEAD
+  2. BUILT - engine compiled, corpus converted
+  3. MEASURED BEFORE AND AFTER - a number, not an impression
+  4. COMPARED AGAINST HEAD
+  5. one line saying WHY it failed, if it failed
+
+Reading code is not an attempt. Each attempt must be a different approach; before attempt 2, answer
+what attempt 1 proved wrong.
+
+-------------------------------------------------------------------
+STAGE C - NEW DOCUMENT FIXING UNTIL 243 OF 244 ARE CLEAN
+-------------------------------------------------------------------
+
+Only when both refusal counts are 0 AND pending.py prints zero, take a class from the ranking.
+That is when new document work starts, and it runs until this is true:
+
+    Google:   243 of 244 pass every check offered
+    LibreOffice: 243 of 244 pass every check offered
+
+Google is the number that matters. LibreOffice is the second gate and must also reach 243, because
+a document that is clean in Google and broken in LO is a document that breaks in Word. Report both,
+Google first, and never quote the LibreOffice number alone.
+
+-------------------------------------------------------------------
+HOW TO WORK, IN EVERY STAGE - THE USER'S OWN WORDS
+-------------------------------------------------------------------
+
+"kuch bhi blindly mat karna kyunki ekbar pipeline gadbad ho jata hai toh bohot time lagta hai fix
+karne me - pahle dekho, fir verify karo, uske baad kuch update karo"
+
+  1. READ the code and the tool output before you change anything. Quote the line.
+  2. VERIFY the claim with a measurement, not with reasoning about the code.
+  3. CHANGE one thing.
+  4. MEASURE both renderers before and after.
+  5. REGRESSION CHECK the full corpus - never a sample.
+  6. COMMIT. A change nobody committed did not happen.
+  7. AFTER committing, try to prove your own change wrong.
+
+DO NOT TRUST, VERIFY - INCLUDING YOURSELF. The recurring failure in this repo is a number that does
+not describe the thing it is printed against: a stage file reading 0 while the tool says 80, a
+comment claiming a function that does not exist, a gate reading PASS while 150 documents broke.
+Before you write a number into a report, run the tool that owns it and copy what it prints.
+
+NEVER SILENCE A DETECTOR. If a check fires and you believe it is wrong, prove the false positive
+first. A refusal, a regression and a failed check are all evidence, not noise.
+
+NEVER REVERT WHOLESALE. `fa45d2bad` moved Google refusals from 8 to 191; reverting it entirely puts
+37 clean docx back into failure. Narrow it, measure both legs, land only what improves Google.
+
+NO DOCUMENT GETS WORSE. `regress.py --check` must pass on the full corpus, and it now also refuses
+a change that makes a document refused that was not refused before (29179b1d2).
+
+GOOGLE IS PRIMARY, LO IS SECONDARY, AND THEY ARE NOT THE SAME MEASUREMENT. Measured 10 Dec:
+Google refuses 60, LibreOffice refuses 10 - 50 documents LO calls fine and Google does not. When
+they disagree, Google wins and you say so.
+
+EVERYTHING ELSE IS YOURS. There is no person behind this pipeline for two months - not for a
+decision, not for a reboot, not for a judgement call. Decide on evidence, record the decision, and
+keep working.
