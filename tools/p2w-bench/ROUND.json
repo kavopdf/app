@@ -17,8 +17,10 @@
       }
     ]
   },
+  "fixer_doing": "gverify: stage classify - LO stale check then matrix table",
+  "fixer_doing_since": 1796939930.0649793,
   "fixer_engine_at_claim": "c33ccedc2",
-  "fixer_last_beat": 1796938767.8001795,
+  "fixer_last_beat": 1796939930.0649796,
   "fixer_started": 1796939541.0796063,
   "history": [
     {

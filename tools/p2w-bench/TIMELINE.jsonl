@@ -9399,3 +9399,12 @@
 {"t": 1796938839.5492733, "ist": "03:10:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796938839.5725667, "ist": "03:10:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796938842.45763, "ist": "03:10:42", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796939930.0649316, "ist": "03:28:50", "ev": "beat", "d": "gverify: stage classify - LO stale check then matrix table"}
+{"t": 1796939966.225039, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.4309173, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.5199664, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.5814874, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.645571, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.8093889, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.8963, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796939966.9581082, "ist": "03:29:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
