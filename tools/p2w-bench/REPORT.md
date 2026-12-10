@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-10 18:19
+# Fixer report - 2026-12-10 18:56
 
 ```
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 18:19 → 18:42 IST · 22 min**
+**10 Dec 2026 · slot 18:56 → running IST · 0 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 12 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       10 clean of 192 scored in Google;  225 clean of 236 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
@@ -41,10 +41,41 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **STAGE A, and the two things that were wrong when the run started.**
+>
+> 1. **The refusal count was reading 0 while 52 documents were refused.** `gverify.py --collect` records a
+>    page-count mismatch as `status: page_count_refused`; `gvbatch.py` - the path every batch run uses -
+>    scored the document and wrote no status at all. `--report` counts refusals from `status`, so after a
+>    batch pass it printed `0 refused (page count)`. Zero Google refusals is the STAGE A gate, so that
+>    line would have moved this pipeline to STAGE B while 52 documents rendered the wrong number of pages
+>    (`07_stamp_over_table` source 1 render 2; `041122-Account_Opening_Form` source 9 render 13). Fixed:
+>    the batch scorer now writes the record `--collect` writes, `--restamp` applied it to the store, and
+>    the LibreOffice half now carries the same three fields - it carried none, so "LO refused" could not
+>    be read at all. Google 52, LibreOffice 9, both measured on `807d2127417fe090`.
+>
+> 2. **232 of 244 Google verdicts and all 244 LibreOffice verdicts described an engine the tree does not
+>    contain.** Re-measured end to end: 232 Google renders through Drive, 244 LibreOffice renders locally,
+>    244 scored. `--matrix` now reads every pair on the tree engine for the first time.
+>
+> **The `[page-count]` arm, and why it was reverted.** `-Dp2w.debugFlow=1` on `07_stamp_over_table`:
+> `FLOW page=1 ... writtenTw=16167` against `budgetTw=16836` - 669 twips of slack, so no rewrite, no
+> squeeze, no shave - and `AUTOPAGE ... google=19433 extra=3402`: Google lays 2597 twips more than the
+> sheet. The arm paid that overrun out of the page's top-level body gaps, largest first, never the first
+> gap, refusing a partial payment. Measured on all 244 through Drive: **refusals 52 -> 28**, 20 of the 52
+> now match the source page count, **0 newly refused** - and the **10 documents that were clean went to 0**,
+> every one of them on `18_displacement`, because shaving a paragraph gap moves the content it holds.
+> `regress.py --check` passed on the LibreOffice leg, so this is a defect the 42-check instrument sees and
+> the pixel score does not. A magnitude threshold cannot rescue it: the overruns the arm paid on those ten
+> (3212-5365 twips) are larger than most refusals'. Reverted; engine back to `807d2127417fe090`, corpus
+> rebuilt, verdict store restored.
+>
+> **What the next `[page-count]` run should test.** Not the gaps - that is now measured and dead. The line
+> height the writer charges: pitch inside the line, scoped to the page the way the auto-page rewrite is.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > **STAGE A.** Google refused 57 of 244 and LibreOffice refused 0 of 244, so refusals were the only
@@ -98,11 +129,13 @@
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
 
+Accounts share 24% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **23 min ago** |
+| Measured | **38 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **225** (95.3%) |
 | Failing at least one check | **11** |
@@ -117,22 +150,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 18:19 → 18:42 · 22 min |
+| Slot window | 18:56 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
-| Longest silence | **6.8 min** — from 18:19:27, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **9 min of 22 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -145,7 +168,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 283 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 284 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

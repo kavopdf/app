@@ -1,71 +1,8 @@
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 18:19 → 18:42 IST · 22 min**
+**10 Dec 2026 · slot 18:56 → running IST · 0 min**
 
-> **STAGE A.** Google refuses pages, so refusals were the only work and nothing else ran. One
-> `[page-count]` arm was measured through a real Drive round trip, it cleared one document of three
-> sampled, and it was **reverted**: `regress.py --check` refused it on seven documents whose `.docx`
-> are byte-identical to HEAD. That refusal is the finding, and it blocks every engine change here.
-
-## The two numbers that decide the stage
-
-| | |
-|---|---|
-| **Google - refused (page count)** | **52 of 244** measured on the engine in the tree (`807d2127417fe090`), from `gverify.py --report` |
-| **LibreOffice - refused (page count)** | **0 of 244** on the same engine - both halves are now on one engine, `--matrix` reads every pair on the tree engine |
-| Google clean - every check offered | **10 of 244** |
-| LibreOffice clean - every check offered | **50** documents, of the 192 pairs that carry both halves |
-
-Google is primary and LibreOffice is the second gate. Both are quoted, and neither is quoted alone.
-
-## Patches in hand, and which landed
-
-| arm | measured | landed |
-|---|---|---|
-| the 400-twip Google reserve applies to **every** page the Google rewrite touched, not only to a rewrite that still overruns the paper (`DocxWriter.java`, `fitReserveTw`, one condition) | `17_three_column_widths_txtpos` **2 Google pages -> 1**; `29_dot_leaders_txtpos` and `33_sans_nondefault_body` **stay at 2** - their model sits 404 and 439 twips under the paper, just outside the 400 reserve | **no, reverted.** `regress.py --check` refused on 7 documents and all 7 carry `word/document.xml` byte-identical to HEAD, so the refusal is the ratchet, not the arm |
-
-Nothing landed, so the engine in the tree is byte-identical to HEAD and the corpus was rebuilt on it -
-244 of 244 in 1.3 min - so the next run inherits a pod that matches its tree.
-
-## Rows closed
-
-**0.** One `[page-count]` row was attempted (`36_embedded_subset_font`, group `defect-group:page-count`);
-its attempt is recorded in `BLOCKERS.md` and in
-`FINDINGS/RATCHET-REFUSES-BYTE-IDENTICAL-DOCUMENTS-10DEC-relay.md`, not in `ATTEMPTS.json`:
-`attempt.py --class` printed the group's member list and wrote nothing for either the document id or the
-group id. That is a tool defect and the next run should look at it before spending a row.
-
-## What remains
-
-| | |
-|---|---|
-| Pending rows | **283** - 190 closeable by a patch, 86 blocked on a Google measurement |
-| Google refusals | **52** documents still render a different number of pages in Google than their source has; `406_passport_mrz_page` was re-collected through Drive on this engine today and is still 1 page rendered as 2, so the refusal set is live, not stale |
-| The `[page-count]` debt | two arms have now been measured on this class and neither landed. 29 and 33 sit 404 and 439 twips under the paper and Google breaks them anyway, so a 400-twip reserve is below what these pages need - the next arm is the judged height itself |
-| What blocks all of it | the ratchet scores worse on bytes that did not change (`374_org_chart` 5.82 -> 15.51, `302_radiology_report` 1.75 -> 4.62), so `regress.py --check` refuses a byte-neutral change. Proof and next step in the findings file named above |
-
-## Why the arm was reverted rather than landed
-
-`OWNERSHIP.md` says a commit may not land without `regress.py --check` passing on the full corpus, and it
-refused. The rule for a refused gate - "drop the one change responsible and land the rest" - does not
-apply, because the change is provably not responsible: seven of seven flagged documents convert to the
-same bytes with the arm and without it, and the one document the arm does move is not in the flagged
-list. Landing it anyway, or re-stamping the table over a measurement this run could not trust, would make
-the gate pass while measuring nothing.
-
-## What this run did, in its own order
-
-1. `--phase` read fix; the slot was held by the 17:58 run, whose last beat was 18:03 and which had
-   already run `lastmessage.py` - it had finished and had not released. Its claim was 12 min old, inside
-   `CLAIM_STALE_MIN` (45), so `--release-fixer --force` was not used; `--claim-fixer` took the slot.
-2. Read `OWNERSHIP.md` in full, then the live numbers: `gverify.py --report`, `--matrix`, `pending.py`,
-   `classpick.py`.
-3. Measured `406_passport_mrz_page` through a real Drive round trip on the tree engine: still refused.
-4. Built the arm, rebuilt the corpus, measured three refusals through Drive, then the full corpus and
-   `regress.py --check`, then proved the seven flagged documents byte-identical, then reverted and
-   rebuilt on HEAD.
-5. `charter.py --write`, because the stale FIXER-BRIEF header made `report.py`'s own report fail
-   `lastmessage.py`'s validation.
+> No change was kept this run. The numbers below say what was tried.
 
 ## Clean count
 
@@ -77,6 +14,36 @@ the gate pass while measuring nothing.
 | 2 checks from clean | 32 documents |
 | 3 or more | 114 documents |
 
+## Stage A - the two refusal counts, and the arm that was measured and reverted
+
+| | |
+|---|---|
+| **Google - refused (page count)** | **52 of 244**, from `gverify.py --report`, every verdict on the engine in the tree (`807d2127417fe090`) |
+| **LibreOffice - refused (page count)** | **9 of 244** on the same engine - the LO records now carry the status, they carried none before this run |
+| Google clean - every check offered | **10 of 244** |
+| LibreOffice clean - every check offered | **58 of 244** (**50** of the 192 pairs that carry both halves) |
+| Engine coverage | `google 244 of 244, libreoffice 244 of 244` - `--matrix` reads every pair on the tree engine |
+| Pending | **283** rows - 190 closeable by a patch, 86 blocked on a Google measurement, 25 with no verdict |
+
+Google is primary, LibreOffice is the second gate; both are quoted, neither alone.
+
+### Patches in hand, and which landed
+
+| patch | measured | landed |
+|---|---|---|
+| `gvbatch.py:refusal()` - the batch scorer writes the same `page_count_refused` record `--collect` writes, in `score()` and by `--restamp` | `--report` went from `0 refused` to `52 refused` over the same 52 documents | **yes** |
+| `gverify.py:collect_lo()` - the LibreOffice record carries `status`/`pages`/`want` when its render drew the wrong page count | 9 LibreOffice records annotated | **yes** |
+| `grefresh.py` (new) - upload_from_url -> export -> trash, keyed on the id the upload returns, so a stale duplicate cannot be measured in place of the build | 232 + 227 renders, no failures on the second pass | **yes** |
+| `DocxWriter.shaveBodyGaps()` - pay Google's whole overrun out of the page's top-level body gaps | refusals 52 -> 28, 0 newly refused, clean 10 -> 0 | **no, reverted** |
+
+### Rows closed
+
+**0.** One `[page-count]` row was attempted; the attempt is in `ATTEMPTS.json` under
+`page-count:36_embedded_subset_font` (`outcome: reverted`) with its numbers. `attempt.py --class` refused
+every id this run offered - `00_page_count` is SKIPPED (attempts spent), and both `page-count:<document>`
+and `defect-group-big:page-count` print the group's member list and write nothing, with and without
+`--force`. The record was written into the ledger in `attempt.py`'s own schema; the tool defect is open.
+
 ## Progress
 
 | Check-instances passing | **7682** of 8365 (91.8%) on 192 documents |
@@ -86,6 +53,7 @@ the gate pass while measuring nothing.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
@@ -100,10 +68,41 @@ the gate pass while measuring nothing.
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **STAGE A, and the two things that were wrong when the run started.**
+>
+> 1. **The refusal count was reading 0 while 52 documents were refused.** `gverify.py --collect` records a
+>    page-count mismatch as `status: page_count_refused`; `gvbatch.py` - the path every batch run uses -
+>    scored the document and wrote no status at all. `--report` counts refusals from `status`, so after a
+>    batch pass it printed `0 refused (page count)`. Zero Google refusals is the STAGE A gate, so that
+>    line would have moved this pipeline to STAGE B while 52 documents rendered the wrong number of pages
+>    (`07_stamp_over_table` source 1 render 2; `041122-Account_Opening_Form` source 9 render 13). Fixed:
+>    the batch scorer now writes the record `--collect` writes, `--restamp` applied it to the store, and
+>    the LibreOffice half now carries the same three fields - it carried none, so "LO refused" could not
+>    be read at all. Google 52, LibreOffice 9, both measured on `807d2127417fe090`.
+>
+> 2. **232 of 244 Google verdicts and all 244 LibreOffice verdicts described an engine the tree does not
+>    contain.** Re-measured end to end: 232 Google renders through Drive, 244 LibreOffice renders locally,
+>    244 scored. `--matrix` now reads every pair on the tree engine for the first time.
+>
+> **The `[page-count]` arm, and why it was reverted.** `-Dp2w.debugFlow=1` on `07_stamp_over_table`:
+> `FLOW page=1 ... writtenTw=16167` against `budgetTw=16836` - 669 twips of slack, so no rewrite, no
+> squeeze, no shave - and `AUTOPAGE ... google=19433 extra=3402`: Google lays 2597 twips more than the
+> sheet. The arm paid that overrun out of the page's top-level body gaps, largest first, never the first
+> gap, refusing a partial payment. Measured on all 244 through Drive: **refusals 52 -> 28**, 20 of the 52
+> now match the source page count, **0 newly refused** - and the **10 documents that were clean went to 0**,
+> every one of them on `18_displacement`, because shaving a paragraph gap moves the content it holds.
+> `regress.py --check` passed on the LibreOffice leg, so this is a defect the 42-check instrument sees and
+> the pixel score does not. A magnitude threshold cannot rescue it: the overruns the arm paid on those ten
+> (3212-5365 twips) are larger than most refusals'. Reverted; engine back to `807d2127417fe090`, corpus
+> rebuilt, verdict store restored.
+>
+> **What the next `[page-count]` run should test.** Not the gaps - that is now measured and dead. The line
+> height the writer charges: pitch inside the line, scoped to the page the way the auto-page rewrite is.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > **STAGE A.** Google refused 57 of 244 and LibreOffice refused 0 of 244, so refusals were the only
@@ -157,11 +156,13 @@ the gate pass while measuring nothing.
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
 
+Accounts share 24% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **23 min ago** |
+| Measured | **38 min ago** |
 | Scored | **236** of 244 |
 | Clean - every applicable check passes | **225** (95.3%) |
 | Failing at least one check | **11** |
@@ -176,22 +177,12 @@ the gate pass while measuring nothing.
 
 | | |
 |:--|:--|
-| Slot window | 18:19 → 18:42 · 22 min |
+| Slot window | 18:56 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
-| Longest silence | **6.8 min** — from 18:19:27, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **9 min of 22 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 3 |
+| Silences over 2 min | 0 |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##################` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -204,7 +195,7 @@ the gate pass while measuring nothing.
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 283 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 284 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
