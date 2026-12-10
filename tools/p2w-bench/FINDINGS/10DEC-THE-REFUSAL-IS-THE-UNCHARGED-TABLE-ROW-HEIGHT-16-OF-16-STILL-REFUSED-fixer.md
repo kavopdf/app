@@ -130,3 +130,56 @@ baseline`. So the two txt checkers disagree about the same corpus: regress.py sa
 regress-txt-gate.sh says three documents judge fewer items than its baseline. Until that is resolved, the txt gate
 will refuse a legitimate docx patch for a reason that predates it, and the next run should compare
 `tools/p2w-bench/txt/STATE-TXT.json` and the gate baseline for these three documents BEFORE it starts measuring.
+
+---
+
+# THE ARM THAT PROVES IT: shift ONE number and four of four documents become one page in Google
+
+The theory above (the body above the footer lays taller than the model charges, so a faithful gap overflows) was
+tested on copies, not argued. No engine source was touched. For each document the last body paragraph - the footer
+- had its `w:before` reduced by exactly the growth measured from that document's own Google render, and the copy
+was uploaded to Google, converted, exported and counted. The unmodified documents are the control and all fifteen
+of them are 2 pages.
+
+```
+document                            rows   growth   before written -> after   Google pages
+01_stamp_rotated_15deg_upright         9   80.5 pt   258.7 -> 178.2 pt          2 -> 1
+02_stamp_rotated_15deg_upleft         16  132.5 pt   231.7 ->  98.7 pt          2 -> 1  (second arm; 68.8 pt was not enough)
+03_stamp_vertical_90deg               19   68.8 pt   364.7 -> 295.9 pt          2 -> 1
+04_stamp_180deg_upside_down            9   81.0 pt   326.7 -> 245.7 pt          2 -> 1
+```
+
+Growth is measured, not estimated: the same text block's `y1` in the source PDF against its `y1` in Google's own
+export (`For SUNRISE FASTENERS PVT LTD` 501.7 -> 582.2 on 01; `For SRI VINAYAKA INSTITUTE OF TECHNOL...`
+419.8 -> 500.8 on 04). The last body line's growth and the footer's overflow agree to a point on 01 (80.5 pt grown,
+47.9 pt of deficit against a 34 pt slack - the second arm on 02 proves the first was only short by the amount the
+first arm did not know).
+
+**What this settles:**
+- the refusal has ONE cause on these documents - accumulated table height that the writer does not charge - and it
+  is not the stamp image, not the rotated text box, and not the line pitch (all three were blamed in earlier notes);
+- the writer's placement of the footer is faithful to 0.4 pt, so nothing in `fitPage` is wrong;
+- the fix must change where the footer is PLACED, not how tall the table is declared, and it need not charge a
+  guessed row height at all.
+
+**What it does not settle:** that a charge of "the growth" can be computed at write time. It cannot: Google's extra
+per row varies (80.5 pt over 9 rows on 01, 132.5 pt over 16 rows on 02, 68.8 pt over 19 rows on 03) and includes
+cell wrapping that depends on the substituted face. Any formula fitted to these four is fitted to four documents.
+
+## ATTEMPT SPEC for the next run (this is the one to try first)
+
+Place the page's footer by its position on the sheet instead of by a gap in the flow. The engine already places
+absolutely-positioned text with `anchorShape()` - the machinery exists. The last paragraph of a page, when it sits
+in the bottom band of the source page (source y > ~0.9 x page height, which is where all fifteen of these sit:
+798.8, 807.6, 807.6, 807.6 of 842 pt), should be emitted as a page-anchored frame (`framePr` with `vAnchor="page"`,
+`vPos` from the sheet's bottom) at its source y, not as a body paragraph with a large `w:before`.
+
+Why this is the right lever, in numbers: the footer is already placed at an absolute position on the sheet
+(798.8 pt from the top) - the `w:before` is only a way of expressing an absolute position through a relative
+mechanism, and it is the only paragraph on the page for which that conversion has to carry 80-132 pt of accumulated
+error from unrelated content above. A frame carries none. On the LO leg the footer lands where the source drew it,
+which is where it lands today on the documents that fit - so pages that fit today should not move.
+
+Both legs must be measured. `regress.py --check` first (LO, full corpus, after a full reconvert), then Google on
+these 15 plus the 7 already scored on this engine, plus 041122-Account_Opening_Form - whose extra pages carry 665
+images and are a different construct - to see whether the frame also fixes that one.

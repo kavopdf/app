@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-10 06:17
+# Fixer report - 2026-12-10 06:58
 
 ```
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 06:17 → running IST · 29 min**
+**10 Dec 2026 · slot 06:58 → running IST · 19 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -39,9 +39,13 @@
 | Moved but still open | **28** — improved, not fixed |
 | Classes solved | 0 of 33 clear — 33 class(es) still have an OPEN document |
 | The rotation says | `00_page_count` - the run chose `-` by hand instead |
-| Committed | **19** files in 1 commit(s) from `e46dc8b` — ...-LEVER-LANDS-THE-GATE-COULD-NOT-ITSELF-fixer.md, ATTEMPTS.json, CENSUS.csv, CENSUS.md, DEBT-JUSTIFIED.json, DEBT-SNAPSHOT.json, DocxWriter.java, ENGINE-STAMP.json, GOOGLE-SAFE-MARK.json, HANDOFF.json, HANDOFF.md, RANK |
+| Committed | **27** files in 2 commit(s) from `fc49089` — ...ABLE-ROW-HEIGHT-16-OF-16-STILL-REFUSED-fixer.md, .cursor, 01_stamp_rotated_15deg_upright.json, 02_stamp_rotated_15deg_upleft.json, 03_stamp_vertical_90deg.json, 04_stamp_180deg_upside_down.json, 06_rect_paid_stamp_red |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing was parked this run: the page-count lever landed and 7 of 9 documents re-measured in Google
 > left the refused class. What did NOT move is the row's own document and the corpus-wide refusal count,
@@ -67,7 +71,7 @@
 
 | | |
 |:--|:--|
-| Measured | **5 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -82,12 +86,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:17 → running · 29 min |
+| Slot window | 06:58 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 163 |
-| Longest silence | **8.5 min** — from 06:32:21, after `score-slice: scoring, 156 s in` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 29 = 48%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 8 |
+| Longest silence | **9.5 min** — from 06:58:28, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **9 min of 9 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -95,16 +99,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `relay: page-count patch applied, rebuilding engine`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 147 to go`
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
