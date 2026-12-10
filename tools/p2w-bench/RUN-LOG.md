@@ -1,4 +1,3 @@
-| 06 Dec 00:58 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 06 Dec 01:27 | fixer | slot claimed - fixer running |
 | 06 Dec 02:12 | fixer | slot claimed - fixer running |
 | 06 Dec 03:28 | fixer | attempt 18_displacement -> lead (0/243 moved) |
@@ -198,3 +197,4 @@
 | 10 Dec 18:48 | classifier | slot claimed - classifier running |
 | 10 Dec 18:56 | fixer | slot claimed - fixer running |
 | 10 Dec 18:58 | fixer | attempt 36_embedded_subset_font -> reverted (0/? moved) |
+| 10 Dec 18:58 | fixer | attempt 36_embedded_subset_font -> reverted (0/12 moved) |

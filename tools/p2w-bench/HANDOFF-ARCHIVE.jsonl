@@ -1132,3 +1132,4 @@
 {"_list": "notes", "_entry": {"at": "02:23", "text": "attempt 15 on 18_displacement -> reverted (0/243 moved)"}}
 {"_list": "notes", "_entry": {"at": "02:27", "text": "attempt 1 on 59_shape_anchor -> reverted"}}
 {"_list": "notes", "_entry": {"at": "07:06", "text": "attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:14", "text": "attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)"}}
