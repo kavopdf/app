@@ -66,12 +66,24 @@ def todo(eng, renders):
     return out
 
 
-async def run(tag, folder, renders, budget=240, jobs=8, repo="kavopdf/app", slice_n=0):
+async def run(tag, folder, renders, budget=240, jobs=8, repo="kavopdf/app", slice_n=0,
+              names=None):
     from sarvam_tools import (GOOGLEDRIVE_UPLOAD_FROM_URL, GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE,
                               GOOGLEDRIVE_TRASH_FILE)
     os.makedirs(renders, exist_ok=True)
     eng = engine_now()
-    names = todo(eng, renders)
+    # `names` renders an explicit list. A run that is re-measuring a KNOWN set - the documents a
+    # class names - must not be handed the first N in sort order, which is a different set on every
+    # corpus and can be all clean. Added 11 Dec by the fixer, which had to re-measure 21 refused
+    # documents and had no way to say which 21.
+    if names:
+        names = [n for n in names
+                 if os.path.exists(os.path.join(DOCX, n + ".docx"))
+                 and os.path.exists(os.path.join(CORPUS, n + ".pdf"))
+                 and not (os.path.exists(os.path.join(renders, n + ".pdf"))
+                          and os.path.getsize(os.path.join(renders, n + ".pdf")) > 1000)]
+    else:
+        names = todo(eng, renders)
     if slice_n:
         names = names[:slice_n]
     if not names:
