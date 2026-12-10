@@ -6704,3 +6704,29 @@
 {"t": 1796873836.9403956, "ist": "09:07:16", "ev": "beat", "d": "p2w.py: scoring academic-paper-ieee-2col-abs (12 in this pass)"}
 {"t": 1796873856.395163, "ist": "09:07:36", "ev": "beat", "d": "p2w.py: scoring table-across-page-break-repe (2 in this pass)"}
 {"t": 1796873862.3082504, "ist": "09:07:42", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)"}
+{"t": 1796876363.1274097, "ist": "09:49:23", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796876375.4575086, "ist": "09:49:35", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796876375.6625342, "ist": "09:49:35", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796876375.9179835, "ist": "09:49:35", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796876394.9694943, "ist": "09:49:54", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796876395.233056, "ist": "09:49:55", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796876395.5674663, "ist": "09:49:55", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796876395.9037194, "ist": "09:49:55", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796876396.3044431, "ist": "09:49:56", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796876396.619019, "ist": "09:49:56", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796876396.913398, "ist": "09:49:56", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796876397.261512, "ist": "09:49:57", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796876397.5645685, "ist": "09:49:57", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796876405.7294497, "ist": "09:50:05", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796876406.0008707, "ist": "09:50:06", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1796876409.931039, "ist": "09:50:09", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1796876412.3375115, "ist": "09:50:12", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1796876432.5050488, "ist": "09:50:32", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1796876432.6063194, "ist": "09:50:32", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1796876432.6696305, "ist": "09:50:32", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1796876433.1462226, "ist": "09:50:33", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1796876433.1775641, "ist": "09:50:33", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1796876433.208643, "ist": "09:50:33", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1796876439.7815304, "ist": "09:50:39", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
+{"t": 1796876440.3909822, "ist": "09:50:40", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1796876458.7311847, "ist": "09:50:58", "ev": "claim", "d": "classifier claimed the slot"}
