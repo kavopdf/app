@@ -1,9 +1,14 @@
 # An unsized run makes every tabbed line taller in Google, and the page footer spills
 
-**10 Dec, fixer.** Google page-count refusals **57 -> 47**. Ten documents moved from
-"rendered onto 2 pages" to "rendered onto 1", and no document was refused that was not refused
-before. Both numbers are measured, not inferred: 244 of 244 rendered through Google Docs on the
-engine in this tree (576d1980f354a0ef) and compared against the source PDF's own page count.
+**10 Dec, fixer. MEASURED, NOT LANDED.** Google page-count refusals go **57 -> 47** with this
+construct: ten documents move from "rendered onto 2 pages" to "rendered onto 1", and no document is
+refused that was not refused before. Both numbers are measured, not inferred - 244 of 244 rendered
+through Google Docs and compared against the source PDF's own page count.
+
+**It does not land in this form, and that is the finding.** The same change costs four documents one
+or two of Google's 42 checks, and `regress.py --check` refuses a commit that makes a document worse in
+the renderer the user opens. The revert is `04fd26cbf`; the mechanism below is proved and stays here
+so the next run does not have to derive it again.
 
 ## What was wrong
 
@@ -54,7 +59,31 @@ tallest run across the row's columns:
 Because `size` is the tallest run in that row, the declaration can never raise a line above the text
 it holds. It is a general rule, not a rule for these ten documents.
 
-## Where it landed
+## What it costs, which is why it is not landed
+
+Four documents lose one or two of Google's 42 checks, measured on the same 244-document pass:
+
+| document | before | after | checks lost |
+|---|---:|---:|---|
+| `28_value_overflows_cell_txtpos` | 39/42 | 37/42 | `43_within_10pt_x`, `60_text_column_right_edge` |
+| `305_vaccination_certificate` | 38/47 | 37/47 | `60_text_column_right_edge` |
+| `373_leave_application_form` | 45/47 | 44/47 | `59_shape_anchor` |
+| `71_invoice_space_aligned_no_rules` | 41/42 | 40/42 | `26_text_overlap` |
+
+Narrowed once and measured: keep the space run at the document default and size only the tab run. That
+restores all four documents and **loses all ten page-count fixes** - the line height and the x position
+are coupled through that one run, so the narrow form is a no-op. The two constructs are not
+independently tunable.
+
+## The next rung, and it is a gate rather than a constant
+
+The sized run should fire only where the accumulation would overflow the page. The engine already
+predicts that: `flowRow` adds `googleLineExcessTw(size)` into `ctx.googleExtraTw` for exactly this
+reason. Gating the sized run on that budget fires it on the ten documents whose pages fill to the foot
+and leaves the four - which are not page-refused - byte-identical to HEAD. That is the same "only where
+it repairs" idiom the pitch rung already uses at `rungRepairs()`.
+
+## What it fixes when it fires
 
 Fixed (page count now matches the source): `17_three_column_widths_txtpos`,
 `21_form_labels_x60_values_x300_txtpos`, `301_lab_report_panel`, `343_air_waybill`,

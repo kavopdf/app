@@ -74,6 +74,20 @@
     "outcome": "reverted",
     "reason": "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_dev",
     "total": 6
+   },
+   {
+    "at": "2026-12-10 11:27",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: tab separator run carries the row's own size (reverted in 04fd26cbf)"
+    },
+    "completed": 0,
+    "moved": 10,
+    "outcome": "reverted",
+    "reason": "TAB SEPARATOR RUN CARRIED NO rPr. A run with no rPr takes docDefaults (sz=22, 11pt) and a line box is sized by its TALLEST run, so every tabbed flow line was laid 1.15em x (11pt - row size) taller than the row's own type - one sign per line, accumulating down the page until the footer the engine placed at the page foot spilled onto a second sheet. Proven with a probe rendered through Google Docs (six identical paragraphs per arm, 9pt type, w:line=240 auto, before=233tw): bare <w:tab/> run 23.15pt pitch, no tab at all 22.00pt (the pitch the page drew), and 23.15pt again in Arial and in DejaVu Sans - face-independent, so it is the default SIZE and not a substituted face's metric. Three earlier hypotheses were measured and refuted with probes of their own: docGrid linePitch=360 (removed entirely, no change), lineRule=exact not implemented (it is - laid = max(exact, 1.15 x size)), and Google's auto line height not being 1.15em (it is exactly that at 7,8,9,10,11,12,14,16,20pt). MEASURED ON THE WHOLE CORPUS THROUGH GOOGLE, 244 of 244: page-count refusals 57 -> 47, ten documents 2 pages -> 1 (17_three_column_widths_txtpos, 21_form_labels_x60_values_x300_txtpos, 301_lab_report_panel, 343_air_waybill, 351_omr_answer_sheet, 48_form_coloured_border_coloured_values, bank-statement-horizontal-rules-only, boq-horizontal-rules-only, delivery-challan, question-paper-marks-right-margin), none newly refused. BUT it cost four documents one or two of Google's 42 checks: 28_value_overflows_cell_txtpos 39->37, 305_vaccination_certificate 38->37, 373_leave_application_form 45->44, 71_invoice_space_aligned_no_rules 41->40 - and regress.py --check refuses a commit that makes a document worse in Google. Narrowed once and measured: keeping the space at the document default and sizing only the tab run restores all four AND loses all ten page-count fixes (the height and the x are coupled through that one run), so the narrow form is a no-op. Reverted; main unchanged. NEXT RUNG: gate the sized ru",
+    "total": 244
    }
   ],
   "last": null,
@@ -87,6 +101,7 @@
    "error",
    "error",
    "kept",
+   "reverted",
    "reverted"
   ],
   "reason": "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_devanagari 8.10->63.28 - gate refuses both",
@@ -96,7 +111,8 @@
    "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15.",
    "approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg.",
    "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the recorded ladder (S700=3714 measured 1 page). GOOGLE MEASURED via Drive round trip: 1 page of 1, was refused at 2; 39/42 checks, 01_page_count now ok. The relay patch fed the same term to shaveToFit, which took the TOP gap on very-long-single-column-table (w:before 970, share5 2.36->70.09); paying the last gap instead leaves that document byte-identical to HEAD. regress.py --check PASS, 243/243 scored, measure_gate READY.",
-   "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_devanagari 8.10->63.28 - gate refuses both"
+   "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_devanagari 8.10->63.28 - gate refuses both",
+   "TAB SEPARATOR RUN CARRIED NO rPr. A run with no rPr takes docDefaults (sz=22, 11pt) and a line box is sized by its TALLEST run, so every tabbed flow line was laid 1.15em x (11pt - row size) taller than the row's own type - one sign per line, accumulating down the page until the footer the engine placed at the page foot spilled onto a second sheet. Proven with a probe rendered through Google Docs (six identical paragraphs per arm, 9pt type, w:line=240 auto, before=233tw): bare <w:tab/> run 23.15pt pitch, no tab at all 22.00pt (the pitch the page drew), and 23.15pt again in Arial and in DejaVu Sans - face-independent, so it is the default SIZE and not a substituted face's metric. Three earlier hypotheses were measured and refuted with probes of their own: docGrid linePitch=360 (removed entirely, no change), lineRule=exact not implemented (it is - laid = max(exact, 1.15 x size)), and Google's auto line height not being 1.15em (it is exactly that at 7,8,9,10,11,12,14,16,20pt). MEASURED ON THE WHOLE CORPUS THROUGH GOOGLE, 244 of 244: page-count refusals 57 -> 47, ten documents 2 pages -> 1 (17_three_column_widths_txtpos, 21_form_labels_x60_values_x300_txtpos, 301_lab_report_panel, 343_air_waybill, 351_omr_answer_sheet, 48_form_coloured_border_coloured_values, bank-statement-horizontal-rules-only, boq-horizontal-rules-only, delivery-challan, question-paper-marks-right-margin), none newly refused. BUT it cost four documents one or two of Google's 42 checks: 28_value_overflows_cell_txtpos 39->37, 305_vaccination_certificate 38->37, 373_leave_application_form 45->44, 71_invoice_space_aligned_no_rules 41->40 - and regress.py --check refuses a commit that makes a document worse in Google. Narrowed once and measured: keeping the space at the document default and sizing only the tab run restores all four AND loses all ten page-count fixes (the height and the x are coupled through that one run), so the narrow form is a no-op. Reverted; main unchanged. NEXT RUNG: gate the sized run on the engine's own Google-overrun prediction (googleExtraTw / googleLineExcessTw) so it fires only where the accumulation would overflow the page - that separates the ten from the four without naming a document."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
