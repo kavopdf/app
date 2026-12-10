@@ -1,13 +1,10 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "07_stamp_over_table",
- "docs_improved": 0,
+ "started": "13:57",
+ "started_ts": 1796891245.3373854,
  "ended": null,
  "ended_ts": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "13:00",
- "started_ts": 1796887807.4469147
+ "agents": [],
+ "docs_improved": 0
 }
