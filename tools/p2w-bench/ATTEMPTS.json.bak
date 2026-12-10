@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -62,27 +62,41 @@
     "outcome": "kept",
     "reason": "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the reco",
     "total": null
+   },
+   {
+    "at": "2026-12-10 16:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "scoped auto line box: pay the mixed-size deficit from the LAST gap only"
+    },
+    "completed": 4,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_dev",
+    "total": 6
    }
   ],
   "last": null,
   "last_engine": "ffa0440e3",
-  "last_moved": 92,
+  "last_moved": 4,
   "last_moved_from": "proxy",
-  "last_total": 243,
+  "last_total": 6,
   "outcomes": [
    "kept",
    "error",
    "error",
    "error",
-   "kept"
+   "kept",
+   "reverted"
   ],
-  "reason": "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the recorded ladder (S700=3714 measured 1 page). GOOGLE MEASURED via Drive round trip: 1 page of 1, was refused at 2; 39/42 checks, 01_page_count now ok. The relay patch fed the same term to shaveToFit, which took the TOP gap on very-long-single-column-table (w:before 970, share5 2.36->70.09); paying the last gap instead leaves that document byte-identical to HEAD. regress.py --check PASS, 243/243 scored, measure_gate READY.",
+  "reason": "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_devanagari 8.10->63.28 - gate refuses both",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
    "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15.",
    "approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg.",
-   "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the recorded ladder (S700=3714 measured 1 page). GOOGLE MEASURED via Drive round trip: 1 page of 1, was refused at 2; 39/42 checks, 01_page_count now ok. The relay patch fed the same term to shaveToFit, which took the TOP gap on very-long-single-column-table (w:before 970, share5 2.36->70.09); paying the last gap instead leaves that document byte-identical to HEAD. regress.py --check PASS, 243/243 scored, measure_gate READY."
+   "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the recorded ladder (S700=3714 measured 1 page). GOOGLE MEASURED via Drive round trip: 1 page of 1, was refused at 2; 39/42 checks, 01_page_count now ok. The relay patch fed the same term to shaveToFit, which took the TOP gap on very-long-single-column-table (w:before 970, share5 2.36->70.09); paying the last gap instead leaves that document byte-identical to HEAD. regress.py --check PASS, 243/243 scored, measure_gate READY.",
+   "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_devanagari 8.10->63.28 - gate refuses both"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

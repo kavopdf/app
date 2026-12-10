@@ -60,7 +60,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 2.79 | 6.24 | 2 | FIXED | no defect |
 | 24 | `bank-statement-5-pages` | content-present-wholly-displaced | 0.73 | 10.08 | 2 | FIXED | no defect |
 | 25 | `332_bom_on_drawing` | content-present-wholly-displaced | 10.67 | 7.68 | 1 | OPEN | - |
-| 26 | `07_stamp_over_table` | content-missing-partly-replaced | 4.05 | 66.24 | 1 | OPEN | - |
+| 26 | `07_stamp_over_table` | content-missing-partly-replaced | 3.52 | 66.24 | 1 | OPEN | - |
 | 27 | `31_times_body_arial_headings` | content-present-wholly-displaced | 4.28 | 15.84 | 1 | OPEN | - |
 | 28 | `40_devanagari_shaping_font` | content-present-wholly-displaced | 55.65 | 23.04 | 1 | OPEN | - |
 | 29 | `76_devanagari_table` | content-partly-lost | 8.10 | 17.28 | 1 | OPEN | - |

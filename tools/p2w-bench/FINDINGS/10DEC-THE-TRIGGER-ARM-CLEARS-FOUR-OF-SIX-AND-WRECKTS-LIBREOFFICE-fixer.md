@@ -138,3 +138,23 @@ restored from git — a verdict must not credit an engine that did not produce t
 deleted. The two arms exist as patches:
 `10DEC-THE-TRIGGER-ARM-CLEARS-FOUR-OF-SIX-AND-WRECKTS-LIBREOFFICE-A-cellbudget.patch` and
 `...-B-trigger.patch`.
+
+## Arm C, built and refuted in the same run — the guard I proposed does not guard the document that names it
+
+The arm this finding's first draft called "the next thing to try": A + the trigger + a guard that
+leaves a page **ending inside a table** unrewritten (the test is the page's own emitted text — an
+unclosed `<w:tbl>` at the end of the page). Built, converted over the six-document sample, and
+measured on the LibreOffice leg first, because that is the leg that refuses:
+
+```
+76_devanagari_table   HEAD 8.10  ->  arm C 63.28   (+55.18)   REFUTED on the first document
+```
+
+The guard never fires on `76_devanagari_table`, so the page that gets wrecked does **not** end inside a
+table — the damage is in the rewrite re-emitting the rows of a table that sits in the middle of the
+page. The guard's test is therefore the wrong test, and the arm was abandoned at that measurement
+rather than carried to Google. Patch: `...-C-guard.patch`.
+
+What that leaves, stated so the next pass starts from the measurement and not from the idea: an arm in
+this class must be tested on `76_devanagari_table` **first**, because it is the document that fails
+both the naive trigger and the naive guard, and it is the one that costs 55 points.
