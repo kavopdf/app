@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 21:59 → running IST · 36 min**
+**10 Dec 2026 · slot 21:59 → running IST · 38 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -21,7 +21,8 @@ Read from `benchmarks/gverify/*.json` and `benchmarks/gverify-lo/*.json` on the 
 
 ## Patches in hand - two landed, one refused
 
-**Landed, `b51e73f61` and `b60a03283`:** the ledger can now record Stage A work at all. Two layers of
+**Landed: `b51e73f61`, `b60a03283`, `f6249ecc8`** - two layers of the ledger defect, and the
+measurement path itself. The ledger can now record Stage A work at all. Two layers of
 one defect. `skip.py --attempt page-count:406_passport_mrz_page` was refused with "not one of the 59
 rows the gate is waiting on" - the frozen watermark held 59 ids of which 10 were `page-count`, so
 **42 of the 52 refused documents could not have an attempt recorded**. And once past that, `skip.py`
@@ -39,11 +40,13 @@ document(s) worse, `regress.py --check` reports docx **17 REGRESSION(S)**, worst
 
 ## Attempts, all on `[page-count]`
 
-Six arms. Five were measured in Google through Drive, one Drive round trip each; the sixth could
-not be, because `probe-docx.sh` now fails at its publish step (`gh api contents PUT` returns
-"unexpected end of JSON input") on both the existing `probe-docx` branch and a freshly created one,
-while `gh api` itself is healthy at 4320 of 5000 calls. That is a blocked measurement path, recorded
-as blocked and not as a result:
+Six arms, every one measured in Google through Drive. The last one was nearly lost: `probe-docx.sh`
+publishes the .docx with `gh api --method PUT .../contents/...` and that call returns an empty body
+here - "unexpected end of JSON input" for a 40-byte file and a 7 KB one, through `--input` and
+`-f`, on three branches including two made seconds earlier - while the same token POSTs a ref and
+the rate limit reads 4320 of 5000. That closed every Google measurement in the slot. **Fixed and
+landed:** the publish now uses `git push` from a throwaway worktree, the raw URL still pinned to the
+commit sha, nothing deleted and main untouched. Verified working on the next run of the same probe.
 
 | arm | result | verdict |
 |:--|:--|:--|
@@ -52,7 +55,7 @@ as blocked and not as a result:
 | the second foot pre-gap zeroed | Google 2 pages | refuted |
 | foot lines moved into a real footer part | closes 1 document, costs 17 on the corpus | refused |
 | scope guard `flowTw >= budgetTw` | fires on 0 of 244 | refuted: shaveToFit already brought every page to budget |
-| cell-gap fold `before=278 line=12 exact` -> `before=0 line=290 exact` | LibreOffice 4.05 -> **6.21** | costs LO fidelity; the Google number is blocked |
+| cell-gap fold `before=278 line=12 exact` -> `before=0 line=290 exact` | LibreOffice 4.05 -> **6.21**, Google still 2 pages | refuted on both renderers |
 
 Rows closed on the corpus: **0**. Refusals at claim 52 / 9, at release 52 / 9. One document left the
 refused class in Google and could not be kept, because the same change took 17 the other way.
@@ -77,7 +80,7 @@ refused class in Google and could not be kept, because the same change took 17 t
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: report 10dec fixer: stage A final - two ledger d vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
 | Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
@@ -133,7 +136,7 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 | | |
 |:--|:--|
-| Measured | **15 min ago** |
+| Measured | **17 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -148,12 +151,12 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 36 min |
+| Slot window | 21:59 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 153 |
+| Tool beats | 155 |
 | Longest silence | **8.0 min** — from 22:07:28, after `ledger fix committed (b51e73f61); now censusing the 52 Google refusals` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **21 min of 35 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **21 min of 36 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,8 +164,8 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -175,7 +178,7 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 273 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 287 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
