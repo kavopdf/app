@@ -1,19 +1,121 @@
 {
  "name": "394_map_with_legend",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T14:25:48",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 15,
-   "chars": 73,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:05:34",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "394_map_with_legend.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796824507"
+ "displacement": {
+  "med_dy": -43.8,
+  "worst_dy": 49.2,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 15,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 15,
+    "n_out": 14,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 49.17,
+    "worst_over_tolerance": 25.54
+   }
+  ],
+  "n_out": 14,
+  "out_runs": [
+   {
+    "abs_pt": 49.17,
+    "dy": -49.17,
+    "size": 5.5,
+    "text": "Source: Survey of India toposheet 47/J/6"
+   },
+   {
+    "abs_pt": 49.16,
+    "dy": -49.16,
+    "size": 6.0,
+    "text": "N"
+   },
+   {
+    "abs_pt": 48.15,
+    "dy": -48.15,
+    "size": 6.0,
+    "text": "2 km"
+   },
+   {
+    "abs_pt": 45.34,
+    "dy": -45.34,
+    "size": 6.0,
+    "text": "River"
+   },
+   {
+    "abs_pt": 44.94,
+    "dy": -44.94,
+    "size": 6.0,
+    "text": "State highway"
+   },
+   {
+    "abs_pt": 44.53,
+    "dy": -44.53,
+    "size": 6.0,
+    "text": "Utility / landmark"
+   },
+   {
+    "abs_pt": 44.12,
+    "dy": -44.12,
+    "size": 6.0,
+    "text": "Company facility"
+   },
+   {
+    "abs_pt": 43.82,
+    "dy": -43.82,
+    "size": 6.5,
+    "text": "LEGEND"
+   },
+   {
+    "abs_pt": 43.67,
+    "dy": -43.67,
+    "size": 6.5,
+    "text": "Toll plaza"
+   },
+   {
+    "abs_pt": 41.62,
+    "dy": -41.62,
+    "size": 6.5,
+    "text": "Warehouse B"
+   },
+   {
+    "abs_pt": 40.07,
+    "dy": -40.07,
+    "size": 6.5,
+    "text": "Village Chakan"
+   },
+   {
+    "abs_pt": 38.99,
+    "dy": -38.99,
+    "size": 6.0,
+    "text": "Bhima river"
+   },
+   {
+    "abs_pt": 35.82,
+    "dy": -35.82,
+    "size": 6.5,
+    "text": "Warehouse A"
+   },
+   {
+    "abs_pt": 33.77,
+    "dy": -33.77,
+    "size": 6.5,
+    "text": "Substation"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

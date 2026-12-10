@@ -1,19 +1,276 @@
 {
  "name": "46_chart_coloured_labels_body_text",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T14:26:20",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 58,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:05:54",
+ "passed": 41,
+ "total": 42,
+ "failed": [
+  "18_displacement"
  ],
- "export": "46_chart_coloured_labels_body_text.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796824507"
+ "displacement": {
+  "med_dy": -9.1,
+  "worst_dy": 31.6,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 43,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 43,
+    "n_out": 40,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 31.57,
+    "worst_over_tolerance": 11.27
+   }
+  ],
+  "n_out": 40,
+  "out_runs": [
+   {
+    "abs_pt": 31.57,
+    "dy": -31.57,
+    "size": 8.0,
+    "text": "KMF  \u2022  Annual report extract 2024-25  \u2022"
+   },
+   {
+    "abs_pt": 31.57,
+    "dy": -31.57,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 12.43,
+    "dy": -12.43,
+    "size": 7.0,
+    "text": "0"
+   },
+   {
+    "abs_pt": 12.02,
+    "dy": -12.02,
+    "size": 7.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 11.61,
+    "dy": -11.61,
+    "size": 7.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 11.19,
+    "dy": -11.19,
+    "size": 7.0,
+    "text": "30"
+   },
+   {
+    "abs_pt": 11.09,
+    "dy": -11.09,
+    "size": 10.0,
+    "text": "and twelve new member societies."
+   },
+   {
+    "abs_pt": 10.83,
+    "dy": -10.83,
+    "size": 10.0,
+    "text": "Realisation per litre of milk sold impro"
+   },
+   {
+    "abs_pt": 10.78,
+    "dy": -10.78,
+    "size": 7.0,
+    "text": "40"
+   },
+   {
+    "abs_pt": 9.61,
+    "dy": -9.61,
+    "size": 10.0,
+    "text": "bulk milk cooler at the Kunigal dairy."
+   },
+   {
+    "abs_pt": 9.46,
+    "dy": -9.46,
+    "size": 6.5,
+    "text": "48.2"
+   },
+   {
+    "abs_pt": 9.36,
+    "dy": -9.36,
+    "size": 6.5,
+    "text": "51.4"
+   },
+   {
+    "abs_pt": 9.34,
+    "dy": -9.34,
+    "size": 10.0,
+    "text": "over the year. The December peak coincid"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": -9.17,
+    "size": 7.0,
+    "text": "50"
+   },
+   {
+    "abs_pt": 9.08,
+    "dy": -9.08,
+    "size": 10.0,
+    "text": "Procurement rose from 48.2 lakh litres i"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Apr"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "May"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Jun"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Jul"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Aug"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Sep"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Oct"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Nov"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Dec"
+   },
+   {
+    "abs_pt": 8.33,
+    "dy": -8.33,
+    "size": 8.5,
+    "text": "Figure 3. Monthly milk procurement, Tuma"
+   },
+   {
+    "abs_pt": 8.09,
+    "dy": -8.09,
+    "size": 6.5,
+    "text": "54.8"
+   },
+   {
+    "abs_pt": 7.54,
+    "dy": -7.54,
+    "size": 6.5,
+    "text": "55.6"
+   },
+   {
+    "abs_pt": 6.84,
+    "dy": -6.84,
+    "size": 6.5,
+    "text": "56.9"
+   },
+   {
+    "abs_pt": 5.87,
+    "dy": -5.87,
+    "size": 7.0,
+    "text": "60"
+   },
+   {
+    "abs_pt": 5.82,
+    "dy": -5.82,
+    "size": 6.5,
+    "text": "58.1"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": -5.81,
+    "size": 6.5,
+    "text": "57.3"
+   },
+   {
+    "abs_pt": 5.68,
+    "dy": -5.68,
+    "size": 7.5,
+    "text": "Jan"
+   },
+   {
+    "abs_pt": 5.68,
+    "dy": -5.68,
+    "size": 7.5,
+    "text": "Feb"
+   },
+   {
+    "abs_pt": 5.68,
+    "dy": -5.68,
+    "size": 7.5,
+    "text": "Mar"
+   },
+   {
+    "abs_pt": 5.34,
+    "dy": -5.34,
+    "size": 6.5,
+    "text": "58.8"
+   },
+   {
+    "abs_pt": 4.11,
+    "dy": -4.11,
+    "size": 6.5,
+    "text": "60.2"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": -3.95,
+    "size": 6.5,
+    "text": "61.5"
+   },
+   {
+    "abs_pt": 3.39,
+    "dy": -3.39,
+    "size": 6.5,
+    "text": "63.4"
+   },
+   {
+    "abs_pt": 3.34,
+    "dy": -3.34,
+    "size": 7.0,
+    "text": "70"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.5,
+    "text": "62.1"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

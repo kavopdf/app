@@ -1,19 +1,205 @@
 {
  "name": "382_architecture_diagram",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T14:25:43",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 31,
-   "chars": 155,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:05:29",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "382_architecture_diagram.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796824507"
+ "displacement": {
+  "med_dy": -13.4,
+  "worst_dy": 18.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 29,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 29,
+    "n_out": 28,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 18.44,
+    "worst_over_tolerance": 9.58
+   }
+  ],
+  "n_out": 28,
+  "out_runs": [
+   {
+    "abs_pt": 18.44,
+    "dy": -18.44,
+    "size": 5.5,
+    "text": "query"
+   },
+   {
+    "abs_pt": 17.94,
+    "dy": -17.94,
+    "size": 6.0,
+    "text": "SAP S/4HANA"
+   },
+   {
+    "abs_pt": 16.64,
+    "dy": -16.64,
+    "size": 6.0,
+    "text": "Trino"
+   },
+   {
+    "abs_pt": 16.01,
+    "dy": -16.01,
+    "size": 5.5,
+    "text": "clean"
+   },
+   {
+    "abs_pt": 15.56,
+    "dy": -15.56,
+    "size": 6.5,
+    "text": "Latency: ingestion 15 min, transforms ho"
+   },
+   {
+    "abs_pt": 15.26,
+    "dy": -15.26,
+    "size": 6.5,
+    "text": "Owner: Operations Analytics | Reviewed 1"
+   },
+   {
+    "abs_pt": 15.06,
+    "dy": -15.06,
+    "size": 6.0,
+    "text": "Tableau"
+   },
+   {
+    "abs_pt": 15.06,
+    "dy": -15.06,
+    "size": 6.0,
+    "text": "FastAPI"
+   },
+   {
+    "abs_pt": 14.86,
+    "dy": -14.86,
+    "size": 7.0,
+    "text": "BI"
+   },
+   {
+    "abs_pt": 14.86,
+    "dy": -14.86,
+    "size": 7.0,
+    "text": "API"
+   },
+   {
+    "abs_pt": 14.83,
+    "dy": -14.83,
+    "size": 5.5,
+    "text": "JSON"
+   },
+   {
+    "abs_pt": 14.44,
+    "dy": -14.44,
+    "size": 5.5,
+    "text": "CDC"
+   },
+   {
+    "abs_pt": 13.79,
+    "dy": -13.79,
+    "size": 6.0,
+    "text": "Oracle 19c"
+   },
+   {
+    "abs_pt": 13.57,
+    "dy": -13.57,
+    "size": 7.0,
+    "text": "ERP"
+   },
+   {
+    "abs_pt": 13.36,
+    "dy": -13.36,
+    "size": 7.0,
+    "text": "SERVING"
+   },
+   {
+    "abs_pt": 13.25,
+    "dy": -13.25,
+    "size": 7.0,
+    "text": "INGESTION"
+   },
+   {
+    "abs_pt": 13.25,
+    "dy": -13.25,
+    "size": 7.0,
+    "text": "LAKE"
+   },
+   {
+    "abs_pt": 13.2,
+    "dy": -13.2,
+    "size": 5.5,
+    "text": "extract"
+   },
+   {
+    "abs_pt": 12.49,
+    "dy": -12.49,
+    "size": 6.0,
+    "text": "dbt 1.7"
+   },
+   {
+    "abs_pt": 12.44,
+    "dy": -12.44,
+    "size": 6.0,
+    "text": "PostgreSQL"
+   },
+   {
+    "abs_pt": 11.99,
+    "dy": -11.99,
+    "size": 5.5,
+    "text": "raw"
+   },
+   {
+    "abs_pt": 11.99,
+    "dy": -11.99,
+    "size": 5.5,
+    "text": "models"
+   },
+   {
+    "abs_pt": 11.56,
+    "dy": -11.56,
+    "size": 6.0,
+    "text": "Airflow 2.7"
+   },
+   {
+    "abs_pt": 11.56,
+    "dy": -11.56,
+    "size": 6.0,
+    "text": "S3 + Iceberg"
+   },
+   {
+    "abs_pt": 11.16,
+    "dy": -11.16,
+    "size": 5.5,
+    "text": "batch"
+   },
+   {
+    "abs_pt": 10.99,
+    "dy": -10.99,
+    "size": 7.0,
+    "text": "TMS"
+   },
+   {
+    "abs_pt": 9.42,
+    "dy": -9.42,
+    "size": 7.0,
+    "text": "WMS"
+   },
+   {
+    "abs_pt": 9.2,
+    "dy": -9.2,
+    "size": 7.0,
+    "text": "TRANSFORM"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

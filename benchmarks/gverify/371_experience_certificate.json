@@ -2,7 +2,7 @@
  "name": "371_experience_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-09T14:25:35",
+ "at": "2026-12-10T02:05:27",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -78,6 +78,6 @@
    }
   ]
  },
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796824507"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }
