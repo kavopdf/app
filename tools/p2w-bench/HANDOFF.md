@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 06:58 |
-| ended | 08:33 |
-| how it ended | forced |
+| started | 07:54 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,6 +66,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `19:04` attempt 3 on 35_four_typefaces_one_page -> reverted
 - `20:06` agent deployed: eq-display-02 / A - which commit after 15 Nov moved 10_stamp_as_image
 - `20:06` agent landed: Expl-01 /  -> FINDINGS/08DEC-RELAY-AGENT-B-EQ-DISPLAY-02-BISECT.md
 - `20:07` agent deployed: eq-display-02 / B - which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a minimal patch
@@ -90,7 +91,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:36` agent deployed: 01_stamp_rotated_15deg_upright / A - census of the 121 refusals: 108 are one drawing on one surplus sheet
 - `23:36` agent deployed: 01_stamp_rotated_15deg_upright / B - ranked lever list for the extra-sheet class, with the refuted arms
 - `23:36` agent landed: 01_stamp_rotated_15deg_upright / A -> FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md
-- `08:30` attempt 2 on 01_stamp_rotated_15deg_upright -> lead
 
 ## Where the rest of the state lives
 

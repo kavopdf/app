@@ -6,21 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 08 Dec 16:21 | fixer | claim | fixer claimed the slot |
-| 08 Dec 16:35 | fixer | build-engine | started |
-| 08 Dec 16:35 | fixer | build-engine | engine built in 7s |
-| 08 Dec 16:36 | fixer | build-engine | started |
-| 08 Dec 16:37 | fixer | build-engine | engine built in 7s |
-| 08 Dec 16:53 | ? | build-engine | started |
-| 08 Dec 16:53 | ? | build-engine | engine built in 7s |
-| 08 Dec 16:54 | ? | attempt | 00_page_count -> kept (92/243 moved) |
-| 08 Dec 17:15 | fixer | claim | fixer claimed the slot |
-| 08 Dec 17:20 | fixer | build-engine | started |
-| 08 Dec 17:20 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:21 | fixer | build-engine | started |
-| 08 Dec 17:21 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:21 | fixer | build-engine | started |
-| 08 Dec 17:21 | fixer | build-engine | engine built in 7s |
 | 08 Dec 17:22 | fixer | build-engine | started |
 | 08 Dec 17:22 | fixer | build-engine | engine built in 7s |
 | 08 Dec 17:23 | fixer | build-engine | started |
@@ -400,9 +385,24 @@
 | 10 Dec 07:14 | fixer | build-engine | engine unchanged, compile skipped |
 | 10 Dec 07:16 | fixer | build-engine | started |
 | 10 Dec 07:16 | fixer | build-engine | engine unchanged, compile skipped |
-| 10 Dec 07:45 | ? | build-engine | started |
-| 10 Dec 07:46 | ? | build-engine | engine built in 6s |
-| 10 Dec 07:47 | baseline | claim | baseline claimed the slot |
-| 10 Dec 08:00 | classifier | claim | classifier claimed the slot |
-| 10 Dec 08:34 | fixer | build-engine | started |
-| 10 Dec 08:34 | fixer | build-engine | engine built in 8s |
+| 10 Dec 07:54 | fixer | claim | fixer claimed the slot |
+| 10 Dec 08:07 | fixer | build-engine | started |
+| 10 Dec 08:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 08:09 | fixer | build-engine | started |
+| 10 Dec 08:09 | fixer | build-engine | engine built in 7s |
+| 10 Dec 08:10 | fixer | build-engine | started |
+| 10 Dec 08:10 | fixer | build-engine | engine built in 8s |
+| 10 Dec 08:11 | fixer | build-engine | started |
+| 10 Dec 08:11 | fixer | build-engine | engine built in 7s |
+| 10 Dec 08:11 | fixer | build-engine | started |
+| 10 Dec 08:11 | fixer | build-engine | engine built in 7s |
+| 10 Dec 08:24 | fixer | build-engine | started |
+| 10 Dec 08:25 | fixer | build-engine | engine built in 7s |
+| 10 Dec 08:35 | fixer | build-engine | started |
+| 10 Dec 08:35 | fixer | build-engine | engine built in 7s |
+| 10 Dec 08:38 | fixer | build-engine | started |
+| 10 Dec 08:38 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 08:39 | fixer | build-engine | started |
+| 10 Dec 08:39 | fixer | build-engine | engine built in 7s |
+| 10 Dec 08:54 | fixer | build-engine | started |
+| 10 Dec 08:54 | fixer | build-engine | engine built in 8s |

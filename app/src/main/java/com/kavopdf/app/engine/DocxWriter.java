@@ -757,6 +757,53 @@ public final class DocxWriter {
     }
 
     /** One twip value as the page will really write it, through the squeeze factor. */
+    /**
+     * Give up {@code wantTw} of the LAST paragraph gap in a page that is already written.
+     *
+     * <p>The last paragraph on a page is the one placed by an absolute gap to the bottom of the
+     * sheet - a footer, a signature block, "Authorised Signatory". It is the only paragraph whose
+     * position is measured from the paper rather than from the line above it, so it is the only
+     * one that pays for growth the writer did not charge anywhere else on the page. This
+     * subtracts that growth from its gap and from nothing else: no other paragraph's spacing, no
+     * line box, no text changes.
+     *
+     * @return the twips actually given up, never more than the gap held.
+     */
+    private static int shaveLastGap(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        int at = -1, val = 0;
+        while (m.find()) {
+            at = m.start(1);
+            val = Integer.parseInt(m.group(1));
+        }
+        // ONLY A PARAGRAPH OUTSIDE THE TABLE. A page can end inside a table, and then the last
+        // w:before in it belongs to a CELL - shaving that collapses a row's content instead of
+        // giving up a footer's gap. Measured 10 Dec on 76_devanagari_table and
+        // script-devanagari-heavy-08: both end in a table, both went from a share5 of 8.10 and
+        // 1.69 to 63.28 and 93.31 when the shave landed on a cell.
+        int tbl = pg.lastIndexOf("</w:tbl>");
+        if (tbl >= 0 && at < tbl) return 0;
+        if (at < 0 || val <= 0) return 0;
+        int give = Math.min(val, wantTw);
+        pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - give));
+        return give;
+    }
+
+    /**
+     * The smallest table growth that is worth giving back out of a footer's gap, in twips.
+     *
+     * <p>75 pt. Below it the growth is inside the slack a page normally carries and moving the
+     * footer costs more than it saves. Measured 10 Dec over the 81 documents this arm changed:
+     * the two documents that PASS every Google check and got worse were the two with the
+     * smallest growth (984 and 1148 twips, share5 +4.50 and +3.63); every document that gained
+     * was at 1872 twips or more (purchase-order 51.42 -> 18.44 at 1872, boq 31.51 -> 2.01 at
+     * 4056, balance-sheet-and-profit-loss 22.60 -> 2.79 at 4000). 1500 twips sits in the gap
+     * between them, and it is a measured boundary, not a round number chosen for comfort.
+     */
+    private static final int FOOTER_SHAVE_MIN_TW = 1500;
+
     private static int twScale(int tw, float squeeze) {
         return squeeze == 1f ? tw : (int) Math.max(0L, Math.round(tw * squeeze));
     }
@@ -855,6 +902,7 @@ public final class DocxWriter {
         ctx.brokePage++;
         ctx.flowTw = 0;
         ctx.googleExtraTw = 0;
+        ctx.cellGrowTw = 0;
         ctx.newPage = true;
         ctx.lastBaseline = -1f;
         ctx.lastLinePt = 0f;
@@ -996,6 +1044,18 @@ public final class DocxWriter {
          * tested for a Google-side overrun.
          */
         int googleExtraTw;
+        /**
+         * The height Google adds INSIDE table cells: one line box of 1.18 em per cell line,
+         * over the w:line the writer declared. Kept apart from {@link #googleExtraTw} on
+         * purpose. A charge that entered the page-break test would rewrite pages that fit
+         * today, and that is the document-wide construct this pipeline has measured and
+         * refused three times (08 Dec: autoflow moves 183 of 233 documents, median -4.96).
+         * Measured 10 Dec: with the charge in the break test, 76_devanagari_table went from a
+         * share5 of 8.10 to 63.28 and script-devanagari-heavy-08 from 1.69 to 93.31 - a page
+         * that Google was not refusing, rewritten. It is read by ONE caller: the footer shave
+         * on a page the break test had already decided to rewrite.
+         */
+        int cellGrowTw;
         /**
          * Write THIS PAGE in the auto construct, because its flow overruns the paper in Google
          * while the writer's own model says it fits.
@@ -1357,6 +1417,7 @@ public final class DocxWriter {
             ctx.afterTablePt = -1f;
             ctx.flowTw = 0;
             ctx.googleExtraTw = 0;
+            ctx.cellGrowTw = 0;
             ctx.budgetTw = (int) Math.max(1L, Math.round(ph * TWIPS_PER_PT) - PAGE_ROUNDING_TW);
             // pageFits is the measurement; hasColumnBands was a proxy for it and it over-fired.
             // A form page has vertical gutters between its field columns, so the column pass
@@ -1468,6 +1529,7 @@ public final class DocxWriter {
                 ctx.squeeze = 1f;
                 ctx.flowTw = 0;
                 ctx.googleExtraTw = 0;
+                ctx.cellGrowTw = 0;
                 ctx.lastBaseline = -1f;
                 ctx.lastLinePt = 0f;
                 ctx.flowY = -1f;
@@ -1485,6 +1547,41 @@ public final class DocxWriter {
                 pageBody(pg, page, ctx, pw, ph, secGap);
                 ctx.measuring = false;
                 int autoTw = spacingTw(pg);
+                // THE PARAGRAPH THE TABLE'S GROWTH LANDS ON IS THE FOOTER, AND IT IS THE ONLY
+                // ONE THAT CAN GIVE IT BACK.
+                //
+                // The rewrite above is faithful to the page's own geometry, so its last
+                // paragraph is placed by the gap the page drew to the bottom of the sheet. In
+                // Google that gap is measured from a flow that is longer by the growth the
+                // table adds (charged by table() into googleExtraTw), so the footer lands below
+                // the paper and the renderer answers with a second sheet carrying one line.
+                //
+                // Giving the gap up by exactly that growth puts the footer back where the page
+                // put it - in Google's flow. Measured 10 Dec as an arm on the .docx bytes: the
+                // gap loses exactly the growth and 4 of 4 documents that refused became one
+                // page (01 80.5 pt, 02 132.5 pt, 03 68.8 pt, 04 81.0 pt), the unmodified
+                // documents staying refused as the control. This is that arm in the engine.
+                //
+                // IT IS A SUBTRACTION ON THE EMITTED GAP, not a smaller budget handed to
+                // fitPage. Handing fitPage a smaller budget was measured on 01 and moves the gap
+                // by 220 twips of the 1701 asked for - the guard gives up what the paper has
+                // left, not what the growth needs, and on this page the paper has room. The
+                // growth is a known number at this point; subtracting it is exact.
+                //
+                // SCOPED TWICE: only a page whose Google height already overruns the paper is
+                // rewritten at all, and only a rewrite that still overruns by its own cell
+                // growth gives that growth up. A page that fits today is not touched by a byte.
+                int cellGrowTw = ctx.cellGrowTw;
+                if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
+                    int gaveTw = shaveLastGap(pg, cellGrowTw);
+                    autoTw -= gaveTw;
+                    if (System.getProperty("p2w.debugFlow") != null) {
+                        System.err.println("FOOTERGAP grow=" + cellGrowTw + " gave=" + gaveTw
+                                + " auto=" + autoTw + " budget=" + pageBudgetTw);
+                    }
+                }
+                ctx.googleExtraTw = 0;
+                ctx.cellGrowTw = 0;
                 ctx.budgetTw = pageBudgetTw;
                 ctx.autoPage = false;
                 if (System.getProperty("p2w.debugFlow") != null) {
@@ -1540,6 +1637,7 @@ public final class DocxWriter {
                     ctx.autoPage = keepAuto;
                     ctx.flowTw = 0;
                     ctx.googleExtraTw = 0;
+                    ctx.cellGrowTw = 0;
                     ctx.lastBaseline = -1f;
                     ctx.lastLinePt = 0f;
                     ctx.flowY = -1f;
@@ -7336,6 +7434,26 @@ public final class DocxWriter {
         }
         for (int r = 0; r < keepRows; r++) {
             List<String> row = t.rows.get(r);
+            // THE CELL LINE CHARGES GOOGLE'S BOX, AND NOTHING WAS CHARGING IT.
+            //
+            // A cell line is written with w:line exact (0.6-14 pt of the page's own leading) and
+            // Google lays its own box of 1.18 em of the run over it - the same charge
+            // `googleLineExcessTw` already makes for a body line at :4198. Inside a cell nothing
+            // made it, so every page containing a table under-counted its own height by the
+            // growth the table adds, and the paragraph that pays for it is the last one on the
+            // page: a footer placed by an absolute gap to the bottom of the sheet.
+            //
+            // Measured on 01_stamp_rotated_15deg_upright (10 Dec, a real Google export): the
+            // table's header row lands 56.0 pt lower in Google than on the page and each of its
+            // 5 item rows adds 5.9 pt more, 80.5 pt by the last one. Its 9 rows of 8.5 pt text
+            // written at w:line=12 twips charge 9.44 pt a line here, 85 pt over the table - the
+            // same 80.5 pt, which is why the charge is this one and not a new constant.
+            //
+            // A ROW IS CHARGED ONCE, BY ITS TALLEST CELL. The cells of a row stand side by side,
+            // so only the tallest advances the page - the same rule fitPage() already records for
+            // a cell's flow. Summing the row's cells would charge a five-column table five times
+            // its own growth.
+            int rowGrowTw = 0;
             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
             // off here exactly as it comes off the average above.
             int rowTwHere = rowTw;
@@ -8099,6 +8217,7 @@ public final class DocxWriter {
                     // 64_newspaper_uneven_columns_ad_boxes as a flat +2.2 pt on all 77 lines,
                     // which is half of the 3.8 pt its spanning row had spare.
                     inner.append("<w:vAlign w:val=\"top\"/></w:tcPr>");
+                    int cellGrowTw = 0;
                     for (int q = 0; q < cps.size(); q++) {
                         PdfToWord.Table.CellPara cp = cps.get(q);
                         // THE LINE ADVANCE IS THE BOX, and it is the page's own leading: a
@@ -8110,7 +8229,9 @@ public final class DocxWriter {
                         int pInset = Float.isNaN(cp.indentPt) ? insetTw
                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
                         cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
+                        cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
                     }
+                    rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
                     if (r == keepRows - 1) {
                         lastRowContentTw = Math.max(lastRowContentTw, stackTw);
                     }
@@ -8216,12 +8337,18 @@ public final class DocxWriter {
                     lastRowContentTw = Math.max(lastRowContentTw,
                             cellBeforeTw + lines * cellBoxTw);
                 }
+                rowGrowTw = Math.max(rowGrowTw,
+                        Math.max(1, cell.split("\n", -1).length) * googleLineExcessTw(cellSz));
                 c += span;
             }
             if (r == keepRows - 1) {
                 lastRowHeightTw = rowHeightTw;
                 lastRowTopPagePt = rowTopPagePt;
             }
+            // Charged whatever the pass is doing: on a normal page it is what makes the page's
+            // Google height honest, and during the scoped rewrite it is the growth the rewrite
+            // has to give back out of the footer's gap (see the rewrite at :1449).
+            ctx.cellGrowTw += rowGrowTw;
             inner.append("</w:tr>");
         }
         inner.append("</w:tbl>");

@@ -1,19 +1,281 @@
 {
  "name": "02_stamp_rotated_15deg_upleft",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T01:43:44",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 50,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T03:41:41",
+ "passed": 36,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "59_shape_anchor"
  ],
- "export": "02_stamp_rotated_15deg_upleft.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796865709"
+ "displacement": {
+  "med_dy": 79.9,
+  "worst_dy": 280.6,
+  "med_dx": -0.9,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 86,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 86,
+    "n_out": 76,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 280.59,
+    "worst_over_tolerance": 94.32
+   }
+  ],
+  "n_out": 76,
+  "out_runs": [
+   {
+    "abs_pt": 280.59,
+    "dy": 280.59,
+    "size": 8.5,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 239.96,
+    "dy": 239.96,
+    "size": 8.5,
+    "text": "Legrand"
+   },
+   {
+    "abs_pt": 239.96,
+    "dy": 239.96,
+    "size": 8.5,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 229.59,
+    "dy": 229.59,
+    "size": 8.5,
+    "text": "24"
+   },
+   {
+    "abs_pt": 211.22,
+    "dy": 211.22,
+    "size": 8.5,
+    "text": "Havells"
+   },
+   {
+    "abs_pt": 200.09,
+    "dy": 200.09,
+    "size": 8.5,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 131.36,
+    "dy": 131.36,
+    "size": 8.0,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 131.36,
+    "dy": 131.36,
+    "size": 8.0,
+    "text": "Name, Signature and Date"
+   },
+   {
+    "abs_pt": 127.59,
+    "dy": 127.59,
+    "size": 8.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 127.59,
+    "dy": 127.59,
+    "size": 8.5,
+    "text": "GI Pipe 25 mm, class B, 6 m length"
+   },
+   {
+    "abs_pt": 127.59,
+    "dy": 127.59,
+    "size": 8.5,
+    "text": "Tata"
+   },
+   {
+    "abs_pt": 127.13,
+    "dy": 127.13,
+    "size": 8.5,
+    "text": "For ANAND TRADERS"
+   },
+   {
+    "abs_pt": 127.13,
+    "dy": 127.13,
+    "size": 8.5,
+    "text": "Received by (Consignee)"
+   },
+   {
+    "abs_pt": 126.22,
+    "dy": 126.22,
+    "size": 8.5,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 124.51,
+    "dy": 124.51,
+    "size": 8.0,
+    "text": "Goods dispatched in good condition and r"
+   },
+   {
+    "abs_pt": 124.4,
+    "dy": 124.4,
+    "size": 8.5,
+    "text": "Total packages: 7   |   Total quantity: "
+   },
+   {
+    "abs_pt": 120.96,
+    "dy": 120.96,
+    "size": 8.5,
+    "text": "9"
+   },
+   {
+    "abs_pt": 120.96,
+    "dy": 120.96,
+    "size": 8.5,
+    "text": "Junction Box 4-way, IP65, PVC"
+   },
+   {
+    "abs_pt": 120.96,
+    "dy": 120.96,
+    "size": 8.5,
+    "text": "36"
+   },
+   {
+    "abs_pt": 115.09,
+    "dy": 115.09,
+    "size": 8.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 115.09,
+    "dy": 115.09,
+    "size": 8.5,
+    "text": "Cable Gland 25 mm brass, nickel plated"
+   },
+   {
+    "abs_pt": 115.09,
+    "dy": 115.09,
+    "size": 8.5,
+    "text": "Comet"
+   },
+   {
+    "abs_pt": 115.09,
+    "dy": 115.09,
+    "size": 8.5,
+    "text": "60"
+   },
+   {
+    "abs_pt": 109.22,
+    "dy": 109.22,
+    "size": 8.5,
+    "text": "7"
+   },
+   {
+    "abs_pt": 109.22,
+    "dy": 109.22,
+    "size": 8.5,
+    "text": "Earth Leakage Circuit Breaker 40A, 30 mA"
+   },
+   {
+    "abs_pt": 109.22,
+    "dy": 109.22,
+    "size": 8.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 103.34,
+    "dy": 103.34,
+    "size": 8.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 103.34,
+    "dy": 103.34,
+    "size": 8.5,
+    "text": "Industrial Socket 32A 5-pin, IP67"
+   },
+   {
+    "abs_pt": 103.34,
+    "dy": 103.34,
+    "size": 8.5,
+    "text": "Schneider"
+   },
+   {
+    "abs_pt": 103.34,
+    "dy": 103.34,
+    "size": 8.5,
+    "text": "16"
+   },
+   {
+    "abs_pt": 97.47,
+    "dy": 97.47,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 97.47,
+    "dy": 97.47,
+    "size": 8.5,
+    "text": "Modular Switch 6A one-way, white"
+   },
+   {
+    "abs_pt": 97.47,
+    "dy": 97.47,
+    "size": 8.5,
+    "text": "Anchor Roma"
+   },
+   {
+    "abs_pt": 97.47,
+    "dy": 97.47,
+    "size": 8.5,
+    "text": "300"
+   },
+   {
+    "abs_pt": 91.59,
+    "dy": 91.59,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 91.59,
+    "dy": 91.59,
+    "size": 8.5,
+    "text": "Copper Flexible Wire 2.5 sq mm, 90 m coi"
+   },
+   {
+    "abs_pt": 91.59,
+    "dy": 91.59,
+    "size": 8.5,
+    "text": "Polycab"
+   },
+   {
+    "abs_pt": 91.59,
+    "dy": 91.59,
+    "size": 8.5,
+    "text": "Coil"
+   },
+   {
+    "abs_pt": 85.72,
+    "dy": 85.72,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 85.72,
+    "dy": 85.72,
+    "size": 8.5,
+    "text": "PVC Conduit 25 mm ISI, 3 m length"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796869317"
 }
