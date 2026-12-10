@@ -24,6 +24,8 @@ import json, glob, os, sys
 from datetime import datetime, timezone, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from gvrecord import scored as _gv_scored, is_clean as _gv_is_clean  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "benchmarks", "DEFECT-CLASSES-GOOGLE.md")
 G = os.path.join(ROOT, "benchmarks", "gverify")
@@ -143,10 +145,13 @@ def counts():
     # this read 68 clean while the corpus has 60 - the extra 8 are exactly the page_count_refused set,
     # which this same function classifies one screen up (g_refused, PAGE_CLASS). The same defect was
     # fixed in report.py the same day; both counts must say 60.
-    clean_g = sum(1 for n in paired
-                  if g[n].get("status") == "ok" and not (g[n].get("failed") or []))
-    clean_l = sum(1 for n in paired
-                  if l[n].get("status") in (None, "ok") and not (l[n].get("failed") or []))
+    # `status == "ok"` STOPPED BEING THE SCORED MARKER ON 10 DEC. verify_google.py writes `status`
+    # only for a refusal (`page_count_refused`) and its required-key list has no `status` at all, so
+    # this line counted 0 clean Google documents over a store where 10 pass every check they were
+    # offered - the one number that says the renderer is not hopeless. A refusal is the only unscored
+    # record; everything else in `paired` was compared line by line.
+    clean_g = sum(1 for n in paired if _gv_is_clean(g[n]))
+    clean_l = sum(1 for n in paired if _gv_is_clean(l[n]))
     rows = []
     for c in gf:
         rows.append((c, gf[c], lf.get(c, 0)))

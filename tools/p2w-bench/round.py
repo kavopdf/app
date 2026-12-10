@@ -47,6 +47,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from gvrecord import is_clean as _gv_is_clean  # noqa: E402
 STATE = os.path.join(HERE, "ROUND.json")
 BASE = os.path.join(HERE, "BASELINE.md")
 # THE LIVE MEASUREMENT. BASE is the retired markdown table; nothing writes it any more, so archiving
@@ -1061,7 +1063,8 @@ def release(name, force=False):
                     _r = json.load(open(os.path.join(_gv, _fn), encoding="utf-8"))
                 except Exception:
                     continue
-                if _r.get("status") == "ok" and not (_r.get("failed") or []):
+                # NOT `status == "ok"`: the store stopped writing it (gvrecord.py).
+                if _gv_is_clean(_r):
                     _clean += 1
             print("  documents clean in Google: %d   (attempts this run: %d)" % (_clean, done))
         except Exception:

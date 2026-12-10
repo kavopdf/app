@@ -97,6 +97,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from gvrecord import scored as _scored_rec, doc_name as _doc_name  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 STORE = os.path.join(ROOT, "benchmarks", "gverify")
 MARKS = os.path.join(HERE, "RATCHET-GOOGLE.json")
@@ -184,11 +186,12 @@ def main(argv):
         print("ratchet_google: %d record(s) in %s, %d mark(s) in %s"
               % (len(store), os.path.relpath(STORE, ROOT), len(marks),
                  os.path.basename(MARKS)))
-        clean = sum(1 for r in store.values()
-                    if r.get("status") == "ok" and not r.get("failed"))
-        print("  status ok : %d   page_count_refused/other : %d   clean (no failed checks) : %d"
-              % (sum(1 for r in store.values() if r.get("status") == "ok"),
-                 sum(1 for r in store.values() if r.get("status") != "ok"), clean))
+        # `status == "ok"` IS GONE FROM THE STORE (see gvrecord.py). It now counts scored vs
+        # refused, which is what the line was always trying to say.
+        clean = sum(1 for r in store.values() if _scored_rec(r) and not r.get("failed"))
+        print("  scored : %d   page_count_refused/other : %d   clean (no failed checks) : %d"
+              % (sum(1 for r in store.values() if _scored_rec(r)),
+                 sum(1 for r in store.values() if not _scored_rec(r)), clean))
         return 0
 
     fell, rose, held, new, unmeasured, recut = [], [], [], [], [], []
@@ -206,8 +209,8 @@ def main(argv):
         rec = store[doc]
         if a.doc and a.doc != doc:
             continue
-        if rec.get("status") != "ok" or rec.get("total") is None:
-            unmeasured.append((doc, "status %s" % rec.get("status")))
+        if not _scored_rec(rec) or rec.get("total") is None:
+            unmeasured.append((doc, "not scored (%s)" % (rec.get("status") or "no status")))
             continue
         failed_now = frozenset(rec.get("failed") or [])
         total_now = int(rec["total"])

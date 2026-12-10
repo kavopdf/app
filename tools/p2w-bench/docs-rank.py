@@ -38,6 +38,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from gvrecord import scored as _scored, doc_name as _name  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 GVERIFY = os.path.join(ROOT, "benchmarks", "gverify")
 OUT = os.path.join(ROOT, "benchmarks", "DOCS-RANKING-GOOGLE.md")
@@ -61,7 +63,7 @@ def load():
         rows.append(d)
     stamps = {}
     for d in rows:
-        if d.get("status") != "ok":
+        if not _scored(d):
             continue
         e = (d.get("engine") or "").strip()
         if e:
@@ -73,17 +75,18 @@ def load():
 def tally(rows, engine):
     """Split the store into clean / failing / refused, and count the failing ones by distance.
 
-    A record counts as FAILING only when it was scored (`status == "ok"`). A page-count refusal is
+    A record counts as FAILING only when it was scored (`_scored()` - a page-count refusal is the
+only unscored record, and it is marked `status: page_count_refused`, not by the absence of `ok`). A page-count refusal is
     not a pass and not a clean document - it could not be compared line by line - so it is carried
     separately and never counted as clean. A record whose engine is not the modal one is carried as
     stale: its verdict describes a different engine and must not be read as this one's.
     """
     clean, failing, refused, stale = [], [], [], []
     for d in rows:
-        name = d.get("name") or ""
+        name = _name(d)
         if not name:
             continue
-        if d.get("status") != "ok":
+        if not _scored(d):
             refused.append(d)
             continue
         if engine and (d.get("engine") or "").strip() != engine:
@@ -94,10 +97,10 @@ def tally(rows, engine):
             failing.append(d)
         else:
             clean.append(d)
-    failing.sort(key=lambda d: (len(d.get("failed") or []), (d.get("name") or "").lower()))
-    clean.sort(key=lambda d: (d.get("name") or "").lower())
-    refused.sort(key=lambda d: (d.get("name") or "").lower())
-    stale.sort(key=lambda d: (d.get("name") or "").lower())
+    failing.sort(key=lambda d: (len(d.get("failed") or []), _name(d).lower()))
+    clean.sort(key=lambda d: _name(d).lower())
+    refused.sort(key=lambda d: _name(d).lower())
+    stale.sort(key=lambda d: _name(d).lower())
     return clean, failing, refused, stale
 
 
@@ -146,7 +149,7 @@ def render():
         fresh = [d for d in stale if not (d.get("failed") or [])]
         if fresh:
             L.append("    of which clean           %d   <- no failing check on their own engine" % len(fresh))
-            L.append("        %s" % ", ".join(sorted(d.get("name") or "" for d in fresh)[:12]))
+            L.append("        %s" % ", ".join(sorted(_name(d) for d in fresh)[:12]))
     L.append("    engine                   %s" % (engine or "(none recorded)"))
     L.append("")
     L.append("## Distance to clean")
@@ -167,7 +170,7 @@ def render():
     for d in failing:
         failed = d.get("failed") or []
         L.append("| `%s` | **%d** | %s |"
-                 % (d.get("name") or "", len(failed), ", ".join("`%s`" % c for c in failed)))
+                 % (_name(d), len(failed), ", ".join("`%s`" % c for c in failed)))
     L.append("")
     if clean:
         L.append("## Clean")
@@ -175,7 +178,7 @@ def render():
         L.append("| document |")
         L.append("|---|")
         for d in clean:
-            L.append("| `%s` |" % (d.get("name") or ""))
+            L.append("| `%s` |" % _name(d))
         L.append("")
     if refused:
         L.append("## Not scored — the page count did not match")
@@ -185,7 +188,7 @@ def render():
         L.append("| document |")
         L.append("|---|")
         for d in refused:
-            L.append("| `%s` |" % (d.get("name") or ""))
+            L.append("| `%s` |" % _name(d))
         L.append("")
     if stale:
         L.append("## On another engine — do not read as this engine's")
@@ -193,7 +196,7 @@ def render():
         L.append("| document | engine |")
         L.append("|---|---|")
         for d in stale:
-            L.append("| `%s` | `%s` |" % (d.get("name") or "", (d.get("engine") or "")[:16]))
+            L.append("| `%s` | `%s` |" % (_name(d), (d.get("engine") or "")[:16]))
         L.append("")
     return "\n".join(L) + "\n"
 

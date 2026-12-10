@@ -3321,3 +3321,37 @@ a run that is still inside the window is the move this ledger already records as
 `health.py` reported the documents table STALE, `docs-rank.py --check` agreed, and `docs-rank.py` has
 regenerated it from the store; `--check` now prints up to date. It went stale because the Google store
 moved during the day, which is expected while measure-google is moving, not an instrument defect.
+
+## 10 Dec 18:50 — `status: "ok"` left the store, and four readers kept reading it
+
+The 18:00 entry above says the documents table went stale "not an instrument defect". That was half
+right: it went stale because the store moved, and it was rebuilt into a **false** table, because the
+store's shape moved with it. The engine re-measurement (`807d2127417fe090`) landed 244 Google results
+in the shape `verify_google.py` writes now — `document, source_file, render_file, passed, total, ok,
+failed, checks` — where `status` appears ONLY on a refusal (`page_count_refused`) and the document key
+is `document`, not `name`. `verify_toolbox.py:164` lists those required keys and `status` is not one of
+them, so this is the writer's contract, not a broken store.
+
+Four readers still tested `status == "ok"`, which is now true of no scored record. Evidence, from the
+store itself (244 files in `benchmarks/gverify`, 192 scored, 52 refused, 244/244 stamped
+`807d2127417fe090`):
+
+    docs-rank.py        "documents in the store 64"   over 244; 180 scored results dropped as unscored
+    classify_google.py  "Google Docs 0 of 244 pass every check"   over the 10 that do pass
+    ratchet_google.py   every scored document "unmeasured" - the Google ratchet measured nothing
+    round.py (release)  "documents clean in Google: 0" - the number a run judges its own slot by
+
+Fixed by one definition, `tools/p2w-bench/gvrecord.py` (`scored`, `is_clean`, `doc_name`), imported by
+all four. `docs-rank.py` also read only `name`, so it dropped the 180 records outright; it reads both
+keys now. Both build products were regenerated from the store and both self-checks pass:
+`docs-rank.py --verify` prints "every line matches the store", `classify_google.py --check` and
+`docs-rank.py --check` print up to date, `health.py` prints "documents table: up to date".
+
+    documents in the store 244   clean 10   failing 182   refused 52   (Google, 807d2127417fe090)
+    LibreOffice 50 of 244 clean   Google 10 of 244 clean
+
+No measurement was touched and no document changed; this is the instrument only. The numbers it now
+prints are worse than the ones it printed before (10 clean Google documents, not 0) and they are the
+true ones. `reduce-repro.py:458,815` carries the same predicate and is left alone: it is a debugging
+tool that reads a single record, it is not in any gate, and changing it here would be a second
+unmeasured edit in a run that is not the fixer's.
