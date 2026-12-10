@@ -2000,7 +2000,7 @@ public final class DocxWriter {
         int pick = -1;
         for (int i = paras.size() - 1; i >= 0; i--) {
             String para = xml.substring(paras.get(i)[0], paras.get(i)[1]);
-            if (!hasText(para)) continue;
+            if (!hasFlowText(para)) continue;
             pick = i;
             break;
         }
@@ -2009,7 +2009,7 @@ public final class DocxWriter {
         // Nothing after the foot line may carry text: a paragraph below it means the foot band is
         // not where the page's last words are, and this transform has no measurement there.
         for (int i = pick + 1; i < paras.size(); i++) {
-            if (hasText(xml.substring(paras.get(i)[0], paras.get(i)[1]))) return xml;
+            if (hasFlowText(xml.substring(paras.get(i)[0], paras.get(i)[1]))) return xml;
         }
         java.util.regex.Matcher mb = java.util.regex.Pattern.compile("w:before=\"(\\d+)\"").matcher(foot);
         int before = mb.find() ? Integer.parseInt(mb.group(1)) : 0;
@@ -2021,7 +2021,7 @@ public final class DocxWriter {
         // (measured: share5 0.38 -> 100.00). A foot line is furniture ABOVE body text.
         boolean anyAbove = false;
         for (int i = 0; i < pick && !anyAbove; i++) {
-            anyAbove = hasText(xml.substring(paras.get(i)[0], paras.get(i)[1]));
+            anyAbove = hasFlowText(xml.substring(paras.get(i)[0], paras.get(i)[1]));
         }
         if (!anyAbove) return xml;
         // WHERE THE LINE ACTUALLY IS, IN POINTS, FROM THE PAGE - not from a sum of the XML's own
@@ -2142,6 +2142,44 @@ public final class DocxWriter {
             if (!body.contains("w:ascii=\"" + m.group(1) + "\"")) return true;
         }
         return !any;
+    }
+
+    /**
+     * Does this paragraph carry words IN THE BODY FLOW - i.e. words a renderer lays in the text
+     * column, not words inside a text box that is anchored to the page?
+     *
+     * <p>A stamp drawn as an anchored shape carries its words in a {@code w:txbxContent} inside a
+     * {@code w:drawing}. That paragraph has no flow: the shape is placed at an absolute
+     * {@code posOffset} from the page, so it does not follow the foot line and it cannot be pushed
+     * by it. {@link #hasText} counts those words as text, and that is wrong for every question
+     * {@code footPart()} asks about flow.
+     *
+     * <p>Measured 11 Dec on the 33 Google page-count refusals: 10 of them end with a foot line
+     * carrying a large {@code w:before} (delivery-challan 7669 tw, table-with-rotated-header 8314,
+     * 14_stamp_chars_positioned_td 6934, 330_cad_drawing_sheet 1981, 344_customs_declaration 1352)
+     * and, after it, only a paragraph whose whole content is an anchored stamp text box. The
+     * "nothing after the foot line may carry text" guard read that stamp as body text and declined,
+     * so the foot line stayed a body paragraph and Google answered with a second sheet carrying it.
+     */
+    private static boolean hasFlowText(String para) {
+        StringBuilder sb = new StringBuilder(para.length());
+        int i = 0;
+        while (i < para.length()) {
+            int a = para.indexOf("<w:txbxContent", i);
+            if (a < 0) {
+                sb.append(para, i, para.length());
+                break;
+            }
+            sb.append(para, i, a);
+            int b = para.indexOf("</w:txbxContent>", a);
+            if (b < 0) {
+                // an unclosed box: treat the rest as flow rather than silently dropping words
+                sb.append(para, a, para.length());
+                break;
+            }
+            i = b + "</w:txbxContent>".length();
+        }
+        return hasText(sb.toString());
     }
 
     /** Does this paragraph carry words? A run of {@code w:t} with nothing but space is not words. */

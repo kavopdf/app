@@ -1,280 +1,542 @@
 {
- "name": "admit-card",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T20:01:39",
- "passed": 42,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "45_char_accuracy",
-  "59_shape_anchor"
- ],
- "displacement": {
-  "med_dy": 32.9,
-  "worst_dy": 147.1,
-  "med_dx": 0.1,
-  "bad_pages": [
-   0
+  "source": "/scratch/work/p2w/corpus/admit-card.pdf",
+  "render": "/scratch/work/renders-new37/admit-card.pdf",
+  "passed": 42,
+  "total": 47,
+  "failed": [
+    "04_chars_missing",
+    "13_text_colours",
+    "18_displacement",
+    "45_char_accuracy",
+    "59_shape_anchor"
   ],
-  "runs_matched": 70,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 70,
-    "n_out": 62,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 147.14,
-    "worst_over_tolerance": 58.39
-   }
-  ],
-  "n_out": 62,
-  "out_runs": [
-   {
-    "abs_pt": 147.14,
-    "dy": 147.14,
-    "size": 7.2,
-    "text": "B-204"
-   },
-   {
-    "abs_pt": 109.94,
-    "dy": 109.94,
-    "size": 7.2,
-    "text": "10:00 to 13:00"
-   },
-   {
-    "abs_pt": 53.94,
-    "dy": 53.94,
-    "size": 7.2,
-    "text": "B-204"
-   },
-   {
-    "abs_pt": 36.84,
-    "dy": 36.84,
-    "size": 7.2,
-    "text": "ME506"
-   },
-   {
-    "abs_pt": 36.84,
-    "dy": 36.84,
-    "size": 7.2,
-    "text": "Thermal Laboratory"
-   },
-   {
-    "abs_pt": 36.84,
-    "dy": 36.84,
-    "size": 7.2,
-    "text": "30 Nov 2026"
-   },
-   {
-    "abs_pt": 36.84,
-    "dy": 36.84,
-    "size": 7.2,
-    "text": "09:00 to 12:00"
-   },
-   {
-    "abs_pt": 36.84,
-    "dy": 36.84,
-    "size": 7.2,
-    "text": "Lab 1"
-   },
-   {
-    "abs_pt": 36.74,
-    "dy": 36.74,
-    "size": 7.2,
-    "text": "HS501"
-   },
-   {
-    "abs_pt": 36.74,
-    "dy": 36.74,
-    "size": 7.2,
-    "text": "Professional Ethics"
-   },
-   {
-    "abs_pt": 36.74,
-    "dy": 36.74,
-    "size": 7.2,
-    "text": "02 Dec 2026"
-   },
-   {
-    "abs_pt": 36.74,
-    "dy": 36.74,
-    "size": 7.2,
-    "text": "10:00 to 12:00"
-   },
-   {
-    "abs_pt": 36.34,
-    "dy": 36.34,
-    "size": 7.2,
-    "text": "ME505"
-   },
-   {
-    "abs_pt": 36.34,
-    "dy": 36.34,
-    "size": 7.2,
-    "text": "CAD and CAM"
-   },
-   {
-    "abs_pt": 36.34,
-    "dy": 36.34,
-    "size": 7.2,
-    "text": "27 Nov 2026"
-   },
-   {
-    "abs_pt": 36.34,
-    "dy": 36.34,
-    "size": 7.2,
-    "text": "Lab 3"
-   },
-   {
-    "abs_pt": 36.24,
-    "dy": 36.24,
-    "size": 7.2,
-    "text": "ME504"
-   },
-   {
-    "abs_pt": 36.24,
-    "dy": 36.24,
-    "size": 7.2,
-    "text": "Fluid Power Engineering"
-   },
-   {
-    "abs_pt": 36.24,
-    "dy": 36.24,
-    "size": 7.2,
-    "text": "25 Nov 2026"
-   },
-   {
-    "abs_pt": 35.54,
-    "dy": 35.54,
-    "size": 7.2,
-    "text": "ME503"
-   },
-   {
-    "abs_pt": 35.54,
-    "dy": 35.54,
-    "size": 7.2,
-    "text": "Machine Design II"
-   },
-   {
-    "abs_pt": 35.54,
-    "dy": 35.54,
-    "size": 7.2,
-    "text": "23 Nov 2026"
-   },
-   {
-    "abs_pt": 35.54,
-    "dy": 35.54,
-    "size": 7.2,
-    "text": "14:00 to 17:00"
-   },
-   {
-    "abs_pt": 35.34,
-    "dy": 35.34,
-    "size": 7.2,
-    "text": "ME501"
-   },
-   {
-    "abs_pt": 35.34,
-    "dy": 35.34,
-    "size": 7.2,
-    "text": "Heat and Mass Transfer"
-   },
-   {
-    "abs_pt": 35.34,
-    "dy": 35.34,
-    "size": 7.2,
-    "text": "18 Nov 2026"
-   },
-   {
-    "abs_pt": 35.24,
-    "dy": 35.24,
-    "size": 7.2,
-    "text": "ME502"
-   },
-   {
-    "abs_pt": 35.24,
-    "dy": 35.24,
-    "size": 7.2,
-    "text": "Manufacturing Technology"
-   },
-   {
-    "abs_pt": 35.24,
-    "dy": 35.24,
-    "size": 7.2,
-    "text": "20 Nov 2026"
-   },
-   {
-    "abs_pt": 34.84,
-    "dy": 34.84,
-    "size": 7.2,
-    "text": "Paper code"
-   },
-   {
-    "abs_pt": 34.84,
-    "dy": 34.84,
-    "size": 7.2,
-    "text": "Subject"
-   },
-   {
-    "abs_pt": 34.84,
-    "dy": 34.84,
-    "size": 7.2,
-    "text": "Date"
-   },
-   {
-    "abs_pt": 34.84,
-    "dy": 34.84,
-    "size": 7.2,
-    "text": "Session"
-   },
-   {
-    "abs_pt": 34.84,
-    "dy": 34.84,
-    "size": 7.2,
-    "text": "Room"
-   },
-   {
-    "abs_pt": 34.84,
-    "dy": 34.84,
-    "size": 7.2,
-    "text": "Invigilator initials"
-   },
-   {
-    "abs_pt": 31.01,
-    "dy": 31.01,
-    "size": 7.2,
-    "text": "Date of birth"
-   },
-   {
-    "abs_pt": 31.01,
-    "dy": 31.01,
-    "size": 7.2,
-    "text": "14 March 2004"
-   },
-   {
-    "abs_pt": 31.01,
-    "dy": 31.01,
-    "size": 7.2,
-    "text": "Aadhaar (last 4)"
-   },
-   {
-    "abs_pt": 31.01,
-    "dy": 31.01,
-    "size": 7.2,
-    "text": "4471"
-   },
-   {
-    "abs_pt": 30.64,
-    "dy": 30.64,
-    "size": 6.6,
-    "text": "Signature of candidate"
-   }
-  ]
- },
- "engine": "9d51082753d59896",
- "checks": "410325-1796932291"
+  "engine": "077d6e8750ab51e4",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 47,
+      "ok": false
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 14,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 6,
+      "render": 6,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 5,
+      "render": 3,
+      "ok": false
+    },
+    "14_filled_shapes": {
+      "source": 8450,
+      "render": 501560,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 75,
+      "render": 70,
+      "ok": true
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": 32.9,
+        "worst_dy": 147.1,
+        "med_dx": 0.1,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 70,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 70,
+            "n_out": 62,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 147.14,
+            "worst_over_tolerance": 58.39
+          }
+        ],
+        "n_out": 62,
+        "out_runs": [
+          {
+            "abs_pt": 147.14,
+            "dy": 147.14,
+            "size": 7.2,
+            "text": "B-204"
+          },
+          {
+            "abs_pt": 109.94,
+            "dy": 109.94,
+            "size": 7.2,
+            "text": "10:00 to 13:00"
+          },
+          {
+            "abs_pt": 53.94,
+            "dy": 53.94,
+            "size": 7.2,
+            "text": "B-204"
+          },
+          {
+            "abs_pt": 36.84,
+            "dy": 36.84,
+            "size": 7.2,
+            "text": "ME506"
+          },
+          {
+            "abs_pt": 36.84,
+            "dy": 36.84,
+            "size": 7.2,
+            "text": "Thermal Laboratory"
+          },
+          {
+            "abs_pt": 36.84,
+            "dy": 36.84,
+            "size": 7.2,
+            "text": "30 Nov 2026"
+          },
+          {
+            "abs_pt": 36.84,
+            "dy": 36.84,
+            "size": 7.2,
+            "text": "09:00 to 12:00"
+          },
+          {
+            "abs_pt": 36.84,
+            "dy": 36.84,
+            "size": 7.2,
+            "text": "Lab 1"
+          },
+          {
+            "abs_pt": 36.74,
+            "dy": 36.74,
+            "size": 7.2,
+            "text": "HS501"
+          },
+          {
+            "abs_pt": 36.74,
+            "dy": 36.74,
+            "size": 7.2,
+            "text": "Professional Ethics"
+          },
+          {
+            "abs_pt": 36.74,
+            "dy": 36.74,
+            "size": 7.2,
+            "text": "02 Dec 2026"
+          },
+          {
+            "abs_pt": 36.74,
+            "dy": 36.74,
+            "size": 7.2,
+            "text": "10:00 to 12:00"
+          },
+          {
+            "abs_pt": 36.34,
+            "dy": 36.34,
+            "size": 7.2,
+            "text": "ME505"
+          },
+          {
+            "abs_pt": 36.34,
+            "dy": 36.34,
+            "size": 7.2,
+            "text": "CAD and CAM"
+          },
+          {
+            "abs_pt": 36.34,
+            "dy": 36.34,
+            "size": 7.2,
+            "text": "27 Nov 2026"
+          },
+          {
+            "abs_pt": 36.34,
+            "dy": 36.34,
+            "size": 7.2,
+            "text": "Lab 3"
+          },
+          {
+            "abs_pt": 36.24,
+            "dy": 36.24,
+            "size": 7.2,
+            "text": "ME504"
+          },
+          {
+            "abs_pt": 36.24,
+            "dy": 36.24,
+            "size": 7.2,
+            "text": "Fluid Power Engineering"
+          },
+          {
+            "abs_pt": 36.24,
+            "dy": 36.24,
+            "size": 7.2,
+            "text": "25 Nov 2026"
+          },
+          {
+            "abs_pt": 35.54,
+            "dy": 35.54,
+            "size": 7.2,
+            "text": "ME503"
+          },
+          {
+            "abs_pt": 35.54,
+            "dy": 35.54,
+            "size": 7.2,
+            "text": "Machine Design II"
+          },
+          {
+            "abs_pt": 35.54,
+            "dy": 35.54,
+            "size": 7.2,
+            "text": "23 Nov 2026"
+          },
+          {
+            "abs_pt": 35.54,
+            "dy": 35.54,
+            "size": 7.2,
+            "text": "14:00 to 17:00"
+          },
+          {
+            "abs_pt": 35.34,
+            "dy": 35.34,
+            "size": 7.2,
+            "text": "ME501"
+          },
+          {
+            "abs_pt": 35.34,
+            "dy": 35.34,
+            "size": 7.2,
+            "text": "Heat and Mass Transfer"
+          },
+          {
+            "abs_pt": 35.34,
+            "dy": 35.34,
+            "size": 7.2,
+            "text": "18 Nov 2026"
+          },
+          {
+            "abs_pt": 35.24,
+            "dy": 35.24,
+            "size": 7.2,
+            "text": "ME502"
+          },
+          {
+            "abs_pt": 35.24,
+            "dy": 35.24,
+            "size": 7.2,
+            "text": "Manufacturing Technology"
+          },
+          {
+            "abs_pt": 35.24,
+            "dy": 35.24,
+            "size": 7.2,
+            "text": "20 Nov 2026"
+          },
+          {
+            "abs_pt": 34.84,
+            "dy": 34.84,
+            "size": 7.2,
+            "text": "Paper code"
+          },
+          {
+            "abs_pt": 34.84,
+            "dy": 34.84,
+            "size": 7.2,
+            "text": "Subject"
+          },
+          {
+            "abs_pt": 34.84,
+            "dy": 34.84,
+            "size": 7.2,
+            "text": "Date"
+          },
+          {
+            "abs_pt": 34.84,
+            "dy": 34.84,
+            "size": 7.2,
+            "text": "Session"
+          },
+          {
+            "abs_pt": 34.84,
+            "dy": 34.84,
+            "size": 7.2,
+            "text": "Room"
+          },
+          {
+            "abs_pt": 34.84,
+            "dy": 34.84,
+            "size": 7.2,
+            "text": "Invigilator initials"
+          },
+          {
+            "abs_pt": 31.01,
+            "dy": 31.01,
+            "size": 7.2,
+            "text": "Date of birth"
+          },
+          {
+            "abs_pt": 31.01,
+            "dy": 31.01,
+            "size": 7.2,
+            "text": "14 March 2004"
+          },
+          {
+            "abs_pt": 31.01,
+            "dy": 31.01,
+            "size": 7.2,
+            "text": "Aadhaar (last 4)"
+          },
+          {
+            "abs_pt": 31.01,
+            "dy": 31.01,
+            "size": 7.2,
+            "text": "4471"
+          },
+          {
+            "abs_pt": 30.64,
+            "dy": 30.64,
+            "size": 6.6,
+            "text": "Signature of candidate"
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 18.4,
+      "render": 18.7,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 4,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 3,
+      "render": 3,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 53,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 5,
+      "render": 5,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 14,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "44_header_footer": {
+      "source": 8,
+      "render": 8,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 96,
+      "ok": false
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.5,
+      "render": 0,
+      "ok": true
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 21108,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 1,
+      "ok": true,
+      "detail": "source has no outline; render adds 1 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 58,
+      "render": 0,
+      "ok": false
+    },
+    "60_text_column_right_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "62_table_columns": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "63_table_rows": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "64_table_span_across": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "65_table_span_down": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "66_table_cell_width": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    }
+  },
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.5,
+      "worst_unregistered": 0,
+      "margin_bad": [],
+      "indent_bad": []
+    }
+  },
+  "document": "admit-card",
+  "source_file": "/scratch/work/p2w/corpus/admit-card.pdf",
+  "render_file": "/scratch/work/renders-new37/admit-card.pdf"
 }

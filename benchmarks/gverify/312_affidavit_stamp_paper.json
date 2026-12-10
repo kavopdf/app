@@ -1,172 +1,409 @@
 {
- "name": "312_affidavit_stamp_paper",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T19:57:06",
- "passed": 37,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "17_matched_runs",
-  "18_displacement",
-  "60_text_column_right_edge"
- ],
- "displacement": {
-  "med_dy": 28.8,
-  "worst_dy": 37.4,
-  "med_dx": -0.6,
-  "bad_pages": [
-   0
+  "source": "/scratch/work/p2w/corpus/312_affidavit_stamp_paper.pdf",
+  "render": "/scratch/work/renders-new37/312_affidavit_stamp_paper.pdf",
+  "passed": 37,
+  "total": 42,
+  "failed": [
+    "04_chars_missing",
+    "13_text_colours",
+    "17_matched_runs",
+    "18_displacement",
+    "60_text_column_right_edge"
   ],
-  "runs_matched": 25,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 25,
-    "n_out": 22,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 37.44,
-    "worst_over_tolerance": 16.46
-   }
-  ],
-  "n_out": 22,
-  "out_runs": [
-   {
-    "abs_pt": 37.44,
-    "dy": 37.44,
-    "size": 6.5,
-    "text": "Note: affidavits must be executed on sta"
-   },
-   {
-    "abs_pt": 36.78,
-    "dy": 36.78,
-    "size": 7.5,
-    "text": "Notary Public, Bengaluru"
-   },
-   {
-    "abs_pt": 36.42,
-    "dy": 36.42,
-    "size": 7.0,
-    "text": "BEFORE ME"
-   },
-   {
-    "abs_pt": 35.17,
-    "dy": 35.17,
-    "size": 9.5,
-    "text": "Bengaluru on this the 18th day of March,"
-   },
-   {
-    "abs_pt": 34.69,
-    "dy": 34.69,
-    "size": 9.5,
-    "text": "best of my knowledge and belief and noth"
-   },
-   {
-    "abs_pt": 34.22,
-    "dy": 34.22,
-    "size": 9.5,
-    "text": "I, the above named deponent, do verify t"
-   },
-   {
-    "abs_pt": 33.89,
-    "dy": 33.89,
-    "size": 9.0,
-    "text": "VERIFICATION"
-   },
-   {
-    "abs_pt": 32.85,
-    "dy": 32.85,
-    "size": 9.0,
-    "text": "DEPONENT"
-   },
-   {
-    "abs_pt": 32.85,
-    "dy": 32.85,
-    "size": 9.0,
-    "text": "ANANYA RAO"
-   },
-   {
-    "abs_pt": 30.26,
-    "dy": 30.26,
-    "size": 9.5,
-    "text": "5. I further state that I have not been "
-   },
-   {
-    "abs_pt": 29.79,
-    "dy": 29.79,
-    "size": 9.5,
-    "text": "best of my knowledge."
-   },
-   {
-    "abs_pt": 29.31,
-    "dy": 29.31,
-    "size": 9.5,
-    "text": "4. I state that I have no other source o"
-   },
-   {
-    "abs_pt": 28.84,
-    "dy": 28.84,
-    "size": 9.5,
-    "text": "forty two thousand only), as reflected i"
-   },
-   {
-    "abs_pt": 28.36,
-    "dy": 28.36,
-    "size": 9.5,
-    "text": "3. I state that my annual income for the"
-   },
-   {
-    "abs_pt": 27.89,
-    "dy": 27.89,
-    "size": 9.5,
-    "text": "April 2021."
-   },
-   {
-    "abs_pt": 27.41,
-    "dy": 27.41,
-    "size": 9.5,
-    "text": "2. I state that I am employed as a Senio"
-   },
-   {
-    "abs_pt": 26.94,
-    "dy": 26.94,
-    "size": 9.5,
-    "text": "competent to swear this affidavit."
-   },
-   {
-    "abs_pt": 26.46,
-    "dy": 26.46,
-    "size": 9.5,
-    "text": "1. I am the deponent herein and am fully"
-   },
-   {
-    "abs_pt": 25.99,
-    "dy": 25.99,
-    "size": 9.5,
-    "text": "Bengaluru 560066, do hereby solemnly aff"
-   },
-   {
-    "abs_pt": 25.51,
-    "dy": 25.51,
-    "size": 9.5,
-    "text": "I, ANANYA RAO, aged 34 years, daughter o"
-   },
-   {
-    "abs_pt": 25.27,
-    "dy": 25.27,
-    "size": 6.5,
-    "text": "Serial No. KA/2024/0447171"
-   },
-   {
-    "abs_pt": 24.22,
-    "dy": 24.22,
-    "size": 13.0,
-    "text": "AFFIDAVIT"
-   }
-  ]
- },
- "engine": "9d51082753d59896",
- "checks": "410325-1796932291"
+  "engine": "077d6e8750ab51e4",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 35,
+      "ok": false
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 32,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 8,
+      "render": 7,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 4,
+      "render": 3,
+      "ok": false
+    },
+    "14_filled_shapes": {
+      "source": 0,
+      "render": 501560,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 53,
+      "render": 25,
+      "ok": false
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": 28.8,
+        "worst_dy": 37.4,
+        "med_dx": -0.6,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 25,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 25,
+            "n_out": 22,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 37.44,
+            "worst_over_tolerance": 16.46
+          }
+        ],
+        "n_out": 22,
+        "out_runs": [
+          {
+            "abs_pt": 37.44,
+            "dy": 37.44,
+            "size": 6.5,
+            "text": "Note: affidavits must be executed on sta"
+          },
+          {
+            "abs_pt": 36.78,
+            "dy": 36.78,
+            "size": 7.5,
+            "text": "Notary Public, Bengaluru"
+          },
+          {
+            "abs_pt": 36.42,
+            "dy": 36.42,
+            "size": 7.0,
+            "text": "BEFORE ME"
+          },
+          {
+            "abs_pt": 35.17,
+            "dy": 35.17,
+            "size": 9.5,
+            "text": "Bengaluru on this the 18th day of March,"
+          },
+          {
+            "abs_pt": 34.69,
+            "dy": 34.69,
+            "size": 9.5,
+            "text": "best of my knowledge and belief and noth"
+          },
+          {
+            "abs_pt": 34.22,
+            "dy": 34.22,
+            "size": 9.5,
+            "text": "I, the above named deponent, do verify t"
+          },
+          {
+            "abs_pt": 33.89,
+            "dy": 33.89,
+            "size": 9.0,
+            "text": "VERIFICATION"
+          },
+          {
+            "abs_pt": 32.85,
+            "dy": 32.85,
+            "size": 9.0,
+            "text": "DEPONENT"
+          },
+          {
+            "abs_pt": 32.85,
+            "dy": 32.85,
+            "size": 9.0,
+            "text": "ANANYA RAO"
+          },
+          {
+            "abs_pt": 30.26,
+            "dy": 30.26,
+            "size": 9.5,
+            "text": "5. I further state that I have not been "
+          },
+          {
+            "abs_pt": 29.79,
+            "dy": 29.79,
+            "size": 9.5,
+            "text": "best of my knowledge."
+          },
+          {
+            "abs_pt": 29.31,
+            "dy": 29.31,
+            "size": 9.5,
+            "text": "4. I state that I have no other source o"
+          },
+          {
+            "abs_pt": 28.84,
+            "dy": 28.84,
+            "size": 9.5,
+            "text": "forty two thousand only), as reflected i"
+          },
+          {
+            "abs_pt": 28.36,
+            "dy": 28.36,
+            "size": 9.5,
+            "text": "3. I state that my annual income for the"
+          },
+          {
+            "abs_pt": 27.89,
+            "dy": 27.89,
+            "size": 9.5,
+            "text": "April 2021."
+          },
+          {
+            "abs_pt": 27.41,
+            "dy": 27.41,
+            "size": 9.5,
+            "text": "2. I state that I am employed as a Senio"
+          },
+          {
+            "abs_pt": 26.94,
+            "dy": 26.94,
+            "size": 9.5,
+            "text": "competent to swear this affidavit."
+          },
+          {
+            "abs_pt": 26.46,
+            "dy": 26.46,
+            "size": 9.5,
+            "text": "1. I am the deponent herein and am fully"
+          },
+          {
+            "abs_pt": 25.99,
+            "dy": 25.99,
+            "size": 9.5,
+            "text": "Bengaluru 560066, do hereby solemnly aff"
+          },
+          {
+            "abs_pt": 25.51,
+            "dy": 25.51,
+            "size": 9.5,
+            "text": "I, ANANYA RAO, aged 34 years, daughter o"
+          },
+          {
+            "abs_pt": 25.27,
+            "dy": 25.27,
+            "size": 6.5,
+            "text": "Serial No. KA/2024/0447171"
+          },
+          {
+            "abs_pt": 24.22,
+            "dy": 24.22,
+            "size": 13.0,
+            "text": "AFFIDAVIT"
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 12.8,
+      "render": 13.3,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 26,
+      "render": 0,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 96,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 24,
+      "render": 24,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 5,
+      "render": 5,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 32,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "44_header_footer": {
+      "source": 3,
+      "render": 3,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 97,
+      "ok": true
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.2,
+      "render": 0,
+      "ok": true
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 79816,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 2,
+      "ok": true,
+      "detail": "source has no outline; render adds 2 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 34,
+      "render": 3,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 0,
+      "render": 1,
+      "ok": false
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    }
+  },
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.2,
+      "worst_unregistered": 0,
+      "margin_bad": [],
+      "indent_bad": []
+    }
+  },
+  "document": "312_affidavit_stamp_paper",
+  "source_file": "/scratch/work/p2w/corpus/312_affidavit_stamp_paper.pdf",
+  "render_file": "/scratch/work/renders-new37/312_affidavit_stamp_paper.pdf"
 }

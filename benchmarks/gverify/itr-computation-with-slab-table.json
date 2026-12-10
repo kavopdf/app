@@ -3,8 +3,8 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T12:57:43",
- "engine": "807d2127417fe090",
+ "at": "2026-12-10T19:44:20",
+ "engine": "9d51082753d59896",
  "render": "google",
  "export": null,
  "superseded": {
@@ -21,7 +21,7 @@
    "59_shape_anchor",
    "63_table_rows"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
    "01_page_count": {
@@ -549,6 +549,6 @@
   },
   "document": "itr-computation-with-slab-table",
   "source_file": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render_file": "/scratch/work/renders-807d/itr-computation-with-slab-table.pdf"
+  "render_file": "/scratch/work/renders31/itr-computation-with-slab-table.pdf"
  }
 }

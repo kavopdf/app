@@ -3,8 +3,8 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T12:57:43",
- "engine": "807d2127417fe090",
+ "at": "2026-12-10T19:44:21",
+ "engine": "9d51082753d59896",
  "render": "google",
  "export": null,
  "superseded": {
@@ -21,7 +21,7 @@
    "55_orientation_mix",
    "60_text_column_right_edge"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
    "01_page_count": {
@@ -524,6 +524,6 @@
   },
   "document": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/work/renders-807d/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/work/renders31/price-list-right-aligned-amounts.pdf"
  }
 }

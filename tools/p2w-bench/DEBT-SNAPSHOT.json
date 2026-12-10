@@ -14,7 +14,7 @@
   "11_stamp_with_signature_image": 2.81,
   "12_stamp_across_page_break": 62.76,
   "13_stamp_non_english": 3.0,
-  "14_stamp_chars_positioned_td": 5.08,
+  "14_stamp_chars_positioned_td": 6.84,
   "16_right_aligned_amounts_txtpos": 0.03,
   "18_centred_heading_left_body_txtpos": 0.66,
   "21_form_labels_x60_values_x300_txtpos": 1.49,
@@ -162,5 +162,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-10 19:12"
+ "taken_at": "2026-12-10 20:10"
 }

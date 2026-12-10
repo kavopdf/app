@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-10T18:59:18",
- "engine": "4ec78d7c6+e43157c6ed",
+ "ran_at": "2026-12-10T19:59:39",
+ "engine": "316ddf9d3+7475fc5e32",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,61 +22,17 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [
-   {
-    "document": "374_org_chart",
-    "was": 5.82,
-    "now": 15.51,
-    "delta": 9.69
-   }
-  ],
+  "regressions": [],
   "improvements": [],
-  "within_noise": [
-   {
-    "document": "76_devanagari_table",
-    "was": 8.1,
-    "now": 12.47,
-    "delta": 4.37
-   },
-   {
-    "document": "script-mixed-indian-07",
-    "was": 2.8,
-    "now": 6.39,
-    "delta": 3.59
-   },
-   {
-    "document": "script-kannada-05",
-    "was": 5.23,
-    "now": 8.47,
-    "delta": 3.24
-   },
-   {
-    "document": "two-tables-stacked-with-no-gap",
-    "was": 0.77,
-    "now": 2.8,
-    "delta": 2.03
-   },
-   {
-    "document": "343_air_waybill",
-    "was": 6.72,
-    "now": 5.95,
-    "delta": -0.77
-   },
-   {
-    "document": "326_itr_computation",
-    "was": 4.03,
-    "now": 4.61,
-    "delta": 0.58
-   }
-  ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "REGRESSION: 1 document(s) worse than baseline",
+ "verdict": "OK: no regressions against baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 9d51082753d59896 == tree 9d51082753d59896"
+  "corpus stamp engine 077d6e8750ab51e4 == tree 077d6e8750ab51e4"
  ]
 }

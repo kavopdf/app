@@ -94,7 +94,7 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 93,hand-note-plain-02,displacement,single-element-far-out,7.14,7.14,7.14,7.14,3.57,19.68,33.12,36.48,100.0,0,1,1,,0,98.94,,,lo-7.4.7.2-c2cb43f9c758a342
 94,30_mixed_font_sizes_one_baseline_txtpos,displacement,content-present-partly-displaced,31.36,21.44,16.59,7.13,0.0,1.92,3.36,4.8,100.0,0,1,1,47.58,10537,69.92,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 95,330_cad_drawing_sheet,displacement,content-present-wholly-displaced,13.53,11.62,10.0,7.08,3.14,2.88,10.08,14.88,100.0,0,1,1,,0,87.54,41.57,100.00,lo-7.4.7.2-c2cb43f9c758a342
-96,14_stamp_chars_positioned_td,displacement,content-present-wholly-displaced,16.9,12.97,10.45,6.84,3.08,1.92,10.56,25.44,100.0,0,1,1,81.11,51074,86.26,97.58,100.00,lo-7.4.7.2-c2cb43f9c758a342
+96,14_stamp_chars_positioned_td,displacement,content-present-wholly-displaced,16.9,12.97,10.45,6.84,3.08,1.92,10.56,25.44,100.0,0,1,1,81.11,51074,86.26,97.58,49.09,lo-7.4.7.2-c2cb43f9c758a342
 97,script-mixed-indian-07,mixed,content-partly-lost-and-displaced,27.11,15.16,10.14,6.39,4.45,1.44,10.56,38.4,100.0,0,1,1,63.31,4530,81.33,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 98,352_certificate_ornate_border,displacement,content-present-wholly-displaced,16.28,12.6,10.2,6.32,2.92,2.4,5.28,5.28,100.0,0,1,1,88.63,31765,82.87,70.53,100.00,lo-7.4.7.2-c2cb43f9c758a342
 99,eq-inline-01,mixed,content-missing-partly-replaced,45.58,22.51,13.35,6.16,4.51,0.96,4.8,30.72,96.83,30,1,1,,0,52.29,66.24,99.60,lo-7.4.7.2-c2cb43f9c758a342

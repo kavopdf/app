@@ -1,528 +1,528 @@
 {
- "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
- "render": "google",
- "passed": 32,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "34c_span_weight_match",
-  "36_underline_rules",
-  "37_super_subscript",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "engine": "807d2127417fe090",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 301,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 3,
-   "render": 2,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 252,
-   "render": 60,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 94.2,
-    "worst_dy": 366.1,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 60,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 60,
-      "n_out": 52,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 366.15,
-      "worst_over_tolerance": 130.77
-     }
-    ],
-    "n_out": 52,
-    "out_runs": [
-     {
-      "abs_pt": 366.15,
-      "dy": 366.15,
-      "size": 8.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 285.69,
-      "dy": 285.69,
-      "size": 10.9,
-      "text": "is"
-     },
-     {
-      "abs_pt": 262.63,
-      "dy": 262.63,
-      "size": 10.9,
-      "text": "="
-     },
-     {
-      "abs_pt": 249.63,
-      "dy": 249.63,
-      "size": 10.9,
-      "text": " U"
-     },
-     {
-      "abs_pt": 237.28,
-      "dy": 237.28,
-      "size": 10.9,
-      "text": "k"
-     },
-     {
-      "abs_pt": 237.28,
-      "dy": 237.28,
-      "size": 10.9,
-      "text": "x"
-     },
-     {
-      "abs_pt": 237.28,
-      "dy": 237.28,
-      "size": 10.9,
-      "text": " \u2212"
-     },
-     {
-      "abs_pt": 237.28,
-      "dy": 237.28,
-      "size": 10.9,
-      "text": "kx"
-     },
-     {
-      "abs_pt": 220.26,
-      "dy": 220.26,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 204.6,
-      "dy": 204.6,
-      "size": 8.0,
-      "text": "\u2212"
-     },
-     {
-      "abs_pt": 204.6,
-      "dy": 204.6,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 200.64,
-      "dy": 200.64,
-      "size": 10.9,
-      "text": "h"
-     },
-     {
-      "abs_pt": 200.64,
-      "dy": 200.64,
-      "size": 10.9,
-      "text": "is"
-     },
-     {
-      "abs_pt": 200.64,
-      "dy": 200.64,
-      "size": 10.9,
-      "text": "with"
-     },
-     {
-      "abs_pt": 189.02,
-      "dy": 189.02,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 180.23,
-      "dy": 180.23,
-      "size": 10.9,
-      "text": "mv"
-     },
-     {
-      "abs_pt": 180.23,
-      "dy": 180.23,
-      "size": 10.9,
-      "text": ", while the gravitational potential"
-     },
-     {
-      "abs_pt": 171.53,
-      "dy": 171.53,
-      "size": 8.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 167.23,
-      "dy": 167.23,
-      "size": 10.9,
-      "text": "The kinetic energy of a mass"
-     },
-     {
-      "abs_pt": 167.23,
-      "dy": 167.23,
-      "size": 10.9,
-      "text": " m"
-     },
-     {
-      "abs_pt": 167.23,
-      "dy": 167.23,
-      "size": 10.9,
-      "text": " moving at speed"
-     },
-     {
-      "abs_pt": 167.23,
-      "dy": 167.23,
-      "size": 10.9,
-      "text": " v"
-     },
-     {
-      "abs_pt": 167.23,
-      "dy": 167.23,
-      "size": 10.9,
-      "text": " is"
-     },
-     {
-      "abs_pt": 148.43,
-      "dy": 148.43,
-      "size": 10.9,
-      "text": "v"
-     },
-     {
-      "abs_pt": 134.88,
-      "dy": 134.88,
-      "size": 10.9,
-      "text": "at"
-     },
-     {
-      "abs_pt": 134.88,
-      "dy": 134.88,
-      "size": 10.9,
-      "text": "t"
-     },
-     {
-      "abs_pt": 121.88,
-      "dy": 121.88,
-      "size": 10.9,
-      "text": "time"
-     },
-     {
-      "abs_pt": 121.88,
-      "dy": 121.88,
-      "size": 10.9,
-      "text": "t"
-     },
-     {
-      "abs_pt": 109.53,
-      "dy": 109.53,
-      "size": 10.9,
-      "text": "satis\u001ces"
-     },
-     {
-      "abs_pt": 102.77,
-      "dy": 102.77,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 85.57,
-      "dy": 85.57,
-      "size": 8.0,
-      "text": "3"
-     },
-     {
-      "abs_pt": 81.4,
-      "dy": 81.4,
-      "size": 8.0,
-      "text": "3"
-     },
-     {
-      "abs_pt": 77.44,
-      "dy": 77.44,
-      "size": 10.9,
-      "text": "\u03c0r"
-     },
-     {
-      "abs_pt": 68.76,
-      "dy": 68.76,
-      "size": 8.0,
-      "text": "4"
-     },
-     {
-      "abs_pt": 65.09,
-      "dy": 65.09,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 61.13,
-      "dy": 61.13,
-      "size": 10.9,
-      "text": "."
-     },
-     {
-      "abs_pt": 52.16,
-      "dy": 52.16,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 39.94,
-      "dy": 39.94,
-      "size": 8.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 31.89,
-      "dy": 31.89,
-      "size": 8.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 22.65,
-      "dy": 22.65,
-      "size": 10.9,
-      "text": "is"
-     }
-    ]
-   }
-  },
-  "23_line_pitch": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 98,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 68,
-   "ok": false
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 4,
-   "render": 1,
-   "ok": false
-  },
-  "37_super_subscript": {
-   "source": [
-    4,
-    14
-   ],
-   "render": 0,
-   "ok": false
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 50,
-   "ok": false
-  },
-  "44_header_footer": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 68,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 9.8,
-   "render": 45,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 26438,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
-   }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 9,
-   "render": 9,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
- },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 9.8,
-   "worst_unregistered": 45,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 45,
-     "worst_pt": 301.0
+  "source": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
+  "render": "/scratch/work/renders-new37/eq-inline-01.pdf",
+  "passed": 32,
+  "total": 42,
+  "failed": [
+    "04_chars_missing",
+    "17_matched_runs",
+    "18_displacement",
+    "34c_span_weight_match",
+    "36_underline_rules",
+    "37_super_subscript",
+    "43_within_10pt_x",
+    "45_char_accuracy",
+    "47_margins",
+    "60_text_column_right_edge"
+  ],
+  "engine": "077d6e8750ab51e4",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 301,
+      "ok": false
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 15,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 3,
+      "render": 2,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 0,
+      "render": 501560,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 252,
+      "render": 60,
+      "ok": false
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": 94.2,
+        "worst_dy": 366.1,
+        "med_dx": -0.4,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 60,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 60,
+            "n_out": 52,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 366.15,
+            "worst_over_tolerance": 130.77
+          }
+        ],
+        "n_out": 52,
+        "out_runs": [
+          {
+            "abs_pt": 366.15,
+            "dy": 366.15,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 285.69,
+            "dy": 285.69,
+            "size": 10.9,
+            "text": "is"
+          },
+          {
+            "abs_pt": 262.63,
+            "dy": 262.63,
+            "size": 10.9,
+            "text": "="
+          },
+          {
+            "abs_pt": 249.63,
+            "dy": 249.63,
+            "size": 10.9,
+            "text": " U"
+          },
+          {
+            "abs_pt": 237.28,
+            "dy": 237.28,
+            "size": 10.9,
+            "text": "k"
+          },
+          {
+            "abs_pt": 237.28,
+            "dy": 237.28,
+            "size": 10.9,
+            "text": "x"
+          },
+          {
+            "abs_pt": 237.28,
+            "dy": 237.28,
+            "size": 10.9,
+            "text": " \u2212"
+          },
+          {
+            "abs_pt": 237.28,
+            "dy": 237.28,
+            "size": 10.9,
+            "text": "kx"
+          },
+          {
+            "abs_pt": 220.26,
+            "dy": 220.26,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 204.6,
+            "dy": 204.6,
+            "size": 8.0,
+            "text": "\u2212"
+          },
+          {
+            "abs_pt": 204.6,
+            "dy": 204.6,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 200.64,
+            "dy": 200.64,
+            "size": 10.9,
+            "text": "h"
+          },
+          {
+            "abs_pt": 200.64,
+            "dy": 200.64,
+            "size": 10.9,
+            "text": "is"
+          },
+          {
+            "abs_pt": 200.64,
+            "dy": 200.64,
+            "size": 10.9,
+            "text": "with"
+          },
+          {
+            "abs_pt": 189.02,
+            "dy": 189.02,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 180.23,
+            "dy": 180.23,
+            "size": 10.9,
+            "text": "mv"
+          },
+          {
+            "abs_pt": 180.23,
+            "dy": 180.23,
+            "size": 10.9,
+            "text": ", while the gravitational potential"
+          },
+          {
+            "abs_pt": 171.53,
+            "dy": 171.53,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 167.23,
+            "dy": 167.23,
+            "size": 10.9,
+            "text": "The kinetic energy of a mass"
+          },
+          {
+            "abs_pt": 167.23,
+            "dy": 167.23,
+            "size": 10.9,
+            "text": " m"
+          },
+          {
+            "abs_pt": 167.23,
+            "dy": 167.23,
+            "size": 10.9,
+            "text": " moving at speed"
+          },
+          {
+            "abs_pt": 167.23,
+            "dy": 167.23,
+            "size": 10.9,
+            "text": " v"
+          },
+          {
+            "abs_pt": 167.23,
+            "dy": 167.23,
+            "size": 10.9,
+            "text": " is"
+          },
+          {
+            "abs_pt": 148.43,
+            "dy": 148.43,
+            "size": 10.9,
+            "text": "v"
+          },
+          {
+            "abs_pt": 134.88,
+            "dy": 134.88,
+            "size": 10.9,
+            "text": "at"
+          },
+          {
+            "abs_pt": 134.88,
+            "dy": 134.88,
+            "size": 10.9,
+            "text": "t"
+          },
+          {
+            "abs_pt": 121.88,
+            "dy": 121.88,
+            "size": 10.9,
+            "text": "time"
+          },
+          {
+            "abs_pt": 121.88,
+            "dy": 121.88,
+            "size": 10.9,
+            "text": "t"
+          },
+          {
+            "abs_pt": 109.53,
+            "dy": 109.53,
+            "size": 10.9,
+            "text": "satis\u001ces"
+          },
+          {
+            "abs_pt": 102.77,
+            "dy": 102.77,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 85.57,
+            "dy": 85.57,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 81.4,
+            "dy": 81.4,
+            "size": 8.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 77.44,
+            "dy": 77.44,
+            "size": 10.9,
+            "text": "\u03c0r"
+          },
+          {
+            "abs_pt": 68.76,
+            "dy": 68.76,
+            "size": 8.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 65.09,
+            "dy": 65.09,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 61.13,
+            "dy": 61.13,
+            "size": 10.9,
+            "text": "."
+          },
+          {
+            "abs_pt": 52.16,
+            "dy": 52.16,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 39.94,
+            "dy": 39.94,
+            "size": 8.0,
+            "text": "1"
+          },
+          {
+            "abs_pt": 31.89,
+            "dy": 31.89,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 22.65,
+            "dy": 22.65,
+            "size": 10.9,
+            "text": "is"
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 98,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 68,
+      "ok": false
+    },
+    "35_rotation": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 4,
+      "render": 1,
+      "ok": false
+    },
+    "37_super_subscript": {
+      "source": [
+        4,
+        14
+      ],
+      "render": 0,
+      "ok": false
+    },
+    "38_list_markers": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 15,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 50,
+      "ok": false
+    },
+    "44_header_footer": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 68,
+      "ok": false
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 9.8,
+      "render": 45,
+      "ok": false
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 26438,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 1,
+      "ok": true,
+      "detail": "source has no outline; render adds 1 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 9,
+      "render": 9,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 1,
+      "render": 0,
+      "ok": false
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
     }
-   ]
-  }
- },
- "document": "eq-inline-01",
- "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
- "render_file": "/scratch/work/renders-807d/eq-inline-01.pdf"
+  },
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 9.8,
+      "worst_unregistered": 45,
+      "margin_bad": [],
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 45,
+          "worst_pt": 301.0
+        }
+      ]
+    }
+  },
+  "document": "eq-inline-01",
+  "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
+  "render_file": "/scratch/work/renders-new37/eq-inline-01.pdf"
 }

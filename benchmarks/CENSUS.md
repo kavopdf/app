@@ -7,15 +7,15 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**154 defective documents censused.**
+**155 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 100.0% | Prakashan_Print_Fidelity_Handbook 100.0%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 18 | 162.1% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
+| text-missing | 19 | 168.9% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 124 | 3058.2% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
+| none-identified | 124 | 3074.3% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -38,8 +38,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
 | 78_mixed_english_devanagari_line | 68.11 | 0.0 | 89.8 | 6.0 | 20.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
-| table-of-contents-dot-leaders | 64.09 | 3.4 | 0.0 | 0.0 | 12.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
+| table-of-contents-dot-leaders | 63.93 | 3.4 | 0.0 | 0.0 | 12.0% |
 | 12_stamp_across_page_break | 62.76 | 0.0 | 1.5 | 53.0 | 0.0% |
 | eq-display-02 | 59.82 | -0.5 | 1.4 | 1.0 | 15.0% |
 | 350_question_paper | 58.96 | 0.0 | -10.6 | 2.0 | 9.0% |
@@ -78,7 +78,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 405_sheet_music_lyrics | 1.93 | 1 | 0 | 0 | 371 | 382 | 144 | 0 |
 | 21_form_labels_x60_values_x300_txt | 1.49 | 1 | 0 | 0 | 1219 | 1117 | 21 | 0 |
 
-## text-missing (18 documents)
+## text-missing (19 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -88,12 +88,13 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 332_bom_on_drawing | 10.67 | 1 | 0 | 0 | 650 | 545 | 58 | 42 |
 | 23_timetable_grid_txtpos | 10.51 | 1 | 0 | 0 | 909 | 769 | 26 | 56 |
 | 330_cad_drawing_sheet | 7.08 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
+| 14_stamp_chars_positioned_td | 6.84 | 1 | 0 | 0 | 956 | 797 | 14 | 35 |
 | 352_certificate_ornate_border | 6.32 | 1 | 1 | 2 | 484 | 409 | 16 | 0 |
 | eq-inline-01 | 6.16 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
 | 390_wide_data_appendix | 4.84 | 1 | 0 | 0 | 2579 | 2176 | 400 | 399 |
 | 402_calendar_month_grid | 3.94 | 1 | 0 | 0 | 288 | 168 | 48 | 42 |
 | 66_two_col_footnotes_bottom | 2.92 | 1 | 0 | 0 | 1802 | 1325 | 4 | 0 |
-| 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 659 | 15 | 0 |
+| 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 571 | 15 | 0 |
 | magazine-2col-pullquote-spanning | 2.58 | 1 | 1 | 1 | 2426 | 205 | 4 | 0 |
 | 69_two_col_legal_numbered_clauses | 2.53 | 1 | 0 | 0 | 2068 | 665 | 3 | 0 |
 | policy-2col-spanning-section-headi | 2.36 | 1 | 0 | 0 | 3384 | 283 | 3 | 0 |
@@ -123,8 +124,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | product-catalogue-code-left-price- | 70.44 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |
 | 78_mixed_english_devanagari_line | 68.11 | 1 | 0 | 0 | 814 | 755 | 0 | 0 |
 | 312_affidavit_stamp_paper | 64.13 | 1 | 0 | 0 | 1387 | 1297 | 4 | 0 |
-| table-of-contents-dot-leaders | 64.09 | 1 | 0 | 0 | 3358 | 3215 | 2 | 0 |
 | legal-pleading-us-02 | 64.03 | 1 | 0 | 0 | 1758 | 1571 | 8 | 0 |
+| table-of-contents-dot-leaders | 63.93 | 1 | 0 | 0 | 3358 | 3215 | 2 | 0 |
 | 12_stamp_across_page_break | 62.76 | 2 | 0 | 0 | 2861 | 2856 | 10 | 0 |
 | eq-display-02 | 59.82 | 1 | 0 | 0 | 809 | 802 | 6 | 12 |
 | 350_question_paper | 58.96 | 1 | 0 | 0 | 3090 | 3054 | 1 | 0 |

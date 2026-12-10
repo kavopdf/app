@@ -1,560 +1,548 @@
 {
- "name": "table-with-rotated-header",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T12:57:43",
- "engine": "807d2127417fe090",
- "render": "google",
- "export": null,
- "superseded": {
   "source": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render": "google",
-  "passed": 40,
+  "render": "/scratch/work/renders-new37/table-with-rotated-header.pdf",
+  "passed": 42,
   "total": 47,
   "failed": [
-   "01_page_count",
-   "04_chars_missing",
-   "18_displacement",
-   "45_char_accuracy",
-   "47_margins",
-   "55_orientation_mix",
-   "59_shape_anchor"
+    "04_chars_missing",
+    "18_displacement",
+    "45_char_accuracy",
+    "47_margins",
+    "59_shape_anchor"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "077d6e8750ab51e4",
   "ok": false,
   "checks": {
-   "01_page_count": {
-    "source": 1,
-    "render": 2,
-    "ok": false
-   },
-   "04_chars_missing": {
-    "source": 0,
-    "render": 90,
-    "ok": false
-   },
-   "05_chars_extra": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "08_image_count": {
-    "source": 0,
-    "render": 14,
-    "ok": true
-   },
-   "10_font_sizes": {
-    "source": 5,
-    "render": 5,
-    "ok": true
-   },
-   "13_text_colours": {
-    "source": 3,
-    "render": 3,
-    "ok": true
-   },
-   "14_filled_shapes": {
-    "source": 37757,
-    "render": 1003120,
-    "ok": true
-   },
-   "17_matched_runs": {
-    "source": 137,
-    "render": 126,
-    "ok": true
-   },
-   "18_displacement": {
-    "source": 0,
-    "render": 1,
-    "ok": false,
-    "detail": {
-     "med_dy": 16.7,
-     "worst_dy": 37.9,
-     "med_dx": 0.6,
-     "bad_pages": [
-      0
-     ],
-     "runs_matched": 126,
-     "pages": [
-      {
-       "page": 1,
-       "runs": 126,
-       "n_out": 122,
-       "budget": 7,
-       "every_run_out": false,
-       "worst_pt": 37.86,
-       "worst_over_tolerance": 15.45
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 90,
+      "ok": false
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 14,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 5,
+      "render": 5,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 3,
+      "render": 3,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 37757,
+      "render": 501560,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 137,
+      "render": 126,
+      "ok": true
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": 16.7,
+        "worst_dy": 37.9,
+        "med_dx": 0.6,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 126,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 126,
+            "n_out": 122,
+            "budget": 7,
+            "every_run_out": false,
+            "worst_pt": 37.86,
+            "worst_over_tolerance": 15.45
+          }
+        ],
+        "n_out": 122,
+        "out_runs": [
+          {
+            "abs_pt": 37.86,
+            "dy": 37.86,
+            "size": 7.0,
+            "text": "97.3"
+          },
+          {
+            "abs_pt": 32.61,
+            "dy": 32.61,
+            "size": 7.0,
+            "text": "73"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "Mar 2027"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "52,164"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "49,705"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "585"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "418"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "159"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "98.8"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "64.1"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "23.3"
+          },
+          {
+            "abs_pt": 20.71,
+            "dy": 20.71,
+            "size": 7.0,
+            "text": "55.04"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "Feb 2027"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "49,160"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "47,803"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "1,734"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "355"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "169"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "96.4"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "62.4"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "48.2"
+          },
+          {
+            "abs_pt": 19.96,
+            "dy": 19.96,
+            "size": 7.0,
+            "text": "50.70"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "Jan 2027"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "43,691"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "41,387"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "1,118"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "193"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "292"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "76.6"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "30.0"
+          },
+          {
+            "abs_pt": 19.46,
+            "dy": 19.46,
+            "size": 7.0,
+            "text": "46.03"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "Dec 2026"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "42,701"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "41,917"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "1,125"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "225"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "167"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "83.7"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "39.2"
+          },
+          {
+            "abs_pt": 18.71,
+            "dy": 18.71,
+            "size": 7.0,
+            "text": "48.40"
+          }
+        ]
       }
-     ],
-     "n_out": 122,
-     "out_runs": [
-      {
-       "abs_pt": 37.86,
-       "dy": 37.86,
-       "size": 7.0,
-       "text": "97.3"
-      },
-      {
-       "abs_pt": 32.61,
-       "dy": 32.61,
-       "size": 7.0,
-       "text": "73"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "Mar 2027"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "52,164"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "49,705"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "585"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "418"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "159"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "98.8"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "64.1"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "23.3"
-      },
-      {
-       "abs_pt": 20.71,
-       "dy": 20.71,
-       "size": 7.0,
-       "text": "55.04"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "Feb 2027"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "49,160"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "47,803"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "1,734"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "355"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "169"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "96.4"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "62.4"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "48.2"
-      },
-      {
-       "abs_pt": 19.96,
-       "dy": 19.96,
-       "size": 7.0,
-       "text": "50.70"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "Jan 2027"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "43,691"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "41,387"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "1,118"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "193"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "292"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "76.6"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "30.0"
-      },
-      {
-       "abs_pt": 19.46,
-       "dy": 19.46,
-       "size": 7.0,
-       "text": "46.03"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "Dec 2026"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "42,701"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "41,917"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "1,125"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "225"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "167"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "83.7"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "39.2"
-      },
-      {
-       "abs_pt": 18.71,
-       "dy": 18.71,
-       "size": 7.0,
-       "text": "48.40"
+    },
+    "23_line_pitch": {
+      "source": 18.4,
+      "render": 19.1,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 2,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 11,
+      "render": 11,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 120,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 14,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "44_header_footer": {
+      "source": 5,
+      "render": 5,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 90,
+      "ok": false
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 1.0,
+      "render": 12,
+      "ok": false
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 43396,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
       }
-     ]
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 1,
+      "ok": true,
+      "detail": "source has no outline; render adds 1 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 2,
+      "render": 2,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 131,
+      "render": 0,
+      "ok": false
+    },
+    "60_text_column_right_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "62_table_columns": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "63_table_rows": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "64_table_span_across": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "65_table_span_down": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "66_table_cell_width": {
+      "source": 1,
+      "render": 0,
+      "ok": true
     }
-   },
-   "23_line_pitch": {
-    "source": 18.4,
-    "render": 19.1,
-    "ok": true
-   },
-   "25_invisible_text": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "26_text_overlap": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "27_text_off_page": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "28_clipped_at_edge": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "31_pages_lost_their_text": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "32_stroke_lines": {
-    "source": 2,
-    "render": 0,
-    "ok": true
-   },
-   "34a_span_size_match": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "34b_span_colour_match": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "34c_span_weight_match": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "35_rotation": {
-    "source": 11,
-    "render": 11,
-    "ok": true
-   },
-   "36_underline_rules": {
-    "source": 0,
-    "render": 120,
-    "ok": true
-   },
-   "37_super_subscript": {
-    "source": [
-     0,
-     0
-    ],
-    "render": 0,
-    "ok": true
-   },
-   "38_list_markers": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "39_image_position": {
-    "source": 0,
-    "render": 14,
-    "ok": true
-   },
-   "40_link_targets": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "42_justification_edges": {
-    "source": 0,
-    "render": 3,
-    "ok": true
-   },
-   "43_within_10pt_x": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "44_header_footer": {
-    "source": 5,
-    "render": 5,
-    "ok": true
-   },
-   "45_char_accuracy": {
-    "source": 100,
-    "render": 90,
-    "ok": false
-   },
-   "46_text_crossing_rule": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "47_margins": {
-    "source": 1.0,
-    "render": 12,
-    "ok": false
-   },
-   "48_image_area": {
-    "source": 0,
-    "render": 43396,
-    "ok": true
-   },
-   "49_page_size": {
-    "source": 1,
-    "render": 1,
-    "ok": true
-   },
-   "50_annotation_text": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "51_field_values": {
-    "source": 0,
-    "render": 0,
-    "ok": true,
-    "detail": {
-     "state": "none",
-     "widgets": 0,
-     "empty": 0,
-     "unreadable": 0
-    }
-   },
-   "52_outline": {
-    "source": 0,
-    "render": 1,
-    "ok": true,
-    "detail": "source has no outline; render adds 1 entries (not scored)"
-   },
-   "53_embedded_faces": {
-    "source": 2,
-    "render": 2,
-    "ok": true
-   },
-   "54_image_dpi": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "55_orientation_mix": {
-    "source": [
-     0,
-     1
-    ],
-    "render": [
-     0,
-     2
-    ],
-    "ok": false
-   },
-   "59_shape_anchor": {
-    "source": 131,
-    "render": 0,
-    "ok": false
-   },
-   "60_text_column_right_edge": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "61_blank_not_filled": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "62_table_columns": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "63_table_rows": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "64_table_span_across": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "65_table_span_down": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "66_table_cell_width": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   }
   },
   "detail": {
-   "47_margins": {
-    "worst_median_pt": 1.0,
-    "worst_unregistered": 12,
-    "margin_bad": [],
-    "indent_bad": [
-     {
-      "page": 1,
-      "unregistered": 12,
-      "worst_pt": 2.1
-     }
-    ]
-   }
+    "47_margins": {
+      "worst_median_pt": 1.0,
+      "worst_unregistered": 12,
+      "margin_bad": [],
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 12,
+          "worst_pt": 2.1
+        }
+      ]
+    }
   },
   "document": "table-with-rotated-header",
   "source_file": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
-  "render_file": "/scratch/work/renders-807d/table-with-rotated-header.pdf"
- }
+  "render_file": "/scratch/work/renders-new37/table-with-rotated-header.pdf"
 }
