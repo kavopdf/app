@@ -1,19 +1,276 @@
 {
  "name": "landscape-page-inside-portrait-document",
- "status": "page_count_refused",
- "pages": 4,
- "want": 3,
- "at": "2026-12-10T07:41:19",
- "extra_pages": [
-  {
-   "page": 4,
-   "words": 166,
-   "chars": 851,
-   "drawings": 1,
-   "images": 3
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T12:20:00",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
  ],
- "export": "landscape-page-inside-portrait-document.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "displacement": {
+  "med_dy": 26.6,
+  "worst_dy": 197.9,
+  "med_dx": 0.5,
+  "bad_pages": [
+   1
+  ],
+  "runs_matched": 124,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 92,
+    "n_out": 92,
+    "budget": 5,
+    "every_run_out": true,
+    "worst_pt": 197.88,
+    "worst_over_tolerance": 76.4
+   }
+  ],
+  "n_out": 92,
+  "out_runs": [
+   {
+    "abs_pt": 197.88,
+    "dy": 197.88,
+    "size": 7.4,
+    "text": "Within limit"
+   },
+   {
+    "abs_pt": 67.38,
+    "dy": 67.38,
+    "size": 7.4,
+    "text": "Replace cable"
+   },
+   {
+    "abs_pt": 66.88,
+    "dy": 66.88,
+    "size": 7.4,
+    "text": "4C x 16 sq mm"
+   },
+   {
+    "abs_pt": 42.75,
+    "dy": -42.75,
+    "size": 7.0,
+    "text": "Voltage drop is computed at full load on"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": -35.19,
+    "size": 7.4,
+    "text": "2"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "10"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "DG back-up to main panel"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "Incomer 2"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "4C x 120 sq mm"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "36"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "1.4"
+   },
+   {
+    "abs_pt": 32.28,
+    "dy": 32.28,
+    "size": 7.4,
+    "text": "150"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "9"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "Fire pump circuit"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "Dedicated"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "4C x 25 sq mm"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "74"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "2.0"
+   },
+   {
+    "abs_pt": 31.33,
+    "dy": 31.33,
+    "size": 7.4,
+    "text": "22"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "8"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "Yard lighting circuit"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "Feeder 5"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "3C x 10 sq mm"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "210"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "8.4"
+   },
+   {
+    "abs_pt": 30.58,
+    "dy": 30.58,
+    "size": 7.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 30.08,
+    "dy": 30.08,
+    "size": 7.4,
+    "text": "7"
+   },
+   {
+    "abs_pt": 30.08,
+    "dy": 30.08,
+    "size": 7.4,
+    "text": "Admin block to canteen"
+   },
+   {
+    "abs_pt": 30.08,
+    "dy": 30.08,
+    "size": 7.4,
+    "text": "Sub-feeder 4A"
+   },
+   {
+    "abs_pt": 30.08,
+    "dy": 30.08,
+    "size": 7.4,
+    "text": "52"
+   },
+   {
+    "abs_pt": 30.08,
+    "dy": 30.08,
+    "size": 7.4,
+    "text": "2.6"
+   },
+   {
+    "abs_pt": 30.08,
+    "dy": 30.08,
+    "size": 7.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "LT room to admin block"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "Feeder 4"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "4C x 35 sq mm"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "138"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "6.2"
+   },
+   {
+    "abs_pt": 29.33,
+    "dy": 29.33,
+    "size": 7.4,
+    "text": "34"
+   },
+   {
+    "abs_pt": 28.83,
+    "dy": 28.83,
+    "size": 7.4,
+    "text": "5"
+   }
+  ]
+ },
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

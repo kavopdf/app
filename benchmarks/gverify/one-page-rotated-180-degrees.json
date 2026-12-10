@@ -2,7 +2,7 @@
  "name": "one-page-rotated-180-degrees",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T08:13:23",
+ "at": "2026-12-10T12:20:01",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -28,8 +28,8 @@
     "n_out": 58,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 73.42,
-    "worst_over_tolerance": 32.78
+    "worst_pt": 81.37,
+    "worst_over_tolerance": 36.33
    },
    {
     "page": 2,
@@ -56,14 +56,14 @@
     "text": "OK"
    },
    {
-    "abs_pt": 73.42,
-    "dy": -73.42,
+    "abs_pt": 81.37,
+    "dy": -81.37,
     "size": 6.4,
     "text": "IA/2026/07  \u00b7  page 1 of 2"
    },
    {
-    "abs_pt": 73.42,
-    "dy": -73.42,
+    "abs_pt": 81.37,
+    "dy": -81.37,
     "size": 6.4,
     "text": "Page 1 of 2"
    },
@@ -285,6 +285,6 @@
    }
   ]
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

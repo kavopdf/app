@@ -1,19 +1,235 @@
 {
  "name": "script-kannada-05",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T07:41:42",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 5,
-   "chars": 33,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T12:20:01",
+ "passed": 34,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "05_chars_extra",
+  "17_matched_runs",
+  "18_displacement",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "59_shape_anchor"
  ],
- "export": "script-kannada-05.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "displacement": {
+  "med_dy": 55.9,
+  "worst_dy": 233.1,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 32,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 32,
+    "n_out": 32,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 233.07,
+    "worst_over_tolerance": 66.59
+   }
+  ],
+  "n_out": 32,
+  "out_runs": [
+   {
+    "abs_pt": 233.07,
+    "dy": 233.07,
+    "size": 10.0,
+    "text": ", "
+   },
+   {
+    "abs_pt": 233.07,
+    "dy": 233.07,
+    "size": 11.0,
+    "text": "\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 "
+   },
+   {
+    "abs_pt": 233.07,
+    "dy": 233.07,
+    "size": 10.0,
+    "text": "560041"
+   },
+   {
+    "abs_pt": 145.17,
+    "dy": 145.17,
+    "size": 11.0,
+    "text": "\u0cb9\u0cbf\u0cb0\u0cbf\u0caf \u0cb6\u0cbf\u0c95\u0ccd\u0cb7\u0c95\u0cb0\u0cc1 \u0ca4\u0cae\u0ccd\u0cae \u0c85\u0ca8\u0cc1\u0cad\u0cb5\u0cb5\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cca\u0c82\u0ca1\u0cb0"
+   },
+   {
+    "abs_pt": 145.17,
+    "dy": 145.17,
+    "size": 11.0,
+    "text": "English"
+   },
+   {
+    "abs_pt": 128.12,
+    "dy": 128.12,
+    "size": 11.0,
+    "text": "\u0c9a\u0cb0\u0ccd\u0c9a\u0cc6 \u0ca8\u0ca1\u0cc6\u0caf\u0cbf\u0ca4\u0cc1."
+   },
+   {
+    "abs_pt": 119.67,
+    "dy": 119.67,
+    "size": 9.5,
+    "text": ": "
+   },
+   {
+    "abs_pt": 95.57,
+    "dy": 95.57,
+    "size": 9.5,
+    "text": ": "
+   },
+   {
+    "abs_pt": 71.37,
+    "dy": 71.37,
+    "size": 9.5,
+    "text": "03 December 2026  |  "
+   },
+   {
+    "abs_pt": 71.37,
+    "dy": 71.37,
+    "size": 9.5,
+    "text": "VK/ADM/2026/118"
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 9.5,
+    "text": "+91 80 2663 4455  |  "
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 11.0,
+    "text": "\u0c87"
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 9.5,
+    "text": "-"
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 11.0,
+    "text": "\u0c85\u0c82\u0c9a\u0cc6"
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 9.5,
+    "text": "office@vidyakendra.in  |  "
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 9.5,
+    "text": ": "
+   },
+   {
+    "abs_pt": 55.92,
+    "dy": 55.92,
+    "size": 9.5,
+    "text": "www.vidyakendra.in"
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 9.5,
+    "text": "14, 3"
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 11.0,
+    "text": " \u0ca8\u0cc7 \u0cae\u0cc1\u0c96\u0ccd\u0caf \u0cb0\u0cb8\u0ccd\u0ca4\u0cc6"
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 9.5,
+    "text": ", "
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 11.0,
+    "text": "\u0c9c\u0caf\u0ca8\u0c97\u0cb0 "
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 9.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 11.0,
+    "text": " \u0ca8\u0cc7 \u0cac\u0ccd\u0cb2\u0cbe\u0c95\u0ccd"
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 9.5,
+    "text": ", "
+   },
+   {
+    "abs_pt": 40.47,
+    "dy": 40.47,
+    "size": 9.5,
+    "text": "Bangalore 560041, Karnataka"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 9.5,
+    "text": ": "
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 9.5,
+    "text": ": "
+   },
+   {
+    "abs_pt": 25.03,
+    "dy": 25.03,
+    "size": 11.0,
+    "text": "\u0cb6\u0cbf\u0c95\u0ccd\u0cb7\u0ca3 \u0cb8\u0c82\u0cb8\u0ccd\u0ca5\u0cc6 "
+   },
+   {
+    "abs_pt": 25.03,
+    "dy": 25.03,
+    "size": 9.0,
+    "text": "\u00b7"
+   },
+   {
+    "abs_pt": 25.03,
+    "dy": 25.03,
+    "size": 11.0,
+    "text": " \u0cb8\u0ccd\u0ca5\u0cbe\u0caa\u0ca8\u0cc6 "
+   },
+   {
+    "abs_pt": 25.03,
+    "dy": 25.03,
+    "size": 9.0,
+    "text": "1984"
+   },
+   {
+    "abs_pt": 16.37,
+    "dy": 16.37,
+    "size": 9.5,
+    "text": ": "
+   }
+  ]
+ },
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

@@ -1,19 +1,278 @@
 {
  "name": "351_omr_answer_sheet",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T07:39:39",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 1,
-   "chars": 19,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T12:19:58",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "59_shape_anchor"
  ],
- "export": "351_omr_answer_sheet.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "displacement": {
+  "med_dy": 32.5,
+  "worst_dy": 61.1,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 66,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 66,
+    "n_out": 65,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 61.14,
+    "worst_over_tolerance": 31.76
+   }
+  ],
+  "n_out": 65,
+  "out_runs": [
+   {
+    "abs_pt": 61.14,
+    "dy": 61.14,
+    "size": 5.5,
+    "text": "15"
+   },
+   {
+    "abs_pt": 61.14,
+    "dy": 61.14,
+    "size": 5.5,
+    "text": "30"
+   },
+   {
+    "abs_pt": 61.14,
+    "dy": 61.14,
+    "size": 5.5,
+    "text": "45"
+   },
+   {
+    "abs_pt": 61.14,
+    "dy": 61.14,
+    "size": 5.5,
+    "text": "60"
+   },
+   {
+    "abs_pt": 57.55,
+    "dy": 57.55,
+    "size": 5.5,
+    "text": "14"
+   },
+   {
+    "abs_pt": 57.55,
+    "dy": 57.55,
+    "size": 5.5,
+    "text": "29"
+   },
+   {
+    "abs_pt": 57.55,
+    "dy": 57.55,
+    "size": 5.5,
+    "text": "44"
+   },
+   {
+    "abs_pt": 57.55,
+    "dy": 57.55,
+    "size": 5.5,
+    "text": "59"
+   },
+   {
+    "abs_pt": 53.97,
+    "dy": 53.97,
+    "size": 5.5,
+    "text": "13"
+   },
+   {
+    "abs_pt": 53.97,
+    "dy": 53.97,
+    "size": 5.5,
+    "text": "28"
+   },
+   {
+    "abs_pt": 53.97,
+    "dy": 53.97,
+    "size": 5.5,
+    "text": "43"
+   },
+   {
+    "abs_pt": 53.97,
+    "dy": 53.97,
+    "size": 5.5,
+    "text": "58"
+   },
+   {
+    "abs_pt": 50.39,
+    "dy": 50.39,
+    "size": 5.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 50.39,
+    "dy": 50.39,
+    "size": 5.5,
+    "text": "27"
+   },
+   {
+    "abs_pt": 50.39,
+    "dy": 50.39,
+    "size": 5.5,
+    "text": "42"
+   },
+   {
+    "abs_pt": 50.39,
+    "dy": 50.39,
+    "size": 5.5,
+    "text": "57"
+   },
+   {
+    "abs_pt": 46.8,
+    "dy": 46.8,
+    "size": 5.5,
+    "text": "11"
+   },
+   {
+    "abs_pt": 46.8,
+    "dy": 46.8,
+    "size": 5.5,
+    "text": "26"
+   },
+   {
+    "abs_pt": 46.8,
+    "dy": 46.8,
+    "size": 5.5,
+    "text": "41"
+   },
+   {
+    "abs_pt": 46.8,
+    "dy": 46.8,
+    "size": 5.5,
+    "text": "56"
+   },
+   {
+    "abs_pt": 43.22,
+    "dy": 43.22,
+    "size": 5.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 43.22,
+    "dy": 43.22,
+    "size": 5.5,
+    "text": "25"
+   },
+   {
+    "abs_pt": 43.22,
+    "dy": 43.22,
+    "size": 5.5,
+    "text": "40"
+   },
+   {
+    "abs_pt": 43.22,
+    "dy": 43.22,
+    "size": 5.5,
+    "text": "55"
+   },
+   {
+    "abs_pt": 39.63,
+    "dy": 39.63,
+    "size": 5.5,
+    "text": "9"
+   },
+   {
+    "abs_pt": 39.63,
+    "dy": 39.63,
+    "size": 5.5,
+    "text": "24"
+   },
+   {
+    "abs_pt": 39.63,
+    "dy": 39.63,
+    "size": 5.5,
+    "text": "39"
+   },
+   {
+    "abs_pt": 39.63,
+    "dy": 39.63,
+    "size": 5.5,
+    "text": "54"
+   },
+   {
+    "abs_pt": 36.05,
+    "dy": 36.05,
+    "size": 5.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 36.05,
+    "dy": 36.05,
+    "size": 5.5,
+    "text": "23"
+   },
+   {
+    "abs_pt": 36.05,
+    "dy": 36.05,
+    "size": 5.5,
+    "text": "38"
+   },
+   {
+    "abs_pt": 36.05,
+    "dy": 36.05,
+    "size": 5.5,
+    "text": "53"
+   },
+   {
+    "abs_pt": 33.57,
+    "dy": -33.57,
+    "size": 7.0,
+    "text": "OMR/2024/CS401/4471"
+   },
+   {
+    "abs_pt": 32.46,
+    "dy": 32.46,
+    "size": 5.5,
+    "text": "7"
+   },
+   {
+    "abs_pt": 32.46,
+    "dy": 32.46,
+    "size": 5.5,
+    "text": "22"
+   },
+   {
+    "abs_pt": 32.46,
+    "dy": 32.46,
+    "size": 5.5,
+    "text": "37"
+   },
+   {
+    "abs_pt": 32.46,
+    "dy": 32.46,
+    "size": 5.5,
+    "text": "52"
+   },
+   {
+    "abs_pt": 28.88,
+    "dy": 28.88,
+    "size": 5.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 28.88,
+    "dy": 28.88,
+    "size": 5.5,
+    "text": "21"
+   },
+   {
+    "abs_pt": 28.88,
+    "dy": 28.88,
+    "size": 5.5,
+    "text": "36"
+   }
+  ]
+ },
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

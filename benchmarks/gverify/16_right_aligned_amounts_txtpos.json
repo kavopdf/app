@@ -2,7 +2,7 @@
  "name": "16_right_aligned_amounts_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T08:03:18",
+ "at": "2026-12-10T12:19:55",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -10,7 +10,7 @@
  ],
  "displacement": {
   "med_dy": 31.4,
-  "worst_dy": 84.0,
+  "worst_dy": 88.4,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,21 +23,21 @@
     "n_out": 60,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 84.02,
-    "worst_over_tolerance": 30.01
+    "worst_pt": 88.42,
+    "worst_over_tolerance": 31.58
    }
   ],
   "n_out": 60,
   "out_runs": [
    {
-    "abs_pt": 84.02,
-    "dy": -84.02,
+    "abs_pt": 88.42,
+    "dy": -88.42,
     "size": 8.0,
     "text": "Sri Lakshmi Fabrics  \u2022  Ledger 2025-26 Q"
    },
    {
-    "abs_pt": 84.02,
-    "dy": -84.02,
+    "abs_pt": 88.42,
+    "dy": -88.42,
     "size": 8.0,
     "text": "Page 1"
    },
@@ -58,18 +58,6 @@
     "dy": 42.5,
     "size": 9.0,
     "text": "Closing balance c/f"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 8.5,
-    "text": "Prepared by: Accounts Section"
-   },
-   {
-    "abs_pt": 41.75,
-    "dy": 41.75,
-    "size": 8.5,
-    "text": "Verified: R. Sundaram"
    },
    {
     "abs_pt": 41.65,
@@ -166,6 +154,18 @@
     "dy": 38.98,
     "size": 8.5,
     "text": "Closing balance as on 30-06-2025: Rs. 1,"
+   },
+   {
+    "abs_pt": 37.35,
+    "dy": 37.35,
+    "size": 8.5,
+    "text": "Prepared by: Accounts Section"
+   },
+   {
+    "abs_pt": 37.35,
+    "dy": 37.35,
+    "size": 8.5,
+    "text": "Verified: R. Sundaram"
    },
    {
     "abs_pt": 33.05,
@@ -271,6 +271,6 @@
    }
   ]
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

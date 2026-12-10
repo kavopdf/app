@@ -2,7 +2,7 @@
  "name": "02_stamp_rotated_15deg_upleft",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T08:06:25",
+ "at": "2026-12-10T12:19:55",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -69,18 +69,6 @@
     "dy": 200.09,
     "size": 8.5,
     "text": "Nos"
-   },
-   {
-    "abs_pt": 131.36,
-    "dy": 131.36,
-    "size": 8.0,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 131.36,
-    "dy": 131.36,
-    "size": 8.0,
-    "text": "Name, Signature and Date"
    },
    {
     "abs_pt": 127.59,
@@ -215,6 +203,18 @@
     "text": "16"
    },
    {
+    "abs_pt": 100.76,
+    "dy": 100.76,
+    "size": 8.0,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 100.76,
+    "dy": 100.76,
+    "size": 8.0,
+    "text": "Name, Signature and Date"
+   },
+   {
     "abs_pt": 97.47,
     "dy": 97.47,
     "size": 8.5,
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

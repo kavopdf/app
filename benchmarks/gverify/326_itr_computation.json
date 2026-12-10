@@ -2,7 +2,7 @@
  "name": "326_itr_computation",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T08:04:37",
+ "at": "2026-12-10T12:19:56",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -23,14 +23,14 @@
    {
     "page": 1,
     "runs": 73,
-    "n_out": 71,
+    "n_out": 72,
     "budget": 4,
     "every_run_out": false,
     "worst_pt": 176.52,
     "worst_over_tolerance": 63.04
    }
   ],
-  "n_out": 71,
+  "n_out": 72,
   "out_runs": [
    {
     "abs_pt": 176.52,
@@ -43,18 +43,6 @@
     "dy": 142.04,
     "size": 8.0,
     "text": "3,00,000"
-   },
-   {
-    "abs_pt": 141.05,
-    "dy": 141.05,
-    "size": 8.5,
-    "text": "Place: Bengaluru    Date: 18-03-2024"
-   },
-   {
-    "abs_pt": 141.05,
-    "dy": 141.05,
-    "size": 8.5,
-    "text": "ANANYA RAO"
    },
    {
     "abs_pt": 138.06,
@@ -97,6 +85,18 @@
     "dy": 131.67,
     "size": 8.0,
     "text": "7,284"
+   },
+   {
+    "abs_pt": 128.6,
+    "dy": 128.6,
+    "size": 8.5,
+    "text": "Place: Bengaluru    Date: 18-03-2024"
+   },
+   {
+    "abs_pt": 128.6,
+    "dy": 128.6,
+    "size": 8.5,
+    "text": "ANANYA RAO"
    },
    {
     "abs_pt": 127.45,
@@ -274,6 +274,6 @@
    }
   ]
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }

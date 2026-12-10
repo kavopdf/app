@@ -2,7 +2,7 @@
  "name": "script-mixed-indian-07",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T08:14:35",
+ "at": "2026-12-10T12:20:02",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -14,7 +14,7 @@
  ],
  "displacement": {
   "med_dy": 177.3,
-  "worst_dy": 313.0,
+  "worst_dy": 297.5,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -27,21 +27,21 @@
     "n_out": 21,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 312.99,
-    "worst_over_tolerance": 99.36
+    "worst_pt": 297.54,
+    "worst_over_tolerance": 94.46
    }
   ],
   "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 312.99,
-    "dy": 312.99,
+    "abs_pt": 297.54,
+    "dy": 297.54,
     "size": 9.0,
     "text": "All four sections are set from one font "
    },
    {
-    "abs_pt": 299.53,
-    "dy": 299.53,
+    "abs_pt": 284.08,
+    "dy": 284.08,
     "size": 11.0,
     "text": "\u09ac\u09bf\u09a6\u09cd\u09af\u09be\u09b2\u09af\u09bc, \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09b0\u09cd\u09a5\u09c0 \u098f\u09ac\u0982 \u09b8\u09cd\u09ac\u09be\u09a7\u09c0\u09a8\u09a4\u09be\u0964"
    },
@@ -161,6 +161,6 @@
    }
   ]
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "engine": "807d2127417fe090",
+ "checks": "410325-1796903274"
 }
