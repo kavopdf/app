@@ -2,7 +2,7 @@
  "name": "74_balance_sheet_indented_subitems",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T18:41:04",
+ "at": "2026-12-10T21:03:03",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,6 +272,6 @@
    }
   ]
  },
- "engine": "9d51082753d59896",
- "checks": "410325-1796924873"
+ "engine": "077d6e8750ab51e4",
+ "checks": "410325-1796935909"
 }
