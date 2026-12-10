@@ -160,22 +160,40 @@ else
   say branch "$BRANCH already exists - adding a commit to it (nothing deleted)"
 fi
 
-# The blob's existing sha, so re-running the same bytes updates the file instead of 422-ing.
-OLD="$(gh api "repos/$REPO/contents/$SLUG?ref=$BRANCH" --jq .sha 2>/dev/null || true)"
-PAYLOAD="$WORK/.payload.json"
-python3 - "$DOCX" "$SLUG" "$SHA8" "$BRANCH" "$OLD" >"$PAYLOAD" <<'PY'
-import base64, json, sys
-docx, slug, sha8, branch, old = sys.argv[1:6]
-p = {"message": "probe-docx: %s (%s)" % (slug, sha8),
-     "content": base64.b64encode(open(docx, "rb").read()).decode("ascii"),
-     "branch": branch}
-if old.strip():
-    p["sha"] = old.strip()
-print(json.dumps(p))
-PY
-[ -s "$PAYLOAD" ] || die publish "could not build the contents payload"
-COMMIT="$(gh api --method PUT "repos/$REPO/contents/$SLUG" --input "$PAYLOAD" --jq .commit.sha 2>"$WORK/.gh.err")" \
-  || die publish "gh api contents PUT failed: $(head -1 "$WORK/.gh.err")"
+# PUBLISH BY GIT, NOT BY THE CONTENTS API.
+#
+# The contents PUT was the route here and it is broken: measured 10 Dec, `gh api --method PUT
+# repos/.../contents/...` returns an empty response body ("unexpected end of JSON input") for a
+# 40-byte file and a 7 KB one alike, through --input and through -f, on three branches including two
+# created seconds earlier - while the same token POSTs a ref successfully and the rate limit reads
+# 4320 of 5000. A publish step that cannot publish is a measurement path that is closed, and it
+# closed every Google measurement in the slot.
+#
+# `git push` is the same effect by the route that already works: the file lands on the branch, and
+# the raw URL is pinned to the commit sha so a CDN can never serve stale bytes for the path. A
+# throwaway worktree keeps the run's own checkout untouched. Nothing is deleted, nothing is
+# force-pushed, and main is never written.
+PUB="$WORK/.pub"
+rm -rf "$PUB"
+git -C "$ROOT" fetch --depth 1 origin "$BRANCH" >/dev/null 2>&1 || true
+git -C "$ROOT" worktree add --detach "$PUB" "origin/$BRANCH" >/dev/null 2>&1 \
+  || git -C "$ROOT" worktree add --detach "$PUB" HEAD >/dev/null 2>&1 \
+  || die publish "could not make a publish worktree at $PUB"
+mkdir -p "$PUB/probe-docx"
+cp "$DOCX" "$PUB/$SLUG" || die publish "could not stage $SLUG"
+(
+  cd "$PUB" || exit 1
+  git add -- "$SLUG" >/dev/null 2>&1
+  git -c user.email=probe-docx@p2w -c user.name=probe-docx \
+      commit -q -m "probe-docx: $SLUG ($SHA8)" >/dev/null 2>&1 \
+    || die publish "nothing to commit for $SLUG"
+  COMMIT="$(git rev-parse HEAD)"
+  git push -q origin "HEAD:refs/heads/$BRANCH" >/dev/null 2>&1 \
+    || die publish "git push to $BRANCH failed"
+  printf '%s' "$COMMIT" > "$WORK/.commit"
+) || exit 1
+COMMIT="$(cat "$WORK/.commit" 2>/dev/null || true)"
+git -C "$ROOT" worktree remove --force "$PUB" >/dev/null 2>&1 || true
 [ -n "$COMMIT" ] || die publish "the commit was written but its sha could not be read"
 URL="https://raw.githubusercontent.com/$REPO/$COMMIT/$SLUG"
 say commit "$COMMIT"

@@ -143,3 +143,29 @@ re-test the publish before reading anything into it.
 
 What this leaves: the cell drift is real and is the residual charge, the fold is not free, and no
 construct for it has yet been measured that keeps LibreOffice where it is.
+
+## 6. The measurement path was closed, and it is now open
+
+`probe-docx.sh` publishes the .docx on a public branch and has Drive fetch it by raw URL. The publish
+step used `gh api --method PUT repos/.../contents/...`, and that call is broken here:
+
+    gh api --method PUT .../contents/probe-docx/test2.txt --input <small json>   -> unexpected end of JSON input
+    gh api --method PUT .../contents/probe-docx/test3.txt -f message -f content  -> unexpected end of JSON input
+
+a 40-byte file and a 7 KB one alike, through `--input` and through `-f`, on three branches including
+two created seconds earlier — while the same token POSTs a ref successfully and `gh api rate_limit`
+reads 4320 of 5000 left. An empty response body is what gh cannot parse, so this is the route, not
+the token.
+
+Every Google measurement in the slot was closed by it. Fixed by publishing with `git push` instead:
+a throwaway worktree on the probe branch, the file committed there, the raw URL pinned to the commit
+sha exactly as before, the worktree removed. Nothing deleted, nothing force-pushed, main untouched.
+
+Measured working on the next run of the same probe:
+
+    commit 13c5d349...  url https://raw.githubusercontent.com/kavopdf/app/13c5d349.../probe-docx/...docx
+    fetch  HEAD 7534 bytes, public
+    GOOGLE 31/42 FAIL   01_page_count source=1 render=2
+
+That also settles attempt 6: **the cell-gap fold does not close the refusal either.** Google still
+renders 2 pages of 1, and LibreOffice reads 4.05 -> 6.21. Refuted on both renderers.
