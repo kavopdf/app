@@ -1,19 +1,276 @@
 {
  "name": "report-2col-table-spanning-both-columns",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:24:09",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 73,
-   "chars": 304,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:11:03",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
  ],
- "export": "report-2col-table-spanning-both-columns.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": 10.5,
+  "worst_dy": 53.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 90,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 90,
+    "n_out": 56,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 53.43,
+    "worst_over_tolerance": 20.63
+   }
+  ],
+  "n_out": 56,
+  "out_runs": [
+   {
+    "abs_pt": 53.43,
+    "dy": 53.43,
+    "size": 7.4,
+    "text": "96.0"
+   },
+   {
+    "abs_pt": 35.83,
+    "dy": 35.83,
+    "size": 7.4,
+    "text": "95.0"
+   },
+   {
+    "abs_pt": 35.83,
+    "dy": 35.83,
+    "size": 7.4,
+    "text": "Above"
+   },
+   {
+    "abs_pt": 35.03,
+    "dy": 35.03,
+    "size": 7.4,
+    "text": "Below"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "51,175"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "95.9"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "2.0"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "1.0"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "96.0"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "Central \u2014 Nagpur"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "4,880"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "98.2"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "1.4"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "0.6"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "East \u2014 Howrah"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "6,231"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "96.6"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "2.2"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "0.9"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "South \u2014 Chennai"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "9,744"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "91.8"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "2.9"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "1.4"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "North \u2014 Sonipat"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "11,908"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "95.1"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "2.1"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "1.1"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "West \u2014 Bhiwandi"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "18,412"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "97.4"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "1.6"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "0.8"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "Above"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "Region"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "Dispatches"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "On-time %"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "Avg. days"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

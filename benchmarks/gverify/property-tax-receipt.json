@@ -1,19 +1,279 @@
 {
  "name": "property-tax-receipt",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:24:09",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 64,
-   "drawings": 1,
-   "images": 3
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:11:02",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "property-tax-receipt.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": 26.2,
+  "worst_dy": 124.5,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 104,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 104,
+    "n_out": 102,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 124.47,
+    "worst_over_tolerance": 49.39
+   }
+  ],
+  "n_out": 102,
+  "out_runs": [
+   {
+    "abs_pt": 124.47,
+    "dy": 124.47,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 83.67,
+    "dy": 83.67,
+    "size": 7.2,
+    "text": "On ARV"
+   },
+   {
+    "abs_pt": 52.12,
+    "dy": 52.12,
+    "size": 7.2,
+    "text": "9,943.59"
+   },
+   {
+    "abs_pt": 48.12,
+    "dy": 48.12,
+    "size": 7.2,
+    "text": "Flat rate"
+   },
+   {
+    "abs_pt": 34.47,
+    "dy": 34.47,
+    "size": 7.2,
+    "text": "14"
+   },
+   {
+    "abs_pt": 34.47,
+    "dy": 34.47,
+    "size": 7.2,
+    "text": "Balance"
+   },
+   {
+    "abs_pt": 34.47,
+    "dy": 34.47,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 7.2,
+    "text": "13"
+   },
+   {
+    "abs_pt": 33.72,
+    "dy": 33.72,
+    "size": 7.2,
+    "text": "Amount paid"
+   },
+   {
+    "abs_pt": 32.97,
+    "dy": 32.97,
+    "size": 7.2,
+    "text": "12"
+   },
+   {
+    "abs_pt": 32.97,
+    "dy": 32.97,
+    "size": 7.2,
+    "text": "Net amount payable"
+   },
+   {
+    "abs_pt": 32.47,
+    "dy": 32.47,
+    "size": 7.2,
+    "text": "11"
+   },
+   {
+    "abs_pt": 32.47,
+    "dy": 32.47,
+    "size": 7.2,
+    "text": "Add: water charges (metered)"
+   },
+   {
+    "abs_pt": 32.47,
+    "dy": 32.47,
+    "size": 7.2,
+    "text": "42 kl @ 12.50"
+   },
+   {
+    "abs_pt": 32.47,
+    "dy": 32.47,
+    "size": 7.2,
+    "text": "525.00"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 7.2,
+    "text": "10"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 7.2,
+    "text": "Add: interest for late payment"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 7.2,
+    "text": "1.25% per month"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 7.2,
+    "text": "5 months"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": 31.72,
+    "size": 7.2,
+    "text": "551.55"
+   },
+   {
+    "abs_pt": 31.22,
+    "dy": 31.22,
+    "size": 7.2,
+    "text": "9"
+   },
+   {
+    "abs_pt": 31.22,
+    "dy": 31.22,
+    "size": 7.2,
+    "text": "Less: early payment rebate"
+   },
+   {
+    "abs_pt": 31.22,
+    "dy": 31.22,
+    "size": 7.2,
+    "text": "2% up to 31 May"
+   },
+   {
+    "abs_pt": 31.22,
+    "dy": 31.22,
+    "size": 7.2,
+    "text": "(180.96)"
+   },
+   {
+    "abs_pt": 30.47,
+    "dy": 30.47,
+    "size": 7.2,
+    "text": "8"
+   },
+   {
+    "abs_pt": 30.47,
+    "dy": 30.47,
+    "size": 7.2,
+    "text": "Sub-total"
+   },
+   {
+    "abs_pt": 30.47,
+    "dy": 30.47,
+    "size": 7.2,
+    "text": "9,048.00"
+   },
+   {
+    "abs_pt": 29.72,
+    "dy": 29.72,
+    "size": 7.2,
+    "text": "7"
+   },
+   {
+    "abs_pt": 29.72,
+    "dy": 29.72,
+    "size": 7.2,
+    "text": "Fire tax"
+   },
+   {
+    "abs_pt": 29.72,
+    "dy": 29.72,
+    "size": 7.2,
+    "text": "180.00"
+   },
+   {
+    "abs_pt": 29.22,
+    "dy": 29.22,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 29.22,
+    "dy": 29.22,
+    "size": 7.2,
+    "text": "Tree tax"
+   },
+   {
+    "abs_pt": 29.22,
+    "dy": 29.22,
+    "size": 7.2,
+    "text": "120.00"
+   },
+   {
+    "abs_pt": 28.47,
+    "dy": 28.47,
+    "size": 7.2,
+    "text": "5"
+   },
+   {
+    "abs_pt": 28.47,
+    "dy": 28.47,
+    "size": 7.2,
+    "text": "Street light tax"
+   },
+   {
+    "abs_pt": 28.47,
+    "dy": 28.47,
+    "size": 7.2,
+    "text": "1.50%"
+   },
+   {
+    "abs_pt": 28.47,
+    "dy": 28.47,
+    "size": 7.2,
+    "text": "729.00"
+   },
+   {
+    "abs_pt": 27.97,
+    "dy": 27.97,
+    "size": 7.2,
+    "text": "4"
+   },
+   {
+    "abs_pt": 27.97,
+    "dy": 27.97,
+    "size": 7.2,
+    "text": "Sewerage benefit tax"
+   },
+   {
+    "abs_pt": 27.97,
+    "dy": 27.97,
+    "size": 7.2,
+    "text": "2.50%"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }
