@@ -77,7 +77,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -93,19 +93,33 @@
     "outcome": "reverted",
     "reason": "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/",
     "total": 1
+   },
+   {
+    "at": "2026-12-10 08:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 10dec 06:1x: the page-count lever LANDS - 7 of 8 documents stop being refused in"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "re-measured in Google on 1adc: still refused, page 2 holds only the foot line. Root cause: Google lays a cell paragraph at w:before+natural line (22.8pt against a declared 17.0pt row), body +78.4pt at",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "e3d0ac784+550a9e1b9d",
+  "last_engine": "e46dc8b21",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/42) - the stamp family's overflow is the stamp image and its table row, not line drift",
+  "reason": "re-measured in Google on 1adc: still refused, page 2 holds only the foot line. Root cause: Google lays a cell paragraph at w:before+natural line (22.8pt against a declared 17.0pt row), body +78.4pt at the signatory block, so the footer paragraph's w:before=5174 (258.7pt) exceeds the 222pt left on the sheet and Google breaks the page. Fix prototyped and measured on this document: the foot line as a real footer part -> LO share5 4.05->4.05 identical, LO 1 page, Google 1 page and 36/42 instead of refused. NOT LANDED: no java/javac in this pod, so it cannot be converted over the corpus or regressed. Patch: PATCHES/10DEC-FOOTER-AS-A-REAL-FOOTER-PART.patch",
   "reasons": [
-   "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/42) - the stamp family's overflow is the stamp image and its table row, not line drift"
+   "page-count row: ladder keeps the auto rewrite + reserve 300 scoped to a rewritten page. 353_admit_card 2 pages REFUSED -> 1 page 41/47 proven in Google, but this stamp row is unchanged at 2 pages (34/42) - the stamp family's overflow is the stamp image and its table row, not line drift",
+   "re-measured in Google on 1adc: still refused, page 2 holds only the foot line. Root cause: Google lays a cell paragraph at w:before+natural line (22.8pt against a declared 17.0pt row), body +78.4pt at the signatory block, so the footer paragraph's w:before=5174 (258.7pt) exceeds the 222pt left on the sheet and Google breaks the page. Fix prototyped and measured on this document: the foot line as a real footer part -> LO share5 4.05->4.05 identical, LO 1 page, Google 1 page and 36/42 instead of refused. NOT LANDED: no java/javac in this pod, so it cannot be converted over the corpus or regressed. Patch: PATCHES/10DEC-FOOTER-AS-A-REAL-FOOTER-PART.patch"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -538,6 +552,37 @@
   "attempts": 1,
   "last_attempt": "2026-12-07T06:40Z",
   "state": "open"
+ },
+ "30_mixed_font_sizes_one_baseline_txtpos": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-10 11:35",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "p2w fixer 10dec: the footer's gap pays the table's growth - 01 and 02 are ONE page in Goog"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Fold the top gap into the first paragraph's w:before instead of into w:pgMar/@w:top: Google DOES charge a first-paragraph before (before=0 -> y=",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "ad7004ec6+ed5edcea64",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Fold the top gap into the first paragraph's w:before instead of into w:pgMar/@w:top: Google DOES charge a first-paragraph before (before=0 -> y=2.43, before=995 -> y=52.18 on the same line), so the fold bought nothing and cost the page 49.75 pt of the box Google paginates in. Measured on 7 documents through Drive with the new engine: 0 of 7 stopped refusing (all still 2 pages). Necessary, not sufficient: it recovers room; the residual is Google's taller line boxes, 1-4 lines over on most of them.",
+  "reasons": [
+   "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Fold the top gap into the first paragraph's w:before instead of into w:pgMar/@w:top: Google DOES charge a first-paragraph before (before=0 -> y=2.43, before=995 -> y=52.18 on the same line), so the fold bought nothing and cost the page 49.75 pt of the box Google paginates in. Measured on 7 documents through Drive with the new engine: 0 of 7 stopped refusing (all still 2 pages). Necessary, not sufficient: it recovers room; the residual is Google's taller line boxes, 1-4 lines over on most of them."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "33_sans_nondefault_body": {
   "attempts": 1,

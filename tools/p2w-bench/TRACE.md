@@ -6,9 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 08 Dec 19:01 | fixer | build-engine | started |
-| 08 Dec 19:02 | fixer | build-engine | engine built in 7s |
-| 08 Dec 19:04 | baseline | attempt | 35_four_typefaces_one_page -> reverted (11/? moved) |
 | 08 Dec 19:04 | baseline | claim | baseline claimed the slot |
 | 08 Dec 19:54 | fixer | claim | fixer claimed the slot |
 | 08 Dec 20:01 | fixer | build-engine | started |
@@ -406,3 +403,6 @@
 | 10 Dec 12:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 10 Dec 12:34 | fixer | build-engine | started |
 | 10 Dec 12:34 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:35 | fixer | build-engine | started |
+| 10 Dec 12:35 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:37 | fixer | attempt | 00_page_count -> kept (1/? moved) |

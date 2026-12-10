@@ -1,24 +1,3 @@
-0 newly clean, 0 newly failing, 244 unchanged - so the commit that carries the evidence
-(`STATE-TXT.json` at 08:43, engine 3670c2db2bda7252, RESTAMP-TXT.jsonl 244 rows) does not touch the
-CSV, its commit date stays 5.0 h old, and the row still reads `moving`. `superseded` additionally
-requires `not txt["failing"]`, and 11 fail. So no honest refresh can make the guard pass, and
-`--release-baseline --force` still ignores `--force` (the dispatcher passes no `force`). Released
-through `round.release("baseline", force=True)`.
-
-What the run measured: corpus 244/244 converted and 243/243 scored on engine 08755fe5a1d35dd9
-(1 exempt), `restamp_txt.py --run` rescored all 244 in 50 s, `--apply` wrote RANKING-TXT.csv
-(244 rows, 233 clean / 11 failing, 0 changed) and STATE-TXT.json, `regress.py --check` PASS on both
-formats. No docx-side table, no CENSUS, no app/ touched.
-
-## 08 Dec 12:2x baseline - same byte-identical refresh, released with `release(force=True)`
-
-Phase was `fix`, health read the .txt row `moving`, so BASELINE-BRIEF.md section 0 applied. `p2w.py`
-built the corpus from empty (244/244 converted, 243/243 scored, 1 exempt) and `restamp_txt.py --run`
-rescored all 244 in 13 s; `--report` said 0 newly clean, 0 newly failing, 244 unchanged, so `--apply`
-wrote a BYTE-IDENTICAL RANKING-TXT.csv and a new STATE-TXT.json stamp (engine cc3c64b860f599c7).
-Committed only the .txt evidence - STATE-TXT.json and RESTAMP-TXT.jsonl - and pushed it; the CSV
-carries no diff, so its commit date cannot move and `superseded` stays out of reach for the second
-reason the entry above gives (11 checks still fail). `round.py --release-baseline --force` refuses
 because the dispatcher calls `release("baseline")` with no `force`; released through
 `round.release("baseline", force=True)` instead, which is what the flag is documented to do.
 

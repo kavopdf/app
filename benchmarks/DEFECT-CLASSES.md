@@ -14,10 +14,10 @@ outlier pixel dominates it.
 |---|---|---|---|
 | content-loss | content-missing-partly-replaced | 19 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 4 | 0 |
-| mixed | content-partly-lost-and-displaced | 11 | 2 |
+| mixed | content-partly-lost-and-displaced | 10 | 2 |
 | mixed | content-partly-lost | 2 | 0 |
 | displacement | content-present-wholly-displaced | 44 | 19 |
-| displacement | content-present-partly-displaced | 15 | 16 |
+| displacement | content-present-partly-displaced | 16 | 16 |
 | clean | single-element-far-out | 3 | 0 |
 | clean | none | 0 | 106 |
 
@@ -55,9 +55,9 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 18 | `11_stamp_with_signature_image` | content-missing-partly-replaced | 2.81 | 27.36 | 1 | OPEN | - |
 | 19 | `38_faux_bold_italic_synthesised` | content-missing-partly-replaced | 25.18 | 9.12 | 1 | OPEN | - |
 | 20 | `600_reviewed_invoice_with_annotations` | content-missing-partly-replaced | 8.22 | 6.72 | 1 | OPEN | - |
-| 21 | `boq-tender-bill-of-quantities` | content-partly-lost-and-displaced | 31.51 | 12.96 | 1 | FIXED | no defect |
+| 21 | `boq-tender-bill-of-quantities` | content-partly-lost-and-displaced | 2.01 | 12.96 | 1 | FIXED | no defect |
 | 22 | `itr-computation-with-slab-table` | content-missing-partly-replaced | 80.81 | 36.48 | 1 | OPEN | - |
-| 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 22.60 | 9.12 | 2 | FIXED | no defect |
+| 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 2.79 | 6.24 | 2 | FIXED | no defect |
 | 24 | `bank-statement-5-pages` | content-present-wholly-displaced | 0.73 | 10.08 | 2 | FIXED | no defect |
 | 25 | `332_bom_on_drawing` | content-present-wholly-displaced | 10.67 | 7.68 | 1 | OPEN | - |
 | 26 | `07_stamp_over_table` | content-missing-partly-replaced | 4.05 | 66.24 | 1 | OPEN | - |
@@ -68,23 +68,23 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 31 | `61_two_col_abstract_spanning` | content-present-wholly-displaced | 22.18 | 15.36 | 1 | OPEN | - |
 | 32 | `table-with-no-header-row` | content-present-wholly-displaced | 0.72 | 11.52 | 1 | FIXED | no defect |
 | 33 | `very-long-single-column-table` | content-present-partly-displaced | 2.36 | 5.76 | 3 | OPEN | - |
-| 34 | `electricity-bill` | content-present-wholly-displaced | 34.63 | 15.84 | 1 | OPEN | - |
-| 35 | `salary-slip-factory-wages` | content-present-wholly-displaced | 43.46 | 14.88 | 1 | OPEN | - |
+| 34 | `electricity-bill` | content-present-wholly-displaced | 28.83 | 15.36 | 1 | OPEN | - |
+| 35 | `salary-slip-factory-wages` | content-present-wholly-displaced | 34.21 | 12.48 | 1 | OPEN | - |
 | 36 | `table-across-page-break-repeated-header` | content-present-wholly-displaced | 2.01 | 12.00 | 2 | FIXED | no defect |
 | 37 | `table-inside-two-column-page` | content-present-wholly-displaced | 39.80 | 43.20 | 1 | OPEN | - |
 | 38 | `mobile-bill` | content-present-wholly-displaced | 29.56 | 17.76 | 1 | OPEN | - |
 | 39 | `price-list-2col-dense-right-aligned` | content-present-partly-displaced | 2.66 | 6.72 | 1 | OPEN | - |
-| 40 | `mutual-fund-statement` | content-present-wholly-displaced | 24.23 | 5.76 | 1 | OPEN | - |
+| 40 | `mutual-fund-statement` | content-present-wholly-displaced | 19.50 | 5.76 | 1 | OPEN | - |
 | 41 | `property-tax-receipt` | content-present-wholly-displaced | 32.49 | 18.24 | 1 | FIXED | no defect |
-| 42 | `marksheet-university-consolidated` | content-present-wholly-displaced | 33.11 | 11.52 | 1 | OPEN | - |
+| 42 | `marksheet-university-consolidated` | content-present-wholly-displaced | 31.26 | 10.56 | 1 | OPEN | - |
 | 43 | `71_invoice_space_aligned_no_rules` | content-present-wholly-displaced | 11.19 | 7.68 | 1 | OPEN | - |
 | 44 | `75_merged_header_cell_three_columns` | content-present-wholly-displaced | 12.26 | 17.28 | 1 | OPEN | - |
-| 45 | `form16-part-b` | content-present-wholly-displaced | 29.32 | 7.20 | 2 | FIXED | no defect |
-| 46 | `insurance-policy-schedule` | content-present-wholly-displaced | 9.71 | 8.64 | 1 | OPEN | - |
+| 45 | `form16-part-b` | content-present-wholly-displaced | 3.74 | 5.28 | 2 | FIXED | no defect |
+| 46 | `insurance-policy-schedule` | content-present-partly-displaced | 3.65 | 8.64 | 1 | OPEN | - |
 | 47 | `two-tables-stacked-with-no-gap` | content-present-wholly-displaced | 0.77 | 5.28 | 1 | FIXED | no defect |
-| 48 | `purchase-order` | content-present-wholly-displaced | 51.42 | 52.80 | 1 | FIXED | no defect |
+| 48 | `purchase-order` | content-present-wholly-displaced | 18.44 | 14.88 | 1 | FIXED | no defect |
 | 49 | `363_warranty_card` | content-present-wholly-displaced | 7.63 | 3.84 | 1 | OPEN | - |
-| 50 | `invoice-line-items-qty-rate-amount` | content-present-wholly-displaced | 24.33 | 14.40 | 1 | FIXED | no defect |
+| 50 | `invoice-line-items-qty-rate-amount` | content-present-wholly-displaced | 11.52 | 13.92 | 1 | FIXED | no defect |
 | 51 | `bus-timetable-station-left-times-right` | content-present-wholly-displaced | 8.55 | 12.96 | 1 | FIXED | no defect |
 | 52 | `payslip-label-left-amount-right` | content-present-partly-displaced | 4.44 | 4.80 | 1 | OPEN | - |
 | 53 | `table-with-rotated-header` | content-present-wholly-displaced | 0.12 | 3.36 | 1 | FIXED | no defect |
@@ -111,7 +111,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 74 | `report-2col-table-spanning-both-columns` | content-present-wholly-displaced | 42.37 | 43.20 | 1 | OPEN | - |
 | 75 | `03_stamp_vertical_90deg` | content-present-wholly-displaced | 22.80 | 6.72 | 1 | OPEN | - |
 | 76 | `price-list-right-aligned-amounts` | content-present-partly-displaced | 2.08 | 5.76 | 1 | OPEN | - |
-| 77 | `gst-invoice-multipage-item-table` | content-present-partly-displaced | 7.34 | 6.24 | 3 | FIXED | no defect |
+| 77 | `gst-invoice-multipage-item-table` | content-present-partly-displaced | 28.55 | 11.52 | 3 | FIXED | no defect |
 | 78 | `33_sans_nondefault_body` | content-partly-lost-and-displaced | 41.24 | 36.00 | 1 | OPEN | - |
 | 79 | `admit-card` | content-present-wholly-displaced | 31.93 | 19.20 | 1 | OPEN | - |
 | 80 | `landscape-page-inside-portrait-document` | content-present-wholly-displaced | 1.25 | 14.88 | 2 | OPEN | - |
@@ -148,7 +148,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 111 | `333_datasheet_spec_tables` | content-present-partly-displaced | 0.07 | 6.24 | 1 | FIXED | no defect |
 | 112 | `70_magazine_drop_cap_photo_caption` | content-partly-lost-and-displaced | 32.69 | 19.20 | 1 | OPEN | - |
 | 113 | `08_two_overlapping_stamps` | content-present-partly-displaced | 0.90 | 11.04 | 1 | FIXED | no defect |
-| 114 | `gst-invoice-3line-items` | content-partly-lost-and-displaced | 30.18 | 41.28 | 1 | OPEN | - |
+| 114 | `gst-invoice-3line-items` | content-present-wholly-displaced | 13.19 | 11.52 | 1 | OPEN | - |
 | 115 | `306_clinical_protocol_synopsis` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 116 | `375_attendance_register` | content-present-partly-displaced | 2.03 | 7.20 | 1 | FIXED | no defect |
 | 117 | `370_offer_letter` | content-present-wholly-displaced | 8.58 | 31.20 | 1 | OPEN | - |
@@ -156,7 +156,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 119 | `04_stamp_180deg_upside_down` | none | 3.28 | 5.28 | 1 | FIXED | no defect |
 | 120 | `34_monospace_document` | none | 51.54 | 46.56 | 1 | FIXED | no defect |
 | 121 | `29_dot_leaders_txtpos` | none | 0.00 | 2.40 | 1 | FIXED | no defect |
-| 122 | `gst-invoice-with-qr-code` | none | 9.99 | 50.40 | 1 | FIXED | no defect |
+| 122 | `gst-invoice-with-qr-code` | none | 9.99 | 29.76 | 1 | FIXED | no defect |
 | 123 | `310_court_judgment` | none | 1.01 | 14.88 | 1 | FIXED | no defect |
 | 124 | `362_price_list_dense` | none | 0.82 | 4.80 | 1 | FIXED | no defect |
 | 125 | `383_api_docs_page` | none | 0.30 | 19.68 | 1 | FIXED | no defect |
@@ -178,7 +178,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 141 | `316_contract_with_schedules` | none | 2.60 | 7.20 | 1 | FIXED | no defect |
 | 142 | `343_air_waybill` | none | 6.72 | 14.88 | 1 | FIXED | no defect |
 | 143 | `372_timesheet_grid` | none | 0.00 | 0.96 | 1 | FIXED | no defect |
-| 144 | `admission-form-labels-left-boxes-right` | none | 21.79 | 66.24 | 1 | FIXED | no defect |
+| 144 | `admission-form-labels-left-boxes-right` | none | 20.96 | 65.28 | 1 | FIXED | no defect |
 | 145 | `05_round_company_seal_curved_text` | none | 0.78 | 5.28 | 1 | FIXED | no defect |
 | 146 | `boq-horizontal-rules-only` | none | 49.69 | 49.44 | 1 | FIXED | no defect |
 | 147 | `313_power_of_attorney` | none | 0.37 | 3.84 | 1 | FIXED | no defect |
@@ -196,7 +196,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 159 | `301_lab_report_panel` | none | 0.02 | 7.20 | 1 | FIXED | no defect |
 | 160 | `44_coloured_underlined_hyperlinks` | none | 0.03 | 3.36 | 1 | FIXED | no defect |
 | 161 | `26_footnote_marker_bottom_note_txtpos` | none | 0.00 | 2.40 | 1 | FIXED | no defect |
-| 162 | `351_omr_answer_sheet` | none | 0.00 | 1.92 | 1 | FIXED | no defect |
+| 162 | `351_omr_answer_sheet` | none | 0.98 | 20.64 | 1 | FIXED | no defect |
 | 163 | `393_spectrum_peak_table` | none | 0.01 | 3.36 | 1 | FIXED | no defect |
 | 164 | `46_chart_coloured_labels_body_text` | none | 7.30 | 4.80 | 1 | FIXED | no defect |
 | 165 | `09_stamp_font_not_embedded` | none | 0.00 | 3.36 | 1 | FIXED | no defect |
