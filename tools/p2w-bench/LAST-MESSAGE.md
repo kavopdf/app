@@ -1,158 +1,107 @@
-# P2W Fixer - slot 13:58 -> 14:46 IST
+# P2W relay — the shape carrier rides the surplus sheet, and the footer gap is refuted
 
-**Refusals 57 -> 57.** The gate the user set on 09 Dec did not move. No patch was in hand that could
-land, so none was committed as an engine change: three builds were measured, all three are recorded
-as refuted with numbers, and the finding that localises the remaining defect is committed.
+slot 15:24 -> 15:26 IST. **STAGE A.** Google refused **57**, LibreOffice refused **10** — both above zero, so the only row a run
+may take is `[page-count]`, and that is the only kind touched. **Refusals 57 → 57.** No engine change
+landed, and this report says so plainly: three probes were built and measured in Google with real Drive
+round trips, all three refuted the arm they tested, and one of them closed the arm the previous run was
+about to spend a whole slot on.
 
-## What this run established
-
-The 57 refused documents are pages whose table growth the writer never adds to its own sum. On
-`07_stamp_over_table` — the worst of the 57 — the writer's flow is 660 twips **under** the paper, so
-it emits the page; Google lays 2597 twips **over**; and the only thing that tries to pay that is
-`shaveLastGap`, which is asked for 1701 twips and finds **14**.
-
-The patch put that growth into the squeeze ladder, charging only what the shave cannot pay and only
-while the page is still over afterwards. Measured in Google by a real Drive round trip:
-
-| `07_stamp_over_table` | Google pages | page 2 carries |
-|:--|:--|:--|
-| HEAD | 2 of 1 | **10 words**, 1 drawing, 18 images |
-| patched | 2 of 1 | **0 words**, 1 drawing, 18 images |
-
-The text overflow is closed. The refusal is not, and what is left on the surplus sheet is the
-**stamp drawing** — the first time this class has been measured with an empty surplus sheet. That is
-the lead for the next `[page-count]` run, and it is new: every census so far summed
-`w:before + w:line + w:trHeight`, and a drawing is none of those.
-
-Two earlier variants of the same idea are refuted with numbers: putting the growth in the rewrite
-**trigger** moved **81** documents Google renders correctly today; charging it to the rewrite budget
-**as well as** to the shave moved **72** because it double-counted the same twips.
-
-## Scope, measured by hashing every unpacked `.docx` entry across all 244
-
-    REFUSED changed      32 of 57
-    NON-REFUSED changed  14
-
-Those 14 are the second reason it is not committed: their LibreOffice leg is unmeasured, and a full
-score is ~43 minutes.
-
-## Attempts, skips and what remains
-
-- **Attempts: 3 builds measured**, one recorded through the recorder on
-  `regression:07_stamp_over_table` (now 1/5) — the gate row it accepts for this document. The frozen
-  `page-count:` rows refuse a record from outside the gate's own list.
-- **Skipped: 0. Rows closed: 0.**
-- **Remaining: 278 in the pending list**, 219 deferred behind the gate; 57 still refused.
-- **Documents moved clean: 0 .docx and 0 .txt.** The `.docx` clean number is Google's and it is
-  unchanged. A run that moved no document but left the refusal count lower would have done the work
-  asked for — this run did not lower it, and says so plainly.
-
-## Clean count
+## The numbers that decide the stage
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **10** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **34** documents - one class fix finishes each outright |
-| 2 checks from clean | 32 documents |
-| 3 or more | 111 documents |
+| **Google — refused (page count)** | **57** of 244 |
+| **LibreOffice — refused (page count)** | **10** of 244 |
+| **Google — pass every check offered** | **10** documents, of the 187 scored (corpus 244) |
+| **LibreOffice — pass every check offered** | **50** documents, of the 187 scored (corpus 244) |
+| Documents compared on the LibreOffice proxy | 243 of 244 |
+| Pending rows | 277 — 177 closeable by a patch, 93 blocked on a Google measurement, 25 with no verdict |
 
-## Progress
+Google is the primary renderer and it is the first number in every pair; the LibreOffice figure is the
+second gate and is never quoted alone.
 
-| Check-instances passing | **7478** of 8145 (91.8%) on 187 documents |
-| Check-instances still failing | **667** |
-| Kept attempts vs documents clean | **12** classes with a kept attempt, **10** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 10 were scored on the full 47-check set; the other 10 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+## What this run measured — three probes on `07_stamp_over_table`, HEAD bytes
+
+The previous slot ended on a lead: with its ladder patch the surplus sheet carried 0 words, 1 drawing
+and 18 images. This run took the HEAD `.docx`, edited it directly — no engine build between the
+question and the answer — and put each probe through a real Drive round trip: upload, convert to a
+Google Doc, export to PDF, count.
+
+| # | change to the HEAD `.docx` | Google pages | page 1 images | page 2 |
+|:--|:--|--:|--:|:--|
+| — | HEAD | **2 of 1** | 0 | 77 chars, 18 images |
+| 1 | shape-carrier paragraph moved to the **start** of `w:body` | **2 of 1** | **18** | 77 chars, 0 images |
+| 2 | probe 1 + footer-cell `w:before` 6078 → 1000 | **2 of 1** | 18 | 77 chars |
+| 3 | probe 1 + footer-cell `w:before` 6078 → **0** | **2 of 1** | 18 | 77 chars |
+
+**Two findings, both new and both measured.**
+
+1. **The anchored-shape carrier is why the stamp rides the surplus sheet.** The 18 pictures are
+   `wp:anchor` at an absolute `positionV relativeFrom="page"` — the paragraph never places them, but it
+   decides which **page** they are on. On HEAD that paragraph is the last element of the body, so an
+   overrunning page carries it, and all 18 drawings with it, to the next sheet. Moved to the top of the
+   body all 18 land on page 1. Scoped across the class: **18 of the 57 refused documents end in a
+   drawing carrier.**
+2. **The 08 Dec footer-gap arm is refuted on this document.** The footer here is not a body paragraph
+   with an overflowing `w:before`; it is a table-cell paragraph with `w:before="6078"`, and zeroing
+   both cells still leaves the row on page 2 (probe 3). The table above it has already filled the
+   sheet, so the row has nowhere to go. The gap is not the cause and removing it is not the fix.
+
+**What is left, from the engine's own numbers** (`-Dp2w.debugFlow=1`, HEAD):
+
+    AUTOPAGE exact=16031 google=19433 extra=3402 budget=16836 auto=16167
+    FLOW page=1 flowTw=16176 budgetTw=16836 overTw=-660 writtenTw=16167 f=1.0
+
+The writer's sum is 660 twips **under** the 841.8 pt sheet, so it emits the page and `f=1.0` means the
+squeeze ladder never runs; Google lays 19433, **2597 twips (130 pt) over**. `googleExtraTw` is 3402 of
+that and `autoPage` takes only 136. The next `[page-count]` run should measure whether
+`googleLineExcessTw` is accumulated for lines **inside table cells** at all — every census in this class
+so far has summed the flow, and a table is not the flow.
+
+## Attempts, rows and patches
+
+| | |
+|---|---:|
+| Attempts this run | **3 probes built and measured in Google**; 1 recorded on the ledger (`07_stamp_over_table`, attempt 2, `reverted`) |
+| Rows closed | **0** — this run refuted two arms but the row keeps a live lead |
+| Patches in hand | **0 engine patches** — nothing was committed that was not measured |
+| Committed | 1 commit, `2aec49788` (the finding) plus the blocker note, both pushed to `main` |
+| Documents moved clean | **0** in Google and 0 on the LibreOffice proxy |
+| Files deleted, documents exempted, checks loosened | **none** |
+
+## The .txt
+
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **42** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
-| Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **10** of the **187** re-measured on this engine - **0** of the 187 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Fixed - LibreOffice proxy | 12 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **57** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **30** — improved, not fixed |
-| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
-| Committed | **4** files in 1 commit(s) from `2c0b95b` — ...-IN-THE-LADDER-TEXT-FIXED-DRAWING-LEFT-fixer.md, ...WTH-IN-THE-LADDER-TEXT-FIXED-DRAWING-LEFT.patch, ATTEMPTS.json, FIXER-BRIEF.md |
-
-## Why nothing moved, in this run's own words
-
-> The 57 refused documents are pages the writer emits with 575 to 1711 pt of table growth that its own sum never sees. On 07_stamp_over_table the flow is 660 twips UNDER the paper, so the writer emits it; Google lays `exact + googleExtraTw` = 2597 twips OVER, and the only thing that then tries to pay the difference is `shaveLastGap`, which is asked for 1701 twips and finds 14.
->
-> This run put that growth into the squeeze ladder — charging only the residue the shave cannot pay, and only while the page is still over after it. It was built three times and measured in Google on the worst document with a real Drive round trip: HEAD renders 2 pages with 10 words on the surplus sheet, the patched build renders 2 pages with **0 words, 1 drawing and 18 images**.
->
-> So the text overflow is closed and the refusal is not. What is left on the surplus sheet is the stamp drawing, and that is the finding: no arm in this class has ever measured the anchored shape separately, because every census so far summed `w:before + w:line + w:trHeight` and a drawing is none of those.
->
-> It is not committed. It clears no refusal, and it moves 14 documents that Google renders correctly today whose LibreOffice leg was not measured — a full score is 43 minutes and the conversion alone took the first hour. Two earlier variants are refuted with numbers: adding the growth to the rewrite trigger moved 81 non-refused documents, and charging it to the rewrite budget as well as to the shave moved 72 because it double-counted the same twips.
->
-> The refusals are still 57. The gate the user set — Google refusals to zero — did not move, and saying otherwise would be a lie about the one number that matters.
-
-## The txt
-
-| | |
-|:--|:--|
-| Measured | **1.0 h ago** |
+| Measured | **8 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
-| Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
+## Remaining
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+57 Google refusals and 10 LibreOffice refusals; 277 pending rows. Two live leads: the carrier arm (18
+documents, a position change and not a construct — `flushShapes` and `pageBody`'s `shapeInsertPt` are
+already the place to write the carrier first) and the cell-line `googleExtraTw` question above.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:58 → 14:46 · 48 min |
+| Slot window | 15:24 → 15:26 · 2 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 53 |
-| Longest silence | **28.0 min** — from 14:09:21, after `p2w.py: scoring 321_auditors_report (12 in this pass)` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **44 min of 48 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 12 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 2 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `##################` |
-## Best results this round
+| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-
-## Next run
-
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 277 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
-
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
-
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
-
----
-
-*Engine in the tree reverted to HEAD `6e8d25367905235e`; corpus cache rebuilt canonically on it and the commit gate passes. Patch and numbers: `tools/p2w-bench/FINDINGS/10DEC-CELL-GROWTH-IN-THE-LADDER-TEXT-FIXED-DRAWING-LEFT-fixer.md`. Slot released.*
+The slot window is what `report.py` reads from `ROUND.json`, and it understates this run: the wall
+clock from clone to release was about 70 minutes, but the run record was opened by the claim at 15:24
+and closed by the release at 15:26, so the tool owns 2 minutes and this report quotes the tool.
