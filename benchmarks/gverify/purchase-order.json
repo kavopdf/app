@@ -1,538 +1,276 @@
 {
- "source": "/scratch/work/p2w/corpus/purchase-order.pdf",
- "render": "google",
+ "name": "purchase-order",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T21:06:41",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
- "engine": "807d2127417fe090",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 5,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 729,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 106,
-   "render": 106,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 32.2,
-    "worst_dy": 164.2,
-    "med_dx": 0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 106,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 106,
-      "n_out": 101,
-      "budget": 6,
-      "every_run_out": false,
-      "worst_pt": 164.25,
-      "worst_over_tolerance": 67.04
-     }
-    ],
+ "displacement": {
+  "med_dy": 32.2,
+  "worst_dy": 164.2,
+  "med_dx": 0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 106,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 106,
     "n_out": 101,
-    "out_runs": [
-     {
-      "abs_pt": 164.25,
-      "dy": 164.25,
-      "size": 7.0,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 164.25,
-      "dy": 164.25,
-      "size": 7.0,
-      "text": "18"
-     },
-     {
-      "abs_pt": 126.95,
-      "dy": 126.95,
-      "size": 7.0,
-      "text": "Nos"
-     },
-     {
-      "abs_pt": 126.95,
-      "dy": 126.95,
-      "size": 7.0,
-      "text": "18"
-     },
-     {
-      "abs_pt": 53.35,
-      "dy": 53.35,
-      "size": 7.0,
-      "text": "450"
-     },
-     {
-      "abs_pt": 48.23,
-      "dy": -48.23,
-      "size": 6.4,
-      "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
-     },
-     {
-      "abs_pt": 48.23,
-      "dy": -48.23,
-      "size": 6.4,
-      "text": "Page 1 of 1"
-     },
-     {
-      "abs_pt": 43.74,
-      "dy": 43.74,
-      "size": 7.2,
-      "text": "Amount in words: Rupees Four Lakh Eighty"
-     },
-     {
-      "abs_pt": 42.83,
-      "dy": 42.83,
-      "size": 6.8,
-      "text": "Terms and conditions"
-     },
-     {
-      "abs_pt": 42.5,
-      "dy": 42.5,
-      "size": 6.8,
-      "text": "1.  Goods must conform to the specificat"
-     },
-     {
-      "abs_pt": 42.18,
-      "dy": 42.18,
-      "size": 6.8,
-      "text": "2.  Each consignment must carry a test c"
-     },
-     {
-      "abs_pt": 41.85,
-      "dy": 41.85,
-      "size": 6.8,
-      "text": "3.  Rejected material will be returned a"
-     },
-     {
-      "abs_pt": 41.53,
-      "dy": 41.53,
-      "size": 6.8,
-      "text": "4.  Delay beyond the delivery date attra"
-     },
-     {
-      "abs_pt": 41.2,
-      "dy": 41.2,
-      "size": 6.8,
-      "text": "5.  Invoice must quote this purchase ord"
-     },
-     {
-      "abs_pt": 41.12,
-      "dy": 41.12,
-      "size": 7.0,
-      "text": "For Kastura Home Products Pvt. Ltd."
-     },
-     {
-      "abs_pt": 40.87,
-      "dy": 40.87,
-      "size": 7.2,
-      "text": "M. Sathe"
-     },
-     {
-      "abs_pt": 40.65,
-      "dy": 40.65,
-      "size": 6.8,
-      "text": "Purchase manager"
-     },
-     {
-      "abs_pt": 39.25,
-      "dy": 39.25,
-      "size": 7.0,
-      "text": "Grand total"
-     },
-     {
-      "abs_pt": 39.25,
-      "dy": 39.25,
-      "size": 7.0,
-      "text": "4,80,236.40"
-     },
-     {
-      "abs_pt": 36.7,
-      "dy": 36.7,
-      "size": 7.0,
-      "text": "GST at 18 per cent"
-     },
-     {
-      "abs_pt": 36.7,
-      "dy": 36.7,
-      "size": 7.0,
-      "text": "73,256.40"
-     },
-     {
-      "abs_pt": 36.2,
-      "dy": 36.2,
-      "size": 7.0,
-      "text": "Sub-total"
-     },
-     {
-      "abs_pt": 36.2,
-      "dy": 36.2,
-      "size": 7.0,
-      "text": "4,06,980.00"
-     },
-     {
-      "abs_pt": 35.45,
-      "dy": 35.45,
-      "size": 7.0,
-      "text": "8"
-     },
-     {
-      "abs_pt": 35.45,
-      "dy": 35.45,
-      "size": 7.0,
-      "text": "KAS-EL-0402"
-     },
-     {
-      "abs_pt": 35.45,
-      "dy": 35.45,
-      "size": 7.0,
-      "text": "Contactor 9A, 240 V AC coil"
-     },
-     {
-      "abs_pt": 35.45,
-      "dy": 35.45,
-      "size": 7.0,
-      "text": "60"
-     },
-     {
-      "abs_pt": 35.45,
-      "dy": 35.45,
-      "size": 7.0,
-      "text": "1,240.00"
-     },
-     {
-      "abs_pt": 35.45,
-      "dy": 35.45,
-      "size": 7.0,
-      "text": "74,400.00"
-     },
-     {
-      "abs_pt": 34.95,
-      "dy": 34.95,
-      "size": 7.0,
-      "text": "7"
-     },
-     {
-      "abs_pt": 34.95,
-      "dy": 34.95,
-      "size": 7.0,
-      "text": "KAS-EL-0401"
-     },
-     {
-      "abs_pt": 34.95,
-      "dy": 34.95,
-      "size": 7.0,
-      "text": "Push button, 22 mm, green, 1NO"
-     },
-     {
-      "abs_pt": 34.95,
-      "dy": 34.95,
-      "size": 7.0,
-      "text": "92.00"
-     },
-     {
-      "abs_pt": 34.95,
-      "dy": 34.95,
-      "size": 7.0,
-      "text": "41,400.00"
-     },
-     {
-      "abs_pt": 34.2,
-      "dy": 34.2,
-      "size": 7.0,
-      "text": "6"
-     },
-     {
-      "abs_pt": 34.2,
-      "dy": 34.2,
-      "size": 7.0,
-      "text": "KAS-EL-0302"
-     },
-     {
-      "abs_pt": 34.2,
-      "dy": 34.2,
-      "size": 7.0,
-      "text": "Indicator lamp, 22 mm, 240 V, red"
-     },
-     {
-      "abs_pt": 34.2,
-      "dy": 34.2,
-      "size": 7.0,
-      "text": "74.00"
-     },
-     {
-      "abs_pt": 34.2,
-      "dy": 34.2,
-      "size": 7.0,
-      "text": "33,300.00"
-     },
-     {
-      "abs_pt": 33.45,
-      "dy": 33.45,
-      "size": 7.0,
-      "text": "5"
-     }
-    ]
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 164.25,
+    "worst_over_tolerance": 67.04
    }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 19.1,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 79,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 5,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 1,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 10,
-   "render": 10,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.7,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 2782,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 101,
+  "out_runs": [
+   {
+    "abs_pt": 164.25,
+    "dy": 164.25,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 164.25,
+    "dy": 164.25,
+    "size": 7.0,
+    "text": "18"
+   },
+   {
+    "abs_pt": 126.95,
+    "dy": 126.95,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 126.95,
+    "dy": 126.95,
+    "size": 7.0,
+    "text": "18"
+   },
+   {
+    "abs_pt": 53.35,
+    "dy": 53.35,
+    "size": 7.0,
+    "text": "450"
+   },
+   {
+    "abs_pt": 48.23,
+    "dy": -48.23,
+    "size": 6.4,
+    "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
+   },
+   {
+    "abs_pt": 48.23,
+    "dy": -48.23,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 43.74,
+    "dy": 43.74,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Four Lakh Eighty"
+   },
+   {
+    "abs_pt": 42.83,
+    "dy": 42.83,
+    "size": 6.8,
+    "text": "Terms and conditions"
+   },
+   {
+    "abs_pt": 42.5,
+    "dy": 42.5,
+    "size": 6.8,
+    "text": "1.  Goods must conform to the specificat"
+   },
+   {
+    "abs_pt": 42.18,
+    "dy": 42.18,
+    "size": 6.8,
+    "text": "2.  Each consignment must carry a test c"
+   },
+   {
+    "abs_pt": 41.85,
+    "dy": 41.85,
+    "size": 6.8,
+    "text": "3.  Rejected material will be returned a"
+   },
+   {
+    "abs_pt": 41.53,
+    "dy": 41.53,
+    "size": 6.8,
+    "text": "4.  Delay beyond the delivery date attra"
+   },
+   {
+    "abs_pt": 41.2,
+    "dy": 41.2,
+    "size": 6.8,
+    "text": "5.  Invoice must quote this purchase ord"
+   },
+   {
+    "abs_pt": 41.12,
+    "dy": 41.12,
+    "size": 7.0,
+    "text": "For Kastura Home Products Pvt. Ltd."
+   },
+   {
+    "abs_pt": 40.87,
+    "dy": 40.87,
+    "size": 7.2,
+    "text": "M. Sathe"
+   },
+   {
+    "abs_pt": 40.65,
+    "dy": 40.65,
+    "size": 6.8,
+    "text": "Purchase manager"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": 39.25,
+    "size": 7.0,
+    "text": "Grand total"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": 39.25,
+    "size": 7.0,
+    "text": "4,80,236.40"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 7.0,
+    "text": "GST at 18 per cent"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 7.0,
+    "text": "73,256.40"
+   },
+   {
+    "abs_pt": 36.2,
+    "dy": 36.2,
+    "size": 7.0,
+    "text": "Sub-total"
+   },
+   {
+    "abs_pt": 36.2,
+    "dy": 36.2,
+    "size": 7.0,
+    "text": "4,06,980.00"
+   },
+   {
+    "abs_pt": 35.45,
+    "dy": 35.45,
+    "size": 7.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 35.45,
+    "dy": 35.45,
+    "size": 7.0,
+    "text": "KAS-EL-0402"
+   },
+   {
+    "abs_pt": 35.45,
+    "dy": 35.45,
+    "size": 7.0,
+    "text": "Contactor 9A, 240 V AC coil"
+   },
+   {
+    "abs_pt": 35.45,
+    "dy": 35.45,
+    "size": 7.0,
+    "text": "60"
+   },
+   {
+    "abs_pt": 35.45,
+    "dy": 35.45,
+    "size": 7.0,
+    "text": "1,240.00"
+   },
+   {
+    "abs_pt": 35.45,
+    "dy": 35.45,
+    "size": 7.0,
+    "text": "74,400.00"
+   },
+   {
+    "abs_pt": 34.95,
+    "dy": 34.95,
+    "size": 7.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 34.95,
+    "dy": 34.95,
+    "size": 7.0,
+    "text": "KAS-EL-0401"
+   },
+   {
+    "abs_pt": 34.95,
+    "dy": 34.95,
+    "size": 7.0,
+    "text": "Push button, 22 mm, green, 1NO"
+   },
+   {
+    "abs_pt": 34.95,
+    "dy": 34.95,
+    "size": 7.0,
+    "text": "92.00"
+   },
+   {
+    "abs_pt": 34.95,
+    "dy": 34.95,
+    "size": 7.0,
+    "text": "41,400.00"
+   },
+   {
+    "abs_pt": 34.2,
+    "dy": 34.2,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 34.2,
+    "dy": 34.2,
+    "size": 7.0,
+    "text": "KAS-EL-0302"
+   },
+   {
+    "abs_pt": 34.2,
+    "dy": 34.2,
+    "size": 7.0,
+    "text": "Indicator lamp, 22 mm, 240 V, red"
+   },
+   {
+    "abs_pt": 34.2,
+    "dy": 34.2,
+    "size": 7.0,
+    "text": "74.00"
+   },
+   {
+    "abs_pt": 34.2,
+    "dy": 34.2,
+    "size": 7.0,
+    "text": "33,300.00"
+   },
+   {
+    "abs_pt": 33.45,
+    "dy": 33.45,
+    "size": 7.0,
+    "text": "5"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 79,
-   "render": 1,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.7,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "purchase-order",
- "source_file": "/scratch/work/p2w/corpus/purchase-order.pdf",
- "render_file": "/scratch/work/renders-807d/purchase-order.pdf"
+ "engine": "077d6e8750ab51e4",
+ "checks": "410325-1796935909"
 }

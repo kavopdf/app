@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
- "render": "google",
+ "name": "script-tamil-01",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T21:07:50",
  "passed": 39,
  "total": 47,
  "failed": [
@@ -13,473 +15,203 @@
   "53_embedded_faces",
   "60_text_column_right_edge"
  ],
- "engine": "807d2127417fe090",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 10,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 3,
-   "render": 2,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 28446,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 77,
-   "render": 31,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 89.0,
-    "worst_dy": 324.6,
-    "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 31,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 31,
-      "n_out": 29,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 324.65,
-      "worst_over_tolerance": 84.32
-     }
-    ],
+ "displacement": {
+  "med_dy": 89.0,
+  "worst_dy": 324.6,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 31,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 31,
     "n_out": 29,
-    "out_runs": [
-     {
-      "abs_pt": 324.65,
-      "dy": 324.65,
-      "size": 11.0,
-      "text": " \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1 "
-     },
-     {
-      "abs_pt": 156.87,
-      "dy": 156.87,
-      "size": 10.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 124.85,
-      "dy": 124.85,
-      "size": 10.5,
-      "text": "3"
-     },
-     {
-      "abs_pt": 102.52,
-      "dy": 102.52,
-      "size": 11.0,
-      "text": "\u0bae\u0bca\u0ba4\u0bcd\u0ba4\u0bae\u0bcd"
-     },
-     {
-      "abs_pt": 101.99,
-      "dy": 101.99,
-      "size": 10.5,
-      "text": "125"
-     },
-     {
-      "abs_pt": 101.99,
-      "dy": 101.99,
-      "size": 10.5,
-      "text": "10"
-     },
-     {
-      "abs_pt": 101.99,
-      "dy": 101.99,
-      "size": 10.5,
-      "text": "6"
-     },
-     {
-      "abs_pt": 99.5,
-      "dy": 99.5,
-      "size": 11.0,
-      "text": "\u0b8e\u0b9f\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
-     },
-     {
-      "abs_pt": 98.97,
-      "dy": 98.97,
-      "size": 10.5,
-      "text": "45"
-     },
-     {
-      "abs_pt": 98.97,
-      "dy": 98.97,
-      "size": 10.5,
-      "text": "4"
-     },
-     {
-      "abs_pt": 96.38,
-      "dy": 96.38,
-      "size": 11.0,
-      "text": "\u0b8f\u0bb4\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
-     },
-     {
-      "abs_pt": 95.85,
-      "dy": 95.85,
-      "size": 10.5,
-      "text": "38"
-     },
-     {
-      "abs_pt": 95.85,
-      "dy": 95.85,
-      "size": 10.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 93.26,
-      "dy": 93.26,
-      "size": 11.0,
-      "text": "\u0b86\u0bb1\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
-     },
-     {
-      "abs_pt": 92.73,
-      "dy": 92.73,
-      "size": 10.5,
-      "text": "42"
-     },
-     {
-      "abs_pt": 89.04,
-      "dy": 89.04,
-      "size": 11.0,
-      "text": "\u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
-     },
-     {
-      "abs_pt": 89.04,
-      "dy": 89.04,
-      "size": 11.0,
-      "text": "\u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bcd"
-     },
-     {
-      "abs_pt": 89.04,
-      "dy": 89.04,
-      "size": 11.0,
-      "text": "\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bcd"
-     },
-     {
-      "abs_pt": 64.62,
-      "dy": 64.62,
-      "size": 11.0,
-      "text": "\u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bae\u0bcd"
-     },
-     {
-      "abs_pt": 63.73,
-      "dy": 63.73,
-      "size": 10.5,
-      "text": "3"
-     },
-     {
-      "abs_pt": 60.1,
-      "dy": 60.1,
-      "size": 11.0,
-      "text": "\u0bb5\u0b95\u0bc1\u0ba4\u0bcd\u0ba4\u0ba9\u0bb0\u0bcd."
-     },
-     {
-      "abs_pt": 56.03,
-      "dy": 56.03,
-      "size": 11.0,
-      "text": "\u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0ba4\u0bcd"
-     },
-     {
-      "abs_pt": 51.4,
-      "dy": 51.4,
-      "size": 11.0,
-      "text": " \u0b95\u0bc0\u0bb4\u0bc7"
-     },
-     {
-      "abs_pt": 49.91,
-      "dy": 49.91,
-      "size": 11.0,
-      "text": "\u0b95\u0bbe\u0ba3\u0bb2\u0bbe\u0bae\u0bcd."
-     },
-     {
-      "abs_pt": 34.83,
-      "dy": 34.83,
-      "size": 10.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 19.82,
-      "dy": 19.82,
-      "size": 11.0,
-      "text": "\u0b87\u0bb2\u0bb5\u0b9a\u0baa\u0bcd"
-     },
-     {
-      "abs_pt": 13.7,
-      "dy": 13.7,
-      "size": 11.0,
-      "text": "\u0bb5\u0bbf\u0bb4\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd,"
-     },
-     {
-      "abs_pt": 13.7,
-      "dy": 13.7,
-      "size": 11.0,
-      "text": " \u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1"
-     },
-     {
-      "abs_pt": 10.6,
-      "dy": -10.6,
-      "size": 11.0,
-      "text": "\u0bae\u0bc8"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 324.65,
+    "worst_over_tolerance": 84.32
    }
-  },
-  "23_line_pitch": {
-   "source": 29.0,
-   "render": 32.1,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 97,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 97,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 20,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 10,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 90,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.4,
-   "render": 3,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 31182,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 29,
+  "out_runs": [
+   {
+    "abs_pt": 324.65,
+    "dy": 324.65,
+    "size": 11.0,
+    "text": " \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1 "
+   },
+   {
+    "abs_pt": 156.87,
+    "dy": 156.87,
+    "size": 10.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 124.85,
+    "dy": 124.85,
+    "size": 10.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 102.52,
+    "dy": 102.52,
+    "size": 11.0,
+    "text": "\u0bae\u0bca\u0ba4\u0bcd\u0ba4\u0bae\u0bcd"
+   },
+   {
+    "abs_pt": 101.99,
+    "dy": 101.99,
+    "size": 10.5,
+    "text": "125"
+   },
+   {
+    "abs_pt": 101.99,
+    "dy": 101.99,
+    "size": 10.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 101.99,
+    "dy": 101.99,
+    "size": 10.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 99.5,
+    "dy": 99.5,
+    "size": 11.0,
+    "text": "\u0b8e\u0b9f\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 98.97,
+    "dy": 98.97,
+    "size": 10.5,
+    "text": "45"
+   },
+   {
+    "abs_pt": 98.97,
+    "dy": 98.97,
+    "size": 10.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 96.38,
+    "dy": 96.38,
+    "size": 11.0,
+    "text": "\u0b8f\u0bb4\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 95.85,
+    "dy": 95.85,
+    "size": 10.5,
+    "text": "38"
+   },
+   {
+    "abs_pt": 95.85,
+    "dy": 95.85,
+    "size": 10.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 93.26,
+    "dy": 93.26,
+    "size": 11.0,
+    "text": "\u0b86\u0bb1\u0bbe\u0bae\u0bcd \u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 92.73,
+    "dy": 92.73,
+    "size": 10.5,
+    "text": "42"
+   },
+   {
+    "abs_pt": 89.04,
+    "dy": 89.04,
+    "size": 11.0,
+    "text": "\u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1"
+   },
+   {
+    "abs_pt": 89.04,
+    "dy": 89.04,
+    "size": 11.0,
+    "text": "\u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bcd"
+   },
+   {
+    "abs_pt": 89.04,
+    "dy": 89.04,
+    "size": 11.0,
+    "text": "\u0b86\u0b9a\u0bbf\u0bb0\u0bbf\u0baf\u0bb0\u0bcd\u0b95\u0bb3\u0bcd"
+   },
+   {
+    "abs_pt": 64.62,
+    "dy": 64.62,
+    "size": 11.0,
+    "text": "\u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bae\u0bcd"
+   },
+   {
+    "abs_pt": 63.73,
+    "dy": 63.73,
+    "size": 10.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 60.1,
+    "dy": 60.1,
+    "size": 11.0,
+    "text": "\u0bb5\u0b95\u0bc1\u0ba4\u0bcd\u0ba4\u0ba9\u0bb0\u0bcd."
+   },
+   {
+    "abs_pt": 56.03,
+    "dy": 56.03,
+    "size": 11.0,
+    "text": "\u0bb5\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0ba4\u0bcd"
+   },
+   {
+    "abs_pt": 51.4,
+    "dy": 51.4,
+    "size": 11.0,
+    "text": " \u0b95\u0bc0\u0bb4\u0bc7"
+   },
+   {
+    "abs_pt": 49.91,
+    "dy": 49.91,
+    "size": 11.0,
+    "text": "\u0b95\u0bbe\u0ba3\u0bb2\u0bbe\u0bae\u0bcd."
+   },
+   {
+    "abs_pt": 34.83,
+    "dy": 34.83,
+    "size": 10.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 19.82,
+    "dy": 19.82,
+    "size": 11.0,
+    "text": "\u0b87\u0bb2\u0bb5\u0b9a\u0baa\u0bcd"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 11.0,
+    "text": "\u0bb5\u0bbf\u0bb4\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd,"
+   },
+   {
+    "abs_pt": 13.7,
+    "dy": 13.7,
+    "size": 11.0,
+    "text": " \u0bae\u0bbe\u0ba3\u0bb5\u0bb0\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1"
+   },
+   {
+    "abs_pt": 10.6,
+    "dy": -10.6,
+    "size": 11.0,
+    "text": "\u0bae\u0bc8"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": "neither side carries an outline"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 1,
-   "ok": false
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 21,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.4,
-   "worst_unregistered": 3,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 3,
-     "worst_pt": 290.9
-    }
-   ]
-  }
- },
- "document": "script-tamil-01",
- "source_file": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
- "render_file": "/scratch/work/renders-807d/script-tamil-01.pdf"
+ "engine": "077d6e8750ab51e4",
+ "checks": "410325-1796935909"
 }
