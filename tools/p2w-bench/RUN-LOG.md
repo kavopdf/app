@@ -199,3 +199,4 @@
 | 10 Dec 17:49 | fixer | attempt 00_page_count -> lead |
 | 10 Dec 17:58 | fixer | slot claimed - fixer running |
 | 10 Dec 18:19 | fixer | slot claimed - fixer running |
+| 10 Dec 18:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
