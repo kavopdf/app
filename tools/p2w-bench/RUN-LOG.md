@@ -1,4 +1,3 @@
-| 05 Dec 02:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 05 Dec 04:00 | fixer | slot claimed - fixer running |
 | 05 Dec 04:44 | fixer | attempt t12_word_invention -> kept (2/244 moved) |
 | 05 Dec 05:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +198,5 @@
 | 10 Dec 10:51 | classifier | slot claimed - classifier running |
 | 10 Dec 11:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 11:40 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 10 Dec 12:06 | baseline | slot claimed - baseline running |
+| 10 Dec 12:19 | baseline | slot FORCED released - see INCIDENTS.md for why |

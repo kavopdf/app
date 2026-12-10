@@ -118,3 +118,24 @@ engine `d4a98ed8996f9fa1`: 233 of 244 clean, 11 failing, 0 not measured.
 failing documents and 11 checks genuinely fail; that is the fixer's queue, not a stale table. Same
 guard, same reason as the previous entry. Released with `--force`. Committed the .txt files only
 (`RANKING-TXT.csv`, `RESTAMP-TXT.jsonl`, `STATE-TXT.json`); no docx table, no CENSUS, no `app/`.
+
+## 10 Dec 12:1x IST - baseline, seventh `.txt` refresh in `fix`: scores reproduced, release forced
+
+Phase `fix`, so BASELINE-BRIEF.md section 0 applied. The tree arrived with an uncommitted
+`TIMELINE.jsonl` (state left by a dead run), which made `--claim-baseline` refuse with "the claim
+never reached origin"; cleared it with `git checkout -- tools/p2w-bench/` and `git pull --rebase` as
+the brief prescribes, then the claim landed at 12:06 IST.
+
+`p2w.py --validate` printed GATE PASS (14/14). This pod was empty, so `p2w.py` rebuilt the corpus:
+244/244 PDFs converted, and four `--budget 250` passes took the measurement to 243 of 243 (1 exempt).
+The fresh measurement wrote no diff to `benchmarks/RANKING.csv` - the committed table reproduced row
+for row on this engine. `restamp_txt.py --run` rescored all 244 in 13 s, `--report` said `0 newly
+clean, 0 newly failing, 244 unchanged`, `--apply` wrote RANKING-TXT.csv (244 rows, 233 clean / 11
+failing, 0 not measured) and STATE-TXT.json on engine `d4a98ed8996f9fa1`, instrument
+`48cac55d97742147`. Committed only the .txt evidence (`60124fa8e`) and the report (`0c286f886`).
+
+`--release-baseline` refused for the same structural reason as the six entries above, and for one
+extra: `_txt_state()["current"]` is False because RANKING-TXT.csv has no diff, so its commit date
+(02:28 UTC) cannot pass the engine directory's (03:48 UTC); and `superseded` also requires zero
+failing documents while 11 checks genuinely fail - that is the fixer's queue, not a stale table.
+Released with `--force`. No docx-side table, no CENSUS, no `app/` touched.
