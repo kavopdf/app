@@ -6353,3 +6353,4 @@
 {"t": 1796869056.807881, "ist": "07:47:36", "ev": "claim", "d": "baseline claimed the slot"}
 {"t": 1796869731.5877886, "ist": "07:58:51", "ev": "release", "d": "baseline released (forced)"}
 {"t": 1796869809.723923, "ist": "08:00:09", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1796869892.4735456, "ist": "08:01:32", "ev": "release", "d": "classifier released"}
