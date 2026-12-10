@@ -261,6 +261,96 @@ def previous_table(path):
     return out
 
 
+def read_renderers(path):
+    """{document: renderer} for rows that carry one.
+
+    A TABLE WRITTEN BEFORE THE RENDERER COLUMN EXISTED CARRIES NONE, AND NONE IS NOT "THE SAME".
+    Returning "" for such a row is what lets the ratchet tell a table measured on a named build
+    from a table whose build nobody recorded - and the difference matters, because two builds read
+    the same .docx bytes as 0.77 and 2.80.
+    """
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        d = r.get("document")
+        if not d:
+            continue
+        out[d] = (r.get("renderer") or "").strip()
+    return out
+
+
+def previous_renderers(path):
+    """The renderer column of the COMMITTED table, read out of git - the other side of the ratchet."""
+    r = sh("git show HEAD:%s" % os.path.relpath(path, ROOT), timeout=60)
+    if r is None or r.returncode != 0 or not r.stdout.strip():
+        return {}
+    import io
+    out = {}
+    for row in csv.DictReader(io.StringIO(r.stdout)):
+        d = row.get("document")
+        if not d:
+            continue
+        out[d] = (row.get("renderer") or "").strip()
+    return out
+
+
+def table_renderer(renderers):
+    """The one build a table was measured on, or "" when no row names one.
+
+    A table with two builds in it is not one instrument, and a share@5 compared across it is not
+    one comparison; the most common value is reported and the caller prints the mixed set.
+    """
+    vals = [v for v in renderers.values() if v]
+    if not vals:
+        return ""
+    from collections import Counter
+    return Counter(vals).most_common(1)[0][0]
+
+
+REBASELINE = os.path.join(ROOT, "benchmarks", "RENDERER-REBASELINE.json")
+
+
+def load_rebaselines(ref=None):
+    """The recorded renderer boundaries: [{"from":..,"to":..,"reason":..}, ...].
+
+    A RENDERER BOUNDARY IS A REAL EVENT AND IT MUST BE WRITTEN DOWN IN THE COMMIT THAT CROSSES IT.
+    The share@5 comparison between two builds is not a comparison of two measurements of one thing,
+    so the ratchet cannot judge it - but a ratchet that simply stopped judging at every boundary
+    would be a detector switched off, which is worse. So crossing a boundary is allowed only when
+    the commit carries the event, with its reason, and the movement it caused; and the rows that
+    moved are printed either way.
+    """
+    try:
+        d = _read_json(REBASELINE, ref)
+    except Exception:
+        d = None
+    if not d:
+        return []
+    ev = d.get("events") if isinstance(d, dict) else d
+    return [e for e in (ev or []) if isinstance(e, dict)]
+
+
+def renderer_boundary(gbase):
+    """(cur, prev, event|None) when this commit crosses a renderer boundary, else None."""
+    _cur = table_renderer(read_renderers(RANK))
+    _prev = table_renderer(previous_renderers(RANK))
+    if _cur == _prev:
+        return None
+    if not _cur and not _prev:
+        return None
+    _f, _t = (_prev or "unrecorded"), (_cur or "unrecorded")
+    # AN EVENT ALREADY IN THE PARENT IS SPENT - the same discipline justified_docs() uses.
+    _now = load_rebaselines(None)
+    _was = load_rebaselines(gbase) if gbase else []
+    _spent = {(e.get("from"), e.get("to")) for e in _was}
+    _event = None
+    for e in _now:
+        if (e.get("from"), e.get("to")) == (_f, _t) and (e.get("from"), e.get("to")) not in _spent:
+            _event = e
+    return _f, _t, _event
+
+
 # ---------------------------------------------------------------------------------------------
 # THE DEBT LEVEL IS A COMMITTED WATERMARK, NOT WHATEVER THE LAST COMMIT HAPPENED TO MEASURE.
 #
@@ -692,6 +782,36 @@ def docx_regressions(gbase=None):
     # only when the justification is in THIS commit, and prints it with its reason, so the movement
     # is visible rather than merely absent from a list of regressions.
     _just = justified_docs(gbase)
+    # A RENDERER BOUNDARY IS NOT A REGRESSION, AND IT IS NOT A LICENCE EITHER.
+    #
+    # docx_regressions() compares this table's share@5 against the last commit's and fails on any
+    # rise. When the two tables were produced by two different LibreOffice builds, that comparison
+    # is between two instruments, not between two measurements of one thing: measured 10 Dec,
+    # `two-tables-stacked-with-no-gap`'s .docx is byte-identical to HEAD's and reads 0.77 on the
+    # committed build and 2.80 on two independent pods. Every .docx engine change was refused by
+    # that row alone, whatever it did.
+    #
+    # So the boundary is allowed to be crossed ONLY when this commit carries the event in
+    # benchmarks/RENDERER-REBASELINE.json, naming the build it came from, the build it goes to, and
+    # the reason. The rows that moved are printed either way, and the table this commit lands is the
+    # new floor for every later commit - the ratchet is re-seated, not switched off. Without the
+    # record the two table clauses run exactly as before, and the commit is refused on them.
+    _skip_tables = False
+    _rb = renderer_boundary(gbase)
+    if _rb:
+        _rf, _rt, _rev = _rb
+        print("  renderer   : %s -> %s - the two tables were measured by different LibreOffice"
+              % (_rf[:40], _rt[:40]))
+        print("               builds, so a share@5 rise between them is the instrument, not the change.")
+        if _rev is not None:
+            _skip_tables = True
+            print("               RE-BASELINE RECORDED in this commit: %s"
+                  % str(_rev.get("reason") or "")[:100])
+            print("               The table this commit lands is the new floor.")
+        else:
+            print("               NO re-baseline is recorded for this boundary in this commit, so the")
+            print("               table clauses below run as before and any rise is refused. Record the")
+            print("               event in benchmarks/RENDERER-REBASELINE.json with its reason to cross it.")
     debt_head = set(_frozen) | _just | {d for d, v in prev.items()
                                         if base.get(d) is not None and v > base[d] + 1e-9}
     _DEBT_N = len(_frozen) or len(debt_head)
@@ -711,8 +831,16 @@ def docx_regressions(gbase=None):
         if d in _just:
             continue
         if pv is not None and c > pv + 1e-9:
+            if _skip_tables:
+                print("  docx: RE-SEAT %-38s %.2f -> %.2f vs the last commit (renderer boundary)"
+                      % (d[:38], pv, c))
+                continue
             worse.append((d, pv, c, "share@5 up %.2f -> %.2f vs the last commit" % (pv, c)))
         elif b is not None and c > b + 1e-9 and d not in debt_head:
+            if _skip_tables:
+                print("  docx: RE-SEAT %-38s %.2f -> %.2f vs the 15 Nov baseline (renderer boundary)"
+                      % (d[:38], b, c))
+                continue
             worse.append((d, b, c, "share@5 up %.2f -> %.2f vs the 15 Nov baseline" % (b, c)))
     for d in _newly_refused:
         _pp, _ww = refused_pc[d]

@@ -770,17 +770,65 @@ def _pdf_key(p):
 _INSTRUMENT_KEY = None
 
 
+_SOFFICE_STAMP = None
+
 def _soffice_stamp():
-    """The renderer, identified by its size and mtime - the same fingerprint gverify.py:81-91 uses
-    for the check code, and for the same reason: the .docx is not the only input to the number.
-    Every page is scored against a PDF that SOFFICE_BIN made from the .docx, so a different
-    LibreOffice is a different instrument even when the .docx bytes are identical.
+    """The renderer, identified by WHAT IT IS - not by the size of a launcher script.
+
+    The .docx is not the only input to a share@5 number: every page is scored against a PDF that
+    SOFFICE_BIN made from the .docx, so a different LibreOffice is a different instrument even when
+    the .docx bytes are identical.
+
+    THE OLD FINGERPRINT COULD NOT TELL TWO BUILDS APART. It returned os.stat(SOFFICE_BIN) size and
+    mtime, and /usr/bin/soffice is a 6731-byte shell launcher: identical in size and mtime for every
+    LibreOffice release. So every pod reported the same stamp for different builds, the ratchet
+    compared a table measured on one build against a table measured on another as if the difference
+    were the change, and no .docx engine change could be certified.
+
+    Measured 10 Dec: `two-tables-stacked-with-no-gap`'s .docx is byte-identical to HEAD's (every zip
+    entry hashed) and reads share@5 0.77 in the committed table and 2.80 on two independent pods.
+    That single renderer difference refused a patch that closes 20 Google page-count refusals.
+
+    So the stamp digests the version string, the bytes of the resolved launcher, the bytes of
+    soffice.bin, and every file name and size the program directory carries - which is what changes
+    when the package changes. It is deterministic across pods with the same build and costs ~0.2 s
+    once per process (cached below), so a stored score can now name the build that made it.
     """
+    global _SOFFICE_STAMP
+    if _SOFFICE_STAMP is not None:
+        return _SOFFICE_STAMP
     try:
-        st = os.stat(SOFFICE_BIN)
-        return "%d-%d" % (st.st_size, int(st.st_mtime))
+        import re as _re
+        import subprocess as _sp
+        ver = ""
+        try:
+            _o = _sp.run([SOFFICE_BIN, "--version"], capture_output=True, text=True, timeout=60)
+            _line = (_o.stdout or "").strip().splitlines()
+            ver = _line[0] if _line else ""
+        except Exception:
+            ver = ""
+        _m = _re.search(r"(\d+(?:\.\d+)+)", ver)
+        _vn = _m.group(1) if _m else "0"
+        h = hashlib.sha256()
+        h.update(ver.encode())
+        _real = os.path.realpath(SOFFICE_BIN)
+        _dir = os.path.dirname(_real)
+        for _p in (_real, os.path.join(_dir, "soffice.bin")):
+            try:
+                with open(_p, "rb") as _fh:
+                    h.update(_fh.read())
+            except Exception:
+                h.update(b"?")
+        try:
+            for _n, _s in sorted((e.name, e.stat().st_size) for e in os.scandir(_dir)
+                                 if e.is_file()):
+                h.update(("%s:%d\n" % (_n, _s)).encode())
+        except Exception:
+            pass
+        _SOFFICE_STAMP = "lo-%s-%s" % (_vn, h.hexdigest()[:16])
     except Exception:
-        return "unknown"
+        _SOFFICE_STAMP = "unknown"
+    return _SOFFICE_STAMP
 
 
 def _instrument_key():
@@ -2158,7 +2206,7 @@ def rank(out_dir=None):
     r=sorted(seen.values(),key=lambda x:(-x['share5'],-x['max_pt']))
     cols=['rank','document','signature','problem','share1','share2','share3','share5','share10',
           'median_pt','p90_pt','max_pt','text_recall','chars_missing','worst_page','pages',
-          'colour_share','coloured_px','tone_share','order_share','font_share']
+          'colour_share','coloured_px','tone_share','order_share','font_share','renderer']
     # A PARTIAL RUN MUST NOT DESTROY THE PUBLISHED TABLE.
     #
     # --budget is a time limit, so a run can stop after 13 documents of 213. This used to
@@ -2199,10 +2247,12 @@ def rank(out_dir=None):
                         '' if x.get('tone_share') is None else '%.2f'%x['tone_share'],
                         '' if x.get('order_share') is None else '%.2f'%x['order_share'],
                         '' if x.get('font_share') is None else '%.2f'%x['font_share'],
+                        _soffice_stamp(),
 ])
         # a document that failed to measure is an UNMEASURED row, never a silent gap
         for j,d in enumerate(errs.values(), len(r)+1):
-            w.writerow([j,d['doc'][:-5],'MEASURE-ERROR','unmeasured','','','','','','','','','','','',''])
+            w.writerow([j,d['doc'][:-5],'MEASURE-ERROR','unmeasured','','','','','','','','','','','','',
+                        _soffice_stamp()])
     if errs: log(f"  {len(errs)} MEASURE-ERROR rows written (never dropped)")
     return r
 def status():
