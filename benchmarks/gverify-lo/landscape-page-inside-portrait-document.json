@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render": "/scratch/tmp/lo-one-18qsz0kr/landscape-page-inside-portrait-document.pdf",
+  "render": "/scratch/tmp/lo-one-czdrlq2t/landscape-page-inside-portrait-document.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -87,14 +87,14 @@
             "text": "Page 3 of 3"
           },
           {
-            "abs_pt": 2.47,
-            "dy": -2.47,
+            "abs_pt": 2.77,
+            "dy": -2.77,
             "size": 6.4,
             "text": "SE/SIR/2026/0412  \u00b7  page 1 of 3"
           },
           {
-            "abs_pt": 2.47,
-            "dy": -2.47,
+            "abs_pt": 2.77,
+            "dy": -2.77,
             "size": 6.4,
             "text": "Page 1 of 3"
           }
@@ -318,5 +318,5 @@
   },
   "document": "landscape-page-inside-portrait-document",
   "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render_file": "/scratch/tmp/lo-one-18qsz0kr/landscape-page-inside-portrait-document.pdf"
+  "render_file": "/scratch/tmp/lo-one-czdrlq2t/landscape-page-inside-portrait-document.pdf"
 }

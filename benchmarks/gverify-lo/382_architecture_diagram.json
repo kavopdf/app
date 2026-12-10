@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
-  "render": "/scratch/tmp/lo-one-yml3wfej/382_architecture_diagram.pdf",
+  "render": "/scratch/tmp/lo-one-u16zuoma/382_architecture_diagram.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "23_line_pitch",
     "59_shape_anchor"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -20.6,
+        "med_dy": -16.4,
         "worst_dy": 30.4,
         "med_dx": 0.1,
         "bad_pages": [
@@ -71,7 +71,7 @@
             "budget": 2,
             "every_run_out": false,
             "worst_pt": 30.39,
-            "worst_over_tolerance": 13.66
+            "worst_over_tolerance": 13.36
           }
         ],
         "n_out": 28,
@@ -80,167 +80,167 @@
             "abs_pt": 30.39,
             "dy": -30.39,
             "size": 6.5,
-            "text": "Latency: ingestion 15 min, transforms ho"
-          },
-          {
-            "abs_pt": 30.39,
-            "dy": -30.39,
-            "size": 6.5,
             "text": "Owner: Operations Analytics | Reviewed 1"
           },
           {
-            "abs_pt": 28.69,
-            "dy": -28.69,
+            "abs_pt": 26.09,
+            "dy": -26.09,
+            "size": 6.5,
+            "text": "Latency: ingestion 15 min, transforms ho"
+          },
+          {
+            "abs_pt": 24.49,
+            "dy": -24.49,
             "size": 6.0,
             "text": "Tableau"
           },
           {
-            "abs_pt": 28.69,
-            "dy": -28.69,
+            "abs_pt": 24.49,
+            "dy": -24.49,
             "size": 6.0,
             "text": "FastAPI"
           },
           {
-            "abs_pt": 26.19,
-            "dy": -26.19,
+            "abs_pt": 21.89,
+            "dy": -21.89,
             "size": 5.5,
             "text": "JSON"
           },
           {
-            "abs_pt": 25.39,
-            "dy": -25.39,
+            "abs_pt": 21.09,
+            "dy": -21.09,
             "size": 7.0,
             "text": "BI"
           },
           {
-            "abs_pt": 25.39,
-            "dy": -25.39,
+            "abs_pt": 21.09,
+            "dy": -21.09,
             "size": 7.0,
             "text": "API"
           },
           {
-            "abs_pt": 24.89,
-            "dy": -24.89,
+            "abs_pt": 20.69,
+            "dy": -20.69,
             "size": 5.5,
             "text": "query"
           },
           {
-            "abs_pt": 24.29,
-            "dy": -24.29,
+            "abs_pt": 19.99,
+            "dy": -19.99,
             "size": 6.0,
             "text": "SAP S/4HANA"
           },
           {
-            "abs_pt": 23.89,
-            "dy": -23.89,
+            "abs_pt": 19.59,
+            "dy": -19.59,
             "size": 6.0,
             "text": "Trino"
           },
           {
-            "abs_pt": 21.69,
-            "dy": -21.69,
+            "abs_pt": 17.49,
+            "dy": -17.49,
             "size": 7.0,
             "text": "SERVING"
           },
           {
-            "abs_pt": 21.19,
-            "dy": -21.19,
+            "abs_pt": 16.89,
+            "dy": -16.89,
             "size": 5.5,
             "text": "extract"
           },
           {
-            "abs_pt": 20.89,
-            "dy": -20.89,
+            "abs_pt": 16.59,
+            "dy": -16.59,
             "size": 7.0,
             "text": "ERP"
           },
           {
-            "abs_pt": 20.59,
-            "dy": -20.59,
+            "abs_pt": 16.39,
+            "dy": -16.39,
             "size": 5.5,
             "text": "raw"
           },
           {
-            "abs_pt": 20.59,
-            "dy": -20.59,
+            "abs_pt": 16.39,
+            "dy": -16.39,
             "size": 5.5,
             "text": "models"
           },
           {
-            "abs_pt": 20.49,
-            "dy": -20.49,
+            "abs_pt": 16.19,
+            "dy": -16.19,
             "size": 7.0,
             "text": "INGESTION"
           },
           {
-            "abs_pt": 20.49,
-            "dy": -20.49,
+            "abs_pt": 16.19,
+            "dy": -16.19,
             "size": 7.0,
             "text": "LAKE"
           },
           {
-            "abs_pt": 20.29,
-            "dy": -20.29,
+            "abs_pt": 15.99,
+            "dy": -15.99,
             "size": 6.0,
             "text": "PostgreSQL"
           },
           {
-            "abs_pt": 19.79,
-            "dy": -19.79,
+            "abs_pt": 15.49,
+            "dy": -15.49,
             "size": 6.0,
             "text": "Airflow 2.7"
           },
           {
-            "abs_pt": 19.79,
-            "dy": -19.79,
+            "abs_pt": 15.49,
+            "dy": -15.49,
             "size": 6.0,
             "text": "S3 + Iceberg"
           },
           {
-            "abs_pt": 19.59,
-            "dy": -19.59,
+            "abs_pt": 15.39,
+            "dy": -15.39,
             "size": 7.0,
             "text": "TMS"
           },
           {
-            "abs_pt": 19.19,
-            "dy": -19.19,
+            "abs_pt": 14.99,
+            "dy": -14.99,
             "size": 5.5,
             "text": "clean"
           },
           {
-            "abs_pt": 18.19,
-            "dy": -18.19,
+            "abs_pt": 13.99,
+            "dy": -13.99,
             "size": 5.5,
             "text": "batch"
           },
           {
-            "abs_pt": 18.09,
-            "dy": -18.09,
+            "abs_pt": 13.79,
+            "dy": -13.79,
             "size": 5.5,
             "text": "CDC"
           },
           {
-            "abs_pt": 17.29,
-            "dy": -17.29,
+            "abs_pt": 12.99,
+            "dy": -12.99,
             "size": 6.0,
             "text": "Oracle 19c"
           },
           {
-            "abs_pt": 16.89,
-            "dy": -16.89,
+            "abs_pt": 12.59,
+            "dy": -12.59,
             "size": 6.0,
             "text": "dbt 1.7"
           },
           {
-            "abs_pt": 14.69,
-            "dy": -14.69,
+            "abs_pt": 10.49,
+            "dy": -10.49,
             "size": 7.0,
             "text": "TRANSFORM"
           },
           {
-            "abs_pt": 13.89,
-            "dy": -13.89,
+            "abs_pt": 9.59,
+            "dy": -9.59,
             "size": 7.0,
             "text": "WMS"
           }
@@ -249,7 +249,7 @@
     },
     "23_line_pitch": {
       "source": 80.0,
-      "render": 74.3,
+      "render": 74.2,
       "ok": false
     },
     "25_invisible_text": {
@@ -439,5 +439,5 @@
   },
   "document": "382_architecture_diagram",
   "source_file": "/scratch/work/p2w/corpus/382_architecture_diagram.pdf",
-  "render_file": "/scratch/tmp/lo-one-yml3wfej/382_architecture_diagram.pdf"
+  "render_file": "/scratch/tmp/lo-one-u16zuoma/382_architecture_diagram.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-g1_p1qab/30_mixed_font_sizes_one_baseline_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-nztkcjq2/30_mixed_font_sizes_one_baseline_txtpos.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.6,
-        "worst_dy": 4.6,
+        "med_dy": 1.5,
+        "worst_dy": 35.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,15 +66,27 @@
           {
             "page": 1,
             "runs": 38,
-            "n_out": 9,
+            "n_out": 11,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 4.61,
-            "worst_over_tolerance": 1.46
+            "worst_pt": 34.99,
+            "worst_over_tolerance": 12.5
           }
         ],
-        "n_out": 9,
+        "n_out": 11,
         "out_runs": [
+          {
+            "abs_pt": 34.99,
+            "dy": -34.99,
+            "size": 8.0,
+            "text": "SVIT  \u2022  Admission notification 2025-26 "
+          },
+          {
+            "abs_pt": 34.99,
+            "dy": -34.99,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 4.61,
             "dy": 4.61,
@@ -324,5 +336,5 @@
   },
   "document": "30_mixed_font_sizes_one_baseline_txtpos",
   "source_file": "/scratch/work/p2w/corpus/30_mixed_font_sizes_one_baseline_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-g1_p1qab/30_mixed_font_sizes_one_baseline_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-nztkcjq2/30_mixed_font_sizes_one_baseline_txtpos.pdf"
 }

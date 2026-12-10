@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render": "/scratch/tmp/lo-one-47hqr4ev/gst-invoice-multipage-item-table.pdf",
+  "render": "/scratch/tmp/lo-one-4a0bxi55/gst-invoice-multipage-item-table.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -99,8 +99,8 @@
             "n_out": 26,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 37.47,
-            "worst_over_tolerance": 16.73
+            "worst_pt": 42.17,
+            "worst_over_tolerance": 18.83
           }
         ],
         "n_out": 58,
@@ -142,14 +142,14 @@
             "text": "Page 1 of 4"
           },
           {
-            "abs_pt": 37.47,
-            "dy": -37.47,
+            "abs_pt": 42.17,
+            "dy": -42.17,
             "size": 6.4,
             "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
           },
           {
-            "abs_pt": 37.47,
-            "dy": -37.47,
+            "abs_pt": 42.17,
+            "dy": -42.17,
             "size": 6.4,
             "text": "Page 4 of 4"
           },
@@ -565,5 +565,5 @@
   },
   "document": "gst-invoice-multipage-item-table",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-47hqr4ev/gst-invoice-multipage-item-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-4a0bxi55/gst-invoice-multipage-item-table.pdf"
 }

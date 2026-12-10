@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
-  "render": "/scratch/tmp/lo-one-cr8eb17e/admission-form-labels-left-boxes-right.pdf",
+  "render": "/scratch/tmp/lo-one-6qw_q281/admission-form-labels-left-boxes-right.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "23_line_pitch",
     "59_shape_anchor"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -89,86 +89,86 @@
             "text": "Signature of parent / guardian"
           },
           {
-            "abs_pt": 72.1,
-            "dy": -72.1,
+            "abs_pt": 69.9,
+            "dy": -69.9,
             "size": 6.8,
             "text": "Office use only: application received on"
           },
           {
-            "abs_pt": 70.35,
-            "dy": -70.35,
+            "abs_pt": 68.15,
+            "dy": -68.15,
             "size": 7.6,
             "text": "I declare that the particulars furnished"
           },
           {
-            "abs_pt": 69.55,
-            "dy": -69.55,
+            "abs_pt": 67.35,
+            "dy": -67.35,
             "size": 8.4,
             "text": "Declaration"
           },
           {
-            "abs_pt": 67.35,
-            "dy": -67.35,
+            "abs_pt": 65.15,
+            "dy": -65.15,
             "size": 8.2,
             "text": "22.  Name of guardian and contact number"
           },
           {
-            "abs_pt": 65.65,
-            "dy": -65.65,
+            "abs_pt": 63.45,
+            "dy": -63.45,
             "size": 8.2,
             "text": "21.  Hostel accommodation required  (Yes"
           },
           {
-            "abs_pt": 63.95,
-            "dy": -63.95,
+            "abs_pt": 61.75,
+            "dy": -61.75,
             "size": 8.2,
             "text": "20.  Choice of branch *"
           },
           {
-            "abs_pt": 62.25,
-            "dy": -62.25,
+            "abs_pt": 60.05,
+            "dy": -60.05,
             "size": 8.2,
             "text": "19.  Rank obtained"
           },
           {
-            "abs_pt": 60.55,
-            "dy": -60.55,
+            "abs_pt": 58.35,
+            "dy": -58.35,
             "size": 8.2,
             "text": "18.  Entrance examination  (KCET / COMED"
           },
           {
-            "abs_pt": 58.85,
-            "dy": -58.85,
+            "abs_pt": 56.65,
+            "dy": -56.65,
             "size": 8.2,
             "text": "17.  Physics / Chemistry / Mathematics m"
           },
           {
-            "abs_pt": 57.15,
-            "dy": -57.15,
+            "abs_pt": 54.95,
+            "dy": -54.95,
             "size": 8.2,
             "text": "16.  Aggregate percentage *"
           },
           {
-            "abs_pt": 55.45,
-            "dy": -55.45,
+            "abs_pt": 53.25,
+            "dy": -53.25,
             "size": 8.2,
             "text": "15.  Aggregate marks obtained *"
           },
           {
-            "abs_pt": 53.75,
-            "dy": -53.75,
+            "abs_pt": 51.55,
+            "dy": -51.55,
             "size": 8.2,
             "text": "14.  Year of passing *"
           },
           {
-            "abs_pt": 52.05,
-            "dy": -52.05,
+            "abs_pt": 49.85,
+            "dy": -49.85,
             "size": 8.2,
             "text": "13.  Board / university"
           },
           {
-            "abs_pt": 50.35,
-            "dy": -50.35,
+            "abs_pt": 48.15,
+            "dy": -48.15,
             "size": 8.2,
             "text": "12.  Qualifying examination *"
           },
@@ -469,5 +469,5 @@
   },
   "document": "admission-form-labels-left-boxes-right",
   "source_file": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-cr8eb17e/admission-form-labels-left-boxes-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-6qw_q281/admission-form-labels-left-boxes-right.pdf"
 }

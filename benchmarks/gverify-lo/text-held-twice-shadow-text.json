@@ -1,26 +1,22 @@
 {
   "source": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render": "/scratch/tmp/lo-one-m5co_jqr/text-held-twice-shadow-text.pdf",
-  "passed": 38,
+  "render": "/scratch/tmp/lo-one-fyfatbgt/text-held-twice-shadow-text.pdf",
+  "passed": 42,
   "total": 47,
   "failed": [
-    "01_page_count",
     "13_text_colours",
-    "17_matched_runs",
     "18_displacement",
     "25_invisible_text",
-    "44_header_footer",
     "47_margins",
-    "55_orientation_mix",
     "60_text_column_right_edge"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
-      "render": 2,
-      "ok": false
+      "render": 1,
+      "ok": true
     },
     "04_chars_missing": {
       "source": 0,
@@ -55,8 +51,8 @@
     },
     "17_matched_runs": {
       "source": 50,
-      "render": 43,
-      "ok": false
+      "render": 45,
+      "ok": true
     },
     "18_displacement": {
       "source": 0,
@@ -69,19 +65,19 @@
         "bad_pages": [
           0
         ],
-        "runs_matched": 43,
+        "runs_matched": 45,
         "pages": [
           {
             "page": 1,
-            "runs": 43,
-            "n_out": 39,
+            "runs": 45,
+            "n_out": 41,
             "budget": 3,
             "every_run_out": false,
             "worst_pt": 46.75,
             "worst_over_tolerance": 18.05
           }
         ],
-        "n_out": 39,
+        "n_out": 41,
         "out_runs": [
           {
             "abs_pt": 46.75,
@@ -316,6 +312,12 @@
             "dy": 12.25,
             "size": 9.0,
             "text": "The extraction of reading order from mul"
+          },
+          {
+            "abs_pt": 10.87,
+            "dy": -10.87,
+            "size": 6.4,
+            "text": "Circular SH/PR/2026/11  \u00b7  Sunrise Hardw"
           }
         ]
       }
@@ -415,8 +417,8 @@
     },
     "44_header_footer": {
       "source": 5,
-      "render": 3,
-      "ok": false
+      "render": 5,
+      "ok": true
     },
     "45_char_accuracy": {
       "source": 100,
@@ -482,9 +484,9 @@
       ],
       "render": [
         0,
-        2
+        1
       ],
-      "ok": false
+      "ok": true
     },
     "59_shape_anchor": {
       "source": 28,
@@ -543,5 +545,5 @@
   },
   "document": "text-held-twice-shadow-text",
   "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render_file": "/scratch/tmp/lo-one-m5co_jqr/text-held-twice-shadow-text.pdf"
+  "render_file": "/scratch/tmp/lo-one-fyfatbgt/text-held-twice-shadow-text.pdf"
 }

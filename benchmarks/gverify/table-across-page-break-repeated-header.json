@@ -2,7 +2,7 @@
  "name": "table-across-page-break-repeated-header",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T05:14:02",
+ "at": "2026-12-10T08:14:45",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -94,6 +94,18 @@
     "text": "Nos"
    },
    {
+    "abs_pt": 39.68,
+    "dy": -39.68,
+    "size": 6.4,
+    "text": "Nirvaan Packaging Industries  \u00b7  stock r"
+   },
+   {
+    "abs_pt": 39.68,
+    "dy": -39.68,
+    "size": 6.4,
+    "text": "Page 3 of 3"
+   },
+   {
     "abs_pt": 39.13,
     "dy": -39.13,
     "size": 13.0,
@@ -146,18 +158,6 @@
     "dy": -33.6,
     "size": 7.4,
     "text": "Closing stock value as on 30 September 2"
-   },
-   {
-    "abs_pt": 28.78,
-    "dy": -28.78,
-    "size": 6.4,
-    "text": "Nirvaan Packaging Industries  \u00b7  stock r"
-   },
-   {
-    "abs_pt": 28.78,
-    "dy": -28.78,
-    "size": 6.4,
-    "text": "Page 3 of 3"
    },
    {
     "abs_pt": 27.02,
@@ -293,6 +293,6 @@
    }
   ]
  },
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796889490"
 }

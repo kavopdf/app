@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
-  "render": "/scratch/tmp/lo-one-_mwtl43a/340_bill_of_lading.pdf",
+  "render": "/scratch/tmp/lo-one-d4s591cv/340_bill_of_lading.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "23_line_pitch",
     "59_shape_anchor"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -9.1,
-        "worst_dy": 74.1,
+        "worst_dy": 76.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,15 +70,15 @@
             "n_out": 50,
             "budget": 3,
             "every_run_out": true,
-            "worst_pt": 74.08,
-            "worst_over_tolerance": 32.56
+            "worst_pt": 76.08,
+            "worst_over_tolerance": 33.44
           }
         ],
         "n_out": 50,
         "out_runs": [
           {
-            "abs_pt": 74.08,
-            "dy": -74.08,
+            "abs_pt": 76.08,
+            "dy": -76.08,
             "size": 6.5,
             "text": "SHJ202400871"
           },
@@ -511,5 +511,5 @@
   },
   "document": "340_bill_of_lading",
   "source_file": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
-  "render_file": "/scratch/tmp/lo-one-_mwtl43a/340_bill_of_lading.pdf"
+  "render_file": "/scratch/tmp/lo-one-d4s591cv/340_bill_of_lading.pdf"
 }

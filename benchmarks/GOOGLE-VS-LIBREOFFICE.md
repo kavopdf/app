@@ -1,32 +1,32 @@
-# Google Docs vs LibreOffice - the 42 checks, 184 documents
+# Google Docs vs LibreOffice - the 42 checks, 187 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 50 of 184 pass every check offered
-    Google Docs : 10 of 184 pass every check offered
+    LibreOffice : 50 of 187 pass every check offered
+    Google Docs : 10 of 187 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 7691733082f4f389
-    tree now           : 7691733082f4f389
-    Google on the tree engine      : 184 of 184 pairs
-    LibreOffice on the tree engine : 184 of 184 pairs
+    measured on        : 6e8d25367905235e
+    tree now           : 6e8d25367905235e
+    Google on the tree engine      : 187 of 187 pairs
+    LibreOffice on the tree engine : 187 of 187 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 101 | 163 | **Google** |
-| `23_line_pitch` | 13 | 72 | **Google** |
-| `04_chars_missing` | 4 | 43 | **Google** |
-| `45_char_accuracy` | 1 | 30 | **Google** |
-| `17_matched_runs` | 11 | 37 | **Google** |
-| `13_text_colours` | 8 | 34 | **Google** |
-| `60_text_column_right_edge` | 19 | 38 | **Google** |
-| `59_shape_anchor` | 36 | 52 | **Google** |
+| `18_displacement` | 104 | 166 | **Google** |
+| `23_line_pitch` | 13 | 75 | **Google** |
+| `04_chars_missing` | 4 | 44 | **Google** |
+| `45_char_accuracy` | 1 | 31 | **Google** |
+| `17_matched_runs` | 11 | 38 | **Google** |
+| `13_text_colours` | 9 | 36 | **Google** |
+| `60_text_column_right_edge` | 20 | 39 | **Google** |
+| `59_shape_anchor` | 37 | 54 | **Google** |
 | `44_header_footer` | 10 | 26 | **Google** |
-| `25_invisible_text` | 2 | 15 | **Google** |
-| `47_margins` | 21 | 29 | **Google** |
+| `25_invisible_text` | 3 | 16 | **Google** |
+| `47_margins` | 22 | 30 | **Google** |
 | `10_font_sizes` | 1 | 7 | **Google** |
 | `43_within_10pt_x` | 14 | 18 | **Google** |
 | `26_text_overlap` | 7 | 9 | **Google** |
@@ -37,7 +37,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `05_chars_extra` | 14 | 15 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `46_text_crossing_rule` | 0 | 1 | **Google** |
-| `35_rotation` | 9 | 9 | same |
+| `35_rotation` | 10 | 10 | same |
 | `28_clipped_at_edge` | 8 | 8 | same |
 | `37_super_subscript` | 6 | 6 | same |
 | `63_table_rows` | 4 | 4 | same |

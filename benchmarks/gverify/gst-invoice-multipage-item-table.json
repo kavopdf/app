@@ -2,7 +2,7 @@
  "name": "gst-invoice-multipage-item-table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T05:09:09",
+ "at": "2026-12-10T08:12:13",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -56,8 +56,8 @@
     "n_out": 37,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 50.96,
-    "worst_over_tolerance": 22.75
+    "worst_pt": 55.66,
+    "worst_over_tolerance": 24.85
    }
   ],
   "n_out": 367,
@@ -111,14 +111,14 @@
     "text": "Page 1 of 4"
    },
    {
-    "abs_pt": 50.96,
-    "dy": -50.96,
+    "abs_pt": 55.66,
+    "dy": -55.66,
     "size": 6.4,
     "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
    },
    {
-    "abs_pt": 50.96,
-    "dy": -50.96,
+    "abs_pt": 55.66,
+    "dy": -55.66,
     "size": 6.4,
     "text": "Page 4 of 4"
    },
@@ -304,6 +304,6 @@
    }
   ]
  },
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796889490"
 }

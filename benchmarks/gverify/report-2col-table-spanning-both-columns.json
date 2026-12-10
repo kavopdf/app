@@ -2,7 +2,7 @@
  "name": "report-2col-table-spanning-both-columns",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T05:13:41",
+ "at": "2026-12-10T08:13:37",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -34,6 +34,18 @@
     "dy": 53.43,
     "size": 7.4,
     "text": "96.0"
+   },
+   {
+    "abs_pt": 48.4,
+    "dy": -48.4,
+    "size": 7.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 48.4,
+    "dy": -48.4,
+    "size": 7.0,
+    "text": "Deccan Precision Works LLP  \u00b7  Internal"
    },
    {
     "abs_pt": 35.83,
@@ -256,21 +268,9 @@
     "dy": 14.93,
     "size": 7.4,
     "text": "Dispatches"
-   },
-   {
-    "abs_pt": 14.93,
-    "dy": 14.93,
-    "size": 7.4,
-    "text": "On-time %"
-   },
-   {
-    "abs_pt": 14.93,
-    "dy": 14.93,
-    "size": 7.4,
-    "text": "Avg. days"
    }
   ]
  },
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796889490"
 }

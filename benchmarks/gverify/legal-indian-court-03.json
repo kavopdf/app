@@ -2,7 +2,7 @@
  "name": "legal-indian-court-03",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T05:09:17",
+ "at": "2026-12-10T08:12:55",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -35,7 +35,7 @@
     "budget": 3,
     "every_run_out": true,
     "worst_pt": 28.35,
-    "worst_over_tolerance": 8.99
+    "worst_over_tolerance": 9.42
    }
   ],
   "n_out": 74,
@@ -45,6 +45,12 @@
     "dy": -28.35,
     "size": 13.0,
     "text": "IN THE HIGH COURT OF DELHI AT NEW DELHI"
+   },
+   {
+    "abs_pt": 28.03,
+    "dy": -28.03,
+    "size": 8.5,
+    "text": "33"
    },
    {
     "abs_pt": 27.31,
@@ -273,15 +279,9 @@
     "dy": -23.76,
     "size": 8.5,
     "text": "28"
-   },
-   {
-    "abs_pt": 23.73,
-    "dy": -23.73,
-    "size": 8.5,
-    "text": "29"
    }
   ]
  },
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796889490"
 }

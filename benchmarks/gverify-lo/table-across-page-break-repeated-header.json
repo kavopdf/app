@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-6bbl2rwk/table-across-page-break-repeated-header.pdf",
+  "render": "/scratch/tmp/lo-one-vwb02lbe/table-across-page-break-repeated-header.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "44_header_footer"
   ],
-  "engine": "7691733082f4f389",
+  "engine": "6e8d25367905235e",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,7 +52,7 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
+      "render": 3,
       "ok": false,
       "detail": {
         "med_dy": 0.2,
@@ -60,7 +60,8 @@
         "med_dx": 0.6,
         "bad_pages": [
           0,
-          1
+          1,
+          2
         ],
         "runs_matched": 468,
         "pages": [
@@ -81,9 +82,18 @@
             "every_run_out": false,
             "worst_pt": 160.47,
             "worst_over_tolerance": 71.64
+          },
+          {
+            "page": 3,
+            "runs": 37,
+            "n_out": 2,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 13.77,
+            "worst_over_tolerance": 6.15
           }
         ],
-        "n_out": 4,
+        "n_out": 6,
         "out_runs": [
           {
             "abs_pt": 160.47,
@@ -110,14 +120,14 @@
             "text": "Page 1 of 3"
           },
           {
-            "abs_pt": 2.87,
-            "dy": -2.87,
+            "abs_pt": 13.77,
+            "dy": -13.77,
             "size": 6.4,
             "text": "Nirvaan Packaging Industries  \u00b7  stock r"
           },
           {
-            "abs_pt": 2.87,
-            "dy": -2.87,
+            "abs_pt": 13.77,
+            "dy": -13.77,
             "size": 6.4,
             "text": "Page 3 of 3"
           }
@@ -181,7 +191,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -341,5 +351,5 @@
   },
   "document": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-6bbl2rwk/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-vwb02lbe/table-across-page-break-repeated-header.pdf"
 }
