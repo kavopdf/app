@@ -1669,15 +1669,20 @@
   "state": "open"
  },
  "defect-group-big:page-count": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 04:44",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-11 05:22",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-10T23:14Z",
+  "last_attempt": "2026-12-10T23:52Z",
   "state": "open"
  },
  "defect-group-closed:ocr": {
