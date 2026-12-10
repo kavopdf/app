@@ -9060,3 +9060,5 @@
 {"t": 1796929111.8071916, "ist": "00:28:31", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (2 in this pass)"}
 {"t": 1796929141.272281, "ist": "00:29:01", "ev": "beat", "d": "score-slice: scoring, 141 s in"}
 {"t": 1796929158.1935725, "ist": "00:29:18", "ev": "beat", "d": "stage A: 243/243 scored on the patched engine, publishing the table"}
+{"t": 1796929979.374885, "ist": "00:42:59", "ev": "beat", "d": "stage A: patch landed 316ddf9d3, collecting the final numbers"}
+{"t": 1796929979.5166678, "ist": "00:42:59", "ev": "beat", "d": "pending.py: reading the pending gate"}

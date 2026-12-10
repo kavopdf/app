@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "stage A: 243/243 scored on the patched engine, publishing the table",
-  "fixer_doing_since": 1796929158.1936698,
+  "fixer_doing": "stage A: patch landed 316ddf9d3, collecting the final numbers",
+  "fixer_doing_since": 1796929979.374998,
   "fixer_engine_at_claim": "4ec78d7c6",
-  "fixer_last_beat": 1796929158.1936705,
+  "fixer_last_beat": 1796929979.3749986,
   "fixer_started": 1796925295.083175,
   "history": [
     {
