@@ -7806,3 +7806,20 @@
 {"t": 1796905978.198027, "ist": "18:02:58", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796905978.2282085, "ist": "18:02:58", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796905982.0220866, "ist": "18:03:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796905936.02314, "ist": "18:02:16", "ev": "beat", "d": "corpus-slice: 10 of 169 converted"}
+{"t": 1796905937.3911924, "ist": "18:02:17", "ev": "beat", "d": "corpus-slice: 20 of 169 converted"}
+{"t": 1796905975.2869282, "ist": "18:02:55", "ev": "beat", "d": "corpus-slice: 30 of 169 converted"}
+{"t": 1796905975.4711893, "ist": "18:02:55", "ev": "beat", "d": "corpus-slice: 40 of 169 converted"}
+{"t": 1796905975.6487422, "ist": "18:02:55", "ev": "beat", "d": "corpus-slice: 50 of 169 converted"}
+{"t": 1796905975.83617, "ist": "18:02:55", "ev": "beat", "d": "corpus-slice: 60 of 169 converted"}
+{"t": 1796905976.111961, "ist": "18:02:56", "ev": "beat", "d": "corpus-slice: 70 of 169 converted"}
+{"t": 1796905976.3784688, "ist": "18:02:56", "ev": "beat", "d": "corpus-slice: 80 of 169 converted"}
+{"t": 1796905976.6414146, "ist": "18:02:56", "ev": "beat", "d": "corpus-slice: 90 of 169 converted"}
+{"t": 1796905976.9037426, "ist": "18:02:56", "ev": "beat", "d": "corpus-slice: 100 of 169 converted"}
+{"t": 1796905978.7375998, "ist": "18:02:58", "ev": "beat", "d": "corpus-slice: 110 of 169 converted"}
+{"t": 1796905979.5333333, "ist": "18:02:59", "ev": "beat", "d": "corpus-slice: 120 of 169 converted"}
+{"t": 1796905997.047834, "ist": "18:03:17", "ev": "beat", "d": "corpus-slice: 130 of 169 converted"}
+{"t": 1796905997.1033351, "ist": "18:03:17", "ev": "beat", "d": "corpus-slice: 140 of 169 converted"}
+{"t": 1796905997.139947, "ist": "18:03:17", "ev": "beat", "d": "corpus-slice: 150 of 169 converted"}
+{"t": 1796905997.1700618, "ist": "18:03:17", "ev": "beat", "d": "corpus-slice: 160 of 169 converted"}
+{"t": 1796905997.201571, "ist": "18:03:17", "ev": "beat", "d": "corpus-slice: 169 of 169 converted"}
