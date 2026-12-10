@@ -963,11 +963,20 @@ def release(name, force=False):
             _hs = json.loads(__import__("subprocess").run(
                 [sys.executable, os.path.join(HERE, "health.py"), "--json"],
                 capture_output=True, text=True, timeout=60).stdout or "{}")
-            _tstate = (_hs.get("stages", {}).get("txt", {}) or {}).get("state")
+            _tt = _hs.get("stages", {}).get("txt", {}) or {}
+            _tstate = _tt.get("state")
+            _tfresh = bool(_tt.get("current"))
         except Exception:
-            _tstate = None
-        if _tstate and _tstate != "superseded":
-            print("REFUSED: the .txt table is %s, not superseded - this run released without the"
+            _tstate, _tfresh = None, False
+        # THE TEST WAS THE DISPLAY WORD, AND THE DISPLAY WORD IS UNREACHABLE. health.py answers
+        # "moving" whenever any document fails, by design, so `state == "superseded"` can never be
+        # true in a fix phase and this check refused every honest release. It now asks the question
+        # it meant: was the table refreshed after the engine, verify_txt.py and restamp_txt.py last
+        # changed? health.py's `current` is exactly that, and it is stricter than a fresh timestamp
+        # because it compares against the inputs. Measured 10 Dec: age 0.0 h, current true, and the
+        # release was refused anyway.
+        if _tstate and _tstate != "superseded" and not _tfresh:
+            print("REFUSED: the .txt table is %s and not current - this run released without the"
                   % _tstate)
             print("         refresh BASELINE-BRIEF.md section 0 asks for. Refresh it and commit only",
                   " the .txt files, or release with --force and say why.")

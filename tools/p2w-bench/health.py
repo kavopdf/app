@@ -464,6 +464,14 @@ def compute():
     out["stages"]["txt"] = {
         "measured": txt["measured"], "clean": txt["clean"], "failing": txt["failing"],
         "age_h": txt["age_h"], "inputs_age_h": txt["inputs_age_h"],
+        # THE FACT, NOT ONLY THE DISPLAY WORD. `state` below reads "moving" whenever ANY document
+        # fails, because a current measurement of 11 failures is a current measurement OF 11
+        # failures - that is deliberate and stays. But "the table was refreshed after everything
+        # that can change it" is a different fact, and round.py --release-baseline needs THAT one:
+        # it read `state != "superseded"` and so refused every honest release while any document
+        # failed, which is the whole of a fix phase. Measured 10 Dec: the baseline refreshed and
+        # committed the .txt table (age 0.0 h, newer than its inputs) and was still told it had not.
+        "current": bool(txt.get("current", False)),
         "state": ("superseded" if _txt_current else
                   ("moving" if txt["age_h"] < THRESHOLD["txt"] else "stopped"))
                  if txt["measured"] else "never measured"}
