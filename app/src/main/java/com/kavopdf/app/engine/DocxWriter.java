@@ -885,6 +885,49 @@ public final class DocxWriter {
     }
 
     /**
+     * Give up {@code wantTw} of the LAST BODY gap on a page - the gap above the last paragraph that
+     * is not the page's final one.
+     *
+     * <p>Measured 10 Dec on 76_devanagari_table through a real Drive round trip: the surplus sheet
+     * carried the running footer alone and page 1's body already ended at 830.0 of 842.0 pt.
+     * Removing the footer's whole 517-twip gap left 2 pages and a real auto line box on it left 2;
+     * only taking 600 twips out of the last BODY gap gave 1 page.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT. If the gap cannot hold the whole of {@code wantTw} the page is
+     * left exactly as it was written: shaving 297 of the 1209 a page needs changes its bytes and
+     * does not change its page count, which is the trade this rule exists to avoid.
+     *
+     * @return the twips actually given up, or 0 if the gap could not pay.
+     */
+    private static int shaveLastBodyGap(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        java.util.List<Integer> starts = new java.util.ArrayList<>();
+        java.util.List<Integer> vals = new java.util.ArrayList<>();
+        while (m.find()) { starts.add(m.start(1)); vals.add(Integer.parseInt(m.group(1))); }
+        if (starts.size() < 2) return 0;
+        int at = starts.get(starts.size() - 2);
+        int val = vals.get(vals.size() - 2);
+        int tbl = pg.lastIndexOf("</w:tbl>");
+        if (tbl >= 0 && at < tbl) return 0;
+        if (val < wantTw) return 0;
+        pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
+        return wantTw;
+    }
+
+    /**
+     * How much more Google lays than the writer's judged height, in twips, at the fit boundary.
+     *
+     * <p>Measured 10 Dec, not guessed: on 76_devanagari_table the judged height read 931 twips of
+     * SLACK and Google still overflowed the sheet; taking 400 twips of body gap left it at 2 pages
+     * and 600 gave 1. So the boundary is 931 + 600 = 1531. 370_offer_letter read 322 twips of slack
+     * and would have needed 1531 - 322 = 1209, against a 297-twip gap - which is why the arm must
+     * refuse a partial payment rather than shave what it can find.
+     */
+    private static final int GOOGLE_UNDERCOUNT_TW = 1531;
+
+    /**
      * The smallest table growth that is worth giving back out of a footer's gap, in twips.
      *
      * <p>75 pt. Below it the growth is inside the slack a page normally carries and moving the
@@ -1709,6 +1752,31 @@ public final class DocxWriter {
                 autoRewriteTw = autoTw;
             }
 
+            // THE JUDGED HEIGHT UNDER-COUNTS GOOGLE, AND THE LAST BODY GAP PAYS THE DIFFERENCE.
+            //
+            // Measured 10 Dec on 76_devanagari_table: the page's own sum plus the Google excess it
+            // already carries read 931 twips of SLACK, so the page was written with no rewrite, no
+            // squeeze and no shave - and Google answered with a second sheet carrying the running
+            // footer alone. The footer's gap is inert (removing all 517 twips left 2 pages); the
+            // gap above the last BODY line is the one with room in it.
+            //
+            // SCOPED BY WHAT THE GAP CAN PAY, NOT BY THE DOCUMENT. A first arm scoped on the slack
+            // alone (1500) fired on 10 documents and fixed none; shaving what a gap can find,
+            // without the whole debt, changes bytes and not page counts.
+            if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0) {
+                int judgedSlackTw = pageBudgetTw - (writtenTw + googleExtraTwSeen);
+                int wantTw = GOOGLE_UNDERCOUNT_TW - judgedSlackTw;
+                if (judgedSlackTw >= 0 && wantTw > 0) {
+                    int gaveTw = shaveLastBodyGap(pg, wantTw);
+                    if (gaveTw > 0) {
+                        writtenTw -= gaveTw;
+                        if (System.getProperty("p2w.debugFlow") != null) {
+                            System.err.println("BODYGAP slack=" + judgedSlackTw + " want=" + wantTw
+                                    + " gave=" + gaveTw);
+                        }
+                    }
+                }
+            }
             if (writtenTw > pageBudgetTw) {
                 // budget/height first, then corrected by what the pass really wrote, because a
                 // squeezed page also gives up less of its own gap and the two do not scale quite
