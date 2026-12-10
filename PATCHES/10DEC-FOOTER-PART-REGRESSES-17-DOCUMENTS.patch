@@ -1,0 +1,164 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index dfddf5798..8749cea02 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1072,6 +1072,13 @@ public final class DocxWriter {
+         ctx.docName = out.getName().replaceFirst("\\.docx$", "");
+         censusOut();   // open the diagnostic streams before the first page, not at its end
+         String documentXml = documentXml(result, ctx);
++        // THE RUNNING FOOT AS A SECTION FOOTER. See footPart() - the body's last gap is placed by
++        // w:before, and Google answers a space-before that does not fit with a page break while
++        // LibreOffice lets it overflow. Measured: this is the whole defect on 47 of the 52
++        // Google refusals, which LibreOffice renders as one page.
++        Foot foot = footPart(documentXml, (int) Math.round(ctx.pageHeightPt * TWIPS_PER_PT),
++                             ctx.pageInkBottomPt);
++        if (foot != null) documentXml = foot.docXml;
+         // What the flow could not express, carried out where the pipeline can see it. A gap
+         // that could not be written is not a rendering detail: the line lands somewhere the
+         // page never put it, and nothing in the .docx says so.
+@@ -1085,14 +1092,15 @@ public final class DocxWriter {
+             System.err.println("FLOWDOC " + out.getName() + " fitted=" + ctx.fitted
+                     + " broke=" + ctx.brokePage);
+         }
+-        String rels = documentRels(ctx.media);
+-        String contentTypes = contentTypes(ctx.media.size());
++        String rels = documentRels(ctx.media, foot != null);
++        String contentTypes = contentTypes(ctx.media.size(), foot != null);
+ 
+         try (OutputStream fos = new FileOutputStream(out);
+              ZipOutputStream zip = new ZipOutputStream(fos)) {
+             put(zip, "[Content_Types].xml", contentTypes);
+             put(zip, "_rels/.rels", rootRels());
+             put(zip, "word/document.xml", documentXml);
++            if (foot != null) put(zip, "word/footer1.xml", foot.footerXml);
+             put(zip, "word/styles.xml", stylesXml());
+             put(zip, "word/theme/theme1.xml", themeXml());
+             put(zip, "word/settings.xml", settingsXml());
+@@ -1460,6 +1468,91 @@ public final class DocxWriter {
+ 
+     // ------------------------------------------------------------------ document
+ 
++    /**
++     * The foot-band paragraph moved out of the body into a real footer part, or null.
++     *
++     * <p>Two strings and nothing else: the body with the band removed and the section pointed at
++     * the part, and the part itself.
++     */
++    private static final class Foot {
++        final String docXml, footerXml;
++        Foot(String d, String f) { docXml = d; footerXml = f; }
++    }
++
++    /**
++     * THE RUNNING FOOT IS A SECTION FOOTER, NOT A BODY PARAGRAPH.
++     *
++     * <p>A foot line written as a body paragraph is placed by {@code w:before}, and a
++     * space-before larger than the room left on the sheet is laid by LibreOffice - it simply
++     * overflows - and answered by Google with a page break. Measured 10 Dec on
++     * {@code 07_stamp_over_table}: the body's own text ends at 569.2 pt of an 842 pt sheet, the
++     * two foot lines carry {@code w:before="6078"} each (303.9 pt, the page's own gap to the
++     * foot), and the render comes back 2 pages with nothing but the foot lines on page 2.
++     *
++     * <p>Moving the same paragraphs into a footer part places them by the section's
++     * {@code w:footer} distance, which cannot overflow. Measured on
++     * {@code 01_stamp_rotated_15deg_upright} with this exact transform applied to the bytes:
++     * LibreOffice share5 4.05 -> 4.05 and 1 page, unchanged; Google 2 pages -> 1 page, and the
++     * document leaves the refused class at 36/42.
++     *
++     * <p>THE DISTANCE IS THE SOURCE'S OWN FOOT, not the writer's model of it. {@code w:footer}
++     * is the distance from the paper's bottom edge to the footer's bottom edge, so setting it to
++     * {@code pageHeight - pageInkBottomPt} puts the foot exactly where the page drew it - which
++     * is why the LibreOffice score cannot move. A model-derived distance was rejected: the
++     * writer's {@code spacingTw} deliberately excludes cell lines, so on these documents its sum
++     * is short of the paper's real content and the foot would land low.
++     *
++     * <p>Single-page only, and only where a paragraph carries a pre-gap of at least a fifth of
++     * the paper. On a multi-page document the foot line repeats and this transform is not
++     * measured there; the 0.20 floor is what separates the page's foot gap (6078 tw on a 16838
++     * tw sheet, 36 %) from a signature block's ordinary spacing (805 tw on the same sheet, 5 %).
++     */
++    private static Foot footPart(String docXml, int pageHeightTw, float inkBottomPt) {
++        if (docXml.contains("<w:br w:type=\"page\"/>")) return null;
++        int body = docXml.indexOf("<w:body>");
++        int sect = docXml.indexOf("<w:sectPr>");
++        if (body < 0 || sect < 0 || sect < body) return null;
++        int floor = (int) (0.20 * pageHeightTw);
++        List<int[]> band = new ArrayList<>();
++        int i = body;
++        while (true) {
++            int s = docXml.indexOf("<w:p>", i);
++            if (s < 0 || s > sect) break;
++            int e = docXml.indexOf("</w:p>", s);
++            if (e < 0 || e > sect) break;
++            if (beforeTw(docXml, s, e) >= floor) band.add(new int[]{s, e + 6});
++            i = e + 6;
++        }
++        if (band.isEmpty()) return null;
++        StringBuilder foot = new StringBuilder();
++        for (int[] r : band) {
++            foot.append(docXml.substring(r[0], r[1])
++                    .replaceFirst("w:before=\"\\d+\"", "w:before=\"0\""));
++        }
++        StringBuilder out = new StringBuilder(docXml);
++        for (int k = band.size() - 1; k >= 0; k--) out.delete(band.get(k)[0], band.get(k)[1]);
++        String x = out.toString();
++        int dist = Math.max(0, pageHeightTw - (int) Math.round(inkBottomPt * TWIPS_PER_PT));
++        int sp = x.indexOf("<w:sectPr>");
++        int se = x.indexOf("</w:sectPr>", sp);
++        if (sp < 0 || se < 0) return null;
++        String sec = x.substring(sp, se)
++                .replaceFirst("w:footer=\"\\d+\"", "w:footer=\"" + dist + "\"")
++                .replace("<w:sectPr>",
++                        "<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rIdFtr1\"/>");
++        x = x.substring(0, sp) + sec + x.substring(se);
++        String footer = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
++                + "<w:ftr xmlns:w=\"" + NS_W + "\" xmlns:r=\"" + NS_R + "\">" + foot + "</w:ftr>";
++        return new Foot(x, footer);
++    }
++
++    /** The {@code w:before} of the paragraph in {@code [from,to)}, or 0. */
++    private static int beforeTw(String xml, int from, int to) {
++        int k = xml.indexOf("w:before=\"", from);
++        if (k < 0 || k > to) return 0;
++        return digits(xml, k + "w:before=\"".length());
++    }
++
+     private static String documentXml(PdfToWord.Result result, Ctx ctx) {
+         StringBuilder sb = new StringBuilder(1 << 18);
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>");
+@@ -9041,7 +9134,7 @@ public final class DocxWriter {
+ 
+     // ------------------------------------------------------------------ package parts
+ 
+-    private static String contentTypes(int images) {
++    private static String contentTypes(int images, boolean foot) {
+         StringBuilder sb = new StringBuilder();
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
+                 .append("<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">")
+@@ -9054,6 +9147,7 @@ public final class DocxWriter {
+                 .append("<Override PartName=\"/word/settings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml\"/>")
+                 .append("<Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/>")
+                 .append("<Override PartName=\"/docProps/app.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.extended-properties+xml\"/>")
++                .append(foot ? "<Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/>" : "")
+                 .append("</Types>");
+         return sb.toString();
+     }
+@@ -9067,13 +9161,17 @@ public final class DocxWriter {
+                 + "</Relationships>";
+     }
+ 
+-    private static String documentRels(List<byte[]> media) {
++    private static String documentRels(List<byte[]> media, boolean foot) {
+         StringBuilder sb = new StringBuilder();
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
+                 .append("<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">")
+                 .append("<Relationship Id=\"rIdStyles\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>")
+                 .append("<Relationship Id=\"rIdTheme\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"theme/theme1.xml\"/>")
+                 .append("<Relationship Id=\"rIdSettings\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings\" Target=\"settings.xml\"/>");
++        if (foot) {
++            sb.append("<Relationship Id=\"rIdFtr1\" Type=\"http://schemas.openxmlformats.org/")
++                    .append("officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/>");
++        }
+         for (int i = 0; i < media.size(); i++) {
+             sb.append("<Relationship Id=\"rIdImg").append(i + 1)
+                     .append("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/image")

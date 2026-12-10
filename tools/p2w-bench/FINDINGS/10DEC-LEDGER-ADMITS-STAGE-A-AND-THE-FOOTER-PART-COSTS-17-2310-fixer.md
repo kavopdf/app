@@ -1,0 +1,96 @@
+# 10 Dec 2026 (fixer, 21:56-23:10 IST) — the ledger that could not record Stage A, and the footer-part arm measured and refused
+
+**Stage A.** At the claim: `benchmarks/gverify` 52 `page_count_refused`, `benchmarks/gverify-lo`
+9. `gverify.py --report` reads 52 refused, 10 clean of 244. Both counts above zero, so the only row
+kind taken was `[page-count]`. Nothing else was worked.
+
+## 1. Landed: the ledger admits a page-count row while a refusal stands — `b51e73f61`
+
+`skip.py --attempt page-count:406_passport_mrz_page` answered *"not one of the 59 rows the gate is
+waiting on"*. The row is real, it is in `pending.py`, and HARD RULE 0 orders it.
+
+The cause is `snapshot.py`'s frozen watermark: 59 open ids, of which 10 are `page-count`. The other
+42 of the 52 refused documents could not have an attempt recorded at all, so the ledger has no
+honest history of Stage A work and the 19:52 run had to reach for `--force` to write anything down.
+
+The watermark exists to stop a run working outside the queue, which is right for a row a committed
+finding added. A `page-count` row is not that: it is a document whose render drew the wrong number
+of pages, and only a measurement removes it. While either refusal count is above zero, a page-count
+row is admitted; nothing else is. `count_refusals()` reads both stores directly rather than a
+printed count, because the printed count is what drifted before.
+
+Proven in both directions:
+
+    refusals=61  page-count:406_passport_mrz_page  -> admitted, attempt 1/5    (was rc=3)
+    refusals=61  regression:legal-indian-court-03  -> refused, rc=3            (unchanged)
+    refusals=61  regression:350_question_paper     -> attempt 1/5              (frozen row, unchanged)
+    refusals=0   page-count:406_passport_mrz_page  -> refused, rc=3, ledger untouched
+
+No document, score, refusal count or check is touched. `regress.py --check`: PASS, full corpus.
+
+## 2. Measured and refused: the foot band as a real footer part
+
+The last run's `[page-count]` finding named the next arm as "what Google charges for an anchored,
+page-relative drawing". **That hypothesis is refuted first**, on `07_stamp_over_table` (18 anchors,
+all `relativeFrom="page"`, `behindDoc="1"`, `wrapNone`), one Drive round trip each:
+
+| variant | Google page count |
+|:--|:--|
+| as built | 2 (source 1) |
+| all 18 anchor runs stripped | **2** — the anchors are not the charge |
+| the 9 `w:trHeight atLeast=350` rows removed | **2** — the row floor is not the charge |
+| the second foot pre-gap zeroed | **2** |
+| the two foot lines moved into a real footer part | **2** — but see below |
+
+What page 1 actually holds: the body's own text ends at **569.2 pt of an 842 pt sheet**, and page 2
+carries **only** the two foot lines. The foot is two body paragraphs, each carrying its own
+`w:before="6078"` (303.9 pt) on a 16838-tw sheet — 36 % of the paper each, and the same value on
+both, so each foot line is independently bottom-anchored instead of stacking. 6078 tw below a body
+that ends at 569 pt is 873 pt on an 842 pt sheet: the first line is already past the paper.
+
+So the transform was built (`word/footer1.xml` + `footerReference` + `w:footer = pageHeight −
+pageInkBottomPt`, band = a pre-gap of at least 20 % of the paper) and measured on the document the
+relay proved it on:
+
+   01_stamp_rotated_15deg_upright
+     LibreOffice  share5 4.05 -> 4.05, 1 page    (identical)
+     Google       refused (2 pages) -> 1 page, 36/42   (leaves the refused class)
+
+That is a real close, and it reproduces the relay's number. **It is not landable.** Built into the
+engine and converted over the full corpus, the transform fires on **114 of 244 documents** — far
+wider than the 52 refused — because the footer's height is taken out of the text area, and on a
+document whose body is already tall that pushes it over:
+
+    benchmarks/gate.py --budget 240  (244 of 243 measured, engine ed3dc2ee24d53e6d)
+      REGRESSION: 8 document(s) worse than baseline
+
+    regress.py --check: docx 17 REGRESSION(S)
+      63_three_column_brochure            0.00 -> 93.83
+      393_spectrum_peak_table             0.01 -> 25.37
+      07_stamp_over_table                 2.70 -> 79.16
+      361_product_catalogue_grid          0.00 ->  2.85
+      371_experience_certificate          0.00 ->  2.65
+      302_radiology_report                1.75 ->  7.83
+      374_org_chart                       5.82 -> 13.63
+      annual-review-2col-uneven-columns  38.98 -> 48.21
+      (and 9 more)
+
+Reverted: engine restored to `807d2127417fe090`, 244 reconverted, `regress.py --check` PASS, and 0
+docx carry a footer part. The change is saved as
+`PATCHES/10DEC-FOOTER-PART-REGRESSES-17-DOCUMENTS.patch` with the numbers above.
+
+**Why it helps one document and wrecks others.** Moving the foot out of the body removes its
+pre-gap from the flow, which is what closes `01_stamp_rotated_15deg_upright`. But the section's
+footer band is then subtracted from the text area, and the engine writes `w:pgMar` with **zero**
+margins, so the footer band is taken out of a text area that was already the whole page. The next
+attempt must set the section's bottom margin to at least the footer's own height when it takes the
+foot out, or scope the transform to the documents where the body plus the band still fits — and
+measure that guard on the full corpus, not on the one document it was proved on.
+
+## 3. What remains, unchanged
+
+Google 52 refused, LibreOffice 9. 47 of the 52 are Google-only: LibreOffice renders them as one
+page. On `07_stamp_over_table` the footer-part arm does not close the refusal even in principle —
+page 2 is empty except the repeated foot — so the residual charge there is the **cell line drift**
+the relay quantified (`w:before + natural line` laid by Google inside a cell, the hairline charged
+by the model), which no footer construct addresses.
