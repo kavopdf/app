@@ -1,19 +1,277 @@
 {
  "name": "73_marksheet_subject_marks_grade",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:08:22",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 56,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:08:46",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
  ],
- "export": "73_marksheet_subject_marks_grade.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 29.0,
+  "worst_dy": 192.2,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 64,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 64,
+    "n_out": 55,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 192.24,
+    "worst_over_tolerance": 61.03
+   }
+  ],
+  "n_out": 55,
+  "out_runs": [
+   {
+    "abs_pt": 192.24,
+    "dy": 192.24,
+    "size": 9.0,
+    "text": "PASS"
+   },
+   {
+    "abs_pt": 117.09,
+    "dy": 117.09,
+    "size": 9.0,
+    "text": "100"
+   },
+   {
+    "abs_pt": 110.19,
+    "dy": 110.19,
+    "size": 9.0,
+    "text": "PASS"
+   },
+   {
+    "abs_pt": 97.24,
+    "dy": 97.24,
+    "size": 9.0,
+    "text": "50"
+   },
+   {
+    "abs_pt": 85.14,
+    "dy": 85.14,
+    "size": 9.0,
+    "text": "A"
+   },
+   {
+    "abs_pt": 59.24,
+    "dy": 59.24,
+    "size": 9.0,
+    "text": "BCO-408"
+   },
+   {
+    "abs_pt": 59.24,
+    "dy": 59.24,
+    "size": 9.0,
+    "text": "Value Education (compulsory)"
+   },
+   {
+    "abs_pt": 59.24,
+    "dy": 59.24,
+    "size": 9.0,
+    "text": "41"
+   },
+   {
+    "abs_pt": 59.24,
+    "dy": 59.24,
+    "size": 9.0,
+    "text": "B+"
+   },
+   {
+    "abs_pt": 57.81,
+    "dy": 57.81,
+    "size": 9.0,
+    "text": "Controller of Examinations"
+   },
+   {
+    "abs_pt": 57.81,
+    "dy": 57.81,
+    "size": 9.0,
+    "text": "Registrar (Evaluation)"
+   },
+   {
+    "abs_pt": 55.76,
+    "dy": 55.76,
+    "size": 8.0,
+    "text": "The marksheet has no drawn rules\u037e subjec"
+   },
+   {
+    "abs_pt": 55.54,
+    "dy": 55.54,
+    "size": 9.0,
+    "text": "Total: 600 marks      Secured: 436 marks"
+   },
+   {
+    "abs_pt": 53.19,
+    "dy": 53.19,
+    "size": 9.0,
+    "text": "BCO-407"
+   },
+   {
+    "abs_pt": 53.19,
+    "dy": 53.19,
+    "size": 9.0,
+    "text": "Environmental Studies (compulsory)"
+   },
+   {
+    "abs_pt": 53.19,
+    "dy": 53.19,
+    "size": 9.0,
+    "text": "50"
+   },
+   {
+    "abs_pt": 53.19,
+    "dy": 53.19,
+    "size": 9.0,
+    "text": "34"
+   },
+   {
+    "abs_pt": 53.19,
+    "dy": 53.19,
+    "size": 9.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 47.14,
+    "dy": 47.14,
+    "size": 9.0,
+    "text": "BCO-406"
+   },
+   {
+    "abs_pt": 47.14,
+    "dy": 47.14,
+    "size": 9.0,
+    "text": "Computer Applications in Business"
+   },
+   {
+    "abs_pt": 47.14,
+    "dy": 47.14,
+    "size": 9.0,
+    "text": "39"
+   },
+   {
+    "abs_pt": 41.09,
+    "dy": 41.09,
+    "size": 9.0,
+    "text": "BCO-405"
+   },
+   {
+    "abs_pt": 41.09,
+    "dy": 41.09,
+    "size": 9.0,
+    "text": "Business Law"
+   },
+   {
+    "abs_pt": 41.09,
+    "dy": 41.09,
+    "size": 9.0,
+    "text": "47"
+   },
+   {
+    "abs_pt": 41.09,
+    "dy": 41.09,
+    "size": 9.0,
+    "text": "D"
+   },
+   {
+    "abs_pt": 35.04,
+    "dy": 35.04,
+    "size": 9.0,
+    "text": "BCO-404"
+   },
+   {
+    "abs_pt": 35.04,
+    "dy": 35.04,
+    "size": 9.0,
+    "text": "Cost and Management Accounting"
+   },
+   {
+    "abs_pt": 35.04,
+    "dy": 35.04,
+    "size": 9.0,
+    "text": "100"
+   },
+   {
+    "abs_pt": 35.04,
+    "dy": 35.04,
+    "size": 9.0,
+    "text": "81"
+   },
+   {
+    "abs_pt": 29.0,
+    "dy": 29.0,
+    "size": 9.0,
+    "text": "BCO-403"
+   },
+   {
+    "abs_pt": 29.0,
+    "dy": 29.0,
+    "size": 9.0,
+    "text": "Income Tax Law and Practice"
+   },
+   {
+    "abs_pt": 29.0,
+    "dy": 29.0,
+    "size": 9.0,
+    "text": "58"
+   },
+   {
+    "abs_pt": 29.0,
+    "dy": 29.0,
+    "size": 9.0,
+    "text": "C"
+   },
+   {
+    "abs_pt": 28.01,
+    "dy": -28.01,
+    "size": 8.0,
+    "text": "KSOU  \u2022  Statement of marks  \u2022  June 202"
+   },
+   {
+    "abs_pt": 28.01,
+    "dy": -28.01,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 22.95,
+    "dy": 22.95,
+    "size": 9.0,
+    "text": "BCO-402"
+   },
+   {
+    "abs_pt": 22.95,
+    "dy": 22.95,
+    "size": 9.0,
+    "text": "Business Statistics"
+   },
+   {
+    "abs_pt": 22.95,
+    "dy": 22.95,
+    "size": 9.0,
+    "text": "64"
+   },
+   {
+    "abs_pt": 22.95,
+    "dy": 22.95,
+    "size": 9.0,
+    "text": "B"
+   },
+   {
+    "abs_pt": 16.9,
+    "dy": 16.9,
+    "size": 9.0,
+    "text": "BCO-401"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

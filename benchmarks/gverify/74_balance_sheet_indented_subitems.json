@@ -1,19 +1,277 @@
 {
  "name": "74_balance_sheet_indented_subitems",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:08:22",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 71,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:08:46",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
  ],
- "export": "74_balance_sheet_indented_subitems.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 18.0,
+  "worst_dy": 57.5,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 54,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 54,
+    "n_out": 51,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 57.47,
+    "worst_over_tolerance": 19.32
+   }
+  ],
+  "n_out": 51,
+  "out_runs": [
+   {
+    "abs_pt": 57.47,
+    "dy": 57.47,
+    "size": 8.5,
+    "text": "Chartered Accountants"
+   },
+   {
+    "abs_pt": 56.53,
+    "dy": 56.53,
+    "size": 9.0,
+    "text": "S. Prakash, Partner"
+   },
+   {
+    "abs_pt": 56.53,
+    "dy": 56.53,
+    "size": 9.0,
+    "text": "Vijaya Prakash and Associates"
+   },
+   {
+    "abs_pt": 54.59,
+    "dy": 54.59,
+    "size": 8.7,
+    "text": "                 TOTAL"
+   },
+   {
+    "abs_pt": 54.59,
+    "dy": 54.59,
+    "size": 8.7,
+    "text": "1,09,65,610.00"
+   },
+   {
+    "abs_pt": 54.59,
+    "dy": 54.59,
+    "size": 8.7,
+    "text": "1,04,83,180.00"
+   },
+   {
+    "abs_pt": 53.45,
+    "dy": 53.45,
+    "size": 9.0,
+    "text": "For KAVERI TEXTILES"
+   },
+   {
+    "abs_pt": 53.45,
+    "dy": 53.45,
+    "size": 9.0,
+    "text": "As per our report of even date"
+   },
+   {
+    "abs_pt": 53.31,
+    "dy": 53.31,
+    "size": 8.7,
+    "text": "                 Provision for gratuity"
+   },
+   {
+    "abs_pt": 53.31,
+    "dy": 53.31,
+    "size": 8.7,
+    "text": "74,000.00"
+   },
+   {
+    "abs_pt": 53.31,
+    "dy": 53.31,
+    "size": 8.7,
+    "text": "57,600.00"
+   },
+   {
+    "abs_pt": 51.4,
+    "dy": 51.4,
+    "size": 8.0,
+    "text": "Sub-items are indented by fixed amounts,"
+   },
+   {
+    "abs_pt": 51.4,
+    "dy": 51.4,
+    "size": 8.0,
+    "text": "that has no rule beside it. Indentation "
+   },
+   {
+    "abs_pt": 47.44,
+    "dy": 47.44,
+    "size": 8.7,
+    "text": "                 Provision for taxation"
+   },
+   {
+    "abs_pt": 47.44,
+    "dy": 47.44,
+    "size": 8.7,
+    "text": "2,10,000.00"
+   },
+   {
+    "abs_pt": 47.44,
+    "dy": 47.44,
+    "size": 8.7,
+    "text": "1,84,000.00"
+   },
+   {
+    "abs_pt": 41.57,
+    "dy": 41.57,
+    "size": 8.7,
+    "text": "        (c)  Short term provisions"
+   },
+   {
+    "abs_pt": 41.57,
+    "dy": 41.57,
+    "size": 8.7,
+    "text": "2,84,000.00"
+   },
+   {
+    "abs_pt": 41.57,
+    "dy": 41.57,
+    "size": 8.7,
+    "text": "2,41,600.00"
+   },
+   {
+    "abs_pt": 35.72,
+    "dy": -35.72,
+    "size": 8.0,
+    "text": "Kaveri Textiles  \u2022  Balance sheet 31-03-"
+   },
+   {
+    "abs_pt": 35.72,
+    "dy": -35.72,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 35.69,
+    "dy": 35.69,
+    "size": 8.7,
+    "text": "        (b)  Other current liabilities"
+   },
+   {
+    "abs_pt": 35.69,
+    "dy": 35.69,
+    "size": 8.7,
+    "text": "4,18,400.00"
+   },
+   {
+    "abs_pt": 35.69,
+    "dy": 35.69,
+    "size": 8.7,
+    "text": "3,92,100.00"
+   },
+   {
+    "abs_pt": 29.82,
+    "dy": 29.82,
+    "size": 8.7,
+    "text": "        (a)  Trade payables"
+   },
+   {
+    "abs_pt": 29.82,
+    "dy": 29.82,
+    "size": 8.7,
+    "text": "18,42,600.00"
+   },
+   {
+    "abs_pt": 29.82,
+    "dy": 29.82,
+    "size": 8.7,
+    "text": "16,84,200.00"
+   },
+   {
+    "abs_pt": 18.79,
+    "dy": 18.79,
+    "size": 9.0,
+    "text": "3.  Current liabilities"
+   },
+   {
+    "abs_pt": 17.99,
+    "dy": 17.99,
+    "size": 8.7,
+    "text": "        (b)  Deferred tax liability"
+   },
+   {
+    "abs_pt": 17.99,
+    "dy": 17.99,
+    "size": 8.7,
+    "text": "1,84,200.00"
+   },
+   {
+    "abs_pt": 17.99,
+    "dy": 17.99,
+    "size": 8.7,
+    "text": "1,62,400.00"
+   },
+   {
+    "abs_pt": 15.34,
+    "dy": 15.34,
+    "size": 8.7,
+    "text": "                 Surplus in statement of"
+   },
+   {
+    "abs_pt": 15.34,
+    "dy": 15.34,
+    "size": 8.7,
+    "text": "34,86,410.00"
+   },
+   {
+    "abs_pt": 15.34,
+    "dy": 15.34,
+    "size": 8.7,
+    "text": "28,12,880.00"
+   },
+   {
+    "abs_pt": 14.56,
+    "dy": 14.56,
+    "size": 8.7,
+    "text": "        (a)  Long term borrowings"
+   },
+   {
+    "abs_pt": 14.56,
+    "dy": 14.56,
+    "size": 8.7,
+    "text": "24,50,000.00"
+   },
+   {
+    "abs_pt": 14.56,
+    "dy": 14.56,
+    "size": 8.7,
+    "text": "28,90,000.00"
+   },
+   {
+    "abs_pt": 14.07,
+    "dy": 14.07,
+    "size": 8.7,
+    "text": "                 General reserve"
+   },
+   {
+    "abs_pt": 14.07,
+    "dy": 14.07,
+    "size": 8.7,
+    "text": "8,00,000.00"
+   },
+   {
+    "abs_pt": 14.07,
+    "dy": 14.07,
+    "size": 8.7,
+    "text": "8,00,000.00"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

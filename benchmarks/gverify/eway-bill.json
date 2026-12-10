@@ -1,19 +1,277 @@
 {
  "name": "eway-bill",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:08:34",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 62,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:09:04",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "25_invisible_text"
  ],
- "export": "eway-bill.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 64.1,
+  "worst_dy": 173.7,
+  "med_dx": 0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 129,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 129,
+    "n_out": 127,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 173.72,
+    "worst_over_tolerance": 68.94
+   }
+  ],
+  "n_out": 127,
+  "out_runs": [
+   {
+    "abs_pt": 173.72,
+    "dy": 173.72,
+    "size": 7.2,
+    "text": "Regular"
+   },
+   {
+    "abs_pt": 162.53,
+    "dy": 162.53,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 162.53,
+    "dy": 162.53,
+    "size": 7.0,
+    "text": "18%"
+   },
+   {
+    "abs_pt": 125.23,
+    "dy": 125.23,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 125.23,
+    "dy": 125.23,
+    "size": 7.0,
+    "text": "18%"
+   },
+   {
+    "abs_pt": 121.3,
+    "dy": -121.3,
+    "size": 6.4,
+    "text": "e-Way bill 3410 2288 4471  \u00b7  generated "
+   },
+   {
+    "abs_pt": 121.3,
+    "dy": -121.3,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 88.33,
+    "dy": 88.33,
+    "size": 7.0,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 88.33,
+    "dy": 88.33,
+    "size": 7.0,
+    "text": "18%"
+   },
+   {
+    "abs_pt": 79.22,
+    "dy": 79.22,
+    "size": 7.2,
+    "text": "1,87,450.00"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "Solenoid Valve 1/2 inch, 24V DC"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "8481"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "57,500.00"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "5,175.00"
+   },
+   {
+    "abs_pt": 70.53,
+    "dy": 70.53,
+    "size": 7.0,
+    "text": "5,175.00"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "Pressure Gauge 0-16 bar, 63mm dial"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "9026"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "40"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "49,600.00"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "4,464.00"
+   },
+   {
+    "abs_pt": 70.03,
+    "dy": 70.03,
+    "size": 7.0,
+    "text": "4,464.00"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "MCB 32A, single pole, C-curve"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "8536"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "60"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "16,080.00"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "1,447.20"
+   },
+   {
+    "abs_pt": 69.93,
+    "dy": 69.93,
+    "size": 7.0,
+    "text": "1,447.20"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "4010"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "80"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "17,160.00"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "1,544.40"
+   },
+   {
+    "abs_pt": 69.43,
+    "dy": 69.43,
+    "size": 7.0,
+    "text": "1,544.40"
+   },
+   {
+    "abs_pt": 69.13,
+    "dy": 69.13,
+    "size": 7.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 69.13,
+    "dy": 69.13,
+    "size": 7.0,
+    "text": "Bearing 6205 ZZ, sealed"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

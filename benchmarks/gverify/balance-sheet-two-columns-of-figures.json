@@ -1,19 +1,278 @@
 {
  "name": "balance-sheet-two-columns-of-figures",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:08:27",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 9,
-   "chars": 41,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:08:52",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "60_text_column_right_edge"
  ],
- "export": "balance-sheet-two-columns-of-figures.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 78.3,
+  "worst_dy": 145.6,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 94,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 94,
+    "n_out": 92,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 145.58,
+    "worst_over_tolerance": 61.17
+   }
+  ],
+  "n_out": 92,
+  "out_runs": [
+   {
+    "abs_pt": 145.58,
+    "dy": 145.58,
+    "size": 6.8,
+    "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
+   },
+   {
+    "abs_pt": 145.58,
+    "dy": 145.58,
+    "size": 6.8,
+    "text": "V. Ranganathan, Chairman  \u00b7  S. Meenaksh"
+   },
+   {
+    "abs_pt": 140.0,
+    "dy": 140.0,
+    "size": 7.4,
+    "text": "For R. Subramanian & Co."
+   },
+   {
+    "abs_pt": 140.0,
+    "dy": 140.0,
+    "size": 7.4,
+    "text": "For and on behalf of the Board"
+   },
+   {
+    "abs_pt": 138.81,
+    "dy": 138.81,
+    "size": 7.8,
+    "text": "Total assets"
+   },
+   {
+    "abs_pt": 138.81,
+    "dy": 138.81,
+    "size": 7.8,
+    "text": "1,755.13"
+   },
+   {
+    "abs_pt": 138.81,
+    "dy": 138.81,
+    "size": 7.8,
+    "text": "1,677.68"
+   },
+   {
+    "abs_pt": 136.45,
+    "dy": 136.45,
+    "size": 6.8,
+    "text": "Significant accounting policies and note"
+   },
+   {
+    "abs_pt": 136.34,
+    "dy": 136.34,
+    "size": 7.0,
+    "text": "As per our report of even date attached."
+   },
+   {
+    "abs_pt": 130.74,
+    "dy": 130.74,
+    "size": 7.8,
+    "text": "    Assets held for sale"
+   },
+   {
+    "abs_pt": 130.74,
+    "dy": 130.74,
+    "size": 7.8,
+    "text": "33.00"
+   },
+   {
+    "abs_pt": 130.74,
+    "dy": 130.74,
+    "size": 7.8,
+    "text": "66.28"
+   },
+   {
+    "abs_pt": 130.34,
+    "dy": 130.34,
+    "size": 7.8,
+    "text": "Total equity and liabilities"
+   },
+   {
+    "abs_pt": 130.34,
+    "dy": 130.34,
+    "size": 7.8,
+    "text": "1,755.13"
+   },
+   {
+    "abs_pt": 130.34,
+    "dy": 130.34,
+    "size": 7.8,
+    "text": "1,677.68"
+   },
+   {
+    "abs_pt": 122.66,
+    "dy": 122.66,
+    "size": 7.8,
+    "text": "    Other current assets"
+   },
+   {
+    "abs_pt": 122.66,
+    "dy": 122.66,
+    "size": 7.8,
+    "text": "47.20"
+   },
+   {
+    "abs_pt": 122.66,
+    "dy": 122.66,
+    "size": 7.8,
+    "text": "42.15"
+   },
+   {
+    "abs_pt": 122.26,
+    "dy": 122.26,
+    "size": 7.8,
+    "text": "    Current tax liabilities"
+   },
+   {
+    "abs_pt": 122.26,
+    "dy": 122.26,
+    "size": 7.8,
+    "text": "12.44"
+   },
+   {
+    "abs_pt": 122.26,
+    "dy": 122.26,
+    "size": 7.8,
+    "text": "9.88"
+   },
+   {
+    "abs_pt": 114.59,
+    "dy": 114.59,
+    "size": 7.8,
+    "text": "    Loans and other financial assets"
+   },
+   {
+    "abs_pt": 114.59,
+    "dy": 114.59,
+    "size": 7.8,
+    "text": "38.10"
+   },
+   {
+    "abs_pt": 114.59,
+    "dy": 114.59,
+    "size": 7.8,
+    "text": "41.66"
+   },
+   {
+    "abs_pt": 114.19,
+    "dy": 114.19,
+    "size": 7.8,
+    "text": "    Provisions"
+   },
+   {
+    "abs_pt": 114.19,
+    "dy": 114.19,
+    "size": 7.8,
+    "text": "31.05"
+   },
+   {
+    "abs_pt": 114.19,
+    "dy": 114.19,
+    "size": 7.8,
+    "text": "28.61"
+   },
+   {
+    "abs_pt": 106.51,
+    "dy": 106.51,
+    "size": 7.8,
+    "text": "    Cash and cash equivalents"
+   },
+   {
+    "abs_pt": 106.51,
+    "dy": 106.51,
+    "size": 7.8,
+    "text": "92.55"
+   },
+   {
+    "abs_pt": 106.51,
+    "dy": 106.51,
+    "size": 7.8,
+    "text": "74.28"
+   },
+   {
+    "abs_pt": 106.11,
+    "dy": 106.11,
+    "size": 7.8,
+    "text": "    Other current liabilities"
+   },
+   {
+    "abs_pt": 106.11,
+    "dy": 106.11,
+    "size": 7.8,
+    "text": "94.16"
+   },
+   {
+    "abs_pt": 106.11,
+    "dy": 106.11,
+    "size": 7.8,
+    "text": "88.72"
+   },
+   {
+    "abs_pt": 98.44,
+    "dy": 98.44,
+    "size": 7.8,
+    "text": "    Trade receivables"
+   },
+   {
+    "abs_pt": 98.44,
+    "dy": 98.44,
+    "size": 7.8,
+    "text": "268.40"
+   },
+   {
+    "abs_pt": 98.44,
+    "dy": 98.44,
+    "size": 7.8,
+    "text": "251.06"
+   },
+   {
+    "abs_pt": 98.04,
+    "dy": 98.04,
+    "size": 7.8,
+    "text": "    Trade payables"
+   },
+   {
+    "abs_pt": 98.04,
+    "dy": 98.04,
+    "size": 7.8,
+    "text": "236.88"
+   },
+   {
+    "abs_pt": 98.04,
+    "dy": 98.04,
+    "size": 7.8,
+    "text": "209.34"
+   },
+   {
+    "abs_pt": 90.37,
+    "dy": 90.37,
+    "size": 7.8,
+    "text": "    Inventories"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

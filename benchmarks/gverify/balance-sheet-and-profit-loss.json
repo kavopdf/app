@@ -1,19 +1,287 @@
 {
  "name": "balance-sheet-and-profit-loss",
- "status": "page_count_refused",
- "pages": 3,
- "want": 2,
- "at": "2026-12-10T02:08:26",
- "extra_pages": [
-  {
-   "page": 3,
-   "words": 227,
-   "chars": 1177,
-   "drawings": 29,
-   "images": 2
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:08:52",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
  ],
- "export": "balance-sheet-and-profit-loss.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": -8.4,
+  "worst_dy": 178.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 172,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 85,
+    "n_out": 83,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 172.39,
+    "worst_over_tolerance": 76.96
+   },
+   {
+    "page": 2,
+    "runs": 87,
+    "n_out": 86,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 178.36,
+    "worst_over_tolerance": 79.63
+   }
+  ],
+  "n_out": 169,
+  "out_runs": [
+   {
+    "abs_pt": 178.36,
+    "dy": -178.36,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 178.36,
+    "dy": -178.36,
+    "size": 6.4,
+    "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 172.39,
+    "dy": -172.39,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 172.39,
+    "dy": -172.39,
+    "size": 6.4,
+    "text": "Page 1 of 2"
+   },
+   {
+    "abs_pt": 43.64,
+    "dy": 43.64,
+    "size": 7.2,
+    "text": "11"
+   },
+   {
+    "abs_pt": 40.01,
+    "dy": -40.01,
+    "size": 7.2,
+    "text": "19"
+   },
+   {
+    "abs_pt": 37.04,
+    "dy": -37.04,
+    "size": 12.0,
+    "text": "ORBIT POLYMERS PVT. LTD."
+   },
+   {
+    "abs_pt": 35.87,
+    "dy": -35.87,
+    "size": 11.0,
+    "text": "Statement of Profit and Loss for the yea"
+   },
+   {
+    "abs_pt": 35.57,
+    "dy": -35.57,
+    "size": 6.8,
+    "text": "Table 2. Statement of profit and loss"
+   },
+   {
+    "abs_pt": 34.81,
+    "dy": -34.81,
+    "size": 6.4,
+    "text": "CIN U25209PN2011PTC140882  \u00b7  GSTIN 27AA"
+   },
+   {
+    "abs_pt": 33.51,
+    "dy": -33.51,
+    "size": 7.2,
+    "text": "24"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "    Total"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "5,398.33"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "5,077.19"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "    (d) Other current assets"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "16"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "94.38"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "90.95"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "    (c) Cash and cash equivalents"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "15"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "192.55"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "174.28"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "    (b) Trade receivables"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "14"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "1,268.40"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "1,051.06"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "    (a) Inventories"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "13"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "1,486.16"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "1,301.44"
+   },
+   {
+    "abs_pt": 26.49,
+    "dy": 26.49,
+    "size": 7.2,
+    "text": "2.  Current assets"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "    (c) Intangible assets"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "12"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "26.12"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "31.44"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 7.2,
+    "text": "    (b) Capital work in progress"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 7.2,
+    "text": "188.44"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 7.2,
+    "text": "141.12"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "Note"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

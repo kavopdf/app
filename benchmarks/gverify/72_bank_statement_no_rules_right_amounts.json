@@ -1,19 +1,277 @@
 {
  "name": "72_bank_statement_no_rules_right_amounts",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:08:22",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 79,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:08:46",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
  ],
- "export": "72_bank_statement_no_rules_right_amounts.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 27.1,
+  "worst_dy": 132.7,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 80,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 80,
+    "n_out": 75,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 132.66,
+    "worst_over_tolerance": 47.38
+   }
+  ],
+  "n_out": 75,
+  "out_runs": [
+   {
+    "abs_pt": 132.66,
+    "dy": -132.66,
+    "size": 8.0,
+    "text": "Nagar Urban Co-operative Bank  \u2022  Curren"
+   },
+   {
+    "abs_pt": 132.66,
+    "dy": -132.66,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 56.25,
+    "dy": 56.25,
+    "size": 8.6,
+    "text": "10,53,042.55"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": 39.25,
+    "size": 8.6,
+    "text": "30-06-2025"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": 39.25,
+    "size": 8.6,
+    "text": "Closing balance"
+   },
+   {
+    "abs_pt": 37.97,
+    "dy": 37.97,
+    "size": 8.6,
+    "text": "25-06-2025"
+   },
+   {
+    "abs_pt": 37.97,
+    "dy": 37.97,
+    "size": 8.6,
+    "text": "RTGS CR \u2014 Sree Balaji Electricals"
+   },
+   {
+    "abs_pt": 37.97,
+    "dy": 37.97,
+    "size": 8.6,
+    "text": "1,42,000.00"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 8.6,
+    "text": "18-06-2025"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 8.6,
+    "text": "Processing fee \u2014 cheque return"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 8.6,
+    "text": "590.00"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 8.6,
+    "text": "9,11,042.55"
+   },
+   {
+    "abs_pt": 36.05,
+    "dy": 36.05,
+    "size": 8.0,
+    "text": "Statement of account without drawn rules"
+   },
+   {
+    "abs_pt": 35.82,
+    "dy": 35.82,
+    "size": 8.6,
+    "text": "Total debits: Rs. 7,32,410.00      Total"
+   },
+   {
+    "abs_pt": 35.42,
+    "dy": 35.42,
+    "size": 8.6,
+    "text": "11-06-2025"
+   },
+   {
+    "abs_pt": 35.42,
+    "dy": 35.42,
+    "size": 8.6,
+    "text": "Cheque 447107 \u2014 Anand Traders"
+   },
+   {
+    "abs_pt": 35.42,
+    "dy": 35.42,
+    "size": 8.6,
+    "text": "88,240.00"
+   },
+   {
+    "abs_pt": 35.42,
+    "dy": 35.42,
+    "size": 8.6,
+    "text": "9,11,632.55"
+   },
+   {
+    "abs_pt": 34.15,
+    "dy": 34.15,
+    "size": 8.6,
+    "text": "04-06-2025"
+   },
+   {
+    "abs_pt": 34.15,
+    "dy": 34.15,
+    "size": 8.6,
+    "text": "NEFT CR \u2014 Sri Lakshmi Fabrics"
+   },
+   {
+    "abs_pt": 34.15,
+    "dy": 34.15,
+    "size": 8.6,
+    "text": "2,50,000.00"
+   },
+   {
+    "abs_pt": 34.15,
+    "dy": 34.15,
+    "size": 8.6,
+    "text": "9,99,872.55"
+   },
+   {
+    "abs_pt": 32.88,
+    "dy": 32.88,
+    "size": 8.6,
+    "text": "27-05-2025"
+   },
+   {
+    "abs_pt": 32.88,
+    "dy": 32.88,
+    "size": 8.6,
+    "text": "Cheque 447106 \u2014 Karnataka Power Transmis"
+   },
+   {
+    "abs_pt": 32.88,
+    "dy": 32.88,
+    "size": 8.6,
+    "text": "1,12,480.00"
+   },
+   {
+    "abs_pt": 32.88,
+    "dy": 32.88,
+    "size": 8.6,
+    "text": "7,49,872.55"
+   },
+   {
+    "abs_pt": 31.6,
+    "dy": 31.6,
+    "size": 8.6,
+    "text": "21-05-2025"
+   },
+   {
+    "abs_pt": 31.6,
+    "dy": 31.6,
+    "size": 8.6,
+    "text": "RTGS CR \u2014 Kaveri Grameena Bank"
+   },
+   {
+    "abs_pt": 31.6,
+    "dy": 31.6,
+    "size": 8.6,
+    "text": "1,00,000.00"
+   },
+   {
+    "abs_pt": 31.6,
+    "dy": 31.6,
+    "size": 8.6,
+    "text": "8,62,352.55"
+   },
+   {
+    "abs_pt": 30.33,
+    "dy": 30.33,
+    "size": 8.6,
+    "text": "14-05-2025"
+   },
+   {
+    "abs_pt": 30.33,
+    "dy": 30.33,
+    "size": 8.6,
+    "text": "Cheque 447105 \u2014 Vijaya Prakash and Assoc"
+   },
+   {
+    "abs_pt": 30.33,
+    "dy": 30.33,
+    "size": 8.6,
+    "text": "35,400.00"
+   },
+   {
+    "abs_pt": 30.33,
+    "dy": 30.33,
+    "size": 8.6,
+    "text": "7,62,352.55"
+   },
+   {
+    "abs_pt": 29.05,
+    "dy": 29.05,
+    "size": 8.6,
+    "text": "09-05-2025"
+   },
+   {
+    "abs_pt": 29.05,
+    "dy": 29.05,
+    "size": 8.6,
+    "text": "Interest credit \u2014 OD account"
+   },
+   {
+    "abs_pt": 29.05,
+    "dy": 29.05,
+    "size": 8.6,
+    "text": "6,842.00"
+   },
+   {
+    "abs_pt": 29.05,
+    "dy": 29.05,
+    "size": 8.6,
+    "text": "7,97,752.55"
+   },
+   {
+    "abs_pt": 27.78,
+    "dy": 27.78,
+    "size": 8.6,
+    "text": "02-05-2025"
+   },
+   {
+    "abs_pt": 27.78,
+    "dy": 27.78,
+    "size": 8.6,
+    "text": "Cheque 447104 \u2014 Bharat Agencies"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

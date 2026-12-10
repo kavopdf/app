@@ -2,7 +2,7 @@
  "name": "invoice-line-items-qty-rate-amount",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T01:13:34",
+ "at": "2026-12-10T05:09:12",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,8 +10,8 @@
   "23_line_pitch"
  ],
  "displacement": {
-  "med_dy": 36.7,
-  "worst_dy": 75.0,
+  "med_dy": 36.5,
+  "worst_dy": 74.8,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,254 +24,254 @@
     "n_out": 78,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 74.99,
-    "worst_over_tolerance": 28.19
+    "worst_pt": 74.81,
+    "worst_over_tolerance": 28.12
    }
   ],
   "n_out": 78,
   "out_runs": [
    {
-    "abs_pt": 74.99,
-    "dy": 74.99,
+    "abs_pt": 74.81,
+    "dy": 74.81,
     "size": 7.6,
     "text": "100"
    },
    {
-    "abs_pt": 73.51,
-    "dy": 73.51,
+    "abs_pt": 73.34,
+    "dy": 73.34,
     "size": 7.6,
     "text": "7318"
    },
    {
-    "abs_pt": 63.83,
-    "dy": 63.83,
+    "abs_pt": 63.66,
+    "dy": 63.66,
     "size": 7.6,
     "text": "34,961.62"
    },
    {
-    "abs_pt": 60.41,
-    "dy": 60.41,
+    "abs_pt": 60.23,
+    "dy": 60.23,
     "size": 7.6,
     "text": "250"
    },
    {
-    "abs_pt": 46.71,
-    "dy": 46.71,
+    "abs_pt": 52.76,
+    "dy": -52.76,
+    "size": 6.6,
+    "text": "This is a computer generated invoice."
+   },
+   {
+    "abs_pt": 52.76,
+    "dy": -52.76,
+    "size": 6.6,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 46.53,
+    "dy": 46.53,
     "size": 7.6,
     "text": "Total"
    },
    {
-    "abs_pt": 46.71,
-    "dy": 46.71,
+    "abs_pt": 46.53,
+    "dy": 46.53,
     "size": 7.6,
     "text": "4,58,385.74"
    },
    {
-    "abs_pt": 45.43,
-    "dy": 45.43,
+    "abs_pt": 45.26,
+    "dy": 45.26,
     "size": 7.6,
     "text": "SGST @ 9%"
    },
    {
-    "abs_pt": 44.56,
-    "dy": 44.56,
-    "size": 7.6,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 44.51,
-    "dy": 44.51,
+    "abs_pt": 44.59,
+    "dy": 44.59,
     "size": 7.2,
     "text": "Bank: HDFC Bank, Bhosari branch"
    },
    {
-    "abs_pt": 44.21,
-    "dy": 44.21,
+    "abs_pt": 44.38,
+    "dy": 44.38,
+    "size": 7.6,
+    "text": "CGST @ 9%"
+   },
+   {
+    "abs_pt": 44.34,
+    "dy": 44.34,
     "size": 7.2,
     "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
    },
    {
-    "abs_pt": 43.91,
-    "dy": 43.91,
-    "size": 7.2,
-    "text": "Terms: 30 days. Interest at 18% p.a. on "
-   },
-   {
-    "abs_pt": 43.81,
-    "dy": 43.81,
+    "abs_pt": 44.09,
+    "dy": 44.09,
     "size": 7.0,
     "text": "Authorised signatory"
    },
    {
-    "abs_pt": 43.6,
-    "dy": 43.6,
+    "abs_pt": 44.09,
+    "dy": 44.09,
+    "size": 7.2,
+    "text": "Terms: 30 days. Interest at 18% p.a. on "
+   },
+   {
+    "abs_pt": 43.57,
+    "dy": 43.57,
     "size": 7.0,
     "text": "Bank details"
    },
    {
-    "abs_pt": 43.6,
-    "dy": 43.6,
+    "abs_pt": 43.57,
+    "dy": 43.57,
     "size": 7.4,
     "text": "For Deccan Precision Works LLP"
    },
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
+    "abs_pt": 42.91,
+    "dy": 42.91,
     "size": 7.6,
     "text": "8"
    },
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
+    "abs_pt": 42.91,
+    "dy": 42.91,
     "size": 7.6,
     "text": "Pressure Gauge 0-16 bar, 63mm dial, 1/4 "
    },
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
+    "abs_pt": 42.91,
+    "dy": 42.91,
     "size": 7.6,
     "text": "9026"
    },
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
+    "abs_pt": 42.91,
+    "dy": 42.91,
     "size": 7.6,
     "text": "120"
    },
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
+    "abs_pt": 42.91,
+    "dy": 42.91,
     "size": 7.6,
     "text": "1,240.00"
    },
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
+    "abs_pt": 42.91,
+    "dy": 42.91,
     "size": 7.6,
     "text": "1,48,800.00"
    },
    {
-    "abs_pt": 42.01,
-    "dy": 42.01,
+    "abs_pt": 41.83,
+    "dy": 41.83,
     "size": 7.6,
     "text": "7"
    },
    {
-    "abs_pt": 42.01,
-    "dy": 42.01,
+    "abs_pt": 41.83,
+    "dy": 41.83,
     "size": 7.6,
     "text": "Hydraulic Hose 1/2 inch, 2-wire braid, p"
    },
    {
-    "abs_pt": 42.01,
-    "dy": 42.01,
+    "abs_pt": 41.83,
+    "dy": 41.83,
     "size": 7.6,
     "text": "4009"
    },
    {
-    "abs_pt": 42.01,
-    "dy": 42.01,
+    "abs_pt": 41.83,
+    "dy": 41.83,
     "size": 7.6,
     "text": "318.75"
    },
    {
-    "abs_pt": 42.01,
-    "dy": 42.01,
+    "abs_pt": 41.83,
+    "dy": 41.83,
     "size": 7.6,
     "text": "79,687.50"
    },
    {
-    "abs_pt": 40.34,
-    "dy": 40.34,
+    "abs_pt": 40.16,
+    "dy": 40.16,
     "size": 7.6,
     "text": "6"
    },
    {
-    "abs_pt": 40.34,
-    "dy": 40.34,
+    "abs_pt": 40.16,
+    "dy": 40.16,
     "size": 7.6,
     "text": "Gear Oil EP-90, 5 litre pack"
    },
    {
-    "abs_pt": 40.34,
-    "dy": 40.34,
+    "abs_pt": 40.16,
+    "dy": 40.16,
     "size": 7.6,
     "text": "2710"
    },
    {
-    "abs_pt": 40.34,
-    "dy": 40.34,
+    "abs_pt": 40.16,
+    "dy": 40.16,
     "size": 7.6,
     "text": "462.00"
    },
    {
-    "abs_pt": 40.34,
-    "dy": 40.34,
+    "abs_pt": 40.16,
+    "dy": 40.16,
     "size": 7.6,
     "text": "1,15,500.00"
    },
    {
-    "abs_pt": 40.04,
-    "dy": 40.04,
+    "abs_pt": 39.91,
+    "dy": 39.91,
     "size": 7.0,
     "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
    },
    {
-    "abs_pt": 40.03,
-    "dy": 40.03,
+    "abs_pt": 39.81,
+    "dy": 39.81,
     "size": 7.8,
     "text": "Amount in words: Rupees Four Lakh Fifty "
    },
    {
-    "abs_pt": 39.06,
-    "dy": 39.06,
+    "abs_pt": 38.89,
+    "dy": 38.89,
     "size": 7.6,
     "text": "5"
    },
    {
-    "abs_pt": 39.06,
-    "dy": 39.06,
+    "abs_pt": 38.89,
+    "dy": 38.89,
     "size": 7.6,
     "text": "V-Belt A-42, wrapped, industrial duty"
    },
    {
-    "abs_pt": 39.06,
-    "dy": 39.06,
+    "abs_pt": 38.89,
+    "dy": 38.89,
     "size": 7.6,
     "text": "4010"
    },
    {
-    "abs_pt": 39.06,
-    "dy": 39.06,
+    "abs_pt": 38.89,
+    "dy": 38.89,
     "size": 7.6,
     "text": "50"
    },
    {
-    "abs_pt": 39.06,
-    "dy": 39.06,
+    "abs_pt": 38.89,
+    "dy": 38.89,
     "size": 7.6,
     "text": "214.50"
    },
    {
-    "abs_pt": 39.06,
-    "dy": 39.06,
+    "abs_pt": 38.89,
+    "dy": 38.89,
     "size": 7.6,
     "text": "10,725.00"
-   },
-   {
-    "abs_pt": 38.19,
-    "dy": 38.19,
-    "size": 7.6,
-    "text": "4"
-   },
-   {
-    "abs_pt": 38.19,
-    "dy": 38.19,
-    "size": 7.6,
-    "text": "Bearing 6205 ZZ, sealed, C3 clearance"
    }
   ]
  },
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796863519"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

@@ -1,19 +1,279 @@
 {
  "name": "50_invoice_coloured_total_row",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:05:56",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 60,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:08:32",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "59_shape_anchor"
  ],
- "export": "50_invoice_coloured_total_row.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 20.9,
+  "worst_dy": 59.9,
+  "med_dx": -0.8,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 53,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 53,
+    "n_out": 48,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 59.91,
+    "worst_over_tolerance": 19.82
+   }
+  ],
+  "n_out": 48,
+  "out_runs": [
+   {
+    "abs_pt": 59.91,
+    "dy": 59.91,
+    "size": 9.0,
+    "text": "8,316.90"
+   },
+   {
+    "abs_pt": 55.51,
+    "dy": -55.51,
+    "size": 8.0,
+    "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
+   },
+   {
+    "abs_pt": 55.51,
+    "dy": -55.51,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 43.91,
+    "dy": 43.91,
+    "size": 9.0,
+    "text": "SGST @ 9%"
+   },
+   {
+    "abs_pt": 43.47,
+    "dy": 43.47,
+    "size": 9.5,
+    "text": "TOTAL PAYABLE"
+   },
+   {
+    "abs_pt": 43.47,
+    "dy": 43.47,
+    "size": 10.0,
+    "text": "1,09,043.80"
+   },
+   {
+    "abs_pt": 41.17,
+    "dy": 41.17,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 41.04,
+    "dy": 41.04,
+    "size": 9.0,
+    "text": "For DECCAN OFFICE SUPPLIES"
+   },
+   {
+    "abs_pt": 40.99,
+    "dy": 40.99,
+    "size": 8.5,
+    "text": "Amount in words: Rupees One Lakh Nine Th"
+   },
+   {
+    "abs_pt": 37.26,
+    "dy": 37.26,
+    "size": 9.0,
+    "text": "CGST @ 9%"
+   },
+   {
+    "abs_pt": 30.61,
+    "dy": 30.61,
+    "size": 9.0,
+    "text": "Taxable value"
+   },
+   {
+    "abs_pt": 30.61,
+    "dy": 30.61,
+    "size": 9.0,
+    "text": "92,410.00"
+   },
+   {
+    "abs_pt": 28.22,
+    "dy": 28.22,
+    "size": 9.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 28.22,
+    "dy": 28.22,
+    "size": 9.0,
+    "text": "Cartridge for laser printer, black"
+   },
+   {
+    "abs_pt": 28.22,
+    "dy": 28.22,
+    "size": 9.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 28.22,
+    "dy": 28.22,
+    "size": 9.0,
+    "text": "1,840.00"
+   },
+   {
+    "abs_pt": 28.22,
+    "dy": 28.22,
+    "size": 9.0,
+    "text": "11,040.00"
+   },
+   {
+    "abs_pt": 27.12,
+    "dy": 27.12,
+    "size": 9.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 27.12,
+    "dy": 27.12,
+    "size": 9.0,
+    "text": "Certificate folder, leatherette"
+   },
+   {
+    "abs_pt": 27.12,
+    "dy": 27.12,
+    "size": 9.0,
+    "text": "300"
+   },
+   {
+    "abs_pt": 27.12,
+    "dy": 27.12,
+    "size": 9.0,
+    "text": "96.00"
+   },
+   {
+    "abs_pt": 27.12,
+    "dy": 27.12,
+    "size": 9.0,
+    "text": "28,800.00"
+   },
+   {
+    "abs_pt": 26.77,
+    "dy": 26.77,
+    "size": 9.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 26.77,
+    "dy": 26.77,
+    "size": 9.0,
+    "text": "White board marker, pack of four"
+   },
+   {
+    "abs_pt": 26.77,
+    "dy": 26.77,
+    "size": 9.0,
+    "text": "40"
+   },
+   {
+    "abs_pt": 26.77,
+    "dy": 26.77,
+    "size": 9.0,
+    "text": "148.00"
+   },
+   {
+    "abs_pt": 26.77,
+    "dy": 26.77,
+    "size": 9.0,
+    "text": "5,920.00"
+   },
+   {
+    "abs_pt": 21.26,
+    "dy": 21.26,
+    "size": 9.0,
+    "text": "8,316.90"
+   },
+   {
+    "abs_pt": 20.92,
+    "dy": 20.92,
+    "size": 9.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 20.92,
+    "dy": 20.92,
+    "size": 9.0,
+    "text": "Ball point pen, blue, pack of ten"
+   },
+   {
+    "abs_pt": 20.92,
+    "dy": 20.92,
+    "size": 9.0,
+    "text": "90"
+   },
+   {
+    "abs_pt": 20.92,
+    "dy": 20.92,
+    "size": 9.0,
+    "text": "95.00"
+   },
+   {
+    "abs_pt": 20.92,
+    "dy": 20.92,
+    "size": 9.0,
+    "text": "8,550.00"
+   },
+   {
+    "abs_pt": 15.07,
+    "dy": 15.07,
+    "size": 9.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 15.07,
+    "dy": 15.07,
+    "size": 9.0,
+    "text": "Box file, lever arch, laminated"
+   },
+   {
+    "abs_pt": 15.07,
+    "dy": 15.07,
+    "size": 9.0,
+    "text": "120"
+   },
+   {
+    "abs_pt": 15.07,
+    "dy": 15.07,
+    "size": 9.0,
+    "text": "124.50"
+   },
+   {
+    "abs_pt": 15.07,
+    "dy": 15.07,
+    "size": 9.0,
+    "text": "14,940.00"
+   },
+   {
+    "abs_pt": 14.72,
+    "dy": 14.72,
+    "size": 9.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 14.72,
+    "dy": 14.72,
+    "size": 9.0,
+    "text": "A4 copier paper, 75 GSM, ream of 500 she"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

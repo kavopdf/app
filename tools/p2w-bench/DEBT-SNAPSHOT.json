@@ -83,12 +83,12 @@
   "43_red_stamp_over_black_text": 0.01,
   "44_coloured_underlined_hyperlinks": 0.03,
   "46_chart_coloured_labels_body_text": 7.3,
-  "50_invoice_coloured_total_row": 0.09,
+  "50_invoice_coloured_total_row": 0.1,
   "51_two_cm_margins": 0.01,
   "52_one_cm_margin_wide_body": 1.59,
   "53_single_space_body_15_headings": 13.1,
   "55_sidebar_box_beside_body": 27.54,
-  "56_table_indented_from_margin": 7.82,
+  "56_table_indented_from_margin": 12.08,
   "57_centred_title_page_left_body_pages": 8.46,
   "58_header_rule_footer_rule": 0.04,
   "59_landscape_mixed_portrait": 0.01,
@@ -98,9 +98,9 @@
   "67_two_col_with_sidebar": 24.75,
   "68_journal_wide_table_spanning": 16.37,
   "70_magazine_drop_cap_photo_caption": 32.69,
-  "72_bank_statement_no_rules_right_amounts": 0.16,
-  "73_marksheet_subject_marks_grade": 0.41,
-  "74_balance_sheet_indented_subitems": 0.17,
+  "72_bank_statement_no_rules_right_amounts": 0.23,
+  "73_marksheet_subject_marks_grade": 0.42,
+  "74_balance_sheet_indented_subitems": 0.23,
   "76_devanagari_table": 8.1,
   "77_arabic_rtl_document": 79.59,
   "78_mixed_english_devanagari_line": 68.11,
@@ -113,7 +113,7 @@
   "admit-card": 31.93,
   "annual-review-2col-uneven-columns": 38.98,
   "balance-sheet-and-profit-loss": 22.6,
-  "balance-sheet-two-columns-of-figures": 1.61,
+  "balance-sheet-two-columns-of-figures": 2.32,
   "bank-statement-horizontal-rules-only": 47.74,
   "boq-horizontal-rules-only": 49.69,
   "boq-tender-bill-of-quantities": 31.51,
@@ -159,5 +159,5 @@
   "table-with-no-header-row": 0.72,
   "text-held-twice-shadow-text": 56.12
  },
- "taken_at": "2026-12-10 04:17"
+ "taken_at": "2026-12-10 05:10"
 }

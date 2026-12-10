@@ -1,26 +1,309 @@
 {
  "name": "gst-invoice-multipage-item-table",
- "status": "page_count_refused",
- "pages": 6,
- "want": 4,
- "at": "2026-12-10T02:08:35",
- "extra_pages": [
-  {
-   "page": 5,
-   "words": 127,
-   "chars": 647,
-   "drawings": 14,
-   "images": 6
-  },
-  {
-   "page": 6,
-   "words": 13,
-   "chars": 58,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:09:09",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "25_invisible_text",
+  "44_header_footer",
+  "59_shape_anchor"
  ],
- "export": "gst-invoice-multipage-item-table.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": -13.3,
+  "worst_dy": 110.4,
+  "med_dx": 0.2,
+  "bad_pages": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "runs_matched": 373,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 116,
+    "n_out": 111,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 90.4,
+    "worst_over_tolerance": 37.98
+   },
+   {
+    "page": 2,
+    "runs": 110,
+    "n_out": 109,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 110.42,
+    "worst_over_tolerance": 49.29
+   },
+   {
+    "page": 3,
+    "runs": 110,
+    "n_out": 110,
+    "budget": 6,
+    "every_run_out": true,
+    "worst_pt": 110.42,
+    "worst_over_tolerance": 49.29
+   },
+   {
+    "page": 4,
+    "runs": 37,
+    "n_out": 37,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 50.96,
+    "worst_over_tolerance": 22.75
+   }
+  ],
+  "n_out": 367,
+  "out_runs": [
+   {
+    "abs_pt": 110.42,
+    "dy": -110.42,
+    "size": 6.4,
+    "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+   },
+   {
+    "abs_pt": 110.42,
+    "dy": -110.42,
+    "size": 6.4,
+    "text": "Page 2 of 4"
+   },
+   {
+    "abs_pt": 110.42,
+    "dy": -110.42,
+    "size": 6.4,
+    "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+   },
+   {
+    "abs_pt": 110.42,
+    "dy": -110.42,
+    "size": 6.4,
+    "text": "Page 3 of 4"
+   },
+   {
+    "abs_pt": 90.4,
+    "dy": 90.4,
+    "size": 6.8,
+    "text": "100"
+   },
+   {
+    "abs_pt": 66.75,
+    "dy": 66.75,
+    "size": 6.8,
+    "text": "7318"
+   },
+   {
+    "abs_pt": 64.39,
+    "dy": -64.39,
+    "size": 6.4,
+    "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+   },
+   {
+    "abs_pt": 64.39,
+    "dy": -64.39,
+    "size": 6.4,
+    "text": "Page 1 of 4"
+   },
+   {
+    "abs_pt": 50.96,
+    "dy": -50.96,
+    "size": 6.4,
+    "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+   },
+   {
+    "abs_pt": 50.96,
+    "dy": -50.96,
+    "size": 6.4,
+    "text": "Page 4 of 4"
+   },
+   {
+    "abs_pt": 50.89,
+    "dy": -50.89,
+    "size": 6.8,
+    "text": "7318"
+   },
+   {
+    "abs_pt": 50.35,
+    "dy": 50.35,
+    "size": 6.8,
+    "text": "40"
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": -40.48,
+    "size": 12.0,
+    "text": "BLUE HARBOUR LOGISTICS PVT. LTD."
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": -40.48,
+    "size": 10.5,
+    "text": "TAX INVOICE"
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": -40.48,
+    "size": 12.0,
+    "text": "BLUE HARBOUR LOGISTICS PVT. LTD."
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": -40.48,
+    "size": 10.5,
+    "text": "TAX INVOICE"
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": -40.48,
+    "size": 12.0,
+    "text": "BLUE HARBOUR LOGISTICS PVT. LTD."
+   },
+   {
+    "abs_pt": 40.48,
+    "dy": -40.48,
+    "size": 10.5,
+    "text": "TAX INVOICE"
+   },
+   {
+    "abs_pt": 39.32,
+    "dy": -39.32,
+    "size": 9.7,
+    "text": "BH"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": -39.25,
+    "size": 9.7,
+    "text": "BH"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": -39.25,
+    "size": 9.7,
+    "text": "BH"
+   },
+   {
+    "abs_pt": 39.1,
+    "dy": -39.1,
+    "size": 6.8,
+    "text": "Warehouse 9, JNPT Road, Uran, Raigad 400"
+   },
+   {
+    "abs_pt": 39.1,
+    "dy": -39.1,
+    "size": 6.8,
+    "text": "No. BHL/26-27/1552"
+   },
+   {
+    "abs_pt": 38.92,
+    "dy": -38.92,
+    "size": 6.8,
+    "text": "Warehouse 9, JNPT Road, Uran, Raigad 400"
+   },
+   {
+    "abs_pt": 38.92,
+    "dy": -38.92,
+    "size": 6.8,
+    "text": "No. BHL/26-27/1552"
+   },
+   {
+    "abs_pt": 38.92,
+    "dy": -38.92,
+    "size": 6.8,
+    "text": "Warehouse 9, JNPT Road, Uran, Raigad 400"
+   },
+   {
+    "abs_pt": 38.92,
+    "dy": -38.92,
+    "size": 6.8,
+    "text": "No. BHL/26-27/1552"
+   },
+   {
+    "abs_pt": 35.95,
+    "dy": 35.95,
+    "size": 6.8,
+    "text": "Carried forward"
+   },
+   {
+    "abs_pt": 35.95,
+    "dy": 35.95,
+    "size": 6.8,
+    "text": "23,02,790.50"
+   },
+   {
+    "abs_pt": 35.22,
+    "dy": -35.22,
+    "size": 6.8,
+    "text": "GSTIN 27AAECB5566R1ZK  \u00b7  PAN AAECB5566R"
+   },
+   {
+    "abs_pt": 35.22,
+    "dy": -35.22,
+    "size": 6.8,
+    "text": "Date 30 October 2026"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "11"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "MCB 32A, single pole, C-curve"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "8536"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "867.58"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "86,758.00"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "7,808.22"
+   },
+   {
+    "abs_pt": 35.2,
+    "dy": 35.2,
+    "size": 6.8,
+    "text": "7,808.22"
+   },
+   {
+    "abs_pt": 34.99,
+    "dy": -34.99,
+    "size": 6.8,
+    "text": "200"
+   },
+   {
+    "abs_pt": 34.87,
+    "dy": -34.87,
+    "size": 6.8,
+    "text": "GSTIN 27AAECB5566R1ZK  \u00b7  PAN AAECB5566R"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }
