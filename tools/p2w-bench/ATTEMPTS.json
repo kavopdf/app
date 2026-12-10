@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 8,
+  "attempts": 9,
   "first_seen": null,
   "history": [
    {
@@ -100,6 +100,18 @@
     "outcome": "reverted",
     "reason": "D: the cell-budget arm with FOOTER_SHAVE_MIN_TW raised to 4000 (made a flag). Refuted: the five documents the arm damages still change byte-for-byte, because the ladder charge - not the shave floor - ",
     "total": 5
+   },
+   {
+    "at": "2026-12-10 17:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert the tab-run size change: it fixes ten page counts and costs four documents a Google"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "Six arms measured on the .docx bytes of 76_devanagari_table through a real Drive round trip: the surplus sheet carries the running footer alone and the page body already ends at 830 of 842 pt. Footer ",
+    "total": null
    }
   ],
   "last": null,
@@ -115,9 +127,10 @@
    "kept",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "D: the cell-budget arm with FOOTER_SHAVE_MIN_TW raised to 4000 (made a flag). Refuted: the five documents the arm damages still change byte-for-byte, because the ladder charge - not the shave floor - is what moves them; the floor only gates the footer shave. The two documents that clear Google (36_embedded, question-paper) are unchanged at floor 4000, so the floor is not what clears them either.",
+  "reason": "Six arms measured on the .docx bytes of 76_devanagari_table through a real Drive round trip: the surplus sheet carries the running footer alone and the page body already ends at 830 of 842 pt. Footer gap 517->0 = still 2 pages; real auto line box on the footer = still 2 pages; -400 tw body gap = still 2; -600 tw body gap = 1 page. 370_offer_letter has 297/607 twip gaps and nothing to give. The pending row's prescribed mechanism (scoped auto line box / footer gap) is refuted; the writer's judged height under-counts Google by ~700-930 twips.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -126,7 +139,8 @@
    "ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Scoped auto line box paid from the LAST gap only (shaveLastGap), capped at the guard residue: footer w:before 4414->3702 (35.6pt), past the recorded ladder (S700=3714 measured 1 page). GOOGLE MEASURED via Drive round trip: 1 page of 1, was refused at 2; 39/42 checks, 01_page_count now ok. The relay patch fed the same term to shaveToFit, which took the TOP gap on very-long-single-column-table (w:before 970, share5 2.36->70.09); paying the last gap instead leaves that document byte-identical to HEAD. regress.py --check PASS, 243/243 scored, measure_gate READY.",
    "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_devanagari 8.10->63.28 - gate refuses both",
    "TAB SEPARATOR RUN CARRIED NO rPr. A run with no rPr takes docDefaults (sz=22, 11pt) and a line box is sized by its TALLEST run, so every tabbed flow line was laid 1.15em x (11pt - row size) taller than the row's own type - one sign per line, accumulating down the page until the footer the engine placed at the page foot spilled onto a second sheet. Proven with a probe rendered through Google Docs (six identical paragraphs per arm, 9pt type, w:line=240 auto, before=233tw): bare <w:tab/> run 23.15pt pitch, no tab at all 22.00pt (the pitch the page drew), and 23.15pt again in Arial and in DejaVu Sans - face-independent, so it is the default SIZE and not a substituted face's metric. Three earlier hypotheses were measured and refuted with probes of their own: docGrid linePitch=360 (removed entirely, no change), lineRule=exact not implemented (it is - laid = max(exact, 1.15 x size)), and Google's auto line height not being 1.15em (it is exactly that at 7,8,9,10,11,12,14,16,20pt). MEASURED ON THE WHOLE CORPUS THROUGH GOOGLE, 244 of 244: page-count refusals 57 -> 47, ten documents 2 pages -> 1 (17_three_column_widths_txtpos, 21_form_labels_x60_values_x300_txtpos, 301_lab_report_panel, 343_air_waybill, 351_omr_answer_sheet, 48_form_coloured_border_coloured_values, bank-statement-horizontal-rules-only, boq-horizontal-rules-only, delivery-challan, question-paper-marks-right-margin), none newly refused. BUT it cost four documents one or two of Google's 42 checks: 28_value_overflows_cell_txtpos 39->37, 305_vaccination_certificate 38->37, 373_leave_application_form 45->44, 71_invoice_space_aligned_no_rules 41->40 - and regress.py --check refuses a commit that makes a document worse in Google. Narrowed once and measured: keeping the space at the document default and sizing only the tab run restores all four AND loses all ten page-count fixes (the height and the x are coupled through that one run), so the narrow form is a no-op. Reverted; main unchanged. NEXT RUNG: gate the sized run on the engine's own Google-overrun prediction (googleExtraTw / googleLineExcessTw) so it fires only where the accumulation would overflow the page - that separates the ten from the four without naming a document.",
-   "D: the cell-budget arm with FOOTER_SHAVE_MIN_TW raised to 4000 (made a flag). Refuted: the five documents the arm damages still change byte-for-byte, because the ladder charge - not the shave floor - is what moves them; the floor only gates the footer shave. The two documents that clear Google (36_embedded, question-paper) are unchanged at floor 4000, so the floor is not what clears them either."
+   "D: the cell-budget arm with FOOTER_SHAVE_MIN_TW raised to 4000 (made a flag). Refuted: the five documents the arm damages still change byte-for-byte, because the ladder charge - not the shave floor - is what moves them; the floor only gates the footer shave. The two documents that clear Google (36_embedded, question-paper) are unchanged at floor 4000, so the floor is not what clears them either.",
+   "Six arms measured on the .docx bytes of 76_devanagari_table through a real Drive round trip: the surplus sheet carries the running footer alone and the page body already ends at 830 of 842 pt. Footer gap 517->0 = still 2 pages; real auto line box on the footer = still 2 pages; -400 tw body gap = still 2; -600 tw body gap = 1 page. 370_offer_letter has 297/607 twip gaps and nothing to give. The pending row's prescribed mechanism (scoped auto line box / footer gap) is refuted; the writer's judged height under-counts Google by ~700-930 twips."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
