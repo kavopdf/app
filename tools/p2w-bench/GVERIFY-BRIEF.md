@@ -135,6 +135,26 @@ the stale one.
   with time to spare, say so in the report and take 80. If it is being cut off, say that and take 40.
   The number is a measured quantity, not a setting.
 
+## THE BATCH ROUTE THAT MEASURED 244 OF 244, 10 DEC 2026
+
+The platform `upload` call is one per document and cannot be batched, and it is the only thing that
+paces a run. It does not have to be used. Push the staged .docx to a branch and let Drive fetch them:
+
+    git checkout -b gverify-stage-<date>
+    cp /scratch/output/gv/*.docx benchmarks/gverify-stage/ && git add -f benchmarks/gverify-stage
+    git commit -m "gverify stage" && git push origin gverify-stage-<date>
+
+    GOOGLEDRIVE_UPLOAD_FROM_URL(source_url="https://raw.githubusercontent.com/kavopdf/app/<branch>/benchmarks/gverify-stage/<name>.docx",
+                                name=<name>, mime_type="application/vnd.google-apps.document",
+                                parent_folder_id="1OoSHtsv-qEUwk8CnNa9d5hsCKu8PFeij")
+    GOOGLEDRIVE_DOWNLOAD_FILE(fileId=<id>, mime_type="application/pdf")   # -> --collect
+
+All three run inside one `run_program` at concurrency 4, sixteen documents to a program, and
+`--collect` is a subprocess per document. Measured 10 Dec: 244 documents, 244 created and collected,
+no staging failure, about eight minutes of wall clock for the Google half. Delete the branch when the
+collection is done. The `upload` -> s3key route still works one document at a time; it is no longer
+the route to use for a batch.
+
 ## STEP 1 — stage and upload
 
     python3 tools/p2w-bench/gverify.py --stage <name>     # for each of the twenty

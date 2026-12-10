@@ -7259,3 +7259,15 @@
 {"t": 1796890773.059242, "ist": "13:49:33", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 16 converted"}
 {"t": 1796890773.49134, "ist": "13:49:33", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 16 of 16 converted"}
 {"t": 1796890792.6762905, "ist": "13:49:52", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1796889788.1630082, "ist": "13:33:08", "ev": "beat", "d": "heartbeat before any claim: gverify: uploading and collecting 58 documents through Google"}
+{"t": 1796890047.0719554, "ist": "13:37:27", "ev": "beat", "d": "heartbeat before any claim: gverify: second batch of 60 through Google"}
+{"t": 1796890237.320804, "ist": "13:40:37", "ev": "beat", "d": "heartbeat before any claim: gverify: finishing the last 64 through Google"}
+{"t": 1796890736.361032, "ist": "13:48:56", "ev": "beat", "d": "heartbeat before any claim: gverify: filling the LibreOffice half on the tree engine"}
+{"t": 1796891131.0667148, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.235733, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.3172622, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.3737037, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.4329913, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.5939791, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.6715982, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796891131.7274282, "ist": "13:55:31", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
