@@ -1449,8 +1449,11 @@ public final class DocxWriter {
             // clears it is not touched - not one byte - and only a page that is refused today,
             // and therefore scores nothing, is written differently.
             int googleExtraTwSeen = ctx.googleExtraTw;
+            boolean autoRewrote = false;
+            int autoRewriteTw = 0;
             if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
                     && writtenTw + googleExtraTwSeen > pageBudgetTw) {
+                autoRewrote = true;
                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
                 ctx.shapeSeq = shapeMark;
                 ctx.anchorCount = anchorMark;
@@ -1489,6 +1492,7 @@ public final class DocxWriter {
                             + googleTw + " extra=" + googleExtraTwSeen + " budget=" + pageBudgetTw + " auto=" + autoTw);
                 }
                 writtenTw = autoTw;
+                autoRewriteTw = autoTw;
             }
 
             if (writtenTw > pageBudgetTw) {
@@ -1507,9 +1511,20 @@ public final class DocxWriter {
                 // the page actually in pg 16902 - the writer believed a page 42 twips shorter
                 // than the one it emitted, so the guard could never see the overrun it was
                 // supposed to remove and the renderer answered with a page break.
+                // THE REWRITE IS A CANDIDATE THE LADDER MAY SQUEEZE, NEVER ONE IT MAY REPLACE.
+                // needTw is the height of the flow BEFORE the rewrite, and the rewrite is always
+                // taller in the writer's model, so f = budget/needTw is >= 1 and the first attempt
+                // re-writes the ORIGINAL layout - which is shorter, wins the shortest-page rule and
+                // silently reinstates the page the construct was written to save. Measured on
+                // 353_admit_card: the rewrite lands at 16840 against a 16836 budget, and the
+                // document emitted 15841, the refused layout. Calibrating f on the rewrite instead
+                // of on the pre-rewrite flow makes every candidate a squeezed rewrite.
+                boolean keepAuto = autoRewrote
+                        && !"0".equals(System.getProperty("p2w.keepauto", "1"));
                 String bestXml = pg.toString();
                 int bestWritten = writtenTw;
-                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR, (float) pageBudgetTw / (float) needTw));
+                float f = Math.min(1f, Math.max(SQUEEZE_FLOOR,
+                        (float) pageBudgetTw / (float) (keepAuto ? bestWritten : needTw)));
                 for (int attempt = 0; attempt < 3; attempt++) {
                     ctx.media.subList(mediaMark, ctx.media.size()).clear();
                     ctx.shapeSeq = shapeMark;
@@ -1522,6 +1537,7 @@ public final class DocxWriter {
                     }
                     pg.setLength(0);
                     ctx.squeeze = f;
+                    ctx.autoPage = keepAuto;
                     ctx.flowTw = 0;
                     ctx.googleExtraTw = 0;
                     ctx.lastBaseline = -1f;
@@ -1576,6 +1592,19 @@ public final class DocxWriter {
             // render 10 pages, 300 renders 5. So the renderer needs more than 7.2 pt of slack on
             // a sheet the model calls full, and 15 pt is the first value that holds.
             int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "96"));
+            if (autoRewrote && "1".equals(System.getProperty("p2w.keepauto", "1"))
+                    && autoRewriteTw > pageBudgetTw) {
+                // A rewritten page that still overruns the paper is a page Google WILL break, and
+                // the rewrite is the construct Google lays at its declared height, so the residue
+                // there is a real one: it is paid at 400 twips (20 pt), not at the 96 a page that
+                // was never in danger uses. 400 is measured, and it is a plateau, not a guess -
+                // swept on 353_admit_card and five more of the 40 documents whose rewrite overruns,
+                // 400 and 800 give the same page count and the same checks, while 160 still
+                // refuses on 353. Every document it touches is already page_count_refused in
+                // Google, so no document that passes today can be moved by it.
+                fitReserveTw = Integer.parseInt(
+                        System.getProperty("p2w.autoreserve", "400"));
+            }
             if (writtenTw > pageBudgetTw - fitReserveTw
                     && !"1".equals(System.getProperty("p2w.noshave"))) {
                 // Still over the paper after squeezing: the residue is the part of the flow the

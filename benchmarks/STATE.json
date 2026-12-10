@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-09T03:47:47",
- "engine": "1b676f5e0+5424e92418",
+ "ran_at": "2026-12-10T01:02:37",
+ "engine": "e3d0ac784+a80fc219c4",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,24 +22,721 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
+  "regressions": [
+   {
+    "document": "legal-indian-court-03",
+    "was": 0.01,
+    "now": 94.04,
+    "delta": 94.03
+   },
+   {
+    "document": "newsletter-3col-header-footer",
+    "was": 0.05,
+    "now": 90.37,
+    "delta": 90.32
+   },
+   {
+    "document": "newspaper-2col-fullwidth-headline",
+    "was": 0.42,
+    "now": 89.2,
+    "delta": 88.78
+   },
+   {
+    "document": "script-tamil-01",
+    "was": 4.26,
+    "now": 75.64,
+    "delta": 71.38
+   },
+   {
+    "document": "product-catalogue-code-left-price-right",
+    "was": 0.47,
+    "now": 70.44,
+    "delta": 69.97
+   },
+   {
+    "document": "77_arabic_rtl_document",
+    "was": 11.57,
+    "now": 79.59,
+    "delta": 68.02
+   },
+   {
+    "document": "78_mixed_english_devanagari_line",
+    "was": 1.73,
+    "now": 68.11,
+    "delta": 66.38
+   },
+   {
+    "document": "legal-pleading-us-02",
+    "was": 0.04,
+    "now": 64.03,
+    "delta": 63.99
+   },
+   {
+    "document": "itr-computation-with-slab-table",
+    "was": 17.08,
+    "now": 80.81,
+    "delta": 63.73
+   },
+   {
+    "document": "312_affidavit_stamp_paper",
+    "was": 1.07,
+    "now": 64.13,
+    "delta": 63.06
+   },
+   {
+    "document": "12_stamp_across_page_break",
+    "was": 0.04,
+    "now": 62.76,
+    "delta": 62.72
+   },
+   {
+    "document": "eq-mixed-06",
+    "was": 8.25,
+    "now": 70.67,
+    "delta": 62.42
+   },
+   {
+    "document": "table-of-contents-dot-leaders",
+    "was": 4.97,
+    "now": 64.09,
+    "delta": 59.12
+   },
+   {
+    "document": "350_question_paper",
+    "was": 0.11,
+    "now": 58.96,
+    "delta": 58.85
+   },
+   {
+    "document": "eq-display-02",
+    "was": 2.35,
+    "now": 59.82,
+    "delta": 57.47
+   },
+   {
+    "document": "39_small_caps_letter_spacing",
+    "was": 0.7,
+    "now": 57.37,
+    "delta": 56.67
+   },
+   {
+    "document": "eq-fraction-03",
+    "was": 2.75,
+    "now": 57.1,
+    "delta": 54.35
+   },
+   {
+    "document": "checkbox-mixed-07",
+    "was": 0.0,
+    "now": 50.91,
+    "delta": 50.91
+   },
+   {
+    "document": "34_monospace_document",
+    "was": 0.93,
+    "now": 51.54,
+    "delta": 50.61
+   },
+   {
+    "document": "purchase-order",
+    "was": 0.92,
+    "now": 51.42,
+    "delta": 50.5
+   },
+   {
+    "document": "boq-horizontal-rules-only",
+    "was": 0.13,
+    "now": 49.69,
+    "delta": 49.56
+   },
+   {
+    "document": "eq-integral-04",
+    "was": 10.52,
+    "now": 58.77,
+    "delta": 48.25
+   },
+   {
+    "document": "bank-statement-horizontal-rules-only",
+    "was": 0.1,
+    "now": 47.74,
+    "delta": 47.64
+   },
+   {
+    "document": "40_devanagari_shaping_font",
+    "was": 10.09,
+    "now": 55.65,
+    "delta": 45.56
+   },
+   {
+    "document": "legal-pleading-us-01",
+    "was": 0.0,
+    "now": 44.1,
+    "delta": 44.1
+   },
+   {
+    "document": "334_patent_document",
+    "was": 0.0,
+    "now": 43.13,
+    "delta": 43.13
+   },
+   {
+    "document": "academic-paper-ieee-2col-abstract",
+    "was": 5.92,
+    "now": 47.63,
+    "delta": 41.71
+   },
+   {
+    "document": "report-2col-table-spanning-both-columns",
+    "was": 1.18,
+    "now": 42.37,
+    "delta": 41.19
+   },
+   {
+    "document": "delivery-challan",
+    "was": 3.2,
+    "now": 43.86,
+    "delta": 40.66
+   },
+   {
+    "document": "journal-2col-with-footnotes",
+    "was": 6.31,
+    "now": 45.94,
+    "delta": 39.63
+   },
+   {
+    "document": "28_value_overflows_cell_txtpos",
+    "was": 0.72,
+    "now": 37.57,
+    "delta": 36.85
+   },
+   {
+    "document": "33_sans_nondefault_body",
+    "was": 4.49,
+    "now": 41.24,
+    "delta": 36.75
+   },
+   {
+    "document": "annual-review-2col-uneven-columns",
+    "was": 3.0,
+    "now": 38.98,
+    "delta": 35.98
+   },
+   {
+    "document": "checkbox-ticked-06",
+    "was": 1.02,
+    "now": 34.88,
+    "delta": 33.86
+   },
+   {
+    "document": "70_magazine_drop_cap_photo_caption",
+    "was": 1.16,
+    "now": 32.69,
+    "delta": 31.53
+   },
+   {
+    "document": "property-tax-receipt",
+    "was": 0.98,
+    "now": 32.49,
+    "delta": 31.51
+   },
+   {
+    "document": "boq-tender-bill-of-quantities",
+    "was": 0.63,
+    "now": 31.51,
+    "delta": 30.88
+   },
+   {
+    "document": "gst-invoice-3line-items",
+    "was": 1.12,
+    "now": 30.18,
+    "delta": 29.06
+   },
+   {
+    "document": "form16-part-b",
+    "was": 0.77,
+    "now": 29.32,
+    "delta": 28.55
+   },
+   {
+    "document": "electricity-bill",
+    "was": 6.32,
+    "now": 34.63,
+    "delta": 28.31
+   },
+   {
+    "document": "340_bill_of_lading",
+    "was": 0.07,
+    "now": 27.66,
+    "delta": 27.59
+   },
+   {
+    "document": "55_sidebar_box_beside_body",
+    "was": 0.0,
+    "now": 27.54,
+    "delta": 27.54
+   },
+   {
+    "document": "text-held-twice-shadow-text",
+    "was": 29.15,
+    "now": 56.12,
+    "delta": 26.97
+   },
+   {
+    "document": "38_faux_bold_italic_synthesised",
+    "was": 0.01,
+    "now": 25.18,
+    "delta": 25.17
+   },
+   {
+    "document": "394_map_with_legend",
+    "was": 0.0,
+    "now": 25.06,
+    "delta": 25.06
+   },
+   {
+    "document": "67_two_col_with_sidebar",
+    "was": 0.8,
+    "now": 24.75,
+    "delta": 23.95
+   },
+   {
+    "document": "invoice-line-items-qty-rate-amount",
+    "was": 0.66,
+    "now": 24.33,
+    "delta": 23.67
+   },
+   {
+    "document": "one-page-rotated-180-degrees",
+    "was": 20.07,
+    "now": 43.32,
+    "delta": 23.25
+   },
+   {
+    "document": "admit-card",
+    "was": 9.31,
+    "now": 31.93,
+    "delta": 22.62
+   },
+   {
+    "document": "balance-sheet-and-profit-loss",
+    "was": 0.21,
+    "now": 22.6,
+    "delta": 22.39
+   },
+   {
+    "document": "admission-form-labels-left-boxes-right",
+    "was": 0.21,
+    "now": 21.79,
+    "delta": 21.58
+   },
+   {
+    "document": "61_two_col_abstract_spanning",
+    "was": 2.01,
+    "now": 22.18,
+    "delta": 20.17
+   },
+   {
+    "document": "mutual-fund-statement",
+    "was": 4.9,
+    "now": 24.23,
+    "delta": 19.33
+   },
+   {
+    "document": "brochure-3col-with-sidebar-box",
+    "was": 2.45,
+    "now": 21.73,
+    "delta": 19.28
+   },
+   {
+    "document": "391_survey_questionnaire_grid",
+    "was": 0.11,
+    "now": 17.98,
+    "delta": 17.87
+   },
+   {
+    "document": "59_landscape_mixed_portrait",
+    "was": 0.01,
+    "now": 14.67,
+    "delta": 14.66
+   },
+   {
+    "document": "marksheet-subject-left-marks-right",
+    "was": 16.8,
+    "now": 30.59,
+    "delta": 13.79
+   },
+   {
+    "document": "53_single_space_body_15_headings",
+    "was": 0.0,
+    "now": 13.1,
+    "delta": 13.1
+   },
+   {
+    "document": "question-paper-marks-right-margin",
+    "was": 0.62,
+    "now": 13.49,
+    "delta": 12.87
+   },
+   {
+    "document": "27_two_column_left_short_txtpos",
+    "was": 1.62,
+    "now": 12.55,
+    "delta": 10.93
+   },
+   {
+    "document": "382_architecture_diagram",
+    "was": 0.0,
+    "now": 9.88,
+    "delta": 9.88
+   },
+   {
+    "document": "10_stamp_as_image",
+    "was": 5.9,
+    "now": 15.76,
+    "delta": 9.86
+   },
+   {
+    "document": "mobile-bill",
+    "was": 20.22,
+    "now": 29.56,
+    "delta": 9.34
+   },
+   {
+    "document": "gst-invoice-with-qr-code",
+    "was": 0.86,
+    "now": 9.99,
+    "delta": 9.13
+   },
+   {
+    "document": "table-inside-two-column-page",
+    "was": 30.72,
+    "now": 39.8,
+    "delta": 9.08
+   },
+   {
+    "document": "insurance-policy-schedule",
+    "was": 1.11,
+    "now": 9.71,
+    "delta": 8.6
+   },
+   {
+    "document": "57_centred_title_page_left_body_pages",
+    "was": 0.0,
+    "now": 8.46,
+    "delta": 8.46
+   },
+   {
+    "document": "salary-slip-factory-wages",
+    "was": 35.15,
+    "now": 43.46,
+    "delta": 8.31
+   },
+   {
+    "document": "bus-timetable-station-left-times-right",
+    "was": 0.27,
+    "now": 8.55,
+    "delta": 8.28
+   },
+   {
+    "document": "332_bom_on_drawing",
+    "was": 2.83,
+    "now": 10.67,
+    "delta": 7.84
+   },
+   {
+    "document": "35_four_typefaces_one_page",
+    "was": 2.19,
+    "now": 9.53,
+    "delta": 7.34
+   },
+   {
+    "document": "46_chart_coloured_labels_body_text",
+    "was": 0.01,
+    "now": 7.3,
+    "delta": 7.29
+   },
+   {
+    "document": "30_mixed_font_sizes_one_baseline_txtpos",
+    "was": 0.0,
+    "now": 7.13,
+    "delta": 7.13
+   },
+   {
+    "document": "gst-invoice-multipage-item-table",
+    "was": 0.43,
+    "now": 7.34,
+    "delta": 6.91
+   }
+  ],
   "improvements": [],
   "within_noise": [
    {
-    "document": "script-malayalam-06",
-    "was": 6.54,
-    "now": 5.29,
-    "delta": -1.25
+    "document": "salary-slip-corporate",
+    "was": 2.38,
+    "now": 8.96,
+    "delta": 6.58
+   },
+   {
+    "document": "343_air_waybill",
+    "was": 0.23,
+    "now": 6.72,
+    "delta": 6.49
+   },
+   {
+    "document": "marksheet-university-consolidated",
+    "was": 27.14,
+    "now": 33.11,
+    "delta": 5.97
+   },
+   {
+    "document": "41_coloured_headings_white_bg",
+    "was": 14.14,
+    "now": 19.72,
+    "delta": 5.58
+   },
+   {
+    "document": "23_timetable_grid_txtpos",
+    "was": 5.58,
+    "now": 10.51,
+    "delta": 4.93
+   },
+   {
+    "document": "390_wide_data_appendix",
+    "was": 0.03,
+    "now": 4.84,
+    "delta": 4.81
+   },
+   {
+    "document": "300_prescription_rx",
+    "was": 0.06,
+    "now": 4.76,
+    "delta": 4.7
+   },
+   {
+    "document": "71_invoice_space_aligned_no_rules",
+    "was": 6.56,
+    "now": 11.19,
+    "delta": 4.63
+   },
+   {
+    "document": "75_merged_header_cell_three_columns",
+    "was": 7.74,
+    "now": 12.26,
+    "delta": 4.52
+   },
+   {
+    "document": "341_shipping_manifest",
+    "was": 0.0,
+    "now": 4.35,
+    "delta": 4.35
+   },
+   {
+    "document": "68_journal_wide_table_spanning",
+    "was": 12.09,
+    "now": 16.37,
+    "delta": 4.28
+   },
+   {
+    "document": "56_table_indented_from_margin",
+    "was": 7.82,
+    "now": 12.08,
+    "delta": 4.26
+   },
+   {
+    "document": "01_stamp_rotated_15deg_upright",
+    "was": 0.0,
+    "now": 4.05,
+    "delta": 4.05
+   },
+   {
+    "document": "402_calendar_month_grid",
+    "was": 0.0,
+    "now": 3.94,
+    "delta": 3.94
+   },
+   {
+    "document": "06_rect_paid_stamp_red_transparent",
+    "was": 0.0,
+    "now": 3.66,
+    "delta": 3.66
+   },
+   {
+    "document": "352_certificate_ornate_border",
+    "was": 3.0,
+    "now": 6.32,
+    "delta": 3.32
+   },
+   {
+    "document": "04_stamp_180deg_upside_down",
+    "was": 0.0,
+    "now": 3.28,
+    "delta": 3.28
+   },
+   {
+    "document": "31_times_body_arial_headings",
+    "was": 1.04,
+    "now": 4.28,
+    "delta": 3.24
+   },
+   {
+    "document": "363_warranty_card",
+    "was": 10.58,
+    "now": 7.63,
+    "delta": -2.95
+   },
+   {
+    "document": "60_page_border",
+    "was": 0.06,
+    "now": 2.87,
+    "delta": 2.81
+   },
+   {
+    "document": "64_newspaper_uneven_columns_ad_boxes",
+    "was": 3.0,
+    "now": 5.67,
+    "delta": 2.67
+   },
+   {
+    "document": "316_contract_with_schedules",
+    "was": 0.26,
+    "now": 2.6,
+    "delta": 2.34
+   },
+   {
+    "document": "315_gazette_notification",
+    "was": 1.91,
+    "now": 4.23,
+    "delta": 2.32
+   },
+   {
+    "document": "25_signature_block_underscores_txtpos",
+    "was": 0.03,
+    "now": 2.05,
+    "delta": 2.02
+   },
+   {
+    "document": "375_attendance_register",
+    "was": 0.01,
+    "now": 2.03,
+    "delta": 2.02
+   },
+   {
+    "document": "405_sheet_music_lyrics",
+    "was": 0.0,
+    "now": 1.93,
+    "delta": 1.93
+   },
+   {
+    "document": "14_stamp_chars_positioned_td",
+    "was": 5.08,
+    "now": 6.84,
+    "delta": 1.76
+   },
+   {
+    "document": "21_form_labels_x60_values_x300_txtpos",
+    "was": 0.0,
+    "now": 1.49,
+    "delta": 1.49
+   },
+   {
+    "document": "table-across-page-break-repeated-header",
+    "was": 0.54,
+    "now": 2.01,
+    "delta": 1.47
+   },
+   {
+    "document": "79_inr_indian_digit_grouping_table",
+    "was": 0.74,
+    "now": 2.12,
+    "delta": 1.38
+   },
+   {
+    "document": "403_crossword_puzzle",
+    "was": 0.01,
+    "now": 1.39,
+    "delta": 1.38
+   },
+   {
+    "document": "07_stamp_over_table",
+    "was": 2.7,
+    "now": 4.05,
+    "delta": 1.35
+   },
+   {
+    "document": "353_admit_card",
+    "was": 0.0,
+    "now": 1.22,
+    "delta": 1.22
+   },
+   {
+    "document": "32_serif_nondefault_body",
+    "was": 0.0,
+    "now": 1.06,
+    "delta": 1.06
+   },
+   {
+    "document": "Account_Opening_Form_Fillable_filled",
+    "was": 97.62,
+    "now": 98.65,
+    "delta": 1.03
+   },
+   {
+    "document": "365_recipe_card",
+    "was": 13.84,
+    "now": 14.75,
+    "delta": 0.91
+   },
+   {
+    "document": "08_two_overlapping_stamps",
+    "was": 0.11,
+    "now": 0.9,
+    "delta": 0.79
+   },
+   {
+    "document": "305_vaccination_certificate",
+    "was": 0.0,
+    "now": 0.75,
+    "delta": 0.75
+   },
+   {
+    "document": "balance-sheet-two-columns-of-figures",
+    "was": 1.61,
+    "now": 2.32,
+    "delta": 0.71
+   },
+   {
+    "document": "18_centred_heading_left_body_txtpos",
+    "was": 0.0,
+    "now": 0.66,
+    "delta": 0.66
+   },
+   {
+    "document": "price-list-right-aligned-amounts",
+    "was": 2.72,
+    "now": 2.08,
+    "delta": -0.64
+   },
+   {
+    "document": "05_round_company_seal_curved_text",
+    "was": 0.19,
+    "now": 0.78,
+    "delta": 0.59
+   },
+   {
+    "document": "330_cad_drawing_sheet",
+    "was": 7.63,
+    "now": 7.08,
+    "delta": -0.55
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
+ "verdict": "REGRESSION: 74 document(s) worse than baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine c0113d357b6d8add == tree c0113d357b6d8add"
+  "corpus stamp engine 1adc038aedfa2e32 == tree 1adc038aedfa2e32"
  ]
 }

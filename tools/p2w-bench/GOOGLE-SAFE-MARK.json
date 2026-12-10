@@ -1,21 +1,21 @@
 {
  "at": "recorded by google_safe.py --mark",
  "corpus_docs": 244,
- "engine": "c89c268b3654d046",
+ "engine": "1adc038aedfa2e32",
  "carriers": {
   "w:drawing": 228,
   "wp:anchor": 228,
   "w:before-any": 244,
-  "w:before-after-pagebreak": 23,
-  "w:before-first-para": 26,
+  "w:before-after-pagebreak": 22,
+  "w:before-first-para": 24,
   "w:spacing-letter": 27
  },
  "totals": {
   "w:drawing": 14031,
   "wp:anchor": 14031,
-  "w:before-any": 22584,
-  "w:before-after-pagebreak": 357,
-  "w:before-first-para": 26,
+  "w:before-any": 22586,
+  "w:before-after-pagebreak": 352,
+  "w:before-first-para": 24,
   "w:spacing-letter": 406
  },
  "docs": {
@@ -37,9 +37,8 @@
   "041122-Account_Opening_Form": {
    "w:drawing": 2653,
    "wp:anchor": 2653,
-   "w:before-any": 1272,
-   "w:before-after-pagebreak": 7,
-   "w:before-first-para": 1
+   "w:before-any": 1273,
+   "w:before-after-pagebreak": 5
   },
   "04_stamp_180deg_upside_down": {
    "w:drawing": 16,
@@ -85,7 +84,6 @@
    "w:drawing": 10,
    "wp:anchor": 10,
    "w:before-any": 43,
-   "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
   "13_stamp_non_english": {
@@ -813,9 +811,8 @@
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2656,
    "wp:anchor": 2656,
-   "w:before-any": 1305,
-   "w:before-after-pagebreak": 7,
-   "w:before-first-para": 1
+   "w:before-any": 1307,
+   "w:before-after-pagebreak": 5
   },
   "Prakashan_Print_Fidelity_Handbook": {
    "w:drawing": 502,
@@ -1099,7 +1096,7 @@
    "w:drawing": 6,
    "wp:anchor": 6,
    "w:spacing-letter": 70,
-   "w:before-any": 118
+   "w:before-any": 117
   },
   "newspaper-2col-fullwidth-headline": {
    "w:drawing": 6,
@@ -1285,22 +1282,22 @@
   }
  },
  "rebase": {
-  "reason": "09 Dec form-value fix: Account_Opening_Form_Fillable_filled is a 9-page filled bank form whose widget /V values were being hoisted to the top of page 1. Reading their own /AP now puts each value inside its field: its measured output is unchanged (share5 97.62 -> 97.62, chars_missing 127 -> 127, 243/243 corpus regress PASS, no document worse). The +3 w:drawing/wp:anchor and +1 w:before-first-para are the flow consequence on a page that already carries 2653 drawings; the page-1 top-gap cannot be folded into the top margin because a 9-page document shares one margin and every later page would move. The other two documents this fix touches (checkbox-acroform-08 59.42->0.32, 601_fillable_admission_form 52.39->0.00) are single-page and had their top gap folded, so they carry no rise.",
-  "at": "2026-12-09T00:34:01",
+  "reason": "10 Dec: the 400-twip reserve on a rewritten page pays the residue by re-distributing w:before gaps (shaveToFit), so two documents gain one w:before each. w:before is a construct Google lays exactly, not one it ignores; the engine emits no new construct it cannot render. Counts: 041122-Account_Opening_Form 1272->1273, Account_Opening_Form_Fillable_filled 1305->1307.",
+  "at": "2026-12-10T01:08:24",
   "replaced_totals": {
-   "w:drawing": 14034,
-   "wp:anchor": 14034,
-   "w:before-any": 23783,
-   "w:before-first-para": 231,
+   "w:drawing": 14031,
+   "wp:anchor": 14031,
+   "w:before-any": 22584,
    "w:before-after-pagebreak": 357,
+   "w:before-first-para": 26,
    "w:spacing-letter": 406
   },
   "replaced_carriers": {
    "w:drawing": 228,
    "wp:anchor": 228,
    "w:before-any": 244,
-   "w:before-first-para": 231,
    "w:before-after-pagebreak": 23,
+   "w:before-first-para": 26,
    "w:spacing-letter": 27
   }
  }

@@ -1372,6 +1372,11 @@
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
+ "page-count:041122-Account_Opening_Form": {
+  "attempts": 1,
+  "last_attempt": "2026-12-10T01:11Z",
+  "state": "open"
+ },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
   "last_attempt": "2026-12-07T07:02Z",

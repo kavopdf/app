@@ -25,36 +25,36 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | dx | dy | explains | still >20pt |
 |---|---|---|---|---|---|
-| Prakashan_Print_Fidelity_Handbook | 100.0 | 0.8 | -55.7 | 0.0 | 27.0% |
+| Prakashan_Print_Fidelity_Handbook | 100.0 | 45.4 | -14.9 | 0.0 | 26.0% |
 | 041122-Account_Opening_Form | 98.65 | 38.6 | -39.4 | 1.0 | 70.0% |
-| Account_Opening_Form_Fillable_fill | 97.62 | 10.3 | -23.4 | 2.0 | 71.0% |
+| Account_Opening_Form_Fillable_fill | 97.62 | 38.5 | -39.2 | 1.0 | 70.0% |
 | 360_restaurant_menu | 43.78 | 0.0 | 0.0 | 0.0 | 16.0% |
-| salary-slip-factory-wages | 35.15 | 0.0 | 0.0 | 0.0 | 0.0% |
-| table-inside-two-column-page | 30.72 | 0.0 | 0.0 | 0.0 | 0.0% |
-| text-held-twice-shadow-text | 29.15 | 0.0 | 0.0 | 0.0 | 28.0% |
+| salary-slip-factory-wages | 35.15 | 0.0 | -2.4 | 7.0 | 0.0% |
+| table-inside-two-column-page | 30.72 | 0.0 | -5.3 | 8.0 | 3.0% |
+| text-held-twice-shadow-text | 29.15 | 0.0 | -2.4 | 4.0 | 43.0% |
 | marksheet-university-consolidated | 27.14 | 0.0 | 0.0 | 0.0 | 0.0% |
 | eq-matrix-05 | 23.67 | -1.4 | -0.5 | 2.0 | 2.0% |
 | 03_stamp_vertical_90deg | 22.32 | 0.0 | 0.0 | 0.0 | 0.0% |
-| mobile-bill | 20.22 | 0.0 | 0.0 | 0.0 | 0.0% |
-| one-page-rotated-180-degrees | 20.07 | 0.0 | 0.0 | 0.0 | 23.0% |
+| mobile-bill | 20.22 | 0.0 | -2.4 | 7.0 | 0.0% |
+| one-page-rotated-180-degrees | 20.07 | 0.0 | 0.2 | 2.0 | 23.0% |
 | scan-receipt-07 | 20.0 | 0.0 | -0.5 | 47.0 | 0.0% |
-| itr-computation-with-slab-table | 17.08 | 0.0 | -2.4 | 8.0 | 0.0% |
-| marksheet-subject-left-marks-right | 16.8 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 41_coloured_headings_white_bg | 14.14 | 0.0 | -3.4 | 14.0 | 0.0% |
+| itr-computation-with-slab-table | 17.08 | 0.0 | -23.5 | 10.0 | 1.0% |
+| marksheet-subject-left-marks-right | 16.8 | 0.0 | -1.9 | 7.0 | 0.0% |
+| 41_coloured_headings_white_bg | 14.14 | 0.0 | -1.9 | 10.0 | 0.0% |
 | hand-note-ruled-01 | 13.88 | 0.0 | -0.5 | 43.0 | 0.0% |
 | 365_recipe_card | 13.84 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 68_journal_wide_table_spanning | 12.09 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 77_arabic_rtl_document | 11.57 | 0.5 | -1.4 | 9.0 | 2.0% |
+| 77_arabic_rtl_document | 11.57 | 0.5 | 49.0 | 14.0 | 5.0% |
 | 363_warranty_card | 10.58 | 0.0 | 0.0 | 0.0 | 0.0% |
-| eq-integral-04 | 10.52 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 40_devanagari_shaping_font | 10.09 | 0.5 | 0.0 | 0.0 | 0.0% |
-| admit-card | 9.31 | 0.0 | 0.0 | 0.0 | 0.0% |
+| eq-integral-04 | 10.52 | 4.8 | -1.4 | 1.0 | 16.0% |
+| 40_devanagari_shaping_font | 10.09 | 0.5 | 11.5 | 12.0 | 2.0% |
+| admit-card | 9.31 | 0.0 | -2.9 | 1.0 | 0.0% |
 | 370_offer_letter | 8.58 | 0.0 | 0.0 | 0.0 | 0.0% |
-| eq-mixed-06 | 8.25 | 0.0 | 0.0 | 0.0 | 0.0% |
+| eq-mixed-06 | 8.25 | -1.9 | 9.6 | 4.0 | 15.0% |
 | 600_reviewed_invoice_with_annotati | 8.22 | 0.0 | 0.0 | 0.0 | 0.0% |
 | 76_devanagari_table | 8.1 | 0.0 | -1.4 | 13.0 | 0.0% |
 | 56_table_indented_from_margin | 7.82 | 0.0 | 0.0 | 0.0 | 0.0% |
-| 75_merged_header_cell_three_column | 7.74 | 0.0 | 0.0 | 0.0 | 0.0% |
+| 75_merged_header_cell_three_column | 7.74 | 0.5 | 0.0 | 2.0 | 0.0% |
 
 
 ## images-mostly-missing (1 documents)
