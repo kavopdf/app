@@ -7858,3 +7858,4 @@
 {"t": 1796905709.8827107, "ist": "17:58:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796906141.4135668, "ist": "18:05:41", "ev": "beat", "d": "re-measuring Google on the tree engine (renders 3/232)"}
 {"t": 1796907470.614237, "ist": "18:27:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796907506.4629648, "ist": "18:28:26", "ev": "beat", "d": "committed: both halves measured on 807d21, refusals google 52 / lo 9"}
