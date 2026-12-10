@@ -184,6 +184,49 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "07_stamp_over_table": {
+  "attempts": 2,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-10 13:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "scoped auto line box: pay the mixed-size deficit from the LAST gap only"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "Rewrote the page-rewrite trigger to include ctx.cellGrowTw (accumulated in table() but never read by the break test). Built and ran ConvertOne -Dp2w.debugFlow on 320_balance_sheet_statutory: no FOOTER",
+    "total": null
+   },
+   {
+    "at": "2026-12-10 15:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "scoped auto line box: pay the mixed-size deficit from the LAST gap only"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "Google round trip, 3 probes: HEAD 2 of 1 pages with 18 anchored images on the surplus sheet; carrier paragraph moved to top of body -> 18 images on page 1, page count still 2; footer cell w:before 607",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "ffa0440e3",
+  "outcomes": [
+   "reverted",
+   "reverted"
+  ],
+  "reason": "Google round trip, 3 probes: HEAD 2 of 1 pages with 18 anchored images on the surplus sheet; carrier paragraph moved to top of body -> 18 images on page 1, page count still 2; footer cell w:before 6078 -> 1000 -> 0 with carrier at top -> still 2 pages. The footer gap is not the cause here: Google lays the tables 3402 twips (170 pt) taller than the writer's own sum (AUTOPAGE exact=16031 google=19433 budget=16836 auto=16167 f=1.0).",
+  "reasons": [
+   "Rewrote the page-rewrite trigger to include ctx.cellGrowTw (accumulated in table() but never read by the break test). Built and ran ConvertOne -Dp2w.debugFlow on 320_balance_sheet_statutory: no FOOTERGAP/AUTOSCOPE printed, so the trigger still did not fire; cell growth is not what puts that page over. Measurement that refutes the footer-shave reading of this class: the EMITTED page sums to 07_stamp_over_table 50147 twips vs a 15923 budget (+34224), 325_demat_holdings_statement 29268/16488 (+12780), 360_restaurant_menu 38101/15648 (+22453), 363_warranty_card 28844/15934 (+12910). These pages are not model-fitting pages spilling one footer line; the writer emits them 600-1700 pt taller than their own sheet and the squeeze ladder leaves them over. No 0.5-40 pt gap shave closes that.",
+   "Google round trip, 3 probes: HEAD 2 of 1 pages with 18 anchored images on the surplus sheet; carrier paragraph moved to top of body -> 18 images on page 1, page count still 2; footer cell w:before 6078 -> 1000 -> 0 with carrier at top -> still 2 pages. The footer gap is not the cause here: Google lays the tables 3402 twips (170 pt) taller than the writer's own sum (AUTOPAGE exact=16031 google=19433 budget=16836 auto=16167 f=1.0)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "10_stamp_as_image": {
   "attempts": 3,
   "first_seen": null,
@@ -1441,6 +1484,11 @@
   "last_attempt": "2026-12-07T07:02Z",
   "state": "skipped",
   "why": "reached 3 attempts without closing"
+ },
+ "regression:07_stamp_over_table": {
+  "attempts": 1,
+  "last_attempt": "2026-12-10T09:08Z",
+  "state": "open"
  },
  "regression:10_stamp_as_image": {
   "attempts": 5,

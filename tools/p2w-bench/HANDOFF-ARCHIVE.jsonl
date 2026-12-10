@@ -1121,3 +1121,6 @@
 {"_list": "notes", "_entry": {"at": "17:40", "text": "agent deployed: ROW_RUNG / B - pin the engine commit that regressed very-long-single-column-table"}}
 {"_list": "agents", "_entry": {"id": "18_dA-02", "class": "18_displacement", "angle": "A", "question": "does the page-baseline arm separate the 8 fixed from the 6 broken", "expected": "11:36", "deployed": "12:05", "status": "landed", "finding": "FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md", "deployed_at": "2026-12-06T12:05", "landed_at": "2026-12-06T17:40"}}
 {"_list": "notes", "_entry": {"at": "17:40", "text": "agent landed: 18_displacement / A -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "17:41", "text": "agent landed: ROW_RUNG / B -> FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md"}}
+{"_list": "notes", "_entry": {"at": "17:41", "text": "agent landed: 18_dA-04 /  -> FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md"}}
+{"_list": "agents", "_entry": {"id": "stagA-02", "class": "stage0", "angle": "A", "question": "per-document share5 diff vs 15 Nov baseline: 84 worse 56 better 103 same, mean 6.7140->7.6515", "expected": "16:33", "deployed": "16:21", "status": "running", "finding": "", "deployed_at": "2026-12-06T16:21"}}

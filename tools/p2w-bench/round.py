@@ -1418,7 +1418,19 @@ def main(argv):
         # With this, a live run can refresh between attempts, the window can come down, and a
         # dead run stops costing most of an hour.
         s2 = load()
-        key = "fixer_started"
+        # WHICH SLOT IS BEATING. This wrote the FIXER's fields whoever called it, and that hid a dead
+        # slot for 26 minutes on 10 Dec: a fixer claimed at 10:24:35 and never beat once, a baseline
+        # run booted at 10:42:34 and its `--heartbeat --doing "corpus-slice: 16 of 16 converted"`
+        # stamped fixer_last_beat 14 seconds before that run claimed its OWN slot. --claim-fixer then
+        # read "fixer busy - last activity 7 min ago" for a run that had not existed since 09:54, and
+        # the relay had to prove the beat was somebody else's before it could take the slot. A
+        # heartbeat is evidence about ONE slot and must say which. The default is the fixer, so every
+        # caller that already exists keeps exactly the behaviour it had; a baseline or gverify run
+        # passes --slot baseline and can no longer refresh a slot it does not hold.
+        _slot = "fixer"
+        if "--slot" in argv:
+            _slot = argv[argv.index("--slot") + 1]
+        key = "%s_started" % _slot
         if not s2.get(key):
             # A RUN THAT HAS NOT CLAIMED YET IS STILL A RUN, AND IT IS THE ONE MOST LIKELY TO HANG.
             #
@@ -1431,7 +1443,7 @@ def main(argv):
             # is the only evidence that this run existed at all, and it is what gaps.py reads.
             _timeline("beat", "heartbeat before any claim: "
                       + (argv[argv.index("--doing") + 1] if "--doing" in argv else "started"))
-            print("no fixer claim to refresh - beacon written anyway")
+            print("no %s claim to refresh - beacon written anyway" % _slot)
             return 0
         # A HEARTBEAT MUST NOT REWRITE THE CLAIM. It did, and that one line caused two faults.
         #
@@ -1456,9 +1468,9 @@ def main(argv):
             doing = argv[argv.index("--doing") + 1]
         _timeline("beat", doing or "(no activity given)")
         if doing:
-            s2["fixer_doing"] = doing
-            s2["fixer_doing_since"] = time.time()
-        s2["fixer_last_beat"] = time.time()
+            s2[_slot + "_doing"] = doing
+            s2[_slot + "_doing_since"] = time.time()
+        s2[_slot + "_last_beat"] = time.time()
         save(s2)
 
         # A LEDGER THAT IS OLDER THAN THE CLAIM IS THE PREVIOUS RUN'S, AND IT IS REPAIRED HERE.
@@ -1533,7 +1545,7 @@ def main(argv):
         except Exception as _e:
             print("could not repair the run window: %s" % _e)
         if doing:
-            print("fixer claim refreshed - doing: %s" % doing)
+            print("%s claim refreshed - doing: %s" % (_slot, doing))
         else:
             print("fixer claim refreshed")
         return 0

@@ -3221,3 +3221,43 @@ The defect is the gate's: `release()` requires the pending list to be empty, but
 to work `[page-count]` rows while 277 pending rows stand, so the two rules cannot both be followed.
 Owner decision: the release gate must accept a run that recorded at least one measured attempt on a
 row the stage allowed. Not fixed this run — recorded here so the next run can fix it.
+
+## 10 Dec 16:50 — the relay took a slot whose only heartbeat was another run's, and fixed the tool that let it
+
+`--claim-fixer` at 16:50 IST printed **"fixer busy - last activity 7 min ago"**. It was wrong, and the
+evidence is in the commit log:
+
+```
+fixer claimed            10:24:35 UTC   (0b10fa330 "claim: fixer takes the slot")
+previous fixer beat      09:54:39 UTC   (the 09:50 relay's own beat)
+the beat the claim read  10:42:34 UTC   doing: "corpus-slice: 16 of 16 converted"
+baseline claimed         10:42:48 UTC   (6dd533c62, 14 seconds later)
+```
+
+A fixer claimed at 10:24:35 and never beat once — not even the heartbeat its own bootstrap runs. The
+beat that made the slot look alive is the **baseline** run's, stamped into `fixer_last_beat` 14 seconds
+before that run claimed its own slot, because `round.py --heartbeat` wrote the fixer's fields whoever
+called it. `git show 6dd533c62` proves it: the baseline's claim commit carries `fixer_doing` and
+`fixer_last_beat` and its own `baseline_started`, and no timeline beat at all.
+
+So the slot was released with `--force` on that evidence and re-claimed at 16:21. This is not the
+09:56 mistake repeating — that one released a slot that was beating; this one released a slot whose
+beat belonged to a different run, and the difference was measured before the release.
+
+**The tool is fixed in this commit.** `round.py --heartbeat` takes `--slot` and writes
+`<slot>_last_beat`, `<slot>_doing`, `<slot>_doing_since`; the default is `fixer`, so every existing
+caller keeps exactly the behaviour it had, and a baseline or gverify run that passes
+`--slot baseline` can no longer refresh a slot it does not hold. Verified both ways on this pod:
+`--slot baseline --doing ...` wrote `baseline_last_beat`/`baseline_doing` and left
+`fixer_last_beat` byte-identical; a bare `--heartbeat --doing ...` wrote `fixer_doing` as before.
+
+What would overturn it: a run that holds the fixer slot, calls `--heartbeat` with no `--slot`, and
+finds its own claim unrefreshed. That cannot happen while the default is `fixer`, and the self-test
+above is the evidence it still works.
+
+**Second defect, not fixed, named here so it is not rediscovered:** `attempt.py` refuses
+`00_page_count` because `skip.py` has spent its attempts, and tells the run to "take the queue's first
+row instead" — but Stage A forbids every row that is not `[page-count]`, and `pending.py`'s first row
+is a `[regression]`. The two rules cannot both be followed; this run recorded its attempt with
+`--force` and the reason is in `ATTEMPTS.json`. The right fix is for `skip.py`'s spent-attempts rule
+to exempt the class the current stage orders a run to work.
