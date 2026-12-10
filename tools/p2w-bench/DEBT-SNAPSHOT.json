@@ -50,7 +50,7 @@
   "344_customs_declaration": 0.98,
   "34_monospace_document": 51.54,
   "350_question_paper": 58.96,
-  "351_omr_answer_sheet": 0.01,
+  "351_omr_answer_sheet": 0.98,
   "352_certificate_ornate_border": 6.32,
   "353_admit_card": 1.22,
   "35_four_typefaces_one_page": 9.1,
@@ -109,7 +109,7 @@
   "Account_Opening_Form_Fillable_filled": 98.65,
   "Prakashan_Print_Fidelity_Handbook": 100.0,
   "academic-paper-ieee-2col-abstract": 47.63,
-  "admission-form-labels-left-boxes-right": 21.79,
+  "admission-form-labels-left-boxes-right": 20.96,
   "admit-card": 31.93,
   "annual-review-2col-uneven-columns": 38.98,
   "balance-sheet-and-profit-loss": 22.6,
@@ -150,7 +150,7 @@
   "product-catalogue-code-left-price-right": 70.44,
   "property-tax-receipt": 32.49,
   "purchase-order": 18.44,
-  "question-paper-marks-right-margin": 0.62,
+  "question-paper-marks-right-margin": 13.49,
   "report-2col-table-spanning-both-columns": 42.37,
   "salary-slip-corporate": 8.96,
   "salary-slip-factory-wages": 34.21,
@@ -159,5 +159,5 @@
   "table-with-no-header-row": 0.72,
   "text-held-twice-shadow-text": 56.12
  },
- "taken_at": "2026-12-10 05:14"
+ "taken_at": "2026-12-10 11:11"
 }
