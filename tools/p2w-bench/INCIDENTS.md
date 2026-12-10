@@ -1,17 +1,3 @@
-already modified in the clone: `claim()` commits ROUND.json before `git pull --rebase`, and the pull
-then refuses on the dirty timeline. The timeline is written by every tool, so it is dirty on almost
-every fresh clone. The previous run left it uncommitted. Committing the two state files let the
-claim through (08:14, confirmed on origin).
-
-**`install-gate.sh` still cannot finish on a cold pod, so the pre-commit hook is never installed.**
-Its own header says the hooks go first because `pod-prep.sh` converts the whole corpus and blows the
-300 s command cap. It writes `post-commit` first and `pre-commit` LAST - after pod-prep - so the
-call was killed at 300 s during conversion and the clone ran with no pre-commit gate at all. The
-post-commit gate caught it. Fix is one move: write both hooks before calling pod-prep. Not done
-here; this slot measures, it does not edit tools.
-
-**The release guard is unreachable, again.** `health.py` reads `current` from
-`git log -1 -- RANKING-TXT.csv`, and this refresh produced a BYTE-IDENTICAL table - 244 scored,
 0 newly clean, 0 newly failing, 244 unchanged - so the commit that carries the evidence
 (`STATE-TXT.json` at 08:43, engine 3670c2db2bda7252, RESTAMP-TXT.jsonl 244 rows) does not touch the
 CSV, its commit date stays 5.0 h old, and the row still reads `moving`. `superseded` additionally
