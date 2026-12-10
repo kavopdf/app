@@ -2970,3 +2970,77 @@ row and 11 again on the 2026-12-09 row, and the fixer has 0 attempt(s) in 3 h. `
 96 on that row, so STEP 5 is not owed yet: something did move. It becomes owed when `.docx open` is flat
 as well. What would overturn this read: a row where `.txt failing` falls, or a kept attempt in the ledger
 against a TXT_ class.
+
+## 2026-12-10 00:36 IST, watchdog - the first fully flat row, and the page-count class is landable after all
+
+**Nothing moved in a day, and the fixer made 0 attempts.** `progress.py` appended the 2026-12-10 row and
+printed no change in any column: docx open 96 -> 96, txt failing 11 -> 11, google 123 -> 123, google clean
+10 -> 10. `health.py --stalled` names `fix` STOPPED, 0 attempt(s) in 3 h, age 1.6 h; txt is moving at 233
+clean and 11 failing, age 8.7 h; measure-google done 244 of 244 at 8.1 h; matrix done 244 of 244 at 8.3 h;
+classify superseded at 6.3 h. `round.py --phase` reads fix. STEP 4 C does not apply - the phase is fix, not
+done, so there is nothing to reopen.
+
+**STEP 4 D applied.** At the start of this pass `status.py` read LIKELY DEAD: a claim taken at 23:49 with
+`fixer_last_beat` at 22:56, i.e. the run that claimed the slot never beaconed once, 0 attempt(s), and the
+silence past the 45-minute stale window. This is the third such run in the ledger tonight (the 03:54 run
+released at 04:47, the relay found the slot free at 04:10 and made no attempt, the 23:49 claim then died).
+A dead run was holding the slot, so:
+
+    python3 tools/p2w-bench/round.py --release-fixer --force
+
+printed "fixer: releasing after 47 minute(s) with 0 attempt(s), FORCED past 59 frozen item(s)" and "fixer
+released (forced)". `status.py` now returns verdict IDLE, so the 00:50 fixer can claim the slot without
+waiting for the window. No engine file was touched and the tree was clean apart from PROGRESS.md.
+
+**STEP 5 is now owed and is decided here.** The previous pass wrote that STEP 5 "becomes owed when .docx
+open is flat as well". It is flat today (96 -> 96) and so is .txt failing (11 -> 11), with the fixer at 0
+attempt(s) in 3 h. The decision is not to park the class, and not to call the wall a person's problem.
+
+What the evidence says. The last kept attempt in ATTEMPTS.json is 2026-12-09 06:44 (51_field_values,
+moved 2); the last record overall is the page-count row at 2026-12-09 23:35, `reverted`, moved 0. The
+fixer's own report at 2026-12-09 23:01 measured a real lever: keepAuto plus a 400-twip reserve fixed
+Google's page count on 7 of 8 documents probed with no check lost, 40 docx change bytes, all 40 already
+page_count_refused. It could not land, and it blamed the gate: "google_failed_committed() and
+google_failed_now() both skip page_count_refused, so a document leaving the refused class has no g_before
+entry and its LibreOffice regression is unconditional. Every page-count fix is unlandable by construction."
+
+I read regress.py and both skips are real - `if d.get("status") == "page_count_refused": continue` appears
+in each of the two functions. So the instrument does compare a document that has just left the refused
+class against a baseline of nothing, and prints that first real score as a regression.
+
+**But "unlandable by construction" is wrong, and that is the decision.** regress.py's own debt block
+states the route: a document may join the debt, or deepen in it, when tools/p2w-bench/DEBT-JUSTIFIED.json
+names it with a reason IN THE COMMIT BEING JUDGED. That is a data file the fixer may write; it is not
+regress.py, which the watchdog may not edit and the fixer does not need to. A document whose baseline row
+is 0.00 because it was page-count refused has never been scored at all, and "the first real score is not a
+regression from zero" is exactly the kind of reason that field exists to carry.
+
+So the decision, on the evidence:
+
+* the page-count class IS winnable with what the engine emits, and the lever is already measured;
+* the approach was wrong in one respect - the fixer treated the gate as immovable after one refusal and
+  reverted, instead of landing the patch with a DEBT-JUSTIFIED.json entry per document whose only movement
+  is from an unmeasured baseline to its first real score;
+* `classpick.py --exhaust` was NOT run. Parking the only lever that moved documents in Google this week
+  would write the class off permanently to avoid a gate that has a documented way through;
+* regress.py, verify_google.py, verify_txt.py and progress.py were not edited. If the justification route
+  turns out not to work for a document leaving page_count_refused, the change needed is in regress.py and
+  belongs to whoever owns that file - stated here with the exact defect rather than made by this run.
+
+What would overturn this: a commit that adds those justifications and is still refused by the gate (then
+the instrument is lying and the defect is in regress.py, not in the approach); or a measurement showing the
+page-count patch makes a document Google already scores today worse (then the lever is not safe and the
+class can be exhausted on that evidence).
+
+**No cron was listed, paused, resumed, deleted or recreated this pass. This watchdog has no `cron` tool,
+so a paused or zombie cron cannot be moved by automation.** That is a missing tool, not a decision for a
+person. The exact calls it would have made, ids read from HEALTH-BRIEF's table and never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, then update HEALTH-BRIEF's table and the watchdog prompt because the id
+changes. Whether the :50 and :10 crons are still firing cannot be read from the repository, and the
+three dead claims tonight are consistent with both crons firing and both finding the slot held.
