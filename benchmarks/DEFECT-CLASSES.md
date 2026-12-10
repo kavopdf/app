@@ -14,11 +14,11 @@ outlier pixel dominates it.
 |---|---|---|---|
 | content-loss | content-missing-partly-replaced | 19 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 4 | 0 |
-| mixed | content-partly-lost-and-displaced | 10 | 2 |
+| mixed | content-partly-lost-and-displaced | 13 | 2 |
 | mixed | content-partly-lost | 2 | 0 |
-| displacement | content-present-wholly-displaced | 44 | 19 |
+| displacement | content-present-wholly-displaced | 43 | 19 |
 | displacement | content-present-partly-displaced | 16 | 16 |
-| clean | single-element-far-out | 3 | 0 |
+| clean | single-element-far-out | 1 | 0 |
 | clean | none | 0 | 106 |
 
 `none` is `FIXED`: the document is below the 1 % bar and there is nothing to do on it.
@@ -63,7 +63,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 26 | `07_stamp_over_table` | content-missing-partly-replaced | 4.05 | 66.24 | 1 | OPEN | - |
 | 27 | `31_times_body_arial_headings` | content-present-wholly-displaced | 4.28 | 15.84 | 1 | OPEN | - |
 | 28 | `40_devanagari_shaping_font` | content-present-wholly-displaced | 55.65 | 23.04 | 1 | OPEN | - |
-| 29 | `76_devanagari_table` | content-partly-lost | 8.10 | 17.28 | 1 | OPEN | - |
+| 29 | `76_devanagari_table` | content-partly-lost | 12.47 | 31.20 | 1 | OPEN | - |
 | 30 | `magazine-2col-pullquote-spanning` | content-partly-lost | 2.58 | 17.76 | 1 | OPEN | - |
 | 31 | `61_two_col_abstract_spanning` | content-present-wholly-displaced | 22.18 | 15.36 | 1 | OPEN | - |
 | 32 | `table-with-no-header-row` | content-present-wholly-displaced | 0.72 | 11.52 | 1 | FIXED | no defect |
@@ -81,7 +81,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 44 | `75_merged_header_cell_three_columns` | content-present-wholly-displaced | 12.26 | 17.28 | 1 | OPEN | - |
 | 45 | `form16-part-b` | content-present-wholly-displaced | 3.74 | 5.28 | 2 | FIXED | no defect |
 | 46 | `insurance-policy-schedule` | content-present-partly-displaced | 3.65 | 8.64 | 1 | OPEN | - |
-| 47 | `two-tables-stacked-with-no-gap` | content-present-wholly-displaced | 0.77 | 5.28 | 1 | FIXED | no defect |
+| 47 | `two-tables-stacked-with-no-gap` | content-present-wholly-displaced | 2.80 | 5.76 | 1 | FIXED | no defect |
 | 48 | `purchase-order` | content-present-wholly-displaced | 18.44 | 14.88 | 1 | FIXED | no defect |
 | 49 | `363_warranty_card` | content-present-wholly-displaced | 7.63 | 3.84 | 1 | OPEN | - |
 | 50 | `invoice-line-items-qty-rate-amount` | content-present-wholly-displaced | 11.52 | 13.92 | 1 | FIXED | no defect |
@@ -89,7 +89,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 52 | `payslip-label-left-amount-right` | content-present-partly-displaced | 4.44 | 4.80 | 1 | OPEN | - |
 | 53 | `table-with-rotated-header` | content-present-wholly-displaced | 0.12 | 3.36 | 1 | FIXED | no defect |
 | 54 | `35_four_typefaces_one_page` | content-present-wholly-displaced | 9.53 | 36.48 | 1 | OPEN | - |
-| 55 | `374_org_chart` | content-present-wholly-displaced | 5.82 | 6.24 | 1 | OPEN | - |
+| 55 | `374_org_chart` | content-partly-lost-and-displaced | 15.51 | 71.52 | 1 | OPEN | - |
 | 56 | `73_marksheet_subject_marks_grade` | content-present-wholly-displaced | 0.42 | 2.88 | 1 | FIXED | no defect |
 | 57 | `80_gstin_pan_cin_ifsc_table` | content-present-wholly-displaced | 5.41 | 13.44 | 1 | OPEN | - |
 | 58 | `417_rotate180_and_mirrored` | content-present-wholly-displaced | 5.50 | 5.76 | 2 | OPEN | - |
@@ -118,7 +118,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 81 | `06_rect_paid_stamp_red_transparent` | content-present-wholly-displaced | 3.66 | 8.64 | 1 | FIXED | no defect |
 | 82 | `academic-paper-ieee-2col-abstract` | content-partly-lost-and-displaced | 47.63 | 71.04 | 2 | OPEN | - |
 | 83 | `311_fir_police_form` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
-| 84 | `table-of-contents-dot-leaders` | content-partly-lost-and-displaced | 64.09 | 80.64 | 1 | OPEN | - |
+| 84 | `table-of-contents-dot-leaders` | content-partly-lost-and-displaced | 63.93 | 80.64 | 1 | OPEN | - |
 | 85 | `330_cad_drawing_sheet` | content-present-wholly-displaced | 7.08 | 14.88 | 1 | OPEN | - |
 | 86 | `10_stamp_as_image` | content-present-wholly-displaced | 15.76 | 4.80 | 1 | OPEN | - |
 | 87 | `56_table_indented_from_margin` | content-present-wholly-displaced | 12.08 | 6.72 | 1 | OPEN | - |
@@ -141,7 +141,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 104 | `27_two_column_left_short_txtpos` | content-present-wholly-displaced | 12.55 | 8.64 | 1 | OPEN | - |
 | 105 | `balance-sheet-two-columns-of-figures` | content-present-partly-displaced | 2.32 | 6.24 | 1 | OPEN | - |
 | 106 | `52_one_cm_margin_wide_body` | content-present-partly-displaced | 0.00 | 2.88 | 1 | FIXED | no defect |
-| 107 | `326_itr_computation` | content-present-partly-displaced | 4.03 | 13.92 | 1 | OPEN | - |
+| 107 | `326_itr_computation` | content-present-partly-displaced | 4.61 | 16.80 | 1 | OPEN | - |
 | 108 | `table-with-merged-cells` | content-present-partly-displaced | 0.72 | 11.04 | 1 | FIXED | no defect |
 | 109 | `365_recipe_card` | content-present-wholly-displaced | 14.75 | 6.24 | 1 | OPEN | - |
 | 110 | `01_stamp_rotated_15deg_upright` | content-present-partly-displaced | 4.05 | 10.08 | 1 | FIXED | no defect |
@@ -165,7 +165,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 128 | `28_value_overflows_cell_txtpos` | none | 37.57 | 16.80 | 1 | FIXED | no defect |
 | 129 | `39_small_caps_letter_spacing` | none | 57.37 | 11.52 | 1 | FIXED | no defect |
 | 130 | `317_rti_response` | none | 0.65 | 15.84 | 1 | FIXED | no defect |
-| 131 | `question-paper-marks-right-margin` | none | 13.49 | 12.96 | 1 | FIXED | no defect |
+| 131 | `question-paper-marks-right-margin` | none | 13.04 | 12.96 | 1 | FIXED | no defect |
 | 132 | `37_font_not_embedded_substitution` | none | 0.84 | 14.40 | 1 | FIXED | no defect |
 | 133 | `300_prescription_rx` | none | 4.76 | 28.80 | 1 | FIXED | no defect |
 | 134 | `product-catalogue-code-left-price-right` | none | 70.44 | 219.36 | 1 | FIXED | no defect |
@@ -176,7 +176,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 139 | `321_auditors_report` | none | 0.41 | 6.72 | 1 | FIXED | no defect |
 | 140 | `newsletter-3col-header-footer` | none | 90.37 | 160.32 | 1 | FIXED | no defect |
 | 141 | `316_contract_with_schedules` | none | 2.60 | 7.20 | 1 | FIXED | no defect |
-| 142 | `343_air_waybill` | none | 6.72 | 14.88 | 1 | FIXED | no defect |
+| 142 | `343_air_waybill` | none | 5.95 | 14.88 | 1 | FIXED | no defect |
 | 143 | `372_timesheet_grid` | none | 0.00 | 0.96 | 1 | FIXED | no defect |
 | 144 | `admission-form-labels-left-boxes-right` | none | 20.96 | 65.28 | 1 | FIXED | no defect |
 | 145 | `05_round_company_seal_curved_text` | none | 0.78 | 5.28 | 1 | FIXED | no defect |
@@ -273,9 +273,9 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 236 | `script-bengali-02` | content-present-wholly-displaced | 2.84 | 24.48 | - | OPEN | - |
 | 237 | `script-devanagari-heavy-08` | content-present-partly-displaced | 1.69 | 21.12 | - | OPEN | - |
 | 238 | `script-gujarati-04` | none | 0.01 | 2.88 | - | FIXED | no defect |
-| 239 | `script-kannada-05` | single-element-far-out | 5.23 | 31.68 | - | OPEN | - |
+| 239 | `script-kannada-05` | content-partly-lost-and-displaced | 8.47 | 39.84 | - | OPEN | - |
 | 240 | `script-malayalam-06` | content-present-wholly-displaced | 5.29 | 27.36 | - | OPEN | - |
-| 241 | `script-mixed-indian-07` | single-element-far-out | 2.80 | 38.40 | - | OPEN | - |
+| 241 | `script-mixed-indian-07` | content-partly-lost-and-displaced | 6.39 | 38.40 | - | OPEN | - |
 | 242 | `script-tamil-01` | content-missing-partly-replaced | 75.64 | 45.12 | - | OPEN | - |
 | 243 | `script-telugu-03` | content-present-wholly-displaced | 3.67 | 27.84 | - | OPEN | - |
 
