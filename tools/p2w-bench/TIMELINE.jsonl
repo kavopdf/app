@@ -9642,3 +9642,12 @@
 {"t": 1796946817.912425, "ist": "05:23:37", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796946821.1169782, "ist": "05:23:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796946824.4400938, "ist": "05:23:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796947124.948564, "ist": "05:28:44", "ev": "beat", "d": "gverify: writing capability table (classify stage)"}
+{"t": 1796947163.6003122, "ist": "05:29:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947163.795483, "ist": "05:29:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947163.8827605, "ist": "05:29:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947163.9421291, "ist": "05:29:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947164.0051649, "ist": "05:29:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947164.1621883, "ist": "05:29:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947164.247342, "ist": "05:29:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796947164.3074424, "ist": "05:29:24", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
