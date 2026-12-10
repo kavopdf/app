@@ -2,7 +2,7 @@
  "name": "324_loan_amortisation_schedule",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T19:58:02",
+ "at": "2026-12-10T20:57:50",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -334,6 +334,6 @@
    }
   ]
  },
- "engine": "9d51082753d59896",
- "checks": "410325-1796932291"
+ "engine": "077d6e8750ab51e4",
+ "checks": "410325-1796935909"
 }
