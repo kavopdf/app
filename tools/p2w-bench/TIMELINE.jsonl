@@ -7783,3 +7783,4 @@
 {"t": 1796904437.104079, "ist": "17:37:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796904443.1087115, "ist": "17:37:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796904446.2988985, "ist": "17:37:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796904731.349778, "ist": "17:42:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
