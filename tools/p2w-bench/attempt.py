@@ -56,6 +56,39 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 LEDGER = os.path.join(HERE, "ATTEMPTS.json")
 
+# THE TWO STORES THAT OWN THE REFUSAL COUNTS. Read here, never guessed.
+GOOGLE_STORE = os.path.join(ROOT, "benchmarks", "gverify")
+LO_STORE = os.path.join(ROOT, "benchmarks", "gverify-lo")
+
+
+def _count_refusals():
+    """Documents whose render drew the wrong number of pages, both stores summed.
+
+    A `page_count_refused` row is not a score - it is a document that was never compared
+    line by line because the page the reader opens is the wrong number of pages. While either
+    count is above zero the only row kind a run may take is `[page-count]`, so this is the
+    number that decides which rows the ledger must accept.
+
+    Reads the store directly rather than a printed count, because the printed count is what
+    drifted before: on 10 Dec a report line read 0 over a store holding 52.
+    """
+    def _n(store):
+        if not os.path.isdir(store):
+            return 0
+        c = 0
+        for fn in os.listdir(store):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(store, fn), encoding="utf-8") as fh:
+                    if json.load(fh).get("status") == "page_count_refused":
+                        c += 1
+            except Exception:
+                continue
+        return c
+    return _n(GOOGLE_STORE) + _n(LO_STORE)
+
+
 
 # THE SKIP RULE HAS TO FIRE FROM HERE, BECAUSE THIS IS THE FILE THE RUN ACTUALLY CALLS.
 #
@@ -447,12 +480,44 @@ def add(args):
             # because every committed finding adds one. classpick.py now counts a frozen snapshot;
             # if this lock counted the live list instead, it would refuse work the gate had just
             # allowed. One watermark, read by both.
+            # A REFUSAL IS NOT A FINDING, AND THE WATERMARK WAS FROZEN WHEN IT COULD NOT SEE THEM.
+            #
+            # The watermark exists for one reason, stated above: a committed finding adds a queue row,
+            # so a live list would grow while nothing closed and would let a run walk past the gate.
+            # A `page-count` row is not that. It is a document whose render drew the wrong number of
+            # pages - the shipping defect HARD RULE 0 orders a run to work while any refusal stands -
+            # and the only thing that removes it is a measurement, never a commit.
+            #
+            # Measured 10 Dec: the store holds 52 Google and 9 LibreOffice refusals, pending.py lists
+            # all 52 as `page-count`, and the frozen watermark carried 10 of them. The other 42 could
+            # not have an attempt recorded at all: `attempt.py` answered "not one of the 59 rows the
+            # gate is waiting on" for a row the hard rule had ordered. A run that obeys the rule
+            # cannot record that it obeyed - which is why the 19:52 run needed `--force` to write
+            # anything down, and why the ledger has no honest history of Stage A work.
+            #
+            # So while a refusal stands, every `page-count` row is admitted, frozen or not. This
+            # admits no document into anything: ATTEMPTS.json is the ledger, and the only thing this
+            # set controls is whether a line about work already done may be written down. The frozen
+            # set still governs every other kind, and the moment both refusal counts read zero this
+            # branch does nothing at all.
+            _unfrozen_pc = []
             try:
                 import snapshot as _snap
                 _ss = _snap.status()
                 if _ss.get("available"):
                     _frozen = set(_ss.get("open_ids") or [])
-                    _rows = [r for r in _rows if _snap.row_id(r) in _frozen]
+                    _live = _rows
+                    _rows = [r for r in _live if _snap.row_id(r) in _frozen]
+                    _refusals = _count_refusals()
+                    if _refusals:
+                        _unfrozen_pc = [r for r in _live
+                                        if str(r.get("kind") or "") == "page-count"
+                                        and _snap.row_id(r) not in _frozen]
+                        _rows = _rows + _unfrozen_pc
+                        if _unfrozen_pc:
+                            print("note: %d page-count row(s) admitted past the frozen watermark - "
+                                  "%d refusal(s) stand, and HARD RULE 0 orders those rows"
+                                  % (len(_unfrozen_pc), _refusals))
             except Exception:
                 pass
             _n = len(_rows)

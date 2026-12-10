@@ -69,6 +69,42 @@ LIMITS = {
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ATTEMPTS.json')
 
+# THE TWO STORES THAT OWN THE REFUSAL COUNTS. The same pair attempt.py reads, and they must agree:
+# both tools enforce one gate, so both must answer "is a refusal standing" the same way.
+_GOOGLE_STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), 'benchmarks', 'gverify')
+_LO_STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), 'benchmarks', 'gverify-lo')
+
+
+def count_refusals():
+    """Documents whose render drew the wrong number of pages, both stores summed.
+
+    A `page_count_refused` row is not a score: the render drew a different number of pages than
+    the source, so the page the reader opens is wrong and nothing was compared line by line. While
+    either count is above zero HARD RULE 0 permits exactly one row kind - `[page-count]` - and the
+    frozen watermark was taken when the queue could not see them.
+
+    Measured 10 Dec: 52 Google and 9 LibreOffice refusals, pending.py listed all 52 as `page-count`,
+    and the watermark carried 10 of them. The other 42 could not have an attempt recorded at all -
+    skip.py answered "not one of the 59 rows the gate is waiting on" for a row the hard rule had
+    ordered. A run that obeys the rule could not record that it obeyed.
+    """
+    n = 0
+    for store in (_GOOGLE_STORE, _LO_STORE):
+        if not os.path.isdir(store):
+            continue
+        for fn in os.listdir(store):
+            if not fn.endswith('.json'):
+                continue
+            try:
+                with open(os.path.join(store, fn), encoding='utf-8') as fh:
+                    if json.load(fh).get('status') == 'page_count_refused':
+                        n += 1
+            except Exception:
+                continue
+    return n
+
 
 def limit_for(key):
     """How many attempts this item gets. The kind is the part before the first colon."""
@@ -129,11 +165,28 @@ def cmd_attempt(d, key):
         if _ss.get("available") and _ss.get("open"):
             _frozen = set(_ss.get("open_ids") or [])
             if key not in _frozen:
-                print("  refused: PENDING FIRST - %r is not one of the %d rows the gate is waiting on."
-                      % (key, _ss["open"]))
-                print("           Run pending.py and take its first row; a row outside the gate is")
-                print("           deferred until the gate is clear, by the rule this pipeline runs on.")
-                return 3
+                # A REFUSAL IS NOT A FINDING, AND THE WATERMARK WAS FROZEN WHEN IT COULD NOT SEE THEM.
+                #
+                # The watermark stops a run working outside the queue, which is right for rows a
+                # committed finding added. A `page-count` row is not that: it is a document whose
+                # render drew the wrong number of pages, the shipping defect HARD RULE 0 orders a run
+                # to work while any refusal stands, and only a measurement removes it - never a commit.
+                #
+                # Measured 10 Dec: 52 Google and 9 LibreOffice refusals, all 52 in pending.py as
+                # `page-count`, 10 of them inside the watermark. The other 42 could not be recorded,
+                # so the ledger has no honest history of Stage A work and a run obeying the hard rule
+                # had to use --force to write anything down. While a refusal stands, a page-count row
+                # is admitted. Nothing else is: the frozen set still governs every other kind, and
+                # the moment both counts read zero this branch does nothing at all.
+                if key.split(":", 1)[0] == "page-count" and count_refusals():
+                    print("  admitted: %r is a page-count row and %d refusal(s) stand - "
+                          "HARD RULE 0 orders it." % (key, count_refusals()))
+                else:
+                    print("  refused: PENDING FIRST - %r is not one of the %d rows the gate is waiting on."
+                          % (key, _ss["open"]))
+                    print("           Run pending.py and take its first row; a row outside the gate is")
+                    print("           deferred until the gate is clear, by the rule this pipeline runs on.")
+                    return 3
     except Exception:
         pass
     e = d.setdefault(key, {'attempts': 0, 'state': 'open'})
