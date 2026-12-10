@@ -6257,3 +6257,16 @@
 {"t": 1796865060.8298063, "ist": "06:41:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796865072.3614798, "ist": "06:41:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796865078.366417, "ist": "06:41:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796865379.3906074, "ist": "06:46:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796865382.5092785, "ist": "06:46:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796865384.329972, "ist": "06:46:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796865387.4480376, "ist": "06:46:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796865397.240586, "ist": "06:46:37", "ev": "beat", "d": "relay: landed the page-count lever, 9 re-measured in Google, writing the report"}
+{"t": 1796865406.9874475, "ist": "06:46:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796865410.095929, "ist": "06:46:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796865420.890283, "ist": "06:47:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796865423.9890935, "ist": "06:47:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796865436.4125516, "ist": "06:47:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796865439.4790154, "ist": "06:47:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796865448.399804, "ist": "06:47:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796865451.421109, "ist": "06:47:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
