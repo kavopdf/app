@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "relay: measuring the cell-growth arms on both renderers",
-  "fixer_doing_since": 1796901324.9273982,
   "fixer_engine_at_claim": "ffa0440e3",
   "fixer_last_beat": 1796901324.9273987,
-  "fixer_started": 1796902302.264897,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
