@@ -380,10 +380,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "07:06",
-   "text": "attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)"
-  },
-  {
    "at": "07:14",
    "text": "attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)"
   },
@@ -618,6 +614,10 @@
   {
    "at": "17:49",
    "text": "attempt 11 on 00_page_count -> lead"
+  },
+  {
+   "at": "18:58",
+   "text": "attempt 1 on 36_embedded_subset_font -> reverted"
   }
  ],
  "plan": "",

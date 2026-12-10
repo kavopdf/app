@@ -8120,3 +8120,7 @@
 {"t": 1796909270.1277406, "ist": "18:57:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796909272.9904044, "ist": "18:57:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796909275.9207053, "ist": "18:57:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796909281.3457193, "ist": "18:58:01", "ev": "attempt", "d": "36_embedded_subset_font -> reverted"}
+{"t": 1796909281.3696845, "ist": "18:58:01", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796909281.3906138, "ist": "18:58:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796909284.3078554, "ist": "18:58:04", "ev": "beat", "d": "classrow.py: refreshing the class file"}

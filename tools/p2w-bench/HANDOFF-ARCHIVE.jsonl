@@ -1131,3 +1131,4 @@
 {"_list": "agents", "_entry": {"id": "pendB-01", "class": "pending-audit", "angle": "B", "question": "audit of all 48 pending rows: 14 closable by existing measurement, 34 genuinely open", "expected": "16:33", "deployed": "16:21", "status": "running", "finding": "", "deployed_at": "2026-12-06T16:21"}}
 {"_list": "notes", "_entry": {"at": "02:23", "text": "attempt 15 on 18_displacement -> reverted (0/243 moved)"}}
 {"_list": "notes", "_entry": {"at": "02:27", "text": "attempt 1 on 59_shape_anchor -> reverted"}}
+{"_list": "notes", "_entry": {"at": "07:06", "text": "attempt 4 on content-present-wholly-displaced -> lead (0/50 moved)"}}

@@ -1607,27 +1607,6 @@
   "last_attempt": "2026-12-10T01:11Z",
   "state": "open"
  },
- "page-count:36_embedded_subset_font": {
-  "attempts": 1,
-  "first_seen": null,
-  "history": [
-   {
-    "at": "2026-12-10 13:25",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "engine: the last body gap pays the Google under-count on a page the model calls full"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "arm: pay Google's whole overrun out of the page's top-level body gaps (largest first, never the first gap), scoped to pages where writtenTw+googleExtraTwSeen > pageBudgetTw. Measured on all 244 through a real Drive round trip: Google refusals 52 -> 28, 0 newly refused, 20 of the 52 now match the source page count - BUT the 10 documents that were clean went to 0 clean, all ten on 18_displacement, and their overruns (3212-5365 twips) are larger than most refusals', so no magnitude threshold separates them. Net loss. Reverted; engine back to 807d2127417fe090, corpus rebuilt, regress.py --check PASS."
-   }
-  ],
-  "last_attempt": "2026-12-10T13:25Z",
-  "state": "open"
- },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
   "history": [],

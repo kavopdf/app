@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:30` attempt 23 on 18_displacement -> kept (3/244 moved)
 - `05:02` attempt 2 on 364_event_ticket -> reverted
 - `05:02` attempt 3 on 364_event_ticket -> reverted
 - `05:04` agent deployed: 364_event_ticket / Explore - root-caused the four failing checks to two constructs; measured that the .docx i
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:37` agent deployed: Explore / completed - what distinguishes the 57 page-count refusals: all are OVER, 54 by exactly +1, t
 - `17:42` attempt 10 on 00_page_count -> reverted
 - `17:49` attempt 11 on 00_page_count -> lead
+- `18:58` attempt 1 on 36_embedded_subset_font -> reverted
 
 ## Where the rest of the state lives
 
