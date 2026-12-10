@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render": "/scratch/tmp/lo-one-weslgeh4/property-tax-receipt.pdf",
+  "render": "/scratch/tmp/lo-one-45ubm_xe/property-tax-receipt.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "9d51082753d59896",
+  "engine": "077d6e8750ab51e4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -4.0,
-        "worst_dy": 32.9,
+        "worst_dy": 10.1,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 104,
-            "n_out": 80,
+            "n_out": 78,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 32.87,
-            "worst_over_tolerance": 14.67
+            "worst_pt": 10.05,
+            "worst_over_tolerance": 4.22
           }
         ],
-        "n_out": 80,
+        "n_out": 78,
         "out_runs": [
-          {
-            "abs_pt": 32.87,
-            "dy": -32.87,
-            "size": 6.4,
-            "text": "PMC property tax receipt PMC/2026/441188"
-          },
-          {
-            "abs_pt": 32.87,
-            "dy": -32.87,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 10.05,
             "dy": -10.05,
@@ -313,6 +301,18 @@
             "dy": -4.55,
             "size": 7.2,
             "text": "\u2014"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 7.2,
+            "text": "180.00"
+          },
+          {
+            "abs_pt": 4.35,
+            "dy": -4.35,
+            "size": 7.2,
+            "text": "6"
           }
         ]
       }
@@ -534,5 +534,5 @@
   },
   "document": "property-tax-receipt",
   "source_file": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render_file": "/scratch/tmp/lo-one-weslgeh4/property-tax-receipt.pdf"
+  "render_file": "/scratch/tmp/lo-one-45ubm_xe/property-tax-receipt.pdf"
 }

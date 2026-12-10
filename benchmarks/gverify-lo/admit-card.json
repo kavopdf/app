@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/admit-card.pdf",
-  "render": "/scratch/tmp/lo-one-w3mw5sih/admit-card.pdf",
+  "render": "/scratch/tmp/lo-one-954jlopo/admit-card.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "9d51082753d59896",
+  "engine": "077d6e8750ab51e4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -4.1,
-        "worst_dy": 44.9,
+        "med_dy": -3.7,
+        "worst_dy": 14.4,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 72,
-            "n_out": 45,
+            "n_out": 43,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 44.87,
-            "worst_over_tolerance": 20.03
+            "worst_pt": 14.41,
+            "worst_over_tolerance": 6.24
           }
         ],
-        "n_out": 45,
+        "n_out": 43,
         "out_runs": [
-          {
-            "abs_pt": 44.87,
-            "dy": -44.87,
-            "size": 6.4,
-            "text": "Admit card  \u00b7  B190402117  \u00b7  November 2"
-          },
-          {
-            "abs_pt": 44.87,
-            "dy": -44.87,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 14.41,
             "dy": -14.41,
@@ -313,6 +301,18 @@
             "dy": -3.71,
             "size": 7.2,
             "text": "20 Nov 2026"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "10:00 to 13:00"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "B-204"
           }
         ]
       }
@@ -534,5 +534,5 @@
   },
   "document": "admit-card",
   "source_file": "/scratch/work/p2w/corpus/admit-card.pdf",
-  "render_file": "/scratch/tmp/lo-one-w3mw5sih/admit-card.pdf"
+  "render_file": "/scratch/tmp/lo-one-954jlopo/admit-card.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render": "/scratch/tmp/lo-one-uuotsrr_/delivery-challan.pdf",
+  "render": "/scratch/tmp/lo-one-syfeb8t7/delivery-challan.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "9d51082753d59896",
+  "engine": "077d6e8750ab51e4",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 83,
-            "n_out": 80,
+            "n_out": 78,
             "budget": 5,
             "every_run_out": false,
             "worst_pt": 46.01,
-            "worst_over_tolerance": 19.81
+            "worst_over_tolerance": 18.26
           }
         ],
-        "n_out": 80,
+        "n_out": 78,
         "out_runs": [
           {
             "abs_pt": 46.01,
@@ -85,18 +85,6 @@
             "dy": -46.01,
             "size": 7.2,
             "text": "Carton of 20"
-          },
-          {
-            "abs_pt": 44.37,
-            "dy": -44.37,
-            "size": 6.4,
-            "text": "Delivery challan DPW/DC/26-27/1102  \u00b7  D"
-          },
-          {
-            "abs_pt": 44.37,
-            "dy": -44.37,
-            "size": 6.4,
-            "text": "Page 1 of 1"
           },
           {
             "abs_pt": 16.11,
@@ -313,6 +301,18 @@
             "dy": 8.29,
             "size": 7.2,
             "text": "Carton of 20"
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": -7.71,
+            "size": 6.8,
+            "text": "E-way bill no."
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": -7.71,
+            "size": 6.8,
+            "text": "3410 2288 4471"
           }
         ]
       }
@@ -534,5 +534,5 @@
   },
   "document": "delivery-challan",
   "source_file": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render_file": "/scratch/tmp/lo-one-uuotsrr_/delivery-challan.pdf"
+  "render_file": "/scratch/tmp/lo-one-syfeb8t7/delivery-challan.pdf"
 }
