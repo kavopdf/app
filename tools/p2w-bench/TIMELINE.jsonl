@@ -9277,3 +9277,13 @@
 {"t": 1796934219.72118, "ist": "01:53:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796934219.7419076, "ist": "01:53:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796934237.3753886, "ist": "01:53:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796934242.824115, "ist": "01:54:02", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1796934242.8478317, "ist": "01:54:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796934242.8672075, "ist": "01:54:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796934245.6501722, "ist": "01:54:05", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796934246.925472, "ist": "01:54:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796934249.8046527, "ist": "01:54:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796934258.5448387, "ist": "01:54:18", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796934258.5697696, "ist": "01:54:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796934258.5891106, "ist": "01:54:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796934261.3536105, "ist": "01:54:21", "ev": "killed", "d": "dead claim cleared by force release"}

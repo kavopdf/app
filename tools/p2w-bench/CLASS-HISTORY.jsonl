@@ -559,3 +559,4 @@
 {"at": "2026-12-10 18:58", "attempt": 2, "class": "36_embedded_subset_font", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-10 20:22", "attempt": 12, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-11 01:49", "attempt": 13, "class": "00_page_count", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-11 01:53", "attempt": 14, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

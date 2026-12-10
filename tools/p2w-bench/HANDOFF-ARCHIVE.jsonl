@@ -1135,3 +1135,4 @@
 {"_list": "notes", "_entry": {"at": "07:14", "text": "attempt 5 on content-present-wholly-displaced -> reverted (0/50 moved)"}}
 {"_list": "notes", "_entry": {"at": "08:31", "text": "agent deployed: pending-queue-audit / A - audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded "}}
 {"_list": "notes", "_entry": {"at": "08:32", "text": "agent deployed: stage0-regression-diff / B - per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 sam"}}
+{"_list": "notes", "_entry": {"at": "08:48", "text": "attempt 2 on t16_columns -> kept (1/244 moved)"}}

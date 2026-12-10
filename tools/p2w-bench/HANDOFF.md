@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 01:53 |
-| ended | still running |
-| how it ended | - |
+| ended | 01:54 |
+| how it ended | forced |
 | plan | Stage A. Google page-count refused 22, LibreOffice 8. NEXT: footPart() must move the whole trailing foot band into the section footer, not just its last paragraph - it picks the last flow paragraph and reads that paragraph's OWN w:before (31 tw on 300_prescription_rx), while the gap that puts the band in the foot band is 7754 tw on the FIRST member of the group. Measured this run as a byte arm in Google: 300_prescription_rx as written is 2 pages, the same bytes with that one gap zeroed are 1 page. Read FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md before touching it; it carries the guards that must still hold and what would overturn the fix. Measure the way this run did: entry-content hash of all 244 .docx before and after, every moved document rendered through Drive on BOTH byte sets, regress.py --check on the full corpus. |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:04` agent deployed: 311_fir_police_form / Explore - bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung), reproduced
 - `05:38` agent deployed: field / A - does gating readAnnotationAppearances on a text widget's non-empty /V place the 
 - `05:38` agent landed: field / A -> FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md
 - `06:11` attempt 1 on 51_field_values -> kept (2/243 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:58` attempt 2 on 36_embedded_subset_font -> reverted (0/12 moved)
 - `20:22` attempt 12 on 00_page_count -> reverted
 - `01:49` attempt 13 on 00_page_count -> kept (23/244 moved)
+- `01:54` attempt 14 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
