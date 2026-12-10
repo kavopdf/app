@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 8eea18ccc stage A: the foot's gap is a table row's height, and Google charges it twice
-date:   2026-12-10T22:23Z
+commit: d0fadd6d2 report 11dec 03:58: stage A, 1 kept attempt (00_page_count), Google refusals 22 -> 21
+date:   2026-12-10T22:26Z
 
   engine fingerprint : 0dd4278545b68560
   scope of the change: docx, txt   (scope.py: both)
@@ -15,7 +15,8 @@ date:   2026-12-10T22:23Z
   debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  390_wide_data_appendix             3.23 -> 4.84   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
-  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
+  debt ratchet: 2 document(s) move the debt and are NOT justified in this commit
+    07_stamp_over_table                      RAISED   2.70 -> 4.05
     07_stamp_over_table                      DEEPENED 2.70 -> 4.05
                A stamp may record a new engine. It may not record a new debt: a
                document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS

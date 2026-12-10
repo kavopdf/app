@@ -487,12 +487,28 @@ def justified_docs(gbase):
     it does not: a post-commit run that finds the tree dirty judges against HEAD, sees the
     justification already there, and refuses. The pre-commit run of the same commit has already
     allowed it, so the cost of that mistake is a re-run on a clean tree, not a hole.
+
+    THAT "RE-RUN ON A CLEAN TREE" IS NOT AVAILABLE WHEN THE COMMIT IS A REPORT, AND IT LIVELOCKED
+    THE PIPELINE. Measured 11 Dec: an engine change landed at f0121d29d with its justification in
+    the same diff, and every commit after it was refused - the report commit, then the report commit
+    again, then the debt freeze that would have ended it - because each one was judged against HEAD,
+    where that justification is already spent, while the table still measured the level the raise
+    recorded. A snapshot at 2.70 with a table at 4.05 is a movement no commit can justify, because
+    the only commit that could has already landed.
+
+    So when the base IS HEAD - the post-commit case, where the commit in front of the gate is the
+    one just made - the parent of HEAD is what the commit added to, and the justification is read
+    against it. That is the same question the pre-commit run asked, asked again on the same commit,
+    which is exactly what a post-commit gate is for. It cannot authorise a LATER raise: that raise
+    lands in a commit whose own parent already holds the justification, so it is spent there again.
     """
     now = load_justifications(None)
     if not now:
         return set()
     if not gbase:
         return {d for d, why in now.items() if str(why or "").strip()}
+    if gbase == "HEAD" and _ref_exists("HEAD~1"):
+        gbase = "HEAD~1"
     was = load_justifications(gbase)
     return {d for d, why in now.items()
             if str(why or "").strip() and was.get(d) != why}

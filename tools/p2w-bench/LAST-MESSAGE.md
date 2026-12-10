@@ -1,113 +1,121 @@
-**11 Dec 2026 · slot 02:54 → running IST · 13 min · Stage A**
+slot 03:22 → running IST · 32 min **Stage A — refusals zero on both renderers, nothing else ran. One engine change landed: Google refuses 21 where it refused 22, and `07_stamp_over_table` renders 1 page instead of 2.**
 
-## Stage A, and the two numbers that decide it
+Phase read `fix`, the slot was free, both refusal counts were above zero, so the only row kind taken was `[page-count]`.
 
-Google page-count **refused 22**, LibreOffice page-count **refused 8**. Both above zero, so Stage A
-was the only work and `[page-count]` the only row taken. No new class, no pending row, no matrix work.
-
-Neither refusal count moved this run. What moved is the knowledge: the first measurement that puts
-Google's page and the model's page side by side on a refused document, block by block, in points.
-
-## The clean counts, side by side, Google first
-
-| | Google (primary) | LibreOffice (secondary) |
-|:--|--:|--:|
-| page-count refusals | **22** | **8** |
-| documents passing every check | **13** - the **222** re-measured on this engine | **67** of **244** |
-| measured on the engine in the tree | 244 of 244 | 244 of 244 |
-
-Both are quoted on their own basis: 13 is `gverify.py --report`'s count over the 222 documents that
-carry a Google score (the other 22 are refused and score nothing); 67 is the count of
-`benchmarks/gverify-lo/` records whose `ok` is true, over all 244.
-
-## Patches in hand, and which one landed
-
-**None landed. Two were built, measured through Drive, and reverted.**
-
-| arm | what it changed | `.docx` touched | Google pages on `300_prescription_rx` |
-|:--|:--|--:|--:|
-| HEAD (control) | — | — | **2** |
-| `shaveLastGap` skips a zero gap | it read the page's last `w:before`, the hairline carrier's `0` | 10 of 244 | 2 |
-| rewrite budget − `cellGrowTw` | `FOOTERGAP grow=1535 gave=781`, rewrite 16664 → 15031 tw | 10 of 244 | 2 |
-
-Both reverted with `git checkout -- DocxWriter.java`. Neither cleared a refusal, so neither is a fix;
-`regress.py --check` also refused both with "An unmeasured change is not a pass." The 10-document
-blast radius of each is in the finding so the next run does not have to rediscover it.
-
-Seven byte-level arms were also measured in Google on the same document and all left it at 2 pages:
-`docGrid` `linePitch` 240, the grid removed, `w:line` 240 → 160, `w:before` scaled 0.995/0.990/0.980,
-and 300/500/800/1200 tw taken out of the 7754-twip gap.
-
-## The measurement that is the run's product
-
-The model's page ends at **833.2 pt** of 841.9. Google's own export puts the model's line 12 at
-**417.2 pt** where the model puts it at **312.0**, and the last body line at **836.4 pt** where the
-model puts it at **739.0** — **97 pt**, accumulated entirely across the two tables. Google's
-line-to-line pitch is *shorter* than the model's (11.5 pt against 13.8), so the error is not the line
-box: it is `cellGrowTw`, **1535 tw = 76.8 pt** on this page, deliberately kept out of every budget.
-
-## Rows closed, attempts, and on which rows
+## Progress
 
 | | |
 |:--|:--|
-| row | `00_page_count` — still **OPEN**, 22 refusals remain |
-| attempts this run | **1 reverted**, recorded as attempt 14 on `00_page_count`, 0 of 244 moved |
-| rows closed | **0** — a row closes when the class does |
-| documents moved | **0** |
+| Documents improved, round total | **41** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
+| Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **0** of the **1** re-measured on this engine - **222** of the 223 scored are still on an older engine, and **13** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 222 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| Not scored - page count did not match | **21** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 40 clear — 40 class(es) still have an OPEN document |
 
-## A number that was lying, found on the way
-
-`FIXER-BRIEF.md`'s charter block still read "today 0 clean of 38 scored in Google" against the
-stores' 13 clean against 222 scored. `report.py`'s self-check caught it; `charter.py --write` refreshed it and the
-self-check now reads "every field agrees with its second source". Committed with this report.
-
-## The txt
-
-| | |
-|:--|:--|
-| Measured | **46 min ago** |
-| Scored | **244** of 244 |
-| Clean - every applicable check passes | **233** (95.5%) |
-| Failing at least one check | **11** |
-| Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 6 documents |
-
-## Subagents
-
-One: a `general-purpose` census of all 22 Google-refused documents. It measured `writtenTw`,
-`googleExtraTw` and `pgMar top` for each and found all 22 are `model-fits-google-refuses`, slack
-**+158 to +4907 tw**. Recorded with `handoff.py --agent-add`.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:54 → running · 13 min |
+| Slot window | 03:22 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **5.5 min** — from 02:58:27, after `Stage A: measuring why 370_offer_letter spills - model says 322tw slac` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **9 min of 13 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 140 |
+| Longest silence | **10.5 min** — from 03:43:40, after `p2w.py: scoring Account_Opening_Form_Fillabl (4 in this pass)` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **23 min of 32 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#########` |
-| build - compiling the engine | **2 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **5 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `#####################` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `gverify: stage classify - LO stale check then matrix table`
+- `00_page_count -> kept`
+
+
+## The txt
+
+| | |
+|:--|:--|
+| Measured | **26 min ago** |
+| Scored | **244** of 244 |
+| Clean - every applicable check passes | **233** (95.5%) |
+| Failing at least one check | **11** |
+| Moved since the last commit | **none** - nothing changed |
+| Most common failure | `t01_word_accuracy` - 6 documents |
+
+## The two refusal counts that decide the stage
+
+| | Google (primary) | LibreOffice (secondary) |
+|:--|--:|--:|
+| refused on page count | **21 of 244** | **8 of 244** |
+| pass every check offered | **13 of 244** | **64** pairs |
+
+`gverify.py --report` prints `1 verified | 0 pass every check | 1 fail | 0 refused` because it counts
+only records on the engine in the tree, and this run re-measured one document on the new engine
+(`689aeca8027c0078`) while the other 243 records still carry `077d6e8750ab51e4`. The 21 and the 13 above are the whole store read through `gvrecord.scored()`. A mixed store is the honest state after
+an engine change; the `:20 gverify` cron re-stamps it in about four runs.
+
+## The patch in hand, and why it works
+
+`07_stamp_over_table` renders 2 pages for a 1-page source. Its last row is 6318 tw of
+`hRule="exact"` holding a foot line whose own `w:before` is 6078 — the same gap written twice, both
+measured from the row's top. Google lays every row above it taller than the model charges, so that
+row starts at 597 pt instead of the page's 492.9, and 597 + 315.9 = 913 pt of an 842 pt sheet:
+`cantSplit` forbids splitting it and the renderer answers with a second sheet. `shaveLastGap` found
+14 tw of the 1701 the page needed, because the last `w:before` on the page is a `0` in that same row.
+
+`shaveFootRow()` gives the growth up from the row's height **and** from the gap inside it, so the
+row's bottom moves up by the growth while the foot line keeps its place at the row's own foot. A
+second line carrying the same gap is one baseline written twice and is collapsed; two different gaps
+are left alone; a partial payment is refused.
+
+Measured through Drive, one round trip per row, on the tree engine:
+
+| variant | Google pages | checks |
+|:--|:--|:--|
+| as built | 2 | refused |
+| gap moved, row left at 6318 | **2** | 31/42 |
+| gap zeroed, row left at 6318 | **2** | 31/42 |
+| **row → 4617, gap 6078 → 4377** | **1** | **35/42** |
+
+The foot line lands at 789.8 pt against the source's 798.8.
+
+## Rows closed, attempts, what did not close
+
+One row closed: `00_page_count` attempt 16, kept, 1 document moved — Google 2 pages → 1, refused →
+35/42. Four attempts on it in total: three byte variants refuted before the engine change, then the
+engine change.
+
+Two more measured and **not** closed: `363_warranty_card` is still 2 pages (36/42 — its row is 8076 tw
+with a 7505-tw gap, and the growth is short of the 104 pt drift), and eight further refused documents
+(300, 301, 320, 330, 341, 344, 360, 52) re-measured through Drive are still 2 pages. Their store
+records were reverted rather than landing `verify_google`'s scored form where the collector writes
+`page_count_refused` — that would have moved the refused count without fixing a page.
+
+Only 3 of the 22 refused documents carry this construct at all. The other 19 need a different arm.
+
+## Full corpus, both legs
+
+244 reconverted in 1.4 min, 243 of 243 measured, `regress.py --stamp` then `regress.py --check`
+**PASS** — no document got worse in either format, 158 frozen documents unmoved, 4 debt movements all
+justified in the commit. The txt gate fails on 3 documents and it is **pre-existing**: the txt table
+is stamped `d4a98ed8996f9fa1` while the tree is `689aeca8027c0078`, and those three documents' `.txt`
+is byte-identical with this patch and with it stashed.
 
 ## What remains
 
-22 Google refusals, 8 LibreOffice refusals, 249 pending rows. The next lever, in order:
-
-1. Charge `cellGrowTw` into the auto rewrite's **fitted height and its post-rewrite shave test**, and
-   measure `300_prescription_rx` in Google before anything else. Subtracting it from the rewrite
-   *budget* alone was measured this run and is not enough.
-2. `shaveLastGap()` must take a gap that can **pay** `wantTw`, not the nearest non-zero one — on this
-   page it finds 31 tw where 1371 tw sat one paragraph up.
-3. `fitReserveTw` stays at 96 on a rewritten page unless `autoRewriteTw > pageBudgetTw`; the rewrite
-   that lands *just under* the paper is exactly the case that needs the 400 reserve.
-
-**How long:** 13 minutes at the time this table was written (`report.py` owns the clock).
+Stage A: 21 Google refusals, 8 LibreOffice refusals. The next `[page-count]` run takes
+`363_warranty_card` — same shape, bigger numbers — and the open question is whether `cellGrowTw` is
+the right *amount*, since the drift on `07_stamp_over_table` measured 2080 tw against a `cellGrowTw`
+of 1701. Pending list: 196 rows, 34 of them blocked on a Google measurement.

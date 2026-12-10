@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 15,
+  "attempts": 16,
   "first_seen": null,
   "history": [
    {
@@ -186,10 +186,22 @@
     "outcome": "reverted",
     "reason": "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 03:54",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "stage A: the foot's gap is a table row's height, and Google charges it twice"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "shaveFootRow: the foot gap is a table row height and Google charges it twice; 07_stamp_over_table Google 2 pages -> 1, refused -> 35/42, measured through Drive on 689aeca8027c0078; full corpus regress",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "c33ccedc2",
+  "last_engine": "f0121d29d",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 244,
@@ -208,9 +220,10 @@
    "reverted",
    "kept",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
-  "reason": "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead of the 1371 tw one paragraph up; (b) the rewrite budget minus cellGrowTw - FOOTERGAP grow=1535 gave=781, rewrite 16664->15031. 10 of 244 .docx change on each. Both reverted. The 97 pt the model is high by IS this page's cell growth; charging it into the budget alone is not enough. See FINDINGS/11DEC-THE-MODEL-PLACES-THE-LAST-LINE-97PT-ABOVE-WHERE-GOOGLE-PUTS-IT-fixer.md",
+  "reason": "shaveFootRow: the foot gap is a table row height and Google charges it twice; 07_stamp_over_table Google 2 pages -> 1, refused -> 35/42, measured through Drive on 689aeca8027c0078; full corpus regress.py --check PASS",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -226,7 +239,8 @@
    "cantSplit arm (fixer 19:52 run): drop w:cantSplit from atLeast-height rows so a row Google grows can break instead of being pushed whole to the next sheet. Built, 244 reconverted. GOOGLE, real Drive round trip on 7 refused documents: 01_page_count source 1 render 2 on all 7, before and after identical - 0 refusals cleared. LO leg, full corpus: 6 documents worse (76_devanagari_table 8.10->12.47, 374_org_chart 5.82->15.51, script-mixed-indian-07 2.80->6.39, script-kannada-05 5.23->8.47, 326_itr_computation 4.03->4.61, two-tables-stacked-with-no-gap 0.77->2.80). Reverted; tree back on 807d2127417fe090, regress.py --check PASS.",
    "hasFlowText: footPart ignores an anchored stamp's textbox text when it asks what carries flow, so the foot line of every document ending in a stamp moves into a section footer. Google page-count refusals 23 -> 0 on the 37 documents whose bytes move, both byte sets measured on Drive and scored; store 33 -> 23. delivery-challan HEAD 2 pages -> patched 1 page. regress.py --check PASS on the full corpus, 0 newly refused, 0 lost a check; all 244 .txt byte-identical.",
    "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the surplus sheet on this document is the foot band's gap, not slack in fitPage(). REJECTED AS A PATCH because zeroing the gap moves the signature block 387.7 pt up the sheet. Kept as the diagnosis behind FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md: footPart() reads only the LAST flow paragraph's own w:before (31 tw here) while the gap that puts the band in the foot band is on the FIRST member of the group.",
-   "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead of the 1371 tw one paragraph up; (b) the rewrite budget minus cellGrowTw - FOOTERGAP grow=1535 gave=781, rewrite 16664->15031. 10 of 244 .docx change on each. Both reverted. The 97 pt the model is high by IS this page's cell growth; charging it into the budget alone is not enough. See FINDINGS/11DEC-THE-MODEL-PLACES-THE-LAST-LINE-97PT-ABOVE-WHERE-GOOGLE-PUTS-IT-fixer.md"
+   "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead of the 1371 tw one paragraph up; (b) the rewrite budget minus cellGrowTw - FOOTERGAP grow=1535 gave=781, rewrite 16664->15031. 10 of 244 .docx change on each. Both reverted. The 97 pt the model is high by IS this page's cell growth; charging it into the budget alone is not enough. See FINDINGS/11DEC-THE-MODEL-PLACES-THE-LAST-LINE-97PT-ABOVE-WHERE-GOOGLE-PUTS-IT-fixer.md",
+   "shaveFootRow: the foot gap is a table row height and Google charges it twice; 07_stamp_over_table Google 2 pages -> 1, refused -> 35/42, measured through Drive on 689aeca8027c0078; full corpus regress.py --check PASS"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

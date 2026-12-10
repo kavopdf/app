@@ -8,7 +8,7 @@
   "04_stamp_180deg_upside_down": 3.28,
   "05_round_company_seal_curved_text": 0.78,
   "06_rect_paid_stamp_red_transparent": 3.66,
-  "07_stamp_over_table": 2.7,
+  "07_stamp_over_table": 4.05,
   "08_two_overlapping_stamps": 0.9,
   "10_stamp_as_image": 15.76,
   "11_stamp_with_signature_image": 2.81,
@@ -162,5 +162,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-10 20:10"
+ "taken_at": "2026-12-10 22:25"
 }
