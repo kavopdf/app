@@ -7784,3 +7784,9 @@
 {"t": 1796904443.1087115, "ist": "17:37:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796904446.2988985, "ist": "17:37:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796904731.349778, "ist": "17:42:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796904736.0339925, "ist": "17:42:16", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1796904736.058424, "ist": "17:42:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796904736.080588, "ist": "17:42:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796904738.7862597, "ist": "17:42:18", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796905169.6290896, "ist": "17:49:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796905171.2883348, "ist": "17:49:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
