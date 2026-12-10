@@ -1,39 +1,35 @@
-**gverify** — measuring is finished, the stage is `classify`
+# P2W Google Verify - Run Report
 
-Both renderers are complete on the engine in the tree (6e8d25367905235e): Google 244 of 244, LibreOffice 244 of 244. There is nothing left to upload or measure.
+**10 Dec 2026 · 18:36 IST · stage classify**
 
-| | count |
-|---|---:|
-| verified through Google | 244 |
-| scored (page count agreed) | 187 |
-| refused (page count) | 57 |
-| pass every check offered | 10 |
-| fail at least one check | 177 |
+> 244 of 244 measured in Google (192 scored, 52 refused on page count). Google passes every check on 10 of the 192 scored; LibreOffice on 50 of the 192 pairs measured on the same engine.
 
-Refused documents are counted separately, not as passes.
+This run measured its batch of documents through Google and committed the results, then found the corpus already complete on the tree engine and wrote the capability table from it - so the table now covers the whole corpus, both renderers, one engine. Nothing was changed in the engine.
 
-**Which check costs the most documents**
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **61 of 192** |
+## Measured
 
-| check | docs |
-|---|---:|
-| `18\_displacement` | 166 |
-| `23\_line\_pitch` | 75 |
-| `59\_shape\_anchor` | 54 |
-| `04\_chars\_missing` | 44 |
-| `60\_text\_column\_right\_edge` | 39 |
-| `17\_matched\_runs` | 38 |
-| `13\_text\_colours` | 36 |
-| `45\_char\_accuracy` | 31 |
-| `47\_margins` | 30 |
-| `44\_header\_footer` | 26 |
+| | |
+|:--|--:|
+| scored | **192** |
+| refused on page count | **52** |
+| clean in Google | **10** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **50** of 192 |
 
-**The capability table, both renderers, 187 documents**
+## Checks Google fails and LibreOffice does not
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 50 of 187 |
-| Google Docs | 10 of 187 |
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `23\_line\_pitch` | **77** | 13 |
+| `18\_displacement` | **171** | 110 |
+| `04\_chars\_missing` | **45** | 4 |
+| `45\_char\_accuracy` | **32** | 1 |
+| `17\_matched\_runs` | **40** | 11 |
+| `13\_text\_colours` | **36** | 9 |
+| `60\_text\_column\_right\_edge` | **39** | 20 |
+| `59\_shape\_anchor` | **56** | 38 |
 
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is regenerated and matches the committed copy exactly, so this run committed no change to it. Google is stricter on `18\_displacement` (166 against 104) and `23\_line\_pitch` (75 against 13); LibreOffice is stricter on `01\_page\_count`, `55\_orientation\_mix`, `14\_filled\_shapes`, `32\_stroke\_lines` and `34a\_span\_size\_match`.
+The first row is the class to take: `23\_line\_pitch`, 77 documents in Google against 13 in LibreOffice.
 
-**Next:** `classify` — 177 failing documents, and the class table is older than the results. That is the classifier cron's slot, not this one. No engine code was touched.
