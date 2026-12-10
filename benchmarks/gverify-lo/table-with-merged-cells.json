@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render": "/scratch/tmp/lo-one-_jkq4jvl/table-with-merged-cells.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-ddyzdv24/table-with-merged-cells.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "807d2127417fe090",
-  "ok": false,
+  "failed": [],
+  "engine": "9d51082753d59896",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,42 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 98.5,
+        "worst_dy": 2.6,
         "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 87,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 87,
-            "n_out": 2,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 98.47,
-            "worst_over_tolerance": 43.96
-          }
-        ],
-        "n_out": 2,
-        "out_runs": [
-          {
-            "abs_pt": 98.47,
-            "dy": -98.47,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  man"
-          },
-          {
-            "abs_pt": 98.47,
-            "dy": -98.47,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -306,5 +279,5 @@
   },
   "document": "table-with-merged-cells",
   "source_file": "/scratch/work/p2w/corpus/table-with-merged-cells.pdf",
-  "render_file": "/scratch/tmp/lo-one-_jkq4jvl/table-with-merged-cells.pdf"
+  "render_file": "/scratch/tmp/lo-one-ddyzdv24/table-with-merged-cells.pdf"
 }

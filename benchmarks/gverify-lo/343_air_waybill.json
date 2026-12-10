@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render": "/scratch/tmp/lo-one-oz8_oaz5/343_air_waybill.pdf",
+  "render": "/scratch/tmp/lo-one-al1wppfn/343_air_waybill.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.9,
-        "worst_dy": 40.3,
+        "worst_dy": 6.3,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,21 +66,15 @@
           {
             "page": 1,
             "runs": 39,
-            "n_out": 28,
+            "n_out": 27,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 40.28,
-            "worst_over_tolerance": 16.44
+            "worst_pt": 6.3,
+            "worst_over_tolerance": 3.27
           }
         ],
-        "n_out": 28,
+        "n_out": 27,
         "out_runs": [
-          {
-            "abs_pt": 40.28,
-            "dy": -40.28,
-            "size": 7.0,
-            "text": "999-4471-8820"
-          },
           {
             "abs_pt": 6.3,
             "dy": -6.3,
@@ -414,7 +408,7 @@
     },
     "59_shape_anchor": {
       "source": 39,
-      "render": 18,
+      "render": 19,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -438,5 +432,5 @@
   },
   "document": "343_air_waybill",
   "source_file": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render_file": "/scratch/tmp/lo-one-oz8_oaz5/343_air_waybill.pdf"
+  "render_file": "/scratch/tmp/lo-one-al1wppfn/343_air_waybill.pdf"
 }

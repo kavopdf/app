@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render": "/scratch/tmp/lo-one-bvrdfl0d/39_small_caps_letter_spacing.pdf",
+  "render": "/scratch/tmp/lo-one-ie0lej1c/39_small_caps_letter_spacing.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,8 +57,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 7.6,
-        "worst_dy": 11.7,
+        "med_dy": 7.5,
+        "worst_dy": 11.5,
         "med_dx": -3.0,
         "bad_pages": [
           0
@@ -68,27 +68,15 @@
           {
             "page": 1,
             "runs": 74,
-            "n_out": 62,
+            "n_out": 60,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 11.71,
+            "worst_pt": 11.51,
             "worst_over_tolerance": 4.7
           }
         ],
-        "n_out": 62,
+        "n_out": 60,
         "out_runs": [
-          {
-            "abs_pt": 11.71,
-            "dy": 11.71,
-            "size": 8.0,
-            "text": "Mysore Chamber of Commerce and Industry "
-          },
-          {
-            "abs_pt": 11.71,
-            "dy": 11.71,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 11.51,
             "dy": 11.51,
@@ -316,6 +304,18 @@
             "dy": 7.51,
             "size": 7.8,
             "text": "O F"
+          },
+          {
+            "abs_pt": 7.51,
+            "dy": 7.51,
+            "size": 7.8,
+            "text": "T H E"
+          },
+          {
+            "abs_pt": 7.51,
+            "dy": 7.51,
+            "size": 7.8,
+            "text": "M A N A G I N G"
           }
         ]
       }
@@ -518,5 +518,5 @@
   },
   "document": "39_small_caps_letter_spacing",
   "source_file": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render_file": "/scratch/tmp/lo-one-bvrdfl0d/39_small_caps_letter_spacing.pdf"
+  "render_file": "/scratch/tmp/lo-one-ie0lej1c/39_small_caps_letter_spacing.pdf"
 }

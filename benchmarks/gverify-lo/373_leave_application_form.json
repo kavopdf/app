@@ -1,13 +1,11 @@
 {
   "source": "/scratch/work/p2w/corpus/373_leave_application_form.pdf",
-  "render": "/scratch/tmp/lo-one-v6neq0tf/373_leave_application_form.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-46bvxy97/373_leave_application_form.pdf",
+  "passed": 47,
   "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "807d2127417fe090",
-  "ok": false,
+  "failed": [],
+  "engine": "9d51082753d59896",
+  "ok": true,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -51,36 +49,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
-      "ok": false,
+      "render": 0,
+      "ok": true,
       "detail": {
         "med_dy": 0.6,
-        "worst_dy": 78.1,
+        "worst_dy": 2.3,
         "med_dx": 0.4,
-        "bad_pages": [
-          0
-        ],
+        "bad_pages": [],
         "runs_matched": 32,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 32,
-            "n_out": 1,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 78.08,
-            "worst_over_tolerance": 34.32
-          }
-        ],
-        "n_out": 1,
-        "out_runs": [
-          {
-            "abs_pt": 78.08,
-            "dy": -78.08,
-            "size": 6.5,
-            "text": "Form HR-04 rev 3 | Leave must be applied"
-          }
-        ]
+        "pages": [],
+        "n_out": 0,
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -251,7 +230,7 @@
     },
     "59_shape_anchor": {
       "source": 32,
-      "render": 31,
+      "render": 32,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -300,5 +279,5 @@
   },
   "document": "373_leave_application_form",
   "source_file": "/scratch/work/p2w/corpus/373_leave_application_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-v6neq0tf/373_leave_application_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-46bvxy97/373_leave_application_form.pdf"
 }

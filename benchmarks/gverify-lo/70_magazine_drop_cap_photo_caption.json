@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render": "/scratch/tmp/lo-one-4l_vtq4v/70_magazine_drop_cap_photo_caption.pdf",
+  "render": "/scratch/tmp/lo-one-oqh8ac35/70_magazine_drop_cap_photo_caption.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 24,
-            "n_out": 20,
+            "n_out": 18,
             "budget": 2,
             "every_run_out": false,
             "worst_pt": 17.3,
             "worst_over_tolerance": 6.14
           }
         ],
-        "n_out": 20,
+        "n_out": 18,
         "out_runs": [
           {
             "abs_pt": 17.3,
@@ -157,18 +157,6 @@
             "dy": 15.01,
             "size": 8.0,
             "text": "Malnad Estates  \u2022  Sakleshpur, Hassan di"
-          },
-          {
-            "abs_pt": 15.01,
-            "dy": 15.01,
-            "size": 7.5,
-            "text": "Malnad  \u2022  Quarterly letter  \u2022  Winter 2"
-          },
-          {
-            "abs_pt": 15.01,
-            "dy": 15.01,
-            "size": 7.5,
-            "text": "Page 1"
           },
           {
             "abs_pt": 14.82,
@@ -389,5 +377,5 @@
   },
   "document": "70_magazine_drop_cap_photo_caption",
   "source_file": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
-  "render_file": "/scratch/tmp/lo-one-4l_vtq4v/70_magazine_drop_cap_photo_caption.pdf"
+  "render_file": "/scratch/tmp/lo-one-oqh8ac35/70_magazine_drop_cap_photo_caption.pdf"
 }

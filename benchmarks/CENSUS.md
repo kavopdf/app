@@ -13,9 +13,9 @@ that cannot work.
 |---|---|---|---|
 | images-mostly-missing | 1 | 100.0% | Prakashan_Print_Fidelity_Handbook 100.0%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 13 | 112.7% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
+| text-missing | 18 | 162.1% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 129 | 3107.6% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
+| none-identified | 124 | 3058.2% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -67,27 +67,31 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| boq-horizontal-rules-only | 49.69 | 1 | 0 | 0 | 2289 | 2373 | 33 | 0 |
-| bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2986 | 39 | 0 |
+| boq-horizontal-rules-only | 49.69 | 1 | 0 | 0 | 2289 | 2326 | 33 | 0 |
+| bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
 | checkbox-ticked-06 | 34.88 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
 | 394_map_with_legend | 25.06 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
 | admission-form-labels-left-boxes-r | 20.96 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 391_survey_questionnaire_grid | 17.98 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 | 382_architecture_diagram | 9.88 | 1 | 0 | 0 | 382 | 365 | 34 | 0 |
-| 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 880 | 24 | 0 |
+| 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 807 | 24 | 0 |
 | 405_sheet_music_lyrics | 1.93 | 1 | 0 | 0 | 371 | 382 | 144 | 0 |
-| 21_form_labels_x60_values_x300_txt | 1.49 | 1 | 0 | 0 | 1219 | 1209 | 21 | 0 |
+| 21_form_labels_x60_values_x300_txt | 1.49 | 1 | 0 | 0 | 1219 | 1117 | 21 | 0 |
 
-## text-missing (13 documents)
+## text-missing (18 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
 | academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
 | eq-matrix-05 | 23.67 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
+| 03_stamp_vertical_90deg | 22.8 | 1 | 0 | 0 | 1611 | 1364 | 23 | 108 |
+| 332_bom_on_drawing | 10.67 | 1 | 0 | 0 | 650 | 545 | 58 | 42 |
+| 23_timetable_grid_txtpos | 10.51 | 1 | 0 | 0 | 909 | 769 | 26 | 56 |
 | 330_cad_drawing_sheet | 7.08 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
 | 352_certificate_ornate_border | 6.32 | 1 | 1 | 2 | 484 | 409 | 16 | 0 |
 | eq-inline-01 | 6.16 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
 | 390_wide_data_appendix | 4.84 | 1 | 0 | 0 | 2579 | 2176 | 400 | 399 |
+| 402_calendar_month_grid | 3.94 | 1 | 0 | 0 | 288 | 168 | 48 | 42 |
 | 66_two_col_footnotes_bottom | 2.92 | 1 | 0 | 0 | 1802 | 1325 | 4 | 0 |
 | 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 659 | 15 | 0 |
 | magazine-2col-pullquote-spanning | 2.58 | 1 | 1 | 1 | 2426 | 205 | 4 | 0 |
@@ -95,6 +99,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | policy-2col-spanning-section-headi | 2.36 | 1 | 0 | 0 | 3384 | 283 | 3 | 0 |
 | 375_attendance_register | 2.03 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
 | 65_two_col_full_width_figure_capti | 1.75 | 1 | 0 | 0 | 1932 | 1260 | 49 | 0 |
+| 403_crossword_puzzle | 1.39 | 1 | 0 | 0 | 438 | 337 | 169 | 14 |
 
 ## annotations-present (1 documents)
 
@@ -102,7 +107,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 8.22 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (129 documents)
+## none-identified (124 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -110,7 +115,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 041122-Account_Opening_Form | 98.65 | 9 | 1 | 1 | 48837 | 48573 | 2534 | 659 |
 | legal-indian-court-03 | 94.04 | 2 | 0 | 0 | 2492 | 2410 | 6 | 0 |
 | newsletter-3col-header-footer | 90.37 | 1 | 0 | 0 | 4531 | 4518 | 6 | 14 |
-| newspaper-2col-fullwidth-headline | 89.2 | 1 | 1 | 1 | 3590 | 3458 | 4 | 2 |
+| newspaper-2col-fullwidth-headline | 89.2 | 1 | 1 | 1 | 3590 | 3426 | 4 | 2 |
 | itr-computation-with-slab-table | 80.81 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 77_arabic_rtl_document | 79.59 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | script-tamil-01 | 75.64 | 1 | 0 | 0 | 944 | 892 | 21 | 20 |
@@ -118,17 +123,17 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | product-catalogue-code-left-price- | 70.44 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |
 | 78_mixed_english_devanagari_line | 68.11 | 1 | 0 | 0 | 814 | 755 | 0 | 0 |
 | 312_affidavit_stamp_paper | 64.13 | 1 | 0 | 0 | 1387 | 1297 | 4 | 0 |
-| table-of-contents-dot-leaders | 64.09 | 1 | 0 | 0 | 3358 | 3304 | 2 | 0 |
+| table-of-contents-dot-leaders | 64.09 | 1 | 0 | 0 | 3358 | 3215 | 2 | 0 |
 | legal-pleading-us-02 | 64.03 | 1 | 0 | 0 | 1758 | 1571 | 8 | 0 |
 | 12_stamp_across_page_break | 62.76 | 2 | 0 | 0 | 2861 | 2856 | 10 | 0 |
 | eq-display-02 | 59.82 | 1 | 0 | 0 | 809 | 802 | 6 | 12 |
 | 350_question_paper | 58.96 | 1 | 0 | 0 | 3090 | 3054 | 1 | 0 |
 | eq-integral-04 | 58.77 | 1 | 0 | 0 | 688 | 667 | 7 | 0 |
-| 39_small_caps_letter_spacing | 57.37 | 1 | 0 | 0 | 1281 | 1261 | 2 | 2 |
+| 39_small_caps_letter_spacing | 57.37 | 1 | 0 | 0 | 1281 | 1183 | 2 | 2 |
 | eq-fraction-03 | 57.1 | 1 | 0 | 0 | 824 | 787 | 25 | 9 |
 | text-held-twice-shadow-text | 56.12 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | 40_devanagari_shaping_font | 55.65 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
-| 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1617 | 2 | 0 |
+| 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
-| ... 104 more | | | | | | | | |
+| ... 99 more | | | | | | | | |

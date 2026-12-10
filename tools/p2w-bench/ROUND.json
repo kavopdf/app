@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796927869.3604732,
+  "fixer_doing": "stage A: 243/243 scored on the patched engine, publishing the table",
+  "fixer_doing_since": 1796929158.1936698,
   "fixer_engine_at_claim": "4ec78d7c6",
-  "fixer_last_beat": 1796927869.3604736,
+  "fixer_last_beat": 1796929158.1936705,
   "fixer_started": 1796925295.083175,
   "history": [
     {

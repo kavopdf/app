@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
-  "render": "/scratch/tmp/lo-one-xctkptc8/53_single_space_body_15_headings.pdf",
+  "render": "/scratch/tmp/lo-one-nsmeha3d/53_single_space_body_15_headings.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -3.5,
+        "med_dy": -3.0,
         "worst_dy": 5.7,
         "med_dx": 0.1,
         "bad_pages": [
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 23,
-            "n_out": 11,
+            "n_out": 9,
             "budget": 2,
             "every_run_out": false,
             "worst_pt": 5.69,
-            "worst_over_tolerance": 1.89
+            "worst_over_tolerance": 1.78
           }
         ],
-        "n_out": 11,
+        "n_out": 9,
         "out_runs": [
           {
             "abs_pt": 5.69,
@@ -97,18 +97,6 @@
             "dy": -5.29,
             "size": 8.5,
             "text": "Note: headings above are set with 1.5 li"
-          },
-          {
-            "abs_pt": 5.29,
-            "dy": -5.29,
-            "size": 8.0,
-            "text": "Sarvodaya Vidya Kendra  \u2022  PTM report 13"
-          },
-          {
-            "abs_pt": 5.29,
-            "dy": -5.29,
-            "size": 8.0,
-            "text": "Page 1"
           },
           {
             "abs_pt": 5.09,
@@ -335,5 +323,5 @@
   },
   "document": "53_single_space_body_15_headings",
   "source_file": "/scratch/work/p2w/corpus/53_single_space_body_15_headings.pdf",
-  "render_file": "/scratch/tmp/lo-one-xctkptc8/53_single_space_body_15_headings.pdf"
+  "render_file": "/scratch/tmp/lo-one-nsmeha3d/53_single_space_body_15_headings.pdf"
 }

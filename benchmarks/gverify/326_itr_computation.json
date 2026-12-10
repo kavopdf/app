@@ -2,7 +2,7 @@
  "name": "326_itr_computation",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T12:19:56",
+ "at": "2026-12-10T18:23:56",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -23,14 +23,14 @@
    {
     "page": 1,
     "runs": 73,
-    "n_out": 72,
+    "n_out": 71,
     "budget": 4,
     "every_run_out": false,
     "worst_pt": 176.52,
     "worst_over_tolerance": 63.04
    }
   ],
-  "n_out": 72,
+  "n_out": 71,
   "out_runs": [
    {
     "abs_pt": 176.52,
@@ -274,6 +274,6 @@
    }
   ]
  },
- "engine": "807d2127417fe090",
- "checks": "410325-1796903274"
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796924873"
 }

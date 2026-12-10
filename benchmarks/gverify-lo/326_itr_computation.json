@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render": "/scratch/tmp/lo-one-_jrz14ch/326_itr_computation.pdf",
+  "render": "/scratch/tmp/lo-one-57rjm0cu/326_itr_computation.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -3.1,
-        "worst_dy": 158.3,
+        "worst_dy": 16.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -67,21 +67,15 @@
           {
             "page": 1,
             "runs": 74,
-            "n_out": 43,
+            "n_out": 42,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 158.28,
-            "worst_over_tolerance": 69.57
+            "worst_pt": 16.45,
+            "worst_over_tolerance": 5.53
           }
         ],
-        "n_out": 43,
+        "n_out": 42,
         "out_runs": [
-          {
-            "abs_pt": 158.28,
-            "dy": -158.28,
-            "size": 6.5,
-            "text": "e-Filed under the Digital Signature of t"
-          },
           {
             "abs_pt": 16.45,
             "dy": -16.45,
@@ -315,6 +309,12 @@
             "dy": -3.1,
             "size": 8.0,
             "text": "3,00,001 to 6,00,000"
+          },
+          {
+            "abs_pt": 3.1,
+            "dy": -3.1,
+            "size": 8.0,
+            "text": "5%"
           }
         ]
       }
@@ -536,5 +536,5 @@
   },
   "document": "326_itr_computation",
   "source_file": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render_file": "/scratch/tmp/lo-one-_jrz14ch/326_itr_computation.pdf"
+  "render_file": "/scratch/tmp/lo-one-57rjm0cu/326_itr_computation.pdf"
 }

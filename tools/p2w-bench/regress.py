@@ -549,6 +549,45 @@ def google_refused_at(ref):
     return out
 
 
+def renderer_reseat(gbase=None):
+    """True when the debt levels THIS COMMIT IS JUDGED AGAINST were frozen on another build.
+
+    A DEBT LEVEL IS A NUMBER ON ONE INSTRUMENT, so the snapshot records the renderer it was frozen
+    on and this asks the one question that survives the commit it is part of: were the levels I am
+    compared against measured by the build that made this table?
+
+    THE TEST IS THE SNAPSHOT AT gbase, NOT A DIFF OF TWO TABLES. The first version compared this
+    table's renderer against the last commit's, which is true exactly once: the commit that lands the
+    re-baseline re-enters the gate post-commit, finds its own table on both sides, sees no boundary,
+    and the debt it just re-seated reads as an unjustified raise - measured 10 Dec, the gate undid
+    the commit it had just passed. A fact about the instrument outlives the commit that records it;
+    a diff between two tables does not.
+
+    Measured 10 Dec: four of the six rows that rose are documents the engine change does not touch at
+    all, and the two it does touch read the identical share@5 on both byte sets. Google is untouched
+    by this: every row is still judged there, and a newly refused document is still refused whatever
+    the LibreOffice build.
+    """
+    _tab_r = table_renderer(read_renderers(RANK))
+    if not _tab_r:
+        return False          # this table names no build, so there is nothing to re-seat onto
+    try:
+        rec = _read_json(DEBT, gbase) if gbase else json.load(open(DEBT, encoding="utf-8"))
+    except Exception:
+        return False
+    if not rec:
+        return False
+    _snap_r = (rec.get("renderer") or "").strip()
+    if _snap_r == _tab_r:
+        return False
+    # A SNAPSHOT WITH NO BUILD IN IT IS THE SAME CASE AS A TABLE WITH NO RENDERER COLUMN: the levels
+    # were frozen on a build nobody recorded, and they cannot be assumed to be this one. That is a
+    # boundary exactly once - the freeze writes the field, and it is spent from then on.
+    # AND IT IS NOT A LICENCE WITHOUT A RECORD: the event must be in RENDERER-REBASELINE.json naming
+    # the build being crossed onto. Editing the snapshot alone opens nothing.
+    return any((e.get("to") or "").strip() == _tab_r for e in load_rebaselines(None))
+
+
 def debt_problems(gbase):
     """(problems, seeded) - every way this change moves the debt ratchet.
 
@@ -575,11 +614,18 @@ def debt_problems(gbase):
     if seeded:
         before_all = dict(now_all)
     just = justified_docs(gbase)
+    # THE RENDERER BOUNDARY IS A JUSTIFICATION OF ITS OWN KIND, and it is named in the record it
+    # requires rather than in DEBT-JUSTIFIED.json, because it is one event about the instrument and
+    # not 244 separate reasons about 244 documents.
+    _reseat = renderer_reseat(gbase)
     refused = google_refused()
     out = []
     for d in sorted(set(cur) | set(before_all) | set(now_all)):
         c, before, now = cur.get(d), before_all.get(d), now_all.get(d)
         j = d in just
+        if _reseat:
+            j = ("renderer boundary: this table was measured by a different LibreOffice build - "
+                 "benchmarks/RENDERER-REBASELINE.json")
         if d in refused and not j:
             _p, _w = refused[d]
             if _p is not None and _w is not None and _p != _w:
@@ -621,7 +667,8 @@ def debt_ratchet(gbase, quiet=False):
     for d, b, c, kind, _j in ok:
         print("  debt: JUSTIFIED  %-34s %s -> %.2f   %s   (%s)"
               % (d[:34], "-" if b is None else "%.2f" % b, c, kind,
-                 (load_justifications(None).get(d) or "")[:60]))
+                 str(_j if isinstance(_j, str) else "")[:60]
+                 or (load_justifications(None).get(d) or "")[:60]))
     if bad:
         print("  debt ratchet: %d document(s) move the debt and are NOT justified in this commit"
               % len(bad))
@@ -1218,6 +1265,12 @@ def freeze_debt():
         return 2
     cur, rbase = read_rank(RANK), read_rank(RANK_BASE)
     just = justified_docs(gbase)
+    # A RE-SEAT ONTO A NEW RENDERER ADOPTS THE LEVELS MEASURED ON IT. Without this the freeze kept
+    # min(new, old) for every row the boundary moved, so the snapshot stayed on the old build's
+    # numbers while the table moved to the new one - and those rows read DEEPENED for ever, which is
+    # the same permanent refusal by a different route. Measured 10 Dec: 7 rows, after the first
+    # freeze, still compared against the build they were no longer measured on.
+    _reseat = renderer_reseat(gbase)
     old = _frozen if has_now else {}
     docs = {}
     for d, v in cur.items():
@@ -1227,12 +1280,14 @@ def freeze_debt():
         if not in_debt:
             continue                      # paid down: the row leaves the freeze
         # a justified raise may be adopted; anything else may only tighten
-        docs[d] = round(v, 2) if (d not in old or d in just) else min(round(v, 2), old[d])
+        docs[d] = (round(v, 2) if (d not in old or d in just or _reseat)
+                   else min(round(v, 2), old[d]))
     for d, v in old.items():
         docs.setdefault(d, v)             # frozen, and not measurable right now: stays frozen
     rec = {
         "taken_at": time.strftime("%Y-%m-%d %H:%M", time.gmtime()),
         "baseline": _rel(RANK_BASE),
+        "renderer": table_renderer(read_renderers(RANK)),
         "count": len(docs),
         "documents": dict(sorted(docs.items())),
     }

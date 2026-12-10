@@ -1,19 +1,19 @@
 {
  "source": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
- "render": "/scratch/tmp/lo-one-qw9qmvz0/newspaper-2col-fullwidth-headline.pdf",
+ "render": "/scratch/tmp/lo-one-qu5brb3a/newspaper-2col-fullwidth-headline.pdf",
  "passed": 34,
  "total": 42,
  "failed": [
   "01_page_count",
+  "05_chars_extra",
   "17_matched_runs",
   "18_displacement",
   "23_line_pitch",
   "32_stroke_lines",
   "39_image_position",
-  "44_header_footer",
   "55_orientation_mix"
  ],
- "engine": "807d2127417fe090",
+ "engine": "9d51082753d59896",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -28,8 +28,8 @@
   },
   "05_chars_extra": {
    "source": 0,
-   "render": 0,
-   "ok": true
+   "render": 24,
+   "ok": false
   },
   "08_image_count": {
    "source": 1,
@@ -53,7 +53,7 @@
   },
   "17_matched_runs": {
    "source": 62,
-   "render": 9,
+   "render": 11,
    "ok": false
   },
   "18_displacement": {
@@ -61,17 +61,17 @@
    "render": 1,
    "ok": false,
    "detail": {
-    "med_dy": 49.1,
+    "med_dy": 2.6,
     "worst_dy": 101.3,
     "med_dx": 0.1,
     "bad_pages": [
      0
     ],
-    "runs_matched": 9,
+    "runs_matched": 11,
     "pages": [
      {
       "page": 1,
-      "runs": 9,
+      "runs": 11,
       "n_out": 5,
       "budget": 2,
       "every_run_out": false,
@@ -209,12 +209,12 @@
   },
   "44_header_footer": {
    "source": 5,
-   "render": 4,
-   "ok": false
+   "render": 5,
+   "ok": true
   },
   "45_char_accuracy": {
    "source": 100,
-   "render": 100,
+   "render": 99,
    "ok": true
   },
   "46_text_crossing_rule": {
@@ -306,7 +306,7 @@
  },
  "document": "newspaper-2col-fullwidth-headline",
  "source_file": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
- "render_file": "/scratch/tmp/lo-one-qw9qmvz0/newspaper-2col-fullwidth-headline.pdf",
+ "render_file": "/scratch/tmp/lo-one-qu5brb3a/newspaper-2col-fullwidth-headline.pdf",
  "status": "page_count_refused",
  "pages": 2,
  "want": 1

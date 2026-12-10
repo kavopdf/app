@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render": "/scratch/tmp/lo-one-4_xzzxvn/question-paper-marks-right-margin.pdf",
+  "render": "/scratch/tmp/lo-one-ru05s7ix/question-paper-marks-right-margin.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -66,14 +66,14 @@
           {
             "page": 1,
             "runs": 65,
-            "n_out": 7,
+            "n_out": 5,
             "budget": 4,
             "every_run_out": false,
             "worst_pt": 4.49,
-            "worst_over_tolerance": 1.64
+            "worst_over_tolerance": 1.43
           }
         ],
-        "n_out": 7,
+        "n_out": 5,
         "out_runs": [
           {
             "abs_pt": 4.49,
@@ -98,18 +98,6 @@
             "dy": -4.49,
             "size": 9.0,
             "text": "(7)"
-          },
-          {
-            "abs_pt": 4.36,
-            "dy": -4.36,
-            "size": 7.6,
-            "text": "*** End of question paper ***"
-          },
-          {
-            "abs_pt": 4.36,
-            "dy": -4.36,
-            "size": 7.6,
-            "text": "Total: 100 marks"
           },
           {
             "abs_pt": 4.09,
@@ -312,5 +300,5 @@
   },
   "document": "question-paper-marks-right-margin",
   "source_file": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
-  "render_file": "/scratch/tmp/lo-one-4_xzzxvn/question-paper-marks-right-margin.pdf"
+  "render_file": "/scratch/tmp/lo-one-ru05s7ix/question-paper-marks-right-margin.pdf"
 }

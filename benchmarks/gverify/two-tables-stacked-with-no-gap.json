@@ -2,7 +2,7 @@
  "name": "two-tables-stacked-with-no-gap",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T12:20:02",
+ "at": "2026-12-10T18:19:11",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
  ],
  "displacement": {
   "med_dy": 14.5,
-  "worst_dy": 91.2,
+  "worst_dy": 50.5,
   "med_dx": 0.4,
   "bad_pages": [
    0
@@ -23,24 +23,12 @@
     "n_out": 69,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 91.19,
-    "worst_over_tolerance": 40.71
+    "worst_pt": 50.46,
+    "worst_over_tolerance": 19.48
    }
   ],
   "n_out": 69,
   "out_runs": [
-   {
-    "abs_pt": 91.19,
-    "dy": -91.19,
-    "size": 6.4,
-    "text": "Packing list  \u00b7  invoice DPW/26-27/0418"
-   },
-   {
-    "abs_pt": 91.19,
-    "dy": -91.19,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
    {
     "abs_pt": 50.46,
     "dy": 50.46,
@@ -268,9 +256,21 @@
     "dy": 14.36,
     "size": 7.4,
     "text": "Bearing 6205 ZZ, sealed"
+   },
+   {
+    "abs_pt": 14.36,
+    "dy": 14.36,
+    "size": 7.4,
+    "text": "100"
+   },
+   {
+    "abs_pt": 14.36,
+    "dy": 14.36,
+    "size": 7.4,
+    "text": "12.60"
    }
   ]
  },
- "engine": "807d2127417fe090",
- "checks": "410325-1796903274"
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796924873"
 }

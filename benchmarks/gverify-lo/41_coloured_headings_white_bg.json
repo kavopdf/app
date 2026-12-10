@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render": "/scratch/tmp/lo-one-m89ilqu2/41_coloured_headings_white_bg.pdf",
+  "render": "/scratch/tmp/lo-one-llh6xq_1/41_coloured_headings_white_bg.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -2.7,
-        "worst_dy": 139.8,
+        "med_dy": -2.4,
+        "worst_dy": 6.2,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 36,
-            "n_out": 10,
+            "n_out": 8,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 139.79,
-            "worst_over_tolerance": 49.92
+            "worst_pt": 6.19,
+            "worst_over_tolerance": 1.97
           }
         ],
-        "n_out": 10,
+        "n_out": 8,
         "out_runs": [
-          {
-            "abs_pt": 139.79,
-            "dy": -139.79,
-            "size": 8.0,
-            "text": "Prakriti Organic Farms  \u2022  Price list 20"
-          },
-          {
-            "abs_pt": 139.79,
-            "dy": -139.79,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 6.19,
             "dy": -6.19,
@@ -329,5 +317,5 @@
   },
   "document": "41_coloured_headings_white_bg",
   "source_file": "/scratch/work/p2w/corpus/41_coloured_headings_white_bg.pdf",
-  "render_file": "/scratch/tmp/lo-one-m89ilqu2/41_coloured_headings_white_bg.pdf"
+  "render_file": "/scratch/tmp/lo-one-llh6xq_1/41_coloured_headings_white_bg.pdf"
 }

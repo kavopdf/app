@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render": "/scratch/tmp/lo-one-lc8e4lr7/08_two_overlapping_stamps.pdf",
+  "render": "/scratch/tmp/lo-one-bos9t7_0/08_two_overlapping_stamps.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "35_rotation"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.7,
+        "med_dy": -1.6,
         "worst_dy": 3.5,
         "med_dx": 0.1,
         "bad_pages": [
@@ -66,14 +66,14 @@
           {
             "page": 1,
             "runs": 25,
-            "n_out": 6,
+            "n_out": 4,
             "budget": 2,
             "every_run_out": false,
             "worst_pt": 3.49,
             "worst_over_tolerance": 1.17
           }
         ],
-        "n_out": 6,
+        "n_out": 4,
         "out_runs": [
           {
             "abs_pt": 3.49,
@@ -98,18 +98,6 @@
             "dy": -3.29,
             "size": 8.0,
             "text": "Accounts Manager"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 8.0,
-            "text": "Sri Lakshmi Fabrics  \u2022  Receipt SLF/PR/2"
-          },
-          {
-            "abs_pt": 3.29,
-            "dy": -3.29,
-            "size": 8.0,
-            "text": "Page 1"
           }
         ]
       }
@@ -306,5 +294,5 @@
   },
   "document": "08_two_overlapping_stamps",
   "source_file": "/scratch/work/p2w/corpus/08_two_overlapping_stamps.pdf",
-  "render_file": "/scratch/tmp/lo-one-lc8e4lr7/08_two_overlapping_stamps.pdf"
+  "render_file": "/scratch/tmp/lo-one-bos9t7_0/08_two_overlapping_stamps.pdf"
 }

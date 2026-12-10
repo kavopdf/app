@@ -1,538 +1,276 @@
 {
- "source": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
- "render": "google",
+ "name": "report-2col-table-spanning-both-columns",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T18:45:47",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
- "engine": "807d2127417fe090",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 90,
-   "render": 90,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 10.5,
-    "worst_dy": 53.4,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 90,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 90,
-      "n_out": 56,
-      "budget": 5,
-      "every_run_out": false,
-      "worst_pt": 53.43,
-      "worst_over_tolerance": 20.63
-     }
-    ],
-    "n_out": 56,
-    "out_runs": [
-     {
-      "abs_pt": 53.43,
-      "dy": 53.43,
-      "size": 7.4,
-      "text": "96.0"
-     },
-     {
-      "abs_pt": 48.4,
-      "dy": -48.4,
-      "size": 7.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 48.4,
-      "dy": -48.4,
-      "size": 7.0,
-      "text": "Deccan Precision Works LLP  \u00b7  Internal"
-     },
-     {
-      "abs_pt": 35.83,
-      "dy": 35.83,
-      "size": 7.4,
-      "text": "95.0"
-     },
-     {
-      "abs_pt": 35.83,
-      "dy": 35.83,
-      "size": 7.4,
-      "text": "Above"
-     },
-     {
-      "abs_pt": 35.03,
-      "dy": 35.03,
-      "size": 7.4,
-      "text": "Below"
-     },
-     {
-      "abs_pt": 17.92,
-      "dy": 17.92,
-      "size": 7.4,
-      "text": "Total"
-     },
-     {
-      "abs_pt": 17.92,
-      "dy": 17.92,
-      "size": 7.4,
-      "text": "51,175"
-     },
-     {
-      "abs_pt": 17.92,
-      "dy": 17.92,
-      "size": 7.4,
-      "text": "95.9"
-     },
-     {
-      "abs_pt": 17.92,
-      "dy": 17.92,
-      "size": 7.4,
-      "text": "2.0"
-     },
-     {
-      "abs_pt": 17.92,
-      "dy": 17.92,
-      "size": 7.4,
-      "text": "1.0"
-     },
-     {
-      "abs_pt": 17.92,
-      "dy": 17.92,
-      "size": 7.4,
-      "text": "96.0"
-     },
-     {
-      "abs_pt": 17.43,
-      "dy": 17.43,
-      "size": 7.4,
-      "text": "Central \u2014 Nagpur"
-     },
-     {
-      "abs_pt": 17.43,
-      "dy": 17.43,
-      "size": 7.4,
-      "text": "4,880"
-     },
-     {
-      "abs_pt": 17.43,
-      "dy": 17.43,
-      "size": 7.4,
-      "text": "98.2"
-     },
-     {
-      "abs_pt": 17.43,
-      "dy": 17.43,
-      "size": 7.4,
-      "text": "1.4"
-     },
-     {
-      "abs_pt": 17.43,
-      "dy": 17.43,
-      "size": 7.4,
-      "text": "0.6"
-     },
-     {
-      "abs_pt": 17.33,
-      "dy": 17.33,
-      "size": 7.4,
-      "text": "East \u2014 Howrah"
-     },
-     {
-      "abs_pt": 17.33,
-      "dy": 17.33,
-      "size": 7.4,
-      "text": "6,231"
-     },
-     {
-      "abs_pt": 17.33,
-      "dy": 17.33,
-      "size": 7.4,
-      "text": "96.6"
-     },
-     {
-      "abs_pt": 17.33,
-      "dy": 17.33,
-      "size": 7.4,
-      "text": "2.2"
-     },
-     {
-      "abs_pt": 17.33,
-      "dy": 17.33,
-      "size": 7.4,
-      "text": "0.9"
-     },
-     {
-      "abs_pt": 16.63,
-      "dy": 16.63,
-      "size": 7.4,
-      "text": "South \u2014 Chennai"
-     },
-     {
-      "abs_pt": 16.63,
-      "dy": 16.63,
-      "size": 7.4,
-      "text": "9,744"
-     },
-     {
-      "abs_pt": 16.63,
-      "dy": 16.63,
-      "size": 7.4,
-      "text": "91.8"
-     },
-     {
-      "abs_pt": 16.63,
-      "dy": 16.63,
-      "size": 7.4,
-      "text": "2.9"
-     },
-     {
-      "abs_pt": 16.63,
-      "dy": 16.63,
-      "size": 7.4,
-      "text": "1.4"
-     },
-     {
-      "abs_pt": 16.33,
-      "dy": 16.33,
-      "size": 7.4,
-      "text": "North \u2014 Sonipat"
-     },
-     {
-      "abs_pt": 16.33,
-      "dy": 16.33,
-      "size": 7.4,
-      "text": "11,908"
-     },
-     {
-      "abs_pt": 16.33,
-      "dy": 16.33,
-      "size": 7.4,
-      "text": "95.1"
-     },
-     {
-      "abs_pt": 16.33,
-      "dy": 16.33,
-      "size": 7.4,
-      "text": "2.1"
-     },
-     {
-      "abs_pt": 16.33,
-      "dy": 16.33,
-      "size": 7.4,
-      "text": "1.1"
-     },
-     {
-      "abs_pt": 15.43,
-      "dy": 15.43,
-      "size": 7.4,
-      "text": "West \u2014 Bhiwandi"
-     },
-     {
-      "abs_pt": 15.43,
-      "dy": 15.43,
-      "size": 7.4,
-      "text": "18,412"
-     },
-     {
-      "abs_pt": 15.43,
-      "dy": 15.43,
-      "size": 7.4,
-      "text": "97.4"
-     },
-     {
-      "abs_pt": 15.43,
-      "dy": 15.43,
-      "size": 7.4,
-      "text": "1.6"
-     },
-     {
-      "abs_pt": 15.43,
-      "dy": 15.43,
-      "size": 7.4,
-      "text": "0.8"
-     },
-     {
-      "abs_pt": 15.43,
-      "dy": 15.43,
-      "size": 7.4,
-      "text": "Above"
-     },
-     {
-      "abs_pt": 14.93,
-      "dy": 14.93,
-      "size": 7.4,
-      "text": "Region"
-     },
-     {
-      "abs_pt": 14.93,
-      "dy": 14.93,
-      "size": 7.4,
-      "text": "Dispatches"
-     }
-    ]
+ "displacement": {
+  "med_dy": 10.5,
+  "worst_dy": 53.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 90,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 90,
+    "n_out": 54,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 53.43,
+    "worst_over_tolerance": 20.63
    }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 18.5,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 48,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 1532,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 54,
+  "out_runs": [
+   {
+    "abs_pt": 53.43,
+    "dy": 53.43,
+    "size": 7.4,
+    "text": "96.0"
+   },
+   {
+    "abs_pt": 35.83,
+    "dy": 35.83,
+    "size": 7.4,
+    "text": "95.0"
+   },
+   {
+    "abs_pt": 35.83,
+    "dy": 35.83,
+    "size": 7.4,
+    "text": "Above"
+   },
+   {
+    "abs_pt": 35.03,
+    "dy": 35.03,
+    "size": 7.4,
+    "text": "Below"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "51,175"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "95.9"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "2.0"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "1.0"
+   },
+   {
+    "abs_pt": 17.92,
+    "dy": 17.92,
+    "size": 7.4,
+    "text": "96.0"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "Central \u2014 Nagpur"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "4,880"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "98.2"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "1.4"
+   },
+   {
+    "abs_pt": 17.43,
+    "dy": 17.43,
+    "size": 7.4,
+    "text": "0.6"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "East \u2014 Howrah"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "6,231"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "96.6"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "2.2"
+   },
+   {
+    "abs_pt": 17.33,
+    "dy": 17.33,
+    "size": 7.4,
+    "text": "0.9"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "South \u2014 Chennai"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "9,744"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "91.8"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "2.9"
+   },
+   {
+    "abs_pt": 16.63,
+    "dy": 16.63,
+    "size": 7.4,
+    "text": "1.4"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "North \u2014 Sonipat"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "11,908"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "95.1"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "2.1"
+   },
+   {
+    "abs_pt": 16.33,
+    "dy": 16.33,
+    "size": 7.4,
+    "text": "1.1"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "West \u2014 Bhiwandi"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "18,412"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "97.4"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "1.6"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "0.8"
+   },
+   {
+    "abs_pt": 15.43,
+    "dy": 15.43,
+    "size": 7.4,
+    "text": "Above"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "Region"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "Dispatches"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "On-time %"
+   },
+   {
+    "abs_pt": 14.93,
+    "dy": 14.93,
+    "size": 7.4,
+    "text": "Avg. days"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 48,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "report-2col-table-spanning-both-columns",
- "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
- "render_file": "/scratch/work/renders-807d/report-2col-table-spanning-both-columns.pdf"
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796924873"
 }

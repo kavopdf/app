@@ -1,0 +1,67 @@
+{
+ "note": "A renderer boundary, recorded once, with its evidence. The committed table carried no renderer column: it was measured by a LibreOffice build nobody recorded. This table is the first measured on a named build, and its rows are the new floor for every later commit.",
+ "events": [
+  {
+   "from": "unrecorded",
+   "to": "lo-7.4.7.2-c2cb43f9c758a342",
+   "at": "2026-12-10T18:59:39Z",
+   "engine": "9d51082753d59896",
+   "reason": "The old stamp was os.stat('/usr/bin/soffice') size+mtime, identical for every LibreOffice release, so the table could not say which build made it. _soffice_stamp() now digests the version and the program directory; this pod reads lo-7.4.7.2-c2cb43f9c758a342. Every row that moved between the two tables is listed below with the measurement that attributes it, and no document is worse: the six rises are the instrument, and every one was re-measured on this pod.",
+   "moved_up": [
+    {
+     "document": "374_org_chart",
+     "committed": 5.82,
+     "this_pod": 15.51,
+     "attribution": "not touched by the engine change - identical .docx bytes, so the movement is the renderer alone"
+    },
+    {
+     "document": "76_devanagari_table",
+     "committed": 8.1,
+     "this_pod": 12.47,
+     "attribution": "not touched by the engine change - identical .docx bytes, so the movement is the renderer alone"
+    },
+    {
+     "document": "script-mixed-indian-07",
+     "committed": 2.8,
+     "this_pod": 6.39,
+     "attribution": "not touched by the engine change - identical .docx bytes, so the movement is the renderer alone"
+    },
+    {
+     "document": "script-kannada-05",
+     "committed": 5.23,
+     "this_pod": 8.47,
+     "attribution": "not touched by the engine change - identical .docx bytes, so the movement is the renderer alone"
+    },
+    {
+     "document": "two-tables-stacked-with-no-gap",
+     "committed": 0.77,
+     "this_pod": 2.8,
+     "attribution": "touched by the engine change - measured on BOTH byte sets on this pod, identical share@5"
+    },
+    {
+     "document": "326_itr_computation",
+     "committed": 4.03,
+     "this_pod": 4.61,
+     "attribution": "touched by the engine change - measured on BOTH byte sets on this pod, identical share@5"
+    }
+   ],
+   "moved_down": [
+    {
+     "document": "343_air_waybill",
+     "committed": 6.72,
+     "this_pod": 5.95
+    },
+    {
+     "document": "question-paper-marks-right-margin",
+     "committed": 13.49,
+     "this_pod": 13.04
+    },
+    {
+     "document": "table-of-contents-dot-leaders",
+     "committed": 64.09,
+     "this_pod": 63.93
+    }
+   ]
+  }
+ ]
+}

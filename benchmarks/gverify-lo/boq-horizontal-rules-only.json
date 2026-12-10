@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-6m7kfvoe/boq-horizontal-rules-only.pdf",
+  "render": "/scratch/tmp/lo-one-ke4zv7kq/boq-horizontal-rules-only.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "23_line_pitch"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -42.1,
+        "med_dy": -40.9,
         "worst_dy": 219.4,
         "med_dx": 0.1,
         "bad_pages": [
@@ -66,14 +66,14 @@
           {
             "page": 1,
             "runs": 152,
-            "n_out": 151,
+            "n_out": 149,
             "budget": 8,
             "every_run_out": false,
             "worst_pt": 219.38,
             "worst_over_tolerance": 89.54
           }
         ],
-        "n_out": 151,
+        "n_out": 149,
         "out_runs": [
           {
             "abs_pt": 219.38,
@@ -104,18 +104,6 @@
             "dy": -134.48,
             "size": 7.0,
             "text": "Nos"
-          },
-          {
-            "abs_pt": 126.67,
-            "dy": -126.67,
-            "size": 6.4,
-            "text": "Tender PWD/2026/118  \u00b7  Schedule B"
-          },
-          {
-            "abs_pt": 126.67,
-            "dy": -126.67,
-            "size": 6.4,
-            "text": "Page 1 of 1"
           },
           {
             "abs_pt": 113.28,
@@ -314,6 +302,18 @@
             "dy": -60.88,
             "size": 7.0,
             "text": "D.2"
+          },
+          {
+            "abs_pt": 60.88,
+            "dy": -60.88,
+            "size": 7.0,
+            "text": "Providing and fixing LED high bay lights"
+          },
+          {
+            "abs_pt": 60.88,
+            "dy": -60.88,
+            "size": 7.0,
+            "text": "18"
           }
         ]
       }
@@ -510,5 +510,5 @@
   },
   "document": "boq-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-6m7kfvoe/boq-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-ke4zv7kq/boq-horizontal-rules-only.pdf"
 }

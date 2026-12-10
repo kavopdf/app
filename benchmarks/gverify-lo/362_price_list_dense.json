@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render": "/scratch/tmp/lo-one-06xus10f/362_price_list_dense.pdf",
+  "render": "/scratch/tmp/lo-one-69dzia2n/362_price_list_dense.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 258,
-            "n_out": 3,
+            "n_out": 4,
             "budget": 13,
             "every_run_out": false,
             "worst_pt": 5.2,
             "worst_over_tolerance": 2.12
           }
         ],
-        "n_out": 3,
+        "n_out": 4,
         "out_runs": [
           {
             "abs_pt": 5.2,
@@ -91,6 +91,12 @@
             "dy": 5.2,
             "size": 7.0,
             "text": "SAFETY"
+          },
+          {
+            "abs_pt": 2.48,
+            "dy": -2.48,
+            "size": 6.0,
+            "text": "Rates are subject to change without noti"
           }
         ]
       }
@@ -287,5 +293,5 @@
   },
   "document": "362_price_list_dense",
   "source_file": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render_file": "/scratch/tmp/lo-one-06xus10f/362_price_list_dense.pdf"
+  "render_file": "/scratch/tmp/lo-one-69dzia2n/362_price_list_dense.pdf"
 }

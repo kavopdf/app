@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-yxwqrwrn/61_two_col_abstract_spanning.pdf",
+  "render": "/scratch/tmp/lo-one-h22d5wje/61_two_col_abstract_spanning.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 39,
-            "n_out": 28,
+            "n_out": 26,
             "budget": 2,
             "every_run_out": false,
             "worst_pt": 8.86,
             "worst_over_tolerance": 2.88
           }
         ],
-        "n_out": 28,
+        "n_out": 26,
         "out_runs": [
           {
             "abs_pt": 8.86,
@@ -229,18 +229,6 @@
             "dy": -3.28,
             "size": 8.8,
             "text": "associated with a shift towards labour i"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 7.5,
-            "text": "IJAE  \u2022  Volume 80, Number 3  \u2022  Abstrac"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 7.5,
-            "text": "Page 1"
           }
         ]
       }
@@ -437,5 +425,5 @@
   },
   "document": "61_two_col_abstract_spanning",
   "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-yxwqrwrn/61_two_col_abstract_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-h22d5wje/61_two_col_abstract_spanning.pdf"
 }

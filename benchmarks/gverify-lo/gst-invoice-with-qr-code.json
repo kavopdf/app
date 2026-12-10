@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-r9_e824t/gst-invoice-with-qr-code.pdf",
+  "render": "/scratch/tmp/lo-one-kmrmir37/gst-invoice-with-qr-code.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -7.1,
-        "worst_dy": 95.7,
+        "med_dy": -7.0,
+        "worst_dy": 30.4,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -67,27 +67,15 @@
           {
             "page": 1,
             "runs": 98,
-            "n_out": 97,
+            "n_out": 95,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 95.67,
-            "worst_over_tolerance": 42.71
+            "worst_pt": 30.38,
+            "worst_over_tolerance": 12.76
           }
         ],
-        "n_out": 97,
+        "n_out": 95,
         "out_runs": [
-          {
-            "abs_pt": 95.67,
-            "dy": -95.67,
-            "size": 6.4,
-            "text": "Trinetra Chemicals Pvt. Ltd.  \u00b7  GSTIN 2"
-          },
-          {
-            "abs_pt": 95.67,
-            "dy": -95.67,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 30.38,
             "dy": -30.38,
@@ -315,6 +303,18 @@
             "dy": -7.68,
             "size": 6.6,
             "text": "CAM/2610/03"
+          },
+          {
+            "abs_pt": 7.68,
+            "dy": -7.68,
+            "size": 6.6,
+            "text": "2,000"
+          },
+          {
+            "abs_pt": 7.68,
+            "dy": -7.68,
+            "size": 6.6,
+            "text": "134.33"
           }
         ]
       }
@@ -536,5 +536,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-r9_e824t/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-kmrmir37/gst-invoice-with-qr-code.pdf"
 }

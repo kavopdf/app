@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render": "/scratch/tmp/lo-one-ycbdr9kn/71_invoice_space_aligned_no_rules.pdf",
+  "render": "/scratch/tmp/lo-one-3ue3z9fy/71_invoice_space_aligned_no_rules.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -2.1,
-        "worst_dy": 141.5,
+        "med_dy": -1.9,
+        "worst_dy": 5.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,27 +65,15 @@
           {
             "page": 1,
             "runs": 72,
-            "n_out": 21,
+            "n_out": 19,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 141.49,
-            "worst_over_tolerance": 50.53
+            "worst_pt": 5.09,
+            "worst_over_tolerance": 1.62
           }
         ],
-        "n_out": 21,
+        "n_out": 19,
         "out_runs": [
-          {
-            "abs_pt": 141.49,
-            "dy": -141.49,
-            "size": 8.0,
-            "text": "Anand Traders  \u2022  Invoice AT/2025/1188  "
-          },
-          {
-            "abs_pt": 141.49,
-            "dy": -141.49,
-            "size": 8.0,
-            "text": "Page 1"
-          },
           {
             "abs_pt": 5.09,
             "dy": -5.09,
@@ -395,5 +383,5 @@
   },
   "document": "71_invoice_space_aligned_no_rules",
   "source_file": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
-  "render_file": "/scratch/tmp/lo-one-ycbdr9kn/71_invoice_space_aligned_no_rules.pdf"
+  "render_file": "/scratch/tmp/lo-one-3ue3z9fy/71_invoice_space_aligned_no_rules.pdf"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render": "/scratch/tmp/lo-one-426635x9/table-inside-two-column-page.pdf",
+  "render": "/scratch/tmp/lo-one-1_6r_gcm/table-inside-two-column-page.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "23_line_pitch"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -15.4,
-        "worst_dy": 110.9,
+        "worst_dy": 38.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,27 +66,15 @@
           {
             "page": 1,
             "runs": 64,
-            "n_out": 63,
+            "n_out": 61,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 110.87,
-            "worst_over_tolerance": 49.5
+            "worst_pt": 38.15,
+            "worst_over_tolerance": 13.83
           }
         ],
-        "n_out": 63,
+        "n_out": 61,
         "out_runs": [
-          {
-            "abs_pt": 110.87,
-            "dy": -110.87,
-            "size": 6.4,
-            "text": "Technical note DEG/2026/14  \u00b7  page 1 of"
-          },
-          {
-            "abs_pt": 110.87,
-            "dy": -110.87,
-            "size": 6.4,
-            "text": "Page 1 of 1"
-          },
           {
             "abs_pt": 38.15,
             "dy": -38.15,
@@ -314,6 +302,18 @@
             "dy": -14.45,
             "size": 7.2,
             "text": "94.8"
+          },
+          {
+            "abs_pt": 13.35,
+            "dy": -13.35,
+            "size": 8.9,
+            "text": "exceptions can then be applied only wher"
+          },
+          {
+            "abs_pt": 13.05,
+            "dy": -13.05,
+            "size": 7.2,
+            "text": "Cell text exact"
           }
         ]
       }
@@ -535,5 +535,5 @@
   },
   "document": "table-inside-two-column-page",
   "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
-  "render_file": "/scratch/tmp/lo-one-426635x9/table-inside-two-column-page.pdf"
+  "render_file": "/scratch/tmp/lo-one-1_6r_gcm/table-inside-two-column-page.pdf"
 }

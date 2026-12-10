@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render": "/scratch/tmp/lo-one-nu69t295/38_faux_bold_italic_synthesised.pdf",
+  "render": "/scratch/tmp/lo-one-mt6dnic2/38_faux_bold_italic_synthesised.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -68,14 +68,14 @@
           {
             "page": 1,
             "runs": 44,
-            "n_out": 40,
+            "n_out": 38,
             "budget": 3,
             "every_run_out": false,
             "worst_pt": 65.41,
             "worst_over_tolerance": 20.77
           }
         ],
-        "n_out": 40,
+        "n_out": 38,
         "out_runs": [
           {
             "abs_pt": 65.41,
@@ -226,18 +226,6 @@
             "dy": 10.71,
             "size": 9.5,
             "text": "Submitted in partial fulfilment of the r"
-          },
-          {
-            "abs_pt": 9.11,
-            "dy": 9.11,
-            "size": 8.0,
-            "text": "SVIT Civil Engineering  \u2022  Project repor"
-          },
-          {
-            "abs_pt": 9.11,
-            "dy": 9.11,
-            "size": 8.0,
-            "text": "Page 1"
           },
           {
             "abs_pt": 8.91,
@@ -512,5 +500,5 @@
   },
   "document": "38_faux_bold_italic_synthesised",
   "source_file": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render_file": "/scratch/tmp/lo-one-nu69t295/38_faux_bold_italic_synthesised.pdf"
+  "render_file": "/scratch/tmp/lo-one-mt6dnic2/38_faux_bold_italic_synthesised.pdf"
 }

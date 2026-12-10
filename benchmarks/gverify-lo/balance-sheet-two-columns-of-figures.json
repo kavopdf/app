@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render": "/scratch/tmp/lo-one-c3q9aavn/balance-sheet-two-columns-of-figures.pdf",
+  "render": "/scratch/tmp/lo-one-trvij0gm/balance-sheet-two-columns-of-figures.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "60_text_column_right_edge"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.3,
-        "worst_dy": 141.3,
+        "worst_dy": 3.2,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,27 +66,15 @@
           {
             "page": 1,
             "runs": 94,
-            "n_out": 12,
+            "n_out": 10,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 141.3,
-            "worst_over_tolerance": 61.17
+            "worst_pt": 3.25,
+            "worst_over_tolerance": 1.37
           }
         ],
-        "n_out": 12,
+        "n_out": 10,
         "out_runs": [
-          {
-            "abs_pt": 141.3,
-            "dy": -141.3,
-            "size": 6.6,
-            "text": "Kaveri Mills Limited  \u00b7  Annual Report 2"
-          },
-          {
-            "abs_pt": 141.3,
-            "dy": -141.3,
-            "size": 7.0,
-            "text": "66"
-          },
           {
             "abs_pt": 3.25,
             "dy": -3.25,
@@ -342,5 +330,5 @@
   },
   "document": "balance-sheet-two-columns-of-figures",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
-  "render_file": "/scratch/tmp/lo-one-c3q9aavn/balance-sheet-two-columns-of-figures.pdf"
+  "render_file": "/scratch/tmp/lo-one-trvij0gm/balance-sheet-two-columns-of-figures.pdf"
 }

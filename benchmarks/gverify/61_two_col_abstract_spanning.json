@@ -1,429 +1,192 @@
 {
- "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
- "render": "google",
+ "name": "61_two_col_abstract_spanning",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T18:38:20",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "engine": "807d2127417fe090",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 45428,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 39,
-   "render": 39,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -4.4,
-    "worst_dy": 8.6,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 39,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 39,
-      "n_out": 26,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 8.56,
-      "worst_over_tolerance": 2.78
-     }
-    ],
+ "displacement": {
+  "med_dy": -4.4,
+  "worst_dy": 8.6,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 39,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 39,
     "n_out": 26,
-    "out_runs": [
-     {
-      "abs_pt": 8.56,
-      "dy": -8.56,
-      "size": 8.8,
-      "text": "their mean return is not materially high"
-     },
-     {
-      "abs_pt": 8.21,
-      "dy": -8.21,
-      "size": 8.8,
-      "text": "yields enough to make commercial crops a"
-     },
-     {
-      "abs_pt": 7.87,
-      "dy": -7.87,
-      "size": 8.8,
-      "text": "household and argues that irrigation red"
-     },
-     {
-      "abs_pt": 7.52,
-      "dy": -7.52,
-      "size": 8.8,
-      "text": "sufficient condition. The second emphasi"
-     },
-     {
-      "abs_pt": 7.17,
-      "dy": -7.17,
-      "size": 8.8,
-      "text": "infrastructure, and treats irrigation as"
-     },
-     {
-      "abs_pt": 6.82,
-      "dy": -6.82,
-      "size": 8.8,
-      "text": "emphasises price signals and the availab"
-     },
-     {
-      "abs_pt": 6.82,
-      "dy": -6.82,
-      "size": 8.8,
-      "text": "design of irrigation subsidy in the dist"
-     },
-     {
-      "abs_pt": 6.47,
-      "dy": -6.47,
-      "size": 8.8,
-      "text": "Existing literature offers two explanati"
-     },
-     {
-      "abs_pt": 6.47,
-      "dy": -6.47,
-      "size": 8.8,
-      "text": "results, and section five concludes with"
-     },
-     {
-      "abs_pt": 6.16,
-      "dy": -6.16,
-      "size": 8.8,
-      "text": "market for perishable produce, which is "
-     },
-     {
-      "abs_pt": 6.13,
-      "dy": -6.13,
-      "size": 8.8,
-      "text": "presents the descriptive statistics, sec"
-     },
-     {
-      "abs_pt": 5.81,
-      "dy": -5.81,
-      "size": 8.8,
-      "text": "programme of 2009 and with the expansion"
-     },
-     {
-      "abs_pt": 5.78,
-      "dy": -5.78,
-      "size": 8.8,
-      "text": "The survey design is described in sectio"
-     },
-     {
-      "abs_pt": 5.47,
-      "dy": -5.47,
-      "size": 8.8,
-      "text": "with the extension of the canal network "
-     },
-     {
-      "abs_pt": 5.47,
-      "dy": -5.47,
-      "size": 8.8,
-      "text": "more weight for small holdings."
-     },
-     {
-      "abs_pt": 5.11,
-      "dy": -5.11,
-      "size": 8.8,
-      "text": "from four per cent to nineteen per cent."
-     },
-     {
-      "abs_pt": 5.11,
-      "dy": -5.11,
-      "size": 8.8,
-      "text": "the following section suggest that the s"
-     },
-     {
-      "abs_pt": 4.76,
-      "dy": -4.76,
-      "size": 8.8,
-      "text": "2024, while the area under vegetables an"
-     },
-     {
-      "abs_pt": 4.76,
-      "dy": -4.76,
-      "size": 8.8,
-      "text": "distance to the nearest regulated market"
-     },
-     {
-      "abs_pt": 4.42,
-      "dy": -4.42,
-      "size": 8.8,
-      "text": "cropped area in 2001, accounted for only"
-     },
-     {
-      "abs_pt": 4.42,
-      "dy": -4.42,
-      "size": 8.8,
-      "text": "input use and the realised price, and we"
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 8.8,
-      "text": "two decades. Ragi, which occupied sixty "
-     },
-     {
-      "abs_pt": 4.07,
-      "dy": -4.07,
-      "size": 8.8,
-      "text": "We observe the irrigation status of each"
-     },
-     {
-      "abs_pt": 3.73,
-      "dy": -3.73,
-      "size": 8.8,
-      "text": "The crop pattern of the taluk has change"
-     },
-     {
-      "abs_pt": 3.73,
-      "dy": -3.73,
-      "size": 8.8,
-      "text": "Our data allow us to separate these expl"
-     },
-     {
-      "abs_pt": 3.29,
-      "dy": -3.29,
-      "size": 8.8,
-      "text": "associated with a shift towards labour i"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 8.56,
+    "worst_over_tolerance": 2.78
    }
-  },
-  "23_line_pitch": {
-   "source": 10.8,
-   "render": 10.5,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 46794,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 8.56,
+    "dy": -8.56,
+    "size": 8.8,
+    "text": "their mean return is not materially high"
+   },
+   {
+    "abs_pt": 8.21,
+    "dy": -8.21,
+    "size": 8.8,
+    "text": "yields enough to make commercial crops a"
+   },
+   {
+    "abs_pt": 7.87,
+    "dy": -7.87,
+    "size": 8.8,
+    "text": "household and argues that irrigation red"
+   },
+   {
+    "abs_pt": 7.52,
+    "dy": -7.52,
+    "size": 8.8,
+    "text": "sufficient condition. The second emphasi"
+   },
+   {
+    "abs_pt": 7.17,
+    "dy": -7.17,
+    "size": 8.8,
+    "text": "infrastructure, and treats irrigation as"
+   },
+   {
+    "abs_pt": 6.82,
+    "dy": -6.82,
+    "size": 8.8,
+    "text": "emphasises price signals and the availab"
+   },
+   {
+    "abs_pt": 6.82,
+    "dy": -6.82,
+    "size": 8.8,
+    "text": "design of irrigation subsidy in the dist"
+   },
+   {
+    "abs_pt": 6.47,
+    "dy": -6.47,
+    "size": 8.8,
+    "text": "Existing literature offers two explanati"
+   },
+   {
+    "abs_pt": 6.47,
+    "dy": -6.47,
+    "size": 8.8,
+    "text": "results, and section five concludes with"
+   },
+   {
+    "abs_pt": 6.16,
+    "dy": -6.16,
+    "size": 8.8,
+    "text": "market for perishable produce, which is "
+   },
+   {
+    "abs_pt": 6.13,
+    "dy": -6.13,
+    "size": 8.8,
+    "text": "presents the descriptive statistics, sec"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": -5.81,
+    "size": 8.8,
+    "text": "programme of 2009 and with the expansion"
+   },
+   {
+    "abs_pt": 5.78,
+    "dy": -5.78,
+    "size": 8.8,
+    "text": "The survey design is described in sectio"
+   },
+   {
+    "abs_pt": 5.47,
+    "dy": -5.47,
+    "size": 8.8,
+    "text": "with the extension of the canal network "
+   },
+   {
+    "abs_pt": 5.47,
+    "dy": -5.47,
+    "size": 8.8,
+    "text": "more weight for small holdings."
+   },
+   {
+    "abs_pt": 5.11,
+    "dy": -5.11,
+    "size": 8.8,
+    "text": "from four per cent to nineteen per cent."
+   },
+   {
+    "abs_pt": 5.11,
+    "dy": -5.11,
+    "size": 8.8,
+    "text": "the following section suggest that the s"
+   },
+   {
+    "abs_pt": 4.76,
+    "dy": -4.76,
+    "size": 8.8,
+    "text": "2024, while the area under vegetables an"
+   },
+   {
+    "abs_pt": 4.76,
+    "dy": -4.76,
+    "size": 8.8,
+    "text": "distance to the nearest regulated market"
+   },
+   {
+    "abs_pt": 4.42,
+    "dy": -4.42,
+    "size": 8.8,
+    "text": "cropped area in 2001, accounted for only"
+   },
+   {
+    "abs_pt": 4.42,
+    "dy": -4.42,
+    "size": 8.8,
+    "text": "input use and the realised price, and we"
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 8.8,
+    "text": "two decades. Ragi, which occupied sixty "
+   },
+   {
+    "abs_pt": 4.07,
+    "dy": -4.07,
+    "size": 8.8,
+    "text": "We observe the irrigation status of each"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": -3.73,
+    "size": 8.8,
+    "text": "The crop pattern of the taluk has change"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": -3.73,
+    "size": 8.8,
+    "text": "Our data allow us to separate these expl"
+   },
+   {
+    "abs_pt": 3.29,
+    "dy": -3.29,
+    "size": 8.8,
+    "text": "associated with a shift towards labour i"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 5,
-   "ok": true,
-   "detail": "source has no outline; render adds 5 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 6,
-   "render": 5,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "61_two_col_abstract_spanning",
- "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
- "render_file": "/scratch/work/renders-807d/61_two_col_abstract_spanning.pdf"
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796924873"
 }

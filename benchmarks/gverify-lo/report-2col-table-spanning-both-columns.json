@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render": "/scratch/tmp/lo-one-mr4xovcv/report-2col-table-spanning-both-columns.pdf",
+  "render": "/scratch/tmp/lo-one-1t2rjeim/report-2col-table-spanning-both-columns.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 90,
-            "n_out": 87,
+            "n_out": 85,
             "budget": 5,
             "every_run_out": false,
             "worst_pt": 130.19,
             "worst_over_tolerance": 50.27
           }
         ],
-        "n_out": 87,
+        "n_out": 85,
         "out_runs": [
           {
             "abs_pt": 130.19,
@@ -534,5 +534,5 @@
   },
   "document": "report-2col-table-spanning-both-columns",
   "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-mr4xovcv/report-2col-table-spanning-both-columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-1t2rjeim/report-2col-table-spanning-both-columns.pdf"
 }

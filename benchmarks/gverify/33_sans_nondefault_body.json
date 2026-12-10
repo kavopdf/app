@@ -1,444 +1,194 @@
 {
  "name": "33_sans_nondefault_body",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T12:57:43",
- "engine": "807d2127417fe090",
- "render": "google",
- "export": null,
- "superseded": {
-  "source": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render": "google",
-  "passed": 36,
-  "total": 42,
-  "failed": [
-   "01_page_count",
-   "18_displacement",
-   "23_line_pitch",
-   "44_header_footer",
-   "55_orientation_mix",
-   "59_shape_anchor"
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T18:28:23",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "59_shape_anchor"
+ ],
+ "displacement": {
+  "med_dy": 31.9,
+  "worst_dy": 54.3,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
   ],
-  "engine": "807d2127417fe090",
-  "ok": false,
-  "checks": {
-   "01_page_count": {
-    "source": 1,
-    "render": 2,
-    "ok": false
-   },
-   "04_chars_missing": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "05_chars_extra": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "08_image_count": {
-    "source": 0,
-    "render": 11,
-    "ok": true
-   },
-   "10_font_sizes": {
-    "source": 5,
-    "render": 5,
-    "ok": true
-   },
-   "13_text_colours": {
-    "source": 3,
-    "render": 3,
-    "ok": true
-   },
-   "14_filled_shapes": {
-    "source": 17819,
-    "render": 1003120,
-    "ok": true
-   },
-   "17_matched_runs": {
-    "source": 35,
-    "render": 33,
-    "ok": true
-   },
-   "18_displacement": {
-    "source": 0,
-    "render": 1,
-    "ok": false,
-    "detail": {
-     "med_dy": 31.9,
-     "worst_dy": 54.3,
-     "med_dx": -0.4,
-     "bad_pages": [
-      0
-     ],
-     "runs_matched": 33,
-     "pages": [
-      {
-       "page": 1,
-       "runs": 33,
-       "n_out": 26,
-       "budget": 2,
-       "every_run_out": false,
-       "worst_pt": 54.29,
-       "worst_over_tolerance": 17.54
-      }
-     ],
-     "n_out": 26,
-     "out_runs": [
-      {
-       "abs_pt": 54.29,
-       "dy": 54.29,
-       "size": 9.0,
-       "text": "Prepared by: K. Suresh Babu, Signal Engi"
-      },
-      {
-       "abs_pt": 54.29,
-       "dy": 54.29,
-       "size": 9.0,
-       "text": "Approved by: Chief Signal Engineer"
-      },
-      {
-       "abs_pt": 52.53,
-       "dy": 52.53,
-       "size": 9.0,
-       "text": "Failure to danger response"
-      },
-      {
-       "abs_pt": 52.53,
-       "dy": 52.53,
-       "size": 9.0,
-       "text": "not more than 0.5 s"
-      },
-      {
-       "abs_pt": 52.53,
-       "dy": 52.53,
-       "size": 9.0,
-       "text": "Power interruption test"
-      },
-      {
-       "abs_pt": 52.17,
-       "dy": 52.17,
-       "size": 8.5,
-       "text": "Typeset in DejaVu Sans; tables and capti"
-      },
-      {
-       "abs_pt": 51.28,
-       "dy": 51.28,
-       "size": 10.0,
-       "text": "acceptance test is scheduled."
-      },
-      {
-       "abs_pt": 50.62,
-       "dy": 50.62,
-       "size": 10.0,
-       "text": "The design shall be submitted to the Chi"
-      },
-      {
-       "abs_pt": 49.95,
-       "dy": 49.95,
-       "size": 10.0,
-       "text": "so that a loss of detection is treated a"
-      },
-      {
-       "abs_pt": 49.28,
-       "dy": 49.28,
-       "size": 10.0,
-       "text": "Where the point machine is provided with"
-      },
-      {
-       "abs_pt": 45.14,
-       "dy": 45.14,
-       "size": 9.0,
-       "text": "Indication lamp proving"
-      },
-      {
-       "abs_pt": 45.14,
-       "dy": 45.14,
-       "size": 9.0,
-       "text": "continuous"
-      },
-      {
-       "abs_pt": 45.14,
-       "dy": 45.14,
-       "size": 9.0,
-       "text": "Visual, 8 hour soak"
-      },
-      {
-       "abs_pt": 38.5,
-       "dy": 38.5,
-       "size": 9.0,
-       "text": "Track circuit response"
-      },
-      {
-       "abs_pt": 38.5,
-       "dy": 38.5,
-       "size": 9.0,
-       "text": "not more than 0.8 s"
-      },
-      {
-       "abs_pt": 38.5,
-       "dy": 38.5,
-       "size": 9.0,
-       "text": "Shunt test, 0.15 ohm"
-      },
-      {
-       "abs_pt": 31.86,
-       "dy": 31.86,
-       "size": 9.0,
-       "text": "Signal at danger to point release"
-      },
-      {
-       "abs_pt": 31.86,
-       "dy": 31.86,
-       "size": 9.0,
-       "text": "not more than 1.5 s"
-      },
-      {
-       "abs_pt": 31.86,
-       "dy": 31.86,
-       "size": 9.0,
-       "text": "Event logger"
-      },
-      {
-       "abs_pt": 25.22,
-       "dy": 25.22,
-       "size": 9.0,
-       "text": "Point detection to signal clearance"
-      },
-      {
-       "abs_pt": 25.22,
-       "dy": 25.22,
-       "size": 9.0,
-       "text": "not less than 3.0 s"
-      },
-      {
-       "abs_pt": 25.22,
-       "dy": 25.22,
-       "size": 9.0,
-       "text": "Stopwatch, 20 trials"
-      },
-      {
-       "abs_pt": 18.59,
-       "dy": 18.59,
-       "size": 9.0,
-       "text": "Parameter"
-      },
-      {
-       "abs_pt": 18.59,
-       "dy": 18.59,
-       "size": 9.0,
-       "text": "Requirement"
-      },
-      {
-       "abs_pt": 18.59,
-       "dy": 18.59,
-       "size": 9.0,
-       "text": "Test method"
-      },
-      {
-       "abs_pt": 3.69,
-       "dy": 3.69,
-       "size": 10.0,
-       "text": "3.1  Timing requirements"
-      }
-     ]
-    }
-   },
-   "23_line_pitch": {
-    "source": 19.0,
-    "render": 25.6,
-    "ok": false
-   },
-   "25_invisible_text": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "26_text_overlap": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "27_text_off_page": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "28_clipped_at_edge": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "31_pages_lost_their_text": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "32_stroke_lines": {
-    "source": 1,
-    "render": 0,
-    "ok": true
-   },
-   "34a_span_size_match": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "34b_span_colour_match": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "34c_span_weight_match": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "35_rotation": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "36_underline_rules": {
-    "source": 0,
-    "render": 3,
-    "ok": true
-   },
-   "37_super_subscript": {
-    "source": [
-     0,
-     0
-    ],
-    "render": 0,
-    "ok": true
-   },
-   "38_list_markers": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "39_image_position": {
-    "source": 0,
-    "render": 11,
-    "ok": true
-   },
-   "40_link_targets": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "42_justification_edges": {
-    "source": 0,
-    "render": 3,
-    "ok": true
-   },
-   "43_within_10pt_x": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "44_header_footer": {
-    "source": 4,
-    "render": 2,
-    "ok": false
-   },
-   "45_char_accuracy": {
-    "source": 100,
-    "render": 100,
-    "ok": true
-   },
-   "46_text_crossing_rule": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "47_margins": {
-    "source": 0.0,
-    "render": 0,
-    "ok": true
-   },
-   "48_image_area": {
-    "source": 0,
-    "render": 76940,
-    "ok": true
-   },
-   "49_page_size": {
-    "source": 1,
-    "render": 1,
-    "ok": true
-   },
-   "50_annotation_text": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "51_field_values": {
-    "source": 0,
-    "render": 0,
-    "ok": true,
-    "detail": {
-     "state": "none",
-     "widgets": 0,
-     "empty": 0,
-     "unreadable": 0
-    }
-   },
-   "52_outline": {
-    "source": 0,
-    "render": 1,
-    "ok": true,
-    "detail": "source has no outline; render adds 1 entries (not scored)"
-   },
-   "53_embedded_faces": {
-    "source": 1,
-    "render": 1,
-    "ok": true
-   },
-   "54_image_dpi": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "55_orientation_mix": {
-    "source": [
-     0,
-     1
-    ],
-    "render": [
-     0,
-     2
-    ],
-    "ok": false
-   },
-   "59_shape_anchor": {
-    "source": 19,
-    "render": 1,
-    "ok": false
-   },
-   "60_text_column_right_edge": {
-    "source": 0,
-    "render": 0,
-    "ok": true
-   },
-   "61_blank_not_filled": {
-    "source": 0,
-    "render": 0,
-    "ok": true
+  "runs_matched": 35,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 35,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 54.29,
+    "worst_over_tolerance": 17.54
    }
-  },
-  "detail": {
-   "47_margins": {
-    "worst_median_pt": 0.0,
-    "worst_unregistered": 0,
-    "margin_bad": [],
-    "indent_bad": []
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 54.29,
+    "dy": 54.29,
+    "size": 9.0,
+    "text": "Prepared by: K. Suresh Babu, Signal Engi"
+   },
+   {
+    "abs_pt": 54.29,
+    "dy": 54.29,
+    "size": 9.0,
+    "text": "Approved by: Chief Signal Engineer"
+   },
+   {
+    "abs_pt": 52.53,
+    "dy": 52.53,
+    "size": 9.0,
+    "text": "Failure to danger response"
+   },
+   {
+    "abs_pt": 52.53,
+    "dy": 52.53,
+    "size": 9.0,
+    "text": "not more than 0.5 s"
+   },
+   {
+    "abs_pt": 52.53,
+    "dy": 52.53,
+    "size": 9.0,
+    "text": "Power interruption test"
+   },
+   {
+    "abs_pt": 52.17,
+    "dy": 52.17,
+    "size": 8.5,
+    "text": "Typeset in DejaVu Sans; tables and capti"
+   },
+   {
+    "abs_pt": 51.28,
+    "dy": 51.28,
+    "size": 10.0,
+    "text": "acceptance test is scheduled."
+   },
+   {
+    "abs_pt": 50.62,
+    "dy": 50.62,
+    "size": 10.0,
+    "text": "The design shall be submitted to the Chi"
+   },
+   {
+    "abs_pt": 49.95,
+    "dy": 49.95,
+    "size": 10.0,
+    "text": "so that a loss of detection is treated a"
+   },
+   {
+    "abs_pt": 49.28,
+    "dy": 49.28,
+    "size": 10.0,
+    "text": "Where the point machine is provided with"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": 45.14,
+    "size": 9.0,
+    "text": "Indication lamp proving"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": 45.14,
+    "size": 9.0,
+    "text": "continuous"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": 45.14,
+    "size": 9.0,
+    "text": "Visual, 8 hour soak"
+   },
+   {
+    "abs_pt": 38.5,
+    "dy": 38.5,
+    "size": 9.0,
+    "text": "Track circuit response"
+   },
+   {
+    "abs_pt": 38.5,
+    "dy": 38.5,
+    "size": 9.0,
+    "text": "not more than 0.8 s"
+   },
+   {
+    "abs_pt": 38.5,
+    "dy": 38.5,
+    "size": 9.0,
+    "text": "Shunt test, 0.15 ohm"
+   },
+   {
+    "abs_pt": 31.86,
+    "dy": 31.86,
+    "size": 9.0,
+    "text": "Signal at danger to point release"
+   },
+   {
+    "abs_pt": 31.86,
+    "dy": 31.86,
+    "size": 9.0,
+    "text": "not more than 1.5 s"
+   },
+   {
+    "abs_pt": 31.86,
+    "dy": 31.86,
+    "size": 9.0,
+    "text": "Event logger"
+   },
+   {
+    "abs_pt": 25.22,
+    "dy": 25.22,
+    "size": 9.0,
+    "text": "Point detection to signal clearance"
+   },
+   {
+    "abs_pt": 25.22,
+    "dy": 25.22,
+    "size": 9.0,
+    "text": "not less than 3.0 s"
+   },
+   {
+    "abs_pt": 25.22,
+    "dy": 25.22,
+    "size": 9.0,
+    "text": "Stopwatch, 20 trials"
+   },
+   {
+    "abs_pt": 18.59,
+    "dy": 18.59,
+    "size": 9.0,
+    "text": "Parameter"
+   },
+   {
+    "abs_pt": 18.59,
+    "dy": 18.59,
+    "size": 9.0,
+    "text": "Requirement"
+   },
+   {
+    "abs_pt": 18.59,
+    "dy": 18.59,
+    "size": 9.0,
+    "text": "Test method"
+   },
+   {
+    "abs_pt": 3.69,
+    "dy": 3.69,
+    "size": 10.0,
+    "text": "3.1  Timing requirements"
    }
-  },
-  "document": "33_sans_nondefault_body",
-  "source_file": "/scratch/work/p2w/corpus/33_sans_nondefault_body.pdf",
-  "render_file": "/scratch/work/renders-807d/33_sans_nondefault_body.pdf"
- }
+  ]
+ },
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796924873"
 }

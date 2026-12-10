@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render": "/scratch/tmp/lo-one-vfn0rhny/332_bom_on_drawing.pdf",
+  "render": "/scratch/tmp/lo-one-9wz_j3qb/332_bom_on_drawing.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -2.7,
-        "worst_dy": 43.4,
+        "worst_dy": 15.2,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -66,21 +66,15 @@
           {
             "page": 1,
             "runs": 52,
-            "n_out": 28,
+            "n_out": 27,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 43.39,
-            "worst_over_tolerance": 22.54
+            "worst_pt": 15.19,
+            "worst_over_tolerance": 7.23
           }
         ],
-        "n_out": 28,
+        "n_out": 27,
         "out_runs": [
-          {
-            "abs_pt": 43.39,
-            "dy": -43.39,
-            "size": 5.5,
-            "text": "WH/PUN/2024/044 rev A  |  sheet 1 of 1  "
-          },
           {
             "abs_pt": 15.19,
             "dy": -15.19,
@@ -414,7 +408,7 @@
     },
     "59_shape_anchor": {
       "source": 52,
-      "render": 42,
+      "render": 43,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -463,5 +457,5 @@
   },
   "document": "332_bom_on_drawing",
   "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render_file": "/scratch/tmp/lo-one-vfn0rhny/332_bom_on_drawing.pdf"
+  "render_file": "/scratch/tmp/lo-one-9wz_j3qb/332_bom_on_drawing.pdf"
 }

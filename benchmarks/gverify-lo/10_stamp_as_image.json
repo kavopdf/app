@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render": "/scratch/tmp/lo-one-grx1bamn/10_stamp_as_image.pdf",
+  "render": "/scratch/tmp/lo-one-2_u0j7q2/10_stamp_as_image.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "807d2127417fe090",
+  "engine": "9d51082753d59896",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 52,
-            "n_out": 8,
+            "n_out": 6,
             "budget": 3,
             "every_run_out": false,
             "worst_pt": 4.59,
             "worst_over_tolerance": 1.51
           }
         ],
-        "n_out": 8,
+        "n_out": 6,
         "out_runs": [
           {
             "abs_pt": 4.59,
@@ -109,18 +109,6 @@
             "dy": -4.19,
             "size": 8.0,
             "text": "Sales Manager"
-          },
-          {
-            "abs_pt": 4.19,
-            "dy": -4.19,
-            "size": 8.0,
-            "text": "Bharat Agencies  \u2022  Order BA/SO/2025/771"
-          },
-          {
-            "abs_pt": 4.19,
-            "dy": -4.19,
-            "size": 8.0,
-            "text": "Page 1"
           }
         ]
       }
@@ -317,5 +305,5 @@
   },
   "document": "10_stamp_as_image",
   "source_file": "/scratch/work/p2w/corpus/10_stamp_as_image.pdf",
-  "render_file": "/scratch/tmp/lo-one-grx1bamn/10_stamp_as_image.pdf"
+  "render_file": "/scratch/tmp/lo-one-2_u0j7q2/10_stamp_as_image.pdf"
 }

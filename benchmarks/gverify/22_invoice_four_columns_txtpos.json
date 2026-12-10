@@ -2,7 +2,7 @@
  "name": "22_invoice_four_columns_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T12:19:56",
+ "at": "2026-12-10T18:20:51",
  "passed": 41,
  "total": 42,
  "failed": [
@@ -10,7 +10,7 @@
  ],
  "displacement": {
   "med_dy": 21.7,
-  "worst_dy": 114.0,
+  "worst_dy": 71.1,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -20,27 +20,15 @@
    {
     "page": 1,
     "runs": 71,
-    "n_out": 65,
+    "n_out": 63,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 113.97,
-    "worst_over_tolerance": 40.7
+    "worst_pt": 71.12,
+    "worst_over_tolerance": 21.39
    }
   ],
-  "n_out": 65,
+  "n_out": 63,
   "out_runs": [
-   {
-    "abs_pt": 113.97,
-    "dy": -113.97,
-    "size": 8.0,
-    "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
-   },
-   {
-    "abs_pt": 113.97,
-    "dy": -113.97,
-    "size": 8.0,
-    "text": "Page 1"
-   },
    {
     "abs_pt": 71.12,
     "dy": 71.12,
@@ -268,9 +256,21 @@
     "dy": 21.73,
     "size": 9.0,
     "text": "124.50"
+   },
+   {
+    "abs_pt": 21.73,
+    "dy": 21.73,
+    "size": 9.0,
+    "text": "24,900.00"
+   },
+   {
+    "abs_pt": 20.88,
+    "dy": 20.88,
+    "size": 9.0,
+    "text": "White board marker, assorted colours, pa"
    }
   ]
  },
- "engine": "807d2127417fe090",
- "checks": "410325-1796903274"
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796924873"
 }
