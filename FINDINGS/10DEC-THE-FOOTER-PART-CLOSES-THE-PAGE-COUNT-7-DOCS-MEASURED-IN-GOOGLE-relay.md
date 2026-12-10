@@ -122,6 +122,36 @@ name which construct moved.
    `benchmarks/gverify/` — 7 of 56 are measured, 49 are not.
 4. Explain `15_stamp_on_scanned_page` before believing the google-safe mark.
 
+
+## Correction, same slot: what actually makes `lo-leg` BLIND, and the smallest fix
+
+A second agent read the gate's code in this slot and the cause is narrower than "the table is on
+another engine" (`FINDINGS/10DEC-WHY-THE-LO-LEG-CANNOT-CERTIFY-AN-ENGINE-CHANGE-agent.md`):
+
+* `regress.py:787-802` reads the `engine` field of every `benchmarks/gverify-lo/*.json`, and that
+  field is written by `verify_google.py:6986` from the tree **at render time**, reached only through
+  `gverify.py collect_lo()`. All 244 rows carry `807d2127417fe090`. **The `p2w.py --force` pass in
+  this run is a different instrument (share@5 against the source PDF), not the 42-check LO store, so
+  it could not clear that flag — the gate was right to stay BLIND and this run's LO number is not a
+  substitute for it.**
+* The 11-document rise is a key, not renderer variance: every score is against a PDF soffice made,
+  and `_soffice_stamp()` is size + integer mtime of `/usr/bin/soffice`, which is a `#!/bin/sh`
+  launcher and cannot tell two LibreOffice builds apart. `PRE` and `DIST` are per-pod, so the
+  committed table and this run's came from renderers the pipeline cannot prove equal.
+* `rank.py`'s R3 fires on its **mtime** fallback (`rank.py:197`), reached only when the record's
+  `key.docx` differs from `p2w._docx_key()` — so the eight are one conversion behind, not
+  byte-identical-but-stale as this finding first guessed. `corpus-slice.py` rewrites every `.docx`
+  after the scoring pass and `p2w.py`'s skip test is the whole `{docx, pdf, instrument}` key.
+
+The order a run must do this in — each step is cheap and each unblocks the next:
+
+    # 1. digest the renderer in p2w.py's _soffice_stamp()  (one code change, one line of intent)
+    python3 tools/p2w-bench/score-slice.py                # until DONE
+    python3 tools/p2w-bench/gverify.py --lo-stale 244     # the 42-check LO store, not p2w.py
+    python3 tools/p2w-bench/rank.py --dry-run             # then rank.py
+    python3 tools/p2w-bench/regress.py --stamp --only docx
+    python3 tools/p2w-bench/regress.py --check
+
 ## What is NOT claimed
 
 No document became clean in this run. The Google refusal count did not move: **52 → 52**, because
