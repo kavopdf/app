@@ -3121,3 +3121,16 @@ schedule=<same>, prompt=<same>)`, then HEALTH-BRIEF's table and the watchdog pro
 changes. Whether the :50 and :10 crons are still firing cannot be read from the repository. Nothing here
 suggests they are not: the slot was claimed at 06:26 UTC and the classifier claimed and released it at
 06:15 UTC, which is a pair of crons taking their turns.
+
+**One thing this pass broke, and put back.** To read the numbers the checker compares against, I ran
+`report.py --for health`. `report.py` ignores `--for` when it chooses where to write: it writes
+`tools/p2w-bench/REPORT.md` and `tools/p2w-bench/LAST-MESSAGE.md` unconditionally, so that call replaced
+the fixer's committed LAST-MESSAGE.md - the text the user actually reads - with a health report, 117
+lines of it gone from the working copy. `git checkout --` on those two files restored both from the
+commit, and `git status` is clean. The tree carries the fixer's message again.
+
+The defect is worth its own fix, and it is not this run's to make: `lastmessage.py` calls `report.py`
+itself when REPORT.md is absent, so *validating* a watchdog report can clobber the fixer's message
+without the run ever asking for it. The fix belongs in `report.py` - take the artefact path from `--for`
+the way `lastmessage.py:out_path()` already does. What would overturn this: a call that writes only
+LAST-MESSAGE-health.md.
