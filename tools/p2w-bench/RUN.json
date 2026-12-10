@@ -1,10 +1,10 @@
 {
  "agents": [],
- "attempts": 3,
+ "attempts": 2,
  "class": "36_embedded_subset_font",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "18:59",
+ "ended_ts": 1796909369.430166,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
