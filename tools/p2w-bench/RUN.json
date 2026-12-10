@@ -8,6 +8,12 @@
  "kept": 0,
  "docs_improved": 0,
  "agents": [],
- "obstacles_cleared": 0,
- "needs_human": 0
+ "attempts": 1,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "started": "06:58",
+ "started_ts": 1796866080.1507823,
+ "window_for_claim": 1796866080.1507823
 }

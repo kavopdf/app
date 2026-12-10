@@ -6354,3 +6354,36 @@
 {"t": 1796869731.5877886, "ist": "07:58:51", "ev": "release", "d": "baseline released (forced)"}
 {"t": 1796869809.723923, "ist": "08:00:09", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1796869892.4735456, "ist": "08:01:32", "ev": "release", "d": "classifier released"}
+{"t": 1796866908.390678, "ist": "07:11:48", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796866920.4488485, "ist": "07:12:00", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796866920.6915886, "ist": "07:12:00", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796866921.014224, "ist": "07:12:01", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796866939.136003, "ist": "07:12:19", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796866939.4305825, "ist": "07:12:19", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796866939.802316, "ist": "07:12:19", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796866940.1266208, "ist": "07:12:20", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796866940.4146042, "ist": "07:12:20", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796866940.8266573, "ist": "07:12:20", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796866941.1427019, "ist": "07:12:21", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796866941.4676118, "ist": "07:12:21", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796866941.7961135, "ist": "07:12:21", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796866951.2786422, "ist": "07:12:31", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796866951.564836, "ist": "07:12:31", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1796866954.690295, "ist": "07:12:34", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1796866957.3712149, "ist": "07:12:37", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1796866977.2291722, "ist": "07:12:57", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1796866977.330322, "ist": "07:12:57", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1796866977.3929899, "ist": "07:12:57", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1796866977.9779854, "ist": "07:12:57", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1796866978.0094488, "ist": "07:12:58", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1796866978.046013, "ist": "07:12:58", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1796866984.4744298, "ist": "07:13:04", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
+{"t": 1796866985.0896692, "ist": "07:13:05", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1796871271.6859045, "ist": "08:24:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796871276.3129456, "ist": "08:24:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796871433.6057289, "ist": "08:27:13", "ev": "beat", "d": "relay: re-measuring page-count rows in Google on engine 1adc"}
+{"t": 1796871606.6980555, "ist": "08:30:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796871635.7523136, "ist": "08:30:35", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796871638.8248136, "ist": "08:30:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796871640.4401097, "ist": "08:30:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796871642.579921, "ist": "08:30:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
