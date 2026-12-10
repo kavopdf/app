@@ -921,7 +921,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "36_embedded_subset_font": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -935,16 +935,33 @@
     "outcome": "reverted",
     "reason": "arm: pay Google's whole overrun out of the page's top-level body gaps (largest first, never the first gap), scoped to writtenTw+googleExtraTwSeen > pageBudgetTw. Measured on all 244 through a real Dri",
     "total": null
+   },
+   {
+    "at": "2026-12-10 18:58",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the last body gap pays the Google under-count on a page the model calls full"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "second, different approach: look for a writer-side signal that separates a page Google breaks from one it does not, so the body-gap payment can be scoped to the former. Printed -Dp2w.debugFlow=1 AUTOP",
+    "total": 12
    }
   ],
   "last": null,
   "last_engine": "4ec78d7c6",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 12,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "arm: pay Google's whole overrun out of the page's top-level body gaps (largest first, never the first gap), scoped to writtenTw+googleExtraTwSeen > pageBudgetTw. Measured on all 244 through a real Drive round trip: Google refusals 52 -> 28, 0 newly refused, 20 of the 52 now match the source page count - BUT the 10 clean documents went to 0 clean, all ten on 18_displacement, and their overruns (3212-5365 twips) are larger than most refusals', so no magnitude threshold separates them. Net loss. Reverted to 807d2127417fe090.",
+  "reason": "second, different approach: look for a writer-side signal that separates a page Google breaks from one it does not, so the body-gap payment can be scoped to the former. Printed -Dp2w.debugFlow=1 AUTOPAGE on the 10 clean documents and on 2 refused ones: every one of the 12 reads exact < budget (16118, 16116, 15404, 16126, 16121, 16120, 16119, 16118, 15629, 16201 clean; 16031 and 15640 refused) against the same 16836 budget, while extra ranges 1271-5937 across BOTH groups. So the judged height is under the paper on clean and refused pages alike, and googleExtraTw errs in both directions - over-estimating on 10 documents Google renders fine, under-estimating on 52 it breaks. No threshold on exact, extra, over or gap total separates them. Idea refuted by that measurement; no change made.",
   "reasons": [
-   "arm: pay Google's whole overrun out of the page's top-level body gaps (largest first, never the first gap), scoped to writtenTw+googleExtraTwSeen > pageBudgetTw. Measured on all 244 through a real Drive round trip: Google refusals 52 -> 28, 0 newly refused, 20 of the 52 now match the source page count - BUT the 10 clean documents went to 0 clean, all ten on 18_displacement, and their overruns (3212-5365 twips) are larger than most refusals', so no magnitude threshold separates them. Net loss. Reverted to 807d2127417fe090."
+   "arm: pay Google's whole overrun out of the page's top-level body gaps (largest first, never the first gap), scoped to writtenTw+googleExtraTwSeen > pageBudgetTw. Measured on all 244 through a real Drive round trip: Google refusals 52 -> 28, 0 newly refused, 20 of the 52 now match the source page count - BUT the 10 clean documents went to 0 clean, all ten on 18_displacement, and their overruns (3212-5365 twips) are larger than most refusals', so no magnitude threshold separates them. Net loss. Reverted to 807d2127417fe090.",
+   "second, different approach: look for a writer-side signal that separates a page Google breaks from one it does not, so the body-gap payment can be scoped to the former. Printed -Dp2w.debugFlow=1 AUTOPAGE on the 10 clean documents and on 2 refused ones: every one of the 12 reads exact < budget (16118, 16116, 15404, 16126, 16121, 16120, 16119, 16118, 15629, 16201 clean; 16031 and 15640 refused) against the same 16836 budget, while extra ranges 1271-5937 across BOTH groups. So the judged height is under the paper on clean and refused pages alike, and googleExtraTw errs in both directions - over-estimating on 10 documents Google renders fine, under-estimating on 52 it breaks. No threshold on exact, extra, over or gap total separates them. Idea refuted by that measurement; no change made."
   ],
   "requeues": 0,
   "status": "OPEN"
