@@ -1,19 +1,277 @@
 {
  "name": "salary-slip-factory-wages",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:24:09",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 54,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T01:15:36",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "salary-slip-factory-wages.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": 26.2,
+  "worst_dy": 62.3,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 102,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 102,
+    "n_out": 100,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 62.34,
+    "worst_over_tolerance": 24.74
+   }
+  ],
+  "n_out": 100,
+  "out_runs": [
+   {
+    "abs_pt": 62.34,
+    "dy": 62.34,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 62.34,
+    "dy": 62.34,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 35.53,
+    "dy": 35.53,
+    "size": 7.4,
+    "text": "Net wages payable"
+   },
+   {
+    "abs_pt": 35.53,
+    "dy": 35.53,
+    "size": 7.4,
+    "text": "19,774.00"
+   },
+   {
+    "abs_pt": 34.63,
+    "dy": 34.63,
+    "size": 7.4,
+    "text": "Gross wages"
+   },
+   {
+    "abs_pt": 34.63,
+    "dy": 34.63,
+    "size": 7.4,
+    "text": "24,078.00"
+   },
+   {
+    "abs_pt": 34.63,
+    "dy": 34.63,
+    "size": 7.4,
+    "text": "Total deductions"
+   },
+   {
+    "abs_pt": 34.63,
+    "dy": 34.63,
+    "size": 7.4,
+    "text": "4,304.00"
+   },
+   {
+    "abs_pt": 34.13,
+    "dy": 34.13,
+    "size": 7.4,
+    "text": "Rejection penalty"
+   },
+   {
+    "abs_pt": 34.13,
+    "dy": 34.13,
+    "size": 7.4,
+    "text": "-117.00"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 7.4,
+    "text": "Production incentive"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 7.4,
+    "text": "2,294.00"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 7.4,
+    "text": "Advance recovery"
+   },
+   {
+    "abs_pt": 34.03,
+    "dy": 34.03,
+    "size": 7.4,
+    "text": "2,000.00"
+   },
+   {
+    "abs_pt": 33.33,
+    "dy": 33.33,
+    "size": 7.4,
+    "text": "Night shift allowance"
+   },
+   {
+    "abs_pt": 33.33,
+    "dy": 33.33,
+    "size": 7.4,
+    "text": "825.00"
+   },
+   {
+    "abs_pt": 33.33,
+    "dy": 33.33,
+    "size": 7.4,
+    "text": "Canteen"
+   },
+   {
+    "abs_pt": 33.33,
+    "dy": 33.33,
+    "size": 7.4,
+    "text": "480.00"
+   },
+   {
+    "abs_pt": 33.04,
+    "dy": 33.04,
+    "size": 7.4,
+    "text": "Overtime"
+   },
+   {
+    "abs_pt": 33.04,
+    "dy": 33.04,
+    "size": 7.4,
+    "text": "2,081.00"
+   },
+   {
+    "abs_pt": 33.04,
+    "dy": 33.04,
+    "size": 7.4,
+    "text": "Labour welfare fund"
+   },
+   {
+    "abs_pt": 33.04,
+    "dy": 33.04,
+    "size": 7.4,
+    "text": "25.00"
+   },
+   {
+    "abs_pt": 32.14,
+    "dy": 32.14,
+    "size": 7.4,
+    "text": "House rent allowance"
+   },
+   {
+    "abs_pt": 32.14,
+    "dy": 32.14,
+    "size": 7.4,
+    "text": "2,375.00"
+   },
+   {
+    "abs_pt": 32.14,
+    "dy": 32.14,
+    "size": 7.4,
+    "text": "Professional tax"
+   },
+   {
+    "abs_pt": 32.14,
+    "dy": 32.14,
+    "size": 7.4,
+    "text": "200.00"
+   },
+   {
+    "abs_pt": 31.64,
+    "dy": 31.64,
+    "size": 7.4,
+    "text": "Dearness allowance"
+   },
+   {
+    "abs_pt": 31.64,
+    "dy": 31.64,
+    "size": 7.4,
+    "text": "4,745.00"
+   },
+   {
+    "abs_pt": 31.64,
+    "dy": 31.64,
+    "size": 7.4,
+    "text": "ESI (0.75%)"
+   },
+   {
+    "abs_pt": 31.64,
+    "dy": 31.64,
+    "size": 7.4,
+    "text": "174.00"
+   },
+   {
+    "abs_pt": 31.54,
+    "dy": 31.54,
+    "size": 7.4,
+    "text": "Basic wages (25 days)"
+   },
+   {
+    "abs_pt": 31.54,
+    "dy": 31.54,
+    "size": 7.4,
+    "text": "11,875.00"
+   },
+   {
+    "abs_pt": 31.54,
+    "dy": 31.54,
+    "size": 7.4,
+    "text": "Provident fund (12%)"
+   },
+   {
+    "abs_pt": 31.54,
+    "dy": 31.54,
+    "size": 7.4,
+    "text": "1,425.00"
+   },
+   {
+    "abs_pt": 30.84,
+    "dy": 30.84,
+    "size": 7.4,
+    "text": "Earnings"
+   },
+   {
+    "abs_pt": 30.84,
+    "dy": 30.84,
+    "size": 7.4,
+    "text": "Amount (Rs)"
+   },
+   {
+    "abs_pt": 30.84,
+    "dy": 30.84,
+    "size": 7.4,
+    "text": "Deductions"
+   },
+   {
+    "abs_pt": 30.84,
+    "dy": 30.84,
+    "size": 7.4,
+    "text": "Amount (Rs)"
+   },
+   {
+    "abs_pt": 28.58,
+    "dy": 28.58,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Nineteen Thousan"
+   },
+   {
+    "abs_pt": 28.48,
+    "dy": 28.48,
+    "size": 7.0,
+    "text": "Employer contribution: PF 1,425.00  \u00b7  E"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796863519"
 }

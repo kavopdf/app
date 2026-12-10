@@ -1,61 +1,33 @@
 {
  "name": "041122-Account_Opening_Form",
  "status": "page_count_refused",
- "pages": 17,
+ "pages": 13,
  "want": 9,
- "at": "2026-12-09T13:04:17",
+ "at": "2026-12-10T01:15:39",
  "extra_pages": [
   {
    "page": 10,
-   "words": 1566,
-   "chars": 8118,
-   "drawings": 1,
-   "images": 26
-  },
-  {
-   "page": 11,
-   "words": 69,
-   "chars": 321,
-   "drawings": 1,
-   "images": 0
-  },
-  {
-   "page": 12,
-   "words": 359,
-   "chars": 2002,
-   "drawings": 26,
-   "images": 0
-  },
-  {
-   "page": 13,
-   "words": 648,
-   "chars": 3351,
-   "drawings": 10,
-   "images": 26
-  },
-  {
-   "page": 14,
    "words": 436,
    "chars": 2033,
    "drawings": 44,
    "images": 9
   },
   {
-   "page": 15,
+   "page": 11,
    "words": 143,
    "chars": 624,
    "drawings": 5,
    "images": 0
   },
   {
-   "page": 16,
+   "page": 12,
    "words": 125,
    "chars": 259,
    "drawings": 142,
    "images": 665
   },
   {
-   "page": 17,
+   "page": 13,
    "words": 0,
    "chars": 0,
    "drawings": 1,
@@ -63,6 +35,6 @@
   }
  ],
  "export": "041122-Account_Opening_Form.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796821065"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796863519"
 }

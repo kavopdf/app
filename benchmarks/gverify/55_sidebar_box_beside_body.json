@@ -1,19 +1,181 @@
 {
  "name": "55_sidebar_box_beside_body",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:09:10",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 63,
-   "chars": 317,
-   "drawings": 1,
-   "images": 4
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T01:15:36",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "55_sidebar_box_beside_body.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": -3.6,
+  "worst_dy": 22.0,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 41,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 41,
+    "n_out": 24,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 21.97,
+    "worst_over_tolerance": 7.85
+   }
+  ],
+  "n_out": 24,
+  "out_runs": [
+   {
+    "abs_pt": 21.97,
+    "dy": -21.97,
+    "size": 8.0,
+    "text": "KRUDA  \u2022  Completion report  \u2022  Kunigal "
+   },
+   {
+    "abs_pt": 21.97,
+    "dy": -21.97,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": -5.81,
+    "size": 9.5,
+    "text": "register."
+   },
+   {
+    "abs_pt": 5.5,
+    "dy": -5.5,
+    "size": 9.5,
+    "text": "August 2026. The agency has been request"
+   },
+   {
+    "abs_pt": 5.2,
+    "dy": -5.2,
+    "size": 9.5,
+    "text": "being released after the defect liabilit"
+   },
+   {
+    "abs_pt": 5.04,
+    "dy": -5.04,
+    "size": 7.5,
+    "text": "Sanctioned cost"
+   },
+   {
+    "abs_pt": 4.94,
+    "dy": -4.94,
+    "size": 8.0,
+    "text": "31 August 2025"
+   },
+   {
+    "abs_pt": 4.9,
+    "dy": -4.9,
+    "size": 9.5,
+    "text": "The final bill of the contractor has bee"
+   },
+   {
+    "abs_pt": 4.69,
+    "dy": -4.69,
+    "size": 7.5,
+    "text": "Completion date"
+   },
+   {
+    "abs_pt": 4.62,
+    "dy": -4.62,
+    "size": 8.0,
+    "text": "Sri Vinayaka Constructions"
+   },
+   {
+    "abs_pt": 4.36,
+    "dy": -4.36,
+    "size": 7.5,
+    "text": "Contractor"
+   },
+   {
+    "abs_pt": 4.29,
+    "dy": -4.29,
+    "size": 8.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 4.03,
+    "dy": -4.03,
+    "size": 7.5,
+    "text": "Villages benefited"
+   },
+   {
+    "abs_pt": 3.97,
+    "dy": -3.97,
+    "size": 9.0,
+    "text": "Bengaluru, 08 September 2025"
+   },
+   {
+    "abs_pt": 3.96,
+    "dy": -3.96,
+    "size": 8.0,
+    "text": "1,420 hectares"
+   },
+   {
+    "abs_pt": 3.88,
+    "dy": -3.88,
+    "size": 9.5,
+    "text": "The rehabilitation of the Kunigal tank, "
+   },
+   {
+    "abs_pt": 3.71,
+    "dy": -3.71,
+    "size": 7.5,
+    "text": "Command area"
+   },
+   {
+    "abs_pt": 3.64,
+    "dy": -3.64,
+    "size": 8.0,
+    "text": "Rs. 8,58,60,000"
+   },
+   {
+    "abs_pt": 3.63,
+    "dy": -3.63,
+    "size": 9.5,
+    "text": "Chief Engineer, KRUDA"
+   },
+   {
+    "abs_pt": 3.61,
+    "dy": -3.61,
+    "size": 9.5,
+    "text": "restored under the project is one thousa"
+   },
+   {
+    "abs_pt": 3.38,
+    "dy": -3.38,
+    "size": 7.5,
+    "text": "Final cost"
+   },
+   {
+    "abs_pt": 3.31,
+    "dy": -3.31,
+    "size": 8.0,
+    "text": "Rs. 8,42,00,000"
+   },
+   {
+    "abs_pt": 2.87,
+    "dy": -2.87,
+    "size": 8.0,
+    "text": "KRIDA/CE/2022-23/1188"
+   },
+   {
+    "abs_pt": 2.8,
+    "dy": -2.8,
+    "size": 7.5,
+    "text": "Note: this box is a sidebar beside the b"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796863519"
 }

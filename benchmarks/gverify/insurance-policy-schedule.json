@@ -1,19 +1,276 @@
 {
  "name": "insurance-policy-schedule",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:23:59",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 13,
-   "chars": 67,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T01:13:32",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
  ],
- "export": "insurance-policy-schedule.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": 27.1,
+  "worst_dy": 101.9,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 107,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 107,
+    "n_out": 105,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 101.94,
+    "worst_over_tolerance": 41.61
+   }
+  ],
+  "n_out": 105,
+  "out_runs": [
+   {
+    "abs_pt": 101.94,
+    "dy": 101.94,
+    "size": 7.0,
+    "text": "Reinstatement"
+   },
+   {
+    "abs_pt": 67.14,
+    "dy": 67.14,
+    "size": 7.0,
+    "text": "Actual"
+   },
+   {
+    "abs_pt": 67.14,
+    "dy": 67.14,
+    "size": 7.0,
+    "text": "Nil"
+   },
+   {
+    "abs_pt": 49.99,
+    "dy": 49.99,
+    "size": 7.0,
+    "text": "4,85,00,000"
+   },
+   {
+    "abs_pt": 46.24,
+    "dy": 46.24,
+    "size": 7.0,
+    "text": "10,000"
+   },
+   {
+    "abs_pt": 44.99,
+    "dy": 44.99,
+    "size": 7.0,
+    "text": "25,000"
+   },
+   {
+    "abs_pt": 37.69,
+    "dy": 37.69,
+    "size": 7.2,
+    "text": "Net premium payable"
+   },
+   {
+    "abs_pt": 37.69,
+    "dy": 37.69,
+    "size": 7.2,
+    "text": "76,072.20"
+   },
+   {
+    "abs_pt": 37.39,
+    "dy": 37.39,
+    "size": 7.2,
+    "text": "Less: no claim bonus for FY 2025-26"
+   },
+   {
+    "abs_pt": 37.39,
+    "dy": 37.39,
+    "size": 7.2,
+    "text": "(2,150.00)"
+   },
+   {
+    "abs_pt": 36.89,
+    "dy": 36.89,
+    "size": 7.2,
+    "text": "Add: GST at 18 per cent"
+   },
+   {
+    "abs_pt": 36.89,
+    "dy": 36.89,
+    "size": 7.2,
+    "text": "11,932.20"
+   },
+   {
+    "abs_pt": 36.39,
+    "dy": 36.39,
+    "size": 7.2,
+    "text": "Add: terrorism cover premium"
+   },
+   {
+    "abs_pt": 36.39,
+    "dy": 36.39,
+    "size": 7.2,
+    "text": "2,900.00"
+   },
+   {
+    "abs_pt": 35.89,
+    "dy": 35.89,
+    "size": 7.2,
+    "text": "Base premium on covers 1 to 8"
+   },
+   {
+    "abs_pt": 35.89,
+    "dy": 35.89,
+    "size": 7.2,
+    "text": "63,390.00"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": 35.19,
+    "size": 7.2,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 35.19,
+    "dy": 35.19,
+    "size": 7.2,
+    "text": "Amount (Rs)"
+   },
+   {
+    "abs_pt": 31.59,
+    "dy": 31.59,
+    "size": 7.0,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 31.59,
+    "dy": 31.59,
+    "size": 7.0,
+    "text": "66,290"
+   },
+   {
+    "abs_pt": 31.32,
+    "dy": 31.32,
+    "size": 6.6,
+    "text": "Note: this schedule must be read with th"
+   },
+   {
+    "abs_pt": 31.17,
+    "dy": 31.17,
+    "size": 7.0,
+    "text": "For Sahyadri General Insurance Co. Ltd."
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": 31.09,
+    "size": 7.0,
+    "text": "9"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": 31.09,
+    "size": 7.0,
+    "text": "Terrorism cover"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": 31.09,
+    "size": 7.0,
+    "text": "As per tariff"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": 31.09,
+    "size": 7.0,
+    "text": "As per cover"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": 31.09,
+    "size": 7.0,
+    "text": "2,900"
+   },
+   {
+    "abs_pt": 30.77,
+    "dy": 30.77,
+    "size": 7.2,
+    "text": "Authorised signatory"
+   },
+   {
+    "abs_pt": 30.5,
+    "dy": 30.5,
+    "size": 6.8,
+    "text": "Underwriting department"
+   },
+   {
+    "abs_pt": 30.34,
+    "dy": 30.34,
+    "size": 7.0,
+    "text": "8"
+   },
+   {
+    "abs_pt": 30.34,
+    "dy": 30.34,
+    "size": 7.0,
+    "text": "Fire fighting expenses"
+   },
+   {
+    "abs_pt": 30.34,
+    "dy": 30.34,
+    "size": 7.0,
+    "text": "1,50,000"
+   },
+   {
+    "abs_pt": 30.34,
+    "dy": 30.34,
+    "size": 7.0,
+    "text": "320"
+   },
+   {
+    "abs_pt": 29.84,
+    "dy": 29.84,
+    "size": 7.0,
+    "text": "7"
+   },
+   {
+    "abs_pt": 29.84,
+    "dy": 29.84,
+    "size": 7.0,
+    "text": "Removal of debris"
+   },
+   {
+    "abs_pt": 29.84,
+    "dy": 29.84,
+    "size": 7.0,
+    "text": "Actual"
+   },
+   {
+    "abs_pt": 29.84,
+    "dy": 29.84,
+    "size": 7.0,
+    "text": "2,00,000"
+   },
+   {
+    "abs_pt": 29.84,
+    "dy": 29.84,
+    "size": 7.0,
+    "text": "Nil"
+   },
+   {
+    "abs_pt": 29.84,
+    "dy": 29.84,
+    "size": 7.0,
+    "text": "390"
+   },
+   {
+    "abs_pt": 29.09,
+    "dy": 29.09,
+    "size": 7.0,
+    "text": "6"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796863519"
 }
