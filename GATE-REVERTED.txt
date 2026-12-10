@@ -1,31 +1,22 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 630d0ded3 stage A: the foot band as a section footer closes 19 Google page-count refusals, 0 documents worse
-date:   2026-12-10T19:10Z
+commit: 8eea18ccc stage A: the foot's gap is a table row's height, and Google charges it twice
+date:   2026-12-10T22:23Z
 
-  engine fingerprint : 801b644d6802a45b
-  scope of the change: docx   (scope.py: scope: docx)
-  txt: out of scope - scope.py proved this change cannot move it
+  engine fingerprint : 0dd4278545b68560
+  scope of the change: docx, txt   (scope.py: both)
+  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt
-  docx: 156 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
+  docx: 158 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
         never up, and the freeze does not move when the table does
-  txt : not re-measured - the tree is the engine the table was measured on (d4a98ed8996f9fa1)
+  txt : no document worse than baseline
   debt ratchet: 158 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  07_stamp_over_table                2.70 -> 4.05   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
-  debt: JUSTIFIED  14_stamp_chars_positioned_td       5.08 -> 6.84   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  390_wide_data_appendix             3.23 -> 4.84   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
-  debt ratchet: 9 document(s) move the debt and are NOT justified in this commit
-    10_stamp_as_image                        DEEPENED 5.90 -> 15.76
-    326_itr_computation                      DEEPENED 4.03 -> 4.61
-    33_sans_nondefault_body                  DEEPENED 10.73 -> 41.24
-    35_four_typefaces_one_page               DEEPENED 9.10 -> 9.53
-    365_recipe_card                          DEEPENED 13.84 -> 14.75
-    374_org_chart                            DEEPENED 8.84 -> 15.51
-    76_devanagari_table                      DEEPENED 8.10 -> 12.47
-    script-kannada-05                        RAISED   - -> 8.47
-    script-mixed-indian-07                   RAISED   - -> 6.39
+  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
+    07_stamp_over_table                      DEEPENED 2.70 -> 4.05
                A stamp may record a new engine. It may not record a new debt: a
                document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
                commit with the reason, and the level is frozen with --freeze-debt.

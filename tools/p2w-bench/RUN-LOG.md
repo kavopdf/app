@@ -1,5 +1,3 @@
-| 06 Dec 14:58 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 06 Dec 15:25 | fixer | slot claimed - fixer running |
 | 06 Dec 15:38 | fixer | attempt t07_symbol_counts -> kept (9/244 moved) |
 | 06 Dec 15:57 | fixer | slot claimed - fixer running |
 | 06 Dec 16:24 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +197,4 @@
 | 11 Dec 02:54 | fixer | slot claimed - fixer running |
 | 11 Dec 03:09 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 11 Dec 03:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 11 Dec 03:22 | fixer | slot claimed - fixer running |

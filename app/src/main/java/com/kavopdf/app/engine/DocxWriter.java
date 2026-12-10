@@ -851,6 +851,61 @@ public final class DocxWriter {
 
     /** One twip value as the page will really write it, through the squeeze factor. */
     /**
+     * Give the growth Google adds above a page's last row back out of that row.
+     *
+     * <p>The last row of a page is often the foot's own row: {@code w:trHeight} with
+     * {@code hRule="exact"}, holding a line whose {@code w:before} is the gap the page drew
+     * between the body and the running footer. The row's height and that gap are the same
+     * position written twice, and both are measured from the row's top - which in Google is
+     * lower than the page drew it by the line box every row above it gained. So the growth is
+     * given up twice, once from the row's height and once from the gap inside it: the row's
+     * bottom moves up by exactly the growth and the foot line keeps its place at the row's own
+     * foot, instead of being carried off the sheet by it.
+     *
+     * <p>A second line carrying the SAME gap is the same baseline written twice - the page's
+     * left and right foot boxes - and it stacks under the first rather than repeating the gap.
+     * Only an exact match is collapsed, so two different gaps are left alone.
+     *
+     * <p>Refuses a partial payment, like {@link #shaveLastBodyGap}: a row that cannot give the
+     * whole of {@code wantTw} is left exactly as it was written.
+     *
+     * @return the twips actually given up, or 0 if the row could not pay.
+     */
+    private static int shaveFootRow(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher h = java.util.regex.Pattern
+                .compile("w:trHeight w:val=\"(\\d+)\" w:hRule=\"exact\"").matcher(pg);
+        int hAt = -1, hVal = 0;
+        while (h.find()) { hAt = h.start(1); hVal = Integer.parseInt(h.group(1)); }
+        if (hAt < 0 || hVal < wantTw) return 0;
+        int rowStart = pg.lastIndexOf("<w:tr>", hAt);
+        int rowEnd = pg.indexOf("</w:tr>", hAt);
+        if (rowStart < 0 || rowEnd < 0 || rowEnd < hAt) return 0;
+        // THE ROW MUST BE CARRYING A FOOT GAP, or it is a content row and its height is its
+        // content - the same threshold shaveLastGap uses for a footer's own gap.
+        java.util.regex.Matcher b = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        b.region(rowStart, rowEnd);
+        int at = -1, val = 0;
+        while (b.find()) {
+            int v = Integer.parseInt(b.group(1));
+            if (v >= FOOTER_SHAVE_MIN_TW) { at = b.start(1); val = v; break; }
+        }
+        if (at < 0 || val < wantTw) return 0;
+        java.util.List<int[]> edits = new java.util.ArrayList<>();
+        edits.add(new int[]{hAt, Integer.toString(hVal).length(), hVal - wantTw});
+        edits.add(new int[]{at, Integer.toString(val).length(), val - wantTw});
+        java.util.regex.Matcher dup = java.util.regex.Pattern
+                .compile("w:before=\"" + val + "\"").matcher(pg);
+        dup.region(at + 1, rowEnd);
+        while (dup.find()) edits.add(new int[]{dup.start() + 10, Integer.toString(val).length(), 0});
+        // LAST EDIT FIRST: every offset above was read from the string as it stands now.
+        edits.sort((x, y) -> Integer.compare(y[0], x[0]));
+        for (int[] e : edits) pg.replace(e[0], e[0] + e[1], Integer.toString(e[2]));
+        return wantTw;
+    }
+
+    /**
      * Give up {@code wantTw} of the LAST paragraph gap in a page that is already written.
      *
      * <p>The last paragraph on a page is the one placed by an absolute gap to the bottom of the
@@ -1730,6 +1785,21 @@ public final class DocxWriter {
                 int gaveTw = 0;
                 if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
                     gaveTw = shaveLastGap(pg, cellGrowTw);
+                    if (gaveTw < cellGrowTw) {
+                        // THE PAGE CAN END IN A TABLE, AND THEN THE FOOT'S GAP IS NOT A w:before
+                        // THE LAST-PARAGRAPH RULE CAN SEE - it is the w:trHeight of the row the
+                        // foot line sits in. Measured 11 Dec on 07_stamp_over_table: the last
+                        // row is 6318 tw (315.9 pt) of hRule="exact" holding a foot line whose
+                        // own w:before is 6078 tw, and Google's rows above it grow by 1701 tw of
+                        // line box, so the row starts 104 pt lower than the page drew it and its
+                        // bottom lands at 913 pt of an 842 pt sheet. shaveLastGap found 14 tw of
+                        // that 1701 because the last w:before on the page is a 0 in the same
+                        // row. Giving the growth up from the row's own height AND from the gap
+                        // inside it moves the foot back to its own y: measured through Drive,
+                        // 2 pages -> 1, 31/42 -> 35/42, the foot line at 789.1 against the
+                        // source's 798.8.
+                        gaveTw += shaveFootRow(pg, cellGrowTw - gaveTw);
+                    }
                     autoTw -= gaveTw;
                     if (System.getProperty("p2w.debugFlow") != null) {
                         System.err.println("FOOTERGAP grow=" + cellGrowTw + " gave=" + gaveTw
