@@ -9062,3 +9062,10 @@
 {"t": 1796929158.1935725, "ist": "00:29:18", "ev": "beat", "d": "stage A: 243/243 scored on the patched engine, publishing the table"}
 {"t": 1796929979.374885, "ist": "00:42:59", "ev": "beat", "d": "stage A: patch landed 316ddf9d3, collecting the final numbers"}
 {"t": 1796929979.5166678, "ist": "00:42:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796930031.0985575, "ist": "00:43:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796930034.516205, "ist": "00:43:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796930042.8822038, "ist": "00:44:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796930044.6572237, "ist": "00:44:04", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796930046.2185388, "ist": "00:44:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796930047.4204876, "ist": "00:44:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796930063.313431, "ist": "00:44:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
