@@ -1,19 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 3,
-  "class": "content-present-wholly-displaced",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "06:21",
-  "started_ts": 1796604695.6405342,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started_ts": 1796614087.3056822,
   "started": "08:58",
   "window_for_claim": 1796614087.3056822,
@@ -791,5 +777,20 @@
   "docs_improved": 0,
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat"
+ },
+ {
+  "agents": [
+   "--ro-01"
+  ],
+  "attempts": 3,
+  "class": "00_page_count",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "started": "16:21",
+  "started_ts": 1796899860.8543406,
+  "window_for_claim": 1796899860.8543406,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

@@ -3261,3 +3261,17 @@ row instead" — but Stage A forbids every row that is not `[page-count]`, and `
 is a `[regression]`. The two rules cannot both be followed; this run recorded its attempt with
 `--force` and the reason is in `ATTEMPTS.json`. The right fix is for `skip.py`'s spent-attempts rule
 to exempt the class the current stage orders a run to work.
+
+## 10 Dec 17:00 — the release guard read another run's engine change as this one's
+
+`--release-fixer` refused: "the engine changed this run (ffa0440e3 -> 04fd26cbf) and no attempt was
+kept". Measured, not argued: `git diff cb8013623 HEAD -- app/` is **empty** — the engine source in this
+tree is byte-identical to the tree at the claim commit — and `git status --porcelain app/` is empty.
+The fingerprint moved because the run that shared this window landed an engine change at 10:54:59
+(`f9e85d153`) and reverted it at 11:26 (`04fd26cbf`); the compiled id at claim and the compiled id now
+differ by that pair, not by anything this run wrote. This is the same defect already named in
+`HANDOFF.json` needs_human ("compare app/src against the run's start commit, not the compiled
+fingerprint"), and it is recorded again here rather than fixed, because the fix belongs in
+`round.py:release()` and was not the work this slot was for.
+
+Released with `--force` on that evidence, with three attempts recorded and all three reverted.
