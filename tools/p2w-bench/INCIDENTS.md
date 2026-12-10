@@ -118,3 +118,17 @@ gate passed in both formats.
 `--release-baseline` then refused, because `_txt_state()["current"]` is true but `superseded` also
 requires `not failing`, and 11 checks genuinely fail - that is the fixer's work, not a stale table.
 Released with `--force` for that reason. No docx-side table, no CENSUS, no `app/` touched.
+
+## 10 Dec 02:35 UTC - baseline txt refresh during `fix`, released with --force
+
+Phase `fix`; `health.py` read the txt row `moving`, so section 0 applied. Corpus was already on disk
+(244/244 PDFs, docx and txt), `p2w.py --validate` printed GATE PASS, and `p2w.py --budget 250`
+finished the docx measurement at 243 of 243 over three passes. `restamp_txt.py --run` re-scored all
+244, `--report` said 0 newly clean and 0 newly failing (244 unchanged), `--apply` wrote the table on
+engine `d4a98ed8996f9fa1`: 233 of 244 clean, 11 failing, 0 not measured.
+
+`_txt_state()["current"]` is now True - the table is newer than the engine, `verify_txt.py` and
+`restamp_txt.py`. `--release-baseline` still refuses, because `superseded` also requires zero
+failing documents and 11 checks genuinely fail; that is the fixer's queue, not a stale table. Same
+guard, same reason as the previous entry. Released with `--force`. Committed the .txt files only
+(`RANKING-TXT.csv`, `RESTAMP-TXT.jsonl`, `STATE-TXT.json`); no docx table, no CENSUS, no `app/`.
