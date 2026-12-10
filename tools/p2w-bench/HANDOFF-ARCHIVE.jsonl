@@ -1138,3 +1138,4 @@
 {"_list": "notes", "_entry": {"at": "08:48", "text": "attempt 2 on t16_columns -> kept (1/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "08:52", "text": "attempt 3 on t16_columns -> kept (1/244 moved)"}}
 {"_list": "agents", "_entry": {"id": "18_dA-04", "class": "18_displacement", "angle": "A", "question": "propose a discriminator for the whole-row-charge patch from code", "expected": "slack-side guard: fire tail only if rowEdge[r+1]-cellBaseY > deficitTw", "deployed": "17:40", "status": "landed", "finding": "FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md", "deployed_at": "2026-12-06T17:40", "landed_at": "2026-12-06T17:41"}}
+{"_list": "notes", "_entry": {"at": "10:20", "text": "agent deployed: Explore / A - patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 conflict,"}}

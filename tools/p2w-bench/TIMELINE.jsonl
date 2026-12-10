@@ -9389,3 +9389,7 @@
 {"t": 1796938767.8001354, "ist": "03:09:27", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
 {"t": 1796938774.6119454, "ist": "03:09:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796938776.5593686, "ist": "03:09:36", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796938780.3073049, "ist": "03:09:40", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1796938780.327073, "ist": "03:09:40", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796938780.347514, "ist": "03:09:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796938783.0805306, "ist": "03:09:43", "ev": "beat", "d": "classrow.py: refreshing the class file"}

@@ -380,10 +380,6 @@
  "notes": [
   {
    "at": "10:20",
-   "text": "agent deployed: Explore / A - patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 conflict,"
-  },
-  {
-   "at": "10:20",
    "text": "agent deployed: Explore / A - regression suspect map: 88 engine commits since 14 Nov, top-12 regressions attri"
   },
   {
@@ -617,6 +613,10 @@
   {
    "at": "03:07",
    "text": "agent deployed: general-purpose /  - "
+  },
+  {
+   "at": "03:09",
+   "text": "attempt 15 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
