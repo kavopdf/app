@@ -1,14 +1,14 @@
 {
  "scored": 244,
- "clean": 225,
+ "clean": 233,
  "failing": 11,
- "pct": 92.2,
+ "pct": 95.5,
  "docx_rank_sha": "b5f089fc3f87d16c",
- "at": "2026-12-10 18:19",
+ "at": "2026-12-10 19:20",
  "docx_moved_during_txt": false,
  "engine": "d4a98ed8996f9fa1",
- "not_measured": 8,
- "note": "counted from RANKING-TXT.csv: 244 rows, 8 zero-applicable (not_measured), 225 clean, 11 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran.",
+ "not_measured": 0,
+ "note": "counted from RANKING-TXT.csv: 244 rows, 0 zero-applicable (not_measured), 233 clean, 11 failing. Written by restamp_txt.py --apply; a document whose applicable count is 0 is not counted clean, because failed==0 is true when nothing ran.",
  "instrument": "48cac55d97742147",
  "engine_note": "09 Dec: restamp_txt.py wrote the docx fingerprint here; the .txt table was re-scored on this exact tree (244 rows, 233 clean) and this is the .txt fingerprint regress.py compares against."
 }
