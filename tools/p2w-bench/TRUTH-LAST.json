@@ -5,9 +5,9 @@
  "failing": 182,
  "engine": "807d2127417fe090",
  "records": 244,
- "txt_clean": 225,
+ "txt_clean": 233,
  "txt_failing": 11,
- "txt_measured": 236,
+ "txt_measured": 244,
  "txt_unavailable": false,
  "measured_newest": "2026-12-10 12:20 UTC",
  "at": "2026-12-10 12:20 UTC"
