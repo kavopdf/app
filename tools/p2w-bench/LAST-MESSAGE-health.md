@@ -33,6 +33,12 @@ frozen so the ratchet describes the page that exists. That is the debt route wor
 and it is still a trade: google clean did not move with it, 10 to 10. That is the number to watch,
 because LibreOffice is the proxy and Google is the renderer the users open.
 
+One thing I broke and put back: to read the numbers the checker compares against I ran report.py
+--for health, and report.py ignores --for when it chooses where to write, so it replaced the fixer's
+committed LAST-MESSAGE.md - the text the user reads - with a health report. I restored both artefacts
+from the commit and the tree is clean; the defect is written up in BLOCKERS.md, because lastmessage.py
+calls report.py itself, so validating a watchdog report can do the same thing unasked.
+
 The two actions I could take were read and neither applied. The phase is fix, not done, so
 round.py --reopen has nothing to refuse. The slot is held by a run that is beaconing, so
 --release-fixer --force would have killed live work, and the brief says a wedged fixer is survivable
