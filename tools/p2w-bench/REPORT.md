@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 13:00 → running IST · 14 min**
+**10 Dec 2026 · slot 13:00 → 13:16 IST · 16 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -27,7 +27,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 1 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       0 clean of 3 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
 | Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -39,7 +39,7 @@
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `07_stamp_over_table` by hand instead |
-| Committed | **59** files in 1 commit(s) from `84af73d` — 041122-Account_Opening_Form.json, 07_stamp_over_table.json, 08_two_overlapping_stamps.json, 10_stamp_as_image.json, 13_stamp_non_english.json, 14_stamp_chars_positioned_td.json, 17_three_column_widths_txtpos.json, 21_for |
+| Committed | **79** files in 2 commit(s) from `8e90da1` — ...OVER-THEIR-OWN-BUDGET-BY-600-TO-1700PT-fixer.md, .cursor, 041122-Account_Opening_Form.json, 07_stamp_over_table.json, 08_two_overlapping_stamps.json, 10_stamp_as_image.json, 13_stamp_non_english.json, 14_stamp_chars_p |
 
 ## What was tried
 
@@ -53,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why the proxy moved nothing while Google moved one document
 >
 > A page-count row is fixed on the renderer the user opens, and this one cost the proxy nothing — by
@@ -152,7 +154,7 @@
 
 | | |
 |:--|:--|
-| Measured | **9 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -167,12 +169,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:00 → running · 14 min |
+| Slot window | 13:00 → 13:16 · 16 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 44 |
+| Tool beats | 51 |
 | Longest silence | **4.7 min** — from 13:02:38, after `corpus-slice: 16 of 16 converted` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **11 min of 14 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **11 min of 16 = 69%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -180,15 +182,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **6 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
+| build - compiling the engine | **6 min** | `########` |
 | fix - diagnose and change the engine | **2 min** | `####` |
-| other - not attributed to a tool | **4 min** | `#######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **4 min** | `######` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `page-count: re-measuring 59 refused docs in Google on engine 6e8d253`
 - `07_stamp_over_table -> reverted`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
