@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "stage A: committed the footPart guard fix; diagnosing the 23 remaining refusals",
-  "fixer_doing_since": 1796933954.444972,
   "fixer_engine_at_claim": "316ddf9d3",
   "fixer_last_beat": 1796933954.4449725,
-  "fixer_started": 1796933985.6910608,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
