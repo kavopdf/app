@@ -155,6 +155,20 @@ no staging failure, about eight minutes of wall clock for the Google half. Delet
 collection is done. The `upload` -> s3key route still works one document at a time; it is no longer
 the route to use for a batch.
 
+## MEASURED 11 DEC 2026 — the batch route at 20 a program, and 60 finished with time to spare
+
+The route above ran three times in one slot and took the corpus from a partial Google side to complete.
+
+* **Twenty documents to a program, not sixteen.** Four programs of 15 then four of 20 measured with no
+  rate-limit refusal and no staging failure. Twenty is the batch size to use.
+* **Sixty documents finished well inside one run**, so this slot took more: the whole remaining corpus
+  went through in the same slot. The number is measured, not set - a slot that finishes its batch with
+  the clock still running should keep planning.
+* **`--collect` exit 4 is the page-count refusal**, and it is recorded, not lost. It is not a failure of
+  the route and needs no retry.
+* **Delete the staging branch when the collection is done.** It is the only public copy of the corpus
+  and nothing needs it afterwards.
+
 ## STEP 1 — stage and upload
 
     python3 tools/p2w-bench/gverify.py --stage <name>     # for each of the twenty
