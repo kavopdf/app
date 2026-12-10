@@ -56,8 +56,8 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 55,eq-matrix-05,mixed,content-missing-partly-replaced,58.77,40.71,31.32,23.67,15.04,1.92,12.96,39.84,97.61,10,1,1,,0,57.57,37.69,100.00
 56,03_stamp_vertical_90deg,displacement,content-present-wholly-displaced,41.24,36.22,31.29,22.8,4.09,2.88,4.8,6.72,100.0,0,1,1,49.05,10885,70.84,95.28,100.00
 57,61_two_col_abstract_spanning,displacement,content-present-wholly-displaced,69.07,55.92,45.88,22.18,5.27,2.4,4.32,15.36,100.0,0,1,1,50.48,4364,57.78,100.00,100.00
-58,admission-form-labels-left-boxes-right,mixed,content-partly-lost-and-displaced,27.13,25.27,23.86,21.79,15.55,6.24,32.64,66.24,100.0,0,1,1,95.95,2199,85.41,93.64,100.00
-59,brochure-3col-with-sidebar-box,displacement,content-present-wholly-displaced,51.55,41.39,34.4,21.73,4.31,2.4,4.32,21.12,100.0,0,1,1,97.52,14698,78.22,98.32,100.00
+58,brochure-3col-with-sidebar-box,displacement,content-present-wholly-displaced,51.55,41.39,34.4,21.73,4.31,2.4,4.32,21.12,100.0,0,1,1,97.52,14698,78.22,98.32,100.00
+59,admission-form-labels-left-boxes-right,mixed,content-partly-lost-and-displaced,26.71,24.66,23.33,20.96,14.82,5.76,31.68,65.28,100.0,0,1,1,95.95,2199,85.53,93.64,100.00
 60,scan-receipt-07,mixed,content-partly-lost-and-displaced,26.67,26.67,26.67,20.0,13.33,6.96,9.79,10.08,100.0,0,1,1,,0,100.00,,
 61,41_coloured_headings_white_bg,displacement,content-present-wholly-displaced,50.63,38.75,31.24,19.72,4.55,1.92,4.8,6.24,100.0,0,1,1,37.21,14981,69.27,100.00,100.00
 62,mutual-fund-statement,displacement,content-present-wholly-displaced,58.64,43.54,34.67,19.5,0.03,1.92,3.36,5.76,100.0,0,1,2,97.76,38255,80.99,99.49,100.00
@@ -78,8 +78,8 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 77,71_invoice_space_aligned_no_rules,displacement,content-present-wholly-displaced,47.79,33.23,23.69,11.19,0.95,1.44,3.84,7.68,100.0,0,1,1,65.43,3937,70.81,100.00,100.00
 78,332_bom_on_drawing,displacement,content-present-wholly-displaced,22.48,18.79,16.19,10.67,1.16,2.4,4.32,7.68,100.0,0,1,1,,0,87.73,96.35,100.00
 79,23_timetable_grid_txtpos,displacement,content-present-wholly-displaced,39.61,24.71,18.82,10.51,5.0,1.44,31.15,46.56,100.0,0,1,1,40.59,9003,64.77,100.00,100.00
-80,gst-invoice-with-qr-code,mixed,content-partly-lost-and-displaced,14.74,12.3,11.19,9.99,6.98,4.8,12.0,50.4,100.0,0,1,1,88.73,74208,80.78,89.42,100.00
-81,382_architecture_diagram,content-loss,content-missing-partly-replaced,13.74,12.33,10.88,9.88,9.88,10.56,13.44,13.92,100.0,0,1,1,,0,88.44,62.90,100.00
+80,gst-invoice-with-qr-code,mixed,content-partly-lost-and-displaced,14.74,12.3,11.19,9.99,6.98,4.8,12.0,29.76,100.0,0,1,1,88.73,74208,80.78,89.42,100.00
+81,382_architecture_diagram,content-loss,content-missing-partly-replaced,13.74,12.33,10.88,9.88,9.76,9.6,12.96,13.92,100.0,0,1,1,,0,87.39,62.90,100.00
 82,35_four_typefaces_one_page,displacement,content-present-wholly-displaced,40.07,28.22,20.74,9.53,3.83,1.92,4.8,36.48,100.0,0,1,1,36.11,9716,69.83,100.00,100.00
 83,salary-slip-corporate,displacement,content-present-wholly-displaced,18.52,15.84,13.43,8.96,1.14,2.4,4.32,7.2,100.0,0,1,1,93.08,76092,87.24,98.58,100.00
 84,370_offer_letter,displacement,content-present-wholly-displaced,31.0,20.42,15.7,8.58,2.21,1.92,3.36,31.2,100.0,0,1,1,,0,71.93,100.00,100.00

@@ -691,6 +691,99 @@ public final class DocxWriter {
      *
      * @return the twips still over the paper, 0 when the page now fits
      */
+    /**
+     * What the SCOPED AUTO LINE BOX still owes the page, in twips: the difference between the
+     * box Google lays for a paragraph written in the auto construct and the {@code w:line} the
+     * writer charges itself for it.
+     *
+     * <p>{@link #spacing} writes {@code w:line="240" w:lineRule="auto"} - ONE line - and takes
+     * the box out of {@code w:before} ({@code before' = before + line - AUTO_LINE_EM * size}).
+     * The bytes are right; the page's own sum is not: {@link #spacingTw} reads {@code w:line}
+     * as twips, so a paragraph whose line box is set by a 26 pt run is charged 240 tw (12 pt)
+     * where Google lays {@code GOOGLE_LINE_EM * 26} (30.7 pt). On a page whose lines all carry
+     * ONE size the two nearly cancel, because the small sizes give back what the large ones
+     * take. A line that carries MIXED sizes on one baseline does not: the paragraph's box is
+     * sized by the tallest run ({@code flowRow} takes the max of its fields) and every other
+     * run on it is smaller than the box it now costs, so the page's sum loses the whole
+     * difference and nothing gives it back.
+     *
+     * <p>That is why the construct is named here and nothing else is: a paragraph is charged
+     * only when it is in the auto construct AND its runs carry more than one {@code w:sz}, which
+     * is the mixed-size-one-baseline row. Measured on
+     * {@code 30_mixed_font_sizes_one_baseline_txtpos}: four such rows at 26 pt charge 240 tw
+     * each and Google lays 614 - 1496 tw (74.8 pt) the page's own height never sees, 62 % of
+     * the 2404 tw by which the page's sum and Google's render disagree.
+     *
+     * <p>Never negative: a charge that can shrink a page is a charge that can make a page the
+     * renderer breaks today fit in the model and not in Google.
+     */
+    private static int autoBoxDeficitTw(CharSequence xml) {
+        int sum = 0, depth = 0, i = 0, n = xml.length();
+        while (i < n) {
+            if (startsWith(xml, "<w:tbl>", i)) {
+                depth++;
+                i += 7;
+            } else if (startsWith(xml, "</w:tbl>", i)) {
+                if (depth > 0) depth--;
+                i += 8;
+            } else if (startsWith(xml, "<w:txbxContent>", i)) {
+                depth++;
+                i += 15;
+            } else if (startsWith(xml, "</w:txbxContent>", i)) {
+                if (depth > 0) depth--;
+                i += 16;
+            } else if (depth == 0 && startsWith(xml, "<w:p>", i)) {
+                int end = indexOf(xml, "</w:p>", i + 5);
+                if (end < 0) end = n;
+                sum += autoBoxDeficitOfParagraph(xml, i, end);
+                i = end + 6;
+            } else {
+                i++;
+            }
+        }
+        return sum;
+    }
+
+    /** One top-level paragraph's share of {@link #autoBoxDeficitTw}: 0 unless it is a mixed-size auto line. */
+    private static int autoBoxDeficitOfParagraph(CharSequence xml, int from, int to) {
+        int line = -1;
+        boolean auto = false, mixed = false;
+        int maxSz = 0, firstSz = -1;
+        int i = from;
+        while (i < to) {
+            if (startsWith(xml, "w:lineRule=\"auto\"", i)) {
+                auto = true;
+                i += 17;
+            } else if (startsWith(xml, LINE, i)) {
+                line = digits(xml, i + LINE.length());
+                i += LINE.length();
+            } else if (startsWith(xml, "<w:sz w:val=\"", i)) {
+                int v = digits(xml, i + 13);
+                if (v > 0) {
+                    if (firstSz < 0) firstSz = v;
+                    else if (v != firstSz) mixed = true;
+                    if (v > maxSz) maxSz = v;
+                }
+                i += 13;
+            } else {
+                i++;
+            }
+        }
+        // MORE THAN ONE SIZE ON THE LINE. A paragraph that merely repeats its own size
+        // (w:sz followed by w:szCs) is not one, so the test is that two values DIFFER.
+        if (!auto || !mixed || line < 0 || maxSz <= 0) return 0;
+        int boxTw = (int) Math.round(GOOGLE_LINE_EM * (maxSz / 2f) * TWIPS_PER_PT);
+        return Math.max(0, boxTw - line);
+    }
+
+    private static int indexOf(CharSequence xml, String needle, int from) {
+        int n = xml.length();
+        for (int i = Math.max(0, from); i + needle.length() <= n; i++) {
+            if (startsWith(xml, needle, i)) return i;
+        }
+        return -1;
+    }
+
     private static int shaveToFit(StringBuilder xml, int excessTw) {
         while (excessTw > 0) {
             int best = -1, bestVal = 0, depth = 0, i = 0, n = xml.length();
@@ -1512,6 +1605,9 @@ public final class DocxWriter {
             int googleExtraTwSeen = ctx.googleExtraTw;
             boolean autoRewrote = false;
             int autoRewriteTw = 0;
+            // What this page's own sum is still short of Google's, in twips - charged below to
+            // the guard and to nothing else. 0 on every page that is not rewritten.
+            int autoScopeTw = 0;
             if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
                     && writtenTw + googleExtraTwSeen > pageBudgetTw) {
                 autoRewrote = true;
@@ -1572,13 +1668,34 @@ public final class DocxWriter {
                 // rewritten at all, and only a rewrite that still overruns by its own cell
                 // growth gives that growth up. A page that fits today is not touched by a byte.
                 int cellGrowTw = ctx.cellGrowTw;
+                int gaveTw = 0;
                 if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
-                    int gaveTw = shaveLastGap(pg, cellGrowTw);
+                    gaveTw = shaveLastGap(pg, cellGrowTw);
                     autoTw -= gaveTw;
                     if (System.getProperty("p2w.debugFlow") != null) {
                         System.err.println("FOOTERGAP grow=" + cellGrowTw + " gave=" + gaveTw
                                 + " auto=" + autoTw + " budget=" + pageBudgetTw);
                     }
+                }
+                // THE SCOPED AUTO LINE BOX. The rewrite above makes the BYTES right - it takes
+                // AUTO_LINE_EM * size out of w:before so Google lays the pitch the page drew -
+                // but it makes the writer's OWN SUM wrong by the same move: spacingTw reads
+                // w:line="240" as 12 pt, so a paragraph whose box is set by a 26 pt run is
+                // charged 12 pt where Google lays 30.7. On one-size lines the small sizes give
+                // back what the tall ones take; on a line that carries MIXED sizes on one
+                // baseline - the row flowRow sizes from its tallest field - nothing does.
+                // Charged here, to the guard only: the squeeze ladder above never sees it, so no
+                // line box is shortened and no page is scaled by this term.
+                // THE CONSTRUCT IS THE GATE. A rewritten page that carries no mixed-size line is
+                // charged nothing at all, so the only pages this term can move are pages that
+                // carry the construct AND were already refused in Google - the two conditions
+                // under which the page scores nothing today.
+                int boxTw = autoBoxDeficitTw(pg);
+                autoScopeTw = boxTw > 0 ? boxTw + Math.max(0, cellGrowTw - gaveTw) : 0;
+                if (System.getProperty("p2w.debugFlow") != null) {
+                    System.err.println("AUTOSCOPE box=" + boxTw
+                            + " cellGrow=" + Math.max(0, cellGrowTw - gaveTw)
+                            + " total=" + autoScopeTw);
                 }
                 ctx.googleExtraTw = 0;
                 ctx.cellGrowTw = 0;
@@ -1702,6 +1819,38 @@ public final class DocxWriter {
                 // Google, so no document that passes today can be moved by it.
                 fitReserveTw = Integer.parseInt(
                         System.getProperty("p2w.autoreserve", "400"));
+            }
+            // THE SCOPED AUTO LINE BOX IS PAID BY THE LAST GAP, AND BY NOTHING ELSE.
+            //
+            // It must NOT be added to the shaveToFit() excess below. shaveToFit() takes the
+            // LARGEST w:before on the page, and on a page whose only top-level gap is the top
+            // margin that is the top margin: shaving it translates every line on the page
+            // downward by the same amount and guarantees displacement. Measured 10 Dec on
+            // very-long-single-column-table (99 rows, no footer): the term reached shaveToFit()
+            // and it took w:before=970 from the FIRST paragraph, share5 2.36 -> 70.09. The
+            // earlier fold attempt on 30_mixed had already proved the top gap is not spare -
+            // folding it into w:pgMar bought nothing and cost the page 49.75 pt of Google's box.
+            //
+            // shaveLastGap() is the only shave with a principled subject: the last paragraph
+            // outside a table, the one placed by an absolute gap from the bottom of the sheet.
+            // It returns 0 when the page ends inside a table, so a page with no such gap keeps
+            // every byte it had. That makes this term a no-op everywhere but the page that
+            // carries the construct AND a last gap to pay it from.
+            if (autoScopeTw > 0 && !"1".equals(System.getProperty("p2w.noshave"))) {
+                // Only the part of the term that takes the page PAST the guard's threshold is
+                // paid - the same residue shaveToFit() would have computed - so this pays 712 tw
+                // on 30_mixed, not the whole 2696 tw term (which would take the footer from 4414
+                // to 1718, 134 pt, far past the measured 1-page ladder).
+                int overAuto = writtenTw + autoScopeTw - (pageBudgetTw - fitReserveTw);
+                int want = Math.min(autoScopeTw, overAuto);
+                int paid = want > 0 ? shaveLastGap(pg, want) : 0;
+                if (paid > 0) {
+                    writtenTw = spacingTw(pg);
+                    if (System.getProperty("p2w.debugFlow") != null) {
+                        System.err.println("AUTOSCOPE-PAY want=" + want
+                                + " paid=" + paid + " writtenTw=" + writtenTw);
+                    }
+                }
             }
             if (writtenTw > pageBudgetTw - fitReserveTw
                     && !"1".equals(System.getProperty("p2w.noshave"))) {

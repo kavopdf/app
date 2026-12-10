@@ -6,33 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 08 Dec 17:24 | fixer | build-engine | started |
-| 08 Dec 17:24 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:25 | fixer | build-engine | started |
-| 08 Dec 17:25 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:27 | fixer | build-engine | started |
-| 08 Dec 17:27 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:29 | fixer | build-engine | started |
-| 08 Dec 17:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 08 Dec 17:34 | fixer | build-engine | started |
-| 08 Dec 17:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 08 Dec 17:38 | fixer | build-engine | started |
-| 08 Dec 17:38 | fixer | build-engine | engine unchanged, compile skipped |
-| 08 Dec 17:40 | fixer | build-engine | started |
-| 08 Dec 17:40 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:41 | fixer | build-engine | started |
-| 08 Dec 17:41 | fixer | build-engine | engine built in 8s |
-| 08 Dec 17:42 | fixer | build-engine | started |
-| 08 Dec 17:43 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:46 | fixer | build-engine | started |
-| 08 Dec 17:46 | fixer | build-engine | engine built in 7s |
-| 08 Dec 17:47 | fixer | attempt | 35_four_typefaces_one_page -> reverted (0/1 moved) |
-| 08 Dec 17:48 | fixer | attempt | 33_sans_nondefault_body -> reverted (1/1 moved) |
-| 08 Dec 17:48 | fixer | attempt | 10_stamp_as_image -> reverted (1/1 moved) |
-| 08 Dec 17:51 | classifier | claim | classifier claimed the slot |
-| 08 Dec 18:09 | baseline | claim | baseline claimed the slot |
-| 08 Dec 18:50 | classifier | build-engine | started |
-| 08 Dec 18:51 | classifier | build-engine | engine built in 7s |
 | 08 Dec 19:01 | fixer | build-engine | started |
 | 08 Dec 19:02 | fixer | build-engine | engine built in 7s |
 | 08 Dec 19:04 | baseline | attempt | 35_four_typefaces_one_page -> reverted (11/? moved) |
@@ -406,3 +379,30 @@
 | 10 Dec 10:51 | classifier | claim | classifier claimed the slot |
 | 10 Dec 11:36 | fixer | build-engine | started |
 | 10 Dec 11:36 | fixer | build-engine | engine built in 7s |
+| 10 Dec 11:56 | fixer | claim | fixer claimed the slot |
+| 10 Dec 12:10 | fixer | build-engine | started |
+| 10 Dec 12:10 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:13 | fixer | build-engine | started |
+| 10 Dec 12:13 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:18 | fixer | build-engine | started |
+| 10 Dec 12:18 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:22 | fixer | build-engine | started |
+| 10 Dec 12:22 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:25 | fixer | build-engine | started |
+| 10 Dec 12:25 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:26 | fixer | build-engine | started |
+| 10 Dec 12:26 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:26 | fixer | build-engine | started |
+| 10 Dec 12:26 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:28 | fixer | build-engine | started |
+| 10 Dec 12:28 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:31 | fixer | build-engine | started |
+| 10 Dec 12:31 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:32 | fixer | build-engine | started |
+| 10 Dec 12:32 | fixer | build-engine | engine built in 7s |
+| 10 Dec 12:32 | fixer | build-engine | started |
+| 10 Dec 12:32 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:33 | fixer | build-engine | started |
+| 10 Dec 12:33 | fixer | build-engine | engine unchanged, compile skipped |
+| 10 Dec 12:34 | fixer | build-engine | started |
+| 10 Dec 12:34 | fixer | build-engine | engine built in 7s |

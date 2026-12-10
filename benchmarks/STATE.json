@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-10T03:41:48",
- "engine": "e46dc8b21+580f656e23",
+ "ran_at": "2026-12-10T07:01:16",
+ "engine": "ad7004ec6+7d1ea95b15",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,119 +13,33 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         10",
-    "  text-missing             13",
-    "  annotations-present      1",
-    "  none-identified          129",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[03:43:23]   content-loss    20 docs  median share@1px  83.7%",
-  "[03:43:23]   displacement   105 docs  median share@1px  37.5%",
-  "[03:43:23]   clean           89 docs  median share@1px   8.9%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [
-   {
-    "document": "gst-invoice-multipage-item-table",
-    "was": 7.34,
-    "now": 28.55,
-    "delta": 21.21
-   }
-  ],
-  "improvements": [
-   {
-    "document": "purchase-order",
-    "was": 51.42,
-    "now": 18.44,
-    "delta": -32.98
-   },
-   {
-    "document": "boq-tender-bill-of-quantities",
-    "was": 31.51,
-    "now": 2.01,
-    "delta": -29.5
-   },
-   {
-    "document": "form16-part-b",
-    "was": 29.32,
-    "now": 3.74,
-    "delta": -25.58
-   },
-   {
-    "document": "balance-sheet-and-profit-loss",
-    "was": 22.6,
-    "now": 2.79,
-    "delta": -19.81
-   },
-   {
-    "document": "gst-invoice-3line-items",
-    "was": 30.18,
-    "now": 13.19,
-    "delta": -16.99
-   },
-   {
-    "document": "invoice-line-items-qty-rate-amount",
-    "was": 24.33,
-    "now": 11.52,
-    "delta": -12.81
-   },
-   {
-    "document": "salary-slip-factory-wages",
-    "was": 43.46,
-    "now": 34.21,
-    "delta": -9.25
-   }
-  ],
+  "regressions": [],
+  "improvements": [],
   "within_noise": [
    {
-    "document": "insurance-policy-schedule",
-    "was": 9.71,
-    "now": 3.65,
-    "delta": -6.06
-   },
-   {
-    "document": "electricity-bill",
-    "was": 34.63,
-    "now": 28.83,
-    "delta": -5.8
-   },
-   {
-    "document": "mutual-fund-statement",
-    "was": 24.23,
-    "now": 19.5,
-    "delta": -4.73
-   },
-   {
-    "document": "marksheet-university-consolidated",
-    "was": 33.11,
-    "now": 31.26,
-    "delta": -1.85
-   },
-   {
-    "document": "351_omr_answer_sheet",
-    "was": 0.0,
-    "now": 0.98,
-    "delta": 0.98
+    "document": "admission-form-labels-left-boxes-right",
+    "was": 21.79,
+    "now": 20.96,
+    "delta": -0.83
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "REGRESSION: 1 document(s) worse than baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 6e8d25367905235e == tree 6e8d25367905235e"
+ ]
 }
