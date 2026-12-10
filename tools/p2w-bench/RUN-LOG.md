@@ -198,3 +198,4 @@
 | 11 Dec 03:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 03:22 | fixer | slot claimed - fixer running |
 | 11 Dec 03:54 | fixer | attempt 00_page_count -> kept (1/? moved) |
+| 11 Dec 03:57 | fixer | slot FORCED released - see INCIDENTS.md for why |

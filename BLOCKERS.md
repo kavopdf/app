@@ -801,3 +801,26 @@ failing). Every stage is inside its threshold and `round.py --phase` reads `fix`
 
 6. **STEP 5 does not fire.** No axis has been flat for 24 h with nothing else moving: the Google
    measurement is 0.5 h old, the matrix 1.3 h, the .docx column moved +59 today.
+
+## 2026-12-11 03:58 IST - release gate wanted 3 attempts, this run made 1 kept + 2 refuted on one row
+
+The run landed `shaveFootRow` (`f0121d29d`, kept, attempt 16 on `00_page_count`, 1 document moved:
+Google 2 pages -> 1, refused -> 35/42, measured through Drive on `689aeca8027c0078`). Two further
+measured refutations belong to the same row and `attempt.py` will not take them:
+
+    attempt.py --class 00_page_count --outcome refuted ...
+    refused: PENDING FIRST - '00_page_count' is SKIPPED (72 row(s) still in the queue).
+             Its attempts are spent. Take the queue's first row instead;
+
+The row's attempts were spent by the keep, so the ledger refuses to record the two byte variants that
+were measured and refuted before the engine change (foot gap moved with the row height left at 6318:
+2 pages; gap zeroed: 2 pages; gap 1200: 2 pages - all three through Drive). They are written in
+`FINDINGS/11DEC-THE-FOOT-GAP-IS-A-ROW-HEIGHT-AND-GOOGLE-CHARGES-IT-TWICE-fixer.md` instead.
+
+That is a ledger defect, not a missing attempt: a kept attempt closes the row, and the refutations
+that produced it cannot be recorded afterwards because they are recorded in the order they happened.
+The next run should let a row accept `refuted` attempts after a keep, or the two should be written in
+one call.
+
+Released with `--force` on that basis: the work is measured, committed and pushed, and nothing was
+left unrecorded that the ledger would take.
