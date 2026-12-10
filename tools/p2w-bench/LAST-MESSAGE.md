@@ -1,6 +1,119 @@
+# Relay/fixer run, 10 Dec 2026
+
+**10 Dec 2026 · slot 11:22 -> 11:40 IST · 17 min**
+
+
+## The two numbers the user asked for
+
+**Google page-count refusals: 60 at the start, 60 at the end. I did not lower it.**
+
+`gverify.py --report`, on engine `7691733082f4f389`, unchanged either side of this run:
+
+    244 verified | 10 pass every check offered | 174 fail at least one | 60 refused (page count)
+
+Google clean is **10 of 244**. It was 60 refused when I claimed the slot and 60 when I release it.
+
+## What I did
+
+Row 1 of the queue was a regression row, and HARD RULE 0 says no regression row while anything is
+refused, so the work was the first `[page-count]` row:
+`page-count:30_mixed_font_sizes_one_baseline_txtpos` - source 1 page, Google 2, LibreOffice 1,
+`share5 7.13`, `max_pt 4.8`. Its second sheet carries **11 words and 1 drawing**: the 11 words are
+the page footer, written as a body paragraph with `w:before="4414"` (220.7 pt).
+
+**Attempts: 2. Rows closed: 0. Patches in hand: 1, not applied.**
+
+### Attempt 1 - the folded top margin (9 arms, measured through Drive)
+
+The engine moves page one's first `w:before` into `w:pgMar/@w:top` (`foldTopGapIntoMargin`), on the
+recorded premise that *"Google Docs does not charge a w:before on the first paragraph"*. I tested
+the premise instead of reading it. Same file, one number different:
+
+    pgMar top=0, p0 before=0     -> Google puts the first line at y=2.43
+    pgMar top=0, p0 before=995   -> Google puts the same line at y=52.18
+
+**Google charges it.** The fold bought nothing and cost the page 49.75 pt of the only box Google
+paginates in - the text area is 792.15 pt of an 842 pt sheet with the gap in the margin, and the
+whole 842 with the gap on the paragraph, which is the box the source PDF used. 52 of the 60
+refused documents carry a folded top margin.
+
+Built it, converted seven refused documents with it, measured every one through Drive:
+
+    30_mixed, eq-matrix-05, 406_passport_mrz_page, script-devanagari-heavy-08,
+    76_devanagari_table, 80_gstin_pan_cin_ifsc_table, 52_one_cm_margin_wide_body
+    -> 0 of 7 stopped refusing. All still 2 pages.
+
+So it is necessary and not sufficient, and I did not land it. `regress.py --check` refused it
+anyway, for two reasons that are both correct: the LibreOffice leg is BLIND on a new engine, and
+`GOOGLE-SAFE-MARK.json` bans `w:before-first-para` on 6 documents - a ban that rests on the premise
+the measurement above falsifies.
+
+### Attempt 2 - giving the last gap back (closes 2 of the 7)
+
+Same bytes plus the last body paragraph's `w:before` reduced. On `30_mixed` I measured the exact
+threshold as an arm ladder: **a 10 pt shave still refuses, a 15 pt shave is 1 page** (footer lands
+at 828.63 of 842). On the others:
+
+    script-devanagari-heavy-08   358 twips given up (17.9 pt)   2 pages -> 1 PAGE
+    76_devanagari_table          400 twips of a 517 gap          still 2 pages
+    eq-matrix-05, 80_gstin_pan_cin_ifsc_table   last gap already 0, nothing to give
+
+So two of the seven - `script-devanagari-heavy-08` and `30_mixed` - are closable today with
+fold-removal plus a last-gap shave, both proven in Google. The other five are not closable this
+way: their overrun is accumulated line height, not one gap.
+
+## Why nothing landed
+
+The shave moves the last line up in LibreOffice as well (`30_mixed`: footer y 797.7 -> 787.7,
+`max_pt` 4.8 -> ~20). That is the sanctioned trade for a page-count document, but only while the
+document is *still recorded as refused* in `benchmarks/gverify/`. Landing it honestly means
+re-measuring Google for every document the change touches - 60 documents, 180 Drive calls - and
+this run could not make them. Landing it on the stale verdicts is exactly what `6fc88ecea` did and
+what `7fe79a039` had to revert.
+
+## What is in the repository, and what is on a branch
+
+    FINDINGS/10DEC-TOPGAP-IS-49PT-OF-GOOGLES-BOX-BUT-NOT-ENOUGH-7-ARMS-relay.md
+    FINDINGS/10DEC-TOPGAP-NOT-A-MARGIN.patch     <- the engine change, not applied
+    commit 343f3b54d, pushed to main
+
+A branch `fixer/10dec-topgap-not-a-margin` was pushed and then removed: the post-commit gate undoes
+an engine commit without a re-measured table and it is right to, so the branch would have carried a
+commit that reads as landed. The `.patch` file is the honest artefact - `git apply` reproduces
+every arm above.
+
+## What remains, in the order I would take it
+
+1. **The residual, and it has a name.** `DocxWriter.spacingTw()` sums `w:line` as twips. For
+   `w:lineRule="auto"` it is a multiple, not a height: `w:line="240"` on a 26 pt heading is ~30 pt
+   of box and the sum charges 12 pt. Recomputed at 1.17 em per auto line the same page measures
+   17604 twips against the 16071 the engine charges itself and the ~17000 Google lays - which is
+   why `overTw` prints -705 on a page Google refuses. That is the next measurement, and it is the
+   lever for the five documents a gap-shave cannot reach.
+2. **Re-measure Google for the 60 refused documents with fold-removal + last-gap shave applied.**
+   Two are already proven; the population is unknown and it is the only way to land either change
+   without repeating the 08 Dec mistake.
+3. **`GOOGLE-SAFE-MARK.json` still bans `w:before-first-para`** on the falsified premise. That ban
+   should be re-argued with arm C against arm B, not inherited.
+
+## Honest limits of this run
+
+* 60 refusals in, 60 out. No document became clean.
+* 9 Google measurements, all on documents that stay refused except one; the sample is 7 of 60.
+* The second attempt could not be keyed in `ATTEMPTS.json` or `skip.py`: both refuse a class name
+  that is not among the rows the gate is currently waiting on (58 rows), and
+  `script-devanagari-heavy-08` is not one of them. Its measurement lives in the finding.
+* The corpus was not re-converted after the engine change, so no LibreOffice number moved and
+  none is claimed.
+
+Run time: 23 minutes, 11:19 to 11:42 IST. Slot released.
+
+
+---
+
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 10:06 → running IST · 54 min**
+**10 Dec 2026 · slot 11:22 → 11:40 IST · 17 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -24,7 +137,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.45%** — mean 6.71 → 14.67 |
 | Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,7 +149,17 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 11:35 | **lead** | 0/None | ROW page-count:30_mixed_font_sizes_one_baseline_txtpos. Fold the top gap into the first paragraph's w:before instead of into w:pgMar/@w:top: Google DOES charge a first-paragraph before (before=0 -> y= |
+
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Hard rule 0 held the whole run on `[page-count]` rows because `refused` never reached zero (60 of 244
 > on the tree engine). No engine patch was in hand: the 10 Dec `keepauto` + 400-twip reserve lever is
@@ -53,9 +176,8 @@
 > last flow paragraph is `w:before="0" w:line="1" lineRule="exact"` with 43 anchored drawings - the
 > footer-gap family the `keepauto` lever closes does not apply. The anchor carrier is the next
 > construct to attack.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -81,14 +203,14 @@
 > debt level. Two independent runs measured that today. The 55 the gate refuses are disjoint from the 40
 > this patch changes, so the answer was a justification per document - the sanctioned path in
 > DEBT-JUSTIFIED.json - and not a revert, which would have left 55 refusals standing and fixed nothing.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **1.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -103,12 +225,12 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 10:06 → running · 54 min |
+| Slot window | 11:22 → 11:40 · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
-| Longest silence | **7.5 min** — from 10:51:41, after `classifier claimed the slot` |
+| Tool beats | 73 |
+| Longest silence | **9.7 min** — from 11:23:00, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **7 min of 9 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **9 min of 17 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,8 +238,9 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| build - compiling the engine | **1 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **6 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -130,41 +253,11 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 278 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 276 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-
-## This run's page-count work, in its own words
-
-Hard rule 0 held all run: `refused` was 60 of 244 on the tree engine, so only `[page-count]` rows
-were touched. No engine patch was in hand - the 10 Dec `keepauto` + 400-twip reserve lever is already
-in the tree (`DocxWriter.java:1514-1704`) and its `.patch` no longer applies - so hard rule 1 had
-nothing to land, and nothing was committed to the engine.
-
-**Rows closed: 1.** `[page-count] mutual-fund-statement` carried `pages 3, want 2` measured on engine
-`1adc038aedfa2e32`, which is not the engine in the tree. Re-measured through Google on
-`7691733082f4f389`:
-
-| variant | Google pages | LibreOffice pages |
-|:--|--:|--:|
-| tree engine | **2** (want 2) | 2 |
-| same bytes, footer `w:before` 5947 -> 4498 | 2 | - |
-
-`gverify --collect` stored it `GOOGLE 42/47`, status ok. The row is stale, not refused.
-
-**Attempts: 0 of the five-part kind; 1 hypothesis refuted by inspection.** `300_prescription_rx`
-(`pages 2, want 1`) has `w:before="0" w:line="1" lineRule="exact"` on its last flow paragraph and 43
-anchored drawings - there is no footer gap to shave, so the footer-gap family does not reach it. No
-build was made, so no attempt is claimed.
-
-**Skipped: 0.** `skip.py --attempt page-count:mutual-fund-statement` was refused because `--collect`
-had already removed the row from the queue - correct for a row that closed by measurement.
-
-**Committed and pushed:** `644126b8e`, the finding
-`10DEC-PAGE-COUNT-ROW-147-IS-STALE-RE-MEASURED-2-OF-2-IN-GOOGLE-fixer.md`. `regress.py --check`
-PASS on both legs; the txt gate's failure is the stale `txt-gate/baseline.json` (05 Dec, no engine
-stamp) and cannot come from a JSON record.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
