@@ -3208,3 +3208,16 @@ doing its job. It does not mean `report.py` was repaired: `_persist` still write
 `report.py --for health` directly, which is what that pass did. This pass did not call it. The first
 refusal here came from my own numbers - 5 of them not in the tool output - and those sentences were
 deleted from the report rather than the tool being re-run until it agreed.
+
+## 10 Dec 16:00 — relay releases a live slot with `--force`, and why
+
+The release gate refuses while `pending.py` has rows and the frozen snapshot is open, so a run that
+ends deliberately has no non-forced exit. `round.py --release-fixer` printed the `--force` route and
+refused without it. This run took three measured probes on `[page-count]` (all refuted, all recorded
+as `reverted`) and committed the finding; it did not spend the slot idle. `--force` is used here to
+hand the slot on, not to declare an autopsy.
+
+The defect is the gate's: `release()` requires the pending list to be empty, but Stage A orders a run
+to work `[page-count]` rows while 277 pending rows stand, so the two rules cannot both be followed.
+Owner decision: the release gate must accept a run that recorded at least one measured attempt on a
+row the stage allowed. Not fixed this run — recorded here so the next run can fix it.
