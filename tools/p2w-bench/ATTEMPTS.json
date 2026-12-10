@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 14,
+  "attempts": 15,
   "first_seen": null,
   "history": [
    {
@@ -174,6 +174,18 @@
     "outcome": "reverted",
     "reason": "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 03:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "stage A: the stamp after the foot line is body text \u2014 Google refusals 23 -> 0 on the 37 to"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead",
+    "total": 244
    }
   ],
   "last": null,
@@ -195,9 +207,10 @@
    "lead",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
-  "reason": "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the surplus sheet on this document is the foot band's gap, not slack in fitPage(). REJECTED AS A PATCH because zeroing the gap moves the signature block 387.7 pt up the sheet. Kept as the diagnosis behind FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md: footPart() reads only the LAST flow paragraph's own w:before (31 tw here) while the gap that puts the band in the foot band is on the FIRST member of the group.",
+  "reason": "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead of the 1371 tw one paragraph up; (b) the rewrite budget minus cellGrowTw - FOOTERGAP grow=1535 gave=781, rewrite 16664->15031. 10 of 244 .docx change on each. Both reverted. The 97 pt the model is high by IS this page's cell growth; charging it into the budget alone is not enough. See FINDINGS/11DEC-THE-MODEL-PLACES-THE-LAST-LINE-97PT-ABOVE-WHERE-GOOGLE-PUTS-IT-fixer.md",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -212,7 +225,8 @@
    "Body-gap shave sized by the measured Google under-count (GOOGLE_UNDERCOUNT_TW 1531), refusing a partial payment. 12 of 244 document.xml changed. All 12 measured through a real Drive round trip: every one matches its source page count, 5 of them were page-count-refused and are now scorable, 0 new refusals. regress.py --check PASS on the full corpus: no document got worse in either format. share5 moved on 0 documents - the gain is page count, not pixels.",
    "cantSplit arm (fixer 19:52 run): drop w:cantSplit from atLeast-height rows so a row Google grows can break instead of being pushed whole to the next sheet. Built, 244 reconverted. GOOGLE, real Drive round trip on 7 refused documents: 01_page_count source 1 render 2 on all 7, before and after identical - 0 refusals cleared. LO leg, full corpus: 6 documents worse (76_devanagari_table 8.10->12.47, 374_org_chart 5.82->15.51, script-mixed-indian-07 2.80->6.39, script-kannada-05 5.23->8.47, 326_itr_computation 4.03->4.61, two-tables-stacked-with-no-gap 0.77->2.80). Reverted; tree back on 807d2127417fe090, regress.py --check PASS.",
    "hasFlowText: footPart ignores an anchored stamp's textbox text when it asks what carries flow, so the foot line of every document ending in a stamp moves into a section footer. Google page-count refusals 23 -> 0 on the 37 documents whose bytes move, both byte sets measured on Drive and scored; store 33 -> 23. delivery-challan HEAD 2 pages -> patched 1 page. regress.py --check PASS on the full corpus, 0 newly refused, 0 lost a check; all 244 .txt byte-identical.",
-   "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the surplus sheet on this document is the foot band's gap, not slack in fitPage(). REJECTED AS A PATCH because zeroing the gap moves the signature block 387.7 pt up the sheet. Kept as the diagnosis behind FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md: footPart() reads only the LAST flow paragraph's own w:before (31 tw here) while the gap that puts the band in the foot band is on the FIRST member of the group."
+   "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the surplus sheet on this document is the foot band's gap, not slack in fitPage(). REJECTED AS A PATCH because zeroing the gap moves the signature block 387.7 pt up the sheet. Kept as the diagnosis behind FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md: footPart() reads only the LAST flow paragraph's own w:before (31 tw here) while the gap that puts the band in the foot band is on the FIRST member of the group.",
+   "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead of the 1371 tw one paragraph up; (b) the rewrite budget minus cellGrowTw - FOOTERGAP grow=1535 gave=781, rewrite 16664->15031. 10 of 244 .docx change on each. Both reverted. The 97 pt the model is high by IS this page's cell growth; charging it into the budget alone is not enough. See FINDINGS/11DEC-THE-MODEL-PLACES-THE-LAST-LINE-97PT-ABOVE-WHERE-GOOGLE-PUTS-IT-fixer.md"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

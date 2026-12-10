@@ -1,19 +1,15 @@
 {
- "agents": [],
- "attempts": 3,
- "class": "00_page_count",
- "counted": [
-  [
-   "00_page_count",
-   23
-  ]
+ "agents": [
+  "gene-01"
  ],
- "docs_improved": 23,
- "ended": "01:54",
- "ended_ts": 1796934261.3537354,
- "kept": 1,
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "01:02",
- "started_ts": 1796931141.1469145
+ "started": "02:54",
+ "started_ts": 1796937847.4011743
 }

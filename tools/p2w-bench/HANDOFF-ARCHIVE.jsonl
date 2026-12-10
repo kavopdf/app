@@ -1136,3 +1136,5 @@
 {"_list": "notes", "_entry": {"at": "08:31", "text": "agent deployed: pending-queue-audit / A - audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded "}}
 {"_list": "notes", "_entry": {"at": "08:32", "text": "agent deployed: stage0-regression-diff / B - per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 sam"}}
 {"_list": "notes", "_entry": {"at": "08:48", "text": "attempt 2 on t16_columns -> kept (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "08:52", "text": "attempt 3 on t16_columns -> kept (1/244 moved)"}}
+{"_list": "agents", "_entry": {"id": "18_dA-04", "class": "18_displacement", "angle": "A", "question": "propose a discriminator for the whole-row-charge patch from code", "expected": "slack-side guard: fire tail only if rowEdge[r+1]-cellBaseY > deficitTw", "deployed": "17:40", "status": "landed", "finding": "FINDINGS/18-WHOLE-ROW-CHARGE-DISCRIMINATOR-IS-SLACK-SIDE-06DEC-agent.md", "deployed_at": "2026-12-06T17:40", "landed_at": "2026-12-06T17:41"}}

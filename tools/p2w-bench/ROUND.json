@@ -1,5 +1,5 @@
 {
-  "baseline_started": 1796938598.6409905,
+  "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
     "agents": [
@@ -17,10 +17,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796938589.03526,
-  "fixer_engine_at_claim": "316ddf9d3",
-  "fixer_last_beat": 1796938589.0352602,
+  "fixer_doing": "corpus-slice: 228 of 228 converted",
+  "fixer_doing_since": 1796938767.8001792,
+  "fixer_engine_at_claim": "c33ccedc2",
+  "fixer_last_beat": 1796938767.8001795,
   "fixer_started": 1796937838.5034049,
   "history": [
     {
