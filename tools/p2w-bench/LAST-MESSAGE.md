@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 21:59 → running IST · 34 min**
+**10 Dec 2026 · slot 21:59 → running IST · 36 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -39,7 +39,11 @@ document(s) worse, `regress.py --check` reports docx **17 REGRESSION(S)**, worst
 
 ## Attempts, all on `[page-count]`
 
-Six arms, five of them measured in Google through Drive, one Drive round trip each:
+Six arms. Five were measured in Google through Drive, one Drive round trip each; the sixth could
+not be, because `probe-docx.sh` now fails at its publish step (`gh api contents PUT` returns
+"unexpected end of JSON input") on both the existing `probe-docx` branch and a freshly created one,
+while `gh api` itself is healthy at 4320 of 5000 calls. That is a blocked measurement path, recorded
+as blocked and not as a result:
 
 | arm | result | verdict |
 |:--|:--|:--|
@@ -48,6 +52,7 @@ Six arms, five of them measured in Google through Drive, one Drive round trip ea
 | the second foot pre-gap zeroed | Google 2 pages | refuted |
 | foot lines moved into a real footer part | closes 1 document, costs 17 on the corpus | refused |
 | scope guard `flowTw >= budgetTw` | fires on 0 of 244 | refuted: shaveToFit already brought every page to budget |
+| cell-gap fold `before=278 line=12 exact` -> `before=0 line=290 exact` | LibreOffice 4.05 -> **6.21** | costs LO fidelity; the Google number is blocked |
 
 Rows closed on the corpus: **0**. Refusals at claim 52 / 9, at release 52 / 9. One document left the
 refused class in Google and could not be kept, because the same change took 17 the other way.
@@ -73,7 +78,7 @@ refused class in Google and could not be kept, because the same change took 17 t
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
 | Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -95,6 +100,7 @@ refused class in Google and could not be kept, because the same change took 17 t
 | 22:29 | **reverted** | None/None | arm 3 - second foot pre-gap zeroed (kept the first 6078, zeroed the rest); Google still 2 pages. Each foot line is independently bottom-anchored, so removing one gap does not stack them. |
 | 22:29 | **reverted** | None/None | arm 4 - foot band moved into a real word/footer1.xml with footerReference and w:footer=pageHeight-pageInkBottomPt; Google still 2 pages (page 2 empty except the repeated foot), so the residual here is |
 | 22:33 | **reverted** | None/None | arm 5 - scope guard refuted: apply the footer part only when ctx.flowTw >= ctx.budgetTw. Built, 244 converted, 0 of 244 carry a footer part - shaveToFit has already brought flowTw to the budget on eve |
+| 22:35 | **reverted** | None/None | arm 6 - cell-gap fold: 64 cell paragraphs carry before=278 line=12 exact; fold to before=0 line=290 exact. LibreOffice share5 4.05 -> 6.21, so not layout-neutral; the Google number could not be taken |
 
 ## Why nothing moved, in this run's own words
 
@@ -127,7 +133,7 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 | | |
 |:--|:--|
-| Measured | **14 min ago** |
+| Measured | **15 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -142,12 +148,12 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 34 min |
+| Slot window | 21:59 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 151 |
+| Tool beats | 153 |
 | Longest silence | **8.0 min** — from 22:07:28, after `ledger fix committed (b51e73f61); now censusing the 52 Google refusals` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **17 min of 30 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **21 min of 35 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -155,8 +161,8 @@ refused class in Google and could not be kept, because the same change took 17 t
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

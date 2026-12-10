@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 21:59 → running IST · 34 min**
+**10 Dec 2026 · slot 21:59 → running IST · 36 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -27,7 +27,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
 | Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -49,6 +49,7 @@
 | 22:29 | **reverted** | None/None | arm 3 - second foot pre-gap zeroed (kept the first 6078, zeroed the rest); Google still 2 pages. Each foot line is independently bottom-anchored, so removing one gap does not stack them. |
 | 22:29 | **reverted** | None/None | arm 4 - foot band moved into a real word/footer1.xml with footerReference and w:footer=pageHeight-pageInkBottomPt; Google still 2 pages (page 2 empty except the repeated foot), so the residual here is |
 | 22:33 | **reverted** | None/None | arm 5 - scope guard refuted: apply the footer part only when ctx.flowTw >= ctx.budgetTw. Built, 244 converted, 0 of 244 carry a footer part - shaveToFit has already brought flowTw to the budget on eve |
+| 22:35 | **reverted** | None/None | arm 6 - cell-gap fold: 64 cell paragraphs carry before=278 line=12 exact; fold to before=0 line=290 exact. LibreOffice share5 4.05 -> 6.21, so not layout-neutral; the Google number could not be taken |
 
 ## Why nothing moved, in this run's own words
 
@@ -81,7 +82,7 @@
 
 | | |
 |:--|:--|
-| Measured | **14 min ago** |
+| Measured | **15 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -96,12 +97,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 21:59 → running · 34 min |
+| Slot window | 21:59 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 151 |
+| Tool beats | 153 |
 | Longest silence | **8.0 min** — from 22:07:28, after `ledger fix committed (b51e73f61); now censusing the 52 Google refusals` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **17 min of 30 = 56%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **21 min of 35 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -109,8 +110,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
