@@ -749,3 +749,55 @@ classify superseded 0.2 h, fix moving 0.4 h with 1 attempt(s) in 3 h, txt moving
    prints. **Released with `--force` for that reason, not for a dead slot.** What would fix it: a
    `skip.py --reopen <id>` that a run may call when it lands a change under a class the rotation had
    closed, so the attempt can be recorded after the fact. Until then the commits are the record.
+
+---
+
+# WATCHDOG - 11 Dec 03:05 IST (10 Dec 21:35 UTC)
+
+**Nothing is stopped.** measure-google done 0.5 h (244 of 244), matrix done 1.3 h (244 of 244),
+classify moving 1.3 h, fix moving 1.2 h with 2 attempt(s) in 3 h, txt moving 7.8 h (233 clean, 11
+failing). Every stage is inside its threshold and `round.py --phase` reads `fix`, round 1 of 3, 243 of
+244 scored, 148 open classes. No cron was touched: this watchdog has no `cron` tool (item 1).
+
+1. **NO CRON TOOL.** This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by
+   automation. STEP 3 and STEP 4 A/B did not run and are not claimed to have run. The calls it would
+   have made, with the ids read from HEALTH-BRIEF's table and never from memory:
+
+       cron(action="list")
+       cron(action="runs", cron_id="<the :50 fixer>")
+       cron(action="runs", cron_id="<the :10 relay>")
+
+   and, only on a zombie or a stale `next_fire_at`, `cron(action="delete", cron_id=...)` then
+   `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, or `cron(action="pause", ...)`
+   then `cron(action="resume", ...)`. None of it can run here. This is a missing tool, not a decision a
+   person has to make. Re-confirmed this pass: `tool_search` over 331 available operations returns no
+   cron service.
+
+2. **The .txt column is flat at 11 for a fifth row, with the fixer's attempt count beside it: 2
+   attempt(s) in 3 h.** Rows 2026-12-05 through 2026-12-10 read 16, 11, 18, 11, 11, 11. On the same
+   rows the other two axes moved hard - .docx open 96 -> 155 (+59), Google measured 123 -> 222 (+99),
+   Google clean 10 -> 13 (+3) - so this is still one axis the class rotation has not reached, not a
+   pipeline that has stopped. `classpick.py` ranks by cost in GOOGLE, so a .txt-only class is never the
+   pick while docx classes are open. **Not acted on:** the rotation is the fixer's instrument.
+   **What would overturn this:** the .txt column still at 11 while the .docx column is also flat across
+   a row - then the rotation has stopped reaching both and the class choice is the defect.
+
+3. **Today's trend row was stale and the tool asked for the correction.** The committed 2026-12-10 row
+   read Google 192 measured / 10 clean and .docx open 154; `progress.py` computed 222 / 13 and 155 from
+   the live tables and printed the disagreement itself. Corrected with `progress.py --amend`, which only
+   rewrites a row whose date is today and records what the row used to say. No past row was touched.
+
+4. **The per-document table was stale and is an instrument, so it was regenerated, not read.**
+   `health.py` printed `documents table: STALE`; `docs-rank.py --check` exited 1. Regenerated from
+   `benchmarks/gverify/*.json` (the build product's only source, never hand-edited): 209 failing, 13
+   clean, 22 refused; `--check` now exits 0. No engine file was touched.
+
+5. **The fix slot is live and was NOT force-released.** `ROUND.json` holds a claim taken 21:23:58 UTC,
+   thirteen minutes before this pass, HEAD is the claim commit a9aeba010, and `fixer_doing` reads
+   `corpus-slice: 16 of 16 converted`. A claim inside the stale window is a run that has just started.
+   STEP 4 C does not apply either: `--reopen` reopens a finished phase and the phase is `fix`.
+   **What would overturn this:** the same claim standing past the stale window with no newer beat and
+   no commit from the run - then the :10 relay has missed it too and the slot is genuinely wedged.
+
+6. **STEP 5 does not fire.** No axis has been flat for 24 h with nothing else moving: the Google
+   measurement is 0.5 h old, the matrix 1.3 h, the .docx column moved +59 today.
