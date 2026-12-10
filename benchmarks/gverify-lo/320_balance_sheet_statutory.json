@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/320_balance_sheet_statutory.pdf",
-  "render": "/scratch/tmp/lo-one-ji4hc3pw/320_balance_sheet_statutory.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-cd_hxr2y/320_balance_sheet_statutory.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.8,
-        "worst_dy": 2.3,
+        "worst_dy": 10.0,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 73,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 73,
+            "n_out": 2,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 9.98,
+            "worst_over_tolerance": 4.07
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 7.0,
+            "text": "Sd/-  CA R. Iyer, Partner (M.No. 214471)"
+          },
+          {
+            "abs_pt": 9.98,
+            "dy": -9.98,
+            "size": 7.0,
+            "text": "Sd/-  S. Mehta, Director (DIN 04471182)"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +306,5 @@
   },
   "document": "320_balance_sheet_statutory",
   "source_file": "/scratch/work/p2w/corpus/320_balance_sheet_statutory.pdf",
-  "render_file": "/scratch/tmp/lo-one-ji4hc3pw/320_balance_sheet_statutory.pdf"
+  "render_file": "/scratch/tmp/lo-one-cd_hxr2y/320_balance_sheet_statutory.pdf"
 }

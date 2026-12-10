@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render": "/scratch/tmp/lo-one-p34j4v21/report-2col-table-spanning-both-columns.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-b3ghckbx/report-2col-table-spanning-both-columns.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,35 +51,275 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.5,
-        "worst_dy": 2.5,
+        "med_dy": 38.9,
+        "worst_dy": 130.2,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 90,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 90,
+            "n_out": 87,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 130.19,
+            "worst_over_tolerance": 50.27
+          }
+        ],
+        "n_out": 87,
         "out_runs": [
           {
-            "abs_pt": 2.54,
-            "dy": -2.54,
-            "size": 7.0,
-            "text": "1"
+            "abs_pt": 130.19,
+            "dy": 130.19,
+            "size": 7.4,
+            "text": "96.0"
           },
           {
-            "abs_pt": 2.54,
-            "dy": -2.54,
+            "abs_pt": 112.49,
+            "dy": 112.49,
+            "size": 7.4,
+            "text": "Above"
+          },
+          {
+            "abs_pt": 58.79,
+            "dy": 58.79,
+            "size": 7.4,
+            "text": "Below"
+          },
+          {
+            "abs_pt": 57.29,
+            "dy": 57.29,
+            "size": 7.4,
+            "text": "95.0"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "Region"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "Dispatches"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "On-time %"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "Avg. days"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "Returns %"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "Target"
+          },
+          {
+            "abs_pt": 42.69,
+            "dy": 42.69,
+            "size": 7.4,
+            "text": "Status"
+          },
+          {
+            "abs_pt": 42.29,
+            "dy": 42.29,
+            "size": 7.4,
+            "text": "West \u2014 Bhiwandi"
+          },
+          {
+            "abs_pt": 42.29,
+            "dy": 42.29,
+            "size": 7.4,
+            "text": "18,412"
+          },
+          {
+            "abs_pt": 42.29,
+            "dy": 42.29,
+            "size": 7.4,
+            "text": "97.4"
+          },
+          {
+            "abs_pt": 42.29,
+            "dy": 42.29,
+            "size": 7.4,
+            "text": "1.6"
+          },
+          {
+            "abs_pt": 42.29,
+            "dy": 42.29,
+            "size": 7.4,
+            "text": "0.8"
+          },
+          {
+            "abs_pt": 41.49,
+            "dy": 41.49,
+            "size": 9.0,
+            "text": "consignment currently held at the port i"
+          },
+          {
+            "abs_pt": 41.19,
+            "dy": 41.19,
+            "size": 7.4,
+            "text": "North \u2014 Sonipat"
+          },
+          {
+            "abs_pt": 41.19,
+            "dy": 41.19,
+            "size": 7.4,
+            "text": "11,908"
+          },
+          {
+            "abs_pt": 41.19,
+            "dy": 41.19,
+            "size": 7.4,
+            "text": "95.1"
+          },
+          {
+            "abs_pt": 41.19,
+            "dy": 41.19,
+            "size": 7.4,
+            "text": "2.1"
+          },
+          {
+            "abs_pt": 41.19,
+            "dy": 41.19,
+            "size": 7.4,
+            "text": "1.1"
+          },
+          {
+            "abs_pt": 41.19,
+            "dy": 41.19,
+            "size": 7.4,
+            "text": "96.0"
+          },
+          {
+            "abs_pt": 40.39,
+            "dy": 40.39,
+            "size": 7.4,
+            "text": "South \u2014 Chennai"
+          },
+          {
+            "abs_pt": 40.39,
+            "dy": 40.39,
+            "size": 7.4,
+            "text": "9,744"
+          },
+          {
+            "abs_pt": 40.39,
+            "dy": 40.39,
+            "size": 7.4,
+            "text": "91.8"
+          },
+          {
+            "abs_pt": 40.39,
+            "dy": 40.39,
+            "size": 7.4,
+            "text": "2.9"
+          },
+          {
+            "abs_pt": 40.39,
+            "dy": 40.39,
+            "size": 7.4,
+            "text": "1.4"
+          },
+          {
+            "abs_pt": 39.79,
+            "dy": 39.79,
+            "size": 9.0,
+            "text": "in line with forecast."
+          },
+          {
+            "abs_pt": 39.79,
+            "dy": 39.79,
+            "size": 9.0,
+            "text": "production."
+          },
+          {
+            "abs_pt": 39.69,
+            "dy": 39.69,
+            "size": 7.4,
+            "text": "East \u2014 Howrah"
+          },
+          {
+            "abs_pt": 39.69,
+            "dy": 39.69,
+            "size": 7.4,
+            "text": "6,231"
+          },
+          {
+            "abs_pt": 39.69,
+            "dy": 39.69,
+            "size": 7.4,
+            "text": "96.6"
+          },
+          {
+            "abs_pt": 39.69,
+            "dy": 39.69,
+            "size": 7.4,
+            "text": "2.2"
+          },
+          {
+            "abs_pt": 39.69,
+            "dy": 39.69,
+            "size": 7.4,
+            "text": "0.9"
+          },
+          {
+            "abs_pt": 39.49,
+            "dy": 39.49,
+            "size": 9.0,
+            "text": "Capital expenditure for the half year st"
+          },
+          {
+            "abs_pt": 39.39,
+            "dy": 39.39,
+            "size": 9.0,
+            "text": "budget of 95 crore. The shortfall is tim"
+          },
+          {
+            "abs_pt": 39.19,
+            "dy": 39.19,
+            "size": 9.0,
+            "text": "press installations at Pune have been re"
+          },
+          {
+            "abs_pt": 39.09,
+            "dy": 39.09,
+            "size": 9.0,
+            "text": "quarter because the civil work took long"
+          },
+          {
+            "abs_pt": 39.09,
+            "dy": 39.09,
             "size": 7.0,
-            "text": "Deccan Precision Works LLP  \u00b7  Internal"
+            "text": "Table 1. Service levels by region, Q2 FY"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.5,
+      "render": 16.8,
       "ok": true
     },
     "25_invisible_text": {
@@ -122,7 +364,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "35_rotation": {
@@ -292,5 +534,5 @@
   },
   "document": "report-2col-table-spanning-both-columns",
   "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-p34j4v21/report-2col-table-spanning-both-columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-b3ghckbx/report-2col-table-spanning-both-columns.pdf"
 }

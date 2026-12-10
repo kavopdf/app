@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render": "/scratch/tmp/lo-one-09bgaxdp/marksheet-subject-left-marks-right.pdf",
+  "render": "/scratch/tmp/lo-one-9tcoslna/marksheet-subject-left-marks-right.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -4.4,
-        "worst_dy": 8.5,
+        "med_dy": -4.9,
+        "worst_dy": 180.0,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,15 +65,27 @@
           {
             "page": 1,
             "runs": 109,
-            "n_out": 80,
+            "n_out": 82,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 8.45,
-            "worst_over_tolerance": 3.45
+            "worst_pt": 180.0,
+            "worst_over_tolerance": 77.92
           }
         ],
-        "n_out": 80,
+        "n_out": 82,
         "out_runs": [
+          {
+            "abs_pt": 180.0,
+            "dy": -180.0,
+            "size": 6.6,
+            "text": "This marksheet is issued provisionally a"
+          },
+          {
+            "abs_pt": 180.0,
+            "dy": -180.0,
+            "size": 6.6,
+            "text": "Page 1 of 1"
+          },
           {
             "abs_pt": 8.45,
             "dy": -8.45,
@@ -301,18 +313,6 @@
             "dy": -5.95,
             "size": 7.8,
             "text": "75"
-          },
-          {
-            "abs_pt": 5.95,
-            "dy": -5.95,
-            "size": 7.8,
-            "text": "68"
-          },
-          {
-            "abs_pt": 5.95,
-            "dy": -5.95,
-            "size": 7.8,
-            "text": "A+"
           }
         ]
       }
@@ -534,5 +534,5 @@
   },
   "document": "marksheet-subject-left-marks-right",
   "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-09bgaxdp/marksheet-subject-left-marks-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-9tcoslna/marksheet-subject-left-marks-right.pdf"
 }

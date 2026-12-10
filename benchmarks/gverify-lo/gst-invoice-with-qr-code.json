@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-_hztrb4t/gst-invoice-with-qr-code.pdf",
-  "passed": 45,
+  "render": "/scratch/tmp/lo-one-s3yru7g7/gst-invoice-with-qr-code.pdf",
+  "passed": 44,
   "total": 47,
   "failed": [
     "18_displacement",
+    "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.7,
-        "worst_dy": 3.0,
+        "med_dy": -7.1,
+        "worst_dy": 55.6,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -66,153 +67,261 @@
           {
             "page": 1,
             "runs": 98,
-            "n_out": 22,
+            "n_out": 97,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 2.98,
-            "worst_over_tolerance": 1.33
+            "worst_pt": 55.57,
+            "worst_over_tolerance": 24.81
           }
         ],
-        "n_out": 22,
+        "n_out": 97,
         "out_runs": [
           {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 7.2,
-            "text": "Amount in words: Rupees Ten Lakh Ninety "
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.8,
-            "text": "IGST is payable as inter-state supply. R"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.6,
-            "text": "Total"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.6,
-            "text": "9,24,240.00"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.6,
-            "text": "1,66,363.20"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.6,
-            "text": "10,90,603.20"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 7.0,
-            "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.8,
-            "text": "Terms: 45 days. Goods once sold will not"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 7.0,
-            "text": "For Trinetra Chemicals Pvt. Ltd."
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 7.2,
-            "text": "S. Iyer"
-          },
-          {
-            "abs_pt": 2.98,
-            "dy": -2.98,
-            "size": 6.8,
-            "text": "Authorised signatory"
-          },
-          {
-            "abs_pt": 2.97,
-            "dy": -2.97,
+            "abs_pt": 55.57,
+            "dy": -55.57,
             "size": 6.4,
             "text": "Trinetra Chemicals Pvt. Ltd.  \u00b7  GSTIN 2"
           },
           {
-            "abs_pt": 2.97,
-            "dy": -2.97,
+            "abs_pt": 55.57,
+            "dy": -55.57,
             "size": 6.4,
             "text": "Page 1 of 1"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 51.18,
+            "dy": -51.18,
+            "size": 6.8,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 50.68,
+            "dy": -50.68,
+            "size": 7.2,
+            "text": "S. Iyer"
+          },
+          {
+            "abs_pt": 48.08,
+            "dy": -48.08,
+            "size": 7.0,
+            "text": "For Trinetra Chemicals Pvt. Ltd."
+          },
+          {
+            "abs_pt": 45.58,
+            "dy": -45.58,
+            "size": 6.8,
+            "text": "Terms: 45 days. Goods once sold will not"
+          },
+          {
+            "abs_pt": 44.88,
+            "dy": -44.88,
+            "size": 7.0,
+            "text": "Bank: State Bank of India, Ankleshwar  \u00b7"
+          },
+          {
+            "abs_pt": 13.78,
+            "dy": -13.78,
+            "size": 6.8,
+            "text": "IGST is payable as inter-state supply. R"
+          },
+          {
+            "abs_pt": 12.98,
+            "dy": -12.98,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Ten Lakh Ninety "
+          },
+          {
+            "abs_pt": 10.68,
+            "dy": -10.68,
+            "size": 6.6,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 10.68,
+            "dy": -10.68,
+            "size": 6.6,
+            "text": "9,24,240.00"
+          },
+          {
+            "abs_pt": 10.68,
+            "dy": -10.68,
+            "size": 6.6,
+            "text": "1,66,363.20"
+          },
+          {
+            "abs_pt": 10.68,
+            "dy": -10.68,
+            "size": 6.6,
+            "text": "10,90,603.20"
+          },
+          {
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "6"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "Caustic potash flakes 90%"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "2815"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "CPF/2610/11"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "2,000"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "138.39"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "2,76,780.00"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "49,820.40"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 9.68,
+            "dy": -9.68,
             "size": 6.6,
             "text": "3,26,600.40"
+          },
+          {
+            "abs_pt": 9.28,
+            "dy": -9.28,
+            "size": 7.2,
+            "text": "GSTIN 24AABCT9911Q1ZM"
+          },
+          {
+            "abs_pt": 9.28,
+            "dy": -9.28,
+            "size": 7.2,
+            "text": "GSTIN 27AAECA2233B1Z9"
+          },
+          {
+            "abs_pt": 8.78,
+            "dy": -8.78,
+            "size": 7.2,
+            "text": "Bharuch 393002, Gujarat"
+          },
+          {
+            "abs_pt": 8.78,
+            "dy": -8.78,
+            "size": 7.2,
+            "text": "Maharashtra"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "5"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "Sodium lauryl sulphate, powder"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "3402"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "SLS/2609/19"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "750"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "142.57"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "1,06,927.50"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "19,246.95"
+          },
+          {
+            "abs_pt": 8.68,
+            "dy": -8.68,
+            "size": 6.6,
+            "text": "1,26,174.45"
+          },
+          {
+            "abs_pt": 8.28,
+            "dy": -8.28,
+            "size": 6.0,
+            "text": "the invoice"
+          },
+          {
+            "abs_pt": 7.68,
+            "dy": -7.68,
+            "size": 6.6,
+            "text": "4"
+          },
+          {
+            "abs_pt": 7.68,
+            "dy": -7.68,
+            "size": 6.6,
+            "text": "Citric acid monohydrate, food grade"
+          },
+          {
+            "abs_pt": 7.68,
+            "dy": -7.68,
+            "size": 6.6,
+            "text": "2918"
+          },
+          {
+            "abs_pt": 7.68,
+            "dy": -7.68,
+            "size": 6.6,
+            "text": "CAM/2610/03"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 17.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -267,7 +376,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -378,8 +487,8 @@
     },
     "59_shape_anchor": {
       "source": 88,
-      "render": 88,
-      "ok": true
+      "render": 67,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -427,5 +536,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-_hztrb4t/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-s3yru7g7/gst-invoice-with-qr-code.pdf"
 }

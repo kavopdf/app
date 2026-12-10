@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render": "/scratch/tmp/lo-one-dn2aj1jd/delivery-challan.pdf",
+  "render": "/scratch/tmp/lo-one-2qhfccr_/delivery-challan.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.5,
-        "worst_dy": 3.0,
+        "med_dy": -7.5,
+        "worst_dy": 46.0,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,93 +65,261 @@
           {
             "page": 1,
             "runs": 83,
-            "n_out": 12,
+            "n_out": 80,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 3.01,
-            "worst_over_tolerance": 1.33
+            "worst_pt": 46.01,
+            "worst_over_tolerance": 19.81
           }
         ],
-        "n_out": 12,
+        "n_out": 80,
         "out_runs": [
           {
-            "abs_pt": 3.01,
-            "dy": -3.01,
+            "abs_pt": 46.01,
+            "dy": -46.01,
             "size": 7.2,
-            "text": "Total"
+            "text": "Nos"
           },
           {
-            "abs_pt": 3.01,
-            "dy": -3.01,
+            "abs_pt": 46.01,
+            "dy": -46.01,
             "size": 7.2,
-            "text": "1,440"
+            "text": "Carton of 20"
           },
           {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "17.28"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.6,
-            "text": "Prepared by"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.6,
-            "text": "Received by"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.6,
-            "text": "Store in-charge, Deccan Precision Works "
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.6,
-            "text": "For Sunrise Industrial Fasteners Pvt. Lt"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.8,
-            "text": "Declaration"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.8,
-            "text": "The goods described above are being sent"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.8,
-            "text": "Received the above goods in good conditi"
-          },
-          {
-            "abs_pt": 2.97,
-            "dy": -2.97,
+            "abs_pt": 44.37,
+            "dy": -44.37,
             "size": 6.4,
             "text": "Delivery challan DPW/DC/26-27/1102  \u00b7  D"
           },
           {
-            "abs_pt": 2.97,
-            "dy": -2.97,
+            "abs_pt": 44.37,
+            "dy": -44.37,
             "size": 6.4,
             "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 16.11,
+            "dy": -16.11,
+            "size": 6.6,
+            "text": "Store in-charge, Deccan Precision Works "
+          },
+          {
+            "abs_pt": 16.11,
+            "dy": -16.11,
+            "size": 6.6,
+            "text": "For Sunrise Industrial Fasteners Pvt. Lt"
+          },
+          {
+            "abs_pt": 15.51,
+            "dy": -15.51,
+            "size": 6.6,
+            "text": "Prepared by"
+          },
+          {
+            "abs_pt": 15.51,
+            "dy": -15.51,
+            "size": 6.6,
+            "text": "Received by"
+          },
+          {
+            "abs_pt": 14.91,
+            "dy": -14.91,
+            "size": 6.8,
+            "text": "Received the above goods in good conditi"
+          },
+          {
+            "abs_pt": 14.21,
+            "dy": -14.21,
+            "size": 6.8,
+            "text": "The goods described above are being sent"
+          },
+          {
+            "abs_pt": 13.61,
+            "dy": -13.61,
+            "size": 6.8,
+            "text": "Declaration"
+          },
+          {
+            "abs_pt": 11.81,
+            "dy": -11.81,
+            "size": 7.2,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 11.81,
+            "dy": -11.81,
+            "size": 7.2,
+            "text": "1,440"
+          },
+          {
+            "abs_pt": 11.81,
+            "dy": -11.81,
+            "size": 7.2,
+            "text": "17.28"
+          },
+          {
+            "abs_pt": 10.91,
+            "dy": -10.91,
+            "size": 7.2,
+            "text": "6"
+          },
+          {
+            "abs_pt": 10.91,
+            "dy": -10.91,
+            "size": 7.2,
+            "text": "Solenoid Valve 1/2 inch, 24V DC"
+          },
+          {
+            "abs_pt": 10.91,
+            "dy": -10.91,
+            "size": 7.2,
+            "text": "8481"
+          },
+          {
+            "abs_pt": 10.91,
+            "dy": -10.91,
+            "size": 7.2,
+            "text": "60"
+          },
+          {
+            "abs_pt": 10.91,
+            "dy": -10.91,
+            "size": 7.2,
+            "text": "0.72"
+          },
+          {
+            "abs_pt": 10.11,
+            "dy": -10.11,
+            "size": 7.2,
+            "text": "5"
+          },
+          {
+            "abs_pt": 10.11,
+            "dy": -10.11,
+            "size": 7.2,
+            "text": "V-Belt A-42, wrapped"
+          },
+          {
+            "abs_pt": 10.11,
+            "dy": -10.11,
+            "size": 7.2,
+            "text": "4010"
+          },
+          {
+            "abs_pt": 10.11,
+            "dy": -10.11,
+            "size": 7.2,
+            "text": "80"
+          },
+          {
+            "abs_pt": 10.11,
+            "dy": -10.11,
+            "size": 7.2,
+            "text": "0.96"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 6.8,
+            "text": "Date of dispatch"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 6.8,
+            "text": "14 October 2026"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "4"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "Bearing 6205 ZZ, sealed"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "8482"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "100"
+          },
+          {
+            "abs_pt": 9.21,
+            "dy": -9.21,
+            "size": 7.2,
+            "text": "1.20"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "3"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "Hex Nut M10, galvanised, IS 1363"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "7318"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "500"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "Carton of 100"
+          },
+          {
+            "abs_pt": 8.41,
+            "dy": -8.41,
+            "size": 7.2,
+            "text": "6.00"
+          },
+          {
+            "abs_pt": 8.29,
+            "dy": 8.29,
+            "size": 7.2,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 8.29,
+            "dy": 8.29,
+            "size": 7.2,
+            "text": "Carton of 20"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 17.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -206,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -366,5 +534,5 @@
   },
   "document": "delivery-challan",
   "source_file": "/scratch/work/p2w/corpus/delivery-challan.pdf",
-  "render_file": "/scratch/tmp/lo-one-dn2aj1jd/delivery-challan.pdf"
+  "render_file": "/scratch/tmp/lo-one-2qhfccr_/delivery-challan.pdf"
 }

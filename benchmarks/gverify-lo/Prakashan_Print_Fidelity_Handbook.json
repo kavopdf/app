@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-yn8rwb82/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-yfil7_m9/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 27,
   "total": 47,
   "failed": [
@@ -25,7 +25,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,12 +65,12 @@
     },
     "17_matched_runs": {
       "source": 1110,
-      "render": 797,
+      "render": 793,
       "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 7,
+      "render": 8,
       "ok": false,
       "detail": {
         "med_dy": 0.0,
@@ -81,11 +81,12 @@
           1,
           3,
           5,
+          6,
           7,
           8,
           9
         ],
-        "runs_matched": 797,
+        "runs_matched": 793,
         "pages": [
           {
             "page": 1,
@@ -124,6 +125,15 @@
             "worst_over_tolerance": 53.34
           },
           {
+            "page": 7,
+            "runs": 87,
+            "n_out": 85,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 66.19,
+            "worst_over_tolerance": 26.64
+          },
+          {
             "page": 8,
             "runs": 115,
             "n_out": 111,
@@ -147,11 +157,11 @@
             "n_out": 2,
             "budget": 2,
             "every_run_out": true,
-            "worst_pt": 159.28,
-            "worst_over_tolerance": 66.92
+            "worst_pt": 172.78,
+            "worst_over_tolerance": 72.6
           }
         ],
-        "n_out": 157,
+        "n_out": 242,
         "out_runs": [
           {
             "abs_pt": 818.28,
@@ -382,8 +392,8 @@
             "text": "CODES & SEALS"
           },
           {
-            "abs_pt": 159.28,
-            "dy": -159.28,
+            "abs_pt": 172.78,
+            "dy": -172.78,
             "size": 6.8,
             "text": "27 November 2026 \u00b711:42 IST"
           },
@@ -408,11 +418,11 @@
     },
     "26_text_overlap": {
       "source": 35,
-      "render": 63,
+      "render": 64,
       "ok": false,
       "detail": {
         "wrap": 3,
-        "line_on_line": 51,
+        "line_on_line": 52,
         "anchored": 9
       }
     },
@@ -448,7 +458,7 @@
     },
     "34c_span_weight_match": {
       "source": 100,
-      "render": 97,
+      "render": 98,
       "ok": true
     },
     "35_rotation": {
@@ -569,7 +579,7 @@
     },
     "59_shape_anchor": {
       "source": 756,
-      "render": 218,
+      "render": 216,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -650,5 +660,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-yn8rwb82/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-yfil7_m9/Prakashan_Print_Fidelity_Handbook.pdf"
 }

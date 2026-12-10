@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/electricity-bill.pdf",
-  "render": "/scratch/tmp/lo-one-fqxx9tx4/electricity-bill.pdf",
+  "render": "/scratch/tmp/lo-one-pw7las1k/electricity-bill.pdf",
   "passed": 45,
   "total": 47,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -2.5,
-        "worst_dy": 3.0,
+        "med_dy": -3.6,
+        "worst_dy": 191.0,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -66,86 +66,254 @@
           {
             "page": 1,
             "runs": 125,
-            "n_out": 12,
+            "n_out": 87,
             "budget": 7,
             "every_run_out": false,
-            "worst_pt": 3.01,
-            "worst_over_tolerance": 1.26
+            "worst_pt": 190.97,
+            "worst_over_tolerance": 85.25
           }
         ],
-        "n_out": 12,
+        "n_out": 87,
         "out_runs": [
           {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "October 2026"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "4,42,412"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "4,42,866"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "454"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "31"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "14.6"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 7.2,
-            "text": "3"
-          },
-          {
-            "abs_pt": 3.01,
-            "dy": -3.01,
-            "size": 6.8,
-            "text": "Table 2. Bill computation for October 20"
-          },
-          {
-            "abs_pt": 2.51,
-            "dy": -2.51,
-            "size": 6.8,
-            "text": "Pay online at mahadiscom.in or through a"
-          },
-          {
-            "abs_pt": 2.51,
-            "dy": -2.51,
-            "size": 6.6,
-            "text": "If unpaid after the due date, a delayed "
-          },
-          {
-            "abs_pt": 2.47,
-            "dy": -2.47,
+            "abs_pt": 190.97,
+            "dy": -190.97,
             "size": 6.4,
             "text": "MSEDCL  \u00b7  consumer 4411882004  \u00b7  bill "
           },
           {
-            "abs_pt": 2.47,
-            "dy": -2.47,
+            "abs_pt": 190.97,
+            "dy": -190.97,
             "size": 6.4,
             "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
+            "size": 6.6,
+            "text": "If unpaid after the due date, a delayed "
+          },
+          {
+            "abs_pt": 5.41,
+            "dy": -5.41,
+            "size": 6.8,
+            "text": "Pay online at mahadiscom.in or through a"
+          },
+          {
+            "abs_pt": 5.31,
+            "dy": -5.31,
+            "size": 6.8,
+            "text": "Table 2. Bill computation for October 20"
+          },
+          {
+            "abs_pt": 5.21,
+            "dy": -5.21,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Five Thousand Th"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "October 2026"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "4,42,412"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "4,42,866"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "454"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "31"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "14.6"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "6"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Fuel adjustment charge"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "454 units"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "0.42"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "190.68"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Sl."
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Charge head"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Units / basis"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Amount (Rs)"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "2"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Energy charges, slab 2 (101-300 units)"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "200 units"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "7.15"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "1,430.00"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "3"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Energy charges, slab 3 (301-500 units)"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "154 units"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "11.80"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "1,817.20"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Fixed charges"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "5 kW"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "130.00"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "650.00"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "5"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.2,
+            "text": "Electricity duty"
           }
         ]
       }
@@ -367,5 +535,5 @@
   },
   "document": "electricity-bill",
   "source_file": "/scratch/work/p2w/corpus/electricity-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-fqxx9tx4/electricity-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-pw7las1k/electricity-bill.pdf"
 }

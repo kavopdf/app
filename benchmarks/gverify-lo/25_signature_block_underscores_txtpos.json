@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-ntz4uysy/25_signature_block_underscores_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-75bewiqu/25_signature_block_underscores_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.6,
-        "worst_dy": 3.5,
+        "worst_dy": 65.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,12 +68,24 @@
             "n_out": 6,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 3.49,
-            "worst_over_tolerance": 1.14
+            "worst_pt": 65.79,
+            "worst_over_tolerance": 23.5
           }
         ],
         "n_out": 6,
         "out_runs": [
+          {
+            "abs_pt": 65.79,
+            "dy": -65.79,
+            "size": 8.0,
+            "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
+          },
+          {
+            "abs_pt": 65.79,
+            "dy": -65.79,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 3.49,
             "dy": -3.49,
@@ -97,18 +109,6 @@
             "dy": -3.19,
             "size": 8.5,
             "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.0,
-            "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
-          },
-          {
-            "abs_pt": 3.19,
-            "dy": -3.19,
-            "size": 8.0,
-            "text": "Page 1"
           }
         ]
       }
@@ -305,5 +305,5 @@
   },
   "document": "25_signature_block_underscores_txtpos",
   "source_file": "/scratch/work/p2w/corpus/25_signature_block_underscores_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-ntz4uysy/25_signature_block_underscores_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-75bewiqu/25_signature_block_underscores_txtpos.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/46_chart_coloured_labels_body_text.pdf",
-  "render": "/scratch/tmp/lo-one-oz2any9g/46_chart_coloured_labels_body_text.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-gxrt9e7g/46_chart_coloured_labels_body_text.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,119 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.2,
-        "worst_dy": 1.4,
+        "med_dy": -2.3,
+        "worst_dy": 25.4,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 43,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 43,
+            "n_out": 14,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 25.39,
+            "worst_over_tolerance": 9.07
+          }
+        ],
+        "n_out": 14,
+        "out_runs": [
+          {
+            "abs_pt": 25.39,
+            "dy": -25.39,
+            "size": 8.0,
+            "text": "KMF  \u2022  Annual report extract 2024-25  \u2022"
+          },
+          {
+            "abs_pt": 25.39,
+            "dy": -25.39,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 5.85,
+            "dy": -5.85,
+            "size": 6.5,
+            "text": "61.5"
+          },
+          {
+            "abs_pt": 5.5,
+            "dy": -5.5,
+            "size": 6.5,
+            "text": "60.2"
+          },
+          {
+            "abs_pt": 5.39,
+            "dy": -5.39,
+            "size": 6.5,
+            "text": "58.8"
+          },
+          {
+            "abs_pt": 5.27,
+            "dy": -5.27,
+            "size": 6.5,
+            "text": "63.4"
+          },
+          {
+            "abs_pt": 5.19,
+            "dy": -5.19,
+            "size": 7.0,
+            "text": "70"
+          },
+          {
+            "abs_pt": 4.31,
+            "dy": -4.31,
+            "size": 6.5,
+            "text": "62.1"
+          },
+          {
+            "abs_pt": 4.19,
+            "dy": -4.19,
+            "size": 11.0,
+            "text": "Milk procurement by month, 2024-25 (lakh"
+          },
+          {
+            "abs_pt": 3.49,
+            "dy": -3.49,
+            "size": 6.5,
+            "text": "58.1"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": 2.71,
+            "size": 7.5,
+            "text": "Jan"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": 2.71,
+            "size": 7.5,
+            "text": "Feb"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": 2.71,
+            "size": 7.5,
+            "text": "Mar"
+          },
+          {
+            "abs_pt": 2.68,
+            "dy": -2.68,
+            "size": 6.5,
+            "text": "56.9"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 36.0,
-      "render": 36.0,
+      "render": 34.6,
       "ok": true
     },
     "25_invisible_text": {
@@ -119,7 +218,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 3,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +353,5 @@
   },
   "document": "46_chart_coloured_labels_body_text",
   "source_file": "/scratch/work/p2w/corpus/46_chart_coloured_labels_body_text.pdf",
-  "render_file": "/scratch/tmp/lo-one-oz2any9g/46_chart_coloured_labels_body_text.pdf"
+  "render_file": "/scratch/tmp/lo-one-gxrt9e7g/46_chart_coloured_labels_body_text.pdf"
 }

@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render": "/scratch/tmp/lo-one-w2z4e7ud/balance-sheet-and-profit-loss.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-dcaz8afe/balance-sheet-and-profit-loss.pdf",
+  "passed": 45,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "44_header_footer"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,34 +52,104 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 2,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 3.1,
+        "med_dy": -0.6,
+        "worst_dy": 203.1,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1
+        ],
         "runs_matched": 173,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 85,
+            "n_out": 3,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 203.07,
+            "worst_over_tolerance": 90.66
+          },
+          {
+            "page": 2,
+            "runs": 88,
+            "n_out": 8,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 179.37,
+            "worst_over_tolerance": 80.08
+          }
+        ],
+        "n_out": 11,
         "out_runs": [
           {
-            "abs_pt": 3.07,
-            "dy": -3.07,
+            "abs_pt": 203.07,
+            "dy": -203.07,
             "size": 6.4,
             "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
           },
           {
-            "abs_pt": 3.07,
-            "dy": -3.07,
+            "abs_pt": 203.07,
+            "dy": -203.07,
             "size": 6.4,
             "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 179.37,
+            "dy": -179.37,
+            "size": 6.4,
+            "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+          },
+          {
+            "abs_pt": 179.37,
+            "dy": -179.37,
+            "size": 6.4,
+            "text": "Page 2 of 2"
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 6.6,
+            "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
+          },
+          {
+            "abs_pt": 3.01,
+            "dy": -3.01,
+            "size": 6.6,
+            "text": "A. Kulkarni, Managing Director  \u00b7  S. De"
+          },
+          {
+            "abs_pt": 2.91,
+            "dy": -2.91,
+            "size": 7.0,
+            "text": "For S. Krishnan & Associates"
+          },
+          {
+            "abs_pt": 2.91,
+            "dy": -2.91,
+            "size": 7.0,
+            "text": "For and on behalf of the Board"
+          },
+          {
+            "abs_pt": 2.81,
+            "dy": -2.81,
+            "size": 6.8,
+            "text": "As per our report of even date attached."
           },
           {
             "abs_pt": 2.71,
             "dy": -2.71,
             "size": 6.6,
             "text": "Significant accounting policies and note"
+          },
+          {
+            "abs_pt": 2.51,
+            "dy": -2.51,
+            "size": 6.6,
+            "text": "The accompanying notes are an integral p"
           }
         ]
       }
@@ -176,8 +249,8 @@
     },
     "44_header_footer": {
       "source": 8,
-      "render": 8,
-      "ok": true
+      "render": 4,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -298,5 +371,5 @@
   },
   "document": "balance-sheet-and-profit-loss",
   "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
-  "render_file": "/scratch/tmp/lo-one-w2z4e7ud/balance-sheet-and-profit-loss.pdf"
+  "render_file": "/scratch/tmp/lo-one-dcaz8afe/balance-sheet-and-profit-loss.pdf"
 }

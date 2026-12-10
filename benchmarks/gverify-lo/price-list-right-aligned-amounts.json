@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render": "/scratch/tmp/lo-one-k44p0x1w/price-list-right-aligned-amounts.pdf",
+  "render": "/scratch/tmp/lo-one-zqukl93j/price-list-right-aligned-amounts.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "53_embedded_faces"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -299,5 +299,5 @@
   },
   "document": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-k44p0x1w/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-zqukl93j/price-list-right-aligned-amounts.pdf"
 }

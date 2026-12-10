@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render": "/scratch/tmp/lo-one-gn0mjjnt/invoice-line-items-qty-rate-amount.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-yqe4tyfy/invoice-line-items-qty-rate-amount.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,174 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 1.0,
+        "med_dy": -2.2,
+        "worst_dy": 106.5,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 87,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 87,
+            "n_out": 24,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 106.47,
+            "worst_over_tolerance": 46.09
+          }
+        ],
+        "n_out": 24,
+        "out_runs": [
+          {
+            "abs_pt": 106.47,
+            "dy": -106.47,
+            "size": 6.6,
+            "text": "This is a computer generated invoice."
+          },
+          {
+            "abs_pt": 106.47,
+            "dy": -106.47,
+            "size": 6.6,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": -5.01,
+            "size": 7.2,
+            "text": "Terms: 30 days. Interest at 18% p.a. on "
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": -5.01,
+            "size": 7.0,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.2,
+            "text": "Bank: HDFC Bank, Bhosari branch"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.0,
+            "text": "Bank details"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.4,
+            "text": "For Deccan Precision Works LLP"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 9.0,
+            "text": "Sunrise Industrial Fasteners Pvt. Ltd."
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.6,
+            "text": "GSTIN 06AASCS7788L1ZB  \u00b7  State: Haryana"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.4,
+            "text": "Due date"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.4,
+            "text": "13 November 2026"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": -4.11,
+            "size": 7.6,
+            "text": "Unit 7, Sector 14, Industrial Estate, Gu"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": -3.91,
+            "size": 7.8,
+            "text": "Amount in words: Rupees Four Lakh Fifty "
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 6.8,
+            "text": "Billed to"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.4,
+            "text": "Invoice no."
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.4,
+            "text": "DPW/26-27/0418"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.0,
+            "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": -3.21,
+            "size": 7.4,
+            "text": "Invoice date"
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": -3.21,
+            "size": 7.4,
+            "text": "14 October 2026"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.4,
+            "text": "Delivery challan"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.4,
+            "text": "DC/26-27/1102"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Plot 22, MIDC Bhosari, Pune 411026  \u00b7  G"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Original for recipient"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -279,5 +438,5 @@
   },
   "document": "invoice-line-items-qty-rate-amount",
   "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
-  "render_file": "/scratch/tmp/lo-one-gn0mjjnt/invoice-line-items-qty-rate-amount.pdf"
+  "render_file": "/scratch/tmp/lo-one-yqe4tyfy/invoice-line-items-qty-rate-amount.pdf"
 }

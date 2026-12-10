@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render": "/scratch/tmp/lo-one-ge3k44rt/55_sidebar_box_beside_body.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-v_4drhs0/55_sidebar_box_beside_body.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +52,221 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 1.4,
+        "med_dy": -4.3,
+        "worst_dy": 26.4,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 41,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 41,
+            "n_out": 31,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 26.39,
+            "worst_over_tolerance": 9.42
+          }
+        ],
+        "n_out": 31,
+        "out_runs": [
+          {
+            "abs_pt": 26.39,
+            "dy": -26.39,
+            "size": 8.0,
+            "text": "KRUDA  \u2022  Completion report  \u2022  Kunigal "
+          },
+          {
+            "abs_pt": 26.39,
+            "dy": -26.39,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 6.79,
+            "dy": -6.79,
+            "size": 9.5,
+            "text": "register."
+          },
+          {
+            "abs_pt": 6.51,
+            "dy": -6.51,
+            "size": 9.5,
+            "text": "August 2026. The agency has been request"
+          },
+          {
+            "abs_pt": 6.24,
+            "dy": -6.24,
+            "size": 9.5,
+            "text": "being released after the defect liabilit"
+          },
+          {
+            "abs_pt": 5.96,
+            "dy": -5.96,
+            "size": 9.5,
+            "text": "The final bill of the contractor has bee"
+          },
+          {
+            "abs_pt": 5.79,
+            "dy": -5.79,
+            "size": 8.0,
+            "text": "31 August 2025"
+          },
+          {
+            "abs_pt": 5.59,
+            "dy": -5.59,
+            "size": 7.5,
+            "text": "Sanctioned cost"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 8.0,
+            "text": "Sri Vinayaka Constructions"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 7.5,
+            "text": "Completion date"
+          },
+          {
+            "abs_pt": 5.19,
+            "dy": -5.19,
+            "size": 8.0,
+            "text": "9"
+          },
+          {
+            "abs_pt": 5.19,
+            "dy": -5.19,
+            "size": 7.5,
+            "text": "Contractor"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 8.0,
+            "text": "1,420 hectares"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 7.5,
+            "text": "Villages benefited"
+          },
+          {
+            "abs_pt": 4.89,
+            "dy": -4.89,
+            "size": 9.0,
+            "text": "Bengaluru, 08 September 2025"
+          },
+          {
+            "abs_pt": 4.69,
+            "dy": -4.69,
+            "size": 9.5,
+            "text": "reconstruction of the waste weir and the"
+          },
+          {
+            "abs_pt": 4.59,
+            "dy": -4.59,
+            "size": 8.0,
+            "text": "Rs. 8,58,60,000"
+          },
+          {
+            "abs_pt": 4.59,
+            "dy": -4.59,
+            "size": 7.5,
+            "text": "Command area"
+          },
+          {
+            "abs_pt": 4.59,
+            "dy": -4.59,
+            "size": 9.5,
+            "text": "Chief Engineer, KRUDA"
+          },
+          {
+            "abs_pt": 4.29,
+            "dy": -4.29,
+            "size": 8.0,
+            "text": "Rs. 8,42,00,000"
+          },
+          {
+            "abs_pt": 4.29,
+            "dy": -4.29,
+            "size": 7.5,
+            "text": "Final cost"
+          },
+          {
+            "abs_pt": 4.16,
+            "dy": -4.16,
+            "size": 9.5,
+            "text": "restored under the project is one thousa"
+          },
+          {
+            "abs_pt": 4.01,
+            "dy": -4.01,
+            "size": 9.5,
+            "text": "comprised the desilting of the tank bed,"
+          },
+          {
+            "abs_pt": 3.94,
+            "dy": -3.94,
+            "size": 9.5,
+            "text": "eight crore forty two lakh rupees, was c"
+          },
+          {
+            "abs_pt": 3.86,
+            "dy": -3.86,
+            "size": 9.5,
+            "text": "management programme."
+          },
+          {
+            "abs_pt": 3.76,
+            "dy": -3.76,
+            "size": 9.5,
+            "text": "The rehabilitation of the Kunigal tank, "
+          },
+          {
+            "abs_pt": 3.59,
+            "dy": -3.59,
+            "size": 9.5,
+            "text": "maintenance of the distributary channels"
+          },
+          {
+            "abs_pt": 3.59,
+            "dy": -3.59,
+            "size": 7.5,
+            "text": "Note: this box is a sidebar beside the b"
+          },
+          {
+            "abs_pt": 3.49,
+            "dy": -3.49,
+            "size": 7.5,
+            "text": "Sanction order"
+          },
+          {
+            "abs_pt": 3.19,
+            "dy": -3.19,
+            "size": 8.5,
+            "text": "PROJECT AT A GLANCE"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": -2.99,
+            "size": 8.0,
+            "text": "NABARD loan assistance"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 12.3,
-      "render": 12.3,
+      "render": 12.0,
       "ok": true
     },
     "25_invisible_text": {
@@ -230,8 +432,8 @@
     },
     "59_shape_anchor": {
       "source": 19,
-      "render": 19,
-      "ok": true
+      "render": 6,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +456,5 @@
   },
   "document": "55_sidebar_box_beside_body",
   "source_file": "/scratch/work/p2w/corpus/55_sidebar_box_beside_body.pdf",
-  "render_file": "/scratch/tmp/lo-one-ge3k44rt/55_sidebar_box_beside_body.pdf"
+  "render_file": "/scratch/tmp/lo-one-v_4drhs0/55_sidebar_box_beside_body.pdf"
 }

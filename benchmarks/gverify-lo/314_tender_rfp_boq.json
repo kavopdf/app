@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render": "/scratch/tmp/lo-one-dietljfu/314_tender_rfp_boq.pdf",
+  "render": "/scratch/tmp/lo-one-h0glne2b/314_tender_rfp_boq.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.4,
-        "worst_dy": 5.1,
+        "worst_dy": 149.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,12 +70,18 @@
             "n_out": 9,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 5.05,
-            "worst_over_tolerance": 1.71
+            "worst_pt": 149.38,
+            "worst_over_tolerance": 60.97
           }
         ],
         "n_out": 9,
         "out_runs": [
+          {
+            "abs_pt": 149.38,
+            "dy": -149.38,
+            "size": 7.0,
+            "text": "Meridian Consulting Pvt Ltd, 14 Residenc"
+          },
           {
             "abs_pt": 5.05,
             "dy": -5.05,
@@ -99,12 +105,6 @@
             "dy": -4.75,
             "size": 9.0,
             "text": "employer reserves the right to accept or"
-          },
-          {
-            "abs_pt": 4.18,
-            "dy": -4.18,
-            "size": 7.0,
-            "text": "Meridian Consulting Pvt Ltd, 14 Residenc"
           },
           {
             "abs_pt": 3.4,
@@ -350,5 +350,5 @@
   },
   "document": "314_tender_rfp_boq",
   "source_file": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render_file": "/scratch/tmp/lo-one-dietljfu/314_tender_rfp_boq.pdf"
+  "render_file": "/scratch/tmp/lo-one-h0glne2b/314_tender_rfp_boq.pdf"
 }

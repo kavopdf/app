@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render": "/scratch/tmp/lo-one-u2k7zo_4/itr-computation-with-slab-table.pdf",
+  "render": "/scratch/tmp/lo-one-_dr4hx2p/itr-computation-with-slab-table.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "32_stroke_lines",
     "63_table_rows"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,8 +56,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -5.2,
-        "worst_dy": 19.2,
+        "med_dy": -25.1,
+        "worst_dy": 112.5,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -67,261 +67,261 @@
           {
             "page": 1,
             "runs": 114,
-            "n_out": 75,
+            "n_out": 114,
             "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 19.25,
-            "worst_over_tolerance": 8.51
+            "every_run_out": true,
+            "worst_pt": 112.45,
+            "worst_over_tolerance": 44.62
           }
         ],
-        "n_out": 75,
+        "n_out": 114,
         "out_runs": [
           {
-            "abs_pt": 19.25,
-            "dy": -19.25,
+            "abs_pt": 112.45,
+            "dy": -112.45,
+            "size": 7.2,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 112.45,
+            "dy": -112.45,
+            "size": 7.2,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 35.85,
+            "dy": -35.85,
             "size": 7.4,
             "text": "Balance tax payable / (refundable)"
           },
           {
-            "abs_pt": 19.25,
-            "dy": -19.25,
+            "abs_pt": 35.85,
+            "dy": -35.85,
             "size": 7.4,
             "text": "13,427.20"
           },
           {
-            "abs_pt": 19.07,
-            "dy": -19.07,
+            "abs_pt": 35.77,
+            "dy": -35.77,
             "size": 6.4,
             "text": "Computation prepared on 12 August 2026  "
           },
           {
-            "abs_pt": 19.07,
-            "dy": -19.07,
+            "abs_pt": 35.77,
+            "dy": -35.77,
             "size": 6.4,
             "text": "Page 1 of 1"
           },
           {
-            "abs_pt": 17.35,
-            "dy": -17.35,
+            "abs_pt": 34.35,
+            "dy": -34.35,
             "size": 7.4,
             "text": "Total tax liability"
           },
           {
-            "abs_pt": 17.35,
-            "dy": -17.35,
+            "abs_pt": 34.35,
+            "dy": -34.35,
             "size": 7.4,
             "text": "3,83,427.20"
           },
           {
-            "abs_pt": 16.55,
-            "dy": -16.55,
-            "size": 7.4,
-            "text": "Less: advance tax paid"
-          },
-          {
-            "abs_pt": 16.55,
-            "dy": -16.55,
-            "size": 7.4,
-            "text": "10,000.00"
-          },
-          {
-            "abs_pt": 16.35,
-            "dy": -16.35,
+            "abs_pt": 33.45,
+            "dy": -33.45,
             "size": 7.4,
             "text": "Add: health and education cess at 4 per "
           },
           {
-            "abs_pt": 16.35,
-            "dy": -16.35,
+            "abs_pt": 33.45,
+            "dy": -33.45,
             "size": 7.4,
             "text": "14,747.20"
           },
           {
-            "abs_pt": 15.35,
-            "dy": -15.35,
+            "abs_pt": 33.25,
+            "dy": -33.25,
             "size": 7.4,
-            "text": "Add: surcharge (not applicable up to Rs "
+            "text": "Less: advance tax paid"
           },
           {
-            "abs_pt": 15.35,
-            "dy": -15.35,
+            "abs_pt": 33.25,
+            "dy": -33.25,
             "size": 7.4,
-            "text": "0.00"
+            "text": "10,000.00"
           },
           {
-            "abs_pt": 14.15,
-            "dy": -14.15,
+            "abs_pt": 32.95,
+            "dy": -32.95,
             "size": 7.0,
             "text": "Table 3. Computation of tax liability"
           },
           {
-            "abs_pt": 14.05,
-            "dy": -14.05,
+            "abs_pt": 32.65,
+            "dy": -32.65,
+            "size": 7.4,
+            "text": "Add: surcharge (not applicable up to Rs "
+          },
+          {
+            "abs_pt": 32.65,
+            "dy": -32.65,
+            "size": 7.4,
+            "text": "0.00"
+          },
+          {
+            "abs_pt": 31.45,
+            "dy": -31.45,
             "size": 7.4,
             "text": "Tax on total income of Rs 24,95,600 at s"
           },
           {
-            "abs_pt": 14.05,
-            "dy": -14.05,
+            "abs_pt": 31.45,
+            "dy": -31.45,
             "size": 7.4,
             "text": "3,68,680.00"
           },
           {
-            "abs_pt": 13.75,
-            "dy": -13.75,
+            "abs_pt": 31.35,
+            "dy": -31.35,
             "size": 7.2,
             "text": "Total income"
           },
           {
-            "abs_pt": 13.75,
-            "dy": -13.75,
+            "abs_pt": 31.35,
+            "dy": -31.35,
             "size": 7.2,
             "text": "24,95,600.00"
           },
           {
-            "abs_pt": 13.45,
-            "dy": -13.45,
-            "size": 7.4,
-            "text": "Particulars"
-          },
-          {
-            "abs_pt": 13.45,
-            "dy": -13.45,
-            "size": 7.4,
-            "text": "Amount (Rs)"
-          },
-          {
-            "abs_pt": 13.25,
-            "dy": -13.25,
+            "abs_pt": 30.95,
+            "dy": -30.95,
             "size": 7.2,
             "text": "    Section 80D \u2014 medical insurance"
           },
           {
-            "abs_pt": 13.25,
-            "dy": -13.25,
+            "abs_pt": 30.95,
+            "dy": -30.95,
             "size": 7.2,
             "text": "25,000.00"
           },
           {
-            "abs_pt": 12.85,
-            "dy": -12.85,
+            "abs_pt": 30.95,
+            "dy": -30.95,
+            "size": 7.4,
+            "text": "Particulars"
+          },
+          {
+            "abs_pt": 30.95,
+            "dy": -30.95,
+            "size": 7.4,
+            "text": "Amount (Rs)"
+          },
+          {
+            "abs_pt": 30.65,
+            "dy": -30.65,
             "size": 7.2,
             "text": "    Section 80CCD(1B) \u2014 national pension"
           },
           {
-            "abs_pt": 12.85,
-            "dy": -12.85,
+            "abs_pt": 30.65,
+            "dy": -30.65,
             "size": 7.2,
             "text": "50,000.00"
           },
           {
-            "abs_pt": 12.35,
-            "dy": -12.35,
+            "abs_pt": 30.25,
+            "dy": -30.25,
             "size": 7.2,
             "text": "    Section 80C \u2014 employees provident fu"
           },
           {
-            "abs_pt": 12.35,
-            "dy": -12.35,
+            "abs_pt": 30.25,
+            "dy": -30.25,
             "size": 7.2,
             "text": "1,50,000.00"
           },
           {
-            "abs_pt": 11.85,
-            "dy": -11.85,
+            "abs_pt": 29.95,
+            "dy": -29.95,
             "size": 7.2,
             "text": "Less: deductions under Chapter VI-A"
           },
           {
-            "abs_pt": 11.65,
-            "dy": -11.65,
-            "size": 7.4,
-            "text": "Less: tax deducted at source by employer"
-          },
-          {
-            "abs_pt": 11.65,
-            "dy": -11.65,
-            "size": 7.4,
-            "text": "3,60,000.00"
-          },
-          {
-            "abs_pt": 11.45,
-            "dy": -11.45,
+            "abs_pt": 29.55,
+            "dy": -29.55,
             "size": 7.2,
             "text": "Gross total income"
           },
           {
-            "abs_pt": 11.45,
-            "dy": -11.45,
+            "abs_pt": 29.55,
+            "dy": -29.55,
             "size": 7.2,
             "text": "27,20,600.00"
           },
           {
-            "abs_pt": 10.95,
-            "dy": -10.95,
+            "abs_pt": 29.25,
+            "dy": -29.25,
             "size": 7.2,
             "text": "    Income from other sources"
           },
           {
-            "abs_pt": 10.95,
-            "dy": -10.95,
+            "abs_pt": 29.25,
+            "dy": -29.25,
             "size": 7.2,
             "text": "61,000.00"
           },
           {
-            "abs_pt": 10.45,
-            "dy": -10.45,
+            "abs_pt": 28.85,
+            "dy": -28.85,
             "size": 7.2,
             "text": "    Dividend income"
           },
           {
-            "abs_pt": 10.45,
-            "dy": -10.45,
+            "abs_pt": 28.85,
+            "dy": -28.85,
             "size": 7.2,
             "text": "42,600.00"
           },
           {
-            "abs_pt": 10.05,
-            "dy": -10.05,
+            "abs_pt": 28.55,
+            "dy": -28.55,
             "size": 7.2,
             "text": "    Interest on savings accounts"
           },
           {
-            "abs_pt": 10.05,
-            "dy": -10.05,
+            "abs_pt": 28.55,
+            "dy": -28.55,
             "size": 7.2,
             "text": "18,400.00"
           },
           {
-            "abs_pt": 9.55,
-            "dy": -9.55,
+            "abs_pt": 28.35,
+            "dy": -28.35,
+            "size": 7.4,
+            "text": "Less: tax deducted at source by employer"
+          },
+          {
+            "abs_pt": 28.35,
+            "dy": -28.35,
+            "size": 7.4,
+            "text": "3,60,000.00"
+          },
+          {
+            "abs_pt": 28.15,
+            "dy": -28.15,
             "size": 7.2,
             "text": "Income from other sources"
           },
           {
-            "abs_pt": 9.05,
-            "dy": -9.05,
+            "abs_pt": 27.85,
+            "dy": -27.85,
             "size": 7.2,
             "text": "    Income from house property"
-          },
-          {
-            "abs_pt": 9.05,
-            "dy": -9.05,
-            "size": 7.2,
-            "text": "2,52,000.00"
-          },
-          {
-            "abs_pt": 8.55,
-            "dy": -8.55,
-            "size": 7.2,
-            "text": "    Less: standard deduction at 30 per c"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.8,
+      "render": 17.9,
       "ok": true
     },
     "25_invisible_text": {
@@ -536,5 +536,5 @@
   },
   "document": "itr-computation-with-slab-table",
   "source_file": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-u2k7zo_4/itr-computation-with-slab-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-_dr4hx2p/itr-computation-with-slab-table.pdf"
 }

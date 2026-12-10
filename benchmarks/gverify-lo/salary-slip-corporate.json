@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render": "/scratch/tmp/lo-one-cw1q9it1/salary-slip-corporate.pdf",
+  "render": "/scratch/tmp/lo-one-_tcr8rb4/salary-slip-corporate.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "53_embedded_faces",
     "59_shape_anchor"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -4.2,
-        "worst_dy": 68.8,
+        "worst_dy": 190.5,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -70,12 +70,24 @@
             "n_out": 140,
             "budget": 8,
             "every_run_out": false,
-            "worst_pt": 68.85,
-            "worst_over_tolerance": 26.58
+            "worst_pt": 190.47,
+            "worst_over_tolerance": 85.03
           }
         ],
         "n_out": 140,
         "out_runs": [
+          {
+            "abs_pt": 190.47,
+            "dy": -190.47,
+            "size": 6.4,
+            "text": "Meridian Textiles Ltd.  \u00b7  Salary slip O"
+          },
+          {
+            "abs_pt": 190.47,
+            "dy": -190.47,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
           {
             "abs_pt": 68.85,
             "dy": -68.85,
@@ -87,18 +99,6 @@
             "dy": -18.45,
             "size": 7.4,
             "text": "\u20b9"
-          },
-          {
-            "abs_pt": 7.47,
-            "dy": -7.47,
-            "size": 6.4,
-            "text": "Meridian Textiles Ltd.  \u00b7  Salary slip O"
-          },
-          {
-            "abs_pt": 7.47,
-            "dy": -7.47,
-            "size": 6.4,
-            "text": "Page 1 of 1"
           },
           {
             "abs_pt": 7.15,
@@ -536,5 +536,5 @@
   },
   "document": "salary-slip-corporate",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render_file": "/scratch/tmp/lo-one-cw1q9it1/salary-slip-corporate.pdf"
+  "render_file": "/scratch/tmp/lo-one-_tcr8rb4/salary-slip-corporate.pdf"
 }

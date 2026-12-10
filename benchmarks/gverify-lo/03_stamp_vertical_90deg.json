@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render": "/scratch/tmp/lo-one-hrgux8ts/03_stamp_vertical_90deg.pdf",
+  "render": "/scratch/tmp/lo-one-5zqk4jk2/03_stamp_vertical_90deg.pdf",
   "passed": 38,
   "total": 44,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,7 @@
       "ok": false,
       "detail": {
         "med_dy": 6.0,
-        "worst_dy": 6.7,
+        "worst_dy": 168.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -73,12 +73,24 @@
             "n_out": 85,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 6.66,
-            "worst_over_tolerance": 2.38
+            "worst_pt": 168.89,
+            "worst_over_tolerance": 60.32
           }
         ],
         "n_out": 85,
         "out_runs": [
+          {
+            "abs_pt": 168.89,
+            "dy": -168.89,
+            "size": 8.0,
+            "text": "Nagar Urban Co-operative Bank Ltd  \u2022  A/"
+          },
+          {
+            "abs_pt": 168.89,
+            "dy": -168.89,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 6.66,
             "dy": 6.66,
@@ -306,18 +318,6 @@
             "dy": 5.96,
             "size": 8.0,
             "text": "UPI/DR/BESCOM ELECTRICITY"
-          },
-          {
-            "abs_pt": 5.96,
-            "dy": 5.96,
-            "size": 8.0,
-            "text": "UPI"
-          },
-          {
-            "abs_pt": 5.96,
-            "dy": 5.96,
-            "size": 8.0,
-            "text": "2,840.00"
           }
         ]
       }
@@ -524,5 +524,5 @@
   },
   "document": "03_stamp_vertical_90deg",
   "source_file": "/scratch/work/p2w/corpus/03_stamp_vertical_90deg.pdf",
-  "render_file": "/scratch/tmp/lo-one-hrgux8ts/03_stamp_vertical_90deg.pdf"
+  "render_file": "/scratch/tmp/lo-one-5zqk4jk2/03_stamp_vertical_90deg.pdf"
 }

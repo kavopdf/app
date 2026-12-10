@@ -1,13 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render": "/scratch/tmp/lo-one-3xyxid7v/50_invoice_coloured_total_row.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-z7hc3c_3/50_invoice_coloured_total_row.pdf",
+  "passed": 39,
   "total": 42,
   "failed": [
+    "18_displacement",
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,17 +53,41 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.6,
-        "worst_dy": 3.7,
+        "med_dy": 0.0,
+        "worst_dy": 97.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 53,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 53,
+            "n_out": 4,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 97.49,
+            "worst_over_tolerance": 34.82
+          }
+        ],
+        "n_out": 4,
         "out_runs": [
+          {
+            "abs_pt": 97.49,
+            "dy": -97.49,
+            "size": 8.0,
+            "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
+          },
+          {
+            "abs_pt": 97.49,
+            "dy": -97.49,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 3.71,
             "dy": 3.71,
@@ -270,5 +295,5 @@
   },
   "document": "50_invoice_coloured_total_row",
   "source_file": "/scratch/work/p2w/corpus/50_invoice_coloured_total_row.pdf",
-  "render_file": "/scratch/tmp/lo-one-3xyxid7v/50_invoice_coloured_total_row.pdf"
+  "render_file": "/scratch/tmp/lo-one-z7hc3c_3/50_invoice_coloured_total_row.pdf"
 }

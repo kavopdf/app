@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render": "/scratch/tmp/lo-one-dq7hfhsx/purchase-order.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-pkd5n8qe/purchase-order.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 2.3,
+        "med_dy": -2.7,
+        "worst_dy": 102.3,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 106,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 106,
+            "n_out": 92,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 102.27,
+            "worst_over_tolerance": 45.66
+          }
+        ],
+        "n_out": 92,
+        "out_runs": [
+          {
+            "abs_pt": 102.27,
+            "dy": -102.27,
+            "size": 6.4,
+            "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
+          },
+          {
+            "abs_pt": 102.27,
+            "dy": -102.27,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 8.28,
+            "dy": -8.28,
+            "size": 6.8,
+            "text": "Purchase manager"
+          },
+          {
+            "abs_pt": 8.08,
+            "dy": -8.08,
+            "size": 7.2,
+            "text": "M. Sathe"
+          },
+          {
+            "abs_pt": 7.78,
+            "dy": -7.78,
+            "size": 7.0,
+            "text": "For Kastura Home Products Pvt. Ltd."
+          },
+          {
+            "abs_pt": 7.71,
+            "dy": -7.71,
+            "size": 6.8,
+            "text": "5.  Invoice must quote this purchase ord"
+          },
+          {
+            "abs_pt": 7.41,
+            "dy": -7.41,
+            "size": 6.8,
+            "text": "4.  Delay beyond the delivery date attra"
+          },
+          {
+            "abs_pt": 7.01,
+            "dy": -7.01,
+            "size": 6.8,
+            "text": "3.  Rejected material will be returned a"
+          },
+          {
+            "abs_pt": 6.71,
+            "dy": -6.71,
+            "size": 6.8,
+            "text": "2.  Each consignment must carry a test c"
+          },
+          {
+            "abs_pt": 6.31,
+            "dy": -6.31,
+            "size": 6.8,
+            "text": "1.  Goods must conform to the specificat"
+          },
+          {
+            "abs_pt": 6.21,
+            "dy": -6.21,
+            "size": 7.0,
+            "text": "Delivery: within 21 days of order"
+          },
+          {
+            "abs_pt": 6.01,
+            "dy": -6.01,
+            "size": 6.8,
+            "text": "Terms and conditions"
+          },
+          {
+            "abs_pt": 5.11,
+            "dy": -5.11,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Four Lakh Eighty"
+          },
+          {
+            "abs_pt": 4.61,
+            "dy": -4.61,
+            "size": 7.0,
+            "text": "GSTIN 27AAECS9911P1ZW  \u00b7  Contact: S. Pa"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 8.6,
+            "text": "Sahyadri Electricals Pvt. Ltd."
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": -3.91,
+            "size": 7.0,
+            "text": "Plot 9, MIDC Ambad, Nashik 422010, Mahar"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 6.4,
+            "text": "VENDOR"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.0,
+            "text": "Ship to: Chakan plant, Gat No. 214, Pune"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 6.8,
+            "text": "Valid until 17 November 2026"
+          },
+          {
+            "abs_pt": 3.61,
+            "dy": -3.61,
+            "size": 7.0,
+            "text": "Mode of transport: vendor to arrange, fr"
+          },
+          {
+            "abs_pt": 3.41,
+            "dy": -3.41,
+            "size": 6.8,
+            "text": "GSTIN 27AAGCK8821M1Z4  \u00b7  PAN AAGCK8821M"
+          },
+          {
+            "abs_pt": 3.41,
+            "dy": -3.41,
+            "size": 6.8,
+            "text": "Date 18 October 2026"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "3"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "KAS-EL-0201"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Copper lug 25 sq mm, crimping type"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "800"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "42.60"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "18"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "34,080.00"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "4"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "KAS-EL-0202"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Cable gland PG-16, nylon, IP68"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "1,200"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "36.40"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "18"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "43,680.00"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "5"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "KAS-EL-0301"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -119,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 3,
       "ok": true
     },
     "37_super_subscript": {
@@ -279,5 +534,5 @@
   },
   "document": "purchase-order",
   "source_file": "/scratch/work/p2w/corpus/purchase-order.pdf",
-  "render_file": "/scratch/tmp/lo-one-dq7hfhsx/purchase-order.pdf"
+  "render_file": "/scratch/tmp/lo-one-pkd5n8qe/purchase-order.pdf"
 }

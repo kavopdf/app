@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render": "/scratch/tmp/lo-one-cbkw3khe/75_merged_header_cell_three_columns.pdf",
+  "render": "/scratch/tmp/lo-one-yuve596s/75_merged_header_cell_three_columns.pdf",
   "passed": 43,
   "total": 47,
   "failed": [
@@ -9,7 +9,7 @@
     "64_table_span_across",
     "65_table_span_down"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,7 +58,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.3,
-        "worst_dy": 11.5,
+        "worst_dy": 82.8,
         "med_dx": 0.8,
         "bad_pages": [
           0
@@ -68,15 +68,27 @@
           {
             "page": 1,
             "runs": 51,
-            "n_out": 4,
+            "n_out": 6,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 11.51,
-            "worst_over_tolerance": 4.11
+            "worst_pt": 82.79,
+            "worst_over_tolerance": 29.57
           }
         ],
-        "n_out": 4,
+        "n_out": 6,
         "out_runs": [
+          {
+            "abs_pt": 82.79,
+            "dy": -82.79,
+            "size": 8.0,
+            "text": "BMTC  \u2022  Depot performance August 2025  "
+          },
+          {
+            "abs_pt": 82.79,
+            "dy": -82.79,
+            "size": 8.0,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 11.51,
             "dy": 11.51,
@@ -321,5 +333,5 @@
   },
   "document": "75_merged_header_cell_three_columns",
   "source_file": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
-  "render_file": "/scratch/tmp/lo-one-cbkw3khe/75_merged_header_cell_three_columns.pdf"
+  "render_file": "/scratch/tmp/lo-one-yuve596s/75_merged_header_cell_three_columns.pdf"
 }

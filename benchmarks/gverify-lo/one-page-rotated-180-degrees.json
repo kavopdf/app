@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-o720blpf/one-page-rotated-180-degrees.pdf",
+  "render": "/scratch/tmp/lo-one-lc_gbtfc/one-page-rotated-180-degrees.pdf",
   "passed": 41,
   "total": 47,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,17 +56,27 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
+      "render": 2,
       "ok": false,
       "detail": {
-        "med_dy": -1.7,
-        "worst_dy": 6.2,
+        "med_dy": -1.8,
+        "worst_dy": 91.3,
         "med_dx": 0.2,
         "bad_pages": [
+          0,
           1
         ],
         "runs_matched": 122,
         "pages": [
+          {
+            "page": 1,
+            "runs": 61,
+            "n_out": 2,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 91.27,
+            "worst_over_tolerance": 40.75
+          },
           {
             "page": 2,
             "runs": 61,
@@ -77,8 +87,20 @@
             "worst_over_tolerance": 2.41
           }
         ],
-        "n_out": 45,
+        "n_out": 47,
         "out_runs": [
+          {
+            "abs_pt": 91.27,
+            "dy": -91.27,
+            "size": 6.4,
+            "text": "IA/2026/07  \u00b7  page 1 of 2"
+          },
+          {
+            "abs_pt": 91.27,
+            "dy": -91.27,
+            "size": 6.4,
+            "text": "Page 1 of 2"
+          },
           {
             "abs_pt": 6.25,
             "dy": -6.25,
@@ -306,18 +328,6 @@
             "dy": -3.15,
             "size": 7.4,
             "text": "SOP-11.5"
-          },
-          {
-            "abs_pt": 3.15,
-            "dy": -3.15,
-            "size": 7.4,
-            "text": "Compliant"
-          },
-          {
-            "abs_pt": 3.15,
-            "dy": -3.15,
-            "size": 7.4,
-            "text": "OK"
           }
         ]
       }
@@ -539,5 +549,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-o720blpf/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-lc_gbtfc/one-page-rotated-180-degrees.pdf"
 }

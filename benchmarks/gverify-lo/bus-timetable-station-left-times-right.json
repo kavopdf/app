@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/tmp/lo-one-j_d6chve/bus-timetable-station-left-times-right.pdf",
+  "render": "/scratch/tmp/lo-one-u8ormrl2/bus-timetable-station-left-times-right.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.9,
-        "worst_dy": 2.9,
+        "worst_dy": 123.3,
         "med_dx": 0.0,
         "bad_pages": [
           0
@@ -65,16 +65,28 @@
           {
             "page": 1,
             "runs": 177,
-            "n_out": 69,
+            "n_out": 71,
             "budget": 9,
             "every_run_out": false,
-            "worst_pt": 2.89,
-            "worst_over_tolerance": 1.29
+            "worst_pt": 123.27,
+            "worst_over_tolerance": 53.36
           }
         ],
-        "n_out": 69,
+        "n_out": 71,
         "out_runs": [
           {
+            "abs_pt": 123.27,
+            "dy": -123.27,
+            "size": 6.6,
+            "text": "Times are indicative. Services are subje"
+          },
+          {
+            "abs_pt": 123.27,
+            "dy": -123.27,
+            "size": 7.0,
+            "text": "1"
+          },
+          {
             "abs_pt": 2.89,
             "dy": 2.89,
             "size": 8.2,
@@ -295,18 +307,6 @@
             "dy": 2.89,
             "size": 8.2,
             "text": "Semi-luxury  \u00b7  non-AC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 8.2,
-            "text": "Ordinary  \u00b7  via Satara"
           },
           {
             "abs_pt": 2.89,
@@ -509,5 +509,5 @@
   },
   "document": "bus-timetable-station-left-times-right",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-j_d6chve/bus-timetable-station-left-times-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-u8ormrl2/bus-timetable-station-left-times-right.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render": "/scratch/tmp/lo-one-eotsqhc_/42_table_coloured_header_alternating_rows.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-1kev9wej/42_table_coloured_header_alternating_rows.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 2.4,
+        "worst_dy": 81.7,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 61,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 61,
+            "n_out": 2,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 81.69,
+            "worst_over_tolerance": 29.18
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 81.69,
+            "dy": -81.69,
+            "size": 8.0,
+            "text": "BESCOM  \u2022  RR No. 4471 221 889  \u2022  Billi"
+          },
+          {
+            "abs_pt": 81.69,
+            "dy": -81.69,
+            "size": 8.0,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +281,5 @@
   },
   "document": "42_table_coloured_header_alternating_rows",
   "source_file": "/scratch/work/p2w/corpus/42_table_coloured_header_alternating_rows.pdf",
-  "render_file": "/scratch/tmp/lo-one-eotsqhc_/42_table_coloured_header_alternating_rows.pdf"
+  "render_file": "/scratch/tmp/lo-one-1kev9wej/42_table_coloured_header_alternating_rows.pdf"
 }

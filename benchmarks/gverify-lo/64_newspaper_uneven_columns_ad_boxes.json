@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render": "/scratch/tmp/lo-one-4wixdv7k/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-wp6su5tb/64_newspaper_uneven_columns_ad_boxes.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,41 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 1.0,
-        "worst_dy": 4.6,
+        "worst_dy": 5.5,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 77,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 77,
+            "n_out": 3,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 5.49,
+            "worst_over_tolerance": 2.09
+          }
+        ],
+        "n_out": 3,
         "out_runs": [
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 7.5,
+            "text": "The Tumakuru Times  \u2022  19 September 2025"
+          },
+          {
+            "abs_pt": 5.49,
+            "dy": -5.49,
+            "size": 7.5,
+            "text": "Page 1"
+          },
           {
             "abs_pt": 4.59,
             "dy": -4.59,
@@ -261,5 +287,5 @@
   },
   "document": "64_newspaper_uneven_columns_ad_boxes",
   "source_file": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
-  "render_file": "/scratch/tmp/lo-one-4wixdv7k/64_newspaper_uneven_columns_ad_boxes.pdf"
+  "render_file": "/scratch/tmp/lo-one-wp6su5tb/64_newspaper_uneven_columns_ad_boxes.pdf"
 }

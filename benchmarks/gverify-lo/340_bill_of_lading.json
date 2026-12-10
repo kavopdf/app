@@ -1,11 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
-  "render": "/scratch/tmp/lo-one-b6yu2tvh/340_bill_of_lading.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-_mwtl43a/340_bill_of_lading.pdf",
+  "passed": 39,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "23_line_pitch",
+    "59_shape_anchor"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,23 +53,276 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 0.6,
+        "med_dy": -9.1,
+        "worst_dy": 74.1,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 50,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 50,
+            "n_out": 50,
+            "budget": 3,
+            "every_run_out": true,
+            "worst_pt": 74.08,
+            "worst_over_tolerance": 32.56
+          }
+        ],
+        "n_out": 50,
+        "out_runs": [
+          {
+            "abs_pt": 74.08,
+            "dy": -74.08,
+            "size": 6.5,
+            "text": "SHJ202400871"
+          },
+          {
+            "abs_pt": 18.1,
+            "dy": -18.1,
+            "size": 7.0,
+            "text": "MV SAGAR RATNA / 042E"
+          },
+          {
+            "abs_pt": 18.1,
+            "dy": -18.1,
+            "size": 7.0,
+            "text": "NHAVA SHEVA"
+          },
+          {
+            "abs_pt": 18.1,
+            "dy": -18.1,
+            "size": 7.0,
+            "text": "COLOMBO"
+          },
+          {
+            "abs_pt": 16.9,
+            "dy": -16.9,
+            "size": 5.5,
+            "text": "VESSEL / VOYAGE"
+          },
+          {
+            "abs_pt": 16.9,
+            "dy": -16.9,
+            "size": 5.5,
+            "text": "PORT OF LOADING"
+          },
+          {
+            "abs_pt": 16.9,
+            "dy": -16.9,
+            "size": 5.5,
+            "text": "PORT OF DISCHARGE"
+          },
+          {
+            "abs_pt": 16.2,
+            "dy": -16.2,
+            "size": 7.0,
+            "text": "Bengaluru 560025, India"
+          },
+          {
+            "abs_pt": 15.4,
+            "dy": -15.4,
+            "size": 7.0,
+            "text": "14 Residency Road"
+          },
+          {
+            "abs_pt": 14.32,
+            "dy": -14.32,
+            "size": 6.0,
+            "text": "As agent only"
+          },
+          {
+            "abs_pt": 13.52,
+            "dy": -13.52,
+            "size": 7.0,
+            "text": "Pune, 18-03-2024"
+          },
+          {
+            "abs_pt": 13.52,
+            "dy": -13.52,
+            "size": 7.0,
+            "text": "Shreeji Logistics Pvt Ltd"
+          },
+          {
+            "abs_pt": 13.52,
+            "dy": -13.52,
+            "size": 7.0,
+            "text": "THREE (3)"
+          },
+          {
+            "abs_pt": 13.2,
+            "dy": -13.2,
+            "size": 7.0,
+            "text": "MERIDIAN CONSULTING PVT LTD"
+          },
+          {
+            "abs_pt": 13.2,
+            "dy": -13.2,
+            "size": 7.0,
+            "text": "SAME AS CONSIGNEE"
+          },
+          {
+            "abs_pt": 12.02,
+            "dy": -12.02,
+            "size": 5.5,
+            "text": "PLACE AND DATE OF ISSUE"
+          },
+          {
+            "abs_pt": 12.02,
+            "dy": -12.02,
+            "size": 5.5,
+            "text": "SIGNED FOR THE CARRIER"
+          },
+          {
+            "abs_pt": 12.02,
+            "dy": -12.02,
+            "size": 5.5,
+            "text": "NO. OF ORIGINALS"
+          },
+          {
+            "abs_pt": 12.0,
+            "dy": -12.0,
+            "size": 5.5,
+            "text": "CONSIGNEE"
+          },
+          {
+            "abs_pt": 12.0,
+            "dy": -12.0,
+            "size": 5.5,
+            "text": "NOTIFY PARTY"
+          },
+          {
+            "abs_pt": 11.3,
+            "dy": -11.3,
+            "size": 7.0,
+            "text": "Pune 410501, India"
+          },
+          {
+            "abs_pt": 11.3,
+            "dy": -11.3,
+            "size": 7.0,
+            "text": "Freight: PREPAID"
+          },
+          {
+            "abs_pt": 10.5,
+            "dy": -10.5,
+            "size": 7.0,
+            "text": "Plot 14, Chakan Industrial Area"
+          },
+          {
+            "abs_pt": 10.5,
+            "dy": -10.5,
+            "size": 7.0,
+            "text": "Booking: 447112  |  Date: 18-03-2024"
+          },
+          {
+            "abs_pt": 9.45,
+            "dy": -9.45,
+            "size": 6.5,
+            "text": "pages, whether written, printed or stamp"
+          },
+          {
+            "abs_pt": 8.77,
+            "dy": -8.77,
+            "size": 6.5,
+            "text": "surrendered duly endorsed in exchange fo"
+          },
+          {
+            "abs_pt": 8.3,
+            "dy": -8.3,
+            "size": 7.0,
+            "text": "SHREEJI LOGISTICS PVT LTD"
+          },
+          {
+            "abs_pt": 8.3,
+            "dy": -8.3,
+            "size": 7.0,
+            "text": "SHJ/2024/00871"
+          },
+          {
+            "abs_pt": 8.1,
+            "dy": -8.1,
+            "size": 6.5,
+            "text": "SHIPPED on board the vessel named above "
+          },
+          {
+            "abs_pt": 7.1,
+            "dy": -7.1,
+            "size": 5.5,
+            "text": "SHIPPER"
+          },
+          {
+            "abs_pt": 7.1,
+            "dy": -7.1,
+            "size": 5.5,
+            "text": "B/L NO."
+          },
+          {
+            "abs_pt": 6.9,
+            "dy": -6.9,
+            "size": 7.0,
+            "text": "Total: 12 packages  |  6,440.00 kg  |  2"
+          },
+          {
+            "abs_pt": 6.2,
+            "dy": -6.2,
+            "size": 11.0,
+            "text": "BILL OF LADING"
+          },
+          {
+            "abs_pt": 6.2,
+            "dy": -6.2,
+            "size": 9.0,
+            "text": "ORIGINAL"
+          },
+          {
+            "abs_pt": 6.2,
+            "dy": -6.2,
+            "size": 7.0,
+            "text": "Shreeji Logistics Pvt Ltd - NVOCC  |  B/"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": -4.3,
+            "size": 7.0,
+            "text": "SHJ/4471/9-12"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": -4.3,
+            "size": 7.0,
+            "text": "4 pallets"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": -4.3,
+            "size": 7.0,
+            "text": "Machine parts, non-hazardous"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": -4.3,
+            "size": 7.0,
+            "text": "2,180.00"
+          },
+          {
+            "abs_pt": 4.3,
+            "dy": -4.3,
+            "size": 7.0,
+            "text": "6.20"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 14.5,
-      "render": 14.2,
-      "ok": true
+      "render": 13.5,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 0,
@@ -230,8 +487,8 @@
     },
     "59_shape_anchor": {
       "source": 50,
-      "render": 50,
-      "ok": true
+      "render": 15,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +511,5 @@
   },
   "document": "340_bill_of_lading",
   "source_file": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
-  "render_file": "/scratch/tmp/lo-one-b6yu2tvh/340_bill_of_lading.pdf"
+  "render_file": "/scratch/tmp/lo-one-_mwtl43a/340_bill_of_lading.pdf"
 }

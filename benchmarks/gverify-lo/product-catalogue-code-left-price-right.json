@@ -1,11 +1,16 @@
 {
   "source": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
-  "render": "/scratch/tmp/lo-one-r3gzig7g/product-catalogue-code-left-price-right.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-wtq9ph6t/product-catalogue-code-left-price-right.pdf",
+  "passed": 38,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "23_line_pitch",
+    "26_text_overlap",
+    "47_margins"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,23 +54,276 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.0,
-        "worst_dy": 0.0,
+        "med_dy": -71.6,
+        "worst_dy": 629.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 126,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 126,
+            "n_out": 119,
+            "budget": 7,
+            "every_run_out": false,
+            "worst_pt": 629.51,
+            "worst_over_tolerance": 281.03
+          }
+        ],
+        "n_out": 119,
+        "out_runs": [
+          {
+            "abs_pt": 629.51,
+            "dy": -629.51,
+            "size": 6.4,
+            "text": "incl. GST"
+          },
+          {
+            "abs_pt": 627.91,
+            "dy": -627.91,
+            "size": 10.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 461.21,
+            "dy": -461.21,
+            "size": 6.4,
+            "text": "incl. GST"
+          },
+          {
+            "abs_pt": 459.71,
+            "dy": -459.71,
+            "size": 10.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 319.81,
+            "dy": -319.81,
+            "size": 6.4,
+            "text": "incl. GST"
+          },
+          {
+            "abs_pt": 291.41,
+            "dy": -291.41,
+            "size": 10.1,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 230.7,
+            "dy": -230.7,
+            "size": 6.8,
+            "text": "Vasudha Traders  \u00b7  Shop 12, Ranade Road"
+          },
+          {
+            "abs_pt": 224.01,
+            "dy": -224.01,
+            "size": 7.6,
+            "text": "Brass body, replaceable mesh"
+          },
+          {
+            "abs_pt": 219.81,
+            "dy": -219.81,
+            "size": 9.2,
+            "text": "Foot valve with strainer, 32 mm"
+          },
+          {
+            "abs_pt": 217.21,
+            "dy": -217.21,
+            "size": 8.2,
+            "text": "VDS-RP-FLT"
+          },
+          {
+            "abs_pt": 213.01,
+            "dy": -213.01,
+            "size": 7.6,
+            "text": "Run capacitor, with mounting clamp"
+          },
+          {
+            "abs_pt": 208.81,
+            "dy": -208.81,
+            "size": 9.2,
+            "text": "Capacitor, 36 MFD, 440 V"
+          },
+          {
+            "abs_pt": 206.21,
+            "dy": -206.21,
+            "size": 8.2,
+            "text": "VDS-RP-CAP"
+          },
+          {
+            "abs_pt": 202.01,
+            "dy": -202.01,
+            "size": 7.6,
+            "text": "Fits monoblock models, pair"
+          },
+          {
+            "abs_pt": 197.81,
+            "dy": -197.81,
+            "size": 9.2,
+            "text": "Bearing set, 6203 and 6204"
+          },
+          {
+            "abs_pt": 195.21,
+            "dy": -195.21,
+            "size": 8.2,
+            "text": "VDS-RP-BRG"
+          },
+          {
+            "abs_pt": 192.01,
+            "dy": -192.01,
+            "size": 7.6,
+            "text": "Per metre, PVC insulated"
+          },
+          {
+            "abs_pt": 191.01,
+            "dy": -191.01,
+            "size": 7.6,
+            "text": "Fits all monoblock models up to 1.5 HP"
+          },
+          {
+            "abs_pt": 186.81,
+            "dy": -186.81,
+            "size": 9.2,
+            "text": "Mechanical seal, 12 mm, carbon face"
+          },
+          {
+            "abs_pt": 184.21,
+            "dy": -184.21,
+            "size": 8.2,
+            "text": "VDS-RP-SEL"
+          },
+          {
+            "abs_pt": 180.01,
+            "dy": -180.01,
+            "size": 7.6,
+            "text": "Fits VDS-MP-100 and VDS-MP-150"
+          },
+          {
+            "abs_pt": 175.81,
+            "dy": -175.81,
+            "size": 9.2,
+            "text": "Impeller assembly, brass, 32 mm"
+          },
+          {
+            "abs_pt": 173.21,
+            "dy": -173.21,
+            "size": 8.2,
+            "text": "VDS-RP-IMP"
+          },
+          {
+            "abs_pt": 164.81,
+            "dy": -164.81,
+            "size": 9.2,
+            "text": "Submersible cable, 4.0 sq mm, 3 core"
+          },
+          {
+            "abs_pt": 162.21,
+            "dy": -162.21,
+            "size": 8.2,
+            "text": "VDS-CB-040"
+          },
+          {
+            "abs_pt": 153.81,
+            "dy": -153.81,
+            "size": 9.2,
+            "text": "Submersible cable, 2.5 sq mm, 3 core"
+          },
+          {
+            "abs_pt": 153.1,
+            "dy": -153.1,
+            "size": 6.8,
+            "text": "Page 1 of 4"
+          },
+          {
+            "abs_pt": 151.41,
+            "dy": -151.41,
+            "size": 6.4,
+            "text": "incl. GST"
+          },
+          {
+            "abs_pt": 151.21,
+            "dy": -151.21,
+            "size": 8.2,
+            "text": "VDS-CB-025"
+          },
+          {
+            "abs_pt": 147.01,
+            "dy": -147.01,
+            "size": 7.6,
+            "text": "IP54 enclosure, DOL / star-delta"
+          },
+          {
+            "abs_pt": 144.01,
+            "dy": -144.01,
+            "size": 11.0,
+            "text": "780"
+          },
+          {
+            "abs_pt": 142.81,
+            "dy": -142.81,
+            "size": 9.2,
+            "text": "Control panel, three phase, star-delta"
+          },
+          {
+            "abs_pt": 140.21,
+            "dy": -140.21,
+            "size": 8.2,
+            "text": "VDS-CT-300"
+          },
+          {
+            "abs_pt": 137.01,
+            "dy": -137.01,
+            "size": 11.0,
+            "text": "245"
+          },
+          {
+            "abs_pt": 136.01,
+            "dy": -136.01,
+            "size": 7.6,
+            "text": "IP54 enclosure, thermal overload"
+          },
+          {
+            "abs_pt": 135.01,
+            "dy": -135.01,
+            "size": 7.6,
+            "text": "Per metre, PVC insulated"
+          },
+          {
+            "abs_pt": 131.81,
+            "dy": -131.81,
+            "size": 9.2,
+            "text": "Control panel, single phase, with dry ru"
+          },
+          {
+            "abs_pt": 129.91,
+            "dy": -129.91,
+            "size": 11.0,
+            "text": "620"
+          },
+          {
+            "abs_pt": 129.21,
+            "dy": -129.21,
+            "size": 8.2,
+            "text": "VDS-CT-100"
+          },
+          {
+            "abs_pt": 125.01,
+            "dy": -125.01,
+            "size": 7.6,
+            "text": "Cast iron, 50 mm solids handling"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 11.0,
-      "render": 11.0,
-      "ok": true
+      "render": 8.4,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 0,
@@ -74,8 +332,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 40,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 40,
+        "anchored": 0
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -119,7 +382,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 20,
+      "render": 17,
       "ok": true
     },
     "37_super_subscript": {
@@ -152,7 +415,7 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 100,
+      "render": 98,
       "ok": true
     },
     "44_header_footer": {
@@ -172,8 +435,8 @@
     },
     "47_margins": {
       "source": 0.1,
-      "render": 0,
-      "ok": true
+      "render": 8,
+      "ok": false
     },
     "48_image_area": {
       "source": 0,
@@ -247,12 +510,18 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
+      "worst_unregistered": 8,
       "margin_bad": [],
-      "indent_bad": []
+      "indent_bad": [
+        {
+          "page": 1,
+          "unregistered": 8,
+          "worst_pt": 13.8
+        }
+      ]
     }
   },
   "document": "product-catalogue-code-left-price-right",
   "source_file": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-r3gzig7g/product-catalogue-code-left-price-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-wtq9ph6t/product-catalogue-code-left-price-right.pdf"
 }

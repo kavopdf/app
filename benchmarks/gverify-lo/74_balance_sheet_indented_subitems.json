@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
-  "render": "/scratch/tmp/lo-one-943mv57o/74_balance_sheet_indented_subitems.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-7otezcuc/74_balance_sheet_indented_subitems.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": -0.5,
-        "worst_dy": 2.4,
+        "worst_dy": 98.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 54,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 54,
+            "n_out": 2,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 98.49,
+            "worst_over_tolerance": 35.18
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 98.49,
+            "dy": -98.49,
+            "size": 8.0,
+            "text": "Kaveri Textiles  \u2022  Balance sheet 31-03-"
+          },
+          {
+            "abs_pt": 98.49,
+            "dy": -98.49,
+            "size": 8.0,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +281,5 @@
   },
   "document": "74_balance_sheet_indented_subitems",
   "source_file": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
-  "render_file": "/scratch/tmp/lo-one-943mv57o/74_balance_sheet_indented_subitems.pdf"
+  "render_file": "/scratch/tmp/lo-one-7otezcuc/74_balance_sheet_indented_subitems.pdf"
 }

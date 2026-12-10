@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
-  "render": "/scratch/tmp/lo-one-h2_f167y/salary-slip-factory-wages.pdf",
+  "render": "/scratch/tmp/lo-one-nei1mij5/salary-slip-factory-wages.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -4.0,
-        "worst_dy": 8.5,
+        "med_dy": -4.1,
+        "worst_dy": 167.6,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,254 +65,254 @@
           {
             "page": 1,
             "runs": 102,
-            "n_out": 61,
+            "n_out": 66,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 8.51,
-            "worst_over_tolerance": 3.78
+            "worst_pt": 167.57,
+            "worst_over_tolerance": 74.81
           }
         ],
-        "n_out": 61,
+        "n_out": 66,
         "out_runs": [
           {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 7.0,
-            "text": "Employer contribution: PF 1,425.00  \u00b7  E"
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 6.6,
-            "text": "This is a computer generated wage slip. "
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 7.0,
-            "text": "For Deccan Precision Works LLP"
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 7.2,
-            "text": "S. Kulkarni"
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 6.8,
-            "text": "HR and administration"
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 7.4,
-            "text": "Net wages payable"
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 7.4,
-            "text": "19,774.00"
-          },
-          {
-            "abs_pt": 8.51,
-            "dy": -8.51,
-            "size": 7.2,
-            "text": "Amount in words: Rupees Nineteen Thousan"
-          },
-          {
-            "abs_pt": 8.47,
-            "dy": -8.47,
+            "abs_pt": 167.57,
+            "dy": -167.57,
             "size": 6.4,
             "text": "Deccan Precision Works LLP  \u00b7  Wage slip"
           },
           {
-            "abs_pt": 8.47,
-            "dy": -8.47,
+            "abs_pt": 167.57,
+            "dy": -167.57,
             "size": 6.4,
             "text": "Page 1 of 1"
           },
           {
-            "abs_pt": 8.01,
-            "dy": -8.01,
+            "abs_pt": 10.91,
+            "dy": -10.91,
+            "size": 6.8,
+            "text": "HR and administration"
+          },
+          {
+            "abs_pt": 10.61,
+            "dy": -10.61,
+            "size": 7.2,
+            "text": "S. Kulkarni"
+          },
+          {
+            "abs_pt": 10.41,
+            "dy": -10.41,
+            "size": 7.0,
+            "text": "For Deccan Precision Works LLP"
+          },
+          {
+            "abs_pt": 10.31,
+            "dy": -10.31,
+            "size": 6.6,
+            "text": "This is a computer generated wage slip. "
+          },
+          {
+            "abs_pt": 10.21,
+            "dy": -10.21,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Nineteen Thousan"
+          },
+          {
+            "abs_pt": 10.21,
+            "dy": -10.21,
+            "size": 7.0,
+            "text": "Employer contribution: PF 1,425.00  \u00b7  E"
+          },
+          {
+            "abs_pt": 8.61,
+            "dy": -8.61,
+            "size": 7.4,
+            "text": "Net wages payable"
+          },
+          {
+            "abs_pt": 8.61,
+            "dy": -8.61,
+            "size": 7.4,
+            "text": "19,774.00"
+          },
+          {
+            "abs_pt": 8.11,
+            "dy": -8.11,
             "size": 7.4,
             "text": "Gross wages"
           },
           {
-            "abs_pt": 8.01,
-            "dy": -8.01,
+            "abs_pt": 8.11,
+            "dy": -8.11,
             "size": 7.4,
             "text": "24,078.00"
           },
           {
-            "abs_pt": 8.01,
-            "dy": -8.01,
+            "abs_pt": 8.11,
+            "dy": -8.11,
             "size": 7.4,
             "text": "Total deductions"
           },
           {
-            "abs_pt": 8.01,
-            "dy": -8.01,
+            "abs_pt": 8.11,
+            "dy": -8.11,
             "size": 7.4,
             "text": "4,304.00"
           },
           {
-            "abs_pt": 7.51,
-            "dy": -7.51,
+            "abs_pt": 7.61,
+            "dy": -7.61,
             "size": 7.4,
             "text": "Rejection penalty"
           },
           {
-            "abs_pt": 7.51,
-            "dy": -7.51,
+            "abs_pt": 7.61,
+            "dy": -7.61,
             "size": 7.4,
             "text": "-117.00"
           },
           {
-            "abs_pt": 7.01,
-            "dy": -7.01,
+            "abs_pt": 7.11,
+            "dy": -7.11,
             "size": 7.4,
             "text": "Production incentive"
           },
           {
-            "abs_pt": 7.01,
-            "dy": -7.01,
+            "abs_pt": 7.11,
+            "dy": -7.11,
             "size": 7.4,
             "text": "2,294.00"
           },
           {
-            "abs_pt": 7.01,
-            "dy": -7.01,
+            "abs_pt": 7.11,
+            "dy": -7.11,
             "size": 7.4,
             "text": "Advance recovery"
           },
           {
-            "abs_pt": 7.01,
-            "dy": -7.01,
+            "abs_pt": 7.11,
+            "dy": -7.11,
             "size": 7.4,
             "text": "2,000.00"
           },
           {
-            "abs_pt": 6.51,
-            "dy": -6.51,
+            "abs_pt": 6.61,
+            "dy": -6.61,
             "size": 7.4,
             "text": "Night shift allowance"
           },
           {
-            "abs_pt": 6.51,
-            "dy": -6.51,
+            "abs_pt": 6.61,
+            "dy": -6.61,
             "size": 7.4,
             "text": "825.00"
           },
           {
-            "abs_pt": 6.51,
-            "dy": -6.51,
+            "abs_pt": 6.61,
+            "dy": -6.61,
             "size": 7.4,
             "text": "Canteen"
           },
           {
-            "abs_pt": 6.51,
-            "dy": -6.51,
+            "abs_pt": 6.61,
+            "dy": -6.61,
             "size": 7.4,
             "text": "480.00"
           },
           {
-            "abs_pt": 6.01,
-            "dy": -6.01,
+            "abs_pt": 6.11,
+            "dy": -6.11,
             "size": 7.4,
             "text": "Overtime"
           },
           {
-            "abs_pt": 6.01,
-            "dy": -6.01,
+            "abs_pt": 6.11,
+            "dy": -6.11,
             "size": 7.4,
             "text": "2,081.00"
           },
           {
-            "abs_pt": 6.01,
-            "dy": -6.01,
+            "abs_pt": 6.11,
+            "dy": -6.11,
             "size": 7.4,
             "text": "Labour welfare fund"
           },
           {
-            "abs_pt": 6.01,
-            "dy": -6.01,
+            "abs_pt": 6.11,
+            "dy": -6.11,
             "size": 7.4,
             "text": "25.00"
           },
           {
-            "abs_pt": 5.51,
-            "dy": -5.51,
+            "abs_pt": 5.91,
+            "dy": -5.91,
+            "size": 7.0,
+            "text": "Table 2. Earnings and deductions"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
             "size": 7.4,
             "text": "House rent allowance"
           },
           {
-            "abs_pt": 5.51,
-            "dy": -5.51,
+            "abs_pt": 5.61,
+            "dy": -5.61,
             "size": 7.4,
             "text": "2,375.00"
           },
           {
-            "abs_pt": 5.51,
-            "dy": -5.51,
+            "abs_pt": 5.61,
+            "dy": -5.61,
             "size": 7.4,
             "text": "Professional tax"
           },
           {
-            "abs_pt": 5.51,
-            "dy": -5.51,
+            "abs_pt": 5.61,
+            "dy": -5.61,
             "size": 7.4,
             "text": "200.00"
           },
           {
-            "abs_pt": 5.01,
-            "dy": -5.01,
+            "abs_pt": 5.11,
+            "dy": -5.11,
             "size": 7.4,
             "text": "Dearness allowance"
           },
           {
-            "abs_pt": 5.01,
-            "dy": -5.01,
+            "abs_pt": 5.11,
+            "dy": -5.11,
             "size": 7.4,
             "text": "4,745.00"
           },
           {
-            "abs_pt": 5.01,
-            "dy": -5.01,
+            "abs_pt": 5.11,
+            "dy": -5.11,
             "size": 7.4,
             "text": "ESI (0.75%)"
           },
           {
-            "abs_pt": 5.01,
-            "dy": -5.01,
+            "abs_pt": 5.11,
+            "dy": -5.11,
             "size": 7.4,
             "text": "174.00"
           },
           {
-            "abs_pt": 4.51,
-            "dy": -4.51,
+            "abs_pt": 4.61,
+            "dy": -4.61,
             "size": 7.2,
             "text": "Rejection penalty (pieces)"
           },
           {
-            "abs_pt": 4.51,
-            "dy": -4.51,
+            "abs_pt": 4.61,
+            "dy": -4.61,
             "size": 7.2,
             "text": "18"
           },
           {
-            "abs_pt": 4.51,
-            "dy": -4.51,
+            "abs_pt": 4.61,
+            "dy": -4.61,
             "size": 7.2,
             "text": "(6.50)"
-          },
-          {
-            "abs_pt": 4.51,
-            "dy": -4.51,
-            "size": 7.2,
-            "text": "(117.00)"
           }
         ]
       }
@@ -374,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -534,5 +534,5 @@
   },
   "document": "salary-slip-factory-wages",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
-  "render_file": "/scratch/tmp/lo-one-h2_f167y/salary-slip-factory-wages.pdf"
+  "render_file": "/scratch/tmp/lo-one-nei1mij5/salary-slip-factory-wages.pdf"
 }

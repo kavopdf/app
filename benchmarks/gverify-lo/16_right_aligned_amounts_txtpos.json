@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-28jyawg_/16_right_aligned_amounts_txtpos.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-vxx44afo/16_right_aligned_amounts_txtpos.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 2.0,
-        "worst_dy": 2.4,
+        "worst_dy": 131.5,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 64,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 64,
+            "n_out": 2,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 131.49,
+            "worst_over_tolerance": 46.96
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 131.49,
+            "dy": -131.49,
+            "size": 8.0,
+            "text": "Sri Lakshmi Fabrics  \u2022  Ledger 2025-26 Q"
+          },
+          {
+            "abs_pt": 131.49,
+            "dy": -131.49,
+            "size": 8.0,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +281,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-28jyawg_/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-vxx44afo/16_right_aligned_amounts_txtpos.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render": "/scratch/tmp/lo-one-kug6_fzk/73_marksheet_subject_marks_grade.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-hdwuiypd/73_marksheet_subject_marks_grade.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,17 +51,42 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 2.9,
+        "worst_dy": 91.6,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 64,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 64,
+            "n_out": 2,
+            "budget": 4,
+            "every_run_out": false,
+            "worst_pt": 91.59,
+            "worst_over_tolerance": 32.71
+          }
+        ],
+        "n_out": 2,
+        "out_runs": [
+          {
+            "abs_pt": 91.59,
+            "dy": -91.59,
+            "size": 8.0,
+            "text": "KSOU  \u2022  Statement of marks  \u2022  June 202"
+          },
+          {
+            "abs_pt": 91.59,
+            "dy": -91.59,
+            "size": 8.0,
+            "text": "Page 1"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -254,5 +281,5 @@
   },
   "document": "73_marksheet_subject_marks_grade",
   "source_file": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
-  "render_file": "/scratch/tmp/lo-one-kug6_fzk/73_marksheet_subject_marks_grade.pdf"
+  "render_file": "/scratch/tmp/lo-one-hdwuiypd/73_marksheet_subject_marks_grade.pdf"
 }

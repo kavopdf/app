@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render": "/scratch/tmp/lo-one-27f0lly8/price-list-2col-dense-right-aligned.pdf",
-  "passed": 41,
+  "render": "/scratch/tmp/lo-one-qc3wc5p_/price-list-2col-dense-right-aligned.pdf",
+  "passed": 40,
   "total": 42,
   "failed": [
+    "18_displacement",
     "46_text_crossing_rule"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,26 +52,38 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": -1.3,
-        "worst_dy": 2.9,
+        "worst_dy": 57.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 253,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 253,
+            "n_out": 9,
+            "budget": 13,
+            "every_run_out": false,
+            "worst_pt": 57.3,
+            "worst_over_tolerance": 24.08
+          }
+        ],
+        "n_out": 9,
         "out_runs": [
           {
-            "abs_pt": 2.9,
-            "dy": -2.9,
+            "abs_pt": 57.3,
+            "dy": -57.3,
             "size": 6.8,
             "text": "Terms: payment 15 days from invoice  \u00b7  "
           },
           {
-            "abs_pt": 2.9,
-            "dy": -2.9,
+            "abs_pt": 57.3,
+            "dy": -57.3,
             "size": 6.8,
             "text": "Page 1 of 1"
           },
@@ -176,7 +189,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -311,5 +324,5 @@
   },
   "document": "price-list-2col-dense-right-aligned",
   "source_file": "/scratch/work/p2w/corpus/price-list-2col-dense-right-aligned.pdf",
-  "render_file": "/scratch/tmp/lo-one-27f0lly8/price-list-2col-dense-right-aligned.pdf"
+  "render_file": "/scratch/tmp/lo-one-qc3wc5p_/price-list-2col-dense-right-aligned.pdf"
 }

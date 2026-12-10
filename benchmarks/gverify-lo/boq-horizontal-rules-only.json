@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render": "/scratch/tmp/lo-one-8duoivsg/boq-horizontal-rules-only.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-nr24g7at/boq-horizontal-rules-only.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "23_line_pitch"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,23 +52,276 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.0,
+        "med_dy": -42.1,
+        "worst_dy": 219.4,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 152,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 152,
+            "n_out": 151,
+            "budget": 8,
+            "every_run_out": false,
+            "worst_pt": 219.38,
+            "worst_over_tolerance": 89.54
+          }
+        ],
+        "n_out": 151,
+        "out_runs": [
+          {
+            "abs_pt": 219.38,
+            "dy": -219.38,
+            "size": 7.0,
+            "text": "Rmt"
+          },
+          {
+            "abs_pt": 168.88,
+            "dy": -168.88,
+            "size": 7.0,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 152.88,
+            "dy": -152.88,
+            "size": 7.0,
+            "text": "6,280.00"
+          },
+          {
+            "abs_pt": 147.78,
+            "dy": -147.78,
+            "size": 7.0,
+            "text": "Sqm"
+          },
+          {
+            "abs_pt": 134.48,
+            "dy": -134.48,
+            "size": 7.0,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 126.67,
+            "dy": -126.67,
+            "size": 6.4,
+            "text": "Tender PWD/2026/118  \u00b7  Schedule B"
+          },
+          {
+            "abs_pt": 126.67,
+            "dy": -126.67,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 113.28,
+            "dy": -113.28,
+            "size": 7.0,
+            "text": "680"
+          },
+          {
+            "abs_pt": 99.18,
+            "dy": -99.18,
+            "size": 7.0,
+            "text": "Cu.m"
+          },
+          {
+            "abs_pt": 81.98,
+            "dy": -81.98,
+            "size": 7.0,
+            "text": "Signature of bidder: ___________________"
+          },
+          {
+            "abs_pt": 80.18,
+            "dy": -80.18,
+            "size": 7.2,
+            "text": "Total in words: Rupees Forty Lakh Sevent"
+          },
+          {
+            "abs_pt": 77.28,
+            "dy": -77.28,
+            "size": 7.0,
+            "text": "Total of schedule B"
+          },
+          {
+            "abs_pt": 77.28,
+            "dy": -77.28,
+            "size": 7.0,
+            "text": "40,75,170.00"
+          },
+          {
+            "abs_pt": 74.98,
+            "dy": -74.98,
+            "size": 7.0,
+            "text": "E.3"
+          },
+          {
+            "abs_pt": 74.98,
+            "dy": -74.98,
+            "size": 7.0,
+            "text": "CPVC water supply line, 25 mm, including"
+          },
+          {
+            "abs_pt": 74.98,
+            "dy": -74.98,
+            "size": 7.0,
+            "text": "210"
+          },
+          {
+            "abs_pt": 74.98,
+            "dy": -74.98,
+            "size": 7.0,
+            "text": "385.00"
+          },
+          {
+            "abs_pt": 74.98,
+            "dy": -74.98,
+            "size": 7.0,
+            "text": "80,850.00"
+          },
+          {
+            "abs_pt": 72.58,
+            "dy": -72.58,
+            "size": 7.0,
+            "text": "E.2"
+          },
+          {
+            "abs_pt": 72.58,
+            "dy": -72.58,
+            "size": 7.0,
+            "text": "Wash basin with pedestal, CP fittings, 5"
+          },
+          {
+            "abs_pt": 72.58,
+            "dy": -72.58,
+            "size": 7.0,
+            "text": "14"
+          },
+          {
+            "abs_pt": 72.58,
+            "dy": -72.58,
+            "size": 7.0,
+            "text": "87,920.00"
+          },
+          {
+            "abs_pt": 70.28,
+            "dy": -70.28,
+            "size": 7.0,
+            "text": "E.1"
+          },
+          {
+            "abs_pt": 70.28,
+            "dy": -70.28,
+            "size": 7.0,
+            "text": "Providing and fixing EWC with flush tank"
+          },
+          {
+            "abs_pt": 70.28,
+            "dy": -70.28,
+            "size": 7.0,
+            "text": "12"
+          },
+          {
+            "abs_pt": 70.28,
+            "dy": -70.28,
+            "size": 7.0,
+            "text": "9,450.00"
+          },
+          {
+            "abs_pt": 70.28,
+            "dy": -70.28,
+            "size": 7.0,
+            "text": "1,13,400.00"
+          },
+          {
+            "abs_pt": 67.88,
+            "dy": -67.88,
+            "size": 7.0,
+            "text": "E"
+          },
+          {
+            "abs_pt": 67.88,
+            "dy": -67.88,
+            "size": 7.0,
+            "text": "Sanitary and plumbing"
+          },
+          {
+            "abs_pt": 65.58,
+            "dy": -65.58,
+            "size": 7.0,
+            "text": "D.4"
+          },
+          {
+            "abs_pt": 65.58,
+            "dy": -65.58,
+            "size": 7.0,
+            "text": "Distribution board, 8 way, with MCBs and"
+          },
+          {
+            "abs_pt": 65.58,
+            "dy": -65.58,
+            "size": 7.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 65.58,
+            "dy": -65.58,
+            "size": 7.0,
+            "text": "8,450.00"
+          },
+          {
+            "abs_pt": 65.58,
+            "dy": -65.58,
+            "size": 7.0,
+            "text": "50,700.00"
+          },
+          {
+            "abs_pt": 63.18,
+            "dy": -63.18,
+            "size": 7.0,
+            "text": "D.3"
+          },
+          {
+            "abs_pt": 63.18,
+            "dy": -63.18,
+            "size": 7.0,
+            "text": "Copper armoured cable, 4 core, 16 sq mm,"
+          },
+          {
+            "abs_pt": 63.18,
+            "dy": -63.18,
+            "size": 7.0,
+            "text": "320"
+          },
+          {
+            "abs_pt": 63.18,
+            "dy": -63.18,
+            "size": 7.0,
+            "text": "745.00"
+          },
+          {
+            "abs_pt": 63.18,
+            "dy": -63.18,
+            "size": 7.0,
+            "text": "2,38,400.00"
+          },
+          {
+            "abs_pt": 60.88,
+            "dy": -60.88,
+            "size": 7.0,
+            "text": "D.2"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 18.4,
-      "ok": true
+      "render": 16.1,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 0,
@@ -119,7 +375,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 35,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +510,5 @@
   },
   "document": "boq-horizontal-rules-only",
   "source_file": "/scratch/work/p2w/corpus/boq-horizontal-rules-only.pdf",
-  "render_file": "/scratch/tmp/lo-one-8duoivsg/boq-horizontal-rules-only.pdf"
+  "render_file": "/scratch/tmp/lo-one-nr24g7at/boq-horizontal-rules-only.pdf"
 }

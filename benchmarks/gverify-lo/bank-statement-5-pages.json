@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render": "/scratch/tmp/lo-one-ly7buuqm/bank-statement-5-pages.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-jjqr6cie/bank-statement-5-pages.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "18_displacement"
+    "18_displacement",
+    "44_header_footer"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.3,
-        "worst_dy": 7.1,
+        "worst_dy": 192.3,
         "med_dx": 0.6,
         "bad_pages": [
           0,
@@ -72,8 +73,8 @@
             "n_out": 4,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 7.07,
-            "worst_over_tolerance": 3.16
+            "worst_pt": 192.27,
+            "worst_over_tolerance": 85.83
           },
           {
             "page": 2,
@@ -81,8 +82,8 @@
             "n_out": 4,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 7.07,
-            "worst_over_tolerance": 3.16
+            "worst_pt": 192.27,
+            "worst_over_tolerance": 85.83
           },
           {
             "page": 3,
@@ -90,8 +91,8 @@
             "n_out": 4,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 7.07,
-            "worst_over_tolerance": 3.16
+            "worst_pt": 192.27,
+            "worst_over_tolerance": 85.83
           },
           {
             "page": 4,
@@ -99,8 +100,8 @@
             "n_out": 4,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 7.07,
-            "worst_over_tolerance": 3.16
+            "worst_pt": 192.27,
+            "worst_over_tolerance": 85.83
           },
           {
             "page": 5,
@@ -108,69 +109,69 @@
             "n_out": 4,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 7.07,
-            "worst_over_tolerance": 3.16
+            "worst_pt": 192.27,
+            "worst_over_tolerance": 85.83
           }
         ],
         "n_out": 20,
         "out_runs": [
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "Page 1 of 5"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "Page 2 of 5"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "Page 3 of 5"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "Page 4 of 5"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
           },
           {
-            "abs_pt": 7.07,
-            "dy": -7.07,
+            "abs_pt": 192.27,
+            "dy": -192.27,
             "size": 6.4,
             "text": "Page 5 of 5"
           },
@@ -332,8 +333,8 @@
     },
     "44_header_footer": {
       "source": 55,
-      "render": 55,
-      "ok": true
+      "render": 45,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -454,5 +455,5 @@
   },
   "document": "bank-statement-5-pages",
   "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
-  "render_file": "/scratch/tmp/lo-one-ly7buuqm/bank-statement-5-pages.pdf"
+  "render_file": "/scratch/tmp/lo-one-jjqr6cie/bank-statement-5-pages.pdf"
 }

@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/form16-part-b.pdf",
-  "render": "/scratch/tmp/lo-one-lce8j1o0/form16-part-b.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-j8leri31/form16-part-b.pdf",
+  "passed": 45,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "44_header_footer"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,17 +52,106 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 2,
+      "ok": false,
       "detail": {
-        "med_dy": 0.5,
-        "worst_dy": 2.0,
+        "med_dy": -1.4,
+        "worst_dy": 131.0,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1
+        ],
         "runs_matched": 114,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 54,
+            "n_out": 9,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 130.97,
+            "worst_over_tolerance": 58.47
+          },
+          {
+            "page": 2,
+            "runs": 60,
+            "n_out": 2,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 121.47,
+            "worst_over_tolerance": 54.23
+          }
+        ],
+        "n_out": 11,
+        "out_runs": [
+          {
+            "abs_pt": 130.97,
+            "dy": -130.97,
+            "size": 6.4,
+            "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
+          },
+          {
+            "abs_pt": 130.97,
+            "dy": -130.97,
+            "size": 6.4,
+            "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 121.47,
+            "dy": -121.47,
+            "size": 6.4,
+            "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
+          },
+          {
+            "abs_pt": 121.47,
+            "dy": -121.47,
+            "size": 6.4,
+            "text": "Page 2 of 2"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.0,
+            "text": "Period: 01.04.2025 to 31.03.2026"
+          },
+          {
+            "abs_pt": 3.41,
+            "dy": -3.41,
+            "size": 8.4,
+            "text": "Sandeep Kulkarni"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.0,
+            "text": "Flat 402, Shree Residency, Chakan, Pune "
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.0,
+            "text": "PAN: AKPPK4421L  \u00b7  Employee code NPI-20"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.0,
+            "text": "Table 1. Details of salary paid and dedu"
+          },
+          {
+            "abs_pt": 2.61,
+            "dy": -2.61,
+            "size": 7.0,
+            "text": "TAN: PNEN04412B  \u00b7  PAN: AABCN4455K"
+          },
+          {
+            "abs_pt": 2.61,
+            "dy": -2.61,
+            "size": 6.6,
+            "text": "Name and address of the employee"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,7 +166,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -157,8 +249,8 @@
     },
     "44_header_footer": {
       "source": 12,
-      "render": 12,
-      "ok": true
+      "render": 9,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -279,5 +371,5 @@
   },
   "document": "form16-part-b",
   "source_file": "/scratch/work/p2w/corpus/form16-part-b.pdf",
-  "render_file": "/scratch/tmp/lo-one-lce8j1o0/form16-part-b.pdf"
+  "render_file": "/scratch/tmp/lo-one-j8leri31/form16-part-b.pdf"
 }

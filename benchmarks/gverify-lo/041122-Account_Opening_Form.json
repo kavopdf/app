@@ -1,7 +1,7 @@
 {
   "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render": "/scratch/tmp/lo-one-b8tw2grd/041122-Account_Opening_Form.pdf",
-  "passed": 27,
+  "render": "/scratch/tmp/lo-one-b91qz1cf/041122-Account_Opening_Form.pdf",
+  "passed": 25,
   "total": 47,
   "failed": [
     "01_page_count",
@@ -11,6 +11,8 @@
     "14_filled_shapes",
     "17_matched_runs",
     "18_displacement",
+    "23_line_pitch",
+    "25_invisible_text",
     "34a_span_size_match",
     "37_super_subscript",
     "42_justification_edges",
@@ -25,7 +27,7 @@
     "65_table_span_down",
     "66_table_cell_width"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,45 +67,47 @@
     },
     "17_matched_runs": {
       "source": 1344,
-      "render": 815,
+      "render": 792,
       "ok": false
     },
     "18_displacement": {
       "source": 0,
-      "render": 7,
+      "render": 9,
       "ok": false,
       "detail": {
-        "med_dy": 1.7,
-        "worst_dy": 583.9,
+        "med_dy": -152.3,
+        "worst_dy": 825.8,
         "med_dx": 0.1,
         "bad_pages": [
           0,
           1,
           2,
           3,
+          4,
+          5,
           6,
           7,
           8
         ],
-        "runs_matched": 815,
+        "runs_matched": 792,
         "pages": [
           {
             "page": 1,
-            "runs": 247,
-            "n_out": 146,
-            "budget": 13,
-            "every_run_out": false,
-            "worst_pt": 6.13,
-            "worst_over_tolerance": 2.92
+            "runs": 230,
+            "n_out": 230,
+            "budget": 12,
+            "every_run_out": true,
+            "worst_pt": 577.07,
+            "worst_over_tolerance": 263.78
           },
           {
             "page": 2,
             "runs": 108,
-            "n_out": 41,
+            "n_out": 66,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 5.09,
-            "worst_over_tolerance": 2.42
+            "worst_pt": 140.85,
+            "worst_over_tolerance": 67.07
           },
           {
             "page": 3,
@@ -116,12 +120,30 @@
           },
           {
             "page": 4,
-            "runs": 129,
-            "n_out": 69,
+            "runs": 128,
+            "n_out": 128,
             "budget": 7,
-            "every_run_out": false,
-            "worst_pt": 88.86,
-            "worst_over_tolerance": 42.31
+            "every_run_out": true,
+            "worst_pt": 527.77,
+            "worst_over_tolerance": 244.44
+          },
+          {
+            "page": 5,
+            "runs": 75,
+            "n_out": 75,
+            "budget": 4,
+            "every_run_out": true,
+            "worst_pt": 825.77,
+            "worst_over_tolerance": 356.67
+          },
+          {
+            "page": 6,
+            "runs": 76,
+            "n_out": 76,
+            "budget": 4,
+            "every_run_out": true,
+            "worst_pt": 734.15,
+            "worst_over_tolerance": 274.06
           },
           {
             "page": 7,
@@ -147,264 +169,264 @@
             "n_out": 2,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 583.85,
-            "worst_over_tolerance": 166.81
+            "worst_pt": 583.45,
+            "worst_over_tolerance": 166.7
           }
         ],
-        "n_out": 401,
+        "n_out": 720,
         "out_runs": [
           {
-            "abs_pt": 583.85,
-            "dy": -583.85,
+            "abs_pt": 825.77,
+            "dy": -825.77,
+            "size": 10.0,
+            "text": "5"
+          },
+          {
+            "abs_pt": 811.42,
+            "dy": -811.42,
+            "size": 6.5,
+            "text": "Registration No. "
+          },
+          {
+            "abs_pt": 811.42,
+            "dy": -811.42,
+            "size": 6.5,
+            "text": "Signature of Bank O"
+          },
+          {
+            "abs_pt": 793.91,
+            "dy": -793.91,
+            "size": 6.5,
+            "text": "With respect to your Account Number "
+          },
+          {
+            "abs_pt": 776.31,
+            "dy": -776.31,
+            "size": 6.5,
+            "text": "Name of the Nominee....................."
+          },
+          {
+            "abs_pt": 776.31,
+            "dy": -776.31,
+            "size": 6.5,
+            "text": "Yours faithfully"
+          },
+          {
+            "abs_pt": 758.81,
+            "dy": -758.81,
+            "size": 6.5,
+            "text": "We acknowledge receipt of nomination mad"
+          },
+          {
+            "abs_pt": 745.04,
+            "dy": -745.04,
+            "size": 8.0,
+            "text": "ACKNOWLEDGEMENT DA-1"
+          },
+          {
+            "abs_pt": 734.15,
+            "dy": -734.15,
+            "size": 10.0,
+            "text": "6"
+          },
+          {
+            "abs_pt": 693.25,
+            "dy": -693.25,
+            "size": 6.0,
+            "text": "(Signature of the Applicants/Thumb impre"
+          },
+          {
+            "abs_pt": 693.25,
+            "dy": -693.25,
+            "size": 6.0,
+            "text": "(Signature of the Applicants/Thumb impre"
+          },
+          {
+            "abs_pt": 649.62,
+            "dy": -649.62,
+            "size": 6.5,
+            "text": "26. "
+          },
+          {
+            "abs_pt": 649.62,
+            "dy": -649.62,
+            "size": 6.5,
+            "text": "                         27.  I acknowle"
+          },
+          {
+            "abs_pt": 649.52,
+            "dy": -649.52,
+            "size": 6.5,
+            "text": "I/We con"
+          },
+          {
+            "abs_pt": 640.61,
+            "dy": -640.61,
+            "size": 6.5,
+            "text": "cheque book would be issued.,closure of "
+          },
+          {
+            "abs_pt": 631.71,
+            "dy": -631.71,
+            "size": 6.5,
+            "text": "25. "
+          },
+          {
+            "abs_pt": 631.71,
+            "dy": -631.71,
+            "size": 6.5,
+            "text": "I understand that in the event of failed"
+          },
+          {
+            "abs_pt": 623.49,
+            "dy": -623.49,
+            "size": 6.5,
+            "text": "v. ATM Card or ATM-cum-Debit Card"
+          },
+          {
+            "abs_pt": 622.81,
+            "dy": -622.81,
+            "size": 6.5,
+            "text": "information is found to be false or untr"
+          },
+          {
+            "abs_pt": 615.62,
+            "dy": -615.62,
+            "size": 6.5,
+            "text": "iv. Minimum 4 withdrawals including ATM "
+          },
+          {
+            "abs_pt": 613.81,
+            "dy": -613.81,
+            "size": 6.5,
+            "text": "24.   I hereby declare that the details "
+          },
+          {
+            "abs_pt": 607.67,
+            "dy": -607.67,
+            "size": 6.5,
+            "text": "iii. No limit on number and value of dep"
+          },
+          {
+            "abs_pt": 604.9,
+            "dy": -604.9,
+            "size": 6.5,
+            "text": "maintain Average Monthly Balance(AMB) fr"
+          },
+          {
+            "abs_pt": 599.8,
+            "dy": -599.8,
+            "size": 6.5,
+            "text": "ii. Receipt / credit of money through an"
+          },
+          {
+            "abs_pt": 595.9,
+            "dy": -595.9,
+            "size": 6.5,
+            "text": "I understand that the requirements of Av"
+          },
+          {
+            "abs_pt": 591.85,
+            "dy": -591.85,
+            "size": 6.5,
+            "text": "i. The deposit of cash at bank branch as"
+          },
+          {
+            "abs_pt": 587.0,
+            "dy": -587.0,
+            "size": 6.5,
+            "text": "23.   (Applicable for accounts opened in"
+          },
+          {
+            "abs_pt": 583.98,
+            "dy": -583.98,
+            "size": 6.5,
+            "text": "Features of BSBD account."
+          },
+          {
+            "abs_pt": 583.45,
+            "dy": -583.45,
             "size": 10.0,
             "text": "9"
           },
           {
-            "abs_pt": 413.55,
-            "dy": -413.55,
-            "size": 10.0,
-            "text": "7"
+            "abs_pt": 578.0,
+            "dy": -578.0,
+            "size": 6.5,
+            "text": "from BSBD."
           },
           {
-            "abs_pt": 276.82,
-            "dy": -276.82,
+            "abs_pt": 577.07,
+            "dy": -577.07,
             "size": 10.0,
-            "text": "number "
+            "text": "1"
           },
           {
-            "abs_pt": 227.48,
-            "dy": 227.48,
-            "size": 10.0,
-            "text": " identi"
+            "abs_pt": 576.03,
+            "dy": -576.03,
+            "size": 6.5,
+            "text": "The Bank reserves the right to alter, de"
           },
           {
-            "abs_pt": 211.18,
-            "dy": 211.18,
-            "size": 10.0,
-            "text": "Document "
+            "abs_pt": 569.09,
+            "dy": -569.09,
+            "size": 6.5,
+            "text": "have to maintain the Average  Monthly Ba"
           },
           {
-            "abs_pt": 192.88,
-            "dy": 192.88,
-            "size": 10.0,
-            "text": "8. Town/District/State"
+            "abs_pt": 568.16,
+            "dy": -568.16,
+            "size": 6.5,
+            "text": "Change in Rules"
           },
           {
-            "abs_pt": 192.68,
-            "dy": 192.68,
-            "size": 10.0,
-            "text": "10 Telephone Number (with STD code)"
+            "abs_pt": 560.21,
+            "dy": -560.21,
+            "size": 6.5,
+            "text": "current charges prescribed for this are "
           },
           {
-            "abs_pt": 192.48,
-            "dy": 192.48,
-            "size": 10.0,
-            "text": "11 Mobile Number"
+            "abs_pt": 560.09,
+            "dy": -560.09,
+            "size": 6.5,
+            "text": "I understand that this account will be o"
           },
           {
-            "abs_pt": 192.28,
-            "dy": 192.28,
-            "size": 10.0,
-            "text": "12 Amount of Transaction (Rs.)"
-          },
-          {
-            "abs_pt": 192.08,
-            "dy": 192.08,
-            "size": 10.0,
-            "text": "13 Date of Transaction"
-          },
-          {
-            "abs_pt": 191.58,
-            "dy": 191.58,
-            "size": 10.0,
-            "text": "18 If PAN not applied, "
-          },
-          {
-            "abs_pt": 191.08,
-            "dy": 191.08,
-            "size": 10.0,
-            "text": "16 Aadhaar Number issued by UIDAI (if av"
-          },
-          {
-            "abs_pt": 184.78,
-            "dy": 184.78,
-            "size": 10.0,
-            "text": "14 In case of transaction in joint names"
-          },
-          {
-            "abs_pt": 184.78,
-            "dy": 184.78,
-            "size": 10.0,
-            "text": "number of persons involved in"
-          },
-          {
-            "abs_pt": 184.78,
-            "dy": 184.78,
-            "size": 10.0,
-            "text": "the transaction"
-          },
-          {
-            "abs_pt": 184.08,
-            "dy": 184.08,
-            "size": 10.0,
-            "text": "19 Details of document being produced in"
-          },
-          {
-            "abs_pt": 183.58,
-            "dy": 183.58,
-            "size": 10.0,
-            "text": "20 Details of document being produced in"
-          },
-          {
-            "abs_pt": 144.98,
-            "dy": 144.98,
-            "size": 10.0,
-            "text": "identi"
-          },
-          {
-            "abs_pt": 103.38,
-            "dy": 103.38,
-            "size": 10.0,
-            "text": "7 "
-          },
-          {
-            "abs_pt": 88.86,
-            "dy": 88.86,
+            "abs_pt": 553.93,
+            "dy": -553.93,
             "size": 6.0,
-            "text": "INITIALS "
+            "text": "STD Tel. (O"
           },
           {
-            "abs_pt": 19.33,
-            "dy": 19.33,
+            "abs_pt": 553.92,
+            "dy": -553.92,
             "size": 6.0,
-            "text": "Yes"
+            "text": "Tel. (Res):"
           },
           {
-            "abs_pt": 19.33,
-            "dy": 19.33,
-            "size": 6.0,
-            "text": "No"
+            "abs_pt": 552.34,
+            "dy": -552.34,
+            "size": 6.5,
+            "text": "request. Joint accounts can be closed on"
           },
           {
-            "abs_pt": 19.27,
-            "dy": 19.27,
-            "size": 6.0,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 19.27,
-            "dy": 19.27,
-            "size": 6.0,
-            "text": "No"
-          },
-          {
-            "abs_pt": 15.28,
-            "dy": -15.28,
-            "size": 6.0,
-            "text": "A"
-          },
-          {
-            "abs_pt": 14.74,
-            "dy": -14.74,
-            "size": 6.0,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 14.74,
-            "dy": -14.74,
-            "size": 6.0,
-            "text": "No"
-          },
-          {
-            "abs_pt": 14.68,
-            "dy": -14.68,
-            "size": 6.0,
-            "text": "Yes"
-          },
-          {
-            "abs_pt": 14.68,
-            "dy": -14.68,
-            "size": 6.0,
-            "text": "No"
-          },
-          {
-            "abs_pt": 14.2,
-            "dy": -14.2,
-            "size": 6.0,
-            "text": "INITIALS "
-          },
-          {
-            "abs_pt": 13.94,
-            "dy": -13.94,
-            "size": 6.0,
-            "text": "INITIALS "
-          },
-          {
-            "abs_pt": 13.7,
-            "dy": -13.7,
-            "size": 6.0,
-            "text": "INITIALS "
-          },
-          {
-            "abs_pt": 13.07,
-            "dy": -13.07,
-            "size": 6.0,
-            "text": "INITIALS "
-          },
-          {
-            "abs_pt": 12.82,
-            "dy": -12.82,
-            "size": 6.0,
-            "text": "INITIALS "
-          },
-          {
-            "abs_pt": 10.32,
-            "dy": -10.32,
-            "size": 10.0,
-            "text": "Income-tax Rules, 1962"
-          },
-          {
-            "abs_pt": 10.32,
-            "dy": -10.32,
-            "size": 10.0,
-            "text": "FORM NO.60"
-          },
-          {
-            "abs_pt": 10.32,
-            "dy": -10.32,
-            "size": 10.0,
-            "text": "[See second proviso to rule 114B]"
-          },
-          {
-            "abs_pt": 10.32,
-            "dy": -10.32,
-            "size": 10.0,
-            "text": "Form for declaration to be "
-          },
-          {
-            "abs_pt": 6.13,
-            "dy": 6.13,
-            "size": 6.0,
-            "text": "2.Maiden Name : "
-          },
-          {
-            "abs_pt": 6.13,
-            "dy": 6.13,
-            "size": 6.0,
-            "text": "F"
+            "abs_pt": 544.39,
+            "dy": -544.39,
+            "size": 6.5,
+            "text": "Accounts may be transferred between bran"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 17.0,
-      "render": 17.0,
-      "ok": true
+      "render": 1.4,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 5,
+      "ok": false
     },
     "26_text_overlap": {
       "source": 513,
@@ -438,7 +460,7 @@
     },
     "34b_span_colour_match": {
       "source": 100,
-      "render": 96,
+      "render": 97,
       "ok": true
     },
     "34c_span_weight_match": {
@@ -453,7 +475,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 26,
+      "render": 28,
       "ok": true
     },
     "37_super_subscript": {
@@ -486,12 +508,12 @@
     },
     "43_within_10pt_x": {
       "source": 100,
-      "render": 96,
+      "render": 89,
       "ok": false
     },
     "44_header_footer": {
       "source": 17,
-      "render": 11,
+      "render": 10,
       "ok": false
     },
     "45_char_accuracy": {
@@ -506,7 +528,7 @@
     },
     "47_margins": {
       "source": 235.3,
-      "render": 21,
+      "render": 52,
       "ok": false
     },
     "48_image_area": {
@@ -564,7 +586,7 @@
     },
     "59_shape_anchor": {
       "source": 1344,
-      "render": 348,
+      "render": 62,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -606,7 +628,7 @@
   "detail": {
     "47_margins": {
       "worst_median_pt": 235.3,
-      "worst_unregistered": 21,
+      "worst_unregistered": 52,
       "margin_bad": [
         {
           "page": 8,
@@ -621,14 +643,19 @@
       ],
       "indent_bad": [
         {
+          "page": 1,
+          "unregistered": 52,
+          "worst_pt": 188.3
+        },
+        {
           "page": 3,
           "unregistered": 2,
           "worst_pt": 32.9
         },
         {
           "page": 4,
-          "unregistered": 8,
-          "worst_pt": 41.3
+          "unregistered": 16,
+          "worst_pt": 51.0
         },
         {
           "page": 7,
@@ -640,5 +667,5 @@
   },
   "document": "041122-Account_Opening_Form",
   "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
-  "render_file": "/scratch/tmp/lo-one-b8tw2grd/041122-Account_Opening_Form.pdf"
+  "render_file": "/scratch/tmp/lo-one-b91qz1cf/041122-Account_Opening_Form.pdf"
 }

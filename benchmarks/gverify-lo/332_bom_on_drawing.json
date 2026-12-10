@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render": "/scratch/tmp/lo-one-imoyiwr3/332_bom_on_drawing.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-i22c4sln/332_bom_on_drawing.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "18_displacement"
+    "18_displacement",
+    "59_shape_anchor"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.7,
-        "worst_dy": 2.7,
+        "med_dy": -2.7,
+        "worst_dy": 43.4,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -65,111 +66,189 @@
           {
             "page": 1,
             "runs": 52,
-            "n_out": 15,
+            "n_out": 28,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 2.69,
-            "worst_over_tolerance": 1.4
+            "worst_pt": 43.39,
+            "worst_over_tolerance": 22.54
           }
         ],
-        "n_out": 15,
+        "n_out": 28,
         "out_runs": [
           {
-            "abs_pt": 2.69,
-            "dy": -2.69,
-            "size": 6.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 2.69,
-            "dy": -2.69,
-            "size": 6.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 2.69,
-            "dy": -2.69,
-            "size": 6.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 2.69,
-            "dy": -2.69,
-            "size": 6.0,
-            "text": "4"
-          },
-          {
-            "abs_pt": 2.69,
-            "dy": -2.69,
-            "size": 6.0,
-            "text": "5"
-          },
-          {
-            "abs_pt": 2.69,
-            "dy": -2.69,
+            "abs_pt": 43.39,
+            "dy": -43.39,
             "size": 5.5,
             "text": "WH/PUN/2024/044 rev A  |  sheet 1 of 1  "
           },
           {
-            "abs_pt": 2.66,
-            "dy": -2.66,
-            "size": 6.5,
-            "text": "6"
+            "abs_pt": 15.19,
+            "dy": -15.19,
+            "size": 6.0,
+            "text": "5"
           },
           {
-            "abs_pt": 2.66,
-            "dy": -2.66,
-            "size": 6.5,
-            "text": "RF-2206"
+            "abs_pt": 12.89,
+            "dy": -12.89,
+            "size": 6.0,
+            "text": "4"
           },
           {
-            "abs_pt": 2.66,
-            "dy": -2.66,
-            "size": 6.5,
-            "text": "Beam end connector"
+            "abs_pt": 10.19,
+            "dy": -10.19,
+            "size": 6.0,
+            "text": "3"
           },
           {
-            "abs_pt": 2.66,
-            "dy": -2.66,
-            "size": 6.5,
-            "text": "MS 5 mm"
+            "abs_pt": 8.39,
+            "dy": -8.39,
+            "size": 6.0,
+            "text": "2"
           },
           {
-            "abs_pt": 2.66,
-            "dy": -2.66,
-            "size": 6.5,
-            "text": "16"
+            "abs_pt": 5.91,
+            "dy": -5.91,
+            "size": 6.0,
+            "text": "Notes: 1. All welds 5 mm fillet unless n"
           },
           {
-            "abs_pt": 2.66,
-            "dy": -2.66,
-            "size": 6.5,
-            "text": "0.62"
-          },
-          {
-            "abs_pt": 2.61,
-            "dy": -2.61,
-            "size": 6.5,
-            "text": "Total assembly weight: 148.6 kg (excludi"
-          },
-          {
-            "abs_pt": 2.61,
-            "dy": -2.61,
+            "abs_pt": 5.51,
+            "dy": -5.51,
             "size": 6.0,
             "text": "Surface treatment: hot dip galvanised to"
           },
           {
-            "abs_pt": 2.61,
-            "dy": -2.61,
+            "abs_pt": 5.01,
+            "dy": -5.01,
+            "size": 6.5,
+            "text": "Total assembly weight: 148.6 kg (excludi"
+          },
+          {
+            "abs_pt": 3.79,
+            "dy": -3.79,
             "size": 6.0,
-            "text": "Notes: 1. All welds 5 mm fillet unless n"
+            "text": "1"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": -3.46,
+            "size": 6.5,
+            "text": "6"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": -3.46,
+            "size": 6.5,
+            "text": "RF-2206"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": -3.46,
+            "size": 6.5,
+            "text": "Beam end connector"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": -3.46,
+            "size": 6.5,
+            "text": "MS 5 mm"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": -3.46,
+            "size": 6.5,
+            "text": "16"
+          },
+          {
+            "abs_pt": 3.46,
+            "dy": -3.46,
+            "size": 6.5,
+            "text": "0.62"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 8.0,
+            "text": "ASSEMBLY: RACK UPRIGHT FRAME - BILL OF M"
+          },
+          {
+            "abs_pt": 3.06,
+            "dy": -3.06,
+            "size": 6.5,
+            "text": "5"
+          },
+          {
+            "abs_pt": 3.06,
+            "dy": -3.06,
+            "size": 6.5,
+            "text": "RF-2205"
+          },
+          {
+            "abs_pt": 3.06,
+            "dy": -3.06,
+            "size": 6.5,
+            "text": "Anchor bolt M16x150"
+          },
+          {
+            "abs_pt": 3.06,
+            "dy": -3.06,
+            "size": 6.5,
+            "text": "GI"
+          },
+          {
+            "abs_pt": 3.06,
+            "dy": -3.06,
+            "size": 6.5,
+            "text": "32"
+          },
+          {
+            "abs_pt": 3.06,
+            "dy": -3.06,
+            "size": 6.5,
+            "text": "0.18"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "4"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "RF-2204"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "Base plate 150x150x8"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "MS plate"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "8"
+          },
+          {
+            "abs_pt": 2.66,
+            "dy": -2.66,
+            "size": 6.5,
+            "text": "1.42"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 15.0,
-      "render": 14.5,
+      "render": 14.6,
       "ok": true
     },
     "25_invisible_text": {
@@ -224,7 +303,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -335,8 +414,8 @@
     },
     "59_shape_anchor": {
       "source": 52,
-      "render": 52,
-      "ok": true
+      "render": 42,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -384,5 +463,5 @@
   },
   "document": "332_bom_on_drawing",
   "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
-  "render_file": "/scratch/tmp/lo-one-imoyiwr3/332_bom_on_drawing.pdf"
+  "render_file": "/scratch/tmp/lo-one-i22c4sln/332_bom_on_drawing.pdf"
 }

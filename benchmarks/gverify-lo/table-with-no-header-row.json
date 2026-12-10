@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render": "/scratch/tmp/lo-one-z55jiye8/table-with-no-header-row.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-zohr0j75/table-with-no-header-row.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,26 +51,38 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 2.6,
+        "worst_dy": 215.7,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 215,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 215,
+            "n_out": 2,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 215.67,
+            "worst_over_tolerance": 96.28
+          }
+        ],
+        "n_out": 2,
         "out_runs": [
           {
-            "abs_pt": 2.47,
-            "dy": -2.47,
+            "abs_pt": 215.67,
+            "dy": -215.67,
             "size": 6.4,
             "text": "Vehicle log sheet  \u00b7  MH-12-KT-4471  \u00b7  "
           },
           {
-            "abs_pt": 2.47,
-            "dy": -2.47,
+            "abs_pt": 215.67,
+            "dy": -215.67,
             "size": 6.4,
             "text": "Page 1 of 1"
           }
@@ -292,5 +306,5 @@
   },
   "document": "table-with-no-header-row",
   "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
-  "render_file": "/scratch/tmp/lo-one-z55jiye8/table-with-no-header-row.pdf"
+  "render_file": "/scratch/tmp/lo-one-zohr0j75/table-with-no-header-row.pdf"
 }

@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render": "/scratch/tmp/lo-one-1dmbddez/property-tax-receipt.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-ikykkqf3/property-tax-receipt.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,275 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -1.4,
-        "worst_dy": 1.9,
+        "med_dy": -4.0,
+        "worst_dy": 32.9,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 107,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 104,
+            "n_out": 80,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 32.87,
+            "worst_over_tolerance": 14.67
+          }
+        ],
+        "n_out": 80,
+        "out_runs": [
+          {
+            "abs_pt": 32.87,
+            "dy": -32.87,
+            "size": 6.4,
+            "text": "PMC property tax receipt PMC/2026/441188"
+          },
+          {
+            "abs_pt": 32.87,
+            "dy": -32.87,
+            "size": 6.4,
+            "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 10.05,
+            "dy": -10.05,
+            "size": 6.8,
+            "text": "Property tax department"
+          },
+          {
+            "abs_pt": 9.75,
+            "dy": -9.75,
+            "size": 7.2,
+            "text": "Tax superintendent"
+          },
+          {
+            "abs_pt": 8.85,
+            "dy": -8.85,
+            "size": 7.0,
+            "text": "For Pune Municipal Corporation"
+          },
+          {
+            "abs_pt": 8.65,
+            "dy": -8.65,
+            "size": 6.8,
+            "text": "Paid by: SANDEEP KULKARNI  \u00b7  Transactio"
+          },
+          {
+            "abs_pt": 8.15,
+            "dy": -8.15,
+            "size": 6.8,
+            "text": "This receipt is valid for the financial "
+          },
+          {
+            "abs_pt": 7.75,
+            "dy": -7.75,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Nine Thousand Ni"
+          },
+          {
+            "abs_pt": 5.95,
+            "dy": -5.95,
+            "size": 7.2,
+            "text": "14"
+          },
+          {
+            "abs_pt": 5.95,
+            "dy": -5.95,
+            "size": 7.2,
+            "text": "Balance"
+          },
+          {
+            "abs_pt": 5.95,
+            "dy": -5.95,
+            "size": 7.2,
+            "text": "0.00"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.2,
+            "text": "13"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.2,
+            "text": "Amount paid"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.2,
+            "text": "9,943.59"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 7.2,
+            "text": "12"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 7.2,
+            "text": "Net amount payable"
+          },
+          {
+            "abs_pt": 5.55,
+            "dy": -5.55,
+            "size": 7.2,
+            "text": "9,943.59"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.2,
+            "text": "11"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.2,
+            "text": "Add: water charges (metered)"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.2,
+            "text": "42 kl @ 12.50"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.2,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 5.35,
+            "dy": -5.35,
+            "size": 7.2,
+            "text": "525.00"
+          },
+          {
+            "abs_pt": 5.15,
+            "dy": -5.15,
+            "size": 7.2,
+            "text": "10"
+          },
+          {
+            "abs_pt": 5.15,
+            "dy": -5.15,
+            "size": 7.2,
+            "text": "Add: interest for late payment"
+          },
+          {
+            "abs_pt": 5.15,
+            "dy": -5.15,
+            "size": 7.2,
+            "text": "1.25% per month"
+          },
+          {
+            "abs_pt": 5.15,
+            "dy": -5.15,
+            "size": 7.2,
+            "text": "5 months"
+          },
+          {
+            "abs_pt": 5.15,
+            "dy": -5.15,
+            "size": 7.2,
+            "text": "551.55"
+          },
+          {
+            "abs_pt": 5.05,
+            "dy": -5.05,
+            "size": 6.8,
+            "text": "Table 1. Computation of tax"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.2,
+            "text": "9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.2,
+            "text": "Less: early payment rebate"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.2,
+            "text": "2% up to 31 May"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.2,
+            "text": "\u2014"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.2,
+            "text": "(180.96)"
+          },
+          {
+            "abs_pt": 4.75,
+            "dy": -4.75,
+            "size": 7.2,
+            "text": "8"
+          },
+          {
+            "abs_pt": 4.75,
+            "dy": -4.75,
+            "size": 7.2,
+            "text": "Sub-total"
+          },
+          {
+            "abs_pt": 4.75,
+            "dy": -4.75,
+            "size": 7.2,
+            "text": "9,048.00"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 7.2,
+            "text": "7"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 7.2,
+            "text": "Fire tax"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 7.2,
+            "text": "Flat rate"
+          },
+          {
+            "abs_pt": 4.55,
+            "dy": -4.55,
+            "size": 7.2,
+            "text": "\u2014"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 18.4,
+      "render": 18.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -119,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -279,5 +534,5 @@
   },
   "document": "property-tax-receipt",
   "source_file": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
-  "render_file": "/scratch/tmp/lo-one-1dmbddez/property-tax-receipt.pdf"
+  "render_file": "/scratch/tmp/lo-one-ikykkqf3/property-tax-receipt.pdf"
 }

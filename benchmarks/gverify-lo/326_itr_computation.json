@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render": "/scratch/tmp/lo-one-z4099ef2/326_itr_computation.pdf",
+  "render": "/scratch/tmp/lo-one-xlqjumat/326_itr_computation.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -3.1,
-        "worst_dy": 4.8,
+        "worst_dy": 145.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -70,12 +70,18 @@
             "n_out": 43,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 4.8,
-            "worst_over_tolerance": 1.71
+            "worst_pt": 145.88,
+            "worst_over_tolerance": 64.12
           }
         ],
         "n_out": 43,
         "out_runs": [
+          {
+            "abs_pt": 145.88,
+            "dy": -145.88,
+            "size": 6.5,
+            "text": "e-Filed under the Digital Signature of t"
+          },
           {
             "abs_pt": 4.8,
             "dy": -4.8,
@@ -147,12 +153,6 @@
             "dy": -4.05,
             "size": 8.5,
             "text": "ANANYA RAO"
-          },
-          {
-            "abs_pt": 3.48,
-            "dy": -3.48,
-            "size": 6.5,
-            "text": "e-Filed under the Digital Signature of t"
           },
           {
             "abs_pt": 3.2,
@@ -536,5 +536,5 @@
   },
   "document": "326_itr_computation",
   "source_file": "/scratch/work/p2w/corpus/326_itr_computation.pdf",
-  "render_file": "/scratch/tmp/lo-one-z4099ef2/326_itr_computation.pdf"
+  "render_file": "/scratch/tmp/lo-one-xlqjumat/326_itr_computation.pdf"
 }

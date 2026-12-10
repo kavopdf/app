@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render": "/scratch/tmp/lo-one-uslx6tsm/table-across-page-break-repeated-header.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-6bbl2rwk/table-across-page-break-repeated-header.pdf",
+  "passed": 45,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "44_header_footer"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 3,
@@ -49,17 +52,63 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 2,
+      "ok": false,
       "detail": {
         "med_dy": 0.2,
-        "worst_dy": 2.9,
+        "worst_dy": 160.5,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1
+        ],
         "runs_matched": 468,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 215,
+            "n_out": 2,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 160.17,
+            "worst_over_tolerance": 71.5
+          },
+          {
+            "page": 2,
+            "runs": 216,
+            "n_out": 2,
+            "budget": 11,
+            "every_run_out": false,
+            "worst_pt": 160.47,
+            "worst_over_tolerance": 71.64
+          }
+        ],
+        "n_out": 4,
         "out_runs": [
+          {
+            "abs_pt": 160.47,
+            "dy": -160.47,
+            "size": 6.4,
+            "text": "Nirvaan Packaging Industries  \u00b7  stock r"
+          },
+          {
+            "abs_pt": 160.47,
+            "dy": -160.47,
+            "size": 6.4,
+            "text": "Page 2 of 3"
+          },
+          {
+            "abs_pt": 160.17,
+            "dy": -160.17,
+            "size": 6.4,
+            "text": "Nirvaan Packaging Industries  \u00b7  stock r"
+          },
+          {
+            "abs_pt": 160.17,
+            "dy": -160.17,
+            "size": 6.4,
+            "text": "Page 1 of 3"
+          },
           {
             "abs_pt": 2.87,
             "dy": -2.87,
@@ -170,8 +219,8 @@
     },
     "44_header_footer": {
       "source": 17,
-      "render": 17,
-      "ok": true
+      "render": 15,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -292,5 +341,5 @@
   },
   "document": "table-across-page-break-repeated-header",
   "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
-  "render_file": "/scratch/tmp/lo-one-uslx6tsm/table-across-page-break-repeated-header.pdf"
+  "render_file": "/scratch/tmp/lo-one-6bbl2rwk/table-across-page-break-repeated-header.pdf"
 }

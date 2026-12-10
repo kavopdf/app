@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/350_question_paper.pdf",
-  "render": "/scratch/tmp/lo-one-smmp9rim/350_question_paper.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-bz3vmi5z/350_question_paper.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -44,27 +46,280 @@
     },
     "17_matched_runs": {
       "source": 104,
-      "render": 104,
+      "render": 103,
       "ok": true
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.8,
-        "worst_dy": 1.5,
+        "med_dy": -17.0,
+        "worst_dy": 712.1,
         "med_dx": 0.1,
-        "bad_pages": [],
-        "runs_matched": 104,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 103,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 103,
+            "n_out": 99,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 712.1,
+            "worst_over_tolerance": 271.28
+          }
+        ],
+        "n_out": 99,
+        "out_runs": [
+          {
+            "abs_pt": 712.1,
+            "dy": -712.1,
+            "size": 7.5,
+            "text": "[08]"
+          },
+          {
+            "abs_pt": 559.3,
+            "dy": -559.3,
+            "size": 8.0,
+            "text": "Explain the concept of normalisation wit"
+          },
+          {
+            "abs_pt": 486.8,
+            "dy": -486.8,
+            "size": 8.0,
+            "text": "schemas."
+          },
+          {
+            "abs_pt": 468.1,
+            "dy": -468.1,
+            "size": 7.5,
+            "text": "[04]"
+          },
+          {
+            "abs_pt": 466.0,
+            "dy": -466.0,
+            "size": 8.0,
+            "text": "Write SQL queries for the following: (i)"
+          },
+          {
+            "abs_pt": 465.2,
+            "dy": -465.2,
+            "size": 8.0,
+            "text": "highest average salary."
+          },
+          {
+            "abs_pt": 387.9,
+            "dy": -387.9,
+            "size": 8.0,
+            "text": "Differentiate between a clustered and a "
+          },
+          {
+            "abs_pt": 120.2,
+            "dy": -120.2,
+            "size": 7.5,
+            "text": "[08]"
+          },
+          {
+            "abs_pt": 81.6,
+            "dy": -81.6,
+            "size": 8.0,
+            "text": "8c."
+          },
+          {
+            "abs_pt": 79.1,
+            "dy": -79.1,
+            "size": 8.0,
+            "text": "MODULE - 5"
+          },
+          {
+            "abs_pt": 76.6,
+            "dy": -76.6,
+            "size": 8.0,
+            "text": "9a."
+          },
+          {
+            "abs_pt": 75.0,
+            "dy": -75.0,
+            "size": 8.0,
+            "text": "8b."
+          },
+          {
+            "abs_pt": 74.38,
+            "dy": -74.38,
+            "size": 8.0,
+            "text": "* * * * *"
+          },
+          {
+            "abs_pt": 74.2,
+            "dy": -74.2,
+            "size": 8.0,
+            "text": "7c."
+          },
+          {
+            "abs_pt": 73.1,
+            "dy": -73.1,
+            "size": 8.0,
+            "text": "8a."
+          },
+          {
+            "abs_pt": 68.2,
+            "dy": -68.2,
+            "size": 8.0,
+            "text": "MODULE - 4"
+          },
+          {
+            "abs_pt": 67.6,
+            "dy": -67.6,
+            "size": 8.0,
+            "text": "7b."
+          },
+          {
+            "abs_pt": 65.7,
+            "dy": -65.7,
+            "size": 8.0,
+            "text": "7a."
+          },
+          {
+            "abs_pt": 64.6,
+            "dy": -64.6,
+            "size": 8.0,
+            "text": "6c."
+          },
+          {
+            "abs_pt": 58.0,
+            "dy": -58.0,
+            "size": 8.0,
+            "text": "6b."
+          },
+          {
+            "abs_pt": 57.1,
+            "dy": -57.1,
+            "size": 8.0,
+            "text": "5c."
+          },
+          {
+            "abs_pt": 56.1,
+            "dy": -56.1,
+            "size": 8.0,
+            "text": "6a."
+          },
+          {
+            "abs_pt": 51.1,
+            "dy": -51.1,
+            "size": 8.0,
+            "text": "MODULE - 3"
+          },
+          {
+            "abs_pt": 50.5,
+            "dy": -50.5,
+            "size": 8.0,
+            "text": "5b."
+          },
+          {
+            "abs_pt": 48.6,
+            "dy": -48.6,
+            "size": 8.0,
+            "text": "5a."
+          },
+          {
+            "abs_pt": 47.5,
+            "dy": -47.5,
+            "size": 8.0,
+            "text": "4c."
+          },
+          {
+            "abs_pt": 42.8,
+            "dy": 42.8,
+            "size": 8.0,
+            "text": "schemas."
+          },
+          {
+            "abs_pt": 42.0,
+            "dy": 42.0,
+            "size": 8.0,
+            "text": "Explain the concept of normalisation wit"
+          },
+          {
+            "abs_pt": 40.9,
+            "dy": -40.9,
+            "size": 8.0,
+            "text": "4b."
+          },
+          {
+            "abs_pt": 40.9,
+            "dy": 40.9,
+            "size": 8.0,
+            "text": "highest average salary."
+          },
+          {
+            "abs_pt": 40.1,
+            "dy": 40.1,
+            "size": 8.0,
+            "text": "Write SQL queries for the following: (i)"
+          },
+          {
+            "abs_pt": 40.1,
+            "dy": -40.1,
+            "size": 8.0,
+            "text": "3c."
+          },
+          {
+            "abs_pt": 39.1,
+            "dy": 39.1,
+            "size": 8.0,
+            "text": "Differentiate between a clustered and a "
+          },
+          {
+            "abs_pt": 39.0,
+            "dy": -39.0,
+            "size": 8.0,
+            "text": "4a."
+          },
+          {
+            "abs_pt": 38.1,
+            "dy": 38.1,
+            "size": 7.5,
+            "text": "[04]"
+          },
+          {
+            "abs_pt": 37.0,
+            "dy": 37.0,
+            "size": 7.5,
+            "text": "[08]"
+          },
+          {
+            "abs_pt": 35.6,
+            "dy": 35.6,
+            "size": 8.0,
+            "text": "Explain the concept of normalisation wit"
+          },
+          {
+            "abs_pt": 35.3,
+            "dy": -35.3,
+            "size": 8.0,
+            "text": "schemas."
+          },
+          {
+            "abs_pt": 34.5,
+            "dy": 34.5,
+            "size": 8.0,
+            "text": "highest average salary."
+          },
+          {
+            "abs_pt": 34.1,
+            "dy": -34.1,
+            "size": 8.0,
+            "text": "MODULE - 2"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 23.0,
-      "render": 23.0,
+      "render": 17.8,
       "ok": true
     },
     "25_invisible_text": {
@@ -119,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -254,5 +509,5 @@
   },
   "document": "350_question_paper",
   "source_file": "/scratch/work/p2w/corpus/350_question_paper.pdf",
-  "render_file": "/scratch/tmp/lo-one-smmp9rim/350_question_paper.pdf"
+  "render_file": "/scratch/tmp/lo-one-bz3vmi5z/350_question_paper.pdf"
 }

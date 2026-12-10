@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render": "/scratch/tmp/lo-one-skxo2q48/very-long-single-column-table.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-ljr89nkk/very-long-single-column-table.pdf",
+  "passed": 45,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "44_header_footer"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 3,
@@ -49,38 +52,82 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 3,
+      "ok": false,
       "detail": {
         "med_dy": 0.3,
-        "worst_dy": 3.5,
+        "worst_dy": 173.1,
         "med_dx": 0.6,
-        "bad_pages": [],
+        "bad_pages": [
+          0,
+          1,
+          2
+        ],
         "runs_matched": 513,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 181,
+            "n_out": 3,
+            "budget": 10,
+            "every_run_out": false,
+            "worst_pt": 63.47,
+            "worst_over_tolerance": 28.33
+          },
+          {
+            "page": 2,
+            "runs": 181,
+            "n_out": 3,
+            "budget": 10,
+            "every_run_out": false,
+            "worst_pt": 63.47,
+            "worst_over_tolerance": 28.33
+          },
+          {
+            "page": 3,
+            "runs": 151,
+            "n_out": 2,
+            "budget": 8,
+            "every_run_out": false,
+            "worst_pt": 173.07,
+            "worst_over_tolerance": 77.26
+          }
+        ],
+        "n_out": 8,
         "out_runs": [
           {
-            "abs_pt": 3.47,
-            "dy": -3.47,
+            "abs_pt": 173.07,
+            "dy": -173.07,
             "size": 6.4,
             "text": "Attendance register, September 2026  \u00b7  "
           },
           {
-            "abs_pt": 3.47,
-            "dy": -3.47,
+            "abs_pt": 173.07,
+            "dy": -173.07,
+            "size": 6.4,
+            "text": "Page 3 of 3"
+          },
+          {
+            "abs_pt": 63.47,
+            "dy": -63.47,
+            "size": 6.4,
+            "text": "Attendance register, September 2026  \u00b7  "
+          },
+          {
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Page 1 of 3"
           },
           {
-            "abs_pt": 3.47,
-            "dy": -3.47,
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Attendance register, September 2026  \u00b7  "
           },
           {
-            "abs_pt": 3.47,
-            "dy": -3.47,
+            "abs_pt": 63.47,
+            "dy": -63.47,
             "size": 6.4,
             "text": "Page 2 of 3"
           },
@@ -95,18 +142,6 @@
             "dy": -3.12,
             "size": 6.8,
             "text": "One row per employee per month. The tabl"
-          },
-          {
-            "abs_pt": 2.67,
-            "dy": -2.67,
-            "size": 6.4,
-            "text": "Attendance register, September 2026  \u00b7  "
-          },
-          {
-            "abs_pt": 2.67,
-            "dy": -2.67,
-            "size": 6.4,
-            "text": "Page 3 of 3"
           }
         ]
       }
@@ -206,8 +241,8 @@
     },
     "44_header_footer": {
       "source": 15,
-      "render": 15,
-      "ok": true
+      "render": 12,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -328,5 +363,5 @@
   },
   "document": "very-long-single-column-table",
   "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-skxo2q48/very-long-single-column-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-ljr89nkk/very-long-single-column-table.pdf"
 }

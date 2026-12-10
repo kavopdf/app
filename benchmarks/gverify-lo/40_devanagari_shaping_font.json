@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render": "/scratch/tmp/lo-one-l_s_w0nz/40_devanagari_shaping_font.pdf",
+  "render": "/scratch/tmp/lo-one-praev8dx/40_devanagari_shaping_font.pdf",
   "passed": 42,
   "total": 47,
   "failed": [
@@ -10,7 +10,7 @@
     "47_margins",
     "59_shape_anchor"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,8 +58,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 10.3,
-        "worst_dy": 16.6,
+        "med_dy": 7.2,
+        "worst_dy": 69.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -72,27 +72,27 @@
             "n_out": 23,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 16.62,
-            "worst_over_tolerance": 5.94
+            "worst_pt": 69.88,
+            "worst_over_tolerance": 24.96
           }
         ],
         "n_out": 23,
         "out_runs": [
           {
-            "abs_pt": 16.62,
-            "dy": 16.62,
+            "abs_pt": 69.88,
+            "dy": -69.88,
             "size": 8.0,
             "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"
           },
           {
-            "abs_pt": 16.62,
-            "dy": 16.62,
+            "abs_pt": 69.88,
+            "dy": -69.88,
             "size": 8.0,
             "text": "KTB/2025/4471"
           },
           {
-            "abs_pt": 16.62,
-            "dy": 16.62,
+            "abs_pt": 69.88,
+            "dy": -69.88,
             "size": 8.0,
             "text": "Page 1"
           },
@@ -442,5 +442,5 @@
   },
   "document": "40_devanagari_shaping_font",
   "source_file": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
-  "render_file": "/scratch/tmp/lo-one-l_s_w0nz/40_devanagari_shaping_font.pdf"
+  "render_file": "/scratch/tmp/lo-one-praev8dx/40_devanagari_shaping_font.pdf"
 }

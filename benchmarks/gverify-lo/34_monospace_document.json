@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
-  "render": "/scratch/tmp/lo-one-93gzepkl/34_monospace_document.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-v4rhdtkc/34_monospace_document.pdf",
+  "passed": 41,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +51,275 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.1,
+        "med_dy": -27.3,
+        "worst_dy": 79.0,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 42,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 42,
+            "n_out": 42,
+            "budget": 3,
+            "every_run_out": true,
+            "worst_pt": 78.99,
+            "worst_over_tolerance": 28.21
+          }
+        ],
+        "n_out": 42,
+        "out_runs": [
+          {
+            "abs_pt": 78.99,
+            "dy": -78.99,
+            "size": 8.0,
+            "text": "Annexure B  \u00b7  Batch control program  \u00b7 "
+          },
+          {
+            "abs_pt": 78.99,
+            "dy": -78.99,
+            "size": 8.0,
+            "text": "Page 1"
+          },
+          {
+            "abs_pt": 46.6,
+            "dy": -46.6,
+            "size": 9.0,
+            "text": "any proportional substitution will destr"
+          },
+          {
+            "abs_pt": 45.7,
+            "dy": -45.7,
+            "size": 9.0,
+            "text": "Note: the source is set in Courier throu"
+          },
+          {
+            "abs_pt": 43.79,
+            "dy": -43.79,
+            "size": 8.6,
+            "text": "0360      END-IF."
+          },
+          {
+            "abs_pt": 42.79,
+            "dy": -42.79,
+            "size": 8.6,
+            "text": "0350          ADD WS-GROSS TO WS-GROSS-T"
+          },
+          {
+            "abs_pt": 41.8,
+            "dy": -41.8,
+            "size": 8.6,
+            "text": "0340          COMPUTE WS-GROSS = EMP-BAS"
+          },
+          {
+            "abs_pt": 40.79,
+            "dy": -40.79,
+            "size": 8.6,
+            "text": "0330      ELSE"
+          },
+          {
+            "abs_pt": 39.79,
+            "dy": -39.79,
+            "size": 8.6,
+            "text": "0320          MOVE 'BASIC NOT NUMERIC' T"
+          },
+          {
+            "abs_pt": 38.79,
+            "dy": -38.79,
+            "size": 8.6,
+            "text": "0310          ADD 1 TO WS-ERROR-COUNT"
+          },
+          {
+            "abs_pt": 37.79,
+            "dy": -37.79,
+            "size": 8.6,
+            "text": "0300      IF EMP-BASIC NOT NUMERIC"
+          },
+          {
+            "abs_pt": 36.8,
+            "dy": -36.8,
+            "size": 8.6,
+            "text": "0290      ADD 1 TO WS-READ-COUNT"
+          },
+          {
+            "abs_pt": 35.79,
+            "dy": -35.79,
+            "size": 8.6,
+            "text": "0280  1000-PROCESS-EMPLOYEE."
+          },
+          {
+            "abs_pt": 34.79,
+            "dy": -34.79,
+            "size": 8.6,
+            "text": "0270      STOP RUN."
+          },
+          {
+            "abs_pt": 33.79,
+            "dy": -33.79,
+            "size": 8.6,
+            "text": "0260      DISPLAY 'RECORDS IN ERROR: ' W"
+          },
+          {
+            "abs_pt": 32.79,
+            "dy": -32.79,
+            "size": 8.6,
+            "text": "0250      DISPLAY 'RECORDS READ    : ' W"
+          },
+          {
+            "abs_pt": 31.8,
+            "dy": -31.8,
+            "size": 8.6,
+            "text": "0240      CLOSE EMPLOYEE-FILE"
+          },
+          {
+            "abs_pt": 30.79,
+            "dy": -30.79,
+            "size": 8.6,
+            "text": "0230      END-PERFORM"
+          },
+          {
+            "abs_pt": 29.79,
+            "dy": -29.79,
+            "size": 8.6,
+            "text": "0220          END-READ"
+          },
+          {
+            "abs_pt": 28.79,
+            "dy": -28.79,
+            "size": 8.6,
+            "text": "0210              NOT AT END PERFORM 100"
+          },
+          {
+            "abs_pt": 27.79,
+            "dy": -27.79,
+            "size": 8.6,
+            "text": "0200              AT END MOVE 'Y' TO WS-"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": -26.8,
+            "size": 8.6,
+            "text": "0190          READ EMPLOYEE-FILE"
+          },
+          {
+            "abs_pt": 25.79,
+            "dy": -25.79,
+            "size": 8.6,
+            "text": "0180      PERFORM UNTIL WS-END-OF-FILE"
+          },
+          {
+            "abs_pt": 24.8,
+            "dy": -24.8,
+            "size": 8.6,
+            "text": "0170      OPEN INPUT EMPLOYEE-FILE"
+          },
+          {
+            "abs_pt": 23.79,
+            "dy": -23.79,
+            "size": 8.6,
+            "text": "0160  PROCEDURE DIVISION."
+          },
+          {
+            "abs_pt": 22.79,
+            "dy": -22.79,
+            "size": 8.6,
+            "text": "0150      05  WS-GROSS-TOTAL     PIC 9(1"
+          },
+          {
+            "abs_pt": 21.8,
+            "dy": -21.8,
+            "size": 8.6,
+            "text": "0140      05  WS-ERROR-COUNT     PIC 9(0"
+          },
+          {
+            "abs_pt": 20.79,
+            "dy": -20.79,
+            "size": 8.6,
+            "text": "0130      05  WS-READ-COUNT      PIC 9(0"
+          },
+          {
+            "abs_pt": 19.8,
+            "dy": -19.8,
+            "size": 8.6,
+            "text": "0120  01  WS-COUNTERS."
+          },
+          {
+            "abs_pt": 18.79,
+            "dy": -18.79,
+            "size": 8.6,
+            "text": "0110  WORKING-STORAGE SECTION."
+          },
+          {
+            "abs_pt": 17.79,
+            "dy": -17.79,
+            "size": 8.6,
+            "text": "0100  DATA DIVISION."
+          },
+          {
+            "abs_pt": 16.8,
+            "dy": -16.8,
+            "size": 8.6,
+            "text": "0090          RECORD KEY IS EMP-CODE."
+          },
+          {
+            "abs_pt": 15.79,
+            "dy": -15.79,
+            "size": 8.6,
+            "text": "0080          ACCESS MODE IS SEQUENTIAL"
+          },
+          {
+            "abs_pt": 14.8,
+            "dy": -14.8,
+            "size": 8.6,
+            "text": "0070          ORGANIZATION IS INDEXED"
+          },
+          {
+            "abs_pt": 13.79,
+            "dy": -13.79,
+            "size": 8.6,
+            "text": "0060      SELECT EMPLOYEE-FILE ASSIGN TO"
+          },
+          {
+            "abs_pt": 12.79,
+            "dy": -12.79,
+            "size": 8.6,
+            "text": "0050  FILE-CONTROL."
+          },
+          {
+            "abs_pt": 11.8,
+            "dy": -11.8,
+            "size": 8.6,
+            "text": "0040  INPUT-OUTPUT SECTION."
+          },
+          {
+            "abs_pt": 10.79,
+            "dy": -10.79,
+            "size": 8.6,
+            "text": "0030  ENVIRONMENT DIVISION."
+          },
+          {
+            "abs_pt": 9.8,
+            "dy": -9.8,
+            "size": 8.6,
+            "text": "0020  PROGRAM-ID. PAYBATCH."
+          },
+          {
+            "abs_pt": 8.79,
+            "dy": -8.79,
+            "size": 8.6,
+            "text": "0010  IDENTIFICATION DIVISION."
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 12.4,
-      "render": 12.4,
+      "render": 11.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -254,5 +509,5 @@
   },
   "document": "34_monospace_document",
   "source_file": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
-  "render_file": "/scratch/tmp/lo-one-93gzepkl/34_monospace_document.pdf"
+  "render_file": "/scratch/tmp/lo-one-v4rhdtkc/34_monospace_document.pdf"
 }

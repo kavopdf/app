@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render": "/scratch/tmp/lo-one-fcyo4hwg/academic-paper-ieee-2col-abstract.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-b1utx5o9/academic-paper-ieee-2col-abstract.pdf",
+  "passed": 45,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "26_text_overlap"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 2,
@@ -49,17 +52,270 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 2.0,
+        "med_dy": -0.1,
+        "worst_dy": 92.1,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          1
+        ],
         "runs_matched": 133,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 2,
+            "runs": 63,
+            "n_out": 63,
+            "budget": 4,
+            "every_run_out": true,
+            "worst_pt": 92.1,
+            "worst_over_tolerance": 32.89
+          }
+        ],
+        "n_out": 63,
+        "out_runs": [
+          {
+            "abs_pt": 92.1,
+            "dy": -92.1,
+            "size": 8.0,
+            "text": "2"
+          },
+          {
+            "abs_pt": 70.72,
+            "dy": -70.72,
+            "size": 7.4,
+            "text": "TR-2023-04, Document Engineering Group, "
+          },
+          {
+            "abs_pt": 67.22,
+            "dy": -67.22,
+            "size": 7.4,
+            "text": "[6] P. Nair, \"Line-level reordering for "
+          },
+          {
+            "abs_pt": 65.22,
+            "dy": -65.22,
+            "size": 7.4,
+            "text": "2002, pp. 188\u2013199."
+          },
+          {
+            "abs_pt": 61.72,
+            "dy": -61.72,
+            "size": 7.4,
+            "text": "[5] T. Breuel, \"Two geometric algorithms"
+          },
+          {
+            "abs_pt": 59.72,
+            "dy": -59.72,
+            "size": 7.4,
+            "text": "in Proc. ACL, 2021, pp. 88\u201397."
+          },
+          {
+            "abs_pt": 56.22,
+            "dy": -56.22,
+            "size": 7.4,
+            "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
+          },
+          {
+            "abs_pt": 54.22,
+            "dy": -54.22,
+            "size": 7.4,
+            "text": "2020."
+          },
+          {
+            "abs_pt": 50.42,
+            "dy": -50.42,
+            "size": 7.4,
+            "text": "scanned periodicals,\" Int. J. Document A"
+          },
+          {
+            "abs_pt": 46.92,
+            "dy": -46.92,
+            "size": 7.4,
+            "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
+          },
+          {
+            "abs_pt": 44.92,
+            "dy": -44.92,
+            "size": 7.4,
+            "text": "documents with complex layouts,\" in Proc"
+          },
+          {
+            "abs_pt": 41.42,
+            "dy": -41.42,
+            "size": 7.4,
+            "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
+          },
+          {
+            "abs_pt": 39.42,
+            "dy": -39.42,
+            "size": 7.4,
+            "text": "112\u2013121."
+          },
+          {
+            "abs_pt": 35.62,
+            "dy": -35.62,
+            "size": 7.4,
+            "text": "reading order,\" in Proc. ACM Symp. Docum"
+          },
+          {
+            "abs_pt": 32.12,
+            "dy": -32.12,
+            "size": 7.4,
+            "text": "[1] B. Lovegrove and D. Brailsford, \"A m"
+          },
+          {
+            "abs_pt": 31.92,
+            "dy": -31.92,
+            "size": 7.6,
+            "text": "TABLE I."
+          },
+          {
+            "abs_pt": 31.92,
+            "dy": -31.92,
+            "size": 7.6,
+            "text": " Line ordering accuracy by document clas"
+          },
+          {
+            "abs_pt": 30.62,
+            "dy": -30.62,
+            "size": 9.2,
+            "text": "References"
+          },
+          {
+            "abs_pt": 30.12,
+            "dy": -30.12,
+            "size": 8.9,
+            "text": "positive rate under three per cent on ou"
+          },
+          {
+            "abs_pt": 28.42,
+            "dy": -28.42,
+            "size": 8.9,
+            "text": "the full text width before it will cut a"
+          },
+          {
+            "abs_pt": 28.22,
+            "dy": -28.22,
+            "size": 8.9,
+            "text": "cases we intend to address next."
+          },
+          {
+            "abs_pt": 26.82,
+            "dy": -26.82,
+            "size": 8.9,
+            "text": "whitespace run of at least 2.4 times the"
+          },
+          {
+            "abs_pt": 26.62,
+            "dy": -26.62,
+            "size": 8.9,
+            "text": "where the band boundary itself is ambigu"
+          },
+          {
+            "abs_pt": 25.12,
+            "dy": -25.12,
+            "size": 8.9,
+            "text": "have continued. In practice the detector"
+          },
+          {
+            "abs_pt": 24.92,
+            "dy": -24.92,
+            "size": 8.9,
+            "text": "exception to it. The remaining errors ar"
+          },
+          {
+            "abs_pt": 23.52,
+            "dy": -23.52,
+            "size": 8.9,
+            "text": "detected reliably, and a false boundary "
+          },
+          {
+            "abs_pt": 23.32,
+            "dy": -23.32,
+            "size": 8.9,
+            "text": "spanning-element case a consequence of t"
+          },
+          {
+            "abs_pt": 21.82,
+            "dy": -21.82,
+            "size": 8.9,
+            "text": "The approach has an obvious cost: band b"
+          },
+          {
+            "abs_pt": 21.62,
+            "dy": -21.62,
+            "size": 8.9,
+            "text": "Treating the page as bands rather than c"
+          },
+          {
+            "abs_pt": 20.22,
+            "dy": -20.22,
+            "size": 8.9,
+            "text": "because the failure is now structural ra"
+          },
+          {
+            "abs_pt": 19.72,
+            "dy": -19.72,
+            "size": 9.2,
+            "text": "IV. Conclusion"
+          },
+          {
+            "abs_pt": 18.52,
+            "dy": -18.52,
+            "size": 8.9,
+            "text": "the standard deviation of accuracy falls"
+          },
+          {
+            "abs_pt": 16.92,
+            "dy": -16.92,
+            "size": 8.9,
+            "text": "reduces variance: on the 39 pages with a"
+          },
+          {
+            "abs_pt": 15.22,
+            "dy": -15.22,
+            "size": 8.9,
+            "text": "two-column case with a spanning element."
+          },
+          {
+            "abs_pt": 14.82,
+            "dy": -14.82,
+            "size": 7.4,
+            "text": "Mixed / other"
+          },
+          {
+            "abs_pt": 14.82,
+            "dy": -14.82,
+            "size": 7.4,
+            "text": "55"
+          },
+          {
+            "abs_pt": 14.82,
+            "dy": -14.82,
+            "size": 7.4,
+            "text": "88.2"
+          },
+          {
+            "abs_pt": 14.82,
+            "dy": -14.82,
+            "size": 7.4,
+            "text": "95.0"
+          },
+          {
+            "abs_pt": 13.82,
+            "dy": -13.82,
+            "size": 7.4,
+            "text": "Three-column"
+          },
+          {
+            "abs_pt": 13.82,
+            "dy": -13.82,
+            "size": 7.4,
+            "text": "26"
+          }
+        ]
       }
     },
     "23_line_pitch": {
@@ -74,8 +330,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 16,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 2,
+        "anchored": 14
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -279,5 +540,5 @@
   },
   "document": "academic-paper-ieee-2col-abstract",
   "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
-  "render_file": "/scratch/tmp/lo-one-fcyo4hwg/academic-paper-ieee-2col-abstract.pdf"
+  "render_file": "/scratch/tmp/lo-one-b1utx5o9/academic-paper-ieee-2col-abstract.pdf"
 }

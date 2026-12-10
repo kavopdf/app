@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/admit-card.pdf",
-  "render": "/scratch/tmp/lo-one-m5s086v1/admit-card.pdf",
+  "render": "/scratch/tmp/lo-one-smvawu8d/admit-card.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.9,
-        "worst_dy": 3.5,
+        "med_dy": -4.1,
+        "worst_dy": 44.9,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,141 +65,261 @@
           {
             "page": 1,
             "runs": 72,
-            "n_out": 20,
+            "n_out": 45,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 3.47,
-            "worst_over_tolerance": 1.55
+            "worst_pt": 44.87,
+            "worst_over_tolerance": 20.03
           }
         ],
-        "n_out": 20,
+        "n_out": 45,
         "out_runs": [
           {
-            "abs_pt": 3.47,
-            "dy": -3.47,
+            "abs_pt": 44.87,
+            "dy": -44.87,
             "size": 6.4,
             "text": "Admit card  \u00b7  B190402117  \u00b7  November 2"
           },
           {
-            "abs_pt": 3.47,
-            "dy": -3.47,
+            "abs_pt": 44.87,
+            "dy": -44.87,
             "size": 6.4,
             "text": "Page 1 of 1"
           },
           {
-            "abs_pt": 3.41,
-            "dy": -3.41,
+            "abs_pt": 14.41,
+            "dy": -14.41,
             "size": 6.6,
             "text": "Signature of candidate"
           },
           {
-            "abs_pt": 3.41,
-            "dy": -3.41,
+            "abs_pt": 14.41,
+            "dy": -14.41,
             "size": 6.8,
             "text": "Controller of examinations"
           },
           {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 7.2,
-            "text": "HS501"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 7.2,
-            "text": "Professional Ethics"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 7.2,
-            "text": "02 Dec 2026"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 7.2,
-            "text": "10:00 to 12:00"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 7.2,
-            "text": "B-204"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 6.8,
-            "text": "Instructions to candidates"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 6.8,
-            "text": "1.  Report to the examination hall 20 mi"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 6.8,
-            "text": "2.  Carry this admit card and a photo id"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 6.8,
-            "text": "3.  Mobile phones, smart watches and pro"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
-            "size": 6.8,
-            "text": "4.  Write your seat number on every answ"
-          },
-          {
-            "abs_pt": 3.41,
-            "dy": -3.41,
+            "abs_pt": 13.51,
+            "dy": -13.51,
             "size": 6.8,
             "text": "5.  Any form of unfair means will attrac"
           },
           {
-            "abs_pt": 2.91,
-            "dy": -2.91,
+            "abs_pt": 12.91,
+            "dy": -12.91,
+            "size": 6.8,
+            "text": "4.  Write your seat number on every answ"
+          },
+          {
+            "abs_pt": 12.31,
+            "dy": -12.31,
+            "size": 6.8,
+            "text": "3.  Mobile phones, smart watches and pro"
+          },
+          {
+            "abs_pt": 11.71,
+            "dy": -11.71,
+            "size": 6.8,
+            "text": "2.  Carry this admit card and a photo id"
+          },
+          {
+            "abs_pt": 11.11,
+            "dy": -11.11,
+            "size": 6.8,
+            "text": "1.  Report to the examination hall 20 mi"
+          },
+          {
+            "abs_pt": 10.41,
+            "dy": -10.41,
+            "size": 6.8,
+            "text": "Instructions to candidates"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": -8.51,
+            "size": 7.2,
+            "text": "HS501"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": -8.51,
+            "size": 7.2,
+            "text": "Professional Ethics"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": -8.51,
+            "size": 7.2,
+            "text": "02 Dec 2026"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": -8.51,
+            "size": 7.2,
+            "text": "10:00 to 12:00"
+          },
+          {
+            "abs_pt": 8.51,
+            "dy": -8.51,
+            "size": 7.2,
+            "text": "B-204"
+          },
+          {
+            "abs_pt": 7.51,
+            "dy": -7.51,
             "size": 7.2,
             "text": "ME506"
           },
           {
-            "abs_pt": 2.91,
-            "dy": -2.91,
+            "abs_pt": 7.51,
+            "dy": -7.51,
             "size": 7.2,
             "text": "Thermal Laboratory"
           },
           {
-            "abs_pt": 2.91,
-            "dy": -2.91,
+            "abs_pt": 7.51,
+            "dy": -7.51,
             "size": 7.2,
             "text": "30 Nov 2026"
           },
           {
-            "abs_pt": 2.91,
-            "dy": -2.91,
+            "abs_pt": 7.51,
+            "dy": -7.51,
             "size": 7.2,
             "text": "09:00 to 12:00"
           },
           {
-            "abs_pt": 2.91,
-            "dy": -2.91,
+            "abs_pt": 7.51,
+            "dy": -7.51,
             "size": 7.2,
             "text": "Lab 1"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": -6.61,
+            "size": 7.2,
+            "text": "ME505"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": -6.61,
+            "size": 7.2,
+            "text": "CAD and CAM"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": -6.61,
+            "size": 7.2,
+            "text": "27 Nov 2026"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": -6.61,
+            "size": 7.2,
+            "text": "10:00 to 13:00"
+          },
+          {
+            "abs_pt": 6.61,
+            "dy": -6.61,
+            "size": 7.2,
+            "text": "Lab 3"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
+            "size": 7.2,
+            "text": "ME504"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
+            "size": 7.2,
+            "text": "Fluid Power Engineering"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
+            "size": 7.2,
+            "text": "25 Nov 2026"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
+            "size": 7.2,
+            "text": "10:00 to 13:00"
+          },
+          {
+            "abs_pt": 5.61,
+            "dy": -5.61,
+            "size": 7.2,
+            "text": "B-204"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "ME503"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "Machine Design II"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "23 Nov 2026"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "14:00 to 17:00"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "B-204"
+          },
+          {
+            "abs_pt": 4.41,
+            "dy": -4.41,
+            "size": 10.0,
+            "text": "KAVITA RAMESH JOSHI"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 6.8,
+            "text": "Table 1. Examination schedule"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "ME502"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "Manufacturing Technology"
+          },
+          {
+            "abs_pt": 3.71,
+            "dy": -3.71,
+            "size": 7.2,
+            "text": "20 Nov 2026"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.9,
+      "render": 17.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -414,5 +534,5 @@
   },
   "document": "admit-card",
   "source_file": "/scratch/work/p2w/corpus/admit-card.pdf",
-  "render_file": "/scratch/tmp/lo-one-m5s086v1/admit-card.pdf"
+  "render_file": "/scratch/tmp/lo-one-smvawu8d/admit-card.pdf"
 }

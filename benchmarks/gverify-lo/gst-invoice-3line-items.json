@@ -1,11 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render": "/scratch/tmp/lo-one-_jc1q6fa/gst-invoice-3line-items.pdf",
-  "passed": 47,
+  "render": "/scratch/tmp/lo-one-lta11qnh/gst-invoice-3line-items.pdf",
+  "passed": 46,
   "total": 47,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,34 +51,268 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": -0.1,
-        "worst_dy": 3.6,
+        "med_dy": -2.7,
+        "worst_dy": 79.5,
         "med_dx": 0.5,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 106,
-        "pages": [],
-        "n_out": 0,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 106,
+            "n_out": 65,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 79.47,
+            "worst_over_tolerance": 35.48
+          }
+        ],
+        "n_out": 65,
         "out_runs": [
           {
-            "abs_pt": 3.62,
-            "dy": 3.62,
+            "abs_pt": 79.47,
+            "dy": -79.47,
             "size": 6.4,
-            "text": "SUPPLIER"
+            "text": "Sunrise Industrial Fasteners Pvt. Ltd.  "
           },
           {
-            "abs_pt": 3.62,
-            "dy": 3.62,
+            "abs_pt": 79.47,
+            "dy": -79.47,
             "size": 6.4,
-            "text": "BILLED TO"
+            "text": "Page 1 of 1"
           },
           {
-            "abs_pt": 3.62,
-            "dy": 3.62,
+            "abs_pt": 9.22,
+            "dy": -9.22,
+            "size": 6.8,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 9.02,
+            "dy": -9.02,
+            "size": 7.2,
+            "text": "R. Sharma"
+          },
+          {
+            "abs_pt": 8.12,
+            "dy": -8.12,
+            "size": 7.2,
+            "text": "Payment terms: 30 days from invoice date"
+          },
+          {
+            "abs_pt": 7.52,
+            "dy": -7.52,
+            "size": 7.2,
+            "text": "Branch: Gurugram  \u00b7  MICR 110240011"
+          },
+          {
+            "abs_pt": 7.52,
+            "dy": -7.52,
+            "size": 7.0,
+            "text": "For Sunrise Industrial Fasteners Pvt. Lt"
+          },
+          {
+            "abs_pt": 7.32,
+            "dy": -7.32,
+            "size": 7.2,
+            "text": "A/c no. 50200041234567  \u00b7  IFSC HDFC0000"
+          },
+          {
+            "abs_pt": 7.12,
+            "dy": -7.12,
+            "size": 6.8,
+            "text": "goods described and that all particulars"
+          },
+          {
+            "abs_pt": 7.02,
+            "dy": -7.02,
+            "size": 7.2,
+            "text": "Bank: HDFC Bank, Sector 44, Gurugram"
+          },
+          {
+            "abs_pt": 7.02,
+            "dy": -7.02,
+            "size": 6.8,
+            "text": "We declare that this invoice shows the a"
+          },
+          {
+            "abs_pt": 6.62,
+            "dy": -6.62,
             "size": 6.4,
-            "text": "SHIPPED TO"
+            "text": "BANK DETAILS"
+          },
+          {
+            "abs_pt": 6.62,
+            "dy": -6.62,
+            "size": 6.4,
+            "text": "Declaration"
+          },
+          {
+            "abs_pt": 6.28,
+            "dy": -6.28,
+            "size": 6.8,
+            "text": "Tax payable on reverse charge: No  \u00b7  Co"
+          },
+          {
+            "abs_pt": 5.98,
+            "dy": -5.98,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Three Lakh Forty"
+          },
+          {
+            "abs_pt": 4.38,
+            "dy": -4.38,
+            "size": 6.6,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 4.38,
+            "dy": -4.38,
+            "size": 6.6,
+            "text": "2,95,575.00"
+          },
+          {
+            "abs_pt": 4.38,
+            "dy": -4.38,
+            "size": 6.6,
+            "text": "26,601.75"
+          },
+          {
+            "abs_pt": 4.38,
+            "dy": -4.38,
+            "size": 6.6,
+            "text": "26,601.75"
+          },
+          {
+            "abs_pt": 4.38,
+            "dy": -4.38,
+            "size": 6.6,
+            "text": "3,48,778.50"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "5"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "V-Belt A-42, wrapped"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "4010"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "500"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "214.50"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "1,07,250.00"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "9,652.50"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "9,652.50"
+          },
+          {
+            "abs_pt": 3.88,
+            "dy": -3.88,
+            "size": 6.6,
+            "text": "1,26,555.00"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": -3.78,
+            "size": 6.8,
+            "text": "Due date 13 November 2026"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.8,
+            "text": "GSTIN 06AASCS7788L1ZB  \u00b7  PAN AASCS7788L"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.8,
+            "text": "Invoice date 14 October 2026"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "4"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "Bearing 6205 ZZ, sealed"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "8482"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "500"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "Nos"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "285.00"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.6,
+            "text": "1,42,500.00"
           }
         ]
       }
@@ -138,7 +374,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 3,
+      "render": 4,
       "ok": true
     },
     "37_super_subscript": {
@@ -249,7 +485,7 @@
     },
     "59_shape_anchor": {
       "source": 89,
-      "render": 86,
+      "render": 84,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -298,5 +534,5 @@
   },
   "document": "gst-invoice-3line-items",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
-  "render_file": "/scratch/tmp/lo-one-_jc1q6fa/gst-invoice-3line-items.pdf"
+  "render_file": "/scratch/tmp/lo-one-lta11qnh/gst-invoice-3line-items.pdf"
 }

@@ -1,11 +1,14 @@
 {
   "source": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render": "/scratch/tmp/lo-one-9ufxfxko/343_air_waybill.pdf",
-  "passed": 42,
+  "render": "/scratch/tmp/lo-one-vuaplcy8/343_air_waybill.pdf",
+  "passed": 40,
   "total": 42,
-  "failed": [],
-  "engine": "0ef903d28c9bf6dd",
-  "ok": true,
+  "failed": [
+    "18_displacement",
+    "59_shape_anchor"
+  ],
+  "engine": "7691733082f4f389",
+  "ok": false,
   "checks": {
     "01_page_count": {
       "source": 1,
@@ -49,22 +52,203 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
-        "med_dy": 0.0,
-        "worst_dy": 0.4,
+        "med_dy": -2.9,
+        "worst_dy": 40.3,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 39,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 39,
+            "n_out": 28,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 40.28,
+            "worst_over_tolerance": 16.44
+          }
+        ],
+        "n_out": 28,
+        "out_runs": [
+          {
+            "abs_pt": 40.28,
+            "dy": -40.28,
+            "size": 7.0,
+            "text": "999-4471-8820"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": -6.3,
+            "size": 5.5,
+            "text": "Airport of departure"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": -6.3,
+            "size": 5.5,
+            "text": "Airport of destination"
+          },
+          {
+            "abs_pt": 6.3,
+            "dy": -6.3,
+            "size": 5.5,
+            "text": "Currency"
+          },
+          {
+            "abs_pt": 5.2,
+            "dy": -5.2,
+            "size": 6.5,
+            "text": "SHREEJI AIR CARGO, BOM"
+          },
+          {
+            "abs_pt": 5.2,
+            "dy": -5.2,
+            "size": 6.5,
+            "text": "ACC-447112"
+          },
+          {
+            "abs_pt": 4.8,
+            "dy": -4.8,
+            "size": 5.5,
+            "text": "Issuing carrier's agent"
+          },
+          {
+            "abs_pt": 4.8,
+            "dy": -4.8,
+            "size": 5.5,
+            "text": "Account no."
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": -4.7,
+            "size": 9.0,
+            "text": "BOM"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": -4.7,
+            "size": 9.0,
+            "text": "CMB"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": -4.7,
+            "size": 8.0,
+            "text": "INR"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": -4.7,
+            "size": 8.0,
+            "text": "42,00,000"
+          },
+          {
+            "abs_pt": 4.7,
+            "dy": -4.7,
+            "size": 6.5,
+            "text": "PRIORITY CARGO - KEEP DRY"
+          },
+          {
+            "abs_pt": 3.9,
+            "dy": -3.9,
+            "size": 10.0,
+            "text": "Shreeji Air Cargo"
+          },
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 6.5,
+            "text": "SHREEJI LOGISTICS PVT LTD, Plot 14, Chak"
+          },
+          {
+            "abs_pt": 3.6,
+            "dy": -3.6,
+            "size": 6.5,
+            "text": "MERIDIAN CONSULTING PVT LTD, 14 Residenc"
+          },
+          {
+            "abs_pt": 3.2,
+            "dy": -3.2,
+            "size": 5.5,
+            "text": "Shipper's name and address"
+          },
+          {
+            "abs_pt": 3.2,
+            "dy": -3.2,
+            "size": 5.5,
+            "text": "Consignee's name and address"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.5,
+            "text": "Pieces"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.5,
+            "text": "Gross weight"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.5,
+            "text": "Rate class"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.5,
+            "text": "Chargeable wt"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.5,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 2.95,
+            "dy": 2.95,
+            "size": 7.5,
+            "text": "Charge"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": -2.9,
+            "size": 6.0,
+            "text": "Member of IATA  |  AWB issued by"
+          },
+          {
+            "abs_pt": 2.9,
+            "dy": -2.9,
+            "size": 6.0,
+            "text": "Air Waybill No."
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": -2.5,
+            "size": 5.5,
+            "text": "Declared value"
+          },
+          {
+            "abs_pt": 2.5,
+            "dy": -2.5,
+            "size": 5.5,
+            "text": "Handling information"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 14.0,
-      "render": 13.8,
+      "render": 13.3,
       "ok": true
     },
     "25_invisible_text": {
@@ -230,8 +414,8 @@
     },
     "59_shape_anchor": {
       "source": 39,
-      "render": 39,
-      "ok": true
+      "render": 18,
+      "ok": false
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -254,5 +438,5 @@
   },
   "document": "343_air_waybill",
   "source_file": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render_file": "/scratch/tmp/lo-one-9ufxfxko/343_air_waybill.pdf"
+  "render_file": "/scratch/tmp/lo-one-vuaplcy8/343_air_waybill.pdf"
 }

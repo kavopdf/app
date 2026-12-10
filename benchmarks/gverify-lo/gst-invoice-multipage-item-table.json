@@ -1,12 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render": "/scratch/tmp/lo-one-jp95eivj/gst-invoice-multipage-item-table.pdf",
-  "passed": 46,
+  "render": "/scratch/tmp/lo-one-47hqr4ev/gst-invoice-multipage-item-table.pdf",
+  "passed": 45,
   "total": 47,
   "failed": [
-    "18_displacement"
+    "18_displacement",
+    "44_header_footer"
   ],
-  "engine": "0ef903d28c9bf6dd",
+  "engine": "7691733082f4f389",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,26 +52,37 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
+      "render": 4,
       "ok": false,
       "detail": {
         "med_dy": -1.9,
-        "worst_dy": 3.9,
+        "worst_dy": 102.1,
         "med_dx": 0.6,
         "bad_pages": [
+          0,
           1,
-          2
+          2,
+          3
         ],
         "runs_matched": 373,
         "pages": [
+          {
+            "page": 1,
+            "runs": 116,
+            "n_out": 14,
+            "budget": 6,
+            "every_run_out": false,
+            "worst_pt": 101.17,
+            "worst_over_tolerance": 45.17
+          },
           {
             "page": 2,
             "runs": 110,
             "n_out": 9,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 3.88,
-            "worst_over_tolerance": 1.73
+            "worst_pt": 102.07,
+            "worst_over_tolerance": 45.57
           },
           {
             "page": 3,
@@ -78,13 +90,154 @@
             "n_out": 9,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 3.88,
-            "worst_over_tolerance": 1.73
+            "worst_pt": 102.07,
+            "worst_over_tolerance": 45.57
+          },
+          {
+            "page": 4,
+            "runs": 37,
+            "n_out": 26,
+            "budget": 2,
+            "every_run_out": false,
+            "worst_pt": 37.47,
+            "worst_over_tolerance": 16.73
           }
         ],
-        "n_out": 18,
+        "n_out": 58,
         "out_runs": [
           {
+            "abs_pt": 102.07,
+            "dy": -102.07,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 102.07,
+            "dy": -102.07,
+            "size": 6.4,
+            "text": "Page 2 of 4"
+          },
+          {
+            "abs_pt": 102.07,
+            "dy": -102.07,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 102.07,
+            "dy": -102.07,
+            "size": 6.4,
+            "text": "Page 3 of 4"
+          },
+          {
+            "abs_pt": 101.17,
+            "dy": -101.17,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 101.17,
+            "dy": -101.17,
+            "size": 6.4,
+            "text": "Page 1 of 4"
+          },
+          {
+            "abs_pt": 37.47,
+            "dy": -37.47,
+            "size": 6.4,
+            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
+          },
+          {
+            "abs_pt": 37.47,
+            "dy": -37.47,
+            "size": 6.4,
+            "text": "Page 4 of 4"
+          },
+          {
+            "abs_pt": 7.88,
+            "dy": -7.88,
+            "size": 6.8,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 7.48,
+            "dy": -7.48,
+            "size": 7.2,
+            "text": "P. Naik"
+          },
+          {
+            "abs_pt": 6.28,
+            "dy": -6.28,
+            "size": 7.0,
+            "text": "For Blue Harbour Logistics Pvt. Ltd."
+          },
+          {
+            "abs_pt": 6.08,
+            "dy": -6.08,
+            "size": 7.0,
+            "text": "Bank: Axis Bank, Vashi  \u00b7  A/c 918020041"
+          },
+          {
+            "abs_pt": 5.88,
+            "dy": -5.88,
+            "size": 7.0,
+            "text": "Total quantity: 5,540 units  \u00b7  Total li"
+          },
+          {
+            "abs_pt": 5.58,
+            "dy": -5.58,
+            "size": 7.2,
+            "text": "Amount in words: Rupees Eighty Three Lak"
+          },
+          {
+            "abs_pt": 5.38,
+            "dy": -5.38,
+            "size": 7.0,
+            "text": "Billed to: Orbit Polymers Pvt. Ltd.  \u00b7  "
+          },
+          {
+            "abs_pt": 4.98,
+            "dy": -4.98,
+            "size": 6.8,
+            "text": "Page 4 of 4"
+          },
+          {
+            "abs_pt": 4.88,
+            "dy": -4.88,
+            "size": 8.4,
+            "text": "Orbit Polymers Pvt. Ltd."
+          },
+          {
+            "abs_pt": 4.88,
+            "dy": -4.88,
+            "size": 6.8,
+            "text": "Vehicle: MH-46-BQ-9012  \u00b7  E-way bill 34"
+          },
+          {
+            "abs_pt": 4.48,
+            "dy": -4.48,
+            "size": 6.8,
+            "text": "GSTIN 27AAECB5566R1ZK  \u00b7  PAN AAECB5566R"
+          },
+          {
+            "abs_pt": 4.48,
+            "dy": -4.48,
+            "size": 6.8,
+            "text": "Date 30 October 2026"
+          },
+          {
+            "abs_pt": 4.08,
+            "dy": -4.08,
+            "size": 6.4,
+            "text": "BILL TO"
+          },
+          {
+            "abs_pt": 4.08,
+            "dy": -4.08,
+            "size": 6.8,
+            "text": "Buyer order no. OP/2026/0981 dated 12.10"
+          },
+          {
             "abs_pt": 3.88,
             "dy": -3.88,
             "size": 7.0,
@@ -97,28 +250,10 @@
             "text": "Billed to: Orbit Polymers Pvt. Ltd.  \u00b7  "
           },
           {
-            "abs_pt": 3.87,
-            "dy": -3.87,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
-          },
-          {
-            "abs_pt": 3.87,
-            "dy": -3.87,
-            "size": 6.4,
-            "text": "Page 2 of 4"
-          },
-          {
-            "abs_pt": 3.87,
-            "dy": -3.87,
-            "size": 6.4,
-            "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  GST"
-          },
-          {
-            "abs_pt": 3.87,
-            "dy": -3.87,
-            "size": 6.4,
-            "text": "Page 3 of 4"
+            "abs_pt": 3.78,
+            "dy": -3.78,
+            "size": 6.8,
+            "text": "Page 1 of 4"
           },
           {
             "abs_pt": 3.78,
@@ -131,6 +266,30 @@
             "dy": -3.78,
             "size": 6.8,
             "text": "Page 3 of 4"
+          },
+          {
+            "abs_pt": 3.68,
+            "dy": -3.68,
+            "size": 6.8,
+            "text": "Total"
+          },
+          {
+            "abs_pt": 3.68,
+            "dy": -3.68,
+            "size": 6.8,
+            "text": "70,97,334.10"
+          },
+          {
+            "abs_pt": 3.68,
+            "dy": -3.68,
+            "size": 6.8,
+            "text": "6,38,760.07"
+          },
+          {
+            "abs_pt": 3.68,
+            "dy": -3.68,
+            "size": 6.8,
+            "text": "6,38,760.07"
           },
           {
             "abs_pt": 3.58,
@@ -169,28 +328,22 @@
             "text": "Date 30 October 2026"
           },
           {
-            "abs_pt": 2.48,
-            "dy": -2.48,
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.8,
+            "text": "GSTIN 27AAECB5566R1ZK  \u00b7  PAN AAECB5566R"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
+            "size": 6.8,
+            "text": "Date 30 October 2026"
+          },
+          {
+            "abs_pt": 3.38,
+            "dy": -3.38,
             "size": 6.8,
             "text": "Warehouse 9, JNPT Road, Uran, Raigad 400"
-          },
-          {
-            "abs_pt": 2.48,
-            "dy": -2.48,
-            "size": 6.8,
-            "text": "No. BHL/26-27/1552"
-          },
-          {
-            "abs_pt": 2.48,
-            "dy": -2.48,
-            "size": 6.8,
-            "text": "Warehouse 9, JNPT Road, Uran, Raigad 400"
-          },
-          {
-            "abs_pt": 2.48,
-            "dy": -2.48,
-            "size": 6.8,
-            "text": "No. BHL/26-27/1552"
           }
         ]
       }
@@ -252,7 +405,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 2,
+      "render": 4,
       "ok": true
     },
     "37_super_subscript": {
@@ -290,8 +443,8 @@
     },
     "44_header_footer": {
       "source": 40,
-      "render": 40,
-      "ok": true
+      "render": 37,
+      "ok": false
     },
     "45_char_accuracy": {
       "source": 100,
@@ -412,5 +565,5 @@
   },
   "document": "gst-invoice-multipage-item-table",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-jp95eivj/gst-invoice-multipage-item-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-47hqr4ev/gst-invoice-multipage-item-table.pdf"
 }
