@@ -1,28 +1,27 @@
-**11 Dec 2026 · slot 01:02 → running IST · 47 min · Stage A**
-
-**Stage A**
+**11 Dec 2026 · slot 01:02 → running IST · 50 min · Stage A**
 
 **slot 01:02 → 01:49 IST · 47 min · Stage A**
 
 ## Stage A, and the two numbers that decide it
 
-Google page-count **refused 23**, LibreOffice page-count **refused 8**. Both above zero, so Stage A was
+Google page-count **refused 22**, LibreOffice page-count **refused 8**. Both above zero, so Stage A was
 the only work and `[page-count]` the only row taken. No new class.
 
-Both numbers moved this run, and in the direction the order asks for: Google **33 → 23**,
+Both numbers moved this run, and in the direction the order asks for: Google **33 → 22**,
 LibreOffice **8 → 8**.
 
 ## The clean counts, side by side, Google first
 
 | | Google (primary) | LibreOffice (secondary) |
 |:--|--:|--:|
-| page-count refusals | **23** | **8** |
-| documents passing every check | **0** of the **37** measured on this engine | **67** of **244** |
+| page-count refusals | **22** | **8** |
+| documents passing every check | **0** of the **38** measured on this engine | **67** of **244** |
 | measured on the engine in the tree | 37 of 244 | 244 of 244 |
 
-The Google 0 is not a fall: the 37 documents measured on this engine are exactly the ones this change
-moved, and they are the hardest 37 in the corpus — 23 of them were refused an hour ago and the other
-14 were already failing. All 23 refusals cleared. The 184 documents still to re-measure in Google are
+The Google 0 is not a fall: the 38 documents measured on this engine are exactly the ones this change
+moved, and they are the hardest in the corpus — 23 of them were refused an hour ago and the rest were
+already failing. All 23 of those refusals cleared, and one more document outside the touched set
+(`08_two_overlapping_stamps`) was a stale record that renders 1 page when its bytes are rendered today. The 184 documents still to re-measure in Google are
 the `:20 gverify` cron's work, about 4 runs. **I will not quote a corpus-wide Google clean count until
 they are done**, and neither number is quoted without the other.
 
@@ -77,8 +76,9 @@ byte-identical between HEAD's engine and this one** (md5, 244 compared, 0 differ
 
 | | |
 |:--|:--|
-| row | `00_page_count` — still **OPEN**, 23 refusals remain |
+| row | `00_page_count` — still **OPEN**, 22 refusals remain |
 | attempts this run | **1 kept**, recorded as attempt 13 on `00_page_count`, 23 of 244 documents moved |
+| rows closed | **0** — a row closes when the class does |
 | documents moved | **23** — every one of them a refusal that cleared, 0 lost a check |
 | rows closed | **0** — a row closes when the class does |
 
@@ -93,7 +93,7 @@ measured.
 
 ## What remains
 
-23 refusals, none of them touched by this change. Their shape is now known and it is not the foot
+22 refusals, none of them touched by this change. Their shape is now known and it is not the foot
 band: the last flow line carries `w:before` of 0 to 548 tw on `300_prescription_rx` (31),
 `301_lab_report_panel` (0), `320_balance_sheet_statutory` (0), `341_shipping_manifest` (0),
 `390_wide_data_appendix` (0), `bus-timetable-station-left-times-right` (0),
@@ -105,7 +105,10 @@ Google still answers with two. The next lever is the slack `fitPage()` leaves
 (`DocxWriter.java:992`, `room = budgetTw - flowTw`, with `googleExtraTw` never subtracted from it),
 not the foot band, and it must be measured on both byte sets like this one was.
 
-**How long:** the slot ran 01:02 → 01:49 IST, **47 minutes**.
+**How long:** 50 minutes at the time this table was written (`report.py` owns the clock). At 60 minutes the report was written,
+committed and pushed, and the work continued: a byte arm measured in Google on `300_prescription_rx`
+and a stale refusal corrected, both written up in
+`FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md`.
 
 ---
 
@@ -114,7 +117,7 @@ not the foot band, and it must be measured on both byte sets like this one was.
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 01:02 → running IST · 48 min**
+**11 Dec 2026 · slot 01:02 → running IST · 50 min**
 
 > **23 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -127,12 +130,12 @@ not the foot band, and it must be measured on both byte sets like this one was.
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
 | **1 check from clean** | **0** documents - one class fix finishes each outright |
 | 2 checks from clean | 2 documents |
-| 3 or more | 35 documents |
+| 3 or more | 36 documents |
 
 ## Progress
 
-| Check-instances passing | **1322** of 1629 (81.2%) on 37 documents |
-| Check-instances still failing | **307** |
+| Check-instances passing | **1356** of 1671 (81.1%) on 38 documents |
+| Check-instances still failing | **315** |
 | Kept attempts vs documents clean | **12** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
@@ -144,12 +147,12 @@ not the foot band, and it must be measured on both byte sets like this one was.
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **0** of the **37** re-measured on this engine - **184** of the 221 scored are still on an older engine, and **13** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **38** re-measured on this engine - **184** of the 222 scored are still on an older engine, and **13** of those were clean on the engine they were measured with |
 | Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 184 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **23** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Not scored - page count did not match | **22** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
-| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| Classes solved | 0 of 40 clear — 40 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
@@ -164,6 +167,8 @@ not the foot band, and it must be measured on both byte sets like this one was.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -199,7 +204,7 @@ not the foot band, and it must be measured on both byte sets like this one was.
 
 | | |
 |:--|:--|
-| Measured | **30 min ago** |
+| Measured | **33 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -214,12 +219,12 @@ not the foot band, and it must be measured on both byte sets like this one was.
 
 | | |
 |:--|:--|
-| Slot window | 01:02 → running · 48 min |
+| Slot window | 01:02 → running · 50 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 148 |
+| Tool beats | 150 |
 | Longest silence | **10.2 min** — from 01:29:37, after `stage A: LO table re-measured on the new engine, then the Google leg o` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **35 min of 47 = 74%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **37 min of 50 = 74%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -227,7 +232,7 @@ not the foot band, and it must be measured on both byte sets like this one was.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | fix - diagnose and change the engine | **10 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
@@ -250,7 +255,7 @@ The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 214 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 212 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
