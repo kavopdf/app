@@ -7363,3 +7363,40 @@
 {"t": 1796895623.6176841, "ist": "15:10:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796895623.646888, "ist": "15:10:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796895626.1909366, "ist": "15:10:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1796896108.6107495, "ist": "15:18:28", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796896121.8134212, "ist": "15:18:41", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796896122.068253, "ist": "15:18:42", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796896122.3450034, "ist": "15:18:42", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796896147.1395948, "ist": "15:19:07", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796896147.4682758, "ist": "15:19:07", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796896147.8549619, "ist": "15:19:07", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796896149.3482301, "ist": "15:19:09", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796896149.7683942, "ist": "15:19:09", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796896150.1861045, "ist": "15:19:10", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796896150.704768, "ist": "15:19:10", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796896151.0174384, "ist": "15:19:11", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796896152.827682, "ist": "15:19:12", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796896162.9009874, "ist": "15:19:22", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796896164.4006464, "ist": "15:19:24", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1796896174.3771696, "ist": "15:19:34", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1796896177.932162, "ist": "15:19:37", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1796896196.5445485, "ist": "15:19:56", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1796896196.6378174, "ist": "15:19:56", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1796896196.7042496, "ist": "15:19:56", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1796896197.2902095, "ist": "15:19:57", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1796896197.320425, "ist": "15:19:57", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1796896197.3521268, "ist": "15:19:57", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1796896204.5309765, "ist": "15:20:04", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
+{"t": 1796896205.058093, "ist": "15:20:05", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1796896209.7042897, "ist": "15:20:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796896212.5043519, "ist": "15:20:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796896215.2043288, "ist": "15:20:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796896217.8481886, "ist": "15:20:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796896220.5901, "ist": "15:20:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796896326.0368686, "ist": "15:22:06", "ev": "beat", "d": "relay: building HEAD engine to measure the surplus sheet"}
+{"t": 1796896440.48872, "ist": "15:24:00", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796896443.5654404, "ist": "15:24:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796896447.3986082, "ist": "15:24:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796896449.0236564, "ist": "15:24:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796896449.0700812, "ist": "15:24:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796896451.8826907, "ist": "15:24:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
