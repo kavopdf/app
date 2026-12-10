@@ -4462,7 +4462,30 @@ public final class DocxWriter {
                 // before a tab stop, so nothing moves on the page - but any reader that joins a
                 // paragraph's w:t elements (this project's own gate does) still sees two words
                 // instead of "Member NameAnanya Rangappa".
-                sb.append("<w:r><w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
+                //
+                // THE TAB RUN CARRIES THE ROW'S OWN SIZE, OR GOOGLE MAKES THE LINE TALLER.
+                //
+                // A run with no <w:rPr> takes the document default (docDefaults: sz=22, i.e.
+                // 11 pt), and a line box is sized by its TALLEST run. So every tabbed row was
+                // laid at the height of an 11 pt run instead of the row's own type, and the
+                // excess is one sign on every such line, so it accumulates down the page until
+                // the page footer is pushed onto a second sheet.
+                //
+                // Measured 10 Dec through Google Docs, one probe, identical paragraphs, 9 pt
+                // type, w:line="240" lineRule="auto", before=233 tw, six rows each:
+                //   with the bare <w:tab/> run     pitch 23.15 pt
+                //   with no tab at all             pitch 22.00 pt   (the pitch the page drew)
+                // and the 1.15 pt excess is exactly 1.15 em x (11 pt default - 9 pt row), so it
+                // is the default size and not the face: Arial and DejaVu Sans gave 23.15 too.
+                // On 17_three_column_widths_txtpos the same excess ran the flow 3.08 pt a row
+                // long and the page footer landed on page 2 of a one-page document.
+                //
+                // `size` is already the tallest run in this row (see the loop above the tab
+                // stops), so declaring it here cannot raise the line above the text it holds.
+                int tabSz = Math.max(1, Math.round(size * 2f));
+                sb.append("<w:r><w:rPr><w:sz w:val=\"").append(tabSz)
+                        .append("\"/><w:szCs w:val=\"").append(tabSz).append("\"/></w:rPr>")
+                        .append("<w:t xml:space=\"preserve\"> </w:t><w:tab/></w:r>");
             }
             for (PdfToWord.Run run : cols.get(i).runs) {
                 if (run.text.isEmpty()) continue;

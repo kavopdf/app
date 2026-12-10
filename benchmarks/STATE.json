@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-10T07:01:16",
- "engine": "ad7004ec6+7d1ea95b15",
+ "ran_at": "2026-12-10T10:54:30",
+ "engine": "ffa0440e3+e0e21dded9",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -26,10 +26,10 @@
   "improvements": [],
   "within_noise": [
    {
-    "document": "admission-form-labels-left-boxes-right",
-    "was": 21.79,
-    "now": 20.96,
-    "delta": -0.83
+    "document": "07_stamp_over_table",
+    "was": 4.05,
+    "now": 3.52,
+    "delta": -0.53
    }
   ],
   "noise_floor": 6.8,
@@ -40,6 +40,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 6e8d25367905235e == tree 6e8d25367905235e"
+  "corpus stamp engine 576d1980f354a0ef == tree 576d1980f354a0ef"
  ]
 }
