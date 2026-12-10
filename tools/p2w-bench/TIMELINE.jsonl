@@ -7232,3 +7232,4 @@
 {"t": 1796888674.6116445, "ist": "13:14:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796888674.6308265, "ist": "13:14:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796888677.3322837, "ist": "13:14:37", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1796888803.163684, "ist": "13:16:43", "ev": "release", "d": "baseline released (forced)"}

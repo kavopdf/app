@@ -198,3 +198,4 @@
 | 10 Dec 12:46 | classifier | slot claimed - classifier running |
 | 10 Dec 13:00 | fixer | slot claimed - fixer running |
 | 10 Dec 13:14 | fixer | attempt 07_stamp_over_table -> reverted |
+| 10 Dec 13:16 | baseline | slot FORCED released - see INCIDENTS.md for why |
