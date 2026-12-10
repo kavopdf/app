@@ -298,7 +298,12 @@ def progress_stale():
 
 
 def classes():
-    """(signature, open_count, lo_count) from the Google class table, biggest first."""
+    """(signature, google_failing, libreoffice_failing, google_failing) from the Google class table.
+
+    The second and fourth entries are the same number on purpose: `open` is how many documents the
+    class costs, and that IS the Google count. Kept as separate positions so callers that read the
+    Google count do not have to know which column of which table it came from.
+    """
     out = []
     if not os.path.exists(GOOGLE_CLASSES):
         return out
@@ -310,8 +315,15 @@ def classes():
             continue
         name = c[0].strip("` ")
         try:
-            out.append((name, int(c[2]), int(c[4]), int(c[5])))
-        except ValueError:
+            # THE COLUMNS ARE (signature, problem, open, status, fixed-in-LO-only, libreoffice,
+            # google) - seven of them. This read c[4] and c[5] as "LibreOffice count" and "Google
+            # count", which are the gap and the LibreOffice count, so the delivered table printed
+            # `18_displacement | open 167 | documents 106` where the class costs 167 documents (the
+            # LO column was 106). Read c[5] and c[6]; a report column that names one number and
+            # carries another is the defect the whole `status == "ok"` repair was about. Measured
+            # 10 Dec against DEFECT-CLASSES-GOOGLE.md.
+            out.append((name, int(c[2]), int(c[5]), int(c[6])))
+        except (ValueError, IndexError):
             continue
     return sorted(out, key=lambda x: -x[3])
 
@@ -473,9 +485,9 @@ def classifier():
          "> %d classes cover %d failing documents across %d measured in Google."
          % (len(cl), total, scored), "",
          "## Classes, biggest first", "",
-         "| class | open | documents |", "|:--|--:|--:|"]
+         "| class | documents | also failing in LibreOffice |", "|:--|--:|--:|"]
     for name, openc, loc, gcount in cl[:15]:
-        L.append("| `%s` | %d | **%d** |" % (esc(name), openc, gcount))
+        L.append("| `%s` | **%d** | %d |" % (esc(name), gcount, loc))
     L += ["", "## Where the measurement stands", "",
           "| | |", "|:--|--:|",
           "| measured in Google | **%d** |" % scored,

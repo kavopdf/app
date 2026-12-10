@@ -1,44 +1,40 @@
 # P2W Classifier - Run Report
 
-**08 Dec 2026 · 19:46 IST**
+**10 Dec 2026 · 18:51 IST**
 
-> 28 classes cover 54 failing documents across 54 measured in Google.
+> 37 classes cover 182 failing documents across 192 measured in Google.
 
-The phase is `fix`, so this run classified nothing new. It found the Google capability table stale,
-claimed the classifier slot, regenerated it from the store and pushed the regenerated table alone, then
-released the slot. The regeneration also picked up the restamp of the scored Google results onto the
-engine in the tree, so the table's provenance line now says the results were measured on that engine
-rather than on an earlier one. No engine code, no ranking file and no phase were touched.
+The classify phase was not mine this run, so the work was the standing refresh the brief asks for outside that phase: the Google capability table was stale against a store that had just been re-measured on the engine now in the tree, and regenerating it exposed why four tools had stopped seeing the store at all. The writer had changed the shape of a result, and every reader still asked for the old one, so the tables said the corpus was a quarter of its size and that nothing passes in Google. One shared definition of a scored result now backs them, both build products were rebuilt from the store and self-verify, and the classes above are the first ones in this round read off measurements that were actually there.
 
 ## Classes, biggest first
 
-| class | open | documents |
+| class | documents | also failing in LibreOffice |
 |:--|--:|--:|
-| `05\_chars\_extra` | 13 | **11** |
-| `47\_margins` | 14 | **9** |
-| `13\_text\_colours` | 18 | **8** |
-| `28\_clipped\_at\_edge` | 8 | **8** |
-| `18\_displacement` | 45 | **6** |
-| `43\_within\_10pt\_x` | 8 | **6** |
-| `60\_text\_column\_right\_edge` | 15 | **4** |
-| `59\_shape\_anchor` | 11 | **3** |
-| `17\_matched\_runs` | 19 | **2** |
-| `66\_table\_cell\_width` | 2 | **2** |
-| `51\_field\_values` | 2 | **2** |
-| `04\_chars\_missing` | 20 | **1** |
-| `45\_char\_accuracy` | 16 | **1** |
-| `44\_header\_footer` | 14 | **1** |
-| `35\_rotation` | 1 | **1** |
+| `18\_displacement` | **167** | 106 |
+| `23\_line\_pitch` | **75** | 10 |
+| `59\_shape\_anchor` | **56** | 37 |
+| `00\_page\_count` | **52** | 0 |
+| `04\_chars\_missing` | **44** | 3 |
+| `17\_matched\_runs` | **38** | 8 |
+| `13\_text\_colours` | **36** | 9 |
+| `60\_text\_column\_right\_edge` | **36** | 17 |
+| `45\_char\_accuracy` | **32** | 1 |
+| `47\_margins` | **28** | 21 |
+| `44\_header\_footer` | **25** | 8 |
+| `43\_within\_10pt\_x` | **18** | 14 |
+| `25\_invisible\_text` | **16** | 2 |
+| `05\_chars\_extra` | **15** | 14 |
+| `35\_rotation` | **10** | 10 |
 
 ## Where the measurement stands
 
 | | |
 |:--|--:|
-| measured in Google | **54** |
-| refused on page count | **190** |
-| clean in Google | **0** |
+| measured in Google | **192** |
+| refused on page count | **52** |
+| clean in Google | **10** |
 | round | 1 of 3 |
 | phase | `fix` |
 
-The top class is `05\_chars\_extra` at 11 documents. Take one class at a time and let the gate decide.
+The top class is `18\_displacement` at 167 documents. Take one class at a time and let the gate decide.
 

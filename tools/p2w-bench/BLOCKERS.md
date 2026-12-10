@@ -3355,3 +3355,15 @@ prints are worse than the ones it printed before (10 clean Google documents, not
 true ones. `reduce-repro.py:458,815` carries the same predicate and is left alone: it is a debugging
 tool that reads a single record, it is not in any gate, and changing it here would be a second
 unmeasured edit in a run that is not the fixer's.
+
+## 10 Dec 18:51 — the delivered report printed one column's number under another column's name
+
+`cronreport.py` `classes()` read the Google class table's columns as (open, libreoffice, google) from
+positions 2, 4 and 5. The table's columns are (signature, problem, open, status, fixed-in-LO-only,
+libreoffice, google) - seven - so the delivered classifier report said
+`18_displacement | open 167 | documents 106` over a class that costs 167 documents; 106 is its
+LibreOffice column, and position 4 is the Google-minus-LibreOffice gap, which the parser was carrying
+as the LibreOffice count. Read 5 and 6 now, and the table is headed for what it holds:
+`documents` (Google) and `also failing in LibreOffice`. Same class of defect as the `status == "ok"`
+repair above and caught by the same check - every number in the message has to be one the tool
+printed, and a tool can print the right number in the wrong column.
