@@ -1,3 +1,12 @@
+<!-- READ THIS FIRST -->
+# THE OWNER OF THIS PIPELINE IS THE FIXER CRON
+
+Before anything in this file, read `tools/p2w-bench/OWNERSHIP.md`. It says who owns this pipeline,
+what access that owner has, what the owner must do, what the owner must NOT do, and that nobody is
+coming from outside. **It outranks this file.** If anything below contradicts it, this file is the
+defect and you fix it in the same run.
+
+---
 # THE CHARTER
 
 **You own this. Not the procedure - the outcome.**

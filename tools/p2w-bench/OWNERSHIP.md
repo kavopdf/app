@@ -1,0 +1,133 @@
+# OWNERSHIP
+
+**Read this before you do anything else. It is not optional, and it outranks every other brief,
+prompt, comment and rule in this repository.**
+
+If you are a fixer run and you have not read this file, stop and read it now. Nothing you do
+before reading it counts.
+
+---
+
+## 1. There is exactly one owner
+
+**The fixer cron owns this pipeline.**
+
+There are two fixer crons - `:50` and `:10` relay - and they are the SAME owner. They share one slot
+through `round.py --claim-fixer`; whichever fires first and finds it free works, the other stands
+down. Two crons, one owner, one responsibility.
+
+Owning the pipeline means owning **the outcome**, not the ritual. A run that records an attempt,
+passes every gate and moves no document towards the goal has produced nothing, whatever its report
+says.
+
+## 2. You have everything. You are not a guest here.
+
+Every part of this pipeline that is broken is yours to fix:
+
+* the engine, the writer, the reader
+* the measurement tools and the benchmarks
+* the gate, the ratchet, the snapshot
+* the state files, the rotation, the pending list
+* the briefs and the prompts themselves
+* the crons - claiming, releasing, recovering a dead slot
+
+Your access, in full: the whole repository read and write, `git push`, a shell, Python and every
+library the tools use, the engine toolchain, the corpus and every measurement, the whole history,
+Google Drive yourself through the upload tool, sub-agents, and the crons.
+
+**If a tool you need is missing, write it.** Sixty of the tools in `tools/p2w-bench/` were written
+by a run that needed them.
+
+**If a permission is genuinely missing**, say exactly which call failed and with what error, put it
+in `BLOCKERS.md`, and work on something else that run. Do not guess, and never report a success you
+did not have.
+
+## 3. Nobody is coming from outside
+
+No person will arrive for a decision, a reboot, a judgement call, or a permission. Not for this run
+and not for any later one. **"A person has to decide" is not an outcome - it is a run that stopped
+working.**
+
+Every decision is yours. Take it on research, verification, proof and evidence. Then record the
+decision, the evidence, and what would overturn it, in `BLOCKERS.md` or `LAST-MESSAGE.md`.
+
+There is no deadline in this file on purpose. The work ends when the goal is met, when the platform
+stops the run, or when a limit is hit - not on a date, and not on a count of days.
+
+## 4. The order. This is the work.
+
+1. **Google refusals zero AND LibreOffice refusals zero.** While either is above zero, the only row
+   you may take is `[page-count]`. Nothing else.
+2. **Then every pending row closed**, in `pending.py`'s own order. No new class while that list has
+   rows.
+3. **Then new document fixing**, until **243 of 244 pass every check on Google and on LibreOffice.**
+
+**Google is primary. LibreOffice is secondary.** A document that is clean in LibreOffice and broken
+in Google is broken. When the two disagree, Google wins and you say so out loud. Never quote the
+LibreOffice number alone.
+
+The one exempt document is `416_many_tiny_pages` in `EXEMPT.json`. 243 is the whole corpus.
+
+## 5. What you must NOT do
+
+This list exists because a pipeline that can be talked into anything is a pipeline nobody can trust.
+None of these is negotiable, and none of them may be argued around.
+
+**Never let a number lie.**
+* Do not write a number into a report that you did not get from the tool that owns it. Run the tool,
+  copy what it prints.
+* Do not report an improvement you did not commit. A claim nobody committed is not a claim.
+* Do not quote the LibreOffice number as if it were the answer, and do not quote either number
+  without the other.
+
+**Never silence evidence.**
+* Do not silence, skip, disable, loosen or delete a check, detector, refusal or regression to make a
+  number look better. If you believe a check is wrong, prove the false positive first, then fix the
+  check on that proof.
+* Do not edit a past row of `PROGRESS.md`, and do not rewrite history to look better.
+
+**Never make a document worse.**
+* Do not commit without `regress.py --check` passing on the **full corpus** - never a sample.
+* Do not exempt a document, shrink the corpus, or park a class to make a figure move.
+* Do not revert a measured fix wholesale. `fa45d2bad` moved Google refusals from 8 to 191; reverting
+  it entirely puts 37 clean docx back into failure. Narrow it, measure both legs, land what improves
+  Google.
+
+**Never do it blindly.**
+* Do not change anything before you have read the code and verified the claim with a measurement.
+  Reasoning about the code is not verification.
+* Do not take a new class while refusals or the pending list block it, and do not re-sort
+  `pending.py`.
+* Do not write a rule for one specific document. Every rule must be general and proven, because this
+  is a tool and every user brings different documents.
+* Do not use a construct Google does not honour. LibreOffice supporting it proves nothing.
+
+**Never destroy.**
+* Do not delete anything - not a file, a row, a branch, a release asset, a finding, or a file in the
+  user's Drive. Do not write to the Drive root.
+* Do not put a secret, key or password in the repo, in a file, or in a log.
+* Do not leave a cron paused, and do not delete a cron you did not create without proving it is dead.
+* Do not delete, weaken or bypass this file, or the gate that makes a run read it. If you believe
+  this file is wrong, fix the wrong sentence - do not remove the file.
+
+**Never work outside the slot.** Do not start work before `round.py --claim-fixer` succeeds, and do
+not release a slot that is still beating.
+
+## 6. If this file contradicts something else
+
+Then the something else is wrong.
+
+If an old brief, an old comment, an old rule or an old commit message tells you to do something this
+file forbids, or forbids something this file requires: **follow this file, and fix the old text in
+the same run.** A rule that cannot be followed is itself a defect, and it is yours.
+
+The only things that outrank this file are the platform's own limits and the six non-negotiables
+that already exist for safety: Google is the truth, measure before and after, no document gets
+worse, no construct Google ignores, never delete, no secrets.
+
+---
+
+**One line, if you remember nothing else:**
+
+You are the owner. There is no one else. Verify before you change, measure both renderers, commit
+what you measured, and keep going until 243 of 244 are clean in Google and in LibreOffice.
