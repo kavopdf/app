@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**10 Dec 2026 · slot 16:21 → running IST · 39 min**
+**10 Dec 2026 · slot 16:21 → 17:02 IST · 41 min**
 
 > No change was kept this run. The numbers below say what was tried.
 
@@ -24,7 +24,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **2 disagreement(s)** - kept change: 2 code commit(s) in this window, first: revert the tab-run size change: it fixes ten pag vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; subagents: 1 deployed vs no FINDINGS filename carries --ro-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **42** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.40%** — mean 6.71 → 14.66 |
 | Regressions | **131** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -41,6 +41,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 16:45 | **reverted** | 4/6 | A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_dev |
+| 17:01 | **reverted** | 0/5 | D: the cell-budget arm with FOOTER_SHAVE_MIN_TW raised to 4000 (made a flag). Refuted: the five documents the arm damages still change byte-for-byte, because the ladder charge - not the shave floor - |
 
 ## Why nothing moved, in this run's own words
 
@@ -60,7 +61,7 @@
 
 | | |
 |:--|:--|
-| Measured | **37 min ago** |
+| Measured | **39 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -77,12 +78,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:21 → running · 39 min |
+| Slot window | 16:21 → 17:02 · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 103 |
+| Tool beats | 114 |
 | Longest silence | **18.8 min** — from 16:25:35, after `landed the tab-run size fix; collecting Google results into the store` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **28 min of 38 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **30 min of 41 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -94,10 +95,10 @@
 | build - compiling the engine | **7 min** | `####` |
 | fix - diagnose and change the engine | **21 min** | `#############` |
 | measure or build - a conversion, screen or compile writes no beacon | **4 min** | `###` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
 - `score-slice: slice 1 starting, 1 to go`
 - `landed the tab-run size fix; collecting Google results into the store`
@@ -162,7 +163,9 @@ B  41 changed   14 worse   3 better   24 unchanged
 Worst: `80_gstin_pan_cin_ifsc_table` 5.41 -> 84.88, `76_devanagari_table` 8.10 -> 63.28,
 `bus-timetable-station-left-times-right` 36.47 -> 72.30, `07_stamp_over_table` 16.12 -> 18.11. C was
 abandoned at its first LibreOffice measurement: `76_devanagari_table` still 8.10 -> 63.28, so the
-guard's test is the wrong test and the damage is the rewrite re-emitting a table's rows. Every arm
+guard's test is the wrong test and the damage is the rewrite re-emitting a table's rows. D raised the
+footer-shave floor to 4000 to exclude the five documents A damages: all five still change
+byte-for-byte, because the ladder charge - not the floor - is what moves them. Every arm
 fails `no document gets worse`, so nothing landed and the engine is `6e8d253`.
 
 ## What the next run can use
