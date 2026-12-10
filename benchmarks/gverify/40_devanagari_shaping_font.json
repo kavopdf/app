@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
- "render": "google",
+ "name": "40_devanagari_shaping_font",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T20:00:30",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -10,449 +12,179 @@
   "38_list_markers",
   "47_margins"
  ],
- "engine": "807d2127417fe090",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 1,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 61,
-   "render": 34,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 8.7,
-    "worst_dy": 87.3,
-    "med_dx": -0.0,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 34,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 34,
-      "n_out": 25,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 87.32,
-      "worst_over_tolerance": 27.72
-     }
-    ],
+ "displacement": {
+  "med_dy": 8.7,
+  "worst_dy": 87.3,
+  "med_dx": -0.0,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 34,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 34,
     "n_out": 25,
-    "out_runs": [
-     {
-      "abs_pt": 87.32,
-      "dy": 87.32,
-      "size": 11.0,
-      "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917"
-     },
-     {
-      "abs_pt": 87.32,
-      "dy": 87.32,
-      "size": 9.0,
-      "text": ", "
-     },
-     {
-      "abs_pt": 87.32,
-      "dy": 87.32,
-      "size": 11.0,
-      "text": "\u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941"
-     },
-     {
-      "abs_pt": 85.47,
-      "dy": 85.47,
-      "size": 11.0,
-      "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
-     },
-     {
-      "abs_pt": 83.79,
-      "dy": 83.79,
-      "size": 11.0,
-      "text": "\u0936\u0941\u0932\u094d\u0915"
-     },
-     {
-      "abs_pt": 83.78,
-      "dy": 83.78,
-      "size": 11.0,
-      "text": "\u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0935\u0948\u0927 \u0939\u0948 \u0924\u0925\u093e \u0907\u0938\u0915\u0940 \u0935\u0948\u0927"
-     },
-     {
-      "abs_pt": 82.08,
-      "dy": 82.08,
-      "size": 11.0,
-      "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u092e\u0941\u0939\u0930 \u0915\u0947 \u0905\u0927\u0940\u0928 \u091c\u093e\u0930"
-     },
-     {
-      "abs_pt": 73.9,
-      "dy": 73.9,
-      "size": 11.0,
-      "text": "\u092a\u094d\u0930\u092f\u094b\u091c\u0928"
-     },
-     {
-      "abs_pt": 69.3,
-      "dy": 69.3,
-      "size": 11.0,
-      "text": "\u092a\u0943\u0937\u094d\u0920 \u0938\u0902\u0916\u094d\u092f\u093e"
-     },
-     {
-      "abs_pt": 59.11,
-      "dy": 59.11,
-      "size": 11.0,
-      "text": "\u0905\u0928\u0941\u0935\u093e\u0926\u093f\u0924 \u092d\u093e\u0937\u093e"
-     },
-     {
-      "abs_pt": 59.11,
-      "dy": 59.11,
-      "size": 11.0,
-      "text": "\u0939\u093f\u0902\u0926\u0940"
-     },
-     {
-      "abs_pt": 49.71,
-      "dy": 49.71,
-      "size": 11.0,
-      "text": "\u092e\u0942\u0932 \u092d\u093e\u0937\u093e"
-     },
-     {
-      "abs_pt": 49.71,
-      "dy": 49.71,
-      "size": 11.0,
-      "text": "\u0915\u0928\u094d\u0928\u0921\u093c"
-     },
-     {
-      "abs_pt": 40.22,
-      "dy": 40.22,
-      "size": 11.0,
-      "text": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c"
-     },
-     {
-      "abs_pt": 30.53,
-      "dy": 30.53,
-      "size": 11.0,
-      "text": "\u0935\u093f\u0935\u0930\u0923"
-     },
-     {
-      "abs_pt": 30.53,
-      "dy": 30.53,
-      "size": 11.0,
-      "text": "\u091c\u093e\u0928\u0915\u093e\u0930\u0940"
-     },
-     {
-      "abs_pt": 9.57,
-      "dy": 9.57,
-      "size": 11.0,
-      "text": "\u092a\u0930\u093f\u0935\u0930\u094d\u0924\u0928 \u0905\u0925\u0935\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964"
-     },
-     {
-      "abs_pt": 7.88,
-      "dy": 7.88,
-      "size": 11.0,
-      "text": "\u0905\u0928\u0941\u0935\u093e\u0926\u0915 \u0926\u094d\u0935\u093e\u0930\u093e \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948 \u0924\u0925\u093e \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942"
-     },
-     {
-      "abs_pt": 6.8,
-      "dy": 6.8,
-      "size": 8.0,
-      "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"
-     },
-     {
-      "abs_pt": 6.8,
-      "dy": 6.8,
-      "size": 8.0,
-      "text": "KTB/2025/4471"
-     },
-     {
-      "abs_pt": 6.8,
-      "dy": 6.8,
-      "size": 8.0,
-      "text": "Page 1"
-     },
-     {
-      "abs_pt": 6.19,
-      "dy": 6.19,
-      "size": 11.0,
-      "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u0924\u093e \u0939\u0948 \u0915\u093f"
-     },
-     {
-      "abs_pt": 4.49,
-      "dy": 4.49,
-      "size": 11.0,
-      "text": "\u0926\u093f\u0928\u093e\u0902\u0915"
-     },
-     {
-      "abs_pt": 4.49,
-      "dy": 4.49,
-      "size": 10.0,
-      "text": ": "
-     },
-     {
-      "abs_pt": 4.49,
-      "dy": 4.49,
-      "size": 11.0,
-      "text": "\u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 87.32,
+    "worst_over_tolerance": 27.72
    }
-  },
-  "23_line_pitch": {
-   "source": 14.9,
-   "render": 24.5,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 14,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 2,
-   "render": 0,
-   "ok": false
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 1,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.5,
-   "render": 4,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 362,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 25,
+  "out_runs": [
+   {
+    "abs_pt": 87.32,
+    "dy": 87.32,
+    "size": 11.0,
+    "text": "\u0915\u0930\u094d\u0928\u093e\u091f\u0915 \u0930\u093e\u091c\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926 \u0935\u093f\u092d\u093e\u0917"
+   },
+   {
+    "abs_pt": 87.32,
+    "dy": 87.32,
+    "size": 9.0,
+    "text": ", "
+   },
+   {
+    "abs_pt": 87.32,
+    "dy": 87.32,
+    "size": 11.0,
+    "text": "\u092c\u0947\u0902\u0917\u0932\u0941\u0930\u0941"
+   },
+   {
+    "abs_pt": 85.47,
+    "dy": 85.47,
+    "size": 11.0,
+    "text": "\u092e\u0941\u0916\u094d\u092f \u0905\u0928\u0941\u0935\u093e\u0926\u0915"
+   },
+   {
+    "abs_pt": 83.79,
+    "dy": 83.79,
+    "size": 11.0,
+    "text": "\u0936\u0941\u0932\u094d\u0915"
+   },
+   {
+    "abs_pt": 83.78,
+    "dy": 83.78,
+    "size": 11.0,
+    "text": "\u092a\u094d\u0930\u0938\u094d\u0924\u0941\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0935\u0948\u0927 \u0939\u0948 \u0924\u0925\u093e \u0907\u0938\u0915\u0940 \u0935\u0948\u0927"
+   },
+   {
+    "abs_pt": 82.08,
+    "dy": 82.08,
+    "size": 11.0,
+    "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930 \u0935\u093f\u092d\u093e\u0917 \u0915\u0940 \u092e\u0941\u0939\u0930 \u0915\u0947 \u0905\u0927\u0940\u0928 \u091c\u093e\u0930"
+   },
+   {
+    "abs_pt": 73.9,
+    "dy": 73.9,
+    "size": 11.0,
+    "text": "\u092a\u094d\u0930\u092f\u094b\u091c\u0928"
+   },
+   {
+    "abs_pt": 69.3,
+    "dy": 69.3,
+    "size": 11.0,
+    "text": "\u092a\u0943\u0937\u094d\u0920 \u0938\u0902\u0916\u094d\u092f\u093e"
+   },
+   {
+    "abs_pt": 59.11,
+    "dy": 59.11,
+    "size": 11.0,
+    "text": "\u0905\u0928\u0941\u0935\u093e\u0926\u093f\u0924 \u092d\u093e\u0937\u093e"
+   },
+   {
+    "abs_pt": 59.11,
+    "dy": 59.11,
+    "size": 11.0,
+    "text": "\u0939\u093f\u0902\u0926\u0940"
+   },
+   {
+    "abs_pt": 49.71,
+    "dy": 49.71,
+    "size": 11.0,
+    "text": "\u092e\u0942\u0932 \u092d\u093e\u0937\u093e"
+   },
+   {
+    "abs_pt": 49.71,
+    "dy": 49.71,
+    "size": 11.0,
+    "text": "\u0915\u0928\u094d\u0928\u0921\u093c"
+   },
+   {
+    "abs_pt": 40.22,
+    "dy": 40.22,
+    "size": 11.0,
+    "text": "\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c"
+   },
+   {
+    "abs_pt": 30.53,
+    "dy": 30.53,
+    "size": 11.0,
+    "text": "\u0935\u093f\u0935\u0930\u0923"
+   },
+   {
+    "abs_pt": 30.53,
+    "dy": 30.53,
+    "size": 11.0,
+    "text": "\u091c\u093e\u0928\u0915\u093e\u0930\u0940"
+   },
+   {
+    "abs_pt": 9.57,
+    "dy": 9.57,
+    "size": 11.0,
+    "text": "\u092a\u0930\u093f\u0935\u0930\u094d\u0924\u0928 \u0905\u0925\u0935\u093e \u0938\u0902\u0936\u094b\u0927\u0928 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964"
+   },
+   {
+    "abs_pt": 7.88,
+    "dy": 7.88,
+    "size": 11.0,
+    "text": "\u0905\u0928\u0941\u0935\u093e\u0926\u0915 \u0926\u094d\u0935\u093e\u0930\u093e \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948 \u0924\u0925\u093e \u0905\u0928\u0941\u0935\u093e\u0926 \u092e\u0942"
+   },
+   {
+    "abs_pt": 6.8,
+    "dy": 6.8,
+    "size": 8.0,
+    "text": "\u0905\u0928\u0941\u0935\u093e\u0926 \u092a\u094d\u0930\u092e\u093e\u0923 \u092a\u0924\u094d\u0930"
+   },
+   {
+    "abs_pt": 6.8,
+    "dy": 6.8,
+    "size": 8.0,
+    "text": "KTB/2025/4471"
+   },
+   {
+    "abs_pt": 6.8,
+    "dy": 6.8,
+    "size": 8.0,
+    "text": "Page 1"
+   },
+   {
+    "abs_pt": 6.19,
+    "dy": 6.19,
+    "size": 11.0,
+    "text": "\u092f\u0939 \u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924 \u0915\u093f\u092f\u093e \u091c\u093e\u0924\u093e \u0939\u0948 \u0915\u093f"
+   },
+   {
+    "abs_pt": 4.49,
+    "dy": 4.49,
+    "size": 11.0,
+    "text": "\u0926\u093f\u0928\u093e\u0902\u0915"
+   },
+   {
+    "abs_pt": 4.49,
+    "dy": 4.49,
+    "size": 10.0,
+    "text": ": "
+   },
+   {
+    "abs_pt": 4.49,
+    "dy": 4.49,
+    "size": 11.0,
+    "text": "\u0966\u096b \u0938\u093f\u0924\u0902\u092c\u0930 \u0968\u0966\u0968\u096b"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": "neither side carries an outline"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 35,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.5,
-   "worst_unregistered": 4,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 4,
-     "worst_pt": 5.8
-    }
-   ]
-  }
- },
- "document": "40_devanagari_shaping_font",
- "source_file": "/scratch/work/p2w/corpus/40_devanagari_shaping_font.pdf",
- "render_file": "/scratch/work/renders-807d/40_devanagari_shaping_font.pdf"
+ "engine": "9d51082753d59896",
+ "checks": "410325-1796932291"
 }
