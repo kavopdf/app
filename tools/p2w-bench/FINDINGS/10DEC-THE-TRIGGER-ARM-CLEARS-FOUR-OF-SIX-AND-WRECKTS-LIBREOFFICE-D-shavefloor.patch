@@ -1,0 +1,159 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index ac1fe73d5..db5b7c1c2 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -261,6 +261,9 @@ public final class DocxWriter {
+             Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));
+     /** Paragraphs whose auto remainder had to be floored at zero: leading tighter than 1.15 em. */
+     private static int autoFloorHits = 0;
++    /** Whether the rewrite is told about the table growth Google lays on top of its sum. */
++    private static final boolean CELL_BUDGET =
++            !"0".equals(System.getProperty("p2w.cellbudget", "1"));
+     private static boolean autoFlowLines() { return LINE_MODE != 0; }
+     private static boolean autoCellBoxes() { return LINE_MODE == 2; }
+ 
+@@ -895,7 +898,8 @@ public final class DocxWriter {
+      * 4056, balance-sheet-and-profit-loss 22.60 -> 2.79 at 4000). 1500 twips sits in the gap
+      * between them, and it is a measured boundary, not a round number chosen for comfort.
+      */
+-    private static final int FOOTER_SHAVE_MIN_TW = 1500;
++    private static final int FOOTER_SHAVE_MIN_TW =
++            Integer.parseInt(System.getProperty("p2w.shavefloor", "1500"));
+ 
+     private static int twScale(int tw, float squeeze) {
+         return squeeze == 1f ? tw : (int) Math.max(0L, Math.round(tw * squeeze));
+@@ -1603,11 +1607,34 @@ public final class DocxWriter {
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            // THE TABLE'S GROWTH IS PART OF THE PAGE'S HEIGHT, AND THE MEASURING PASS IS THE
++            // ONLY PLACE IT CAN BE READ BEFORE THE REWRITE THROWS IT AWAY.
++            //
++            // `googleExtraTw` charges the excess Google lays on a FLOW line. A cell line is
++            // written with w:lineRule="exact" in every mode but the document-wide one, and
++            // Google lays its own box over it exactly as it does in the body - charged by
++            // table() into cellGrowTw, which until now only the footer shave read. So the
++            // rewrite below was asked to make the page fit the paper while the table on it was
++            // still going to add its growth on top: measured on 07_stamp_over_table the rewrite
++            // lands at 16167 against 16836 with 1687 twips of cell growth still to come, Google
++            // lays 17854 and the document keeps its second sheet. The growth is a known number
++            // here and the page has to be built short by it.
++            int cellGrowSeen = CELL_BUDGET ? ctx.cellGrowTw : 0;
+             boolean autoRewrote = false;
+             int autoRewriteTw = 0;
++            // The part of the table's growth the footer shave could NOT give back. 0 on every
++            // page whose last gap was big enough to pay it, which is the page HEAD already
++            // fixes - those are byte-identical under this change.
++            int cellResidualTw = 0;
+             // What this page's own sum is still short of Google's, in twips - charged below to
+             // the guard and to nothing else. 0 on every page that is not rewritten.
+             int autoScopeTw = 0;
++            // THE TRIGGER IS HEAD'S TRIGGER, UNCHANGED. Adding the cell growth to it was measured
++            // (10 Dec) and it moves 81 documents that Google renders fine today - a page whose
++            // flow clears the paper but whose table would push it over is not a page that is
++            // refused now, so rewriting it buys nothing on the renderer the user opens and spends
++            // its LibreOffice score for nothing. The growth is used only where the rewrite has
++            // already been decided: on the page that is refused.
+             if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+                     && writtenTw + googleExtraTwSeen > pageBudgetTw) {
+                 autoRewrote = true;
+@@ -1677,6 +1704,15 @@ public final class DocxWriter {
+                                 + " auto=" + autoTw + " budget=" + pageBudgetTw);
+                     }
+                 }
++                // WHAT THE SHAVE COULD NOT PAY IS WHAT THE LADDER HAS TO PAY - AND ONLY WHEN THE
++                // PAGE IS STILL OVER AFTER IT. Charging the whole growth to the budget as well
++                // double-counted it: measured on 01_stamp_rotated_15deg_upright the shave gives
++                // all 1701 twips, the page already fits, and subtracting the same 1701 again
++                // shortened a page Google renders on one sheet today - 72 documents that are not
++                // refused moved for nothing. A page that clears the paper once the footer has
++                // given the growth back is a page this change must not touch by a byte.
++                int residueTw = Math.max(0, cellGrowTw - gaveTw);
++                if (autoTw + residueTw > pageBudgetTw) cellResidualTw = residueTw;
+                 // THE SCOPED AUTO LINE BOX. The rewrite above makes the BYTES right - it takes
+                 // AUTO_LINE_EM * size out of w:before so Google lays the pitch the page drew -
+                 // but it makes the writer's OWN SUM wrong by the same move: spacingTw reads
+@@ -1709,7 +1745,17 @@ public final class DocxWriter {
+                 autoRewriteTw = autoTw;
+             }
+ 
+-            if (writtenTw > pageBudgetTw) {
++            // THE PAPER THE LADDER HAS TO FIT IS THE PAPER MINUS WHAT THE TABLE WILL STILL ADD.
++            //
++            // A rewritten page's own sum already excludes the cell growth (the rewrite writes
++            // flow lines only), so comparing it to pageBudgetTw says "it fits" while Google
++            // still has that growth to lay. The ladder is the only lever that can pay it
++            // uniformly and it is bounded by SQUEEZE_FLOOR, which a page 3.1x its paper would
++            // need - so this is not a fix for the extreme rows, it is the exact accounting for
++            // the rows that miss the paper by their own table's growth.
++            int fitBudgetTw = autoRewrote ? Math.max(1, pageBudgetTw - cellResidualTw)
++                    : pageBudgetTw;
++            if (writtenTw > fitBudgetTw) {
+                 // budget/height first, then corrected by what the pass really wrote, because a
+                 // squeezed page also gives up less of its own gap and the two do not scale quite
+                 // alike. Each attempt is kept only if it is the best one: the corrections are not
+@@ -1738,7 +1784,7 @@ public final class DocxWriter {
+                 String bestXml = pg.toString();
+                 int bestWritten = writtenTw;
+                 float f = Math.min(1f, Math.max(SQUEEZE_FLOOR,
+-                        (float) pageBudgetTw / (float) (keepAuto ? bestWritten : needTw)));
++                        (float) fitBudgetTw / (float) (keepAuto ? bestWritten : needTw)));
+                 for (int attempt = 0; attempt < 3; attempt++) {
+                     ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                     ctx.shapeSeq = shapeMark;
+@@ -1766,7 +1812,7 @@ public final class DocxWriter {
+                     ctx.cellLeftPt = 0f;
+                     ctx.cellRightPt = 0f;
+                     ctx.afterTablePt = -1f;
+-                    ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
++                    ctx.budgetTw = Math.max(1, fitBudgetTw - overheadTw);
+                     pageBody(pg, page, ctx, pw, ph, secGap);
+                     int w = spacingTw(pg);
+                     if (w < bestWritten) {
+@@ -1774,8 +1820,8 @@ public final class DocxWriter {
+                         bestXml = pg.toString();
+                         usedF = f;
+                     }
+-                    if (w <= pageBudgetTw) break;
+-                    float next = Math.min(1f, f * (float) pageBudgetTw / (float) w);
++                    if (w <= fitBudgetTw) break;
++                    float next = Math.min(1f, f * (float) fitBudgetTw / (float) w);
+                     if (next <= SQUEEZE_FLOOR) {
+                         if (f == SQUEEZE_FLOOR) break;
+                         next = SQUEEZE_FLOOR;
+@@ -1807,6 +1853,16 @@ public final class DocxWriter {
+             // render 10 pages, 300 renders 5. So the renderer needs more than 7.2 pt of slack on
+             // a sheet the model calls full, and 15 pt is the first value that holds.
+             int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "96"));
++            if (autoRewrote && CELL_BUDGET && cellResidualTw > 0) {
++                // A REWRITTEN PAGE NOW OWES THE TABLE ITS GROWTH, SO IT OWES THE PAPER SLACK TOO.
++                // The 96-twip default was swept on a page whose only overrun was its flow. A page
++                // that has just been asked to fit inside `paper - growth` ends exactly at the
++                // paper, and Google needs ~166 twips below it (measured 10 Dec on 353_admit_card:
++                // 160 twips still 2 pages, 176 renders 1). 400 is the measured plateau and it is
++                // only reached by pages that were page_count_refused before this change.
++                fitReserveTw = Math.max(fitReserveTw,
++                        Integer.parseInt(System.getProperty("p2w.autoreserve", "400")));
++            }
+             if (autoRewrote && "1".equals(System.getProperty("p2w.keepauto", "1"))
+                     && autoRewriteTw > pageBudgetTw) {
+                 // A rewritten page that still overruns the paper is a page Google WILL break, and
+@@ -1852,13 +1908,16 @@ public final class DocxWriter {
+                     }
+                 }
+             }
+-            if (writtenTw > pageBudgetTw - fitReserveTw
++            if (writtenTw > fitBudgetTw - fitReserveTw
+                     && !"1".equals(System.getProperty("p2w.noshave"))) {
+                 // Still over the paper after squeezing: the residue is the part of the flow the
+                 // guard could not give up, because it had already spent every gap it was allowed
+                 // to. Take it out of the page's own largest gaps instead of letting a renderer
+                 // answer with a page break.
+-                int over = writtenTw - (pageBudgetTw - fitReserveTw);
++                // THE TARGET IS THE REDUCED PAPER, not the full one. Shaving back to
++                // pageBudgetTw - reserve leaves the page exactly where it started for a rewrite
++                // that owes its table its growth, and the growth then lands on top of it.
++                int over = writtenTw - (fitBudgetTw - fitReserveTw);
+                 int left = shaveToFit(pg, over);
+                 writtenTw = spacingTw(pg);
+                 if (System.getProperty("p2w.debugFlow") != null) {

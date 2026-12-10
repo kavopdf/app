@@ -158,3 +158,24 @@ rather than carried to Google. Patch: `...-C-guard.patch`.
 What that leaves, stated so the next pass starts from the measurement and not from the idea: an arm in
 this class must be tested on `76_devanagari_table` **first**, because it is the document that fails
 both the naive trigger and the naive guard, and it is the one that costs 55 points.
+
+## Arm D — the shave floor is not the guard either
+
+A + `FOOTER_SHAVE_MIN_TW` made a flag (`p2w.shavefloor`) and raised 1500 -> 4000, on the theory that
+the five documents arm A damages carry a small growth and would be excluded. Measured, byte-for-byte
+against HEAD over the corpus slice:
+
+```
+bus-timetable-station-left-times-right   changed    363_warranty_card   changed
+07_stamp_over_table                      changed    330_cad_drawing_sheet changed
+newsletter-3col-header-footer            changed
+```
+
+All five still change: the floor gates the **footer shave**, and what moves them is the **ladder
+charge** (the residual handed to `fitPage`), which the same patch adds and the floor never sees. The
+two documents that do clear in Google (`36_embedded_subset_font`, `question-paper-marks-right-margin`)
+are byte-identical at floor 4000 and at 1500, so the floor is not what clears them either — it is the
+charge. Patch: `...-D-shavefloor.patch`. The arm is refuted by the same measurement that refuted C:
+this class is moved by the ladder charge, and the ladder charge is what costs the second gate.
+
+Three arms measured in one run (A/B, C, D), all reverted, all recorded in `ATTEMPTS.json`.
