@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T16:23:59",
+ "at": "2026-12-10T02:08:55",
  "extra_pages": [
   {
    "page": 2,
-   "words": 67,
-   "chars": 331,
-   "drawings": 13,
+   "words": 36,
+   "chars": 191,
+   "drawings": 10,
    "images": 0
   }
  ],
  "export": "itr-computation-with-slab-table.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

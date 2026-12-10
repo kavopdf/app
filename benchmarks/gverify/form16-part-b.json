@@ -1,19 +1,12 @@
 {
  "name": "form16-part-b",
  "status": "page_count_refused",
- "pages": 4,
+ "pages": 3,
  "want": 2,
- "at": "2026-12-09T16:23:21",
+ "at": "2026-12-10T02:08:34",
  "extra_pages": [
   {
    "page": 3,
-   "words": 222,
-   "chars": 1130,
-   "drawings": 22,
-   "images": 3
-  },
-  {
-   "page": 4,
    "words": 16,
    "chars": 61,
    "drawings": 1,
@@ -21,6 +14,6 @@
   }
  ],
  "export": "form16-part-b.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

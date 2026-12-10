@@ -1,19 +1,278 @@
 {
  "name": "journal-2col-with-footnotes",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:24:00",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 250,
-   "chars": 1280,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:09:13",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "37_super_subscript"
  ],
- "export": "journal-2col-with-footnotes.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": -3.1,
+  "worst_dy": 66.5,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 68,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 68,
+    "n_out": 58,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 66.52,
+    "worst_over_tolerance": 23.76
+   }
+  ],
+  "n_out": 58,
+  "out_runs": [
+   {
+    "abs_pt": 66.52,
+    "dy": -66.52,
+    "size": 8.0,
+    "text": "118"
+   },
+   {
+    "abs_pt": 34.94,
+    "dy": -34.94,
+    "size": 8.9,
+    "text": "enough to corrupt every downstream parag"
+   },
+   {
+    "abs_pt": 33.51,
+    "dy": -33.51,
+    "size": 8.9,
+    "text": "emitted is still frequently wrong, and a"
+   },
+   {
+    "abs_pt": 32.09,
+    "dy": -32.09,
+    "size": 8.9,
+    "text": "reasonable accuracy, but the sequence in"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": -30.66,
+    "size": 8.9,
+    "text": "Contemporary engines segment the page in"
+   },
+   {
+    "abs_pt": 29.23,
+    "dy": -29.23,
+    "size": 8.9,
+    "text": "remains one of the least reliable steps "
+   },
+   {
+    "abs_pt": 27.81,
+    "dy": -27.81,
+    "size": 8.9,
+    "text": "The extraction of reading order from mul"
+   },
+   {
+    "abs_pt": 25.98,
+    "dy": -25.98,
+    "size": 8.9,
+    "text": "more than the headline number."
+   },
+   {
+    "abs_pt": 24.56,
+    "dy": -24.56,
+    "size": 8.9,
+    "text": "tangled together. In a production system"
+   },
+   {
+    "abs_pt": 23.13,
+    "dy": -23.13,
+    "size": 8.9,
+    "text": "single sentence, and leave the remaining"
+   },
+   {
+    "abs_pt": 21.7,
+    "dy": -21.7,
+    "size": 8.9,
+    "text": "failure cleanly, in a way that can be ex"
+   },
+   {
+    "abs_pt": 20.28,
+    "dy": -20.28,
+    "size": 8.9,
+    "text": "claim otherwise. What the model does is "
+   },
+   {
+    "abs_pt": 18.85,
+    "dy": -18.85,
+    "size": 8.9,
+    "text": "None of these are addressed by the band "
+   },
+   {
+    "abs_pt": 17.03,
+    "dy": -17.03,
+    "size": 8.9,
+    "text": "well defined even where it is hard."
+   },
+   {
+    "abs_pt": 15.65,
+    "dy": -15.65,
+    "size": 8.9,
+    "text": "0.97 by Cohen\u2019s kappa, which we take as "
+   },
+   {
+    "abs_pt": 15.03,
+    "dy": -15.03,
+    "size": 8.9,
+    "text": "from an internal conversion service. Gro"
+   },
+   {
+    "abs_pt": 14.23,
+    "dy": -14.23,
+    "size": 8.9,
+    "text": "resolved by a third. Inter-annotator agr"
+   },
+   {
+    "abs_pt": 13.6,
+    "dy": -13.6,
+    "size": 8.9,
+    "text": "supplied by a publisher, and 215 busines"
+   },
+   {
+    "abs_pt": 13.21,
+    "dy": 13.21,
+    "size": 8.9,
+    "text": "which is exactly how a human reader reso"
+   },
+   {
+    "abs_pt": 13.21,
+    "dy": 13.21,
+    "size": 8.9,
+    "text": "inter-line gap across the full text widt"
+   },
+   {
+    "abs_pt": 12.7,
+    "dy": 12.7,
+    "size": 8.9,
+    "text": "which keeps the false positive rate unde"
+   },
+   {
+    "abs_pt": 12.58,
+    "dy": 12.58,
+    "size": 8.9,
+    "text": "We argue that the two families are compl"
+   },
+   {
+    "abs_pt": 12.58,
+    "dy": -12.58,
+    "size": 7.1,
+    "text": "3"
+   },
+   {
+    "abs_pt": 12.18,
+    "dy": -12.18,
+    "size": 8.9,
+    "text": "of IEEE conference proceedings, a set of"
+   },
+   {
+    "abs_pt": 10.98,
+    "dy": 10.98,
+    "size": 8.9,
+    "text": "element simply terminates the current ba"
+   },
+   {
+    "abs_pt": 10.98,
+    "dy": 10.98,
+    "size": 8.9,
+    "text": "requiring a whitespace run of at least 2"
+   },
+   {
+    "abs_pt": 10.75,
+    "dy": -10.75,
+    "size": 8.9,
+    "text": "Our evaluation corpus is drawn from thre"
+   },
+   {
+    "abs_pt": 10.72,
+    "dy": 10.72,
+    "size": 8.9,
+    "text": "validation set."
+   },
+   {
+    "abs_pt": 9.67,
+    "dy": 9.67,
+    "size": 8.9,
+    "text": "competing. A geometric pass establishes "
+   },
+   {
+    "abs_pt": 9.2,
+    "dy": 9.2,
+    "size": 7.1,
+    "text": "1"
+   },
+   {
+    "abs_pt": 8.92,
+    "dy": -8.92,
+    "size": 8.9,
+    "text": "which defeats the separator detection en"
+   },
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 8.9,
+    "text": "natural top-to-bottom order of the bands"
+   },
+   {
+    "abs_pt": 8.76,
+    "dy": 8.76,
+    "size": 8.9,
+    "text": "should have continued. In practice the d"
+   },
+   {
+    "abs_pt": 7.5,
+    "dy": -7.5,
+    "size": 8.9,
+    "text": "whose rule was drawn as a long thin rect"
+   },
+   {
+    "abs_pt": 7.11,
+    "dy": 7.11,
+    "size": 8.9,
+    "text": "for the large majority of pages, and a s"
+   },
+   {
+    "abs_pt": 6.78,
+    "dy": -6.78,
+    "size": 7.4,
+    "text": "Received 12 February 2026; accepted 4 Ju"
+   },
+   {
+    "abs_pt": 6.53,
+    "dy": 6.53,
+    "size": 8.9,
+    "text": "detected independently; across bands, th"
+   },
+   {
+    "abs_pt": 6.53,
+    "dy": 6.53,
+    "size": 8.9,
+    "text": "detected reliably, and a false boundary "
+   },
+   {
+    "abs_pt": 6.39,
+    "dy": -6.39,
+    "size": 8.9,
+    "text": "The central difficulty is that the gutte"
+   },
+   {
+    "abs_pt": 6.39,
+    "dy": -6.39,
+    "size": 8.9,
+    "text": "Prior work has approached the problem in"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

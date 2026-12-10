@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T16:09:26",
+ "at": "2026-12-10T02:08:31",
  "extra_pages": [
   {
    "page": 2,
-   "words": 13,
-   "chars": 65,
+   "words": 0,
+   "chars": 0,
    "drawings": 1,
    "images": 3
   }
  ],
  "export": "delivery-challan.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

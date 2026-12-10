@@ -1,19 +1,293 @@
 {
  "name": "academic-paper-ieee-2col-abstract",
- "status": "page_count_refused",
- "pages": 3,
- "want": 2,
- "at": "2026-12-09T16:09:21",
- "extra_pages": [
-  {
-   "page": 3,
-   "words": 16,
-   "chars": 103,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:08:25",
+ "passed": 39,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "26_text_overlap",
+  "44_header_footer",
+  "45_char_accuracy",
+  "47_margins"
  ],
- "export": "academic-paper-ieee-2col-abstract.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": -33.7,
+  "worst_dy": 169.8,
+  "med_dx": -0.3,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 82,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 19,
+    "n_out": 19,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 169.84,
+    "worst_over_tolerance": 54.52
+   },
+   {
+    "page": 2,
+    "runs": 63,
+    "n_out": 63,
+    "budget": 4,
+    "every_run_out": true,
+    "worst_pt": 112.27,
+    "worst_over_tolerance": 40.1
+   }
+  ],
+  "n_out": 82,
+  "out_runs": [
+   {
+    "abs_pt": 169.84,
+    "dy": 169.84,
+    "size": 8.9,
+    "text": "collected from an internal conversion se"
+   },
+   {
+    "abs_pt": 160.67,
+    "dy": 160.67,
+    "size": 8.9,
+    "text": "spreads supplied by a publisher, and 215"
+   },
+   {
+    "abs_pt": 151.49,
+    "dy": 151.49,
+    "size": 8.9,
+    "text": "archive of IEEE conference proceedings, "
+   },
+   {
+    "abs_pt": 141.71,
+    "dy": 141.71,
+    "size": 8.9,
+    "text": "Our evaluation corpus is drawn from thre"
+   },
+   {
+    "abs_pt": 141.41,
+    "dy": 141.41,
+    "size": 9.2,
+    "text": "I. Introduction"
+   },
+   {
+    "abs_pt": 129.49,
+    "dy": 129.49,
+    "size": 8.6,
+    "text": "Index Terms\u2014"
+   },
+   {
+    "abs_pt": 128.09,
+    "dy": 128.09,
+    "size": 8.4,
+    "text": "document conversion, reading order, colu"
+   },
+   {
+    "abs_pt": 120.42,
+    "dy": 120.42,
+    "size": 8.4,
+    "text": "the method fails."
+   },
+   {
+    "abs_pt": 112.27,
+    "dy": -112.27,
+    "size": 8.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 111.82,
+    "dy": 111.82,
+    "size": 8.4,
+    "text": "the number of pages requiring manual cor"
+   },
+   {
+    "abs_pt": 103.23,
+    "dy": 103.23,
+    "size": 8.4,
+    "text": "documents the median line ordering accur"
+   },
+   {
+    "abs_pt": 94.63,
+    "dy": 94.63,
+    "size": 8.4,
+    "text": "column structure, removes the specific f"
+   },
+   {
+    "abs_pt": 90.78,
+    "dy": -90.78,
+    "size": 7.4,
+    "text": "TR-2023-04, Document Engineering Group, "
+   },
+   {
+    "abs_pt": 87.49,
+    "dy": -87.49,
+    "size": 7.4,
+    "text": "[6] P. Nair, \"Line-level reordering for "
+   },
+   {
+    "abs_pt": 86.03,
+    "dy": 86.03,
+    "size": 8.4,
+    "text": "conversion pipeline. We show that modell"
+   },
+   {
+    "abs_pt": 85.35,
+    "dy": -85.35,
+    "size": 7.4,
+    "text": "2002, pp. 188\u2013199."
+   },
+   {
+    "abs_pt": 82.06,
+    "dy": -82.06,
+    "size": 7.4,
+    "text": "[5] T. Breuel, \"Two geometric algorithms"
+   },
+   {
+    "abs_pt": 79.91,
+    "dy": -79.91,
+    "size": 7.4,
+    "text": "in Proc. ACL, 2021, pp. 88\u201397."
+   },
+   {
+    "abs_pt": 77.32,
+    "dy": 77.32,
+    "size": 8.6,
+    "text": "Abstract\u2014"
+   },
+   {
+    "abs_pt": 76.63,
+    "dy": -76.63,
+    "size": 7.4,
+    "text": "[4] M. Hasan and R. Ghosh, \"Reading orde"
+   },
+   {
+    "abs_pt": 74.48,
+    "dy": -74.48,
+    "size": 7.4,
+    "text": "2020."
+   },
+   {
+    "abs_pt": 72.04,
+    "dy": -72.04,
+    "size": 7.6,
+    "text": "TABLE I."
+   },
+   {
+    "abs_pt": 72.04,
+    "dy": -72.04,
+    "size": 7.6,
+    "text": " Line ordering accuracy by document clas"
+   },
+   {
+    "abs_pt": 70.75,
+    "dy": -70.75,
+    "size": 7.4,
+    "text": "scanned periodicals,\" Int. J. Document A"
+   },
+   {
+    "abs_pt": 70.23,
+    "dy": -70.23,
+    "size": 8.9,
+    "text": "positive rate under three per cent on ou"
+   },
+   {
+    "abs_pt": 68.6,
+    "dy": -68.6,
+    "size": 8.9,
+    "text": "the full text width before it will cut a"
+   },
+   {
+    "abs_pt": 68.25,
+    "dy": 68.25,
+    "size": 8.4,
+    "text": "The extraction of reading order from mul"
+   },
+   {
+    "abs_pt": 67.46,
+    "dy": -67.46,
+    "size": 7.4,
+    "text": "[3] S. Ray and P. Nair, \"Geometric heuri"
+   },
+   {
+    "abs_pt": 66.97,
+    "dy": -66.97,
+    "size": 8.9,
+    "text": "whitespace run of at least 2.4 times the"
+   },
+   {
+    "abs_pt": 65.35,
+    "dy": -65.35,
+    "size": 8.9,
+    "text": "have continued. In practice the detector"
+   },
+   {
+    "abs_pt": 65.32,
+    "dy": -65.32,
+    "size": 7.4,
+    "text": "documents with complex layouts,\" in Proc"
+   },
+   {
+    "abs_pt": 63.72,
+    "dy": -63.72,
+    "size": 8.9,
+    "text": "detected reliably, and a false boundary "
+   },
+   {
+    "abs_pt": 62.1,
+    "dy": -62.1,
+    "size": 8.9,
+    "text": "The approach has an obvious cost: band b"
+   },
+   {
+    "abs_pt": 62.03,
+    "dy": -62.03,
+    "size": 7.4,
+    "text": "[2] A. Antonacopoulos et al., \"ICDAR2017"
+   },
+   {
+    "abs_pt": 60.47,
+    "dy": -60.47,
+    "size": 8.9,
+    "text": "because the failure is now structural ra"
+   },
+   {
+    "abs_pt": 59.88,
+    "dy": -59.88,
+    "size": 7.4,
+    "text": "112\u2013121."
+   },
+   {
+    "abs_pt": 59.65,
+    "dy": 59.65,
+    "size": 8.2,
+    "text": "{rohit.k, shalini.m, arindam.b}@iitb.ac."
+   },
+   {
+    "abs_pt": 58.84,
+    "dy": -58.84,
+    "size": 8.9,
+    "text": "the standard deviation of accuracy falls"
+   },
+   {
+    "abs_pt": 57.22,
+    "dy": -57.22,
+    "size": 8.9,
+    "text": "reduces variance: on the 39 pages with a"
+   },
+   {
+    "abs_pt": 56.15,
+    "dy": -56.15,
+    "size": 7.4,
+    "text": "reading order,\" in Proc. ACM Symp. Docum"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

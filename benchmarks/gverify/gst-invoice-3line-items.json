@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-09T16:23:21",
+ "at": "2026-12-10T02:08:34",
  "extra_pages": [
   {
    "page": 2,
-   "words": 30,
-   "chars": 162,
+   "words": 13,
+   "chars": 64,
    "drawings": 1,
    "images": 0
   }
  ],
  "export": "gst-invoice-3line-items.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }

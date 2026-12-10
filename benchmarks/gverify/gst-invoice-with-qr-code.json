@@ -1,19 +1,279 @@
 {
  "name": "gst-invoice-with-qr-code",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-09T16:23:22",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 80,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T02:08:35",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "26_text_overlap",
+  "59_shape_anchor",
+  "66_table_cell_width"
  ],
- "export": "gst-invoice-with-qr-code.refused.pdf",
- "engine": "0ef903d28c9bf6dd",
- "checks": "410325-1796831978"
+ "displacement": {
+  "med_dy": 35.0,
+  "worst_dy": 127.0,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 98,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 98,
+    "n_out": 93,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 127.0,
+    "worst_over_tolerance": 54.98
+   }
+  ],
+  "n_out": 93,
+  "out_runs": [
+   {
+    "abs_pt": 127.0,
+    "dy": 127.0,
+    "size": 6.6,
+    "text": "2,000"
+   },
+   {
+    "abs_pt": 90.2,
+    "dy": 90.2,
+    "size": 6.6,
+    "text": "750"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "1"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Caustic soda flakes 99%, technical grade"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "2815"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "CSF/2610/14"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "47.57"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "95,140.00"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "17,125.20"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "1,12,265.20"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "2"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Sodium hypochlorite 12% w/v, industrial"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "2828"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "SHY/2610/07"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "123.59"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "92,692.50"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "16,684.65"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "1,09,377.15"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "#"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "HSN"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Batch"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Qty (kg)"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Taxable"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "IGST 18%"
+   },
+   {
+    "abs_pt": 35.5,
+    "dy": 35.5,
+    "size": 6.6,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "3"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "Hydrochloric acid 33%, commercial grade"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "2806"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "HCA/2609/22"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "1,000"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "84.04"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "84,040.00"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "15,127.20"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "99,167.20"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "4"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "Citric acid monohydrate, food grade"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "2918"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "CAM/2610/03"
+   }
+  ]
+ },
+ "engine": "1adc038aedfa2e32",
+ "checks": "410325-1796867547"
 }
