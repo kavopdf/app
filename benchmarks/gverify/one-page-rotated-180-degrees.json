@@ -1,19 +1,290 @@
 {
  "name": "one-page-rotated-180-degrees",
- "status": "page_count_refused",
- "pages": 3,
- "want": 2,
- "at": "2026-12-10T02:10:59",
- "extra_pages": [
-  {
-   "page": 3,
-   "words": 192,
-   "chars": 859,
-   "drawings": 1,
-   "images": 21
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:13:36",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "63_table_rows"
  ],
- "export": "one-page-rotated-180-degrees.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 4.5,
+  "worst_dy": 90.1,
+  "med_dx": -0.5,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 122,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 61,
+    "n_out": 58,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 73.42,
+    "worst_over_tolerance": 32.78
+   },
+   {
+    "page": 2,
+    "runs": 61,
+    "n_out": 54,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 90.13,
+    "worst_over_tolerance": 34.8
+   }
+  ],
+  "n_out": 112,
+  "out_runs": [
+   {
+    "abs_pt": 90.13,
+    "dy": -90.13,
+    "size": 7.4,
+    "text": "Compliant"
+   },
+   {
+    "abs_pt": 90.13,
+    "dy": -90.13,
+    "size": 7.4,
+    "text": "OK"
+   },
+   {
+    "abs_pt": 73.42,
+    "dy": -73.42,
+    "size": 6.4,
+    "text": "IA/2026/07  \u00b7  page 1 of 2"
+   },
+   {
+    "abs_pt": 73.42,
+    "dy": -73.42,
+    "size": 6.4,
+    "text": "Page 1 of 2"
+   },
+   {
+    "abs_pt": 51.44,
+    "dy": 51.44,
+    "size": 7.4,
+    "text": "OK"
+   },
+   {
+    "abs_pt": 44.8,
+    "dy": -44.8,
+    "size": 13.0,
+    "text": "Internal audit checklist \u2014 production pl"
+   },
+   {
+    "abs_pt": 44.73,
+    "dy": -44.73,
+    "size": 11.0,
+    "text": "ORBIT POLYMERS PVT. LTD."
+   },
+   {
+    "abs_pt": 44.73,
+    "dy": -44.73,
+    "size": 6.8,
+    "text": "Audit no. IA/2026/07  \u00b7  page 2 of 2"
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Sl."
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Check point"
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Reference"
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Observation"
+   },
+   {
+    "abs_pt": 39.86,
+    "dy": -39.86,
+    "size": 7.4,
+    "text": "Status"
+   },
+   {
+    "abs_pt": 34.93,
+    "dy": -34.93,
+    "size": 7.4,
+    "text": "11"
+   },
+   {
+    "abs_pt": 34.93,
+    "dy": -34.93,
+    "size": 7.4,
+    "text": "Production plan released weekly"
+   },
+   {
+    "abs_pt": 34.93,
+    "dy": -34.93,
+    "size": 7.4,
+    "text": "SOP-11.1"
+   },
+   {
+    "abs_pt": 32.29,
+    "dy": 32.29,
+    "size": 7.4,
+    "text": "Compliant"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "12"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "Machine capacity loaded within 90 per ce"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "SOP-11.3"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "Loaded at 97 per cent in week 34"
+   },
+   {
+    "abs_pt": 30.0,
+    "dy": -30.0,
+    "size": 7.4,
+    "text": "Major"
+   },
+   {
+    "abs_pt": 27.82,
+    "dy": -27.82,
+    "size": 7.0,
+    "text": "This page was scanned upside down. Rotat"
+   },
+   {
+    "abs_pt": 25.07,
+    "dy": -25.07,
+    "size": 7.4,
+    "text": "13"
+   },
+   {
+    "abs_pt": 25.07,
+    "dy": -25.07,
+    "size": 7.4,
+    "text": "Material availability confirmed before r"
+   },
+   {
+    "abs_pt": 25.07,
+    "dy": -25.07,
+    "size": 7.4,
+    "text": "SOP-11.5"
+   },
+   {
+    "abs_pt": 23.07,
+    "dy": -23.07,
+    "size": 6.4,
+    "text": "IA/2026/07  \u00b7  page 2 of 2"
+   },
+   {
+    "abs_pt": 23.07,
+    "dy": -23.07,
+    "size": 6.4,
+    "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 20.14,
+    "dy": -20.14,
+    "size": 7.4,
+    "text": "14"
+   },
+   {
+    "abs_pt": 20.14,
+    "dy": -20.14,
+    "size": 7.4,
+    "text": "Changeover time recorded for each batch"
+   },
+   {
+    "abs_pt": 20.14,
+    "dy": -20.14,
+    "size": 7.4,
+    "text": "SOP-12.2"
+   },
+   {
+    "abs_pt": 19.04,
+    "dy": 19.04,
+    "size": 7.4,
+    "text": "10"
+   },
+   {
+    "abs_pt": 19.04,
+    "dy": 19.04,
+    "size": 7.4,
+    "text": "Housekeeping and aisle clearance"
+   },
+   {
+    "abs_pt": 19.04,
+    "dy": 19.04,
+    "size": 7.4,
+    "text": "SOP-09.3"
+   },
+   {
+    "abs_pt": 19.04,
+    "dy": 19.04,
+    "size": 7.4,
+    "text": "Compliant"
+   },
+   {
+    "abs_pt": 19.04,
+    "dy": 19.04,
+    "size": 7.4,
+    "text": "OK"
+   },
+   {
+    "abs_pt": 18.09,
+    "dy": 18.09,
+    "size": 7.4,
+    "text": "9"
+   },
+   {
+    "abs_pt": 18.09,
+    "dy": 18.09,
+    "size": 7.4,
+    "text": "Fire extinguishers within validity"
+   },
+   {
+    "abs_pt": 18.09,
+    "dy": 18.09,
+    "size": 7.4,
+    "text": "SOP-09.1"
+   },
+   {
+    "abs_pt": 18.09,
+    "dy": 18.09,
+    "size": 7.4,
+    "text": "Two expired"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

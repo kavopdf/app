@@ -2,16 +2,15 @@
  "name": "purchase-order",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T02:11:02",
- "passed": 45,
+ "at": "2026-12-10T05:13:39",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "59_shape_anchor"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 32.0,
-  "worst_dy": 163.2,
+  "med_dy": 32.2,
+  "worst_dy": 164.2,
   "med_dx": 0.4,
   "bad_pages": [
    0
@@ -24,254 +23,254 @@
     "n_out": 101,
     "budget": 6,
     "every_run_out": false,
-    "worst_pt": 163.15,
-    "worst_over_tolerance": 66.59
+    "worst_pt": 164.25,
+    "worst_over_tolerance": 67.04
    }
   ],
   "n_out": 101,
   "out_runs": [
    {
-    "abs_pt": 163.15,
-    "dy": 163.15,
+    "abs_pt": 164.25,
+    "dy": 164.25,
     "size": 7.0,
     "text": "Nos"
    },
    {
-    "abs_pt": 163.15,
-    "dy": 163.15,
+    "abs_pt": 164.25,
+    "dy": 164.25,
     "size": 7.0,
     "text": "18"
    },
    {
-    "abs_pt": 125.85,
-    "dy": 125.85,
+    "abs_pt": 126.95,
+    "dy": 126.95,
     "size": 7.0,
     "text": "Nos"
    },
    {
-    "abs_pt": 125.85,
-    "dy": 125.85,
+    "abs_pt": 126.95,
+    "dy": 126.95,
     "size": 7.0,
     "text": "18"
    },
    {
-    "abs_pt": 52.25,
-    "dy": 52.25,
+    "abs_pt": 53.35,
+    "dy": 53.35,
     "size": 7.0,
     "text": "450"
    },
    {
-    "abs_pt": 40.99,
-    "dy": 40.99,
+    "abs_pt": 48.23,
+    "dy": -48.23,
+    "size": 6.4,
+    "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
+   },
+   {
+    "abs_pt": 48.23,
+    "dy": -48.23,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 43.74,
+    "dy": 43.74,
     "size": 7.2,
     "text": "Amount in words: Rupees Four Lakh Eighty"
    },
    {
-    "abs_pt": 39.21,
-    "dy": 39.21,
+    "abs_pt": 42.83,
+    "dy": 42.83,
     "size": 6.8,
     "text": "Terms and conditions"
    },
    {
-    "abs_pt": 38.29,
-    "dy": 38.29,
+    "abs_pt": 42.5,
+    "dy": 42.5,
     "size": 6.8,
     "text": "1.  Goods must conform to the specificat"
    },
    {
-    "abs_pt": 37.46,
-    "dy": 37.46,
+    "abs_pt": 42.18,
+    "dy": 42.18,
     "size": 6.8,
     "text": "2.  Each consignment must carry a test c"
    },
    {
-    "abs_pt": 36.63,
-    "dy": 36.63,
+    "abs_pt": 41.85,
+    "dy": 41.85,
     "size": 6.8,
     "text": "3.  Rejected material will be returned a"
    },
    {
-    "abs_pt": 36.55,
-    "dy": 36.55,
-    "size": 7.0,
-    "text": "Grand total"
-   },
-   {
-    "abs_pt": 36.55,
-    "dy": 36.55,
-    "size": 7.0,
-    "text": "4,80,236.40"
-   },
-   {
-    "abs_pt": 35.81,
-    "dy": 35.81,
+    "abs_pt": 41.53,
+    "dy": 41.53,
     "size": 6.8,
     "text": "4.  Delay beyond the delivery date attra"
    },
    {
-    "abs_pt": 35.15,
-    "dy": 35.15,
-    "size": 7.0,
-    "text": "GST at 18 per cent"
-   },
-   {
-    "abs_pt": 35.15,
-    "dy": 35.15,
-    "size": 7.0,
-    "text": "73,256.40"
-   },
-   {
-    "abs_pt": 34.98,
-    "dy": 34.98,
+    "abs_pt": 41.2,
+    "dy": 41.2,
     "size": 6.8,
     "text": "5.  Invoice must quote this purchase ord"
    },
    {
-    "abs_pt": 34.65,
-    "dy": 34.65,
+    "abs_pt": 41.12,
+    "dy": 41.12,
+    "size": 7.0,
+    "text": "For Kastura Home Products Pvt. Ltd."
+   },
+   {
+    "abs_pt": 40.87,
+    "dy": 40.87,
+    "size": 7.2,
+    "text": "M. Sathe"
+   },
+   {
+    "abs_pt": 40.65,
+    "dy": 40.65,
+    "size": 6.8,
+    "text": "Purchase manager"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": 39.25,
+    "size": 7.0,
+    "text": "Grand total"
+   },
+   {
+    "abs_pt": 39.25,
+    "dy": 39.25,
+    "size": 7.0,
+    "text": "4,80,236.40"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 7.0,
+    "text": "GST at 18 per cent"
+   },
+   {
+    "abs_pt": 36.7,
+    "dy": 36.7,
+    "size": 7.0,
+    "text": "73,256.40"
+   },
+   {
+    "abs_pt": 36.2,
+    "dy": 36.2,
     "size": 7.0,
     "text": "Sub-total"
    },
    {
-    "abs_pt": 34.65,
-    "dy": 34.65,
+    "abs_pt": 36.2,
+    "dy": 36.2,
     "size": 7.0,
     "text": "4,06,980.00"
    },
    {
-    "abs_pt": 34.35,
-    "dy": 34.35,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 7.0,
     "text": "8"
    },
    {
-    "abs_pt": 34.35,
-    "dy": 34.35,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 7.0,
     "text": "KAS-EL-0402"
    },
    {
-    "abs_pt": 34.35,
-    "dy": 34.35,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 7.0,
     "text": "Contactor 9A, 240 V AC coil"
    },
    {
-    "abs_pt": 34.35,
-    "dy": 34.35,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 7.0,
     "text": "60"
    },
    {
-    "abs_pt": 34.35,
-    "dy": 34.35,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 7.0,
     "text": "1,240.00"
    },
    {
-    "abs_pt": 34.35,
-    "dy": 34.35,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 7.0,
     "text": "74,400.00"
    },
    {
-    "abs_pt": 33.85,
-    "dy": 33.85,
+    "abs_pt": 34.95,
+    "dy": 34.95,
     "size": 7.0,
     "text": "7"
    },
    {
-    "abs_pt": 33.85,
-    "dy": 33.85,
+    "abs_pt": 34.95,
+    "dy": 34.95,
     "size": 7.0,
     "text": "KAS-EL-0401"
    },
    {
-    "abs_pt": 33.85,
-    "dy": 33.85,
+    "abs_pt": 34.95,
+    "dy": 34.95,
     "size": 7.0,
     "text": "Push button, 22 mm, green, 1NO"
    },
    {
-    "abs_pt": 33.85,
-    "dy": 33.85,
+    "abs_pt": 34.95,
+    "dy": 34.95,
     "size": 7.0,
     "text": "92.00"
    },
    {
-    "abs_pt": 33.85,
-    "dy": 33.85,
+    "abs_pt": 34.95,
+    "dy": 34.95,
     "size": 7.0,
     "text": "41,400.00"
    },
    {
-    "abs_pt": 33.35,
-    "dy": 33.35,
+    "abs_pt": 34.2,
+    "dy": 34.2,
     "size": 7.0,
     "text": "6"
    },
    {
-    "abs_pt": 33.35,
-    "dy": 33.35,
+    "abs_pt": 34.2,
+    "dy": 34.2,
     "size": 7.0,
     "text": "KAS-EL-0302"
    },
    {
-    "abs_pt": 33.35,
-    "dy": 33.35,
+    "abs_pt": 34.2,
+    "dy": 34.2,
     "size": 7.0,
     "text": "Indicator lamp, 22 mm, 240 V, red"
    },
    {
-    "abs_pt": 33.35,
-    "dy": 33.35,
+    "abs_pt": 34.2,
+    "dy": 34.2,
     "size": 7.0,
     "text": "74.00"
    },
    {
-    "abs_pt": 33.35,
-    "dy": 33.35,
+    "abs_pt": 34.2,
+    "dy": 34.2,
     "size": 7.0,
     "text": "33,300.00"
    },
    {
-    "abs_pt": 33.25,
-    "dy": 33.25,
+    "abs_pt": 33.45,
+    "dy": 33.45,
     "size": 7.0,
     "text": "5"
-   },
-   {
-    "abs_pt": 33.25,
-    "dy": 33.25,
-    "size": 7.0,
-    "text": "KAS-EL-0301"
-   },
-   {
-    "abs_pt": 33.25,
-    "dy": 33.25,
-    "size": 7.0,
-    "text": "Terminal block, 6 sq mm, 12 way"
-   },
-   {
-    "abs_pt": 33.25,
-    "dy": 33.25,
-    "size": 7.0,
-    "text": "300"
-   },
-   {
-    "abs_pt": 33.25,
-    "dy": 33.25,
-    "size": 7.0,
-    "text": "128.00"
-   },
-   {
-    "abs_pt": 33.25,
-    "dy": 33.25,
-    "size": 7.0,
-    "text": "38,400.00"
    }
   ]
  },
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

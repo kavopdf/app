@@ -2,15 +2,15 @@
  "name": "two-tables-stacked-with-no-gap",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T02:11:44",
+ "at": "2026-12-10T05:14:11",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 14.7,
-  "worst_dy": 50.5,
+  "med_dy": 14.5,
+  "worst_dy": 87.8,
   "med_dx": 0.4,
   "bad_pages": [
    0
@@ -23,29 +23,29 @@
     "n_out": 69,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 50.46,
-    "worst_over_tolerance": 19.48
+    "worst_pt": 87.84,
+    "worst_over_tolerance": 39.21
    }
   ],
   "n_out": 69,
   "out_runs": [
    {
-    "abs_pt": 50.46,
-    "dy": 50.46,
-    "size": 7.4,
-    "text": "500"
-   },
-   {
-    "abs_pt": 18.76,
-    "dy": 18.76,
+    "abs_pt": 87.84,
+    "dy": -87.84,
     "size": 6.4,
     "text": "Packing list  \u00b7  invoice DPW/26-27/0418"
    },
    {
-    "abs_pt": 18.76,
-    "dy": 18.76,
+    "abs_pt": 87.84,
+    "dy": -87.84,
     "size": 6.4,
     "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 50.46,
+    "dy": 50.46,
+    "size": 7.4,
+    "text": "500"
    },
    {
     "abs_pt": 17.51,
@@ -271,6 +271,6 @@
    }
   ]
  },
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

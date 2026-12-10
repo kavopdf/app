@@ -1,19 +1,276 @@
 {
  "name": "table-with-no-header-row",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:11:42",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 24,
-   "chars": 99,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:14:08",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
  ],
- "export": "table-with-no-header-row.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 17.5,
+  "worst_dy": 489.4,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 215,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 215,
+    "n_out": 196,
+    "budget": 11,
+    "every_run_out": false,
+    "worst_pt": 489.45,
+    "worst_over_tolerance": 188.98
+   }
+  ],
+  "n_out": 196,
+  "out_runs": [
+   {
+    "abs_pt": 489.45,
+    "dy": 489.45,
+    "size": 7.4,
+    "text": "Diesel"
+   },
+   {
+    "abs_pt": 287.05,
+    "dy": 287.05,
+    "size": 7.4,
+    "text": "Chakan"
+   },
+   {
+    "abs_pt": 286.55,
+    "dy": 286.55,
+    "size": 7.4,
+    "text": "Chakan"
+   },
+   {
+    "abs_pt": 186.15,
+    "dy": -186.15,
+    "size": 6.4,
+    "text": "Vehicle log sheet  \u00b7  MH-12-KT-4471  \u00b7  "
+   },
+   {
+    "abs_pt": 186.15,
+    "dy": -186.15,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 47.85,
+    "dy": 47.85,
+    "size": 7.4,
+    "text": "312"
+   },
+   {
+    "abs_pt": 47.85,
+    "dy": 47.85,
+    "size": 7.4,
+    "text": "2,640"
+   },
+   {
+    "abs_pt": 46.6,
+    "dy": 46.6,
+    "size": 7.4,
+    "text": "164"
+   },
+   {
+    "abs_pt": 46.6,
+    "dy": 46.6,
+    "size": 7.4,
+    "text": "1,480"
+   },
+   {
+    "abs_pt": 45.2,
+    "dy": 45.2,
+    "size": 7.4,
+    "text": "112"
+   },
+   {
+    "abs_pt": 45.2,
+    "dy": 45.2,
+    "size": 7.4,
+    "text": "920"
+   },
+   {
+    "abs_pt": 43.95,
+    "dy": 43.95,
+    "size": 7.4,
+    "text": "148"
+   },
+   {
+    "abs_pt": 43.95,
+    "dy": 43.95,
+    "size": 7.4,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 42.7,
+    "dy": 42.7,
+    "size": 7.4,
+    "text": "196"
+   },
+   {
+    "abs_pt": 42.7,
+    "dy": 42.7,
+    "size": 7.4,
+    "text": "1,840"
+   },
+   {
+    "abs_pt": 41.05,
+    "dy": 41.05,
+    "size": 7.4,
+    "text": "42"
+   },
+   {
+    "abs_pt": 41.05,
+    "dy": 41.05,
+    "size": 7.4,
+    "text": "480"
+   },
+   {
+    "abs_pt": 39.8,
+    "dy": 39.8,
+    "size": 7.4,
+    "text": "312"
+   },
+   {
+    "abs_pt": 39.8,
+    "dy": 39.8,
+    "size": 7.4,
+    "text": "2,640"
+   },
+   {
+    "abs_pt": 38.4,
+    "dy": 38.4,
+    "size": 7.4,
+    "text": "148"
+   },
+   {
+    "abs_pt": 38.4,
+    "dy": 38.4,
+    "size": 7.4,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 37.15,
+    "dy": 37.15,
+    "size": 7.4,
+    "text": "112"
+   },
+   {
+    "abs_pt": 37.15,
+    "dy": 37.15,
+    "size": 7.4,
+    "text": "920"
+   },
+   {
+    "abs_pt": 35.9,
+    "dy": 35.9,
+    "size": 7.4,
+    "text": "164"
+   },
+   {
+    "abs_pt": 35.9,
+    "dy": 35.9,
+    "size": 7.4,
+    "text": "1,480"
+   },
+   {
+    "abs_pt": 34.25,
+    "dy": 34.25,
+    "size": 7.4,
+    "text": "196"
+   },
+   {
+    "abs_pt": 34.25,
+    "dy": 34.25,
+    "size": 7.4,
+    "text": "1,840"
+   },
+   {
+    "abs_pt": 33.0,
+    "dy": 33.0,
+    "size": 7.4,
+    "text": "42"
+   },
+   {
+    "abs_pt": 33.0,
+    "dy": 33.0,
+    "size": 7.4,
+    "text": "480"
+   },
+   {
+    "abs_pt": 31.61,
+    "dy": 31.61,
+    "size": 7.4,
+    "text": "148"
+   },
+   {
+    "abs_pt": 31.61,
+    "dy": 31.61,
+    "size": 7.4,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "30-10-2026"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "Surat"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "8,302"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "13.6"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "29-10-2026"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "Surat"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "7,990"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "13.4"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "Diesel"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

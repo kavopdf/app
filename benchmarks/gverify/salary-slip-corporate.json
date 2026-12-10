@@ -1,19 +1,279 @@
 {
  "name": "salary-slip-corporate",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:11:03",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 15,
-   "chars": 64,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:13:41",
+ "passed": 43,
+ "total": 47,
+ "failed": [
+  "17_matched_runs",
+  "18_displacement",
+  "47_margins",
+  "53_embedded_faces"
  ],
- "export": "salary-slip-corporate.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 93.9,
+  "worst_dy": 202.7,
+  "med_dx": -0.3,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 128,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 128,
+    "n_out": 121,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 202.69,
+    "worst_over_tolerance": 68.23
+   }
+  ],
+  "n_out": 121,
+  "out_runs": [
+   {
+    "abs_pt": 202.69,
+    "dy": 202.69,
+    "size": 10.0,
+    "text": "Net pay"
+   },
+   {
+    "abs_pt": 191.04,
+    "dy": 191.04,
+    "size": 8.0,
+    "text": "Gross earnings"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "Leave availed (days)"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "2.0"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "1.0"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "0.0"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "3.0"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "0.0"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "1.5"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "0.0"
+   },
+   {
+    "abs_pt": 100.49,
+    "dy": 100.49,
+    "size": 7.0,
+    "text": "7.5"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "PF (employee)"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "5,616"
+   },
+   {
+    "abs_pt": 99.94,
+    "dy": 99.94,
+    "size": 7.0,
+    "text": "39,312"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "TDS"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "8,450"
+   },
+   {
+    "abs_pt": 99.79,
+    "dy": 99.79,
+    "size": 7.0,
+    "text": "59,150"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "43,928"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "43,928"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "43,928"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "43,928"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "43,928"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "43,928"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "45,328"
+   },
+   {
+    "abs_pt": 99.29,
+    "dy": 99.29,
+    "size": 7.0,
+    "text": "3,08,896"
+   },
+   {
+    "abs_pt": 98.94,
+    "dy": 98.94,
+    "size": 7.0,
+    "text": "Deductions"
+   },
+   {
+    "abs_pt": 98.94,
+    "dy": 98.94,
+    "size": 7.0,
+    "text": "20,642"
+   },
+   {
+    "abs_pt": 98.94,
+    "dy": 98.94,
+    "size": 7.0,
+    "text": "20,642"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

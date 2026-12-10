@@ -1,19 +1,277 @@
 {
  "name": "mobile-bill",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:10:59",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 14,
-   "chars": 64,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:13:31",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "mobile-bill.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 26.3,
+  "worst_dy": 159.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 112,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 112,
+    "n_out": 110,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 159.44,
+    "worst_over_tolerance": 71.18
+   }
+  ],
+  "n_out": 110,
+  "out_runs": [
+   {
+    "abs_pt": 159.44,
+    "dy": -159.44,
+    "size": 6.4,
+    "text": "Vistara Telecom  \u00b7  +91 98200 44112  \u00b7  "
+   },
+   {
+    "abs_pt": 159.44,
+    "dy": -159.44,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 81.49,
+    "dy": 81.49,
+    "size": 7.2,
+    "text": "Unlimited"
+   },
+   {
+    "abs_pt": 81.49,
+    "dy": 81.49,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 81.49,
+    "dy": 81.49,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 64.59,
+    "dy": 64.59,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 54.71,
+    "dy": 54.71,
+    "size": 7.4,
+    "text": "104.76"
+   },
+   {
+    "abs_pt": 44.69,
+    "dy": 44.69,
+    "size": 7.2,
+    "text": "3 GB per day"
+   },
+   {
+    "abs_pt": 38.46,
+    "dy": 38.46,
+    "size": 7.4,
+    "text": "10"
+   },
+   {
+    "abs_pt": 38.46,
+    "dy": 38.46,
+    "size": 7.4,
+    "text": "Net amount payable"
+   },
+   {
+    "abs_pt": 38.46,
+    "dy": 38.46,
+    "size": 7.4,
+    "text": "873.52"
+   },
+   {
+    "abs_pt": 37.96,
+    "dy": 37.96,
+    "size": 7.4,
+    "text": "9"
+   },
+   {
+    "abs_pt": 37.96,
+    "dy": 37.96,
+    "size": 7.4,
+    "text": "Less: advance payment received"
+   },
+   {
+    "abs_pt": 37.96,
+    "dy": 37.96,
+    "size": 7.4,
+    "text": "(500.00)"
+   },
+   {
+    "abs_pt": 37.06,
+    "dy": 37.06,
+    "size": 7.4,
+    "text": "8"
+   },
+   {
+    "abs_pt": 37.06,
+    "dy": 37.06,
+    "size": 7.4,
+    "text": "Total amount payable"
+   },
+   {
+    "abs_pt": 37.06,
+    "dy": 37.06,
+    "size": 7.4,
+    "text": "1,373.52"
+   },
+   {
+    "abs_pt": 36.31,
+    "dy": 36.31,
+    "size": 7.4,
+    "text": "7"
+   },
+   {
+    "abs_pt": 36.31,
+    "dy": 36.31,
+    "size": 7.4,
+    "text": "SGST at 9 per cent"
+   },
+   {
+    "abs_pt": 35.81,
+    "dy": 35.81,
+    "size": 7.4,
+    "text": "6"
+   },
+   {
+    "abs_pt": 35.81,
+    "dy": 35.81,
+    "size": 7.4,
+    "text": "CGST at 9 per cent"
+   },
+   {
+    "abs_pt": 35.06,
+    "dy": 35.06,
+    "size": 7.4,
+    "text": "5"
+   },
+   {
+    "abs_pt": 35.06,
+    "dy": 35.06,
+    "size": 7.4,
+    "text": "Sub-total"
+   },
+   {
+    "abs_pt": 35.06,
+    "dy": 35.06,
+    "size": 7.4,
+    "text": "1,164.00"
+   },
+   {
+    "abs_pt": 34.56,
+    "dy": 34.56,
+    "size": 7.4,
+    "text": "4"
+   },
+   {
+    "abs_pt": 34.56,
+    "dy": 34.56,
+    "size": 7.4,
+    "text": "One-time charges \u2014 eSIM replacement"
+   },
+   {
+    "abs_pt": 34.56,
+    "dy": 34.56,
+    "size": 7.4,
+    "text": "50.00"
+   },
+   {
+    "abs_pt": 33.66,
+    "dy": 33.66,
+    "size": 7.4,
+    "text": "3"
+   },
+   {
+    "abs_pt": 33.66,
+    "dy": 33.66,
+    "size": 7.4,
+    "text": "Value added services"
+   },
+   {
+    "abs_pt": 33.66,
+    "dy": 33.66,
+    "size": 7.4,
+    "text": "147.00"
+   },
+   {
+    "abs_pt": 32.91,
+    "dy": 32.91,
+    "size": 7.4,
+    "text": "2"
+   },
+   {
+    "abs_pt": 32.91,
+    "dy": 32.91,
+    "size": 7.4,
+    "text": "International roaming charges"
+   },
+   {
+    "abs_pt": 32.91,
+    "dy": 32.91,
+    "size": 7.4,
+    "text": "168.00"
+   },
+   {
+    "abs_pt": 32.41,
+    "dy": 32.41,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 32.41,
+    "dy": 32.41,
+    "size": 7.4,
+    "text": "Monthly rental \u2014 Infinity 799"
+   },
+   {
+    "abs_pt": 32.41,
+    "dy": 32.41,
+    "size": 7.4,
+    "text": "799.00"
+   },
+   {
+    "abs_pt": 31.66,
+    "dy": 31.66,
+    "size": 7.4,
+    "text": "Sl."
+   },
+   {
+    "abs_pt": 31.66,
+    "dy": 31.66,
+    "size": 7.4,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 31.66,
+    "dy": 31.66,
+    "size": 7.4,
+    "text": "Amount (Rs)"
+   },
+   {
+    "abs_pt": 31.41,
+    "dy": 31.41,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Eight Hundred Se"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

@@ -1,19 +1,277 @@
 {
  "name": "marksheet-subject-left-marks-right",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T02:10:59",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 20,
-   "chars": 86,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T05:13:31",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
  ],
- "export": "marksheet-subject-left-marks-right.refused.pdf",
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "displacement": {
+  "med_dy": 56.5,
+  "worst_dy": 186.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 109,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 109,
+    "n_out": 100,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 186.38,
+    "worst_over_tolerance": 68.27
+   }
+  ],
+  "n_out": 100,
+  "out_runs": [
+   {
+    "abs_pt": 186.38,
+    "dy": 186.38,
+    "size": 7.8,
+    "text": "100"
+   },
+   {
+    "abs_pt": 167.98,
+    "dy": 167.98,
+    "size": 7.8,
+    "text": "A"
+   },
+   {
+    "abs_pt": 151.05,
+    "dy": 151.05,
+    "size": 7.8,
+    "text": "B"
+   },
+   {
+    "abs_pt": 114.25,
+    "dy": 114.25,
+    "size": 7.8,
+    "text": "2"
+   },
+   {
+    "abs_pt": 114.25,
+    "dy": 114.25,
+    "size": 7.8,
+    "text": "75"
+   },
+   {
+    "abs_pt": 110.03,
+    "dy": 110.03,
+    "size": 7.8,
+    "text": "A"
+   },
+   {
+    "abs_pt": 107.97,
+    "dy": 107.97,
+    "size": 7.0,
+    "text": "GP"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.4,
+    "text": "B"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.0,
+    "text": "60 \u2013 69"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.0,
+    "text": "GP 7"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.4,
+    "text": "C"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.0,
+    "text": "50 \u2013 59"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.0,
+    "text": "GP 6"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.4,
+    "text": "D"
+   },
+   {
+    "abs_pt": 107.41,
+    "dy": 107.41,
+    "size": 7.0,
+    "text": "40 \u2013 49"
+   },
+   {
+    "abs_pt": 105.36,
+    "dy": 105.36,
+    "size": 6.8,
+    "text": "A candidate must obtain a minimum of 40 "
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.4,
+    "text": "A+"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.0,
+    "text": "90 \u2013 100"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.0,
+    "text": "GP 10"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.4,
+    "text": "A"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.0,
+    "text": "80 \u2013 89"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.0,
+    "text": "GP 9"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.4,
+    "text": "B+"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.0,
+    "text": "70 \u2013 79"
+   },
+   {
+    "abs_pt": 104.02,
+    "dy": 104.02,
+    "size": 7.0,
+    "text": "GP 8"
+   },
+   {
+    "abs_pt": 100.36,
+    "dy": 100.36,
+    "size": 7.0,
+    "text": "Grading scale"
+   },
+   {
+    "abs_pt": 99.09,
+    "dy": 99.09,
+    "size": 7.4,
+    "text": "Date of declaration: 24 June 2026"
+   },
+   {
+    "abs_pt": 99.09,
+    "dy": 99.09,
+    "size": 7.6,
+    "text": "Controller of Examinations"
+   },
+   {
+    "abs_pt": 98.17,
+    "dy": 98.17,
+    "size": 8.0,
+    "text": "Result"
+   },
+   {
+    "abs_pt": 98.17,
+    "dy": 98.17,
+    "size": 8.4,
+    "text": "PASS \u2014 First Class with Distinction"
+   },
+   {
+    "abs_pt": 95.22,
+    "dy": 95.22,
+    "size": 8.0,
+    "text": "Cumulative grade point average (CGPA)"
+   },
+   {
+    "abs_pt": 95.17,
+    "dy": 95.17,
+    "size": 8.4,
+    "text": "7.61"
+   },
+   {
+    "abs_pt": 89.27,
+    "dy": 89.27,
+    "size": 8.0,
+    "text": "Semester grade point average (SGPA)"
+   },
+   {
+    "abs_pt": 89.22,
+    "dy": 89.22,
+    "size": 8.4,
+    "text": "7.83"
+   },
+   {
+    "abs_pt": 88.48,
+    "dy": 88.48,
+    "size": 7.8,
+    "text": "100"
+   },
+   {
+    "abs_pt": 87.01,
+    "dy": 87.01,
+    "size": 7.8,
+    "text": "4"
+   },
+   {
+    "abs_pt": 83.32,
+    "dy": 83.32,
+    "size": 8.0,
+    "text": "Percentage"
+   },
+   {
+    "abs_pt": 83.27,
+    "dy": 83.27,
+    "size": 8.4,
+    "text": "83.00 %"
+   },
+   {
+    "abs_pt": 77.37,
+    "dy": 77.37,
+    "size": 8.0,
+    "text": "Total marks obtained"
+   },
+   {
+    "abs_pt": 77.32,
+    "dy": 77.32,
+    "size": 8.4,
+    "text": "415 out of 500"
+   }
+  ]
+ },
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }

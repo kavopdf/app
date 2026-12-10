@@ -138,9 +138,9 @@
   "legal-indian-court-03": 94.04,
   "legal-pleading-us-01": 44.1,
   "legal-pleading-us-02": 64.03,
-  "marksheet-subject-left-marks-right": 16.8,
+  "marksheet-subject-left-marks-right": 30.59,
   "marksheet-university-consolidated": 31.26,
-  "mobile-bill": 20.22,
+  "mobile-bill": 29.56,
   "mutual-fund-statement": 19.5,
   "newsletter-3col-header-footer": 90.37,
   "newspaper-2col-fullwidth-headline": 89.2,
@@ -159,5 +159,5 @@
   "table-with-no-header-row": 0.72,
   "text-held-twice-shadow-text": 56.12
  },
- "taken_at": "2026-12-10 05:10"
+ "taken_at": "2026-12-10 05:14"
 }

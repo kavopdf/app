@@ -2,7 +2,7 @@
  "name": "table-with-merged-cells",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T02:11:43",
+ "at": "2026-12-10T05:14:06",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
  ],
  "displacement": {
   "med_dy": 17.2,
-  "worst_dy": 21.2,
+  "worst_dy": 78.0,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -23,12 +23,24 @@
     "n_out": 84,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 21.25,
-    "worst_over_tolerance": 8.43
+    "worst_pt": 78.0,
+    "worst_over_tolerance": 34.82
    }
   ],
   "n_out": 84,
   "out_runs": [
+   {
+    "abs_pt": 78.0,
+    "dy": -78.0,
+    "size": 6.4,
+    "text": "Blue Harbour Logistics Pvt. Ltd.  \u00b7  man"
+   },
+   {
+    "abs_pt": 78.0,
+    "dy": -78.0,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
    {
     "abs_pt": 21.25,
     "dy": 21.25,
@@ -256,21 +268,9 @@
     "dy": 18.0,
     "size": 7.2,
     "text": "42"
-   },
-   {
-    "abs_pt": 18.0,
-    "dy": 18.0,
-    "size": 7.2,
-    "text": "46"
-   },
-   {
-    "abs_pt": 18.0,
-    "dy": 18.0,
-    "size": 7.2,
-    "text": "2,10,96,000"
    }
   ]
  },
- "engine": "1adc038aedfa2e32",
- "checks": "410325-1796867547"
+ "engine": "7691733082f4f389",
+ "checks": "410325-1796878752"
 }
