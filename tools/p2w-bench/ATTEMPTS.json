@@ -1651,7 +1651,7 @@
   "state": "open"
  },
  "page-count:07_stamp_over_table": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-10 22:29",
@@ -1672,9 +1672,14 @@
     "at": "2026-12-10 22:29",
     "outcome": "reverted",
     "reason": "arm 4 - foot band moved into a real word/footer1.xml with footerReference and w:footer=pageHeight-pageInkBottomPt; Google still 2 pages (page 2 empty except the repeated foot), so the residual here is"
+   },
+   {
+    "at": "2026-12-10 22:33",
+    "outcome": "reverted",
+    "reason": "arm 5 - scope guard refuted: apply the footer part only when ctx.flowTw >= ctx.budgetTw. Built, 244 converted, 0 of 244 carry a footer part - shaveToFit has already brought flowTw to the budget on eve"
    }
   ],
-  "last_attempt": "2026-12-10T16:59Z",
+  "last_attempt": "2026-12-10 22:33",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {

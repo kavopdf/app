@@ -94,3 +94,25 @@ page. On `07_stamp_over_table` the footer-part arm does not close the refusal ev
 page 2 is empty except the repeated foot — so the residual charge there is the **cell line drift**
 the relay quantified (`w:before + natural line` laid by Google inside a cell, the hairline charged
 by the model), which no footer construct addresses.
+
+## 4. Attempt 5 — the guard that would have scoped it. REFUTED.
+
+The obvious scope is "only where the page has no room left for the foot", so the 62 documents the
+transform was not needed for are left alone:
+
+```java
+Foot foot = ctx.flowTw >= ctx.budgetTw ? footPart(...) : null;
+```
+
+Built, 244 converted, and **0 of 244 documents carry a footer part**. The guard never fires: the
+writer shaves the flow with `shaveToFit` before `write()` is called, so `flowTw` has already been
+brought to the budget on every page and the test is true of nothing.
+
+So the model cannot tell you which pages overflow in Google, because the model is what says they
+fit. That is the same fact from the other side: `spacingTw` excludes cell lines, so the writer's
+sum is short of the paper's real content and the page it calls full is the page Google turns. Any
+guard for this class has to be a source measurement (`pageInkBottomPt` against the foot band), not
+the writer's own total - and it has to be measured on the full corpus before it is trusted.
+
+Reverted. Engine `807d2127417fe090`, 244 reconverted, `regress.py --check` PASS, 0 docx carry a
+footer part.
