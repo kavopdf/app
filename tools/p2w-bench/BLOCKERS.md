@@ -1,5 +1,6 @@
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
+| 2026-12-10 15:07 | watching all five stages, amending today's trend row, regenerating the stale documents table | nothing is stopped, so there is no blocker to act on. The two open items are recorded, not fixed: this watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation (exact calls and ids in the section below); and `.txt failing` is flat at 11 on every row of the month, now located to one line of the engine - the gap is measured from the glyph's ink box, not its advance - so the class is not parked and `classpick.py --exhaust` was not run. Also recorded: the 12:02 `report.py` clobber is still live in `_persist`, it just was not triggered this pass because `lastmessage.py` was used instead | no - both recorded with what would overturn them |
 | 2026-12-10 | measuring the whole corpus through Google and filling the LibreOffice half | the batch route that works is the git-branch + `GOOGLEDRIVE_UPLOAD_FROM_URL` one: 244 documents uploaded from a raw.githubusercontent URL and exported in 16-document programs at concurrency 4, 244 of 244 created and collected, zero staging failures, and the platform `upload` call - the pace limit the brief names - is not used at all. A create inside `run_program` at concurrency 2 also succeeded 5 of 5 on s3keys staged minutes earlier. Second finding: `stage.py`'s matrix test counts every file in `benchmarks/gverify-lo/` and never asks which engine wrote it, so it read `classify` while the LibreOffice half was 0 of 187 pairs on the tree engine; the pair was only made real by `gverify.py --lo-stale`, 244 documents in about 9 minutes. What would overturn this: an `UPLOAD_FROM_URL` document that Drive renders differently from the same bytes staged by `upload` | no - recorded; the brief's STEP 1-2 paragraphs should say the URL route is the one to use |
 | 2026-12-10 | the page-count row `01_stamp_rotated_15deg_upright`; released the fixer slot with `--force` | this pod has no JVM: `verify_requirements` returns `binary:java` unavailable and `binary:javac` unavailable, and `java` is not on PATH, so the engine cannot be compiled, the 244-document corpus cannot be converted and `regress.py --check` cannot run. The fix for the refusal is measured on one document with a Python prototype (foot-band paragraph moved into a real footer part: LibreOffice share5 4.05 -> 4.05, Google 2 pages -> 1, 36/42 instead of refused) and is written to `PATCHES/10DEC-FOOTER-AS-A-REAL-FOOTER-PART.patch`. The slot was force-released at the end of the run because an OPEN class existed and nothing further could be built. | no - a run on a pod with a JDK lands it |
 | 2026-12-09 | measuring a batch of 60 documents through Google on the engine in the tree | both 08 Dec route findings are contradicted by measurement today, and in the cheaper direction. (a) The `upload` -> s3key route is alive: 60 uploads staged from `/scratch/output/gv/` and 60 `GOOGLEDRIVE_CREATE_FILE` calls consumed their s3keys, 60 of 60, zero "Failed to retrieve uploaded file content". (b) Creates DO batch inside `run_program`: 20 in one `asyncio.gather` at concurrency 5, then 39 in a second program, 59 of 59 created and exported. So the pace limit is the platform `upload` call alone (one per document, not importable), not the create. What is still true and unchanged: `upload` is a platform tool, so it must stay a direct call in the response, and a file must be copied to `/scratch/output` before `upload` will stage it. What would overturn this: one create failing with "Failed to retrieve uploaded file content" in a program | no - recorded; the brief's STEP 2 should say creates batch at concurrency 5 rather than never |
@@ -3135,3 +3136,75 @@ itself when REPORT.md is absent, so *validating* a watchdog report can clobber t
 without the run ever asking for it. The fix belongs in `report.py` - take the artefact path from `--for`
 the way `lastmessage.py:out_path()` already does. What would overturn this: a call that writes only
 LAST-MESSAGE-health.md.
+
+## 2026-12-10 15:07 IST, watchdog - nothing is stopped, the fixer is landing, and the .txt wall is now named as the glyph advance
+
+Evidence read this pass, not reported to me. `health.py`: measure-google done 244 of 244 at 1.2 h,
+matrix done 244 of 244 at 1.2 h, classify superseded at 0.3 h, fix moving with 2 attempt(s) in 3 h at
+0.4 h, txt moving 233 clean / 11 failing at 0.9 h, blocker list empty. `round.py` reads round 1 of 3,
+phase fix, 243 of 244 scored, 145 open classes. `round.py --phase` prints fix. `status.py` reads SILENT
+with the claim and the last beacon both inside round.py's stale window, doing "corpus-slice: 16 of 16
+converted", 0 attempts on this run - so the slot is held by a run that has not wedged yet, and STEP 4 D
+was NOT run. STEP 4 C does not apply: the phase is fix, not done.
+
+**The fix stage is landing more than last pass.** 2 attempt(s) in 3 h against 1 at the 12:02 pass, and
+the stage's age is 0.4 h. Nothing in the five rows reads stopped or waiting.
+
+**Today's row was amended again, not appended.** `progress.py` found a row for 2026-12-10 already there
+carrying google 184 while the live tables read 187, and said so. `progress.py --amend` rewrote it from
+the tables; no past row was touched. The row now reads: docx open 96 -> 154 (+58), txt failing 11 -> 11
+(no change), google measured 123 -> 187 (+64), google clean 10 -> 10 (no change). The +58 on the docx
+proxy is the page-count lever the 12:02 pass bisected; the Google half of that trade still has not paid,
+10 -> 10 clean, and that is the column to keep watching because Google is the renderer the users open.
+
+**The .txt column is flat at 11 on every row of this month, and STEP 5 is owed on it again.** The
+evidence has moved since the last pass decided it, in the direction of a named wall rather than a ranking
+problem. The probe the 12:02 pass asked for was run and measured - see
+`FINDINGS/TXT-INDIC-SPLIT-IS-THE-GLYPH-ADVANCE-NOT-THE-WRITER-09DEC-agent.md`. A space before a
+zero-width glyph was fixed and is kept (t01 word count 146 -> 129 against a source of 129 words, .txt
+clean unchanged at 233). The line cut at the virama was not fixed: the pen rule was built and it did fix
+Tamil, but it split one Malayalam row, took a word off `script-malayalam-06`, and `regress.py --check`
+refused, so it is reverted and the engine is left at `97cad7584`. Three further levers are refuted in the
+same finding - an em-relative floor at 0.75 em, a zero-width guard on the cut alone, and a 0.60 em floor.
+
+So the decision this pass is that the class is NOT parked and `classpick.py --exhaust` was not run, and
+the reason is sharper than last pass's: the wall is now located in one line of the engine, not in the
+ranking. The gap that cuts the line is measured as `g.x - (prev.x + prev.width)`, and the base glyph
+reports its ink box as width, so every mark shows a false 5-6 pt gap and every threshold downstream
+inherits it. Fixing the advance in the glyph collector - width as the text-space advance, so a base plus
+mark cluster closes to zero - leaves the floor alone and does not touch Latin documents, which is what
+killed the em-relative levers. What would overturn this, stated so the next pass can check it: that
+collector change measured on the corpus with 0 documents moved, or `regress.py --check` refusing on
+`script-malayalam-06` a second time, in which case the advance is not readable from the glyph stream and
+the class gets parked with that proof.
+
+**No cron was listed, paused, resumed, deleted or recreated this pass. This watchdog has no `cron` tool,
+so a paused or zombie cron cannot be moved by automation.** That is a missing tool, not a decision for a
+person. The exact calls it would have made, ids read from HEALTH-BRIEF's table and never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")      # gverify, hourly :20
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, then HEALTH-BRIEF's table and the watchdog prompt, because the id
+changes. Nothing in the repository suggests the pair is not firing: the slot is held and beaconing, which
+is a cron having taken its turn.
+
+**An instrument was lying and is fixed.** `health.py` printed "documents table: STALE - run docs-rank.py
+to rebuild it" and `docs-rank.py --check` agreed, exit 0 with "STALE, regenerate it - the store has moved
+since this file was written". `benchmarks/DOCS-RANKING-GOOGLE.md` is a build product generated from
+`benchmarks/gverify/*.json` and carries a warning never to be hand-edited, so it was regenerated from the
+store, not edited: "wrote benchmarks/DOCS-RANKING-GOOGLE.md - 176 failing, 10 clean, 57 refused", and
+`--check` now reads "up to date". What would overturn this: a `--check` that goes stale again between two
+passes with no measurement in between, which would mean the generator, not the file, is wrong.
+
+**The 12:02 clobber did not repeat, and it is not fixed either.** `lastmessage.py --file <report> --for
+health` wrote `LAST-MESSAGE-health.md` and left the fixer's committed `REPORT.md` and `LAST-MESSAGE.md`
+byte-identical, diff exit 0 against copies taken before the call. That is `lastmessage.py:out_path()`
+doing its job. It does not mean `report.py` was repaired: `_persist` still writes `REPORT.md` and
+`LAST-MESSAGE.md` unconditionally, so the 12:02 fault stands and will fire again for any run that calls
+`report.py --for health` directly, which is what that pass did. This pass did not call it. The first
+refusal here came from my own numbers - 5 of them not in the tool output - and those sentences were
+deleted from the report rather than the tool being re-run until it agreed.
