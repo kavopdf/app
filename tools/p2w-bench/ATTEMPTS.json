@@ -1651,7 +1651,7 @@
   "state": "open"
  },
  "page-count:07_stamp_over_table": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-10 22:29",
@@ -1677,9 +1677,14 @@
     "at": "2026-12-10 22:33",
     "outcome": "reverted",
     "reason": "arm 5 - scope guard refuted: apply the footer part only when ctx.flowTw >= ctx.budgetTw. Built, 244 converted, 0 of 244 carry a footer part - shaveToFit has already brought flowTw to the budget on eve"
+   },
+   {
+    "at": "2026-12-10 22:35",
+    "outcome": "reverted",
+    "reason": "arm 6 - cell-gap fold: 64 cell paragraphs carry before=278 line=12 exact; fold to before=0 line=290 exact. LibreOffice share5 4.05 -> 6.21, so not layout-neutral; the Google number could not be taken "
    }
   ],
-  "last_attempt": "2026-12-10 22:33",
+  "last_attempt": "2026-12-10 22:35",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {

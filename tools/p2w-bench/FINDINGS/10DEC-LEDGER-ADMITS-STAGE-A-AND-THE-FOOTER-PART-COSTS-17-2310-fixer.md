@@ -116,3 +116,30 @@ the writer's own total - and it has to be measured on the full corpus before it 
 
 Reverted. Engine `807d2127417fe090`, 244 reconverted, `regress.py --check` PASS, 0 docx carry a
 footer part.
+
+## 5. Attempt 6 — the cell-gap fold. Costs LibreOffice fidelity, and its Google number could not be taken.
+
+The relay's second lever, quantified on `07_stamp_over_table`: **64 cell paragraphs carry
+`w:before="278" w:line="12" w:lineRule="exact"`**. Google lays `before + natural line` inside a cell
+and ignores `lineRule="exact"` there (278 tw = 13.9 pt, plus ~9.7 pt natural = 23.6 pt a paragraph);
+LibreOffice lays `before + 12 tw` (14.5 pt). 64 paragraphs × ~9 pt is ~576 pt of height Google
+charges that the model does not - which is the overrun.
+
+The construct tried: fold the gap into the exact line, `w:before="0" w:line="290"
+w:lineRule="exact"`, which is arithmetically identical for a renderer that honours `exact`
+(278 + 12 = 290) and removes the `before` Google double-charges.
+
+Measured in LibreOffice, full page, against the source:
+
+    original    share5 4.05   share10 2.33   1 page
+    cell-fold   share5 6.21   share10 2.65   1 page
+
+**Not identical.** 4.05 -> 6.21 is a real loss of fidelity, so the fold is not a free change and
+cannot be the answer on its own. The Google number could not be taken at all: `probe-docx.sh` fails
+at its publish step (`gh api contents PUT` -> "unexpected end of JSON input") on both the existing
+`probe-docx` branch and a freshly created one, while `gh api` itself is healthy (4320 of 5000 calls
+left). That is a blocked measurement path, not a result - recorded as such, and the next run should
+re-test the publish before reading anything into it.
+
+What this leaves: the cell drift is real and is the residual charge, the fold is not free, and no
+construct for it has yet been measured that keeps LibreOffice where it is.
