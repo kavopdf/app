@@ -9596,3 +9596,29 @@
 {"t": 1796941625.359511, "ist": "03:57:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1796941625.3787751, "ist": "03:57:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796941628.11716, "ist": "03:57:08", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1796944380.997248, "ist": "04:43:00", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796944393.96519, "ist": "04:43:13", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796944394.2120323, "ist": "04:43:14", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796944394.4548666, "ist": "04:43:14", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796944411.9330363, "ist": "04:43:31", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796944412.277464, "ist": "04:43:32", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796944412.6387298, "ist": "04:43:32", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796944412.9835744, "ist": "04:43:32", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796944413.3459818, "ist": "04:43:33", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796944413.6490045, "ist": "04:43:33", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796944414.1026824, "ist": "04:43:34", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796944414.431582, "ist": "04:43:34", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796944419.1509743, "ist": "04:43:39", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796944426.180407, "ist": "04:43:46", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796944426.4858942, "ist": "04:43:46", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1796944430.634899, "ist": "04:43:50", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1796944435.1720312, "ist": "04:43:55", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1796944453.919736, "ist": "04:44:13", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1796944454.0301278, "ist": "04:44:14", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1796944454.090176, "ist": "04:44:14", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1796944454.7922752, "ist": "04:44:14", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1796944454.8233972, "ist": "04:44:14", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1796944454.8567526, "ist": "04:44:14", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1796944461.930696, "ist": "04:44:21", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
+{"t": 1796944462.5424006, "ist": "04:44:22", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1796944476.127491, "ist": "04:44:36", "ev": "claim", "d": "classifier claimed the slot"}
