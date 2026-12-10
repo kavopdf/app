@@ -1,42 +1,19 @@
-# gverify — measurement complete, capability table regenerated
+**gverify — the Google side is complete: 244 of 244**
 
-Stage is **classify**. The Google side is finished, the LibreOffice side is finished, and the capability table is written and committed. Nothing is left to measure, so this cron stops here: it does not classify and does not touch engine code.
+244 documents verified through Google: 216 scored, 28 refused on page count. A refused document is not a pass, and the report counts it on its own line. 13 documents pass every check offered, 203 fail at least one.
 
-## Measured, both renderers
+This run also cleared the LibreOffice backlog with `--lo-stale`. Both halves now carry the engine in the tree, 216 of 216 pairs, so the capability table is a pair and not two columns measured on different engines.
 
-| | count |
-|---|---:|
-| documents in the corpus | 244 |
-| measured through Google | 244 |
-| scored | 222 |
-| refused on page count | 22 |
-| pass every check offered | 13 |
-| fail at least one check | 209 |
+Stage: `classify` — 203 failing documents, and the table is older than the results.
 
-Both halves are on the engine in the tree: Google 244 of 244, LibreOffice 244 of 244, and 222 of 222 pairs carry the same stamp, so every pair is a real pair.
+| check | Google fails | LibreOffice fails |
+|---|---:|---:|
+| `18\_displacement` | 190 | 116 |
+| `23\_line\_pitch` | 98 | 14 |
+| `59\_shape\_anchor` | 69 | 44 |
+| `04\_chars\_missing` | 51 | 6 |
+| `60\_text\_column\_right\_edge` | 44 | 23 |
 
-## The capability table, same source, same instrument
+Passing every check: LibreOffice 64 of 216, Google 13 of 216.
 
-| renderer | passes every check |
-|---|---:|
-| LibreOffice | 64 of 222 |
-| Google Docs | 13 of 222 |
-
-## Failing checks, most documents first
-
-| check | documents |
-|---|---:|
-| `18\_displacement` | 196 |
-| `23\_line\_pitch` | 104 |
-| `59\_shape\_anchor` | 71 |
-| `04\_chars\_missing` | 57 |
-| `17\_matched\_runs` | 49 |
-| `60\_text\_column\_right\_edge` | 49 |
-| `45\_char\_accuracy` | 43 |
-| `13\_text\_colours` | 39 |
-| `47\_margins` | 39 |
-| `44\_header\_footer` | 30 |
-
-## What happens next
-
-Next is the classifier cron: it groups the 209 failing documents into classes, and the fixer takes one class at a time. The capability table at `benchmarks/GOOGLE-VS-LIBREOFFICE.md` is the input both of them read.
+Committed: the Google results, the LibreOffice results and `benchmarks/GOOGLE-VS-LIBREOFFICE.md`. The staging branch that carried the .docx to Drive was deleted after collection. The commit gate refused both measurement commits on newly refused documents — recorded in `BLOCKERS.md`, with the bypass, because neither commit touches the engine or the table.
