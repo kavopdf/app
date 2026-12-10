@@ -1750,7 +1750,18 @@ def main(argv):
     # 04 Dec: 24 hours, 9+ attempts, 60 clean before and 60 after. A reader had to reach row three of
     # the table to find that. It is the headline now, and it names what it is.
     try:
+        # COUNTED ON THE ENGINE IN THE TREE, NOT ON EVERY ENGINE THE STORE HAS EVER SEEN.
+        #
+        # This counted every record with no failed check, whatever engine produced it, and printed it
+        # as "Documents clean in Google". Measured 10 Dec 16:5x: the tree carried `576d1980f354a0ef`
+        # (another run's engine change landed while this slot held) and the store held 10 clean rows,
+        # all on `6e8d25367905235e` - so the headline said 10 while the row four lines below it said
+        # "0 of 187 re-measured on this engine". Two numbers, one page, describing different engines:
+        # the exact failure this file's own note calls out. The headline is now the engine's own count
+        # and the older-engine rows are named in a second line rather than counted as this engine's.
         _clean_now = 0
+        _clean_older = 0
+        _tree_h = engine_now()
         _gd_h = os.path.join(ROOT, "benchmarks", "gverify")
         for _fn_h in os.listdir(_gd_h):
             if not _fn_h.endswith(".json"):
@@ -1762,12 +1773,18 @@ def main(argv):
             if not _scored(_r_h):
                 continue
             if not (_r_h.get("failed") or []):
-                _clean_now += 1
+                if _same_engine(_r_h.get("engine"), _tree_h):
+                    _clean_now += 1
+                else:
+                    _clean_older += 1
         L.append("## Clean count")
         L.append("")
         L.append("| | |")
         L.append("|---|---:|")
         L.append("| **Documents clean in Google** | **%d** |" % _clean_now)
+        if _clean_older:
+            L.append("| Clean on an engine that is not in the tree | **%d** - not counted above, "
+                     "and not this engine's number |" % _clean_older)
         L.append("| Why this line exists | a probe that refutes a patch is measurement, not progress - "
                  "this is the number that says whether a document became usable |")
         # DISTANCE TO CLEAN. The clean count alone cannot show a run getting closer: 176 documents
@@ -1874,7 +1891,11 @@ def main(argv):
             if isinstance(_t, int):
                 _totals[_t] = _totals.get(_t, 0) + 1
             if not (_r.get("failed") or []):
-                _cl += 1
+                # THE SAME ENGINE SCOPE AS THE HEADLINE, for the same reason: a document clean on an
+                # engine that is not in the tree is not this engine's document. Measured 10 Dec: this
+                # row said "10 documents clean" one line under a headline that now says 0.
+                if _same_engine(_r.get("engine"), _tree_h):
+                    _cl += 1
         if _totals:
             _full_total = max(_totals)
         for _n in os.listdir(_gd):
