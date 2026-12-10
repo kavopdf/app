@@ -708,3 +708,34 @@ classify superseded 0.2 h, fix moving 0.4 h with 1 attempt(s) in 3 h, txt moving
    while the refusal count also stays put - then the wall is the refusal itself, and the repair already
    written up at the top of this file (move the stamp test above the `page_count_refused` early return
    in `gverify.py`) becomes the work rather than a finding.
+
+6. **The .txt gate fails on a clean HEAD, and it is not this run's change.** Relay slot 17:20 IST
+   10 Dec. `bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` prints `GATE FAILED` with three
+   regressed documents - `601_fillable_admission_form` (t08 population 18 -> 17),
+   `Account_Opening_Form_Fillable_filled` (t02 532 -> 527, t08 264 -> 261) and
+   `checkbox-acroform-08` (t08 10 -> 8). All three are fillable-form documents and every reason is
+   `population ... shrank`, not a verdict flipping: the checks still pass, on fewer judged pairs.
+   **Proven pre-existing, not caused by this run:** `git stash` to a clean tree, the same gate, the
+   same three rows, the same `GATE FAILED`; stash popped back. `restamp_txt.py --report` reads
+   `244 scored | 0 newly clean, 0 newly failing, 244 unchanged`, so the committed table matches the
+   .txt on disk and a re-stamp does not fix it. The defect is therefore in what `verify_txt.py`
+   counts as a pair on those three documents, not in the table. **Not acted on:** the run had no
+   measurement that separates "the form's annotations stopped yielding a pair" from "the pair
+   filter narrowed", and a change made without that measurement is the blind edit OWNERSHIP forbids.
+   **What would overturn this:** a run that prints `t02`/`t08` populations for those three documents
+   on the previous engine and on this one - if the populations are equal there, the gate is reading
+   a different corpus path than `restamp_txt.py` and the gate is the defect.
+
+7. **The `[page-count]` row's prescribed mechanism is refuted, and the row now says so.** Measured
+   this run on the `.docx` bytes through a real Drive round trip; six arms, the numbers are in
+   `FINDINGS/PAGE-COUNT-THE-SURPLUS-SHEET-IS-NOT-THE-FOOTER-GAP-10DEC-relay.md`. The surplus sheet
+   carries the running footer alone and the page's body already ends at 830 of 842 pt: removing the
+   footer's whole 517-twip gap leaves 2 pages, a real auto line box on it leaves 2 pages, and only
+   taking 600 twips out of the last BODY gap gives 1 page. `370_offer_letter` has 297- and 607-twip
+   gaps and nothing to give, so the arm is not general. The writer's own judged height said 931 and
+   322 twips of slack on the two pages, so it under-counts Google by ~700-930 twips - that
+   under-count, not the rewrite, is the arm a future run should take. **Not acted on as an engine
+   change:** a shave sized by that under-count moves every page that comes within it of the paper,
+   and the run had no full-corpus measurement of that blast radius. **What would overturn this:** a
+   page whose body ends well above the foot of the paper and whose surplus sheet still carries the
+   footer alone - that page's payer would be the footer gap.

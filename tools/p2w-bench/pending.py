@@ -976,8 +976,17 @@ def collect():
         items.append({
             "kind": "page-count", "who": _pc["doc"],
             "what": "the render drew the wrong number of pages, so it was never compared line by line. "
-                    "Re-measure it on the current engine, then fix the page count - the scoped auto "
-                    "line box closes this class where the document-wide construct could not.",
+                    "Re-measure it on the current engine, then fix the page count. MEASURE WHAT THE "
+                    "SURPLUS SHEET CARRIES BEFORE CHOOSING THE ARM: the class splits. Measured 10 Dec "
+                    "on the bytes (FINDINGS/PAGE-COUNT-THE-SURPLUS-SHEET-IS-NOT-THE-FOOTER-GAP-10DEC-relay.md), "
+                    "76_devanagari_table's surplus sheet carries the running footer alone, the page's body "
+                    "already ends at 830 of 842 pt, and the footer gap is INERT - shaving it 517 -> 0 "
+                    "leaves 2 pages, a real auto line box on it leaves 2 pages; taking 600 twips out of "
+                    "the last BODY gap gives 1 page. 370_offer_letter has 297- and 607-twip gaps and "
+                    "nothing to give - its table is laid 1.37x taller. The writer's own sum said "
+                    "931 twips of slack on the first and 322 on the second, so the height the page is "
+                    "JUDGED against under-counts Google by ~700-930 twips; correcting that is a "
+                    "different arm from rewriting the page.",
             "why": "refused on %s - a refusal is a defect, not a pass, and the page the user opens is "
                    "the wrong number of pages" % (_pc["at"] or "an unrecorded date")})
     # 0d. NOTHING FALLS OFF THE LIST.
