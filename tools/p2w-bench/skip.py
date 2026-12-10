@@ -150,7 +150,7 @@ def cmd_status(d):
     return 0
 
 
-def cmd_attempt(d, key):
+def cmd_attempt(d, key, reason=''):
     # THE GATE IS ENFORCED HERE TOO, BECAUSE THIS IS THE RECORDER THE RUNS ACTUALLY USE.
     #
     # attempt.py refuses a name that is not in the queue, but a regression row is recorded through
@@ -200,6 +200,25 @@ def cmd_attempt(d, key):
         return 1
     e['attempts'] = e.get('attempts', 0) + 1
     e['last_attempt'] = now()
+    # THE HISTORY LINE IS THE ONE round.py COUNTS, AND THIS TOOL NEVER WROTE IT.
+    #
+    # round.py's _attempts_this_run() asks TRACE.md and then ATTEMPTS.json for `history` entries
+    # inside the run window, and attempt.py appends exactly that. skip.py - the recorder the brief
+    # tells a run to use, and the only one that accepts a per-DOCUMENT id - wrote `attempts` and
+    # `last_attempt` and nothing else. So a run that did five measured arms on [page-count] rows,
+    # every one recorded here, was still told "this run has recorded 0 attempt(s); the release gate
+    # wants 3" and could not release its slot. That is the same defect as the frozen watermark one
+    # layer down: the work is done and the ledger cannot show it.
+    #
+    # Two stores describe one quantity, so both now carry it. `at` is IST like every other
+    # timestamp here (the sandbox clock is UTC).
+    e.setdefault('history', []).append({
+        'at': datetime.datetime.now(datetime.timezone.utc)
+                .astimezone(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+                .strftime('%Y-%m-%d %H:%M'),
+        'outcome': 'reverted',
+        'reason': (reason or '')[:200],
+    })
     _lim = limit_for(key)
     if e['attempts'] >= _lim:
         e['state'] = 'skipped'
@@ -241,7 +260,7 @@ def main(argv):
     if c == '--status':
         return cmd_status(d)
     if c == '--attempt' and len(argv) >= 3:
-        return cmd_attempt(d, argv[2])
+        return cmd_attempt(d, argv[2], argv[3] if len(argv) >= 4 else '')
     if c == '--skip' and len(argv) >= 4:
         return cmd_skip(d, argv[2], argv[3])
     if c == '--reset' and len(argv) >= 3:

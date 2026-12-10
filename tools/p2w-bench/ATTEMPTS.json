@@ -1632,10 +1632,49 @@
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
+ "page-count:01_stamp_rotated_15deg_upright": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-10 22:29",
+    "outcome": "reverted",
+    "reason": "footer-part arm on the document the relay proved it on: LibreOffice share5 4.05 -> 4.05 identical, Google refused -> 1 page at 36/42. Closes the refusal, but built over the corpus the same transform f"
+   }
+  ],
+  "last_attempt": "2026-12-10T16:58Z",
+  "state": "open"
+ },
  "page-count:041122-Account_Opening_Form": {
   "attempts": 1,
   "history": [],
   "last_attempt": "2026-12-10T01:11Z",
+  "state": "open"
+ },
+ "page-count:07_stamp_over_table": {
+  "attempts": 4,
+  "history": [
+   {
+    "at": "2026-12-10 22:29",
+    "outcome": "reverted",
+    "reason": "arm 1 - anchors refuted: stripped all 18 wp:anchor runs (relativeFrom=page, behindDoc=1, wrapNone) from the docx bytes; Google still 2 pages of 1. The last run's named lever is not the charge."
+   },
+   {
+    "at": "2026-12-10 22:29",
+    "outcome": "reverted",
+    "reason": "arm 2 - row floor refuted: removed the 9 w:trHeight hRule=atLeast 350 rows; Google still 2 pages. The row height is not the charge."
+   },
+   {
+    "at": "2026-12-10 22:29",
+    "outcome": "reverted",
+    "reason": "arm 3 - second foot pre-gap zeroed (kept the first 6078, zeroed the rest); Google still 2 pages. Each foot line is independently bottom-anchored, so removing one gap does not stack them."
+   },
+   {
+    "at": "2026-12-10 22:29",
+    "outcome": "reverted",
+    "reason": "arm 4 - foot band moved into a real word/footer1.xml with footerReference and w:footer=pageHeight-pageInkBottomPt; Google still 2 pages (page 2 empty except the repeated foot), so the residual here is"
+   }
+  ],
+  "last_attempt": "2026-12-10T16:59Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
