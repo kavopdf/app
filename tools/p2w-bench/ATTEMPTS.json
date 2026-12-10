@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -637,6 +637,7 @@
  },
  "29NOV-PA-FIT-RESERVE": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-07T06:40Z",
   "state": "open"
  },
@@ -862,7 +863,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "391_survey_questionnaire_grid": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -918,6 +919,7 @@
  },
  "47-margins-cell-border-inset": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-07T07:17Z",
   "state": "open"
  },
@@ -1025,16 +1027,18 @@
  },
  "D2": {
   "attempts": 2,
+  "history": [],
   "last_attempt": "2026-12-05T18:09Z",
   "state": "open"
  },
  "GATE-SAFE-MARK": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-07T14:25Z",
   "state": "open"
  },
  "TXT_COLUMN_REORDER": {
-  "attempts": 1,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -1193,6 +1197,7 @@
  },
  "TXT_INDIC_CLUSTER_SPLIT": {
   "attempts": 2,
+  "history": [],
   "last_attempt": "2026-12-07T06:15Z",
   "state": "open"
  },
@@ -1479,44 +1484,52 @@
  },
  "defect-group-big:field": {
   "attempts": 2,
+  "history": [],
   "last_attempt": "2026-12-09T00:06Z",
   "state": "open"
  },
  "defect-group-big:ocr": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-09T02:53Z",
   "state": "open"
  },
  "defect-group-closed:ocr": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-09T05:57Z",
   "state": "skipped",
   "why": "reached 1 attempts without closing"
  },
  "defect-group:page-count": {
   "attempts": 6,
+  "history": [],
   "last_attempt": "2026-12-09T23:01Z",
   "state": "skipped",
   "why": "reached 6 attempts without closing"
  },
  "open:364_event_ticket": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-08T21:55Z",
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-10T01:11Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
+  "history": [],
   "last_attempt": "2026-12-07T07:02Z",
   "state": "skipped",
   "why": "reached 3 attempts without closing"
  },
  "regression:07_stamp_over_table": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-10T09:08Z",
   "state": "open"
  },
@@ -1600,6 +1613,7 @@
  },
  "regression:360_restaurant_menu": {
   "attempts": 2,
+  "history": [],
   "last_attempt": "2026-12-07T18:39Z",
   "state": "open"
  },
@@ -1639,6 +1653,7 @@
  },
  "regression:41_coloured_headings_white_bg": {
   "attempts": 5,
+  "history": [],
   "last_attempt": "2026-12-08T07:39Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
@@ -1679,6 +1694,7 @@
  },
  "regression:80_gstin_pan_cin_ifsc_table": {
   "attempts": 1,
+  "history": [],
   "reason": "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced.",
   "reasons": [
    "attempt 1 of 5 (cell fill retired): MAX_FILL_TW 48 -> 0. WHOLE CORPUS, 244 converted / 243 scored: 29 documents moved, 23 BETTER / 6 WORSE. This document 5.41 -> 2.01, its exact 15 Nov baseline, so the row's own defect IS the fill. REFUSED by regress.py --check on itr-computation-with-slab-table 17.08 -> 31.23 (also 600_reviewed_invoice 49.97 -> 52.77, salary-slip-corporate 2.38 -> 4.04, marksheet-subject-left-marks-right 16.80 -> 18.42, payslip-label-left-amount-right 4.44 -> 5.59, gst-invoice-3line-items 1.12 -> 1.42). Patch kept on branch fixer/fill-retired-08dec. Two discriminators tried and both failed to restore the six: !pitchBinds and !cellPlaced."
@@ -1722,34 +1738,40 @@
  },
  "regression:eq-inline-01": {
   "attempts": 5,
+  "history": [],
   "last_attempt": "2026-12-08T20:33Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,
+  "history": [],
   "last_attempt": "2026-12-07T20:41Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
  "regression:salary-slip-factory-wages": {
   "attempts": 3,
+  "history": [],
   "last_attempt": "2026-12-08T02:11Z",
   "state": "open"
  },
  "regression:table-with-no-header-row": {
   "attempts": 1,
+  "history": [],
   "last_attempt": "2026-12-06T05:41Z",
   "state": "open"
  },
  "regression:very-long-single-column-table": {
   "attempts": 3,
+  "history": [],
   "last_attempt": "2026-12-07T13:06Z",
   "reset_at": "2026-12-07T13:05Z",
   "state": "open"
  },
  "row-rung-one-bucket": {
   "attempts": 3,
+  "history": [],
   "last_attempt": "2026-12-07T04:40Z",
   "state": "skipped",
   "why": "reached 3 attempts without closing"
@@ -1845,7 +1867,7 @@
   "status": "OPEN"
  },
  "t16_columns": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-07 08:47",
@@ -1909,6 +1931,7 @@
   "attempts": 3,
   "closed_at": "2026-12-06T14:43Z",
   "closed_by": "TxtWriter.mergeBareDelims() - commit 06dec; structure t17 3 -> 0, 0 newly failing",
+  "history": [],
   "last_attempt": "2026-12-06T14:07Z",
   "state": "closed",
   "why": "CLOSED, not skipped: attempt 3 succeeded. TxtWriter.mergeBareDelims() welds a lone /:-., back onto a line ending in a letter or digit. Structure t17 3 -> 0, corpus 29 -> 27 fail, 0 newly failing on verify_txt."
