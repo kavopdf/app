@@ -2,7 +2,7 @@
  "name": "admission-form-labels-left-boxes-right",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T05:08:50",
+ "at": "2026-12-10T08:10:00",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -12,7 +12,7 @@
  ],
  "displacement": {
   "med_dy": -25.1,
-  "worst_dy": 70.9,
+  "worst_dy": 68.7,
   "med_dx": -0.7,
   "bad_pages": [
    0
@@ -25,29 +25,17 @@
     "n_out": 34,
     "budget": 2,
     "every_run_out": true,
-    "worst_pt": 70.88,
+    "worst_pt": 68.73,
     "worst_over_tolerance": 29.9
    }
   ],
   "n_out": 34,
   "out_runs": [
    {
-    "abs_pt": 70.88,
-    "dy": -70.88,
+    "abs_pt": 68.73,
+    "dy": -68.73,
     "size": 6.8,
     "text": "Office use only: application received on"
-   },
-   {
-    "abs_pt": 69.11,
-    "dy": -69.11,
-    "size": 7.6,
-    "text": "I declare that the particulars furnished"
-   },
-   {
-    "abs_pt": 68.29,
-    "dy": -68.29,
-    "size": 8.4,
-    "text": "Declaration"
    },
    {
     "abs_pt": 66.97,
@@ -62,68 +50,80 @@
     "text": "Signature of parent / guardian"
    },
    {
-    "abs_pt": 66.09,
-    "dy": -66.09,
+    "abs_pt": 66.96,
+    "dy": -66.96,
+    "size": 7.6,
+    "text": "I declare that the particulars furnished"
+   },
+   {
+    "abs_pt": 66.14,
+    "dy": -66.14,
+    "size": 8.4,
+    "text": "Declaration"
+   },
+   {
+    "abs_pt": 63.94,
+    "dy": -63.94,
     "size": 8.2,
     "text": "22.  Name of guardian and contact number"
    },
    {
-    "abs_pt": 64.39,
-    "dy": -64.39,
+    "abs_pt": 62.24,
+    "dy": -62.24,
     "size": 8.2,
     "text": "21.  Hostel accommodation required  (Yes"
    },
    {
-    "abs_pt": 62.69,
-    "dy": -62.69,
+    "abs_pt": 60.54,
+    "dy": -60.54,
     "size": 8.2,
     "text": "20.  Choice of branch *"
    },
    {
-    "abs_pt": 60.99,
-    "dy": -60.99,
+    "abs_pt": 58.84,
+    "dy": -58.84,
     "size": 8.2,
     "text": "19.  Rank obtained"
    },
    {
-    "abs_pt": 59.29,
-    "dy": -59.29,
+    "abs_pt": 57.14,
+    "dy": -57.14,
     "size": 8.2,
     "text": "18.  Entrance examination  (KCET / COMED"
    },
    {
-    "abs_pt": 57.59,
-    "dy": -57.59,
+    "abs_pt": 55.44,
+    "dy": -55.44,
     "size": 8.2,
     "text": "17.  Physics / Chemistry / Mathematics m"
    },
    {
-    "abs_pt": 55.89,
-    "dy": -55.89,
+    "abs_pt": 53.74,
+    "dy": -53.74,
     "size": 8.2,
     "text": "16.  Aggregate percentage *"
    },
    {
-    "abs_pt": 54.19,
-    "dy": -54.19,
+    "abs_pt": 52.04,
+    "dy": -52.04,
     "size": 8.2,
     "text": "15.  Aggregate marks obtained *"
    },
    {
-    "abs_pt": 52.49,
-    "dy": -52.49,
+    "abs_pt": 50.34,
+    "dy": -50.34,
     "size": 8.2,
     "text": "14.  Year of passing *"
    },
    {
-    "abs_pt": 50.79,
-    "dy": -50.79,
+    "abs_pt": 48.64,
+    "dy": -48.64,
     "size": 8.2,
     "text": "13.  Board / university"
    },
    {
-    "abs_pt": 49.08,
-    "dy": -49.08,
+    "abs_pt": 46.93,
+    "dy": -46.93,
     "size": 8.2,
     "text": "12.  Qualifying examination *"
    },
@@ -237,6 +237,6 @@
    }
   ]
  },
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796889490"
 }
