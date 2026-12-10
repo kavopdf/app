@@ -2,13 +2,13 @@
  "agents": [
   "--ro-01"
  ],
- "attempts": 3,
+ "attempts": 1,
+ "class": "00_page_count",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "16:21",
  "started_ts": 1796899860.8543406,
- "window_for_claim": 1796899860.8543406,
- "class": "00_page_count"
+ "window_for_claim": 1796899860.8543406
 }
