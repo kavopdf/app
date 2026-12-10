@@ -1,277 +1,514 @@
 {
- "name": "64_newspaper_uneven_columns_ad_boxes",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:09:34",
+ "source": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
+ "render": "google",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 4.6,
-  "worst_dy": 7.1,
-  "med_dx": 0.6,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 77,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 77,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 77,
+   "render": 77,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 4.6,
+    "worst_dy": 7.1,
+    "med_dx": 0.6,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 77,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 77,
+      "n_out": 76,
+      "budget": 4,
+      "every_run_out": false,
+      "worst_pt": 7.14,
+      "worst_over_tolerance": 2.83
+     }
+    ],
     "n_out": 76,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 7.14,
-    "worst_over_tolerance": 2.83
+    "out_runs": [
+     {
+      "abs_pt": 7.14,
+      "dy": 7.14,
+      "size": 8.4,
+      "text": "June rains."
+     },
+     {
+      "abs_pt": 7.12,
+      "dy": 7.12,
+      "size": 7.2,
+      "text": "Brokers excuse."
+     },
+     {
+      "abs_pt": 7.12,
+      "dy": 7.12,
+      "size": 8.4,
+      "text": "which was damaged during the"
+     },
+     {
+      "abs_pt": 7.1,
+      "dy": 7.1,
+      "size": 8.4,
+      "text": "water drain on the main road,"
+     },
+     {
+      "abs_pt": 7.09,
+      "dy": 7.09,
+      "size": 7.2,
+      "text": "for three years. Kunigal or Yediyur."
+     },
+     {
+      "abs_pt": 7.08,
+      "dy": 7.08,
+      "size": 8.4,
+      "text": "taken up the repair of the storm"
+     },
+     {
+      "abs_pt": 7.06,
+      "dy": 7.06,
+      "size": 7.5,
+      "text": "WANTED"
+     },
+     {
+      "abs_pt": 7.06,
+      "dy": 7.06,
+      "size": 7.2,
+      "text": "Two acres of irrigated land on lease"
+     },
+     {
+      "abs_pt": 7.06,
+      "dy": 7.06,
+      "size": 8.4,
+      "text": "The municipal council has also"
+     },
+     {
+      "abs_pt": 6.36,
+      "dy": 6.36,
+      "size": 7.2,
+      "text": "negotiable. Halagere."
+     },
+     {
+      "abs_pt": 6.33,
+      "dy": 6.33,
+      "size": 7.2,
+      "text": "model, good condition. Rs. 1,15,000"
+     },
+     {
+      "abs_pt": 6.3,
+      "dy": 6.3,
+      "size": 7.2,
+      "text": "Second hand power tiller, 2019"
+     },
+     {
+      "abs_pt": 6.29,
+      "dy": 6.29,
+      "size": 7.5,
+      "text": "FOR SALE"
+     },
+     {
+      "abs_pt": 5.61,
+      "dy": 5.61,
+      "size": 7.2,
+      "text": "town. Call 98450 22188."
+     },
+     {
+      "abs_pt": 5.59,
+      "dy": 5.59,
+      "size": 7.2,
+      "text": "8 to 10. Experienced teacher. Kunigal"
+     },
+     {
+      "abs_pt": 5.56,
+      "dy": 5.56,
+      "size": 7.2,
+      "text": "Mathematics and science for classes"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": 5.55,
+      "size": 7.5,
+      "text": "TUITION"
+     },
+     {
+      "abs_pt": 5.34,
+      "dy": 5.34,
+      "size": 8.0,
+      "text": "Continued on page 3"
+     },
+     {
+      "abs_pt": 5.02,
+      "dy": 5.02,
+      "size": 8.0,
+      "text": "CLASSIFIEDS"
+     },
+     {
+      "abs_pt": 4.97,
+      "dy": 4.97,
+      "size": 15.0,
+      "text": "Water scheme for Vinayaka Nagar to begin"
+     },
+     {
+      "abs_pt": 4.94,
+      "dy": 4.94,
+      "size": 8.4,
+      "text": "instead."
+     },
+     {
+      "abs_pt": 4.94,
+      "dy": 4.94,
+      "size": 8.4,
+      "text": "panchayat's constitution."
+     },
+     {
+      "abs_pt": 4.92,
+      "dy": 4.92,
+      "size": 8.4,
+      "text": "alignment would follow the old drain"
+     },
+     {
+      "abs_pt": 4.92,
+      "dy": 4.92,
+      "size": 8.4,
+      "text": "October, the anniversary of the gram"
+     },
+     {
+      "abs_pt": 4.9,
+      "dy": 4.9,
+      "size": 8.4,
+      "text": "the main bazaar street, and that the"
+     },
+     {
+      "abs_pt": 4.9,
+      "dy": 4.9,
+      "size": 8.4,
+      "text": "would be formally inaugurated on 2"
+     },
+     {
+      "abs_pt": 4.88,
+      "dy": 4.88,
+      "size": 8.4,
+      "text": "without digging up the newly laid road o"
+     },
+     {
+      "abs_pt": 4.88,
+      "dy": 4.88,
+      "size": 8.4,
+      "text": "The executive officer said the scheme"
+     },
+     {
+      "abs_pt": 4.86,
+      "dy": 4.86,
+      "size": 8.4,
+      "text": "Officials said the work would be taken u"
+     },
+     {
+      "abs_pt": 4.77,
+      "dy": 4.77,
+      "size": 9.0,
+      "text": "Two year delay ends\u037e 412 households to g"
+     },
+     {
+      "abs_pt": 4.69,
+      "dy": 4.69,
+      "size": 8.4,
+      "text": "panchayat office."
+     },
+     {
+      "abs_pt": 4.68,
+      "dy": 4.68,
+      "size": 8.4,
+      "text": "the ward."
+     },
+     {
+      "abs_pt": 4.68,
+      "dy": 4.68,
+      "size": 8.4,
+      "text": "be paid in three instalments at the"
+     },
+     {
+      "abs_pt": 4.66,
+      "dy": -4.66,
+      "size": 22.0,
+      "text": "THE TUMKURU TIMES"
+     },
+     {
+      "abs_pt": 4.66,
+      "dy": 4.66,
+      "size": 8.4,
+      "text": "length of 4.2 km and covers eight street"
+     },
+     {
+      "abs_pt": 4.66,
+      "dy": 4.66,
+      "size": 8.4,
+      "text": "the household connection, which may"
+     },
+     {
+      "abs_pt": 4.64,
+      "dy": 4.64,
+      "size": 8.4,
+      "text": "to the panchayat. The pipeline runs to a"
+     },
+     {
+      "abs_pt": 4.64,
+      "dy": 4.64,
+      "size": 8.4,
+      "text": "one time deposit of Rs. 1,500 towards"
+     },
+     {
+      "abs_pt": 4.62,
+      "dy": 4.62,
+      "size": 8.4,
+      "text": "for which land has already been transfer"
+     },
+     {
+      "abs_pt": 4.62,
+      "dy": 4.62,
+      "size": 8.4,
+      "text": "Residents have been asked to pay a"
+     }
+    ]
    }
-  ],
-  "n_out": 76,
-  "out_runs": [
-   {
-    "abs_pt": 7.14,
-    "dy": 7.14,
-    "size": 8.4,
-    "text": "June rains."
-   },
-   {
-    "abs_pt": 7.12,
-    "dy": 7.12,
-    "size": 7.2,
-    "text": "Brokers excuse."
-   },
-   {
-    "abs_pt": 7.12,
-    "dy": 7.12,
-    "size": 8.4,
-    "text": "which was damaged during the"
-   },
-   {
-    "abs_pt": 7.1,
-    "dy": 7.1,
-    "size": 8.4,
-    "text": "water drain on the main road,"
-   },
-   {
-    "abs_pt": 7.09,
-    "dy": 7.09,
-    "size": 7.2,
-    "text": "for three years. Kunigal or Yediyur."
-   },
-   {
-    "abs_pt": 7.08,
-    "dy": 7.08,
-    "size": 8.4,
-    "text": "taken up the repair of the storm"
-   },
-   {
-    "abs_pt": 7.06,
-    "dy": 7.06,
-    "size": 7.5,
-    "text": "WANTED"
-   },
-   {
-    "abs_pt": 7.06,
-    "dy": 7.06,
-    "size": 7.2,
-    "text": "Two acres of irrigated land on lease"
-   },
-   {
-    "abs_pt": 7.06,
-    "dy": 7.06,
-    "size": 8.4,
-    "text": "The municipal council has also"
-   },
-   {
-    "abs_pt": 6.36,
-    "dy": 6.36,
-    "size": 7.2,
-    "text": "negotiable. Halagere."
-   },
-   {
-    "abs_pt": 6.33,
-    "dy": 6.33,
-    "size": 7.2,
-    "text": "model, good condition. Rs. 1,15,000"
-   },
-   {
-    "abs_pt": 6.3,
-    "dy": 6.3,
-    "size": 7.2,
-    "text": "Second hand power tiller, 2019"
-   },
-   {
-    "abs_pt": 6.29,
-    "dy": 6.29,
-    "size": 7.5,
-    "text": "FOR SALE"
-   },
-   {
-    "abs_pt": 5.61,
-    "dy": 5.61,
-    "size": 7.2,
-    "text": "town. Call 98450 22188."
-   },
-   {
-    "abs_pt": 5.59,
-    "dy": 5.59,
-    "size": 7.2,
-    "text": "8 to 10. Experienced teacher. Kunigal"
-   },
-   {
-    "abs_pt": 5.56,
-    "dy": 5.56,
-    "size": 7.2,
-    "text": "Mathematics and science for classes"
-   },
-   {
-    "abs_pt": 5.55,
-    "dy": 5.55,
-    "size": 7.5,
-    "text": "TUITION"
-   },
-   {
-    "abs_pt": 5.34,
-    "dy": 5.34,
-    "size": 8.0,
-    "text": "Continued on page 3"
-   },
-   {
-    "abs_pt": 5.02,
-    "dy": 5.02,
-    "size": 8.0,
-    "text": "CLASSIFIEDS"
-   },
-   {
-    "abs_pt": 4.97,
-    "dy": 4.97,
-    "size": 15.0,
-    "text": "Water scheme for Vinayaka Nagar to begin"
-   },
-   {
-    "abs_pt": 4.94,
-    "dy": 4.94,
-    "size": 8.4,
-    "text": "instead."
-   },
-   {
-    "abs_pt": 4.94,
-    "dy": 4.94,
-    "size": 8.4,
-    "text": "panchayat's constitution."
-   },
-   {
-    "abs_pt": 4.92,
-    "dy": 4.92,
-    "size": 8.4,
-    "text": "alignment would follow the old drain"
-   },
-   {
-    "abs_pt": 4.92,
-    "dy": 4.92,
-    "size": 8.4,
-    "text": "October, the anniversary of the gram"
-   },
-   {
-    "abs_pt": 4.9,
-    "dy": 4.9,
-    "size": 8.4,
-    "text": "the main bazaar street, and that the"
-   },
-   {
-    "abs_pt": 4.9,
-    "dy": 4.9,
-    "size": 8.4,
-    "text": "would be formally inaugurated on 2"
-   },
-   {
-    "abs_pt": 4.88,
-    "dy": 4.88,
-    "size": 8.4,
-    "text": "without digging up the newly laid road o"
-   },
-   {
-    "abs_pt": 4.88,
-    "dy": 4.88,
-    "size": 8.4,
-    "text": "The executive officer said the scheme"
-   },
-   {
-    "abs_pt": 4.86,
-    "dy": 4.86,
-    "size": 8.4,
-    "text": "Officials said the work would be taken u"
-   },
-   {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 9.0,
-    "text": "Two year delay ends\u037e 412 households to g"
-   },
-   {
-    "abs_pt": 4.69,
-    "dy": 4.69,
-    "size": 8.4,
-    "text": "panchayat office."
-   },
-   {
-    "abs_pt": 4.68,
-    "dy": 4.68,
-    "size": 8.4,
-    "text": "the ward."
-   },
-   {
-    "abs_pt": 4.68,
-    "dy": 4.68,
-    "size": 8.4,
-    "text": "be paid in three instalments at the"
-   },
-   {
-    "abs_pt": 4.66,
-    "dy": -4.66,
-    "size": 22.0,
-    "text": "THE TUMKURU TIMES"
-   },
-   {
-    "abs_pt": 4.66,
-    "dy": 4.66,
-    "size": 8.4,
-    "text": "length of 4.2 km and covers eight street"
-   },
-   {
-    "abs_pt": 4.66,
-    "dy": 4.66,
-    "size": 8.4,
-    "text": "the household connection, which may"
-   },
-   {
-    "abs_pt": 4.64,
-    "dy": 4.64,
-    "size": 8.4,
-    "text": "to the panchayat. The pipeline runs to a"
-   },
-   {
-    "abs_pt": 4.64,
-    "dy": 4.64,
-    "size": 8.4,
-    "text": "one time deposit of Rs. 1,500 towards"
-   },
-   {
-    "abs_pt": 4.62,
-    "dy": 4.62,
-    "size": 8.4,
-    "text": "for which land has already been transfer"
-   },
-   {
-    "abs_pt": 4.62,
-    "dy": 4.62,
-    "size": 8.4,
-    "text": "Residents have been asked to pay a"
+  },
+  "23_line_pitch": {
+   "source": 9.9,
+   "render": 9.9,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 1.0,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 21107,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 12,
+   "render": 0,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 1.0,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "64_newspaper_uneven_columns_ad_boxes",
+ "source_file": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
+ "render_file": "/scratch/work/renders-807d/64_newspaper_uneven_columns_ad_boxes.pdf"
 }

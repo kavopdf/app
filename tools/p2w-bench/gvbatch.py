@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -65,10 +66,67 @@ def _changed_set():
         return set()
 
 
+def refusal(n, d):
+    """The refusal record for a scored document whose render drew the wrong number of pages.
+
+    TWO PATHS, TWO ANSWERS, AND THE REPORT COUNTED THE WRONG ONE. `gverify.py --collect` records a
+    page-count mismatch as `status: page_count_refused` and does not score it, because the page count
+    is the reason a line-by-line comparison means nothing. This batch path scored it and wrote no
+    status at all, so on 10 Dec 2026 `gverify.py --report` printed "0 refused (page count)" over 52
+    documents whose Google render carries a different number of pages from the source
+    (07_stamp_over_table: source 1, render 2; 041122-Account_Opening_Form: source 9, render 13).
+    Zero refusals is the STAGE A gate, so a count that reads 0 while 52 documents are refused is the
+    worst number this pipeline can print.
+
+    The rule is the one the check already carries, not a new one: `01_page_count` compares the render's
+    page count with the source's. The record keeps the score under `superseded` so nothing is erased.
+    """
+    # `checks` IS TWO THINGS IN THIS STORE: verify_google.py's dict of check results, and the
+    # "size-mtime" fingerprint gverify._write() stamps into the same key when a record has none.
+    # Reading the fingerprint as a dict raised AttributeError on the first record restamp touched.
+    _ch = d.get("checks")
+    c = (_ch.get("01_page_count") or {}) if isinstance(_ch, dict) else {}
+    if c.get("ok") is not False:
+        return None
+    return {"name": n, "status": "page_count_refused", "pages": c.get("render"),
+            "want": c.get("source"), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "engine": d.get("engine"), "render": "google", "export": None,
+            "superseded": d}
+
+
+def restamp():
+    """Apply `refusal()` to every verdict already on disk, without re-scoring anything.
+
+    Needed once, on 10 Dec: 244 documents had been scored by this batch path on engine
+    807d2127417fe090 and none of the 52 page-count mismatches among them carried a status, so the
+    refusal count read 0. Re-scoring 244 documents to fix a missing field would have cost an hour
+    and changed no measurement; the check that decides it is already in every record.
+    """
+    n = 0
+    for f in sorted(os.listdir(RES)):
+        if not f.endswith(".json"):
+            continue
+        p = os.path.join(RES, f)
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("status") == "page_count_refused":
+            continue
+        rec = refusal(f[:-5], d)
+        if rec:
+            json.dump(rec, open(p, "w", encoding="utf-8"), indent=1)
+            n += 1
+    print("restamped %d refusal(s) into %s" % (n, RES))
+    return 0
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--slice", type=int, default=12)
-    ap.add_argument("--renders", required=True)
+    ap.add_argument("--restamp", action="store_true",
+                    help="apply the page-count refusal rule to verdicts already on disk")
+    ap.add_argument("--renders", default="")
     ap.add_argument("--engine", default="")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--from-changed", action="store_true",
@@ -76,6 +134,9 @@ def main(argv):
                          "(benchmarks/DOCX-CHANGED.json). Default is every document on an older "
                          "engine, which is what the headline clean count needs.")
     a = ap.parse_args(argv)
+
+    if a.restamp:
+        return restamp()
 
     eng = a.engine or engine_now()
     names = sorted(f[:-4] for f in os.listdir(a.renders) if f.endswith(".pdf"))
@@ -143,7 +204,8 @@ def main(argv):
             return 0
         d["engine"] = eng
         d["render"] = "google"
-        json.dump(d, open(out, "w", encoding="utf-8"), indent=1)
+        rec = refusal(n, d) or d
+        json.dump(rec, open(out, "w", encoding="utf-8"), indent=1)
         return 1
 
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:

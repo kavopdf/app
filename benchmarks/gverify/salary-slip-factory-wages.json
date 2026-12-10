@@ -1,277 +1,539 @@
 {
- "name": "salary-slip-factory-wages",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:13:41",
+ "source": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
+ "render": "google",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 28.1,
-  "worst_dy": 120.3,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 102,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 102,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 13561,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 102,
+   "render": 102,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 28.1,
+    "worst_dy": 120.3,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 102,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 102,
+      "n_out": 100,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 120.29,
+      "worst_over_tolerance": 53.7
+     }
+    ],
     "n_out": 100,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 120.29,
-    "worst_over_tolerance": 53.7
+    "out_runs": [
+     {
+      "abs_pt": 120.29,
+      "dy": -120.29,
+      "size": 6.4,
+      "text": "Deccan Precision Works LLP  \u00b7  Wage slip"
+     },
+     {
+      "abs_pt": 120.29,
+      "dy": -120.29,
+      "size": 6.4,
+      "text": "Page 1 of 1"
+     },
+     {
+      "abs_pt": 63.62,
+      "dy": 63.62,
+      "size": 7.2,
+      "text": "\u2014"
+     },
+     {
+      "abs_pt": 63.62,
+      "dy": 63.62,
+      "size": 7.2,
+      "text": "\u2014"
+     },
+     {
+      "abs_pt": 38.71,
+      "dy": 38.71,
+      "size": 7.4,
+      "text": "Net wages payable"
+     },
+     {
+      "abs_pt": 38.71,
+      "dy": 38.71,
+      "size": 7.4,
+      "text": "19,774.00"
+     },
+     {
+      "abs_pt": 37.81,
+      "dy": 37.81,
+      "size": 7.4,
+      "text": "Gross wages"
+     },
+     {
+      "abs_pt": 37.81,
+      "dy": 37.81,
+      "size": 7.4,
+      "text": "24,078.00"
+     },
+     {
+      "abs_pt": 37.81,
+      "dy": 37.81,
+      "size": 7.4,
+      "text": "Total deductions"
+     },
+     {
+      "abs_pt": 37.81,
+      "dy": 37.81,
+      "size": 7.4,
+      "text": "4,304.00"
+     },
+     {
+      "abs_pt": 37.31,
+      "dy": 37.31,
+      "size": 7.4,
+      "text": "Rejection penalty"
+     },
+     {
+      "abs_pt": 37.31,
+      "dy": 37.31,
+      "size": 7.4,
+      "text": "-117.00"
+     },
+     {
+      "abs_pt": 36.81,
+      "dy": 36.81,
+      "size": 7.4,
+      "text": "Production incentive"
+     },
+     {
+      "abs_pt": 36.81,
+      "dy": 36.81,
+      "size": 7.4,
+      "text": "2,294.00"
+     },
+     {
+      "abs_pt": 36.81,
+      "dy": 36.81,
+      "size": 7.4,
+      "text": "Advance recovery"
+     },
+     {
+      "abs_pt": 36.81,
+      "dy": 36.81,
+      "size": 7.4,
+      "text": "2,000.00"
+     },
+     {
+      "abs_pt": 36.11,
+      "dy": 36.11,
+      "size": 7.4,
+      "text": "Night shift allowance"
+     },
+     {
+      "abs_pt": 36.11,
+      "dy": 36.11,
+      "size": 7.4,
+      "text": "825.00"
+     },
+     {
+      "abs_pt": 36.11,
+      "dy": 36.11,
+      "size": 7.4,
+      "text": "Canteen"
+     },
+     {
+      "abs_pt": 36.11,
+      "dy": 36.11,
+      "size": 7.4,
+      "text": "480.00"
+     },
+     {
+      "abs_pt": 35.61,
+      "dy": 35.61,
+      "size": 7.4,
+      "text": "Overtime"
+     },
+     {
+      "abs_pt": 35.61,
+      "dy": 35.61,
+      "size": 7.4,
+      "text": "2,081.00"
+     },
+     {
+      "abs_pt": 35.61,
+      "dy": 35.61,
+      "size": 7.4,
+      "text": "Labour welfare fund"
+     },
+     {
+      "abs_pt": 35.61,
+      "dy": 35.61,
+      "size": 7.4,
+      "text": "25.00"
+     },
+     {
+      "abs_pt": 34.71,
+      "dy": 34.71,
+      "size": 7.4,
+      "text": "House rent allowance"
+     },
+     {
+      "abs_pt": 34.71,
+      "dy": 34.71,
+      "size": 7.4,
+      "text": "2,375.00"
+     },
+     {
+      "abs_pt": 34.71,
+      "dy": 34.71,
+      "size": 7.4,
+      "text": "Professional tax"
+     },
+     {
+      "abs_pt": 34.71,
+      "dy": 34.71,
+      "size": 7.4,
+      "text": "200.00"
+     },
+     {
+      "abs_pt": 34.21,
+      "dy": 34.21,
+      "size": 7.4,
+      "text": "Dearness allowance"
+     },
+     {
+      "abs_pt": 34.21,
+      "dy": 34.21,
+      "size": 7.4,
+      "text": "4,745.00"
+     },
+     {
+      "abs_pt": 34.21,
+      "dy": 34.21,
+      "size": 7.4,
+      "text": "ESI (0.75%)"
+     },
+     {
+      "abs_pt": 34.21,
+      "dy": 34.21,
+      "size": 7.4,
+      "text": "174.00"
+     },
+     {
+      "abs_pt": 33.71,
+      "dy": 33.71,
+      "size": 7.4,
+      "text": "Basic wages (25 days)"
+     },
+     {
+      "abs_pt": 33.71,
+      "dy": 33.71,
+      "size": 7.4,
+      "text": "11,875.00"
+     },
+     {
+      "abs_pt": 33.71,
+      "dy": 33.71,
+      "size": 7.4,
+      "text": "Provident fund (12%)"
+     },
+     {
+      "abs_pt": 33.71,
+      "dy": 33.71,
+      "size": 7.4,
+      "text": "1,425.00"
+     },
+     {
+      "abs_pt": 33.01,
+      "dy": 33.01,
+      "size": 7.4,
+      "text": "Earnings"
+     },
+     {
+      "abs_pt": 33.01,
+      "dy": 33.01,
+      "size": 7.4,
+      "text": "Amount (Rs)"
+     },
+     {
+      "abs_pt": 33.01,
+      "dy": 33.01,
+      "size": 7.4,
+      "text": "Deductions"
+     },
+     {
+      "abs_pt": 33.01,
+      "dy": 33.01,
+      "size": 7.4,
+      "text": "Amount (Rs)"
+     }
+    ]
    }
-  ],
-  "n_out": 100,
-  "out_runs": [
-   {
-    "abs_pt": 120.29,
-    "dy": -120.29,
-    "size": 6.4,
-    "text": "Deccan Precision Works LLP  \u00b7  Wage slip"
-   },
-   {
-    "abs_pt": 120.29,
-    "dy": -120.29,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 63.62,
-    "dy": 63.62,
-    "size": 7.2,
-    "text": "\u2014"
-   },
-   {
-    "abs_pt": 63.62,
-    "dy": 63.62,
-    "size": 7.2,
-    "text": "\u2014"
-   },
-   {
-    "abs_pt": 38.71,
-    "dy": 38.71,
-    "size": 7.4,
-    "text": "Net wages payable"
-   },
-   {
-    "abs_pt": 38.71,
-    "dy": 38.71,
-    "size": 7.4,
-    "text": "19,774.00"
-   },
-   {
-    "abs_pt": 37.81,
-    "dy": 37.81,
-    "size": 7.4,
-    "text": "Gross wages"
-   },
-   {
-    "abs_pt": 37.81,
-    "dy": 37.81,
-    "size": 7.4,
-    "text": "24,078.00"
-   },
-   {
-    "abs_pt": 37.81,
-    "dy": 37.81,
-    "size": 7.4,
-    "text": "Total deductions"
-   },
-   {
-    "abs_pt": 37.81,
-    "dy": 37.81,
-    "size": 7.4,
-    "text": "4,304.00"
-   },
-   {
-    "abs_pt": 37.31,
-    "dy": 37.31,
-    "size": 7.4,
-    "text": "Rejection penalty"
-   },
-   {
-    "abs_pt": 37.31,
-    "dy": 37.31,
-    "size": 7.4,
-    "text": "-117.00"
-   },
-   {
-    "abs_pt": 36.81,
-    "dy": 36.81,
-    "size": 7.4,
-    "text": "Production incentive"
-   },
-   {
-    "abs_pt": 36.81,
-    "dy": 36.81,
-    "size": 7.4,
-    "text": "2,294.00"
-   },
-   {
-    "abs_pt": 36.81,
-    "dy": 36.81,
-    "size": 7.4,
-    "text": "Advance recovery"
-   },
-   {
-    "abs_pt": 36.81,
-    "dy": 36.81,
-    "size": 7.4,
-    "text": "2,000.00"
-   },
-   {
-    "abs_pt": 36.11,
-    "dy": 36.11,
-    "size": 7.4,
-    "text": "Night shift allowance"
-   },
-   {
-    "abs_pt": 36.11,
-    "dy": 36.11,
-    "size": 7.4,
-    "text": "825.00"
-   },
-   {
-    "abs_pt": 36.11,
-    "dy": 36.11,
-    "size": 7.4,
-    "text": "Canteen"
-   },
-   {
-    "abs_pt": 36.11,
-    "dy": 36.11,
-    "size": 7.4,
-    "text": "480.00"
-   },
-   {
-    "abs_pt": 35.61,
-    "dy": 35.61,
-    "size": 7.4,
-    "text": "Overtime"
-   },
-   {
-    "abs_pt": 35.61,
-    "dy": 35.61,
-    "size": 7.4,
-    "text": "2,081.00"
-   },
-   {
-    "abs_pt": 35.61,
-    "dy": 35.61,
-    "size": 7.4,
-    "text": "Labour welfare fund"
-   },
-   {
-    "abs_pt": 35.61,
-    "dy": 35.61,
-    "size": 7.4,
-    "text": "25.00"
-   },
-   {
-    "abs_pt": 34.71,
-    "dy": 34.71,
-    "size": 7.4,
-    "text": "House rent allowance"
-   },
-   {
-    "abs_pt": 34.71,
-    "dy": 34.71,
-    "size": 7.4,
-    "text": "2,375.00"
-   },
-   {
-    "abs_pt": 34.71,
-    "dy": 34.71,
-    "size": 7.4,
-    "text": "Professional tax"
-   },
-   {
-    "abs_pt": 34.71,
-    "dy": 34.71,
-    "size": 7.4,
-    "text": "200.00"
-   },
-   {
-    "abs_pt": 34.21,
-    "dy": 34.21,
-    "size": 7.4,
-    "text": "Dearness allowance"
-   },
-   {
-    "abs_pt": 34.21,
-    "dy": 34.21,
-    "size": 7.4,
-    "text": "4,745.00"
-   },
-   {
-    "abs_pt": 34.21,
-    "dy": 34.21,
-    "size": 7.4,
-    "text": "ESI (0.75%)"
-   },
-   {
-    "abs_pt": 34.21,
-    "dy": 34.21,
-    "size": 7.4,
-    "text": "174.00"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 7.4,
-    "text": "Basic wages (25 days)"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 7.4,
-    "text": "11,875.00"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 7.4,
-    "text": "Provident fund (12%)"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 7.4,
-    "text": "1,425.00"
-   },
-   {
-    "abs_pt": 33.01,
-    "dy": 33.01,
-    "size": 7.4,
-    "text": "Earnings"
-   },
-   {
-    "abs_pt": 33.01,
-    "dy": 33.01,
-    "size": 7.4,
-    "text": "Amount (Rs)"
-   },
-   {
-    "abs_pt": 33.01,
-    "dy": 33.01,
-    "size": 7.4,
-    "text": "Deductions"
-   },
-   {
-    "abs_pt": 33.01,
-    "dy": 33.01,
-    "size": 7.4,
-    "text": "Amount (Rs)"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 18.9,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 91,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 10,
+   "render": 10,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 15056,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 88,
+   "render": 0,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "salary-slip-factory-wages",
+ "source_file": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
+ "render_file": "/scratch/work/renders-807d/salary-slip-factory-wages.pdf"
 }

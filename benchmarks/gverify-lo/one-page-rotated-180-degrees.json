@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-f2uzfh06/one-page-rotated-180-degrees.pdf",
+  "render": "/scratch/tmp/lo-one-odwdelh6/one-page-rotated-180-degrees.pdf",
   "passed": 41,
   "total": 47,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -60,7 +60,7 @@
       "ok": false,
       "detail": {
         "med_dy": -1.8,
-        "worst_dy": 91.3,
+        "worst_dy": 99.3,
         "med_dx": 0.2,
         "bad_pages": [
           0,
@@ -71,11 +71,11 @@
           {
             "page": 1,
             "runs": 61,
-            "n_out": 2,
+            "n_out": 3,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 91.27,
-            "worst_over_tolerance": 40.75
+            "worst_pt": 99.27,
+            "worst_over_tolerance": 44.32
           },
           {
             "page": 2,
@@ -87,19 +87,25 @@
             "worst_over_tolerance": 2.41
           }
         ],
-        "n_out": 47,
+        "n_out": 48,
         "out_runs": [
           {
-            "abs_pt": 91.27,
-            "dy": -91.27,
+            "abs_pt": 99.27,
+            "dy": -99.27,
             "size": 6.4,
             "text": "IA/2026/07  \u00b7  page 1 of 2"
           },
           {
-            "abs_pt": 91.27,
-            "dy": -91.27,
+            "abs_pt": 99.27,
+            "dy": -99.27,
             "size": 6.4,
             "text": "Page 1 of 2"
+          },
+          {
+            "abs_pt": 8.81,
+            "dy": -8.81,
+            "size": 7.0,
+            "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
           },
           {
             "abs_pt": 6.25,
@@ -322,12 +328,6 @@
             "dy": -3.15,
             "size": 7.4,
             "text": "Material availability confirmed before r"
-          },
-          {
-            "abs_pt": 3.15,
-            "dy": -3.15,
-            "size": 7.4,
-            "text": "SOP-11.5"
           }
         ]
       }
@@ -549,5 +549,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-f2uzfh06/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-odwdelh6/one-page-rotated-180-degrees.pdf"
 }

@@ -1,277 +1,539 @@
 {
- "name": "marksheet-subject-left-marks-right",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:13:11",
+ "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
+ "render": "google",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "displacement": {
-  "med_dy": 56.5,
-  "worst_dy": 186.4,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 109,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 109,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 576,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 109,
+   "render": 109,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 56.5,
+    "worst_dy": 186.4,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 109,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 109,
+      "n_out": 100,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 186.38,
+      "worst_over_tolerance": 68.27
+     }
+    ],
     "n_out": 100,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 186.38,
-    "worst_over_tolerance": 68.27
+    "out_runs": [
+     {
+      "abs_pt": 186.38,
+      "dy": 186.38,
+      "size": 7.8,
+      "text": "100"
+     },
+     {
+      "abs_pt": 167.98,
+      "dy": 167.98,
+      "size": 7.8,
+      "text": "A"
+     },
+     {
+      "abs_pt": 151.05,
+      "dy": 151.05,
+      "size": 7.8,
+      "text": "B"
+     },
+     {
+      "abs_pt": 114.25,
+      "dy": 114.25,
+      "size": 7.8,
+      "text": "2"
+     },
+     {
+      "abs_pt": 114.25,
+      "dy": 114.25,
+      "size": 7.8,
+      "text": "75"
+     },
+     {
+      "abs_pt": 110.03,
+      "dy": 110.03,
+      "size": 7.8,
+      "text": "A"
+     },
+     {
+      "abs_pt": 107.97,
+      "dy": 107.97,
+      "size": 7.0,
+      "text": "GP"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.4,
+      "text": "B"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.0,
+      "text": "60 \u2013 69"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.0,
+      "text": "GP 7"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.4,
+      "text": "C"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.0,
+      "text": "50 \u2013 59"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.0,
+      "text": "GP 6"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.4,
+      "text": "D"
+     },
+     {
+      "abs_pt": 107.41,
+      "dy": 107.41,
+      "size": 7.0,
+      "text": "40 \u2013 49"
+     },
+     {
+      "abs_pt": 105.36,
+      "dy": 105.36,
+      "size": 6.8,
+      "text": "A candidate must obtain a minimum of 40 "
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.4,
+      "text": "A+"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.0,
+      "text": "90 \u2013 100"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.0,
+      "text": "GP 10"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.4,
+      "text": "A"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.0,
+      "text": "80 \u2013 89"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.0,
+      "text": "GP 9"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.4,
+      "text": "B+"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.0,
+      "text": "70 \u2013 79"
+     },
+     {
+      "abs_pt": 104.02,
+      "dy": 104.02,
+      "size": 7.0,
+      "text": "GP 8"
+     },
+     {
+      "abs_pt": 100.36,
+      "dy": 100.36,
+      "size": 7.0,
+      "text": "Grading scale"
+     },
+     {
+      "abs_pt": 99.09,
+      "dy": 99.09,
+      "size": 7.4,
+      "text": "Date of declaration: 24 June 2026"
+     },
+     {
+      "abs_pt": 99.09,
+      "dy": 99.09,
+      "size": 7.6,
+      "text": "Controller of Examinations"
+     },
+     {
+      "abs_pt": 98.17,
+      "dy": 98.17,
+      "size": 8.0,
+      "text": "Result"
+     },
+     {
+      "abs_pt": 98.17,
+      "dy": 98.17,
+      "size": 8.4,
+      "text": "PASS \u2014 First Class with Distinction"
+     },
+     {
+      "abs_pt": 95.22,
+      "dy": 95.22,
+      "size": 8.0,
+      "text": "Cumulative grade point average (CGPA)"
+     },
+     {
+      "abs_pt": 95.17,
+      "dy": 95.17,
+      "size": 8.4,
+      "text": "7.61"
+     },
+     {
+      "abs_pt": 89.27,
+      "dy": 89.27,
+      "size": 8.0,
+      "text": "Semester grade point average (SGPA)"
+     },
+     {
+      "abs_pt": 89.22,
+      "dy": 89.22,
+      "size": 8.4,
+      "text": "7.83"
+     },
+     {
+      "abs_pt": 88.48,
+      "dy": 88.48,
+      "size": 7.8,
+      "text": "100"
+     },
+     {
+      "abs_pt": 87.01,
+      "dy": 87.01,
+      "size": 7.8,
+      "text": "4"
+     },
+     {
+      "abs_pt": 83.32,
+      "dy": 83.32,
+      "size": 8.0,
+      "text": "Percentage"
+     },
+     {
+      "abs_pt": 83.27,
+      "dy": 83.27,
+      "size": 8.4,
+      "text": "83.00 %"
+     },
+     {
+      "abs_pt": 77.37,
+      "dy": 77.37,
+      "size": 8.0,
+      "text": "Total marks obtained"
+     },
+     {
+      "abs_pt": 77.32,
+      "dy": 77.32,
+      "size": 8.4,
+      "text": "415 out of 500"
+     }
+    ]
    }
-  ],
-  "n_out": 100,
-  "out_runs": [
-   {
-    "abs_pt": 186.38,
-    "dy": 186.38,
-    "size": 7.8,
-    "text": "100"
-   },
-   {
-    "abs_pt": 167.98,
-    "dy": 167.98,
-    "size": 7.8,
-    "text": "A"
-   },
-   {
-    "abs_pt": 151.05,
-    "dy": 151.05,
-    "size": 7.8,
-    "text": "B"
-   },
-   {
-    "abs_pt": 114.25,
-    "dy": 114.25,
-    "size": 7.8,
-    "text": "2"
-   },
-   {
-    "abs_pt": 114.25,
-    "dy": 114.25,
-    "size": 7.8,
-    "text": "75"
-   },
-   {
-    "abs_pt": 110.03,
-    "dy": 110.03,
-    "size": 7.8,
-    "text": "A"
-   },
-   {
-    "abs_pt": 107.97,
-    "dy": 107.97,
-    "size": 7.0,
-    "text": "GP"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.4,
-    "text": "B"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.0,
-    "text": "60 \u2013 69"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.0,
-    "text": "GP 7"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.4,
-    "text": "C"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.0,
-    "text": "50 \u2013 59"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.0,
-    "text": "GP 6"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.4,
-    "text": "D"
-   },
-   {
-    "abs_pt": 107.41,
-    "dy": 107.41,
-    "size": 7.0,
-    "text": "40 \u2013 49"
-   },
-   {
-    "abs_pt": 105.36,
-    "dy": 105.36,
-    "size": 6.8,
-    "text": "A candidate must obtain a minimum of 40 "
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.4,
-    "text": "A+"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.0,
-    "text": "90 \u2013 100"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.0,
-    "text": "GP 10"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.4,
-    "text": "A"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.0,
-    "text": "80 \u2013 89"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.0,
-    "text": "GP 9"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.4,
-    "text": "B+"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.0,
-    "text": "70 \u2013 79"
-   },
-   {
-    "abs_pt": 104.02,
-    "dy": 104.02,
-    "size": 7.0,
-    "text": "GP 8"
-   },
-   {
-    "abs_pt": 100.36,
-    "dy": 100.36,
-    "size": 7.0,
-    "text": "Grading scale"
-   },
-   {
-    "abs_pt": 99.09,
-    "dy": 99.09,
-    "size": 7.4,
-    "text": "Date of declaration: 24 June 2026"
-   },
-   {
-    "abs_pt": 99.09,
-    "dy": 99.09,
-    "size": 7.6,
-    "text": "Controller of Examinations"
-   },
-   {
-    "abs_pt": 98.17,
-    "dy": 98.17,
-    "size": 8.0,
-    "text": "Result"
-   },
-   {
-    "abs_pt": 98.17,
-    "dy": 98.17,
-    "size": 8.4,
-    "text": "PASS \u2014 First Class with Distinction"
-   },
-   {
-    "abs_pt": 95.22,
-    "dy": 95.22,
-    "size": 8.0,
-    "text": "Cumulative grade point average (CGPA)"
-   },
-   {
-    "abs_pt": 95.17,
-    "dy": 95.17,
-    "size": 8.4,
-    "text": "7.61"
-   },
-   {
-    "abs_pt": 89.27,
-    "dy": 89.27,
-    "size": 8.0,
-    "text": "Semester grade point average (SGPA)"
-   },
-   {
-    "abs_pt": 89.22,
-    "dy": 89.22,
-    "size": 8.4,
-    "text": "7.83"
-   },
-   {
-    "abs_pt": 88.48,
-    "dy": 88.48,
-    "size": 7.8,
-    "text": "100"
-   },
-   {
-    "abs_pt": 87.01,
-    "dy": 87.01,
-    "size": 7.8,
-    "text": "4"
-   },
-   {
-    "abs_pt": 83.32,
-    "dy": 83.32,
-    "size": 8.0,
-    "text": "Percentage"
-   },
-   {
-    "abs_pt": 83.27,
-    "dy": 83.27,
-    "size": 8.4,
-    "text": "83.00 %"
-   },
-   {
-    "abs_pt": 77.37,
-    "dy": 77.37,
-    "size": 8.0,
-    "text": "Total marks obtained"
-   },
-   {
-    "abs_pt": 77.32,
-    "dy": 77.32,
-    "size": 8.4,
-    "text": "415 out of 500"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 19.8,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 66,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.4,
+   "render": 3,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 2507,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 61,
+   "render": 1,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.4,
+   "worst_unregistered": 3,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "marksheet-subject-left-marks-right",
+ "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
+ "render_file": "/scratch/work/renders-807d/marksheet-subject-left-marks-right.pdf"
 }

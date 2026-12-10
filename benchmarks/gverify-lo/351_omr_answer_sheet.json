@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-kvlus7l9/351_omr_answer_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-7bhnx617/351_omr_answer_sheet.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": -0.3,
-        "worst_dy": 27.7,
+        "worst_dy": 100.4,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,20 +65,32 @@
           {
             "page": 1,
             "runs": 66,
-            "n_out": 1,
+            "n_out": 3,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 27.68,
-            "worst_over_tolerance": 11.3
+            "worst_pt": 100.38,
+            "worst_over_tolerance": 40.97
           }
         ],
-        "n_out": 1,
+        "n_out": 3,
         "out_runs": [
           {
-            "abs_pt": 27.68,
-            "dy": -27.68,
+            "abs_pt": 100.38,
+            "dy": -100.38,
             "size": 7.0,
             "text": "OMR/2024/CS401/4471"
+          },
+          {
+            "abs_pt": 74.28,
+            "dy": -74.28,
+            "size": 6.0,
+            "text": "Signature of candidate"
+          },
+          {
+            "abs_pt": 74.28,
+            "dy": -74.28,
+            "size": 6.0,
+            "text": "Signature of invigilator"
           }
         ]
       }
@@ -251,7 +263,7 @@
     },
     "59_shape_anchor": {
       "source": 66,
-      "render": 65,
+      "render": 63,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -275,5 +287,5 @@
   },
   "document": "351_omr_answer_sheet",
   "source_file": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-kvlus7l9/351_omr_answer_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-7bhnx617/351_omr_answer_sheet.pdf"
 }

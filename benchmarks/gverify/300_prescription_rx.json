@@ -3,17 +3,552 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T07:39:07",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 23,
-   "chars": 124,
-   "drawings": 1,
-   "images": 1
-  }
- ],
- "export": "300_prescription_rx.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "at": "2026-12-10T12:57:43",
+ "engine": "807d2127417fe090",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
+  "render": "google",
+  "passed": 40,
+  "total": 47,
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "23_line_pitch",
+   "39_image_position",
+   "44_header_footer",
+   "55_orientation_mix",
+   "59_shape_anchor"
+  ],
+  "engine": "807d2127417fe090",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "08_image_count": {
+    "source": 1,
+    "render": 43,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 9,
+    "render": 9,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 3,
+    "render": 3,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 37305,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 50,
+    "render": 47,
+    "ok": true
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 105.3,
+     "worst_dy": 148.4,
+     "med_dx": -0.1,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 47,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 47,
+       "n_out": 46,
+       "budget": 3,
+       "every_run_out": false,
+       "worst_pt": 148.36,
+       "worst_over_tolerance": 52.99
+      }
+     ],
+     "n_out": 46,
+     "out_runs": [
+      {
+       "abs_pt": 148.36,
+       "dy": 148.36,
+       "size": 8.0,
+       "text": "5 days"
+      },
+      {
+       "abs_pt": 118.88,
+       "dy": 118.88,
+       "size": 8.0,
+       "text": "4"
+      },
+      {
+       "abs_pt": 118.88,
+       "dy": 118.88,
+       "size": 8.0,
+       "text": "Cap. Pantoprazole"
+      },
+      {
+       "abs_pt": 118.88,
+       "dy": 118.88,
+       "size": 8.0,
+       "text": "40 mg"
+      },
+      {
+       "abs_pt": 118.88,
+       "dy": 118.88,
+       "size": 8.0,
+       "text": "1-0-0 before breakfast"
+      },
+      {
+       "abs_pt": 118.88,
+       "dy": 118.88,
+       "size": 8.0,
+       "text": "10 days"
+      },
+      {
+       "abs_pt": 117.74,
+       "dy": 117.74,
+       "size": 6.5,
+       "text": "MBBS, MD - Reg. KMC/44821/2009"
+      },
+      {
+       "abs_pt": 116.97,
+       "dy": 116.97,
+       "size": 8.0,
+       "text": "Dr. Meera Krishnan"
+      },
+      {
+       "abs_pt": 116.43,
+       "dy": 116.43,
+       "size": 8.0,
+       "text": "\u2022 Review after 5 days or earlier if feve"
+      },
+      {
+       "abs_pt": 115.91,
+       "dy": 115.91,
+       "size": 8.0,
+       "text": "\u2022 Plenty of oral fluids; avoid cold beve"
+      },
+      {
+       "abs_pt": 115.38,
+       "dy": 115.38,
+       "size": 8.0,
+       "text": "\u2022 Warm saline gargle thrice a day."
+      },
+      {
+       "abs_pt": 114.76,
+       "dy": 114.76,
+       "size": 8.5,
+       "text": "Advice:"
+      },
+      {
+       "abs_pt": 114.36,
+       "dy": 114.36,
+       "size": 8.0,
+       "text": "3"
+      },
+      {
+       "abs_pt": 114.36,
+       "dy": 114.36,
+       "size": 8.0,
+       "text": "Syp. Ascoril LS"
+      },
+      {
+       "abs_pt": 114.36,
+       "dy": 114.36,
+       "size": 8.0,
+       "text": "5 ml"
+      },
+      {
+       "abs_pt": 114.36,
+       "dy": 114.36,
+       "size": 8.0,
+       "text": "1-1-1"
+      },
+      {
+       "abs_pt": 109.84,
+       "dy": 109.84,
+       "size": 8.0,
+       "text": "2"
+      },
+      {
+       "abs_pt": 109.84,
+       "dy": 109.84,
+       "size": 8.0,
+       "text": "Tab. Paracetamol"
+      },
+      {
+       "abs_pt": 109.84,
+       "dy": 109.84,
+       "size": 8.0,
+       "text": "650 mg"
+      },
+      {
+       "abs_pt": 109.84,
+       "dy": 109.84,
+       "size": 8.0,
+       "text": "SOS max 3/day"
+      },
+      {
+       "abs_pt": 109.84,
+       "dy": 109.84,
+       "size": 8.0,
+       "text": "3 days"
+      },
+      {
+       "abs_pt": 105.31,
+       "dy": 105.31,
+       "size": 8.0,
+       "text": "1"
+      },
+      {
+       "abs_pt": 105.31,
+       "dy": 105.31,
+       "size": 8.0,
+       "text": "Tab. Augmentin 625"
+      },
+      {
+       "abs_pt": 105.31,
+       "dy": 105.31,
+       "size": 8.0,
+       "text": "625 mg"
+      },
+      {
+       "abs_pt": 105.31,
+       "dy": 105.31,
+       "size": 8.0,
+       "text": "1-0-1 after food"
+      },
+      {
+       "abs_pt": 100.79,
+       "dy": 100.79,
+       "size": 8.0,
+       "text": "#"
+      },
+      {
+       "abs_pt": 100.79,
+       "dy": 100.79,
+       "size": 8.0,
+       "text": "Medicine"
+      },
+      {
+       "abs_pt": 100.79,
+       "dy": 100.79,
+       "size": 8.0,
+       "text": "Strength"
+      },
+      {
+       "abs_pt": 100.79,
+       "dy": 100.79,
+       "size": 8.0,
+       "text": "Dosage"
+      },
+      {
+       "abs_pt": 100.79,
+       "dy": 100.79,
+       "size": 8.0,
+       "text": "Duration"
+      },
+      {
+       "abs_pt": 71.31,
+       "dy": 71.31,
+       "size": 8.0,
+       "text": "5 days"
+      },
+      {
+       "abs_pt": 48.59,
+       "dy": 48.59,
+       "size": 26.0,
+       "text": "Rx"
+      },
+      {
+       "abs_pt": 47.05,
+       "dy": 47.05,
+       "size": 7.5,
+       "text": "Flat 402, Palm Meadows, Whitefield, Beng"
+      },
+      {
+       "abs_pt": 47.05,
+       "dy": 47.05,
+       "size": 7.5,
+       "text": "62 kg"
+      },
+      {
+       "abs_pt": 43.65,
+       "dy": 43.65,
+       "size": 6.0,
+       "text": "ADDRESS"
+      },
+      {
+       "abs_pt": 43.65,
+       "dy": 43.65,
+       "size": 6.0,
+       "text": "WEIGHT"
+      },
+      {
+       "abs_pt": 30.61,
+       "dy": 30.61,
+       "size": 8.5,
+       "text": "ANANYA RAO"
+      },
+      {
+       "abs_pt": 30.61,
+       "dy": 30.61,
+       "size": 8.5,
+       "text": "34 / F"
+      },
+      {
+       "abs_pt": 30.61,
+       "dy": 30.61,
+       "size": 8.5,
+       "text": "18-03-2024"
+      },
+      {
+       "abs_pt": 21.49,
+       "dy": 21.49,
+       "size": 7.0,
+       "text": "NAME"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 17.0,
+    "render": 21.5,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 2,
+    "render": 0,
+    "ok": true
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 25,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 3,
+    "render": 3,
+    "ok": true
+   },
+   "39_image_position": {
+    "source": 1,
+    "render": 0,
+    "ok": false
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "44_header_footer": {
+    "source": 6,
+    "render": 5,
+    "ok": false
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "46_text_crossing_rule": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.2,
+    "render": 0,
+    "ok": true
+   },
+   "48_image_area": {
+    "source": 5720,
+    "render": 105204,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 5,
+    "ok": true,
+    "detail": "source has no outline; render adds 5 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 2,
+    "render": 2,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 332,
+    "render": 332,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 39,
+    "render": 2,
+    "ok": false
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "62_table_columns": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "63_table_rows": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "64_table_span_across": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "65_table_span_down": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "66_table_cell_width": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.2,
+    "worst_unregistered": 0,
+    "margin_bad": [],
+    "indent_bad": []
+   }
+  },
+  "document": "300_prescription_rx",
+  "source_file": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
+  "render_file": "/scratch/work/renders-807d/300_prescription_rx.pdf"
+ }
 }

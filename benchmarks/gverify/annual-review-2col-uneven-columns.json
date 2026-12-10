@@ -1,276 +1,513 @@
 {
- "name": "annual-review-2col-uneven-columns",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:11:12",
+ "source": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
+ "render": "google",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "displacement": {
-  "med_dy": -6.6,
-  "worst_dy": 13.1,
-  "med_dx": -0.7,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 44,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 44,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 8,
+   "render": 8,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 576,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 44,
+   "render": 44,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -6.6,
+    "worst_dy": 13.1,
+    "med_dx": -0.7,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 44,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 44,
+      "n_out": 41,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 13.14,
+      "worst_over_tolerance": 4.04
+     }
+    ],
     "n_out": 41,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 13.14,
-    "worst_over_tolerance": 4.04
+    "out_runs": [
+     {
+      "abs_pt": 13.14,
+      "dy": -13.14,
+      "size": 9.3,
+      "text": "people deciding, repeatedly, to do the d"
+     },
+     {
+      "abs_pt": 12.79,
+      "dy": -12.79,
+      "size": 9.3,
+      "text": "That is not a management achievement. It"
+     },
+     {
+      "abs_pt": 12.44,
+      "dy": -12.44,
+      "size": 9.3,
+      "text": "supplier failures without missing a sing"
+     },
+     {
+      "abs_pt": 12.09,
+      "dy": -12.09,
+      "size": 9.3,
+      "text": "Pune ran through a difficult monsoon, a "
+     },
+     {
+      "abs_pt": 11.74,
+      "dy": -11.74,
+      "size": 9.3,
+      "text": "possible, and I want to avoid the usual "
+     },
+     {
+      "abs_pt": 11.39,
+      "dy": -11.39,
+      "size": 9.3,
+      "text": "I want to say something about the people"
+     },
+     {
+      "abs_pt": 11.04,
+      "dy": -11.04,
+      "size": 9.3,
+      "text": "first production from those lines in the"
+     },
+     {
+      "abs_pt": 10.68,
+      "dy": -10.68,
+      "size": 9.3,
+      "text": "been acquired and environmental clearanc"
+     },
+     {
+      "abs_pt": 10.33,
+      "dy": -10.33,
+      "size": 9.3,
+      "text": "will fund the two greenfield lines at Ho"
+     },
+     {
+      "abs_pt": 9.98,
+      "dy": -9.98,
+      "size": 9.3,
+      "text": "per share and a buyback of up to 45 cror"
+     },
+     {
+      "abs_pt": 9.63,
+      "dy": -9.63,
+      "size": 9.3,
+      "text": "On capital allocation, the board has app"
+     },
+     {
+      "abs_pt": 9.28,
+      "dy": -9.28,
+      "size": 9.3,
+      "text": "numbers above it."
+     },
+     {
+      "abs_pt": 8.93,
+      "dy": -8.93,
+      "size": 9.3,
+      "text": "popular internally. It was correct, and "
+     },
+     {
+      "abs_pt": 8.58,
+      "dy": -8.58,
+      "size": 9.3,
+      "text": "improved margin by 70 basis points. The "
+     },
+     {
+      "abs_pt": 8.23,
+      "dy": -8.23,
+      "size": 9.3,
+      "text": "reduced revenue by roughly 40 crore on a"
+     },
+     {
+      "abs_pt": 7.88,
+      "dy": -7.88,
+      "size": 9.3,
+      "text": "We exited two low-margin contracts in th"
+     },
+     {
+      "abs_pt": 7.53,
+      "dy": -7.53,
+      "size": 9.3,
+      "text": "utilisation and the mix of business we c"
+     },
+     {
+      "abs_pt": 7.18,
+      "dy": -7.18,
+      "size": 9.3,
+      "text": "but of four years of unglamorous work on"
+     },
+     {
+      "abs_pt": 7.18,
+      "dy": -7.18,
+      "size": 9.3,
+      "text": "wrong as well as what went right."
+     },
+     {
+      "abs_pt": 6.82,
+      "dy": -6.82,
+      "size": 9.3,
+      "text": "company's history. This was not the resu"
+     },
+     {
+      "abs_pt": 6.82,
+      "dy": -6.82,
+      "size": 9.3,
+      "text": "numbers and, as always, with an honest a"
+     },
+     {
+      "abs_pt": 6.7,
+      "dy": -6.7,
+      "size": 22.0,
+      "text": "A year of consolidation"
+     },
+     {
+      "abs_pt": 6.47,
+      "dy": -6.47,
+      "size": 9.3,
+      "text": "expanded by 180 basis points to 16.1 per"
+     },
+     {
+      "abs_pt": 6.47,
+      "dy": -6.47,
+      "size": 9.3,
+      "text": "confidence. We will write to you again a"
+     },
+     {
+      "abs_pt": 6.12,
+      "dy": -6.12,
+      "size": 9.3,
+      "text": "Revenue rose 9.4 per cent to 1,684 crore"
+     },
+     {
+      "abs_pt": 6.12,
+      "dy": -6.12,
+      "size": 9.3,
+      "text": "Finally, on behalf of the board, thank y"
+     },
+     {
+      "abs_pt": 5.77,
+      "dy": -5.77,
+      "size": 9.3,
+      "text": "rather report that than the reverse."
+     },
+     {
+      "abs_pt": 5.77,
+      "dy": -5.77,
+      "size": 9.3,
+      "text": "timing."
+     },
+     {
+      "abs_pt": 5.42,
+      "dy": -5.42,
+      "size": 9.3,
+      "text": "sheet is stronger at the end of it than "
+     },
+     {
+      "abs_pt": 5.42,
+      "dy": -5.42,
+      "size": 9.3,
+      "text": "and we have the balance sheet to absorb "
+     },
+     {
+      "abs_pt": 5.07,
+      "dy": -5.07,
+      "size": 9.3,
+      "text": "considerably more profitably than we exp"
+     },
+     {
+      "abs_pt": 5.07,
+      "dy": -5.07,
+      "size": 9.3,
+      "text": "We have planned for a flat first half an"
+     },
+     {
+      "abs_pt": 4.72,
+      "dy": -4.72,
+      "size": 9.3,
+      "text": "consolidation. We grew more slowly than "
+     },
+     {
+      "abs_pt": 4.72,
+      "dy": -4.72,
+      "size": 9.3,
+      "text": "markets we serve are uncertain, and the "
+     },
+     {
+      "abs_pt": 4.4,
+      "dy": -4.4,
+      "size": 9.0,
+      "text": "V. Ranganathan"
+     },
+     {
+      "abs_pt": 4.37,
+      "dy": -4.37,
+      "size": 9.3,
+      "text": "The year under review was, in the plaine"
+     },
+     {
+      "abs_pt": 4.37,
+      "dy": -4.37,
+      "size": 9.3,
+      "text": "The year ahead will be harder. Input cos"
+     },
+     {
+      "abs_pt": 4.13,
+      "dy": -4.13,
+      "size": 9.6,
+      "text": "Chairman\u2019s statement to shareholders, 28"
+     },
+     {
+      "abs_pt": 3.96,
+      "dy": -3.96,
+      "size": 6.8,
+      "text": "Annual Review 2025-26  \u00b7  3"
+     },
+     {
+      "abs_pt": 3.94,
+      "dy": -3.94,
+      "size": 7.0,
+      "text": "Chairman, Kaveri Mills Limited"
+     }
+    ]
    }
-  ],
-  "n_out": 41,
-  "out_runs": [
-   {
-    "abs_pt": 13.14,
-    "dy": -13.14,
-    "size": 9.3,
-    "text": "people deciding, repeatedly, to do the d"
-   },
-   {
-    "abs_pt": 12.79,
-    "dy": -12.79,
-    "size": 9.3,
-    "text": "That is not a management achievement. It"
-   },
-   {
-    "abs_pt": 12.44,
-    "dy": -12.44,
-    "size": 9.3,
-    "text": "supplier failures without missing a sing"
-   },
-   {
-    "abs_pt": 12.09,
-    "dy": -12.09,
-    "size": 9.3,
-    "text": "Pune ran through a difficult monsoon, a "
-   },
-   {
-    "abs_pt": 11.74,
-    "dy": -11.74,
-    "size": 9.3,
-    "text": "possible, and I want to avoid the usual "
-   },
-   {
-    "abs_pt": 11.39,
-    "dy": -11.39,
-    "size": 9.3,
-    "text": "I want to say something about the people"
-   },
-   {
-    "abs_pt": 11.04,
-    "dy": -11.04,
-    "size": 9.3,
-    "text": "first production from those lines in the"
-   },
-   {
-    "abs_pt": 10.68,
-    "dy": -10.68,
-    "size": 9.3,
-    "text": "been acquired and environmental clearanc"
-   },
-   {
-    "abs_pt": 10.33,
-    "dy": -10.33,
-    "size": 9.3,
-    "text": "will fund the two greenfield lines at Ho"
-   },
-   {
-    "abs_pt": 9.98,
-    "dy": -9.98,
-    "size": 9.3,
-    "text": "per share and a buyback of up to 45 cror"
-   },
-   {
-    "abs_pt": 9.63,
-    "dy": -9.63,
-    "size": 9.3,
-    "text": "On capital allocation, the board has app"
-   },
-   {
-    "abs_pt": 9.28,
-    "dy": -9.28,
-    "size": 9.3,
-    "text": "numbers above it."
-   },
-   {
-    "abs_pt": 8.93,
-    "dy": -8.93,
-    "size": 9.3,
-    "text": "popular internally. It was correct, and "
-   },
-   {
-    "abs_pt": 8.58,
-    "dy": -8.58,
-    "size": 9.3,
-    "text": "improved margin by 70 basis points. The "
-   },
-   {
-    "abs_pt": 8.23,
-    "dy": -8.23,
-    "size": 9.3,
-    "text": "reduced revenue by roughly 40 crore on a"
-   },
-   {
-    "abs_pt": 7.88,
-    "dy": -7.88,
-    "size": 9.3,
-    "text": "We exited two low-margin contracts in th"
-   },
-   {
-    "abs_pt": 7.53,
-    "dy": -7.53,
-    "size": 9.3,
-    "text": "utilisation and the mix of business we c"
-   },
-   {
-    "abs_pt": 7.18,
-    "dy": -7.18,
-    "size": 9.3,
-    "text": "but of four years of unglamorous work on"
-   },
-   {
-    "abs_pt": 7.18,
-    "dy": -7.18,
-    "size": 9.3,
-    "text": "wrong as well as what went right."
-   },
-   {
-    "abs_pt": 6.82,
-    "dy": -6.82,
-    "size": 9.3,
-    "text": "company's history. This was not the resu"
-   },
-   {
-    "abs_pt": 6.82,
-    "dy": -6.82,
-    "size": 9.3,
-    "text": "numbers and, as always, with an honest a"
-   },
-   {
-    "abs_pt": 6.7,
-    "dy": -6.7,
-    "size": 22.0,
-    "text": "A year of consolidation"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": -6.47,
-    "size": 9.3,
-    "text": "expanded by 180 basis points to 16.1 per"
-   },
-   {
-    "abs_pt": 6.47,
-    "dy": -6.47,
-    "size": 9.3,
-    "text": "confidence. We will write to you again a"
-   },
-   {
-    "abs_pt": 6.12,
-    "dy": -6.12,
-    "size": 9.3,
-    "text": "Revenue rose 9.4 per cent to 1,684 crore"
-   },
-   {
-    "abs_pt": 6.12,
-    "dy": -6.12,
-    "size": 9.3,
-    "text": "Finally, on behalf of the board, thank y"
-   },
-   {
-    "abs_pt": 5.77,
-    "dy": -5.77,
-    "size": 9.3,
-    "text": "rather report that than the reverse."
-   },
-   {
-    "abs_pt": 5.77,
-    "dy": -5.77,
-    "size": 9.3,
-    "text": "timing."
-   },
-   {
-    "abs_pt": 5.42,
-    "dy": -5.42,
-    "size": 9.3,
-    "text": "sheet is stronger at the end of it than "
-   },
-   {
-    "abs_pt": 5.42,
-    "dy": -5.42,
-    "size": 9.3,
-    "text": "and we have the balance sheet to absorb "
-   },
-   {
-    "abs_pt": 5.07,
-    "dy": -5.07,
-    "size": 9.3,
-    "text": "considerably more profitably than we exp"
-   },
-   {
-    "abs_pt": 5.07,
-    "dy": -5.07,
-    "size": 9.3,
-    "text": "We have planned for a flat first half an"
-   },
-   {
-    "abs_pt": 4.72,
-    "dy": -4.72,
-    "size": 9.3,
-    "text": "consolidation. We grew more slowly than "
-   },
-   {
-    "abs_pt": 4.72,
-    "dy": -4.72,
-    "size": 9.3,
-    "text": "markets we serve are uncertain, and the "
-   },
-   {
-    "abs_pt": 4.4,
-    "dy": -4.4,
-    "size": 9.0,
-    "text": "V. Ranganathan"
-   },
-   {
-    "abs_pt": 4.37,
-    "dy": -4.37,
-    "size": 9.3,
-    "text": "The year under review was, in the plaine"
-   },
-   {
-    "abs_pt": 4.37,
-    "dy": -4.37,
-    "size": 9.3,
-    "text": "The year ahead will be harder. Input cos"
-   },
-   {
-    "abs_pt": 4.13,
-    "dy": -4.13,
-    "size": 9.6,
-    "text": "Chairman\u2019s statement to shareholders, 28"
-   },
-   {
-    "abs_pt": 3.96,
-    "dy": -3.96,
-    "size": 6.8,
-    "text": "Annual Review 2025-26  \u00b7  3"
-   },
-   {
-    "abs_pt": 3.94,
-    "dy": -3.94,
-    "size": 7.0,
-    "text": "Chairman, Kaveri Mills Limited"
+  },
+  "23_line_pitch": {
+   "source": 13.0,
+   "render": 12.7,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.4,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 1494,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.4,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "annual-review-2col-uneven-columns",
+ "source_file": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
+ "render_file": "/scratch/work/renders-807d/annual-review-2col-uneven-columns.pdf"
 }

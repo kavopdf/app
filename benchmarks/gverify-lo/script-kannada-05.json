@@ -1,13 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
-  "render": "/scratch/tmp/lo-one-drn704uz/script-kannada-05.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-fia4kpck/script-kannada-05.pdf",
+  "passed": 38,
   "total": 42,
   "failed": [
+    "18_displacement",
+    "26_text_overlap",
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -52,22 +54,65 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 0,
-      "ok": true,
+      "render": 1,
+      "ok": false,
       "detail": {
         "med_dy": 0.0,
-        "worst_dy": 0.0,
+        "worst_dy": 39.8,
         "med_dx": 0.1,
-        "bad_pages": [],
+        "bad_pages": [
+          0
+        ],
         "runs_matched": 56,
-        "pages": [],
-        "n_out": 0,
-        "out_runs": []
+        "pages": [
+          {
+            "page": 1,
+            "runs": 56,
+            "n_out": 5,
+            "budget": 3,
+            "every_run_out": false,
+            "worst_pt": 39.8,
+            "worst_over_tolerance": 11.37
+          }
+        ],
+        "n_out": 5,
+        "out_runs": [
+          {
+            "abs_pt": 39.8,
+            "dy": -39.8,
+            "size": 11.0,
+            "text": "\u0c86\u0ca1\u0cb3\u0cbf\u0ca4\u0cbe\u0cbe\u0ca7\u0cbf\u0c95\u0cbe\u0cbe\u0cb0\u0cbf"
+          },
+          {
+            "abs_pt": 39.8,
+            "dy": -39.8,
+            "size": 11.0,
+            "text": "\u0cb6\u0ccd\u0cb0\u0cc0 \u0cb5\u0cbf\u0ca6\u0ccd\u0caf\u0cbe \u0c95\u0cc7\u0c82\u0ca6\u0ccd\u0cb0"
+          },
+          {
+            "abs_pt": 39.8,
+            "dy": -39.8,
+            "size": 10.0,
+            "text": ", "
+          },
+          {
+            "abs_pt": 39.8,
+            "dy": -39.8,
+            "size": 11.0,
+            "text": "\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 "
+          },
+          {
+            "abs_pt": 39.8,
+            "dy": -39.8,
+            "size": 10.0,
+            "text": "560041"
+          }
+        ]
       }
     },
     "23_line_pitch": {
       "source": 29.0,
-      "render": 29.0,
+      "render": 25.2,
       "ok": true
     },
     "25_invisible_text": {
@@ -77,8 +122,13 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
-      "ok": true
+      "render": 3,
+      "ok": false,
+      "detail": {
+        "wrap": 0,
+        "line_on_line": 0,
+        "anchored": 3
+      }
     },
     "27_text_off_page": {
       "source": 0,
@@ -263,5 +313,5 @@
   },
   "document": "script-kannada-05",
   "source_file": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
-  "render_file": "/scratch/tmp/lo-one-drn704uz/script-kannada-05.pdf"
+  "render_file": "/scratch/tmp/lo-one-fia4kpck/script-kannada-05.pdf"
 }

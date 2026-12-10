@@ -3,17 +3,533 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T07:41:18",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 47,
-   "chars": 222,
-   "drawings": 1,
-   "images": 0
-  }
- ],
- "export": "bus-timetable-station-left-times-right.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "at": "2026-12-10T12:57:43",
+ "engine": "807d2127417fe090",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
+  "render": "google",
+  "passed": 35,
+  "total": 42,
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "23_line_pitch",
+   "43_within_10pt_x",
+   "44_header_footer",
+   "47_margins",
+   "55_orientation_mix"
+  ],
+  "engine": "807d2127417fe090",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "08_image_count": {
+    "source": 0,
+    "render": 36,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 7,
+    "render": 7,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 3,
+    "render": 3,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 0,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 177,
+    "render": 168,
+    "ok": true
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 34.6,
+     "worst_dy": 679.0,
+     "med_dx": 0.2,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 168,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 168,
+       "n_out": 152,
+       "budget": 9,
+       "every_run_out": false,
+       "worst_pt": 679.04,
+       "worst_over_tolerance": 294.83
+      }
+     ],
+     "n_out": 152,
+     "out_runs": [
+      {
+       "abs_pt": 679.04,
+       "dy": 679.04,
+       "size": 8.6,
+       "text": "7"
+      },
+      {
+       "abs_pt": 678.66,
+       "dy": 678.66,
+       "size": 8.2,
+       "text": "Semi-luxury  \u00b7  non-AC"
+      },
+      {
+       "abs_pt": 660.43,
+       "dy": 660.43,
+       "size": 6.4,
+       "text": "MSRTC"
+      },
+      {
+       "abs_pt": 590.63,
+       "dy": 590.63,
+       "size": 8.2,
+       "text": "Shivshahi  \u00b7  AC seater"
+      },
+      {
+       "abs_pt": 584.99,
+       "dy": 584.99,
+       "size": 8.6,
+       "text": "11"
+      },
+      {
+       "abs_pt": 572.41,
+       "dy": 572.41,
+       "size": 6.4,
+       "text": "MSRTC"
+      },
+      {
+       "abs_pt": 509.01,
+       "dy": 509.01,
+       "size": 8.6,
+       "text": "4"
+      },
+      {
+       "abs_pt": 494.91,
+       "dy": 494.91,
+       "size": 8.2,
+       "text": "Ordinary  \u00b7  via Satara"
+      },
+      {
+       "abs_pt": 484.38,
+       "dy": 484.38,
+       "size": 6.4,
+       "text": "MSRTC"
+      },
+      {
+       "abs_pt": 414.97,
+       "dy": 414.97,
+       "size": 8.6,
+       "text": "4"
+      },
+      {
+       "abs_pt": 412.76,
+       "dy": 412.76,
+       "size": 6.4,
+       "text": "MSRTC"
+      },
+      {
+       "abs_pt": 404.21,
+       "dy": 404.21,
+       "size": 8.2,
+       "text": "Ordinary  \u00b7  night service"
+      },
+      {
+       "abs_pt": 324.73,
+       "dy": 324.73,
+       "size": 6.4,
+       "text": "MSRTC"
+      },
+      {
+       "abs_pt": 277.74,
+       "dy": 277.74,
+       "size": 8.6,
+       "text": "7"
+      },
+      {
+       "abs_pt": 277.36,
+       "dy": 277.36,
+       "size": 8.2,
+       "text": "Semi-luxury  \u00b7  non-AC"
+      },
+      {
+       "abs_pt": 265.69,
+       "dy": 265.69,
+       "size": 8.6,
+       "text": "11"
+      },
+      {
+       "abs_pt": 236.71,
+       "dy": 236.71,
+       "size": 6.4,
+       "text": "MSRTC"
+      },
+      {
+       "abs_pt": 222.14,
+       "dy": 222.14,
+       "size": 8.2,
+       "text": "Shivshahi  \u00b7  AC seater"
+      },
+      {
+       "abs_pt": 203.44,
+       "dy": 203.44,
+       "size": 8.6,
+       "text": "23:15"
+      },
+      {
+       "abs_pt": 203.44,
+       "dy": 203.44,
+       "size": 8.6,
+       "text": "04:30"
+      },
+      {
+       "abs_pt": 197.41,
+       "dy": 197.41,
+       "size": 8.6,
+       "text": "22:45"
+      },
+      {
+       "abs_pt": 197.41,
+       "dy": 197.41,
+       "size": 8.6,
+       "text": "03:15"
+      },
+      {
+       "abs_pt": 191.39,
+       "dy": 191.39,
+       "size": 8.6,
+       "text": "21:45"
+      },
+      {
+       "abs_pt": 191.39,
+       "dy": 191.39,
+       "size": 8.6,
+       "text": "04:00"
+      },
+      {
+       "abs_pt": 185.37,
+       "dy": 185.37,
+       "size": 8.6,
+       "text": "20:15"
+      },
+      {
+       "abs_pt": 185.37,
+       "dy": 185.37,
+       "size": 8.6,
+       "text": "00:45"
+      },
+      {
+       "abs_pt": 179.34,
+       "dy": 179.34,
+       "size": 8.6,
+       "text": "19:00"
+      },
+      {
+       "abs_pt": 179.34,
+       "dy": 179.34,
+       "size": 8.6,
+       "text": "00:15"
+      },
+      {
+       "abs_pt": 173.32,
+       "dy": 173.32,
+       "size": 8.6,
+       "text": "17:15"
+      },
+      {
+       "abs_pt": 173.32,
+       "dy": 173.32,
+       "size": 8.6,
+       "text": "21:45"
+      },
+      {
+       "abs_pt": 167.29,
+       "dy": 167.29,
+       "size": 8.6,
+       "text": "15:45"
+      },
+      {
+       "abs_pt": 167.29,
+       "dy": 167.29,
+       "size": 8.6,
+       "text": "22:00"
+      },
+      {
+       "abs_pt": 161.27,
+       "dy": 161.27,
+       "size": 8.6,
+       "text": "12:45"
+      },
+      {
+       "abs_pt": 161.27,
+       "dy": 161.27,
+       "size": 8.6,
+       "text": "18:00"
+      },
+      {
+       "abs_pt": 161.27,
+       "dy": 161.27,
+       "size": 8.6,
+       "text": "7"
+      },
+      {
+       "abs_pt": 160.89,
+       "dy": 160.89,
+       "size": 8.2,
+       "text": "Semi-luxury  \u00b7  non-AC"
+      },
+      {
+       "abs_pt": 155.24,
+       "dy": 155.24,
+       "size": 8.6,
+       "text": "11:45"
+      },
+      {
+       "abs_pt": 155.24,
+       "dy": 155.24,
+       "size": 8.6,
+       "text": "16:15"
+      },
+      {
+       "abs_pt": 154.58,
+       "dy": 154.58,
+       "size": 8.6,
+       "text": "16:30"
+      },
+      {
+       "abs_pt": 149.22,
+       "dy": 149.22,
+       "size": 8.6,
+       "text": "10:45"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 16.4,
+    "render": 22.4,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 36,
+    "render": 0,
+    "ok": true
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 40,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "39_image_position": {
+    "source": 0,
+    "render": 36,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 98,
+    "ok": false
+   },
+   "44_header_footer": {
+    "source": 10,
+    "render": 9,
+    "ok": false
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "46_text_crossing_rule": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.6,
+    "render": 3,
+    "ok": false
+   },
+   "48_image_area": {
+    "source": 0,
+    "render": 14537,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 1,
+    "ok": true,
+    "detail": "source has no outline; render adds 1 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 2,
+    "render": 2,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.6,
+    "worst_unregistered": 3,
+    "margin_bad": [],
+    "indent_bad": [
+     {
+      "page": 1,
+      "unregistered": 3,
+      "worst_pt": 50.8
+     }
+    ]
+   }
+  },
+  "document": "bus-timetable-station-left-times-right",
+  "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
+  "render_file": "/scratch/work/renders-807d/bus-timetable-station-left-times-right.pdf"
+ }
 }

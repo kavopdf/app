@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render": "/scratch/tmp/lo-one-o6531302/two-tables-stacked-with-no-gap.pdf",
+  "render": "/scratch/tmp/lo-one-8t6qvey1/two-tables-stacked-with-no-gap.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 107.7,
+        "worst_dy": 111.0,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -65,26 +65,32 @@
           {
             "page": 1,
             "runs": 72,
-            "n_out": 2,
+            "n_out": 3,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 107.67,
-            "worst_over_tolerance": 48.07
+            "worst_pt": 110.97,
+            "worst_over_tolerance": 49.54
           }
         ],
-        "n_out": 2,
+        "n_out": 3,
         "out_runs": [
           {
-            "abs_pt": 107.67,
-            "dy": -107.67,
+            "abs_pt": 110.97,
+            "dy": -110.97,
             "size": 6.4,
             "text": "Packing list  \u00b7  invoice DPW/26-27/0418"
           },
           {
-            "abs_pt": 107.67,
-            "dy": -107.67,
+            "abs_pt": 110.97,
+            "dy": -110.97,
             "size": 6.4,
             "text": "Page 1 of 1"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": -4.11,
+            "size": 7.0,
+            "text": "Packing supervised by: S. Kulkarni  \u00b7  c"
           }
         ]
       }
@@ -306,5 +312,5 @@
   },
   "document": "two-tables-stacked-with-no-gap",
   "source_file": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
-  "render_file": "/scratch/tmp/lo-one-o6531302/two-tables-stacked-with-no-gap.pdf"
+  "render_file": "/scratch/tmp/lo-one-8t6qvey1/two-tables-stacked-with-no-gap.pdf"
 }

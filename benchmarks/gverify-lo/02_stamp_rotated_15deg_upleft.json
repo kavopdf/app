@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render": "/scratch/tmp/lo-one-1pawjfcr/02_stamp_rotated_15deg_upleft.pdf",
+  "render": "/scratch/tmp/lo-one-alotj44h/02_stamp_rotated_15deg_upleft.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "35_rotation"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.8,
-        "worst_dy": 151.3,
+        "worst_dy": 181.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,26 +66,38 @@
           {
             "page": 1,
             "runs": 86,
-            "n_out": 2,
+            "n_out": 4,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 151.29,
-            "worst_over_tolerance": 54.03
+            "worst_pt": 181.89,
+            "worst_over_tolerance": 64.96
           }
         ],
-        "n_out": 2,
+        "n_out": 4,
         "out_runs": [
           {
-            "abs_pt": 151.29,
-            "dy": -151.29,
+            "abs_pt": 181.89,
+            "dy": -181.89,
             "size": 8.0,
             "text": "Anand Traders  \u2022  Challan AT/DC/2025/090"
           },
           {
-            "abs_pt": 151.29,
-            "dy": -151.29,
+            "abs_pt": 181.89,
+            "dy": -181.89,
             "size": 8.0,
             "text": "Page 1"
+          },
+          {
+            "abs_pt": 31.29,
+            "dy": -31.29,
+            "size": 8.0,
+            "text": "Authorised Signatory"
+          },
+          {
+            "abs_pt": 31.29,
+            "dy": -31.29,
+            "size": 8.0,
+            "text": "Name, Signature and Date"
           }
         ]
       }
@@ -282,5 +294,5 @@
   },
   "document": "02_stamp_rotated_15deg_upleft",
   "source_file": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render_file": "/scratch/tmp/lo-one-1pawjfcr/02_stamp_rotated_15deg_upleft.pdf"
+  "render_file": "/scratch/tmp/lo-one-alotj44h/02_stamp_rotated_15deg_upleft.pdf"
 }

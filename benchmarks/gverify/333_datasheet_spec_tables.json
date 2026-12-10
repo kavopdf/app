@@ -3,17 +3,552 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T07:39:38",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 106,
-   "drawings": 1,
-   "images": 0
-  }
- ],
- "export": "333_datasheet_spec_tables.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "at": "2026-12-10T12:57:43",
+ "engine": "807d2127417fe090",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
+  "render": "google",
+  "passed": 40,
+  "total": 47,
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "23_line_pitch",
+   "25_invisible_text",
+   "55_orientation_mix",
+   "60_text_column_right_edge",
+   "66_table_cell_width"
+  ],
+  "engine": "807d2127417fe090",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "08_image_count": {
+    "source": 0,
+    "render": 132,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 5,
+    "render": 5,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 3,
+    "render": 3,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 36782,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 122,
+    "render": 121,
+    "ok": true
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 123.3,
+     "worst_dy": 211.3,
+     "med_dx": -0.3,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 121,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 121,
+       "n_out": 121,
+       "budget": 7,
+       "every_run_out": true,
+       "worst_pt": 211.33,
+       "worst_over_tolerance": 83.86
+      }
+     ],
+     "n_out": 121,
+     "out_runs": [
+      {
+       "abs_pt": 211.33,
+       "dy": 211.33,
+       "size": 7.2,
+       "text": "Digital in"
+      },
+      {
+       "abs_pt": 209.45,
+       "dy": 209.45,
+       "size": 7.2,
+       "text": "Analog in"
+      },
+      {
+       "abs_pt": 203.28,
+       "dy": 203.28,
+       "size": 7.2,
+       "text": "8"
+      },
+      {
+       "abs_pt": 203.28,
+       "dy": 203.28,
+       "size": 7.2,
+       "text": "DOUT"
+      },
+      {
+       "abs_pt": 203.28,
+       "dy": 203.28,
+       "size": 7.2,
+       "text": "Digital out"
+      },
+      {
+       "abs_pt": 203.28,
+       "dy": 203.28,
+       "size": 7.2,
+       "text": "Serial data output"
+      },
+      {
+       "abs_pt": 198.33,
+       "dy": 198.33,
+       "size": 7.2,
+       "text": "7"
+      },
+      {
+       "abs_pt": 198.33,
+       "dy": 198.33,
+       "size": 7.2,
+       "text": "SCLK"
+      },
+      {
+       "abs_pt": 198.33,
+       "dy": 198.33,
+       "size": 7.2,
+       "text": "Serial clock"
+      },
+      {
+       "abs_pt": 193.37,
+       "dy": 193.37,
+       "size": 7.2,
+       "text": "6"
+      },
+      {
+       "abs_pt": 193.37,
+       "dy": 193.37,
+       "size": 7.2,
+       "text": "CS"
+      },
+      {
+       "abs_pt": 193.37,
+       "dy": 193.37,
+       "size": 7.2,
+       "text": "Chip select, active low"
+      },
+      {
+       "abs_pt": 188.41,
+       "dy": 188.41,
+       "size": 7.2,
+       "text": "5"
+      },
+      {
+       "abs_pt": 188.41,
+       "dy": 188.41,
+       "size": 7.2,
+       "text": "GND"
+      },
+      {
+       "abs_pt": 188.41,
+       "dy": 188.41,
+       "size": 7.2,
+       "text": "Ground"
+      },
+      {
+       "abs_pt": 188.41,
+       "dy": 188.41,
+       "size": 7.2,
+       "text": "Analog ground"
+      },
+      {
+       "abs_pt": 184.61,
+       "dy": 184.61,
+       "size": 7.2,
+       "text": "1.5"
+      },
+      {
+       "abs_pt": 183.45,
+       "dy": 183.45,
+       "size": 7.2,
+       "text": "4"
+      },
+      {
+       "abs_pt": 183.45,
+       "dy": 183.45,
+       "size": 7.2,
+       "text": "REF"
+      },
+      {
+       "abs_pt": 183.45,
+       "dy": 183.45,
+       "size": 7.2,
+       "text": "External reference, 4.096 V nominal"
+      },
+      {
+       "abs_pt": 180.37,
+       "dy": 180.37,
+       "size": 7.2,
+       "text": "Digital in"
+      },
+      {
+       "abs_pt": 178.5,
+       "dy": 178.5,
+       "size": 7.2,
+       "text": "3"
+      },
+      {
+       "abs_pt": 178.5,
+       "dy": 178.5,
+       "size": 7.2,
+       "text": "AIN1"
+      },
+      {
+       "abs_pt": 178.5,
+       "dy": 178.5,
+       "size": 7.2,
+       "text": "Analog in"
+      },
+      {
+       "abs_pt": 178.5,
+       "dy": 178.5,
+       "size": 7.2,
+       "text": "Negative input, channel 0"
+      },
+      {
+       "abs_pt": 173.54,
+       "dy": 173.54,
+       "size": 7.2,
+       "text": "2"
+      },
+      {
+       "abs_pt": 173.54,
+       "dy": 173.54,
+       "size": 7.2,
+       "text": "AIN0"
+      },
+      {
+       "abs_pt": 173.54,
+       "dy": 173.54,
+       "size": 7.2,
+       "text": "Positive input, channel 0"
+      },
+      {
+       "abs_pt": 168.58,
+       "dy": 168.58,
+       "size": 7.2,
+       "text": "1"
+      },
+      {
+       "abs_pt": 168.58,
+       "dy": 168.58,
+       "size": 7.2,
+       "text": "VDD"
+      },
+      {
+       "abs_pt": 168.58,
+       "dy": 168.58,
+       "size": 7.2,
+       "text": "Power"
+      },
+      {
+       "abs_pt": 168.58,
+       "dy": 168.58,
+       "size": 7.2,
+       "text": "Supply, 2.7 to 5.5 V"
+      },
+      {
+       "abs_pt": 163.62,
+       "dy": 163.62,
+       "size": 7.2,
+       "text": "Pin"
+      },
+      {
+       "abs_pt": 163.62,
+       "dy": 163.62,
+       "size": 7.2,
+       "text": "Name"
+      },
+      {
+       "abs_pt": 163.62,
+       "dy": 163.62,
+       "size": 7.2,
+       "text": "Type"
+      },
+      {
+       "abs_pt": 163.62,
+       "dy": 163.62,
+       "size": 7.2,
+       "text": "Description"
+      },
+      {
+       "abs_pt": 156.61,
+       "dy": 156.61,
+       "size": 7.2,
+       "text": "1.2"
+      },
+      {
+       "abs_pt": 151.3,
+       "dy": 151.3,
+       "size": 7.2,
+       "text": "1.0"
+      },
+      {
+       "abs_pt": 150.79,
+       "dy": 150.79,
+       "size": 8.0,
+       "text": "3. PIN CONFIGURATION (TSSOP-16)"
+      },
+      {
+       "abs_pt": 147.54,
+       "dy": 147.54,
+       "size": 7.2,
+       "text": "Analog in"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 14.0,
+    "render": 19.2,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 1,
+    "ok": false
+   },
+   "26_text_overlap": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 70,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 8,
+    "render": 8,
+    "ok": true
+   },
+   "39_image_position": {
+    "source": 0,
+    "render": 132,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "44_header_footer": {
+    "source": 9,
+    "render": 9,
+    "ok": true
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "46_text_crossing_rule": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.3,
+    "render": 0,
+    "ok": true
+   },
+   "48_image_area": {
+    "source": 0,
+    "render": 167714,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 4,
+    "ok": true,
+    "detail": "source has no outline; render adds 4 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 118,
+    "render": 24,
+    "ok": true
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 1,
+    "ok": false
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "62_table_columns": {
+    "source": 3,
+    "render": 0,
+    "ok": true
+   },
+   "63_table_rows": {
+    "source": 3,
+    "render": 0,
+    "ok": true
+   },
+   "64_table_span_across": {
+    "source": 3,
+    "render": 0,
+    "ok": true
+   },
+   "65_table_span_down": {
+    "source": 3,
+    "render": 0,
+    "ok": true
+   },
+   "66_table_cell_width": {
+    "source": 3,
+    "render": 1,
+    "ok": false
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.3,
+    "worst_unregistered": 0,
+    "margin_bad": [],
+    "indent_bad": []
+   }
+  },
+  "document": "333_datasheet_spec_tables",
+  "source_file": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
+  "render_file": "/scratch/work/renders-807d/333_datasheet_spec_tables.pdf"
+ }
 }

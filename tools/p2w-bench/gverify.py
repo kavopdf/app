@@ -616,6 +616,16 @@ def collect(name, url):
         print("verify_google.py produced no json (rc=%d): %s" % (r.returncode, r.stderr[-200:]))
         return 5
     d = json.load(open(out_json, encoding="utf-8"))
+    # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
+    # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
+    # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
+    # could not be read from the store - only from a hand count of the 01_page_count rows.
+    _pc = ((d.get("checks") or {}).get("01_page_count") or {}) if isinstance(d.get("checks"), dict) else {}
+    if _pc.get("ok") is False:
+        d["status"] = "page_count_refused"
+        d["pages"] = _pc.get("render")
+        d["want"] = _pc.get("source")
+        json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
     fails = sorted(k for k, v in (d.get("checks") or {}).items()
                    if isinstance(v, dict) and v.get("ok") is False)
     # THE DISTANCE, NOT JUST THE COUNT. `18_displacement` reports how many pages are out and
@@ -714,6 +724,16 @@ def collect_lo(name, force=False):
     if not os.path.exists(out_json):
         return "verify_google produced nothing"
     d = json.load(open(out_json, encoding="utf-8"))
+    # THE LO HALF RECORDS THE SAME FACT THE GOOGLE HALF DOES. A render that drew the wrong number of
+    # pages is not comparable, and until 10 Dec only the Google side said so: the LibreOffice store
+    # carried 9 such documents (measured on 807d2127417fe090) with no status at all, so "LO refused"
+    # could not be read from the store - only from a hand count of the 01_page_count rows.
+    _pc = ((d.get("checks") or {}).get("01_page_count") or {}) if isinstance(d.get("checks"), dict) else {}
+    if _pc.get("ok") is False:
+        d["status"] = "page_count_refused"
+        d["pages"] = _pc.get("render")
+        d["want"] = _pc.get("source")
+        json.dump(d, open(out_json, "w", encoding="utf-8"), indent=1)
     fails = sorted(k for k, v in (d.get("checks") or {}).items()
                    if isinstance(v, dict) and v.get("ok") is False)
     return "%s/%s%s" % (d.get("passed"), d.get("total"),

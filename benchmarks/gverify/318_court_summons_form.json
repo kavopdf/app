@@ -1,8 +1,6 @@
 {
- "name": "318_court_summons_form",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:04:24",
+ "source": "/scratch/work/p2w/corpus/318_court_summons_form.pdf",
+ "render": "google",
  "passed": 35,
  "total": 47,
  "failed": [
@@ -19,173 +17,443 @@
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 22.9,
-  "worst_dy": 26.2,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 32,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 27,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 38,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 51,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 2,
+   "ok": false
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 57,
+   "render": 32,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 22.9,
+    "worst_dy": 26.2,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 32,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 27,
+      "n_out": 24,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 26.21,
+      "worst_over_tolerance": 10.7
+     }
+    ],
     "n_out": 24,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 26.21,
-    "worst_over_tolerance": 10.7
+    "out_runs": [
+     {
+      "abs_pt": 26.21,
+      "dy": 26.21,
+      "size": 7.0,
+      "text": "Returnable within 30 days. If not served"
+     },
+     {
+      "abs_pt": 26.15,
+      "dy": 26.15,
+      "size": 7.5,
+      "text": "Claim amount"
+     },
+     {
+      "abs_pt": 26.15,
+      "dy": 26.15,
+      "size": 7.5,
+      "text": "INR 42,18,400"
+     },
+     {
+      "abs_pt": 26.15,
+      "dy": 26.15,
+      "size": 7.5,
+      "text": "Next hearing"
+     },
+     {
+      "abs_pt": 26.15,
+      "dy": 26.15,
+      "size": 7.5,
+      "text": "18-04-2024 at 11:00 hrs"
+     },
+     {
+      "abs_pt": 25.63,
+      "dy": 25.63,
+      "size": 7.5,
+      "text": "Refused / absent - affixation"
+     },
+     {
+      "abs_pt": 24.87,
+      "dy": 24.87,
+      "size": 7.5,
+      "text": "Served in person"
+     },
+     {
+      "abs_pt": 24.51,
+      "dy": 24.51,
+      "size": 7.0,
+      "text": "SERVICE"
+     },
+     {
+      "abs_pt": 23.72,
+      "dy": 23.72,
+      "size": 7.5,
+      "text": "Given under my hand and the seal of this"
+     },
+     {
+      "abs_pt": 23.18,
+      "dy": 23.18,
+      "size": 8.5,
+      "text": "TAKE NOTICE that in default of your appe"
+     },
+     {
+      "abs_pt": 22.93,
+      "dy": 22.93,
+      "size": 7.5,
+      "text": "Plaintiff"
+     },
+     {
+      "abs_pt": 22.93,
+      "dy": 22.93,
+      "size": 7.5,
+      "text": "Shreeji Logistics Pvt Ltd"
+     },
+     {
+      "abs_pt": 22.93,
+      "dy": 22.93,
+      "size": 7.5,
+      "text": "Defendant"
+     },
+     {
+      "abs_pt": 22.93,
+      "dy": 22.93,
+      "size": 7.5,
+      "text": "Meridian Consulting Pvt Ltd"
+     },
+     {
+      "abs_pt": 22.71,
+      "dy": 22.71,
+      "size": 8.5,
+      "text": "service."
+     },
+     {
+      "abs_pt": 22.23,
+      "dy": 22.23,
+      "size": 8.5,
+      "text": "through a pleader duly instructed on the"
+     },
+     {
+      "abs_pt": 21.76,
+      "dy": 21.76,
+      "size": 8.5,
+      "text": "warehousing services agreement dated 1 A"
+     },
+     {
+      "abs_pt": 21.28,
+      "dy": 21.28,
+      "size": 8.5,
+      "text": "WHEREAS the above named plaintiff has in"
+     },
+     {
+      "abs_pt": 19.72,
+      "dy": 19.72,
+      "size": 7.5,
+      "text": "O.S. No."
+     },
+     {
+      "abs_pt": 19.72,
+      "dy": 19.72,
+      "size": 7.5,
+      "text": "4471/2024"
+     },
+     {
+      "abs_pt": 19.72,
+      "dy": 19.72,
+      "size": 7.5,
+      "text": "Date of institution"
+     },
+     {
+      "abs_pt": 19.72,
+      "dy": 19.72,
+      "size": 7.5,
+      "text": "12-01-2024"
+     },
+     {
+      "abs_pt": 4.28,
+      "dy": -4.28,
+      "size": 6.5,
+      "text": "A"
+     },
+     {
+      "abs_pt": 4.06,
+      "dy": 4.06,
+      "size": 7.0,
+      "text": "(Order V Rule 1 and 5 of the Code of Civ"
+     }
+    ]
    }
-  ],
-  "n_out": 24,
-  "out_runs": [
-   {
-    "abs_pt": 26.21,
-    "dy": 26.21,
-    "size": 7.0,
-    "text": "Returnable within 30 days. If not served"
-   },
-   {
-    "abs_pt": 26.15,
-    "dy": 26.15,
-    "size": 7.5,
-    "text": "Claim amount"
-   },
-   {
-    "abs_pt": 26.15,
-    "dy": 26.15,
-    "size": 7.5,
-    "text": "INR 42,18,400"
-   },
-   {
-    "abs_pt": 26.15,
-    "dy": 26.15,
-    "size": 7.5,
-    "text": "Next hearing"
-   },
-   {
-    "abs_pt": 26.15,
-    "dy": 26.15,
-    "size": 7.5,
-    "text": "18-04-2024 at 11:00 hrs"
-   },
-   {
-    "abs_pt": 25.63,
-    "dy": 25.63,
-    "size": 7.5,
-    "text": "Refused / absent - affixation"
-   },
-   {
-    "abs_pt": 24.87,
-    "dy": 24.87,
-    "size": 7.5,
-    "text": "Served in person"
-   },
-   {
-    "abs_pt": 24.51,
-    "dy": 24.51,
-    "size": 7.0,
-    "text": "SERVICE"
-   },
-   {
-    "abs_pt": 23.72,
-    "dy": 23.72,
-    "size": 7.5,
-    "text": "Given under my hand and the seal of this"
-   },
-   {
-    "abs_pt": 23.18,
-    "dy": 23.18,
-    "size": 8.5,
-    "text": "TAKE NOTICE that in default of your appe"
-   },
-   {
-    "abs_pt": 22.93,
-    "dy": 22.93,
-    "size": 7.5,
-    "text": "Plaintiff"
-   },
-   {
-    "abs_pt": 22.93,
-    "dy": 22.93,
-    "size": 7.5,
-    "text": "Shreeji Logistics Pvt Ltd"
-   },
-   {
-    "abs_pt": 22.93,
-    "dy": 22.93,
-    "size": 7.5,
-    "text": "Defendant"
-   },
-   {
-    "abs_pt": 22.93,
-    "dy": 22.93,
-    "size": 7.5,
-    "text": "Meridian Consulting Pvt Ltd"
-   },
-   {
-    "abs_pt": 22.71,
-    "dy": 22.71,
-    "size": 8.5,
-    "text": "service."
-   },
-   {
-    "abs_pt": 22.23,
-    "dy": 22.23,
-    "size": 8.5,
-    "text": "through a pleader duly instructed on the"
-   },
-   {
-    "abs_pt": 21.76,
-    "dy": 21.76,
-    "size": 8.5,
-    "text": "warehousing services agreement dated 1 A"
-   },
-   {
-    "abs_pt": 21.28,
-    "dy": 21.28,
-    "size": 8.5,
-    "text": "WHEREAS the above named plaintiff has in"
-   },
-   {
-    "abs_pt": 19.72,
-    "dy": 19.72,
-    "size": 7.5,
-    "text": "O.S. No."
-   },
-   {
-    "abs_pt": 19.72,
-    "dy": 19.72,
-    "size": 7.5,
-    "text": "4471/2024"
-   },
-   {
-    "abs_pt": 19.72,
-    "dy": 19.72,
-    "size": 7.5,
-    "text": "Date of institution"
-   },
-   {
-    "abs_pt": 19.72,
-    "dy": 19.72,
-    "size": 7.5,
-    "text": "12-01-2024"
-   },
-   {
-    "abs_pt": 4.28,
-    "dy": -4.28,
-    "size": 6.5,
-    "text": "A"
-   },
-   {
-    "abs_pt": 4.06,
-    "dy": 4.06,
-    "size": 7.0,
-    "text": "(Order V Rule 1 and 5 of the Code of Civ"
+  },
+  "23_line_pitch": {
+   "source": 18.0,
+   "render": 21.2,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 29,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 97,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 81,
+   "ok": false
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 81,
+   "ok": false
+  },
+  "35_rotation": {
+   "source": 28,
+   "render": 28,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 12,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 51,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 1,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 81,
+   "ok": false
+  },
+  "44_header_footer": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 95,
+   "ok": false
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 2,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 471449,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 57,
+   "render": 7,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 2,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 2,
+     "worst_pt": 89.5
+    }
+   ]
+  }
+ },
+ "document": "318_court_summons_form",
+ "source_file": "/scratch/work/p2w/corpus/318_court_summons_form.pdf",
+ "render_file": "/scratch/work/renders-807d/318_court_summons_form.pdf"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render": "/scratch/tmp/lo-one-czdrlq2t/landscape-page-inside-portrait-document.pdf",
+  "render": "/scratch/tmp/lo-one-g9thi700/landscape-page-inside-portrait-document.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,17 +51,27 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 1,
+      "render": 2,
       "ok": false,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 6.1,
+        "worst_dy": 75.0,
         "med_dx": 0.6,
         "bad_pages": [
+          1,
           2
         ],
         "runs_matched": 124,
         "pages": [
+          {
+            "page": 2,
+            "runs": 92,
+            "n_out": 2,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 75.04,
+            "worst_over_tolerance": 30.61
+          },
           {
             "page": 3,
             "runs": 15,
@@ -72,8 +82,20 @@
             "worst_over_tolerance": 2.71
           }
         ],
-        "n_out": 2,
+        "n_out": 4,
         "out_runs": [
+          {
+            "abs_pt": 75.04,
+            "dy": -75.04,
+            "size": 7.4,
+            "text": "2"
+          },
+          {
+            "abs_pt": 75.0,
+            "dy": -75.0,
+            "size": 7.0,
+            "text": "Voltage drop is computed at full load on"
+          },
           {
             "abs_pt": 6.07,
             "dy": -6.07,
@@ -318,5 +340,5 @@
   },
   "document": "landscape-page-inside-portrait-document",
   "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render_file": "/scratch/tmp/lo-one-czdrlq2t/landscape-page-inside-portrait-document.pdf"
+  "render_file": "/scratch/tmp/lo-one-g9thi700/landscape-page-inside-portrait-document.pdf"
 }

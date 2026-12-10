@@ -1,181 +1,443 @@
 {
- "name": "393_spectrum_peak_table",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:07:48",
+ "source": "/scratch/work/p2w/corpus/393_spectrum_peak_table.pdf",
+ "render": "google",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "displacement": {
-  "med_dy": 51.9,
-  "worst_dy": 66.6,
-  "med_dx": 0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 24,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 24,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 1,
+   "render": 21,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 5880,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 24,
+   "render": 24,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 51.9,
+    "worst_dy": 66.6,
+    "med_dx": 0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 24,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 24,
+      "n_out": 24,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 66.59,
+      "worst_over_tolerance": 29.27
+     }
+    ],
     "n_out": 24,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 66.59,
-    "worst_over_tolerance": 29.27
+    "out_runs": [
+     {
+      "abs_pt": 66.59,
+      "dy": 66.59,
+      "size": 6.5,
+      "text": "Baseline corrected against deionised wat"
+     },
+     {
+      "abs_pt": 62.33,
+      "dy": 62.33,
+      "size": 7.5,
+      "text": "3"
+     },
+     {
+      "abs_pt": 62.33,
+      "dy": 62.33,
+      "size": 7.5,
+      "text": "611.0"
+     },
+     {
+      "abs_pt": 62.33,
+      "dy": 62.33,
+      "size": 7.5,
+      "text": "0.468"
+     },
+     {
+      "abs_pt": 62.33,
+      "dy": 62.33,
+      "size": 7.5,
+      "text": "22.8"
+     },
+     {
+      "abs_pt": 62.33,
+      "dy": 62.33,
+      "size": 7.5,
+      "text": "charge transfer"
+     },
+     {
+      "abs_pt": 57.12,
+      "dy": 57.12,
+      "size": 7.5,
+      "text": "2"
+     },
+     {
+      "abs_pt": 57.12,
+      "dy": 57.12,
+      "size": 7.5,
+      "text": "518.0"
+     },
+     {
+      "abs_pt": 57.12,
+      "dy": 57.12,
+      "size": 7.5,
+      "text": "0.712"
+     },
+     {
+      "abs_pt": 57.12,
+      "dy": 57.12,
+      "size": 7.5,
+      "text": "14.2"
+     },
+     {
+      "abs_pt": 57.12,
+      "dy": 57.12,
+      "size": 7.5,
+      "text": "pi to pi*"
+     },
+     {
+      "abs_pt": 51.9,
+      "dy": 51.9,
+      "size": 7.5,
+      "text": "1"
+     },
+     {
+      "abs_pt": 51.9,
+      "dy": 51.9,
+      "size": 7.5,
+      "text": "452.0"
+     },
+     {
+      "abs_pt": 51.9,
+      "dy": 51.9,
+      "size": 7.5,
+      "text": "1.042"
+     },
+     {
+      "abs_pt": 51.9,
+      "dy": 51.9,
+      "size": 7.5,
+      "text": "18.4"
+     },
+     {
+      "abs_pt": 51.9,
+      "dy": 51.9,
+      "size": 7.5,
+      "text": "n to pi*"
+     },
+     {
+      "abs_pt": 46.69,
+      "dy": 46.69,
+      "size": 7.5,
+      "text": "Peak"
+     },
+     {
+      "abs_pt": 46.69,
+      "dy": 46.69,
+      "size": 7.5,
+      "text": "Wavelength (nm)"
+     },
+     {
+      "abs_pt": 46.69,
+      "dy": 46.69,
+      "size": 7.5,
+      "text": "Absorbance"
+     },
+     {
+      "abs_pt": 46.69,
+      "dy": 46.69,
+      "size": 7.5,
+      "text": "Width (nm)"
+     },
+     {
+      "abs_pt": 46.69,
+      "dy": 46.69,
+      "size": 7.5,
+      "text": "Assignment"
+     },
+     {
+      "abs_pt": 30.62,
+      "dy": 30.62,
+      "size": 6.5,
+      "text": "Figure 1: absorbance spectrum, 400-800 n"
+     },
+     {
+      "abs_pt": 23.07,
+      "dy": 23.07,
+      "size": 7.0,
+      "text": "Sample: SHRECLEAN HD-40 diluted 1:100 | "
+     },
+     {
+      "abs_pt": 13.03,
+      "dy": 13.03,
+      "size": 10.0,
+      "text": "UV-VIS SPECTRUM AND PEAK TABLE"
+     }
+    ]
    }
-  ],
-  "n_out": 24,
-  "out_runs": [
-   {
-    "abs_pt": 66.59,
-    "dy": 66.59,
-    "size": 6.5,
-    "text": "Baseline corrected against deionised wat"
-   },
-   {
-    "abs_pt": 62.33,
-    "dy": 62.33,
-    "size": 7.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 62.33,
-    "dy": 62.33,
-    "size": 7.5,
-    "text": "611.0"
-   },
-   {
-    "abs_pt": 62.33,
-    "dy": 62.33,
-    "size": 7.5,
-    "text": "0.468"
-   },
-   {
-    "abs_pt": 62.33,
-    "dy": 62.33,
-    "size": 7.5,
-    "text": "22.8"
-   },
-   {
-    "abs_pt": 62.33,
-    "dy": 62.33,
-    "size": 7.5,
-    "text": "charge transfer"
-   },
-   {
-    "abs_pt": 57.12,
-    "dy": 57.12,
-    "size": 7.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 57.12,
-    "dy": 57.12,
-    "size": 7.5,
-    "text": "518.0"
-   },
-   {
-    "abs_pt": 57.12,
-    "dy": 57.12,
-    "size": 7.5,
-    "text": "0.712"
-   },
-   {
-    "abs_pt": 57.12,
-    "dy": 57.12,
-    "size": 7.5,
-    "text": "14.2"
-   },
-   {
-    "abs_pt": 57.12,
-    "dy": 57.12,
-    "size": 7.5,
-    "text": "pi to pi*"
-   },
-   {
-    "abs_pt": 51.9,
-    "dy": 51.9,
-    "size": 7.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 51.9,
-    "dy": 51.9,
-    "size": 7.5,
-    "text": "452.0"
-   },
-   {
-    "abs_pt": 51.9,
-    "dy": 51.9,
-    "size": 7.5,
-    "text": "1.042"
-   },
-   {
-    "abs_pt": 51.9,
-    "dy": 51.9,
-    "size": 7.5,
-    "text": "18.4"
-   },
-   {
-    "abs_pt": 51.9,
-    "dy": 51.9,
-    "size": 7.5,
-    "text": "n to pi*"
-   },
-   {
-    "abs_pt": 46.69,
-    "dy": 46.69,
-    "size": 7.5,
-    "text": "Peak"
-   },
-   {
-    "abs_pt": 46.69,
-    "dy": 46.69,
-    "size": 7.5,
-    "text": "Wavelength (nm)"
-   },
-   {
-    "abs_pt": 46.69,
-    "dy": 46.69,
-    "size": 7.5,
-    "text": "Absorbance"
-   },
-   {
-    "abs_pt": 46.69,
-    "dy": 46.69,
-    "size": 7.5,
-    "text": "Width (nm)"
-   },
-   {
-    "abs_pt": 46.69,
-    "dy": 46.69,
-    "size": 7.5,
-    "text": "Assignment"
-   },
-   {
-    "abs_pt": 30.62,
-    "dy": 30.62,
-    "size": 6.5,
-    "text": "Figure 1: absorbance spectrum, 400-800 n"
-   },
-   {
-    "abs_pt": 23.07,
-    "dy": 23.07,
-    "size": 7.0,
-    "text": "Sample: SHRECLEAN HD-40 diluted 1:100 | "
-   },
-   {
-    "abs_pt": 13.03,
-    "dy": 13.03,
-    "size": 10.0,
-    "text": "UV-VIS SPECTRUM AND PEAK TABLE"
+  },
+  "23_line_pitch": {
+   "source": 14.0,
+   "render": 19.2,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 20,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 81400,
+   "render": 107006,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 152,
+   "render": 152,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 20,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "393_spectrum_peak_table",
+ "source_file": "/scratch/work/p2w/corpus/393_spectrum_peak_table.pdf",
+ "render_file": "/scratch/work/renders-807d/393_spectrum_peak_table.pdf"
 }

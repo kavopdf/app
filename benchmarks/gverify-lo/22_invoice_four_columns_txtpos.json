@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-7vmk72ft/22_invoice_four_columns_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-7nahv3gn/22_invoice_four_columns_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.0,
-        "worst_dy": 164.7,
+        "worst_dy": 170.3,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,26 +65,32 @@
           {
             "page": 1,
             "runs": 71,
-            "n_out": 2,
+            "n_out": 3,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 164.69,
-            "worst_over_tolerance": 58.82
+            "worst_pt": 170.29,
+            "worst_over_tolerance": 60.82
           }
         ],
-        "n_out": 2,
+        "n_out": 3,
         "out_runs": [
           {
-            "abs_pt": 164.69,
-            "dy": -164.69,
+            "abs_pt": 170.29,
+            "dy": -170.29,
             "size": 8.0,
             "text": "Deccan Office Supplies  \u2022  Invoice DOS/2"
           },
           {
-            "abs_pt": 164.69,
-            "dy": -164.69,
+            "abs_pt": 170.29,
+            "dy": -170.29,
             "size": 8.0,
             "text": "Page 1"
+          },
+          {
+            "abs_pt": 8.19,
+            "dy": -8.19,
+            "size": 8.5,
+            "text": "Authorised Signatory"
           }
         ]
       }
@@ -281,5 +287,5 @@
   },
   "document": "22_invoice_four_columns_txtpos",
   "source_file": "/scratch/work/p2w/corpus/22_invoice_four_columns_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-7vmk72ft/22_invoice_four_columns_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-7nahv3gn/22_invoice_four_columns_txtpos.pdf"
 }

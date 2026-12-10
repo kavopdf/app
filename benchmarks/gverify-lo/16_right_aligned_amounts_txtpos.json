@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render": "/scratch/tmp/lo-one-z8u3jzvn/16_right_aligned_amounts_txtpos.pdf",
+  "render": "/scratch/tmp/lo-one-_o0eqz_8/16_right_aligned_amounts_txtpos.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "6e8d25367905235e",
+  "engine": "807d2127417fe090",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.0,
-        "worst_dy": 131.5,
+        "worst_dy": 135.9,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,26 +65,38 @@
           {
             "page": 1,
             "runs": 64,
-            "n_out": 2,
+            "n_out": 4,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 131.49,
-            "worst_over_tolerance": 46.96
+            "worst_pt": 135.89,
+            "worst_over_tolerance": 48.53
           }
         ],
-        "n_out": 2,
+        "n_out": 4,
         "out_runs": [
           {
-            "abs_pt": 131.49,
-            "dy": -131.49,
+            "abs_pt": 135.89,
+            "dy": -135.89,
             "size": 8.0,
             "text": "Sri Lakshmi Fabrics  \u2022  Ledger 2025-26 Q"
           },
           {
-            "abs_pt": 131.49,
-            "dy": -131.49,
+            "abs_pt": 135.89,
+            "dy": -135.89,
             "size": 8.0,
             "text": "Page 1"
+          },
+          {
+            "abs_pt": 5.99,
+            "dy": -5.99,
+            "size": 8.5,
+            "text": "Prepared by: Accounts Section"
+          },
+          {
+            "abs_pt": 5.99,
+            "dy": -5.99,
+            "size": 8.5,
+            "text": "Verified: R. Sundaram"
           }
         ]
       }
@@ -281,5 +293,5 @@
   },
   "document": "16_right_aligned_amounts_txtpos",
   "source_file": "/scratch/work/p2w/corpus/16_right_aligned_amounts_txtpos.pdf",
-  "render_file": "/scratch/tmp/lo-one-z8u3jzvn/16_right_aligned_amounts_txtpos.pdf"
+  "render_file": "/scratch/tmp/lo-one-_o0eqz_8/16_right_aligned_amounts_txtpos.pdf"
 }

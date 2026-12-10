@@ -1,277 +1,539 @@
 {
- "name": "invoice-line-items-qty-rate-amount",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-10T08:12:51",
+ "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
+ "render": "google",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "displacement": {
-  "med_dy": 36.5,
-  "worst_dy": 74.8,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 87,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 87,
+ "engine": "807d2127417fe090",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 576,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 87,
+   "render": 87,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 36.5,
+    "worst_dy": 74.8,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 87,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 87,
+      "n_out": 78,
+      "budget": 5,
+      "every_run_out": false,
+      "worst_pt": 74.81,
+      "worst_over_tolerance": 28.12
+     }
+    ],
     "n_out": 78,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 74.81,
-    "worst_over_tolerance": 28.12
+    "out_runs": [
+     {
+      "abs_pt": 74.81,
+      "dy": 74.81,
+      "size": 7.6,
+      "text": "100"
+     },
+     {
+      "abs_pt": 73.34,
+      "dy": 73.34,
+      "size": 7.6,
+      "text": "7318"
+     },
+     {
+      "abs_pt": 63.66,
+      "dy": 63.66,
+      "size": 7.6,
+      "text": "34,961.62"
+     },
+     {
+      "abs_pt": 60.23,
+      "dy": 60.23,
+      "size": 7.6,
+      "text": "250"
+     },
+     {
+      "abs_pt": 52.76,
+      "dy": -52.76,
+      "size": 6.6,
+      "text": "This is a computer generated invoice."
+     },
+     {
+      "abs_pt": 52.76,
+      "dy": -52.76,
+      "size": 6.6,
+      "text": "Page 1 of 1"
+     },
+     {
+      "abs_pt": 46.53,
+      "dy": 46.53,
+      "size": 7.6,
+      "text": "Total"
+     },
+     {
+      "abs_pt": 46.53,
+      "dy": 46.53,
+      "size": 7.6,
+      "text": "4,58,385.74"
+     },
+     {
+      "abs_pt": 45.26,
+      "dy": 45.26,
+      "size": 7.6,
+      "text": "SGST @ 9%"
+     },
+     {
+      "abs_pt": 44.59,
+      "dy": 44.59,
+      "size": 7.2,
+      "text": "Bank: HDFC Bank, Bhosari branch"
+     },
+     {
+      "abs_pt": 44.38,
+      "dy": 44.38,
+      "size": 7.6,
+      "text": "CGST @ 9%"
+     },
+     {
+      "abs_pt": 44.34,
+      "dy": 44.34,
+      "size": 7.2,
+      "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
+     },
+     {
+      "abs_pt": 44.09,
+      "dy": 44.09,
+      "size": 7.0,
+      "text": "Authorised signatory"
+     },
+     {
+      "abs_pt": 44.09,
+      "dy": 44.09,
+      "size": 7.2,
+      "text": "Terms: 30 days. Interest at 18% p.a. on "
+     },
+     {
+      "abs_pt": 43.57,
+      "dy": 43.57,
+      "size": 7.0,
+      "text": "Bank details"
+     },
+     {
+      "abs_pt": 43.57,
+      "dy": 43.57,
+      "size": 7.4,
+      "text": "For Deccan Precision Works LLP"
+     },
+     {
+      "abs_pt": 42.91,
+      "dy": 42.91,
+      "size": 7.6,
+      "text": "8"
+     },
+     {
+      "abs_pt": 42.91,
+      "dy": 42.91,
+      "size": 7.6,
+      "text": "Pressure Gauge 0-16 bar, 63mm dial, 1/4 "
+     },
+     {
+      "abs_pt": 42.91,
+      "dy": 42.91,
+      "size": 7.6,
+      "text": "9026"
+     },
+     {
+      "abs_pt": 42.91,
+      "dy": 42.91,
+      "size": 7.6,
+      "text": "120"
+     },
+     {
+      "abs_pt": 42.91,
+      "dy": 42.91,
+      "size": 7.6,
+      "text": "1,240.00"
+     },
+     {
+      "abs_pt": 42.91,
+      "dy": 42.91,
+      "size": 7.6,
+      "text": "1,48,800.00"
+     },
+     {
+      "abs_pt": 41.83,
+      "dy": 41.83,
+      "size": 7.6,
+      "text": "7"
+     },
+     {
+      "abs_pt": 41.83,
+      "dy": 41.83,
+      "size": 7.6,
+      "text": "Hydraulic Hose 1/2 inch, 2-wire braid, p"
+     },
+     {
+      "abs_pt": 41.83,
+      "dy": 41.83,
+      "size": 7.6,
+      "text": "4009"
+     },
+     {
+      "abs_pt": 41.83,
+      "dy": 41.83,
+      "size": 7.6,
+      "text": "318.75"
+     },
+     {
+      "abs_pt": 41.83,
+      "dy": 41.83,
+      "size": 7.6,
+      "text": "79,687.50"
+     },
+     {
+      "abs_pt": 40.16,
+      "dy": 40.16,
+      "size": 7.6,
+      "text": "6"
+     },
+     {
+      "abs_pt": 40.16,
+      "dy": 40.16,
+      "size": 7.6,
+      "text": "Gear Oil EP-90, 5 litre pack"
+     },
+     {
+      "abs_pt": 40.16,
+      "dy": 40.16,
+      "size": 7.6,
+      "text": "2710"
+     },
+     {
+      "abs_pt": 40.16,
+      "dy": 40.16,
+      "size": 7.6,
+      "text": "462.00"
+     },
+     {
+      "abs_pt": 40.16,
+      "dy": 40.16,
+      "size": 7.6,
+      "text": "1,15,500.00"
+     },
+     {
+      "abs_pt": 39.91,
+      "dy": 39.91,
+      "size": 7.0,
+      "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
+     },
+     {
+      "abs_pt": 39.81,
+      "dy": 39.81,
+      "size": 7.8,
+      "text": "Amount in words: Rupees Four Lakh Fifty "
+     },
+     {
+      "abs_pt": 38.89,
+      "dy": 38.89,
+      "size": 7.6,
+      "text": "5"
+     },
+     {
+      "abs_pt": 38.89,
+      "dy": 38.89,
+      "size": 7.6,
+      "text": "V-Belt A-42, wrapped, industrial duty"
+     },
+     {
+      "abs_pt": 38.89,
+      "dy": 38.89,
+      "size": 7.6,
+      "text": "4010"
+     },
+     {
+      "abs_pt": 38.89,
+      "dy": 38.89,
+      "size": 7.6,
+      "text": "50"
+     },
+     {
+      "abs_pt": 38.89,
+      "dy": 38.89,
+      "size": 7.6,
+      "text": "214.50"
+     },
+     {
+      "abs_pt": 38.89,
+      "dy": 38.89,
+      "size": 7.6,
+      "text": "10,725.00"
+     }
+    ]
    }
-  ],
-  "n_out": 78,
-  "out_runs": [
-   {
-    "abs_pt": 74.81,
-    "dy": 74.81,
-    "size": 7.6,
-    "text": "100"
-   },
-   {
-    "abs_pt": 73.34,
-    "dy": 73.34,
-    "size": 7.6,
-    "text": "7318"
-   },
-   {
-    "abs_pt": 63.66,
-    "dy": 63.66,
-    "size": 7.6,
-    "text": "34,961.62"
-   },
-   {
-    "abs_pt": 60.23,
-    "dy": 60.23,
-    "size": 7.6,
-    "text": "250"
-   },
-   {
-    "abs_pt": 52.76,
-    "dy": -52.76,
-    "size": 6.6,
-    "text": "This is a computer generated invoice."
-   },
-   {
-    "abs_pt": 52.76,
-    "dy": -52.76,
-    "size": 6.6,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 46.53,
-    "dy": 46.53,
-    "size": 7.6,
-    "text": "Total"
-   },
-   {
-    "abs_pt": 46.53,
-    "dy": 46.53,
-    "size": 7.6,
-    "text": "4,58,385.74"
-   },
-   {
-    "abs_pt": 45.26,
-    "dy": 45.26,
-    "size": 7.6,
-    "text": "SGST @ 9%"
-   },
-   {
-    "abs_pt": 44.59,
-    "dy": 44.59,
-    "size": 7.2,
-    "text": "Bank: HDFC Bank, Bhosari branch"
-   },
-   {
-    "abs_pt": 44.38,
-    "dy": 44.38,
-    "size": 7.6,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 44.34,
-    "dy": 44.34,
-    "size": 7.2,
-    "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
-   },
-   {
-    "abs_pt": 44.09,
-    "dy": 44.09,
-    "size": 7.0,
-    "text": "Authorised signatory"
-   },
-   {
-    "abs_pt": 44.09,
-    "dy": 44.09,
-    "size": 7.2,
-    "text": "Terms: 30 days. Interest at 18% p.a. on "
-   },
-   {
-    "abs_pt": 43.57,
-    "dy": 43.57,
-    "size": 7.0,
-    "text": "Bank details"
-   },
-   {
-    "abs_pt": 43.57,
-    "dy": 43.57,
-    "size": 7.4,
-    "text": "For Deccan Precision Works LLP"
-   },
-   {
-    "abs_pt": 42.91,
-    "dy": 42.91,
-    "size": 7.6,
-    "text": "8"
-   },
-   {
-    "abs_pt": 42.91,
-    "dy": 42.91,
-    "size": 7.6,
-    "text": "Pressure Gauge 0-16 bar, 63mm dial, 1/4 "
-   },
-   {
-    "abs_pt": 42.91,
-    "dy": 42.91,
-    "size": 7.6,
-    "text": "9026"
-   },
-   {
-    "abs_pt": 42.91,
-    "dy": 42.91,
-    "size": 7.6,
-    "text": "120"
-   },
-   {
-    "abs_pt": 42.91,
-    "dy": 42.91,
-    "size": 7.6,
-    "text": "1,240.00"
-   },
-   {
-    "abs_pt": 42.91,
-    "dy": 42.91,
-    "size": 7.6,
-    "text": "1,48,800.00"
-   },
-   {
-    "abs_pt": 41.83,
-    "dy": 41.83,
-    "size": 7.6,
-    "text": "7"
-   },
-   {
-    "abs_pt": 41.83,
-    "dy": 41.83,
-    "size": 7.6,
-    "text": "Hydraulic Hose 1/2 inch, 2-wire braid, p"
-   },
-   {
-    "abs_pt": 41.83,
-    "dy": 41.83,
-    "size": 7.6,
-    "text": "4009"
-   },
-   {
-    "abs_pt": 41.83,
-    "dy": 41.83,
-    "size": 7.6,
-    "text": "318.75"
-   },
-   {
-    "abs_pt": 41.83,
-    "dy": 41.83,
-    "size": 7.6,
-    "text": "79,687.50"
-   },
-   {
-    "abs_pt": 40.16,
-    "dy": 40.16,
-    "size": 7.6,
-    "text": "6"
-   },
-   {
-    "abs_pt": 40.16,
-    "dy": 40.16,
-    "size": 7.6,
-    "text": "Gear Oil EP-90, 5 litre pack"
-   },
-   {
-    "abs_pt": 40.16,
-    "dy": 40.16,
-    "size": 7.6,
-    "text": "2710"
-   },
-   {
-    "abs_pt": 40.16,
-    "dy": 40.16,
-    "size": 7.6,
-    "text": "462.00"
-   },
-   {
-    "abs_pt": 40.16,
-    "dy": 40.16,
-    "size": 7.6,
-    "text": "1,15,500.00"
-   },
-   {
-    "abs_pt": 39.91,
-    "dy": 39.91,
-    "size": 7.0,
-    "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
-   },
-   {
-    "abs_pt": 39.81,
-    "dy": 39.81,
-    "size": 7.8,
-    "text": "Amount in words: Rupees Four Lakh Fifty "
-   },
-   {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 7.6,
-    "text": "5"
-   },
-   {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 7.6,
-    "text": "V-Belt A-42, wrapped, industrial duty"
-   },
-   {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 7.6,
-    "text": "4010"
-   },
-   {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 7.6,
-    "text": "50"
-   },
-   {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 7.6,
-    "text": "214.50"
-   },
-   {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 7.6,
-    "text": "10,725.00"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 19.7,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 60,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 5,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 99,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 2617,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 61,
+   "render": 1,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "6e8d25367905235e",
- "checks": "410325-1796889490"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "invoice-line-items-qty-rate-amount",
+ "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
+ "render_file": "/scratch/work/renders-807d/invoice-line-items-qty-rate-amount.pdf"
 }

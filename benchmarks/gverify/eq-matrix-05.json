@@ -3,17 +3,539 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-10T07:41:19",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 49,
-   "chars": 53,
-   "drawings": 1,
-   "images": 17
-  }
- ],
- "export": "eq-matrix-05.refused.pdf",
- "engine": "6e8d25367905235e",
- "checks": "410325-1796887796"
+ "at": "2026-12-10T12:57:43",
+ "engine": "807d2127417fe090",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/eq-matrix-05.pdf",
+  "render": "google",
+  "passed": 29,
+  "total": 42,
+  "failed": [
+   "01_page_count",
+   "04_chars_missing",
+   "05_chars_extra",
+   "17_matched_runs",
+   "18_displacement",
+   "23_line_pitch",
+   "34c_span_weight_match",
+   "38_list_markers",
+   "43_within_10pt_x",
+   "45_char_accuracy",
+   "47_margins",
+   "55_orientation_mix",
+   "60_text_column_right_edge"
+  ],
+  "engine": "807d2127417fe090",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 197,
+    "ok": false
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 46,
+    "ok": false
+   },
+   "08_image_count": {
+    "source": 0,
+    "render": 36,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 3,
+    "render": 2,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 0,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 183,
+    "render": 44,
+    "ok": false
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 26.3,
+     "worst_dy": 400.5,
+     "med_dx": -0.6,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 44,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 44,
+       "n_out": 42,
+       "budget": 3,
+       "every_run_out": false,
+       "worst_pt": 400.51,
+       "worst_over_tolerance": 104.98
+      }
+     ],
+     "n_out": 42,
+     "out_runs": [
+      {
+       "abs_pt": 400.51,
+       "dy": 400.51,
+       "size": 10.9,
+       "text": "1"
+      },
+      {
+       "abs_pt": 364.46,
+       "dy": 364.46,
+       "size": 10.9,
+       "text": ","
+      },
+      {
+       "abs_pt": 353.75,
+       "dy": 353.75,
+       "size": 10.9,
+       "text": "\uf8f0"
+      },
+      {
+       "abs_pt": 353.75,
+       "dy": 353.75,
+       "size": 10.9,
+       "text": "\uf8fb"
+      },
+      {
+       "abs_pt": 351.46,
+       "dy": 351.46,
+       "size": 10.9,
+       "text": "(4)"
+      },
+      {
+       "abs_pt": 329.91,
+       "dy": 329.91,
+       "size": 10.9,
+       "text": "1"
+      },
+      {
+       "abs_pt": 307.04,
+       "dy": 307.04,
+       "size": 10.9,
+       "text": "\uf8f9"
+      },
+      {
+       "abs_pt": 293.87,
+       "dy": 293.87,
+       "size": 10.9,
+       "text": "0"
+      },
+      {
+       "abs_pt": 280.32,
+       "dy": 280.32,
+       "size": 10.9,
+       "text": "0"
+      },
+      {
+       "abs_pt": 223.56,
+       "dy": 223.56,
+       "size": 8.0,
+       "text": "21"
+      },
+      {
+       "abs_pt": 213.77,
+       "dy": 213.77,
+       "size": 8.0,
+       "text": "11"
+      },
+      {
+       "abs_pt": 208.62,
+       "dy": 208.62,
+       "size": 10.9,
+       "text": "(2)"
+      },
+      {
+       "abs_pt": 176.0,
+       "dy": 176.0,
+       "size": 10.9,
+       "text": "1"
+      },
+      {
+       "abs_pt": 160.52,
+       "dy": 160.52,
+       "size": 8.0,
+       "text": "1"
+      },
+      {
+       "abs_pt": 152.51,
+       "dy": 152.51,
+       "size": 10.9,
+       "text": "\u0014"
+      },
+      {
+       "abs_pt": 127.92,
+       "dy": -127.92,
+       "size": 10.9,
+       "text": " A"
+      },
+      {
+       "abs_pt": 113.65,
+       "dy": -113.65,
+       "size": 10.9,
+       "text": "a"
+      },
+      {
+       "abs_pt": 100.47,
+       "dy": 100.47,
+       "size": 8.0,
+       "text": "22"
+      },
+      {
+       "abs_pt": 96.01,
+       "dy": 96.01,
+       "size": 10.9,
+       "text": "(1)"
+      },
+      {
+       "abs_pt": 91.08,
+       "dy": 91.08,
+       "size": 10.9,
+       "text": "a"
+      },
+      {
+       "abs_pt": 89.63,
+       "dy": -89.63,
+       "size": 10.9,
+       "text": "a"
+      },
+      {
+       "abs_pt": 89.63,
+       "dy": -89.63,
+       "size": 10.9,
+       "text": "a"
+      },
+      {
+       "abs_pt": 76.08,
+       "dy": -76.08,
+       "size": 10.9,
+       "text": "a"
+      },
+      {
+       "abs_pt": 74.68,
+       "dy": -74.68,
+       "size": 8.0,
+       "text": "11"
+      },
+      {
+       "abs_pt": 70.41,
+       "dy": 70.41,
+       "size": 8.0,
+       "text": "21"
+      },
+      {
+       "abs_pt": 61.13,
+       "dy": -61.13,
+       "size": 8.0,
+       "text": "22"
+      },
+      {
+       "abs_pt": 61.13,
+       "dy": -61.13,
+       "size": 8.0,
+       "text": "12"
+      },
+      {
+       "abs_pt": 61.02,
+       "dy": 61.02,
+       "size": 10.9,
+       "text": "a"
+      },
+      {
+       "abs_pt": 50.76,
+       "dy": -50.76,
+       "size": 10.9,
+       "text": "A"
+      },
+      {
+       "abs_pt": 48.12,
+       "dy": -48.12,
+       "size": 8.0,
+       "text": "21"
+      },
+      {
+       "abs_pt": 45.3,
+       "dy": -45.3,
+       "size": 10.9,
+       "text": "1"
+      },
+      {
+       "abs_pt": 29.8,
+       "dy": 29.8,
+       "size": 8.0,
+       "text": "12"
+      },
+      {
+       "abs_pt": 29.27,
+       "dy": -29.27,
+       "size": 10.9,
+       "text": "2"
+      },
+      {
+       "abs_pt": 26.34,
+       "dy": 26.34,
+       "size": 10.9,
+       "text": "2"
+      },
+      {
+       "abs_pt": 26.34,
+       "dy": 26.34,
+       "size": 10.9,
+       "text": " \u00d7"
+      },
+      {
+       "abs_pt": 26.34,
+       "dy": 26.34,
+       "size": 10.9,
+       "text": " 2"
+      },
+      {
+       "abs_pt": 20.4,
+       "dy": 20.4,
+       "size": 10.9,
+       "text": " a"
+      },
+      {
+       "abs_pt": 16.08,
+       "dy": -16.08,
+       "size": 10.9,
+       "text": " \u2212"
+      },
+      {
+       "abs_pt": 16.08,
+       "dy": -16.08,
+       "size": 10.9,
+       "text": " ."
+      },
+      {
+       "abs_pt": 6.5,
+       "dy": 6.5,
+       "size": 8.0,
+       "text": "11"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 13.6,
+    "render": -325.6,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 93,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 61,
+    "ok": false
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 3,
+    "render": 0,
+    "ok": false
+   },
+   "39_image_position": {
+    "source": 0,
+    "render": 36,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 34,
+    "ok": false
+   },
+   "44_header_footer": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 52,
+    "ok": false
+   },
+   "46_text_crossing_rule": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 20.2,
+    "render": 32,
+    "ok": false
+   },
+   "48_image_area": {
+    "source": 0,
+    "render": 25509,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 1,
+    "ok": true,
+    "detail": "source has no outline; render adds 1 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 8,
+    "render": 8,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "60_text_column_right_edge": {
+    "source": 1,
+    "render": 0,
+    "ok": false
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 20.2,
+    "worst_unregistered": 32,
+    "margin_bad": [],
+    "indent_bad": [
+     {
+      "page": 1,
+      "unregistered": 32,
+      "worst_pt": 202.1
+     }
+    ]
+   }
+  },
+  "document": "eq-matrix-05",
+  "source_file": "/scratch/work/p2w/corpus/eq-matrix-05.pdf",
+  "render_file": "/scratch/work/renders-807d/eq-matrix-05.pdf"
+ }
 }
