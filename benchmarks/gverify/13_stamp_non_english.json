@@ -1,19 +1,145 @@
 {
  "name": "13_stamp_non_english",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T04:15:25",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 11,
-   "chars": 67,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T07:39:06",
+ "passed": 34,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "45_char_accuracy",
+  "59_shape_anchor"
  ],
- "export": "13_stamp_non_english.refused.pdf",
- "engine": "7691733082f4f389",
- "checks": "410325-1796874749"
+ "displacement": {
+  "med_dy": 33.4,
+  "worst_dy": 55.5,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 25,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 25,
+    "n_out": 17,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 55.46,
+    "worst_over_tolerance": 16.68
+   }
+  ],
+  "n_out": 17,
+  "out_runs": [
+   {
+    "abs_pt": 55.46,
+    "dy": 55.46,
+    "size": 9.5,
+    "text": "Fee paid"
+   },
+   {
+    "abs_pt": 55.46,
+    "dy": 55.46,
+    "size": 9.5,
+    "text": "Rs. 3,600.00 vide receipt KTB/RCP/8891"
+   },
+   {
+    "abs_pt": 51.87,
+    "dy": 51.87,
+    "size": 9.0,
+    "text": "Chief Translator"
+   },
+   {
+    "abs_pt": 51.71,
+    "dy": 51.71,
+    "size": 10.0,
+    "text": "Certified copy issued under the seal of "
+   },
+   {
+    "abs_pt": 51.7,
+    "dy": 51.7,
+    "size": 10.0,
+    "text": "For KARNATAKA TRANSLATION BUREAU"
+   },
+   {
+    "abs_pt": 48.09,
+    "dy": 48.09,
+    "size": 9.5,
+    "text": "Purpose"
+   },
+   {
+    "abs_pt": 48.09,
+    "dy": 48.09,
+    "size": 9.5,
+    "text": "Submission before the Sub-Registrar, Kun"
+   },
+   {
+    "abs_pt": 46.67,
+    "dy": 46.67,
+    "size": 9.5,
+    "text": "Number of pages"
+   },
+   {
+    "abs_pt": 46.67,
+    "dy": 46.67,
+    "size": 9.5,
+    "text": "12 (twelve)"
+   },
+   {
+    "abs_pt": 40.04,
+    "dy": 40.04,
+    "size": 9.5,
+    "text": "Translated language"
+   },
+   {
+    "abs_pt": 40.04,
+    "dy": 40.04,
+    "size": 9.5,
+    "text": "Hindi"
+   },
+   {
+    "abs_pt": 33.42,
+    "dy": 33.42,
+    "size": 9.5,
+    "text": "Original language"
+   },
+   {
+    "abs_pt": 33.42,
+    "dy": 33.42,
+    "size": 9.5,
+    "text": "Kannada"
+   },
+   {
+    "abs_pt": 26.79,
+    "dy": 26.79,
+    "size": 9.5,
+    "text": "Document"
+   },
+   {
+    "abs_pt": 26.79,
+    "dy": 26.79,
+    "size": 9.5,
+    "text": "Sale deed bearing document No. KUN/4471/"
+   },
+   {
+    "abs_pt": 17.04,
+    "dy": 17.04,
+    "size": 8.0,
+    "text": "Karnataka Translation Bureau  \u2022  Certifi"
+   },
+   {
+    "abs_pt": 17.04,
+    "dy": 17.04,
+    "size": 8.0,
+    "text": "Page 1"
+   }
+  ]
+ },
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796887796"
 }

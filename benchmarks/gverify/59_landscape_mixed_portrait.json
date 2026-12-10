@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 3,
  "want": 2,
- "at": "2026-12-10T05:08:33",
+ "at": "2026-12-10T07:40:09",
  "extra_pages": [
   {
    "page": 3,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "59_landscape_mixed_portrait.refused.pdf",
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796887796"
 }

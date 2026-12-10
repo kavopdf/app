@@ -1,19 +1,274 @@
 {
  "name": "text-held-twice-shadow-text",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-10T05:14:08",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 12,
-   "chars": 52,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-10T07:41:43",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "13_text_colours",
+  "18_displacement",
+  "25_invisible_text",
+  "47_margins",
+  "60_text_column_right_edge"
  ],
- "export": "text-held-twice-shadow-text.refused.pdf",
- "engine": "7691733082f4f389",
- "checks": "410325-1796878752"
+ "displacement": {
+  "med_dy": 52.2,
+  "worst_dy": 147.5,
+  "med_dx": 0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
+    "n_out": 39,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 147.47,
+    "worst_over_tolerance": 56.94
+   }
+  ],
+  "n_out": 39,
+  "out_runs": [
+   {
+    "abs_pt": 147.47,
+    "dy": 147.47,
+    "size": 7.4,
+    "text": "+4.9%"
+   },
+   {
+    "abs_pt": 55.47,
+    "dy": 55.47,
+    "size": 7.4,
+    "text": "Cable Gland PG-16, nylon"
+   },
+   {
+    "abs_pt": 55.47,
+    "dy": 55.47,
+    "size": 7.4,
+    "text": "36.40"
+   },
+   {
+    "abs_pt": 55.47,
+    "dy": 55.47,
+    "size": 7.4,
+    "text": "38.20"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "214.50"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "228.00"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "+6.3%"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "Bearing 6205 ZZ, sealed"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "285.00"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "296.00"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "+3.9%"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "SS Washer 12mm, SS 304"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "4.25"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "4.50"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "+5.9%"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "Hex Nut M10, galvanised"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "7.80"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "8.15"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "+4.5%"
+   },
+   {
+    "abs_pt": 52.22,
+    "dy": 52.22,
+    "size": 7.4,
+    "text": "MS Hex Bolt M10 x 60mm"
+   },
+   {
+    "abs_pt": 52.22,
+    "dy": 52.22,
+    "size": 7.4,
+    "text": "18.50"
+   },
+   {
+    "abs_pt": 52.22,
+    "dy": 52.22,
+    "size": 7.4,
+    "text": "19.40"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "Item"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "Old trade price (Rs)"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "New trade price (Rs)"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "Change"
+   },
+   {
+    "abs_pt": 48.73,
+    "dy": 48.73,
+    "size": 7.0,
+    "text": "For Sunrise Hardware & Tools  \u00b7  pricing"
+   },
+   {
+    "abs_pt": 48.73,
+    "dy": 48.73,
+    "size": 8.6,
+    "text": "Internal note: do not circulate this rev"
+   },
+   {
+    "abs_pt": 48.61,
+    "dy": 48.61,
+    "size": 8.6,
+    "text": "304 line before the circular is released"
+   },
+   {
+    "abs_pt": 48.5,
+    "dy": 48.5,
+    "size": 8.6,
+    "text": "Internal note: do not circulate this rev"
+   },
+   {
+    "abs_pt": 48.38,
+    "dy": 48.38,
+    "size": 8.6,
+    "text": "304 line before the circular is released"
+   },
+   {
+    "abs_pt": 39.78,
+    "dy": -39.78,
+    "size": 7.4,
+    "text": "+4.9%"
+   },
+   {
+    "abs_pt": 18.31,
+    "dy": 18.31,
+    "size": 9.0,
+    "text": "The extraction of reading order from mul"
+   },
+   {
+    "abs_pt": 18.04,
+    "dy": 18.04,
+    "size": 9.0,
+    "text": "Contemporary engines segment the page in"
+   },
+   {
+    "abs_pt": 17.76,
+    "dy": 17.76,
+    "size": 9.0,
+    "text": "frequently wrong, and a single transposi"
+   },
+   {
+    "abs_pt": 12.97,
+    "dy": 12.97,
+    "size": 9.0,
+    "text": "The extraction of reading order from mul"
+   },
+   {
+    "abs_pt": 12.69,
+    "dy": 12.69,
+    "size": 9.0,
+    "text": "Contemporary engines segment the page in"
+   },
+   {
+    "abs_pt": 12.41,
+    "dy": 12.41,
+    "size": 9.0,
+    "text": "frequently wrong, and a single transposi"
+   }
+  ]
+ },
+ "engine": "6e8d25367905235e",
+ "checks": "410325-1796887796"
 }
