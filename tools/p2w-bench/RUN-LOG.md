@@ -203,3 +203,4 @@
 | 10 Dec 07:58 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 08:00 | classifier | slot claimed - classifier running |
 | 10 Dec 08:30 | fixer | attempt 01_stamp_rotated_15deg_upright -> lead |
+| 10 Dec 08:33 | fixer | slot FORCED released - see INCIDENTS.md for why |
