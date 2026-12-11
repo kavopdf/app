@@ -3455,3 +3455,63 @@ measured with 0 documents moved, or a row where `.txt failing` falls.
 Google clean 13 -> 13, docx open 155 -> 155, txt failing 11 -> 11. The Google drop is the re-measurement of
 the same 244 documents recorded above (216 scored against the previous row's 222), not documents getting
 worse.
+
+## 2026-12-11 12:08 IST, watchdog - nothing stopped; the .txt row is flat for a fifth day and the approach that failed is named
+
+**Nothing is stopped.** `health.py --stalled` exits 0. measure-google done 244 of 244 at 2.3 h, matrix done
+244 of 244 at 2.1 h, classify superseded at 1.7 h, fix moving with 1 attempt in 3 h at 0.0 h, txt moving at
+233 clean and 11 failing at 1.8 h. The 09:26 pass recorded measure-google at 0 of 244 after the engine
+moved; the :20 gverify slot has since re-measured the whole corpus, so that read was the reset it was
+described as and not a stall.
+
+**What this pass did not do, and could not.** This watchdog has no `cron` tool, so a paused or zombie cron
+cannot be moved by automation. The exact calls it would have made, ids read from HEALTH-BRIEF's table and
+never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, followed by HEALTH-BRIEF's table and this prompt because the id changes.
+That is a missing tool, not a decision for a person. Nothing was paused, resumed, deleted or recreated.
+
+**STEP 4 C refused, as designed.** `round.py --reopen` printed "refused: the phase is fix, not done - there
+is nothing to reopen." Phase fix, round 1 of 3.
+
+**STEP 4 D not applied.** `status.py` reads verdict IDLE: no fixer claim, the slot free, the claim 3 min old
+from the release at the head of this pass. No dead run holds the slot, so `--release-fixer --force` was not
+run and nothing was forced.
+
+**The flat columns, with the fixer's attempt count beside them.** `.docx open` is 155 on today's row against
+155 yesterday, and `.txt failing` is 11 against 11 - a fifth consecutive row at 11 (07, 08, 09, 10, 11 Dec),
+with 1 attempt in 3 h. The last fixer run kept nothing: 1 attempt, 0 kept, 0 partial, and it landed
+`probe-lo.py` and refuted the net-of-slack page-count arm on both legs. The fixer is live and the row is not
+moving.
+
+**The .txt class, decided here on the evidence because it is past 24 hours.** The previous pass named a probe
+- dump `PdfToWord.Result` for `script-tamil-01` and see whether the split is one Para with two `lineY`
+entries or two Paras - and recorded it as not yet run. **That premise is wrong and is corrected here:** the
+probe was run on 06 Dec and written up in
+`FINDINGS/INDIC-JOIN-IS-A-DOCX-REGRESSION-AND-THE-TXT-WELD-IS-REFUTED-06DEC-relay.md`. Welding the two Paras
+into one is correct in the .txt and wrong in the .docx: on `script-tamil-01`, engine `ebbffd9f8191d9ca`,
+share@5 on the LibreOffice leg went 4.04 -> 5.24, and reverting the `glyphText` guard while keeping the join
+made it 5.28, so the join is the whole damage. `regress.py --check` refused the patch with two docx
+regressions. The question is answered; it is a trade between the two formats, not a missing measurement.
+
+**So the decision is about approach, not about parking.** The class is not parked and `classpick.py
+--exhaust` was not run: the five script documents (`script-tamil-01`, `script-bengali-02`, `script-kannada-05`,
+`script-malayalam-06`, `script-telugu-03`) fail `t01_word_accuracy` with `t07_symbol_counts`, and the engine
+has a separate .txt emitter, `app/src/main/java/com/kavopdf/app/engine/TxtWriter.java`, which the refuted
+patch did not use. The approach that failed is welding in `PdfToWord.Result`, the one structure both writers
+read; the approach that replaces it is the same weld performed inside `TxtWriter.java` alone, so the .docx
+emission path is untouched and the docx gate has nothing to refuse. The fixer owns that file, not this pass.
+
+**What would overturn it:** a measurement showing the two fragments are already one Para in
+`PdfToWord.Result` (then there is nothing for `TxtWriter` to weld and the fault is upstream in the split),
+or a `TxtWriter`-only weld that moves `.txt failing` without moving docx share@5 on those five documents.
+Either result goes in FINDINGS/ and replaces this entry's approach, not its numbers.
+
+**Progress row.** Today's row already existed (appended by the pass at 09:26), so `progress.py` appended
+nothing and nothing was amended. Google measured 222 -> 216, Google clean 13 -> 13, docx open 155 -> 155,
+txt failing 11 -> 11.
