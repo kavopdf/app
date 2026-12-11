@@ -3581,3 +3581,45 @@ after its measurement, not at its claim. **The fix is in the instrument, not in 
 `round.py --claim-fixer` should write `fixer_last_beat` at the moment of the claim (it writes
 `fixer_started` and leaves the beat at the previous run's), so a claim with no beat is a real
 signature of a wedged run and not of a run that has not spoken yet.
+
+## 11 Dec 15:06 IST - watchdog: nothing stopped; no cron tool in this run; txt row flat
+
+**State.** health.py: measure-google moving, matrix done, classify waiting, fix moving, txt moving.
+round.py --phase: fix, round 1 of 3. No stage is stopped, so nothing needed moving.
+
+**No cron tool.** This watchdog run has no `cron` operation in its tool list, so STEP 3 and STEP 4 A/B
+cannot run: a paused cron, a stale next_fire_at, or a zombie run cannot be moved by automation from
+here. The calls it would have made, exactly:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<id from HEALTH-BRIEF's table>")
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")   # stale next_fire_at
+    cron(action="delete", cron_id="<id>"); cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # zombie
+
+This is a missing tool, not a decision for a person. Nothing is stopped today, so nothing was lost this
+pass; the exposure is that the next wedged or paused cron will sit until a run that has the tool.
+
+**Slot is live, not wedged.** ROUND.json: fixer_started 09:25:29 UTC (about ten minutes before this
+pass), fixer_last_beat 09:16:49 UTC. The beat is older than the claim, which is the instrument defect the
+14:52 entry above already names - --claim-fixer writes fixer_started and leaves the beat at the previous
+run's. So a beat older than the claim is not evidence of a dead run, and this pass did NOT release the
+slot. The 14:12 force-release of a live slot is the precedent against reading it that way.
+
+**Trend, amended.** Today's PROGRESS row was already written and disagreed with the live tables
+(docx_open stored 155 vs live 156, google stored 216 vs live 218 - and the stored row's txt and google
+fields were transposed). Amended with progress.py --amend, which rewrites today's row only; no past row
+was touched. Amended row: docx open 156 of 243, txt failing 11 of 244, google 218 clean 13.
+
+**txt failing is flat: 11 -> 11 against yesterday's row, with 6 fixer attempts in the last 3 h.** The txt
+stage is not stale - it was re-scored 1.7 h ago - so this is one day of no net .txt movement, not a
+stall over the threshold. Watch it: if the next two rows also read 11, the class the fixer is rotating
+through is not the one costing .txt documents, and classpick.py's ranking is what to look at first.
+
+**Google measured 222 -> 218 (-4).** gverify.py --report reads 243 records in the store, 217 ok and 26
+page_count_refused, so the count moves with re-measurement of documents that refuse a page count rather
+than with a lost store. Recorded as movement in the wrong direction to watch, not as a fault: nothing in
+the tool output shows a document leaving the corpus.
+
+**What would overturn this.** A health.py row reading stopped at its threshold; a ROUND.json
+fixer_started more than an hour old with the slot free; a cron whose newest run is running with
+ended_at null.
