@@ -118,3 +118,26 @@ costs 53 documents on the debt ratchet while clearing one Google refusal, and na
 baseline shift removes the fix. The next arm is the row (`w:trHeight hRule="exact"`), which is a new
 construct and a new measurement round, not a variant of these. The tree is at a known-good state:
 `regress.py --check` passes, the engine is reverted, and the corpus on disk is the HEAD engine's.
+
+## 12 Dec 2026, 00:45 IST - fixer slot 00:00 forced release, 0 document attempts
+
+**Why forced.** The release gate refused with "0 attempt(s); the release gate wants 3", and that
+refusal is correct: this run recorded no document attempt. It is forced rather than earned, and the
+number in the report says so.
+
+**Why there was no attempt.** STAGE A (both refusal counts above zero: Google 23, LibreOffice 7)
+permits only `[page-count]` rows. Four arms on that class were measured and refuted earlier the same
+day. The fifth candidate - `w:trHeight hRule="exact"` on the general table path, proposed in
+`FINDINGS/12DEC-THE-CELL-LINE-BOX-...` - was checked in the bytes before any code was written:
+`payslip-label-left-amount-right.docx` carries 18 `atLeast` declarations, and `atLeast` is deliberate
+(`DocxWriter.java:1417`, `:83`). Under `exact` a row whose declared height is the model's own sum
+clips what the renderer puts in it, so the arm trades a page count for lost text. It was not written
+and it was not recorded as an attempt, because a change nobody made is not an attempt.
+
+**What the slot did produce, committed and pushed.** `round.py` (three measured defects: the run
+clock dated by the write rather than the claim, the archive reading the record it had just written
+and so labelling every live run killed, and an agent ledger the release gate read that nothing
+maintained) and `pagecount.py` (the page-delta table STAGE A lacked). `regress.py --check` PASS on
+the full corpus; no engine file touched.
+
+**Evidence.** `FINDINGS/runcA-01-*`, `FINDINGS/pageA-01-*`, `/tmp/why-nothing-moved.md`.
