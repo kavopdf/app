@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 18_dB-02 | 18_displacement | B | is one construct behind 18_displacement/27_text_off_page/04_chars_miss | 14:37 | done 14:35 | running |  |
-| regrA-02 | regression:360_restaurant_menu | A | bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14 | 22:53 | measured: 41 pinned to accfd263 (2.16->14.14), 360 bracketed f6ab6874..33863086 (50.18 already at 33863086), lead 8fb4f503 | running |  |
 | regrA-03 | regression:price-list-2col-dense-right-aligned | A | which engine commit regressed price-list-2col-dense-right-aligned and  | 03:43 | 04:10 | running |  |
 | Expl-01 | Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea |  |  | 16:36 |  | running |  |
 | eq-dA-01 | eq-display-02 | A | which commit after 15 Nov moved 10_stamp_as_image | 19:55 | 19:40 | landed | FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | pageA-01 | pagec | A | the page-delta table and the budget arithmetic behind 23 Google refusa | 00:13 | done | running |  |
 | desiA-01 | design | A | is a Google line break a table row boundary or a paragraph boundary -  | 02:20 | 22:44 | running |  |
 | desiB-01 | design | B | same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538 | 02:20 | 22:44 | running |  |
+| ExplA-01 | Explore | A | inventory of the 23 Google page-count refusals from the store and the  | 03:31 | 02:20 | running |  |
+| geneA-01 | general-purpose | A | why Google breaks early on 341, 330, 401 - XML and export analysis | 03:31 | 03:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:58` attempt 2 on 36_embedded_subset_font -> reverted (0/12 moved)
-- `20:22` attempt 12 on 00_page_count -> reverted
 - `01:49` attempt 13 on 00_page_count -> kept (23/244 moved)
 - `01:54` attempt 14 on 00_page_count -> reverted (0/244 moved)
 - `03:07` agent deployed: general-purpose /  - 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:13` agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals
 - `02:20` agent deployed: design / A - is a Google line break a table row boundary or a paragraph boundary - byte-read 
 - `02:20` agent deployed: design / B - same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538-4544, w:p
+- `03:31` agent deployed: Explore / A - inventory of the 23 Google page-count refusals from the store and the built docx
+- `03:31` agent deployed: general-purpose / A - why Google breaks early on 341, 330, 401 - XML and export analysis
 
 ## Where the rest of the state lives
 

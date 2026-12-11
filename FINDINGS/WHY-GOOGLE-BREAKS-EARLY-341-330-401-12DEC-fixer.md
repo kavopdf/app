@@ -59,3 +59,34 @@ line-height rounding in `330` cannot be reproduced exactly from the XML (measure
 where the nominal `w:before`/`w:line` sums reach ≈448 pt), and for `401` the table's true bottom is
 unobservable because all six `w:tblBorders` are `w:val="none"` — which is why the `401` trigger is
 medium confidence and the experiment in step 1 is named rather than the fix asserted.
+
+## Addendum, same run: the trailing-paragraph arm for `401` is refuted, twice
+
+The section above names an anchor-only trailing paragraph as `401`'s page 2 and says the confirming
+experiment is one export. It was run, twice, and the answer is no:
+
+| arm | what changed | Google page count | Google page 1 ink | Google page 2 |
+|:--|:--|--:|:--|:--|
+| base | nothing | 2 | 61.7 .. 300.8 pt | EMPTY |
+| **+ a space in the trailing paragraph** | the paragraph now carries text | **2** | 74.0 .. 350.4 pt | **EMPTY** |
+| **trailing paragraph deleted outright** | the paragraph is gone | **2** | 74.0 .. 350.4 pt | **EMPTY** |
+
+The last two arms produce **byte-identical geometry**. Deleting the trailing paragraph and giving it a
+character change nothing at all, which means that paragraph is not what Google lays on page 2 — and an
+empty page 2 survives both.
+
+**What that leaves is the table.** The flow table ends at y 301.8 with ~293 pt of sheet still free, the
+break sits at the table's edge, and page 2 renders nothing because all six `w:tblBorders` are
+`w:val="none"` — an empty-looking sheet can still be a sheet of table rows. Read together with `341`
+and `330`, whose mechanisms are already row inflation (a `w:line="9" w:lineRule="exact"` cell box that
+Google does not honour, ≈8 pt a row), **all three of these refusals are one class: the table row is
+taller in Google than the engine declared, and the overflow lands on the next sheet.** For `401` the
+overflowing rows carry no text and no borders, which is why its page 2 looks empty.
+
+That makes the next measurement one, not three: **what does Google charge a cell line box written
+`w:line="9" w:lineRule="exact"`?** A one-row probe at seven heights, the way `GOOGLE_LINE_EM` was
+measured for flow lines. Until that number exists, the row-height arm is a hypothesis with three
+documents of support and no construct.
+
+Two arms are now closed and must not be re-run on this class: the flow `lineRule` construct (measured
+on all 23, above) and the trailing-anchor-paragraph account for `401` (measured twice, above).
