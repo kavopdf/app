@@ -1874,7 +1874,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -1885,9 +1885,14 @@
     "at": "2026-12-11 22:28",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:23",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T16:58Z",
+  "last_attempt": "2026-12-11T21:53Z",
   "state": "open"
  },
  "page-count:07_stamp_over_table": {
@@ -2032,7 +2037,7 @@
   "state": "open"
  },
  "page-count:360_restaurant_menu": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 11:12",
@@ -2059,10 +2064,16 @@
     "at": "2026-12-11 20:58",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T15:28Z",
-  "state": "open"
+  "last_attempt": "2026-12-11T21:54Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
   "attempts": 1,
@@ -2135,27 +2146,37 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 22:28",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:23",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T16:58Z",
+  "last_attempt": "2026-12-11T21:53Z",
   "state": "open"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 22:28",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:23",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T16:58Z",
+  "last_attempt": "2026-12-11T21:53Z",
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {

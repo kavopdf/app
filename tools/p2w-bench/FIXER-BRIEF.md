@@ -27,6 +27,31 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **12 DEC 02:55 — THE PROVEN CONSTRUCT WAS RUN ON ALL 23 REFUSALS THROUGH DRIVE AND IT IS NOT A
+> CORPUS-WIDE FIX. READ `FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-fixer.md`
+> BEFORE SPENDING A SINGLE UPLOAD ON THIS CLASS.**
+>
+> The 11 Dec relay's two blockers: the fingerprint one is **gone** (`engine_props()` mixes `P2W_PROPS`
+> into `engine_fingerprint()`), and the gate one is **moot** because the construct does not survive the
+> measurement. All 23 refused documents were converted three ways and pushed through Drive:
+>
+>     -Dp2w.lineRule=auto  -Dp2w.autoEm=1.18 :  10 cleared,  9 unchanged,  3 WORSE (12->14, 12->14, 13->19)
+>     -Dp2w.lineRule=autoflow -Dp2w.autoEm=1.18 : 406 cleared,  the rest unchanged or worse (041122 15)
+>     -Dp2w.lineRule=auto  -Dp2w.autoEm=1.28 :  identical to 1.18 on all three regressions - the
+>                                               face-ratio explanation is REFUTED
+>
+> The three regressions are the multi-sheet documents, and their extra pages are **not** height: the
+> `041122` export fills page 1 to 463 pt of 842, emits two EMPTY sheets, then resumes. That is a hard
+> page break landing in the wrong place on a document with 2,653 anchored drawings. **Do not apply the
+> construct to a multi-sheet source** - one sheet has no break to displace, and that is exactly where
+> the 10 wins are. `360_restaurant_menu`'s extra sheet is a **wrapped leader-dot line** (`Chicken Malai
+> Kebab` -> two lines), a width defect, not a line box; its page-count row is now 5/5 and skipped.
+>
+> Also measured and worth keeping: `320`, `363`, `390`, `59`, `77`, `bus-timetable`, `payslip`,
+> `price-list-2col`, `price-list-right`, `script-devanagari` all go to their source page count under
+> `auto`. Those ten are the evidence a scoped build must preserve.
+
+
 > **11 DEC 15:20 — THE CLASS HAS A MEASURED ROOT CAUSE AND A PROVEN CONSTRUCT. READ
 > `FINDINGS/THE-LINE-BOX-IS-1-18EM-IN-GOOGLE-11DEC-relay.md` BEFORE ANY OTHER PAGE-COUNT WORK.**
 >
