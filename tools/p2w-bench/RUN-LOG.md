@@ -1,5 +1,3 @@
-| 07 Dec 13:57 | fixer | slot claimed - fixer running |
-| 07 Dec 14:50 | fixer | attempt 18_displacement -> reverted (0/8 moved) |
 | 07 Dec 14:50 | fixer | attempt 18_displacement -> lead (0/1 moved) |
 | 07 Dec 14:51 | fixer | attempt 18_displacement -> reverted (0/1 moved) |
 | 07 Dec 14:52 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -200,3 +198,4 @@
 | 11 Dec 14:41 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 14:55 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 11 Dec 15:44 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 11 Dec 15:44 | classifier | slot claimed - classifier running |
