@@ -124,3 +124,20 @@ that file are the ones the writer emits inside cells, and the 06:38 cell `w:line
 `370_offer_letter` in Google at the cost of 24 LibreOffice documents. The next attempt on this class
 has to narrow that arm - scope it to a cell whose line box is what pushes the page over - rather than
 re-derive the foot gap.
+
+## Addendum 2, 11 Dec 07:48 - the cell line box is not the term for 363 either
+
+The 06:38 arm's mechanism (the cell's `w:line` is what Google charges and LibreOffice does not) was
+the next lead on `363_warranty_card`, whose eighteen `w:lineRule="auto"` paragraphs are the ones the
+writer emits for cells. Measured through Drive, engine `689aeca8027c0078`, one arm against the same
+control as above:
+
+    control                                            2 pages
+    the same bytes with all 18 auto line boxes set
+      to the hairline (w:line="13" lineRule="exact")   2 pages
+
+So neither the foot gap (addendum 1) nor the cell line box is what pushes this page over. What is
+left on it is the two tables' own row heights, which is a different measurement again - and the
+reason to say so here rather than guess: `370_offer_letter` responded to the cell line box and
+`363_warranty_card` does not, so the class is not one defect and the next attempt must say which
+document it is for and prove it on that document first.

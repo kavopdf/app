@@ -16,7 +16,7 @@ and the only row I may take is `[page-count]`.
 | Pending rows | 254 (`pending.py`), 45 blocked on a Google measurement |
 | Patches in hand | 2 - the tab-run arm (unlanded) and the gate fix (**landed**) |
 | Rows closed this run | **0** |
-| Attempts this run | **2** on `defect-group-big:page-count` (now 6/10), both refuted |
+| Attempts this run | **3** on `defect-group-big:page-count` (now 7/10), all refuted |
 
 All eight LibreOffice refusals are also Google refusals, so nothing hides behind the second gate.
 
@@ -52,15 +52,23 @@ advance and the line box are the same number; no Google-honoured control separat
 **2 pages**, the same bytes with the gap zeroed **2 pages**. The `300_prescription_rx` shape does not
 generalise.
 
+**Attempt 7 - the cell line box.** The 06:38 arm's mechanism (the cell's `w:line` is what Google
+charges) was the next lead on the same document, whose eighteen `w:lineRule="auto"` paragraphs are the
+ones the writer emits for cells. Measured the same way: control **2 pages**, all 18 auto line boxes
+set to the hairline **2 pages**. Two candidate terms eliminated on this document. Note for the next
+run: `370_offer_letter` did respond to the cell line box and `363` does not, so page-count is not one
+defect - name the document and prove the term on it before building.
+
 ## Where the next attempt belongs
 
 The nine refusals with **no** tab run: `300_prescription_rx`, `341_shipping_manifest`,
 `360_restaurant_menu`, `363_warranty_card`, `370_offer_letter`, `390_wide_data_appendix`,
 `401_trifold_brochure`, `80_gstin_pan_cin_ifsc_table`, `script-devanagari-heavy-08`. Several carry
 zero `w:lineRule="auto"` paragraphs, so the engine's own Google-height model says the page fits while
-Google answers with two sheets. On `363` what is left is the cell line box - and the 06:38 cell
-`w:line` arm cleared `370_offer_letter` in Google at the cost of 24 LibreOffice documents, so that arm
-has to be **narrowed**, not re-derived.
+Google answers with two sheets. On `363` both the foot gap and the cell line box are now measured
+not to be the term, so what is left is the two tables' own row heights. `370_offer_letter` did respond
+to the cell line box and `363` does not: the class is not one defect, so an attempt must name its
+document and prove the term on that document first.
 
 Written up in `tools/p2w-bench/FINDINGS/THE-TAB-RUN-CANNOT-BE-DECOUPLED-11DEC-fixer.md`, and the
 brief's page-count section now opens with the closure so no later run re-attempts it.
@@ -77,7 +85,7 @@ A delegated sub-agent does **not** get an isolated sandbox - it shares `/scratch
 number was read. Treat `/scratch/work/p2w` as shared state and re-verify the engine stamp first.
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:57 → running IST · 30 min**
+**11 Dec 2026 · slot 06:57 → running IST · 31 min**
 
 
 ## Clean count
@@ -100,7 +108,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -118,6 +126,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 |--:|:--|--:|:--|
 | 07:23 | **reverted** | 0/None | TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x ro |
 | 07:27 | **reverted** | 0/None | FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine ch |
+| 07:28 | **reverted** | 0/None | CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule="auto" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689a |
 
 ## Why nothing moved, in this run's own words
 
@@ -162,7 +171,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Measured | **10 min ago** |
+| Measured | **11 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -177,12 +186,12 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Slot window | 06:57 → running · 30 min |
+| Slot window | 06:57 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 62 |
+| Tool beats | 63 |
 | Longest silence | **8.1 min** — from 06:57:32, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 30 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **25 min of 31 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
