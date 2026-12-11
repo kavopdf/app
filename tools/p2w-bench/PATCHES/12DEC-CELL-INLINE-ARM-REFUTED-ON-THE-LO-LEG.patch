@@ -1,0 +1,84 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index ff506bae0..274cb535a 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -264,6 +264,34 @@ public final class DocxWriter {
+     private static boolean autoFlowLines() { return LINE_MODE != 0; }
+     private static boolean autoCellBoxes() { return LINE_MODE == 2; }
+ 
++    /**
++     * A CELL paragraph's {@code w:spacing}, in the construct the mode selects.
++     *
++     * <p>A cell that carries a SPACER paragraph must never take the auto construct: the spacer's
++     * pitch is one twip ({@code before=0 line=1}), and auto replaces that twip with a full line
++     * box - 1.15 em, 9.2 pt on an 8 pt run. Measured 11 Dec on {@code 300_prescription_rx}: the
++     * four spacer cells took the LibreOffice render from 1 page to 2, one footer line spilling,
++     * while the transform was applied to the page Google overruns. The rule is the one the whole
++     * arm rests on - never looser than the page drew - so where auto's own floor would fire, the
++     * page keeps the exact construct it had.
++     */
++    private static String spacingCell(int beforeTw, int lineTw, float size, boolean auto,
++                                      boolean pageFirst) {
++        if (auto) {
++            if (!"box".equals(System.getProperty("p2w.cellarm"))) {
++                // THE PITCH IN w:line, w:before AT ZERO: Google charges before + its own line box,
++                // so a pitch it never sees in before is a pitch it cannot charge twice. LibreOffice
++                // honours exact, so its advance is before' + line' = the pitch the page drew.
++                return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"0\""
++                        + " w:after=\"0\" w:line=\"" + (beforeTw + lineTw)
++                        + "\" w:lineRule=\"exact\"/>";
++            }
++            int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
++            if ((long) beforeTw + lineTw - boxTw < 0) auto = false;
++        }
++        return spacing(beforeTw, lineTw, size, auto, pageFirst);
++    }
++
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
+         if (!auto) {
+@@ -7732,6 +7760,9 @@ public final class DocxWriter {
+     }
+ 
+     private static void table(StringBuilder sb, PdfToWord.Table t, Ctx ctx) {
++        if (System.getProperty("p2w.debugTbl") != null)
++            System.err.println("TBL rows=" + t.rows.size() + " autoPage=" + ctx.autoPage
++                    + " squeeze=" + ctx.squeeze + " mode=" + LINE_MODE);
+         cenLine(ctx, "table");
+         traceLine(ctx, "table", Float.NaN, 0, 0, ctx.flowY, "top=" + t.top);
+         int cols = 0;
+@@ -9102,7 +9133,8 @@ public final class DocxWriter {
+                         stackTw += (q == 0 ? 0 : beforeTw) + boxTw;
+                         int pInset = Float.isNaN(cp.indentPt) ? insetTw
+                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
+-                        cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
++                        cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz,
++                                autoCellBoxes() || ctx.autoPage);
+                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
+                     }
+                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
+@@ -9118,7 +9150,8 @@ public final class DocxWriter {
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacingCell(cellBeforeTw, cellBoxTw, cellSz,
++                                autoCellBoxes() || ctx.autoPage, false));
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {
+@@ -9419,11 +9452,12 @@ public final class DocxWriter {
+      * text could carry exactly one of them.
+      */
+     private static void cellParaXml(StringBuilder inner, PdfToWord.Table.CellPara cp,
+-                                    int beforeTw, int boxTw, int insetTw, float cellSz) {
++                                    int beforeTw, int boxTw, int insetTw, float cellSz,
++                                    boolean auto) {
+         float sz = cp.size > 0f ? cp.size : cellSz;
+         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                 .append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false));
++                .append(spacingCell(beforeTw, boxTw, sz, auto, false));
+         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+         inner.append("</w:pPr>");
+         if (!cp.text.isEmpty()) {

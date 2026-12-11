@@ -6,30 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 10 Dec 17:44 | fixer | build-engine | engine built in 7s |
-| 10 Dec 17:45 | fixer | build-engine | started |
-| 10 Dec 17:45 | fixer | build-engine | engine built in 7s |
-| 10 Dec 17:48 | fixer | build-engine | started |
-| 10 Dec 17:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 10 Dec 17:49 | fixer | attempt | 00_page_count -> lead |
-| 10 Dec 17:58 | fixer | claim | fixer claimed the slot |
-| 10 Dec 18:29 | fixer | build-engine | started |
-| 10 Dec 18:29 | fixer | build-engine | engine unchanged, compile skipped |
-| 10 Dec 18:30 | fixer | build-engine | started |
-| 10 Dec 18:30 | fixer | build-engine | engine built in 8s |
-| 10 Dec 18:30 | fixer | build-engine | started |
-| 10 Dec 18:30 | fixer | build-engine | engine built in 7s |
-| 10 Dec 18:52 | fixer | build-engine | started |
-| 10 Dec 18:52 | fixer | build-engine | engine built in 8s |
-| 10 Dec 18:56 | fixer | claim | fixer claimed the slot |
-| 10 Dec 18:58 | fixer | attempt | 36_embedded_subset_font -> reverted (0/? moved) |
-| 10 Dec 18:58 | fixer | attempt | 36_embedded_subset_font -> reverted (0/12 moved) |
-| 10 Dec 19:20 | fixer | claim | fixer claimed the slot |
-| 10 Dec 19:21 | fixer | build-engine | started |
-| 10 Dec 19:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 10 Dec 19:27 | fixer | build-engine | started |
-| 10 Dec 19:27 | fixer | build-engine | engine built in 7s |
-| 10 Dec 19:28 | fixer | build-engine | started |
 | 10 Dec 19:29 | fixer | build-engine | started |
 | 10 Dec 19:29 | fixer | build-engine | started |
 | 10 Dec 19:29 | fixer | build-engine | engine built in 7s |
@@ -406,3 +382,27 @@
 | 11 Dec 22:26 | fixer | build-engine | started |
 | 11 Dec 22:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 11 Dec 22:29 | fixer | attempt | 00_page_count -> kept (3/? moved) |
+| 11 Dec 22:55 | fixer | claim | fixer claimed the slot |
+| 11 Dec 23:10 | fixer | build-engine | started |
+| 11 Dec 23:11 | fixer | build-engine | engine built in 11s |
+| 11 Dec 23:11 | fixer | build-engine | started |
+| 11 Dec 23:11 | fixer | build-engine | engine built in 9s |
+| 11 Dec 23:11 | fixer | build-engine | started |
+| 11 Dec 23:11 | fixer | build-engine | engine built in 7s |
+| 11 Dec 23:12 | fixer | build-engine | started |
+| 11 Dec 23:12 | fixer | build-engine | engine built in 8s |
+| 11 Dec 23:13 | fixer | build-engine | started |
+| 11 Dec 23:13 | fixer | build-engine | engine built in 7s |
+| 11 Dec 23:18 | fixer | build-engine | started |
+| 11 Dec 23:19 | fixer | build-engine | engine built in 7s |
+| 11 Dec 23:20 | fixer | build-engine | started |
+| 11 Dec 23:20 | fixer | build-engine | engine unchanged, compile skipped |
+| 11 Dec 23:25 | fixer | build-engine | started |
+| 11 Dec 23:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 11 Dec 23:29 | fixer | build-engine | started |
+| 11 Dec 23:29 | fixer | build-engine | engine unchanged, compile skipped |
+| 11 Dec 23:33 | fixer | build-engine | started |
+| 11 Dec 23:33 | fixer | build-engine | engine built in 7s |
+| 11 Dec 23:36 | fixer | attempt | page-count:320_balance_sheet_statutory -> reverted |
+| 11 Dec 23:37 | fixer | attempt | page-count:300_prescription_rx -> reverted |
+| 11 Dec 23:38 | fixer | commit-gate | started |

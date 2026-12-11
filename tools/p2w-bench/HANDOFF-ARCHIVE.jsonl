@@ -1154,3 +1154,5 @@
 {"_list": "notes", "_entry": {"at": "00:10", "text": "row1 360: rise pinned to 33863086 by 6-checkpoint bisect; attempt 2 on the cell-fill bound measured 24 better / 2 worse and was refused on 68+370 - reverted, finding committed. Next: bound at <=84 tw, then the residual 6.4-15.75 on 360 is a different construct."}}
 {"_list": "notes", "_entry": {"at": "00:21", "text": "attempt 1 on 360_restaurant_menu -> reverted (24/243 moved)"}}
 {"_list": "notes", "_entry": {"at": "03:43", "text": "agent deployed: regression:price-list-2col-dense-right-aligned / A - which engine commit regressed price-list-2col-dense-right-aligned and can a mini"}}
+{"_list": "notes", "_entry": {"at": "16:36", "text": "agent deployed: Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea /  - "}}
+{"_list": "notes", "_entry": {"at": "16:54", "text": "attempt 1 on 00_page_count -> kept (92/243 moved)"}}

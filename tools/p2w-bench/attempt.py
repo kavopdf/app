@@ -466,10 +466,41 @@ def compute(moved, total, ratchet=False, best_drop=None):
     return "partial"
 
 
+def pending_row_ids():
+    """The ids pending.py tells a run to pass as `--class`: `<kind>:<document>`.
+
+    WHY THIS EXISTS. pending.py prints, on every row,
+
+        id: page-count:320_balance_sheet_statutory   <- pass this to skip.py --attempt
+                                                        and attempt.py --class
+
+    and attempt.py refused that exact string with "not a class in benchmarks/DEFECT-CLASSES.md" -
+    measured 12 Dec on the three live page-count rows of the day (300_prescription_rx,
+    320_balance_sheet_statutory, 330_cad_drawing_sheet), all three of which pending.py hands out by
+    that id. The class files are keyed by DOCUMENT inside a class, and a page-count row has no class
+    at all, so the id the tool prints could never be written down: the ledger stayed empty for
+    exactly the rows HARD RULE 0 orders a run to work. `--force` does not help - it skips the
+    pending gate, not this name check.
+    """
+    ids = set()
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(HERE, "pending.py"), "--json"],
+                           capture_output=True, text=True, timeout=180)
+        for row in (json.loads(r.stdout or "{}").get("pending") or []):
+            k, w = str(row.get("kind") or ""), str(row.get("who") or "")
+            if k and w:
+                ids.add("%s:%s" % (k, w))
+    except Exception:
+        pass
+    return ids
+
+
 def add(args):
     name = args.cls.strip()
     known = known_classes()
-    if known and name not in known:
+    if known and name not in known and name not in pending_row_ids():
+        known = known | pending_row_ids()
         print("refused: %r is not a class in benchmarks/DEFECT-CLASSES.md." % name)
         print("The ledger is keyed by the exact name, so an attempt recorded under a name")
         print("that is not there writes against nothing and leaves the real class at zero.")
