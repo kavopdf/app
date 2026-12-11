@@ -5,6 +5,7 @@
 
 **11 Dec 2026 · slot 12:22 → 13:00 IST · 38 min**
 
+> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -27,7 +28,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.82%** — mean 6.71 → 14.76 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -94,7 +95,7 @@
 
 | | |
 |:--|:--|
-| Measured | **42 min ago** |
+| Measured | **43 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
