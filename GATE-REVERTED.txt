@@ -1,15 +1,15 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 09378116a attempt: page-count:320_balance_sheet_statutory -> reverted (None of None)
-date:   2026-12-11T18:12Z
+commit: 7d53730d7 engine: apply the one-sheet scope itself, so the branch is the build that was measured
+date:   2026-12-11T22:51Z
 
-  engine fingerprint : ab6f47250f4e826a
+  engine fingerprint : fe439596f89c2009
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on fd52b32025558764, the tree is 74266a60da187425
+  ENGINE CHANGED (docx): table measured on fd52b32025558764, the tree is e0e29243b748c5ee
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine fd52b32025558764, the tree is 74266a60da187425 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine fd52b32025558764, the tree is e0e29243b748c5ee - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
   google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.0 h older than the newest .java)
+               (244 rows on other engines or with no stamp; the newest is 0.4 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
@@ -26,7 +26,12 @@ date:   2026-12-11T18:12Z
   debt: JUSTIFIED  payslip-label-left-amount-right    10.47 -> 12.82   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt ratchet: 4 movement(s), every one justified in this commit - allowed
 
-  google-safe : no construct Google ignores has spread
+  325_demat_holdings_statement: w:before-any 81 now, the mark has 80 for this document
+  326_itr_computation: w:before-any 70 now, the mark has 69 for this document
+  333_datasheet_spec_tables: w:before-any 140 now, the mark has 139 for this document
+  381_incident_report_timeline: w:before-any 63 now, the mark has 62 for this document
+  403_crossword_puzzle: w:before-any 28 now, the mark has 27 for this document
+  bank-statement-horizontal-rules-only: w:before-any 57 now, the mark has 56 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
