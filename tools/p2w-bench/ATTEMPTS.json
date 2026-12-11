@@ -2024,6 +2024,35 @@
   "requeues": 0,
   "status": "OPEN"
  },
+ "page-count:341_shipping_manifest": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 04:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender i",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "656a096d9",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender ink 18->6); atLeast at the same 6.55pt grows to 14.20pt and loses nothing; exact above the floor is honoured to the twip and changes no pixel. Google's own values are all at or above the floor, so exact buys Google nothing it does not have. Row arm dead. FINDINGS/LO-TRHEIGHT-EXACT-IS-A-HARD-CLIP-AND-KILLS-THE-ROW-ARM-12DEC-fixer.md; probe in tools/p2w-bench/probe-trheight.py",
+  "reasons": [
+   "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender ink 18->6); atLeast at the same 6.55pt grows to 14.20pt and loses nothing; exact above the floor is honoured to the twip and changes no pixel. Google's own values are all at or above the floor, so exact buys Google nothing it does not have. Row arm dead. FINDINGS/LO-TRHEIGHT-EXACT-IS-A-HARD-CLIP-AND-KILLS-THE-ROW-ARM-12DEC-fixer.md; probe in tools/p2w-bench/probe-trheight.py"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:344_customs_declaration": {
   "attempts": 1,
   "history": [

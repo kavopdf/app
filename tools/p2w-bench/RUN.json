@@ -1,16 +1,13 @@
 {
- "agents": [
-  "ExplA-01",
-  "geneA-01"
- ],
- "attempts": 4,
+ "agents": [],
+ "attempts": 1,
  "class": "",
  "docs_improved": 0,
- "ended": "03:35",
- "ended_ts": 1797026709.5489223,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "02:58",
- "started_ts": 1797024526.6687245
+ "started": "03:57",
+ "started_ts": 1797028029.7014
 }
