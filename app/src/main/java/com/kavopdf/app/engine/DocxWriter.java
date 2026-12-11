@@ -265,52 +265,6 @@ public final class DocxWriter {
     private static boolean autoCellBoxes() { return LINE_MODE == 2; }
 
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
-    /**
-     * THE AUTO BOX IS ONLY RIGHT FOR A FACE WHOSE LINE HEIGHT IS THE ONE THE CONSTANT ASSUMES.
-     *
-     * <p>Under {@code w:lineRule="auto"} the reader lays its OWN single line height for the face it
-     * substitutes, so {@link #spacing} writes {@code before' = before + line - AUTO_LINE_EM*size}
-     * and the advance becomes {@code pitch + (r_face - AUTO_LINE_EM)*size}. The whole error is
-     * {@code r_face - 1.15}, once per line, and it accumulates down the sheet.
-     *
-     * <p>For the Latin faces the writer names, 1.15 is close (calibrate.py: 0.9583 Arial, 1.049
-     * Courier New, 1.170 Times, 1.223 Helvetica, 1.277 Liberation Serif) and the drift is a
-     * fraction of a point. For an Indic face it is not: measured 11 Dec on a corpus converted with
-     * {@code -Dp2w.lineRule=autoflow} and scored in LibreOffice, the six Indian-script documents
-     * went 1.69 -> 93.31, 6.39 -> 79.31, 8.47 -> 75.49, 3.67 -> 65.27, 5.29 -> 60.32 and
-     * 0.01 -> 8.85 share5, with text_recall 100 % and the page count unchanged - every line
-     * displaced, nothing lost. Rewriting one of them at r = 1.15 / 1.35 / 1.55 / 1.75 gives
-     * median_pt 11.04 / 7.68 / 1.44 / 6.24, a clean minimum at 1.55 - the line height
-     * NotoSerifDevanagari itself declares. A single constant cannot be 1.15 for DejaVu and 1.55
-     * for that face.
-     *
-     * <p>So the construct is scoped to the faces the constant describes. A face the engine has no
-     * measured ratio for keeps the exact box, which is what it has today - the change can only
-     * remove damage, never add it. When {@code calibrate.py} has measured the substitute faces the
-     * writer really uses, this test is replaced by the measurement and the scope opens.
-     */
-    private static final String[] NON_LATIN_FACES = {
-        "devanagari", "kannada", "telugu", "malayalam", "gujarati", "bengali", "tamil",
-        "gurmukhi", "oriya", "odia", "sinhala", "arabic", "hebrew", "thai", "khmer", "myanmar",
-        "tibetan", "lao", "ethiopic", "georgian", "armenian", "cjk", "hangul", "hiragana",
-        "katakana", "mongolian", "syriac", "thaana", "cherokee", "javanese", "balinese",
-    };
-
-    /** True when every face on this line is one the auto constant describes. */
-    private static boolean autoBoxFitsFaces(PdfToWord.Para p, float size) {
-        if (p == null) return true;
-        boolean any = false;
-        for (PdfToWord.Run r : p.runs) {
-            if (Math.abs(r.sizePt - size) > 0.6f) continue;
-            any = true;
-            String n = r.font == null ? "" : r.font.toLowerCase(java.util.Locale.ROOT);
-            for (String tag : NON_LATIN_FACES) {
-                if (n.contains(tag)) return false;
-            }
-        }
-        return any || true;
-    }
-
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
         if (!auto) {
             // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
@@ -5126,9 +5080,7 @@ public final class DocxWriter {
                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
                 .append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, size,
-                                (autoFlowLines() || ctx.autoPage) && autoBoxFitsFaces(p, size),
-                                ctx.newPage))
+                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage))
                 // A row is laid out by its tab stops, so it must not also be centred or pushed
                 // right: justification would move the first field off the indent the stops are
                 // measured from.
@@ -6054,9 +6006,7 @@ public final class DocxWriter {
         }
         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
         sb.append("<w:snapToGrid w:val=\"0\"/>")
-                .append(spacing(beforeTw, lineTw, b.size,
-                                (autoFlowLines() || ctx.autoPage) && autoBoxFitsFaces(p, b.size),
-                                ctx.newPage))
+                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
                 .append("<w:ind w:left=\"").append(pIndentTw)
                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
