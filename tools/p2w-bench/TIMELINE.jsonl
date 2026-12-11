@@ -11433,3 +11433,13 @@
 {"t": 1796981156.1426706, "ist": "14:55:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796981168.5744283, "ist": "14:56:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796981172.048552, "ist": "14:56:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796983534.7712274, "ist": "15:35:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983537.6768608, "ist": "15:35:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983540.423022, "ist": "15:35:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983543.2079442, "ist": "15:35:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983545.9333458, "ist": "15:35:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983774.7151728, "ist": "15:39:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796983777.6608768, "ist": "15:39:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796983777.7002838, "ist": "15:39:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983780.4923735, "ist": "15:39:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796983786.5214095, "ist": "15:39:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
