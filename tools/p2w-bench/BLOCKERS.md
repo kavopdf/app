@@ -3515,3 +3515,23 @@ Either result goes in FINDINGS/ and replaces this entry's approach, not its numb
 **Progress row.** Today's row already existed (appended by the pass at 09:26), so `progress.py` appended
 nothing and nothing was amended. Google measured 222 -> 216, Google clean 13 -> 13, docx open 155 -> 155,
 txt failing 11 -> 11.
+
+## 2026-12-11 13:03 IST - relay releases the fixer slot with --force, reason
+
+The slot was claimed at 12:22 IST (06:52 UTC) and re-stamped at 12:57 by `attempt.py` calling
+`claim()` when it recorded attempt 19, which reset `RUN.json`'s `started_ts` and pushed a fresh
+`claim: fixer takes the slot` commit. So the release check reads the slot as five minutes old and
+refuses, while the run is 41 minutes in and holds two attempts and one engine commit. Releasing with
+`--force` rather than leaving a slot that beats with no run behind it.
+
+What the run produced: `b54be9e01` (the foot-band nudge, `DocxWriter.java` +70), one document moved
+from `page_count_refused` to scored in Google (`301_lab_report_panel`, 2 pages -> 1, 44/47, measured
+through Drive on this build), the full corpus re-converted and 243 documents re-scored on the
+LibreOffice leg, `regress.py --check` PASS, two attempts recorded on `00_page_count` (19 kept, 20
+reverted).
+
+**The defect this exposed, for the next run:** `attempt.py` re-claims the slot as a side effect of
+recording an attempt, which rewrites `RUN.json`'s `started_ts` and makes the run's own slot window
+read from the wrong minute. `report.py` then prints "slot 12:57 -> running IST - 0 min" for a run that
+has been working since 12:22. The window is a number the report is checked against, so this is a
+measurement defect and not cosmetics.
