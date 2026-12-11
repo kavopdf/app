@@ -68,6 +68,25 @@ LibreOffice number alone.
 
 The one exempt document is `416_many_tiny_pages` in `EXEMPT.json`. 243 is the whole corpus.
 
+## 4b. The measurement must catch up before the next engine change
+
+A number is only true for the engine it was measured on. Every engine commit resets that clock, so
+an unmeasured tree means **no number about the corpus is true right now** - not the clean count, not
+the refusal count, not the pass rate. Verified 11 Dec: the store held 244 rows on `689aeca8027c0078`
+while the tree hashed `1ddd512a220023de`, so 0 of 244 carried a verdict on the engine in the tree,
+and the newest measurement was the previous night.
+
+    python3 tools/p2w-bench/gverify.py --report | head -4
+
+If that line says `0 of them measured on the engine in the tree`, then **re-measuring the corpus is
+the only work.** Do not change the engine again, do not open a new class, do not report a clean
+count as current. A run that lands a sixth engine change on an unmeasured tree has made the numbers
+wronger, not the documents better.
+
+The same rule one step down: **a change you land must be recorded in `ATTEMPTS.json` in the same
+run.** A kept commit with no kept record is a change the next run cannot see - it will read the
+class as parked and never find the work. That is work destroyed, not work done.
+
 ## 5. What you must NOT do
 
 This list exists because a pipeline that can be talked into anything is a pipeline nobody can trust.
