@@ -1,0 +1,58 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 2a6e49fe9..8d0ba9825 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1799,13 +1799,51 @@ public final class DocxWriter {
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            // ctx.cellGrowTw is what Google lays on top of each row's w:trHeight - every cell line
++            // costs it 1.18 em against the hairline the engine declared - and table() charges it
++            // per page. Read here, because the overrun test below never saw it.
++            int cellGrowTwSeen = ctx.cellGrowTw;
+             boolean autoRewrote = false;
+             int autoRewriteTw = 0;
+             // What this page's own sum is still short of Google's, in twips - charged below to
+             // the guard and to nothing else. 0 on every page that is not rewritten.
+             int autoScopeTw = 0;
+-            if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+-                    && writtenTw + googleExtraTwSeen > pageBudgetTw) {
++            // A PAGE THAT FITS ITS OWN FLOW AND IS PUSHED OVER BY ITS TABLE'S GROWTH ALONE PAYS
++            // THE OVERRUN OUT OF ITS OWN GAPS, AND ITS LINES ARE NOT TOUCHED AT ALL.
++            //
++            // The arm below rewrites such a page into the auto construct, and measured 11 Dec it
++            // clears the Google refusal it was built for (370_offer_letter 2 pages -> 1) at the
++            // cost of the rewrite's own line box on every other table page it fires on
++            // (76_devanagari_table 12.47 -> 58.83, script-devanagari-heavy-08 1.69 -> 93.31 in
++            // LibreOffice). Giving the SAME overrun up from the page's own gaps changes no line
++            // construct and no pitch: it moves one gap, by the overrun and no more.
++            boolean cellGrowOverrun = writtenTw + googleExtraTwSeen <= pageBudgetTw
++                    && cellGrowTwSeen >= FOOTER_SHAVE_MIN_TW
++                    && writtenTw + googleExtraTwSeen + cellGrowTwSeen > pageBudgetTw;
++            if (!autoFlowLines() && !ctx.autoPage && cellGrowOverrun) {
++                int overTw = writtenTw + googleExtraTwSeen + cellGrowTwSeen - pageBudgetTw;
++                // ALL OR NOTHING. A gap that pays PART of the overrun moves the page's ink and
++                // still leaves it refused, which is a document made worse for nothing. The page is
++                // written as it was unless the gaps hold the WHOLE of the overrun. Measured 11 Dec
++                // on 370_offer_letter: over 1379, the gaps hold 297, so that page is left alone -
++                // its lever is the line box, not a gap.
++                String asWritten = pg.toString();
++                int gaveTw = shaveLastGap(pg, overTw);
++                if (gaveTw < overTw) gaveTw += shaveFootRow(pg, overTw - gaveTw);
++                if (gaveTw < overTw && gaveTw > 0) gaveTw += shaveGapThatCanPay(pg, overTw - gaveTw);
++                if (gaveTw < overTw) {
++                    pg.setLength(0);
++                    pg.append(asWritten);
++                    gaveTw = 0;
++                }
++                if (System.getProperty("p2w.debugFlow") != null) {
++                    System.err.println("CELLGROWPAY over=" + overTw + " gave=" + gaveTw
++                            + " written=" + writtenTw + " extra=" + googleExtraTwSeen
++                            + " cellgrow=" + cellGrowTwSeen + " budget=" + pageBudgetTw);
++                }
++            }
++            if (!autoFlowLines() && !ctx.autoPage
++                    && ((googleExtraTwSeen > 0 && writtenTw + googleExtraTwSeen > pageBudgetTw))) {
+                 autoRewrote = true;
+                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                 ctx.shapeSeq = shapeMark;

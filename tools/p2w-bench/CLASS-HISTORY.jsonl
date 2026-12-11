@@ -567,3 +567,4 @@
 {"at": "2026-12-11 12:57", "attempt": 19, "class": "00_page_count", "outcome": "kept", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-11 12:58", "attempt": 20, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-11 13:30", "attempt": 21, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-11 13:52", "attempt": 2, "class": "360_restaurant_menu", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

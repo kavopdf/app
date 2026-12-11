@@ -199,3 +199,5 @@
 | 11 Dec 12:57 | fixer | slot claimed - fixer running |
 | 11 Dec 13:30 | fixer | attempt 00_page_count -> lead (0/244 moved) |
 | 11 Dec 13:43 | classifier | slot claimed - classifier running |
+| 11 Dec 13:12 | fixer | slot claimed - fixer running |
+| 11 Dec 13:52 | fixer | attempt 360_restaurant_menu -> lead (1/244 moved) |
