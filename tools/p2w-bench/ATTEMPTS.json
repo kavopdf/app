@@ -1,44 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 21,
+  "attempts": 22,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-08 20:12",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell fills its row only when the shortfall is Google's, not the page's slack"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "error",
-    "reason": "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages",
-    "total": null
-   },
-   {
-    "at": "2026-12-08 20:13",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell fills its row only when the shortfall is Google's, not the page's slack"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "error",
-    "reason": "approach 1: -Dp2w.lineRule=autoflow on 4 documents. Refuted - Google page count unchanged (10_stamp_as_image 2 of 2, 365_recipe_card 2 of 2) and the LO leg pays 5.90->15.76 and 9.45->45.15.",
-    "total": null
-   },
-   {
-    "at": "2026-12-08 20:13",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell fills its row only when the shortfall is Google's, not the page's slack"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "error",
-    "reason": "approach 2: -Dp2w.pitchinline=1, moving the pitch from w:before into w:line. Refuted on 10_stamp_as_image - LO's own baselines move -12.7pt (first) and -70.3pt (last), so it is not free on the LO leg.",
-    "total": null
-   },
    {
     "at": "2026-12-10 12:37",
     "changed": {
@@ -262,11 +226,23 @@
     "pending_moved": 1,
     "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 14:55",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a table page pays its own Google growth out of its own cell gaps, and no line box "
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot abso",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "b54be9e01",
-  "last_moved": 0,
+  "last_engine": "6600a0dab",
+  "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
@@ -290,10 +266,11 @@
    "reverted",
    "kept",
    "reverted",
-   "lead"
+   "lead",
+   "kept"
   ],
   "pending_moved": 1,
-  "reason": "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md",
+  "reason": "CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot absorb) pays that growth out of its own cell gaps, proportionally, all or nothing, no line box moved - the lever measured through Drive at 13:30 (94 gaps halved on 80_gstin, 2 pages -> 1). Scoped by cellGrowPinnedTw >= FOOTER_SHAVE_MIN_TW, the corpus-measured 1500-twip boundary the footer arms already use. 8 documents changed, 236 byte-identical. LO leg 243/243: regress.py --check PASS, 7 movements all justified. GOOGLE through Drive on all 8 changed: 80_gstin_pan_cin_ifsc_table REFUSED -> 35/42 scored, page count 1 of 1 - one refusal cleared; 406 and payslip still refused; 333 43/47 and 362 40/42 unchanged, same failures; 360 35/42 and eq-matrix 29/42 still 2 pages; Prakashan 25/47 at 15 pages. No document became refused that was not.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -315,7 +292,8 @@
    "cell w:line is what Google charges and LO does not (1.30 em measured): 370_offer_letter refusal CLEARED in Google (refused -> 45/47, one page), 300 40/47 -> 41/47, drift 114.1 -> 77.0; but LO proxy REGRESSION 24 documents worse (electricity-bill 28.83 -> 46.47, 370 8.58 -> 21.04), regress.py --check REFUSED, patch reverted to PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch. The LO-neutral claim was refuted by the 244-document re-measure: LO does not put the baseline at the foot of an exact box.",
    "FOOT-BAND NUDGE (301_lab_report_panel): a rewritten page whose own foot gap already paid something and which is still over the paper by <=400tw pays the remainder out of the nearest footer-scale gap (>=1500tw) walking back from the last paragraph. Google 2 pages -> 1, measured through Drive and collected (44/47, was page_count_refused); LO share5 0.02 -> 1.11; rank.py no regressions; regress.py --check PASS. Two scopes measured full-corpus: no ceiling cost 363_warranty_card 7.63->38.24 and academic-paper-ieee-2col 47.63->52.13; ceiling without the gave>0 test cost 302_radiology_report 1.75->7.83 on a document Google does not refuse.",
    "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap. Built, corpus converted, all 243 scored on the LibreOffice leg: 65 documents changed and 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col 47.63 -> 52.13, report-2col-table-spanning 42.37 -> 46.00. rank.py: REGRESSION. Reverted; the kept arm adds the 400-twip ceiling and the gave>0 test.",
-   "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md"
+   "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md",
+   "CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot absorb) pays that growth out of its own cell gaps, proportionally, all or nothing, no line box moved - the lever measured through Drive at 13:30 (94 gaps halved on 80_gstin, 2 pages -> 1). Scoped by cellGrowPinnedTw >= FOOTER_SHAVE_MIN_TW, the corpus-measured 1500-twip boundary the footer arms already use. 8 documents changed, 236 byte-identical. LO leg 243/243: regress.py --check PASS, 7 movements all justified. GOOGLE through Drive on all 8 changed: 80_gstin_pan_cin_ifsc_table REFUSED -> 35/42 scored, page count 1 of 1 - one refusal cleared; 406 and payslip still refused; 333 43/47 and 362 40/42 unchanged, same failures; 360 35/42 and eq-matrix 29/42 still 2 pages; Prakashan 25/47 at 15 pages. No document became refused that was not."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
