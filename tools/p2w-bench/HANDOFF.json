@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:43",
-   "text": "agent deployed: regression:price-list-2col-dense-right-aligned / A - which engine commit regressed price-list-2col-dense-right-aligned and can a mini"
-  },
-  {
    "at": "16:36",
    "text": "agent deployed: Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea /  - "
   },
@@ -614,6 +610,10 @@
   {
    "at": "17:21",
    "text": "attempt 24 on 00_page_count -> reverted"
+  },
+  {
+   "at": "22:29",
+   "text": "attempt 26 on 00_page_count -> kept"
   }
  ],
  "plan": "",

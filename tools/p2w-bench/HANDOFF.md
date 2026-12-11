@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:45` attempt 6 on 00_page_count -> reverted (4/6 moved)
 - `16:46` agent deployed: --role /  - 
 - `16:59` attempt 7 on 00_page_count -> reverted (0/2 moved)
 - `17:01` attempt 8 on 00_page_count -> reverted (0/5 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:52` attempt 2 on 360_restaurant_menu -> lead (1/244 moved)
 - `14:55` attempt 22 on 00_page_count -> kept (1/244 moved)
 - `17:21` attempt 24 on 00_page_count -> reverted
+- `22:29` attempt 26 on 00_page_count -> kept
 
 ## Where the rest of the state lives
 

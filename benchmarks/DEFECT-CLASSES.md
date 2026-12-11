@@ -14,11 +14,11 @@ outlier pixel dominates it.
 |---|---|---|---|
 | content-loss | content-missing-partly-replaced | 20 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 4 | 0 |
-| mixed | content-partly-lost-and-displaced | 12 | 2 |
+| mixed | content-partly-lost-and-displaced | 11 | 2 |
 | mixed | content-partly-lost | 2 | 0 |
 | displacement | content-present-wholly-displaced | 44 | 19 |
 | displacement | content-present-partly-displaced | 15 | 16 |
-| clean | single-element-far-out | 1 | 0 |
+| clean | single-element-far-out | 2 | 0 |
 | clean | none | 0 | 106 |
 
 `none` is `FIXED`: the document is below the 1 % bar and there is nothing to do on it.
@@ -35,7 +35,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 
 | # | document | problem | share5 | max_pt | worst_page | status | note |
 |---|---|---|---|---|---|---|---|
-| 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-partly-replaced | 100.00 | 818.40 | 9 | OPEN | - |
+| 1 | `Prakashan_Print_Fidelity_Handbook` | content-missing-partly-replaced | 68.53 | 276.48 | 9 | OPEN | - |
 | 2 | `69_two_col_legal_numbered_clauses` | content-missing-nothing-in-its-place | 2.53 | 12.48 | 1 | OPEN | - |
 | 3 | `392_statistical_console_output` | content-missing-nothing-in-its-place | 1.61 | 4.32 | 1 | OPEN | - |
 | 4 | `312_affidavit_stamp_paper` | content-partly-lost-and-displaced | 64.13 | 49.92 | 1 | OPEN | - |
@@ -89,7 +89,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 52 | `payslip-label-left-amount-right` | content-present-wholly-displaced | 12.82 | 5.28 | 1 | OPEN | - |
 | 53 | `table-with-rotated-header` | content-present-wholly-displaced | 0.12 | 3.36 | 1 | FIXED | no defect |
 | 54 | `35_four_typefaces_one_page` | content-present-wholly-displaced | 9.53 | 36.48 | 1 | OPEN | - |
-| 55 | `374_org_chart` | content-partly-lost-and-displaced | 15.51 | 71.52 | 1 | OPEN | - |
+| 55 | `374_org_chart` | content-present-wholly-displaced | 5.47 | 5.28 | 1 | OPEN | - |
 | 56 | `73_marksheet_subject_marks_grade` | content-present-wholly-displaced | 0.42 | 2.88 | 1 | FIXED | no defect |
 | 57 | `80_gstin_pan_cin_ifsc_table` | content-present-wholly-displaced | 9.20 | 13.44 | 1 | OPEN | - |
 | 58 | `417_rotate180_and_mirrored` | content-present-wholly-displaced | 5.50 | 5.76 | 2 | OPEN | - |
@@ -140,7 +140,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 103 | `78_mixed_english_devanagari_line` | content-missing-partly-replaced | 68.11 | 79.20 | 1 | OPEN | - |
 | 104 | `27_two_column_left_short_txtpos` | content-present-wholly-displaced | 12.55 | 8.64 | 1 | OPEN | - |
 | 105 | `balance-sheet-two-columns-of-figures` | content-present-partly-displaced | 2.32 | 6.24 | 1 | OPEN | - |
-| 106 | `52_one_cm_margin_wide_body` | content-present-partly-displaced | 0.00 | 2.88 | 1 | FIXED | no defect |
+| 106 | `52_one_cm_margin_wide_body` | content-present-partly-displaced | 0.01 | 2.88 | 1 | FIXED | no defect |
 | 107 | `326_itr_computation` | content-present-partly-displaced | 4.61 | 16.80 | 1 | OPEN | - |
 | 108 | `table-with-merged-cells` | content-present-partly-displaced | 0.72 | 11.04 | 1 | FIXED | no defect |
 | 109 | `365_recipe_card` | content-present-wholly-displaced | 14.75 | 6.24 | 1 | OPEN | - |
@@ -151,8 +151,8 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 114 | `gst-invoice-3line-items` | content-present-wholly-displaced | 13.19 | 11.52 | 1 | OPEN | - |
 | 115 | `306_clinical_protocol_synopsis` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 116 | `375_attendance_register` | content-present-partly-displaced | 2.03 | 7.20 | 1 | FIXED | no defect |
-| 117 | `370_offer_letter` | content-present-wholly-displaced | 8.58 | 31.20 | 1 | OPEN | - |
-| 118 | `344_customs_declaration` | none | 0.98 | 49.92 | 1 | FIXED | no defect |
+| 117 | `370_offer_letter` | single-element-far-out | 6.14 | 31.20 | 1 | OPEN | - |
+| 118 | `344_customs_declaration` | none | 2.07 | 49.92 | 1 | FIXED | no defect |
 | 119 | `04_stamp_180deg_upside_down` | none | 3.28 | 5.28 | 1 | FIXED | no defect |
 | 120 | `34_monospace_document` | none | 51.54 | 46.56 | 1 | FIXED | no defect |
 | 121 | `29_dot_leaders_txtpos` | none | 0.00 | 2.40 | 1 | FIXED | no defect |

@@ -1,34 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 23,
+  "attempts": 25,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-10 16:45",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "scoped auto line box: pay the mixed-size deficit from the LAST gap only"
-    },
-    "completed": 4,
-    "moved": 4,
-    "outcome": "reverted",
-    "reason": "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_dev",
-    "total": 6
-   },
-   {
-    "at": "2026-12-10 11:27",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "engine: tab separator run carries the row's own size (reverted in 04fd26cbf)"
-    },
-    "completed": 0,
-    "moved": 10,
-    "outcome": "reverted",
-    "reason": "TAB SEPARATOR RUN CARRIED NO rPr. A run with no rPr takes docDefaults (sz=22, 11pt) and a line box is sized by its TALLEST run, so every tabbed flow line was laid 1.15em x (11pt - row size) taller than the row's own type - one sign per line, accumulating down the page until the footer the engine placed at the page foot spilled onto a second sheet. Proven with a probe rendered through Google Docs (six identical paragraphs per arm, 9pt type, w:line=240 auto, before=233tw): bare <w:tab/> run 23.15pt pitch, no tab at all 22.00pt (the pitch the page drew), and 23.15pt again in Arial and in DejaVu Sans - face-independent, so it is the default SIZE and not a substituted face's metric. Three earlier hypotheses were measured and refuted with probes of their own: docGrid linePitch=360 (removed entirely, no change), lineRule=exact not implemented (it is - laid = max(exact, 1.15 x size)), and Google's auto line height not being 1.15em (it is exactly that at 7,8,9,10,11,12,14,16,20pt). MEASURED ON THE WHOLE CORPUS THROUGH GOOGLE, 244 of 244: page-count refusals 57 -> 47, ten documents 2 pages -> 1 (17_three_column_widths_txtpos, 21_form_labels_x60_values_x300_txtpos, 301_lab_report_panel, 343_air_waybill, 351_omr_answer_sheet, 48_form_coloured_border_coloured_values, bank-statement-horizontal-rules-only, boq-horizontal-rules-only, delivery-challan, question-paper-marks-right-margin), none newly refused. BUT it cost four documents one or two of Google's 42 checks: 28_value_overflows_cell_txtpos 39->37, 305_vaccination_certificate 38->37, 373_leave_application_form 45->44, 71_invoice_space_aligned_no_rules 41->40 - and regress.py --check refuses a commit that makes a document worse in Google. Narrowed once and measured: keeping the space at the document default and sizing only the tab run restores all four AND loses all ten page-count fixes (the height and the x are coupled through that one run), so the narrow form is a no-op. Reverted; main unchanged. NEXT RUNG: gate the sized ru",
-    "total": 244
-   },
    {
     "at": "2026-12-10 17:01",
     "changed": {
@@ -238,10 +212,34 @@
     "outcome": "reverted",
     "reason": "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 ",
     "total": null
+   },
+   {
+    "at": "2026-12-11 17:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a table page pays its own Google growth out of its own cell gaps, and no line box "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Meas",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 20:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "Revert \"engine: the auto line box is scoped to the faces its constant describes - 2 LO ref"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "lead",
+    "reason": "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewr",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "a461ea39e",
+  "last_engine": "d54dcf12b",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
@@ -268,10 +266,12 @@
    "reverted",
    "lead",
    "kept",
-   "reverted"
+   "reverted",
+   "reverted",
+   "lead"
   ],
   "pending_moved": 1,
-  "reason": "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine.",
+  "reason": "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewrites document.xml on 99 of 244 documents and the Google leg cannot be re-measured in a slot - see FINDINGS/11DEC-THE-FLOORED-AUTO-BOX",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -295,7 +295,9 @@
    "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap. Built, corpus converted, all 243 scored on the LibreOffice leg: 65 documents changed and 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col 47.63 -> 52.13, report-2col-table-spanning 42.37 -> 46.00. rank.py: REGRESSION. Reverted; the kept arm adds the 400-twip ceiling and the gave>0 test.",
    "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md",
    "CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot absorb) pays that growth out of its own cell gaps, proportionally, all or nothing, no line box moved - the lever measured through Drive at 13:30 (94 gaps halved on 80_gstin, 2 pages -> 1). Scoped by cellGrowPinnedTw >= FOOTER_SHAVE_MIN_TW, the corpus-measured 1500-twip boundary the footer arms already use. 8 documents changed, 236 byte-identical. LO leg 243/243: regress.py --check PASS, 7 movements all justified. GOOGLE through Drive on all 8 changed: 80_gstin_pan_cin_ifsc_table REFUSED -> 35/42 scored, page count 1 of 1 - one refusal cleared; 406 and payslip still refused; 333 43/47 and 362 40/42 unchanged, same failures; 360 35/42 and eq-matrix 29/42 still 2 pages; Prakashan 25/47 at 15 pages. No document became refused that was not.",
-   "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine."
+   "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine.",
+   "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Measured through Drive: still 2 pages of 1; the shave reached the bytes (last body gap 3767 -> 2446 twips) and Google still broke the page. Residue on this landscape sheet ~1680 twips, above the 1531 the constant records. Gate PASS, 5 debt movements all page-count class, no Google refusal cleared - reverted.",
+   "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewrites document.xml on 99 of 244 documents and the Google leg cannot be re-measured in a slot - see FINDINGS/11DEC-THE-FLOORED-AUTO-BOX"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -1853,21 +1855,37 @@
   "state": "open"
  },
  "page-count:01_stamp_rotated_15deg_upright": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-10 22:29",
     "outcome": "reverted",
     "reason": "footer-part arm on the document the relay proved it on: LibreOffice share5 4.05 -> 4.05 identical, Google refused -> 1 page at 36/42. Closes the refusal, but built over the corpus the same transform f"
+   },
+   {
+    "at": "2026-12-11 18:45",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-10T16:58Z",
+  "last_attempt": "2026-12-11T13:15Z",
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 1,
-  "history": [],
-  "last_attempt": "2026-12-10T01:11Z",
+  "attempts": 3,
+  "history": [
+   {
+    "at": "2026-12-11 18:45",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-11 22:28",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T16:58Z",
   "state": "open"
  },
  "page-count:07_stamp_over_table": {
@@ -1907,8 +1925,32 @@
   "last_attempt": "2026-12-10 22:35",
   "state": "open"
  },
- "page-count:360_restaurant_menu": {
+ "page-count:300_prescription_rx": {
   "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
+ "page-count:344_customs_declaration": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T15:28Z",
+  "state": "open"
+ },
+ "page-count:360_restaurant_menu": {
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 11:12",
@@ -1920,9 +1962,82 @@
     "outcome": "reverted",
     "reason": "net-of-slack cell growth + a page-count trigger, measured on both legs. ARM A (net charge + trigger): 370_offer_letter 8.58->6.14 (best drop), script-devanagari-heavy-08 1.69 unchanged (charge 1729->0), 324_loan_amortisation_schedule 0.00 unchanged; but 76_devanagari_table 12.47->58.83 (+46.36) and 360_restaurant_menu 43.78->52.24 (+8.46) refute it. 76 and 370 read 406 and 434 twips over the same 16836 budget - the model cannot separate a page Google breaks from one it does not. ARM B (net charge alone, no trigger): changes 37 of 244 documents and worsens 10 of them, worst purchase-order 18.44->51.42, boq-tender 2.01->31.51, form16-part-b 3.74->29.32, because cellGrowTw is also the autoScopeTw reserve. Engine reverted to 1ddd512a220023de, corpus re-converted and verified 0 of 244 differ from the pre-attempt snapshot. Patch kept: FINDINGS/11DEC-NET-OF-SLACK-PLUS-CELLGROW-TRIGGER-refuted.patch",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 18:45",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-11 19:24",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T06:34Z",
+  "last_attempt": "2026-12-11T15:28Z",
+  "state": "open"
+ },
+ "page-count:363_warranty_card": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
+ "page-count:370_offer_letter": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-11 19:24",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T15:28Z",
+  "state": "open"
+ },
+ "page-count:52_one_cm_margin_wide_body": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T15:28Z",
+  "state": "open"
+ },
+ "page-count:76_devanagari_table": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
  "page-count:80_gstin_pan_cin_ifsc_table": {
@@ -1935,6 +2050,66 @@
    }
   ],
   "last_attempt": "2026-12-11T09:08Z",
+  "state": "open"
+ },
+ "page-count:Account_Opening_Form_Fillable_filled": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 22:28",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T16:58Z",
+  "state": "open"
+ },
+ "page-count:Prakashan_Print_Fidelity_Handbook": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 22:28",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T16:58Z",
+  "state": "open"
+ },
+ "page-count:bus-timetable-station-left-times-right": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
+ "page-count:payslip-label-left-amount-right": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:24",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:54Z",
+  "state": "open"
+ },
+ "page-count:price-list-right-aligned-amounts": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
