@@ -12942,3 +12942,11 @@
 {"t": 1797001365.383838, "ist": "20:32:45", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (6 in this pass)"}
 {"t": 1797001377.845581, "ist": "20:32:57", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)"}
 {"t": 1797001462.0899217, "ist": "20:34:22", "ev": "beat", "d": "patch landed: regress PASS on full corpus; now measuring the 26 Google refusals on the new engine through Drive"}
+{"t": 1797002916.1878994, "ist": "20:58:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797002919.2277038, "ist": "20:58:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797002922.07549, "ist": "20:58:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797002924.9813025, "ist": "20:58:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797002927.8616333, "ist": "20:58:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797002932.8096876, "ist": "20:58:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797002945.417292, "ist": "20:59:05", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797002948.871895, "ist": "20:59:08", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

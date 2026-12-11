@@ -1932,8 +1932,20 @@
   "last_attempt": "2026-12-11T13:55Z",
   "state": "open"
  },
+ "page-count:344_customs_declaration": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T15:28Z",
+  "state": "open"
+ },
  "page-count:360_restaurant_menu": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 11:12",
@@ -1955,9 +1967,14 @@
     "at": "2026-12-11 19:24",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T13:54Z",
+  "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
  "page-count:363_warranty_card": {
@@ -1973,27 +1990,49 @@
   "state": "open"
  },
  "page-count:370_offer_letter": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:24",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T13:54Z",
+  "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
  "page-count:52_one_cm_margin_wide_body": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T13:55Z",
+  "last_attempt": "2026-12-11T15:28Z",
+  "state": "open"
+ },
+ "page-count:76_devanagari_table": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 20:58",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
  "page-count:80_gstin_pan_cin_ifsc_table": {
