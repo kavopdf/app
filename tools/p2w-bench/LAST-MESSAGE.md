@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 01:58 → running IST · 22 min**
+**12 Dec 2026 · slot 01:58 → 02:21 IST · 22 min**
 
 ## Stage A, and the two numbers that decide it
 
@@ -41,16 +41,7 @@ The measurement basis is sound, so the 23 is a number about the bytes on disk.
 
 | | |
 |:--|:--|
-| Measured | **1.0 h ago** |
-| Scored | **244** of 244 |
-| Clean - every applicable check passes | **233** (95.5%) |
-| Failing at least one check | **11** |
-| Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 6 documents |
-
-| | |
-|:--|:--|
-| Measured | **54 min ago** |
+| Measured | **1.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -67,12 +58,12 @@ rebuild. That is a `.txt` content defect and it is not touched by anything this 
 
 | | |
 |:--|:--|
-| Slot window | 01:58 → running · 22 min |
+| Slot window | 01:58 → 02:21 · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
+| Tool beats | 23 |
 | Longest silence | **10.9 min** — from 02:09:40, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 22 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **21 min of 22 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,12 +71,8 @@ rebuild. That is a `.txt` content defect and it is not touched by anything this 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#####################` |
-
-| | |
-|:--|:--|
-| Slot window | 01:58 → running · 14 min |
 
 The window understates the run: the sandbox was up at 20:25 UTC and this report is written past
 22:00 UTC. That is the open finding `RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still
