@@ -2,7 +2,7 @@
  "name": "06_rect_paid_stamp_red_transparent",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-11T17:08:03",
+ "at": "2026-12-11T17:11:50",
  "passed": 36,
  "total": 42,
  "failed": [
@@ -276,6 +276,6 @@
    }
   ]
  },
- "engine": "95951e6db636a513",
+ "engine": "fd52b32025558764",
  "checks": "410325-1797008179"
 }

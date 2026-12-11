@@ -2,7 +2,7 @@
  "name": "balance-sheet-and-profit-loss",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-11T17:03:11",
+ "at": "2026-12-11T17:11:41",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -282,6 +282,6 @@
    }
   ]
  },
- "engine": "95951e6db636a513",
+ "engine": "fd52b32025558764",
  "checks": "410325-1797008179"
 }

@@ -2,7 +2,7 @@
  "name": "academic-paper-ieee-2col-abstract",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-11T17:03:08",
+ "at": "2026-12-11T17:11:39",
  "passed": 39,
  "total": 47,
  "failed": [
@@ -288,6 +288,6 @@
    }
   ]
  },
- "engine": "95951e6db636a513",
+ "engine": "fd52b32025558764",
  "checks": "410325-1797008179"
 }
