@@ -954,7 +954,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "360_restaurant_menu": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -968,19 +968,33 @@
     "outcome": "reverted",
     "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --",
     "total": 243
+   },
+   {
+    "at": "2026-12-11 13:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the foot band's own gap pays a page that is over by under two lines"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "CELL-GROWTH PAID FROM THE PAGE'S OWN GAPS, all-or-nothing, no construct change, no pitch change: payslip-label-left-amount-right 2 pages -> 1 in Google measured through Drive (360 itself still 2 pages",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "9bd8886f",
-  "last_moved": 24,
-  "last_moved_from": "proxy",
-  "last_total": 243,
+  "last_engine": "b54be9e01",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7.",
+  "reason": "CELL-GROWTH PAID FROM THE PAGE'S OWN GAPS, all-or-nothing, no construct change, no pitch change: payslip-label-left-amount-right 2 pages -> 1 in Google measured through Drive (360 itself still 2 pages); whole corpus 1 doc worse (payslip, debt-justified as a page-count doc); gate refuses on 4 documents whose .docx is byte-identical to HEAD's (zip wall clock only) - FINDINGS/11DEC-ONE-GOOGLE-REFUSAL-CLEARED-BY-A-GAP-AND-THE-GATE-REFUSES-ON-UNCHANGED-BYTES-relay.md",
   "reasons": [
-   "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7."
+   "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7.",
+   "CELL-GROWTH PAID FROM THE PAGE'S OWN GAPS, all-or-nothing, no construct change, no pitch change: payslip-label-left-amount-right 2 pages -> 1 in Google measured through Drive (360 itself still 2 pages); whole corpus 1 doc worse (payslip, debt-justified as a page-count doc); gate refuses on 4 documents whose .docx is byte-identical to HEAD's (zip wall clock only) - FINDINGS/11DEC-ONE-GOOGLE-REFUSAL-CLEARED-BY-A-GAP-AND-THE-GATE-REFUSES-ON-UNCHANGED-BYTES-relay.md"
   ],
   "requeues": 0,
   "status": "OPEN"
