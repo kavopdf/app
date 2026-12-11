@@ -95,6 +95,16 @@ def _jvm_props():
         return []
     return [t for t in raw.split() if t.startswith("-D")]
 
+
+def _props_key():
+    """The same string regress.py:engine_props() returns, so the stamp and the table agree.
+
+    Duplicated rather than imported: corpus-convert.py is run as a script and does not put
+    tools/p2w-bench on sys.path. If the two ever disagree the gate refuses a correct table, so the
+    rule is written once here in the same three tokens.
+    """
+    return " ".join(_jvm_props())
+
 PDF_DIRS = (
     # corpus-fetch.sh unpacks here, and every other tool in this directory reads it here
     # (gverify.py, stage.py, benchmarks/census.py). This tool alone still looked in CORP/, so a pod
@@ -226,7 +236,15 @@ DOCX_EXCLUDES = ("TxtWriter.java",)
 
 
 def engine_sources(fmt="docx"):
-    """A hash of the ENGINE SOURCES - the same quantity regress.py:engine_fingerprint(fmt) uses.
+    """A hash of the ENGINE SOURCES AND THE LAYOUT FLAGS - the same quantity
+    regress.py:engine_fingerprint(fmt) uses.
+
+    THE FLAG IS PART OF THE ENGINE. It was not: this hashed the .java and nothing else, so a corpus
+    converted with `P2W_PROPS="-Dp2w.lineRule=autoflow"` keyed its cache exactly like the default
+    build - the cache read WARM, `--ensure` did nothing, and the rows it scored described code that
+    was never run. regress.py:engine_props() is the one definition; this must agree with it or the
+    stamp and the table disagree and the gate refuses a correct table. Mixed in only when a flag is
+    present, so the default build keeps its id.
 
     WHY NOT THE COMMIT. This used to key the cache on `git rev-parse HEAD`, so EVERY commit moved the
     key: a commit that only adds a FINDINGS file, or a claim, or a report, made all 213 .docx stale and
@@ -250,6 +268,10 @@ def engine_sources(fmt="docx"):
         h.update(name.encode())
         with open(os.path.join(d, name), "rb") as f:
             h.update(f.read())
+    props = _props_key()
+    if props:
+        h.update(b"\x00p2w-props\x00")
+        h.update(props.encode())
     return h.hexdigest()[:16]
 
 

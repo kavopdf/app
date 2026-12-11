@@ -129,8 +129,33 @@ DOCX_EXCLUDES = ("TxtWriter.java",)
 TXT_EXCLUDES = ("DocxWriter.java",)
 
 
+def engine_props(fmt=None):
+    """The -D flags the conversion JVM was actually given, as a stable string.
+
+    THE FLAG WAS INVISIBLE TO THE FINGERPRINT, SO A MEASUREMENT COULD SAY "THIS ENGINE" AND
+    DESCRIBE ANOTHER ONE. engine_fingerprint() hashed the .java sources and nothing else. The engine
+    carries switches that change how a page is laid out and that are passed at CONVERSION time, not
+    compiled in - `-Dp2w.lineRule=auto|autoflow` (DocxWriter.LINE_MODE), `-Dp2w.pitchinline=1`,
+    `-Dp2w.autoEm=`, `-Dp2w.fitreserve=`. A corpus converted with one of those stamped itself with
+    the same 16 hex as the default build, so the store described a document it had never seen.
+
+    Measured 11 Dec: the relay run found the auto construct clears 3 of 3 refusals through Drive and
+    could not record it, naming this function as the first of two blockers
+    (FINDINGS/THE-LINE-BOX-IS-1-18EM-IN-GOOGLE-11DEC-relay.md, "the flag is invisible to the engine
+    fingerprint"). corpus-convert.py:engine_sources() keys the .docx cache on the same quantity and
+    carried the same defect, so it is fixed there too.
+
+    EMPTY PROPS DO NOT MOVE THE HASH. The suffix is mixed in only when a flag is present, so the
+    default build keeps its id (docx 318146e030145fdf) and no table is invalidated by this change.
+    A build WITH a flag gets a different id, which is the whole point: the rows it writes cannot be
+    mistaken for the default engine's.
+    """
+    raw = os.environ.get("P2W_PROPS", "").strip()
+    return " ".join(sorted(t for t in raw.split() if t.startswith("-D")))
+
+
 def engine_fingerprint(fmt=None):
-    """A hash of the engine sources, so a table can say which engine produced it."""
+    """A hash of the engine sources AND the layout flags it was converted with."""
     h = hashlib.sha256()
     if not os.path.isdir(ENGINE_DIR):
         return "NO-ENGINE-DIR"
@@ -144,6 +169,10 @@ def engine_fingerprint(fmt=None):
         h.update(name.encode())
         with open(os.path.join(ENGINE_DIR, name), "rb") as f:
             h.update(f.read())
+    props = engine_props(fmt)
+    if props:
+        h.update(b"\x00p2w-props\x00")
+        h.update(props.encode())
     return h.hexdigest()[:16]
 
 
