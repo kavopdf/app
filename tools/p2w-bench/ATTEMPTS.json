@@ -1889,7 +1889,7 @@
    {
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
-    "reason": ""
+    "reason": "Auto line box on all 23 Google refusals: this one goes 12 -> 14 pages under -Dp2w.lineRule=auto, 15 under autoflow, and 14 again at autoEm=1.28. Refuted: it is the multi-sheet documents that the construct displaces, and the export shows page 1 filled to 463pt of 842 then two EMPTY sheets - a hard break landing wrong, not a height overrun."
    }
   ],
   "last_attempt": "2026-12-11T21:53Z",
@@ -2068,7 +2068,7 @@
    {
     "at": "2026-12-12 03:24",
     "outcome": "reverted",
-    "reason": ""
+    "reason": "Closed by proof, not by a patch: 2 pages before and 2 after under auto, autoflow and autoEm=1.28, and the export shows Google WRAPS the leader-dot lines (Chicken Malai Kebab laid as two lines, 17 source lines -> 18 Google lines). A width defect; no lineRule change can fix it. Row now 5/5."
    }
   ],
   "last_attempt": "2026-12-11T21:54Z",
@@ -2156,7 +2156,7 @@
    {
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
-    "reason": ""
+    "reason": "12 -> 14 pages under auto, 15 under autoflow. Refuted; same empty-sheet mechanism as 041122."
    }
   ],
   "last_attempt": "2026-12-11T21:53Z",
@@ -2173,7 +2173,7 @@
    {
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
-    "reason": ""
+    "reason": "13 -> 19 pages under auto and under autoflow, unchanged at autoEm=1.28. Refuted with a measured before/after page count from a real Google export."
    }
   ],
   "last_attempt": "2026-12-11T21:53Z",

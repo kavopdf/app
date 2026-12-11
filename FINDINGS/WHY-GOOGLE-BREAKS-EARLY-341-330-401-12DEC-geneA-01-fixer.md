@@ -3,7 +3,7 @@
 **12 Dec 2026, fixer run. XML and exported-render analysis of the three single-sheet refusals that the
 auto line box did not clear and that break with most of the sheet unused.**
 
-Context: `FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-fixer.md` measured all 23 Google
+Context: `FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-ExplA-01-fixer.md` measured all 23 Google
 page-count refusals. These three are not in the ten that cleared, and their exports show Google
 breaking early rather than running long — which is why no `lineRule` change moved them.
 

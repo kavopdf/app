@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 02:58 → running IST · 35 min**
+**12 Dec 2026 · slot 02:58 → 03:35 IST · 36 min**
 
 
 ## Which stage, and the two numbers that decide it
@@ -61,8 +61,8 @@ page-count row is now closed at 5/5 with that proof.
 **What landed:** three findings and two dated blocks in `FIXER-BRIEF.md`, so the next run does not
 spend 43 uploads re-measuring any of it. Commits `140467935`, `2e44d4269`, `f7cd8321d`, `7aae41ab9`,
 `6fab9f64c`:
-`FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-fixer.md`,
-`FINDINGS/WHY-GOOGLE-BREAKS-EARLY-341-330-401-12DEC-fixer.md`,
+`FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-ExplA-01-fixer.md`,
+`FINDINGS/WHY-GOOGLE-BREAKS-EARLY-341-330-401-12DEC-geneA-01-fixer.md`,
 `FINDINGS/GOOGLE-IGNORES-W-LINE-IN-A-CELL-BUT-HONOURS-TRHEIGHT-12DEC-fixer.md`.
 
 ## Rows closed, attempts made
@@ -110,7 +110,7 @@ count, not about any one document.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries geneA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
@@ -127,24 +127,38 @@ count, not about any one document.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:23 | **reverted** | None/None |  |
-| 03:23 | **reverted** | None/None |  |
-| 03:23 | **reverted** | None/None |  |
-| 03:24 | **reverted** | None/None |  |
+| 03:23 | **reverted** | None/None | Auto line box on all 23 Google refusals: this one goes 12 -> 14 pages under -Dp2w.lineRule=auto, 15 under autoflow, and 14 again at autoEm=1.28. Refuted: it is the multi-sheet documents that the construct displaces, and the export shows page 1 filled to 463pt of 842 then two EMPTY sheets - a hard br |
+| 03:23 | **reverted** | None/None | 12 -> 14 pages under auto, 15 under autoflow. Refuted; same empty-sheet mechanism as 041122. |
+| 03:23 | **reverted** | None/None | 13 -> 19 pages under auto and under autoflow, unchanged at autoEm=1.28. Refuted with a measured before/after page count from a real Google export. |
+| 03:24 | **reverted** | None/None | Closed by proof, not by a patch: 2 pages before and 2 after under auto, autoflow and autoEm=1.28, and the export shows Google WRAPS the leader-dot lines (Chicken Malai Kebab laid as two lines, 17 source lines -> 18 Google lines). A width defect; no lineRule change can fix it. Row now 5/5. |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+No document became clean, and no refusal count moved in the store, because the only change that would
+have moved it - the auto line box on all 23 refusals - makes three documents 2 to 6 pages longer, and
+"no document gets worse" outranks a refusal count. That is the whole reason: not a blocked tool, not a
+missing permission, not a clock.
+
+What the run bought instead is the negative result that has been costing every previous run its slot,
+plus one positive measurement. The construct the 11 Dec relay reported as proven on three documents
+does clear 10 of 23; it does not survive the three multi-sheet documents; its failure is not the face
+ratio, and it is not one gap at the foot of a page. It must be scoped to one sheet. And the three
+refusals that break early are one class - table row inflation - whose lever is `w:trHeight`, which
+Google honours and the engine does not write. That is a decision taken on 43 Google renders instead of
+on three, and it is committed, so the next run starts from the lever rather than from the same
+three-document probe.
 
 ### The run before this one said
 
+>
+>
 >
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **18 min ago** |
+| Measured | **19 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -162,12 +176,12 @@ count, not about any one document.
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → running · 35 min |
+| Slot window | 02:58 → 03:35 · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 57 |
 | Longest silence | **16.4 min** — from 03:03:14, after `stage A: page-count refusals; checking toolchain` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **26 min of 33 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 36 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -180,7 +194,7 @@ count, not about any one document.
 | measure or build - a conversion, screen or compile writes no beacon | **16 min** | `############` |
 | other - not attributed to a tool | **4 min** | `###` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 - `stage A: page-count refusals; checking toolchain`
 - `measuring auto line-box on 23 refusals; 10 clear, 3 regress; testing autoEm hypothesis`

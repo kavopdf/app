@@ -2,7 +2,7 @@
 
 **12 Dec 2026, fixer run. Two probes, ten rows, one upload each, measured off the exported PDF.**
 
-`FINDINGS/WHY-GOOGLE-BREAKS-EARLY-341-330-401-12DEC-fixer.md` narrowed three refusals to one question:
+`FINDINGS/WHY-GOOGLE-BREAKS-EARLY-341-330-401-12DEC-geneA-01-fixer.md` narrowed three refusals to one question:
 the engine declares a cell line box of 0.45 pt (`w:line="9" w:lineRule="exact"`) and Google lays the row
 at 16.28 pt instead of 13.0 pt — ≈8 pt a row, which is what runs `341`'s table off the sheet, hides six
 of `330`'s rows, and leaves `401` with an empty second sheet. This is that number, measured directly.
