@@ -9,17 +9,20 @@ cause.
 
 ## Measured, in this run, on this tree
 
-    claim   --claim-fixer           03:57 IST    fixer_started = 1797028029.70
-    ...     25 min of work, two commits, a push refused (non-fast-forward)
-    pull    git pull --rebase       04:37 IST    (the mandatory refresh)
-    beacon  round.py --heartbeat    04:37 IST    "no fixer claim held by this sandbox"
-    claim   --claim-fixer           04:38 IST    fixer_started = 1797028683.32
-    clock   runclock.py                          "claimed 22:38 / elapsed 2 min"
+    run start                      22:24 UTC    (03:54 IST, the platform's own stamp)
+    claim   --claim-fixer          22:27 UTC    fixer_started = 1797028029.70
+    ...    13 min of work, two commits, a push refused (non-fast-forward)
+    pull    git pull --rebase      22:36 UTC    (the mandatory refresh)
+    beacon  round.py --heartbeat   22:37 UTC    "no fixer claim held by this sandbox"
+    claim   --claim-fixer          22:38 UTC    fixer_started = 1797028683.32
+    clock   runclock.py                         "claimed 22:38 / elapsed 2 min"
 
-`runclock.py` printed **2 minutes** for a run that had been working for **115**. The 60-minute
-report checkpoint is computed from that stamp, so a run that refreshes its tree - which every run is
-told to do - restarts its own clock before it can ever reach the checkpoint. It is not that the runs
-are short; it is that the clock that decides when to write the report keeps being reset.
+`runclock.py` printed **2 minutes** for a run that was **14** minutes old, and it put the claim
+**11 minutes late**. The 60-minute report checkpoint is computed from that stamp, so a run that
+refreshes its tree - which every run is told to do - moves its own start forward by however long it
+had already worked. At 11 minutes in a 14-minute-old run the loss is already most of the run; for a
+long run that pulls twice it is the same defect at a larger size, and the checkpoint is computed from
+the wrong number either way.
 
 ## The cause, quoted
 
