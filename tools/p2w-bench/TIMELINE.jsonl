@@ -11411,3 +11411,16 @@
 {"t": 1796980293.9695191, "ist": "14:41:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796980299.6882126, "ist": "14:41:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796980303.1574464, "ist": "14:41:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796980216.8928006, "ist": "14:40:16", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (2 in this pass)"}
+{"t": 1796980218.725045, "ist": "14:40:18", "ev": "beat", "d": "p2w.py: scoring 360_restaurant_menu (4 in this pass)"}
+{"t": 1796980220.4531388, "ist": "14:40:20", "ev": "beat", "d": "p2w.py: scoring 406_passport_mrz_page (6 in this pass)"}
+{"t": 1796980222.2731898, "ist": "14:40:22", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (8 in this pass)"}
+{"t": 1796980224.071717, "ist": "14:40:24", "ev": "beat", "d": "p2w.py: scoring eq-matrix-05 (10 in this pass)"}
+{"t": 1796980225.9194863, "ist": "14:40:25", "ev": "beat", "d": "p2w.py: scoring script-devanagari-heavy-08 (12 in this pass)"}
+{"t": 1796980242.7323415, "ist": "14:40:42", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (2 in this pass)"}
+{"t": 1796980602.8827105, "ist": "14:46:42", "ev": "beat", "d": "p2w.py: scoring 344_customs_declaration (2 in this pass)"}
+{"t": 1796980604.6234884, "ist": "14:46:44", "ev": "beat", "d": "p2w.py: scoring 374_org_chart (4 in this pass)"}
+{"t": 1796980606.4353302, "ist": "14:46:46", "ev": "beat", "d": "p2w.py: scoring 76_devanagari_table (6 in this pass)"}
+{"t": 1796980609.7394288, "ist": "14:46:49", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (8 in this pass)"}
+{"t": 1796981082.3329577, "ist": "14:54:42", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796981114.3612237, "ist": "14:55:14", "ev": "beat", "d": "attempt.py: recording an attempt"}

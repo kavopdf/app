@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-11T07:25:15",
- "engine": "a0c4ca550+b85e81b968",
+ "ran_at": "2026-12-11T09:20:26",
+ "engine": "b54be9e01+b9ef15d65d",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,24 +22,50 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
-  "improvements": [],
+  "regressions": [
+   {
+    "document": "payslip-label-left-amount-right",
+    "was": 4.44,
+    "now": 12.82,
+    "delta": 8.38
+   }
+  ],
+  "improvements": [
+   {
+    "document": "360_restaurant_menu",
+    "was": 43.78,
+    "now": 34.45,
+    "delta": -9.33
+   }
+  ],
   "within_noise": [
    {
-    "document": "301_lab_report_panel",
-    "was": 0.02,
-    "now": 1.11,
-    "delta": 1.09
+    "document": "80_gstin_pan_cin_ifsc_table",
+    "was": 5.41,
+    "now": 9.2,
+    "delta": 3.79
+   },
+   {
+    "document": "406_passport_mrz_page",
+    "was": 2.03,
+    "now": 3.88,
+    "delta": 1.85
+   },
+   {
+    "document": "eq-matrix-05",
+    "was": 23.67,
+    "now": 22.26,
+    "delta": -1.41
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
+ "verdict": "REGRESSION: 1 document(s) worse than baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine e513d5ae864272c7 == tree e513d5ae864272c7"
+  "corpus stamp engine 318146e030145fdf == tree 318146e030145fdf"
  ]
 }

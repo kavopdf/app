@@ -991,6 +991,71 @@ public final class DocxWriter {
     }
 
     /**
+     * Pay a table page's Google growth out of ITS OWN cell gaps, proportionally, or not at all.
+     *
+     * <p>WHY NOT {@link #shaveGapThatCanPay}. That function refuses every gap with
+     * {@code tableDepthAt() > 0}, on the 11 Dec measurement that moving a mid-page line costs a
+     * document its LibreOffice match without changing a page count. That measurement was taken on
+     * pages whose overrun was NOT the table's own growth. On a page whose content IS the table the
+     * cell gaps are the page's height: measured 11 Dec on {@code 80_gstin_pan_cin_ifsc_table}, the
+     * page carries 94 {@code w:before} inside its table, 15078 twips of them, in rows written
+     * {@code hRule="atLeast"} at 280-320 twips. Every one of those gaps halved (753.9 pt of
+     * space-before, nothing else touched) and the same .docx, uploaded and exported through Drive,
+     * came back as ONE page with its last ink at 669.5 pt of 842.
+     *
+     * <p>PROPORTIONAL, because the arm that was measured was proportional - every gap x 0.5 - and
+     * because a page laid out by the source's own geometry must lose its height evenly rather than
+     * by emptying one gap and leaving the rest.
+     *
+     * <p>ALL OR NOTHING. A page that pays 80 % of its growth still runs onto the second sheet, and
+     * then the bytes have moved for nothing. The cuts are decided in full before one byte is
+     * written; a plan that cannot pay the whole of it returns 0 with the page untouched.
+     *
+     * @return the twips actually given up, or 0 if the page's own cell gaps cannot pay it all.
+     */
+    private static int shaveTableGaps(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        java.util.List<int[]> hits = new java.util.ArrayList<>();
+        int total = 0;
+        while (m.find()) {
+            int at = m.start(1);
+            if (tableDepthAt(pg, at) <= 0) continue;
+            int val = Integer.parseInt(m.group(1));
+            if (val <= 0) continue;
+            hits.add(new int[]{at, val});
+            total += val;
+        }
+        if (hits.isEmpty() || total < wantTw) return 0;
+        int[] cut = new int[hits.size()];
+        int left = wantTw;
+        for (int i = 0; i < hits.size(); i++) {
+            cut[i] = (int) Math.round((double) wantTw * hits.get(i)[1] / total);
+            if (cut[i] > hits.get(i)[1]) cut[i] = hits.get(i)[1];
+            if (cut[i] < 0) cut[i] = 0;
+            left -= cut[i];
+        }
+        // The rounding residue goes to the last gap that still has room, so the sum is exactly
+        // wantTw and the same page always writes the same bytes.
+        for (int i = hits.size() - 1; i >= 0 && left != 0; i--) {
+            int room = hits.get(i)[1] - cut[i];
+            int take = Math.min(room, left);
+            cut[i] += take;
+            left -= take;
+        }
+        if (left != 0) return 0;
+        // Back to front, so an earlier replacement cannot move a later offset.
+        for (int i = hits.size() - 1; i >= 0; i--) {
+            if (cut[i] == 0) continue;
+            int at = hits.get(i)[0];
+            int val = hits.get(i)[1];
+            pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - cut[i]));
+        }
+        return wantTw;
+    }
+
+    /**
      * Give up {@code wantTw} of the NEAREST gap, walking back from the page's last paragraph, that
      * can hold the whole of it - and nothing at all when no gap can.
      *
@@ -1176,6 +1241,7 @@ public final class DocxWriter {
         ctx.flowTw = 0;
         ctx.googleExtraTw = 0;
         ctx.cellGrowTw = 0;
+        ctx.cellGrowPinnedTw = 0;
         ctx.newPage = true;
         ctx.lastBaseline = -1f;
         ctx.lastLinePt = 0f;
@@ -1345,6 +1411,18 @@ public final class DocxWriter {
          * on a page the break test had already decided to rewrite.
          */
         int cellGrowTw;
+        /**
+         * The part of {@link #cellGrowTw} that a row's own w:trHeight cannot absorb.
+         *
+         * <p>A row is written hRule="atLeast", so a taller line inside it only advances the
+         * page when the content is already taller than the row's own height. This is that
+         * amount, and it is kept APART from cellGrowTw on purpose: the footer arms that are
+         * already landed read cellGrowTw and were measured against it (07_stamp_over_table
+         * gives back 1701 twips out of its foot row), so the new arm below may not change what
+         * they see. Measured 11 Dec: on 324_loan_amortisation_schedule this is 0 where
+         * cellGrowTw is 6191, and on 07_stamp_over_table it is 258 where cellGrowTw is 1701.
+         */
+        int cellGrowPinnedTw;
         /**
          * Write THIS PAGE in the auto construct, because its flow overruns the paper in Google
          * while the writer's own model says it fits.
@@ -1707,6 +1785,8 @@ public final class DocxWriter {
             ctx.flowTw = 0;
             ctx.googleExtraTw = 0;
             ctx.cellGrowTw = 0;
+            ctx.cellGrowPinnedTw = 0;
+        ctx.cellGrowPinnedTw = 0;
             ctx.budgetTw = (int) Math.max(1L, Math.round(ph * TWIPS_PER_PT) - PAGE_ROUNDING_TW);
             // pageFits is the measurement; hasColumnBands was a proxy for it and it over-fired.
             // A form page has vertical gutters between its field columns, so the column pass
@@ -1799,6 +1879,46 @@ public final class DocxWriter {
             // clears it is not touched - not one byte - and only a page that is refused today,
             // and therefore scores nothing, is written differently.
             int googleExtraTwSeen = ctx.googleExtraTw;
+            // A TABLE PAGE PAYS ITS GOOGLE GROWTH OUT OF ITS OWN CELL GAPS, AND NO LINE BOX MOVES.
+            //
+            // The rewrite below re-lays every line box on the page. That is the right arm for a
+            // page the FLOW overruns and the wrong one for a page whose content IS a table: it
+            // re-lays lines the page drew correctly, and a page Google already renders at its
+            // source count pays for a defect it does not have (measured 11 Dec: the auto box on
+            // this charge took script-devanagari-heavy-08 from 1.70 to 93.31 on the LO leg).
+            //
+            // THE CHARGE IS cellGrowPinnedTw, NOT cellGrowTw: the part of the growth a row's own
+            // hRule="atLeast" height cannot absorb. Measured on 324_loan_amortisation_schedule,
+            // 246 rows, where cellGrowTw invents 6191 twips and the pinned growth is 0 - and
+            // Google renders that document at its source page count.
+            //
+            // SCOPED THREE TIMES, so no page that fits today is touched by a byte: it must be a
+            // table page; the flow alone must NOT cross the budget (that page belongs to the
+            // rewrite below); and the page must cross it WITH the pinned growth, which the gaps
+            // must then hold in full.
+            int cellPinnedTw = ctx.cellGrowPinnedTw;
+            int cellPaidTw = 0;
+            // AND THE GROWTH MUST BE WORTH THE MOVE. FOOTER_SHAVE_MIN_TW is the corpus-measured
+            // boundary the footer arms already use (10 Dec: over 81 documents the only two that
+            // PASS every Google check and got worse were the two with the smallest growth, 984
+            // and 1148 twips; every document that gained was at 1872 or more). Measured again
+            // 11 Dec on this arm: 325_demat_holdings_statement carries 888 twips and moving its
+            // gaps costs it 0.53 -> 0.93 on the LibreOffice leg for a page Google already
+            // renders at its source count.
+            if (!autoFlowLines() && !ctx.autoPage && cellPinnedTw >= FOOTER_SHAVE_MIN_TW
+                    && writtenTw + googleExtraTwSeen <= pageBudgetTw
+                    && writtenTw + googleExtraTwSeen + cellPinnedTw > pageBudgetTw) {
+                cellPaidTw = shaveTableGaps(pg, cellPinnedTw);
+                if (cellPaidTw > 0) {
+                    writtenTw -= cellPaidTw;
+                    ctx.flowTw -= cellPaidTw;
+                }
+                if (System.getProperty("p2w.debugFlow") != null) {
+                    System.err.println("CELLGAP grow=" + cellPinnedTw + " paid=" + cellPaidTw
+                            + " written=" + writtenTw + " extra=" + googleExtraTwSeen
+                            + " budget=" + pageBudgetTw);
+                }
+            }
             boolean autoRewrote = false;
             int autoRewriteTw = 0;
             // What this page's own sum is still short of Google's, in twips - charged below to
@@ -1822,6 +1942,9 @@ public final class DocxWriter {
                 ctx.flowTw = 0;
                 ctx.googleExtraTw = 0;
                 ctx.cellGrowTw = 0;
+                ctx.cellGrowPinnedTw = 0;
+            ctx.cellGrowPinnedTw = 0;
+        ctx.cellGrowPinnedTw = 0;
                 ctx.lastBaseline = -1f;
                 ctx.lastLinePt = 0f;
                 ctx.flowY = -1f;
@@ -1946,6 +2069,9 @@ public final class DocxWriter {
                 }
                 ctx.googleExtraTw = 0;
                 ctx.cellGrowTw = 0;
+                ctx.cellGrowPinnedTw = 0;
+            ctx.cellGrowPinnedTw = 0;
+        ctx.cellGrowPinnedTw = 0;
                 ctx.budgetTw = pageBudgetTw;
                 ctx.autoPage = false;
                 if (System.getProperty("p2w.debugFlow") != null) {
@@ -2027,6 +2153,10 @@ public final class DocxWriter {
                     ctx.flowTw = 0;
                     ctx.googleExtraTw = 0;
                     ctx.cellGrowTw = 0;
+                    ctx.cellGrowPinnedTw = 0;
+                ctx.cellGrowPinnedTw = 0;
+            ctx.cellGrowPinnedTw = 0;
+        ctx.cellGrowPinnedTw = 0;
                     ctx.lastBaseline = -1f;
                     ctx.lastLinePt = 0f;
                     ctx.flowY = -1f;
@@ -8106,6 +8236,11 @@ public final class DocxWriter {
             // a cell's flow. Summing the row's cells would charge a five-column table five times
             // its own growth.
             int rowGrowTw = 0;
+            // What this row's tallest cell occupies, and how much taller Google lays it. The row
+            // is hRule="atLeast", so the taller line only advances the page when the content
+            // already fills the row - see cellGrowPinnedTw.
+            int rowContentTw = 0;
+            int rowPinnedExcessTw = 0;
             // This row's own pitch. A ruled table's rule lies inside the row's box, so it comes
             // off here exactly as it comes off the average above.
             int rowTwHere = rowTw;
@@ -8884,6 +9019,8 @@ public final class DocxWriter {
                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
                     }
                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
+                    rowContentTw = Math.max(rowContentTw, stackTw);
+                    rowPinnedExcessTw = Math.max(rowPinnedExcessTw, cellGrowTw);
                     if (r == keepRows - 1) {
                         lastRowContentTw = Math.max(lastRowContentTw, stackTw);
                     }
@@ -8989,8 +9126,11 @@ public final class DocxWriter {
                     lastRowContentTw = Math.max(lastRowContentTw,
                             cellBeforeTw + lines * cellBoxTw);
                 }
-                rowGrowTw = Math.max(rowGrowTw,
-                        Math.max(1, cell.split("\n", -1).length) * googleLineExcessTw(cellSz));
+                int cellLines = Math.max(1, cell.split("\n", -1).length);
+                int cellExcessTw = cellLines * googleLineExcessTw(cellSz);
+                rowGrowTw = Math.max(rowGrowTw, cellExcessTw);
+                rowContentTw = Math.max(rowContentTw, cellBeforeTw + cellLines * cellBoxTw);
+                rowPinnedExcessTw = Math.max(rowPinnedExcessTw, cellExcessTw);
                 c += span;
             }
             if (r == keepRows - 1) {
@@ -9001,6 +9141,12 @@ public final class DocxWriter {
             // Google height honest, and during the scoped rewrite it is the growth the rewrite
             // has to give back out of the footer's gap (see the rewrite at :1449).
             ctx.cellGrowTw += rowGrowTw;
+            // The same growth, less whatever the row's own trHeight already covers. See
+            // cellGrowPinnedTw: the new arm below reads this, the landed footer arms keep
+            // reading cellGrowTw.
+            ctx.cellGrowPinnedTw += Math.max(0,
+                    Math.max(rowHeightTw, rowContentTw + rowPinnedExcessTw)
+                            - Math.max(rowHeightTw, rowContentTw));
             inner.append("</w:tr>");
         }
         inner.append("</w:tbl>");
