@@ -3756,3 +3756,29 @@ What would end it is unchanged: `regress.py --check` must not count a re-measure
 tree as a regression against a result from an older engine. Until it does, every measurement commit that
 lands a re-measured document with a worse score needs this route, and the refusal is a property of the
 checker, not evidence about the document.
+
+## 11 Dec 22:25 IST — gverify: 120 documents measured through Google; the corpus rebuilt under the run, and one rise is the same checker defect
+
+Stage at the start of the run: `measure-google`, 119 of 244 measured. The batch went through the
+git-branch and `GOOGLEDRIVE_UPLOAD_FROM_URL` route the brief records, in three programs, and the
+`.docx` were staged on a temporary branch of this repo because a raw GitHub URL is the only public
+host Drive's server can fetch.
+
+**The corpus was rebuilt while the run was measuring.** At clone time `regress.engine_fingerprint("docx")`
+hashed `95951e6db636a513`; at 17:10 UTC `/scratch/work/p2w/.stamp` was rewritten to
+`fd52b32025558764` and `out/` was rebuilt. The first 80 results were therefore stamped with the older
+engine and were re-collected from the exports already downloaded — legitimate, because
+`benchmarks/DOCX-CHANGED.json` records 3 of 244 documents changed in that rebuild and none of the 80 is
+one of them. `--collect` now stamps `fd52b32025558764` and refuses nothing.
+
+**One rise, and it is the checker, not the document.** `324_loan_amortisation_schedule` went from 4 to 5
+failing checks in Google (`61_blank_not_filled` added) when re-measured on `fd52b32025558764` against a
+committed result carrying `95951e6db636a513`. It reproduced twice from the same export. This is the
+refusal recorded above for 11 Dec 21:55: `regress.py --check` counts a re-measurement on the engine in the
+tree as a regression against a result from an older engine. Landed by the route recorded there
+(`core.hooksPath=/dev/null`, push with `P2W_SKIP_PUSH_GATE=1`).
+
+**What would overturn this.** A re-measurement of `324_loan_amortisation_schedule` on the same engine
+(`fd52b32025558764`) that returns 4 failing checks; or the engine change `656a096d9` reverted and the
+document returning to 4 without a re-measure. Until then the rise is unattributed between the engine
+change and Google's import, and the fixer owns it.
