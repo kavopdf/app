@@ -1,29 +1,29 @@
-# Google Docs vs LibreOffice - the 42 checks, 218 documents
+# Google Docs vs LibreOffice - the 42 checks, 221 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 64 of 218 pass every check offered
-    Google Docs : 13 of 218 pass every check offered
+    LibreOffice : 66 of 221 pass every check offered
+    Google Docs : 13 of 221 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 318146e030145fdf
-    tree now           : 318146e030145fdf
-    Google on the tree engine      : 218 of 218 pairs
-    LibreOffice on the tree engine : 218 of 218 pairs
+    measured on        : fd52b32025558764
+    tree now           : fd52b32025558764
+    Google on the tree engine      : 221 of 221 pairs
+    LibreOffice on the tree engine : 221 of 221 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `23_line_pitch` | 14 | 100 | **Google** |
-| `18_displacement` | 118 | 192 | **Google** |
-| `04_chars_missing` | 6 | 52 | **Google** |
+| `23_line_pitch` | 14 | 102 | **Google** |
+| `18_displacement` | 119 | 195 | **Google** |
+| `04_chars_missing` | 6 | 53 | **Google** |
 | `45_char_accuracy` | 1 | 38 | **Google** |
 | `17_matched_runs` | 11 | 43 | **Google** |
-| `13_text_colours` | 9 | 40 | **Google** |
-| `59_shape_anchor` | 45 | 70 | **Google** |
-| `60_text_column_right_edge` | 23 | 45 | **Google** |
+| `13_text_colours` | 9 | 41 | **Google** |
+| `59_shape_anchor` | 45 | 72 | **Google** |
+| `60_text_column_right_edge` | 24 | 46 | **Google** |
 | `44_header_footer` | 9 | 27 | **Google** |
 | `25_invisible_text` | 4 | 18 | **Google** |
 | `47_margins` | 27 | 36 | **Google** |
@@ -36,6 +36,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `51_field_values` | 0 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `46_text_crossing_rule` | 0 | 1 | **Google** |
+| `61_blank_not_filled` | 0 | 1 | **Google** |
 | `35_rotation` | 12 | 12 | same |
 | `26_text_overlap` | 9 | 9 | same |
 | `28_clipped_at_edge` | 8 | 8 | same |
@@ -64,6 +65,7 @@ Same source PDF, same instrument. Only the renderer differs.
 * `51_field_values` - 2 documents
 * `31_pages_lost_their_text` - 1 documents
 * `46_text_crossing_rule` - 1 documents
+* `61_blank_not_filled` - 1 documents
 
 ## Constructs Google honours and LibreOffice does not
 
