@@ -1879,6 +1879,12 @@ public final class DocxWriter {
             // clears it is not touched - not one byte - and only a page that is refused today,
             // and therefore scores nothing, is written differently.
             int googleExtraTwSeen = ctx.googleExtraTw;
+            if (System.getProperty("p2w.debugBudget") != null) {
+                System.err.println("BUDGET written=" + writtenTw
+                        + " flow=" + ctx.flowTw + " extra=" + googleExtraTwSeen
+                        + " pinned=" + ctx.cellGrowPinnedTw + " cellGrow=" + ctx.cellGrowTw
+                        + " budget=" + pageBudgetTw);
+            }
             // A TABLE PAGE PAYS ITS GOOGLE GROWTH OUT OF ITS OWN CELL GAPS, AND NO LINE BOX MOVES.
             //
             // The rewrite below re-lays every line box on the page. That is the right arm for a
@@ -1924,8 +1930,31 @@ public final class DocxWriter {
             // What this page's own sum is still short of Google's, in twips - charged below to
             // the guard and to nothing else. 0 on every page that is not rewritten.
             int autoScopeTw = 0;
+            // THE PINNED CELL GROWTH THE SHAVE COULD NOT PAY IS STILL OWED, AND IT IS OWED TO GOOGLE.
+            //
+            // Measured 11 Dec on 370_offer_letter with -Dp2w.debugBudget=1: written 11929, Google's
+            // flow excess 4585, pinned cell growth 757, budget 16836. The flow test reads
+            // 11929 + 4585 = 16514, i.e. 322 twips of SLACK, so the page was written as it stood -
+            // and 757 twips of table growth went uncharged. 16514 + 757 = 17271 is 435 twips
+            // (21.75 pt) OVER the sheet, which is exactly the one line the live Drive render put on
+            // page 2 (page 1 ends at 839.4 of 841.9, page 2 holds one block at y = 75.3).
+            //
+            // The shave above tries to pay that growth out of the table's own cell gaps and on this
+            // page it returned 0, so nothing paid it. What is left after the shave is a number the
+            // writer already knows, and it belongs in the same test that decides the rewrite - the
+            // rewrite takes the flow's whole Google excess back (auto charges 1.18 em on a box the
+            // engine has already paid 1.15 em of), which is 229 pt against a 21.75 pt debt.
+            //
+            // SCOPED SO NO PAGE THAT FITS TODAY MOVES: it still needs a Google flow excess to give
+            // back, and the unpaid term is zero whenever the shave paid in full or the page has no
+            // pinned growth (0 on 324_loan_amortisation_schedule's 246 rows, 258 on
+            // 07_stamp_over_table) - so a page whose sum clears the sheet is written as it was.
+            int cellUnpaidTw = Math.max(0, cellPinnedTw - cellPaidTw);
+            // THE FLOW ALONE FITS: this page is one the pinned-growth term is about to rewrite, and
+            // no page the pre-existing arm already rewrote is in scope for anything below.
+            boolean pinnedOnlyRewrite = writtenTw + googleExtraTwSeen <= pageBudgetTw;
             if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
-                    && writtenTw + googleExtraTwSeen > pageBudgetTw) {
+                    && writtenTw + googleExtraTwSeen + cellUnpaidTw > pageBudgetTw) {
                 autoRewrote = true;
                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
                 ctx.shapeSeq = shapeMark;
@@ -1936,6 +1965,7 @@ public final class DocxWriter {
                 for (int i = 0; i < outlines.size(); i++) {
                     outlines.get(i).consumed = consumedMark.get(i);
                 }
+                String exactXmlBefore = pg.toString();
                 pg.setLength(0);
                 ctx.autoPage = true;
                 ctx.squeeze = 1f;
@@ -2077,6 +2107,33 @@ public final class DocxWriter {
                 if (System.getProperty("p2w.debugFlow") != null) {
                     System.err.println("AUTOPAGE exact=" + writtenTw + " google="
                             + googleTw + " extra=" + googleExtraTwSeen + " budget=" + pageBudgetTw + " auto=" + autoTw);
+                }
+                // A REWRITE THAT DOES NOT RAISE THE WRITER'S OWN HEIGHT HAS PAID NOTHING, AND IS
+                // TAKEN BACK.
+                //
+                // The rewrite exists to make the writer's sum honest about a page Google lays
+                // TALLER than the exact model does: it takes AUTO_LINE_EM out of w:before and puts
+                // the box in w:line, so the page the model describes is the page Google draws. A
+                // rewrite whose own sum came out SHORTER than the exact page it replaced is
+                // therefore not describing that page - it moved bytes and paid no debt.
+                //
+                // Measured 11 Dec on the three documents the pinned-growth arm reached through
+                // Drive and the LibreOffice leg: 370_offer_letter exact 11929 -> auto 12022 (+93)
+                // and Google 2 pages -> 1; 344_customs_declaration 14971 -> 15578 (+607) and
+                // Google 2 -> 1; 76_devanagari_table 12447 -> 12265 (-182), Google was ALREADY
+                // correct at 44/47, and the rewrite cost it 12.47 -> 58.83 on the LibreOffice leg.
+                // The one that went backwards is the one that paid nothing, so the sign of this
+                // difference is the discriminator the numbers give, and it needs no threshold.
+                if (pinnedOnlyRewrite && autoTw <= writtenTw) {
+                    pg.setLength(0);
+                    pg.append(exactXmlBefore);
+                    ctx.autoPage = false;
+                    autoRewrote = false;
+                    autoScopeTw = 0;
+                    autoTw = writtenTw;
+                    if (System.getProperty("p2w.debugFlow") != null) {
+                        System.err.println("AUTOPAGE ABANDONED - the rewrite paid nothing");
+                    }
                 }
                 writtenTw = autoTw;
                 autoRewriteTw = autoTw;

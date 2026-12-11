@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-11T09:20:26",
- "engine": "b54be9e01+b9ef15d65d",
+ "ran_at": "2026-12-11T15:04:10",
+ "engine": "d54dcf12b+352606fa57",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -22,50 +22,37 @@
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [
-   {
-    "document": "payslip-label-left-amount-right",
-    "was": 4.44,
-    "now": 12.82,
-    "delta": 8.38
-   }
-  ],
+  "regressions": [],
   "improvements": [
    {
-    "document": "360_restaurant_menu",
-    "was": 43.78,
-    "now": 34.45,
-    "delta": -9.33
+    "document": "374_org_chart",
+    "was": 15.51,
+    "now": 5.47,
+    "delta": -10.04
    }
   ],
   "within_noise": [
    {
-    "document": "80_gstin_pan_cin_ifsc_table",
-    "was": 5.41,
-    "now": 9.2,
-    "delta": 3.79
+    "document": "370_offer_letter",
+    "was": 8.58,
+    "now": 6.14,
+    "delta": -2.44
    },
    {
-    "document": "406_passport_mrz_page",
-    "was": 2.03,
-    "now": 3.88,
-    "delta": 1.85
-   },
-   {
-    "document": "eq-matrix-05",
-    "was": 23.67,
-    "now": 22.26,
-    "delta": -1.41
+    "document": "344_customs_declaration",
+    "was": 0.98,
+    "now": 2.07,
+    "delta": 1.09
    }
   ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "REGRESSION: 1 document(s) worse than baseline",
+ "verdict": "OK: no regressions against baseline",
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 318146e030145fdf == tree 318146e030145fdf"
+  "corpus stamp engine 95951e6db636a513 == tree 95951e6db636a513"
  ]
 }

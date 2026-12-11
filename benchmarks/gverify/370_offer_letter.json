@@ -1,19 +1,193 @@
 {
  "name": "370_offer_letter",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-11T09:50:56",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 4,
-   "chars": 23,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-11T15:27:02",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
  ],
- "export": "370_offer_letter.refused.pdf",
- "engine": "318146e030145fdf",
- "checks": "410325-1796982111"
+ "displacement": {
+  "med_dy": 24.5,
+  "worst_dy": 43.1,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 35,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 35,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 43.08,
+    "worst_over_tolerance": 14.48
+   }
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 43.08,
+    "dy": 43.08,
+    "size": 8.5,
+    "text": "Total fixed cost to company"
+   },
+   {
+    "abs_pt": 43.08,
+    "dy": 43.08,
+    "size": 8.5,
+    "text": "13,92,000"
+   },
+   {
+    "abs_pt": 41.64,
+    "dy": 41.64,
+    "size": 10.5,
+    "text": "Director - Human Resources"
+   },
+   {
+    "abs_pt": 40.54,
+    "dy": 40.54,
+    "size": 10.5,
+    "text": "Sd/-"
+   },
+   {
+    "abs_pt": 39.99,
+    "dy": 39.99,
+    "size": 10.5,
+    "text": "Yours sincerely,"
+   },
+   {
+    "abs_pt": 39.44,
+    "dy": 39.44,
+    "size": 10.5,
+    "text": "We look forward to welcoming you to the "
+   },
+   {
+    "abs_pt": 39.32,
+    "dy": 39.32,
+    "size": 8.5,
+    "text": "Performance bonus (target)"
+   },
+   {
+    "abs_pt": 39.32,
+    "dy": 39.32,
+    "size": 8.5,
+    "text": "1,20,000"
+   },
+   {
+    "abs_pt": 38.89,
+    "dy": 38.89,
+    "size": 10.5,
+    "text": "letter."
+   },
+   {
+    "abs_pt": 38.34,
+    "dy": 38.34,
+    "size": 10.5,
+    "text": "check. Please confirm acceptance by sign"
+   },
+   {
+    "abs_pt": 37.9,
+    "dy": 37.9,
+    "size": 10.5,
+    "text": "This offer is subject to satisfactory ve"
+   },
+   {
+    "abs_pt": 35.87,
+    "dy": 35.87,
+    "size": 8.5,
+    "text": "Provident fund (employer contribution)"
+   },
+   {
+    "abs_pt": 35.87,
+    "dy": 35.87,
+    "size": 8.5,
+    "text": "72,000"
+   },
+   {
+    "abs_pt": 31.76,
+    "dy": 31.76,
+    "size": 8.5,
+    "text": "Special allowance"
+   },
+   {
+    "abs_pt": 31.76,
+    "dy": 31.76,
+    "size": 8.5,
+    "text": "3,40,800"
+   },
+   {
+    "abs_pt": 27.96,
+    "dy": 27.96,
+    "size": 8.5,
+    "text": "Conveyance allowance"
+   },
+   {
+    "abs_pt": 27.96,
+    "dy": 27.96,
+    "size": 8.5,
+    "text": "19,200"
+   },
+   {
+    "abs_pt": 24.5,
+    "dy": 24.5,
+    "size": 8.5,
+    "text": "House rent allowance"
+   },
+   {
+    "abs_pt": 24.5,
+    "dy": 24.5,
+    "size": 8.5,
+    "text": "2,40,000"
+   },
+   {
+    "abs_pt": 20.35,
+    "dy": 20.35,
+    "size": 8.5,
+    "text": "Basic salary"
+   },
+   {
+    "abs_pt": 20.35,
+    "dy": 20.35,
+    "size": 8.5,
+    "text": "6,00,000"
+   },
+   {
+    "abs_pt": 12.35,
+    "dy": 12.35,
+    "size": 8.5,
+    "text": "annum)"
+   },
+   {
+    "abs_pt": 12.2,
+    "dy": 12.2,
+    "size": 8.5,
+    "text": "Amount (INR per"
+   },
+   {
+    "abs_pt": 11.82,
+    "dy": 11.82,
+    "size": 8.5,
+    "text": "Component"
+   },
+   {
+    "abs_pt": 4.46,
+    "dy": 4.46,
+    "size": 10.5,
+    "text": "The key terms of the offer are set out b"
+   },
+   {
+    "abs_pt": 3.91,
+    "dy": 3.91,
+    "size": 10.5,
+    "text": "12 April 2024."
+   }
+  ]
+ },
+ "engine": "95951e6db636a513",
+ "checks": "410325-1796999101"
 }

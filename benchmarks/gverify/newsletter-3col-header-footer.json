@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-11T09:54:48",
+ "at": "2026-12-11T15:27:09",
  "extra_pages": [
   {
    "page": 2,
@@ -14,6 +14,6 @@
   }
  ],
  "export": "newsletter-3col-header-footer.refused.pdf",
- "engine": "318146e030145fdf",
- "checks": "410325-1796982111"
+ "engine": "95951e6db636a513",
+ "checks": "410325-1796999101"
 }

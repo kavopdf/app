@@ -1,19 +1,193 @@
 {
  "name": "52_one_cm_margin_wide_body",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-11T09:51:59",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 7,
-   "chars": 39,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-11T15:27:06",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
  ],
- "export": "52_one_cm_margin_wide_body.refused.pdf",
- "engine": "318146e030145fdf",
- "checks": "410325-1796982111"
+ "displacement": {
+  "med_dy": 20.3,
+  "worst_dy": 34.0,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 34.04,
+    "worst_over_tolerance": 11.44
+   }
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 34.04,
+    "dy": 34.04,
+    "size": 8.5,
+    "text": "Dividend declared on member shares"
+   },
+   {
+    "abs_pt": 34.04,
+    "dy": 34.04,
+    "size": 8.5,
+    "text": "12%"
+   },
+   {
+    "abs_pt": 34.04,
+    "dy": 34.04,
+    "size": 8.5,
+    "text": "14%"
+   },
+   {
+    "abs_pt": 32.82,
+    "dy": 32.82,
+    "size": 9.0,
+    "text": "President"
+   },
+   {
+    "abs_pt": 32.82,
+    "dy": 32.82,
+    "size": 9.0,
+    "text": "Chief Executive Officer"
+   },
+   {
+    "abs_pt": 32.82,
+    "dy": 32.82,
+    "size": 9.0,
+    "text": "Auditor"
+   },
+   {
+    "abs_pt": 30.77,
+    "dy": 30.77,
+    "size": 8.0,
+    "text": "Margins on this page are 1.0 cm (28.3 pt"
+   },
+   {
+    "abs_pt": 30.55,
+    "dy": 30.55,
+    "size": 9.0,
+    "text": "For the managing committee"
+   },
+   {
+    "abs_pt": 30.53,
+    "dy": 30.53,
+    "size": 9.5,
+    "text": "The general body is requested to adopt t"
+   },
+   {
+    "abs_pt": 30.5,
+    "dy": 30.5,
+    "size": 9.5,
+    "text": "committee, being fourteen per cent divid"
+   },
+   {
+    "abs_pt": 30.48,
+    "dy": 30.48,
+    "size": 9.5,
+    "text": "welfare fund."
+   },
+   {
+    "abs_pt": 27.41,
+    "dy": 27.41,
+    "size": 8.5,
+    "text": "Net profit (Rs. lakh)"
+   },
+   {
+    "abs_pt": 27.41,
+    "dy": 27.41,
+    "size": 8.5,
+    "text": "42.6"
+   },
+   {
+    "abs_pt": 27.41,
+    "dy": 27.41,
+    "size": 8.5,
+    "text": "58.4"
+   },
+   {
+    "abs_pt": 21.54,
+    "dy": 21.54,
+    "size": 8.5,
+    "text": "Total turnover (Rs. lakh)"
+   },
+   {
+    "abs_pt": 21.54,
+    "dy": 21.54,
+    "size": 8.5,
+    "text": "1,668.4"
+   },
+   {
+    "abs_pt": 21.54,
+    "dy": 21.54,
+    "size": 8.5,
+    "text": "1,981.0"
+   },
+   {
+    "abs_pt": 20.27,
+    "dy": 20.27,
+    "size": 8.5,
+    "text": "Average realisation per litre (Rs.)"
+   },
+   {
+    "abs_pt": 20.27,
+    "dy": 20.27,
+    "size": 8.5,
+    "text": "38.42"
+   },
+   {
+    "abs_pt": 20.27,
+    "dy": 20.27,
+    "size": 8.5,
+    "text": "41.10"
+   },
+   {
+    "abs_pt": 14.39,
+    "dy": 14.39,
+    "size": 8.5,
+    "text": "Milk procured (lakh litres)"
+   },
+   {
+    "abs_pt": 14.39,
+    "dy": 14.39,
+    "size": 8.5,
+    "text": "434.2"
+   },
+   {
+    "abs_pt": 14.39,
+    "dy": 14.39,
+    "size": 8.5,
+    "text": "482.0"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 8.5,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 8.5,
+    "text": "2023-24"
+   },
+   {
+    "abs_pt": 8.52,
+    "dy": 8.52,
+    "size": 8.5,
+    "text": "2024-25"
+   }
+  ]
+ },
+ "engine": "95951e6db636a513",
+ "checks": "410325-1796999101"
 }

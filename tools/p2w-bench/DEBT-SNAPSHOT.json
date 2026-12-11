@@ -48,7 +48,7 @@
   "341_shipping_manifest": 4.35,
   "342_packing_list": 0.27,
   "343_air_waybill": 5.95,
-  "344_customs_declaration": 0.98,
+  "344_customs_declaration": 2.07,
   "34_monospace_document": 51.54,
   "350_question_paper": 58.96,
   "351_omr_answer_sheet": 0.98,
@@ -61,7 +61,7 @@
   "364_event_ticket": 1.64,
   "365_recipe_card": 14.75,
   "36_embedded_subset_font": 0.01,
-  "370_offer_letter": 8.58,
+  "370_offer_letter": 6.14,
   "372_timesheet_grid": 0.22,
   "374_org_chart": 15.51,
   "375_attendance_register": 2.03,
@@ -87,7 +87,7 @@
   "46_chart_coloured_labels_body_text": 7.3,
   "50_invoice_coloured_total_row": 0.1,
   "51_two_cm_margins": 0.01,
-  "52_one_cm_margin_wide_body": 1.59,
+  "52_one_cm_margin_wide_body": 0.01,
   "53_single_space_body_15_headings": 13.1,
   "55_sidebar_box_beside_body": 27.54,
   "56_table_indented_from_margin": 12.08,
@@ -164,5 +164,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-11 09:25"
+ "taken_at": "2026-12-11 15:27"
 }

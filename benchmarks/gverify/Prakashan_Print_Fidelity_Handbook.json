@@ -1,40 +1,75 @@
 {
  "name": "Prakashan_Print_Fidelity_Handbook",
  "status": "page_count_refused",
- "pages": 15,
+ "pages": 20,
  "want": 10,
- "at": "2026-12-11T09:52:57",
+ "at": "2026-12-11T15:27:08",
  "extra_pages": [
   {
    "page": 11,
+   "words": 53,
+   "chars": 236,
+   "drawings": 1,
+   "images": 61
+  },
+  {
+   "page": 12,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
+   "images": 16
+  },
+  {
+   "page": 13,
+   "words": 289,
+   "chars": 1344,
+   "drawings": 1,
+   "images": 6
+  },
+  {
+   "page": 14,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
+   "images": 11
+  },
+  {
+   "page": 15,
+   "words": 358,
+   "chars": 1565,
+   "drawings": 22,
+   "images": 4
+  },
+  {
+   "page": 16,
    "words": 95,
    "chars": 465,
    "drawings": 12,
    "images": 0
   },
   {
-   "page": 12,
+   "page": 17,
    "words": 106,
    "chars": 444,
    "drawings": 1,
    "images": 4
   },
   {
-   "page": 13,
+   "page": 18,
    "words": 259,
    "chars": 1277,
    "drawings": 14,
    "images": 7
   },
   {
-   "page": 14,
+   "page": 19,
    "words": 135,
    "chars": 644,
    "drawings": 16,
    "images": 19
   },
   {
-   "page": 15,
+   "page": 20,
    "words": 35,
    "chars": 208,
    "drawings": 12,
@@ -42,6 +77,6 @@
   }
  ],
  "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
- "engine": "318146e030145fdf",
- "checks": "410325-1796982111"
+ "engine": "95951e6db636a513",
+ "checks": "410325-1796999101"
 }
