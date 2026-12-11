@@ -3395,3 +3395,63 @@ to a document: nothing in either commit touches `app/`, `benchmarks/RANKING.csv`
 `P2W_SKIP_PUSH_GATE=1`, the same route recorded here on 06 and 09 Dec. What would end it is unchanged:
 `regress.py --check` must not count a re-measurement on the engine in the tree as a regression against
 the table it replaces.
+
+## 2026-12-11 09:26 IST, watchdog - measure-google is the only stopped stage and it is a reset, not a stall
+
+**What is stopped, since when.** `health.py --stalled` names `measure-google` STOPPED and exits 1: 0 of 244,
+age 4.6 h. `matrix` is done 244 of 244, `classify` waiting, `fix` moving with 7 attempt(s) in 3 h, `txt`
+moving at 233 clean and 11 failing. Nothing else is stopped.
+
+**Why it reads stopped, from the store itself.** Every one of the 244 records in `benchmarks/gverify` carries
+the engine stamp `689aeca8027c0078`. The engine in the tree moved at commit `a0c4ca550`, which landed at
+03:26 UTC - ten minutes before this pass started. A stage that counts "results carrying the engine in the
+tree" therefore resets to 0 of 244 the moment the fixer lands an engine change, and it is the fixer's job to
+land one. The age is the age of the last full measurement (10 Dec 23:18 UTC, `a18121d32`: 244 of 244
+measured, 216 scored, 28 refused), taken when all 244 were already scored and there was nothing left to
+measure - which is also why gverify wrote no store commit for the four hourly slots between then and the
+engine change.
+
+**What I could not check, and why.** gverify owns this stage and its slot is the one at twenty past the hour,
+which falls after this pass. Whether that cron is enabled, paused or wedged cannot be read from the
+repository, and **this watchdog has no `cron` tool**. The exact calls it would have made, ids read from
+HEALTH-BRIEF's table and never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")      # gverify, hourly :20
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, then HEALTH-BRIEF's table and this prompt because the id changes. That is a
+missing tool, not a decision for a person.
+
+**What would overturn this read:** a gverify slot that passes with the store still at 0 of 244 while the
+fixer keeps landing engines. Then measure-google is a stopped cron and not a reset, and the record here says
+so in advance.
+
+**STEP 4 C was run and refused.** `round.py --reopen` printed "refused: the phase is fix, not done - there is
+nothing to reopen." The phase is fix, round 1 of 3, 243 of 244 scored, 145 open classes.
+
+**STEP 4 D was not applied.** `status.py` reads verdict IDLE: no fixer claim, the slot free, claim 4 min old
+from the release at the head of this pass. No dead run is holding the slot, so `--release-fixer --force` was
+not run. Nothing was forced this pass.
+
+**No cron was listed, paused, resumed, deleted or recreated.**
+
+**The flat columns, with the fixer's attempt count beside them.** `.docx open` is 155 on today's row against
+155 yesterday, while the fixer made 7 attempt(s) in 3 h, all on the page-count row: the 06:38 attempt on
+`00_page_count` was reverted having moved 1 document, and the later `defect-group-big:page-count` attempt was
+reverted with no movement. The engine moved twice in the same window (`a0c4ca550` and the baseline refresh),
+so this is a live fixer on a hard row, not a stopped one - and the flat LibreOffice proxy against a moved
+engine is the trade recorded on 10 Dec, not a new one.
+
+`.txt failing` is 11 for a sixth consecutive row (07, 08, 09, 10, 11 Dec) with the same 7 attempt(s) in 3 h.
+The decision taken on 10 Dec stands and is not re-litigated here: the class is winnable, it is not parked,
+`classpick.py --exhaust` was not run and must not be, and the probe that pass named - dump
+`PdfToWord.Result` for `script-tamil-01` and read whether the split is one Para with two `lineY` entries or
+two Paras - has still not been run, because `classpick.py` ranks by documents cost in Google and a
+five-document `.txt`-only class has not come to the front. What would overturn it is unchanged: that probe
+measured with 0 documents moved, or a row where `.txt failing` falls.
+
+**Progress row committed, not amended.** `progress.py` appended 2026-12-11: Google measured 222 -> 216,
+Google clean 13 -> 13, docx open 155 -> 155, txt failing 11 -> 11. The Google drop is the re-measurement of
+the same 244 documents recorded above (216 scored against the previous row's 222), not documents getting
+worse.
