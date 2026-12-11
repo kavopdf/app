@@ -3623,3 +3623,46 @@ the tool output shows a document leaving the corpus.
 **What would overturn this.** A health.py row reading stopped at its threshold; a ROUND.json
 fixer_started more than an hour old with the slot free; a cron whose newest run is running with
 ended_at null.
+
+## 2026-12-11 18:00 IST, watchdog - nothing stopped, the slot is live, and the 12:08 .txt decision stands
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google done
+244 of 244 at 2.6 h, matrix done 244 of 244 at 2.4 h, classify superseded at 2.3 h, fix moving with 2
+attempt(s) in 3 h at 0.7 h, txt moving at 233 clean and 11 failing at 2.7 h.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** That is a
+missing tool, not a decision waiting on a person. The exact calls it would have made, ids read from
+HEALTH-BRIEF's table and never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+
+and for a zombie, `cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)`, after which HEALTH-BRIEF's table and this prompt must be updated because
+the id changes. Nothing was paused, resumed, deleted or recreated. Both fixer crons are left in place: the
+:50 and :10 pair sharing one slot is the mechanism for surviving a zombie, and deleting either puts the
+silent-dead failure back.
+
+**STEP 4 C not applied.** The phase is fix, not done, so `round.py --reopen` has nothing to reopen.
+
+**STEP 4 D not applied.** `status.py` reads verdict WORKING, claim 2 min old, last beacon 2 min ago, 1
+attempt this run. `git log` head is the fixer's own "claim: fixer takes the slot". A live run holds the
+slot, so `--release-fixer --force` was not run and nothing was forced.
+
+**Trend, read off today's row.** docx open 155 -> 156 (+1, the wrong way), txt failing 11 -> 11, google
+measured 222 -> 218 (-4), google clean 13 -> 13. Today's row already existed and already matched the live
+tables, so `progress.py` appended nothing and nothing was amended; no past row was touched.
+
+**The .txt row, flat at 11 for a fourth consecutive row (08, 09, 10, 11 Dec).** The decision taken at 12:08
+today stands and this pass found nothing to overturn it: the class is not parked, `classpick.py --exhaust`
+was not run, and the approach to replace the refuted `PdfToWord.Result` weld is the same weld performed
+inside `TxtWriter.java` alone, leaving the .docx emission path untouched. The reason the row cannot move
+this pass is upstream of the fixer's choice: `gverify.py --report` still records page-count refusals above
+zero, and OWNERSHIP.md section 4 allows only the page-count row while that is true. Flat .txt here is the
+priority order working, not a stall.
+
+**What would overturn this.** A health.py row reading stopped at its threshold; a `status.py` verdict of
+IDLE with no claim while work remains; a `ROUND.json` fixer_started more than an hour old with the slot
+free; a cron whose newest run is running with `ended_at` null; or a page-count refusal count that reaches
+zero while .txt failing stays at 11.
