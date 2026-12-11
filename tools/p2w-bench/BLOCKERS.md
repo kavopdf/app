@@ -3395,3 +3395,98 @@ to a document: nothing in either commit touches `app/`, `benchmarks/RANKING.csv`
 `P2W_SKIP_PUSH_GATE=1`, the same route recorded here on 06 and 09 Dec. What would end it is unchanged:
 `regress.py --check` must not count a re-measurement on the engine in the tree as a regression against
 the table it replaces.
+
+## 11 Dec 06:12 IST, watchdog - nothing is stopped, the fixer's beacon was written by the baseline, and the .txt column is flat at 11 on a fourth row
+
+Evidence read this pass, not reported to me. `health.py`: measure-google done 244 of 244 at 1.4 h,
+matrix done 244 of 244 at 1.2 h, classify superseded at 0.4 h, fix moving with 5 attempt(s) in 3 h at
+0.5 h, txt moving 233 clean / 11 failing at 1.8 h, blocker list empty. `health.py --stalled` prints
+"nothing is stopped". `round.py --phase` prints fix, round 1 of 3, 243 of 244 scored, 145 open classes.
+STEP 4 C was not run: the phase is fix, not done, so there is nothing to reopen.
+
+**STEP 2's flat columns, with the fixer's attempt count beside them.** Today's row against the last:
+docx open 155 -> 155, no change; txt failing 11 -> 11, no change; google clean 13 -> 13, no change;
+google measured 222 -> 216, minus 6. The fixer is at 5 attempt(s) in 3 h and its stage age is 0.5 h, so
+the flat columns are not an idle fixer: 29 attempts are in the ledger over the last day, 23 reverted,
+3 kept, 3 lead. The .txt column has now read 11 on four consecutive rows (08, 09, 10, 11 Dec) and the
+table was restamped on the tree engine during that time with 0 verdicts changed, so a refresh cannot
+move it - only a change that reaches the .txt output can, and no attempt in the last day was on a .txt
+class. The decision from 10 Dec 15:07 stands and is not re-argued here: not parked, `classpick.py
+--exhaust` not run, the wall is the line cut's glyph advance, and the overturn condition is that
+collector change measured on the corpus with 0 documents moved, or `regress.py --check` refusing on the
+Malayalam probe a second time.
+
+**The Google column lost coverage rather than gaining it.** Measured 222 -> 216 while clean held at 13.
+The 6 verdicts went to page-count refusals: Google refusals read 22 at the 01:49 report and 28 in this
+morning's 04:27 entry, and 216 + 28 = 244. A refused document is neither a pass nor a measurement, so
+the primary column did not improve today and this is the column to keep watching.
+
+## 11 Dec 06:12 IST - the fixer's beacon is another run's, and it is the same signature the ledger already records
+
+This is the finding of the pass, and it is why the slot was NOT released.
+
+`origin/main` carries two commits in this window and nothing between them:
+
+    793724571  00:24:20Z  claim: fixer takes the slot
+    c876f2d89  00:35:14Z  claim: baseline takes the slot
+
+The diff of `c876f2d89` moves `fixer_last_beat` from 1796947124 to 1796949300 (00:35:00Z) and writes
+`fixer_doing` "corpus-slice: 16 of 16 converted" with its `fixer_doing_since` - in the same commit that
+sets `baseline_started` to 00:35:14Z. `round.py --heartbeat` writes only its own sandbox's ROUND.json
+(`save(s2)`) and never commits or pushes, so a fixer beat cannot reach origin without a commit, and
+there is no commit. Therefore the beacon was written by the baseline's own conversion before that run
+claimed, and its claim commit is what carried it to origin.
+
+The mechanism is in `corpus-slice.py:_beat_slot()`, which returns the slot with the **newest claim**.
+Before the baseline claims, the newest claim is the fixer's, so a baseline conversion beats the fixer's
+slot. The repair written there on 10 Dec covers the case where the baseline has already claimed; it does
+not cover the window before it does. This is the identical signature the docstring records from 10 Dec
+("baseline_started 18:38:03Z and fixer_last_beat 18:37:49Z - fourteen seconds apart, the beacon carrying
+'corpus-slice: 16 of 16 converted'"), which is also the signature BLOCKERS records at 16:50 for a fixer
+that had been dead 26 minutes.
+
+Why it matters: `claim()` and `status.py` read `fixer_last_beat` and `fixer_doing` to tell a dead fixer
+from a live one. A beacon another run can forge makes a dead slot read as working, and the relay then
+stands aside from a slot nobody holds. Today the fixer's only real evidence is its claim at 00:24:20Z
+and no attempt since - the last ledger attempt is 00:07:43Z, from the run that released at 00:08:38Z.
+
+Decision: **the slot was not released and STEP 4 D was not run.** The claim is 13 minutes old, inside
+`round.py`'s 45-minute fixer window, and a fixer's first minutes are silent by design (claim, read
+FINDINGS, pending.py, then a corpus conversion - the beacon says a conversion ran to completion, which
+is what a fixer that claimed and then converted looks like from the outside). Releasing a run inside its
+window is the move this ledger records as the most expensive one, 10 Dec 16:50. What would overturn it,
+so the next pass can check it: the claim passing the 45-minute window with no attempt recorded, or a
+second forged beacon appearing while no fixer holds a claim at all - then the slot is dead and
+`round.py --release-fixer --force` is owed, with this entry as the reason.
+
+The exact fix is NOT made here, deliberately. `_beat_slot()` should name only a claim this sandbox
+holds, using the test `claim()` already uses - RUN.json's `started_ts` within 120 s of the claim - and
+return "unclaimed" otherwise, which `round.py` already answers with a timeline entry and no slot state.
+That test has a known downside that stops a watchdog edit at 06:12 while a fixer and a baseline both
+hold claims: the documented setup order is claim, then `git checkout -- tools/p2w-bench/`, and that
+checkout restores RUN.json from HEAD, so the own-claim test would fail for exactly the run that followed
+the brief and its legitimate beacons would go to "unclaimed" and stop refreshing its slot. The RUN.json
+repair that makes the test safe lives in `round.py`'s heartbeat block and is the fixer's file, not this
+one. Written up here with the evidence rather than patched blind.
+
+## 11 Dec 06:12 IST - no cron tool on this watchdog, so the platform calls could not be made
+
+This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation. That is a
+missing tool, not a decision for a person. Checked, not assumed: `cron` is not in this run's tool list.
+
+What STEP 3 and STEP 4 A/B would have called, ids read from HEALTH-BRIEF's own table this pass and
+never from memory:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")      # fixer, hourly :50
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")      # fixer relay, hourly :10
+    cron(action="runs", cron_id="01M7N3RTAM7SATT9TXMQPP7QRM")      # baseline, hourly :00
+    cron(action="runs", cron_id="01M733RFR3D71C2E0T2TQ9PW0R")      # classifier, hourly :40
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")      # gverify, hourly :20
+
+The table's fixer id reads 01M7Y5WNJ9E0N78KRHX2TRJGQ6 today, while the 10 Dec 18:00 entry above quotes
+01M7T5WNJ9E0N78KRHX2TRJGQ6 - one character apart, which is what a delete-and-recreate looks like. No cron
+was listed, paused, resumed, deleted or recreated this pass, and this run cannot say whether any cron is
+enabled or firing. The evidence that the pair is alive is the repository only: a fixer claimed at
+00:24:20Z after the classifier released at 00:16:12Z, and a baseline claimed at 00:35:14Z. The fixer
+beacon is not part of that evidence for the reason in the entry above.
