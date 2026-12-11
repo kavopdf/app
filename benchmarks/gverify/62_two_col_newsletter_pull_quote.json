@@ -2,7 +2,7 @@
  "name": "62_two_col_newsletter_pull_quote",
  "status": "ok",
  "rc": 0,
- "at": "2026-12-10T23:11:53",
+ "at": "2026-12-11T04:14:17",
  "passed": 42,
  "total": 42,
  "failed": [],
@@ -29,6 +29,6 @@
    }
   ]
  },
- "engine": "689aeca8027c0078",
- "checks": "410325-1796943504"
+ "engine": "1ddd512a220023de",
+ "checks": "410325-1796961498"
 }
