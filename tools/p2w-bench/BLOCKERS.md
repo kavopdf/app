@@ -3813,3 +3813,42 @@ run. The exact calls it would have made are `cron(action="list")`, and for a wed
 prompt=<same>)`, with HEALTH-BRIEF's table updated afterwards because the id changes. That is a missing
 tool, not a decision waiting on a person. Nothing was stopped this pass, so nothing was lost, and both
 fixer crons - the :50 fixer and its :10 relay, which share one slot - were left in place.
+
+## 12 Dec 03:00 IST — watchdog: nothing stopped, nothing released, and this run still has no cron tool
+
+Health read at 21:30 UTC on a full clone: measure-google done 244 of 244 at 3.4 h, matrix done 244 of
+244 at 4.6 h, classify superseded at 2.6 h, fix moving with 1 attempt in 3 h at 0.8 h, txt moving with
+233 clean and 11 failing at 11.7 h - inside its own 12 h threshold. health.py --stalled prints "nothing
+is stopped" and exits 0. Nothing to move, so nothing was moved.
+
+**The fix slot is held by a live run, not a dead one.** status.py reads WORKING with a beacon 3 min old
+and 1 attempt, 0 kept. So round.py --release-fixer --force was NOT run: a live claim is the one thing
+that release exists to clear when it is dead. Noted rather than acted on: that claim reports 1 attempt
+across 63 minutes elapsed, which is under the 1.5 attempts/hour the same tool calls the floor. A run
+that is alive and making one attempt an hour is a slow fixer, not a stopped pipeline, and it is the
+fixer's to answer.
+
+**The phase is fix, so round.py --reopen was not run.** It reopens only a phase that is done, and with
+146 classes open and 11 .txt documents failing it would refuse; a refusal is not evidence.
+
+**The .txt row is flat at 11 for a sixth consecutive dated row (06, 07, 08, 09, 10, 11 Dec).**
+Re-verified this pass rather than inherited: gverify.py --report on the engine in the tree
+(fd52b32025558764) still records 23 page-count refusals, so OWNERSHIP.md section 4 order 1 still
+restricts the fixer to the page-count row and the .txt class cannot be taken yet. The decision recorded
+at 12 Dec 00:01 stands unchanged: the class is not parked, classpick.py --exhaust was not run, and the
+approach that would replace the refuted PdfToWord.Result weld remains the weld performed inside
+TxtWriter.java alone, leaving the .docx emission path untouched. The fixer's attempt count beside the
+flat row is 1 in the last 3 h, 0 kept.
+
+**What would overturn it.** Page-count refusals reaching zero while .txt failing stays at 11; a health
+row reading stopped at its threshold; a beacon older than the claim window with the slot free; or a
+fixer run that records attempts and no keeps for a whole claim window with the tree green.
+
+**This watchdog has no cron tool**, so a paused or zombie cron cannot be moved by automation from this
+run. The exact calls it would have made are cron(action="list"), and for a wedged run
+cron(action="delete", cron_id="<id>") then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>), with HEALTH-BRIEF's id table updated afterwards because the id changes. For a stale
+next_fire_at the call would be cron(action="pause", cron_id="<id>") then cron(action="resume",
+cron_id="<id>"), in the same run, never left paused. That is a missing tool, not a decision waiting on a
+person. Nothing was stopped this pass, so nothing was lost, and both fixer crons - the :50 fixer and its
+:10 relay, which share one slot - were left in place.
