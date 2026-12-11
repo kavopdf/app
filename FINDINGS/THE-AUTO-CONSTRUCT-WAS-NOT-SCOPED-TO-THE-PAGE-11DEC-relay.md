@@ -80,3 +80,24 @@ at that pitch is ~245 twips/line, ~3.1x what is charged. The engine's own model 
 is therefore ~3x too small on a document whose runs sit at the size floor, which is why pages 3, 8
 and 9 clear the page test by 492.05, 2.10 and 218.50 pt while Google renders 15 sheets for 9. That
 is the next run's first job.
+
+## Addendum, same run: what `59_landscape_mixed_portrait`'s surplus sheet actually carries
+
+`59_landscape_mixed_portrait` (2 source pages, Google renders 3) was probed through Drive on the
+tree engine (`fd52b32025558764`) after the fix above, and its page counts are unchanged. The export
+was kept and read with PyMuPDF:
+
+| | pages | page 1 last ink | page 2 last text | page 3 |
+|:--|--:|--:|--:|:--|
+| source | 2 | 793.9 of 841.9 | 561.0 of 595.3 | - |
+| Google | 3 | **842.2** of 842.0 | 387.0, last ink 595.5 | 14 words, last text y = 13.4 |
+
+The surplus sheet carries no body: its 14 words are
+`SVIT · Civil · Engineering · • · Site · visit · report · • · Page · 2 · (landscape) · Page · 2` -
+the landscape page's **running header**, placed alone at the very top of sheet 3. Both Google pages
+end in a drawing at exactly the sheet edge (595.5 of 595.3), i.e. a full-height frame/band.
+
+So this document's overrun is **an anchored full-sheet frame plus a header block that Google puts on
+a sheet of its own**, not the flow line box. The line-box arm is the wrong arm for it, and its
+LibreOffice pixel score (share@5 0.01 -> 14.67 on the current bytes) is the price the page-scoped
+rewrite pays for re-laying a page that this defect is not about. That is the next run's second job.
