@@ -1,17 +1,5 @@
 [
  {
-  "started": "20:21",
-  "started_ts": 1796741463.0582244,
-  "ended": "(never)",
-  "ended_ts": 1796741468.5221303,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [],
   "attempts": 1,
   "class": "18_displacement",
@@ -787,6 +775,18 @@
   "started_ts": 1796974969.7975156,
   "ended": "(never)",
   "ended_ts": 1796974971.4582832,
+  "attempts": 0,
+  "kept": 0,
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
+ },
+ {
+  "started": "14:02",
+  "started_ts": 1796977944.8091671,
+  "ended": "(never)",
+  "ended_ts": 1796977950.7717688,
   "attempts": 0,
   "kept": 0,
   "agents": [],

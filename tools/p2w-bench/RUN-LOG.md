@@ -1,7 +1,3 @@
-| 07 Dec 08:48 | fixer | attempt t16_columns -> kept (1/244 moved) |
-| 07 Dec 08:52 | fixer | attempt t16_columns -> kept (1/244 moved) |
-| 07 Dec 09:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 07 Dec 12:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 07 Dec 12:53 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 07 Dec 13:57 | fixer | slot claimed - fixer running |
 | 07 Dec 14:50 | fixer | attempt 18_displacement -> reverted (0/8 moved) |
@@ -201,3 +197,4 @@
 | 11 Dec 13:43 | classifier | slot claimed - classifier running |
 | 11 Dec 13:12 | fixer | slot claimed - fixer running |
 | 11 Dec 13:52 | fixer | attempt 360_restaurant_menu -> lead (1/244 moved) |
+| 11 Dec 14:02 | fixer | slot claimed - fixer running |

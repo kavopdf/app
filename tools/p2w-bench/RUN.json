@@ -1,13 +1,13 @@
 {
  "agents": [],
  "attempts": 2,
- "class": "360_restaurant_menu",
+ "class": "",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "13:12",
- "started_ts": 1796974974.215281
+ "started": "14:02",
+ "started_ts": 1796977953.6366446
 }
