@@ -1,4 +1,3 @@
-| 07 Dec 01:15 | fixer | attempt 391_survey_questionnaire_grid -> reverted (0/244 moved) |
 | 07 Dec 01:20 | fixer | attempt 391_survey_questionnaire_grid -> kept (2/244 moved) |
 | 07 Dec 02:23 | fixer | attempt 18_displacement -> reverted (0/243 moved) |
 | 07 Dec 02:27 | fixer | attempt 59_shape_anchor -> reverted (0/? moved) |
@@ -199,3 +198,4 @@
 | 11 Dec 07:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 07:54 | fixer | slot claimed - fixer running |
 | 11 Dec 09:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 11 Dec 09:08 | baseline | slot claimed - baseline running |
