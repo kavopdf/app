@@ -1,26 +1,37 @@
-# gverify — classify stage
+# P2W Google Verify - Run Report
 
-The capability table was stale: it carried an engine older than the tree. Regenerated it with `classify_google.py` against the committed Google and LibreOffice results and committed it. `stage.py` now reads **fix**, which is not this cron's stage, so this run stops here.
+**11 Dec 2026 · 13:49 IST · stage classify**
+
+> 244 of 244 measured in Google (217 scored, 27 refused on page count). Google passes every check on 13 of the 217 scored; LibreOffice on 64 of the 217 pairs measured on the same engine.
+
+This run finished the Google side. The remaining documents were staged on a branch and pushed through Drive in batches, every export was collected as it landed, and each batch was committed before the next one started. With the measurement complete the pipeline has moved to classify, and the capability table is written and committed.
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **66 of 217** |
+## Measured
 
 | | |
-|---|---:|
-| documents verified | 244 |
-| pass every check offered | 13 |
-| fail at least one check | 203 |
-| refused on page count | 28 |
-| scored | 216 |
+|:--|--:|
+| scored | **217** |
+| refused on page count | **27** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **64** of 217 |
 
-Top classes by documents costed:
+## Checks Google fails and LibreOffice does not
 
-| class | Google fails | LibreOffice fails |
-|---|---:|---:|
-| `18_displacement` | 190 | 116 |
-| `23_line_pitch` | 98 | 14 |
-| `59_shape_anchor` | 69 | 44 |
-| `04_chars_missing` | 51 | 6 |
-| `60_text_column_right_edge` | 44 | 23 |
-| `45_char_accuracy` | 37 | 1 |
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `23\_line\_pitch` | **99** | 14 |
+| `18\_displacement` | **191** | 117 |
+| `04\_chars\_missing` | **51** | 6 |
+| `45\_char\_accuracy` | **37** | 1 |
+| `13\_text\_colours` | **40** | 9 |
+| `17\_matched\_runs` | **42** | 11 |
+| `59\_shape\_anchor` | **69** | 44 |
+| `60\_text\_column\_right\_edge` | **45** | 23 |
 
-Both halves are measured on the engine in the tree: Google 244 of 244, LibreOffice 244 of 244. Google passes 13 of 216 documents; LibreOffice passes 64 of 216.
+The first row is the class to take: `23\_line\_pitch`, 99 documents in Google against 14 in LibreOffice.
 
-Next: the fixer takes `18_displacement`, 190 documents.
