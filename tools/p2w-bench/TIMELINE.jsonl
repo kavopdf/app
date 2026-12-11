@@ -10462,3 +10462,28 @@
 {"t": 1796971163.9868746, "ist": "12:09:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796971166.6822166, "ist": "12:09:26", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796971111.2381046, "ist": "12:08:31", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1796971895.6026692, "ist": "12:21:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796971908.7412176, "ist": "12:21:48", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796971909.0251224, "ist": "12:21:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796971909.3769386, "ist": "12:21:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796971928.270572, "ist": "12:22:08", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 228 converted"}
+{"t": 1796971928.4942346, "ist": "12:22:08", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 228 converted"}
+{"t": 1796971928.8287585, "ist": "12:22:08", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 228 converted"}
+{"t": 1796971929.1554165, "ist": "12:22:09", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 228 converted"}
+{"t": 1796971929.4802005, "ist": "12:22:09", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 228 converted"}
+{"t": 1796971929.8522313, "ist": "12:22:09", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 228 converted"}
+{"t": 1796971930.2538247, "ist": "12:22:10", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 228 converted"}
+{"t": 1796971930.6394734, "ist": "12:22:10", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 228 converted"}
+{"t": 1796971934.4770725, "ist": "12:22:14", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 228 converted"}
+{"t": 1796971940.8060534, "ist": "12:22:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 228 converted"}
+{"t": 1796971941.0348446, "ist": "12:22:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 150 of 228 converted"}
+{"t": 1796971945.72272, "ist": "12:22:25", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 160 of 228 converted"}
+{"t": 1796971950.6073523, "ist": "12:22:30", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 170 of 228 converted"}
+{"t": 1796971969.5435607, "ist": "12:22:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 180 of 228 converted"}
+{"t": 1796971969.637857, "ist": "12:22:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 190 of 228 converted"}
+{"t": 1796971969.7036796, "ist": "12:22:49", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 200 of 228 converted"}
+{"t": 1796971970.216664, "ist": "12:22:50", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 210 of 228 converted"}
+{"t": 1796971970.2480712, "ist": "12:22:50", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 220 of 228 converted"}
+{"t": 1796971970.2791946, "ist": "12:22:50", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 228 of 228 converted"}
+{"t": 1796971977.164946, "ist": "12:22:57", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 16 converted"}
+{"t": 1796971977.7416441, "ist": "12:22:57", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 16 of 16 converted"}
