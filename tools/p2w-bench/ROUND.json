@@ -20,9 +20,11 @@
       }
     ]
   },
+  "fixer_doing": "p2w.py: scoring Prakashan_Print_Fidelity_Han (8 in this pass)",
+  "fixer_doing_since": 1796980609.7394729,
   "fixer_engine_at_claim": "b54be9e01",
-  "fixer_last_beat": 1796980064.9811828,
-  "fixer_started": 0,
+  "fixer_last_beat": 1796980609.7394733,
+  "fixer_started": 1796981129.7863567,
   "history": [
     {
       "at": "2026-12-04 22:08",

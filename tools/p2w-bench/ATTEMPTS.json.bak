@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 20,
+  "attempts": 21,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-08 16:54",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: revert the auto-page construct - it cost 92 documents, not zero"
-    },
-    "completed": 0,
-    "moved": 92,
-    "outcome": "kept",
-    "reason": "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FAC",
-    "total": 243
-   },
    {
     "at": "2026-12-08 20:12",
     "changed": {
@@ -246,12 +234,40 @@
     "outcome": "reverted",
     "reason": "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 13:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the foot band's own gap pays a page that is over by under two lines"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 o",
+    "total": 244
+   },
+   {
+    "at": "11 Dec 14:54",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   },
+   {
+    "at": "11 Dec 14:55",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": null,
   "last_engine": "b54be9e01",
   "last_moved": 0,
-  "last_moved_from": "proxy",
+  "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
    "kept",
@@ -273,9 +289,11 @@
    "lead",
    "reverted",
    "kept",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap. Built, corpus converted, all 243 scored on the LibreOffice leg: 65 documents changed and 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col 47.63 -> 52.13, report-2col-table-spanning 42.37 -> 46.00. rank.py: REGRESSION. Reverted; the kept arm adds the 400-twip ceiling and the gave>0 test.",
+  "pending_moved": 1,
+  "reason": "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -296,7 +314,8 @@
    "cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (before+line preserved), regress.py --check reports no document got worse; page count still 2 of 1. Patch PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch, finding FINDINGS/CELL-LINE-IS-THE-GOOGLE-OVERCHARGE-11DEC-fixer.md",
    "cell w:line is what Google charges and LO does not (1.30 em measured): 370_offer_letter refusal CLEARED in Google (refused -> 45/47, one page), 300 40/47 -> 41/47, drift 114.1 -> 77.0; but LO proxy REGRESSION 24 documents worse (electricity-bill 28.83 -> 46.47, 370 8.58 -> 21.04), regress.py --check REFUSED, patch reverted to PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch. The LO-neutral claim was refuted by the 244-document re-measure: LO does not put the baseline at the foot of an exact box.",
    "FOOT-BAND NUDGE (301_lab_report_panel): a rewritten page whose own foot gap already paid something and which is still over the paper by <=400tw pays the remainder out of the nearest footer-scale gap (>=1500tw) walking back from the last paragraph. Google 2 pages -> 1, measured through Drive and collected (44/47, was page_count_refused); LO share5 0.02 -> 1.11; rank.py no regressions; regress.py --check PASS. Two scopes measured full-corpus: no ceiling cost 363_warranty_card 7.63->38.24 and academic-paper-ieee-2col 47.63->52.13; ceiling without the gave>0 test cost 302_radiology_report 1.75->7.83 on a document Google does not refuse.",
-   "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap. Built, corpus converted, all 243 scored on the LibreOffice leg: 65 documents changed and 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col 47.63 -> 52.13, report-2col-table-spanning 42.37 -> 46.00. rank.py: REGRESSION. Reverted; the kept arm adds the 400-twip ceiling and the gave>0 test."
+   "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap. Built, corpus converted, all 243 scored on the LibreOffice leg: 65 documents changed and 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col 47.63 -> 52.13, report-2col-table-spanning 42.37 -> 46.00. rank.py: REGRESSION. Reverted; the kept arm adds the 400-twip ceiling and the gave>0 test.",
+   "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -952,7 +971,7 @@
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "360_restaurant_menu": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -966,19 +985,33 @@
     "outcome": "reverted",
     "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --",
     "total": 243
+   },
+   {
+    "at": "2026-12-11 13:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the foot band's own gap pays a page that is over by under two lines"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "CELL-GROWTH PAID FROM THE PAGE'S OWN GAPS, all-or-nothing, no construct change, no pitch change: payslip-label-left-amount-right 2 pages -> 1 in Google measured through Drive (360 itself still 2 pages",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "9bd8886f",
-  "last_moved": 24,
-  "last_moved_from": "proxy",
-  "last_total": 243,
+  "last_engine": "b54be9e01",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7.",
+  "reason": "CELL-GROWTH PAID FROM THE PAGE'S OWN GAPS, all-or-nothing, no construct change, no pitch change: payslip-label-left-amount-right 2 pages -> 1 in Google measured through Drive (360 itself still 2 pages); whole corpus 1 doc worse (payslip, debt-justified as a page-count doc); gate refuses on 4 documents whose .docx is byte-identical to HEAD's (zip wall clock only) - FINDINGS/11DEC-ONE-GOOGLE-REFUSAL-CLEARED-BY-A-GAP-AND-THE-GATE-REFUSES-ON-UNCHANGED-BYTES-relay.md",
   "reasons": [
-   "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7."
+   "row1 regression:360_restaurant_menu (pending.py row 1 at claim). Bounded the single-line-cell fill rule (33863086) at deficitTw<=60 tw instead of <=1/4 row: 24 documents better, 2 worse; regress.py --check refused on 68_journal_wide_table_spanning 5.29->12.09 and 370_offer_letter 7.63->8.58. 68's triggered deficits are 77 tw, so 60 switches off a load-bearing raise; the separating bound is 78-89 tw. Reverted; finding committed dc162bc7.",
+   "CELL-GROWTH PAID FROM THE PAGE'S OWN GAPS, all-or-nothing, no construct change, no pitch change: payslip-label-left-amount-right 2 pages -> 1 in Google measured through Drive (360 itself still 2 pages); whole corpus 1 doc worse (payslip, debt-justified as a page-count doc); gate refuses on 4 documents whose .docx is byte-identical to HEAD's (zip wall clock only) - FINDINGS/11DEC-ONE-GOOGLE-REFUSAL-CLEARED-BY-A-GAP-AND-THE-GATE-REFUSES-ON-UNCHANGED-BYTES-relay.md"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -1894,6 +1927,30 @@
   "last_attempt": "2026-12-10 22:35",
   "state": "open"
  },
+ "page-count:325_demat_holdings_statement": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 14:35",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T09:05Z",
+  "state": "open"
+ },
+ "page-count:344_customs_declaration": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 14:36",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T09:06Z",
+  "state": "open"
+ },
  "page-count:360_restaurant_menu": {
   "attempts": 1,
   "history": [
@@ -1910,6 +1967,35 @@
    }
   ],
   "last_attempt": "2026-12-11T06:34Z",
+  "state": "open"
+ },
+ "page-count:370_offer_letter": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 14:21",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T08:51Z",
+  "state": "open"
+ },
+ "page-count:80_gstin_pan_cin_ifsc_table": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-11 14:21",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-11 14:36",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T09:06Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
