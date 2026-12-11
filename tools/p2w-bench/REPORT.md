@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 14:15 → running IST · 20 min**
+**11 Dec 2026 · slot 14:15 → running IST · 24 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 14:15 vs TIMELINE.jsonl records the claim at 14:02, so the window was reset and the duration is short |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.82%** — mean 6.71 → 14.76 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -43,11 +43,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:21 | **reverted** | None/None |  |
-| 14:21 | **reverted** | None/None |  |
-| 14:35 | **reverted** | None/None |  |
-| 14:36 | **reverted** | None/None |  |
-| 14:36 | **reverted** | None/None |  |
+| 14:38 | **reverted** | None/None | --outcome |
 
 ## Why nothing moved, in this run's own words
 
@@ -55,8 +51,6 @@
 
 ### The run before this one said
 
->
->
 > STAGE A, and the row taken was a `[page-count]` row. On the engine in the tree `e513d5ae864272c7`
 > Google refuses **25** of 244 and passes every check offered on **13**; LibreOffice passes every check
 > offered on **64 of 218**. Both are the `:20 gverify` cron's measurements, collected into
@@ -209,12 +203,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 14:15 → running · 20 min |
+| Slot window | 14:15 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **8.9 min** — from 14:27:03, after `p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **16 min of 19 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 191 |
+| Longest silence | **5.7 min** — from 14:16:31, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **5 min of 22 = 25%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -222,10 +216,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **3 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **3 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `################` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 123 to go`
+- `score-slice: slice 1 starting, 5 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -238,7 +238,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 253 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

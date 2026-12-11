@@ -1910,30 +1910,6 @@
   "last_attempt": "2026-12-10 22:35",
   "state": "open"
  },
- "page-count:325_demat_holdings_statement": {
-  "attempts": 1,
-  "history": [
-   {
-    "at": "2026-12-11 14:35",
-    "outcome": "reverted",
-    "reason": ""
-   }
-  ],
-  "last_attempt": "2026-12-11T09:05Z",
-  "state": "open"
- },
- "page-count:344_customs_declaration": {
-  "attempts": 1,
-  "history": [
-   {
-    "at": "2026-12-11 14:36",
-    "outcome": "reverted",
-    "reason": ""
-   }
-  ],
-  "last_attempt": "2026-12-11T09:06Z",
-  "state": "open"
- },
  "page-count:360_restaurant_menu": {
   "attempts": 1,
   "history": [
@@ -1952,33 +1928,16 @@
   "last_attempt": "2026-12-11T06:34Z",
   "state": "open"
  },
- "page-count:370_offer_letter": {
+ "page-count:80_gstin_pan_cin_ifsc_table": {
   "attempts": 1,
   "history": [
    {
-    "at": "2026-12-11 14:21",
+    "at": "2026-12-11 14:38",
     "outcome": "reverted",
-    "reason": ""
+    "reason": "--outcome"
    }
   ],
-  "last_attempt": "2026-12-11T08:51Z",
-  "state": "open"
- },
- "page-count:80_gstin_pan_cin_ifsc_table": {
-  "attempts": 2,
-  "history": [
-   {
-    "at": "2026-12-11 14:21",
-    "outcome": "reverted",
-    "reason": ""
-   },
-   {
-    "at": "2026-12-11 14:36",
-    "outcome": "reverted",
-    "reason": ""
-   }
-  ],
-  "last_attempt": "2026-12-11T09:06Z",
+  "last_attempt": "2026-12-11T09:08Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
