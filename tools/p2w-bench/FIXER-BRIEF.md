@@ -61,6 +61,29 @@ document towards 99% is wasted time however tidy it looks.
 > off the sheet is a **row height** defect with a real lever, and the engine does not write it. This is
 > what `341`, `330` and `401` are all waiting on. Not landed: a `trHeight` on every row needs the
 > LibreOffice leg of the same probe first, then a full-corpus build and `regress.py --check` on 244.
+>
+> **STOP — THAT LIBREOFFICE LEG WAS RUN AT 03:54 ON 12 DEC AND THE ROW ARM IS DEAD. READ
+> `FINDINGS/LO-TRHEIGHT-EXACT-IS-A-HARD-CLIP-AND-KILLS-THE-ROW-ARM-12DEC-fixer.md` BEFORE BUILDING
+> ANYTHING FROM THE PARAGRAPH ABOVE.** `hRule="exact"` is a **hard clip** in LibreOffice, not a floor:
+> at the 6.55 pt the engine actually writes for 10.5 pt type, the row loses the comma and the full
+> stop from the page, and `atLeast` at the same 6.55 pt grows to 14.20 pt and loses nothing. Above
+> the content floor `exact` is honoured to the twip and changes no pixel, which is the only case where
+> it was already right. Google's own numbers (12.80/21.00/30.70/40.50/61.90 for 12/20/30/40/60 asked)
+> are at or above the content floor - the `atLeast` behaviour - so `exact` buys Google nothing it does
+> not already have and costs LibreOffice a clip. **`341`, `330` and `401` are not waiting on
+> `trHeight`; they are waiting on the cell's content box.** The probe is reproducible in one command
+> with no corpus and no Drive: `python3 tools/p2w-bench/probe-trheight.py`.
+>
+> **AND THE CELLGAP CREDIT IS LEGITIMATE — MEASURED THE SAME RUN.** The 01:58 finding said the shave's
+> payment "was paid where Google cannot follow it", and the pending row for `76_devanagari_table`
+> repeats it as "the height the page is JUDGED against under-counts Google by ~700-930 twips". A live
+> Drive render says otherwise: a cell's `w:before` is charged **in full** by both renderers (0 vs 300
+> twips, laid pitch 12.47 -> 27.47 pt in Google and 14.20 -> 29.20 pt in LibreOffice - exactly 15.00
+> pt in both). **Do not stop crediting the shave to the Google test**; that would fire the page rewrite
+> on pages that fit, which is the regression `DocxWriter.java:1408-1410` records twice. The under-count
+> is real and still unlocated; the one emitter both halves of the model charge nothing for is
+> `flowParagraph` (`DocxWriter.java:6353`), which writes no `w:spacing` at all. See
+> `FINDINGS/GOOGLE-HONOURS-A-CELLS-W-BEFORE-IN-FULL-AND-THE-CELLGAP-CREDIT-IS-LEGITIMATE-12DEC-fixer.md`.
 
 
 > **11 DEC 15:20 — THE CLASS HAS A MEASURED ROOT CAUSE AND A PROVEN CONSTRUCT. READ
