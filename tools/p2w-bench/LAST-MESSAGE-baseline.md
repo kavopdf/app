@@ -1,15 +1,10 @@
 # P2W Baseline - Run Report
 
-**12 Dec 2026 · 03:18 IST**
+**12 Dec 2026 · 05:24 IST**
 
 > 87 of 244 documents are at or under 1% share@5px in LibreOffice. The corpus is 116.5% FURTHER from the 15 Nov baseline than it started.
 
-This run took no measure round: the phase was `fix`, so it rebuilt the corpus from the
-release in a fresh pod, re-scored every `.txt` row against the verifier on the engine in the tree,
-and reproduced the published table exactly - nothing moved, and the stamp now names that engine.
-The LibreOffice regression queue the fixer inherits came back with nothing stale, so the debt pass
-had no rows left to clear. The `.txt` row reads `stopped` in health.py only because the table's own
-bytes have not changed for a while, not because the table is out of date.
+**This run was a `.txt` refresh, not a measure round.** The phase was `fix`, so the baseline slot was claimed for section 0 only. `p2w.py` rebuilt the corpus in a fresh pod (`corpus 244/244  docx 244/244  measured 243/243  remaining 0`) and `restamp_txt.py` re-scored all 244 rows: `244 scored | 0 documents newly clean, 0 newly failing, 244 unchanged`, `233 of 244 clean (95.5%), 0 not measured`. Nothing in the `.txt` table moved, because it had already been restamped and committed on engine `d4a98ed8996f9fa1` earlier that hour and health.py reported `current: True`; only §0's test, which read `state == 'superseded'` (unreachable while any document fails), disagreed. That test now reads `current`, the same field `round.py --release-baseline` reads, so the next run in a `fix` phase stands down instead of rebuilding the corpus to learn nothing. No LibreOffice regression debt was touched: `gverify.py --lo-stale` is a measure-phase step and this run measured nothing new for it to clear.
 
 
 ## Corpus
