@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-11T15:27:09",
+ "at": "2026-12-11T18:00:32",
  "extra_pages": [
   {
    "page": 2,
-   "words": 88,
-   "chars": 98,
+   "words": 43,
+   "chars": 47,
    "drawings": 1,
-   "images": 18
+   "images": 17
   }
  ],
  "export": "eq-matrix-05.refused.pdf",
- "engine": "95951e6db636a513",
- "checks": "410325-1796999101"
+ "engine": "fd52b32025558764",
+ "checks": "410325-1797011633"
 }
