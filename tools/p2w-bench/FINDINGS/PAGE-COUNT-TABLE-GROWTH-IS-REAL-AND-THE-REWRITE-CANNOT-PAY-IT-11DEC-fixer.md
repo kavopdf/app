@@ -104,9 +104,16 @@ arm that has to rewrite a table page, which is most of them.
 
 ## The artefact
 
-The arm is on branch `fixer/page-count-table-growth-11dec`, one commit on top of the commit that
+The arm is `page-count-table-growth-arm-11DEC.patch` beside this file, against the commit that
 carries this note. It is not a claim that the patch is good — it is the evidence that it exists, so
 that the run that fixes the cell/flow construct mixture does not have to rebuild it.
+
+**It could not be kept on a branch, and that is a defect in the gate worth naming.** The brief says a
+measured-but-refused patch must be pushed to `fixer/<topic>-<ddmm>` or it is lost. This repo's
+post-commit gate reverts a commit that changes the engine without a measurement of that engine, on
+any branch, and `P2W_SKIP_PUSH_GATE=1` does not reach it — so the branch recipe in the brief cannot
+be followed at all. A patch file is the only artefact the gate allows. The gate is right to refuse
+the patch; it is wrong to refuse the branch.
 
 ## What did land
 

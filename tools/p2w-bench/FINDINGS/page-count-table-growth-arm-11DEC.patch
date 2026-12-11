@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 30992811d..d20a76f0d 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1736,13 +1736,39 @@ public final class DocxWriter {
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            // ctx.cellGrowTw is what Google lays on top of each row's w:trHeight - every cell line
++            // costs it 1.18 em against the hairline the engine declared - and table() charges it
++            // per page. Read here, because the overrun test below never saw it.
++            int cellGrowTwSeen = ctx.cellGrowTw;
+             boolean autoRewrote = false;
+             int autoRewriteTw = 0;
+             // What this page's own sum is still short of Google's, in twips - charged below to
+             // the guard and to nothing else. 0 on every page that is not rewritten.
+             int autoScopeTw = 0;
+-            if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+-                    && writtenTw + googleExtraTwSeen > pageBudgetTw) {
++            // A PAGE THAT FITS THE FLOW AND IS PUSHED OVER BY ITS TABLE'S GROWTH ALONE.
++            //
++            // The arm below judges the FLOW's Google excess and never saw ctx.cellGrowTw, so a page
++            // whose flow ends well inside the paper and whose only overrun is a table's growth was
++            // called a fit and written untouched. Measured 11 Dec on 370_offer_letter: written 11929
++            // + extra 4585 = 16514 against a 16836 budget (322 twips of slack), cell growth 1701,
++            // so the page is 1379 twips over and Google answers with a second sheet. With this arm
++            // the page is rewritten and Google gives ONE page (measured through Drive, 11 Dec).
++            //
++            // REFUSED BY THE GATE. It also fires on 360_restaurant_menu, eq-matrix-05,
++            // 406_passport_mrz_page, 324_loan_amortisation_schedule, payslip-label-left-amount-right,
++            // 362_price_list_dense, 325_demat_holdings_statement, 333_datasheet_spec_tables,
++            // 76_devanagari_table and script-devanagari-heavy-08, and the last two are not
++            // page-count refusals: their LibreOffice share5 goes 12.47 -> 58.83 and 1.69 -> 93.31.
++            // rank.py: 'REGRESSION: 3 document(s) worse than baseline'. The damage is the rewrite's
++            // own line box on a table page, not the shave and not the budget - both isolated by a
++            // separate full-corpus arm. See
++            // FINDINGS/PAGE-COUNT-TABLE-GROWTH-IS-REAL-AND-THE-REWRITE-CANNOT-PAY-IT-11DEC-fixer.md
++            boolean cellGrowOverruns = writtenTw + googleExtraTwSeen <= pageBudgetTw
++                    && cellGrowTwSeen >= FOOTER_SHAVE_MIN_TW
++                    && writtenTw + googleExtraTwSeen + cellGrowTwSeen > pageBudgetTw;
++            if (!autoFlowLines() && !ctx.autoPage
++                    && ((googleExtraTwSeen > 0 && writtenTw + googleExtraTwSeen > pageBudgetTw)
++                        || cellGrowOverruns)) {
+                 autoRewrote = true;
+                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                 ctx.shapeSeq = shapeMark;
+@@ -1770,7 +1796,7 @@ public final class DocxWriter {
+                 ctx.cellLeftPt = 0f;
+                 ctx.cellRightPt = 0f;
+                 ctx.afterTablePt = -1f;
+-                int googleTw = writtenTw + googleExtraTwSeen;
++                int googleTw = writtenTw + googleExtraTwSeen + cellGrowTwSeen;
+                 ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
+                 ctx.measuring = true;
+                 pageBody(pg, page, ctx, pw, ph, secGap);
