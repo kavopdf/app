@@ -18,11 +18,9 @@
       }
     ]
   },
-  "fixer_doing": "relay: writing the report",
-  "fixer_doing_since": 1796989922.8221233,
   "fixer_engine_at_claim": "b54be9e01",
   "fixer_last_beat": 1796989922.8221238,
-  "fixer_started": 1796989894.000878,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
