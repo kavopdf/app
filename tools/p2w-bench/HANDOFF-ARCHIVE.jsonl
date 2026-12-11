@@ -1156,3 +1156,5 @@
 {"_list": "notes", "_entry": {"at": "03:43", "text": "agent deployed: regression:price-list-2col-dense-right-aligned / A - which engine commit regressed price-list-2col-dense-right-aligned and can a mini"}}
 {"_list": "notes", "_entry": {"at": "16:36", "text": "agent deployed: Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea /  - "}}
 {"_list": "notes", "_entry": {"at": "16:54", "text": "attempt 1 on 00_page_count -> kept (92/243 moved)"}}
+{"_list": "notes", "_entry": {"at": "17:47", "text": "attempt 1 on 35_four_typefaces_one_page -> reverted (0/1 moved)"}}
+{"_list": "notes", "_entry": {"at": "17:48", "text": "attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)"}}

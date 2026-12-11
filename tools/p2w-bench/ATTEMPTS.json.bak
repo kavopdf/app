@@ -1928,15 +1928,50 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 19:25",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-11 23:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one f",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 23:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 au",
+    "total": null
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T13:55Z",
+  "last_engine": "656a096d9",
+  "outcomes": [
+   "reverted",
+   "reverted"
+  ],
+  "reason": "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
+  "reasons": [
+   "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
+   "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal."
+  ],
   "state": "open"
  },
  "page-count:320_balance_sheet_statutory": {

@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 10 Dec 19:29 | fixer | build-engine | started |
-| 10 Dec 19:29 | fixer | build-engine | started |
-| 10 Dec 19:29 | fixer | build-engine | engine built in 7s |
-| 10 Dec 19:34 | fixer | build-engine | started |
-| 10 Dec 19:34 | fixer | build-engine | engine unchanged, compile skipped |
-| 10 Dec 19:39 | fixer | build-engine | started |
 | 10 Dec 19:39 | fixer | build-engine | engine unchanged, compile skipped |
 | 10 Dec 19:44 | fixer | build-engine | started |
 | 10 Dec 19:44 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +400,9 @@
 | 11 Dec 23:36 | fixer | attempt | page-count:320_balance_sheet_statutory -> reverted |
 | 11 Dec 23:37 | fixer | attempt | page-count:300_prescription_rx -> reverted |
 | 11 Dec 23:38 | fixer | commit-gate | started |
+| 11 Dec 23:39 | fixer | attempt | page-count:300_prescription_rx -> reverted |
+| 11 Dec 23:40 | fixer | build-engine | started |
+| 11 Dec 23:40 | fixer | build-engine | engine built in 8s |
+| 11 Dec 23:42 | fixer | attempt | page-count:320_balance_sheet_statutory -> reverted |
+| 11 Dec 23:42 | fixer | build-engine | started |
+| 11 Dec 23:42 | fixer | build-engine | engine built in 8s |

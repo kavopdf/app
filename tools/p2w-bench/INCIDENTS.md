@@ -118,3 +118,15 @@ done and committed: `_txt_state()["current"]` is False because `RANKING-TXT.csv`
 commit, so its commit date cannot pass the engine directory's, and `superseded` also requires zero
 failing documents while 11 checks genuinely fail. That is the fixer's queue, not a stale table.
 Released with `--force`, as the refusal text itself instructs.
+
+## 12 Dec 01:55 IST - fixer released the slot with --force after four refuted arms
+
+`round.py --release-fixer` refuses while the pending queue has rows (243 of them), so it could not
+release on its own. The reason it is forced rather than worked further is not a broken build and not
+a blocked Drive - both were exercised end to end this run (engine built, 244 documents converted,
+243 scored, three Google renders through Drive). It is that every arm reachable inside the paragraph
+was built and measured and refuted: the auto box costs LibreOffice pages, the pitch-in-line construct
+costs 53 documents on the debt ratchet while clearing one Google refusal, and narrowing it by the
+baseline shift removes the fix. The next arm is the row (`w:trHeight hRule="exact"`), which is a new
+construct and a new measurement round, not a variant of these. The tree is at a known-good state:
+`regress.py --check` passes, the engine is reverted, and the corpus on disk is the HEAD engine's.

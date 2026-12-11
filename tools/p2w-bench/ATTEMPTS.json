@@ -1975,7 +1975,7 @@
   "state": "open"
  },
  "page-count:320_balance_sheet_statutory": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -1989,16 +1989,32 @@
     "outcome": "reverted",
     "reason": "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page c",
     "total": null
+   },
+   {
+    "at": "2026-12-11 23:42",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets ",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "656a096d9",
+  "last_engine": "656a096d9+4e63194f6f",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch",
+  "reason": "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured.",
   "reasons": [
-   "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch"
+   "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch",
+   "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured."
   ],
   "requeues": 0,
   "status": "OPEN"
