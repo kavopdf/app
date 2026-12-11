@@ -1,10 +1,13 @@
 {
- "ran_at": "2026-12-11T15:04:10",
- "engine": "d54dcf12b+352606fa57",
+ "ran_at": "2026-12-11T16:44:24",
+ "engine": "4ea28cc4c+95c066f026",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
    "status": "ok",
@@ -13,10 +16,27 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         10",
+    "  text-missing             19",
+    "  annotations-present      1",
+    "  none-identified          126",
+    "  warnings.warn("
+   ]
   }
  },
+ "signatures": [
+  "[16:45:54]   content-loss    20 docs  median share@1px  81.9%",
+  "[16:45:54]   displacement   107 docs  median share@1px  37.6%",
+  "[16:45:54]   clean           86 docs  median share@1px  10.0%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -25,34 +45,16 @@
   "regressions": [],
   "improvements": [
    {
-    "document": "374_org_chart",
-    "was": 15.51,
-    "now": 5.47,
-    "delta": -10.04
+    "document": "Prakashan_Print_Fidelity_Handbook",
+    "was": 100.0,
+    "now": 68.53,
+    "delta": -31.47
    }
   ],
-  "within_noise": [
-   {
-    "document": "370_offer_letter",
-    "was": 8.58,
-    "now": 6.14,
-    "delta": -2.44
-   },
-   {
-    "document": "344_customs_declaration",
-    "was": 0.98,
-    "now": 2.07,
-    "delta": 1.09
-   }
-  ],
+  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 95951e6db636a513 == tree 95951e6db636a513"
- ]
+ "verdict": "OK: no regressions against baseline"
 }

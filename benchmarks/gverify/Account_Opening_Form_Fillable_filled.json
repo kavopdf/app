@@ -1,54 +1,33 @@
 {
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "page_count_refused",
- "pages": 15,
+ "pages": 12,
  "want": 9,
- "at": "2026-12-11T15:27:08",
+ "at": "2026-12-11T16:26:29",
  "extra_pages": [
   {
    "page": 10,
-   "words": 359,
-   "chars": 2002,
-   "drawings": 26,
-   "images": 0
-  },
-  {
-   "page": 11,
-   "words": 648,
-   "chars": 3351,
-   "drawings": 10,
-   "images": 26
-  },
-  {
-   "page": 12,
-   "words": 436,
-   "chars": 2033,
-   "drawings": 44,
-   "images": 9
-  },
-  {
-   "page": 13,
    "words": 143,
    "chars": 624,
    "drawings": 5,
    "images": 0
   },
   {
-   "page": 14,
-   "words": 78,
-   "chars": 111,
-   "drawings": 96,
-   "images": 649
+   "page": 11,
+   "words": 125,
+   "chars": 259,
+   "drawings": 142,
+   "images": 665
   },
   {
-   "page": 15,
-   "words": 47,
-   "chars": 148,
-   "drawings": 47,
-   "images": 31
+   "page": 12,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
+   "images": 15
   }
  ],
  "export": "Account_Opening_Form_Fillable_filled.refused.pdf",
- "engine": "95951e6db636a513",
- "checks": "410325-1796999101"
+ "engine": "fd52b32025558764",
+ "checks": "410325-1797003887"
 }

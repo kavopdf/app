@@ -1,8 +1,11 @@
 {
- "changed": 0,
+ "changed": 3,
  "of": 244,
- "todo": [],
- "engine": "318146e030145fdf",
- "at": "2026-12-11T13:14:28",
- "note": "engine unchanged in this commit, so no .docx content moved. Written by docx-content-changed.py --record on the HEAD build, which is why it is empty; the tool refuses to write an empty list, because an all-unchanged list excuses the whole corpus and that is only true when nothing was rebuilt. The next run that changes the engine must --record on the HEAD build first and --write on its own build."
+ "todo": [
+  "041122-Account_Opening_Form",
+  "Account_Opening_Form_Fillable_filled",
+  "Prakashan_Print_Fidelity_Handbook"
+ ],
+ "engine": "fd52b32025558764",
+ "at": "2026-12-11T16:27:12"
 }

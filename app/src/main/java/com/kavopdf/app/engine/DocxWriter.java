@@ -1787,6 +1787,36 @@ public final class DocxWriter {
             ctx.cellGrowTw = 0;
             ctx.cellGrowPinnedTw = 0;
         ctx.cellGrowPinnedTw = 0;
+            // THE AUTO CONSTRUCT IS A DECISION ABOUT ONE PAGE AND MUST NOT SURVIVE IT.
+            //
+            // {@link Ctx#autoPage} says so in its own words ("Write THIS PAGE in the auto
+            // construct ... scoped to the page and never to the document"), and the squeeze
+            // ladder sets it to `keepAuto` on every attempt, which is TRUE whenever the page was
+            // rewritten - so the page ended with the flag still raised. Nothing lowered it for
+            // the next page, and every field of this reset block is per-page except this one.
+            //
+            // WHAT THE LEAK DID. A page written with the flag raised (a) emits the auto construct
+            // (line ~5140), (b) charges no Google excess at all (`if (!ctx.autoPage)
+            // ctx.googleExtraTw += ...`, line ~5133) and (c) skips every arm of the page test
+            // below, because all three require `!ctx.autoPage`. So ONE rewritten page made every
+            // page after it invisible to the test that exists to rewrite such pages, silently and
+            // for the rest of the document.
+            //
+            // Measured 11 Dec on the tree engine with -Dp2w.debugBudget=1, 041122-Account_Opening_Form
+            // (9 source pages, Google renders 15): page 1 is rewritten and its ladder keeps the
+            // flag, so page 2 reads `written=26760 extra=0 pinned=19` against a 16836 budget -
+            // 496.2 pt over the sheet, with 49 flow lines charged nothing - and page 5 reads
+            // `written=33437 extra=0` with 91 lines charged nothing. Forcing the same build with
+            // -Dp2w.keepauto=0 makes page 2 read `written=16778 extra=3871` (49 x 79) and page 5
+            // `written=16728 extra=7189` (91 x 79): the pages were always over, and only the
+            // leaked flag hid them. Same on Account_Opening_Form_Fillable_filled (pages 2, 5) and
+            // on Prakashan_Print_Fidelity_Handbook (pages 8, 9 - 5565 and 7269 twips of table
+            // growth never charged to the break test).
+            //
+            // A PAGE THAT FITS IS NOT TOUCHED BY THIS: clearing the flag only lets the page be
+            // MEASURED. A page whose `written + extra + pinned` clears the paper is written
+            // exactly as it was, because every arm below is gated on that sum crossing it.
+            ctx.autoPage = false;
             ctx.budgetTw = (int) Math.max(1L, Math.round(ph * TWIPS_PER_PT) - PAGE_ROUNDING_TW);
             // pageFits is the measurement; hasColumnBands was a proxy for it and it over-fired.
             // A form page has vertical gutters between its field columns, so the column pass
