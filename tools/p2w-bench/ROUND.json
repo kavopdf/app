@@ -3,27 +3,12 @@
   "baseline_started": 1797014373.8333488,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "00:02",
-        "claim": 1797013779.30679,
-        "result": "",
-        "role": "",
-        "title": "runcA-01"
-      },
-      {
-        "at": "00:02",
-        "claim": 1797013779.30679,
-        "result": "",
-        "role": "",
-        "title": "pageA-01"
-      }
-    ],
-    "agents_for_claim": 1797013779.30679
+    "agents": [],
+    "agents_for_claim": 1797015050.2576592
   },
   "fixer_engine_at_claim": "656a096d9",
   "fixer_last_beat": 1797014589.9938323,
-  "fixer_started": 0,
+  "fixer_started": 1797015050.2576592,
   "history": [
     {
       "at": "2026-12-04 22:08",
