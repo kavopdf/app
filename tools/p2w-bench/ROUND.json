@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "closing out: report committed and pushed, releasing the slot",
-  "fixer_doing_since": 1796954427.3067896,
   "fixer_engine_at_claim": "f0121d29d",
   "fixer_last_beat": 1796954427.30679,
-  "fixer_started": 1796952430.485866,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
