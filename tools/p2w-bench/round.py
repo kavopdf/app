@@ -513,6 +513,40 @@ def _write_own_claim(name, stamp):
         pass
 
 
+SLOT_NAMES = ("fixer", "baseline", "classifier", "gverify")
+
+
+def owned_slot(s, prefer=None):
+    """The slot THIS sandbox holds a claim on, or None.
+
+    A beacon is evidence about ONE slot, and it is evidence only when the process writing it is the
+    process that holds that slot. `s.get(name + "_started")` cannot answer that: ROUND.json is
+    committed and pushed, so every sandbox that runs the documented `git checkout -- tools/p2w-bench/`
+    reads another run's claim out of it. The sandbox-local marker that claim() writes is the only
+    witness of ownership that a fresh sandbox cannot inherit.
+
+    `prefer` names the slot the caller asked for. When it is given, that slot is returned only if this
+    sandbox holds it - an explicit `--slot baseline` from a fixer run is a caller asking to refresh
+    somebody else's slot, and the answer is None. When it is absent, the slot this sandbox holds with
+    the newest claim is returned, which is what a caller that never passes `--slot` means.
+    """
+    held = []
+    for n in SLOT_NAMES:
+        own = _own_claim_stamp(n)
+        claimed = float(s.get(n + "_started") or 0)
+        if own and claimed and abs(own - claimed) < 1.0:
+            held.append((claimed, n))
+    if not held:
+        return None
+    if prefer:
+        for _ts, n in held:
+            if n == prefer:
+                return n
+        return None
+    return max(held)[1]
+
+
+
 def claim(name):
     """Return 0 if this run may proceed, 1 if a previous one is still working.
 
@@ -1485,9 +1519,36 @@ def main(argv):
         # heartbeat is evidence about ONE slot and must say which. The default is the fixer, so every
         # caller that already exists keeps exactly the behaviour it had; a baseline or gverify run
         # passes --slot baseline and can no longer refresh a slot it does not hold.
+        # ... AND THE SLOT MUST BE ONE THIS SANDBOX HOLDS, OR THE BEAT IS A LIE ABOUT SOMEBODY ELSE.
+        #
+        # The `--slot` fix above stopped a baseline run refreshing the FIXER, but it left the other
+        # half: `s2.get(key)` is true for ANY claim that is in this working copy, and the documented
+        # setup order - `git checkout -- tools/p2w-bench/` then `git pull` - brings origin's ROUND.json
+        # into a fresh sandbox. So a sandbox that holds NO slot at all still refreshed the fixer's
+        # beacon, because the fixer's claim was sitting in the file it had just checked out.
+        #
+        # Measured 11 Dec 23:14 IST, this exact fault, on this relay's own first command: the mandated
+        # `round.py --heartbeat --doing "relay: cloned, checking the slot"` printed "fixer claim
+        # refreshed" for a fixer whose last real beat was 17:37:17Z, from a sandbox that had not claimed
+        # anything. A relay standing down then leaves a fresh beacon on a slot it does not hold, and the
+        # NEXT relay reads that beacon as "the :50 run is alive" and stands down too - a dead pipeline
+        # that reports itself healthy for ever. That is the same class as the 16:50 entry in
+        # BLOCKERS.md, and the same class as corpus-slice._beat_slot() writing the newest claim.
+        #
+        # The witness is the sandbox-local marker claim() already writes (_own_claim_stamp): a sandbox
+        # that has never claimed has no marker, whatever origin's ROUND.json says. So a beat now lands
+        # on the slot THIS sandbox holds - or, when it holds none, on the timeline only.
         _slot = "fixer"
-        if "--slot" in argv:
+        _explicit = "--slot" in argv
+        if _explicit:
             _slot = argv[argv.index("--slot") + 1]
+        _owned = owned_slot(s2, prefer=_slot if _explicit else None)
+        if _owned is None:
+            _timeline("beat", "heartbeat from a run that does not hold %s: " % _slot
+                      + (argv[argv.index("--doing") + 1] if "--doing" in argv else "started"))
+            print("no %s claim held by this sandbox - beacon written, slot untouched" % _slot)
+            return 0
+        _slot = _owned
         key = "%s_started" % _slot
         if not s2.get(key):
             # A RUN THAT HAS NOT CLAIMED YET IS STILL A RUN, AND IT IS THE ONE MOST LIKELY TO HANG.

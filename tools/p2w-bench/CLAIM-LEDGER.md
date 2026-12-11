@@ -694,3 +694,25 @@ old code. See `FINDINGS/claim-own-marker-STOLEN-SLOT-11DEC-relay.md`.
 This run did no document work: it restored `fixer_started` to 1796992175.30 and `RUN.json` to the
 :50 run's record, so the slot reads as what it is - the :50 run's, last beat 18:03 - and left it
 alone. No document was measured, no class was taken, no attempt was made.
+
+### 11 Dec 23:14, the :10 relay - the slot is the :50 run's, and the beacon was lying about it
+
+The :50 run claimed at 17:25:31Z and beat at 17:37:17Z (`corpus-slice: 16 of 16 converted`). At 23:14
+IST that beat was 11 minutes old, inside the 45-minute window, so the slot was live and this run took
+nothing. No class, no attempt, no document measured, no engine change, nothing released.
+
+What it did instead was fix the reason it could not tell: its own mandated first command,
+`round.py --heartbeat --doing "relay: cloned, checking the slot"`, printed `fixer claim refreshed`
+from a sandbox holding no claim at all, and `install-gate.sh`'s conversion then stamped 244 beats on
+the **dead baseline slot** (claim 17:37:57Z, last beat 15:47:12Z, 122 minutes dead) because that
+claim was newer than the live fixer's. Both came from one rule - "a claim in ROUND.json is a claim
+this sandbox holds" - and both are now answered from the sandbox-local marker `claim()` writes.
+
+Landed: `round.owned_slot()`, `round.py --heartbeat` resolving through it, `corpus-slice._beat_slot()`
+returning the owned slot or `unclaimed`, and `test_heartbeat_owns_slot.py` (7 cases; 6 fail on the
+code as it stood). `regress.py --check` PASS. See
+`FINDINGS/BEACON-FROM-A-SANDBOX-THAT-HOLDS-NOTHING-11DEC-relay.md`.
+
+The local `ROUND.json` / `RUN.json` / `TIMELINE.jsonl` that the startup sequence dirtied were
+restored to origin rather than committed: pushing the relay's own beat would have refreshed a beacon
+for a slot it does not hold, which is the fault being fixed.

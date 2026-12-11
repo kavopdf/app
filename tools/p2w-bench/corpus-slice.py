@@ -88,20 +88,23 @@ def _beat_slot():
     "verdict: WORKING, beacon 2 min ago" about a slot whose only beat is another run's, and the relay
     stands aside from a slot nobody holds.
 
-    The slot is the one that holds a claim: a run that is converting corpus is a run that claimed
-    first. Newest claim wins, because the run that just claimed is the one doing the work. With no
-    claim at all the beat names a slot nobody holds, which round.py answers with a timeline entry and
-    no state - correct, because an unclaimed conversion has no slot to refresh.
+    That fix - "the newest claim wins" - was half right and half a new fault. Measured 11 Dec 23:14
+    IST: a clone that held NO slot ran `install-gate.sh` -> `pod-prep.sh` -> this conversion, and
+    because a dead baseline's claim (17:37:57Z, never beaten) was newer than the live fixer's
+    (17:25:31Z), all 244 documents' worth of beats were stamped on the DEAD slot's beacon - 228 of
+    them, every ten documents. A conversion in a sandbox that holds nothing is not evidence about
+    anyone's slot.
+
+    So the answer is the slot THIS sandbox holds, which only the sandbox-local marker claim() writes
+    can prove (round.owned_slot). With no claim at all the beat names no slot, which round.py answers
+    with a timeline entry and no state - correct, because an unclaimed conversion has no slot to
+    refresh.
     """
     try:
-        import json, time
+        import json
+        import round as _round
         d = json.load(open(os.path.join(HERE, "ROUND.json"), encoding="utf-8"))
-        claimed = [(d.get("%s_started" % n) or 0, n)
-                   for n in ("fixer", "baseline", "classifier", "gverify")]
-        claimed = [c for c in claimed if c[0]]
-        if not claimed:
-            return "unclaimed"
-        return max(claimed)[1]
+        return _round.owned_slot(d) or "unclaimed"
     except Exception:
         return "unclaimed"
 
