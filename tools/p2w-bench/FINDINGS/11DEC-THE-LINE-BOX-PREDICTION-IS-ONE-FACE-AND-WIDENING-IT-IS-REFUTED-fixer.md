@@ -1,10 +1,11 @@
 # The line-box prediction is one face, and widening it to the widest face is REFUTED
 
-**11 Dec 2026 · fixer run 04:56 · attempt 2 of 10 on `defect-group-big:page-count`**
+**11 Dec 2026 · fixer run 04:56 · attempts 2, 3 and 4 of 10 on `defect-group-big:page-count`**
 
-Stage A. Google refuses 28 of 244. This attempt tried to widen the auto-construct trigger from
-`GOOGLE_LINE_EM = 1.18` to the widest calibrated face ratio, built it, converted all 244 and
-measured all 243 in LibreOffice. **The gate refused it: 2 documents got worse.** Reverted.
+Stage A. Google refuses 28 of 244. Three attempts tried to widen the auto-construct trigger from
+`GOOGLE_LINE_EM = 1.18` to the widest calibrated face ratio; each was built, all 244 converted and
+all 243 measured in LibreOffice. **The gate refused all three.** Reverted each time. The third one
+narrows the blocker to a single document and says exactly what it is.
 
 ---
 
@@ -187,3 +188,64 @@ it against the paper with no margin. Every document whose shortfall is between 1
 face's ratio sits on the wrong side of the test and is refused, and no global constant can move it
 without over-firing on a document whose face is narrower. The next attempt on this row should not
 raise the constant again - it should carry the face's real line height onto the line.
+
+
+---
+
+# Attempt 3 - widen the TRIGGER only, leave the cell charge at the measured face
+
+Attempt 2 changed `googleLineExcessTw`, and that function feeds **two** accumulators: the trigger's
+`ctx.googleExtraTw` and the cell charge `ctx.cellGrowTw`. `76_devanagari_table` does not fire the
+trigger at any value tried, so its 12.47 -> 13.30 in attempt 2 had to have come through the cell
+charge - which is what the field's javadoc at `:1260` records.
+
+So attempt 3 added a **separate** accumulator, `ctx.googleWidestTw`, incremented beside
+`googleExtraTw` at the same two flow sites (`:4868`, `:5813`) with a new
+`googleLineExcessWidestTw()`, and read by **one** caller: the trigger. `googleLineExcessTw` - and
+therefore `cellGrowTw` and the footer shave - went back to 1.18 exactly.
+
+Blast radius, measured on the bytes: **6 documents changed** (attempt 2 changed 7), and
+`76_devanagari_table` and `electricity-bill` are **not among them** - byte-identical to HEAD.
+
+```
+docx: 1 REGRESSION(S)
+    317_rti_response   0.65 -> 0.71   share@5 up
+```
+
+`76` is fixed. **One document remains, and it is the one that matters.**
+
+# Attempt 4 - the shave is the LibreOffice-visible part, so withhold it
+
+Attempt 3's remaining failure could still have been the footer shave rather than the construct: the
+shave subtracts twips from the page's last gap (`shaveLastGap`, `shaveFootRow`), and that is a change
+LibreOffice can see, while the construct is documented as pitch-preserving. `317` only gets rewritten
+because the WIDEST face calls its page over - the measured face does not - so it owes the shave
+nothing.
+
+Attempt 4 therefore kept the widened trigger and gated the shave on the **measured** face's own
+verdict (`narrowOver`), so a page that only the widest face refuses gets the construct and no shave.
+
+```
+docx: 1 REGRESSION(S)
+    317_rti_response   0.65 -> 0.71   share@5 up
+```
+
+**Identical to attempt 3 to the digit.** So the movement is the **construct itself**, not the shave.
+`317_rti_response` is 0.65 -> 0.71 in LibreOffice when its one page is written in the auto construct,
+and Google does not refuse that page (`status: ok`).
+
+## What the three attempts together prove
+
+1. `GOOGLE_LINE_EM = 1.18` is short on a face wider than 1.18, and that shortfall is the whole
+   defect on `370_offer_letter` (322 tw inside the paper in the model, one line over in the render).
+2. The cell charge must stay at 1.18 - widening it moves `76_devanagari_table`, exactly as the field
+   javadoc warned.
+3. **The construct is not unconditionally pitch-preserving in LibreOffice.** 08 Dec measured 121
+   documents carrying it with 0 of 243 moving; `317_rti_response` moves 0.65 -> 0.71. That is the
+   first counter-example on record, and it is the whole reason this cannot land.
+4. There is no constant that separates the two: `370` needs `1.277`, `317` fires from `1.25`, and
+   both are one-page documents, so page-count scoping does not separate them either.
+
+**The widening is closed.** A fourth angle on the same constant is not worth a slot. What the row
+needs is the face's real line height on the line (see the closing section), or an answer to why the
+construct moves `317`.
