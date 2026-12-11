@@ -198,3 +198,4 @@
 | 11 Dec 15:44 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 15:44 | classifier | slot claimed - classifier running |
 | 11 Dec 17:21 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 11 Dec 17:24 | fixer | slot FORCED released - see INCIDENTS.md for why |
