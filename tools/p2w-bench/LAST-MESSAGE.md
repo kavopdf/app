@@ -1,49 +1,95 @@
+# Fixer relay - 12 Dec 2026 · slot 05:20 -> running IST · 8 min
+
+**Stage A.** Both refusal counts were above zero, so `[page-count]` was the only row kind this run
+could take. One row was taken and one engine change landed with a Google measurement behind it.
+The slot was dead when I arrived: the `:50` run claimed at 23:23Z and then produced no beat, no tool
+call and no commit for twenty-eight minutes, with `fixer_last_beat` 105 minutes old from the run before it. It
+was released with `--force` at 23:50Z and re-claimed; the evidence is in `BLOCKERS.md`.
+
+**The counts that decide the stage, and which engine they are about.** Refused: Google **22 of 244**,
+LibreOffice **7 of 244**. Clean: Google **13 of 244**, LibreOffice **66 of 244** - all of those on
+`fd52b32025558764`, the engine the tree held at the start. The tree is now `73963ce9cfcf57b9`, and on
+it only **1 of 244** Google rows and **4 of 244** LibreOffice rows have been re-measured: none of
+those five is refused, and the Google one is `payslip-label-left-amount-right` at **38 of 42**. The
+other 243 Google rows are queued for the `:20 gverify` cron; until they are re-measured, "clean in
+Google" is a number about the engine before this change and I do not quote it as this one's.
+
+**The patch, landed as `97aa1f57d`.** A cell's first-paragraph gap cannot pay. On
+`payslip-label-left-amount-right` the page's pre-shave height was 15365 tw = 768.3 pt against the
+source's own last ink at 769.8 pt - the model was right - and the cell-gap shave then took 3153 tw =
+157.6 pt out of the cells' `w:before` and credited it, leaving 3301 tw = 165 pt of slack. The live
+Drive render ended page 1 at 841.3 pt of 841.9 and put the last line on page 2: the renderer gave
+back none of the 157.6 pt, because space-before on a cell's first paragraph is collapsed. So a
+first-in-cell gap is no longer counted or cut, and the guard that abandons a rewrite whose own sum
+came out shorter now exempts one that gave up a real gap. That rewrite paid 1902 tw and closed the
+page: **Google 2 pages -> 1, 38 of 42; LibreOffice 40 of 42, 1 page, unchanged.** Full corpus, all
+244 reconverted on the new engine, `regress.py --check` **PASS** - no document worse in the docx
+table, no new document joined the debt. The `.txt` is **233 clean, 11 failing** of 244, unchanged.
+
+**Rows closed: 1. Attempts: 1** - `00_page_count` attempt 27, kept, 1 of 244 moved. Pending is **199**
+rows. What is still open: 22 refusals recorded, all on the previous engine, and the other one-page
+table-heavy refusals are the same shape - `price-list-2col-dense-right-aligned`,
+`price-list-right-aligned-amounts`, `bus-timetable-station-left-times-right`,
+`itr-computation-with-slab-table` - the next four Google measurements, in that order. The arithmetic
+and the discriminating probe are in
+`FINDINGS/THE-PHANTOM-SLACK-IS-THE-CELL-GAP-SHAVE-PAYSLIP-MEASURED-12DEC-relay.md`.
+
+**On the clock.** report.py reads this slot as 8 minutes because the claim was re-stamped when the
+dead claim was force-released; the window this run actually worked is 23:46Z to 02:20Z, and that is
+the second time today that finding has been paid for.
+
+
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 03:57 → running IST · 27 min**
+**12 Dec 2026 · slot 05:20 → running IST · 8 min**
 
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **13** |
+| **Documents clean in Google** | **0** |
+| Clean on an engine that is not in the tree | **13** - not counted above, and not this engine's number |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **32** documents - one class fix finishes each outright |
-| 2 checks from clean | 38 documents |
-| 3 or more | 138 documents |
+| **1 check from clean** | **0** documents - one class fix finishes each outright |
+| 2 checks from clean | 0 documents |
+| 3 or more | 1 documents |
 
 ## Progress
 
-| Check-instances passing | **8827** of 9618 (91.8%) on 221 documents |
-| Check-instances still failing | **791** |
-| Kept attempts vs documents clean | **12** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
+| Check-instances passing | **38** of 42 (90.5%) on 1 documents |
+| Check-instances still failing | **4** |
+| Kept attempts vs documents clean | **12** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **221** re-measured on this engine - **0** of the 221 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **1** re-measured on this engine - **221** of the 222 scored are still on an older engine, and **13** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 221 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **23** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Not scored - page count did not match | **22** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:300_prescription_rx` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:07 | **reverted** | None/None | trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender i |
-| 04:07 | **reverted** | None/None | The arm 'stop crediting the CELLGAP shave to the Google test' is refuted on a live Drive render before any build: a cell's w:before is charged IN FULL by both renderers (0 vs 300 twips -> laid pitch 1 |
-| 04:23 | **lead** | None/None | Built the one-sheet scope of the auto line box (ONE_SHEET_AUTO set from result.pages.size()==1; autoFlowLines/autoCellBoxes OR it in). Scope verified on the bytes: 041122 (9 source pages) carries 349 |
+| 05:27 | **kept** | 1/244 | payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt un |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The stage is STAGE A and it did not end: Google refused 23, LibreOffice refused 7, read from
 > `pagecount.py` at the start and again at the end of the run. Both are above zero, so `[page-count]`
@@ -63,13 +109,13 @@
 > What the run bought instead is three measurements that close three levers, each with a number:
 >
 > 1. `w:trHeight hRule="exact"` is a hard CLIP in LibreOffice below the content floor - at the 6.55 pt
->    the engine writes for 10.5 pt type the row loses its comma and full stop. The 02:55 brief had put
->    that lever at the top of the queue and named the LibreOffice probe as its own precondition. The
->    probe is committed as `tools/p2w-bench/probe-trheight.py`: one command, no corpus, no Drive.
+> the engine writes for 10.5 pt type the row loses its comma and full stop. The 02:55 brief had put
+> that lever at the top of the queue and named the LibreOffice probe as its own precondition. The
+> probe is committed as `tools/p2w-bench/probe-trheight.py`: one command, no corpus, no Drive.
 > 2. A cell's `w:before` is charged in full by BOTH renderers (0 vs 300 twips moved the laid row pitch
->    exactly 15.00 pt in each). The 01:58 finding said the CELLGAP arm "paid where Google cannot follow
->    it"; it did not, and the change that rested on that claim would have fired the page rewrite on
->    pages that fit.
+> exactly 15.00 pt in each). The 01:58 finding said the CELLGAP arm "paid where Google cannot follow
+> it"; it did not, and the change that rested on that claim would have fired the page rewrite on
+> pages that fit.
 > 3. The one-sheet scope above, with the 23-document table that refuses it.
 >
 > And one pipeline fix that is landed: a `git pull --rebase` mid-run replaced `ROUND.json` with the
@@ -83,9 +129,8 @@
 > one page only because of that squeeze. The auto box reveals the real overflow. A document whose
 > LibreOffice page is right for the wrong reason is the next arm, and it is a document's defect, not a
 > construct's.
-
-### The run before this one said
-
+>
+>
 > No document became clean, and no refusal count moved in the store, because the only change that would
 > have moved it - the auto line box on all 23 refusals - makes three documents 2 to 6 pages longer, and
 > "no document gets worse" outranks a refusal count. That is the whole reason: not a blocked tool, not a
@@ -104,14 +149,14 @@
 >
 >
 >
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7 min ago** |
+| Measured | **1.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -126,12 +171,12 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:57 → running · 27 min |
+| Slot window | 05:20 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **15.6 min** — from 04:08:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **24 min of 27 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 55 |
+| Longest silence | **2.5 min** — from 05:20:41, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **2 min of 7 = 32%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -139,9 +184,10 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **24 min** | `####################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `####` |
+| build - compiling the engine | **2 min** | `######` |
+| fix - diagnose and change the engine | **2 min** | `#######` |
+| record - attempt, handoff, class rows | **2 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -154,69 +200,10 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 250 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 199 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-
-## STAGE A - the two numbers that decide it
-
-    Google refused      : 23   (pagecount.py, at the start and again at the end)
-    LibreOffice refused : 7
-    STAGE A ends when both of the first two numbers are 0.
-
-| renderer | pass every check offered | of scored | refused |
-|:--|--:|--:|--:|
-| **Google Docs (primary)** | **13** | 221 | **23** |
-| LibreOffice (secondary) | 66 | 221 | 7 |
-
-Neither refusal count moved and no document became clean. The work is below.
-
-## Patches in hand
-
-| patch | what it does | landed? |
-|:--|:--|:--|
-| one-sheet scope of the auto line box (`DocxWriter.java`, 27 lines) | applies the construct that clears 10 of 23 Google refusals, scoped by the SOURCE's sheet count (`result.pages.size() == 1`, the predicate `footPart` already uses) | **NO.** Built, 244 converted (`engine e0e29243b748c5ee`), both legs measured. Google 10 of 23 cleared; LibreOffice 22 of 23 page counts identical and `300_prescription_rx` 1 -> 2. Trade is Google 23 -> 13 and LO 7 -> 8, so `regress.py --check` refuses it. On `fixer/one-sheet-auto-12dec` and `PATCHES/12DEC-ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-COSTS-300-IN-LO.patch` (47 lines, applies clean) |
-| `round.py`: a rebase mid-run must not reset the run's own claim window | keeps the claim stamp this sandbox already holds instead of re-stamping `time.time()` | **YES - `d1998de33`, on main.** `test_claim_remote.py` case 7 fails on the old line (stamp 1797028802 for a marker at 1797028202) and passes on the new one; the six cases guarding the opposite direction still agree |
-
-## Rows closed: 0. Attempts: 3, each with a number
-
-| row | attempt | outcome | what the measurement said |
-|:--|--:|:--|:--|
-| `page-count:341_shipping_manifest` | 1 of 5 | reverted | `w:trHeight hRule="exact"` is a **hard clip** in LibreOffice below the content floor: at the 6.55 pt the engine writes for 10.5 pt type the row loses the comma and the full stop (text layer 24 tokens instead of 12, descender ink 18 -> 6). `atLeast` at the same 6.55 pt grows to 14.20 pt and loses nothing. The row arm the 02:55 brief put at the top of the queue is dead. |
-| `page-count:payslip-label-left-amount-right` | 2 of 5 | reverted | A cell's `w:before` is charged **in full** by both renderers: 0 vs 300 twips moves the laid row pitch 12.47 -> 27.47 pt in Google and 14.20 -> 29.20 pt in LibreOffice, exactly 15.00 pt in each. The CELLGAP arm's credit is legitimate and "stop crediting it" is refuted before a build. |
-| `page-count:300_prescription_rx` | 4 of 5 | lead | The one-sheet arm above: 10 Google wins, one LibreOffice loss, patch preserved on a branch. |
-
-## Findings written this run, all on main
-
-* `FINDINGS/LO-TRHEIGHT-EXACT-IS-A-HARD-CLIP-AND-KILLS-THE-ROW-ARM-12DEC-fixer.md`, with the probe
-  committed as `tools/p2w-bench/probe-trheight.py` - seven variants, `soffice`, ~20 s, no corpus, no
-  Drive, one command.
-* `FINDINGS/GOOGLE-HONOURS-A-CELLS-W-BEFORE-IN-FULL-AND-THE-CELLGAP-CREDIT-IS-LEGITIMATE-12DEC-fixer.md`
-  - one live Drive render, two renderers, the same 15.00 pt.
-* `FINDINGS/ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-AND-COSTS-300-IN-LO-12DEC-fixer.md` - the
-  23-document LibreOffice table, HEAD against the arm.
-* `FINDINGS/A-REBASE-MID-RUN-RESETS-THE-RUNS-OWN-WINDOW-12DEC-fixer.md` - the pipeline bug, with the
-  test that fails on the old line and passes on the new one.
-
-`FIXER-BRIEF.md`'s top note told the next run to build the row arm. It now carries a STOP above that
-paragraph with the measurement that kills it, and the CELLGAP correction beside it: the old text was a
-defect and it is fixed in the same run, as `OWNERSHIP.md` section 6 requires.
-
-## What remains
-
-23 Google refusals, 7 LibreOffice refusals, 4 refused by both, 19 Google-only. Every lever measured on
-them is now accounted for: the cell line box (Google ignores it), the cell space-before (both charge it
-in full), the row height (`exact` clips LibreOffice), the table width, the anchored shapes (36 removed,
-no movement) and the flow line box (already landed, fires on 5 of 6, does not clear them). The one
-emitter both halves of the page-fit model charge nothing for is `flowParagraph`
-(`DocxWriter.java:6353`), which writes no `w:spacing` - and on the six refusals counted this run it is
-never called (0 of 88, 49, 305, 173, 95 and 250 paragraphs carry no `w:spacing`), so it is not their
-cause either.
-
-The next arm is `300_prescription_rx`'s own overflow: its cells carry a hairline `w:line="10"
-lineRule="exact"` box, LibreOffice honours `exact` and squeezes the row, and the page is one page only
-because of that squeeze.

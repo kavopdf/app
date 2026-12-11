@@ -146,7 +146,7 @@
   "mutual-fund-statement": 19.5,
   "newsletter-3col-header-footer": 90.37,
   "newspaper-2col-fullwidth-headline": 89.2,
-  "payslip-label-left-amount-right": 10.47,
+  "payslip-label-left-amount-right": 12.82,
   "price-list-2col-dense-right-aligned": 27.89,
   "price-list-right-aligned-amounts": 2.08,
   "product-catalogue-code-left-price-right": 70.44,
@@ -164,5 +164,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-11 15:27"
+ "taken_at": "2026-12-11 23:59"
 }

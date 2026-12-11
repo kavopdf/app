@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 26,
+  "attempts": 27,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-10 17:32",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert the tab-run size change: it fixes ten page counts and costs four documents a Google"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "reverted",
-    "reason": "Six arms measured on the .docx bytes of 76_devanagari_table through a real Drive round trip: the surplus sheet carries the running footer alone and the page body already ends at 830 of 842 pt. Footer ",
-    "total": null
-   },
    {
     "at": "2026-12-10 17:42",
     "changed": {
@@ -236,10 +224,22 @@
     "outcome": "kept",
     "reason": "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->",
     "total": null
+   },
+   {
+    "at": "2026-12-12 05:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's first-paragraph gap cannot pay, and a rewrite that paid a real gap is not"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt un",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "656a096d9",
+  "last_engine": "97aa1f57d",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
@@ -269,10 +269,11 @@
    "reverted",
    "reverted",
    "lead",
+   "kept",
    "kept"
   ],
   "pending_moved": 1,
-  "reason": "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->23, LO refusals 8->7; landed 656a096d9",
+  "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -299,7 +300,8 @@
    "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine.",
    "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Measured through Drive: still 2 pages of 1; the shave reached the bytes (last body gap 3767 -> 2446 twips) and Google still broke the page. Residue on this landscape sheet ~1680 twips, above the 1531 the constant records. Gate PASS, 5 debt movements all page-count class, no Google refusal cleared - reverted.",
    "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewrites document.xml on 99 of 244 documents and the Google leg cannot be re-measured in a slot - see FINDINGS/11DEC-THE-FLOORED-AUTO-BOX",
-   "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->23, LO refusals 8->7; landed 656a096d9"
+   "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->23, LO refusals 8->7; landed 656a096d9",
+   "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

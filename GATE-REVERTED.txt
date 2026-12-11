@@ -1,19 +1,13 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 7d53730d7 engine: apply the one-sheet scope itself, so the branch is the build that was measured
-date:   2026-12-11T22:51Z
+commit: bb36befbf attempt: 00_page_count -> kept (1 of 244)
+date:   2026-12-11T23:57Z
 
-  engine fingerprint : fe439596f89c2009
+  engine fingerprint : b7dbf6c845da099b
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on fd52b32025558764, the tree is e0e29243b748c5ee
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine fd52b32025558764, the tree is e0e29243b748c5ee - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine fd52b32025558764, the tree is 73963ce9cfcf57b9 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.4 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  google-leg : 1 of 244 results carry the engine in the tree, 243 do not
+  lo-leg     : 4 of 244 results carry the engine in the tree, 240 do not
   docx: no document got worse, and no new one joined the debt
   docx: 160 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -23,15 +17,13 @@ date:   2026-12-11T22:51Z
   debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  390_wide_data_appendix             3.23 -> 4.84   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
-  debt: JUSTIFIED  payslip-label-left-amount-right    10.47 -> 12.82   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
-  debt ratchet: 4 movement(s), every one justified in this commit - allowed
+  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
+    payslip-label-left-amount-right          DEEPENED 10.47 -> 12.82
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
 
-  325_demat_holdings_statement: w:before-any 81 now, the mark has 80 for this document
-  326_itr_computation: w:before-any 70 now, the mark has 69 for this document
-  333_datasheet_spec_tables: w:before-any 140 now, the mark has 139 for this document
-  381_incident_report_timeline: w:before-any 63 now, the mark has 62 for this document
-  403_crossword_puzzle: w:before-any 28 now, the mark has 27 for this document
-  bank-statement-horizontal-rules-only: w:before-any 57 now, the mark has 56 for this document
+  google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 

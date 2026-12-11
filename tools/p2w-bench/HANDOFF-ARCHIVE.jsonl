@@ -1177,3 +1177,4 @@
 {"_list": "agents", "_entry": {"id": "regrA-03", "class": "regression:price-list-2col-dense-right-aligned", "angle": "A", "question": "which engine commit regressed price-list-2col-dense-right-aligned and can a minimal patch restore it without regressing any other document", "expected": "04:10", "deployed": "03:43", "status": "running", "finding": "", "deployed_at": "2026-12-08T03:43"}}
 {"_list": "notes", "_entry": {"at": "21:15", "text": "attempt 21 on 18_displacement -> kept (1/243 moved)"}}
 {"_list": "agents", "_entry": {"id": "Expl-01", "class": "Explore: 33_sans bisect, 5b0480b29 then 6fc88ecea", "angle": "", "question": "", "expected": "", "deployed": "16:36", "status": "running", "finding": "", "deployed_at": "2026-12-08T16:36"}}
+{"_list": "notes", "_entry": {"at": "23:17", "text": "attempt 3 on 10_stamp_as_image -> reverted (0/243 moved)"}}

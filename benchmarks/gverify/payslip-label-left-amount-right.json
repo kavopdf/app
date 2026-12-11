@@ -1,19 +1,279 @@
 {
  "name": "payslip-label-left-amount-right",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-11T23:52:44",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 17,
-   "chars": 108,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-11T23:56:57",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "53_embedded_faces"
  ],
- "export": "payslip-label-left-amount-right.refused.pdf",
- "engine": "fd52b32025558764",
+ "displacement": {
+  "med_dy": 61.2,
+  "worst_dy": 163.4,
+  "med_dx": -0.7,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 75,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 75,
+    "n_out": 68,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 163.37,
+    "worst_over_tolerance": 61.42
+   }
+  ],
+  "n_out": 68,
+  "out_runs": [
+   {
+    "abs_pt": 163.37,
+    "dy": 163.37,
+    "size": 7.6,
+    "text": "Professional tax"
+   },
+   {
+    "abs_pt": 155.24,
+    "dy": 155.24,
+    "size": 7.6,
+    "text": "Provident fund (employee)"
+   },
+   {
+    "abs_pt": 152.84,
+    "dy": 152.84,
+    "size": 7.6,
+    "text": "Compensatory off"
+   },
+   {
+    "abs_pt": 152.79,
+    "dy": 152.79,
+    "size": 7.8,
+    "text": "1.0 day"
+   },
+   {
+    "abs_pt": 147.12,
+    "dy": 147.12,
+    "size": 7.6,
+    "text": "TDS deducted"
+   },
+   {
+    "abs_pt": 144.72,
+    "dy": 144.72,
+    "size": 7.6,
+    "text": "Sick leave"
+   },
+   {
+    "abs_pt": 144.67,
+    "dy": 144.67,
+    "size": 7.8,
+    "text": "6.0 days"
+   },
+   {
+    "abs_pt": 138.99,
+    "dy": 138.99,
+    "size": 7.6,
+    "text": "Net pay credited"
+   },
+   {
+    "abs_pt": 136.59,
+    "dy": 136.59,
+    "size": 7.6,
+    "text": "Casual leave"
+   },
+   {
+    "abs_pt": 136.54,
+    "dy": 136.54,
+    "size": 7.8,
+    "text": "3.0 days"
+   },
+   {
+    "abs_pt": 130.87,
+    "dy": 130.87,
+    "size": 7.6,
+    "text": "Total deductions"
+   },
+   {
+    "abs_pt": 128.47,
+    "dy": 128.47,
+    "size": 7.6,
+    "text": "Earned leave"
+   },
+   {
+    "abs_pt": 128.42,
+    "dy": 128.42,
+    "size": 7.8,
+    "text": "12.5 days"
+   },
+   {
+    "abs_pt": 122.75,
+    "dy": 122.75,
+    "size": 7.6,
+    "text": "Gross earnings"
+   },
+   {
+    "abs_pt": 122.28,
+    "dy": 122.28,
+    "size": 7.0,
+    "text": "Leave balance"
+   },
+   {
+    "abs_pt": 112.86,
+    "dy": 112.86,
+    "size": 8.2,
+    "text": "Gross earnings"
+   },
+   {
+    "abs_pt": 112.86,
+    "dy": 112.86,
+    "size": 8.2,
+    "text": "Total deductions"
+   },
+   {
+    "abs_pt": 110.62,
+    "dy": 110.62,
+    "size": 7.4,
+    "text": "Amount in words: Rupees Thirty Four Thou"
+   },
+   {
+    "abs_pt": 110.61,
+    "dy": 110.61,
+    "size": 7.0,
+    "text": "YEAR TO DATE  (APRIL 2026 \u2014 SEPTEMBER 20"
+   },
+   {
+    "abs_pt": 109.85,
+    "dy": 109.85,
+    "size": 10.0,
+    "text": "Net pay for the month"
+   },
+   {
+    "abs_pt": 109.85,
+    "dy": 109.85,
+    "size": 10.1,
+    "text": "\u20b9"
+   },
+   {
+    "abs_pt": 109.85,
+    "dy": 109.85,
+    "size": 11.0,
+    "text": "34,570.00"
+   },
+   {
+    "abs_pt": 106.81,
+    "dy": 106.81,
+    "size": 8.0,
+    "text": "Attendance incentive"
+   },
+   {
+    "abs_pt": 106.81,
+    "dy": 106.81,
+    "size": 8.0,
+    "text": "Canteen recovery"
+   },
+   {
+    "abs_pt": 97.51,
+    "dy": 97.51,
+    "size": 8.0,
+    "text": "Overtime (18.5 hours)"
+   },
+   {
+    "abs_pt": 97.51,
+    "dy": 97.51,
+    "size": 8.0,
+    "text": "TDS on salary"
+   },
+   {
+    "abs_pt": 91.41,
+    "dy": 91.41,
+    "size": 8.0,
+    "text": "Shift allowance"
+   },
+   {
+    "abs_pt": 91.41,
+    "dy": 91.41,
+    "size": 8.0,
+    "text": "Labour welfare fund"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 8.0,
+    "text": "Special allowance"
+   },
+   {
+    "abs_pt": 85.31,
+    "dy": 85.31,
+    "size": 8.0,
+    "text": "Professional tax"
+   },
+   {
+    "abs_pt": 79.21,
+    "dy": 79.21,
+    "size": 8.0,
+    "text": "Medical allowance"
+   },
+   {
+    "abs_pt": 79.21,
+    "dy": 79.21,
+    "size": 8.0,
+    "text": "ESI (employer)"
+   },
+   {
+    "abs_pt": 73.11,
+    "dy": 73.11,
+    "size": 8.0,
+    "text": "Conveyance allowance"
+   },
+   {
+    "abs_pt": 73.11,
+    "dy": 73.11,
+    "size": 8.0,
+    "text": "ESI (employee)"
+   },
+   {
+    "abs_pt": 67.01,
+    "dy": 67.01,
+    "size": 8.0,
+    "text": "House rent allowance"
+   },
+   {
+    "abs_pt": 67.01,
+    "dy": 67.01,
+    "size": 8.0,
+    "text": "Provident fund (employer)"
+   },
+   {
+    "abs_pt": 61.21,
+    "dy": 61.21,
+    "size": 6.8,
+    "text": "This is a system generated pay slip and "
+   },
+   {
+    "abs_pt": 61.21,
+    "dy": 61.21,
+    "size": 7.0,
+    "text": "NPI/PAY/2026/09/0447"
+   },
+   {
+    "abs_pt": 60.91,
+    "dy": 60.91,
+    "size": 8.0,
+    "text": "Basic salary"
+   },
+   {
+    "abs_pt": 60.91,
+    "dy": 60.91,
+    "size": 8.0,
+    "text": "Provident fund (employee)"
+   }
+  ]
+ },
+ "engine": "73963ce9cfcf57b9",
  "checks": "410325-1797032813"
 }
