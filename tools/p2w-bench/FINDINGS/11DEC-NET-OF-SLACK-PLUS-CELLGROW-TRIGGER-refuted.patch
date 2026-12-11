@@ -1,0 +1,53 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1736,13 +1736,19 @@
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            int cellGrowTwSeen = ctx.cellGrowTw;
+             boolean autoRewrote = false;
+             int autoRewriteTw = 0;
+             // What this page's own sum is still short of Google's, in twips - charged below to
+             // the guard and to nothing else. 0 on every page that is not rewritten.
+             int autoScopeTw = 0;
+-            if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+-                    && writtenTw + googleExtraTwSeen > pageBudgetTw) {
++            boolean cellGrowOverruns = googleExtraTwSeen > 0
++                    && writtenTw + googleExtraTwSeen <= pageBudgetTw
++                    && cellGrowTwSeen > 0
++                    && writtenTw + googleExtraTwSeen + cellGrowTwSeen > pageBudgetTw;
++            if (!autoFlowLines() && !ctx.autoPage
++                    && ((googleExtraTwSeen > 0 && writtenTw + googleExtraTwSeen > pageBudgetTw)
++                        || cellGrowOverruns)) {
+                 autoRewrote = true;
+                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
+                 ctx.shapeSeq = shapeMark;
+@@ -8784,7 +8790,13 @@
+                         cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
+                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
+                     }
+-                    rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
++                    // A ROW ABSORBS ITS OWN SLACK BEFORE IT GROWS THE PAGE. w:trHeight is
++                    // "atLeast", so a row taller than its content keeps its declared height and
++                    // Google's extra cell height never reaches the page. Measured 11 Dec: this
++                    // takes script-devanagari-heavy-08's charge 1729 -> 0 and
++                    // 324_loan_amortisation_schedule's per-page charge below the trigger.
++                    rowGrowTw = Math.max(rowGrowTw,
++                            Math.max(0, cellGrowTw - Math.max(0, rowHeightTw - stackTw)));
+                     if (r == keepRows - 1) {
+                         lastRowContentTw = Math.max(lastRowContentTw, stackTw);
+                     }
+@@ -8890,8 +8902,12 @@
+                     lastRowContentTw = Math.max(lastRowContentTw,
+                             cellBeforeTw + lines * cellBoxTw);
+                 }
++                int cellLinesTw = Math.max(1, cell.split("\n", -1).length);
++                int cellExcessTw = cellLinesTw * googleLineExcessTw(cellSz);
++                int cellContentTw = cellBeforeTw + cellLinesTw * cellBoxTw;
+                 rowGrowTw = Math.max(rowGrowTw,
+-                        Math.max(1, cell.split("\n", -1).length) * googleLineExcessTw(cellSz));
++                        Math.max(0, cellExcessTw
++                                - Math.max(0, rowHeightTw - cellContentTw)));
+                 c += span;
+             }
+             if (r == keepRows - 1) {

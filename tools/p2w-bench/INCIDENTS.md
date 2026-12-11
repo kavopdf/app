@@ -1,34 +1,3 @@
-because the dispatcher calls `release("baseline")` with no `force`; released through
-`round.release("baseline", force=True)` instead, which is what the flag is documented to do.
-
-Two findings for whoever owns the tools. (1) The dispatcher bug is real and reproducible: the
-refusal text offers `--force` as the way out and the CLI cannot deliver it. (2) The guard reads
-`health.py` for a state that `health.py` refuses to print while any .txt check fails, so on a corpus
-with 11 standing failures no honest refresh can ever satisfy it - it will refuse every baseline run
-until the .txt checks are fixed or the guard stops requiring zero failures.
-
-## 08 Dec 20:2x baseline - .txt refresh, released with `--force` because `superseded` is unreachable
-
-Phase `fix`, `health.py` read the .txt row `moving`, so BASELINE-BRIEF.md section 0 applied. The claim
-first failed to reach origin (`please commit or stash them` on a dirty TIMELINE.jsonl left by
-install-gate.sh); `git checkout -- tools/p2w-bench/` then `git pull --rebase` conflicted on ROUND.json
-over fixer heartbeat timestamps only - resolved by taking the later side, claim pushed.
-
-`p2w.py --validate` printed GATE PASS 14/14. `p2w.py --budget 250` built the corpus from empty and
-scored it: corpus 244/244, docx 244/244, measured 243/243 (1 exempt). `restamp_txt.py --run` rescored
-all 244 in 13 s; `--report` said 0 newly clean, 0 newly failing, 244 unchanged, so `--apply` wrote a
-BYTE-IDENTICAL RANKING-TXT.csv (244 rows, 233 clean / 11 failing) and a new STATE-TXT.json stamp
-(engine 1b11915e86d04a22). Committed only the .txt evidence - STATE-TXT.json and RESTAMP-TXT.jsonl -
-and pushed.
-
-Release refused (`the .txt table is moving, not superseded`) and `--release-baseline --force` DID work
-this time - the dispatcher bug the two entries above record is fixed. The refusal is still by
-construction: `health.py` computes `superseded` as `current AND not failing`, and 11 .txt checks
-genuinely fail, so no honest refresh can satisfy it. Two further causes keep `current` false:
-RANKING-TXT.csv has no diff, so its commit date cannot move past the engine's 13:18 UTC commit.
-No docx-side table, no CENSUS, no app/ touched.
-
-## 08 Dec 22:2x baseline - fifth `.txt` refresh of the day, same unreachable `superseded`
 
 Phase `fix`, `health.py` read the .txt row `moving`, so BASELINE-BRIEF.md section 0 applied again.
 Claim needed `git checkout -- tools/p2w-bench/` + `git pull --rebase` first (install-gate.sh leaves

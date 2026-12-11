@@ -1866,6 +1866,24 @@
   "last_attempt": "2026-12-10 22:35",
   "state": "open"
  },
+ "page-count:360_restaurant_menu": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 10:52",
+    "outcome": "reverted",
+    "reason": "net-of-slack cell growth + a page-count trigger, measured on both legs. ARM A (net charge + trigger): 370_offer_letter 8.58->6.14 (best drop), script-devanagari-heavy-08 1.69 unchanged (charge 1729->0), 324_loan_amortisation_schedule 0.00 unchanged; but 76_devanagari_table 12.47->58.83 (+46.36) and 360_restaurant_menu 43.78->52.24 (+8.46) refute it. 76 and 370 read 406 and 434 twips over the same 16836 budget - the model cannot separate a page Google breaks from one it does not. ARM B (net charge alone, no trigger): changes 37 of 244 documents and worsens 10 of them, worst purchase-order 18.44->51.42, boq-tender 2.01->31.51, form16-part-b 3.74->29.32, because cellGrowTw is also the autoScopeTw reserve. Engine reverted to 1ddd512a220023de, corpus re-converted and verified 0 of 244 differ from the pre-attempt snapshot. Patch kept: FINDINGS/11DEC-NET-OF-SLACK-PLUS-CELLGROW-TRIGGER-refuted.patch",
+    "moved": 0,
+    "completed": 0,
+    "total": 244,
+    "best_drop": 2.44,
+    "engine": "1ddd512a220023de",
+    "google": "370_offer_letter measured through Drive on 11 Dec by the previous run: 2 pages -> 1 under this arm; not re-measured this run"
+   }
+  ],
+  "last_attempt": "2026-12-11T06:34Z",
+  "state": "open"
+ },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
   "history": [],
