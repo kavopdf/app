@@ -19,7 +19,7 @@ one pod's build, and a committed copy would claim a measurement nobody can repro
 MEASURED 30 Nov 2026 on the guarded row-pitch patch: 31 of 214 changed (raw-byte tooling had said
 129), and the 31 scored in 9 minutes instead of 43.
 """
-import argparse, glob, hashlib, json, os, sys, zipfile
+import argparse, glob, hashlib, json, os, sys, time, zipfile
 
 OUT = os.environ.get("P2W_OUT") or "/scratch/work/p2w/out"
 SNAP = "/scratch/work/docx-content-pre.json"
@@ -61,8 +61,55 @@ def main():
     pre = json.load(open(SNAP))
     moved = sorted(k for k in h if pre.get(k) != h[k])
     if a.write:
-        json.dump({"todo": moved}, open(LIST, "w"), indent=1)
-        print("wrote %s: %d of %d moved" % (LIST, len(moved), len(h)))
+        # THE LIST MUST SAY WHICH ENGINE MADE THE BUILD IT DESCRIBES, OR IT CANNOT BE TRUSTED.
+        #
+        # `regress.py` will use this file for one purpose: to excuse a document whose `.docx` bytes
+        # this commit did not change from a table regression. That excuse is only sound for a build
+        # made by the engine in the tree - a list left over from an older engine names a different
+        # set of documents, and excusing a real regression is exactly the hole this file exists to
+        # close rather than open. So the stamp is written with the list and the gate refuses the
+        # excuse when the two do not match. `at` is what makes a stale list visible to a reader.
+        # THE STAMP MUST BE THE ENGINE THAT MADE THESE BYTES, NOT THE ONE IN THE TREE.
+        #
+        # `/scratch/work/p2w/.stamp` is written by the conversion and says which engine produced
+        # `out/`. Reading the tree's fingerprint instead would stamp a STALE build with the NEW
+        # engine's hash, and the gate would then trust a changed-list that describes the wrong
+        # build - which is the one way this artefact could excuse a real regression.
+        try:
+            _eng = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8"))
+                    .get("engine") or "")[:16]
+        except Exception:
+            _eng = ""
+        try:
+            import sys as _s
+            _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from regress import engine_fingerprint as _fp
+            _tree = _fp("docx")
+        except Exception:
+            _tree = ""
+        if not _eng:
+            sys.exit("no /scratch/work/p2w/.stamp - the build does not say which engine made it,"
+                     " so a changed-list now would be a claim about nothing")
+        if _tree and _eng != _tree:
+            sys.exit("the build is engine %s, the tree is %s - rebuild the corpus before writing"
+                     " a changed-list, or it describes documents this engine never wrote"
+                     % (_eng, _tree))
+        # AN ALL-UNCHANGED LIST IS NOT A RESULT, IT IS THE ABSENCE OF ONE.
+        #
+        # `--record` must capture the PREVIOUS build. A run that records and then writes on the
+        # same build gets `pre == h`, every document reads unchanged, and the gate would excuse the
+        # whole corpus from the table clauses - the largest hole this artefact could open. There is
+        # nothing to excuse when nothing moved, so the tool refuses to write that list rather than
+        # write one the gate must be trusted not to believe.
+        if not moved:
+            sys.exit("every document is unchanged since the snapshot - --record captured THIS"
+                     " build, not the previous one, so a changed-list now would excuse the whole"
+                     " corpus. Nothing moved, so nothing needs excusing.")
+        json.dump({"changed": len(moved), "of": len(h), "todo": moved,
+                   "engine": _eng,
+                   "at": __import__("time").strftime("%Y-%m-%dT%H:%M:%S")},
+                  open(LIST, "w"), indent=1)
+        print("wrote %s: %d of %d moved (engine %s)" % (LIST, len(moved), len(h), _eng or "?"))
     if a.list or not a.write:
         print("%d of %d documents moved" % (len(moved), len(h)))
         for k in moved:

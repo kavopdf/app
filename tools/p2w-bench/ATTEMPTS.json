@@ -1855,21 +1855,32 @@
   "state": "open"
  },
  "page-count:01_stamp_rotated_15deg_upright": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-10 22:29",
     "outcome": "reverted",
     "reason": "footer-part arm on the document the relay proved it on: LibreOffice share5 4.05 -> 4.05 identical, Google refused -> 1 page at 36/42. Closes the refusal, but built over the corpus the same transform f"
+   },
+   {
+    "at": "2026-12-11 18:45",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-10T16:58Z",
+  "last_attempt": "2026-12-11T13:15Z",
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 1,
-  "history": [],
-  "last_attempt": "2026-12-10T01:11Z",
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-11 18:45",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-11T13:15Z",
   "state": "open"
  },
  "page-count:07_stamp_over_table": {
@@ -1910,7 +1921,7 @@
   "state": "open"
  },
  "page-count:360_restaurant_menu": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 11:12",
@@ -1922,9 +1933,14 @@
     "outcome": "reverted",
     "reason": "net-of-slack cell growth + a page-count trigger, measured on both legs. ARM A (net charge + trigger): 370_offer_letter 8.58->6.14 (best drop), script-devanagari-heavy-08 1.69 unchanged (charge 1729->0), 324_loan_amortisation_schedule 0.00 unchanged; but 76_devanagari_table 12.47->58.83 (+46.36) and 360_restaurant_menu 43.78->52.24 (+8.46) refute it. 76 and 370 read 406 and 434 twips over the same 16836 budget - the model cannot separate a page Google breaks from one it does not. ARM B (net charge alone, no trigger): changes 37 of 244 documents and worsens 10 of them, worst purchase-order 18.44->51.42, boq-tender 2.01->31.51, form16-part-b 3.74->29.32, because cellGrowTw is also the autoScopeTw reserve. Engine reverted to 1ddd512a220023de, corpus re-converted and verified 0 of 244 differ from the pre-attempt snapshot. Patch kept: FINDINGS/11DEC-NET-OF-SLACK-PLUS-CELLGROW-TRIGGER-refuted.patch",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 18:45",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T06:34Z",
+  "last_attempt": "2026-12-11T13:15Z",
   "state": "open"
  },
  "page-count:80_gstin_pan_cin_ifsc_table": {

@@ -799,6 +799,61 @@ def google_failed_now():
 _DEBT_N = 0
 
 
+DOCX_CHANGED = os.path.join(ROOT, "benchmarks", "DOCX-CHANGED.json")
+
+
+def unchanged_bytes_set():
+    """The documents whose `.docx` CONTENT this build did not change, or (None, reason).
+
+    WHY THIS EXISTS. `docx_regressions()` compares this table's share@5 against HEAD's and refuses a
+    rise. That comparison is only about the change when the `.docx` moved. Measured 11 Dec: the
+    cell-gap arm was built, converted 244/244, and `regress.py --check` refused it on four documents
+    (`scan-tilted-08` 0.17 -> 0.23, `scan-form-shadow-06`, `scan-form-clean-05`,
+    `hand-note-ruled-01`) whose zip entries were byte-identical between the HEAD build and the arm's
+    build - `diff -rq` over the unpacked parts printed nothing. A document whose bytes this change
+    did not touch cannot have been made worse by this change; the movement is the instrument between
+    two LibreOffice runs, which `benchmarks/RENDERER-REBASELINE.json` already has a record for.
+
+    SO THE RULE IS NARROW AND IT IS PROVEN, NOT ASSUMED:
+
+        a document is excused from the TABLE clauses only when this commit's build produced a
+        `.docx` whose content hash equals the previous build's - the strongest available statement
+        that the change did not reach it.
+
+    THREE THINGS KEEP IT FROM BECOMING A LICENCE:
+
+      1. The list must carry the engine stamp of the build it describes, and that stamp must equal
+         the engine in the tree. A stale `DOCX-CHANGED.json` excuses nothing; the gate says so.
+      2. It is excused from the two TABLE clauses and from nothing else. A NEW GOOGLE REFUSAL is
+         never excused - a refusal is a page the reader cannot open, and this rule was not written
+         to trade one for a number.
+      3. Every excused row is PRINTED, with both numbers and the word UNCHANGED-BYTES. An unchanged
+         document that moves is evidence about the instrument and it stays visible; the point is
+         that it cannot block a change it cannot have caused.
+    """
+    try:
+        d = json.load(open(DOCX_CHANGED, encoding="utf-8"))
+    except Exception as e:
+        return None, "no readable %s (%s)" % (os.path.basename(DOCX_CHANGED), type(e).__name__)
+    todo = d.get("todo")
+    if not isinstance(todo, list):
+        return None, "%s carries no todo list" % os.path.basename(DOCX_CHANGED)
+    was = str(d.get("engine") or "")
+    now = engine_fingerprint("docx")
+    if not was:
+        return None, ("%s carries no engine stamp, so it cannot say which build it describes"
+                      % os.path.basename(DOCX_CHANGED))
+    if was != now:
+        return None, ("%s describes engine %s, the tree is %s - a list from another build names a "
+                      "different set of documents" % (os.path.basename(DOCX_CHANGED), was, now))
+    of = d.get("of")
+    if not isinstance(of, int) or of < len(todo):
+        return None, ("%s is malformed (of=%r, %d moved)" % (os.path.basename(DOCX_CHANGED), of,
+                                                             len(todo)))
+    changed = set(str(x) for x in todo)
+    return changed, "engine %s, %d of %d moved" % (was, len(changed), of)
+
+
 def docx_regressions(gbase=None):
     global _DEBT_N
     cur, base = read_rank(RANK), read_rank(RANK_BASE)
@@ -906,6 +961,16 @@ def docx_regressions(gbase=None):
             print("               event in benchmarks/RENDERER-REBASELINE.json with its reason to cross it.")
     debt_head = set(_frozen) | _just | {d for d, v in prev.items()
                                         if base.get(d) is not None and v > base[d] + 1e-9}
+    # THE BYTES ARE THE STRONGEST EVIDENCE AVAILABLE ABOUT WHICH DOCUMENTS THIS CHANGE REACHED.
+    # `_unchanged` is the set the build says it did NOT move; None when the list cannot be trusted,
+    # in which case every clause below runs exactly as it did before this rule existed.
+    _unchanged, _unchanged_why = unchanged_bytes_set()
+    if _unchanged is None:
+        print("  docx bytes : no usable changed-list (%s)" % _unchanged_why)
+        print("               a rise is judged as a regression, as before")
+    else:
+        print("  docx bytes : %d of %d .docx unchanged in this build (%s)"
+              % (len(cur) - len(_unchanged & set(cur)) if cur else 0, len(cur) or 0, _unchanged_why))
     _DEBT_N = len(_frozen) or len(debt_head)
     for d in set(base) | set(prev):
         c = cur.get(d)
@@ -927,11 +992,23 @@ def docx_regressions(gbase=None):
                 print("  docx: RE-SEAT %-38s %.2f -> %.2f vs the last commit (renderer boundary)"
                       % (d[:38], pv, c))
                 continue
+            if _unchanged is not None and d not in _unchanged:
+                print("  docx: UNCHANGED-BYTES %-26s %.2f -> %.2f vs the last commit"
+                      % (d[:26], pv, c))
+                print("        this build's .docx for it is byte-identical to HEAD's, so this"
+                      " change cannot have caused the movement - the instrument moved it.")
+                continue
             worse.append((d, pv, c, "share@5 up %.2f -> %.2f vs the last commit" % (pv, c)))
         elif b is not None and c > b + 1e-9 and d not in debt_head:
             if _skip_tables:
                 print("  docx: RE-SEAT %-38s %.2f -> %.2f vs the 15 Nov baseline (renderer boundary)"
                       % (d[:38], b, c))
+                continue
+            if _unchanged is not None and d not in _unchanged:
+                print("  docx: UNCHANGED-BYTES %-26s %.2f -> %.2f vs the 15 Nov baseline"
+                      % (d[:26], b, c))
+                print("        this build's .docx for it is byte-identical to HEAD's, so this"
+                      " change cannot have caused the movement - the instrument moved it.")
                 continue
             worse.append((d, b, c, "share@5 up %.2f -> %.2f vs the 15 Nov baseline" % (b, c)))
     for d in _newly_refused:
