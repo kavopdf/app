@@ -1,8 +1,7 @@
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 12:22 → running IST · 36 min**
+**11 Dec 2026 · slot 12:22 → 13:00 IST · 38 min**
 
-> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -25,7 +24,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.82%** — mean 6.71 → 14.76 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,7 +35,7 @@
 | Not scored - page count did not match | **27** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -88,98 +87,11 @@
 > `FINDINGS/11DEC-THE-FOOT-BAND-GAP-IS-THE-LAST-LINE-OF-A-REFUSED-PAGE-fixer.md`. Google refusals are 27,
 > so the next run takes the next `[page-count]` row.
 
-### The run before this one said
-
->
->
-> The stage decides this run, and the stage did not move. Google refuses 28 of 244 and LibreOffice
-> refuses 8, so STAGE A is the only work allowed: page-count rows, nothing else. One attempt was made
-> on `page-count:360_restaurant_menu` and it was refuted on both legs, so no document became clean.
->
-> The arm was the right arithmetic and the wrong lever. It charged a table row's Google cell growth
-> net of the row's own w:trHeight slack - which is the true statement of what reaches the page, since
-> trHeight is "atLeast" - and let that term trigger the page-count rewrite. It did exactly what it was
-> written to do on the two documents it was written for: script-devanagari-heavy-08's charge went to
-> zero and it kept 1.69, 324_loan_amortisation_schedule stopped firing and kept 0.00, and
-> 370_offer_letter improved 8.58 -> 6.14 on the LibreOffice leg - the first arm in the record to move
-> a page-count refusal on both legs.
->
-> It was refuted by two numbers. 76_devanagari_table went 12.47 -> 58.83, and 360_restaurant_menu
-> 43.78 -> 52.24. 76_devanagari_table is not refused in Google at all - it renders one page - so the
-> trigger rewrote a document that was already fine and cost it 46 points.
->
-> The diagnosis is in the two model sums: 76 reads 406 twips over the page budget and 370 reads 434
-> over the same budget. Two documents, the same overrun to within 28 twips, opposite truths in Google.
-> No threshold on that sum separates them, because the separating fact is not in the model. That is
-> what this run proves, and it is worth more than the arm: the next attempt must find a term present
-> in one document and absent in the other, not a different constant on the same sum.
->
-> The arm was then measured a second time with the trigger removed, to isolate the charge. It still
-> changed the bytes of 37 of 244 documents and worsened 10 of them, worst purchase-order 18.44 ->
-> 51.42, because ctx.cellGrowTw is also the autoScopeTw reserve that keeps an already-rewritten page
-> from overrunning. A number that is right as a height is load-bearing as a reserve, and the two uses
-> cannot be moved independently. That is recorded so the next run does not try it.
->
-> The engine is reverted to 1ddd512a220023de, the corpus re-converted on it and verified byte for byte
-> against the snapshot taken before the first build - 0 of 244 differ. Neither refusal count moved:
-> Google 28, LibreOffice 8.
->
-> What did land is the tool that made both arms measurable inside one run: probe-lo.py scores a named
-> set of documents on the LibreOffice leg with p2w.py's own measure_doc(), so a ten-document question
-> costs about two minutes instead of the full 43-minute score, and a probe number cannot disagree with
-> RANKING.csv. It reproduced the four numbers the previous run recorded exactly. The last three arms
-> were refuted on the corpus by a later run because measuring them inside the run that built them cost
-> more time than the run had; that is now a two-minute question.
->
->
->
->
-> Nineteen of the twenty-eight Google page-count refusals carry one construct: a run holding
-> `<w:t> </w:t><w:tab/>` with no `w:rPr`, so it takes the document default of 11 pt and Google lays
-> that line at 1.18 x 11 instead of 1.18 x the row's size. The page runs long and one line or the
-> page foot lands on a second sheet.
->
-> This run tried to fix the height without moving the x, which is the only thing that has stopped
-> this class: sizing the run fixes the height and moves the space's advance, and four documents lose
-> an x check because of it. The arm was to declare the row's size on the run and give the advance
-> back as `w:spacing` character spacing on the same run. It was built, converted and measured on the
-> LibreOffice leg (seven documents unchanged, `305_vaccination_certificate` 45/47 -> 44/47), and it
-> was then refuted **before** the Google round trip by this repo's own Google-safe detector: `w:spacing`
-> in `w:rPr` is the `w:spacing-letter` entry in `google_safe.py`'s IGNORED list, measured in
-> `FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md` as ignored by Google Docs. Seven documents gained
-> the carrier and the pre-commit gate refused the commit.
->
-> That closes the route rather than postponing it. The space's advance and the line box's height are
-> the same number - the run's declared size. Keep the advance and an 11 pt run stays in the line and
-> the box stays 1.18 x 11, which no Google-honoured control can lower (`lineRule="exact"` not
-> implemented, `w:spacing` and `w:w` ignored, `w:position` ignored, `w:vanish` removes the advance
-> too). Drop the box and the advance goes with it, which is the four x regressions. A tabbed row's
-> floor in Google is 12.98 pt against a page pitch of about 10.35 pt at 9 pt type, so the auto-rewrite
-> construct that fixed the other 170 refusals cannot pay it either: the floor at `before = 0` stops it.
->
-> Nothing landed, and the honest reason is that this class has no fix in the XML. The nine refusals
-> with **no** tab run are a different class and are where the next attempt belongs: several of them
-> (`344_customs_declaration`, `360_restaurant_menu`, `370_offer_letter`, `401_trifold_brochure`,
-> `406_passport_mrz_page`, `52_one_cm_margin_wide_body`, `80_gstin_pan_cin_ifsc_table`,
-> `script-devanagari-heavy-08`, `eq-matrix-05`) carry zero `w:lineRule="auto"` paragraphs, so the
-> engine's own Google-height model says the page fits while Google answers with two sheets. A model
-> that under-counts can be made truthful; a construct that cannot be honoured cannot be fixed.
->
-> One process incident, recorded because it cost time and would cost it again: a delegated sub-agent
-> does **not** get an isolated sandbox - it shares `/scratch/work`, so its `corpus-convert.py --force`
-> replaced this run's converted corpus with its own patched build. The stamp and the `.docx` bytes
-> disagreed and the corpus had to be re-converted. Treat `/scratch/work/p2w` as shared state, and
-> re-verify the engine stamp before reading any measurement.
->
-> Accounts share 17% of their significant words - a different account (the cut is 50%).
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **40 min ago** |
+| Measured | **42 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -194,12 +106,12 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 12:22 → running · 36 min |
+| Slot window | 12:22 → 13:00 · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 179 |
+| Tool beats | 175 |
 | Longest silence | **9.7 min** — from 12:23:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **16 min of 36 = 45%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **19 min of 38 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -208,8 +120,8 @@ Accounts share 16% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##################` |
+| record - attempt, handoff, class rows | **4 min** | `##` |
 | other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 8 distinct beat(s) that matched no phase. They said:
