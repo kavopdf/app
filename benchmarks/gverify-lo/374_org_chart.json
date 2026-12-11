@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/374_org_chart.pdf",
-  "render": "/scratch/tmp/lo-one-bikpi3fo/374_org_chart.pdf",
+  "render": "/scratch/tmp/lo-one-ybxpzksy/374_org_chart.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "318146e030145fdf",
+  "engine": "95951e6db636a513",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.1,
-        "worst_dy": 71.1,
+        "med_dy": -1.2,
+        "worst_dy": 5.1,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,44 +66,68 @@
           {
             "page": 1,
             "runs": 22,
-            "n_out": 5,
+            "n_out": 9,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 71.08,
-            "worst_over_tolerance": 27.08
+            "worst_pt": 5.1,
+            "worst_over_tolerance": 2.08
           }
         ],
-        "n_out": 5,
+        "n_out": 9,
         "out_runs": [
           {
-            "abs_pt": 71.08,
-            "dy": -71.08,
-            "size": 7.5,
-            "text": "Total headcount: 68 permanent, 112 contr"
-          },
-          {
-            "abs_pt": 71.08,
-            "dy": -71.08,
-            "size": 7.5,
-            "text": "Vacancies: 2 (Inbound supervisor, Transp"
-          },
-          {
-            "abs_pt": 6.3,
-            "dy": 6.3,
+            "abs_pt": 5.1,
+            "dy": 5.1,
             "size": 7.0,
             "text": "INBOUND"
           },
           {
-            "abs_pt": 6.3,
-            "dy": 6.3,
+            "abs_pt": 5.1,
+            "dy": 5.1,
             "size": 7.0,
             "text": "OUTBOUND"
           },
           {
-            "abs_pt": 6.3,
-            "dy": 6.3,
+            "abs_pt": 5.1,
+            "dy": 5.1,
             "size": 7.0,
             "text": "MAINTENANCE"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": -2.7,
+            "size": 7.0,
+            "text": "NETWORK PLANNING"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": -2.7,
+            "size": 7.0,
+            "text": "WAREHOUSE OPS"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": -2.7,
+            "size": 7.0,
+            "text": "TRANSPORT"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": -2.4,
+            "size": 6.5,
+            "text": "A. BOSE"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": -2.4,
+            "size": 6.5,
+            "text": "R. IYER"
+          },
+          {
+            "abs_pt": 2.4,
+            "dy": -2.4,
+            "size": 6.5,
+            "text": "K. MENON"
           }
         ]
       }
@@ -120,7 +144,7 @@
     },
     "26_text_overlap": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "27_text_off_page": {
@@ -276,7 +300,7 @@
     },
     "59_shape_anchor": {
       "source": 18,
-      "render": 15,
+      "render": 12,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -300,5 +324,5 @@
   },
   "document": "374_org_chart",
   "source_file": "/scratch/work/p2w/corpus/374_org_chart.pdf",
-  "render_file": "/scratch/tmp/lo-one-bikpi3fo/374_org_chart.pdf"
+  "render_file": "/scratch/tmp/lo-one-ybxpzksy/374_org_chart.pdf"
 }

@@ -1,6 +1,6 @@
 {
  "source": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
- "render": "/scratch/tmp/lo-one-s60pzfqe/newspaper-2col-fullwidth-headline.pdf",
+ "render": "/scratch/tmp/lo-one-9nf8ajpz/newspaper-2col-fullwidth-headline.pdf",
  "passed": 34,
  "total": 42,
  "failed": [
@@ -13,7 +13,7 @@
   "39_image_position",
   "55_orientation_mix"
  ],
- "engine": "318146e030145fdf",
+ "engine": "95951e6db636a513",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -306,7 +306,7 @@
  },
  "document": "newspaper-2col-fullwidth-headline",
  "source_file": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
- "render_file": "/scratch/tmp/lo-one-s60pzfqe/newspaper-2col-fullwidth-headline.pdf",
+ "render_file": "/scratch/tmp/lo-one-9nf8ajpz/newspaper-2col-fullwidth-headline.pdf",
  "status": "page_count_refused",
  "pages": 2,
  "want": 1

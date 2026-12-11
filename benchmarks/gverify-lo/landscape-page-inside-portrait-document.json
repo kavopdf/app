@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render": "/scratch/tmp/lo-one-oeh_4xbi/landscape-page-inside-portrait-document.pdf",
+  "render": "/scratch/tmp/lo-one-tzfw88b_/landscape-page-inside-portrait-document.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "318146e030145fdf",
+  "engine": "95951e6db636a513",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -51,27 +51,17 @@
     },
     "18_displacement": {
       "source": 0,
-      "render": 2,
+      "render": 1,
       "ok": false,
       "detail": {
         "med_dy": 0.5,
-        "worst_dy": 75.0,
+        "worst_dy": 6.1,
         "med_dx": 0.6,
         "bad_pages": [
-          1,
           2
         ],
         "runs_matched": 124,
         "pages": [
-          {
-            "page": 2,
-            "runs": 92,
-            "n_out": 2,
-            "budget": 5,
-            "every_run_out": false,
-            "worst_pt": 75.04,
-            "worst_over_tolerance": 30.61
-          },
           {
             "page": 3,
             "runs": 15,
@@ -82,20 +72,8 @@
             "worst_over_tolerance": 2.71
           }
         ],
-        "n_out": 4,
+        "n_out": 2,
         "out_runs": [
-          {
-            "abs_pt": 75.04,
-            "dy": -75.04,
-            "size": 7.4,
-            "text": "2"
-          },
-          {
-            "abs_pt": 75.0,
-            "dy": -75.0,
-            "size": 7.0,
-            "text": "Voltage drop is computed at full load on"
-          },
           {
             "abs_pt": 6.07,
             "dy": -6.07,
@@ -107,6 +85,12 @@
             "dy": -6.07,
             "size": 6.4,
             "text": "Page 3 of 3"
+          },
+          {
+            "abs_pt": 4.14,
+            "dy": -4.14,
+            "size": 7.4,
+            "text": "2"
           },
           {
             "abs_pt": 2.77,
@@ -340,5 +324,5 @@
   },
   "document": "landscape-page-inside-portrait-document",
   "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
-  "render_file": "/scratch/tmp/lo-one-oeh_4xbi/landscape-page-inside-portrait-document.pdf"
+  "render_file": "/scratch/tmp/lo-one-tzfw88b_/landscape-page-inside-portrait-document.pdf"
 }
