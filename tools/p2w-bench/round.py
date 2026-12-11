@@ -139,7 +139,7 @@ def _timeline(ev, detail=""):
         pass
 
 
-def _run_record(action, **kw):
+def _run_record(action, ts=None, **kw):
     """RUN.json - one record per fixer run, written by the tools, never by hand.
 
     round.py stamps the start ONCE and the end once. It deliberately does not refresh the start
@@ -153,7 +153,13 @@ def _run_record(action, **kw):
     except Exception:
         d = {}
     if action == "start":
-        d = {"started_ts": time.time(), "started": ist("%H:%M"), "ended_ts": None, "ended": None,
+        # DATED BY THE CLAIM, NOT BY THE WRITE. `ts` is the stamp claim() took; a record that
+        # stamps itself with time.time() here is describing when this file was written, not when
+        # the run began - 10 s on a first claim, and 98 minutes on the re-claim the warning at the
+        # end of claim() tells a run to make. See
+        # FINDINGS/DIAGNOSIS-RUNCLOCK-AND-RELEASE-11DEC-agent.md.
+        _ts = float(ts or time.time())
+        d = {"started_ts": _ts, "started": ist_at(_ts), "ended_ts": None, "ended": None,
              "class": "", "attempts": 0, "kept": 0, "docs_improved": 0, "agents": [],
              "obstacles_cleared": 0, "needs_human": 0}
     elif action == "end":
@@ -322,6 +328,12 @@ def ist(fmt="%d %b %H:%M"):
     rows around it."""
     t = time.gmtime(time.time() + 5 * 3600 + 30 * 60)
     return time.strftime(fmt, t)
+
+
+def ist_at(ts, fmt="%H:%M"):
+    """ist() for a timestamp you already hold - so a record can be dated by the moment it
+    describes rather than by the moment it happened to be written."""
+    return time.strftime(fmt, time.gmtime(float(ts) + 5 * 3600 + 30 * 60))
 
 
 # How far into the future a claim may sit before it is treated as corrupt rather than
@@ -671,7 +683,13 @@ def claim(name):
               % (name, age_min, limit))
         return 1
     had_stale = bool(s.get(key))
-    s[key] = time.time()
+    # A RE-ENTRY INTO THIS SANDBOX'S OWN CLAIM IS THE SAME RUN, NOT A NEW ONE.
+    # The claim's stamp is what "how long has this run been going" means, and every re-entry
+    # moved it forward: the warning further down this function literally tells the run to
+    # "Re-run --claim-fixer", and each of those runs re-stamped the clock and restarted the
+    # 45-minute stale window. Measured 11 Dec: claims at 21:17:22 and 22:55:33 in one run;
+    # RUN.json's started_ts came out as 22:55:31, 98.15 minutes after the run began.
+    s[key] = float(_own_stamp) if _own else time.time()
     save(s)
     # Remember, in THIS sandbox only, the stamp we are claiming with - so a re-entry into our own
     # claim is recognised and a fresh sandbox's is not. Written before the push: a push that fails
@@ -688,17 +706,25 @@ def claim(name):
     #
     # That is the failure the guard was written to catch, wearing the guard's own evidence. A ledger that
     # is not reset per run is not a ledger; it is a running total that flatters whoever reads it.
-    if name == "fixer":
+    # THE LEDGER IS NOT RESET HERE. It is reset by _run_record("start") below, and that is the
+    # ONLY place it may be reset, because the archive branch further down has to read the record
+    # this claim inherits BEFORE it is overwritten. This block used to wipe it here, and then the
+    # archive read the record it had just written: measured 11 Dec, 37 of the 60 entries in
+    # RUN-HISTORY.json are that phantom - 0 minutes long, attempts 0, agents [], every one landing
+    # within 10 s of a claim - and not one real dead run was ever archived with its attempts, kept
+    # count or class.
+    #
+    # WHAT IS RESET HERE IS THE AGENT LEDGER, because it is the one store the release gate reads
+    # that nothing maintains. Measured 11 Dec in a live slot: `fixer.agents` held two entries
+    # stamped 07:10 and 07:24 from a run six hours earlier, and the gate at :1089 read them as
+    # this run's - so a run that deployed no agent would have passed the "two agents" refusal on
+    # the strength of someone else's work. A ledger that is not reset per run is not a ledger.
+    if name == "fixer" and not _own:
         try:
-            import json as _j
-            _rp = os.path.join(HERE, "RUN.json")
-                # IST, like every other row in this file. A bare time.strftime("%H:%M") writes the
-                # sandbox clock, which is UTC - and then `started` and `started_ts` disagree, which is
-                # how the 05:59 run printed "05:59 -> 06:40 . 2 min" when the span was 41.
-            with open(_rp, "w", encoding="utf-8") as _f:
-                _j.dump({"started": ist("%H:%M"), "started_ts": time.time(),
-                         "ended": None, "ended_ts": None, "attempts": 0, "kept": 0,
-                         "agents": [], "docs_improved": 0}, _f, indent=1)
+            s["fixer"] = dict(s.get("fixer") or {})
+            s["fixer"]["agents"] = []
+            s["fixer"]["agents_for_claim"] = float(_own_stamp or 0) or float(s.get(key) or 0)
+            save(s)
         except Exception:
             pass
 
@@ -868,11 +894,17 @@ def claim(name):
         # overwrote it and the dead run's attempts, kept count and duration vanished - so the
         # report under-counted the day and chain.py judged the next run's productivity against a
         # record that had just been wiped. Archive it first.
+        _resume = False
         try:
             import json as _j
             _rp = os.path.join(HERE, "RUN.json")
             _prev = _j.load(open(_rp, encoding="utf-8"))
-            if _prev.get("started") and _prev.get("ended") is None:
+            # A RE-ENTRY IS THE SAME RUN, AND ITS OWN OPEN RECORD IS NOT A DEAD ONE. Measured
+            # 11 Dec: this branch fired on a re-claim and labelled the live run "killed - never
+            # released the slot" 98 minutes into its own work, then reset its attempts to 0.
+            _resume = bool(_own) and abs(float(_prev.get("started_ts") or 0)
+                                         - float(_own_stamp or 0)) < 120
+            if _prev.get("started") and _prev.get("ended") is None and not _resume:
                 _prev["ended_how"] = "killed - never released the slot"
                 # AND RECORD WHEN IT STOPPED, OR NOBODY CAN EVER MEASURE A SLOT.
                 # Measured 28 Nov: of 60 runs in RUN-HISTORY.json, 60 had started_ts and 0 had ended_ts -
@@ -885,7 +917,11 @@ def claim(name):
                 # found at 15:47 stopped at 15:20, and `now` would overstate its life by 27 minutes. Fall
                 # back to now only when there is no beat to read, and say which one was used.
                 import time as _t
-                _beat = _prev.get("last_beat_ts") or _prev.get("fixer_last_beat")
+                # last_beat_ts is read here and written by NOTHING - the heartbeat writes
+                # <slot>_last_beat into ROUND.json - so this branch always fell through to `now`
+                # and every archived run was stamped "found dead, no beat". Ask both files.
+                _beat = (_prev.get("last_beat_ts") or _prev.get("fixer_last_beat")
+                         or s.get("%s_last_beat" % name))
                 _prev["ended_ts"] = float(_beat) if _beat else _t.time()
                 _prev["ended_source"] = "last heartbeat" if _beat else "found dead, no beat"
                 _prev["ended"] = _prev.get("ended") or "(never)"
@@ -898,8 +934,12 @@ def claim(name):
                 _j.dump(_hist[-60:], open(_hp, "w", encoding="utf-8"), indent=1)
         except Exception:
             pass
-        _handoff("--run-start")
-        _run_record("start")
+        # A RE-ENTRY DOES NOT RESET THE LEDGER EITHER. RUN.json's attempts and agents are this
+        # run's work, and _attempts_this_run() windows on started_ts - so wiping them here is how a
+        # run that had recorded an attempt came to release as if it had recorded none.
+        if not _resume:
+            _handoff("--run-start")
+            _run_record("start", ts=s.get(key))
     # A stale claim means the previous run ended WITHOUT releasing. That is a real failure -
     # on 16 Nov the fixer finished at 08:05 and left its slot held - and it used to be
     # silent: the next run simply took over and nobody could see a run had ended untidily.
@@ -1443,7 +1483,16 @@ def release(name, force=False):
                 # not a stale slot; it is a label applied to a corpse that was already buried.
                 #
                 # ended_ts is set by _run_record("end") and by nothing else, so it is the exact test.
-                if _prev.get("started") and not _prev.get("ended_ts"):
+                # A RUN THAT FORCE-RELEASES ITSELF HAS NOT DIED. This branch is an autopsy, and
+                # it ran on the releasing run's OWN record, because _run_record("end") is called
+                # after it - so every forced release stamped itself "killed" and wrote a `killed`
+                # line. Measured 11 Dec: all 34 `killed` events land 2.3-3.0 s after a forced
+                # release (median 2.8 s), none after a discovery of a dead slot. This sandbox's
+                # own claim marker is the only witness of whose record it is.
+                _self_ts = _own_claim_stamp(name)
+                _is_self = bool(_self_ts) and abs(float(_prev.get("started_ts") or 0)
+                                                  - float(_self_ts)) < 120
+                if _prev.get("started") and not _prev.get("ended_ts") and not _is_self:
                     _prev["ended_how"] = "killed - slot cleared by a force release"
                     _prev["ended"] = _prev.get("ended") or "(never)"
                     _hp = os.path.join(HERE, "RUN-HISTORY.json")
@@ -1468,6 +1517,60 @@ def release(name, force=False):
         print("%s released (forced)" % name)
     else:
         print("%s released" % name)
+    return 0
+
+
+def record_agent(argv):
+    """`round.py --agent "<title>" [--role Explore] [--result "..."]` - the only writer of the
+    ledger the release gate reads.
+
+    WHY THIS EXISTS. The gate at `_agents` has always read `ROUND.json["fixer"]["agents"]`, and
+    nothing in this directory ever wrote it: grep finds the reader and no writer. So the field was
+    a fossil that a claim never cleared. Measured 11 Dec in a live slot, `fixer.agents` held two
+    entries stamped 07:10 and 07:24 from a run six hours earlier, and the gate counted them as
+    this run's - a run that deployed no agent would have passed the "two agents" refusal on
+    someone else's work. That is the failure this file keeps naming: a number that does not
+    describe the thing it is printed against.
+
+    claim() now clears the list, so a count is only ever this run's. Recording is a real call with
+    a real cost, which is the point: a gate you can satisfy by remembering something is not a gate.
+    """
+    args = [a for a in argv[1:] if a not in ("--agent",)]
+    title, role, result = "", "", ""
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--role" and i + 1 < len(args):
+            role, i = args[i + 1], i + 2
+        elif a == "--result" and i + 1 < len(args):
+            result, i = args[i + 1], i + 2
+        else:
+            title = (title + " " + a).strip()
+            i += 1
+    if not title:
+        print("usage: round.py --agent \"<title>\" [--role Explore] [--result \"<what it found>\"]")
+        return 2
+    s = load()
+    f = dict(s.get("fixer") or {})
+    lst = list(f.get("agents") or [])
+    lst.append({"at": ist("%H:%M"), "title": title, "role": role, "result": result,
+                "claim": float(f.get("agents_for_claim") or s.get("fixer_started") or 0)})
+    f["agents"] = lst
+    s["fixer"] = f
+    save(s)
+    # BOTH STORES, SO BOTH READERS AGREE. The gate reads ROUND.json's `fixer.agents` first and
+    # RUN.json's `agents` second (`or`), while the brief's own instruction (`handoff.py
+    # --agent-add`) writes only RUN.json. One claim, two stores, one answer.
+    try:
+        rp = os.path.join(HERE, "RUN.json")
+        r = json.load(open(rp, encoding="utf-8"))
+        rl = list(r.get("agents") or [])
+        rl.append(title[:60])
+        r["agents"] = rl
+        json.dump(r, open(rp, "w", encoding="utf-8"), indent=1)
+    except Exception:
+        pass
+    print("agent recorded (%d this run): %s" % (len(lst), title))
     return 0
 
 
@@ -1671,6 +1774,9 @@ def main(argv):
 
     if "--claim-fixer" in argv:
         return claim("fixer")
+
+    if "--agent" in argv:
+        return record_agent(argv)
 
     if "--release-fixer" in argv:
         return release("fixer", force="--force" in argv)

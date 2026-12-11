@@ -5,21 +5,26 @@
   "fixer": {
     "agents": [
       {
-        "at": "07:10",
-        "result": "triaged every pending item in pending.py order; 6 of the 9 unlanded findings already landed or refuted; 6 of the 31 regressions were clean in Google before the 27 Nov rung",
-        "role": "Explore",
-        "title": "Pending findings triage"
+        "at": "00:09",
+        "claim": 1797013779.30679,
+        "result": "round.py:699 restamped the run start; :1446 stamped a forced release's own record killed",
+        "role": "general-purpose",
+        "title": "Run clock and release diagnosis"
       },
       {
-        "at": "07:24",
-        "result": "rank.py:175 decides the mtime refusal and never reads the content key; corpus-convert.py:542 compares the .docx byte size, not its bytes",
+        "at": "00:09",
+        "claim": 1797013779.30679,
+        "result": "20 of 23 Google refusals are +1 page; 19 are Google-only",
         "role": "Explore",
-        "title": "Instrument defect check"
+        "title": "Page-count refusal analysis"
       }
-    ]
+    ],
+    "agents_for_claim": 1797013779.30679
   },
-  "fixer_engine_at_claim": "4ea28cc4c",
-  "fixer_last_beat": 1797010637.1696386,
+  "fixer_doing": "pipeline patch: run clock + archive + agent ledger; running the gate",
+  "fixer_doing_since": 1797014404.8168974,
+  "fixer_engine_at_claim": "656a096d9",
+  "fixer_last_beat": 1797014404.8168979,
   "fixer_started": 1797013779.30679,
   "history": [
     {

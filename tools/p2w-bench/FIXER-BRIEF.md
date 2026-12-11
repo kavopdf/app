@@ -1111,6 +1111,17 @@ you never wait for them.
     handoff.py --agent-add "<class>|A|the question|expected by HH:MM"
     handoff.py --agent-add "<class>|B|the other question|expected by HH:MM"
 
+**AND RECORD IT IN THE LEDGER THE RELEASE GATE READS**, or the gate cannot see it and the run
+cannot release without `--force`:
+
+    python3 tools/p2w-bench/round.py --agent "<title>" --role Explore --result "<one line>"
+
+`handoff.py --agent-add` writes `RUN.json`; the gate at `round.py:1089` reads `ROUND.json`'s
+`fixer.agents` FIRST and `RUN.json`'s `agents` second. Until 11 Dec `fixer.agents` was never cleared
+on a claim and nothing maintained it, so it held a fossil list from a run hours earlier and the gate
+counted that as this run's work - measured live: two entries stamped 07:10 and 07:24 read as a 00:00
+run's agents. `claim()` now clears it and `round.py --agent` writes both stores.
+
 **WHY IT IS MANDATORY AND NOT A DEFAULT.** Runs have been ending with one attempt and zero documents
 improved, and the most common shape of those runs is: no agent deployed, one idea tried, the corpus
 pass not finished, nothing kept. Two agents working for the whole run is two more angles than a run

@@ -1,12 +1,16 @@
 {
- "agents": [],
- "attempts": 4,
- "class": "page-count:320_balance_sheet_statutory",
- "docs_improved": 0,
- "ended": "23:45",
- "ended_ts": 1797012919.7892463,
+ "started_ts": 1797013779.30679,
+ "started": "23:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "started": "22:55",
- "started_ts": 1797009931.5060053,
- "window_for_claim": 1797009931.5060053
+ "docs_improved": 0,
+ "agents": [
+  "Run clock and release diagnosis",
+  "Page-count refusal analysis"
+ ],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }

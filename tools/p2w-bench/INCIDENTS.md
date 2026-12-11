@@ -1,15 +1,3 @@
-
-Phase `fix`, `health.py` read the .txt row `moving`, so BASELINE-BRIEF.md section 0 applied again.
-Claim needed `git checkout -- tools/p2w-bench/` + `git pull --rebase` first (install-gate.sh leaves
-TIMELINE.jsonl dirty). `p2w.py --validate` printed GATE PASS 14/14; `p2w.py --budget 250` built the
-corpus from empty and scored it in two passes - corpus 244/244, docx 244/244, measured 243/243
-(1 exempt). `restamp_txt.py --run` rescored all 244 in 13 s and `--report` said 0 newly clean,
-0 newly failing, 244 unchanged, so `--apply` wrote a byte-identical RANKING-TXT.csv (244 rows,
-233 clean / 11 failing) and moved STATE-TXT.json's engine stamp 1b11915e86d04a22 -> df1896e27eeebd00.
-Committed only the .txt evidence (STATE-TXT.json, RESTAMP-TXT.jsonl) as c063496d7; the push was
-rejected once and landed after `git pull --rebase`.
-
-Release refused again (`the .txt table is moving, not superseded`) and `--release-baseline --force`
 worked. The cause is unchanged from the four entries above and is structural, not this run's:
 `health.py` defines `superseded` as `current AND not failing`, and 11 .txt checks genuinely fail, so
 `current` alone could never print it; and RANKING-TXT.csv has no diff to commit, so its commit date

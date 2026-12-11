@@ -1,5 +1,3 @@
-| 08 Dec 00:21 | fixer | attempt 360_restaurant_menu -> reverted (24/243 moved) |
-| 08 Dec 00:24 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 01:51 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 04:34 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 06:15 | baseline | slot claimed - baseline running |
@@ -199,3 +197,4 @@
 | 11 Dec 23:39 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 11 Dec 23:42 | fixer | attempt page-count:320_balance_sheet_statutory -> reverted |
 | 11 Dec 23:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 11 Dec 23:59 | fixer | slot claimed - fixer running |
