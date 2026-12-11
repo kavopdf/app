@@ -160,3 +160,29 @@ so the wrap is not sufficient on its own — but on `360` it is the whole of the
 
 `<shard>` is a directory holding copies (not symlinks — `ConvertAll` reads `.ocr.json` beside the
 PDF) of the 23 refused PDFs from `/scratch/work/p2w/corpus`.
+
+## Addendum, same run: the "one footer gap overflows the sheet" arm is refuted on `300`
+
+`300_prescription_rx` renders 2 pages for 1. Its base `.docx` carries
+`w:before="1371"` (68.6 pt) on the paragraph `Not valid for medico-legal purposes…`, and the source's
+last ink is at 802.5 pt of 842 — so a gap that overflows at the sheet edge looked like the cause, the
+way the 08 Dec finding found it on `10_stamp_as_image`.
+
+Measured: that one attribute zeroed, everything else identical, uploaded and exported.
+
+    before 1371 : Google page 1 ends 832.5, page 2 has 23 words
+    before    0 : Google page 1 ends 835.0, page 2 has 23 words   <- unchanged, still 2 pages
+
+So the overflow is **not** one gap at the foot. Page 1 is already full at 835 pt, and Google's total
+is 819 + 17 = 836 pt against the source's 784 — **52 pt over, about four lines**, accumulated down the
+page. `300` is a height-accumulation document, and `auto` did not clear it either (2 pages, unchanged),
+which means its excess is not in the flow line box the `auto` construct moves — the candidates left are
+table row heights (`w:trHeight`, which no `lineRule` touches) and the cell paragraphs, and `autoflow`
+(flow only, cells exact) did not clear it either.
+
+**Do not spend another upload on the single-gap theory for this class.** The remaining single-sheet
+refusals split three ways by their own renders, and that split is the next run's map:
+
+    height accumulation, ~2.4 pt/line, 52 pt over  300
+    early break, page 1 short and a small page 2   341 (page 1 465 pt of 842), 330 (562 pt)
+    early break with an EMPTY page 2               401 (page 1 301 pt, page 2 EMPTY)
