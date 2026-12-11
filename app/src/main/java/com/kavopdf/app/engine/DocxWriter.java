@@ -991,6 +991,53 @@ public final class DocxWriter {
     }
 
     /**
+     * Give up {@code wantTw} of the NEAREST gap, walking back from the page's last paragraph, that
+     * can hold the whole of it - and nothing at all when no gap can.
+     *
+     * <p>WHY NOT THE LAST GAP. {@link #shaveLastGap} reads the last {@code w:before} on the page and
+     * gives up what it holds. On a page whose foot band is three or four lines, that is the last
+     * line's own hairline gap - a 0 or a 39 - so the function returns 0 and the arm that called it
+     * silently does nothing, while the gap that could have paid sits three paragraphs up. Measured
+     * 11 Dec on 301_lab_report_panel, an arm in the 02:54 run: the function returned 0 on the
+     * document's own emitted page because its last {@code w:before} is 0.
+     *
+     * <p>WHY NOT THE LARGEST GAP ON THE PAGE. A page's largest gap is not necessarily its foot: a
+     * section break in the middle of the body can be taller. Walking back from the end and taking
+     * the FIRST gap that can pay keeps the move as late in the page as it can be, which is where a
+     * footer's gap is and where moving content costs least.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT, exactly like {@link #shaveLastBodyGap}: a gap that cannot hold
+     * the whole of {@code wantTw} is passed over, and if none can, the page is left as written.
+     * Moving a paragraph by less than the page is over changes bytes and not the page count.
+     *
+     * @return the twips actually given up, or 0 if no gap could pay.
+     */
+    private static int shaveGapThatCanPay(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        java.util.List<int[]> hits = new java.util.ArrayList<>();
+        while (m.find()) hits.add(new int[]{m.start(1), Integer.parseInt(m.group(1))});
+        for (int i = hits.size() - 1; i >= 0; i--) {
+            int at = hits.get(i)[0];
+            int val = hits.get(i)[1];
+            if (val < wantTw) continue;
+            // ONLY A FOOTER-SCALE GAP. The 1500-twip floor is the boundary FOOTER_SHAVE_MIN_TW
+            // records as measured on 10 Dec: below it the gap is the ordinary spacing a page
+            // carries between two lines, and moving a mid-page line by the overrun costs the
+            // document its LibreOffice match without changing a page count. Measured 11 Dec on the
+            // full corpus with no floor: 66 documents changed and 363_warranty_card went 7.63 to
+            // 38.24 on the LibreOffice leg. A gap that is a pin - a foot band parked near the
+            // paper's edge - is the only one this rule may take.
+            if (val < FOOTER_SHAVE_MIN_TW) continue;
+            if (tableDepthAt(pg, at) > 0) continue;
+            pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
+            return wantTw;
+        }
+        return 0;
+    }
+
+    /**
      * How much more Google lays than the writer's judged height, in twips, at the fit boundary.
      *
      * <p>Measured 10 Dec, not guessed: on 76_devanagari_table the judged height read 931 twips of
@@ -1013,6 +1060,22 @@ public final class DocxWriter {
      * between them, and it is a measured boundary, not a round number chosen for comfort.
      */
     private static final int FOOTER_SHAVE_MIN_TW = 1500;
+
+    /**
+     * The largest overrun, in twips, that a foot band's own gap is allowed to pay by moving.
+     *
+     * <p>20 pt, less than two 12 pt lines. A page that is over by less than that is over because
+     * its last band was placed from a flow Google lays a line longer - the band's gap is a
+     * positioning gap, and taking the overrun out of it moves the band by a hair and puts it back
+     * on the paper. A page that is over by more is a page whose BODY does not fit, and paying it
+     * from the foot's gap is the trade that broke the LibreOffice leg: measured 11 Dec over the
+     * full corpus, an arm with no ceiling paid overruns of 1363 to 5750 twips out of foot gaps,
+     * changed 65 documents and moved 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col
+     * 47.63 -> 52.13 and report-2col-table-spanning 42.37 -> 46.00 on the LibreOffice leg.
+     * The overruns that the same arm read on the corpus were 210, 322, 384, 664, 934, 1287, 1363,
+     * 1736, 2140, 2281, 3539, 5181 and 5750 twips; 400 separates the nudge from the body.
+     */
+    private static final int FOOT_NUDGE_MAX_TW = 400;
 
     private static int twScale(int tw, float squeeze) {
         return squeeze == 1f ? tw : (int) Math.max(0L, Math.round(tw * squeeze));
@@ -1823,6 +1886,42 @@ public final class DocxWriter {
                     if (System.getProperty("p2w.debugFlow") != null) {
                         System.err.println("FOOTERGAP grow=" + cellGrowTw + " gave=" + gaveTw
                                 + " auto=" + autoTw + " budget=" + pageBudgetTw);
+                    }
+                }
+                // THE GROWTH THE FOOT'S OWN GAP COULD NOT PAY IS STILL OWED, AND THE NEAREST GAP
+                // THAT CAN HOLD IT PAYS IT.
+                //
+                // The footer shave above gives up what the LAST gap on the page holds, which on a
+                // three-line foot band is the last line's hairline and nothing else: measured 11 Dec
+                // on 301_lab_report_panel, shaveLastGap returned 0 of the 2492 twips of cell growth
+                // the page owes, and Google answered with a second sheet carrying the "H = above
+                // reference interval" line alone. Google's own render of that page puts the foot
+                // band's last line at 842.5 pt of an 841.9 pt sheet - 11.6 pt, one line, over.
+                //
+                // What the page owes after the shave is a known number at this point, and the
+                // overrun it leaves against the paper is what a gap has to hold. The gap that pays
+                // is the nearest one to the end that can hold the whole of it (shaveGapThatCanPay),
+                // so on this page it is the 6195-twip gap above the signature block, four
+                // paragraphs from the end, and the band moves up by the overrun and no more.
+                //
+                // SCOPED BY THE SAME TWO CONDITIONS AS THE SHAVE ABOVE: the page was rewritten
+                // because Google overruns it, and the growth is still unpaid. A page that fits is
+                // not touched by a byte.
+                int owedTw = Math.max(0, cellGrowTw - gaveTw);
+                if (owedTw > 0) {
+                    int overTw = autoTw + owedTw - pageBudgetTw;
+                    // AND THE PAGE'S OWN FOOT MUST HAVE PAID SOMETHING. A page whose last gap
+                    // held nothing is a page whose overrun is not the foot's, and moving a pin
+                    // further up it is a content move with no reason behind it: measured 11 Dec
+                    // on 302_radiology_report, over 384, gave 0, the nudge cost its LibreOffice
+                    // share@5 1.75 -> 7.83 and Google does not refuse that document at all.
+                    if (gaveTw > 0 && overTw > 0 && overTw <= FOOT_NUDGE_MAX_TW) {
+                        int paidTw = shaveGapThatCanPay(pg, overTw);
+                        autoTw -= paidTw;
+                        if (System.getProperty("p2w.debugFlow") != null) {
+                            System.err.println("OWEDGAP owed=" + owedTw + " over=" + overTw
+                                    + " paid=" + paidTw + " auto=" + autoTw);
+                        }
                     }
                 }
                 // THE SCOPED AUTO LINE BOX. The rewrite above makes the BYTES right - it takes

@@ -1,6 +1,6 @@
 {
  "baseline": "benchmarks/RANKING-BASELINE.csv",
- "count": 158,
+ "count": 159,
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
@@ -25,6 +25,7 @@
   "27_two_column_left_short_txtpos": 12.55,
   "28_value_overflows_cell_txtpos": 37.57,
   "300_prescription_rx": 0.35,
+  "301_lab_report_panel": 1.11,
   "302_radiology_report": 1.75,
   "305_vaccination_certificate": 0.75,
   "30_mixed_font_sizes_one_baseline_txtpos": 7.13,
@@ -162,5 +163,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-10 22:25"
+ "taken_at": "2026-12-11 07:26"
 }
