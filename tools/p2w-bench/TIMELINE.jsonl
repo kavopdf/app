@@ -13151,3 +13151,19 @@
 {"t": 1797007491.2479544, "ist": "22:14:51", "ev": "beat", "d": "p2w.py: scoring 352_certificate_ornate_borde (12 in this pass)"}
 {"t": 1797007511.6325467, "ist": "22:15:11", "ev": "beat", "d": "p2w.py: scoring 371_experience_certificate (2 in this pass)"}
 {"t": 1797007513.476254, "ist": "22:15:13", "ev": "beat", "d": "p2w.py: scoring 401_trifold_brochure (4 in this pass)"}
+{"t": 1797008278.1886594, "ist": "22:27:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008281.1507506, "ist": "22:28:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008284.0040572, "ist": "22:28:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008287.9569294, "ist": "22:28:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008292.860499, "ist": "22:28:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008302.9089694, "ist": "22:28:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008305.8438041, "ist": "22:28:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008308.685117, "ist": "22:28:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008313.5482388, "ist": "22:28:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797008326.4296982, "ist": "22:28:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797008330.0696576, "ist": "22:28:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797008358.9609215, "ist": "22:29:18", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797008361.9488938, "ist": "22:29:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797008364.1534107, "ist": "22:29:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797008365.6537886, "ist": "22:29:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797008367.116735, "ist": "22:29:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
