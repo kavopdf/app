@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:07` agent deployed: general-purpose /  - 
 - `03:09` attempt 15 on 00_page_count -> reverted (0/244 moved)
 - `03:54` attempt 16 on 00_page_count -> kept
 - `06:12` attempt 17 on 00_page_count -> lead (1/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:31` agent deployed: general-purpose / A - why Google breaks early on 341, 330, 401 - XML and export analysis
 - `04:07` attempt 1 on page-count:341_shipping_manifest -> reverted
 - `04:08` attempt 2 on page-count:payslip-label-left-amount-right -> reverted
+- `04:24` attempt 4 on page-count:300_prescription_rx -> lead
 
 ## Where the rest of the state lives
 

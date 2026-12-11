@@ -1,7 +1,7 @@
 {
  "agents": [],
- "attempts": 3,
- "class": "page-count:payslip-label-left-amount-right",
+ "attempts": 4,
+ "class": "page-count:300_prescription_rx",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

@@ -1,4 +1,3 @@
-| 08 Dec 09:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 12:09 | baseline | slot claimed - baseline running |
 | 08 Dec 12:20 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 12:00 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 12 Dec 03:57 | fixer | slot claimed - fixer running |
 | 12 Dec 04:07 | fixer | attempt page-count:341_shipping_manifest -> reverted |
 | 12 Dec 04:08 | fixer | attempt page-count:payslip-label-left-amount-right -> reverted |
+| 12 Dec 04:24 | fixer | attempt page-count:300_prescription_rx -> lead |

@@ -377,10 +377,6 @@
  "notes": [
   {
    "at": "20:13",
-   "text": "attempt 3 on 00_page_count -> error"
-  },
-  {
-   "at": "20:13",
    "text": "attempt 4 on 00_page_count -> error"
   },
   {
@@ -614,6 +610,10 @@
   {
    "at": "04:08",
    "text": "attempt 2 on page-count:payslip-label-left-amount-right -> reverted"
+  },
+  {
+   "at": "04:24",
+   "text": "attempt 4 on page-count:300_prescription_rx -> lead"
   }
  ],
  "plan": "",

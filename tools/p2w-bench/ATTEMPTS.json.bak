@@ -2233,15 +2233,36 @@
   "state": "open"
  },
  "page-count:payslip-label-left-amount-right": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:24",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-12 04:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "The arm 'stop crediting the CELLGAP shave to the Google test' is refuted on a live Drive render before any build: a cell's w:before is charged IN FULL by both renderers (0 vs 300 twips -> laid pitch 1",
+    "total": null
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T13:54Z",
+  "last_engine": "656a096d9",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "The arm 'stop crediting the CELLGAP shave to the Google test' is refuted on a live Drive render before any build: a cell's w:before is charged IN FULL by both renderers (0 vs 300 twips -> laid pitch 12.47->27.47pt in Google, 14.20->29.20pt in LibreOffice, exactly 15.00pt in both). So shaveTableGaps' payment is real in Google and the ledger is right to subtract it. Landing the arm would fire the page rewrite on pages that fit - the regression DocxWriter:1408-1410 records twice. debugBudget on this page: written=15365 extra=1323 pinned=3153 cellGrow=3706 budget=16836, shave paid all 3153, slack 148 twips, no rewrite (auto paragraphs 0) and Google still 2 pages (surplus 17 words, 108 chars, 1 drawing). FINDINGS/GOOGLE-HONOURS-A-CELLS-W-BEFORE-IN-FULL-AND-THE-CELLGAP-CREDIT-IS-LEGITIMATE-12DEC-fixer.md",
+  "reasons": [
+   "The arm 'stop crediting the CELLGAP shave to the Google test' is refuted on a live Drive render before any build: a cell's w:before is charged IN FULL by both renderers (0 vs 300 twips -> laid pitch 12.47->27.47pt in Google, 14.20->29.20pt in LibreOffice, exactly 15.00pt in both). So shaveTableGaps' payment is real in Google and the ledger is right to subtract it. Landing the arm would fire the page rewrite on pages that fit - the regression DocxWriter:1408-1410 records twice. debugBudget on this page: written=15365 extra=1323 pinned=3153 cellGrow=3706 budget=16836, shave paid all 3153, slack 148 twips, no rewrite (auto paragraphs 0) and Google still 2 pages (surplus 17 words, 108 chars, 1 drawing). FINDINGS/GOOGLE-HONOURS-A-CELLS-W-BEFORE-IN-FULL-AND-THE-CELLGAP-CREDIT-IS-LEGITIMATE-12DEC-fixer.md"
+  ],
   "state": "open"
  },
  "page-count:price-list-right-aligned-amounts": {
