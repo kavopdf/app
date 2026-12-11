@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 23,
+  "attempts": 24,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-10 16:45",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "scoped auto line box: pay the mixed-size deficit from the LAST gap only"
-    },
-    "completed": 4,
-    "moved": 4,
-    "outcome": "reverted",
-    "reason": "A: cell-budget patch alone clears 2 of 6 sampled Google refusals; B: plus cell growth in the rewrite trigger clears 4 of 6; LO share5 worse on 5 docs (A) and 14 (B), worst 80_gstin 5.41->84.88, 76_dev",
-    "total": 6
-   },
    {
     "at": "2026-12-10 11:27",
     "changed": {
@@ -238,6 +226,18 @@
     "outcome": "reverted",
     "reason": "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 ",
     "total": null
+   },
+   {
+    "at": "2026-12-11 17:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a table page pays its own Google growth out of its own cell gaps, and no line box "
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Meas",
+    "total": null
    }
   ],
   "last": null,
@@ -268,10 +268,11 @@
    "reverted",
    "lead",
    "kept",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
-  "reason": "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine.",
+  "reason": "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Measured through Drive: still 2 pages of 1; the shave reached the bytes (last body gap 3767 -> 2446 twips) and Google still broke the page. Residue on this landscape sheet ~1680 twips, above the 1531 the constant records. Gate PASS, 5 debt movements all page-count class, no Google refusal cleared - reverted.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -295,7 +296,8 @@
    "FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap. Built, corpus converted, all 243 scored on the LibreOffice leg: 65 documents changed and 363_warranty_card 7.63 -> 38.24, academic-paper-ieee-2col 47.63 -> 52.13, report-2col-table-spanning 42.37 -> 46.00. rank.py: REGRESSION. Reverted; the kept arm adds the 400-twip ceiling and the gave>0 test.",
    "Half-gap arm on the .docx bytes (80_gstin_pan_cin_ifsc_table): every w:before in word/document.xml x0.5 (94 gaps, 753.9 pt of space-before), nothing else touched. Google 2 pages -> 1, last ink 669.5 of 842 pt, measured through Drive and exported. Not an engine change, so it is a LEAD and not a landed attempt: the model charges googleExtraTw 0 on this class (FLOW flowTw=12733 budget=16836, no AUTOPAGE line) while the two renders of the same docx differ by 180 pt. See FINDINGS/11DEC-THE-TABLE-GAPS-PAY-A-PAGE-AND-THE-MODEL-CHARGES-ZERO-fixer.md",
    "CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot absorb) pays that growth out of its own cell gaps, proportionally, all or nothing, no line box moved - the lever measured through Drive at 13:30 (94 gaps halved on 80_gstin, 2 pages -> 1). Scoped by cellGrowPinnedTw >= FOOTER_SHAVE_MIN_TW, the corpus-measured 1500-twip boundary the footer arms already use. 8 documents changed, 236 byte-identical. LO leg 243/243: regress.py --check PASS, 7 movements all justified. GOOGLE through Drive on all 8 changed: 80_gstin_pan_cin_ifsc_table REFUSED -> 35/42 scored, page count 1 of 1 - one refusal cleared; 406 and payslip still refused; 333 43/47 and 362 40/42 unchanged, same failures; 360 35/42 and eq-matrix 29/42 still 2 pages; Prakashan 25/47 at 15 pages. No document became refused that was not.",
-   "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine."
+   "Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 measured refusals (370, 344, 360) as w:line=240 lineRule=auto with before charged 1.18em took all three from 2 Google pages to 1 at full word count (370 159/159, 344 189/189, 360 133/133); line gaps 15.6/26.3/15.2 vs source 13.8/26.8/15.0. Not landed: the engine already has this construct behind -Dp2w.lineRule=auto, the google-safe gate refuses it corpus-wide (w:before marks 1274 vs 1273 on 041122-Account_Opening_Form), and the flag is invisible to the engine fingerprint so a corpus built with it would stamp its rows as the same engine.",
+   "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Measured through Drive: still 2 pages of 1; the shave reached the bytes (last body gap 3767 -> 2446 twips) and Google still broke the page. Residue on this landscape sheet ~1680 twips, above the 1531 the constant records. Gate PASS, 5 debt movements all page-count class, no Google refusal cleared - reverted."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

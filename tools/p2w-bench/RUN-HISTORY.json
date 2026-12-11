@@ -778,15 +778,15 @@
   "ended_how": "killed - slot cleared by a force release"
  },
  {
-  "started": "16:00",
-  "started_ts": 1796985016.3523643,
+  "started_ts": 1796989894.000878,
+  "started": "17:21",
+  "window_for_claim": 1796989894.000878,
+  "ended_ts": null,
   "ended": "(never)",
-  "ended_ts": 1796985023.2772028,
-  "attempts": 0,
+  "attempts": 1,
   "kept": 0,
   "agents": [],
   "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]
