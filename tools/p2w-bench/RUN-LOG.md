@@ -1,4 +1,3 @@
-| 06 Dec 18:56 | fixer | attempt t01_word_accuracy -> kept (7/? moved) |
 | 06 Dec 18:59 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 06 Dec 20:17 | baseline | slot claimed - baseline running |
 | 06 Dec 23:01 | fixer | attempt 18_displacement -> error (0/? moved) |
@@ -199,3 +198,4 @@
 | 11 Dec 06:12 | fixer | attempt 00_page_count -> lead (1/244 moved) |
 | 11 Dec 06:39 | fixer | attempt 00_page_count -> reverted (1/244 moved) |
 | 11 Dec 07:07 | baseline | slot claimed - baseline running |
+| 11 Dec 06:57 | fixer | slot claimed - fixer running |

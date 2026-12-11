@@ -9992,3 +9992,66 @@
 {"t": 1796953725.2770448, "ist": "07:18:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796953725.4779196, "ist": "07:18:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1796953745.529027, "ist": "07:19:05", "ev": "release", "d": "baseline released"}
+{"t": 1796952346.3957555, "ist": "06:55:46", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 228 converted"}
+{"t": 1796952359.05245, "ist": "06:55:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 20 of 228 converted"}
+{"t": 1796952359.287422, "ist": "06:55:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 30 of 228 converted"}
+{"t": 1796952359.5247204, "ist": "06:55:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 40 of 228 converted"}
+{"t": 1796952380.0503514, "ist": "06:56:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 50 of 228 converted"}
+{"t": 1796952380.3839495, "ist": "06:56:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 60 of 228 converted"}
+{"t": 1796952380.7007139, "ist": "06:56:20", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 70 of 228 converted"}
+{"t": 1796952381.032806, "ist": "06:56:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 80 of 228 converted"}
+{"t": 1796952381.4285893, "ist": "06:56:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 90 of 228 converted"}
+{"t": 1796952381.7921572, "ist": "06:56:21", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 100 of 228 converted"}
+{"t": 1796952382.1048806, "ist": "06:56:22", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 110 of 228 converted"}
+{"t": 1796952382.4789355, "ist": "06:56:22", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 120 of 228 converted"}
+{"t": 1796952384.1659803, "ist": "06:56:24", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 130 of 228 converted"}
+{"t": 1796952390.202353, "ist": "06:56:30", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 140 of 228 converted"}
+{"t": 1796952390.43248, "ist": "06:56:30", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 150 of 228 converted"}
+{"t": 1796952395.8543303, "ist": "06:56:35", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 160 of 228 converted"}
+{"t": 1796952399.7463489, "ist": "06:56:39", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 170 of 228 converted"}
+{"t": 1796952418.070573, "ist": "06:56:58", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 180 of 228 converted"}
+{"t": 1796952418.167128, "ist": "06:56:58", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 190 of 228 converted"}
+{"t": 1796952418.2287898, "ist": "06:56:58", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 200 of 228 converted"}
+{"t": 1796952419.0853043, "ist": "06:56:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 210 of 228 converted"}
+{"t": 1796952419.1171062, "ist": "06:56:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 220 of 228 converted"}
+{"t": 1796952419.1503074, "ist": "06:56:59", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 228 of 228 converted"}
+{"t": 1796952425.895026, "ist": "06:57:05", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 10 of 16 converted"}
+{"t": 1796952426.3486733, "ist": "06:57:06", "ev": "beat", "d": "heartbeat before any claim: corpus-slice: 16 of 16 converted"}
+{"t": 1796952436.2621233, "ist": "06:57:16", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1796952436.2911613, "ist": "06:57:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796952436.310972, "ist": "06:57:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796952441.1967776, "ist": "06:57:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796952444.0115356, "ist": "06:57:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796952446.6998212, "ist": "06:57:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796952449.3773103, "ist": "06:57:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796952452.0406947, "ist": "06:57:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796953182.3592007, "ist": "07:09:42", "ev": "beat", "d": "STAGE A: reading flowRow() to size the tab run without moving x"}
+{"t": 1796953312.2515187, "ist": "07:11:52", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1796953325.3183799, "ist": "07:12:05", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1796953325.569698, "ist": "07:12:05", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1796953325.9170132, "ist": "07:12:05", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1796953345.5095735, "ist": "07:12:25", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1796953345.7715719, "ist": "07:12:25", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1796953346.113055, "ist": "07:12:26", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1796953346.4190085, "ist": "07:12:26", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1796953346.7518604, "ist": "07:12:26", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1796953347.1435933, "ist": "07:12:27", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1796953347.4872997, "ist": "07:12:27", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1796953347.85091, "ist": "07:12:27", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1796953350.4840355, "ist": "07:12:30", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1796953358.1514237, "ist": "07:12:38", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1796953358.400191, "ist": "07:12:38", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1796953362.33352, "ist": "07:12:42", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1796953366.595901, "ist": "07:12:46", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1796953385.7757027, "ist": "07:13:05", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1796953385.877305, "ist": "07:13:05", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1796953385.9404893, "ist": "07:13:05", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1796953386.6651084, "ist": "07:13:06", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1796953386.6949325, "ist": "07:13:06", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1796953386.7268813, "ist": "07:13:06", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1796953831.5393095, "ist": "07:20:31", "ev": "beat", "d": "tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Google-excess model"}
+{"t": 1796954002.6811173, "ist": "07:23:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796954053.4440463, "ist": "07:24:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796954056.8219366, "ist": "07:24:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796954070.6315906, "ist": "07:24:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796954073.9560456, "ist": "07:24:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

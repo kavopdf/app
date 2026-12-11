@@ -1,152 +1,194 @@
-**11 Dec 2026 · slot 06:12 → running IST · 28 min**
+# STAGE A - refusals zero. One route closed by proof, nothing landed.
 
-# STAGE A — a page-count refusal cleared in Google, and the LibreOffice proxy refused the patch that cleared it
+**11 Dec 2026, fixer slot 06:57 → running IST. Google is primary, LibreOffice secondary.**
 
-## Which stage, and the two numbers that decide it
+The two numbers that decide the stage, read from the tools on engine `689aeca8027c0078`: **Google
+refused 28 of 244**, **LibreOffice refused 8 of 244**. Both above zero, so Stage A is the only work
+and the only row I may take is `[page-count]`.
 
-**STAGE A.** Google refuses **28** of 244 and LibreOffice refuses **8** of 244, so the only row I was
-allowed to take was a `[page-count]` row. Nothing else was started.
+| | |
+|---|---:|
+| **Stage** | **A - refusals zero on both renderers** |
+| **Google page-count refusals** | **28** of 244 (`gverify.py --report`) |
+| **LibreOffice page-count refusals** | **8** of 244 (`benchmarks/gverify-lo/`, same engine) |
+| **Google clean, every check offered** | **13** of 244 |
+| **LibreOffice clean, every check offered** | **64** - the 42-check matrix scores 216 |
+| Pending rows | 254 (`pending.py`), 45 blocked on a Google measurement |
+| Patches in hand | 1, the tab-run arm; **landed: none** |
+| Rows closed this run | **0** |
+| Attempts this run | **1** on `defect-group-big:page-count` (now 5/10) |
 
-## Clean counts, side by side
+All eight LibreOffice refusals are also Google refusals, so nothing hides behind the second gate.
 
-| | Google (PRIMARY) | LibreOffice (secondary) |
-|:--|--:|--:|
-| pass every check offered | **13 of 244** | **64 of the 216 pairs compared** |
-| refused on page count | **28** | **8** |
+# P2W Fixer - Run Report
 
-`gverify.py --report`: `244 verified | 13 pass every check offered | 203 fail at least one | 28
-refused (page count)`. `gverify.py --matrix`: LibreOffice 64 pass every check offered, Google 13,
-both halves on the tree engine `689aeca8027c0078`.
+**11 Dec 2026 · slot 06:57 → running IST · 26 min**
 
-## Patches in hand, and which one landed
 
-**One patch in hand, none landed.** `PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch`, 64 lines, one
-file, `DocxWriter.java`. The source is reverted; `regress.py --check` on the reverted tree prints
-**PASS - nothing got worse in both formats, and the table matches this engine.**
+## Clean count
 
-It was built, 244 documents were reconverted, all 244 LibreOffice results were re-measured, 243 were
-scored and the table was published. The gate then refused it:
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **33** documents - one class fix finishes each outright |
+| 2 checks from clean | 35 documents |
+| 3 or more | 135 documents |
 
-    rank.py: STATE.json verdict 'REGRESSION: 24 document(s) worse than baseline'
-    rank.py: do not commit - the table got worse and the gate will refuse it.
-    regress.py --check: REFUSED. This commit would land a regression or an unmeasured engine.
-                        There is no override.
+## Progress
 
-## What the patch is
+| Check-instances passing | **8623** of 9393 (91.8%) on 216 documents |
+| Check-instances still failing | **770** |
+| Kept attempts vs documents clean | **12** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
+| | |
+|:--|:--|
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Documents improved, round total | **41** of the 243 compared (corpus 244) |
+| Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
+| Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
+| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
+| **Fixed - Google, every applicable check** | **13** of the **216** re-measured on this engine - **0** of the 216 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **28** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-Google Docs does not implement `lineRule="exact"`. In a table cell it lays the run's own line box —
-measured **1.30 em** on DejaVuSans from the export — whatever `w:line` says, and it drops
-`w:trHeight`: the row IS the cell's content height. The engine writes the pitch as `w:before` plus a
-hairline `w:line` (0.069 em), so Google charges `before + 1.30 em` where the engine meant `before +
-0.069 em`, on every row, and it accumulates down the sheet.
+## What was tried
 
-The patch splits the same pitch differently: `before' = before + line − natural`, `line' = natural`.
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 07:23 | **reverted** | 0/None | TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x ro |
 
-## Measured in Google — and one refusal cleared
+## Why nothing moved, in this run's own words
 
-`bash tools/p2w-bench/probe-docx.sh`, live Google render, 47 checks:
-
-| document | at HEAD | with the patch |
-|:--|:--|:--|
-| `300_prescription_rx` | 40/47, 1 → 2 pages | **41/47**, row pitch 21.5 → 18.0 against the source's 17.0, drift 114.1 → 77.0 pt |
-| `370_offer_letter` | refused, 1 → 2 pages | **45/47, ONE page — the refusal is GONE** |
-| `320_balance_sheet_statutory` | refused, 1 → 2 pages | 42/47, still 2 pages |
-| `itr-computation-with-slab-table` | refused, 1 → 2 pages | 40/47, still 2 pages |
-
-`370_offer_letter` is a page-count refusal that clears in Google under this patch.
-
-## Measured in LibreOffice — and this is why it is a finding, not a commit
-
-244 reconverted, `gverify.py --lo-stale` 244 of 244 (0 failed), `score-slice.py` × 3, `rank.py`:
-**24 documents worse than baseline.**
-
-| document | HEAD | patched |
-|:--|--:|--:|
-| electricity-bill | 28.83 | **46.47** |
-| mobile-bill | 29.56 | **45.52** |
-| property-tax-receipt | 32.49 | **44.88** |
-| mutual-fund-statement | 19.50 | **36.49** |
-| purchase-order | 18.44 | **31.50** |
-| 370_offer_letter | 8.58 | **21.04** |
-
-The patch was written to be LibreOffice-neutral and it is not, and the 244-document re-measure is
-what refutes it: LibreOffice does not put the baseline at the foot of an `exact` line box, so
-growing the box by `natural − hairline` while shrinking `before` by the same keeps the advance and
-moves the glyph. The Google win is real and the proxy loss is real; the gate measures the proxy, and
-the gate won.
-
-## Rows closed
-
-**0 of the 28.** One attempt recorded as `reverted`. One Google refusal (`370_offer_letter`) is
-measured clear under a patch the gate will not take — that is the state of the row, not a closed row.
-
-## Attempts, and on which rows
-
-**1 attempt — `00_page_count`, ledger attempt 18.** It differs from the four before it: those
-widened a line-box *constant* in the flow (`GOOGLE_LINE_EM` 1.18 → 1.277). This one is the split of
-the pitch between `w:before` and `w:line` inside a table cell, measured on both renderers over the
-whole corpus.
-
-What it proved, in order:
-
-1. The cell's `w:line` is the term Google charges and LibreOffice does not: 4.5 pt a row, 37 pt of
-   drift on `300`, and `23_line_pitch` FAIL → pass.
-2. It clears a whole refusal: `370_offer_letter` renders one page in Google.
-3. It costs 24 documents on the LibreOffice proxy, and the gate refuses it. The next run must not
-   re-apply it blind; the number it needs is **where LibreOffice puts the baseline inside an
-   `exact` line box**, and `300_prescription_rx` already has all 17 of its source lines tabulated in
-   the finding.
-
-## What remains
-
-Google **28** refusals, LibreOffice **8**, pending list **252**. Two things this run leaves measured
-and unwritten-down anywhere else:
-
-* A cell whose leading is tighter than one natural line box cannot be laid by any declaration
-  Google honours. `300`'s table 0 puts two lines 13.9 pt apart where one 7 pt line box is already
-  9.1 pt; no number closes that gap, it needs a different construct.
-* LibreOffice's 8 refusals overlap Google's 28 only 5 times — `legal-indian-court-03`,
-  `78_mixed_english_devanagari_line` and `script-tamil-01` are LibreOffice-only, so a Google-keyed
-  fix leaves three standing.
-
-## Two agents, both returned
-
-* **Refusal characterisation.** All 28 Google refusals render **MORE** pages, never fewer; 24 are
-  one-page documents, and the extra pages carry spilled text, not a pushed empty footer. The footer
-  space-before story does not separate them (`max w:before > 1000 tw`: 22 of 28 refused, 11 of 20
-  control; the corpus's largest, 12825 tw, is on a document Google renders correctly).
-* **Code path.** `DocxWriter.java:8779` and `:9165` are the two cell emission sites, `:284` is the
-  only writer of `w:spacing`, `:3265` writes `w:trHeight hRule="exact"` on the column path and
-  `:8346` `hRule="atLeast"` on the table path.
+> Nineteen of the twenty-eight Google page-count refusals carry one construct: a run holding
+> `<w:t> </w:t><w:tab/>` with no `w:rPr`, so it takes the document default of 11 pt and Google lays
+> that line at 1.18 x 11 instead of 1.18 x the row's size. The page runs long and one line or the
+> page foot lands on a second sheet.
+>
+> This run tried to fix the height without moving the x, which is the only thing that has stopped
+> this class: sizing the run fixes the height and moves the space's advance, and four documents lose
+> an x check because of it. The arm was to declare the row's size on the run and give the advance
+> back as `w:spacing` character spacing on the same run. It was built, converted and measured on the
+> LibreOffice leg (seven documents unchanged, `305_vaccination_certificate` 45/47 -> 44/47), and it
+> was then refuted **before** the Google round trip by this repo's own Google-safe detector: `w:spacing`
+> in `w:rPr` is the `w:spacing-letter` entry in `google_safe.py`'s IGNORED list, measured in
+> `FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md` as ignored by Google Docs. Seven documents gained
+> the carrier and the pre-commit gate refused the commit.
+>
+> That closes the route rather than postponing it. The space's advance and the line box's height are
+> the same number - the run's declared size. Keep the advance and an 11 pt run stays in the line and
+> the box stays 1.18 x 11, which no Google-honoured control can lower (`lineRule="exact"` not
+> implemented, `w:spacing` and `w:w` ignored, `w:position` ignored, `w:vanish` removes the advance
+> too). Drop the box and the advance goes with it, which is the four x regressions. A tabbed row's
+> floor in Google is 12.98 pt against a page pitch of about 10.35 pt at 9 pt type, so the auto-rewrite
+> construct that fixed the other 170 refusals cannot pay it either: the floor at `before = 0` stops it.
+>
+> Nothing landed, and the honest reason is that this class has no fix in the XML. The nine refusals
+> with **no** tab run are a different class and are where the next attempt belongs: several of them
+> (`344_customs_declaration`, `360_restaurant_menu`, `370_offer_letter`, `401_trifold_brochure`,
+> `406_passport_mrz_page`, `52_one_cm_margin_wide_body`, `80_gstin_pan_cin_ifsc_table`,
+> `script-devanagari-heavy-08`, `eq-matrix-05`) carry zero `w:lineRule="auto"` paragraphs, so the
+> engine's own Google-height model says the page fits while Google answers with two sheets. A model
+> that under-counts can be made truthful; a construct that cannot be honoured cannot be fixed.
+>
+> One process incident, recorded because it cost time and would cost it again: a delegated sub-agent
+> does **not** get an isolated sandbox - it shares `/scratch/work`, so its `corpus-convert.py --force`
+> replaced this run's converted corpus with its own patched build. The stamp and the `.docx` bytes
+> disagreed and the corpus had to be re-converted. Treat `/scratch/work/p2w` as shared state, and
+> re-verify the engine stamp before reading any measurement.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **2.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:12 → running · 28 min |
+| Slot window | 06:57 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 197 |
-| Longest silence | **7.8 min** — from 06:17:19, after `corpus-slice: 228 of 228 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **13 min of 28 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 34 |
+| Longest silence | **12.2 min** — from 06:57:32, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **24 min of 26 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `################` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Googl`
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 254 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+## What this run closed, and what it did not
+
+Nineteen of the 28 Google refusals carry a tab separator run with no `w:rPr`: it takes the 11 pt
+document default and Google lays that line at 1.18 x 11 whatever type is on it. Sizing the run fixes
+the height and moves the space's advance, which is what cost four documents an x check on 10 Dec.
+This run tried to decouple the two by declaring the row's size on the run and giving the advance back
+as `w:spacing` character spacing. It built, it converted, and it was refuted **before** the Google
+round trip by this repo's own Google-safe detector - `w:spacing` in `w:rPr` is the `w:spacing-letter`
+entry in `google_safe.py`'s IGNORED list, measured in
+`FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md`. Seven documents gained the carrier and the
+pre-commit gate refused the commit.
+
+The route is closed, not postponed: the advance and the line box are the same number, and Google
+honours no control that separates them. Written up in
+`tools/p2w-bench/FINDINGS/THE-TAB-RUN-CANNOT-BE-DECOUPLED-11DEC-fixer.md` with all three routes and
+their measurements, so no later run re-derives it.
+
+The nine refusals with **no** tab run are a different class and are the next lead: several of them
+carry zero `w:lineRule="auto"` paragraphs, i.e. the engine's own Google-height model says the page
+fits while Google answers with two sheets. A model that under-counts can be made truthful.
+
+Tree state: `regress.py --check` **PASS** on the full corpus, `google-safe: no construct Google
+ignores has spread`, tree at HEAD `81f5ddaa4`. Nothing uncommitted in the engine.
+
+## One process incident, recorded
+
+A delegated sub-agent does **not** get an isolated sandbox - it shares `/scratch/work`, so its
+`corpus-convert.py --force` replaced this run's converted corpus with its own patched build. The
+`.docx` bytes and the cache stamp disagreed; the corpus was re-converted on HEAD and verified
+(12 bare tab runs restored in `301_lab_report_panel`, no `w:spacing` in any `w:rPr`) before any
+number was read. Treat `/scratch/work/p2w` as shared state and re-verify the engine stamp first.

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-11 06:12
+# Fixer report - 2026-12-11 06:57
 
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:12 → running IST · 28 min**
+**11 Dec 2026 · slot 06:57 → running IST · 27 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - run window: RUN.json says this run began at 06:12 vs TIMELINE.jsonl records the claim at 05:54, so the window was reset and the duration is short; subagents: 2 deployed vs no FINDINGS filename carries reseA-02, explA-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,24 +36,58 @@
 | Not scored - page count did not match | **28** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:12 | **lead** | 1/244 | cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (be |
-| 06:38 | **reverted** | 1/244 | cell w:line is what Google charges and LO does not (1.30 em measured): 370_offer_letter refusal CLEARED in Google (refused -> 45/47, one page), 300 40/47 -> 41/47, drift 114.1 -> 77.0; but LO proxy RE |
+| 07:23 | **reverted** | 0/None | TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x ro |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nineteen of the twenty-eight Google page-count refusals carry one construct: a run holding
+> `<w:t> </w:t><w:tab/>` with no `w:rPr`, so it takes the document default of 11 pt and Google lays
+> that line at 1.18 x 11 instead of 1.18 x the row's size. The page runs long and one line or the
+> page foot lands on a second sheet.
+>
+> This run tried to fix the height without moving the x, which is the only thing that has stopped
+> this class: sizing the run fixes the height and moves the space's advance, and four documents lose
+> an x check because of it. The arm was to declare the row's size on the run and give the advance
+> back as `w:spacing` character spacing on the same run. It was built, converted and measured on the
+> LibreOffice leg (seven documents unchanged, `305_vaccination_certificate` 45/47 -> 44/47), and it
+> was then refuted **before** the Google round trip by this repo's own Google-safe detector: `w:spacing`
+> in `w:rPr` is the `w:spacing-letter` entry in `google_safe.py`'s IGNORED list, measured in
+> `FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md` as ignored by Google Docs. Seven documents gained
+> the carrier and the pre-commit gate refused the commit.
+>
+> That closes the route rather than postponing it. The space's advance and the line box's height are
+> the same number - the run's declared size. Keep the advance and an 11 pt run stays in the line and
+> the box stays 1.18 x 11, which no Google-honoured control can lower (`lineRule="exact"` not
+> implemented, `w:spacing` and `w:w` ignored, `w:position` ignored, `w:vanish` removes the advance
+> too). Drop the box and the advance goes with it, which is the four x regressions. A tabbed row's
+> floor in Google is 12.98 pt against a page pitch of about 10.35 pt at 9 pt type, so the auto-rewrite
+> construct that fixed the other 170 refusals cannot pay it either: the floor at `before = 0` stops it.
+>
+> Nothing landed, and the honest reason is that this class has no fix in the XML. The nine refusals
+> with **no** tab run are a different class and are where the next attempt belongs: several of them
+> (`344_customs_declaration`, `360_restaurant_menu`, `370_offer_letter`, `401_trifold_brochure`,
+> `406_passport_mrz_page`, `52_one_cm_margin_wide_body`, `80_gstin_pan_cin_ifsc_table`,
+> `script-devanagari-heavy-08`, `eq-matrix-05`) carry zero `w:lineRule="auto"` paragraphs, so the
+> engine's own Google-height model says the page fits while Google answers with two sheets. A model
+> that under-counts can be made truthful; a construct that cannot be honoured cannot be fixed.
+>
+> One process incident, recorded because it cost time and would cost it again: a delegated sub-agent
+> does **not** get an isolated sandbox - it shares `/scratch/work`, so its `corpus-convert.py --force`
+> replaced this run's converted corpus with its own patched build. The stamp and the `.docx` bytes
+> disagreed and the corpus had to be re-converted. Treat `/scratch/work/p2w` as shared state, and
+> re-verify the engine stamp before reading any measurement.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **2.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -62,21 +96,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `reseA-02` | characterise all 28 Google page-count refusals again | 06:40 | - | - |
-| `explA-02` | find every site that writes w:before/w:line for a ta | 06:40 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:12 → running · 28 min |
+| Slot window | 06:57 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 197 |
-| Longest silence | **7.8 min** — from 06:17:19, after `corpus-slice: 228 of 228 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **13 min of 28 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 34 |
+| Longest silence | **12.2 min** — from 06:57:32, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **24 min of 26 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,9 +116,13 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **19 min** | `################` |
+| other - not attributed to a tool | **2 min** | `##` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Googl`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
