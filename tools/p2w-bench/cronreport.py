@@ -574,6 +574,10 @@ def gverify():
          # the current 47 fail. So "35 pass" is the best case of an older standard, and a reader who
          # takes it as today's number is being told something better than the truth. The count is now
          # derived from the results, and a mixed set is stated rather than resolved silently.
+         # A MARKDOWN TABLE NEEDS A HEADER ROW AND A SEPARATOR ROW. These two lines were emitted
+         # without either, so they rendered as loose text with pipes in it - the same layout
+         # defect the 20 Nov report was refused for. Fixed 11 Dec.
+         "| check set | |", "|:--|--:|",
          "| checks applied | **%s** |" % _checks_applied(),
          "| measured against the current set | **%d of %d** |" % (_on_current(), scored),
          "## Measured", "",

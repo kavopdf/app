@@ -1,9 +1,13 @@
 # P2W Google Verify - Run Report
 
-**11 Dec 2026 · 05:29 IST · stage classify**
+**11 Dec 2026 · 09:59 IST · stage classify**
 
 > 244 of 244 measured in Google (216 scored, 28 refused on page count). Google passes every check on 13 of the 216 scored; LibreOffice on 64 of the 216 pairs measured on the same engine.
 
+This run finished the Google half: every document in the corpus now carries a Google result on the engine in the tree, and the LibreOffice half was re-measured onto that same engine, so each row in the table is a real pair rather than a verdict against code the tree no longer contains. The capability table is regenerated from those results and committed; the measuring stage is done and the pipeline moves to classify. A generator defect was fixed in the same commit: the check-set table was emitted without a header or separator row and rendered as loose text.
+
+| check set | |
+|:--|--:|
 | checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
 | measured against the current set | **65 of 216** |
 ## Measured
@@ -30,6 +34,4 @@
 | `60\_text\_column\_right\_edge` | **44** | 23 |
 
 The first row is the class to take: `23\_line\_pitch`, 98 documents in Google against 14 in LibreOffice.
-
-This run found nothing left to move. Both halves are already complete on the engine in the tree, the LibreOffice backlog tool reports nothing stale, and the capability table on disk is byte-identical to what the matrix tool prints, so there was nothing to regenerate or commit. The classify stage now belongs to the classifier cron.
 
