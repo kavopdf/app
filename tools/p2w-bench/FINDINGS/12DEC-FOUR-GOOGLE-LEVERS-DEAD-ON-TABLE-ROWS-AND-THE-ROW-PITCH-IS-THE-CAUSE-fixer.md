@@ -121,11 +121,29 @@ where Google cannot follow it.
 
 **Open, and named:**
 
-* The defect is the **row height declared below the line box its own content needs**. 131 tw against
-  10.5 pt of type is 6.55 pt for a 12.98 pt line. A general arm would declare a row at
-  `max(drawn row height, 1.18 em of its tallest run)` and pay the difference out of the page's own
-  body gaps, which is the arm 10DEC recorded as clearing 24 refusals and costing all 10 clean
-  documents - so it must be scoped to the page, not the document, and re-measured with this tool.
+* The defect is the **row declared below the line box its own content needs**. 131 tw against
+  10.5 pt of type is 6.55 pt for a ~13 pt line. Google honours `hRule="atLeast"` and grows every
+  such row to its content; LibreOffice/Word honour the cell's `w:line="1" w:lineRule="exact"` and
+  keep the declared height.
+* **A FIFTH ARM, RUN AS THIS FINDING'S OWN FALSIFICATION, KILLS THE OBVIOUS FIX.** If the declared
+  height is the floor, raising it to the content height should be free and would make both
+  renderers agree. It is not free:
+
+    | arm | trHeight | Google pages | page 1 content | page 2 content |
+    |:--|:--|--:|--:|--:|
+    | control | 131 tw atLeast | **2** | 732.2 pt (129 w) | 78.8 pt (43 w) |
+    | `row400` | 400 tw atLeast | **2** | 673.3 pt (123 w) | 99.1 pt (49 w) |
+
+  The layout moves, so Google does honour `atLeast` and the floor is real - but raising the row does
+  not shorten the page and does not clear the refusal. **"Declare the row at max(drawn, 1.18 em)" is
+  therefore not a fix and must not be attempted**; it would make LibreOffice lay the same taller rows
+  and cost the LO leg for nothing.
+* What is left is the construction, not the height: **the engine emits one table row per sub-line
+  fragment.** The source draws `a11 a12` on one baseline 6.8 pt below `A = (1)` because they are
+  fragments of one equation block, and the writer turned each fragment pitch into a row. Merge the
+  fragments that share a baseline into one line and the row count and every row's height become the
+  line's, in all three renderers, with no construct Google has to honour. That is a large change and
+  it is not this run's claim - it is the next arm, and `gmeasure.py` measures it on one document.
 * `gmeasure.py` is what makes that measurable in one slot: each arm above cost one upload and one
   export, and the `lines` diff answers "did Google move at all" without a corpus pass.
 

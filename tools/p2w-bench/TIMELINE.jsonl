@@ -13540,3 +13540,7 @@
 {"t": 1797020952.5727434, "ist": "01:59:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797021574.396172, "ist": "02:09:34", "ev": "beat", "d": "measured 4 Google variants of eq-matrix-05: noWrap, autofit, exact rows all refuted; writing finding"}
 {"t": 1797021580.8548398, "ist": "02:09:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797021849.992702, "ist": "02:14:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797021853.5471685, "ist": "02:14:13", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797021863.3615777, "ist": "02:14:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797021866.7928813, "ist": "02:14:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
