@@ -1,6 +1,6 @@
 {
   "baseline_last_beat": 1797004032.4233382,
-  "baseline_started": 0,
+  "baseline_started": 1797007320.8807137,
   "classifier_started": 0,
   "fixer": {
     "agents": [
@@ -19,9 +19,9 @@
     ]
   },
   "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1797006008.8242867,
+  "fixer_doing_since": 1797007295.796802,
   "fixer_engine_at_claim": "d54dcf12b",
-  "fixer_last_beat": 1797006008.8242872,
+  "fixer_last_beat": 1797007295.7968023,
   "fixer_started": 1797004035.8597867,
   "history": [
     {
