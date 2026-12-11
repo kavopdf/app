@@ -18,11 +18,9 @@
       }
     ]
   },
-  "fixer_doing": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)",
-  "fixer_doing_since": 1796994713.7461505,
   "fixer_engine_at_claim": "d54dcf12b",
-  "fixer_last_beat": 1796994713.746151,
-  "fixer_started": 1796992175.2999134,
+  "fixer_last_beat": 1796995854.1286726,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
