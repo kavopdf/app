@@ -689,7 +689,26 @@ def claim(name):
     # "Re-run --claim-fixer", and each of those runs re-stamped the clock and restarted the
     # 45-minute stale window. Measured 11 Dec: claims at 21:17:22 and 22:55:33 in one run;
     # RUN.json's started_ts came out as 22:55:31, 98.15 minutes after the run began.
-    s[key] = float(_own_stamp) if _own else time.time()
+    # A REBASE MID-RUN MUST NOT RESET THIS RUN'S WINDOW - 12 DEC.
+    #
+    # `_own` above needs the LOCAL ROUND.json to still carry the claim this sandbox wrote. A run
+    # that does `git pull --rebase` in the middle of its slot gets the remote's ROUND.json, and if
+    # the previous run had released, that file says fixer_started = 0. `_own` is then false, the
+    # re-claim stamps time.time(), and the run's window restarts from the middle of itself.
+    #
+    # Measured 12 Dec in this run: claimed 03:57 (1797028029.7), pulled at 03:37 UTC, re-claimed at
+    # 04:08 (1797028683.3), and runclock.py then printed "claimed 22:38, elapsed 2 min" for a run
+    # that had been working for 115 minutes. That is the same 98-minute understatement
+    # FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md recorded, and the 60-minute
+    # report checkpoint never arrives because the clock keeps restarting before it.
+    #
+    # The sandbox's own marker IS the witness that this sandbox already held the slot, and it is
+    # written only by this function. So a marker younger than the claim window means RE-ENTRY, and
+    # the window it opened is kept. A marker older than the window is a dead run's, and a fresh
+    # stamp is correct - the slot must still be reclaimable.
+    _own_age = claim_age_min(_own_stamp) if _own_stamp else None
+    _own_fresh = _own_age is not None and _own_age < limit
+    s[key] = float(_own_stamp) if (_own or _own_fresh) else time.time()
     save(s)
     # Remember, in THIS sandbox only, the stamp we are claiming with - so a re-entry into our own
     # claim is recognised and a fresh sandbox's is not. Written before the push: a push that fails

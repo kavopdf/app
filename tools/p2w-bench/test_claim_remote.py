@@ -120,6 +120,37 @@ def run_case(name, local, remote, push_ok, want, note="", own=None, here=None):
     return ok
 
 
+def stamp_case(name, own):
+    """Claim with our own marker set and NO claim anywhere, and assert the stamp we claim with."""
+    tmp = tempfile.mkdtemp(prefix="p2w-claim-")
+    f = Fake({"fixer_started": 0}, {"fixer_started": 0}, True)
+    orig = (round_mod.sh, round_mod.load, round_mod.save, round_mod.note,
+            round_mod._timeline, round_mod._run_record, round_mod._handoff,
+            round_mod.OWN_CLAIM_DIR)
+    round_mod.OWN_CLAIM_DIR = tmp
+    with open(os.path.join(tmp, "p2w-own-claim-fixer.json"), "w", encoding="utf-8") as fh:
+        json.dump({"stamp": own}, fh)
+    round_mod.sh = f.sh
+    round_mod.load = f.load
+    round_mod.save = f.save
+    round_mod.note = lambda *a, **k: None
+    round_mod._timeline = lambda *a, **k: None
+    round_mod._run_record = lambda *a, **k: None
+    round_mod._handoff = lambda *a, **k: None
+    try:
+        got = round_mod.claim("fixer")
+        stamp = f.local.get("fixer_started")
+    finally:
+        (round_mod.sh, round_mod.load, round_mod.save, round_mod.note,
+         round_mod._timeline, round_mod._run_record, round_mod._handoff,
+         round_mod.OWN_CLAIM_DIR) = orig
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = got == 0 and stamp is not None and abs(float(stamp) - float(own)) < 1.0
+    print("  %-4s %-52s claimed %d, stamp %s, want our own %.0f"
+          % ("PASS" if ok else "FAIL", name, got, "%.0f" % stamp if stamp else stamp, own))
+    return ok
+
+
 def main():
     now = time.time()
     fresh = now - 120          # 2 minutes ago
@@ -164,6 +195,14 @@ def main():
                    dict(live), dict(live), True, 1,
                    "(the 11 Dec stolen slot)", here=here)
     shutil.rmtree(here, ignore_errors=True)
+
+    # 7. THE 12 DEC BUG - A REBASE MID-RUN RESETS THE RUN'S OWN WINDOW.
+    # The run claimed at 03:57, pulled to refresh ROUND.json, and the remote copy said the previous
+    # run had released (fixer_started = 0). The local file then carried 0, so `_own` was false and
+    # the re-claim stamped time.time(): runclock.py printed "claimed 22:38, elapsed 2 min" for a run
+    # 115 minutes old, and the 60-minute checkpoint never arrived because the clock kept restarting.
+    # The sandbox's own marker is the witness that it already held the slot, so the window is kept.
+    ok &= stamp_case("rebase mid-run: origin released, our own marker 11 min old", fresh10)
 
     print("\n  %s" % ("all cases agree" if ok else "FAILURES ABOVE - the claim is not fixed"))
     return 0 if ok else 1
