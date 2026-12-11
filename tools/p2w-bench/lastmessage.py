@@ -413,6 +413,19 @@ def verify_engine_claim(text, data):
                 _l = _ln.lower()
                 if "clean" not in _l or "google" not in _l:
                     continue
+                # A LINE THAT SAYS THE COUNT IS ON ANOTHER ENGINE IS NOT A CLAIM ABOUT THIS ONE.
+                # report.py prints three such rows itself - "Clean on an engine that is not in the
+                # tree | 13 - not counted above", and "**13** of the 216 were clean on the engine
+                # they were measured with" - and the guard refused report.py's OWN OUTPUT with
+                # "a line claiming Google cleanliness carries 13". Measured 11 Dec 09:58: the base
+                # report.py text, unedited, failed its own validator, so every fixer run on this
+                # engine would have had to hand-delete a correct line to get a report through.
+                # The guard's purpose is a claim of N clean ON THE ENGINE IN THIS TREE; a line that
+                # names the other engine is the opposite of that claim, and it is the row that
+                # tells a reader why the number above it is 0.
+                if ("not in the tree" in _l or "were measured with" in _l
+                        or "not counted above" in _l):
+                    continue
                 # A CLAIM IS "N CLEAN", NOT EVERY DIGIT ON THE LINE.
                 # The guard read every integer on a line carrying "clean" and "google", so
                 # report.py's own charter row - "today  0 clean of 54 scored in Google;

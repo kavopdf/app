@@ -1,146 +1,33 @@
-# STAGE A - refusals zero. One route closed by proof, one gate hole closed, nothing landed for a document.
-
-**11 Dec 2026, fixer slot 06:57 → running IST. Google is primary, LibreOffice secondary.**
-
-The two numbers that decide the stage, read from the tools on engine `689aeca8027c0078`: **Google
-refused 28 of 244**, **LibreOffice refused 8 of 244**. Both above zero, so Stage A is the only work
-and the only row I may take is `[page-count]`.
-
-| | |
-|---|---:|
-| **Stage** | **A - refusals zero on both renderers** |
-| **Google page-count refusals** | **28** of 244 (`gverify.py --report`) |
-| **LibreOffice page-count refusals** | **8** of 244 (`benchmarks/gverify-lo/`, same engine) |
-| **Google clean, every check offered** | **13** of 244 |
-| **LibreOffice clean, every check offered** | **64** - the 42-check matrix scores 216 |
-| Pending rows | 254 (`pending.py`), 45 blocked on a Google measurement |
-| Patches in hand | 2 - the tab-run arm (unlanded) and the gate fix (**landed**) |
-| Rows closed this run | **0** |
-| Attempts this run | **5** on `defect-group-big:page-count` (now 9/10): 4 refuted, 1 a lead |
-
-All eight LibreOffice refusals are also Google refusals, so nothing hides behind the second gate.
-
-## What landed
-
-One patch, and it is the instrument, not a document: **`regress.py`'s Google leg now reads the engine
-fingerprint instead of the newest `.java` mtime.** It printed
-`BLIND - no Google result is newer than the engine source (newest result 0.4 h older than the newest
-.java)` on a tree that had changed nothing, because a run that edits `DocxWriter.java` for an arm and
-reverts it leaves a newer mtime behind with the same source hash - all 244 records carried
-`689aeca8027c0078` at that moment. A leg that only pretends to be blind is the same defect as a PASS
-that did not look, one turn further round: it tells a run to re-measure 244 documents in Google for
-nothing. The records already say which engine measured them, so the leg asks them, exactly as the
-LibreOffice leg was corrected to do on 08 Dec. Falsified before landing: foreign stamps still print
-BLIND (3 of 3), unstamped records still print BLIND, a mixed store prints the partial count.
-
-## What did not land, and the two proofs
-
-**Attempt 5 - the tab separator run.** Nineteen of the 28 Google refusals carry a tab run with no
-`w:rPr`: it takes the 11 pt document default and Google lays that line at 1.18 x 11 whatever type is
-on it. Sizing the run fixes the height and moves the space's advance, which is the four documents' x
-checks of 10 Dec. This run tried to decouple them - declare the row's size on the run and give the
-advance back as `w:spacing` character spacing. Built, 15 documents converted, byte diff exactly 27
-run-rPr insertions. LibreOffice, 8 documents: seven unchanged, `305_vaccination_certificate` 45/47 ->
-44/47. **Refuted before the Google round trip** by this repo's own Google-safe detector: `w:spacing`
-in `w:rPr` is the `w:spacing-letter` IGNORED entry, measured in
-`FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md` (`<w:spacing w:val="19"/>` returns the same 380.1 pt mean long-line width as no
-spacing at all). The gate refused the commit on seven carriers. The
-advance and the line box are the same number; no Google-honoured control separates them.
-
-**Attempt 6 - the foot gap.** `363_warranty_card`'s last flow line carries `w:before="7505"`
-(375.25 pt), the largest gap in the file. Measured through Drive, two arms in one branch: control
-**2 pages**, the same bytes with the gap zeroed **2 pages**. The `300_prescription_rx` shape does not
-generalise.
-
-**Attempt 7 - the cell line box.** The 06:38 arm's mechanism (the cell's `w:line` is what Google
-charges) was the next lead on the same document, whose eighteen `w:lineRule="auto"` paragraphs are the
-ones the writer emits for cells. Measured the same way: control **2 pages**, all 18 auto line boxes
-set to the hairline **2 pages**. Two candidate terms eliminated on this document. Note for the next
-run: `370_offer_letter` did respond to the cell line box and `363` does not, so page-count is not one
-defect - name the document and prove the term on it before building.
-
-**Attempt 9 - classification, no arm.** Three more refused documents exported from Google and compared
-with their source PDFs, page by page: `401_trifold_brochure` 1 page / 24 lines -> 2 pages / 21 + 1, and
-that page 2 is a single **blank** paragraph; `370_offer_letter` 1 page / 37 -> 2 pages / 37 + 1
-(`Director - Human Resources`); `360_restaurant_menu` 1 page / 69 -> 2 pages / 70 + 3. Nothing is lost
-and nothing rewraps: **each page is over by about one line**, the same signature attempt 8 found on
-`363_warranty_card` by another route. So the class is not "an element is too tall" - it is "every line
-costs Google a little more than the engine charged, and the page had under a line of slack". Two cheap
-next steps, neither needing a new construct: charge `1.18 x size - hairline` for exact flow lines on a
-page that also carries auto paragraphs and see whether the existing rewrite fires; if the residue is
-still under the budget, shave the last flow paragraph's `before` by the Google line excess - on `401`
-that paragraph is blank and carries no advance at all, so shaving it cannot move any x, which is exactly
-the decoupling the tab run could not have.
-
-**Attempt 8 - the row heights, and what it found.** The same document's two `hRule="exact"` rows
-(78.7 pt and 403.8 pt) released to `atLeast 0`: still **2 pages**. Three element candidates eliminated.
-The renders then say what the overflow actually is, and it needed no round trip once the exports were
-in hand: source **1 page, 30 text lines**; Google **2 pages, 30 lines on page 1 and 3 on page 2** - the
-same 33 lines, nothing rewrapped, about three lines spilling uniformly. That is a **per-line** excess,
-and it is a model defect, not a construct one: the page carries both eighteen `w:lineRule="auto"`
-paragraphs and sixteen `exact` ones, so the page-level rewrite (which sets `autoPage` for the whole
-page) never fired, and the sixteen `exact` lines still cost Google `before + 1.18 x size` against the
-`before + hairline` the engine charged, without `googleExtraTw` crossing `pageBudgetTw`.
-
-## Where the next attempt belongs
-
-The nine refusals with **no** tab run: `300_prescription_rx`, `341_shipping_manifest`,
-`360_restaurant_menu`, `363_warranty_card`, `370_offer_letter`, `390_wide_data_appendix`,
-`401_trifold_brochure`, `80_gstin_pan_cin_ifsc_table`, `script-devanagari-heavy-08`. Several carry
-zero `w:lineRule="auto"` paragraphs, so the engine's own Google-height model says the page fits while
-Google answers with two sheets. On `363` the foot gap, the cell line box and the row heights are all
-measured not to be the term. The falsifiable next step is on the model, not on a construct: charge
-`1.18 x size - hairline` for every `exact` flow line on a page that also carries `auto` paragraphs,
-and see whether `writtenTw + googleExtraTw` then crosses `pageBudgetTw` and the existing rewrite
-fires. If it does, no new construct is needed. `370_offer_letter` did respond to the cell line box and
-`363` does not, so the class is not one defect. Attempt 9 then showed the class overflows by about one
-line on every document it looked at, which makes the residue small enough to shave: start with
-`401_trifold_brochure`, whose last flow element is a blank paragraph carrying no advance.
-
-Written up in `tools/p2w-bench/FINDINGS/THE-TAB-RUN-CANNOT-BE-DECOUPLED-11DEC-fixer.md`, and the
-brief's page-count section now opens with the closure so no later run re-attempts it.
-
-Tree state: `regress.py --check` **PASS** on the full corpus, `google-safe: no construct Google
-ignores has spread`. The staging branch the probe used was deleted after collection.
-
-## One process incident, recorded
-
-A delegated sub-agent does **not** get an isolated sandbox - it shares `/scratch/work`, so its
-`corpus-convert.py --force` replaced this run's converted corpus with its own patched build. The
-`.docx` bytes and the cache stamp disagreed; the corpus was re-converted on HEAD and verified
-(12 bare tab runs restored in `301_lab_report_panel`, no `w:spacing` in any `w:rPr`) before any
-number was read. Treat `/scratch/work/p2w` as shared state and re-verify the engine stamp first.
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:57 → running IST · 34 min**
+**11 Dec 2026 · slot 07:54 → running IST · 1h 10m**
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **13** |
+| **Documents clean in Google** | **0** |
+| Clean on an engine that is not in the tree | **13** - not counted above, and not this engine's number |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **33** documents - one class fix finishes each outright |
-| 2 checks from clean | 35 documents |
-| 3 or more | 135 documents |
 
 ## Progress
 
-| Check-instances passing | **8623** of 9393 (91.8%) on 216 documents |
-| Check-instances still failing | **770** |
-| Kept attempts vs documents clean | **12** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
+| Kept attempts vs documents clean | **12** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: engine: count table nesting, not lastIndexOf, wh vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **216** re-measured on this engine - **0** of the 216 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **216** scored re-measured on this engine (1ddd512a220023de) - every row was measured on `689aeca8027c0078` (216 of 216), newest 2026-12-10T23:17:54. **13** of the 216 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 216 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **28** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -151,13 +38,13 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:23 | **reverted** | 0/None | TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x ro |
-| 07:27 | **reverted** | 0/None | FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine ch |
-| 07:28 | **reverted** | 0/None | CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule="auto" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689a |
-| 07:30 | **reverted** | 0/None | ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule="exact" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes an |
-| 07:31 | **lead** | 0/None | CLASSIFICATION, no arm - the class overflows by about ONE LINE. Three refused documents exported from Google and compared with their source PDFs page by page: 401_trifold_brochure 1p/24 lines -> 2p/21+1 (page 2 is a single BLANK paragraph); 370_offer_letter 1p/37 -> 2p/37+1 ('Director - Human Resour |
+| 09:02 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nineteen of the twenty-eight Google page-count refusals carry one construct: a run holding
 > `<w:t> </w:t><w:tab/>` with no `w:rPr`, so it takes the document default of 11 pt and Google lays
@@ -200,7 +87,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Measured | **13 min ago** |
+| Measured | **47 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -215,12 +102,12 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Slot window | 06:57 → running · 34 min |
+| Slot window | 07:54 → running · 1h 10m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **8.1 min** — from 06:57:32, after `pending.py: reading the pending gate` |
+| Tool beats | 229 |
+| Longest silence | **19.8 min** — from 07:59:29, after `cell-growth-in-page-budget patch built; 370_offer_letter fixed in Goog` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 34 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **49 min of 69 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -228,16 +115,16 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###########` |
-| other - not attributed to a tool | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **58 min** | `##################` |
+| other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `baseline released`
-- `tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Googl`
-- `closing out: report committed and pushed, releasing the slot`
+- `checking toolchain`
+- `cell-growth-in-page-budget patch built; 370_offer_letter fixed in Google; measuring full corpus`
+- `narrowed patch + table-depth shave fix; re-measuring full corpus on new engine`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -250,9 +137,58 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 253 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 200 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## What landed, and the patch in hand
+
+**`a0c4ca550` — `tableDepthAt()`: the shave rules' table test was wrong on a page with two tables.**
+`shaveLastGap` and `shaveLastBodyGap` must never move a `w:before` that belongs to a cell; their test
+was `at < lastIndexOf("</w:tbl>")`, which on a page with two tables puts a `w:before` inside the
+FIRST table outside the last one, and it was shaved. That is the mechanism measured on 10 Dec as
+`76_devanagari_table` 12.47 -> 63.28 and `script-devanagari-heavy-08` 1.69 -> 93.31. Nesting is
+counted now. Measured: **0 of 244 `.docx` changed** on this corpus, so it cannot regress anything.
+`regress.py --check` PASS, both formats, google-safe clean, debt ratchet allowed.
+
+**The patch in hand did not land.** The lead was that the page model never charges `ctx.cellGrowTw`
+in its overrun test. `370_offer_letter` reads written 11929 + extra 4585 = 16514 against a 16836
+budget — 322 twips of slack, so no rewrite — while its tables add 1701 twips in Google and the page
+is 1379 over. The arm was built, converted on the full corpus and **measured through Drive:
+`370_offer_letter` went 2 Google pages -> 1**, with `363_warranty_card`, `360_restaurant_menu` and
+`401_trifold_brochure` measured in the same round trip and unmoved. It was refused by the gate on the
+full corpus: `rank.py` says `REGRESSION: 3 document(s) worse than baseline`, because it also fires on
+nine other documents and the two that matter — `script-devanagari-heavy-08` 1.69 -> 93.31 and
+`76_devanagari_table` 12.47 -> 58.83 — are not page-count refusals.
+
+Two further full-corpus arms isolated the cause, both returning identical numbers: skipping the
+footer shave on the new arm's pages changes nothing, and dropping the reduced budget changes nothing.
+The cause is the construct — the rewrite sets the page's FLOW paragraphs to `w:lineRule="auto"` while
+its CELL paragraphs keep `exact` (`autoCellBoxes()` is `LINE_MODE == 2`, not `ctx.autoPage`), and on a
+table page LibreOffice lays the mixture 46 to 93 share-points from the source. That is the next
+measurement and it blocks every page-count arm that has to rewrite a table page.
+
+The arm is kept as `FINDINGS/page-count-table-growth-arm-11DEC.patch` with
+`FINDINGS/PAGE-COUNT-TABLE-GROWTH-IS-REAL-AND-THE-REWRITE-CANNOT-PAY-IT-11DEC-fixer.md`, both on main.
+It could not be kept on a branch: the post-commit gate reverts an unmeasured engine change on any
+branch and `P2W_SKIP_PUSH_GATE=1` does not reach it, so the brief's `fixer/<topic>-<ddmm>` recipe
+cannot be followed at all. That is a gate defect and it is written down in the finding.
+
+## What remains
+
+* **Google 28 refused, LibreOffice 8 refused — neither count moved.** The one arm that would have
+  taken Google to 27 costs two documents Google does not refuse, and a patch that cannot be committed
+  this run is a finding, not a success.
+* The blocker is named and measured: the flow/cell construct mixture on a rewritten table page. Fix
+  that and this arm becomes landable and 370 clears.
+* `defect-group-big:page-count` reached 10/10 attempts and is now skipped; it stays in ATTEMPTS.json
+  and is revisited in the last stage of the last cycle.
+* The `.txt` gate fails identically on HEAD and on this tree (verified by stashing the engine change
+  and re-running it) — pre-existing, not caused by this change.
+* Four probe Google Docs were created in `KavoPDF-Verify`, exported, page-counted and trashed **by
+  exact file id**. Nothing was left behind and nothing was matched by name.

@@ -1,37 +1,36 @@
-# Fixer report - 2026-12-11 06:57
+# Fixer report - 2026-12-11 07:54
 
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:57 → running IST · 34 min**
+**11 Dec 2026 · slot 07:54 → running IST · 1h 10m**
 
 
 ## Clean count
 
 | | |
 |---|---:|
-| **Documents clean in Google** | **13** |
+| **Documents clean in Google** | **0** |
+| Clean on an engine that is not in the tree | **13** - not counted above, and not this engine's number |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **33** documents - one class fix finishes each outright |
-| 2 checks from clean | 35 documents |
-| 3 or more | 135 documents |
 
 ## Progress
 
-| Check-instances passing | **8623** of 9393 (91.8%) on 216 documents |
-| Check-instances still failing | **770** |
-| Kept attempts vs documents clean | **12** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
+| Check-instances passing | **not measured on this engine yet** - no Google result carries the engine in the tree, so there is no population to score |
+| Check-instances still failing | **unknown** - the same reason |
+| Kept attempts vs documents clean | **12** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - kept change: 1 code commit(s) in this window, first: engine: count table nesting, not lastIndexOf, wh vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **216** re-measured on this engine - **0** of the 216 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **0** of the **216** scored re-measured on this engine (1ddd512a220023de) - every row was measured on `689aeca8027c0078` (216 of 216), newest 2026-12-10T23:17:54. **13** of the 216 were clean on the engine they were measured with. The zero is a real zero, not a failed read: nothing has been measured on this engine yet |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 216 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **28** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -42,13 +41,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:23 | **reverted** | 0/None | TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x ro |
-| 07:27 | **reverted** | 0/None | FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine ch |
-| 07:28 | **reverted** | 0/None | CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule="auto" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689a |
-| 07:30 | **reverted** | 0/None | ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule="exact" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes an |
-| 07:31 | **lead** | 0/None | CLASSIFICATION, no arm - the class overflows by about ONE LINE. Three refused documents exported from Google and compared with their source PDFs page by page: 401_trifold_brochure 1p/24 lines -> 2p/21+1 (page 2 is a single BLANK paragraph); 370_offer_letter 1p/37 -> 2p/37+1 ('Director - Human Resour |
+| 09:02 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nineteen of the twenty-eight Google page-count refusals carry one construct: a run holding
 > `<w:t> </w:t><w:tab/>` with no `w:rPr`, so it takes the document default of 11 pt and Google lays
@@ -91,7 +90,7 @@
 
 | | |
 |:--|:--|
-| Measured | **13 min ago** |
+| Measured | **47 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -106,12 +105,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:57 → running · 34 min |
+| Slot window | 07:54 → running · 1h 10m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 68 |
-| Longest silence | **8.1 min** — from 06:57:32, after `pending.py: reading the pending gate` |
+| Tool beats | 229 |
+| Longest silence | **19.8 min** — from 07:59:29, after `cell-growth-in-page-budget patch built; 370_offer_letter fixed in Goog` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 34 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **49 min of 69 = 71%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,16 +118,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
-| build - compiling the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###########` |
-| other - not attributed to a tool | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **58 min** | `##################` |
+| other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `baseline released`
-- `tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Googl`
-- `closing out: report committed and pushed, releasing the slot`
+- `checking toolchain`
+- `cell-growth-in-page-budget patch built; 370_offer_letter fixed in Google; measuring full corpus`
+- `narrowed patch + table-depth shave fix; re-measuring full corpus on new engine`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -141,7 +140,7 @@ The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 253 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 200 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
