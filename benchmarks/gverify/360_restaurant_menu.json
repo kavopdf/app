@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-11T08:21:03",
+ "at": "2026-12-11T08:58:18",
  "extra_pages": [
   {
    "page": 2,
-   "words": 21,
-   "chars": 116,
+   "words": 32,
+   "chars": 174,
    "drawings": 1,
    "images": 0
   }
  ],
  "export": "360_restaurant_menu.refused.pdf",
- "engine": "f8fab3246cf49e51",
- "checks": "410325-1796974956"
+ "engine": "e513d5ae864272c7",
+ "checks": "410325-1796979294"
 }

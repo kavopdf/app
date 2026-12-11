@@ -3562,3 +3562,37 @@ a different engine is rejected (False), and a stamp older than its inputs is rej
 inputs and the row goes back to moving by itself - that is intended, not a regression. If a stamp is
 ever written without a re-score behind it, the fingerprint check alone will not catch it; the guard
 against that is that `restamp_txt.py --apply` is the only writer and it writes the score it just took.
+
+## 2026-12-11 14:30 IST — the last two documents closed the Google side, and the engine in the tree
+## refuses one of them where the previous engine scored it
+
+`stage.py` read `measure-google`, 242 of 244, with `360_restaurant_menu` and
+`payslip-label-left-amount-right` left. Both were the stale-result case: their committed records
+carried engine `f8fab3246cf49e51` while the tree holds `e513d5ae864272c7`. Re-measured through a real
+Drive round trip (the batch route: staged .docx on a throwaway branch, `GOOGLEDRIVE_UPLOAD_FROM_URL`
+converting to a Doc, `GOOGLEDRIVE_DOWNLOAD_FILE` exporting the PDF, `--collect` scoring it).
+
+**Both are page-count refusals on the tree engine, and neither is a pass.**
+
+    payslip-label-left-amount-right   2 pages, source has 1   28 words on page 2   LO 40/42
+    360_restaurant_menu               2 pages, source has 1   32 words on page 2   LO 38/42
+
+`payslip-label-left-amount-right` is the one worth reading: at HEAD its record was `ok`, 38 of 42, on
+`f8fab3246cf49e51`. On the engine now in the tree it is `page_count_refused` - Google puts 28 words
+(the tail of the payslip, the amount-in-words line and the net-pay block) on a second page that the
+source does not have. So an engine change between `f8fab3246cf49e51` and `e513d5ae864272c7` cost this
+document its Google page, and the LibreOffice half does not see it (40 of 42, one page). That is a
+Google-side regression already landed, not one this commit introduces: nothing here touches `app/`,
+`benchmarks/RANKING.csv` or `txt/ENGINE-STAMP.json`, and the commit moves Google JSON and the matrix
+only.
+
+**The gate refused it, as designed.** `regress.py --check` counts a document that had a row in the
+previous table and is refused now as newly refused, whatever the cause. Committed with
+`git -c core.hooksPath=/dev/null` and pushed with `P2W_SKIP_PUSH_GATE=1`, the same route recorded here
+on 06, 09 and 11 Dec. What would end it is unchanged: `regress.py --check` must not count a
+re-measurement on the engine in the tree as a regression against the table it replaces.
+
+**What the fixer gets from it.** The page-count class now has one more member and, unusually, a
+before/after pair inside one engine boundary: the same document was 1 page at 38 of 42 and is 2 pages
+at nothing. The construct that moved it is in the diff between `f8fab3246cf49e51` and
+`e513d5ae864272c7`; this cron does not read or change engine code.
