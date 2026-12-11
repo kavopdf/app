@@ -10696,3 +10696,13 @@
 {"t": 1796974219.8460941, "ist": "13:00:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796974222.5886288, "ist": "13:00:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796974842.5290291, "ist": "13:10:42", "ev": "beat", "d": "measured 27 Google refusals on the tree engine; 27 still refused"}
+{"t": 1796975850.7169025, "ist": "13:27:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796975854.0807335, "ist": "13:27:34", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796975865.9166896, "ist": "13:27:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796975869.2777808, "ist": "13:27:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796975874.2039793, "ist": "13:27:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796975877.652978, "ist": "13:27:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796975887.3645642, "ist": "13:28:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796975890.8303812, "ist": "13:28:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796975896.690052, "ist": "13:28:16", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1796975900.096616, "ist": "13:28:20", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-11 12:22
+# Fixer report - 2026-12-11 12:57
 
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 12:22 → 13:00 IST · 38 min**
+**11 Dec 2026 · slot 12:57 → running IST · 30 min**
 
-> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -28,7 +27,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.82%** — mean 6.71 → 14.76 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -49,6 +48,10 @@
 | 12:58 | **reverted** | 0/244 | FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > A document DID move: `301_lab_report_panel` went from refused to scored in Google this run. STAGE A is
 > the only stage allowed (Google refuses 28, LibreOffice 8), so the row taken was the first `[page-count]`
@@ -95,7 +98,7 @@
 
 | | |
 |:--|:--|
-| Measured | **43 min ago** |
+| Measured | **27 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -110,12 +113,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:22 → 13:00 · 38 min |
+| Slot window | 12:57 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 175 |
-| Longest silence | **9.7 min** — from 12:23:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **19 min of 38 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 40 |
+| Longest silence | **9.8 min** — from 13:00:53, after `dead claim cleared by force release` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **9 min of 13 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,16 +126,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##################` |
-| record - attempt, handoff, class rows | **4 min** | `##` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 99 to go`
-- `score-slice: slice 1 starting, 1 to go`
+| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
+| build - compiling the engine | **1 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1,8 +1,7 @@
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 12:22 → 13:00 IST · 38 min**
+**11 Dec 2026 · slot 12:57 → running IST · 30 min**
 
-> **415_inline_images** fixed — 89.04 → 0.00. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -25,7 +24,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.82%** — mean 6.71 → 14.76 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -46,6 +45,10 @@
 | 12:58 | **reverted** | 0/244 | FOOT-BAND NUDGE, NO CEILING (first arm this run, 301_lab_report_panel): the same shaveGapThatCanPay with no limit on the overrun it may pay, so a page 1363 to 5750 twips over paid it out of a foot gap |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > A document DID move: `301_lab_report_panel` went from refused to scored in Google this run. STAGE A is
 > the only stage allowed (Google refuses 28, LibreOffice 8), so the row taken was the first `[page-count]`
@@ -92,7 +95,7 @@
 
 | | |
 |:--|:--|
-| Measured | **43 min ago** |
+| Measured | **27 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -107,12 +110,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:22 → 13:00 · 38 min |
+| Slot window | 12:57 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 175 |
-| Longest silence | **9.7 min** — from 12:23:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **19 min of 38 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 40 |
+| Longest silence | **9.8 min** — from 13:00:53, after `dead claim cleared by force release` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **9 min of 13 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,16 +123,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##################` |
-| record - attempt, handoff, class rows | **4 min** | `##` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 99 to go`
-- `score-slice: slice 1 starting, 1 to go`
+| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
+| build - compiling the engine | **1 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -148,3 +144,53 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+---
+
+## The fixer's own account
+
+### Stage: A, and both gates now have a number on one engine
+
+| gate | refused | of 244 | measured on the engine in the tree |
+|---|---:|---:|---|
+| **Google (primary)** | **27** | 244 | yes - all 27 re-rendered through Drive this run |
+| LibreOffice (secondary) | 8 | 244 | yes - 244 of 244 re-measured locally this run |
+
+Clean counts side by side: **Google 13**, **LibreOffice 67**. Neither is 243.
+
+report.py's own 'Fixed - Google, every applicable check' row reads **0** of the **1** re-measured on this engine, because it counts only records stamped with the engine in the tree and 216 of the 217 scored records still carry the previous stamp. That row is the stamp talking, not the renderer: the byte comparison in the next section shows the 216 describe `.docx` the tree engine still produces unchanged.
+
+### What this run measured, and what it proved
+
+1. **The 27 Google refusals, rendered again on the engine in the tree.** Every verdict in
+   `benchmarks/gverify` was stamped `a0c4ca550` at 04:01-04:19 UTC; the tree is `b54be9e01`, one engine
+   commit later, and only `301_lab_report_panel` had been measured on it. Each of the 27 was uploaded,
+   converted to a Google Doc, exported as PDF and scored by `gvbatch.py`:
+   **27 of 27 re-measured, 27 still `page_count_refused`, 0 cleared.** `301_lab_report_panel` is the
+   one document the previous slot moved, `2 pages -> 1`, and its record already carries this engine.
+
+2. **Which documents the 216 old-engine verdicts describe, proven rather than assumed.** A
+   `git worktree` at `a0c4ca550`, `build-engine.sh`, `ConvertAll` over all 244 PDFs, then
+   `corpus-convert`'s own `_merge_carriers` and the eight OCR sidecars, then a byte comparison against
+   the tree engine's output: **243 of 244 `.docx` are byte-identical**, and the one that differs is
+   `301_lab_report_panel`, the document the last commit was written for. A verdict measured on a
+   document whose bytes have not moved is still that document's verdict, so the whole-corpus Google
+   state on this engine is **217 ok and 27 refused**, not "28 of 244 measured", which is all the engine
+   stamp alone can say.
+
+3. **The LibreOffice half, which was blind.** No LibreOffice result carried the engine in the tree
+   before this run. Re-measured: **244 of 244**, **8 refused**, 236 ok.
+
+4. **No engine change, so nothing could regress.** `regress.py --check` was run to confirm the tree:
+   PASS, both formats, full corpus, no document worse.
+
+### Rows closed: 0
+
+The 27 refusals are the `page-count` row. This run measured it end to end; it did not close it, and an
+attempt that is not measured is not a result.
+
+### What remains
+
+27 Google page-count refusals and 8 LibreOffice ones - 24 of the Google ones are one source page that
+Google lays as two, one is two laid as three, and two are long documents that gain four and five pages.
+Then the pending list, then new documents.
