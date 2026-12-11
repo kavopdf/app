@@ -1939,6 +1939,35 @@
   "last_attempt": "2026-12-11T13:55Z",
   "state": "open"
  },
+ "page-count:320_balance_sheet_statutory": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-11 23:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page c",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "656a096d9",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch",
+  "reasons": [
+   "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:344_customs_declaration": {
   "attempts": 1,
   "history": [
