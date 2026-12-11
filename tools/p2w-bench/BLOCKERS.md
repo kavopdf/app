@@ -3666,3 +3666,27 @@ priority order working, not a stall.
 IDLE with no claim while work remains; a `ROUND.json` fixer_started more than an hour old with the slot
 free; a cron whose newest run is running with `ended_at` null; or a page-count refusal count that reaches
 zero while .txt failing stays at 11.
+
+---
+
+## 11 Dec 19:13 relay/fixer — the .txt gate refuses at HEAD, before this run changed anything
+
+`bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` exits **1** on this tree:
+`244 compared, gate FAIL`, with 244 documents whose `t02`/`t08` population differs from
+`tools/p2w-bench/txt-gate/baseline.json` (`601_fillable_admission_form` t08 18 -> 17,
+`Account_Opening_Form_Fillable_filled` t02 532 -> 527, and the rest in the same shape).
+
+**This is not this run's change.** `git status` shows no file under `app/` modified: the engine source
+is byte-identical to HEAD `3e15d9822`, and this gate builds and converts from the tree, so its verdict
+at HEAD is the verdict printed above. It is recorded, not worked around: the baseline is not
+re-recorded, because re-recording a baseline to make a gate pass is the one move OWNERSHIP.md forbids
+without proof that the check is wrong, and proving it needs a diff of the .txt bytes against the
+baseline's own engine, which this run did not have the slot for.
+
+The pre-commit hook's own leg (`regress.py --check`) passes on the same tree: docx no document worse,
+txt no document worse than baseline, debt ratchet 4 justified movements, google-safe no spread.
+
+**What would overturn this.** Re-recording `baseline.json` from the .txt bytes on the engine that
+actually produced it, or finding that the pod is missing the faces the baseline was recorded with
+(the population counts moving by a few percent on a document whose verdict is still `pass` is the shape
+of a font or a text-layer difference, not of a writer change).

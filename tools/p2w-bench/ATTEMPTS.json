@@ -1920,8 +1920,20 @@
   "last_attempt": "2026-12-10 22:35",
   "state": "open"
  },
+ "page-count:300_prescription_rx": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
  "page-count:360_restaurant_menu": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 11:12",
@@ -1938,9 +1950,50 @@
     "at": "2026-12-11 18:45",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-11 19:24",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
    }
   ],
-  "last_attempt": "2026-12-11T13:15Z",
+  "last_attempt": "2026-12-11T13:54Z",
+  "state": "open"
+ },
+ "page-count:363_warranty_card": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
+ "page-count:370_offer_letter": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:24",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:54Z",
+  "state": "open"
+ },
+ "page-count:52_one_cm_margin_wide_body": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
   "state": "open"
  },
  "page-count:80_gstin_pan_cin_ifsc_table": {
@@ -1953,6 +2006,42 @@
    }
   ],
   "last_attempt": "2026-12-11T09:08Z",
+  "state": "open"
+ },
+ "page-count:bus-timetable-station-left-times-right": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
+ "page-count:payslip-label-left-amount-right": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:24",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:54Z",
+  "state": "open"
+ },
+ "page-count:price-list-right-aligned-amounts": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 19:25",
+    "outcome": "reverted",
+    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   }
+  ],
+  "last_attempt": "2026-12-11T13:55Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {

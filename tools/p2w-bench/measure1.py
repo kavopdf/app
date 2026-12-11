@@ -15,6 +15,7 @@ USAGE
   python3 tools/p2w-bench/measure1.py <doc> [<doc> ...] [--keep-docx DIR]
 """
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,10 @@ CP = "out:libs/aar/classes.jar:libs/aar/assets:libs/bcprov.jar:libs/bcpkix.jar:l
 JAVA = "/scratch/work/.p2w-jdk/jdk/bin/java"
 CORPUS = "/scratch/work/p2w/corpus"
 WORK = "/scratch/work/measure1"
+# An arm is a system property (ENGINE-FLAGS.md), and this tool could not pass one: a run that
+# wanted to measure a flag had to convert by hand. P2W_JAVA_OPTS="-Dp2w.pitchbox=1.15" and this
+# tool converts with that arm; unset, it measures the tree as it stands.
+JAVA_OPTS = shlex.split(os.environ.get("P2W_JAVA_OPTS", ""))
 
 
 def load_p2w():
@@ -43,7 +48,7 @@ def convert(pdf, outdir):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d, exist_ok=True)
     os.symlink(pdf, os.path.join(d, os.path.basename(pdf)))
-    r = subprocess.run([JAVA, "-cp", CP, "ConvertAll", d, outdir],
+    r = subprocess.run([JAVA, "-cp", CP] + JAVA_OPTS + ["ConvertAll", d, outdir],
                        cwd=ENG, capture_output=True, text=True, timeout=280)
     dx = os.path.join(outdir, os.path.basename(pdf)[:-4] + ".docx")
     if not os.path.exists(dx):

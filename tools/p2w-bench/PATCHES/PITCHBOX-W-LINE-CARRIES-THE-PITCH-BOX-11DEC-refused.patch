@@ -1,0 +1,54 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index d33c0b62e..64bcef0df 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -5401,7 +5401,18 @@ public final class DocxWriter {
+     }
+ 
+     private static float flowLinePt(float pitch, float size, float prevLinePt) {
+-        float natural = Math.max(4f, size * LINE_FACTOR);
++        return flowLinePt(pitch, size, prevLinePt, LINE_FACTOR);
++    }
++
++    /**
++     * The pitch's own box at an explicit em multiple - the {@code p2w.pitchbox} arm.
++     *
++     * <p>Same solve as {@link #flowLinePt(float, float, float)}, with the box ceiling given by the
++     * caller instead of the {@link #LINE_FACTOR} constant, so an arm can ask whether the box the
++     * engine writes should be the pitch's own full box rather than a hairline.
++     */
++    private static float flowLinePt(float pitch, float size, float prevLinePt, float em) {
++        float natural = Math.max(4f, size * em);
+         if (pitch <= 0f) return natural;
+         // The advance from one baseline to the next is the rest of the previous box plus this
+         // line's part above its own baseline: (1 - LINE_BASE) * prev + LINE_BASE * this. Solve it
+@@ -5796,6 +5807,29 @@ public final class DocxWriter {
+         // number for every renderer, so the gap below is the whole of the pitch and nothing
+         // accumulates down the page.
+         float linePt = hairlinePt(b.size);
++        // THE PITCH BOX (p2w.pitchbox=<em>, off by default): write the pitch's own box into w:line
++        // instead of a hairline.
++        //
++        // Google Docs does not implement lineRule="exact": it lays its OWN line box and charges
++        // w:before on top of it. A flow line written as before = pitch - hairline with
++        // line = hairline is therefore laid by Google at pitch + (its box - hairline) - measured
++        // 09 Dec on 313_power_of_attorney: a 15.00 pt pitch advanced 26.35 pt in Google (11.35 pt
++        // a line, 434 pt over a page, one page became two). LibreOffice implements exact, so
++        // before + line IS the pitch there whatever the box is.
++        //
++        // Writing the box as the pitch's own full box and leaving the remainder in before changes
++        // NOTHING for a reader that honours exact - before + line is still the pitch - and removes
++        // the over-charge in Google: Google then lays before + its own box, which is within
++        // (its r - em) of the pitch instead of (its r - hairline) over it. The box is only taken
++        // when the page's own pitch can hold it (need >= 0); a continuation fragment on the same
++        // baseline keeps the hairline, because a full box there would make the line taller than
++        // the page drew it - which is the floor case that wrecked the document-wide auto arm.
++        float pitchBoxEm = Float.parseFloat(System.getProperty("p2w.pitchbox", "0"));
++        if (pitchBoxEm > 0f && pitch > 0f) {
++            float box = flowLinePt(pitch, b.size, ctx.lastLinePt, pitchBoxEm);
++            float need = pitch - (1f - LINE_BASE) * ctx.lastLinePt - LINE_BASE * box;
++            if (need >= 0f) linePt = box;
++        }
+         int beforeTw = 0;
+         // WHERE THIS PARAGRAPH IS ACTUALLY PUT, as an absolute y from the top of the sheet.
+         //
