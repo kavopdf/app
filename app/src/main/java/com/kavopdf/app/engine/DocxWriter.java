@@ -860,6 +860,30 @@ public final class DocxWriter {
      * that end in a table - the shave landed on a cell and their LibreOffice share5 went 12.47 ->
      * 63.28 and 1.69 -> 93.31. Nesting is counted, so a table inside a cell is still "inside".
      */
+    /**
+     * Is the paragraph holding {@code at} the FIRST paragraph of its table cell?
+     *
+     * <p>Space-before on the first paragraph of a cell is collapsed by the renderer, so a gap there
+     * is not paid: cutting it moves no pixel on any sheet. {@link #shaveTableGaps} must therefore
+     * not count it as something the page can pay with. Measured 12 Dec - see the note in
+     * {@code shaveTableGaps}.
+     */
+    private static boolean firstParagraphInCell(CharSequence xml, int at) {
+        int paras = 0;
+        boolean inCell = false;
+        for (int i = 0; i < at; i++) {
+            if (startsWith(xml, "<w:tc>", i) || startsWith(xml, "<w:tc ", i)) {
+                inCell = true;
+                paras = 0;
+                i += 5;
+            } else if (startsWith(xml, "<w:p>", i) || startsWith(xml, "<w:p ", i)) {
+                paras++;
+                i += 4;
+            }
+        }
+        return inCell && paras == 1;
+    }
+
     private static int tableDepthAt(CharSequence xml, int at) {
         int depth = 0, i = 0;
         while (i < at) {
@@ -1024,6 +1048,24 @@ public final class DocxWriter {
             if (tableDepthAt(pg, at) <= 0) continue;
             int val = Integer.parseInt(m.group(1));
             if (val <= 0) continue;
+            // A GAP AT THE TOP OF A CELL IS NOT PAID BY THE RENDERER, SO IT CANNOT PAY FOR US.
+            //
+            // Measured 12 Dec on payslip-label-left-amount-right (1 source page, Google renders 2):
+            // the page's pre-shave height is 15365 tw = 768.3 pt against the source's own last ink
+            // at 769.8 pt - the model is right - and the shave then took 3153 tw = 157.6 pt out of
+            // the cells' `w:before` and credited it to the page. The live Drive render ends page 1
+            // at 841.3 pt of an 841.9 pt sheet: 768.3 plus ~73 pt of line growth, i.e. the renderer
+            // gave back NONE of the 157.6 pt. The model then believed it had 165 pt of slack and
+            // left the page unrewritten; Google pushed the last line onto a second sheet.
+            //
+            // Every gap on that page is the first paragraph of its cell (a tab-run row writes one
+            // paragraph a cell), and space-before at the top of a cell is collapsed by the
+            // renderer. So a gap that is first in its cell is skipped here: it is not counted
+            // towards what the page can pay, and it is never cut. If what is left cannot pay the
+            // whole of wantTw the call returns 0, exactly as for any other page that cannot pay -
+            // and the page then faces the rewrite test at its true height, which is what the
+            // renderer is actually going to lay.
+            if (firstParagraphInCell(pg, at)) continue;
             hits.add(new int[]{at, val});
             total += val;
         }
@@ -2154,7 +2196,7 @@ public final class DocxWriter {
                 // correct at 44/47, and the rewrite cost it 12.47 -> 58.83 on the LibreOffice leg.
                 // The one that went backwards is the one that paid nothing, so the sign of this
                 // difference is the discriminator the numbers give, and it needs no threshold.
-                if (pinnedOnlyRewrite && autoTw <= writtenTw) {
+                if (pinnedOnlyRewrite && autoTw <= writtenTw && gaveTw <= 0) {
                     pg.setLength(0);
                     pg.append(exactXmlBefore);
                     ctx.autoPage = false;

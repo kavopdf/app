@@ -6,10 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 10 Dec 23:02 | fixer | build-engine | engine built in 6s |
-| 10 Dec 23:11 | baseline | claim | baseline claimed the slot |
-| 10 Dec 23:24 | fixer | claim | fixer claimed the slot |
-| 10 Dec 23:25 | fixer | claim | fixer claimed the slot |
 | 10 Dec 23:26 | fixer | build-engine | started |
 | 10 Dec 23:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 10 Dec 23:27 | fixer | build-engine | started |
@@ -406,3 +402,7 @@
 | 12 Dec 04:08 | fixer | attempt | page-count:payslip-label-left-amount-right -> reverted |
 | 12 Dec 04:24 | fixer | attempt | page-count:300_prescription_rx -> lead |
 | 12 Dec 05:20 | fixer | claim | fixer claimed the slot |
+| 12 Dec 05:23 | fixer | build-engine | started |
+| 12 Dec 05:24 | fixer | build-engine | engine built in 8s |
+| 12 Dec 05:24 | fixer | build-engine | started |
+| 12 Dec 05:24 | fixer | build-engine | engine built in 7s |
