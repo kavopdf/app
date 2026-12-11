@@ -1,17 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 2,
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "21:59",
-  "started_ts": 1796747341.1932957,
-  "window_for_claim": 1796747341.1932957,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "23:10",
   "started_ts": 1796751659.29546,
   "ended": "(never)",
@@ -787,6 +775,18 @@
   "obstacles_cleared": 0,
   "started": "14:15",
   "started_ts": 1796978748.1293557,
+  "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "agents": [],
+  "attempts": 2,
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "started": "14:55",
+  "started_ts": 1796981129.7863567,
+  "window_for_claim": 1796981129.7863567,
   "ended_how": "killed - slot cleared by a force release"
  }
 ]

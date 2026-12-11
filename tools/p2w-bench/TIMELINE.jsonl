@@ -11454,3 +11454,9 @@
 {"t": 1796983989.5294924, "ist": "15:43:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1796983998.1455808, "ist": "15:43:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796984001.527088, "ist": "15:43:21", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796984029.8184648, "ist": "15:43:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796984032.810502, "ist": "15:43:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796984043.00383, "ist": "15:44:03", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1796984043.0293744, "ist": "15:44:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1796984043.0499566, "ist": "15:44:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796984045.8622582, "ist": "15:44:05", "ev": "killed", "d": "dead claim cleared by force release"}
