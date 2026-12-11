@@ -10643,3 +10643,8 @@
 {"t": 1796973953.9611974, "ist": "12:55:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796973956.6928148, "ist": "12:55:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1796973959.5969872, "ist": "12:55:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796974017.275533, "ist": "12:56:57", "ev": "beat", "d": "relay: writing the report after landing the foot-band nudge"}
+{"t": 1796974017.423585, "ist": "12:56:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796974047.2578728, "ist": "12:57:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796974050.2768643, "ist": "12:57:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1796974053.4812045, "ist": "12:57:33", "ev": "beat", "d": "attempt.py: recording an attempt"}
