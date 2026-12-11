@@ -3698,3 +3698,41 @@ that sized the surplus at one line), a validated report, and every gate green on
 handed back with the reason here rather than left beating on a run that is not working, which is what the
 stale-heartbeat rule in the prompt exists to prevent. What a next run should pick up first is in
 `LAST-MESSAGE.md` under "What remains".
+
+## 11 Dec 21:01 IST - watchdog: nothing stopped; no cron tool in this run; the .txt row flat for a fourth row
+
+**No stage is stopped.** `health.py` reads measure-google moving at 39 of 244 (0.1 h), matrix done 244 of
+244 (5.4 h), classify waiting (5.3 h against a 6 h threshold), fix moving with 17 attempts in 3 h (0.0 h),
+txt moving 233 clean / 11 failing (5.7 h). Every stage is inside its threshold, so STEP 4 A and B have
+nothing to act on even if the tool existed.
+
+**No cron tool.** This watchdog run has no `cron` operation in its tool list, so a paused or zombie cron
+cannot be moved by automation. The call that would have been made, if a stage had been stopped, is
+`cron(action="list")`, then for a zombie `cron(action="delete", cron_id="<id>")` followed by
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, and for a stale next_fire_at
+`cron(action="pause", cron_id="<id>")` then `cron(action="resume", cron_id="<id>")`. None was attempted
+and nothing is reported as having been paused, resumed, deleted or recreated. Both fixer crons are left in
+place: the :50 and :10 pair sharing one slot is the mechanism for surviving a zombie.
+
+**STEP 4 C not applied.** `round.py --reopen` refused: "the phase is fix, not done - there is nothing to
+reopen."
+
+**STEP 4 D not applied.** `status.py` reads verdict IDLE, "no fixer claim - the slot is free". No live run
+holds the slot, so `--release-fixer --force` was not run and nothing was forced.
+
+**Trend, read off today's amended row.** docx open 155 -> 157 (+2), txt failing 11 -> 11 (no change),
+google measured 222 -> 221 (-1), google clean 13 -> 13. Today's row already existed and disagreed with the
+live tables (docx 156 vs 157, google 218 vs 221), so it was amended; no past row was touched.
+
+**The .txt row, flat at 11 for a fourth consecutive row (08, 09, 10, 11 Dec), with 17 fixer attempts in
+the last 3 hours and 0 kept.** The decision taken at 12:08 today stands and this pass found nothing to
+overturn it. `gverify.py --report` on the engine in the tree still records 23 refused (page count) of the
+39 verified, so OWNERSHIP.md section 4 still restricts the fixer to the page-count row and the .txt class
+is not the one the ranking reaches. The class is not parked and `classpick.py --exhaust` was not run. The
+approach that would replace the refuted `PdfToWord.Result` weld remains the same weld inside
+`TxtWriter.java` alone, leaving the .docx emission path untouched.
+
+**What would overturn this.** A health.py row reading stopped at its threshold; a `status.py` verdict of
+IDLE with no claim while work remains and no attempt recorded; a `ROUND.json` fixer_started more than an
+hour old with the slot free; a cron whose newest run is running with `ended_at` null; or the page-count
+refusal count reaching zero while .txt failing stays at 11.

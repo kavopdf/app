@@ -1,36 +1,50 @@
-# P2W Watchdog - Run Report
+## Pipeline is moving - no stage is stopped
 
-**11 Dec 2026 · 00:11 IST**
+health.py, 21:01 IST, corpus 244:
 
-> Nothing is stopped.
+- measure-google: moving, 39 of 244, age 0.1 h
+- matrix: done, 244 of 244, age 5.5 h
+- classify: waiting, age 5.3 h
+- fix: moving, 17 attempts in 3 h, age 0.1 h
+- txt: moving, 233 clean, 11 failing, age 5.7 h
 
-## Stages
+Every stage sits inside its own threshold, so there is no zombie to delete and no stale
+next\_fire\_at to bounce.
 
+## Trend, today against yesterday
 
-| stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 5.5 h |
-| matrix | done | 244 of 244 | 5.7 h |
-| classify | superseded |  | 5.3 h |
-| fix | moving | 7 attempt(s) in 3 h | 1.6 h |
-| txt | moving | 233 clean, 11 failing | 4.8 h |
+Today's row: docx open 157, txt failing 11, google measured 221, google clean 13.
+Against 10 Dec: docx open 155 -> 157 (+2), txt failing 11 -> 11 (no change), google 222 -> 221 (-1),
+google clean 13 -> 13 (no change).
 
-## Trend
+Today's row already existed and disagreed with the live tables, so it was amended in place. No past
+row was touched.
 
-| | 2026-12-09 | 2026-12-10 | |
-|:--|--:|--:|:--|
-| Google clean | 10 | **10** | no change |
-| Google measured | 123 | **192** | +69 |
-| .docx open | 96 | **154** | +58 |
-| .txt failing | 11 | **11** | no change |
+## Round
 
-## What this pass did
+Phase is fix. round.py --reopen refused: the phase is fix, not done, so there is nothing to reopen.
 
-* Read health.py, health.py --stalled, stage.py, progress.py, round.py --phase and status.py. Nothing is stopped, so no stage was moved by a tool, and today's trend row already matched the live tables, so nothing was appended or amended.
-* Fixed the instrument that let the fixer read alive when it was not: corpus-slice.py called round.py --heartbeat with no --slot, so every baseline conversion stamped the fixer's beacon. It now beats the slot that holds the newest claim, and names a slot nobody holds when there is no claim. Verified on a copy of this pod's state and committed.
-* Left the fixer slot held. Its claim is inside round.py's stale window and the ledger records most fixer runs killed by a force release, so release-fixer --force was not run.
-* This watchdog has no cron tool, so no cron was listed, paused or recreated. The exact calls are in BLOCKERS.md, ids read from HEALTH-BRIEF's table.
+## What I could not do
 
-## Not moved
+This watchdog has no cron tool. No cron was listed, read, paused, resumed, deleted or recreated, and
+nothing is claimed to have been. If a stage had been stopped, the call would have been
+cron(action="list") and then, for a zombie, cron(action="delete") followed by cron(action="create")
+with the same name, schedule and prompt - and the health table would have had to be updated because the
+id changes. A paused or zombie cron cannot be moved by automation from here.
 
-.txt failing is flat at 11 for a fourth consecutive trend row while .docx open moved 96 -> 154 and Google measured 123 -> 192. The fix stage's 7 attempt(s) in 3 h were all reverted or refuted, so nothing landed on it. Both are recorded in BLOCKERS.md with what would overturn them; the .txt class stays un-parked.
+Nothing was force-released either: status.py reads verdict IDLE, no fixer claim, the slot is free, so
+there was no dead run holding it. Both fixer crons stay in place; the pair sharing one slot is how a
+zombie is survived.
+
+## The one flat line
+
+txt failing is 11, unchanged for a fourth consecutive row, against 17 fixer attempts in the last 3 h.
+That is not the fixer idling: the page-count refusals in gverify.py --report are still above zero, so
+the ranking keeps the fixer on that row and the .txt class is not the one it reaches. The deferral
+decision recorded earlier today stands, the class is not parked, and no baseline was re-recorded.
+
+What would overturn it: a health row reading stopped at its threshold, a status verdict of IDLE with
+no claim while attempts stop being recorded, a fixer claim older than an hour with the slot free, or
+the page-count refusals reaching zero while .txt failing stays at 11.
+
+Recorded in BLOCKERS.md with the same evidence.
