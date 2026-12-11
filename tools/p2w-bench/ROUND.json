@@ -20,8 +20,10 @@
       }
     ]
   },
+  "fixer_doing": "p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)",
+  "fixer_doing_since": 1796979423.7132704,
   "fixer_engine_at_claim": "b54be9e01",
-  "fixer_last_beat": 1796978666.9146338,
+  "fixer_last_beat": 1796979423.7132711,
   "fixer_started": 1796978738.9598334,
   "history": [
     {

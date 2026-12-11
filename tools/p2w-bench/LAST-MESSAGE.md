@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 14:02 → running IST · 20 min**
+**11 Dec 2026 · slot 14:15 → running IST · 20 min**
 
 
 
@@ -38,8 +38,8 @@ in Google is broken, and the two are not the same measurement.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 14:15 vs TIMELINE.jsonl records the claim at 14:02, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.82%** — mean 6.71 → 14.76 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -58,6 +58,9 @@ in Google is broken, and the two are not the same measurement.
 |--:|:--|--:|:--|
 | 14:21 | **reverted** | None/None |  |
 | 14:21 | **reverted** | None/None |  |
+| 14:35 | **reverted** | None/None |  |
+| 14:36 | **reverted** | None/None |  |
+| 14:36 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
 
@@ -65,6 +68,8 @@ in Google is broken, and the two are not the same measurement.
 
 ### The run before this one said
 
+>
+>
 > STAGE A, and the row taken was a `[page-count]` row. On the engine in the tree `e513d5ae864272c7`
 > Google refuses **25** of 244 and passes every check offered on **13**; LibreOffice passes every check
 > offered on **64 of 218**. Both are the `:20 gverify` cron's measurements, collected into
@@ -202,7 +207,7 @@ in Google is broken, and the two are not the same measurement.
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **1.6 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -217,12 +222,12 @@ in Google is broken, and the two are not the same measurement.
 
 | | |
 |:--|:--|
-| Slot window | 14:02 → running · 20 min |
+| Slot window | 14:15 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 140 |
-| Longest silence | **3.0 min** — from 14:18:12, after `p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)` |
+| Tool beats | 28 |
+| Longest silence | **8.9 min** — from 14:27:03, after `p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **8 min of 19 = 43%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **16 min of 19 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -230,9 +235,9 @@ in Google is broken, and the two are not the same measurement.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| fix - diagnose and change the engine | **3 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
@@ -246,7 +251,7 @@ in Google is broken, and the two are not the same measurement.
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 253 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
@@ -256,58 +261,58 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 
 
-## What this run did - the one arm, and why it is not in the tree
+## What this run did - three arms on the page-count class, all three measured, none landed
 
-The row taken was a `[page-count]` row, and the arm was the one the 13:30 finding asked for: **the
-page's Google excess was charged zero when the page's content is a table**, because the rewrite
-trigger at `DocxWriter.java:1807` read `googleExtraTw` while `table()` charges its growth to
-`cellGrowTw` instead. Measured on `80_gstin_pan_cin_ifsc_table` with `-Dp2w.debugFlow`:
+Every arm was built, the corpus converted 244 of 244, the LibreOffice leg re-measured 243 of 243, and
+the result compared against HEAD. None of the three may be committed, and each says why.
 
-    writtenTw 12726   googleExtraTw 1906   cellGrowTw 4000   budget 16836
+**A. `cellGrowTw` in the rewrite trigger** (the arm the 13:30 finding asked for). The trigger read
+`googleExtraTw` only, while `table()` charges a table page's Google excess to `cellGrowTw`. Measured
+on `80_gstin_pan_cin_ifsc_table`: written 12726, extra 1906, cell growth 4000, budget 16836 - the
+model calls the page 205 pt short of an 842 pt sheet where Google lays 181 pt more ink than the model.
+Firing the scoped auto line box on that charge changed 17 documents, 9 of them refusals, and the gate
+**refused** on four pages Google already renders correctly - `324_loan_amortisation_schedule`
+0.00 -> 5.53, `325_demat_holdings_statement` 0.53 -> 0.55, `362_price_list_dense` 0.82 -> 0.97,
+`76_devanagari_table` 12.47 -> 58.83 - and took `script-devanagari-heavy-08` 1.70 -> 93.31.
 
-so the model called the page 205 pt short of an 842 pt sheet while Google laid 181 pt more ink than
-the model did. `cellGrowTw` is that overrun to within 20 pt. Adding it to the trigger is right; the
-lever it then pulled is not.
+**B. The lever that was measured through Drive at 13:30, in the engine**: a page whose flow alone does
+not cross the budget pays its own table growth out of its own cell gaps, proportionally, all or
+nothing, no line box moved. Much gentler - `script-devanagari-heavy-08` 1.70 -> 3.26 instead of
+93.31 - and still **refused**: `324_loan_amortisation_schedule` 0.00 -> 0.04,
+`325_demat_holdings_statement` 0.53 -> 1.82, `payslip-label-left-amount-right` 10.47 -> 13.93. All
+three are pages Google renders at their source count today.
 
-Built, converted 244 of 244, scored on the LibreOffice leg 243 of 243 (engine `afe8457f078769f8`),
-compared against HEAD by `word/document.xml` bytes: **17 documents changed, 227 identical**, 9 of the
-17 Google refusals. `regress.py --check` **REFUSED** it on four documents the change had no business
-touching - every one a page Google already renders at the right count:
-
-| document | share@5 before -> after | |
-|---|---:|---|
-| `324_loan_amortisation_schedule` | 0.00 -> 5.53 | joined the debt |
-| `325_demat_holdings_statement` | 0.53 -> 0.55 | |
-| `362_price_list_dense` | 0.82 -> 0.97 | |
-| `76_devanagari_table` | 12.47 -> 58.83 | |
-| `script-devanagari-heavy-08` | 1.70 -> 93.31 | justified page-count debt, still a wrecking |
-| `360_restaurant_menu` | 43.78 -> 52.24 | justified page-count debt |
-
-The scoped auto line box rewrites every line box on the page, so a page that already fits pays for a
-defect it does not have. That is the trade the 08 Dec and 10 Dec arms paid for, paid once more with
-numbers. **Reverted; the tree is at HEAD `e513d5ae864272c7` and the corpus is reconverted for it.**
-Evidence: `tools/p2w-bench/FINDINGS/11DEC-CELL-GROWTH-IS-THE-RIGHT-CHARGE-AND-THE-AUTO-BOX-IS-THE-WRONG-LEVER-fixer.md`.
+**C. Make the charge truthful**: charge a cell's excess against the box actually written rather than
+a hairline, and pin a row's growth to its own `w:trHeight`. Both are real errors and both were
+measured fixed - `324_loan_amortisation_schedule`'s invented 6191 twips of growth go to zero - but
+the pin takes `80_gstin_pan_cin_ifsc_table` 71 twips UNDER the budget, so the document this class was
+opened for drops out of the arm, **and it un-fixes two landed documents**: `07_stamp_over_table` reads
+`cellGrowTw` 258 where its `shaveFootRow` fix needs 1701, and `301_lab_report_panel` 1260 where the
+foot-band nudge was built on 2492. Not built into the tree.
 
 ## Why nothing moved, in this run's own words
 
-One arm, measured end to end on the full corpus, refuted by the gate. The charge is proven - a table
-page's Google excess is `cellGrowTw`, not the flow term, and the flow term alone never crosses the
-budget on these pages - but the lever the trigger pulls is the auto line box, and on a page that
-already fits that lever costs more than the defect. The lever measured through Drive at 13:30 is a
-different one: the page's own `w:before` gaps, all 94 of them halved, 2 pages -> 1, last ink at
-669.5 pt of 842, with every line construct untouched. `shaveGapThatCanPay` cannot reach those gaps
-today because it refuses any gap with `tableDepthAt() > 0` - and the table's own gaps are exactly
-what pays here. That is the next arm: let a page whose overrun is its own cell growth pay that
-growth out of its table gaps, in full or not at all, with no rewrite and no line construct.
+The Google excess on a table page is not computable from the .docx. The same construct - an
+`hRule="atLeast"` row holding a cell whose `w:line` is shorter than 1.18 em - is 181 pt of real
+overflow on `80_gstin_pan_cin_ifsc_table` and nothing at all on `324_loan_amortisation_schedule`, and
+no combination of trHeight, box, size and gap separates the two: the un-pinned charge is right for
+the first and 310 pt wrong for the second, the pinned charge is 71 twips short for the first and right
+for the second. Every arm that acts on it therefore moves documents Google renders correctly, and the
+gate refuses each one - correctly. The excess is a per-document fact and has to be *measured*, one
+Drive round trip per refused document, into a store the build reads; that is a measurement pipeline,
+not an engine rule. Until it exists the 25 refusals stay refused and this run says so instead of
+landing a trade.
 
 ## What remains
 
 - 25 Google refusals and 3 LibreOffice page-count failures stand. Stage A is not closed.
 - 253 pending rows, 43 of them `page_count_refused` - a refused document has no check to pass.
-- 0 rows closed this run; 2 attempts recorded on `page-count` rows
-  (`80_gstin_pan_cin_ifsc_table`, `370_offer_letter`), 0 kept.
-- Patches in hand: none. The one arm was refuted by the full-corpus gate and reverted.
-- The `:20 gverify` cron still has to re-measure the corpus on any engine that lands; this run's
-  Google numbers are the store's, on `e513d5ae864272c7`, which is the tree.
+- 0 rows closed; 3 arms measured on the full corpus, 0 kept. Attempts recorded on
+  `page-count:80_gstin_pan_cin_ifsc_table` (2), `page-count:370_offer_letter`,
+  `page-count:325_demat_holdings_statement`, `page-count:344_customs_declaration`.
+- Patches in hand: none. Tree at `e513d5ae864272c7`, corpus reconverted for it.
+- Both findings are committed:
+  `FINDINGS/11DEC-CELL-GROWTH-IS-THE-RIGHT-CHARGE-AND-THE-AUTO-BOX-IS-THE-WRONG-LEVER-fixer.md` and
+  `FINDINGS/11DEC-THE-TABLE-EXCESS-IS-NOT-COMPUTABLE-FROM-THE-DOCX-3-ARMS-fixer.md`.
 
 This run released the slot at the end of this report; the slot window is the row above.
