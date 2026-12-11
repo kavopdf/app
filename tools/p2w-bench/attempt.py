@@ -61,6 +61,48 @@ GOOGLE_STORE = os.path.join(ROOT, "benchmarks", "gverify")
 LO_STORE = os.path.join(ROOT, "benchmarks", "gverify-lo")
 
 
+def _refusal_names(store):
+    """The documents in one store whose render drew the wrong number of pages."""
+    out = set()
+    if not os.path.isdir(store):
+        return out
+    for fn in os.listdir(store):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            with open(os.path.join(store, fn), encoding="utf-8") as fh:
+                if json.load(fh).get("status") == "page_count_refused":
+                    out.add(fn[:-5])
+        except Exception:
+            continue
+    return out
+
+
+def _refusal_breakdown():
+    """(google, libreoffice, distinct documents) refused on page count.
+
+    THE SUM IS NOT A DOCUMENT COUNT, AND IT WAS PRINTED AS ONE. `_count_refusals()` adds the two
+    stores, so a document refused by BOTH renderers is counted twice: measured 11 Dec the store
+    held 26 Google and 8 LibreOffice refusals, 5 of them the same document, and `attempt.py`
+    printed "34 refusal(s) stand" over 29 documents. The 11 Dec 16:11 relay finding then chased
+    that 34 as a disagreement between two tools (26 vs 34) and named it a defect to investigate;
+    there was no disagreement, only a double count. A number that decides which rows a run may
+    take has to be the number of documents it is about, and both halves have to be visible,
+    because Google and LibreOffice are two gates and Stage A needs both at zero.
+    """
+    g = _refusal_names(GOOGLE_STORE)
+    l = _refusal_names(LO_STORE)
+    return len(g), len(l), len(g | l)
+
+
+def _refusal_text():
+    """The refusal state as a sentence: both halves, then the document count."""
+    g, l, d = _refusal_breakdown()
+    if not d:
+        return "0 refusals"
+    return "%d Google + %d LibreOffice = %d document(s)" % (g, l, d)
+
+
 def _count_refusals():
     """Documents whose render drew the wrong number of pages, both stores summed.
 
@@ -516,8 +558,8 @@ def add(args):
                         _rows = _rows + _unfrozen_pc
                         if _unfrozen_pc:
                             print("note: %d page-count row(s) admitted past the frozen watermark - "
-                                  "%d refusal(s) stand, and HARD RULE 0 orders those rows"
-                                  % (len(_unfrozen_pc), _refusals))
+                                  "%s refused, and HARD RULE 0 orders those rows"
+                                  % (len(_unfrozen_pc), _refusal_text()))
             except Exception:
                 pass
             _n = len(_rows)

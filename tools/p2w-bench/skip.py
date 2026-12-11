@@ -77,6 +77,30 @@ _LO_STORE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), 'benchmarks', 'gverify-lo')
 
 
+def count_refusals_by_store():
+    """(google, libreoffice, distinct) refused documents - the sum is NOT a document count.
+
+    A document refused by BOTH renderers was counted twice: measured 11 Dec, 26 Google and 8
+    LibreOffice over 29 distinct documents, printed as "34 refusal(s) stand". Stage A needs both
+    halves at zero, so both are printed and the document count is what the sentence is about.
+    """
+    names = []
+    for store in (_GOOGLE_STORE, _LO_STORE):
+        s = set()
+        if os.path.isdir(store):
+            for fn in os.listdir(store):
+                if not fn.endswith('.json'):
+                    continue
+                try:
+                    with open(os.path.join(store, fn), encoding='utf-8') as fh:
+                        if json.load(fh).get('status') == 'page_count_refused':
+                            s.add(fn[:-5])
+                except Exception:
+                    continue
+        names.append(s)
+    return len(names[0]), len(names[1]), len(names[0] | names[1])
+
+
 def count_refusals():
     """Documents whose render drew the wrong number of pages, both stores summed.
 
@@ -179,8 +203,10 @@ def cmd_attempt(d, key, reason=''):
                 # is admitted. Nothing else is: the frozen set still governs every other kind, and
                 # the moment both counts read zero this branch does nothing at all.
                 if key.split(":", 1)[0] == "page-count" and count_refusals():
-                    print("  admitted: %r is a page-count row and %d refusal(s) stand - "
-                          "HARD RULE 0 orders it." % (key, count_refusals()))
+                    _g, _l, _d = count_refusals_by_store()
+                    print("  admitted: %r is a page-count row and %d Google + %d LibreOffice = "
+                          "%d document(s) are refused - HARD RULE 0 orders it."
+                          % (key, _g, _l, _d))
                 else:
                     print("  refused: PENDING FIRST - %r is not one of the %d rows the gate is waiting on."
                           % (key, _ss["open"]))
