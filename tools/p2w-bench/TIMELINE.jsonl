@@ -10068,3 +10068,6 @@
 {"t": 1796954400.8476367, "ist": "07:30:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1796954410.6515718, "ist": "07:30:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1796954413.9566016, "ist": "07:30:13", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1796954427.3066037, "ist": "07:30:27", "ev": "beat", "d": "closing out: report committed and pushed, releasing the slot"}
+{"t": 1796954429.4318025, "ist": "07:30:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1796954432.2888644, "ist": "07:30:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
