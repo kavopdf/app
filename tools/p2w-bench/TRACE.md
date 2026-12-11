@@ -6,36 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 09 Dec 07:51 | fixer | build-engine | engine built in 7s |
-| 09 Dec 07:53 | fixer | build-engine | started |
-| 09 Dec 07:53 | fixer | build-engine | engine built in 9s |
-| 09 Dec 08:04 | fixer | build-engine | started |
-| 09 Dec 08:04 | fixer | build-engine | engine built in 7s |
-| 09 Dec 08:44 | classifier | claim | classifier claimed the slot |
-| 09 Dec 09:06 | fixer | build-engine | started |
-| 09 Dec 09:06 | fixer | build-engine | engine built in 8s |
-| 09 Dec 09:07 | fixer | build-engine | started |
-| 09 Dec 09:07 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:07 | fixer | build-engine | started |
-| 09 Dec 09:07 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:08 | fixer | build-engine | started |
-| 09 Dec 09:08 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:08 | fixer | build-engine | started |
-| 09 Dec 09:08 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:08 | fixer | build-engine | started |
-| 09 Dec 09:08 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:10 | fixer | build-engine | started |
-| 09 Dec 09:10 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:10 | fixer | build-engine | started |
-| 09 Dec 09:10 | fixer | build-engine | engine built in 8s |
-| 09 Dec 09:11 | fixer | build-engine | started |
-| 09 Dec 09:11 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:11 | fixer | build-engine | started |
-| 09 Dec 09:11 | fixer | build-engine | engine built in 7s |
-| 09 Dec 09:11 | fixer | build-engine | started |
-| 09 Dec 09:11 | fixer | build-engine | engine unchanged, compile skipped |
-| 09 Dec 09:11 | fixer | build-engine | started |
-| 09 Dec 09:11 | fixer | build-engine | engine built in 7s |
 | 09 Dec 09:11 | fixer | build-engine | started |
 | 09 Dec 09:12 | fixer | build-engine | engine built in 8s |
 | 09 Dec 09:12 | fixer | build-engine | started |
@@ -405,4 +375,34 @@
 | 11 Dec 03:53 | fixer | build-engine | engine built in 7s |
 | 11 Dec 03:54 | fixer | attempt | 00_page_count -> kept (1/? moved) |
 | 11 Dec 04:44 | classifier | claim | classifier claimed the slot |
-| 11 Dec 06:05 | baseline | claim | baseline claimed the slot |
+| 11 Dec 05:54 | fixer | claim | fixer claimed the slot |
+| 11 Dec 06:05 | fixer | build-engine | started |
+| 11 Dec 06:05 | fixer | build-engine | engine built in 7s |
+| 11 Dec 06:06 | fixer | build-engine | started |
+| 11 Dec 06:06 | fixer | build-engine | started |
+| 11 Dec 06:06 | fixer | build-engine | started |
+| 11 Dec 06:06 | fixer | build-engine | engine built in 8s |
+| 11 Dec 06:07 | fixer | build-engine | started |
+| 11 Dec 06:07 | fixer | build-engine | engine built in 7s |
+| 11 Dec 06:08 | fixer | build-engine | started |
+| 11 Dec 06:08 | fixer | build-engine | engine built in 7s |
+| 11 Dec 06:09 | fixer | build-engine | started |
+| 11 Dec 06:09 | fixer | build-engine | started |
+| 11 Dec 06:09 | fixer | build-engine | started |
+| 11 Dec 06:09 | fixer | build-engine | engine built in 8s |
+| 11 Dec 06:10 | fixer | build-engine | started |
+| 11 Dec 06:10 | fixer | build-engine | engine built in 8s |
+| 11 Dec 06:12 | fixer | attempt | 00_page_count -> lead (1/244 moved) |
+| 11 Dec 06:13 | fixer | build-engine | started |
+| 11 Dec 06:13 | fixer | build-engine | engine built in 7s |
+| 11 Dec 06:13 | fixer | build-engine | started |
+| 11 Dec 06:13 | fixer | build-engine | engine built in 7s |
+| 11 Dec 06:25 | fixer | build-engine | started |
+| 11 Dec 06:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 11 Dec 06:30 | fixer | build-engine | started |
+| 11 Dec 06:30 | fixer | build-engine | engine unchanged, compile skipped |
+| 11 Dec 06:34 | fixer | build-engine | started |
+| 11 Dec 06:34 | fixer | build-engine | engine unchanged, compile skipped |
+| 11 Dec 06:37 | fixer | build-engine | started |
+| 11 Dec 06:38 | fixer | build-engine | engine built in 7s |
+| 11 Dec 06:39 | fixer | attempt | 00_page_count -> reverted (1/244 moved) |

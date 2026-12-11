@@ -1,6 +1,6 @@
-**11 Dec 2026 · slot 04:59 -> running IST · 38 min**
+**11 Dec 2026 · slot 06:12 → running IST · 28 min**
 
-# STAGE A — three attempts on a page-count row, all three REFUTED and reverted
+# STAGE A — a page-count refusal cleared in Google, and the LibreOffice proxy refused the patch that cleared it
 
 ## Which stage, and the two numbers that decide it
 
@@ -15,97 +15,138 @@ allowed to take was a `[page-count]` row. Nothing else was started.
 | refused on page count | **28** | **8** |
 
 `gverify.py --report`: `244 verified | 13 pass every check offered | 203 fail at least one | 28
-refused (page count)`. `gverify.py --matrix`: LibreOffice 64 pass every check offered, Google Docs
-13, both halves on the tree engine `689aeca8027c0078`. `benchmarks/gverify-lo/`: 244 results, 236
-`ok`, 8 `page_count_refused`.
+refused (page count)`. `gverify.py --matrix`: LibreOffice 64 pass every check offered, Google 13,
+both halves on the tree engine `689aeca8027c0078`.
 
 ## Patches in hand, and which one landed
 
-**Three patches in hand, none landed.** All three widen the auto-construct trigger from one face's
-line box (`GOOGLE_LINE_EM = 1.18`) to the widest calibrated face (`1.277`). Each was built, **244 of
-244 converted** and **243 of 243 measured** in LibreOffice. `regress.py --check` refused every one:
+**One patch in hand, none landed.** `PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch`, 64 lines, one
+file, `DocxWriter.java`. The source is reverted; `regress.py --check` on the reverted tree prints
+**PASS - nothing got worse in both formats, and the table matches this engine.**
 
-| attempt | change | what the gate said |
+It was built, 244 documents were reconverted, all 244 LibreOffice results were re-measured, 243 were
+scored and the table was published. The gate then refused it:
+
+    rank.py: STATE.json verdict 'REGRESSION: 24 document(s) worse than baseline'
+    rank.py: do not commit - the table got worse and the gate will refuse it.
+    regress.py --check: REFUSED. This commit would land a regression or an unmeasured engine.
+                        There is no override.
+
+## What the patch is
+
+Google Docs does not implement `lineRule="exact"`. In a table cell it lays the run's own line box —
+measured **1.30 em** on DejaVuSans from the export — whatever `w:line` says, and it drops
+`w:trHeight`: the row IS the cell's content height. The engine writes the pitch as `w:before` plus a
+hairline `w:line` (0.069 em), so Google charges `before + 1.30 em` where the engine meant `before +
+0.069 em`, on every row, and it accumulates down the sheet.
+
+The patch splits the same pitch differently: `before' = before + line − natural`, `line' = natural`.
+
+## Measured in Google — and one refusal cleared
+
+`bash tools/p2w-bench/probe-docx.sh`, live Google render, 47 checks:
+
+| document | at HEAD | with the patch |
 |:--|:--|:--|
-| 2 | widen `googleLineExcessTw` to 1.277 | `76_devanagari_table` 12.47 -> 13.30 **and** `317_rti_response` 0.65 -> 0.71 |
-| 3 | widen only the trigger via a separate accumulator; cell charge and shave keep 1.18 | `317_rti_response` 0.65 -> 0.71 **alone** — `76` byte-identical and fixed |
-| 4 | attempt 3 plus: withhold the footer shave from a page only the widest face refuses | `317_rti_response` 0.65 -> 0.71 — **identical to the digit** |
+| `300_prescription_rx` | 40/47, 1 → 2 pages | **41/47**, row pitch 21.5 → 18.0 against the source's 17.0, drift 114.1 → 77.0 pt |
+| `370_offer_letter` | refused, 1 → 2 pages | **45/47, ONE page — the refusal is GONE** |
+| `320_balance_sheet_statutory` | refused, 1 → 2 pages | 42/47, still 2 pages |
+| `itr-computation-with-slab-table` | refused, 1 → 2 pages | 40/47, still 2 pages |
 
-All three reverted. `regress.py --check` on the reverted tree: **PASS — nothing got worse in both
-formats, and the table matches this engine.** Pushed as `25cb9c36b` and `32c25a6fd`, which carry the
-findings, not the patches.
+`370_offer_letter` is a page-count refusal that clears in Google under this patch.
+
+## Measured in LibreOffice — and this is why it is a finding, not a commit
+
+244 reconverted, `gverify.py --lo-stale` 244 of 244 (0 failed), `score-slice.py` × 3, `rank.py`:
+**24 documents worse than baseline.**
+
+| document | HEAD | patched |
+|:--|--:|--:|
+| electricity-bill | 28.83 | **46.47** |
+| mobile-bill | 29.56 | **45.52** |
+| property-tax-receipt | 32.49 | **44.88** |
+| mutual-fund-statement | 19.50 | **36.49** |
+| purchase-order | 18.44 | **31.50** |
+| 370_offer_letter | 8.58 | **21.04** |
+
+The patch was written to be LibreOffice-neutral and it is not, and the 244-document re-measure is
+what refutes it: LibreOffice does not put the baseline at the foot of an `exact` line box, so
+growing the box by `natural − hairline` while shrinking `before` by the same keeps the advance and
+moves the glyph. The Google win is real and the proxy loss is real; the gate measures the proxy, and
+the gate won.
 
 ## Rows closed
 
-**0.** Three attempts recorded, none of the 28 refusals cleared.
+**0 of the 28.** One attempt recorded as `reverted`. One Google refusal (`370_offer_letter`) is
+measured clear under a patch the gate will not take — that is the state of the row, not a closed row.
 
 ## Attempts, and on which rows
 
-**3 attempts — `defect-group-big:page-count`, now 4 of 10.** Each differs from the last, each was
-built, measured before and after, compared against HEAD, and has one line saying why it failed.
+**1 attempt — `00_page_count`, ledger attempt 18.** It differs from the four before it: those
+widened a line-box *constant* in the flow (`GOOGLE_LINE_EM` 1.18 → 1.277). This one is the split of
+the pitch between `w:before` and `w:line` inside a table cell, measured on both renderers over the
+whole corpus.
 
-What they proved, in order:
+What it proved, in order:
 
-1. `370_offer_letter` and `52_one_cm_margin_wide_body` are refused with **zero** paragraphs in the
-   auto construct — the trigger never fires. Measured through Drive, `370`'s flow ends at 827.2 pt
-   of an 842 pt sheet with 250.9 pt of accumulated drift and its signature line on page two at
-   y=63.1, while the 1.18 model called that page 322 tw inside the paper. `GOOGLE_LINE_EM = 1.18`
-   is one face on one document and is short on a wider one.
-2. Widening the *cell charge* moves `76_devanagari_table` — exactly what the field javadoc at
-   `:1260` already records. So the cell charge must stay at 1.18.
-3. **The auto construct is not unconditionally pitch-preserving in LibreOffice.** 08 Dec measured
-   121 documents carrying it with 0 of 243 moving; `317_rti_response` moves 0.65 -> 0.71 from the
-   construct alone, with the shave withheld. That is the first counter-example on record, and it is
-   the whole reason this cannot land.
-4. There is no constant and no scope that separates the two: `370` needs `1.277`, `317` fires from
-   `1.25`, and both are one-page documents.
+1. The cell's `w:line` is the term Google charges and LibreOffice does not: 4.5 pt a row, 37 pt of
+   drift on `300`, and `23_line_pitch` FAIL → pass.
+2. It clears a whole refusal: `370_offer_letter` renders one page in Google.
+3. It costs 24 documents on the LibreOffice proxy, and the gate refuses it. The next run must not
+   re-apply it blind; the number it needs is **where LibreOffice puts the baseline inside an
+   `exact` line box**, and `300_prescription_rx` already has all 17 of its source lines tabulated in
+   the finding.
 
 ## What remains
 
-Google **28** refusals, LibreOffice **8**, pending list **253**. The widening is closed — a fourth
-angle on that constant is not worth a slot. The next attempt on this row should carry the **face's
-own line height** from the PDF font descriptor onto the line and predict `lineHeight - hairline`,
-instead of one global em; `PdfToWord.Box` exposes only `size`, `y` and `bottom` today, and
-`bottom - y` measured 1.000 em on `370`, `317` and `76`, so the drawn glyph box cannot stand in for
-it. The other open question the run leaves behind is *why* the construct moves `317_rti_response`
-in LibreOffice — that is now the single gate on this whole family of fixes.
+Google **28** refusals, LibreOffice **8**, pending list **252**. Two things this run leaves measured
+and unwritten-down anywhere else:
+
+* A cell whose leading is tighter than one natural line box cannot be laid by any declaration
+  Google honours. `300`'s table 0 puts two lines 13.9 pt apart where one 7 pt line box is already
+  9.1 pt; no number closes that gap, it needs a different construct.
+* LibreOffice's 8 refusals overlap Google's 28 only 5 times — `legal-indian-court-03`,
+  `78_mixed_english_devanagari_line` and `script-tamil-01` are LibreOffice-only, so a Google-keyed
+  fix leaves three standing.
+
+## Two agents, both returned
+
+* **Refusal characterisation.** All 28 Google refusals render **MORE** pages, never fewer; 24 are
+  one-page documents, and the extra pages carry spilled text, not a pushed empty footer. The footer
+  space-before story does not separate them (`max w:before > 1000 tw`: 22 of 28 refused, 11 of 20
+  control; the corpus's largest, 12825 tw, is on a document Google renders correctly).
+* **Code path.** `DocxWriter.java:8779` and `:9165` are the two cell emission sites, `:284` is the
+  only writer of `w:spacing`, `:3265` writes `w:trHeight hRule="exact"` on the column path and
+  `:8346` `hRule="atLeast"` on the table path.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **20 min ago** |
+| Measured | **1.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:59 → running · 38 min |
+| Slot window | 06:12 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Longest silence | **8.8 min** — from 05:28:44, after `gverify: writing capability table (classify stage)` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 15 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 197 |
+| Longest silence | **7.8 min** — from 06:17:19, after `corpus-slice: 228 of 228 converted` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **13 min of 28 = 46%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###################` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 1 distinct beat(s) that matched no phase. They said:
-
-- `gverify: writing capability table (classify stage)`
+| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
+| build - compiling the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |

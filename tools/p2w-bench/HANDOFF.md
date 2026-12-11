@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:22 |
-| ended | 03:57 |
-| how it ended | forced |
+| started | 05:54 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,16 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 196 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 254 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| ROW_B-01 | ROW_RUNG | B | pin the engine commit that regressed very-long-single-column-table | 17:40 | 8fb4f503 ROW_RUNG_UNDER_TW=10 | landed | FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md |
-| 47_M-A | 47_margins | A | triage every pending item: patch on disk, already refuted, one measure | 07:10 | a ranked shortlist for the next run | landed |  |
-| 47_M-B | 47_margins | B | confirm rank.py's mtime refusal and the conversion cache's freshness t | 07:24 | file and line for each | landed |  |
-| pendA-01 | pending-queue-audit | A | audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely | 08:31 | 08:20 | running |  |
 | stagB-01 | stage0-regression-diff | B | per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 bett | 08:32 | 08:35 | running |  |
 | ExplA-01 | Explore | A | patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 | 10:20 | 09:30 | running |  |
 | ExplA-02 | Explore | A | regression suspect map: 88 engine commits since 14 Nov, top-12 regress | 10:20 | 09:35 | running |  |
@@ -60,18 +56,16 @@ unfinished work, not as a result.
 | --ro-01 | --role |  |  | 16:46 |  | running |  |
 | Explcompleted-01 | Explore | completed | what distinguishes the 57 page-count refusals: all are OVER, 54 by exa | 17:37 | 17:24 | running |  |
 | gene-01 | general-purpose |  |  | 03:07 |  | running |  |
+| reseA-01 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:12 | 06:02 | running |  |
+| explA-01 | explore | A | find every site that writes w:before/w:line for a table cell: DocxWrit | 06:12 | 06:06 | running |  |
+| reseA-02 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:40 | 06:02 | running |  |
+| explA-02 | explore | A | find every site that writes w:before/w:line for a table cell: DocxWrit | 06:40 | 06:06 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:44` attempt 2 on content-partly-lost-and-displaced -> kept (1/1 moved)
-- `23:35` attempt 1 on 01_stamp_rotated_15deg_upright -> reverted (0/1 moved)
-- `23:36` agent deployed: 01_stamp_rotated_15deg_upright / A - census of the 121 refusals: 108 are one drawing on one surplus sheet
-- `23:36` agent deployed: 01_stamp_rotated_15deg_upright / B - ranked lever list for the extra-sheet class, with the refuted arms
-- `23:36` agent landed: 01_stamp_rotated_15deg_upright / A -> FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md
-- `12:37` attempt 5 on 00_page_count -> kept
 - `12:38` agent deployed: page-count:30_mixed / pitch rung + refusal census - which of the 60 refused can the >10-row rung gate even touch, and the exact narr
 - `12:38` agent deployed: page-count:30_mixed / mixed-font page overflow - why 30_mixed draws 2 pages in Google and the scoped auto line box that closes it
 - `13:14` attempt 1 on 07_stamp_over_table -> reverted
@@ -91,6 +85,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:07` agent deployed: general-purpose /  - 
 - `03:09` attempt 15 on 00_page_count -> reverted (0/244 moved)
 - `03:54` attempt 16 on 00_page_count -> kept
+- `06:12` attempt 17 on 00_page_count -> lead (1/244 moved)
+- `06:12` agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag
+- `06:12` agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87
+- `06:39` attempt 18 on 00_page_count -> reverted (1/244 moved)
+- `06:40` agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag
+- `06:40` agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87
 
 ## Where the rest of the state lives
 

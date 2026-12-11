@@ -1,53 +1,6 @@
 {
  "agents": [
   {
-   "id": "ROW_B-01",
-   "class": "ROW_RUNG",
-   "angle": "B",
-   "question": "pin the engine commit that regressed very-long-single-column-table",
-   "expected": "8fb4f503 ROW_RUNG_UNDER_TW=10",
-   "deployed": "17:40",
-   "status": "landed",
-   "finding": "FINDINGS/ROW-RUNG-8FB4F503-PINNED-AS-REGRESSION-06DEC-agent.md",
-   "deployed_at": "2026-12-06T17:40",
-   "landed_at": "2026-12-06T17:41"
-  },
-  {
-   "id": "47_M-A",
-   "class": "47_margins",
-   "angle": "A",
-   "question": "triage every pending item: patch on disk, already refuted, one measurement to close",
-   "expected": "a ranked shortlist for the next run",
-   "deployed": "07:10",
-   "status": "landed",
-   "finding": "",
-   "deployed_at": "2026-12-07T07:10",
-   "landed_at": "2026-12-07T07:20"
-  },
-  {
-   "id": "47_M-B",
-   "class": "47_margins",
-   "angle": "B",
-   "question": "confirm rank.py's mtime refusal and the conversion cache's freshness test in source",
-   "expected": "file and line for each",
-   "deployed": "07:24",
-   "status": "landed",
-   "finding": "",
-   "deployed_at": "2026-12-07T07:24",
-   "landed_at": "2026-12-07T07:25"
-  },
-  {
-   "id": "pendA-01",
-   "class": "pending-queue-audit",
-   "angle": "A",
-   "question": "audit 9 unlanded-finding rows vs git log; 5 STALE 2 LANDED 1 genuinely unlanded (t16 prose guard removed by 74c75c8d)",
-   "expected": "08:20",
-   "deployed": "08:31",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-07T08:31"
-  },
-  {
    "id": "stagB-01",
    "class": "stage0-regression-diff",
    "angle": "B",
@@ -270,6 +223,50 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-11T03:07"
+  },
+  {
+   "id": "reseA-01",
+   "class": "research",
+   "angle": "A",
+   "question": "characterise all 28 Google page-count refusals against 20 controls: all MORE pages, extra pages carry text, no single separator, 28/28 carry space-before on a table-cell paragraph, LO refuses 3 documents Google renders right",
+   "expected": "06:02",
+   "deployed": "06:12",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-11T06:12"
+  },
+  {
+   "id": "explA-01",
+   "class": "explore",
+   "angle": "A",
+   "question": "find every site that writes w:before/w:line for a table cell: DocxWriter.java:8779 and :9165 emit, :284 spacing(), :3265 and :8346 the two w:trHeight paths",
+   "expected": "06:06",
+   "deployed": "06:12",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-11T06:12"
+  },
+  {
+   "id": "reseA-02",
+   "class": "research",
+   "angle": "A",
+   "question": "characterise all 28 Google page-count refusals against 20 controls: all MORE pages, extra pages carry text, no single separator, LO refuses 3 documents Google renders right",
+   "expected": "06:02",
+   "deployed": "06:40",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-11T06:40"
+  },
+  {
+   "id": "explA-02",
+   "class": "explore",
+   "angle": "A",
+   "question": "find every site that writes w:before/w:line for a table cell: DocxWriter.java:8779 and :9165 emit, :284 spacing(), :3265 and :8346 the two w:trHeight paths",
+   "expected": "06:06",
+   "deployed": "06:40",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-11T06:40"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -375,33 +372,9 @@
    "plan": ""
   }
  ],
- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 196 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
+ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 254 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "14:37",
-   "text": "agent deployed: regression:very-long-single-column-table / A - which engine commit between 15 Nov and HEAD made the worst 14 share5 regressions"
-  },
-  {
-   "at": "14:37",
-   "text": "agent deployed: 18_displacement / B - is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_hea"
-  },
-  {
-   "at": "14:50",
-   "text": "attempt 17 on 18_displacement -> reverted (0/8 moved)"
-  },
-  {
-   "at": "14:50",
-   "text": "attempt 18 on 18_displacement -> lead (0/1 moved)"
-  },
-  {
-   "at": "14:51",
-   "text": "attempt 19 on 18_displacement -> reverted (0/1 moved)"
-  },
-  {
-   "at": "22:53",
-   "text": "agent deployed: regression:360_restaurant_menu / A - bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14"
-  },
   {
    "at": "23:24",
    "text": "relay 22:xx: gate unshut (construct mark re-based on proof, committed d8b3f356). 360_restaurant_menu rise pinned by bisect to 33863086. Attempt 1 (deficitTw<=60 tw bound) improves 16_right 3.83->0, 36_embedded 4.91->0, 360 50.18->43.78, no loss on 5 probes; full-corpus rebuild in progress, engine dirty in working tree."
@@ -617,13 +590,37 @@
   {
    "at": "03:54",
    "text": "attempt 16 on 00_page_count -> kept"
+  },
+  {
+   "at": "06:12",
+   "text": "attempt 17 on 00_page_count -> lead (1/244 moved)"
+  },
+  {
+   "at": "06:12",
+   "text": "agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag"
+  },
+  {
+   "at": "06:12",
+   "text": "agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87"
+  },
+  {
+   "at": "06:39",
+   "text": "attempt 18 on 00_page_count -> reverted (1/244 moved)"
+  },
+  {
+   "at": "06:40",
+   "text": "agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag"
+  },
+  {
+   "at": "06:40",
+   "text": "agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87"
   }
  ],
  "plan": "",
  "run": {
-  "started": "03:22",
-  "ended": "03:57",
-  "ended_how": "forced"
+  "started": "05:54",
+  "ended": null,
+  "ended_how": null
  },
  "needs_human": [
   {

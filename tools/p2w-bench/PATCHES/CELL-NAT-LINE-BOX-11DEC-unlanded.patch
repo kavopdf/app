@@ -1,0 +1,75 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index c11c93465..520dc9628 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -224,6 +224,21 @@ public final class DocxWriter {
+      * rather than cumulative because the type size is.
+      */
+     private static final float HAIRLINE_EM = 0.069f;
++    /**
++     * THE LINE BOX GOOGLE LAYS, as a multiple of the font size, for every exact-spaced
++     * paragraph - flow lines and table cells alike. 0 disables the transform.
++     *
++     * <p>Google Docs does not implement {@code lineRule="exact"}: inside a cell and in the flow it
++     * lays the run's own line box whatever {@code w:line} says. Measured 11 Dec 2026 on
++     * 300_prescription_rx from the export: a cell paragraph of {@code w:before=221 w:line=11} for
++     * an 8 pt run is laid by Google at 11.05 + 10.45 = 21.50 pt, i.e. 1.30 em, against the 11.60
++     * pt LibreOffice lays. See the exact branch of {@link #spacing}.
++     */
++    private static final float CELL_NAT_EM =
++            Float.parseFloat(System.getProperty("p2w.cellNatEm", "1.30"));
++    /** Disables the page-level auto rewrite, so the flow stays on the exact construct. */
++    private static final boolean NO_AUTO_PAGE =
++            System.getProperty("p2w.noAutoPage") != null;
+     /**
+      * WHICH LINE BOX A PARAGRAPH IS WRITTEN WITH - the one knob this experiment turns.
+      *
+@@ -285,8 +300,39 @@ public final class DocxWriter {
+                         + " w:after=\"0\" w:line=\"" + (beforeTw + lineTw)
+                         + "\" w:lineRule=\"exact\"/>";
+             }
++            // THE PITCH IS PAID IN w:line AT THE BOX GOOGLE ACTUALLY LAYS, AND TAKEN OUT OF
++            // w:before. Measured 11 Dec 2026; LibreOffice-identical by construction.
++            //
++            // Google Docs does not implement lineRule="exact": it lays the run's own line box
++            // (measured 1.30 em on DejaVuSans) whatever w:line says. The engine writes the pitch
++            // as before plus a hairline line, so Google charges before + 1.30 em where the engine
++            // meant before + the hairline - and charges it again on the next line. Measured on
++            // 300_prescription_rx: +114 pt of drift at the foot of a one-page document, the last
++            // two lines on page 2, and the table's five rows 21.5 pt apart on a 17.0 pt pitch.
++            //
++            //   before' = before + line - natural,   line' = natural
++            //
++            // A reader that honours exact is charged before' + line' = before + line, at the
++            // same baseline - BYTE-IDENTICAL. A reader that ignores exact is charged
++            // before' + natural = before + line as well. Floored at zero the total goes into
++            // w:line with before at 0, so the exact reader is still charged what it was charged.
++            int bTw = beforeTw;
++            int lTw = lineTw;
++            if (CELL_NAT_EM > 0f && size > 0f) {
++                int natTw = (int) Math.round(CELL_NAT_EM * size * TWIPS_PER_PT);
++                int tot = beforeTw + lineTw;
++                // ONLY WHERE THE PITCH CAN CARRY ONE BOX. Flooring `before` at zero to fit a box
++                // the pitch is too tight for put every paragraph of a multi-paragraph cell at the
++                // same y - measured 11 Dec on 300_prescription_rx table 0, `NAME` and `ANANYA RAO`
++                // both at 98.0 against the source's 90.7 and 99.5. A paragraph whose own pitch is
++                // tighter than one natural box is left exactly as it was written.
++                if (natTw > 0 && tot > 0 && natTw <= tot) {
++                    bTw = tot - natTw;
++                    lTw = natTw;
++                }
++            }
+             return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+-                    + beforeTw + "\" w:after=\"0\" w:line=\"" + lineTw
++                    + bTw + "\" w:after=\"0\" w:line=\"" + lTw
+                     + "\" w:lineRule=\"exact\"/>";
+         }
+         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+@@ -1723,6 +1769,7 @@ public final class DocxWriter {
+             // the guard and to nothing else. 0 on every page that is not rewritten.
+             int autoScopeTw = 0;
+             if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
++                    && !NO_AUTO_PAGE
+                     && writtenTw + googleExtraTwSeen > pageBudgetTw) {
+                 autoRewrote = true;
+                 ctx.media.subList(mediaMark, ctx.media.size()).clear();
