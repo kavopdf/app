@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:57 → running IST · 32 min**
+**11 Dec 2026 · slot 06:57 → running IST · 34 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -46,6 +46,7 @@
 | 07:27 | **reverted** | 0/None | FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine ch |
 | 07:28 | **reverted** | 0/None | CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule="auto" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689a |
 | 07:30 | **reverted** | 0/None | ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule="exact" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes an |
+| 07:31 | **lead** | 0/None | CLASSIFICATION, no arm - the class overflows by about ONE LINE. Three refused documents exported from Google and compared with their source PDFs page by page: 401_trifold_brochure 1p/24 lines -> 2p/21+1 (page 2 is a single BLANK paragraph); 370_offer_letter 1p/37 -> 2p/37+1 ('Director - Human Resour |
 
 ## Why nothing moved, in this run's own words
 
@@ -90,7 +91,7 @@
 
 | | |
 |:--|:--|
-| Measured | **12 min ago** |
+| Measured | **13 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -105,12 +106,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:57 → running · 32 min |
+| Slot window | 06:57 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 64 |
+| Tool beats | 68 |
 | Longest silence | **8.1 min** — from 06:57:32, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 32 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **25 min of 34 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,15 +119,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
-| build - compiling the engine | **3 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
+| build - compiling the engine | **3 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###########` |
 | other - not attributed to a tool | **4 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `baseline released`
 - `tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Googl`
+- `closing out: report committed and pushed, releasing the slot`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

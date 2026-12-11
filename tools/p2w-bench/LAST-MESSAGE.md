@@ -16,7 +16,7 @@ and the only row I may take is `[page-count]`.
 | Pending rows | 254 (`pending.py`), 45 blocked on a Google measurement |
 | Patches in hand | 2 - the tab-run arm (unlanded) and the gate fix (**landed**) |
 | Rows closed this run | **0** |
-| Attempts this run | **4** on `defect-group-big:page-count` (now 8/10), all refuted |
+| Attempts this run | **5** on `defect-group-big:page-count` (now 9/10): 4 refuted, 1 a lead |
 
 All eight LibreOffice refusals are also Google refusals, so nothing hides behind the second gate.
 
@@ -59,6 +59,19 @@ set to the hairline **2 pages**. Two candidate terms eliminated on this document
 run: `370_offer_letter` did respond to the cell line box and `363` does not, so page-count is not one
 defect - name the document and prove the term on it before building.
 
+**Attempt 9 - classification, no arm.** Three more refused documents exported from Google and compared
+with their source PDFs, page by page: `401_trifold_brochure` 1 page / 24 lines -> 2 pages / 21 + 1, and
+that page 2 is a single **blank** paragraph; `370_offer_letter` 1 page / 37 -> 2 pages / 37 + 1
+(`Director - Human Resources`); `360_restaurant_menu` 1 page / 69 -> 2 pages / 70 + 3. Nothing is lost
+and nothing rewraps: **each page is over by about one line**, the same signature attempt 8 found on
+`363_warranty_card` by another route. So the class is not "an element is too tall" - it is "every line
+costs Google a little more than the engine charged, and the page had under a line of slack". Two cheap
+next steps, neither needing a new construct: charge `1.18 x size - hairline` for exact flow lines on a
+page that also carries auto paragraphs and see whether the existing rewrite fires; if the residue is
+still under the budget, shave the last flow paragraph's `before` by the Google line excess - on `401`
+that paragraph is blank and carries no advance at all, so shaving it cannot move any x, which is exactly
+the decoupling the tab run could not have.
+
 **Attempt 8 - the row heights, and what it found.** The same document's two `hRule="exact"` rows
 (78.7 pt and 403.8 pt) released to `atLeast 0`: still **2 pages**. Three element candidates eliminated.
 The renders then say what the overflow actually is, and it needed no round trip once the exports were
@@ -80,7 +93,9 @@ measured not to be the term. The falsifiable next step is on the model, not on a
 `1.18 x size - hairline` for every `exact` flow line on a page that also carries `auto` paragraphs,
 and see whether `writtenTw + googleExtraTw` then crosses `pageBudgetTw` and the existing rewrite
 fires. If it does, no new construct is needed. `370_offer_letter` did respond to the cell line box and
-`363` does not, so the class is not one defect.
+`363` does not, so the class is not one defect. Attempt 9 then showed the class overflows by about one
+line on every document it looked at, which makes the residue small enough to shave: start with
+`401_trifold_brochure`, whose last flow element is a blank paragraph carrying no advance.
 
 Written up in `tools/p2w-bench/FINDINGS/THE-TAB-RUN-CANNOT-BE-DECOUPLED-11DEC-fixer.md`, and the
 brief's page-count section now opens with the closure so no later run re-attempts it.
@@ -97,7 +112,7 @@ A delegated sub-agent does **not** get an isolated sandbox - it shares `/scratch
 number was read. Treat `/scratch/work/p2w` as shared state and re-verify the engine stamp first.
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:57 → running IST · 32 min**
+**11 Dec 2026 · slot 06:57 → running IST · 34 min**
 
 
 ## Clean count
@@ -120,7 +135,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -140,6 +155,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 | 07:27 | **reverted** | 0/None | FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine ch |
 | 07:28 | **reverted** | 0/None | CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule="auto" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689a |
 | 07:30 | **reverted** | 0/None | ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule="exact" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes an |
+| 07:31 | **lead** | 0/None | CLASSIFICATION, no arm - the class overflows by about ONE LINE. Three refused documents exported from Google and compared with their source PDFs page by page: 401_trifold_brochure 1p/24 lines -> 2p/21+1 (page 2 is a single BLANK paragraph); 370_offer_letter 1p/37 -> 2p/37+1 ('Director - Human Resour |
 
 ## Why nothing moved, in this run's own words
 
@@ -184,7 +200,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Measured | **12 min ago** |
+| Measured | **13 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -199,12 +215,12 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Slot window | 06:57 → running · 32 min |
+| Slot window | 06:57 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 64 |
+| Tool beats | 68 |
 | Longest silence | **8.1 min** — from 06:57:32, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 32 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **25 min of 34 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -212,15 +228,16 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
-| build - compiling the engine | **3 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#####` |
+| build - compiling the engine | **3 min** | `##` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###########` |
 | other - not attributed to a tool | **4 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `baseline released`
 - `tab-run XML route blocked: gate says w:spacing is a construct Google ignores; moving to the engine's own Googl`
+- `closing out: report committed and pushed, releasing the slot`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

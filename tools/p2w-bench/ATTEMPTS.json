@@ -1697,7 +1697,7 @@
   "state": "open"
  },
  "defect-group-big:page-count": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-11 04:44",
@@ -1759,8 +1759,20 @@
    },
    {
     "at": "2026-12-11 07:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
+    },
+    "completed": 0,
+    "moved": 0,
     "outcome": "reverted",
     "reason": "ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule=\"exact\" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes and the row heights are all eliminated. The renders say what it is: source 1 page / 30 text lines, Google 2 pages / 30 lines on page 1 and 3 on page 2 - the same 33 lines, nothing rewrapped, about three lines spilling uniformly. That is a per-line excess, and it is a MODEL defect: this page carries BOTH eighteen w:lineRule=\"auto\" paragraphs and sixteen exact ones, so the page-level rewrite (which sets autoPage for the whole page) never fired, and the sixteen exact paragraphs still cost Google 1.18 x size against the hairline the engine charged, without googleExtraTw crossing pageBudgetTw. NEXT STEP, falsifiable: charge 1.18 x size - hairline for every exact flow line on a page that also carries auto paragraphs and see whether the existing rewrite then fires; no new construct needed if it does.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 07:31",
+    "outcome": "lead",
+    "reason": "CLASSIFICATION, no arm - the class overflows by about ONE LINE. Three refused documents exported from Google and compared with their source PDFs page by page: 401_trifold_brochure 1p/24 lines -> 2p/21+1 (page 2 is a single BLANK paragraph); 370_offer_letter 1p/37 -> 2p/37+1 ('Director - Human Resources'); 360_restaurant_menu 1p/69 -> 2p/70+3. Nothing is lost and nothing rewraps: each page is over by roughly one line, the same signature addendum 3 found on 363_warranty_card. So the class is not 'an element is too tall' but 'every line costs Google a little more than the engine charged and the page had under a line of slack'. Two cheap next steps, no new construct: (1) charge 1.18 x size - hairline for exact flow lines on a page that also carries auto paragraphs and see whether the existing rewrite fires; (2) if the residue is still under the budget, shave the last flow paragraph's before by the Google line excess - on 401 that paragraph is BLANK and carries no advance, so shaving it cannot move any x, which is the decoupling the tab run could not have. Measure page count on 401_trifold_brochure, 370_offer_letter, 360_restaurant_menu and 363_warranty_card.",
     "changed": {
      "files": [],
      "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
@@ -1770,7 +1782,7 @@
     "total": null
    }
   ],
-  "last_attempt": "2026-12-11T02:00Z",
+  "last_attempt": "2026-12-11T02:01Z",
   "state": "open"
  },
  "defect-group-closed:ocr": {

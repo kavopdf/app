@@ -172,3 +172,34 @@ That is a falsifiable next step rather than another probe: count, per page, the 
 `exact` on a page that also carries `auto` paragraphs, charge `1.18 x size - hairline` for each, and
 see whether `writtenTw + googleExtraTw` crosses `pageBudgetTw`. If it does, the existing rewrite
 handles it and no new construct is needed.
+
+## Addendum 4, 11 Dec 08:05 - the class overflows by about ONE line, and that is the useful fact
+
+Three refused documents exported from Google and compared with their source PDFs, page by page and
+line by line, on `689aeca8027c0078`. No engine change, no probe arm - just the two renders:
+
+    document                  source          Google
+    401_trifold_brochure      1 p, 24 lines   2 p, 21 + 1 lines   (page 2 is one BLANK paragraph)
+    370_offer_letter          1 p, 37 lines   2 p, 37 + 1 lines   (page 2 is "Director - Human Resources")
+    360_restaurant_menu       1 p, 69 lines   2 p, 70 + 3 lines
+
+Each page is over by roughly **one line**, not by a structural error: no page loses content, nothing
+rewraps into a different shape, and the spilled page carries one to three lines. That is the same
+signature addendum 3 found on `363_warranty_card` by a different route, and it says the class is not
+"an element is too tall" - it is "every line costs Google slightly more than the engine charged, and
+the page had less than one line of slack".
+
+It also says the fix does not have to be big. A page over by one line is exactly the case
+`shaveLastGap` / `shaveFootRow` exist for; what is missing is that the engine's model never decides
+the page is over. Two falsifiable next steps, both cheap, neither needing a new construct:
+
+1. For a page that mixes `w:lineRule="auto"` and `exact` flow paragraphs, charge
+   `1.18 x size - hairline` for the exact ones as well and see whether `writtenTw + googleExtraTw`
+   crosses `pageBudgetTw` and the existing rewrite fires (addendum 3).
+2. If it still does not cross, the residue is small enough that shaving the last paragraph's `before`
+   by the Google line excess is the whole fix - and on `401_trifold_brochure` the last flow element is
+   a BLANK paragraph, which carries no advance at all, so shaving it cannot move any x. That is the
+   decoupling the tab run could not have.
+
+Measure the page count on these four documents before and after any such change:
+`401_trifold_brochure`, `370_offer_letter`, `360_restaurant_menu`, `363_warranty_card`.
