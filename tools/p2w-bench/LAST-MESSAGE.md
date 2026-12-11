@@ -16,7 +16,7 @@ and the only row I may take is `[page-count]`.
 | Pending rows | 254 (`pending.py`), 45 blocked on a Google measurement |
 | Patches in hand | 2 - the tab-run arm (unlanded) and the gate fix (**landed**) |
 | Rows closed this run | **0** |
-| Attempts this run | **3** on `defect-group-big:page-count` (now 7/10), all refuted |
+| Attempts this run | **4** on `defect-group-big:page-count` (now 8/10), all refuted |
 
 All eight LibreOffice refusals are also Google refusals, so nothing hides behind the second gate.
 
@@ -59,16 +59,28 @@ set to the hairline **2 pages**. Two candidate terms eliminated on this document
 run: `370_offer_letter` did respond to the cell line box and `363` does not, so page-count is not one
 defect - name the document and prove the term on it before building.
 
+**Attempt 8 - the row heights, and what it found.** The same document's two `hRule="exact"` rows
+(78.7 pt and 403.8 pt) released to `atLeast 0`: still **2 pages**. Three element candidates eliminated.
+The renders then say what the overflow actually is, and it needed no round trip once the exports were
+in hand: source **1 page, 30 text lines**; Google **2 pages, 30 lines on page 1 and 3 on page 2** - the
+same 33 lines, nothing rewrapped, about three lines spilling uniformly. That is a **per-line** excess,
+and it is a model defect, not a construct one: the page carries both eighteen `w:lineRule="auto"`
+paragraphs and sixteen `exact` ones, so the page-level rewrite (which sets `autoPage` for the whole
+page) never fired, and the sixteen `exact` lines still cost Google `before + 1.18 x size` against the
+`before + hairline` the engine charged, without `googleExtraTw` crossing `pageBudgetTw`.
+
 ## Where the next attempt belongs
 
 The nine refusals with **no** tab run: `300_prescription_rx`, `341_shipping_manifest`,
 `360_restaurant_menu`, `363_warranty_card`, `370_offer_letter`, `390_wide_data_appendix`,
 `401_trifold_brochure`, `80_gstin_pan_cin_ifsc_table`, `script-devanagari-heavy-08`. Several carry
 zero `w:lineRule="auto"` paragraphs, so the engine's own Google-height model says the page fits while
-Google answers with two sheets. On `363` both the foot gap and the cell line box are now measured
-not to be the term, so what is left is the two tables' own row heights. `370_offer_letter` did respond
-to the cell line box and `363` does not: the class is not one defect, so an attempt must name its
-document and prove the term on that document first.
+Google answers with two sheets. On `363` the foot gap, the cell line box and the row heights are all
+measured not to be the term. The falsifiable next step is on the model, not on a construct: charge
+`1.18 x size - hairline` for every `exact` flow line on a page that also carries `auto` paragraphs,
+and see whether `writtenTw + googleExtraTw` then crosses `pageBudgetTw` and the existing rewrite
+fires. If it does, no new construct is needed. `370_offer_letter` did respond to the cell line box and
+`363` does not, so the class is not one defect.
 
 Written up in `tools/p2w-bench/FINDINGS/THE-TAB-RUN-CANNOT-BE-DECOUPLED-11DEC-fixer.md`, and the
 brief's page-count section now opens with the closure so no later run re-attempts it.
@@ -85,7 +97,7 @@ A delegated sub-agent does **not** get an isolated sandbox - it shares `/scratch
 number was read. Treat `/scratch/work/p2w` as shared state and re-verify the engine stamp first.
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 06:57 → running IST · 31 min**
+**11 Dec 2026 · slot 06:57 → running IST · 32 min**
 
 
 ## Clean count
@@ -108,7 +120,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -127,6 +139,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 | 07:23 | **reverted** | 0/None | TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x ro |
 | 07:27 | **reverted** | 0/None | FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine ch |
 | 07:28 | **reverted** | 0/None | CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule="auto" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689a |
+| 07:30 | **reverted** | 0/None | ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule="exact" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes an |
 
 ## Why nothing moved, in this run's own words
 
@@ -171,7 +184,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Measured | **11 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -186,12 +199,12 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 
 | | |
 |:--|:--|
-| Slot window | 06:57 → running · 31 min |
+| Slot window | 06:57 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 63 |
+| Tool beats | 64 |
 | Longest silence | **8.1 min** — from 06:57:32, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 31 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **25 min of 32 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -202,7 +215,7 @@ number was read. Treat `/scratch/work/p2w` as shared state and re-verify the eng
 | setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
 | build - compiling the engine | **3 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###########` |
-| other - not attributed to a tool | **4 min** | `####` |
+| other - not attributed to a tool | **4 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 

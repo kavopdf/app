@@ -141,3 +141,34 @@ left on it is the two tables' own row heights, which is a different measurement 
 reason to say so here rather than guess: `370_offer_letter` responded to the cell line box and
 `363_warranty_card` does not, so the class is not one defect and the next attempt must say which
 document it is for and prove it on that document first.
+
+## Addendum 3, 11 Dec 07:56 - what the overflow on 363 actually is, and why element probes could not find it
+
+Three arms, all measured through Drive on `689aeca8027c0078`, all left `363_warranty_card` at two
+pages: the foot gap released (addendum 1), the eighteen auto line boxes set to the hairline
+(addendum 2), and now the two `hRule="exact"` row heights (1574 and 8076 tw, 78.7 and 403.8 pt)
+released to `atLeast 0`.
+
+The reason no element moves it is visible in the render, and it needed no round trip to see once the
+exports were in hand:
+
+    source  : 1 page,  30 text lines
+    Google  : 2 pages, 30 text lines on page 1 and 3 on page 2
+
+The content is the same thirty-three lines - nothing rewraps. Three of them simply spill, i.e. the
+page is about three lines too tall, uniformly, not one element too tall. That is the signature of a
+per-line excess, not of a gap, a row height or a box: every line on this page costs Google a little
+more than the engine charged for it.
+
+And that is the real defect on this document, which is worth stating plainly because it is a MODEL
+defect and not a construct one: `363_warranty_card` carries **both** constructs - eighteen
+`w:lineRule="auto"` paragraphs and sixteen `exact` ones - so the page-level rewrite that fixes the
+other 170 refusals never fired for it (a rewrite sets `autoPage` for the whole page). The sixteen
+`exact` paragraphs still cost Google `before + 1.18 x size` against the `before + hairline` the engine
+charged, and the model's `googleExtraTw` did not add up to a page overrun, so nothing was rewritten
+and nothing was shaved.
+
+That is a falsifiable next step rather than another probe: count, per page, the flow lines written
+`exact` on a page that also carries `auto` paragraphs, charge `1.18 x size - hairline` for each, and
+see whether `writtenTw + googleExtraTw` crosses `pageBudgetTw`. If it does, the existing rewrite
+handles it and no new construct is needed.

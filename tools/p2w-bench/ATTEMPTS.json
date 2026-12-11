@@ -1697,7 +1697,7 @@
   "state": "open"
  },
  "defect-group-big:page-count": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-11 04:44",
@@ -1747,8 +1747,20 @@
    },
    {
     "at": "2026-12-11 07:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
+    },
+    "completed": 0,
+    "moved": 0,
     "outcome": "reverted",
     "reason": "CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule=\"auto\" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689aeca8027c0078: control 2 pages, and the same bytes with all 18 auto line boxes set to the hairline (w:line=\"13\" w:lineRule=\"exact\") also 2 pages. With addendum 1's foot-gap arm, that is two candidate terms eliminated on this document. What is left is the two tables' own row heights. NOTE FOR THE NEXT RUN: 370_offer_letter DID respond to the cell line box and 363 does not, so page-count is not one defect - name the document and prove the term on it before building.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 07:30",
+    "outcome": "reverted",
+    "reason": "ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule=\"exact\" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes and the row heights are all eliminated. The renders say what it is: source 1 page / 30 text lines, Google 2 pages / 30 lines on page 1 and 3 on page 2 - the same 33 lines, nothing rewrapped, about three lines spilling uniformly. That is a per-line excess, and it is a MODEL defect: this page carries BOTH eighteen w:lineRule=\"auto\" paragraphs and sixteen exact ones, so the page-level rewrite (which sets autoPage for the whole page) never fired, and the sixteen exact paragraphs still cost Google 1.18 x size against the hairline the engine charged, without googleExtraTw crossing pageBudgetTw. NEXT STEP, falsifiable: charge 1.18 x size - hairline for every exact flow line on a page that also carries auto paragraphs and see whether the existing rewrite then fires; no new construct needed if it does.",
     "changed": {
      "files": [],
      "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
@@ -1758,7 +1770,7 @@
     "total": null
    }
   ],
-  "last_attempt": "2026-12-11T01:58Z",
+  "last_attempt": "2026-12-11T02:00Z",
   "state": "open"
  },
  "defect-group-closed:ocr": {
