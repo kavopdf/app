@@ -13686,3 +13686,7 @@
 {"t": 1797028683.3571897, "ist": "04:08:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797028686.2122235, "ist": "04:08:06", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797028689.1474779, "ist": "04:08:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797029626.5888867, "ist": "04:23:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797029626.6403396, "ist": "04:23:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797029629.5271456, "ist": "04:23:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797029632.3170898, "ist": "04:23:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
