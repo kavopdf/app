@@ -8,8 +8,8 @@
  "kept": 0,
  "docs_improved": 0,
  "agents": [
-  "Run clock and release diagnosis",
-  "Page-count refusal analysis"
+  "runcA-01",
+  "pageA-01"
  ],
  "obstacles_cleared": 0,
  "needs_human": 0

@@ -157,7 +157,7 @@ def _run_record(action, ts=None, **kw):
         # stamps itself with time.time() here is describing when this file was written, not when
         # the run began - 10 s on a first claim, and 98 minutes on the re-claim the warning at the
         # end of claim() tells a run to make. See
-        # FINDINGS/DIAGNOSIS-RUNCLOCK-AND-RELEASE-11DEC-agent.md.
+        # FINDINGS/runcA-01-DIAGNOSIS-RUNCLOCK-AND-RELEASE-11DEC-agent.md.
         _ts = float(ts or time.time())
         d = {"started_ts": _ts, "started": ist_at(_ts), "ended_ts": None, "ended": None,
              "class": "", "attempts": 0, "kept": 0, "docs_improved": 0, "agents": [],

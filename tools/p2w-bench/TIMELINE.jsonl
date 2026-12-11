@@ -13488,3 +13488,15 @@
 {"t": 1797014404.8168304, "ist": "00:10:04", "ev": "beat", "d": "pipeline patch: run clock + archive + agent ledger; running the gate"}
 {"t": 1797014500.8587756, "ist": "00:11:40", "ev": "beat", "d": "round.py repair committed and pushed; starting Stage A measurement"}
 {"t": 1797014589.9937265, "ist": "00:13:09", "ev": "beat", "d": "pagecount.py written and verified; finding written; committing"}
+{"t": 1797014614.976424, "ist": "00:13:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797014615.004003, "ist": "00:13:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797014618.2697, "ist": "00:13:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797014618.2957804, "ist": "00:13:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797014674.687669, "ist": "00:14:34", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797014678.197818, "ist": "00:14:38", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797014682.1648495, "ist": "00:14:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797014685.7360897, "ist": "00:14:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797014688.1437576, "ist": "00:14:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797014691.7300742, "ist": "00:14:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797014696.2555919, "ist": "00:14:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797014699.7292583, "ist": "00:14:59", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

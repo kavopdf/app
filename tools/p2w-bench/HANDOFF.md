@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 251 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 250 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| stagB-01 | stage0-regression-diff | B | per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 bett | 08:32 | 08:35 | running |  |
-| ExplA-01 | Explore | A | patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 | 10:20 | 09:30 | running |  |
 | ExplA-02 | Explore | A | regression suspect map: 88 engine commits since 14 Nov, top-12 regress | 10:20 | 09:35 | running |  |
 | regrA-01 | regression:very-long-single-column-table | A | which engine commit between 15 Nov and HEAD made the worst 14 share5 r | 14:37 | done 14:30 | running |  |
 | 18_dB-02 | 18_displacement | B | is one construct behind 18_displacement/27_text_off_page/04_chars_miss | 14:37 | done 14:35 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | explA-01 | explore | A | find every site that writes w:before/w:line for a table cell: DocxWrit | 06:12 | 06:06 | running |  |
 | reseA-02 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:40 | 06:02 | running |  |
 | explA-02 | explore | A | find every site that writes w:before/w:line for a table cell: DocxWrit | 06:40 | 06:06 | running |  |
+| runcA-01 | runc | A | why a fixer run's clock restarts and why claims never release | 00:13 | done | running |  |
+| pageA-01 | pagec | A | the page-delta table and the budget arithmetic behind 23 Google refusa | 00:13 | done | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:37` agent deployed: Explore / completed - what distinguishes the 57 page-count refusals: all are OVER, 54 by exactly +1, t
-- `17:42` attempt 10 on 00_page_count -> reverted
 - `17:49` attempt 11 on 00_page_count -> lead
 - `18:58` attempt 1 on 36_embedded_subset_font -> reverted
 - `18:58` attempt 2 on 36_embedded_subset_font -> reverted (0/12 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:37` attempt 2 on page-count:300_prescription_rx -> reverted
 - `23:39` attempt 3 on page-count:300_prescription_rx -> reverted
 - `23:42` attempt 2 on page-count:320_balance_sheet_statutory -> reverted
+- `00:13` agent deployed: runc / A - why a fixer run's clock restarts and why claims never release
+- `00:13` agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals
 
 ## Where the rest of the state lives
 

@@ -1158,3 +1158,7 @@
 {"_list": "notes", "_entry": {"at": "16:54", "text": "attempt 1 on 00_page_count -> kept (92/243 moved)"}}
 {"_list": "notes", "_entry": {"at": "17:47", "text": "attempt 1 on 35_four_typefaces_one_page -> reverted (0/1 moved)"}}
 {"_list": "notes", "_entry": {"at": "17:48", "text": "attempt 1 on 33_sans_nondefault_body -> reverted (1/1 moved)"}}
+{"_list": "notes", "_entry": {"at": "17:48", "text": "attempt 1 on 10_stamp_as_image -> reverted (1/1 moved)"}}
+{"_list": "agents", "_entry": {"id": "stagB-01", "class": "stage0-regression-diff", "angle": "B", "question": "per-document share5 join RANKING vs RANKING-BASELINE: 84 worse 56 better 103 same, mean 6.7140->7.6515", "expected": "08:35", "deployed": "08:32", "status": "running", "finding": "", "deployed_at": "2026-12-07T08:32"}}
+{"_list": "notes", "_entry": {"at": "19:04", "text": "attempt 3 on 35_four_typefaces_one_page -> reverted"}}
+{"_list": "agents", "_entry": {"id": "ExplA-01", "class": "Explore", "angle": "A", "question": "patch landing map: 131 .patch files triaged against HEAD, 28 apply, 92 conflict, 7 already applied, 4 malformed", "expected": "09:30", "deployed": "10:20", "status": "running", "finding": "", "deployed_at": "2026-12-07T10:20"}}
