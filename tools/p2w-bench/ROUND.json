@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797024526.6687245
   },
-  "fixer_doing": "measuring auto line-box on 23 refusals; 10 clear, 3 regress; testing autoEm hypothesis",
-  "fixer_doing_since": 1797025779.230507,
+  "fixer_doing": "writing the report",
+  "fixer_doing_since": 1797026157.2452097,
   "fixer_engine_at_claim": "656a096d9",
-  "fixer_last_beat": 1797025779.2305076,
+  "fixer_last_beat": 1797026157.2452102,
   "fixer_started": 1797024526.6687245,
   "history": [
     {
