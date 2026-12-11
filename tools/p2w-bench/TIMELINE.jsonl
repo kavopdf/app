@@ -13382,3 +13382,11 @@
 {"t": 1797012385.4022605, "ist": "23:36:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797012395.3473861, "ist": "23:36:35", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1797012395.9860582, "ist": "23:36:35", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1797012402.6539924, "ist": "23:36:42", "ev": "attempt", "d": "page-count:320_balance_sheet_statutory -> reverted"}
+{"t": 1797012402.6777267, "ist": "23:36:42", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797012402.6996891, "ist": "23:36:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797012405.6125836, "ist": "23:36:45", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797012410.348708, "ist": "23:36:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797012410.3928294, "ist": "23:36:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797012413.2785757, "ist": "23:36:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797012416.1424122, "ist": "23:36:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
