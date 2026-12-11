@@ -1631,10 +1631,40 @@ def main(argv):
             _gv_status[os.path.basename(_f)[:-5]] = _d
     except Exception:
         pass
+    # A REFUSAL ON AN ENGINE THAT IS NO LONGER IN THE TREE IS NOT A REFUSAL.
+    #
+    # Measured 11 Dec: this counted every row whose stored gverify status was page_count_refused
+    # without asking which engine produced it, and printed "38 blocked on a Google measurement"
+    # while only 7 documents were refused on the engine in the tree (fd52b320). The other 31 were
+    # refusals measured on 689aeca80 and earlier - the tree had moved five times since. So a run
+    # was told 31 documents were blocked when they had no verdict at all on this engine, and the
+    # number it read described an engine that was no longer here.
+    #
+    # The quantity is the one gverify --report prints: a row counts only when its engine matches
+    # the tree. A stale row is "no verdict" - we do not know what it does on this engine - which
+    # is the honest label and the one that sends a run to measure before it patches.
+    _tree_engine = None
+    try:
+        import sys as _sys
+        _here = os.path.dirname(os.path.abspath(__file__))
+        if _here not in _sys.path:
+            _sys.path.insert(0, _here)
+        import regress as _rg
+        _tree_engine = _rg.engine_fingerprint("docx")
+    except Exception:
+        _tree_engine = None
+    _stale_refusals = 0
     _closeable = _blocked = _noverdict = 0
     for _it in items:
         _v = _gv_status.get(_it.get("who") or "")
         if not _v:
+            _it["closeable"] = None
+            _noverdict += 1
+        elif _tree_engine and _v.get("engine") and _v.get("engine") != _tree_engine:
+            # measured on an engine this tree no longer has - no verdict here, and if it was a
+            # refusal that refusal is history, not a current block.
+            if _v.get("status") == "page_count_refused":
+                _stale_refusals += 1
             _it["closeable"] = None
             _noverdict += 1
         elif _v.get("status") == "page_count_refused":
