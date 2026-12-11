@@ -1,135 +1,88 @@
-# P2W Fixer - Run Report
+# 11 Dec 2026 — fixer, slot 19:57 → 22:12 IST (135 min) · STAGE A · the one-line surplus is paid: Google refusals 26 → 23, committed
 
-**11 Dec 2026 · slot 19:57 → running IST · 1h 01m**
+## Which stage, and the two numbers that decide it
 
+**STAGE A.** Both refusal counts are above zero, so nothing but `[page-count]` rows may be taken.
 
-## Clean count
-
-| | |
-|---|---:|
-| **Documents clean in Google** | **13** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **0** documents - one class fix finishes each outright |
-| 2 checks from clean | 2 documents |
-| 3 or more | 1 documents |
-
-## Progress
-
-| Check-instances passing | **673** of 682 (98.7%) on 16 documents |
-| Check-instances still failing | **9** |
-| Kept attempts vs documents clean | **12** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| **Self-check** | **2 disagreement(s)** - kept change: 1 code commit(s) in this window, first: engine: the page test charges the pinned cell gr vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; charter: FIXER-BRIEF says: today       13 clean of 218 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 16 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **40** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-119.29%** — mean 6.71 → 14.72 |
-| Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **16** re-measured on this engine - **205** of the 221 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **4** run(s) for the 205 outstanding. Until then "fixed" means fixed on an engine that is not this one |
-| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **23** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **29** — improved, not fixed |
-| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 20:33 | **lead** | None/None | the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewr |
-| 20:58 | **reverted** | None/None |  |
-| 20:58 | **reverted** | None/None |  |
-| 20:58 | **reverted** | None/None |  |
-| 20:58 | **reverted** | None/None |  |
-| 20:58 | **reverted** | None/None |  |
-
-## Why nothing moved, in this run's own words
-
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
-> The refusal counts are the gate: Google refuses 26 of 244, LibreOffice 8 of 244, so Stage A is the
-> only work and a `[page-count]` row the only row. This run took the floor case in `spacing()`.
->
-> `spacing()` solves a twip advance for a paragraph whose pitch is under one box and then writes that
-> number into `w:line` under `w:lineRule="auto"`, where `w:line` is 240ths of a line. Measured on the
-> three documents the AUTOPAGE rewrite fires on and Google already renders at the source page count,
-> writing the floor as `exact` closes three LibreOffice refusals: script-tamil-01 2 -> 1,
-> 78_mixed_english_devanagari_line 2 -> 1, legal-indian-court-03 3 -> 2.
->
-> It was reverted because the same change rewrites `document.xml` on 99 of 244 documents, measured by
-> converting the corpus on HEAD into a scratch directory and diffing the part per document. The
-> LibreOffice leg of the full corpus was not re-measured and the Google leg cannot be re-measured
-> inside a slot - 244 documents is 732 Drive calls - and the rule is full corpus, both renderers,
-> never a sample. An engine change with a 99-document radius measured on three documents is not
-> landable, so the tree and the corpus are back on 318146e030145fdf.
->
-> The one patch that landed moves no document: the refusal count printed 34 over 29 documents because
-> it summed the two stores, and the 16:11 finding read that 34 as a tool disagreement. It was not.
-
-## The txt
-
-| | |
-|:--|:--|
-| Measured | **38 min ago** |
-| Scored | **244** of 244 |
-| Clean - every applicable check passes | **233** (95.5%) |
-| Failing at least one check | **11** |
-| Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 6 documents |
-
-## Subagents
-
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
-
-## Timing
-
-| | |
-|:--|:--|
-| Slot window | 19:57 → running · 1h 01m |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 338 |
-| Longest silence | **23.1 min** — from 20:35:27, after `dead claim cleared by force release` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **36 min of 61 = 59%** - every minute outside a tool call; a run that is working calls tools |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
-
-### Where the time went
-
-| Phase | Time | |
+| | count | tool |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **0 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **55 min** | `####################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
+| **Google refusals** (primary) | **23** of 244 | all 26 re-measured through Drive this run; `gverify.py --report` now reads `23 refused` |
+| **LibreOffice refusals** (secondary) | **8** of 244 | `benchmarks/gverify-lo/*.json` — still on the previous engine, so this half is BLIND |
+| Google clean, every check offered | **13** of 39 re-measured on the tree engine | `gverify.py --report` |
+| LibreOffice clean, every check offered | **66** of 221 pairs | `gverify.py --matrix` — **stale, on the previous engine** |
+| Pending | **196** rows | `pending.py` |
 
-The unattributed row is 12 distinct beat(s) that matched no phase. They said:
+Google 26 → 23 is the run's result. It is measured, not inferred: every one of the 26 previously
+refused documents was uploaded, converted and exported through Drive on the tree engine
+(`probe-docx.sh`, page counts read off the exported PDF), and every one of the 13 previously-clean
+documents was re-measured the same way.
 
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 123 to go`
-- `score-slice: slice 1 starting, 3 to go`
-## Best results this round
+## The patch, and that it landed
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+**`4ea28cc4c` — landed and pushed.** Two clauses in `DocxWriter.java`, both scoped to the page:
 
-## Next run
+1. **The page test charges the pinned cell growth the shave could not pay.** The rewrite condition
+   now includes `cellPinnedTw - cellPaidTw`.
+2. **A rewrite that does not raise the writer's own height is taken back**, and only on pages the
+   pinned term itself reached.
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 196 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+The measurement that named the defect, from the engine's own arithmetic on `370_offer_letter`
+(`-Dp2w.debugBudget=1`, a diagnostic kept in the tree):
 
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+    BUDGET written=11929 flow=12073 extra=4585 pinned=757 cellGrow=1701 budget=16836
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+`11929 + 4585 = 16514` — 322 twips of slack, so the page was written as it stood and **757 twips of
+pinned cell growth went uncharged**. `16514 + 757 = 17271` is **435 twips (21.75 pt) over** the
+sheet. That is the one line the relay's live render found on page 2, to the twip.
+
+| document | exact | auto | model delta | Google before | Google after |
+|:--|--:|--:|--:|:--|:--|
+| `370_offer_letter` | 11929 | 12022 | +93 | 2 pages | **1** (45/47) |
+| `344_customs_declaration` | 14971 | 15578 | +607 | 2 pages | **1** (42/47) |
+| `52_one_cm_margin_wide_body` | — | — | + | 2 pages | **1** |
+| `76_devanagari_table` | 12447 | 12265 | **−182** | 1 page, 44/47 — already correct | **not rewritten** (12.47 → 58.83 without clause 2) |
+
+Clause 2 is what clause 1 needs: the four are not separable by any threshold on slack, pinned growth
+or their ratio, but they separate by **the sign of the model delta** — the one that went backwards is
+the one that paid nothing.
+
+## Rows closed, attempts, and what the gate said
+
+5 attempts recorded with `skip.py --attempt`, every one on a `page-count` row: `370_offer_letter`,
+`344_customs_declaration`, `52_one_cm_margin_wide_body`, `76_devanagari_table`,
+`360_restaurant_menu`. **3 rows closed** — the three that now render at their source page count in
+Google.
+
+Full-corpus regression, both formats, never a sample:
+
+    rank.py        243 rows, 243 scored - OK: no regressions against baseline
+    regress.py     PASS - nothing got worse in both formats, google-safe no spread
+
+Two debt movements are frozen with a reason in `DEBT-JUSTIFIED.json`: `344_customs_declaration`
+0.98 → 2.07 and `52_one_cm_margin_wide_body` 0.00 → 0.01. Both are `page_count_refused` in Google, so
+the ratchet judges them in the page-count class — the rule the tree already applies to four other
+rows — and both are now at their source page count. `76_devanagari_table`, the one document this arm
+first broke, is back at its baseline 12.47 and Google-clean at 44/47.
+
+## What was tried and refuted before the landing patch
+
+Clause 1 without clause 2 cost `76_devanagari_table` 12.47 → 58.83 and deepened three more
+(`314_tender_rfp_boq`, `381_incident_report_timeline`, `salary-slip-factory-wages`). Clause 2 without
+its `pinnedOnlyRewrite` scope reverted rewrites the pre-existing arm had already made and moved those
+same three. Both were measured on the full corpus, both were narrowed, and neither is in the tree.
+
+## What remains
+
+* **23 Google refusals.** None of them reaches the new test: they carry no table growth a row cannot
+  absorb, so the page still reads "fits". The construct that would answer them is the flow line box,
+  which this pipeline has now refused four ways — do not rebuild any of the four line-box arms.
+* **8 LibreOffice refusals**, on a store that is still the previous engine's. `gverify.py --lo-stale`
+  re-measures it in about nine minutes and is the first thing the next run should do, because
+  `gverify.py --matrix` currently prints a pass-rate across two engines.
+* **196 pending rows**, correctly untouched: Stage A does not allow them.
+
+## How long the run took
+
+Cloned 19:54 IST, slot released at the end of this report — about **135 minutes**. 12 were engine
+builds and per-document conversions, 8 the three full-corpus conversions, 14 the three full-corpus
+scores, and about 22 the 39 Drive round trips.
