@@ -18,10 +18,10 @@
       }
     ]
   },
-  "fixer_doing": "corpus-slice: 16 of 16 converted",
-  "fixer_doing_since": 1796999802.4927075,
+  "fixer_doing": "relay: writing the report",
+  "fixer_doing_since": 1797001377.6415632,
   "fixer_engine_at_claim": "d54dcf12b",
-  "fixer_last_beat": 1796999802.4927082,
+  "fixer_last_beat": 1797001377.6415637,
   "fixer_started": 1796999245.981316,
   "history": [
     {
