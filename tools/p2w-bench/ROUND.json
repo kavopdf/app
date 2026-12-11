@@ -1,45 +1,43 @@
 {
- "baseline_last_beat": 1797004032.4233382,
- "baseline_started": 1797014373.8333488,
- "classifier_started": 0,
- "fixer": {
-  "agents": [
-   {
-    "at": "00:02",
-    "title": "runcA-01",
-    "role": "",
-    "result": "",
-    "claim": 1797013779.30679
-   },
-   {
-    "at": "00:02",
-    "title": "pageA-01",
-    "role": "",
-    "result": "",
-    "claim": 1797013779.30679
-   }
-  ],
-  "agents_for_claim": 1797013779.30679
- },
- "fixer_doing": "pagecount.py written and verified; finding written; committing",
- "fixer_doing_since": 1797014589.993832,
- "fixer_engine_at_claim": "656a096d9",
- "fixer_last_beat": 1797014589.9938323,
- "fixer_started": 1797013779.30679,
- "history": [
-  {
-   "at": "2026-12-04 22:08",
-   "phase": "measure",
-   "round": 1
+  "baseline_last_beat": 1797004032.4233382,
+  "baseline_started": 1797014373.8333488,
+  "classifier_started": 0,
+  "fixer": {
+    "agents": [
+      {
+        "at": "00:02",
+        "claim": 1797013779.30679,
+        "result": "",
+        "role": "",
+        "title": "runcA-01"
+      },
+      {
+        "at": "00:02",
+        "claim": 1797013779.30679,
+        "result": "",
+        "role": "",
+        "title": "pageA-01"
+      }
+    ],
+    "agents_for_claim": 1797013779.30679
   },
-  {
-   "at": "2026-12-04 23:13",
-   "phase": "classify",
-   "round": 1
-  }
- ],
- "phase": "fix",
- "round": 1,
- "rounds_total": 3,
- "started": 1796395645.3263934
+  "fixer_engine_at_claim": "656a096d9",
+  "fixer_last_beat": 1797014589.9938323,
+  "fixer_started": 0,
+  "history": [
+    {
+      "at": "2026-12-04 22:08",
+      "phase": "measure",
+      "round": 1
+    },
+    {
+      "at": "2026-12-04 23:13",
+      "phase": "classify",
+      "round": 1
+    }
+  ],
+  "phase": "fix",
+  "round": 1,
+  "rounds_total": 3,
+  "started": 1796395645.3263934
 }
