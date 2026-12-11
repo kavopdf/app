@@ -77,3 +77,38 @@ box. `pending.py` already carries the measurement that says the same thing from 
 at all (measured this run by reading the writer: `w:tblCellMar` is zeroed, `w:tcMar` appears zero
 times). A per-row Google cost is the shape that matches "1 page becomes 2" on the table documents,
 and it is the one part of the page the line-box arms never touched.
+
+---
+
+## Addendum, measured after the arm was refused: the overflow is ONE LINE, and cell margins are not it
+
+Two measurements on `370_offer_letter` (1 page in the source, 2 in Google) that change how the class
+should be attacked.
+
+**1. The surplus sheet carries one line, and the page fills to 839.4 of 841.9 pt.** Live Drive round
+trip on the tree build (`GOOGLEDRIVE_CREATE_FILE` → `EXPORT_GOOGLE_WORKSPACE_FILE`, both on engine
+`318146e030145fdf`): page 1 holds 29 text blocks and ends at **y = 839.4**, page 2 holds **1 block** at
+y = 75.3. So this document does not overflow by a page — it overflows by roughly **10 pt**, and the
+whole 1.13 em a line that the line-box arms attacked was 30x more than the page needed. That is why
+every arm in that family overshot: they were paying a page-sized debt against a one-line bill, and the
+LibreOffice leg was charged for all of it.
+
+**2. `w:tcMar` at zero on every cell does not remove it.** The writer never emits `w:tcMar` (it writes
+`w:tblCellMar` = 0 at table level, and Google Docs is suspected of adding its own cell padding on top).
+Injected `<w:tcMar>` top/left/bottom/right = 0 into all **16** `w:tcPr` of `370_offer_letter`'s build:
+
+| | LibreOffice share5 | Google pages |
+|:--|--:|--:|
+| tree build | 8.58 | 2 (29 blocks + 1) |
+| every cell `w:tcMar` = 0 | **8.57** | **2** (29 blocks + 1) |
+
+So Google does not take its cell padding from `w:tcMar` either, and the construct is inert. Recorded
+here so the next run does not spend a round trip on it: the cell-margin family is now measured from
+both attributes (`w:tblCellMar` is already zero, `w:tcMar` is inert).
+
+**What this leaves.** A ~10 pt debt on a 842 pt page is payable by a construct that saves a line's
+worth of height *somewhere* on the page without moving any baseline in LibreOffice — and every
+construct that moves a baseline by more than 2.4 pt (5 px at 150 dpi) is refused by the LO leg. The
+honest next angle is the one the numbers point at and no arm has taken: **`fitPage`/`fitreserve`
+deciding where the last line goes using the height Google will really lay**, so the engine gives the
+last gap one line less *before* writing it, rather than every line paying for it afterwards.
