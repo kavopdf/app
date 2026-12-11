@@ -102,3 +102,25 @@ Several of them (`344_customs_declaration`, `360_restaurant_menu`, `370_offer_le
 `w:lineRule="auto"` paragraphs, i.e. the engine's own Google-height model says the page fits while
 Google answers with two sheets. A model that under-counts is fixable by making it truthful; a
 construct that cannot be honoured is not. That is where the next attempt belongs.
+
+---
+
+## Addendum, 11 Dec 07:35 - the foot gap is not the general term either
+
+The `300_prescription_rx` shape is a body paragraph at the page foot carrying a huge `w:before`
+(7754 tw = 387.7 pt) that Google charges on top of a full line box; zeroing it was measured on
+11 Dec 01:53 to give one page. `363_warranty_card` looked like the same shape - its last flow line,
+`Customer care: 1800-123-4471 (toll free)`, carries `w:before="7505"` (375.25 pt), the largest gap in
+the file, on a 841.9 pt sheet with a 45.2 pt top margin.
+
+**Measured through Drive, two arms in one branch, engine `689aeca8027c0078`:**
+
+    control (the document as the engine writes it)      2 pages
+    the same bytes with w:before 7505 -> 0              2 pages
+
+So the gap is not the term for this document and the prescription shape does not generalise. What is
+left on `363_warranty_card` is its cell line boxes: the eighteen `w:lineRule="auto"` paragraphs in
+that file are the ones the writer emits inside cells, and the 06:38 cell `w:line` arm cleared
+`370_offer_letter` in Google at the cost of 24 LibreOffice documents. The next attempt on this class
+has to narrow that arm - scope it to a cell whose line box is what pushes the page over - rather than
+re-derive the foot gap.
