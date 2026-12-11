@@ -198,3 +198,4 @@
 | 11 Dec 23:42 | fixer | attempt page-count:320_balance_sheet_statutory -> reverted |
 | 11 Dec 23:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 23:59 | fixer | slot claimed - fixer running |
+| 12 Dec 00:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
