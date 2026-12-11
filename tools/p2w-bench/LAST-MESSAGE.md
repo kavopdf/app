@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 02:58 → running IST · 34 min**
+**12 Dec 2026 · slot 02:58 → running IST · 35 min**
 
 
 ## Which stage, and the two numbers that decide it
@@ -14,8 +14,8 @@ Pending stands at **249** rows, so Stage B is not open and no class was taken.
 The 11 Dec relay left a construct and two blockers. Blocker 1 is **gone** -
 `regress.py:engine_props()` now mixes `P2W_PROPS` into `engine_fingerprint()`, so a flagged build can
 no longer stamp its rows as the default engine. Blocker 2 (the google-safe mark) turned out not to be
-what stands in the way. I built the 23 refused documents three ways and put **41 renders** through
-Google Docs - each uploaded, converted to a Doc, exported and page-counted:
+what stands in the way. I built the 23 refused documents three ways and put **43 renders** through
+Google Docs - each uploaded, converted to a Doc, exported and measured:
 
 | build | Google page count against the source |
 |:--|:--|
@@ -36,17 +36,34 @@ same as 1.18); the single-footer-gap explanation for `300_prescription_rx` (zero
 trailing-anchor-paragraph account for `401` (a character added to that paragraph, and the paragraph
 deleted outright, give **byte-identical** Google geometry and both stay at 2 pages).
 
-What the three regressions are, read off the exports: `041122` fills page 1 to **463 pt of 842**,
-emits **two empty sheets**, then resumes - a hard page break landing in the wrong place on a document
-carrying 2,653 anchored drawings, not a height overrun. All three are the multi-sheet documents of the
-set. `360_restaurant_menu`'s extra sheet is a **wrapped leader-dot line** (`Chicken Malai Kebab` laid
-as two lines) - a width defect no `lineRule` change can fix, and its page-count row is now closed at
-5/5 with that proof.
+## The one thing that did move: the row lever, measured
 
-**What landed:** two findings and a dated block in `FIXER-BRIEF.md`, so the next run does not spend 41
-uploads re-measuring any of it. Commits `140467935`, `2e44d4269`, `f7cd8321d`, `7aae41ab9`. Write-ups:
-`FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-fixer.md` and
-`FINDINGS/WHY-GOOGLE-BREAKS-EARLY-341-330-401-12DEC-fixer.md`.
+Two probes, ten rows, one upload each, and this is the measurement the next run needs:
+
+| probe | values asked | Google's row pitch |
+|:--|:--|:--|
+| `w:line` in a cell paragraph | 0, 9, 40, 80, 120, 160, 200, 240, 300 twips | **12.4–12.5 pt throughout - flat** |
+| `w:trHeight w:hRule="exact"` | 12, 20, 30, 40, 60 pt | **12.80 / 21.00 / 30.70 / 40.50 / 61.90** |
+
+**Google ignores a cell line box entirely and honours `trHeight`.** That converts `341`, `330` and
+`401` from three unexplained refusals into one class with a real lever the engine does not write - and
+it is why neither `auto` nor `autoflow` moved any of the three. Not landed: a `trHeight` on every row
+needs the LibreOffice leg of the same probe first, then a full-corpus build and `regress.py --check`
+on all 244.
+
+What the three `auto` regressions are, read off the exports: `041122` fills page 1 to **463 pt of
+842**, emits **two empty sheets**, then resumes - a hard page break landing in the wrong place on a
+document carrying 2,653 anchored drawings, not a height overrun. All three are the multi-sheet
+documents of the set. `360_restaurant_menu`'s extra sheet is a **wrapped leader-dot line**
+(`Chicken Malai Kebab` laid as two lines) - a width defect no `lineRule` change can fix, and its
+page-count row is now closed at 5/5 with that proof.
+
+**What landed:** three findings and two dated blocks in `FIXER-BRIEF.md`, so the next run does not
+spend 43 uploads re-measuring any of it. Commits `140467935`, `2e44d4269`, `f7cd8321d`, `7aae41ab9`,
+`6fab9f64c`:
+`FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-fixer.md`,
+`FINDINGS/WHY-GOOGLE-BREAKS-EARLY-341-330-401-12DEC-fixer.md`,
+`FINDINGS/GOOGLE-IGNORES-W-LINE-IN-A-CELL-BUT-HONOURS-TRHEIGHT-12DEC-fixer.md`.
 
 ## Rows closed, attempts made
 
@@ -65,7 +82,7 @@ measured before-and-after page count from a real export.**
 | mechanism | documents | evidence |
 |:--|:--|:--|
 | height accumulation, ~2.4 pt a line | `300` | 52 pt over on ~22 lines; zeroing the foot gap changes nothing |
-| table row inflation, ~8 pt a row | `341`, `330`, `401` | `341`: 25 rows render 16.28 pt against a declared 13.0 pt; `330`: a `cantSplit` table at `w:tblInd="10840"` fits 2 of 8 rows; `401`: flow table ends at y 301.8, page 2 EMPTY, and both trailing-paragraph arms give identical geometry |
+| table row inflation, ~8 pt a row | `341`, `330`, `401` | `341`: 25 rows render 16.28 pt against a declared 13.0 pt; `330`: a `cantSplit` table at `w:tblInd="10840"` fits 2 of 8 rows; `401`: flow table ends at y 301.8, page 2 EMPTY, both trailing-paragraph arms identical |
 | a wrapped leader-dot line | `360` | 17 source lines become 18 Google lines |
 | hard-break placement on a multi-sheet source | `041122`, `Fillable`, `Prakashan` | two empty sheets mid-document |
 
@@ -73,10 +90,6 @@ The flow-line construct is still the best lever this class has, and the scoping 
 **apply it to single-sheet sources only**, where it cleared 10 and made nothing worse, and keep it off
 multi-sheet sources, where it changes the break structure and cannot help. That is a rule about sheet
 count, not about any one document.
-
-**The next measurement is now one, not three:** what does Google charge a cell line box written
-`w:line="9" w:lineRule="exact"`? A one-row probe at seven heights, the way `GOOGLE_LINE_EM` was
-measured for flow lines. `341`, `330` and `401` are all waiting on that single number.
 
 ## Clean count
 
@@ -125,12 +138,13 @@ measured for flow lines. `341`, `330` and `401` are all waiting on that single n
 
 ### The run before this one said
 
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **17 min ago** |
+| Measured | **18 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -148,7 +162,7 @@ measured for flow lines. `341`, `330` and `401` are all waiting on that single n
 
 | | |
 |:--|:--|
-| Slot window | 02:58 → running · 34 min |
+| Slot window | 02:58 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 49 |
 | Longest silence | **16.4 min** — from 03:03:14, after `stage A: page-count refusals; checking toolchain` |

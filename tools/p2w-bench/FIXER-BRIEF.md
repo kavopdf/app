@@ -50,6 +50,17 @@ document towards 99% is wasted time however tidy it looks.
 > Also measured and worth keeping: `320`, `363`, `390`, `59`, `77`, `bus-timetable`, `payslip`,
 > `price-list-2col`, `price-list-right`, `script-devanagari` all go to their source page count under
 > `auto`. Those ten are the evidence a scoped build must preserve.
+>
+> **AND THE ROW LEVER IS `w:trHeight`, NOT THE CELL LINE BOX — MEASURED 12 DEC, READ
+> `FINDINGS/GOOGLE-IGNORES-W-LINE-IN-A-CELL-BUT-HONOURS-TRHEIGHT-12DEC-fixer.md`.**
+>
+> Two probes, ten rows, one upload each. `w:line` inside a table cell is **ignored by Google
+> completely**: 0, 9, 40, 80, 120, 160, 200, 240 and 300 twips all lay the row at **12.4–12.5 pt** —
+> flat, no movement at all. `w:trHeight w:hRule="exact"` **is honoured**, to within 0.8–1.9 pt:
+> 12/20/30/40/60 pt asked renders 12.80 / 21.00 / 30.70 / 40.50 / 61.90. So a dense table that runs
+> off the sheet is a **row height** defect with a real lever, and the engine does not write it. This is
+> what `341`, `330` and `401` are all waiting on. Not landed: a `trHeight` on every row needs the
+> LibreOffice leg of the same probe first, then a full-corpus build and `regress.py --check` on 244.
 
 
 > **11 DEC 15:20 — THE CLASS HAS A MEASURED ROOT CAUSE AND A PROVEN CONSTRUCT. READ
