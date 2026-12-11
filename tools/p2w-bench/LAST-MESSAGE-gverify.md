@@ -1,37 +1,25 @@
-# P2W Google Verify - Run Report
+Google verify - run report
 
-**11 Dec 2026 · 22:49 IST · stage measure-google**
+The Google side is complete: 244 of 244 documents now carry a Google result, and both halves sit on the engine in the tree. `stage.py` moved from `measure-google` to `classify`, so the capability table was written and committed, and this run stops there.
 
-> 124 of 244 measured in Google (117 scored, 7 refused on page count). Google passes every check on 5 of the 117 scored; LibreOffice on 44 of the 117 pairs measured on the same engine.
+| measurement | count |
+|---|---:|
+| measured through Google | 244 |
+| scored | 221 |
+| refused - page count | 23 |
+| pass every check | 13 |
+| fail at least one | 208 |
 
-This run took the sixty-document batch the brief asks for and kept going while the clock allowed: the documents went through the git-branch and upload-from-url route in batches, and a corpus rebuild that landed mid-run re-stamped the earlier batches on the engine now in the tree. One document's Google verdict rose while it was re-measured; that is written up in BLOCKERS.md and left for the fixer.
+Top failing checks in Google, from `gverify.py --report`:
 
-| check set | |
-|:--|--:|
-| checks applied | **42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **26 of 117** |
-## Measured
+| check | documents |
+|---|---:|
+| `18\_displacement` | 195 |
+| `23\_line\_pitch` | 102 |
+| `59\_shape\_anchor` | 72 |
+| `04\_chars\_missing` | 53 |
+| `60\_text\_column\_right\_edge` | 46 |
 
-| | |
-|:--|--:|
-| scored | **117** |
-| refused on page count | **7** |
-| clean in Google | **5** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **44** of 117 |
+The pair, from `gverify.py --matrix` on 221 documents with both renders: LibreOffice 66 pass every check offered, Google 13. Every check Google fails and LibreOffice passes is a construct LibreOffice honours and Google does not. The table is committed as `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, and the LibreOffice half is complete too - 244 of 244 on the same engine.
 
-## Checks Google fails and LibreOffice does not
-
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `23\_line\_pitch` | **64** | 3 |
-| `18\_displacement` | **107** | 54 |
-| `04\_chars\_missing` | **31** | 1 |
-| `13\_text\_colours` | **25** | 0 |
-| `17\_matched\_runs` | **25** | 2 |
-| `45\_char\_accuracy` | **24** | 1 |
-| `59\_shape\_anchor` | **40** | 24 |
-| `44\_header\_footer` | **16** | 2 |
-
-The first row is the class to take: `23\_line\_pitch`, 64 documents in Google against 3 in LibreOffice.
-
+Next stage, from `stage.py`: classify 208 failing documents - the table is older than the results. That is the classifier cron's work, not this one's.
