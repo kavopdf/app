@@ -17,11 +17,9 @@
       }
     ]
   },
-  "fixer_doing": "gverify: writing capability table (classify stage)",
-  "fixer_doing_since": 1796947124.948619,
   "fixer_engine_at_claim": "c33ccedc2",
   "fixer_last_beat": 1796947124.9486196,
-  "fixer_started": 1796945372.4455914,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
