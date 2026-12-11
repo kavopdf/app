@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 01:58 → running IST · 14 min**
+**12 Dec 2026 · slot 01:58 → running IST · 22 min**
 
 ## Stage A, and the two numbers that decide it
 
@@ -41,7 +41,7 @@ The measurement basis is sound, so the 23 is a number about the bytes on disk.
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **1.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -67,12 +67,12 @@ rebuild. That is a `.txt` content defect and it is not touched by anything this 
 
 | | |
 |:--|:--|
-| Slot window | 01:58 → running · 15 min |
+| Slot window | 01:58 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
-| Longest silence | **10.4 min** — from 01:59:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **10 min of 10 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 18 |
+| Longest silence | **10.9 min** — from 02:09:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **21 min of 22 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,7 +80,8 @@ rebuild. That is a `.txt` content defect and it is not touched by anything this 
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#####################` |
 
 | | |
 |:--|:--|
@@ -129,19 +130,40 @@ and only one of them is a reason not to try it.
 
 The same 149 words occupy 428 pt in the source and 811 pt in Google, while LibreOffice on the same
 `.docx` lands within 0.2 pt of the source. The source draws `a11 a12` as one line; Google lays `a`,
-`11`, `a`, `12` as four lines at 13.4 pt pitch. Each of those is a table cell whose row is declared
-`<w:trHeight w:val="131" w:hRule="atLeast"/>` - 6.55 pt - for 10.5 pt type. Google honours `atLeast`
-and grows the row to its content; LibreOffice honours the cell's `lineRule="exact"` and keeps 6.55 pt.
+`11`, `a`, `12` as four lines at 13.4 pt pitch.
 
-That is also why the landed CELLGAP arm cannot clear this document: it pays the growth out of cell
-gaps **inside** the row, and the row's declared height is a floor. `paid=3904` was paid where Google
-cannot follow it.
+**I wrote down the wrong structure first, and a sub-agent's byte read corrected it in this slot.**
+The top-level children of `eq-matrix-05`'s body are `2 p '[ ]'  3 p 'a'  4 p '11'  5 p 'a'  6 p '12'
+7 p 'A = (1)'` - **one top-level paragraph per fragment, not one table row per fragment.** A fragment
+that shares a baseline with its neighbour is written as its own paragraph with
+`w:line="1" w:lineRule="exact"` and `w:before="0"`: the model charges 0.05 pt, Google does not
+implement `exact`, lays a full line box, and the page grows one line per fragment. That is the defect,
+and it is the same one `18_displacement` reports on 195 documents.
+
+The table rows are a second, independent contributor on the same page: `trHeight 131 tw` is 6.55 pt
+for 10.5 pt type, so Google grows every such row while LibreOffice honours the cell's exact line box
+and keeps 6.55 pt. That is also why the landed CELLGAP arm cannot clear this document - it pays the
+growth out of cell gaps **inside** the row, and the row's declared height is a floor. `paid=3904` was
+paid where Google cannot follow it.
+
+Two design agents then measured the pieces of the merge, on the shipped bytes: same-line Δy offsets
+reach 3.82 pt against a first real pitch of 5.15 pt (a 4.0 pt tolerance separates them); **Google
+honours `w:tabs`** (paragraph P16's eight tabbed fragments land on one Google line at y 393.9), so one
+paragraph with a tab stop at each fragment's x is the construct that works in all three renderers; and
+merging the matrix-A block alone recovers 83.9 pt against a 64.95 pt shortfall, which fits with
+18.9 pt of slack. The machinery already exists and fires only within one `Para`
+(`DocxWriter.para()` 4494, `<w:p>` at 6070, `isRow` 4910, `w:tabs` 5150-5195).
 
 ## What remains
 
 * **Stage A, 23 Google refusals and 7 LibreOffice refusals.** The next arm is the construction, not
-  a constant: stop emitting one table row per sub-line fragment. That is a corpus-wide change and it
-  needs a full LO re-score before it can be claimed, which is why it is not this run's patch.
+  a constant: merge the fragments that share a baseline into one paragraph, with a `w:tabs` stop at
+  each fragment's x. That is a corpus-wide change and it needs a full LO re-score before it can be
+  claimed, which is why it is not this run's patch. Its first step is measurable on `eq-matrix-05`
+  alone: merge the matrix-A block, re-render, and the page should drop from 2 to 1.
+* Google's export of `eq-matrix-05` silently drops three anchored text boxes ("A numerical example of
+  the same order is", "Expanding along the first row gives the cofactor form", "The inverse of a
+  non-singular matrix is"). Any word-count check on that document is reading a render that lost text.
 * 249 rows on the pending list, 38 of them blocked on a Google measurement.
 * `gverify.py --report` still prints that the page-count check carries no numbers on any of the
   scored documents: the record's `checks` field is a check-code fingerprint, so every reader that

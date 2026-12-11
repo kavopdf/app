@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 01:58 → running IST · 15 min**
+**12 Dec 2026 · slot 01:58 → running IST · 22 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries desiA-01, desiB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
@@ -127,83 +127,11 @@
 > The `.txt` leg is untouched by any of this: 233 clean, 11 failing, and its own gate fails on
 > population rows that were already failing at HEAD.
 
-### The run before this one said
-
-> # Why nothing moved — slot 00:00 IST, 11 Dec
->
-> **Short answer: I fixed the pipeline instead of a document, and the one engine lever left for
-> `[page-count]` was measured to be unavailable. No document became clean.**
->
-> ## What STAGE A needed and what I found
->
-> Both refusal counts were above zero at claim (Google 23, LibreOffice 7), so STAGE A is the only
-> work and `[page-count]` the only row. `pending.py` lists 15 `[page-count]` rows; the previous run
-> had already spent four attempts today on `300_prescription_rx` and `320_balance_sheet_statutory`
-> and refuted all four. So the question was what is left that nobody has tried.
->
-> ## Why no fifth arm was written
->
-> I measured the budget arithmetic on six of the refused documents with `-Dp2w.debugBudget=1`. On
-> every one, Google's charge (`extra`) is 1271–19944 twips — 63 pt to 997 pt — against a page whose
-> whole surplus is 13–41 words and one drawing. The page rewrite pays that by raising `ctx.autoPage`,
-> which writes `w:lineRule="auto"`; Google honours `auto` as its own line box, which is **taller**
-> than the hairline it replaces. The rewrite is therefore paying a debt in a currency the payer does
-> not accept, and no `(before, line)` pair can do better — the 12 Dec finding proved that from the
-> LibreOffice side (advance = before + line, baseline = before + 0.8 × line).
->
-> The 12 Dec finding's proposed next arm was `w:trHeight hRule="exact"` on the general table path.
-> Measured in the bytes this run: `payslip-label-left-amount-right.docx` carries 18 `atLeast`
-> declarations, and `atLeast` is deliberate — `DocxWriter.java:1417` says a taller line only advances
-> the row, and `:83` says both readers honour the declaration under `atLeast`. Under `exact` a row
-> whose declared height is the model's own sum clips what the renderer puts in it. That trades a page
-> count for lost text, which is a worse document. I did not write an arm I expected to make documents
-> worse, and I did not record an attempt for a change I did not make.
->
-> ## What I did instead, and why it was the right use of the slot
->
-> Three defects in `round.py`, each measured in this run's own slot before it was touched, all
-> committed and pushed (`beb2cb670`):
->
-> 1. `_run_record("start")` stamped `started_ts` with `time.time()` — ten seconds after the claim
-> here, and **98.15 minutes** on the re-claim the claim's own warning tells a run to make. That is
-> the user's "the fixer runs are too short", in the pipeline's own numbers.
-> 2. `claim()` wiped `RUN.json` before the push and the archive branch then read the record it had
-> just written — so **every** claim archived its own live run as "killed - never released the
-> slot" and reset its attempts to 0. This run's own claim appended one at 23:59:46; 37 of the 60
-> entries in `RUN-HISTORY.json` are that phantom. That is the 43 % of claims that "die".
-> 3. The release gate read `ROUND.json["fixer"]["agents"]`, which `claim()` never cleared and which
-> **nothing in `tools/p2w-bench` writes** — measured live, two entries stamped 07:10 and 07:24
-> from a run seventeen hours earlier counted as this run's agents. A run that deployed no agent
-> would have passed the "two agents" refusal on someone else's work.
->
-> No gate threshold was moved. `_agents < 2`, `done < 3` and the frozen-backlog test are what they
-> were; what changed is that the stores they read now describe the run they are printed against.
->
-> And the instrument STAGE A never had (`e66233a76`): `tools/p2w-bench/pagecount.py` prints the
-> page-delta table — source, Google, LibreOffice, signed delta, surplus-page census, which renderer
-> refuses — from the two stores, measuring nothing. Before it, every run re-derived that table in a
-> throwaway heredoc and no two runs agreed.
->
-> ## What the next run should do first
->
-> `python3 tools/p2w-bench/pagecount.py` — then take `newsletter-3col-header-footer`, whose
-> `written` (16847) exceeds its own `budget` (16836) by 11 twips before any renderer is involved.
-> That is a defect no cell construct can reach and it blocks the LibreOffice leg on its own. After
-> that, the class needs a construct from outside the paragraph — a real footer part, so the trailing
-> 13–41 words stop consuming body height.
->
->
->
->
-> Accounts share 5% of their significant words - a different account (the cut is 50%).
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **55 min ago** |
+| Measured | **1.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -212,18 +140,21 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `desiA-01` | is a Google line break a table row boundary or a par | 02:20 | - | - |
+| `desiB-01` | same-baseline merge design: DocxWriter.para() 4494 - | 02:20 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:58 → running · 15 min |
+| Slot window | 01:58 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 12 |
-| Longest silence | **10.4 min** — from 01:59:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **10 min of 10 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 18 |
+| Longest silence | **10.9 min** — from 02:09:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **21 min of 22 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -231,7 +162,8 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

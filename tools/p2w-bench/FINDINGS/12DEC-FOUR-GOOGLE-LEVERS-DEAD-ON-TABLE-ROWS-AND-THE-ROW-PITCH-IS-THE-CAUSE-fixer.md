@@ -1,4 +1,4 @@
-# Four Google levers are dead on the table rows, and the row pitch is why
+# Four Google levers are dead, and the paragraph fragment is the defect
 
 **12 Dec 2026 · fixer slot (01:58 IST) · STAGE A · attempt on `page-count:eq-matrix-05`**
 
@@ -93,15 +93,29 @@ by order:
     186.7  det A = = a11a22 −a12a21. (2)     | 233.7  (1) A =
 
 The source draws `a11 a12` as **one line**. Google lays `a`, `11`, `a`, `12` as **four successive
-lines at 13.4 pt pitch** - and the same again for `a21 a22`, `det A`, and the whole of table 1. The
-matrix entries are table cells, one fragment per cell, and the row each sits in is declared at
+lines at 13.4 pt pitch** - and the same again for `a21 a22`, `det A`, and the whole of table 1.
 
-    <w:trHeight w:val="131" w:hRule="atLeast"/>     131 tw = 6.55 pt
+**THE FIRST VERSION OF THIS PARAGRAPH SAID THE FRAGMENTS WERE TABLE ROWS. THAT WAS WRONG, AND THE
+BYTES SAY SO.** Walked on 12 Dec: the top-level children of `eq-matrix-05`'s body are
 
-while the text in it is 10.5 pt (`w:sz w:val="21"`). **The row is declared 6.55 pt tall and its own
-content needs ~12.98 pt** (1.18 em, the box Google lays). Google honours `hRule="atLeast"` by growing
-every such row; LibreOffice/Word honour the cell's `w:line="1" w:lineRule="exact"` and keep the row at
-its declared 6.55 pt, which is how LO reproduces the source to 0.2 pt.
+    2 p   '[ ]'      3 p   'a'      4 p   '11'     5 p   'a'      6 p   '12'     7 p   'A = (1)'
+    8 p   'a'        9 p   '21'    10 p   'a'     11 p   '22'    12 p   'and its determinant is'
+
+- **one top-level `<w:p>` per fragment, not one table row per fragment.** Each `a`/`11`/`a`/`12`
+  paragraph has no table ancestor at all. A run that built "row collapse" from the first version of
+  this finding would have built the wrong arm.
+
+So the construct is the one every page in this corpus uses: **a fragment that shares a baseline with
+its neighbour is emitted as its own paragraph, carrying `w:line="1" w:lineRule="exact"` and a
+`w:before` of zero.** The model charges it 0.05 pt. Google does not implement `exact`, lays a full
+line box, and the page grows one line per fragment. That is the defect, and it is the same defect
+`18_displacement` has been reporting on 195 documents.
+
+The table rows are a **second, independent contributor on the same page**, and they are real:
+`<w:trHeight w:val="131" w:hRule="atLeast"/>` is 6.55 pt for 10.5 pt type (`w:sz w:val="21"`), so
+Google grows every such row to its content while LibreOffice/Word honour the cell's exact line box
+and keep 6.55 pt - which is how LO reproduces the source to 0.2 pt. Two defects, one page: the
+paragraph fragment costs a line each, the short row costs the difference between 6.55 pt and a line.
 
 That is why the landed CELLGAP arm cannot clear this document: it paid the growth **out of the cell
 gaps**, and a cell gap is inside the row. A row that is 6.55 pt because it was declared 6.55 pt does
@@ -138,12 +152,29 @@ where Google cannot follow it.
   not shorten the page and does not clear the refusal. **"Declare the row at max(drawn, 1.18 em)" is
   therefore not a fix and must not be attempted**; it would make LibreOffice lay the same taller rows
   and cost the LO leg for nothing.
-* What is left is the construction, not the height: **the engine emits one table row per sub-line
-  fragment.** The source draws `a11 a12` on one baseline 6.8 pt below `A = (1)` because they are
-  fragments of one equation block, and the writer turned each fragment pitch into a row. Merge the
-  fragments that share a baseline into one line and the row count and every row's height become the
-  line's, in all three renderers, with no construct Google has to honour. That is a large change and
-  it is not this run's claim - it is the next arm, and `gmeasure.py` measures it on one document.
+* What is left is the construction, not the height: **the engine emits one top-level paragraph per
+  sub-line fragment.** Merge the fragments that share a baseline into one paragraph and the line
+  count becomes the source's line count in all three renderers, with no construct Google has to
+  honour. Two design agents measured the pieces this run, on the shipped bytes:
+    - the same-baseline Δy histogram for `eq-matrix-05`: same-line offsets reach **3.82 pt**, the
+      first real inter-line pitch is **5.15 pt**; `isRow` already uses a 2.6 pt floor, and a 4.0 pt
+      tolerance separates the two populations on this document;
+    - **Google honours `w:tabs`**: paragraph P16's eight tabbed fragments all land on one Google line
+      at y 393.9. So one paragraph with a `w:tabs` stop at each fragment's x and a `<w:tab/>` before
+      each run is the construct that works in all three renderers. `w:framePr` and a negative
+      `w:before` are not (the latter is schema-invalid: `w:before` is unsigned);
+    - the machinery is already there and fires only *within* one `Para`: `DocxWriter.para()` 4494 →
+      `flowFromBox()` 4538-4544, the `<w:p>` opens at 6070, `w:ind` at 6097, `isRow` 4910 /
+      `flowRow` 4928, `w:tabs` at 5150-5195;
+    - the first step is measurable on this one document: the page's capacity is 759.45 pt against
+      824.4 pt laid - a **64.95 pt** shortfall - and merging the matrix-A block alone recovers
+      **83.9 pt**, which fits with 18.9 pt of slack.
+  That is a large change and it is not this run's claim. It is the next arm, and its before/after is
+  one `gmeasure.py` run.
+* Also found and **not** this run's claim: Google's export of `eq-matrix-05` silently drops three
+  anchored text boxes ("A numerical example of the same order is", "Expanding along the first row
+  gives the cofactor form", "The inverse of a non-singular matrix is"). Any word-count check on this
+  document is reading a render that lost text, and that is its own defect.
 * `gmeasure.py` is what makes that measurable in one slot: each arm above cost one upload and one
   export, and the `lines` diff answers "did Google move at all" without a corpus pass.
 
