@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 17,
+  "attempts": 19,
   "first_seen": null,
   "history": [
    {
@@ -210,10 +210,34 @@
     "outcome": "lead",
     "reason": "cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (be",
     "total": 244
+   },
+   {
+    "at": "2026-12-11 06:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "stage A: the foot's gap is a table row's height, and Google charges it twice"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "cell w:line is what Google charges and LO does not (1.30 em measured): 370_offer_letter refusal CLEARED in Google (refused -> 45/47, one page), 300 40/47 -> 41/47, drift 114.1 -> 77.0; but LO proxy RE",
+    "total": 244
+   },
+   {
+    "at": "2026-12-11 12:57",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the foot band's own gap pays a page that is over by under two lines"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "FOOT-BAND NUDGE (301_lab_report_panel): a rewritten page whose own foot gap already paid something and which is still over the paper by <=400tw pays the remainder out of the nearest footer-scale gap (",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "f0121d29d",
+  "last_engine": "b54be9e01",
   "last_moved": 1,
   "last_moved_from": "google",
   "last_total": 244,
@@ -234,9 +258,11 @@
    "reverted",
    "reverted",
    "kept",
-   "lead"
+   "lead",
+   "reverted",
+   "kept"
   ],
-  "reason": "cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (before+line preserved), regress.py --check reports no document got worse; page count still 2 of 1. Patch PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch, finding FINDINGS/CELL-LINE-IS-THE-GOOGLE-OVERCHARGE-11DEC-fixer.md",
+  "reason": "FOOT-BAND NUDGE (301_lab_report_panel): a rewritten page whose own foot gap already paid something and which is still over the paper by <=400tw pays the remainder out of the nearest footer-scale gap (>=1500tw) walking back from the last paragraph. Google 2 pages -> 1, measured through Drive and collected (44/47, was page_count_refused); LO share5 0.02 -> 1.11; rank.py no regressions; regress.py --check PASS. Two scopes measured full-corpus: no ceiling cost 363_warranty_card 7.63->38.24 and academic-paper-ieee-2col 47.63->52.13; ceiling without the gave>0 test cost 302_radiology_report 1.75->7.83 on a document Google does not refuse.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -254,7 +280,9 @@
    "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the surplus sheet on this document is the foot band's gap, not slack in fitPage(). REJECTED AS A PATCH because zeroing the gap moves the signature block 387.7 pt up the sheet. Kept as the diagnosis behind FINDINGS/11DEC-THE-FOOT-BAND-IS-A-GROUP-AND-FOOTPART-JUDGES-ITS-LAST-MEMBER-fixer.md: footPart() reads only the LAST flow paragraph's own w:before (31 tw here) while the gap that puts the band in the foot band is on the FIRST member of the group.",
    "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead of the 1371 tw one paragraph up; (b) the rewrite budget minus cellGrowTw - FOOTERGAP grow=1535 gave=781, rewrite 16664->15031. 10 of 244 .docx change on each. Both reverted. The 97 pt the model is high by IS this page's cell growth; charging it into the budget alone is not enough. See FINDINGS/11DEC-THE-MODEL-PLACES-THE-LAST-LINE-97PT-ABOVE-WHERE-GOOGLE-PUTS-IT-fixer.md",
    "shaveFootRow: the foot gap is a table row height and Google charges it twice; 07_stamp_over_table Google 2 pages -> 1, refused -> 35/42, measured through Drive on 689aeca8027c0078; full corpus regress.py --check PASS",
-   "cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (before+line preserved), regress.py --check reports no document got worse; page count still 2 of 1. Patch PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch, finding FINDINGS/CELL-LINE-IS-THE-GOOGLE-OVERCHARGE-11DEC-fixer.md"
+   "cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (before+line preserved), regress.py --check reports no document got worse; page count still 2 of 1. Patch PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch, finding FINDINGS/CELL-LINE-IS-THE-GOOGLE-OVERCHARGE-11DEC-fixer.md",
+   "cell w:line is what Google charges and LO does not (1.30 em measured): 370_offer_letter refusal CLEARED in Google (refused -> 45/47, one page), 300 40/47 -> 41/47, drift 114.1 -> 77.0; but LO proxy REGRESSION 24 documents worse (electricity-bill 28.83 -> 46.47, 370 8.58 -> 21.04), regress.py --check REFUSED, patch reverted to PATCHES/CELL-NAT-LINE-BOX-11DEC-unlanded.patch. The LO-neutral claim was refuted by the 244-document re-measure: LO does not put the baseline at the foot of an exact box.",
+   "FOOT-BAND NUDGE (301_lab_report_panel): a rewritten page whose own foot gap already paid something and which is still over the paper by <=400tw pays the remainder out of the nearest footer-scale gap (>=1500tw) walking back from the last paragraph. Google 2 pages -> 1, measured through Drive and collected (44/47, was page_count_refused); LO share5 0.02 -> 1.11; rank.py no regressions; regress.py --check PASS. Two scopes measured full-corpus: no ceiling cost 363_warranty_card 7.63->38.24 and academic-paper-ieee-2col 47.63->52.13; ceiling without the gave>0 test cost 302_radiology_report 1.75->7.83 on a document Google does not refuse."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -1683,7 +1711,7 @@
   "state": "open"
  },
  "defect-group-big:page-count": {
-  "attempts": 4,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-11 04:44",
@@ -1704,10 +1732,78 @@
     "at": "2026-12-11 05:37",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-11 07:23",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a cell fills its row only when the shortfall is Google's, not the page's slack"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "TAB SEPARATOR RUN, DECOUPLED - refuted by the repo's own Google-safe rule before any Drive round trip. The run that carries the space and the w:tab between two fields of one baseline has no rPr, so it takes docDefaults (Calibri sz=22, 11 pt) and Google lays the line at 1.18 x 11 instead of 1.18 x row size - the proven 1.15 pt/row excess of 10 Dec. The 10 Dec arm sized the run and cleared ten page-count refusals at the cost of four documents' x checks. This arm tried to decouple them: size the run to the row (fixes the box) and give the space's lost advance back as character spacing on the same run, w:spacing = 0.2266 x (11 - size) x 20 twips, scoped to rows under 11 pt so a row that never had the defect is byte-identical. Built, 15 documents converted, and the byte diff is exactly 27 run-rPr insertions and nothing else (verified: deleting them reproduces HEAD byte-for-byte). MEASURED, LibreOffice, before -> after on 8 documents: seven unchanged (28 39/42, 373 47/47, 71 41/42, 300 45/47, 301 46/47, 370 47/47, 320 46/47) and 305_vaccination_certificate 45/47 -> 44/47 on 18_displacement. REFUTED BEFORE GOOGLE: the pre-commit gate's google-safe detector flagged the construct - w:spacing in rPr is the 'w:spacing-letter' entry in google_safe.py's IGNORED list, measured in FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md as ignored by Google along with w:w. Seven documents gained the carrier and the gate refused the commit. So the compensation is a no-op in the renderer that matters and the four x regressions of 10 Dec come back. WHAT THIS CLOSES, generally: the space's advance and the line box's height are the SAME number - they are the run's declared size. Every form that keeps the advance (11 pt space) keeps the 1.18 x 11 box; every form that drops the box drops the advance. Google honours no control that separates them (w:spacing and w:w both measured ignored; w:position ignored; w:vanish removes the advance too). 19 of the 28 Google refusals carry this defect and none of them can be cleared on this route; 9 have no tab run at all and are a different class.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 07:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FOOT GAP ON 363_warranty_card - refuted by a Google round trip. The document's last flow line ('Customer care: 1800-123-4471') carries w:before=7505 tw = 375.25 pt, the largest gap in the file, and the hypothesis was that Google charges that gap PLUS a full 1.18 x 6.5 pt line box where the engine charges gap + hairline, so the line lands below the paper. Measured through Drive on the engine in the tree, two arms in one branch: the unmodified document exported to 2 pages (control), and the SAME BYTES with w:before 7505 -> 0 exported to 2 pages. The gap is not the term for this document, so the 300_prescription_rx shape (where zeroing a 7754-tw signature gap was measured to give 1 page on 11 Dec 01:53) does not generalise. The other candidate on this file is the cell line box: its 18 'auto' paragraphs are the ones the writer emits for cells, and the 06:38 cell w:line arm cleared 370_offer_letter in Google at the cost of 24 LibreOffice documents, so the next attempt has to narrow that arm rather than re-derive it.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 07:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "CELL LINE BOX ON 363_warranty_card - refuted by a Google round trip. The 06:38 arm's mechanism (the cell's w:line is what Google charges and LO does not) was the next lead, and this file's 18 w:lineRule=\"auto\" paragraphs are exactly the ones the writer emits for cells. Measured through Drive on 689aeca8027c0078: control 2 pages, and the same bytes with all 18 auto line boxes set to the hairline (w:line=\"13\" w:lineRule=\"exact\") also 2 pages. With addendum 1's foot-gap arm, that is two candidate terms eliminated on this document. What is left is the two tables' own row heights. NOTE FOR THE NEXT RUN: 370_offer_letter DID respond to the cell line box and 363 does not, so page-count is not one defect - name the document and prove the term on it before building.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 07:30",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ROW HEIGHTS ON 363_warranty_card - refuted, and it located the real defect. Third arm on this document: its two hRule=\"exact\" rows (1574 tw = 78.7 pt and 8076 tw = 403.8 pt) released to atLeast 0, measured through Drive - still 2 pages against the same control's 2. So the foot gap, the line boxes and the row heights are all eliminated. The renders say what it is: source 1 page / 30 text lines, Google 2 pages / 30 lines on page 1 and 3 on page 2 - the same 33 lines, nothing rewrapped, about three lines spilling uniformly. That is a per-line excess, and it is a MODEL defect: this page carries BOTH eighteen w:lineRule=\"auto\" paragraphs and sixteen exact ones, so the page-level rewrite (which sets autoPage for the whole page) never fired, and the sixteen exact paragraphs still cost Google 1.18 x size against the hairline the engine charged, without googleExtraTw crossing pageBudgetTw. NEXT STEP, falsifiable: charge 1.18 x size - hairline for every exact flow line on a page that also carries auto paragraphs and see whether the existing rewrite then fires; no new construct needed if it does.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 07:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gate: the Google leg reads the engine fingerprint, not the newest .java mtime"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "CLASSIFICATION, no arm - the class overflows by about ONE LINE. Three refused documents exported from Google and compared with their source PDFs page by page: 401_trifold_brochure 1p/24 lines -> 2p/21+1 (page 2 is a single BLANK paragraph); 370_offer_letter 1p/37 -> 2p/37+1 ('Director - Human Resources'); 360_restaurant_menu 1p/69 -> 2p/70+3. Nothing is lost and nothing rewraps: each page is over by roughly one line, the same signature addendum 3 found on 363_warranty_card. So the class is not 'an element is too tall' but 'every line costs Google a little more than the engine charged and the page had under a line of slack'. Two cheap next steps, no new construct: (1) charge 1.18 x size - hairline for exact flow lines on a page that also carries auto paragraphs and see whether the existing rewrite fires; (2) if the residue is still under the budget, shave the last flow paragraph's before by the Google line excess - on 401 that paragraph is BLANK and carries no advance, so shaving it cannot move any x, which is the decoupling the tab run could not have. Measure page count on 401_trifold_brochure, 370_offer_letter, 360_restaurant_menu and 363_warranty_card.",
+    "total": null
+   },
+   {
+    "at": "2026-12-11 09:02",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
-  "last_attempt": "2026-12-11T00:07Z",
-  "state": "open"
+  "last_attempt": "2026-12-11T03:32Z",
+  "state": "skipped",
+  "why": "reached 10 attempts without closing"
  },
  "defect-group-closed:ocr": {
   "attempts": 1,
@@ -1782,6 +1878,24 @@
    }
   ],
   "last_attempt": "2026-12-10 22:35",
+  "state": "open"
+ },
+ "page-count:360_restaurant_menu": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-11 11:12",
+    "best_drop": 2.44,
+    "completed": 0,
+    "engine": "1ddd512a220023de",
+    "google": "370_offer_letter measured through Drive on 11 Dec by the previous run: 2 pages -> 1 under this arm; not re-measured this run",
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "net-of-slack cell growth + a page-count trigger, measured on both legs. ARM A (net charge + trigger): 370_offer_letter 8.58->6.14 (best drop), script-devanagari-heavy-08 1.69 unchanged (charge 1729->0), 324_loan_amortisation_schedule 0.00 unchanged; but 76_devanagari_table 12.47->58.83 (+46.36) and 360_restaurant_menu 43.78->52.24 (+8.46) refute it. 76 and 370 read 406 and 434 twips over the same 16836 budget - the model cannot separate a page Google breaks from one it does not. ARM B (net charge alone, no trigger): changes 37 of 244 documents and worsens 10 of them, worst purchase-order 18.44->51.42, boq-tender 2.01->31.51, form16-part-b 3.74->29.32, because cellGrowTw is also the autoScopeTw reserve. Engine reverted to 1ddd512a220023de, corpus re-converted and verified 0 of 244 differ from the pre-attempt snapshot. Patch kept: FINDINGS/11DEC-NET-OF-SLACK-PLUS-CELLGROW-TRIGGER-refuted.patch",
+    "total": 244
+   }
+  ],
+  "last_attempt": "2026-12-11T06:34Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
