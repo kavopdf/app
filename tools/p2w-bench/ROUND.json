@@ -2,7 +2,7 @@
   "baseline_doing": "corpus-slice: 16 of 16 converted",
   "baseline_doing_since": 1797004032.4233377,
   "baseline_last_beat": 1797004032.4233382,
-  "baseline_started": 1797003330.2669556,
+  "baseline_started": 1797010655.3094425,
   "classifier_started": 0,
   "fixer": {
     "agents": [
@@ -20,8 +20,10 @@
       }
     ]
   },
+  "fixer_doing": "corpus-slice: 16 of 16 converted",
+  "fixer_doing_since": 1797010637.1696382,
   "fixer_engine_at_claim": "4ea28cc4c",
-  "fixer_last_beat": 1797008506.742625,
+  "fixer_last_beat": 1797010637.1696386,
   "fixer_started": 1797009931.5060053,
   "history": [
     {
