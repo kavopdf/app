@@ -786,17 +786,15 @@
   "ended_source": "found dead, no beat"
  },
  {
-  "agents": [],
-  "attempts": 1,
-  "class": "",
-  "docs_improved": 0,
+  "started": "12:57",
+  "started_ts": 1796974063.2938724,
   "ended": "(never)",
-  "ended_ts": null,
+  "ended_ts": 1796974065.3673482,
+  "attempts": 0,
   "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "12:22",
-  "started_ts": 1796971968.2640986,
-  "ended_how": "killed - slot cleared by a force release"
+  "agents": [],
+  "docs_improved": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "found dead, no beat"
  }
 ]

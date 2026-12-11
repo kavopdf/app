@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/301_lab_report_panel.pdf",
-  "render": "/scratch/tmp/lo-one-gc6c0v0g/301_lab_report_panel.pdf",
+  "render": "/scratch/tmp/lo-one-er5awoyk/301_lab_report_panel.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "1ddd512a220023de",
+  "engine": "e513d5ae864272c7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 1.1,
-        "worst_dy": 41.9,
+        "worst_dy": 58.0,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -65,20 +65,38 @@
           {
             "page": 1,
             "runs": 88,
-            "n_out": 1,
+            "n_out": 4,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 41.88,
-            "worst_over_tolerance": 18.41
+            "worst_pt": 57.98,
+            "worst_over_tolerance": 25.49
           }
         ],
-        "n_out": 1,
+        "n_out": 4,
         "out_runs": [
           {
-            "abs_pt": 41.88,
-            "dy": -41.88,
+            "abs_pt": 57.98,
+            "dy": -57.98,
             "size": 6.5,
             "text": "H = above reference interval, L = below "
+          },
+          {
+            "abs_pt": 16.08,
+            "dy": -16.08,
+            "size": 8.0,
+            "text": "Dr. S. Ramesh, MD (Pathology)"
+          },
+          {
+            "abs_pt": 15.68,
+            "dy": -15.68,
+            "size": 7.0,
+            "text": "MPL03184471"
+          },
+          {
+            "abs_pt": 15.58,
+            "dy": -15.58,
+            "size": 6.5,
+            "text": "Consultant Pathologist - Reg. KMC/33120/"
           }
         ]
       }
@@ -300,5 +318,5 @@
   },
   "document": "301_lab_report_panel",
   "source_file": "/scratch/work/p2w/corpus/301_lab_report_panel.pdf",
-  "render_file": "/scratch/tmp/lo-one-gc6c0v0g/301_lab_report_panel.pdf"
+  "render_file": "/scratch/tmp/lo-one-er5awoyk/301_lab_report_panel.pdf"
 }

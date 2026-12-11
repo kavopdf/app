@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render": "/scratch/tmp/lo-one-_pvmjut0/text-held-twice-shadow-text.pdf",
+  "render": "/scratch/tmp/lo-one-9dzjgz_a/text-held-twice-shadow-text.pdf",
   "passed": 42,
   "total": 47,
   "failed": [
@@ -10,7 +10,7 @@
     "47_margins",
     "60_text_column_right_edge"
   ],
-  "engine": "1ddd512a220023de",
+  "engine": "e513d5ae864272c7",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -545,5 +545,5 @@
   },
   "document": "text-held-twice-shadow-text",
   "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
-  "render_file": "/scratch/tmp/lo-one-_pvmjut0/text-held-twice-shadow-text.pdf"
+  "render_file": "/scratch/tmp/lo-one-9dzjgz_a/text-held-twice-shadow-text.pdf"
 }

@@ -18,9 +18,11 @@
       }
     ]
   },
-  "fixer_engine_at_claim": "a0c4ca550",
-  "fixer_last_beat": 1796974017.2755973,
-  "fixer_started": 1796974969.7972631,
+  "fixer_doing": "measured 27 Google refusals on the tree engine; 27 still refused",
+  "fixer_doing_since": 1796974842.529309,
+  "fixer_engine_at_claim": "b54be9e01",
+  "fixer_last_beat": 1796974842.5293095,
+  "fixer_started": 1796974063.2936628,
   "history": [
     {
       "at": "2026-12-04 22:08",
