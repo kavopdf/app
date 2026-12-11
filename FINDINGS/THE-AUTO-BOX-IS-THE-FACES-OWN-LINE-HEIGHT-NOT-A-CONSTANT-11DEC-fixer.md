@@ -170,3 +170,59 @@ tables describe. Nothing was left in the tree.
   `tools/p2w-bench/FINDINGS/` (838 files) - and they are not the same set. `FIXER-BRIEF.md` points
   at the root one. This file is written to the root one for that reason. One of them should be the
   record.
+
+---
+
+## 7. The scoped version looked landable on LibreOffice and is REFUTED by Google
+
+Section 3 says the box must be the face's own line height. Section 4 says the source PDF's
+descriptor is not that number. The third thing to try is the cheapest: **keep the construct only
+where the constant describes the face**, and leave the exact box everywhere else. That is a rule
+about faces, not about documents - any new Indic document is protected the same way.
+
+Implemented (`NON_LATIN_FACES` / `autoBoxFitsFaces`), built, converted, measured. On the DEFAULT
+build exactly 4 documents changed - `40_devanagari_shaping_font` (13 auto paragraphs -> 0),
+`77_arabic_rtl_document` (14 -> 1), `78_mixed_english_devanagari_line` (31 -> 9), `script-tamil-01`
+(41 -> 0) - and the other 240 were **byte-identical**, verified by unzipping every part of all 244.
+
+LibreOffice said it was a pure win. `p2w.py --budget` measured all 243, `rank.py` published it,
+`regress.py --check` passed:
+
+    rows 244   same 239   better 4   worse 0
+
+    script-tamil-01                      75.64 ->  4.26   LO pages 2 -> 1
+    40_devanagari_shaping_font           55.65 -> 10.09
+    77_arabic_rtl_document               79.59 -> 56.06
+    78_mixed_english_devanagari_line     68.11 -> 50.36   LO pages 2 -> 1
+
+**Two LibreOffice refusals cleared. That is Stage A progress, and it was committed (`9f299c3cd`).**
+
+Then Google, which is the primary renderer, through Drive - upload, convert, export, page count:
+
+    document                              source    GOOGLE before   GOOGLE after
+    40_devanagari_shaping_font            1 page    ok, 42/42       2 pages (143 + 8 words)
+    78_mixed_english_devanagari_line      1 page    ok, 34/42       2 pages (103 + 35 words)
+    script-tamil-01                       1 page    ok, 39/42       2 pages (92 + 49 words)
+    77_arabic_rtl_document                1 page    refused 2 for 1 refused 2 for 1 (unchanged)
+
+`benchmarks/gverify/*.json` records all three as `status: ok` with a full score on the previous
+engine, and `verify_google.py` refuses a page-count mismatch BEFORE it scores - so an `ok` status is
+proof that Google rendered them at one page. **All three are refused by Google after the change.**
+
+`9f299c3cd` is therefore reverted (`d54dcf12b`), and the corpus was rebuilt and verified byte-for-
+byte identical to the pre-experiment build (244 of 244).
+
+### The lesson, which is the most useful thing this run produced
+
+**LibreOffice is not a sufficient gate for this class, and the two renderers pull in opposite
+directions on these exact documents.** The scoped auto box is what made those three pages FIT in
+Google: the writer charges the page for Google's 1.18 em box and compensates (`googleExtraTw`,
+`shaveToFit`). Take the box away and the page no longer fits Google's charge - while LibreOffice,
+which honours `lineRule="exact"`, is happier without it. A change that improves LibreOffice and
+refuses Google is not a fix, and `regress.py --check` cannot see it: it reads the LibreOffice table.
+
+So the next run must not start from the LibreOffice table for this class. The order is:
+measure Google first on the candidate construct, then LibreOffice. The relay's 3-of-3 and this
+run's independent verification are both Google-side and both positive; every LibreOffice-side
+measurement of the same construct is negative. That is the shape of the problem, and it is why the
+`autoflow` flag cannot simply be switched on and gated in LibreOffice.
