@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "20:12",
-   "text": "attempt 2 on 00_page_count -> error"
-  },
-  {
    "at": "20:13",
    "text": "attempt 3 on 00_page_count -> error"
   },
@@ -614,6 +610,10 @@
   {
    "at": "04:07",
    "text": "attempt 1 on page-count:341_shipping_manifest -> reverted"
+  },
+  {
+   "at": "04:08",
+   "text": "attempt 2 on page-count:payslip-label-left-amount-right -> reverted"
   }
  ],
  "plan": "",

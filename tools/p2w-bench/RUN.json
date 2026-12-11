@@ -1,7 +1,7 @@
 {
  "agents": [],
- "attempts": 2,
- "class": "page-count:341_shipping_manifest",
+ "attempts": 3,
+ "class": "page-count:payslip-label-left-amount-right",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

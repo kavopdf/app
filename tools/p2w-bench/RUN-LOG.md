@@ -1,8 +1,3 @@
-| 08 Dec 06:51 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 08:14 | baseline | slot claimed - baseline running |
-| 08 Dec 08:47 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 09:07 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 08:09 | fixer | slot claimed - fixer running |
 | 08 Dec 09:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 12:09 | baseline | slot claimed - baseline running |
 | 08 Dec 12:20 | baseline | slot FORCED released - see INCIDENTS.md for why |
@@ -200,3 +195,6 @@
 | 12 Dec 02:21 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 02:58 | fixer | slot claimed - fixer running |
 | 12 Dec 03:35 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 12 Dec 03:57 | fixer | slot claimed - fixer running |
+| 12 Dec 04:07 | fixer | attempt page-count:341_shipping_manifest -> reverted |
+| 12 Dec 04:08 | fixer | attempt page-count:payslip-label-left-amount-right -> reverted |

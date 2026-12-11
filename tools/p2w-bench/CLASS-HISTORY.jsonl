@@ -575,3 +575,5 @@
 {"at": "2026-12-11 23:36", "attempt": 2, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-11 23:39", "attempt": 3, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-11 23:42", "attempt": 2, "class": "page-count:320_balance_sheet_statutory", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-12 04:07", "attempt": 1, "class": "page-count:341_shipping_manifest", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-12 04:07", "attempt": 2, "class": "page-count:payslip-label-left-amount-right", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}

@@ -1874,7 +1874,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -1885,9 +1885,14 @@
     "at": "2026-12-11 22:28",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:23",
+    "outcome": "reverted",
+    "reason": "Auto line box on all 23 Google refusals: this one goes 12 -> 14 pages under -Dp2w.lineRule=auto, 15 under autoflow, and 14 again at autoEm=1.28. Refuted: it is the multi-sheet documents that the construct displaces, and the export shows page 1 filled to 463pt of 842 then two EMPTY sheets - a hard break landing wrong, not a height overrun."
    }
   ],
-  "last_attempt": "2026-12-11T16:58Z",
+  "last_attempt": "2026-12-11T21:53Z",
   "state": "open"
  },
  "page-count:07_stamp_over_table": {
@@ -1975,7 +1980,7 @@
   "state": "open"
  },
  "page-count:320_balance_sheet_statutory": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -1989,6 +1994,51 @@
     "outcome": "reverted",
     "reason": "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page c",
     "total": null
+   },
+   {
+    "at": "2026-12-11 23:42",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets ",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "656a096d9+4e63194f6f",
+  "outcomes": [
+   "reverted",
+   "reverted"
+  ],
+  "reason": "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured.",
+  "reasons": [
+   "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch",
+   "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
+ "page-count:341_shipping_manifest": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 04:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender i",
+    "total": null
    }
   ],
   "last": null,
@@ -1996,9 +2046,9 @@
   "outcomes": [
    "reverted"
   ],
-  "reason": "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch",
+  "reason": "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender ink 18->6); atLeast at the same 6.55pt grows to 14.20pt and loses nothing; exact above the floor is honoured to the twip and changes no pixel. Google's own values are all at or above the floor, so exact buys Google nothing it does not have. Row arm dead. FINDINGS/LO-TRHEIGHT-EXACT-IS-A-HARD-CLIP-AND-KILLS-THE-ROW-ARM-12DEC-fixer.md; probe in tools/p2w-bench/probe-trheight.py",
   "reasons": [
-   "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch"
+   "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender ink 18->6); atLeast at the same 6.55pt grows to 14.20pt and loses nothing; exact above the floor is honoured to the twip and changes no pixel. Google's own values are all at or above the floor, so exact buys Google nothing it does not have. Row arm dead. FINDINGS/LO-TRHEIGHT-EXACT-IS-A-HARD-CLIP-AND-KILLS-THE-ROW-ARM-12DEC-fixer.md; probe in tools/p2w-bench/probe-trheight.py"
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -2016,7 +2066,7 @@
   "state": "open"
  },
  "page-count:360_restaurant_menu": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 11:12",
@@ -2043,10 +2093,16 @@
     "at": "2026-12-11 20:58",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:24",
+    "outcome": "reverted",
+    "reason": "Closed by proof, not by a patch: 2 pages before and 2 after under auto, autoflow and autoEm=1.28, and the export shows Google WRAPS the leader-dot lines (Chicken Malai Kebab laid as two lines, 17 source lines -> 18 Google lines). A width defect; no lineRule change can fix it. Row now 5/5."
    }
   ],
-  "last_attempt": "2026-12-11T15:28Z",
-  "state": "open"
+  "last_attempt": "2026-12-11T21:54Z",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
   "attempts": 1,
@@ -2119,27 +2175,37 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 22:28",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:23",
+    "outcome": "reverted",
+    "reason": "12 -> 14 pages under auto, 15 under autoflow. Refuted; same empty-sheet mechanism as 041122."
    }
   ],
-  "last_attempt": "2026-12-11T16:58Z",
+  "last_attempt": "2026-12-11T21:53Z",
   "state": "open"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 22:28",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-12 03:23",
+    "outcome": "reverted",
+    "reason": "13 -> 19 pages under auto and under autoflow, unchanged at autoEm=1.28. Refuted with a measured before/after page count from a real Google export."
    }
   ],
-  "last_attempt": "2026-12-11T16:58Z",
+  "last_attempt": "2026-12-11T21:53Z",
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {
@@ -2152,6 +2218,18 @@
    }
   ],
   "last_attempt": "2026-12-11T13:55Z",
+  "state": "open"
+ },
+ "page-count:eq-matrix-05": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-12 02:09",
+    "outcome": "reverted",
+    "reason": "4 Google-render levers measured and refuted: tcPr/noWrap on all 92 cells, tblLayout autofit with no tcW/gridCol, trHeight hRule=exact on all 11 rows - each exported render is byte-identical in layout "
+   }
+  ],
+  "last_attempt": "2026-12-11T20:39Z",
   "state": "open"
  },
  "page-count:payslip-label-left-amount-right": {

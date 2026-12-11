@@ -1170,3 +1170,5 @@
 {"_list": "agents", "_entry": {"id": "18_dB-02", "class": "18_displacement", "angle": "B", "question": "is one construct behind 18_displacement/27_text_off_page/04_chars_missing/44_header_footer, and which documents are one check from clean", "expected": "done 14:35", "deployed": "14:37", "status": "running", "finding": "", "deployed_at": "2026-12-07T14:37"}}
 {"_list": "notes", "_entry": {"at": "20:07", "text": "agent landed: eq-dA-01 /  -> FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md"}}
 {"_list": "agents", "_entry": {"id": "regrA-02", "class": "regression:360_restaurant_menu", "angle": "A", "question": "bisect which commit moved share5 34.43->50.18 and 41 0.00->14.14", "expected": "measured: 41 pinned to accfd263 (2.16->14.14), 360 bracketed f6ab6874..33863086 (50.18 already at 33863086), lead 8fb4f503", "deployed": "22:53", "status": "running", "finding": "", "deployed_at": "2026-12-07T22:53"}}
+{"_list": "notes", "_entry": {"at": "20:07", "text": "agent landed: eq-display-02 / B -> FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md"}}
+{"_list": "notes", "_entry": {"at": "20:12", "text": "attempt 2 on 00_page_count -> error"}}
