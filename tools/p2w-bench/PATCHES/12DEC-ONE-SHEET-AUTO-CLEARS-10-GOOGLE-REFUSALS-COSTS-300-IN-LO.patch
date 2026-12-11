@@ -1,0 +1,47 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index ff506bae0..3a85cd885 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -261,8 +261,27 @@ public final class DocxWriter {
+             Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));
+     /** Paragraphs whose auto remainder had to be floored at zero: leading tighter than 1.15 em. */
+     private static int autoFloorHits = 0;
+-    private static boolean autoFlowLines() { return LINE_MODE != 0; }
+-    private static boolean autoCellBoxes() { return LINE_MODE == 2; }
++    /**
++     * TRUE FOR THE WHOLE OF A ONE-SHEET DOCUMENT - the construct that clears the page-count refusals.
++     *
++     * <p>MEASURED 12 DEC, THROUGH DRIVE, ON ALL 23 GOOGLE REFUSALS: {@code -Dp2w.lineRule=auto}
++     * (flow AND cells) cleared 10 of them outright, left 9 unchanged, and made the 3 MULTI-SHEET
++     * documents WORSE (041122 12->14, Account_Opening_Form_Fillable 12->14, Prakashan 13->19
++     * pages). Every one of the 10 wins is a single-sheet source, and the 3 losses are the only
++     * multi-sheet ones in the set. The reason is structural: a one-sheet source has no hard page
++     * break for the shortened pitch to displace, and a multi-sheet one has nothing but.
++     *
++     * <p>So the construct is scoped by a property of the SOURCE - it has one page - and not by a
++     * document name, a row, or a system property. {@code -Dp2w.lineRule} still overrides it in
++     * both directions for a measurement run.
++     *
++     * <p>Reset at the top of {@link #documentXml} for every document: corpus-slice converts the
++     * whole corpus in ONE JVM, so a static left standing would leak one document's scope into the
++     * next.
++     */
++    private static boolean ONE_SHEET_AUTO = false;
++    private static boolean autoFlowLines() { return LINE_MODE != 0 || ONE_SHEET_AUTO; }
++    private static boolean autoCellBoxes() { return LINE_MODE == 2 || ONE_SHEET_AUTO; }
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
+@@ -1692,6 +1711,12 @@ public final class DocxWriter {
+     // ------------------------------------------------------------------ document
+ 
+     private static String documentXml(PdfToWord.Result result, Ctx ctx) {
++        // THE SCOPE OF THE AUTO LINE BOX IS THE SOURCE'S SHEET COUNT, AND IT IS SET HERE, ONCE.
++        // See ONE_SHEET_AUTO. A single-sheet source is the only place the construct was measured to
++        // clear a Google refusal (10 of 10 wins) and the only place it was measured not to add a
++        // page (the 3 multi-sheet documents all did). Set before anything is written so the
++        // measuring pass and the written pass see the same engine.
++        ONE_SHEET_AUTO = result != null && result.pages.size() == 1;
+         StringBuilder sb = new StringBuilder(1 << 18);
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>");
+         sb.append("<w:document xmlns:w=\"").append(NS_W).append("\" xmlns:r=\"").append(NS_R)
