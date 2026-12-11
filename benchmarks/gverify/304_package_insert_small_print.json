@@ -2,7 +2,7 @@
  "name": "304_package_insert_small_print",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-10T23:05:41",
+ "at": "2026-12-11T04:06:38",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -236,6 +236,6 @@
    }
   ]
  },
- "engine": "689aeca8027c0078",
- "checks": "410325-1796943504"
+ "engine": "1ddd512a220023de",
+ "checks": "410325-1796961498"
 }
