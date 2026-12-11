@@ -18,8 +18,10 @@
       }
     ]
   },
-  "fixer_engine_at_claim": "f0121d29d",
-  "fixer_last_beat": 1796960039.7435548,
+  "fixer_doing": "relay: re-measuring LO leg on current engine (244)",
+  "fixer_doing_since": 1796962072.9806283,
+  "fixer_engine_at_claim": "a0c4ca550",
+  "fixer_last_beat": 1796962072.9806287,
   "fixer_started": 1796960820.154877,
   "history": [
     {
