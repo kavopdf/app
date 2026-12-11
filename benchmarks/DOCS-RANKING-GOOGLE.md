@@ -6,10 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     209
-    not scored (page count)  21
-    on another engine        1   <- their verdict is not this engine's
-    engine                   077d6e8750ab51e4
+    failing at least one     203
+    not scored (page count)  28
+    engine                   689aeca8027c0078
 
 ## Distance to clean
 
@@ -23,15 +22,12 @@ A document with one check left is finished outright by one class fix. This is th
 | 4 | 21 |
 | 5 | 21 |
 | 6 | 10 |
-| 7 | 7 |
-| 8 | 10 |
-| 9 | 8 |
+| 7 | 8 |
+| 8 | 8 |
+| 9 | 7 |
 | 10 | 3 |
 | 11 | 2 |
 | 12 | 2 |
-| 13 | 1 |
-| 22 | 2 |
-| 24 | 1 |
 
 ## Every failing document, cheapest first
 
@@ -211,6 +207,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `script-bengali-02` | **6** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `script-telugu-03` | **6** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `47_margins` |
 | `04_stamp_180deg_upside_down` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `35_rotation`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `07_stamp_over_table` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `35_rotation`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor` |
 | `14_stamp_chars_positioned_td` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `383_api_docs_page` | **7** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `400_comic_page_speech_bubbles` | **7** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
@@ -221,16 +218,13 @@ A document with one check left is finished outright by one class fix. This is th
 | `08_two_overlapping_stamps` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
 | `13_stamp_non_english` | **8** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `35_rotation`, `45_char_accuracy`, `59_shape_anchor` |
 | `78_mixed_english_devanagari_line` | **8** | `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
-| `80_gstin_pan_cin_ifsc_table` | **8** | `01_page_count`, `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `55_orientation_mix` |
 | `academic-paper-ieee-2col-abstract` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `26_text_overlap`, `44_header_footer`, `45_char_accuracy`, `47_margins` |
 | `magazine-2col-pullquote-spanning` | **8** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `60_text_column_right_edge` |
-| `newspaper-2col-fullwidth-headline` | **8** | `01_page_count`, `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `32_stroke_lines`, `39_image_position`, `55_orientation_mix` |
 | `script-kannada-05` | **8** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
 | `script-tamil-01` | **8** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `47_margins`, `53_embedded_faces`, `60_text_column_right_edge` |
 | `15_stamp_on_scanned_page` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `31_pages_lost_their_text`, `35_rotation`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `305_vaccination_certificate` | **9** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34b_span_colour_match`, `34c_span_weight_match`, `43_within_10pt_x`, `45_char_accuracy` |
 | `331_pid_diagram` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `59_shape_anchor` |
-| `401_trifold_brochure` | **9** | `01_page_count`, `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `45_char_accuracy`, `55_orientation_mix`, `60_text_column_right_edge` |
 | `65_two_col_full_width_figure_caption` | **9** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `eq-fraction-03` | **9** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `36_underline_rules`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `policy-2col-spanning-section-heading` | **9** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
@@ -242,10 +236,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `eq-mixed-06` | **11** | `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `26_text_overlap`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
 | `318_court_summons_form` | **12** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34b_span_colour_match`, `34c_span_weight_match`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `eq-integral-04` | **12** | `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
-| `eq-matrix-05` | **13** | `01_page_count`, `04_chars_missing`, `05_chars_extra`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `34c_span_weight_match`, `38_list_markers`, `43_within_10pt_x`, `45_char_accuracy`, `47_margins`, `55_orientation_mix`, `60_text_column_right_edge` |
-| `041122-Account_Opening_Form` | **22** | `01_page_count`, `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `14_filled_shapes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `34a_span_size_match`, `37_super_subscript`, `38_list_markers`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `55_orientation_mix`, `59_shape_anchor`, `60_text_column_right_edge`, `62_table_columns`, `65_table_span_down`, `66_table_cell_width` |
-| `Prakashan_Print_Fidelity_Handbook` | **22** | `01_page_count`, `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `25_invisible_text`, `31_pages_lost_their_text`, `32_stroke_lines`, `37_super_subscript`, `38_list_markers`, `39_image_position`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `52_outline`, `53_embedded_faces`, `55_orientation_mix`, `59_shape_anchor`, `60_text_column_right_edge` |
-| `Account_Opening_Form_Fillable_filled` | **24** | `01_page_count`, `04_chars_missing`, `05_chars_extra`, `10_font_sizes`, `14_filled_shapes`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `32_stroke_lines`, `34a_span_size_match`, `37_super_subscript`, `38_list_markers`, `43_within_10pt_x`, `44_header_footer`, `45_char_accuracy`, `47_margins`, `51_field_values`, `55_orientation_mix`, `59_shape_anchor`, `60_text_column_right_edge`, `62_table_columns`, `63_table_rows`, `65_table_span_down`, `66_table_cell_width` |
 
 ## Clean
 
@@ -271,6 +261,7 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 
 | document |
 |---|
+| `041122-Account_Opening_Form` |
 | `300_prescription_rx` |
 | `301_lab_report_panel` |
 | `320_balance_sheet_statutory` |
@@ -281,21 +272,21 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `363_warranty_card` |
 | `370_offer_letter` |
 | `390_wide_data_appendix` |
+| `401_trifold_brochure` |
 | `406_passport_mrz_page` |
 | `52_one_cm_margin_wide_body` |
 | `59_landscape_mixed_portrait` |
 | `77_arabic_rtl_document` |
+| `80_gstin_pan_cin_ifsc_table` |
+| `Account_Opening_Form_Fillable_filled` |
 | `bus-timetable-station-left-times-right` |
+| `eq-matrix-05` |
 | `itr-computation-with-slab-table` |
 | `newsletter-3col-header-footer` |
+| `newspaper-2col-fullwidth-headline` |
 | `payslip-label-left-amount-right` |
+| `Prakashan_Print_Fidelity_Handbook` |
 | `price-list-2col-dense-right-aligned` |
 | `price-list-right-aligned-amounts` |
 | `script-devanagari-heavy-08` |
-
-## On another engine — do not read as this engine's
-
-| document | engine |
-|---|---|
-| `07_stamp_over_table` | `689aeca8027c0078` |
 
