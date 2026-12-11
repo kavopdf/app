@@ -27,6 +27,25 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **11 DEC 06:57 — ONE ROUTE ON THIS CLASS IS NOW CLOSED BY MEASUREMENT. DO NOT RE-ATTEMPT IT.**
+>
+> 19 of the 28 Google page-count refusals carry a tab separator run with no `w:rPr`
+> (`<w:r><w:t xml:space="preserve"> </w:t><w:tab/></w:r>`). It takes `docDefaults` Calibri `sz=22`
+> and Google lays that line at 1.18 x 11 pt instead of 1.18 x the row's size. Sizing the run fixes the
+> height and moves the space's advance - which is the four documents' x checks of 10 Dec. The
+> decoupling was tried and **refuted before a Drive round trip**: `w:spacing` in `w:rPr` is ignored by
+> Google, measured in `FINDINGS/GOOGLE-IGNORES-CHARACTER-WIDTH-2424.md` (`<w:spacing w:val="19"/>`
+> gives a mean long-line width of 380.1 pt, identical to no spacing at all), and the Google-safe
+> detector refuses it. The advance and the line box are the same number and no Google-honoured
+> control separates them. Full proof, all three routes and their measurements:
+> `FINDINGS/THE-TAB-RUN-CANNOT-BE-DECOUPLED-11DEC-fixer.md`. **Spend the next attempt on the 9
+> refusals that carry no tab run at all** - several of them (`344_customs_declaration`,
+> `360_restaurant_menu`, `370_offer_letter`, `401_trifold_brochure`, `406_passport_mrz_page`,
+> `52_one_cm_margin_wide_body`, `80_gstin_pan_cin_ifsc_table`, `script-devanagari-heavy-08`,
+> `eq-matrix-05`) carry zero `w:lineRule="auto"` paragraphs, so the engine's own Google-height model
+> says the page fits while Google answers with two sheets. A model that under-counts can be made
+> truthful; a construct that cannot be honoured cannot be fixed.
+>
 > **CORRECTED AGAIN 08 DEC 20:20 — THE SECTION BELOW IS STALE IN TWO WAYS, AND BOTH WOULD COST A RUN.**
 >
 > **1. `6fc88ecea` DID NOT STAY LANDED. IT WAS REVERTED AT 11:24 THE SAME DAY, AT `7fe79a039`.** The
