@@ -1,4 +1,7 @@
 {
+  "baseline_doing": "corpus-slice: 16 of 16 converted",
+  "baseline_doing_since": 1796960807.6811535,
+  "baseline_last_beat": 1796960807.681154,
   "baseline_started": 1796960277.536466,
   "classifier_started": 0,
   "fixer": {
@@ -19,7 +22,7 @@
   },
   "fixer_engine_at_claim": "f0121d29d",
   "fixer_last_beat": 1796960039.7435548,
-  "fixer_started": 0,
+  "fixer_started": 1796960820.154877,
   "history": [
     {
       "at": "2026-12-04 22:08",
