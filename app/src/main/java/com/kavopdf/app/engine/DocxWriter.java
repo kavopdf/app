@@ -849,6 +849,27 @@ public final class DocxWriter {
         return true;
     }
 
+    /**
+     * How many {@code <w:tbl>} elements are open at {@code at} in {@code xml}.
+     *
+     * <p>The shave rules must never move a w:before that belongs to a CELL. The test they used was
+     * {@code at < lastIndexOf("</w:tbl>")}, which is only right when the page's last table is also
+     * the table the w:before sits in: on a page with TWO tables the last {@code </w:tbl>} is the
+     * second table's, so a w:before inside the FIRST one reads as "before the last table" and was
+     * shaved. Measured 11 Dec on 76_devanagari_table and script-devanagari-heavy-08 - both pages
+     * that end in a table - the shave landed on a cell and their LibreOffice share5 went 12.47 ->
+     * 63.28 and 1.69 -> 93.31. Nesting is counted, so a table inside a cell is still "inside".
+     */
+    private static int tableDepthAt(CharSequence xml, int at) {
+        int depth = 0, i = 0;
+        while (i < at) {
+            if (startsWith(xml, "<w:tbl>", i)) { depth++; i += 7; }
+            else if (startsWith(xml, "</w:tbl>", i)) { if (depth > 0) depth--; i += 8; }
+            else i++;
+        }
+        return depth;
+    }
+
     /** One twip value as the page will really write it, through the squeeze factor. */
     /**
      * Give the growth Google adds above a page's last row back out of that row.
@@ -931,9 +952,8 @@ public final class DocxWriter {
         // giving up a footer's gap. Measured 10 Dec on 76_devanagari_table and
         // script-devanagari-heavy-08: both end in a table, both went from a share5 of 8.10 and
         // 1.69 to 63.28 and 93.31 when the shave landed on a cell.
-        int tbl = pg.lastIndexOf("</w:tbl>");
-        if (tbl >= 0 && at < tbl) return 0;
         if (at < 0 || val <= 0) return 0;
+        if (tableDepthAt(pg, at) > 0) return 0;
         int give = Math.min(val, wantTw);
         pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - give));
         return give;
@@ -964,8 +984,7 @@ public final class DocxWriter {
         if (starts.size() < 2) return 0;
         int at = starts.get(starts.size() - 2);
         int val = vals.get(vals.size() - 2);
-        int tbl = pg.lastIndexOf("</w:tbl>");
-        if (tbl >= 0 && at < tbl) return 0;
+        if (tableDepthAt(pg, at) > 0) return 0;
         if (val < wantTw) return 0;
         pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
         return wantTw;
