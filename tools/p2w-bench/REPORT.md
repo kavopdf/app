@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 19:14 → running IST · 13 min**
+**11 Dec 2026 · slot 19:14 → running IST · 15 min**
 
 
 ## Clean count
@@ -59,7 +59,7 @@
 
 | | |
 |:--|:--|
-| Measured | **10 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -74,12 +74,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 19:14 → running · 13 min |
+| Slot window | 19:14 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 47 |
 | Longest silence | **7.2 min** — from 19:17:11, after `corpus-slice: 16 of 16 converted` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **7 min of 13 = 55%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **7 min of 14 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -87,9 +87,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#########` |
 | build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

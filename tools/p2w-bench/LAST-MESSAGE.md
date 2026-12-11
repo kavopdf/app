@@ -57,6 +57,21 @@ The class therefore has to be paid by **row height or the number of lines**. `pe
 the same from the other side: `370_offer_letter`'s table is laid 1.37× taller in Google, and the writer
 never writes `w:tcMar` at all (read this run: `w:tblCellMar` zeroed, `w:tcMar` zero occurrences).
 
+## Two more measurements, taken after the arm was refused
+
+**The surplus sheet carries ONE line, not a page.** Live Drive round trip on the tree build
+(`GOOGLEDRIVE_CREATE_FILE` → `EXPORT_GOOGLE_WORKSPACE_FILE`, engine `318146e030145fdf`) on
+`370_offer_letter`: page 1 holds 29 text blocks and ends at **y = 839.4 of 841.9**, page 2 holds
+**one block** at y = 75.3. The document overflows by about **10 pt** — so every arm in the line-box
+family was paying a page-sized debt against a one-line bill, and the LibreOffice leg was charged for
+all of it.
+
+**Per-cell `w:tcMar` is inert in Google.** The writer never emits `w:tcMar` (only `w:tblCellMar` = 0 at
+table level), so Google was suspected of adding its own cell padding. Injecting `w:tcMar` top/left/
+bottom/right = 0 into all 16 cells of `370_offer_letter`'s build leaves the document **unchanged**:
+LibreOffice 8.58 → 8.57, Google still 2 pages, 29 blocks + 1. The cell-margin family is now measured
+from both attributes and both are dead.
+
 ## Rows and attempts
 
 8 attempts recorded with `skip.py --attempt`, one per page-count row this arm touched, each carrying the
@@ -84,6 +99,7 @@ cannot be closed.
 | Moved but still open | **28** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
 ## What landed
 
 **One commit: `fe7599d1f`** — the finding above, the refused patch, and a tool fix:
@@ -107,9 +123,11 @@ gate pass without proof.
 ## What remains
 
 * Google **26** refusals, LibreOffice **8**. Both must reach zero before Stage B.
-* The next arm, on the evidence this run adds: **cell margins and row heights** — `w:tcMar` is never
-  written, and `370_offer_letter`'s table is laid 1.37× taller in Google. Do not rebuild any of the four
-  line-box arms.
+* The next arm, on the evidence this run adds: **`fitPage`/`fitreserve` deciding where the last line
+  goes using the height Google will really lay** — the debt is ~10 pt on a full page, not a page, and
+  the last gap is where one line of it can be given back before it is written. Do not rebuild any of
+  the four line-box arms, and do not spend another round trip on cell margins: `w:tblCellMar` is
+  already zero and `w:tcMar` is measured inert.
 * `pending.py` (252) is untouched, correctly: Stage A does not allow it.
 
 ## How long the run took
@@ -122,7 +140,7 @@ engine builds and per-document conversions for the arm, and 5 were the full-corp
 
 | | |
 |:--|:--|
-| Measured | **10 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -133,12 +151,12 @@ engine builds and per-document conversions for the arm, and 5 were the full-corp
 
 | | |
 |:--|:--|
-| Slot window | 19:14 → running · 13 min |
+| Slot window | 19:14 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 47 |
 | Longest silence | **7.2 min** — from 19:17:11, after `corpus-slice: 16 of 16 converted` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **7 min of 13 = 55%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **7 min of 14 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -146,6 +164,7 @@ engine builds and per-document conversions for the arm, and 5 were the full-corp
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#########` |
 | build - compiling the engine | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `###########` |
+
