@@ -118,3 +118,34 @@ extra: `_txt_state()["current"]` is False because RANKING-TXT.csv has no diff, s
 (02:28 UTC) cannot pass the engine directory's (03:48 UTC); and `superseded` also requires zero
 failing documents while 11 checks genuinely fail - that is the fixer's queue, not a stale table.
 Released with `--force`. No docx-side table, no CENSUS, no `app/` touched.
+
+## 11 Dec 09:1x IST - baseline, eighth `.txt` refresh in `fix`: scores reproduced, release forced
+
+Phase `fix`, `health.py` read the .txt row `moving` (`current: false`, engine moved 0.4 h before the
+run), so BASELINE-BRIEF.md section 0 applied. The tree arrived with an uncommitted `TIMELINE.jsonl`,
+and `--claim-baseline` refused twice with "the claim never reached origin": the first attempt left a
+`claim: baseline takes the slot` commit that never pushed, and the retry then died mid-rebase with
+`ROUND.json` holding conflict markers - so the next `round.py` call could not parse its own state
+file (`JSONDecodeError` at line 20). Cleared with `git rebase --abort` and `git reset --hard
+origin/main` after confirming `origin/main:ROUND.json` said `baseline_started: 0` (no rival run held
+the slot), then the claim landed at 09:08.
+
+`p2w.py --validate` printed GATE PASS (14/14). The pod had already built the corpus, and three
+`--budget 250` passes took the measurement to 243 of 243 (1 exempt) and published `RANKING.csv`.
+`restamp_txt.py --run` re-scored all 244 in 12 s, `--report` said `0 newly clean, 0 newly failing,
+244 unchanged`, and `--apply` wrote `RANKING-TXT.csv` (244 rows, 233 clean, 11 failing, 0 not
+measured) plus `STATE-TXT.json` on engine `d4a98ed8996f9fa1`, instrument `48cac55d97742147`.
+Committed the .txt evidence only (`195439bd8`); no docx table, no CENSUS, no `app/`.
+
+One instrument defect seen twice this run and worth naming: `p2w.py` resolves its own bench
+directory as `dirname(HERE)/tools/p2w-bench`, so the documented `cp benchmarks/p2w.py /scratch/work/`
+workflow makes `import regress` raise `ModuleNotFoundError` and the corpus stamp is never written by
+`p2w.py` (`corpus-convert.py` wrote it instead, so the table published). Not patched here - an
+instrument change that decides whether a stamp is written needs its own verification, and this was
+not a measure phase.
+
+`--release-baseline` refused with "the .txt table is moving and not current" although the refresh was
+done and committed: `_txt_state()["current"]` is False because `RANKING-TXT.csv` has no diff to
+commit, so its commit date cannot pass the engine directory's, and `superseded` also requires zero
+failing documents while 11 checks genuinely fail. That is the fixer's queue, not a stale table.
+Released with `--force`, as the refusal text itself instructs.
