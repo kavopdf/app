@@ -3782,3 +3782,34 @@ tree as a regression against a result from an older engine. Landed by the route 
 (`fd52b32025558764`) that returns 4 failing checks; or the engine change `656a096d9` reverted and the
 document returning to 4 without a re-measure. Until then the rise is unattributed between the engine
 change and Google's import, and the fixer owns it.
+
+## 12 Dec 00:01 IST — watchdog: nothing stopped; the .txt row is still gated, and this run has no cron tool
+
+Health, read at 18:31 UTC: measure-google done, matrix done, classify moving, fix moving with attempts
+in the last three hours, txt moving with the .txt table on the engine in the tree. `health.py --stalled`
+prints "nothing is stopped". The fixer claimed the slot at 18:29 UTC and `status.py` reads WORKING with a
+beacon inside the claim window, so there was no dead run to release and `round.py --release-fixer --force`
+was not run. The phase is fix, not done, so `round.py --reopen` was not run either - it would refuse, and
+a refusal is not evidence.
+
+**The .txt row, flat at 11 for a fourth consecutive dated row (08, 09, 10, 11 Dec).** Re-verified this
+pass rather than trusted from the last one: `gverify.py --report` still records page-count refusals above
+zero on the engine in the tree, so OWNERSHIP.md's order still restricts the fixer to the page-count row,
+and `classpick.py` still refuses to pick a new class while pending rows remain (it named 56 of them). The
+decision recorded at 12:08 stands and nothing this pass overturns it: the class is not parked,
+`classpick.py --exhaust` was not run, and the approach that would replace the refuted PdfToWord.Result
+weld remains the weld performed inside TxtWriter.java alone, leaving the .docx emission path untouched.
+
+**What would overturn it.** A health row reading stopped at its threshold; a beacon older than the claim
+window with the slot free; page-count refusals reaching zero while .txt failing stays at 11; or a fixer
+run that records attempts and no keeps for a whole claim window with the tree green.
+
+**Instrument.** `health.py` flagged the documents table stale; `docs-rank.py` was run and the table now
+passes its own `--check`. Rebuilt from benchmarks/gverify/*.json only, nothing hand-edited.
+
+**This watchdog has no cron tool**, so a paused or zombie cron cannot be moved by automation from this
+run. The exact calls it would have made are `cron(action="list")`, and for a wedged run
+`cron(action="delete", cron_id="<id>")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`, with HEALTH-BRIEF's table updated afterwards because the id changes. That is a missing
+tool, not a decision waiting on a person. Nothing was stopped this pass, so nothing was lost, and both
+fixer crons - the :50 fixer and its :10 relay, which share one slot - were left in place.
