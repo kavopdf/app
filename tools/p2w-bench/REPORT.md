@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-11 14:55
+# Fixer report - 2026-12-11 16:00
 
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 14:55 → running IST · 47 min**
+**11 Dec 2026 · slot 16:00 → running IST · 1h 30m**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - kept change: 2 code commit(s) in this window, first: Revert "engine: the auto line box is scoped to t vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **39** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.99%** — mean 6.71 → 14.77 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -38,14 +38,83 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 14:55 | **kept** | 1/244 | CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot abso |
-| 15:39 | **reverted** | 3/None | Google charges w:before + 1.18em per flow line and ignores the hairline w:line=13; the engine writes before=pitch assuming a 0.069em box, so every line is ~11.7 pt too tall in Google. Rewriting the 3 |
-
 ## Why nothing moved, in this run's own words
+
+> # Why no document became clean in this run
+>
+> Stage A, and the row was a `[page-count]` row. Google refuses 26 of 244 and passes every check
+> offered on 13; LibreOffice refuses 8 and passes every check offered on 64 of 218. Both counts are
+> unchanged at the end of the run, and this file is the diagnosis of why.
+>
+> ## The one thing this run landed, and why it is the precondition for everything else
+>
+> `7a85a97b3`: the conversion flags are now part of the engine fingerprint. `engine_fingerprint()`
+> hashed the `.java` sources and nothing else, so a corpus converted with
+> `P2W_PROPS="-Dp2w.lineRule=autoflow"` stamped its rows `318146e030145fdf` - the id of the default
+> build - and `corpus-convert.py:engine_sources()` keyed the `.docx` cache on the same quantity, so the
+> cache read WARM after a flag change and `--ensure` did nothing. This is blocker 2 of the 11 Dec relay
+> finding. It is closed, and no table was invalidated: the default build keeps `318146e030145fdf` and
+> `d4a98ed8996f9fa1`, verified; with the flag both tools agree on `06aea136616fe89b`, verified.
+>
+> ## The attempt: three engine changes, all measured, all refused
+>
+> **1. The flag corpus-wide.** Verified the relay's construct independently first - a separate agent,
+> given only the claim, rebuilt it through Drive from the default build's bytes: `370_offer_letter`
+> 2 Google pages -> 1, 159 of 159 words, last ink 838.9 -> 619.8. The claim is real. Then converted all
+> 244 with `-Dp2w.lineRule=autoflow` and scored every one in LibreOffice against `RANKING.csv`:
+> **same 235, better 2, worse 6**. The six are exactly the Indian-script documents, every one passing
+> today: `script-devanagari-heavy-08` 1.69 -> 93.31, `script-mixed-indian-07` 6.39 -> 79.31,
+> `script-kannada-05` 8.47 -> 75.49, `script-telugu-03` 3.67 -> 65.27, `script-malayalam-06`
+> 5.29 -> 60.32, `script-gujarati-04` 0.01 -> 8.85 - `text_recall` 100.0 and the page count unchanged
+> on all six, so every line is displaced, nothing is lost.
+>
+> **2. The number the box is missing.** `AUTO_LINE_EM` is 1.15 for every face, and the auto box IS the
+> reader's line height for the face it substitutes, so the error is `r_face - 1.15` per line.
+> Rewriting one damaged document's boxes at r = 1.15 / 1.35 / 1.55 / 1.75 gives `median_pt`
+> 11.04 / 7.68 / **1.44** / 6.24 - a clean minimum at 1.55, which is `(1150+400)/1000`, the line height
+> NotoSerifDevanagari declares. Supplying that from the PDF's font descriptor was then built and
+> measured on the full corpus: **113 worse, 51 better, 79 same**, with `w:before` going UP (43 -> 71
+> twips) because Helvetica declares 0.925 and the renderer does not lay 0.925 for it. The number needed
+> is the **substitute** face's line height, not the source face's. Reverted.
+>
+> **3. Scoping the construct to the faces the constant describes.** A pure win in LibreOffice:
+> `p2w.py --budget` measured all 243, `rank.py` published it, `regress.py --check` passed - **rows 244,
+> same 239, better 4, worse 0** - and **two LO refusals cleared** (`script-tamil-01` 75.64 -> 4.26,
+> `78_mixed_english_devanagari_line` 68.11 -> 50.36, both 2 pages -> 1). Then Google, through Drive, on
+> the three documents it touched that had a clean Google verdict: `40_devanagari_shaping_font`
+> (ok, 42/42) -> **2 pages**, `78_mixed_english_devanagari_line` (ok, 34/42) -> **2 pages**,
+> `script-tamil-01` (ok, 39/42) -> **2 pages**. An `ok` status in `benchmarks/gverify` is proof Google
+> rendered one page, because `verify_google.py` refuses a page-count mismatch before it scores.
+> **Three documents clean in Google became refused.** Google is primary, so it is not a fix:
+> `9f299c3cd` reverted by `d54dcf12b`, corpus rebuilt and verified byte-identical, 244 of 244.
+>
+> ## The reason, which is the most useful thing this run produced
+>
+> **LibreOffice is not a sufficient gate for this class, and the two renderers pull in opposite
+> directions on these exact documents.** The scoped auto box is what made those three pages fit in
+> Google: the writer charges the page for Google's 1.18 em box and compensates (`googleExtraTw`,
+> `shaveToFit`). Take the box away and the page no longer fits Google's charge, while LibreOffice,
+> which honours `lineRule="exact"`, is happier without it. `regress.py --check` reads the LibreOffice
+> table and cannot see it - the gate printed PASS on a change that refused three documents on the
+> renderer the user actually opens.
+>
+> So the next run must not start from the LibreOffice table for `[page-count]`. Measure Google first on
+> the candidate construct, then LibreOffice. Every Google-side measurement of the auto construct this
+> run and the relay made is positive (4 of 4 documents, 2 pages -> 1); every LibreOffice-side
+> measurement of the same construct is negative for the Indic documents. The lever the finding names is
+> `calibrate.py` - it already measures the substitute faces' line heights - and then keying the box on
+> the **written** face name.
+>
+> ## Two defects found that are not this class
+>
+> * `bash tools/p2w-bench/txt-gate/regress-txt-gate.sh` **fails on a pristine `git clone --depth 1` of
+>   `main`** (`[t08] population 10 -> 8`, `checkbox-acroform-08`). A gate that fails on every commit is
+>   a gate nobody reads.
+> * There are **two `FINDINGS/` directories** - root `FINDINGS/` (453 files) and
+>   `tools/p2w-bench/FINDINGS/` (838) - and they are not the same set. `FIXER-BRIEF.md` points at the
+>   root one; this run wrote there. One of them should be the record.
+
+### The run before this one said
 
 > # Why no document became clean in this run
 >
@@ -53,9 +122,9 @@
 >
 > `gverify.py --report` at the start of this run:
 >
->     1 verified | 0 pass every check offered | 1 fail at least one | 0 refused (page count)
->     on the engine in the tree (318146e030145fdf): google 1 of 1, libreoffice 0 of 244
->     243 record(s) in the store are on an older engine and are queued for re-measure
+> 1 verified | 0 pass every check offered | 1 fail at least one | 0 refused (page count)
+> on the engine in the tree (318146e030145fdf): google 1 of 1, libreoffice 0 of 244
+> 243 record(s) in the store are on an older engine and are queued for re-measure
 >
 > The engine moved at 09:25 (`a461ea39e`) and the store did not. So "Google refused 25" was a number
 > about code that is not in the tree, "13 clean" was a number about code that is not in the tree, and
@@ -69,8 +138,8 @@
 >
 > ## What the truthful table then said
 >
->     Google       : 13 of 218 pairs pass every check, 26 of 244 refused
->     LibreOffice  : 64 of 218 pairs pass every check,  8 of 244 refused
+> Google       : 13 of 218 pairs pass every check, 26 of 244 refused
+> LibreOffice  : 64 of 218 pairs pass every check,  8 of 244 refused
 >
 > Both above zero, so Stage A, and the only row is `[page-count]`.
 >
@@ -82,13 +151,12 @@
 >
 > 1. the google-safe gate refuses the construct corpus-wide, and it is right to ask for evidence first;
 > 2. `engine_fingerprint` cannot see `-D` flags, so a corpus converted with the flag would stamp its
->    rows as the default engine - a measurement that lies about which code produced it.
+> rows as the default engine - a measurement that lies about which code produced it.
 >
 > Landing the construct without fixing (2) would have replaced one stale table with another. That is
 > the same defect this run spent its slot removing, so the fix waits for the fingerprint.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -227,14 +295,16 @@
 > Accounts share 20% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 64% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 23% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **25 min ago** |
+| Measured | **2.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -249,12 +319,12 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 14:55 → running · 47 min |
+| Slot window | 16:00 → running · 1h 30m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Longest silence | **40.0 min** — from 14:55:32, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **45 min of 46 = 99%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 157 |
+| Longest silence | **37.8 min** — from 16:31:19, after `corpus-slice: 16 of 16 converted` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **79 min of 90 = 88%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -262,10 +332,8 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `###################` |
-| record - attempt, handoff, class rows | **2 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 28m** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -278,7 +346,7 @@ Accounts share 16% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 251 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 254 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
