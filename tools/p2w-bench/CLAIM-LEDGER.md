@@ -677,3 +677,20 @@ would have sent a fix at the wrong thing.
 Three PASS documents disagree with the order question (`admit-card`, `bank-statement-horizontal-rules-only`,
 `boq-tender-bill-of-quantities`). On the bank statement the row count differs 38 against 57, so the
 sequence share is measuring the tab-join count bug rather than the page. Recorded, not fixed here.
+
+### 11 Dec 18:13, the :10 relay - claimed, then stood down, and why
+
+The :50 run claimed at 17:59 and beat at 18:03 (`fixer_last_beat` 1796992409.29, "corpus-slice: 16
+of 16 converted"). At 18:13 - ten minutes inside the 45-minute window - the relay's `--claim-fixer`
+printed `fixer claimed at 18:13 (on origin)`. It was handed a slot a live run was holding.
+
+The cause is `claim()`'s "is this claim mine?" test, which read `RUN.json`'s `started_ts`. `claim()`
+pushes its own `RUN.json`, so origin's copy always carries the PREVIOUS run's claim stamp; a fresh
+sandbox's `git checkout -- tools/p2w-bench/` brings that file in, the stamp equals the claim on
+origin by construction, and the test concludes "mine". Fixed this run with a sandbox-local marker
+file (`round._own_claim_stamp`, `/tmp/p2w-own-claim-<slot>.json`) and a test case that fails on the
+old code. See `FINDINGS/claim-own-marker-STOLEN-SLOT-11DEC-relay.md`.
+
+This run did no document work: it restored `fixer_started` to 1796992175.30 and `RUN.json` to the
+:50 run's record, so the slot reads as what it is - the :50 run's, last beat 18:03 - and left it
+alone. No document was measured, no class was taken, no attempt was made.

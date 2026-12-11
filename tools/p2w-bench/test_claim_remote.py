@@ -16,20 +16,36 @@ THE BUG THIS PINS
   A second, quieter half: the old code printed "claimed at HH:MM" after a REJECTED push, so a run
   believed it held a slot the other fixer could not see. Two runs then edit the engine at once.
 
+THE SECOND BUG THIS PINS - 11 DEC, THE OTHER DIRECTION
+  "Is this stamp mine?" was answered from RUN.json's `started_ts`. RUN.json is committed and pushed
+  with the claim, so a FRESH sandbox reads the PREVIOUS run's RUN.json, whose `started_ts` equals
+  the claim on origin by construction, and concludes "that is my own claim" - freeing a slot a live
+  run holds. Measured 11 Dec 18:13 IST: the :50 run claimed at 17:59 and beat at 18:03
+  ("corpus-slice: 16 of 16 converted"), 10 minutes inside the 45-minute window, and the :10 relay's
+  --claim-fixer printed "fixer claimed at 18:13 (on origin)". It took a live slot.
+
+  The witness is now a marker file in THIS sandbox (round._own_claim_stamp), written by claim() when
+  it wins the slot, and P2W_OWN_CLAIM_DIR lets this test drive it in a temp directory.
+
 WHAT IS ASSERTED
-  1. a rival claim on origin, recent      -> stands down (return 1)
-  2. NO claim on origin, our own local    -> claims (return 0), and the claim is re-pushed
-     claim is fresh (the bug)
-  3. a rival claim on origin that is stale -> claims (return 0)
-  4. origin equals the claim we just wrote -> claims (return 0); it is ours, not a rival's
-  5. the claim never reaches origin        -> stands down (return 1), never "claimed at"
+  1. a rival claim on origin, recent            -> stands down (return 1)
+  2. no claim on origin, our own fresh claim    -> claims (return 0), and the claim is re-pushed
+     in this sandbox's own file (the 24 Nov bug)
+  3. a rival claim on origin that is stale      -> claims (return 0)
+  4. origin equals the claim we just wrote      -> claims (return 0); it is ours, not a rival's
+  5. the claim never reaches origin             -> stands down (return 1), never "claimed at"
+  6. fresh sandbox, live rival, RUN.json whose  -> stands down (return 1). The 11 Dec bug: the
+     started_ts equals the rival's claim           previous run's RUN.json is on origin and proves
+                                                   nothing about who is home.
 
 Run: python3 tools/p2w-bench/test_claim_remote.py
 """
 import importlib.util
 import json
 import os
+import shutil
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,7 +70,13 @@ class Fake:
         if cmd.startswith("git fetch"):
             return 0, ""
         if "git push" in cmd:
-            return (0, "") if self.push_ok else (1, "! [rejected] main -> main (fetch first)")
+            if not self.push_ok:
+                return 1, "! [rejected] main -> main (fetch first)"
+            # A PUSH THAT LANDS PUTS OUR ROUND.json ON ORIGIN. The old fake left `remote` frozen, so
+            # the read-back after a successful push still saw the rival's value and every case that
+            # should have claimed reported "LOCAL ONLY".
+            self.remote = dict(self.local)
+            return 0, ""
         if "git pull" in cmd:
             return 0, ""
         return 0, ""
@@ -66,10 +88,19 @@ class Fake:
         self.local.update(s)
 
 
-def run_case(name, local, remote, push_ok, want, note=""):
+def run_case(name, local, remote, push_ok, want, note="", own=None, here=None):
+    """own: the stamp THIS sandbox claimed with (None = this sandbox never claimed)."""
+    tmp = tempfile.mkdtemp(prefix="p2w-claim-")
     f = Fake(local, remote, push_ok)
     orig = (round_mod.sh, round_mod.load, round_mod.save, round_mod.note,
-            round_mod._timeline, round_mod._run_record, round_mod._handoff)
+            round_mod._timeline, round_mod._run_record, round_mod._handoff,
+            round_mod.OWN_CLAIM_DIR, round_mod.HERE)
+    round_mod.OWN_CLAIM_DIR = tmp
+    if here is not None:
+        round_mod.HERE = here
+    if own:
+        with open(os.path.join(tmp, "p2w-own-claim-fixer.json"), "w", encoding="utf-8") as fh:
+            json.dump({"stamp": own}, fh)
     round_mod.sh = f.sh
     round_mod.load = f.load
     round_mod.save = f.save
@@ -81,7 +112,9 @@ def run_case(name, local, remote, push_ok, want, note=""):
         got = round_mod.claim("fixer")
     finally:
         (round_mod.sh, round_mod.load, round_mod.save, round_mod.note,
-         round_mod._timeline, round_mod._run_record, round_mod._handoff) = orig
+         round_mod._timeline, round_mod._run_record, round_mod._handoff,
+         round_mod.OWN_CLAIM_DIR, round_mod.HERE) = orig
+        shutil.rmtree(tmp, ignore_errors=True)
     ok = got == want
     print("  %-4s %-52s got %d want %d %s" % ("PASS" if ok else "FAIL", name, got, want, note))
     return ok
@@ -90,6 +123,7 @@ def run_case(name, local, remote, push_ok, want, note=""):
 def main():
     now = time.time()
     fresh = now - 120          # 2 minutes ago
+    fresh10 = now - 600        # 10 minutes ago - inside the 45-minute window
     stale = now - 60 * 60 * 6  # 6 hours ago
     ok = True
     print("claim reads origin, not its own working file:")
@@ -99,10 +133,10 @@ def main():
     ok &= run_case("rival claim on origin, 2 min old",
                    {"fixer_started": 0}, {"fixer_started": fresh}, True, 1)
 
-    # 2. THE BUG. No claim on origin at all; our own fresh claim is in the local file.
+    # 2. THE 24 NOV BUG. No claim on origin at all; our own fresh claim is in the local file.
     ok &= run_case("no claim on origin, our own fresh claim locally",
                    {"fixer_started": fresh}, {"fixer_started": 0}, True, 0,
-                   "(the 24 Nov stand-down)")
+                   "(the 24 Nov stand-down)", own=fresh)
 
     # 3. a rival that has gone stale
     ok &= run_case("stale rival claim on origin, 6 h old",
@@ -111,12 +145,25 @@ def main():
     # 4. origin already holds exactly what we wrote - it is ours
     ok &= run_case("origin equals the claim we just wrote",
                    {"fixer_started": fresh}, {"fixer_started": fresh}, True, 0,
-                   "(identical value = ours)")
+                   "(identical value = ours)", own=fresh)
 
     # 5. the claim never lands
     ok &= run_case("push refused and no rival - must not claim",
                    {"fixer_started": fresh}, {"fixer_started": 0}, False, 1,
                    "(a claim nobody can see is not a claim)")
+
+    # 6. THE 11 DEC BUG, the other direction. A fresh sandbox: origin holds a rival's claim ten
+    # minutes old, and origin's RUN.json - the previous run's, pushed with its claim - carries
+    # started_ts equal to that claim. That used to read as "my own claim" and free a live slot.
+    here = tempfile.mkdtemp(prefix="p2w-here-")
+    with open(os.path.join(here, "RUN.json"), "w", encoding="utf-8") as fh:
+        json.dump({"started_ts": fresh10, "started": "17:59", "attempts": 0}, fh)
+    live = {"fixer_started": fresh10, "fixer_last_beat": fresh10,
+            "fixer_doing": "corpus-slice: 16 of 16 converted"}
+    ok &= run_case("fresh sandbox, live rival 10 min old, rival RUN.json",
+                   dict(live), dict(live), True, 1,
+                   "(the 11 Dec stolen slot)", here=here)
+    shutil.rmtree(here, ignore_errors=True)
 
     print("\n  %s" % ("all cases agree" if ok else "FAILURES ABOVE - the claim is not fixed"))
     return 0 if ok else 1

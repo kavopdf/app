@@ -467,6 +467,52 @@ def _engine_diff_of_commit(commit, root):
         return ""
 
 
+# THE ONLY HONEST WITNESS THAT A CLAIM IS "OURS" IS THIS SANDBOX HAVING WRITTEN IT.
+#
+# claim() needs one question answered: "is the stamp I read back out of origin the one I put
+# there, or is it a rival's?" A run that re-enters its own claim (a retry in the same slot, a
+# second call after its own push landed) must not stand down from the slot it is holding.
+#
+# It used to answer that from RUN.json's `started_ts`: claim() resets RUN.json, so a run's own
+# RUN.json carries the stamp it claimed with. But a FRESH sandbox reads the PREVIOUS run's RUN.json
+# out of git - and the previous run pushed its RUN.json as part of its claim - so the fresh run
+# found `started_ts == the claim on origin` and concluded "that is my own claim". It then zeroed
+# the slot and worked beside a live run. The file is on the shared branch; it cannot tell one
+# sandbox from another.
+#
+# Measured 11 Dec 18:13 IST, this exact failure: the :50 run claimed at 17:59 and beat at 18:03
+# ("corpus-slice: 16 of 16 converted"), 10 minutes inside the 45-minute window, and the :10 relay's
+# --claim-fixer printed "fixer claimed at 18:13 (on origin)" - it took a live slot because origin's
+# RUN.json said started_ts 17:59, which is what the :50 run had claimed with.
+#
+# So the marker is a file in THIS sandbox, written by claim() when it wins the slot. A different
+# sandbox has no such file, whatever origin's RUN.json says, and stands down. P2W_OWN_CLAIM_DIR
+# exists so the test can drive it without writing to /tmp.
+OWN_CLAIM_DIR = os.environ.get("P2W_OWN_CLAIM_DIR", "/tmp")
+
+
+def _own_claim_path(name):
+    return os.path.join(OWN_CLAIM_DIR, "p2w-own-claim-%s.json" % name)
+
+
+def _own_claim_stamp(name):
+    """The stamp THIS sandbox claimed with, or 0.0 when this sandbox has never claimed."""
+    try:
+        with open(_own_claim_path(name), encoding="utf-8") as f:
+            return float(json.load(f).get("stamp") or 0)
+    except Exception:
+        return 0.0
+
+
+def _write_own_claim(name, stamp):
+    try:
+        os.makedirs(OWN_CLAIM_DIR, exist_ok=True)
+        with open(_own_claim_path(name), "w", encoding="utf-8") as f:
+            json.dump({"stamp": float(stamp), "at": ist("%H:%M")}, f)
+    except Exception:
+        pass
+
+
 def claim(name):
     """Return 0 if this run may proceed, 1 if a previous one is still working.
 
@@ -515,17 +561,13 @@ def claim(name):
     # their beats and attempt rows were mixed into a shared TIMELINE and RUN.json. Named three times
     # that day - "the claim did not stop a second run" - and the mechanism is this line.
     #
-    # RUN.json IS the per-run witness: claim() resets it below, so a fresh run's `started_ts` is either
-    # absent or from an older run, while a run re-entering its own claim has `started_ts` equal to the
-    # stamp it wrote. Requiring the two to agree keeps the re-entry case and refuses the fresh one.
-    _run_started = 0.0
-    try:
-        import json as _j2
-        with open(os.path.join(HERE, "RUN.json"), encoding="utf-8") as _rf:
-            _run_started = float(_j2.load(_rf).get("started_ts") or 0)
-    except Exception:
-        _run_started = 0.0
-    _own = bool(_run_started) and abs(_run_started - float(_local_claim or 0)) < 120.0
+    # THE WITNESS IS THIS SANDBOX'S OWN MARKER FILE, NOT RUN.json. RUN.json is committed and pushed,
+    # so a fresh sandbox reads the PREVIOUS run's copy and its `started_ts` equals the claim it is
+    # looking at - which read as "mine" and freed a live slot. Measured 11 Dec 18:13: the :10 relay
+    # claimed a slot the :50 run held and had beaten 10 minutes earlier. See _own_claim_stamp().
+    _own_stamp = _own_claim_stamp(name)
+    _own = (bool(_own_stamp) and bool(_local_claim)
+            and abs(_own_stamp - float(_local_claim or 0)) < 1.0)
     if _remote and _local_claim and _remote.get(key) == _local_claim and _own:
         s[key] = 0
     age_min = claim_age_min(s.get(key))
@@ -597,6 +639,10 @@ def claim(name):
     had_stale = bool(s.get(key))
     s[key] = time.time()
     save(s)
+    # Remember, in THIS sandbox only, the stamp we are claiming with - so a re-entry into our own
+    # claim is recognised and a fresh sandbox's is not. Written before the push: a push that fails
+    # leaves the marker pointing at our own stamp, which only ever matches our own local file.
+    _write_own_claim(name, s[key])
 
     # A NEW RUN MUST NOT INHERIT THE LAST ONE'S LEDGER, OR THE GUARDS THAT READ IT ARE BLIND.
     #
