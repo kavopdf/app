@@ -87,6 +87,22 @@ The same rule one step down: **a change you land must be recorded in `ATTEMPTS.j
 run.** A kept commit with no kept record is a change the next run cannot see - it will read the
 class as parked and never find the work. That is work destroyed, not work done.
 
+## 4c. Where the open findings are
+
+`FINDINGS/` holds 767 write-ups and you cannot read them all. The ones still open from 11 Dec are
+named here, so a run does not have to guess:
+
+    FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md
+        A run's own duration is understated because round.py restamps the start when it inherits
+        a dead record. Measured: claim at 21:17, RUN.json said 22:55 - 98 minutes missing.
+
+    FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md
+        77 claims, 63 releases, 33 killed in one day - 43 percent of claims abandoned the slot.
+        And 38 attempts for 77 claims: half the claims produced no attempt at all.
+
+Both are the same symptom the user has reported for weeks ("the fixer runs are too short"), and
+both are the pipeline's own behaviour, not a document's. Read them before you plan a run.
+
 ## 5. What you must NOT do
 
 This list exists because a pipeline that can be talked into anything is a pipeline nobody can trust.
