@@ -2,7 +2,7 @@
  "name": "38_faux_bold_italic_synthesised",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-11T04:10:19",
+ "at": "2026-12-11T08:11:31",
  "passed": 37,
  "total": 42,
  "failed": [
@@ -251,6 +251,6 @@
    }
   ]
  },
- "engine": "1ddd512a220023de",
- "checks": "410325-1796961498"
+ "engine": "e513d5ae864272c7",
+ "checks": "410325-1796975981"
 }
