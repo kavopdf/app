@@ -27,6 +27,24 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **11 DEC 15:20 — THE CLASS HAS A MEASURED ROOT CAUSE AND A PROVEN CONSTRUCT. READ
+> `FINDINGS/THE-LINE-BOX-IS-1-18EM-IN-GOOGLE-11DEC-relay.md` BEFORE ANY OTHER PAGE-COUNT WORK.**
+>
+> Google charges `w:before` + **1.18 em** per flow line and does not implement `lineRule="exact"`;
+> the engine writes `before = pitch` plus a hairline `w:line="13"`, so every line is **11.7 pt too
+> tall** in Google at `sz=21`. Measured on `370_offer_letter`: source gaps 13.8/26.8/15.0 pt, Google
+> 23.9/36.3/25.3 pt, last ink 602.3 -> 838.9 on an 842 pt sheet.
+>
+> Rewriting three refusals as `w:line="240" w:lineRule="auto"` with `before' = before + 0.069*size -
+> 1.18*size` took **all three from 2 Google pages to 1 at full word count** (`370` 159/159, `344`
+> 189/189, `360` 133/133). The engine already has this construct behind `-Dp2w.lineRule=auto`.
+>
+> It is not landed, for two named reasons, both of them the next run's first job: the google-safe
+> gate refuses the construct corpus-wide (`w:before-any 1274 now, the mark has 1273`), and
+> `engine_fingerprint("docx")` hashes the sources and not the `-D` flags, so a corpus built with the
+> flag stamps its rows as the default engine. Fix those two and convert the corpus; the batch route
+> re-measures all 244 through Google in about ten minutes.
+>
 > **11 DEC 06:57 — ONE ROUTE ON THIS CLASS IS NOW CLOSED BY MEASUREMENT. DO NOT RE-ATTEMPT IT.**
 >
 > 19 of the 28 Google page-count refusals carry a tab separator run with no `w:rPr`
