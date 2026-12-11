@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-11 04:02
+# Fixer report - 2026-12-11 04:59
 
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 04:02 → running IST · 1h 21m**
+**11 Dec 2026 · slot 04:59 → running IST · 38 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - run window: RUN.json says this run began at 04:59 vs TIMELINE.jsonl records the claim at 04:44, so the window was reset and the duration is short |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.75%** — mean 6.71 → 14.75 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -42,35 +42,19 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:44 | **reverted** | None/None |  |
 | 05:22 | **reverted** | None/None |  |
+| 05:37 | **reverted** | None/None |  |
+| 05:37 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> The `[page-count]` class was taken, one arm was built, and it was measured on both renderers.
-> It clears 9 of the 21 refused documents this run re-measured through Google — and it moves 44
-> documents on the LibreOffice leg, so `regress.py --check` refused it on the full corpus.
->
-> The reason is arithmetic, not a missed angle. LibreOffice places a baseline inside an `exact` line
-> box at `0.2 * box` from its top, so for a line with gap `b` and box `h` the advance is `b + h` and
-> the baseline is `top + 0.8 * h`. Moving the box from the hairline `0.069 em` to Google's `1.18 em`
-> and taking `1.111 em` out of `b` keeps the advance to the twip and moves the baseline by `0.89 em`.
-> Keeping the baseline instead grows the advance by `0.22 em` a line, which spills the page in
-> LibreOffice. The writer has one free parameter and two constraints, so the cell's line box cannot
-> be the lever.
->
-> The next arm pays the growth out of the table's own geometry — a `w:trHeight` declared shorter by
-> its own `cellGrowTw`, or a cell line fewer — not out of the box that places the text.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5 min ago** |
+| Measured | **20 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -85,12 +69,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:02 → running · 1h 21m |
+| Slot window | 04:59 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
-| Longest silence | **37.7 min** — from 04:44:36, after `classifier claimed the slot` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **37 min of 39 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 6 |
+| Longest silence | **8.8 min** — from 05:28:44, after `gverify: writing capability table (classify stage)` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **15 min of 15 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,9 +82,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `#####################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `###################` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `gverify: writing capability table (classify stage)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
