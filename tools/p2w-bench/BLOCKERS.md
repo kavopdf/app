@@ -3535,3 +3535,30 @@ recording an attempt, which rewrites `RUN.json`'s `started_ts` and makes the run
 read from the wrong minute. `report.py` then prints "slot 12:57 -> running IST - 0 min" for a run that
 has been working since 12:22. The window is a number the report is checked against, so this is a
 measurement defect and not cosmetics.
+
+## 2026-12-11 13:20 - the .txt row could never read current on an unchanged table, so no baseline run could release its slot honestly
+
+**What I was doing.** A baseline run found the phase at `fix`, so per BASELINE-BRIEF.md section 0 it
+refreshed the `.txt` half instead of standing down: `p2w.py` rebuilt the corpus from the corpus-v1 zips
+(244/244 converted, 243/243 measured over three budgeted passes), `restamp_txt.py --run` re-scored all
+244 rows in 13 s, `--report` said 0 newly clean / 0 newly failing / 244 unchanged, `--apply` wrote
+RANKING-TXT.csv (244 rows) and STATE-TXT.json.
+
+**The obstacle.** `round.py --release-baseline` refused: "the .txt table is moving and not current".
+It was not stale - it had just been re-scored. `health.py`'s `current` compared RANKING-TXT.csv's
+commit date with its inputs' dates, and a re-score that reproduces the table byte for byte does not
+change that date, so git recorded no change and the test could never pass. The proof it was a false
+positive and not a stale table: `regress.engine_fingerprint("txt")` on this tree returns
+`d4a98ed8996f9fa1`, which is exactly what `--apply` stamped into STATE-TXT.json, and re-scoring every
+document against it moved nothing.
+
+**The fix, in this run.** `health.py` gained `_txt_stamp()`: the stamp is accepted as proof only when
+it names the engine this tree contains AND was committed at or after its inputs last moved. Either
+proof now makes the row current - the CSV committed after its inputs, or a stamp naming the live
+engine. Checked both directions before committing: the live stamp is accepted (True), a stamp carrying
+a different engine is rejected (False), and a stamp older than its inputs is rejected (False).
+
+**What would overturn it.** An engine change landing after this commit makes the stamp older than its
+inputs and the row goes back to moving by itself - that is intended, not a regression. If a stamp is
+ever written without a re-score behind it, the fingerprint check alone will not catch it; the guard
+against that is that `restamp_txt.py --apply` is the only writer and it writes the score it just took.

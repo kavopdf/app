@@ -206,6 +206,42 @@ def _corpus_total():
         return 0
 
 
+STATE_TXT = os.path.join(HERE, "txt", "STATE-TXT.json")
+
+
+def _txt_stamp(inputs):
+    """True when the committed .txt stamp names the engine THIS tree contains.
+
+    WHY THIS EXISTS. `current` compared RANKING-TXT.csv's commit date with its inputs' dates, and a
+    re-score that reproduces the table byte for byte does not touch that date - so an unchanged
+    table could never read current, and `round.py --release-baseline` refused every honest
+    release. Measured 11 Dec: p2w.py rebuilt the corpus from the corpus-v1 zips (244/244 converted,
+    243/243 measured), restamp_txt.py re-scored all 244 .txt rows against txt fingerprint
+    d4a98ed8996f9fa1 - which is `regress.engine_fingerprint("txt")` on this tree - and --apply
+    wrote 244 rows with 0 newly clean, 0 newly failing and 244 unchanged. git recorded no change to
+    the CSV, and the row still read moving / current=False. The stamp is the evidence the CSV cannot
+    carry: it names the engine the scores were taken on, and --apply rewrites it every time.
+
+    It is accepted only when BOTH hold: the stamp names the engine this tree contains, and the stamp
+    was committed at or after its inputs last moved. A stamp from an older engine, or one committed
+    before the engine moved, changes nothing.
+    """
+    try:
+        st = json.load(open(STATE_TXT, encoding="utf-8"))
+    except Exception:
+        return False
+    if not isinstance(st, dict) or not st.get("engine"):
+        return False
+    try:
+        import regress
+        live = regress.engine_fingerprint("txt")
+    except Exception:
+        return False
+    if st.get("engine") != live:
+        return False
+    return (_commit_time(STATE_TXT) or 0.0) >= inputs
+
+
 def _txt_state():
     """The .txt half. The user asked for both formats to be perfect, so it gets its own row."""
     try:
@@ -238,7 +274,11 @@ def _txt_state():
             "not_applicable": _na, "rows": len(rows),
             "age_h": round(_age(TXT), 1),
             "inputs_age_h": round(max(0.0, (time.time() - inputs) / HOUR), 1),
-            "current": bool(table) and table >= inputs}
+            # A RE-SCORE THAT REPRODUCES THE TABLE LEAVES THE CSV'S COMMIT DATE ALONE, so the
+            # commit-epoch test alone can never read current on an unchanged table - see
+            # _txt_stamp(). Either proof is enough: the CSV committed after its inputs, or a stamp
+            # naming the live engine committed after them.
+            "current": (bool(table) and table >= inputs) or _txt_stamp(inputs)}
 
 
 def _attempts_recent(hours=3.0):
