@@ -1,7 +1,3 @@
-  docx bytes : 240 of 243 .docx unchanged in this build (engine fd52b32025558764, 3 of 244 moved)
-  google-leg : all 244 results carry the engine in the tree
-  docx bytes : 240 of 243 .docx unchanged in this build (engine fd52b32025558764, 3 of 244 moved)
-  google-leg : all 244 results carry the engine in the tree
 # P2W Baseline - Run Report
 
 **12 Dec 2026 · 03:18 IST**
