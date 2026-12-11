@@ -3852,3 +3852,27 @@ next_fire_at the call would be cron(action="pause", cron_id="<id>") then cron(ac
 cron_id="<id>"), in the same run, never left paused. That is a missing tool, not a decision waiting on a
 person. Nothing was stopped this pass, so nothing was lost, and both fixer crons - the :50 fixer and its
 :10 relay, which share one slot - were left in place.
+
+## 12 DEC 05:20 IST (23:50Z 11 Dec) - relay: the :50 fixer claim was dead, 28 minutes, zero beats
+
+The `:50` run claimed at 23:23:20Z (commit `6598b5cdb`) and produced **no beat, no tool call, no
+commit** for the 28 minutes that followed. Its slot's only liveness field was the claim stamp
+itself: `fixer_last_beat` was 22:04:44Z, 105 minutes old, and belonged to the previous run (which
+released at 22:55). `--claim-fixer` therefore read "busy - last activity 26 min ago" off
+`fixer_started`, i.e. off the claim, not off any work.
+
+Evidence, from origin's ROUND.json and TIMELINE.jsonl:
+
+    fixer_started   1797031400  (23:23:20Z)   the claim
+    fixer_last_beat 1797026684  (22:04:44Z)   the PREVIOUS run's last beat
+    timeline        22:57 release/killed, then NOTHING from the fixer until 23:42
+
+So the slot was released with `--force` at 23:50Z and re-claimed at 23:50Z. Reason: a claim with no
+beat of its own in 28 minutes is a dead claim, and the rule the relay is given is the heartbeat's
+age, not the claim's. `fixer_last_beat` read 105 minutes.
+
+A second run is live in the same window: a baseline claim at 23:42:46Z (`9b633d29c`) whose sandbox
+is converting the corpus, and whose `--heartbeat` beats land on the timeline only ("heartbeat from a
+run that does not hold unclaimed") because that sandbox never called `claim()`. That is
+`corpus-slice.py:_beat_slot()` behaving as designed - an unclaimed conversion refreshes nobody's
+slot - and it is why its beacons are not evidence about the fixer.
