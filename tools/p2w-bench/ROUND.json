@@ -18,11 +18,9 @@
       }
     ]
   },
-  "fixer_doing": "patch landed: regress PASS on full corpus; now measuring the 26 Google refusals on the new engine through Drive",
-  "fixer_doing_since": 1797001462.09019,
   "fixer_engine_at_claim": "d54dcf12b",
   "fixer_last_beat": 1797001462.0901904,
-  "fixer_started": 1796999245.981316,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
