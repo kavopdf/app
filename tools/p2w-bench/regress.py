@@ -931,23 +931,57 @@ def docx_regressions(gbase=None):
     # question, and a useless one.
     #
     # The gate cannot force the order. It can refuse to be silent about it: if no Google result in the
-    # working tree is newer than the newest engine source, the Google leg has not seen this change, and
+    # working tree carries the engine the tree holds, the Google leg has not seen this change, and
     # a PASS from it covers the LibreOffice leg only.
+    #
+    # THE KEY IS THE FINGERPRINT, NOT THE MTIME. It was the mtime of the newest `.java`, and that
+    # raises a false alarm on a tree that changed nothing: measured 11 Dec 07:45, the fixer edited
+    # `DocxWriter.java` for an arm and reverted it, so the source hash was back to `689aeca8027c0078`
+    # and all 244 Google records carried that exact fingerprint - and the gate still printed
+    # "BLIND - no Google result is newer than the engine source (newest result 0.4 h older than the
+    # newest .java)", because a reverted file keeps its new mtime. A blind leg that is only pretending
+    # to be blind is the same defect as a PASS that did not look, one turn further round: it teaches a
+    # run to re-measure 244 documents in Google for nothing. The records already say which engine
+    # measured them - `_write` stamps `engine` on every one - so ask them, exactly as the LibreOffice
+    # leg below was corrected to do on 08 Dec.
     try:
         _gvdir = os.path.join(ROOT, "benchmarks", "gverify")
-        _newest_gv = max((os.path.getmtime(os.path.join(_gvdir, f))
-                          for f in os.listdir(_gvdir) if f.endswith(".json")), default=0)
-        _newest_engine = 0
-        for _dp, _dn, _fn in os.walk(os.path.join(ROOT, "app", "src", "main", "java")):
-            for _f in _fn:
-                if _f.endswith(".java"):
-                    _newest_engine = max(_newest_engine, os.path.getmtime(os.path.join(_dp, _f)))
-        if _newest_gv and _newest_engine and _newest_gv < _newest_engine:
-            print("  google-leg : BLIND - no Google result is newer than the engine source")
-            print("               (newest result %.1f h older than the newest .java)"
-                  % ((_newest_engine - _newest_gv) / 3600.0))
+        _gfp = engine_fingerprint("docx")
+        _gon, _goff = 0, 0
+        for _f in os.listdir(_gvdir):
+            if not _f.endswith(".json"):
+                continue
+            try:
+                _e = str(json.load(open(os.path.join(_gvdir, _f), encoding="utf-8"))
+                         .get("engine") or "")
+            except Exception:
+                _e = ""
+            if _e == _gfp:
+                _gon += 1
+            else:
+                _goff += 1
+        if _goff and not _gon:
+            # The mtime is still worth printing as a hint, because it says how long ago the last
+            # Google pass was; it is no longer what decides.
+            _newest_gv = max((os.path.getmtime(os.path.join(_gvdir, f))
+                              for f in os.listdir(_gvdir) if f.endswith(".json")), default=0)
+            _newest_engine = 0
+            for _dp, _dn, _fn in os.walk(os.path.join(ROOT, "app", "src", "main", "java")):
+                for _f in _fn:
+                    if _f.endswith(".java"):
+                        _newest_engine = max(_newest_engine,
+                                             os.path.getmtime(os.path.join(_dp, _f)))
+            _hrs = max(0.0, (_newest_engine - _newest_gv) / 3600.0)
+            print("  google-leg : BLIND - no Google result carries the engine in the tree")
+            print("               (%d rows on other engines or with no stamp; the newest is "
+                  "%.1f h older than the newest .java)" % (_goff, _hrs))
             print("               A PASS here covers the LibreOffice leg only. Collect the Google")
             print("               results into benchmarks/gverify/ and re-run before believing it.")
+        elif _goff:
+            print("  google-leg : %d of %d results carry the engine in the tree, %d do not"
+                  % (_gon, _gon + _goff, _goff))
+        elif _gon:
+            print("  google-leg : all %d results carry the engine in the tree" % _gon)
     except Exception:
         pass
     # THE LIBREOFFICE LEG HAS THE SAME HOLE, AND IT IS WIDER.
