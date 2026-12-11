@@ -1,0 +1,139 @@
+# Four Google levers are dead on the table rows, and the row pitch is why
+
+**12 Dec 2026 · fixer slot (01:58 IST) · STAGE A · attempt on `page-count:eq-matrix-05`**
+
+Stage A, read live at the start of this run, in this order:
+
+    python3 tools/p2w-bench/gverify.py --report | head -4
+      244 verified | 13 pass every check offered | 208 fail at least one | 23 refused (page count)
+      on the engine in the tree (fd52b32025558764): google 244 of 244, libreoffice 244 of 244
+    python3 tools/p2w-bench/pagecount.py
+      Google refused 23, LibreOffice refused 7, refused by both 4, Google-only 19
+
+So the only row this run may take is `[page-count]`, and the tree is measured: the store's 244
+records all carry the engine in the tree, so the 23 is a number about the bytes on disk.
+
+## Why `eq-matrix-05`
+
+`pagecount.py` says the same thing about it that it says about 17 of the 23: **the source is one
+page and Google renders two, and the surplus page is a small tail** (43 words). But it is the one
+refusal where the model's own ledger is most obviously wrong:
+
+    -Dp2w.debugBudget=1
+      BUDGET written=8447 flow=8425 extra=4560 pinned=3904 cellGrow=3904 budget=16836
+      CELLGAP grow=3904 paid=3904 written=4543 extra=4560 budget=16836
+
+The model says the page fits with **3829 twips (191 pt) of slack** after the landed CELLGAP arm has
+already paid all 3904 twips of cell growth out of the table's own cell gaps. The source's lowest ink
+is at 496.8 of a 841.9 pt sheet - the page is 59 % empty. A page that empty does not spill by a
+hair. It spills because Google lays it twice as tall, and that is a different defect from every
+"the page is a little too full" arm in the record.
+
+## What was measured, and with what
+
+New tool this run: `tools/p2w-bench/gmeasure.py`. It puts ONE `.docx` through Drive (upload →
+copy with `mimeType=google-apps.document` → export PDF) and prints the page count, both documents'
+ink extents, and the source's lines and Google's lines side by side. The upload step is the platform
+`upload` tool (a program cannot mint an s3key); everything after it is the tool.
+
+The instrument was validated before anything was concluded: the control export of the shipped
+`out/eq-matrix-05.docx` renders **2 pages**, which is the recorded refusal.
+
+    python3 tools/p2w-bench/gmeasure.py --analyze eq-matrix-05 /scratch/work/exp/exp12dec-eq-control.pdf
+
+    pages      source 1 -> Google 2   REFUSED (page count)
+    source  page 1  words 149   y  68.8 .. 496.8  (428.0 pt of content)
+    Google  page 1  words 129   y  83.4 .. 815.6  (732.2 pt of content)
+    Google  page 2  words  43   y  84.9 .. 163.7  ( 78.8 pt of content)
+
+**The same 149 words occupy 428 pt in the source and 811 pt in Google.** LibreOffice, on the same
+`.docx`, lands at 71.8 .. 496.6 - the source's own extent to within 0.2 pt. So the `.docx` is a
+faithful description of the page and Google is not laying it that way; this is not a model error and
+not a pitch error.
+
+## The four arms, each a Drive render
+
+Every variant is the shipped `out/eq-matrix-05.docx` with one thing changed, exported through Drive
+and page-counted. The control is in the same table so nothing is compared across days.
+
+| arm | what it changes | Google pages | layout vs control |
+|:--|:--|--:|:--|
+| control | nothing | **2** | - |
+| `nowrap` | `<w:tcPr><w:noWrap/></w:tcPr>` added to all 92 cells | **2** | identical |
+| `autofit` | `tblLayout` fixed→autofit, `tblW`→auto/0, every `tcW` and `gridCol` removed | **2** | identical |
+| `exactrows` | `trHeight hRule` atLeast→exact on all 11 rows | **2** | identical |
+| `noanchors` | all 36 `wp:anchor` shapes removed | **2** | identical page count |
+| `notables` | both `w:tbl` removed | 1 | **not evidence** - see below |
+
+"identical" means the export's per-page word counts and ink extents match the control to 0.1 pt:
+page 1 `129 words y 83.4..815.6`, page 2 `43 words y 84.9..163.7`. **Google's layout did not move by
+a single point.** That is a stronger refutation than a page count that stayed at 2: it says Google
+is not reading any of these three constructs at all.
+
+`noanchors` at 2 pages also kills the hypothesis that the anchored background shapes are what pushes
+the page, which is worth recording because the refused set is anchor-heavy (43 anchors on
+`300_prescription_rx`, 400 on `390_wide_data_appendix`, 2653 on `041122-Account_Opening_Form`).
+
+**`notables` is in the table only to be retracted.** It renders 1 page, and it is not evidence: it
+drops 91 of the document's 172 words (81 words remain), so it fits because it is a smaller document,
+not because the tables were the cause. A run that took that row as proof would have built an arm on
+nothing.
+
+## Where the height actually comes from
+
+The `lines` table in `gmeasure.py`'s report is the finding. Source page 1 vs Google page 1, matched
+by order:
+
+    SRC y  text                              | GOOG y text
+    132.3  a11 a12                           | 161.2  [ ]
+    139.1  A = (1)                           | 184.3  a
+    145.9  a21 a22                           | 197.7  11
+    169.7  and its determinant is            | 207.6  a
+    179.9  a11 a12                           | 221.0  12
+    186.7  det A = = a11a22 −a12a21. (2)     | 233.7  (1) A =
+
+The source draws `a11 a12` as **one line**. Google lays `a`, `11`, `a`, `12` as **four successive
+lines at 13.4 pt pitch** - and the same again for `a21 a22`, `det A`, and the whole of table 1. The
+matrix entries are table cells, one fragment per cell, and the row each sits in is declared at
+
+    <w:trHeight w:val="131" w:hRule="atLeast"/>     131 tw = 6.55 pt
+
+while the text in it is 10.5 pt (`w:sz w:val="21"`). **The row is declared 6.55 pt tall and its own
+content needs ~12.98 pt** (1.18 em, the box Google lays). Google honours `hRule="atLeast"` by growing
+every such row; LibreOffice/Word honour the cell's `w:line="1" w:lineRule="exact"` and keep the row at
+its declared 6.55 pt, which is how LO reproduces the source to 0.2 pt.
+
+That is why the landed CELLGAP arm cannot clear this document: it paid the growth **out of the cell
+gaps**, and a cell gap is inside the row. A row that is 6.55 pt because it was declared 6.55 pt does
+not shrink when the gap inside it shrinks - the declared height is the floor. `paid=3904` was paid
+where Google cannot follow it.
+
+## What this closes, and what it opens
+
+**Closed, each on a measured render:**
+
+* `w:tcPr/w:noWrap` - Google does not implement it for cell content. Dead as a lever.
+* `tblLayout` autofit / removing `tcW` + `gridCol` - Google lays the fixed grid either way. Dead.
+* `trHeight w:hRule="exact"` - Google does not implement exact row height. Dead, and it also means
+  "clip the row to the drawn pitch" is not available as a page-count fix in Google.
+* Anchored shapes as the page-count cause - removed 36 of them, page count unchanged.
+* The CELLGAP arm's reach: it pays inside the row, and the row's declared height is a floor.
+
+**Open, and named:**
+
+* The defect is the **row height declared below the line box its own content needs**. 131 tw against
+  10.5 pt of type is 6.55 pt for a 12.98 pt line. A general arm would declare a row at
+  `max(drawn row height, 1.18 em of its tallest run)` and pay the difference out of the page's own
+  body gaps, which is the arm 10DEC recorded as clearing 24 refusals and costing all 10 clean
+  documents - so it must be scoped to the page, not the document, and re-measured with this tool.
+* `gmeasure.py` is what makes that measurable in one slot: each arm above cost one upload and one
+  export, and the `lines` diff answers "did Google move at all" without a corpus pass.
+
+## State at the end of this run
+
+* No engine change. The tree is HEAD `59b3ab0a6`, corpus converted and content-identical to it.
+* Google 23 refused, LibreOffice 7 refused - neither count moved. No document became clean.
+* `page-count:eq-matrix-05` recorded as attempt 1/5 with the four refutations and the row-pitch
+  measurement.
+* `tools/p2w-bench/gmeasure.py` added: the Google-render loop for one document, with the line diff
+  that separates "too full" from "laid twice as tall".

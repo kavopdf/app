@@ -2170,6 +2170,18 @@
   "last_attempt": "2026-12-11T13:55Z",
   "state": "open"
  },
+ "page-count:eq-matrix-05": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-12 02:09",
+    "outcome": "reverted",
+    "reason": "4 Google-render levers measured and refuted: tcPr/noWrap on all 92 cells, tblLayout autofit with no tcW/gridCol, trHeight hRule=exact on all 11 rows - each exported render is byte-identical in layout "
+   }
+  ],
+  "last_attempt": "2026-12-11T20:39Z",
+  "state": "open"
+ },
  "page-count:payslip-label-left-amount-right": {
   "attempts": 1,
   "history": [

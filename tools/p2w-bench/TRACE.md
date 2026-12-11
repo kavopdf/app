@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 10 Dec 19:46 | fixer | build-engine | started |
-| 10 Dec 19:46 | fixer | build-engine | engine built in 7s |
-| 10 Dec 19:48 | fixer | build-engine | started |
-| 10 Dec 19:48 | fixer | build-engine | engine unchanged, compile skipped |
-| 10 Dec 20:22 | baseline | attempt | 00_page_count -> reverted (0/? moved) |
-| 10 Dec 22:42 | fixer | build-engine | started |
 | 10 Dec 22:42 | fixer | build-engine | engine unchanged, compile skipped |
 | 10 Dec 22:47 | fixer | build-engine | started |
 | 10 Dec 22:47 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +400,9 @@
 | 11 Dec 23:59 | fixer | claim | fixer claimed the slot |
 | 12 Dec 00:10 | fixer | build-engine | started |
 | 12 Dec 00:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 01:58 | fixer | claim | fixer claimed the slot |
+| 12 Dec 01:58 | fixer | stale-claim | fixer slot was stale (98 min) - the previous run ended without releasing it |
+| 12 Dec 02:10 | fixer | build-engine | started |
+| 12 Dec 02:10 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 02:11 | fixer | build-engine | started |
+| 12 Dec 02:11 | fixer | build-engine | engine unchanged, compile skipped |
