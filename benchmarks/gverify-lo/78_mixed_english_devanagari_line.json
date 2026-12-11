@@ -1,6 +1,6 @@
 {
  "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
- "render": "/scratch/tmp/lo-one-ns13fp70/78_mixed_english_devanagari_line.pdf",
+ "render": "/scratch/tmp/lo-one-4kl8q3t1/78_mixed_english_devanagari_line.pdf",
  "passed": 34,
  "total": 42,
  "failed": [
@@ -13,7 +13,7 @@
   "55_orientation_mix",
   "60_text_column_right_edge"
  ],
- "engine": "e513d5ae864272c7",
+ "engine": "318146e030145fdf",
  "ok": false,
  "checks": {
   "01_page_count": {
@@ -426,7 +426,7 @@
  },
  "document": "78_mixed_english_devanagari_line",
  "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
- "render_file": "/scratch/tmp/lo-one-ns13fp70/78_mixed_english_devanagari_line.pdf",
+ "render_file": "/scratch/tmp/lo-one-4kl8q3t1/78_mixed_english_devanagari_line.pdf",
  "status": "page_count_refused",
  "pages": 2,
  "want": 1

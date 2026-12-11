@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
-  "render": "/scratch/tmp/lo-one-2yhi8fhm/333_datasheet_spec_tables.pdf",
+  "render": "/scratch/tmp/lo-one-gpgofka3/333_datasheet_spec_tables.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "66_table_cell_width"
   ],
-  "engine": "e513d5ae864272c7",
+  "engine": "318146e030145fdf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,7 +54,7 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.4,
+        "med_dy": -0.6,
         "worst_dy": 2.4,
         "med_dx": 0.4,
         "bad_pages": [],
@@ -128,7 +128,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 36,
+      "render": 1,
       "ok": true
     },
     "37_super_subscript": {
@@ -288,5 +288,5 @@
   },
   "document": "333_datasheet_spec_tables",
   "source_file": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
-  "render_file": "/scratch/tmp/lo-one-2yhi8fhm/333_datasheet_spec_tables.pdf"
+  "render_file": "/scratch/tmp/lo-one-gpgofka3/333_datasheet_spec_tables.pdf"
 }

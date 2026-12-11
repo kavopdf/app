@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render": "/scratch/tmp/lo-one-tr64qmes/362_price_list_dense.pdf",
+  "render": "/scratch/tmp/lo-one-5ko6i8qb/362_price_list_dense.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "e513d5ae864272c7",
+  "engine": "318146e030145fdf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 1.6,
-        "worst_dy": 5.2,
+        "med_dy": 0.9,
+        "worst_dy": 4.6,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,30 +65,36 @@
           {
             "page": 1,
             "runs": 258,
-            "n_out": 4,
+            "n_out": 5,
             "budget": 13,
             "every_run_out": false,
-            "worst_pt": 5.2,
-            "worst_over_tolerance": 2.12
+            "worst_pt": 4.6,
+            "worst_over_tolerance": 2.27
           }
         ],
-        "n_out": 4,
+        "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 5.2,
-            "dy": 5.2,
+            "abs_pt": 4.6,
+            "dy": 4.6,
+            "size": 5.8,
+            "text": "403.33"
+          },
+          {
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.0,
             "text": "PACKAGING"
           },
           {
-            "abs_pt": 5.2,
-            "dy": 5.2,
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.0,
             "text": "HANDLING"
           },
           {
-            "abs_pt": 5.2,
-            "dy": 5.2,
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.0,
             "text": "SAFETY"
           },
@@ -293,5 +299,5 @@
   },
   "document": "362_price_list_dense",
   "source_file": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render_file": "/scratch/tmp/lo-one-tr64qmes/362_price_list_dense.pdf"
+  "render_file": "/scratch/tmp/lo-one-5ko6i8qb/362_price_list_dense.pdf"
 }

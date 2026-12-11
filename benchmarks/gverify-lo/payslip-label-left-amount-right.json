@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/payslip-label-left-amount-right.pdf",
-  "render": "/scratch/tmp/lo-one-g8qpfhfh/payslip-label-left-amount-right.pdf",
+  "render": "/scratch/tmp/lo-one-hmzw5l3_/payslip-label-left-amount-right.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "53_embedded_faces"
   ],
-  "engine": "e513d5ae864272c7",
+  "engine": "318146e030145fdf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.8,
-        "worst_dy": 3.4,
+        "med_dy": -2.1,
+        "worst_dy": 5.0,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,176 +66,254 @@
           {
             "page": 1,
             "runs": 117,
-            "n_out": 27,
+            "n_out": 46,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 3.45,
-            "worst_over_tolerance": 1.33
+            "worst_pt": 4.95,
+            "worst_over_tolerance": 1.89
           }
         ],
-        "n_out": 27,
+        "n_out": 46,
         "out_runs": [
           {
-            "abs_pt": 3.45,
-            "dy": 3.45,
-            "size": 7.4,
-            "text": "UAN"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Conveyance allowance"
           },
           {
-            "abs_pt": 3.45,
-            "dy": 3.45,
-            "size": 7.4,
-            "text": "PAN"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
           },
           {
-            "abs_pt": 3.35,
-            "dy": 3.35,
-            "size": 7.8,
-            "text": "101234567890"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "1,600.00"
           },
           {
-            "abs_pt": 3.35,
-            "dy": 3.35,
-            "size": 7.8,
-            "text": "AKPPK4421L"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "ESI (employee)"
           },
           {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.6,
-            "text": "Gross earnings"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
           },
           {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.6,
-            "text": "Total deductions"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "158.00"
           },
           {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.6,
-            "text": "TDS deducted"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Medical allowance"
           },
           {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.6,
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "1,250.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "ESI (employer)"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "682.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Basic salary"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "21,500.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
             "text": "Provident fund (employee)"
           },
           {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.6,
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "2,580.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "House rent allowance"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "8,600.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Provident fund (employer)"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "2,580.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Special allowance"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "3,400.00"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
             "text": "Professional tax"
           },
           {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.0,
-            "text": "Leave balance"
-          },
-          {
-            "abs_pt": 3.24,
-            "dy": 3.24,
-            "size": 7.6,
-            "text": "Net pay credited"
-          },
-          {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.2,
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
             "text": "\u20b9"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.8,
-            "text": "2,51,040.00"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "200.00"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.2,
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Shift allowance"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
             "text": "\u20b9"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.8,
-            "text": "48,930.00"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "2,100.00"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.2,
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Labour welfare fund"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
             "text": "\u20b9"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.8,
-            "text": "15,480.00"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "25.00"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.2,
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "Overtime (18.5 hours)"
+          },
+          {
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 7.5,
             "text": "\u20b9"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.8,
-            "text": "1,200.00"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.2,
+            "text": "2,775.00"
           },
           {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.8,
-            "text": "2,02,110.00"
-          },
-          {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.2,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 3.14,
-            "dy": 3.14,
-            "size": 7.8,
-            "text": "8,700.00"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.4,
-            "text": "Payable days"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.4,
-            "text": "PF number"
-          },
-          {
-            "abs_pt": 2.85,
-            "dy": 2.85,
-            "size": 7.8,
-            "text": "30 of 30"
-          },
-          {
-            "abs_pt": 2.85,
-            "dy": 2.85,
-            "size": 7.8,
-            "text": "PN/PNG/0044512/000"
+            "abs_pt": 4.95,
+            "dy": -4.95,
+            "size": 8.0,
+            "text": "TDS on salary"
           }
         ]
       }
@@ -297,7 +375,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 18,
+      "render": 8,
       "ok": true
     },
     "37_super_subscript": {
@@ -432,5 +510,5 @@
   },
   "document": "payslip-label-left-amount-right",
   "source_file": "/scratch/work/p2w/corpus/payslip-label-left-amount-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-g8qpfhfh/payslip-label-left-amount-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-hmzw5l3_/payslip-label-left-amount-right.pdf"
 }

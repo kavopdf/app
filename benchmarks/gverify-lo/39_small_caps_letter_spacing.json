@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render": "/scratch/tmp/lo-one-4r4xkr05/39_small_caps_letter_spacing.pdf",
+  "render": "/scratch/tmp/lo-one-gyl2a2e6/39_small_caps_letter_spacing.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "43_within_10pt_x",
     "47_margins"
   ],
-  "engine": "e513d5ae864272c7",
+  "engine": "318146e030145fdf",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -518,5 +518,5 @@
   },
   "document": "39_small_caps_letter_spacing",
   "source_file": "/scratch/work/p2w/corpus/39_small_caps_letter_spacing.pdf",
-  "render_file": "/scratch/tmp/lo-one-4r4xkr05/39_small_caps_letter_spacing.pdf"
+  "render_file": "/scratch/tmp/lo-one-gyl2a2e6/39_small_caps_letter_spacing.pdf"
 }
