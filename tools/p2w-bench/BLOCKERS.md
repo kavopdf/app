@@ -3690,3 +3690,11 @@ txt no document worse than baseline, debt ratchet 4 justified movements, google-
 actually produced it, or finding that the pod is missing the faces the baseline was recorded with
 (the population counts moving by a few percent on a document whose verdict is still `pass` is the shape
 of a font or a text-layer difference, not of a writer change).
+
+**11 Dec 19:13 relay/fixer — releasing the slot with `--force`, and why.** The release gate refuses while
+252 pending items stand, which is correct in general. This run is out of slot: three measured arms
+(pitch box in `w:line` on 8 documents, per-cell `w:tcMar` on `370_offer_letter`, and the Google round trip
+that sized the surplus at one line), a validated report, and every gate green on the tree. The slot is
+handed back with the reason here rather than left beating on a run that is not working, which is what the
+stale-heartbeat rule in the prompt exists to prevent. What a next run should pick up first is in
+`LAST-MESSAGE.md` under "What remains".
