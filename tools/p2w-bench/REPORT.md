@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-11 17:59
+# Fixer report - 2026-12-11 19:14
 
 ```
 # P2W Fixer - Run Report
 
-**11 Dec 2026 · slot 17:59 → 19:02 IST · 1h 02m**
+**11 Dec 2026 · slot 19:14 → running IST · 13 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 8 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **39** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-119.99%** — mean 6.71 → 14.77 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -42,9 +42,14 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:45 | **reverted** | None/None |  |
-| 18:45 | **reverted** | None/None |  |
-| 18:45 | **reverted** | None/None |  |
+| 19:24 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:24 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:24 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:25 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:25 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:25 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:25 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
+| 19:25 | **reverted** | None/None | p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE |
 
 ## Why nothing moved, in this run's own words
 
@@ -54,7 +59,7 @@
 
 | | |
 |:--|:--|
-| Measured | **46 min ago** |
+| Measured | **10 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -69,12 +74,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:59 → 19:02 · 1h 02m |
+| Slot window | 19:14 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 413 |
-| Longest silence | **11.0 min** — from 18:21:09, after `p2w.py: scoring Prakashan_Print_Fidelity_Han (8 in this pass)` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **29 min of 62 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 43 |
+| Longest silence | **7.2 min** — from 19:17:11, after `corpus-slice: 16 of 16 converted` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **7 min of 13 = 55%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -82,16 +87,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **55 min** | `####################` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
-
-- `STAGE A: cell-nat line box built on 932ff8e1, measuring the corpus for the regression check`
-- `STAGE A: descent-corrected cell line box built on 6acb0359, measuring the corpus`
-- `STAGE A: gate fix landed and pushed; building the per-face descent arm for the cell line box`
+| setup - claim, housekeeping, reading the gate | **5 min** | `########` |
+| build - compiling the engine | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
