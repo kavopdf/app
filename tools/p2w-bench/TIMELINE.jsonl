@@ -12676,3 +12676,4 @@
 {"t": 1797001142.4798717, "ist": "20:29:02", "ev": "beat", "d": "p2w.py: scoring 50_invoice_coloured_total_ro (12 in this pass)"}
 {"t": 1797001341.335174, "ist": "20:32:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797001377.6415067, "ist": "20:32:57", "ev": "beat", "d": "relay: writing the report"}
+{"t": 1797001398.4578826, "ist": "20:33:18", "ev": "beat", "d": "attempt.py: recording an attempt"}
