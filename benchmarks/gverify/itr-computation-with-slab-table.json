@@ -3,17 +3,552 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-11T04:17:08",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 36,
-   "chars": 191,
-   "drawings": 10,
-   "images": 0
-  }
- ],
- "export": "itr-computation-with-slab-table.refused.pdf",
- "engine": "1ddd512a220023de",
- "checks": "410325-1796961498"
+ "at": "2026-12-11T07:38:59",
+ "engine": "e513d5ae864272c7",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
+  "render": "google",
+  "passed": 40,
+  "total": 47,
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "32_stroke_lines",
+   "44_header_footer",
+   "55_orientation_mix",
+   "59_shape_anchor",
+   "63_table_rows"
+  ],
+  "engine": "e513d5ae864272c7",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "08_image_count": {
+    "source": 0,
+    "render": 2,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 6,
+    "render": 6,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 3,
+    "render": 3,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 0,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 114,
+    "render": 104,
+    "ok": true
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 39.2,
+     "worst_dy": 131.2,
+     "med_dx": 0.0,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 104,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 104,
+       "n_out": 94,
+       "budget": 6,
+       "every_run_out": false,
+       "worst_pt": 131.23,
+       "worst_over_tolerance": 52.08
+      }
+     ],
+     "n_out": 94,
+     "out_runs": [
+      {
+       "abs_pt": 131.23,
+       "dy": 131.23,
+       "size": 7.2,
+       "text": "\u2014"
+      },
+      {
+       "abs_pt": 131.23,
+       "dy": 131.23,
+       "size": 7.2,
+       "text": "\u2014"
+      },
+      {
+       "abs_pt": 107.29,
+       "dy": 107.29,
+       "size": 7.2,
+       "text": "Income from other sources"
+      },
+      {
+       "abs_pt": 104.54,
+       "dy": 104.54,
+       "size": 7.2,
+       "text": "Income from house property"
+      },
+      {
+       "abs_pt": 94.28,
+       "dy": 94.28,
+       "size": 7.2,
+       "text": "\u2014"
+      },
+      {
+       "abs_pt": 94.28,
+       "dy": 94.28,
+       "size": 7.2,
+       "text": "\u2014"
+      },
+      {
+       "abs_pt": 61.56,
+       "dy": 61.56,
+       "size": 7.4,
+       "text": "Add: health and education cess at 4 per "
+      },
+      {
+       "abs_pt": 61.56,
+       "dy": 61.56,
+       "size": 7.4,
+       "text": "14,747.20"
+      },
+      {
+       "abs_pt": 60.61,
+       "dy": 60.61,
+       "size": 7.4,
+       "text": "Add: surcharge (not applicable up to Rs "
+      },
+      {
+       "abs_pt": 60.61,
+       "dy": 60.61,
+       "size": 7.4,
+       "text": "0.00"
+      },
+      {
+       "abs_pt": 60.06,
+       "dy": 60.06,
+       "size": 7.4,
+       "text": "Tax on total income of Rs 24,95,600 at s"
+      },
+      {
+       "abs_pt": 60.06,
+       "dy": 60.06,
+       "size": 7.4,
+       "text": "3,68,680.00"
+      },
+      {
+       "abs_pt": 59.91,
+       "dy": 59.91,
+       "size": 7.4,
+       "text": "Particulars"
+      },
+      {
+       "abs_pt": 59.91,
+       "dy": 59.91,
+       "size": 7.4,
+       "text": "Amount (Rs)"
+      },
+      {
+       "abs_pt": 55.84,
+       "dy": 55.84,
+       "size": 7.2,
+       "text": "Total income"
+      },
+      {
+       "abs_pt": 55.84,
+       "dy": 55.84,
+       "size": 7.2,
+       "text": "24,95,600.00"
+      },
+      {
+       "abs_pt": 55.34,
+       "dy": 55.34,
+       "size": 7.2,
+       "text": "    Section 80D \u2014 medical insurance"
+      },
+      {
+       "abs_pt": 55.34,
+       "dy": 55.34,
+       "size": 7.2,
+       "text": "25,000.00"
+      },
+      {
+       "abs_pt": 54.59,
+       "dy": 54.59,
+       "size": 7.2,
+       "text": "    Section 80CCD(1B) \u2014 national pension"
+      },
+      {
+       "abs_pt": 54.59,
+       "dy": 54.59,
+       "size": 7.2,
+       "text": "50,000.00"
+      },
+      {
+       "abs_pt": 53.84,
+       "dy": 53.84,
+       "size": 7.2,
+       "text": "    Section 80C \u2014 employees provident fu"
+      },
+      {
+       "abs_pt": 53.84,
+       "dy": 53.84,
+       "size": 7.2,
+       "text": "1,50,000.00"
+      },
+      {
+       "abs_pt": 53.34,
+       "dy": 53.34,
+       "size": 7.2,
+       "text": "Less: deductions under Chapter VI-A"
+      },
+      {
+       "abs_pt": 52.59,
+       "dy": 52.59,
+       "size": 7.2,
+       "text": "Gross total income"
+      },
+      {
+       "abs_pt": 52.59,
+       "dy": 52.59,
+       "size": 7.2,
+       "text": "27,20,600.00"
+      },
+      {
+       "abs_pt": 52.09,
+       "dy": 52.09,
+       "size": 7.2,
+       "text": "61,000.00"
+      },
+      {
+       "abs_pt": 51.34,
+       "dy": 51.34,
+       "size": 7.2,
+       "text": "    Dividend income"
+      },
+      {
+       "abs_pt": 51.34,
+       "dy": 51.34,
+       "size": 7.2,
+       "text": "42,600.00"
+      },
+      {
+       "abs_pt": 50.59,
+       "dy": 50.59,
+       "size": 7.2,
+       "text": "    Interest on savings accounts"
+      },
+      {
+       "abs_pt": 50.59,
+       "dy": 50.59,
+       "size": 7.2,
+       "text": "18,400.00"
+      },
+      {
+       "abs_pt": 49.34,
+       "dy": 49.34,
+       "size": 7.2,
+       "text": "2,52,000.00"
+      },
+      {
+       "abs_pt": 49.09,
+       "dy": 49.09,
+       "size": 7.0,
+       "text": "Table 3. Computation of tax liability"
+      },
+      {
+       "abs_pt": 48.84,
+       "dy": 48.84,
+       "size": 7.2,
+       "text": "    Less: standard deduction at 30 per c"
+      },
+      {
+       "abs_pt": 48.84,
+       "dy": 48.84,
+       "size": 7.2,
+       "text": "(1,08,000.00)"
+      },
+      {
+       "abs_pt": 48.09,
+       "dy": 48.09,
+       "size": 7.2,
+       "text": "    Net annual value of let-out property"
+      },
+      {
+       "abs_pt": 48.09,
+       "dy": 48.09,
+       "size": 7.2,
+       "text": "3,60,000.00"
+      },
+      {
+       "abs_pt": 46.84,
+       "dy": 46.84,
+       "size": 7.2,
+       "text": "    Income chargeable under the head Sal"
+      },
+      {
+       "abs_pt": 46.84,
+       "dy": 46.84,
+       "size": 7.2,
+       "text": "24,07,600.00"
+      },
+      {
+       "abs_pt": 46.09,
+       "dy": 46.09,
+       "size": 7.2,
+       "text": "    Less: professional tax"
+      },
+      {
+       "abs_pt": 46.09,
+       "dy": 46.09,
+       "size": 7.2,
+       "text": "(2,400.00)"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 18.4,
+    "render": 19.1,
+    "ok": true
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 4,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 3,
+    "render": 1,
+    "ok": false
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 96,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 99,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "39_image_position": {
+    "source": 0,
+    "render": 2,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "44_header_footer": {
+    "source": 18,
+    "render": 14,
+    "ok": false
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "46_text_crossing_rule": {
+    "source": 2,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.4,
+    "render": 4,
+    "ok": true
+   },
+   "48_image_area": {
+    "source": 0,
+    "render": 1137,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": "neither side carries an outline"
+   },
+   "53_embedded_faces": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 97,
+    "render": 0,
+    "ok": false
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "62_table_columns": {
+    "source": 3,
+    "render": 0,
+    "ok": true
+   },
+   "63_table_rows": {
+    "source": 3,
+    "render": 1,
+    "ok": false
+   },
+   "64_table_span_across": {
+    "source": 2,
+    "render": 0,
+    "ok": true
+   },
+   "65_table_span_down": {
+    "source": 2,
+    "render": 0,
+    "ok": true
+   },
+   "66_table_cell_width": {
+    "source": 2,
+    "render": 0,
+    "ok": true
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.4,
+    "worst_unregistered": 4,
+    "margin_bad": [],
+    "indent_bad": []
+   }
+  },
+  "document": "itr-computation-with-slab-table",
+  "source_file": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
+  "render_file": "/scratch/work/renders-live/itr-computation-with-slab-table.pdf"
+ }
 }

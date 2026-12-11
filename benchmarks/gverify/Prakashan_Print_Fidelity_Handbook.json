@@ -3,45 +3,656 @@
  "status": "page_count_refused",
  "pages": 15,
  "want": 10,
- "at": "2026-12-11T04:14:56",
- "extra_pages": [
-  {
-   "page": 11,
-   "words": 95,
-   "chars": 465,
-   "drawings": 12,
-   "images": 0
+ "at": "2026-12-11T07:40:16",
+ "engine": "e513d5ae864272c7",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "google",
+  "passed": 25,
+  "total": 47,
+  "failed": [
+   "01_page_count",
+   "04_chars_missing",
+   "05_chars_extra",
+   "10_font_sizes",
+   "17_matched_runs",
+   "18_displacement",
+   "23_line_pitch",
+   "25_invisible_text",
+   "31_pages_lost_their_text",
+   "32_stroke_lines",
+   "37_super_subscript",
+   "38_list_markers",
+   "39_image_position",
+   "43_within_10pt_x",
+   "44_header_footer",
+   "45_char_accuracy",
+   "47_margins",
+   "52_outline",
+   "53_embedded_faces",
+   "55_orientation_mix",
+   "59_shape_anchor",
+   "60_text_column_right_edge"
+  ],
+  "engine": "e513d5ae864272c7",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 10,
+    "render": 15,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 10160,
+    "ok": false
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 2,
+    "ok": false
+   },
+   "08_image_count": {
+    "source": 33,
+    "render": 480,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 15,
+    "render": 10,
+    "ok": false
+   },
+   "13_text_colours": {
+    "source": 14,
+    "render": 14,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 2436693,
+    "render": 7523398,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 1110,
+    "render": 245,
+    "ok": false
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 10,
+    "ok": false,
+    "detail": {
+     "med_dy": 54.7,
+     "worst_dy": 265.1,
+     "med_dx": 0.1,
+     "bad_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "runs_matched": 245,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 41,
+       "n_out": 41,
+       "budget": 3,
+       "every_run_out": true,
+       "worst_pt": 162.07,
+       "worst_over_tolerance": 55.13
+      },
+      {
+       "page": 2,
+       "runs": 14,
+       "n_out": 13,
+       "budget": 2,
+       "every_run_out": false,
+       "worst_pt": 44.46,
+       "worst_over_tolerance": 19.85
+      },
+      {
+       "page": 3,
+       "runs": 11,
+       "n_out": 10,
+       "budget": 2,
+       "every_run_out": false,
+       "worst_pt": 86.22,
+       "worst_over_tolerance": 20.78
+      },
+      {
+       "page": 4,
+       "runs": 31,
+       "n_out": 30,
+       "budget": 2,
+       "every_run_out": false,
+       "worst_pt": 265.08,
+       "worst_over_tolerance": 111.34
+      },
+      {
+       "page": 5,
+       "runs": 143,
+       "n_out": 142,
+       "budget": 8,
+       "every_run_out": false,
+       "worst_pt": 114.17,
+       "worst_over_tolerance": 44.56
+      },
+      {
+       "page": 7,
+       "runs": 1,
+       "n_out": 1,
+       "budget": 2,
+       "every_run_out": true,
+       "worst_pt": 30.48,
+       "worst_over_tolerance": 12.44
+      },
+      {
+       "page": 8,
+       "runs": 3,
+       "n_out": 3,
+       "budget": 2,
+       "every_run_out": true,
+       "worst_pt": 216.03,
+       "worst_over_tolerance": 88.18
+      },
+      {
+       "page": 10,
+       "runs": 1,
+       "n_out": 1,
+       "budget": 2,
+       "every_run_out": true,
+       "worst_pt": 30.48,
+       "worst_over_tolerance": 12.44
+      }
+     ],
+     "n_out": 241,
+     "out_runs": [
+      {
+       "abs_pt": 265.08,
+       "dy": -265.08,
+       "size": 7.1,
+       "text": "Period"
+      },
+      {
+       "abs_pt": 265.08,
+       "dy": -265.08,
+       "size": 7.1,
+       "text": "Series A"
+      },
+      {
+       "abs_pt": 265.08,
+       "dy": -265.08,
+       "size": 7.1,
+       "text": "Series B"
+      },
+      {
+       "abs_pt": 265.08,
+       "dy": -265.08,
+       "size": 7.1,
+       "text": "Spread"
+      },
+      {
+       "abs_pt": 265.08,
+       "dy": -265.08,
+       "size": 7.1,
+       "text": "Note"
+      },
+      {
+       "abs_pt": 265.0,
+       "dy": -265.0,
+       "size": 6.8,
+       "text": "Baseline quarter"
+      },
+      {
+       "abs_pt": 264.56,
+       "dy": -264.56,
+       "size": 7.4,
+       "text": "Q1 \u2014 Jan to Mar"
+      },
+      {
+       "abs_pt": 264.56,
+       "dy": -264.56,
+       "size": 7.4,
+       "text": "43.7"
+      },
+      {
+       "abs_pt": 264.56,
+       "dy": -264.56,
+       "size": 7.4,
+       "text": "33.0"
+      },
+      {
+       "abs_pt": 264.56,
+       "dy": -264.56,
+       "size": 7.4,
+       "text": "10.7"
+      },
+      {
+       "abs_pt": 263.54,
+       "dy": -263.54,
+       "size": 6.8,
+       "text": "Spread widening"
+      },
+      {
+       "abs_pt": 263.11,
+       "dy": -263.11,
+       "size": 7.4,
+       "text": "Q2 \u2014 Apr to Jun"
+      },
+      {
+       "abs_pt": 263.11,
+       "dy": -263.11,
+       "size": 7.4,
+       "text": "53.3"
+      },
+      {
+       "abs_pt": 263.11,
+       "dy": -263.11,
+       "size": 7.4,
+       "text": "38.3"
+      },
+      {
+       "abs_pt": 263.11,
+       "dy": -263.11,
+       "size": 7.4,
+       "text": "15.0"
+      },
+      {
+       "abs_pt": 262.83,
+       "dy": -262.83,
+       "size": 6.8,
+       "text": "Peak gap"
+      },
+      {
+       "abs_pt": 262.39,
+       "dy": -262.39,
+       "size": 7.4,
+       "text": "Q3 \u2014 Jul to Sep"
+      },
+      {
+       "abs_pt": 262.39,
+       "dy": -262.39,
+       "size": 7.4,
+       "text": "62.3"
+      },
+      {
+       "abs_pt": 262.39,
+       "dy": -262.39,
+       "size": 7.4,
+       "text": "45.7"
+      },
+      {
+       "abs_pt": 262.39,
+       "dy": -262.39,
+       "size": 7.4,
+       "text": "16.6"
+      },
+      {
+       "abs_pt": 261.81,
+       "dy": -261.81,
+       "size": 6.8,
+       "text": "Extrapolated"
+      },
+      {
+       "abs_pt": 261.38,
+       "dy": -261.38,
+       "size": 7.4,
+       "text": "Q4 \u2014 Oct to Dec"
+      },
+      {
+       "abs_pt": 261.38,
+       "dy": -261.38,
+       "size": 7.4,
+       "text": "76.0"
+      },
+      {
+       "abs_pt": 261.38,
+       "dy": -261.38,
+       "size": 7.4,
+       "text": "53.7"
+      },
+      {
+       "abs_pt": 261.38,
+       "dy": -261.38,
+       "size": 7.4,
+       "text": "22.3"
+      },
+      {
+       "abs_pt": 216.03,
+       "dy": 216.03,
+       "size": 7.0,
+       "text": ", "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u0d28\u0d2e\u0d38\u0d4d\u0d15\u0d3e\u0d30\u0d02 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u0aa8\u0aae\u0ab8\u0acd\u0aa4\u0ac7 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u0b28\u0b2e\u0b38\u0b4d\u0b15\u0b3e\u0b30 "
+      },
+      {
+       "abs_pt": 162.07,
+       "dy": 162.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 143.28,
+       "dy": 143.28,
+       "size": 8.4,
+       "text": "\u0622"
+      },
+      {
+       "abs_pt": 142.07,
+       "dy": 142.07,
+       "size": 8.4,
+       "text": "\u0928\u092e\u0938\u094d\u0924\u0947 "
+      },
+      {
+       "abs_pt": 142.07,
+       "dy": 142.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 142.07,
+       "dy": 142.07,
+       "size": 8.4,
+       "text": "\u00b7 "
+      },
+      {
+       "abs_pt": 142.07,
+       "dy": 142.07,
+       "size": 8.4,
+       "text": "\u0bb5\u0ba3\u0b95\u0bcd\u0b95\u0bae\u0bcd "
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 21.3,
+    "render": 22.4,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 17,
+    "ok": false
+   },
+   "26_text_overlap": {
+    "source": 35,
+    "render": 11,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 10,
+    "render": 1,
+    "ok": false
+   },
+   "32_stroke_lines": {
+    "source": 40,
+    "render": 13,
+    "ok": false
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 95,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 231,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     4
+    ],
+    "render": 0,
+    "ok": false
+   },
+   "38_list_markers": {
+    "source": 19,
+    "render": 13,
+    "ok": false
+   },
+   "39_image_position": {
+    "source": 33,
+    "render": 12,
+    "ok": false
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 4,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 97,
+    "ok": false
+   },
+   "44_header_footer": {
+    "source": 35,
+    "render": 14,
+    "ok": false
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 47,
+    "ok": false
+   },
+   "46_text_crossing_rule": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.9,
+    "render": 19,
+    "ok": false
+   },
+   "48_image_area": {
+    "source": 774955,
+    "render": 1497184,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 10,
+    "render": 10,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 39,
+    "render": 18,
+    "ok": false,
+    "detail": "structure differs: 39 -> 18 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'Print Fidelity'), (1, 'Handbook'), (1, 'A complete specimen of typography, tabular matter, data graphics, machine-readable'), (1, 'marks and official seals \u2014 set in ten pages.')]"
+   },
+   "53_embedded_faces": {
+    "source": 27,
+    "render": 17,
+    "ok": false
+   },
+   "54_image_dpi": {
+    "source": 299,
+    "render": 299,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     10
+    ],
+    "render": [
+     0,
+     15
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 756,
+    "render": 7,
+    "ok": false
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 8,
+    "ok": false
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "62_table_columns": {
+    "source": 6,
+    "render": 0,
+    "ok": true
+   },
+   "63_table_rows": {
+    "source": 6,
+    "render": 0,
+    "ok": true
+   },
+   "64_table_span_across": {
+    "source": 6,
+    "render": 0,
+    "ok": true
+   },
+   "65_table_span_down": {
+    "source": 6,
+    "render": 0,
+    "ok": true
+   },
+   "66_table_cell_width": {
+    "source": 6,
+    "render": 0,
+    "ok": true
+   }
   },
-  {
-   "page": 12,
-   "words": 106,
-   "chars": 444,
-   "drawings": 1,
-   "images": 4
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.9,
+    "worst_unregistered": 19,
+    "margin_bad": [
+     {
+      "page": 6,
+      "source": 40,
+      "render": 45
+     }
+    ],
+    "indent_bad": [
+     {
+      "page": 1,
+      "unregistered": 19,
+      "worst_pt": 151.8
+     },
+     {
+      "page": 5,
+      "unregistered": 10,
+      "worst_pt": 2.1
+     }
+    ]
+   }
   },
-  {
-   "page": 13,
-   "words": 259,
-   "chars": 1277,
-   "drawings": 14,
-   "images": 7
-  },
-  {
-   "page": 14,
-   "words": 135,
-   "chars": 644,
-   "drawings": 16,
-   "images": 19
-  },
-  {
-   "page": 15,
-   "words": 35,
-   "chars": 208,
-   "drawings": 12,
-   "images": 22
-  }
- ],
- "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
- "engine": "1ddd512a220023de",
- "checks": "410325-1796961498"
+  "document": "Prakashan_Print_Fidelity_Handbook",
+  "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render_file": "/scratch/work/renders-live/Prakashan_Print_Fidelity_Handbook.pdf"
+ }
 }
