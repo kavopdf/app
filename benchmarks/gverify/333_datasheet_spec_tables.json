@@ -2,7 +2,7 @@
  "name": "333_datasheet_spec_tables",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-11T08:07:48",
+ "at": "2026-12-11T09:50:01",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -12,8 +12,8 @@
   "66_table_cell_width"
  ],
  "displacement": {
-  "med_dy": 123.3,
-  "worst_dy": 211.3,
+  "med_dy": 109.4,
+  "worst_dy": 186.2,
   "med_dx": -0.3,
   "bad_pages": [
    0
@@ -26,254 +26,254 @@
     "n_out": 121,
     "budget": 7,
     "every_run_out": false,
-    "worst_pt": 211.33,
-    "worst_over_tolerance": 83.86
+    "worst_pt": 186.2,
+    "worst_over_tolerance": 73.89
    }
   ],
   "n_out": 121,
   "out_runs": [
    {
-    "abs_pt": 211.33,
-    "dy": 211.33,
-    "size": 7.2,
-    "text": "Digital in"
-   },
-   {
-    "abs_pt": 209.45,
-    "dy": 209.45,
+    "abs_pt": 186.2,
+    "dy": 186.2,
     "size": 7.2,
     "text": "Analog in"
    },
    {
-    "abs_pt": 203.28,
-    "dy": 203.28,
+    "abs_pt": 185.23,
+    "dy": 185.23,
     "size": 7.2,
-    "text": "8"
+    "text": "Digital in"
    },
    {
-    "abs_pt": 203.28,
-    "dy": 203.28,
-    "size": 7.2,
-    "text": "DOUT"
-   },
-   {
-    "abs_pt": 203.28,
-    "dy": 203.28,
-    "size": 7.2,
-    "text": "Digital out"
-   },
-   {
-    "abs_pt": 203.28,
-    "dy": 203.28,
+    "abs_pt": 177.13,
+    "dy": 177.13,
     "size": 7.2,
     "text": "Serial data output"
    },
    {
-    "abs_pt": 198.33,
-    "dy": 198.33,
+    "abs_pt": 176.23,
+    "dy": 176.23,
+    "size": 7.2,
+    "text": "8"
+   },
+   {
+    "abs_pt": 176.23,
+    "dy": 176.23,
+    "size": 7.2,
+    "text": "DOUT"
+   },
+   {
+    "abs_pt": 176.23,
+    "dy": 176.23,
+    "size": 7.2,
+    "text": "Digital out"
+   },
+   {
+    "abs_pt": 172.23,
+    "dy": 172.23,
     "size": 7.2,
     "text": "7"
    },
    {
-    "abs_pt": 198.33,
-    "dy": 198.33,
+    "abs_pt": 172.23,
+    "dy": 172.23,
     "size": 7.2,
     "text": "SCLK"
    },
    {
-    "abs_pt": 198.33,
-    "dy": 198.33,
+    "abs_pt": 172.23,
+    "dy": 172.23,
     "size": 7.2,
     "text": "Serial clock"
    },
    {
-    "abs_pt": 193.37,
-    "dy": 193.37,
-    "size": 7.2,
-    "text": "6"
-   },
-   {
-    "abs_pt": 193.37,
-    "dy": 193.37,
-    "size": 7.2,
-    "text": "CS"
-   },
-   {
-    "abs_pt": 193.37,
-    "dy": 193.37,
-    "size": 7.2,
-    "text": "Chip select, active low"
-   },
-   {
-    "abs_pt": 188.41,
-    "dy": 188.41,
-    "size": 7.2,
-    "text": "5"
-   },
-   {
-    "abs_pt": 188.41,
-    "dy": 188.41,
-    "size": 7.2,
-    "text": "GND"
-   },
-   {
-    "abs_pt": 188.41,
-    "dy": 188.41,
-    "size": 7.2,
-    "text": "Ground"
-   },
-   {
-    "abs_pt": 188.41,
-    "dy": 188.41,
-    "size": 7.2,
-    "text": "Analog ground"
-   },
-   {
-    "abs_pt": 184.61,
-    "dy": 184.61,
+    "abs_pt": 169.56,
+    "dy": 169.56,
     "size": 7.2,
     "text": "1.5"
    },
    {
-    "abs_pt": 183.45,
-    "dy": 183.45,
+    "abs_pt": 168.22,
+    "dy": 168.22,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 168.22,
+    "dy": 168.22,
+    "size": 7.2,
+    "text": "CS"
+   },
+   {
+    "abs_pt": 168.22,
+    "dy": 168.22,
+    "size": 7.2,
+    "text": "Chip select, active low"
+   },
+   {
+    "abs_pt": 164.21,
+    "dy": 164.21,
+    "size": 7.2,
+    "text": "5"
+   },
+   {
+    "abs_pt": 164.21,
+    "dy": 164.21,
+    "size": 7.2,
+    "text": "GND"
+   },
+   {
+    "abs_pt": 164.21,
+    "dy": 164.21,
+    "size": 7.2,
+    "text": "Ground"
+   },
+   {
+    "abs_pt": 164.21,
+    "dy": 164.21,
+    "size": 7.2,
+    "text": "Analog ground"
+   },
+   {
+    "abs_pt": 160.2,
+    "dy": 160.2,
     "size": 7.2,
     "text": "4"
    },
    {
-    "abs_pt": 183.45,
-    "dy": 183.45,
+    "abs_pt": 160.2,
+    "dy": 160.2,
     "size": 7.2,
     "text": "REF"
    },
    {
-    "abs_pt": 183.45,
-    "dy": 183.45,
+    "abs_pt": 160.2,
+    "dy": 160.2,
     "size": 7.2,
     "text": "External reference, 4.096 V nominal"
    },
    {
-    "abs_pt": 180.37,
-    "dy": 180.37,
-    "size": 7.2,
-    "text": "Digital in"
-   },
-   {
-    "abs_pt": 178.5,
-    "dy": 178.5,
+    "abs_pt": 156.2,
+    "dy": 156.2,
     "size": 7.2,
     "text": "3"
    },
    {
-    "abs_pt": 178.5,
-    "dy": 178.5,
+    "abs_pt": 156.2,
+    "dy": 156.2,
     "size": 7.2,
     "text": "AIN1"
    },
    {
-    "abs_pt": 178.5,
-    "dy": 178.5,
+    "abs_pt": 156.2,
+    "dy": 156.2,
     "size": 7.2,
     "text": "Analog in"
    },
    {
-    "abs_pt": 178.5,
-    "dy": 178.5,
+    "abs_pt": 156.2,
+    "dy": 156.2,
     "size": 7.2,
     "text": "Negative input, channel 0"
    },
    {
-    "abs_pt": 173.54,
-    "dy": 173.54,
+    "abs_pt": 155.22,
+    "dy": 155.22,
+    "size": 7.2,
+    "text": "Digital in"
+   },
+   {
+    "abs_pt": 152.19,
+    "dy": 152.19,
     "size": 7.2,
     "text": "2"
    },
    {
-    "abs_pt": 173.54,
-    "dy": 173.54,
+    "abs_pt": 152.19,
+    "dy": 152.19,
     "size": 7.2,
     "text": "AIN0"
    },
    {
-    "abs_pt": 173.54,
-    "dy": 173.54,
+    "abs_pt": 152.19,
+    "dy": 152.19,
     "size": 7.2,
     "text": "Positive input, channel 0"
    },
    {
-    "abs_pt": 168.58,
-    "dy": 168.58,
+    "abs_pt": 148.18,
+    "dy": 148.18,
     "size": 7.2,
     "text": "1"
    },
    {
-    "abs_pt": 168.58,
-    "dy": 168.58,
+    "abs_pt": 148.18,
+    "dy": 148.18,
     "size": 7.2,
     "text": "VDD"
    },
    {
-    "abs_pt": 168.58,
-    "dy": 168.58,
+    "abs_pt": 148.18,
+    "dy": 148.18,
     "size": 7.2,
     "text": "Power"
    },
    {
-    "abs_pt": 168.58,
-    "dy": 168.58,
+    "abs_pt": 148.18,
+    "dy": 148.18,
     "size": 7.2,
     "text": "Supply, 2.7 to 5.5 V"
    },
    {
-    "abs_pt": 163.62,
-    "dy": 163.62,
+    "abs_pt": 144.17,
+    "dy": 144.17,
     "size": 7.2,
     "text": "Pin"
    },
    {
-    "abs_pt": 163.62,
-    "dy": 163.62,
+    "abs_pt": 144.17,
+    "dy": 144.17,
     "size": 7.2,
     "text": "Name"
    },
    {
-    "abs_pt": 163.62,
-    "dy": 163.62,
+    "abs_pt": 144.17,
+    "dy": 144.17,
     "size": 7.2,
     "text": "Type"
    },
    {
-    "abs_pt": 163.62,
-    "dy": 163.62,
+    "abs_pt": 144.17,
+    "dy": 144.17,
     "size": 7.2,
     "text": "Description"
    },
    {
-    "abs_pt": 156.61,
-    "dy": 156.61,
+    "abs_pt": 141.56,
+    "dy": 141.56,
     "size": 7.2,
     "text": "1.2"
    },
    {
-    "abs_pt": 151.3,
-    "dy": 151.3,
+    "abs_pt": 137.4,
+    "dy": 137.4,
     "size": 7.2,
     "text": "1.0"
    },
    {
-    "abs_pt": 150.79,
-    "dy": 150.79,
+    "abs_pt": 132.29,
+    "dy": 132.29,
     "size": 8.0,
     "text": "3. PIN CONFIGURATION (TSSOP-16)"
    },
    {
-    "abs_pt": 147.54,
-    "dy": 147.54,
+    "abs_pt": 126.19,
+    "dy": 126.19,
     "size": 7.2,
     "text": "Analog in"
    }
   ]
  },
- "engine": "e513d5ae864272c7",
- "checks": "410325-1796975981"
+ "engine": "318146e030145fdf",
+ "checks": "410325-1796982111"
 }
