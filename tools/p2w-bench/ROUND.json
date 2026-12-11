@@ -1,8 +1,6 @@
 {
-  "baseline_doing": "corpus-slice: 16 of 16 converted",
-  "baseline_doing_since": 1796960807.6811535,
   "baseline_last_beat": 1796960807.681154,
-  "baseline_started": 1796960277.536466,
+  "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
     "agents": [
