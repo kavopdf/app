@@ -2199,6 +2199,14 @@
     "outcome": "reverted",
     "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not",
     "total": null
+   },
+   {
+    "at": "12 Dec 11:21",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": null,
@@ -2206,6 +2214,7 @@
   "outcomes": [
    "reverted"
   ],
+  "pending_moved": 1,
   "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it.",
   "reasons": [
    "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it."

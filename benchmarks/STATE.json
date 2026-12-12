@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-11T16:44:24",
- "engine": "4ea28cc4c+95c066f026",
+ "ran_at": "2026-12-12T05:50:08",
+ "engine": "97aa1f57d+430a7dc186",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,45 +13,70 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         10",
-    "  text-missing             19",
-    "  annotations-present      1",
-    "  none-identified          126",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[16:45:54]   content-loss    20 docs  median share@1px  81.9%",
-  "[16:45:54]   displacement   107 docs  median share@1px  37.6%",
-  "[16:45:54]   clean           86 docs  median share@1px  10.0%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
-  "regressions": [],
-  "improvements": [
+  "regressions": [
    {
-    "document": "Prakashan_Print_Fidelity_Handbook",
-    "was": 100.0,
-    "now": 68.53,
-    "delta": -31.47
+    "document": "360_restaurant_menu",
+    "was": 34.45,
+    "now": 52.24,
+    "delta": 17.79
    }
   ],
-  "within_noise": [],
+  "improvements": [],
+  "within_noise": [
+   {
+    "document": "77_arabic_rtl_document",
+    "was": 79.59,
+    "now": 73.7,
+    "delta": -5.89
+   },
+   {
+    "document": "406_passport_mrz_page",
+    "was": 3.88,
+    "now": 8.3,
+    "delta": 4.42
+   },
+   {
+    "document": "payslip-label-left-amount-right",
+    "was": 12.82,
+    "now": 8.74,
+    "delta": -4.08
+   },
+   {
+    "document": "80_gstin_pan_cin_ifsc_table",
+    "was": 9.2,
+    "now": 5.41,
+    "delta": -3.79
+   },
+   {
+    "document": "eq-matrix-05",
+    "was": 22.26,
+    "now": 23.67,
+    "delta": 1.41
+   },
+   {
+    "document": "362_price_list_dense",
+    "was": 0.33,
+    "now": 0.97,
+    "delta": 0.64
+   }
+  ],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "REGRESSION: 1 document(s) worse than baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 30b5fab92ee3657c == tree 30b5fab92ee3657c"
+ ]
 }

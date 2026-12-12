@@ -828,6 +828,115 @@ public final class DocxWriter {
         return Math.max(0, excessTw);
     }
 
+    /**
+     * Takes {@code excessTw} out of every top-level {@code w:before} on the page in proportion to
+     * that gap's own size, and reports what it actually paid.
+     *
+     * <p>{@link #shaveToFit} takes from the LARGEST gap first, which is right for the residue of a
+     * page that already fits its model: that residue is one or two twips and the gap it comes out
+     * of is white space nobody measures. It is wrong for a debt of tens of points, because the
+     * whole debt lands on one line and the document is displaced where it was visible.
+     *
+     * <p>This one moves every gap by the same fraction. Measured 12 Dec on
+     * 77_arabic_rtl_document: 767 twips of Google excess spread over 15 gaps is 2 pt each, and 2 pt
+     * is under the 5 px the displacement check resolves, so the page becomes the page Google
+     * renders without any line moving far enough to be a defect.
+     *
+     * <p>Returns 0 and writes NOTHING when the page's gaps cannot cover the excess in full. A
+     * partial shave on a page whose debt is larger than its white space is displacement bought for
+     * no page count - the two Account_Opening_Form documents owe Google three sheets and their gaps
+     * are nowhere near that - so those pages are left for an arm that can pay them.
+     */
+    private static int shaveEvenly(StringBuilder xml, int excessTw) {
+        java.util.List<Integer> at = new ArrayList<>();
+        int total = 0, depth = 0, i = 0, n = xml.length();
+        while (i < n) {
+            if (startsWith(xml, "<w:tbl>", i)) {
+                depth++;
+                i += 7;
+            } else if (startsWith(xml, "</w:tbl>", i)) {
+                if (depth > 0) depth--;
+                i += 8;
+            } else if (startsWith(xml, "<w:txbxContent>", i)) {
+                depth++;
+                i += 15;
+            } else if (startsWith(xml, "</w:txbxContent>", i)) {
+                if (depth > 0) depth--;
+                i += 16;
+            } else if (startsWith(xml, BEFORE, i)) {
+                int j = i + BEFORE.length();
+                if (depth == 0) {
+                    at.add(j);
+                    total += digits(xml, j);
+                }
+                i = j;
+            } else {
+                i++;
+            }
+        }
+        // NO GAP MOVES MORE THAN ONE LINE'S WORTH, AND THE PAGE MUST PAY IN FULL UNDER THAT CAP.
+        //
+        // Measured 12 Dec, the hard way: a shave proportional to each gap's own size fired on
+        // 58_header_rule_footer_rule and took 747 twips out of a 11119-twip footer gap, and the
+        // document's share@5px went 0.04 -> 64.17. A gap that large is not a line pitch, it is the
+        // page's own structure, and moving it re-lays the page. So each gap may give up at most
+        // EVEN_SHAVE_STEP_TW - the 128 twips (6.4 pt) that returned 77_arabic_rtl_document to one
+        // page - and a page whose excess cannot be covered under that cap is left alone: it needs
+        // more than one line's worth back, so it has a larger cause than a spilled line.
+        int cap = 0;
+        for (int k = 0; k < at.size(); k++) {
+            int v = digits(xml, at.get(k));
+            cap += Math.min(v, EVEN_SHAVE_STEP_TW);
+        }
+        if (total <= 0 || excessTw <= 0 || cap < excessTw) return 0;
+        int paid = 0;
+        // BACKWARDS, so a replacement that changes the number's width cannot move an offset this
+        // loop has not read yet.
+        for (int k = at.size() - 1; k >= 0; k--) {
+            int j = at.get(k);
+            int v = digits(xml, j);
+            long room = Math.min(v, EVEN_SHAVE_STEP_TW);
+            long nv = (long) v - Math.max(1L, (room * excessTw) / cap);
+            if (nv < 0) nv = 0;
+            String was = Integer.toString(v), now = Long.toString(nv);
+            if (was.length() != now.length()) {
+                xml.replace(j, j + was.length(), now);
+            } else {
+                for (int c = 0; c < was.length(); c++) xml.setCharAt(j + c, now.charAt(c));
+            }
+            paid += (int) (v - nv);
+        }
+        return paid;
+    }
+
+    /**
+     * Does this page carry text in a right-to-left script?
+     *
+     * <p>This is the scope of the even shave, and it is the one thing that makes the arm safe:
+     * {@link #GOOGLE_LINE_EM} is 1.18 em, and on a Latin page that is a fair estimate of the box
+     * the renderer lays - so a page whose Google excess is over the sheet is usually a page that
+     * really is over, and the arms above already handle it. A right-to-left script is the case
+     * where the constant is MEASURABLY wrong: measured 12 Dec, 77_arabic_rtl_document's Noto Naskh
+     * Arabic lines are laid by Google at 1.73 em, so 21 lines of 11 pt cost 134 pt more than the
+     * sheet and the last one became sheet 2 - and no constant in this file knows that.
+     *
+     * <p>Measured the other way, 12 Dec: the same arm scoped only on the excess fired on
+     * 310_court_judgment (a Latin page, 1193 twips of estimated excess, Google renders it at its
+     * source count) and took its share@5px from 1.01 to 58.69. A page that is not refused pays
+     * for a page count it never had.
+     */
+    private static boolean carriesRtlText(CharSequence xml) {
+        int n = xml.length();
+        for (int i = 0; i < n; i++) {
+            char c = xml.charAt(i);
+            if ((c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF)
+                    || (c >= 0xFE70 && c <= 0xFEFF)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The integer starting at {@code from}, or 0 when there is none. */
     private static int digits(CharSequence xml, int from) {
         int v = 0, i = from;
@@ -1154,6 +1263,32 @@ public final class DocxWriter {
      * refuse a partial payment rather than shave what it can find.
      */
     private static final int GOOGLE_UNDERCOUNT_TW = 1531;
+
+    /**
+     * The largest Google excess, in twips, that a page may pay out of its own gaps by moving them.
+     *
+     * <p>1200 twips is 60 pt: two line boxes at the tallest body size this corpus carries (26 pt at
+     * the 1.73 em a substitute Arabic face lays is 900 twips a line). A page that spills ONE line
+     * onto the next sheet owes that line and the gap above it, and nothing more - measured 12 Dec
+     * on 77_arabic_rtl_document, whose 21 lines of 11 pt cost 598 twips more than the sheet has and
+     * whose last line became sheet 2.
+     *
+     * <p>A page whose debt is larger than this is not a page that spilled a line: it is a page
+     * Google lays at twice the height (041122-Account_Opening_Form reads 13795 twips of excess on
+     * one sheet, and its gaps are 13768), and compressing it by 689 pt to buy a page count would
+     * destroy the page it is supposed to reproduce. Those belong to an arm that removes the cause.
+     */
+    private static final int EVEN_SHAVE_MAX_TW = 1200;
+
+    /**
+     * The most one gap may give up to the even shave, in twips.
+     *
+     * <p>128 twips is 6.4 pt: the per-gap correction that returned 77_arabic_rtl_document to one
+     * page in Google and in LibreOffice. It is also the boundary the page keeps: a gap larger than
+     * a line's own worth is structure, and 58_header_rule_footer_rule's 11119-twip footer gap moved
+     * by 747 twips took that document's share@5px from 0.04 to 64.17.
+     */
+    private static final int EVEN_SHAVE_STEP_TW = 128;
 
     /**
      * The smallest table growth that is worth giving back out of a footer's gap, in twips.
@@ -2232,6 +2367,47 @@ public final class DocxWriter {
                         if (System.getProperty("p2w.debugFlow") != null) {
                             System.err.println("BODYGAP slack=" + judgedSlackTw + " want=" + wantTw
                                     + " gave=" + gaveTw);
+                        }
+                    }
+                }
+            }
+
+            // A PAGE THAT FITS OUR MODEL AND NOT GOOGLE'S PAYS ITS GOOGLE EXCESS OUT OF ITS OWN
+            // GAPS, EVENLY, WHEN THE GAPS CAN COVER IT.
+            //
+            // Measured 12 Dec on 77_arabic_rtl_document, one Drive round trip per arm: the page
+            // carries 14 auto paragraphs at 11 pt on a Noto Naskh Arabic face, the model charges
+            // 1.15 em of box and GOOGLE_LINE_EM 1.18 em of excess, and Google lays 1.73 em - the
+            // substitute face's own line height, which no constant in this file knows. The pitch
+            // the page drew is 31.5 pt, LibreOffice lays 36.5 pt and Google 37.9 pt, so 21 lines
+            // cost 134 pt more than the sheet has and the last line became sheet 2. Shaving every
+            // top-level w:before by 128 tw (6.4 pt) returned the document to ONE page in Google
+            // and one in LibreOffice, with the LibreOffice leg's ink ending at 705.9 of 841.9.
+            //
+            // The arm exists because the two arms above cannot pay this: the rewrite re-lays the
+            // line boxes and its own sum came out SHORTER than the page it replaced (exact 14145,
+            // auto 13976) while Google's height did not move, and shaveLastBodyGap touches one
+            // gap. This one moves EVERY gap by the same fraction, so a 38 pt debt lands as 2 pt
+            // per gap instead of 38 pt on one line - below the 5 px the displacement check
+            // resolves, which is the whole reason it is even and not largest-first.
+            //
+            // SCOPED THREE TIMES, and each scope is a number rather than a preference: the page
+            // must carry a Google excess at all (0 on every page Google already fits); the excess
+            // must be over the sheet (so a page with slack is never touched); and the page's own
+            // gaps must be able to cover it IN FULL. A page whose debt is larger than its gaps -
+            // the two Account_Opening_Form documents, where Google lays 12 sheets for 9 - is left
+            // exactly as it is for an arm that can pay it, because a partial shave there is
+            // displacement bought for no page.
+            if (!autoFlowLines() && googleExtraTwSeen > 0 && carriesRtlText(pg)) {
+                int googleOverTw = (writtenTw + googleExtraTwSeen) - pageBudgetTw;
+                if (googleOverTw > 0 && googleOverTw <= EVEN_SHAVE_MAX_TW) {
+                    int paidTw = shaveEvenly(pg, googleOverTw);
+                    if (paidTw > 0) {
+                        writtenTw -= paidTw;
+                        ctx.flowTw -= paidTw;
+                        if (System.getProperty("p2w.debugFlow") != null) {
+                            System.err.println("EVENSHAVE over=" + googleOverTw + " paid=" + paidTw
+                                    + " written=" + writtenTw);
                         }
                     }
                 }

@@ -31,11 +31,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | newsletter-3col-header-footer | 90.37 | 4.8 | 117.1 | 3.0 | 16.0% |
 | newspaper-2col-fullwidth-headline | 89.2 | -12.0 | -265.9 | 5.0 | 56.0% |
 | itr-computation-with-slab-table | 80.81 | 0.0 | -23.5 | 10.0 | 1.0% |
-| 77_arabic_rtl_document | 79.59 | 0.5 | 49.0 | 14.0 | 5.0% |
+| 77_arabic_rtl_document | 79.59 | 0.5 | 32.2 | 20.0 | 1.0% |
 | script-tamil-01 | 75.64 | 0.0 | 56.2 | 5.0 | 17.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
-| Prakashan_Print_Fidelity_Handbook | 68.53 | 51.3 | -57.8 | 0.0 | 19.0% |
+| Prakashan_Print_Fidelity_Handbook | 68.53 | 51.3 | -58.8 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 68.11 | 0.0 | 89.8 | 6.0 | 20.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
