@@ -15777,3 +15777,14 @@
 {"t": 1797115920.1195195, "ist": "04:22:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797115925.8526342, "ist": "04:22:05", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797115929.4070108, "ist": "04:22:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797119113.5449803, "ist": "05:15:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119116.5599658, "ist": "05:15:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119121.081889, "ist": "05:15:21", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797119121.1068509, "ist": "05:15:21", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797119121.1280508, "ist": "05:15:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119124.008945, "ist": "05:15:24", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1797119126.3391542, "ist": "05:15:26", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797119126.389088, "ist": "05:15:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797119126.411233, "ist": "05:15:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119132.551805, "ist": "05:15:32", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797119133.8553267, "ist": "05:15:33", "ev": "beat", "d": "relay: claimed a dead slot, reading live numbers"}
