@@ -15512,3 +15512,4 @@
 {"t": 1797099228.7096837, "ist": "23:43:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797099232.3265367, "ist": "23:43:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797099281.5954301, "ist": "23:44:41", "ev": "beat", "d": "corpus-slice: 10 of 139 converted"}
+{"t": 1797099291.6941895, "ist": "23:44:51", "ev": "beat", "d": "corpus-slice: 20 of 139 converted"}
