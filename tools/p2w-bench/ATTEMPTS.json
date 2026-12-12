@@ -2164,15 +2164,27 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 19:25",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-12 20:20",
+    "engine": "30b5fab92ee3657c",
+    "outcome": "reverted",
+    "reason": "autoEm 1.45 corpus-wide: the 185 auto-construct documents rendered through Drive give 363 and 59_landscape_mixed_portrait the right Google page count and 11 documents that were right one page more (05_round_company_seal_curved_text, 305_vaccination_certificate, 312_affidavit_stamp_paper, 352_certificate_ornate_border, 361_product_catalogue_grid, 370_offer_letter, 371_experience_certificate, 52_one_cm_margin_wide_body, 60_page_border, 80_gstin_pan_cin_ifsc_table, academic-paper-ieee-2col-abstract). Refuted; FINDINGS/AUTO-BOX-RAISE-TRADES-2-FOR-11-12DEC-relay.md"
+   },
+   {
+    "at": "2026-12-12 21:05",
+    "engine": "30b5fab92ee3657c",
+    "outcome": "reverted",
+    "reason": "Scoped auto box (AUTO_LINE_EM_HI=1.45 taken only out of a paragraph whose own leading pays it, never flooring): 185 docs rendered through Drive, the same 2 correct and 12 documents that were right one page more. 370_offer_letter's XML shows the mechanism is not the floor but the rewrite-abandon guard: a legitimately shorter auto page reads as 'paid nothing' and the exact bytes are restored, so Google lays 1.18 em per line again. Refuted; the guard is the next target, not the box."
    }
   ],
-  "last_attempt": "2026-12-11T13:55Z",
+  "last_attempt": "2026-12-12T15:35Z",
   "state": "open"
  },
  "page-count:370_offer_letter": {
@@ -2380,9 +2392,9 @@
     "reason": "THE FRAGMENT MERGE, built and measured end to end, and it CLEARS the refusal in Google but costs four documents in LibreOffice - so it is not landable. Change: PdfToWord.touching() joins a line into the paragraph before it when the two TOUCH (no white space: gap in [-1.0,+1.5] pt) on a near-baseline (<= max(1.2, 0.40 em)), and buildPara merges that fragment's runs into the box before it instead of giving it a tab stop. Ground: the engine emitted 'a' x289.29 y140.83 s10.91 and '11' x295.05 y142.47 s7.97 as two top-level paragraphs (gap 0.31 pt, baseline 1.64 pt apart), and Google - which does not honour w:line exact - laid them as two lines at 13.4 pt pitch: 32 Google lines for the source's 26. MEASURED BEFORE/AFTER, one Drive render each, same engine family: before 2 pages (page1 671.9 pt, 123 w; page2 104.4 pt, 49 w); after 1 PAGE - page count matches, 654.1 pt of content on one sheet. Corpus: 11 of 244 .docx changed by content hash (78_mixed, Prakashan, eq-display-02, eq-fraction-03, eq-inline-01, eq-integral-04, eq-matrix-05, eq-mixed-06, script-gujarati-04, script-mixed-indian-07, script-tamil-01). Full corpus re-measured 243/243 on the merge engine (engine eb44963ae4cd83ea): regress.py --check REFUSED with 4 documents worse in the LibreOffice leg - 78_mixed_english_devanagari_line 68.11 -> 70.17, script-tamil-01 75.64 -> 81.40, eq-mixed-06 70.67 -> 71.47, eq-inline-01 6.16 -> 6.18 - and eq-matrix-05 itself 33.92 -> 65.18. Cause: a page that cuts a word or a formula into fragments 1 pt apart is reproduced faithfully only while each fragment keeps its own drawn x; merged into one box the renderer lays the concatenation from its own metrics and every later glyph drifts. Two narrower arms were also built and measured: (a) restricting the merge to fragments at a DIFFERENT size (sub/superscript only) passes google_safe but no longer clears eq-matrix-05 (2 pages, 756.6 pt, 36 Google lines - worse than HEAD's 671.9 pt); (b) inheriting the first fragment's stretchPt put w:spacing letter-spacing on 2 documents (eq-display-02 11 -> 16, eq-inline-01 2 -> 6) and google_safe.py --check refused it - zeroing the merged box's stretch fixes that and was kept in the arm that cleared the page. Engine reverted to HEAD, corpus rebuilt, regress.py --check PASS on the full corpus. THE ARM IS CLOSED: any future attempt on this class must reproduce the drawn x of each fragment without paying LO displacement - a w:position raise is not available (google_safe lists it as ignored by Google)."
    }
   ],
+  "kept": false,
   "last_attempt": "2026-12-12T13:49Z",
-  "state": "open",
-  "kept": false
+  "state": "open"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
   "attempts": 5,
