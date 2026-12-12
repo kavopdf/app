@@ -1,4 +1,3 @@
-| 09 Dec 00:49 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 00:01 | fixer | slot claimed - fixer running |
 | 09 Dec 01:03 | baseline | slot claimed - baseline running |
 | 09 Dec 01:22 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 12 Dec 11:23 | fixer | attempt page-count:77_arabic_rtl_document -> kept (1/244 moved) |
 | 12 Dec 12:19 | fixer | attempt page-count:320_balance_sheet_statutory -> lead (1/? moved) |
 | 12 Dec 13:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 12 Dec 13:20 | fixer | slot claimed - fixer running |
