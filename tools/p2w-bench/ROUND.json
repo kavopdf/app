@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797051191.267212
   },
-  "fixer_doing": "relay: building the evenshave arm",
-  "fixer_doing_since": 1797051608.9936821,
+  "fixer_doing": "corpus-slice: 10 of 228 converted",
+  "fixer_doing_since": 1797051625.4270413,
   "fixer_engine_at_claim": "97aa1f57d",
-  "fixer_last_beat": 1797051608.9936826,
+  "fixer_last_beat": 1797051625.4270418,
   "fixer_started": 1797051191.267212,
   "history": [
     {

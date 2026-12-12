@@ -14276,3 +14276,4 @@
 {"t": 1797051311.5048308, "ist": "10:25:11", "ev": "beat", "d": "relay: prep the pod (corpus, jdk, engine)"}
 {"t": 1797051414.0330043, "ist": "10:26:54", "ev": "beat", "d": "relay: implementing the Google-line fit test on page-count:77_arabic_rtl_document"}
 {"t": 1797051608.9934423, "ist": "10:30:08", "ev": "beat", "d": "relay: building the evenshave arm"}
+{"t": 1797051625.4178004, "ist": "10:30:25", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
