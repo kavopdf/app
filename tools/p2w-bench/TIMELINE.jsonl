@@ -14001,3 +14001,4 @@
 {"t": 1797038530.7580726, "ist": "06:52:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797038530.7796807, "ist": "06:52:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797038533.8297842, "ist": "06:52:13", "ev": "beat", "d": "testing beacon propagation"}
+{"t": 1797038581.396857, "ist": "06:53:01", "ev": "beat", "d": "verifying the beacon lands"}
