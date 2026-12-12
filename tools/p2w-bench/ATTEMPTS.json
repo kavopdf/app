@@ -246,11 +246,11 @@
      "last_engine_commit": "engine: reverted - no engine change landed this run"
     },
     "completed": 0,
-    "moved": 0,
     "google": 6,
+    "moved": 0,
     "outcome": "reverted",
-    "total": 20,
-    "reason": "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. The tight-pitch guard that keeps 300_prescription_rx at 1 LO page is exactly what makes newsletter 3, and every variant that fixes newsletter costs 300 its LO page (1->2). Reverted; tree HEAD; regress.py --check PASS."
+    "reason": "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. The tight-pitch guard that keeps 300_prescription_rx at 1 LO page is exactly what makes newsletter 3, and every variant that fixes newsletter costs 300 its LO page (1->2). Reverted; tree HEAD; regress.py --check PASS.",
+    "total": 20
    }
   ],
   "last": null,
@@ -2339,6 +2339,35 @@
   ],
   "last_attempt": "2026-12-11T20:39Z",
   "state": "open"
+ },
+ "page-count:newspaper-2col-fullwidth-headline": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 14:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ONE_SHEET_AUTO (flow lines) + page-level tight guard, built and measured on the full corpus: LO page counts on the 20 Google refusals improved 1 (newspaper-2col 2->1) and held 300_prescription_rx at 1",
+    "total": 0
+   }
+  ],
+  "last": null,
+  "last_engine": "5093a3f7c",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ONE_SHEET_AUTO (flow lines) + page-level tight guard, built and measured on the full corpus: LO page counts on the 20 Google refusals improved 1 (newspaper-2col 2->1) and held 300_prescription_rx at 1; but the full-corpus pixel measure regressed 15 documents (script-devanagari-heavy-08 1.69->93.21, script-bengali-02 2.84->78.39, script-mixed-indian-07 6.39->74.42, script-kannada-05 8.47->75.49, script-telugu-03 3.67->70.30, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.21, 46_chart_coloured_labels 7.30->46.54, eq-inline-01 6.16->30.02, 600_reviewed_invoice 8.22->28.04, script-gujarati-04 0.01->14.39, 30_mixed_font_sizes 7.13->20.75, 304_package_insert 2.47->14.10, 411_nested_xobject 0.00->8.58, eq-matrix-05 23.67->32.00). Rendered evidence: a table header row is emptied and its text overflows the row. Reproduced with the cell box removed (flow-only) and with the exact-flip disabled, so the damage is the flow auto box itself on these documents, not the guard. Engine reverted, regress.py --check PASS.",
+  "reasons": [
+   "ONE_SHEET_AUTO (flow lines) + page-level tight guard, built and measured on the full corpus: LO page counts on the 20 Google refusals improved 1 (newspaper-2col 2->1) and held 300_prescription_rx at 1; but the full-corpus pixel measure regressed 15 documents (script-devanagari-heavy-08 1.69->93.21, script-bengali-02 2.84->78.39, script-mixed-indian-07 6.39->74.42, script-kannada-05 8.47->75.49, script-telugu-03 3.67->70.30, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.21, 46_chart_coloured_labels 7.30->46.54, eq-inline-01 6.16->30.02, 600_reviewed_invoice 8.22->28.04, script-gujarati-04 0.01->14.39, 30_mixed_font_sizes 7.13->20.75, 304_package_insert 2.47->14.10, 411_nested_xobject 0.00->8.58, eq-matrix-05 23.67->32.00). Rendered evidence: a table header row is emptied and its text overflows the row. Reproduced with the cell box removed (flow-only) and with the exact-flip disabled, so the damage is the flow auto box itself on these documents, not the guard. Engine reverted, regress.py --check PASS."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "page-count:payslip-label-left-amount-right": {
   "attempts": 2,

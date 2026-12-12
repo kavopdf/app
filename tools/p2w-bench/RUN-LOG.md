@@ -1,11 +1,3 @@
-| 09 Dec 00:01 | fixer | slot claimed - fixer running |
-| 09 Dec 01:03 | baseline | slot claimed - baseline running |
-| 09 Dec 01:22 | fixer | slot claimed - fixer running |
-| 09 Dec 03:08 | baseline | slot claimed - baseline running |
-| 09 Dec 03:18 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 09 Dec 03:34 | fixer | attempt 364_event_ticket -> reverted (3/8 moved) |
-| 09 Dec 03:34 | fixer | attempt t16_columns -> kept (3/3 moved) |
-| 09 Dec 03:38 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 02:56 | fixer | slot claimed - fixer running |
 | 09 Dec 04:30 | fixer | attempt 18_displacement -> kept (3/244 moved) |
 | 09 Dec 04:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +191,10 @@
 | 12 Dec 12:19 | fixer | attempt page-count:320_balance_sheet_statutory -> lead (1/? moved) |
 | 12 Dec 13:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 13:20 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 13:24 | fixer | slot claimed - fixer running |
