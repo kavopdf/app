@@ -394,5 +394,7 @@
  },
  "document": "script-telugu-03",
  "source_file": "/scratch/work/p2w/corpus/script-telugu-03.pdf",
- "render_file": "/scratch/work/renders-new/script-telugu-03.pdf"
+ "render_file": "/scratch/work/renders-new/script-telugu-03.pdf",
+ "want": 1,
+ "pages": 1
 }

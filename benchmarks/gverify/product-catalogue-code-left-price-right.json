@@ -523,5 +523,7 @@
  },
  "document": "product-catalogue-code-left-price-right",
  "source_file": "/scratch/work/p2w/corpus/product-catalogue-code-left-price-right.pdf",
- "render_file": "/scratch/work/renders-new/product-catalogue-code-left-price-right.pdf"
+ "render_file": "/scratch/work/renders-new/product-catalogue-code-left-price-right.pdf",
+ "want": 1,
+ "pages": 1
 }

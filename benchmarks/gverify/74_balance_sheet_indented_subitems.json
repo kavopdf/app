@@ -510,5 +510,7 @@
  },
  "document": "74_balance_sheet_indented_subitems",
  "source_file": "/scratch/work/p2w/corpus/74_balance_sheet_indented_subitems.pdf",
- "render_file": "/scratch/work/renders-new/74_balance_sheet_indented_subitems.pdf"
+ "render_file": "/scratch/work/renders-new/74_balance_sheet_indented_subitems.pdf",
+ "want": 1,
+ "pages": 1
 }

@@ -548,5 +548,7 @@
  },
  "document": "one-page-rotated-180-degrees",
  "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
- "render_file": "/scratch/work/renders-new/one-page-rotated-180-degrees.pdf"
+ "render_file": "/scratch/work/renders-new/one-page-rotated-180-degrees.pdf",
+ "want": 2,
+ "pages": 2
 }

@@ -534,5 +534,7 @@
  },
  "document": "insurance-policy-schedule",
  "source_file": "/scratch/work/p2w/corpus/insurance-policy-schedule.pdf",
- "render_file": "/scratch/work/renders-new/insurance-policy-schedule.pdf"
+ "render_file": "/scratch/work/renders-new/insurance-policy-schedule.pdf",
+ "want": 1,
+ "pages": 1
 }

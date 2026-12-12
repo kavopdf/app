@@ -514,5 +514,7 @@
  },
  "document": "gst-invoice-horizontal-rules-only",
  "source_file": "/scratch/work/p2w/corpus/gst-invoice-horizontal-rules-only.pdf",
- "render_file": "/scratch/work/renders-new/gst-invoice-horizontal-rules-only.pdf"
+ "render_file": "/scratch/work/renders-new/gst-invoice-horizontal-rules-only.pdf",
+ "want": 1,
+ "pages": 1
 }

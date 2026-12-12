@@ -261,5 +261,7 @@
  },
  "document": "70_magazine_drop_cap_photo_caption",
  "source_file": "/scratch/work/p2w/corpus/70_magazine_drop_cap_photo_caption.pdf",
- "render_file": "/scratch/work/renders-new/70_magazine_drop_cap_photo_caption.pdf"
+ "render_file": "/scratch/work/renders-new/70_magazine_drop_cap_photo_caption.pdf",
+ "want": 1,
+ "pages": 1
 }

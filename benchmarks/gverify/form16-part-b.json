@@ -545,5 +545,7 @@
  },
  "document": "form16-part-b",
  "source_file": "/scratch/work/p2w/corpus/form16-part-b.pdf",
- "render_file": "/scratch/work/renders-new/form16-part-b.pdf"
+ "render_file": "/scratch/work/renders-new/form16-part-b.pdf",
+ "want": 2,
+ "pages": 2
 }

@@ -534,5 +534,7 @@
  },
  "document": "landscape-page-inside-portrait-document",
  "source_file": "/scratch/work/p2w/corpus/landscape-page-inside-portrait-document.pdf",
- "render_file": "/scratch/work/renders-new/landscape-page-inside-portrait-document.pdf"
+ "render_file": "/scratch/work/renders-new/landscape-page-inside-portrait-document.pdf",
+ "want": 3,
+ "pages": 3
 }

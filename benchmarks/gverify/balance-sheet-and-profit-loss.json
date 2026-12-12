@@ -545,5 +545,7 @@
  },
  "document": "balance-sheet-and-profit-loss",
  "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
- "render_file": "/scratch/work/renders-new/balance-sheet-and-profit-loss.pdf"
+ "render_file": "/scratch/work/renders-new/balance-sheet-and-profit-loss.pdf",
+ "want": 2,
+ "pages": 2
 }

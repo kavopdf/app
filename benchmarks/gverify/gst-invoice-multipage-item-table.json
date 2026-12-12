@@ -567,5 +567,7 @@
  },
  "document": "gst-invoice-multipage-item-table",
  "source_file": "/scratch/work/p2w/corpus/gst-invoice-multipage-item-table.pdf",
- "render_file": "/scratch/work/renders-new/gst-invoice-multipage-item-table.pdf"
+ "render_file": "/scratch/work/renders-new/gst-invoice-multipage-item-table.pdf",
+ "want": 4,
+ "pages": 4
 }

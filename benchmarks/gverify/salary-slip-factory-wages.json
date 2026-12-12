@@ -535,5 +535,7 @@
  },
  "document": "salary-slip-factory-wages",
  "source_file": "/scratch/work/p2w/corpus/salary-slip-factory-wages.pdf",
- "render_file": "/scratch/work/renders-new/salary-slip-factory-wages.pdf"
+ "render_file": "/scratch/work/renders-new/salary-slip-factory-wages.pdf",
+ "want": 1,
+ "pages": 1
 }

@@ -320,5 +320,7 @@
  },
  "document": "policy-2col-spanning-section-heading",
  "source_file": "/scratch/work/p2w/corpus/policy-2col-spanning-section-heading.pdf",
- "render_file": "/scratch/work/renders-new/policy-2col-spanning-section-heading.pdf"
+ "render_file": "/scratch/work/renders-new/policy-2col-spanning-section-heading.pdf",
+ "want": 1,
+ "pages": 1
 }

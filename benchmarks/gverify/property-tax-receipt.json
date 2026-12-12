@@ -537,5 +537,7 @@
  },
  "document": "property-tax-receipt",
  "source_file": "/scratch/work/p2w/corpus/property-tax-receipt.pdf",
- "render_file": "/scratch/work/renders-new/property-tax-receipt.pdf"
+ "render_file": "/scratch/work/renders-new/property-tax-receipt.pdf",
+ "want": 1,
+ "pages": 1
 }

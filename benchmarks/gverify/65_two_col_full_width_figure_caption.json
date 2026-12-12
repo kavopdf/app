@@ -410,5 +410,7 @@
  },
  "document": "65_two_col_full_width_figure_caption",
  "source_file": "/scratch/work/p2w/corpus/65_two_col_full_width_figure_caption.pdf",
- "render_file": "/scratch/work/renders-new/65_two_col_full_width_figure_caption.pdf"
+ "render_file": "/scratch/work/renders-new/65_two_col_full_width_figure_caption.pdf",
+ "want": 1,
+ "pages": 1
 }

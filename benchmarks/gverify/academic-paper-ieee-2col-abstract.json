@@ -562,5 +562,7 @@
  },
  "document": "academic-paper-ieee-2col-abstract",
  "source_file": "/scratch/work/p2w/corpus/academic-paper-ieee-2col-abstract.pdf",
- "render_file": "/scratch/work/renders-new/academic-paper-ieee-2col-abstract.pdf"
+ "render_file": "/scratch/work/renders-new/academic-paper-ieee-2col-abstract.pdf",
+ "want": 2,
+ "pages": 2
 }

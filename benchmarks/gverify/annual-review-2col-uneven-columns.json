@@ -509,5 +509,7 @@
  },
  "document": "annual-review-2col-uneven-columns",
  "source_file": "/scratch/work/p2w/corpus/annual-review-2col-uneven-columns.pdf",
- "render_file": "/scratch/work/renders-new/annual-review-2col-uneven-columns.pdf"
+ "render_file": "/scratch/work/renders-new/annual-review-2col-uneven-columns.pdf",
+ "want": 1,
+ "pages": 1
 }

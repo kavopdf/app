@@ -535,5 +535,7 @@
  },
  "document": "mobile-bill",
  "source_file": "/scratch/work/p2w/corpus/mobile-bill.pdf",
- "render_file": "/scratch/work/renders-new/mobile-bill.pdf"
+ "render_file": "/scratch/work/renders-new/mobile-bill.pdf",
+ "want": 1,
+ "pages": 1
 }

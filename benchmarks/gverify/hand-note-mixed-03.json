@@ -253,5 +253,7 @@
  },
  "document": "hand-note-mixed-03",
  "source_file": "/scratch/work/p2w/corpus/hand-note-mixed-03.pdf",
- "render_file": "/scratch/work/renders-new/hand-note-mixed-03.pdf"
+ "render_file": "/scratch/work/renders-new/hand-note-mixed-03.pdf",
+ "want": 1,
+ "pages": 1
 }

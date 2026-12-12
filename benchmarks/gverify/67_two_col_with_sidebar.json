@@ -456,5 +456,7 @@
  },
  "document": "67_two_col_with_sidebar",
  "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
- "render_file": "/scratch/work/renders-new/67_two_col_with_sidebar.pdf"
+ "render_file": "/scratch/work/renders-new/67_two_col_with_sidebar.pdf",
+ "want": 1,
+ "pages": 1
 }

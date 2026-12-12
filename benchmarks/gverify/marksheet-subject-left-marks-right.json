@@ -535,5 +535,7 @@
  },
  "document": "marksheet-subject-left-marks-right",
  "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
- "render_file": "/scratch/work/renders-new/marksheet-subject-left-marks-right.pdf"
+ "render_file": "/scratch/work/renders-new/marksheet-subject-left-marks-right.pdf",
+ "want": 1,
+ "pages": 1
 }

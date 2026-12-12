@@ -253,5 +253,7 @@
  },
  "document": "hand-note-ruled-01",
  "source_file": "/scratch/work/p2w/corpus/hand-note-ruled-01.pdf",
- "render_file": "/scratch/work/renders-new/hand-note-ruled-01.pdf"
+ "render_file": "/scratch/work/renders-new/hand-note-ruled-01.pdf",
+ "want": 1,
+ "pages": 1
 }

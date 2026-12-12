@@ -511,5 +511,7 @@
  },
  "document": "balance-sheet-two-columns-of-figures",
  "source_file": "/scratch/work/p2w/corpus/balance-sheet-two-columns-of-figures.pdf",
- "render_file": "/scratch/work/renders-new/balance-sheet-two-columns-of-figures.pdf"
+ "render_file": "/scratch/work/renders-new/balance-sheet-two-columns-of-figures.pdf",
+ "want": 1,
+ "pages": 1
 }

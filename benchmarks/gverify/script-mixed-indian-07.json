@@ -399,5 +399,7 @@
  },
  "document": "script-mixed-indian-07",
  "source_file": "/scratch/work/p2w/corpus/script-mixed-indian-07.pdf",
- "render_file": "/scratch/work/renders-new/script-mixed-indian-07.pdf"
+ "render_file": "/scratch/work/renders-new/script-mixed-indian-07.pdf",
+ "want": 1,
+ "pages": 1
 }

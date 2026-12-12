@@ -371,5 +371,7 @@
  },
  "document": "checkbox-mixed-07",
  "source_file": "/scratch/work/p2w/corpus/checkbox-mixed-07.pdf",
- "render_file": "/scratch/work/renders-new/checkbox-mixed-07.pdf"
+ "render_file": "/scratch/work/renders-new/checkbox-mixed-07.pdf",
+ "want": 1,
+ "pages": 1
 }

@@ -534,5 +534,7 @@
  },
  "document": "electricity-bill",
  "source_file": "/scratch/work/p2w/corpus/electricity-bill.pdf",
- "render_file": "/scratch/work/renders-new/electricity-bill.pdf"
+ "render_file": "/scratch/work/renders-new/electricity-bill.pdf",
+ "want": 1,
+ "pages": 1
 }

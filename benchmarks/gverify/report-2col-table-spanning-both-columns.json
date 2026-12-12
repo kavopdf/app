@@ -534,5 +534,7 @@
  },
  "document": "report-2col-table-spanning-both-columns",
  "source_file": "/scratch/work/p2w/corpus/report-2col-table-spanning-both-columns.pdf",
- "render_file": "/scratch/work/renders-new/report-2col-table-spanning-both-columns.pdf"
+ "render_file": "/scratch/work/renders-new/report-2col-table-spanning-both-columns.pdf",
+ "want": 1,
+ "pages": 1
 }

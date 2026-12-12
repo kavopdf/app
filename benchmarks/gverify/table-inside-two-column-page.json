@@ -535,5 +535,7 @@
  },
  "document": "table-inside-two-column-page",
  "source_file": "/scratch/work/p2w/corpus/table-inside-two-column-page.pdf",
- "render_file": "/scratch/work/renders-new/table-inside-two-column-page.pdf"
+ "render_file": "/scratch/work/renders-new/table-inside-two-column-page.pdf",
+ "want": 1,
+ "pages": 1
 }

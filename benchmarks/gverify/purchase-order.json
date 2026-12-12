@@ -534,5 +534,7 @@
  },
  "document": "purchase-order",
  "source_file": "/scratch/work/p2w/corpus/purchase-order.pdf",
- "render_file": "/scratch/work/renders-new/purchase-order.pdf"
+ "render_file": "/scratch/work/renders-new/purchase-order.pdf",
+ "want": 1,
+ "pages": 1
 }

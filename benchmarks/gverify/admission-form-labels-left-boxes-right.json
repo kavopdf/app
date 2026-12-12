@@ -475,5 +475,7 @@
  },
  "document": "admission-form-labels-left-boxes-right",
  "source_file": "/scratch/work/p2w/corpus/admission-form-labels-left-boxes-right.pdf",
- "render_file": "/scratch/work/renders-new/admission-form-labels-left-boxes-right.pdf"
+ "render_file": "/scratch/work/renders-new/admission-form-labels-left-boxes-right.pdf",
+ "want": 1,
+ "pages": 1
 }

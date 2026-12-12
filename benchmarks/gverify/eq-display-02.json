@@ -521,5 +521,7 @@
  },
  "document": "eq-display-02",
  "source_file": "/scratch/work/p2w/corpus/eq-display-02.pdf",
- "render_file": "/scratch/work/renders-new/eq-display-02.pdf"
+ "render_file": "/scratch/work/renders-new/eq-display-02.pdf",
+ "want": 1,
+ "pages": 1
 }

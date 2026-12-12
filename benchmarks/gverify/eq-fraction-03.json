@@ -523,5 +523,7 @@
  },
  "document": "eq-fraction-03",
  "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
- "render_file": "/scratch/work/renders-new/eq-fraction-03.pdf"
+ "render_file": "/scratch/work/renders-new/eq-fraction-03.pdf",
+ "want": 1,
+ "pages": 1
 }

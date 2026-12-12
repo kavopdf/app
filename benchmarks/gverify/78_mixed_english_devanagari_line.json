@@ -467,5 +467,7 @@
  },
  "document": "78_mixed_english_devanagari_line",
  "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
- "render_file": "/scratch/work/renders-new/78_mixed_english_devanagari_line.pdf"
+ "render_file": "/scratch/work/renders-new/78_mixed_english_devanagari_line.pdf",
+ "want": 1,
+ "pages": 1
 }

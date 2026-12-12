@@ -396,5 +396,7 @@
  },
  "document": "checkbox-ticked-06",
  "source_file": "/scratch/work/p2w/corpus/checkbox-ticked-06.pdf",
- "render_file": "/scratch/work/renders-new/checkbox-ticked-06.pdf"
+ "render_file": "/scratch/work/renders-new/checkbox-ticked-06.pdf",
+ "want": 1,
+ "pages": 1
 }

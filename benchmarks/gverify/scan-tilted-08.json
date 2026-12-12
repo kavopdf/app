@@ -253,5 +253,7 @@
  },
  "document": "scan-tilted-08",
  "source_file": "/scratch/work/p2w/corpus/scan-tilted-08.pdf",
- "render_file": "/scratch/work/renders-new/scan-tilted-08.pdf"
+ "render_file": "/scratch/work/renders-new/scan-tilted-08.pdf",
+ "want": 1,
+ "pages": 1
 }

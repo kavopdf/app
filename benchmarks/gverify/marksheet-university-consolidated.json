@@ -535,5 +535,7 @@
  },
  "document": "marksheet-university-consolidated",
  "source_file": "/scratch/work/p2w/corpus/marksheet-university-consolidated.pdf",
- "render_file": "/scratch/work/renders-new/marksheet-university-consolidated.pdf"
+ "render_file": "/scratch/work/renders-new/marksheet-university-consolidated.pdf",
+ "want": 1,
+ "pages": 1
 }

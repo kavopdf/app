@@ -462,5 +462,7 @@
  },
  "document": "checkbox-acroform-08",
  "source_file": "/scratch/work/p2w/corpus/checkbox-acroform-08.pdf",
- "render_file": "/scratch/work/renders-new/checkbox-acroform-08.pdf"
+ "render_file": "/scratch/work/renders-new/checkbox-acroform-08.pdf",
+ "want": 1,
+ "pages": 1
 }

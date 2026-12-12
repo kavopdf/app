@@ -530,5 +530,7 @@
  },
  "document": "eq-mixed-06",
  "source_file": "/scratch/work/p2w/corpus/eq-mixed-06.pdf",
- "render_file": "/scratch/work/renders-new/eq-mixed-06.pdf"
+ "render_file": "/scratch/work/renders-new/eq-mixed-06.pdf",
+ "want": 1,
+ "pages": 1
 }

@@ -475,5 +475,7 @@
  },
  "document": "legal-pleading-us-02",
  "source_file": "/scratch/work/p2w/corpus/legal-pleading-us-02.pdf",
- "render_file": "/scratch/work/renders-new/legal-pleading-us-02.pdf"
+ "render_file": "/scratch/work/renders-new/legal-pleading-us-02.pdf",
+ "want": 2,
+ "pages": 2
 }

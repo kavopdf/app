@@ -539,5 +539,7 @@
  },
  "document": "text-held-twice-shadow-text",
  "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
- "render_file": "/scratch/work/renders-new/text-held-twice-shadow-text.pdf"
+ "render_file": "/scratch/work/renders-new/text-held-twice-shadow-text.pdf",
+ "want": 1,
+ "pages": 1
 }

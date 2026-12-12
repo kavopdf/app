@@ -535,5 +535,7 @@
  },
  "document": "boq-tender-bill-of-quantities",
  "source_file": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
- "render_file": "/scratch/work/renders-new/boq-tender-bill-of-quantities.pdf"
+ "render_file": "/scratch/work/renders-new/boq-tender-bill-of-quantities.pdf",
+ "want": 1,
+ "pages": 1
 }

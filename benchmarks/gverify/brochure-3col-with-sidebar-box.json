@@ -516,5 +516,7 @@
  },
  "document": "brochure-3col-with-sidebar-box",
  "source_file": "/scratch/work/p2w/corpus/brochure-3col-with-sidebar-box.pdf",
- "render_file": "/scratch/work/renders-new/brochure-3col-with-sidebar-box.pdf"
+ "render_file": "/scratch/work/renders-new/brochure-3col-with-sidebar-box.pdf",
+ "want": 1,
+ "pages": 1
 }

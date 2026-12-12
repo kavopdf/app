@@ -548,5 +548,7 @@
  },
  "document": "mutual-fund-statement",
  "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
- "render_file": "/scratch/work/renders-new/mutual-fund-statement.pdf"
+ "render_file": "/scratch/work/renders-new/mutual-fund-statement.pdf",
+ "want": 2,
+ "pages": 2
 }

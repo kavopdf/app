@@ -534,5 +534,7 @@
  },
  "document": "table-with-no-header-row",
  "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
- "render_file": "/scratch/work/renders-new/table-with-no-header-row.pdf"
+ "render_file": "/scratch/work/renders-new/table-with-no-header-row.pdf",
+ "want": 1,
+ "pages": 1
 }

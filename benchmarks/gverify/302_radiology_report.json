@@ -1,8 +1,6 @@
 {
- "name": "302_radiology_report",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-12T00:57:44",
+ "source": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,203 +8,444 @@
   "23_line_pitch",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 54.3,
-  "worst_dy": 61.8,
-  "med_dx": -0.6,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 32,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 32,
-    "n_out": 29,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 61.82,
-    "worst_over_tolerance": 27.17
-   }
-  ],
-  "n_out": 29,
-  "out_runs": [
-   {
-    "abs_pt": 61.82,
-    "dy": 61.82,
-    "size": 6.5,
-    "text": "This report is based on the images provi"
-   },
-   {
-    "abs_pt": 61.37,
-    "dy": 61.37,
-    "size": 6.5,
-    "text": "Consultant Radiologist - Reg. KMC/28411/"
-   },
-   {
-    "abs_pt": 60.61,
-    "dy": 60.61,
-    "size": 8.0,
-    "text": "Dr. A. Bhat, MD, DNB (Radiodiagnosis)"
-   },
-   {
-    "abs_pt": 59.8,
-    "dy": 59.8,
-    "size": 7.0,
-    "text": "RECOMMENDATION"
-   },
-   {
-    "abs_pt": 59.73,
-    "dy": 59.73,
-    "size": 8.5,
-    "text": "Clinical correlation with ENT opinion fo"
-   },
-   {
-    "abs_pt": 59.03,
-    "dy": 59.03,
-    "size": 8.5,
-    "text": "3. Partially empty sella - incidental."
-   },
-   {
-    "abs_pt": 58.45,
-    "dy": 58.45,
-    "size": 8.5,
-    "text": "2. Left maxillary sinusitis."
-   },
-   {
-    "abs_pt": 57.87,
-    "dy": 57.87,
-    "size": 8.5,
-    "text": "1. No acute intracranial abnormality."
-   },
-   {
-    "abs_pt": 57.56,
-    "dy": 57.56,
-    "size": 7.0,
-    "text": "IMPRESSION"
-   },
-   {
-    "abs_pt": 56.55,
-    "dy": 56.55,
-    "size": 8.5,
-    "text": "in the left maxillary sinus."
-   },
-   {
-    "abs_pt": 56.08,
-    "dy": 56.08,
-    "size": 8.5,
-    "text": "cerebellum and brainstem are unremarkabl"
-   },
-   {
-    "abs_pt": 55.6,
-    "dy": 55.6,
-    "size": 8.5,
-    "text": "system is normal in size and configurati"
-   },
-   {
-    "abs_pt": 55.2,
-    "dy": 55.2,
-    "size": 7.0,
-    "text": "FINDINGS"
-   },
-   {
-    "abs_pt": 55.13,
-    "dy": 55.13,
-    "size": 8.5,
-    "text": "The cerebral parenchyma shows normal gre"
-   },
-   {
-    "abs_pt": 54.3,
-    "dy": 54.3,
-    "size": 8.5,
-    "text": "Dr. Meera Krishnan"
-   },
-   {
-    "abs_pt": 54.3,
-    "dy": 54.3,
-    "size": 8.5,
-    "text": "T1, T2, FLAIR, DWI"
-   },
-   {
-    "abs_pt": 54.26,
-    "dy": 54.26,
-    "size": 7.0,
-    "text": "TECHNIQUE"
-   },
-   {
-    "abs_pt": 54.19,
-    "dy": 54.19,
-    "size": 8.5,
-    "text": "Multiplanar multisequential imaging of t"
-   },
-   {
-    "abs_pt": 53.49,
-    "dy": 53.49,
-    "size": 8.5,
-    "text": "Recurrent headache for three months, no "
-   },
-   {
-    "abs_pt": 53.17,
-    "dy": 53.17,
-    "size": 7.0,
-    "text": "CLINICAL INDICATION"
-   },
-   {
-    "abs_pt": 44.89,
-    "dy": 44.89,
-    "size": 7.0,
-    "text": "REFERRING DOCTOR"
-   },
-   {
-    "abs_pt": 44.89,
-    "dy": 44.89,
-    "size": 7.0,
-    "text": "SEQUENCE"
-   },
-   {
-    "abs_pt": 28.23,
-    "dy": 28.23,
-    "size": 8.5,
-    "text": "ANANYA RAO"
-   },
-   {
-    "abs_pt": 28.23,
-    "dy": 28.23,
-    "size": 8.5,
-    "text": "34 / F"
-   },
-   {
-    "abs_pt": 28.23,
-    "dy": 28.23,
-    "size": 8.5,
-    "text": "18-03-2024"
-   },
-   {
-    "abs_pt": 16.82,
-    "dy": 16.82,
-    "size": 7.0,
-    "text": "PATIENT NAME"
-   },
-   {
-    "abs_pt": 16.82,
-    "dy": 16.82,
-    "size": 7.0,
-    "text": "AGE / SEX"
-   },
-   {
-    "abs_pt": 16.82,
-    "dy": 16.82,
-    "size": 7.0,
-    "text": "STUDY DATE"
-   },
-   {
-    "abs_pt": 16.82,
-    "dy": 16.82,
-    "size": 7.0,
-    "text": "ACCESSION"
-   }
-  ]
- },
  "engine": "73963ce9cfcf57b9",
- "checks": "410325-1797036731"
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 33,
+   "render": 32,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 54.3,
+    "worst_dy": 61.8,
+    "med_dx": -0.6,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 32,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 32,
+      "n_out": 29,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 61.82,
+      "worst_over_tolerance": 27.17
+     }
+    ],
+    "n_out": 29,
+    "out_runs": [
+     {
+      "abs_pt": 61.82,
+      "dy": 61.82,
+      "size": 6.5,
+      "text": "This report is based on the images provi"
+     },
+     {
+      "abs_pt": 61.37,
+      "dy": 61.37,
+      "size": 6.5,
+      "text": "Consultant Radiologist - Reg. KMC/28411/"
+     },
+     {
+      "abs_pt": 60.61,
+      "dy": 60.61,
+      "size": 8.0,
+      "text": "Dr. A. Bhat, MD, DNB (Radiodiagnosis)"
+     },
+     {
+      "abs_pt": 59.8,
+      "dy": 59.8,
+      "size": 7.0,
+      "text": "RECOMMENDATION"
+     },
+     {
+      "abs_pt": 59.73,
+      "dy": 59.73,
+      "size": 8.5,
+      "text": "Clinical correlation with ENT opinion fo"
+     },
+     {
+      "abs_pt": 59.03,
+      "dy": 59.03,
+      "size": 8.5,
+      "text": "3. Partially empty sella - incidental."
+     },
+     {
+      "abs_pt": 58.45,
+      "dy": 58.45,
+      "size": 8.5,
+      "text": "2. Left maxillary sinusitis."
+     },
+     {
+      "abs_pt": 57.87,
+      "dy": 57.87,
+      "size": 8.5,
+      "text": "1. No acute intracranial abnormality."
+     },
+     {
+      "abs_pt": 57.56,
+      "dy": 57.56,
+      "size": 7.0,
+      "text": "IMPRESSION"
+     },
+     {
+      "abs_pt": 56.55,
+      "dy": 56.55,
+      "size": 8.5,
+      "text": "in the left maxillary sinus."
+     },
+     {
+      "abs_pt": 56.08,
+      "dy": 56.08,
+      "size": 8.5,
+      "text": "cerebellum and brainstem are unremarkabl"
+     },
+     {
+      "abs_pt": 55.6,
+      "dy": 55.6,
+      "size": 8.5,
+      "text": "system is normal in size and configurati"
+     },
+     {
+      "abs_pt": 55.2,
+      "dy": 55.2,
+      "size": 7.0,
+      "text": "FINDINGS"
+     },
+     {
+      "abs_pt": 55.13,
+      "dy": 55.13,
+      "size": 8.5,
+      "text": "The cerebral parenchyma shows normal gre"
+     },
+     {
+      "abs_pt": 54.3,
+      "dy": 54.3,
+      "size": 8.5,
+      "text": "Dr. Meera Krishnan"
+     },
+     {
+      "abs_pt": 54.3,
+      "dy": 54.3,
+      "size": 8.5,
+      "text": "T1, T2, FLAIR, DWI"
+     },
+     {
+      "abs_pt": 54.26,
+      "dy": 54.26,
+      "size": 7.0,
+      "text": "TECHNIQUE"
+     },
+     {
+      "abs_pt": 54.19,
+      "dy": 54.19,
+      "size": 8.5,
+      "text": "Multiplanar multisequential imaging of t"
+     },
+     {
+      "abs_pt": 53.49,
+      "dy": 53.49,
+      "size": 8.5,
+      "text": "Recurrent headache for three months, no "
+     },
+     {
+      "abs_pt": 53.17,
+      "dy": 53.17,
+      "size": 7.0,
+      "text": "CLINICAL INDICATION"
+     },
+     {
+      "abs_pt": 44.89,
+      "dy": 44.89,
+      "size": 7.0,
+      "text": "REFERRING DOCTOR"
+     },
+     {
+      "abs_pt": 44.89,
+      "dy": 44.89,
+      "size": 7.0,
+      "text": "SEQUENCE"
+     },
+     {
+      "abs_pt": 28.23,
+      "dy": 28.23,
+      "size": 8.5,
+      "text": "ANANYA RAO"
+     },
+     {
+      "abs_pt": 28.23,
+      "dy": 28.23,
+      "size": 8.5,
+      "text": "34 / F"
+     },
+     {
+      "abs_pt": 28.23,
+      "dy": 28.23,
+      "size": 8.5,
+      "text": "18-03-2024"
+     },
+     {
+      "abs_pt": 16.82,
+      "dy": 16.82,
+      "size": 7.0,
+      "text": "PATIENT NAME"
+     },
+     {
+      "abs_pt": 16.82,
+      "dy": 16.82,
+      "size": 7.0,
+      "text": "AGE / SEX"
+     },
+     {
+      "abs_pt": 16.82,
+      "dy": 16.82,
+      "size": 7.0,
+      "text": "STUDY DATE"
+     },
+     {
+      "abs_pt": 16.82,
+      "dy": 16.82,
+      "size": 7.0,
+      "text": "ACCESSION"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 12.0,
+   "render": 21.4,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 1,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 605,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "302_radiology_report",
+ "source_file": "/scratch/work/p2w/corpus/302_radiology_report.pdf",
+ "render_file": "/scratch/work/renders-new/302_radiology_report.pdf",
+ "want": 1,
+ "pages": 1
 }

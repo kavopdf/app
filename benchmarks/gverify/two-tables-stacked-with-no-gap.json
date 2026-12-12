@@ -534,5 +534,7 @@
  },
  "document": "two-tables-stacked-with-no-gap",
  "source_file": "/scratch/work/p2w/corpus/two-tables-stacked-with-no-gap.pdf",
- "render_file": "/scratch/work/renders-new/two-tables-stacked-with-no-gap.pdf"
+ "render_file": "/scratch/work/renders-new/two-tables-stacked-with-no-gap.pdf",
+ "want": 1,
+ "pages": 1
 }

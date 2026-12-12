@@ -556,5 +556,7 @@
  },
  "document": "very-long-single-column-table",
  "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
- "render_file": "/scratch/work/renders-new/very-long-single-column-table.pdf"
+ "render_file": "/scratch/work/renders-new/very-long-single-column-table.pdf",
+ "want": 3,
+ "pages": 3
 }

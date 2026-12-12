@@ -544,5 +544,7 @@
  },
  "document": "table-with-rotated-header",
  "source_file": "/scratch/work/p2w/corpus/table-with-rotated-header.pdf",
- "render_file": "/scratch/work/renders-new/table-with-rotated-header.pdf"
+ "render_file": "/scratch/work/renders-new/table-with-rotated-header.pdf",
+ "want": 1,
+ "pages": 1
 }

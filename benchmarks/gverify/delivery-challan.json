@@ -536,5 +536,7 @@
  },
  "document": "delivery-challan",
  "source_file": "/scratch/work/p2w/corpus/delivery-challan.pdf",
- "render_file": "/scratch/work/renders-new/delivery-challan.pdf"
+ "render_file": "/scratch/work/renders-new/delivery-challan.pdf",
+ "want": 1,
+ "pages": 1
 }

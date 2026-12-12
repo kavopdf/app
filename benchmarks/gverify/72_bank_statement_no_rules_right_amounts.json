@@ -510,5 +510,7 @@
  },
  "document": "72_bank_statement_no_rules_right_amounts",
  "source_file": "/scratch/work/p2w/corpus/72_bank_statement_no_rules_right_amounts.pdf",
- "render_file": "/scratch/work/renders-new/72_bank_statement_no_rules_right_amounts.pdf"
+ "render_file": "/scratch/work/renders-new/72_bank_statement_no_rules_right_amounts.pdf",
+ "want": 1,
+ "pages": 1
 }

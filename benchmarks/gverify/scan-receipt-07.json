@@ -253,5 +253,7 @@
  },
  "document": "scan-receipt-07",
  "source_file": "/scratch/work/p2w/corpus/scan-receipt-07.pdf",
- "render_file": "/scratch/work/renders-new/scan-receipt-07.pdf"
+ "render_file": "/scratch/work/renders-new/scan-receipt-07.pdf",
+ "want": 1,
+ "pages": 1
 }

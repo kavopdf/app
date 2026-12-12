@@ -481,5 +481,7 @@
  },
  "document": "script-tamil-01",
  "source_file": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
- "render_file": "/scratch/work/renders-new/script-tamil-01.pdf"
+ "render_file": "/scratch/work/renders-new/script-tamil-01.pdf",
+ "want": 1,
+ "pages": 1
 }

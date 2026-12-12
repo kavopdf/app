@@ -548,5 +548,7 @@
  },
  "document": "script-gujarati-04",
  "source_file": "/scratch/work/p2w/corpus/script-gujarati-04.pdf",
- "render_file": "/scratch/work/renders-new/script-gujarati-04.pdf"
+ "render_file": "/scratch/work/renders-new/script-gujarati-04.pdf",
+ "want": 1,
+ "pages": 1
 }

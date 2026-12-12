@@ -542,5 +542,7 @@
  },
  "document": "gst-invoice-with-qr-code",
  "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
- "render_file": "/scratch/work/renders-new/gst-invoice-with-qr-code.pdf"
+ "render_file": "/scratch/work/renders-new/gst-invoice-with-qr-code.pdf",
+ "want": 1,
+ "pages": 1
 }

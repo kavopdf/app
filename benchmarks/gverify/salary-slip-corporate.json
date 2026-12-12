@@ -543,5 +543,7 @@
  },
  "document": "salary-slip-corporate",
  "source_file": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
- "render_file": "/scratch/work/renders-new/salary-slip-corporate.pdf"
+ "render_file": "/scratch/work/renders-new/salary-slip-corporate.pdf",
+ "want": 1,
+ "pages": 1
 }

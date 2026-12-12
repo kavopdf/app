@@ -1,8 +1,6 @@
 {
- "name": "56_table_indented_from_margin",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-12T01:01:08",
+ "source": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,269 +8,510 @@
   "23_line_pitch",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 30.3,
-  "worst_dy": 161.0,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 51,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 51,
-    "n_out": 42,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 161.03,
-    "worst_over_tolerance": 54.13
-   }
-  ],
-  "n_out": 42,
-  "out_runs": [
-   {
-    "abs_pt": 161.03,
-    "dy": 161.03,
-    "size": 8.5,
-    "text": "per metre"
-   },
-   {
-    "abs_pt": 83.35,
-    "dy": 83.35,
-    "size": 8.5,
-    "text": "per metre"
-   },
-   {
-    "abs_pt": 62.27,
-    "dy": 62.27,
-    "size": 8.5,
-    "text": "Partner"
-   },
-   {
-    "abs_pt": 62.27,
-    "dy": 62.27,
-    "size": 8.5,
-    "text": "Partner"
-   },
-   {
-    "abs_pt": 59.45,
-    "dy": 59.45,
-    "size": 8.5,
-    "text": "Shrinkage and fastness testing"
-   },
-   {
-    "abs_pt": 59.45,
-    "dy": 59.45,
-    "size": 8.5,
-    "text": "per test"
-   },
-   {
-    "abs_pt": 59.45,
-    "dy": 59.45,
-    "size": 8.5,
-    "text": "640.00"
-   },
-   {
-    "abs_pt": 59.45,
-    "dy": 59.45,
-    "size": 8.5,
-    "text": "NABL report extra"
-   },
-   {
-    "abs_pt": 58.59,
-    "dy": 58.59,
-    "size": 9.0,
-    "text": "For SRI LAKSHMI FABRICS"
-   },
-   {
-    "abs_pt": 58.59,
-    "dy": 58.59,
-    "size": 9.0,
-    "text": "For KAVERI TEXTILES"
-   },
-   {
-    "abs_pt": 56.24,
-    "dy": 56.24,
-    "size": 9.5,
-    "text": "The table above is indented forty four p"
-   },
-   {
-    "abs_pt": 56.24,
-    "dy": 56.24,
-    "size": 9.5,
-    "text": "worker shall give thirty days notice of "
-   },
-   {
-    "abs_pt": 56.24,
-    "dy": 56.24,
-    "size": 9.5,
-    "text": "and the table must not be re-aligned to "
-   },
-   {
-    "abs_pt": 53.03,
-    "dy": 53.03,
-    "size": 8.5,
-    "text": "Calendering and rolling"
-   },
-   {
-    "abs_pt": 53.03,
-    "dy": 53.03,
-    "size": 8.5,
-    "text": "0.95"
-   },
-   {
-    "abs_pt": 53.03,
-    "dy": 53.03,
-    "size": 8.5,
-    "text": "\u2014"
-   },
-   {
-    "abs_pt": 47.35,
-    "dy": 47.35,
-    "size": 8.5,
-    "text": "Stentering and finishing"
-   },
-   {
-    "abs_pt": 47.35,
-    "dy": 47.35,
-    "size": 8.5,
-    "text": "1.85"
-   },
-   {
-    "abs_pt": 47.35,
-    "dy": 47.35,
-    "size": 8.5,
-    "text": "Width 63 inch"
-   },
-   {
-    "abs_pt": 41.68,
-    "dy": 41.68,
-    "size": 8.5,
-    "text": "Pigment printing"
-   },
-   {
-    "abs_pt": 41.68,
-    "dy": 41.68,
-    "size": 8.5,
-    "text": "11.40"
-   },
-   {
-    "abs_pt": 41.68,
-    "dy": 41.68,
-    "size": 8.5,
-    "text": "Up to six colours"
-   },
-   {
-    "abs_pt": 36.01,
-    "dy": 36.01,
-    "size": 8.5,
-    "text": "Reactive dyeing, dark shade"
-   },
-   {
-    "abs_pt": 36.01,
-    "dy": 36.01,
-    "size": 8.5,
-    "text": "9.85"
-   },
-   {
-    "abs_pt": 36.01,
-    "dy": 36.01,
-    "size": 8.5,
-    "text": "Two wash offs"
-   },
-   {
-    "abs_pt": 30.33,
-    "dy": 30.33,
-    "size": 8.5,
-    "text": "Reactive dyeing, medium shade"
-   },
-   {
-    "abs_pt": 30.33,
-    "dy": 30.33,
-    "size": 8.5,
-    "text": "8.60"
-   },
-   {
-    "abs_pt": 30.33,
-    "dy": 30.33,
-    "size": 8.5,
-    "text": "Includes soaping"
-   },
-   {
-    "abs_pt": 25.41,
-    "dy": 25.41,
-    "size": 8.5,
-    "text": "Desizing and scouring"
-   },
-   {
-    "abs_pt": 25.41,
-    "dy": 25.41,
-    "size": 8.5,
-    "text": "2.40"
-   },
-   {
-    "abs_pt": 25.41,
-    "dy": 25.41,
-    "size": 8.5,
-    "text": "Minimum lot 12,000 m"
-   },
-   {
-    "abs_pt": 24.38,
-    "dy": 24.38,
-    "size": 8.5,
-    "text": "Reactive dyeing, light shade"
-   },
-   {
-    "abs_pt": 24.38,
-    "dy": 24.38,
-    "size": 8.5,
-    "text": "7.20"
-   },
-   {
-    "abs_pt": 24.38,
-    "dy": 24.38,
-    "size": 8.5,
-    "text": "Shade card to be approved"
-   },
-   {
-    "abs_pt": 19.46,
-    "dy": 19.46,
-    "size": 8.5,
-    "text": "Process"
-   },
-   {
-    "abs_pt": 19.46,
-    "dy": 19.46,
-    "size": 8.5,
-    "text": "Unit"
-   },
-   {
-    "abs_pt": 19.46,
-    "dy": 19.46,
-    "size": 8.5,
-    "text": "Rate (Rs.)"
-   },
-   {
-    "abs_pt": 19.46,
-    "dy": 19.46,
-    "size": 8.5,
-    "text": "Remarks"
-   },
-   {
-    "abs_pt": 7.41,
-    "dy": 7.41,
-    "size": 8.5,
-    "text": "per metre"
-   },
-   {
-    "abs_pt": 6.38,
-    "dy": 6.38,
-    "size": 8.5,
-    "text": "per metre"
-   }
-  ]
- },
  "engine": "73963ce9cfcf57b9",
- "checks": "410325-1797036731"
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 14,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 8172,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 51,
+   "render": 51,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 30.3,
+    "worst_dy": 161.0,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 51,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 51,
+      "n_out": 42,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 161.03,
+      "worst_over_tolerance": 54.13
+     }
+    ],
+    "n_out": 42,
+    "out_runs": [
+     {
+      "abs_pt": 161.03,
+      "dy": 161.03,
+      "size": 8.5,
+      "text": "per metre"
+     },
+     {
+      "abs_pt": 83.35,
+      "dy": 83.35,
+      "size": 8.5,
+      "text": "per metre"
+     },
+     {
+      "abs_pt": 62.27,
+      "dy": 62.27,
+      "size": 8.5,
+      "text": "Partner"
+     },
+     {
+      "abs_pt": 62.27,
+      "dy": 62.27,
+      "size": 8.5,
+      "text": "Partner"
+     },
+     {
+      "abs_pt": 59.45,
+      "dy": 59.45,
+      "size": 8.5,
+      "text": "Shrinkage and fastness testing"
+     },
+     {
+      "abs_pt": 59.45,
+      "dy": 59.45,
+      "size": 8.5,
+      "text": "per test"
+     },
+     {
+      "abs_pt": 59.45,
+      "dy": 59.45,
+      "size": 8.5,
+      "text": "640.00"
+     },
+     {
+      "abs_pt": 59.45,
+      "dy": 59.45,
+      "size": 8.5,
+      "text": "NABL report extra"
+     },
+     {
+      "abs_pt": 58.59,
+      "dy": 58.59,
+      "size": 9.0,
+      "text": "For SRI LAKSHMI FABRICS"
+     },
+     {
+      "abs_pt": 58.59,
+      "dy": 58.59,
+      "size": 9.0,
+      "text": "For KAVERI TEXTILES"
+     },
+     {
+      "abs_pt": 56.24,
+      "dy": 56.24,
+      "size": 9.5,
+      "text": "The table above is indented forty four p"
+     },
+     {
+      "abs_pt": 56.24,
+      "dy": 56.24,
+      "size": 9.5,
+      "text": "worker shall give thirty days notice of "
+     },
+     {
+      "abs_pt": 56.24,
+      "dy": 56.24,
+      "size": 9.5,
+      "text": "and the table must not be re-aligned to "
+     },
+     {
+      "abs_pt": 53.03,
+      "dy": 53.03,
+      "size": 8.5,
+      "text": "Calendering and rolling"
+     },
+     {
+      "abs_pt": 53.03,
+      "dy": 53.03,
+      "size": 8.5,
+      "text": "0.95"
+     },
+     {
+      "abs_pt": 53.03,
+      "dy": 53.03,
+      "size": 8.5,
+      "text": "\u2014"
+     },
+     {
+      "abs_pt": 47.35,
+      "dy": 47.35,
+      "size": 8.5,
+      "text": "Stentering and finishing"
+     },
+     {
+      "abs_pt": 47.35,
+      "dy": 47.35,
+      "size": 8.5,
+      "text": "1.85"
+     },
+     {
+      "abs_pt": 47.35,
+      "dy": 47.35,
+      "size": 8.5,
+      "text": "Width 63 inch"
+     },
+     {
+      "abs_pt": 41.68,
+      "dy": 41.68,
+      "size": 8.5,
+      "text": "Pigment printing"
+     },
+     {
+      "abs_pt": 41.68,
+      "dy": 41.68,
+      "size": 8.5,
+      "text": "11.40"
+     },
+     {
+      "abs_pt": 41.68,
+      "dy": 41.68,
+      "size": 8.5,
+      "text": "Up to six colours"
+     },
+     {
+      "abs_pt": 36.01,
+      "dy": 36.01,
+      "size": 8.5,
+      "text": "Reactive dyeing, dark shade"
+     },
+     {
+      "abs_pt": 36.01,
+      "dy": 36.01,
+      "size": 8.5,
+      "text": "9.85"
+     },
+     {
+      "abs_pt": 36.01,
+      "dy": 36.01,
+      "size": 8.5,
+      "text": "Two wash offs"
+     },
+     {
+      "abs_pt": 30.33,
+      "dy": 30.33,
+      "size": 8.5,
+      "text": "Reactive dyeing, medium shade"
+     },
+     {
+      "abs_pt": 30.33,
+      "dy": 30.33,
+      "size": 8.5,
+      "text": "8.60"
+     },
+     {
+      "abs_pt": 30.33,
+      "dy": 30.33,
+      "size": 8.5,
+      "text": "Includes soaping"
+     },
+     {
+      "abs_pt": 25.41,
+      "dy": 25.41,
+      "size": 8.5,
+      "text": "Desizing and scouring"
+     },
+     {
+      "abs_pt": 25.41,
+      "dy": 25.41,
+      "size": 8.5,
+      "text": "2.40"
+     },
+     {
+      "abs_pt": 25.41,
+      "dy": 25.41,
+      "size": 8.5,
+      "text": "Minimum lot 12,000 m"
+     },
+     {
+      "abs_pt": 24.38,
+      "dy": 24.38,
+      "size": 8.5,
+      "text": "Reactive dyeing, light shade"
+     },
+     {
+      "abs_pt": 24.38,
+      "dy": 24.38,
+      "size": 8.5,
+      "text": "7.20"
+     },
+     {
+      "abs_pt": 24.38,
+      "dy": 24.38,
+      "size": 8.5,
+      "text": "Shade card to be approved"
+     },
+     {
+      "abs_pt": 19.46,
+      "dy": 19.46,
+      "size": 8.5,
+      "text": "Process"
+     },
+     {
+      "abs_pt": 19.46,
+      "dy": 19.46,
+      "size": 8.5,
+      "text": "Unit"
+     },
+     {
+      "abs_pt": 19.46,
+      "dy": 19.46,
+      "size": 8.5,
+      "text": "Rate (Rs.)"
+     },
+     {
+      "abs_pt": 19.46,
+      "dy": 19.46,
+      "size": 8.5,
+      "text": "Remarks"
+     },
+     {
+      "abs_pt": 7.41,
+      "dy": 7.41,
+      "size": 8.5,
+      "text": "per metre"
+     },
+     {
+      "abs_pt": 6.38,
+      "dy": 6.38,
+      "size": 8.5,
+      "text": "per metre"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 18.0,
+   "render": 23.7,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 12,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 14,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 87083,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 2,
+   "ok": true,
+   "detail": "source has no outline; render adds 2 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 36,
+   "render": 0,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "56_table_indented_from_margin",
+ "source_file": "/scratch/work/p2w/corpus/56_table_indented_from_margin.pdf",
+ "render_file": "/scratch/work/renders-new/56_table_indented_from_margin.pdf",
+ "want": 1,
+ "pages": 1
 }

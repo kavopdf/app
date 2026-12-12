@@ -524,5 +524,7 @@
  },
  "document": "eq-inline-01",
  "source_file": "/scratch/work/p2w/corpus/eq-inline-01.pdf",
- "render_file": "/scratch/work/renders-new/eq-inline-01.pdf"
+ "render_file": "/scratch/work/renders-new/eq-inline-01.pdf",
+ "want": 1,
+ "pages": 1
 }

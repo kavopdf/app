@@ -526,5 +526,7 @@
  },
  "document": "eq-integral-04",
  "source_file": "/scratch/work/p2w/corpus/eq-integral-04.pdf",
- "render_file": "/scratch/work/renders-new/eq-integral-04.pdf"
+ "render_file": "/scratch/work/renders-new/eq-integral-04.pdf",
+ "want": 1,
+ "pages": 1
 }

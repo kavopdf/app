@@ -510,5 +510,7 @@
  },
  "document": "64_newspaper_uneven_columns_ad_boxes",
  "source_file": "/scratch/work/p2w/corpus/64_newspaper_uneven_columns_ad_boxes.pdf",
- "render_file": "/scratch/work/renders-new/64_newspaper_uneven_columns_ad_boxes.pdf"
+ "render_file": "/scratch/work/renders-new/64_newspaper_uneven_columns_ad_boxes.pdf",
+ "want": 1,
+ "pages": 1
 }

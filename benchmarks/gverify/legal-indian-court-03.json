@@ -520,5 +520,7 @@
  },
  "document": "legal-indian-court-03",
  "source_file": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
- "render_file": "/scratch/work/renders-new/legal-indian-court-03.pdf"
+ "render_file": "/scratch/work/renders-new/legal-indian-court-03.pdf",
+ "want": 2,
+ "pages": 2
 }

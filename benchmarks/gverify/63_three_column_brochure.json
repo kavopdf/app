@@ -293,5 +293,7 @@
  },
  "document": "63_three_column_brochure",
  "source_file": "/scratch/work/p2w/corpus/63_three_column_brochure.pdf",
- "render_file": "/scratch/work/renders-new/63_three_column_brochure.pdf"
+ "render_file": "/scratch/work/renders-new/63_three_column_brochure.pdf",
+ "want": 1,
+ "pages": 1
 }

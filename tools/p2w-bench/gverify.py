@@ -1049,16 +1049,39 @@ def report():
     # they do not. Printing 0 there says the opposite of what the record says.
     _scored = len(full) + len(partial)
     _with_pages = 0
+    _mismatch = 0
     for _n in done:
         try:
             _d = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
         except Exception:
             continue
-        if _d.get("status") == "ok" and (_d.get("pages") is not None or _d.get("want") is not None):
+        # THE NUMBERS LIVE IN TWO PLACES, AND THIS LINE READ NEITHER OF THEM FOR 223 RECORDS.
+        # gvbatch.py's records keep them inside checks.01_page_count; gverify.py --collect writes
+        # them at the top level. Reading only the top level and only when status == "ok" - a status
+        # this store does not write on a scored record - printed "0 of 223" over 223 records that
+        # every one of which carried the pair. Fixed 12 Dec alongside gvbatch.py's --restamp-pages,
+        # which lifts them to the top level so this is a fallback and not the only path.
+        _want, _pages = _d.get("want"), _d.get("pages")
+        if _want is None or _pages is None:
+            _ch = _d.get("checks")
+            _c = (_ch.get("01_page_count") or {}) if isinstance(_ch, dict) else {}
+            if _want is None:
+                _want = _c.get("source")
+            if _pages is None:
+                _pages = _c.get("render")
+        if _want is not None and _pages is not None:
             _with_pages += 1
-    print("  page count: %d of %d scored carry the numbers; the other %d record the match as"
-          % (_with_pages, _scored, max(0, _scored - _with_pages)))
-    print("              status ok - a zero read off a missing field is not a failed comparison")
+            # THE VERDICT, RECOMPUTED FROM ITS OWN EVIDENCE. If these two disagree the document is
+            # refused whatever its status says; if they agree it is not. A run can now audit the
+            # refusal count instead of trusting a string.
+            if _want != _pages and _d.get("status") != "page_count_refused":
+                _mismatch += 1
+    print("  page count: %d of %d record(s) carry both numbers; %d do not, and a zero read off a"
+          % (_with_pages, len(done), max(0, len(done) - _with_pages)))
+    print("              missing field is not a failed comparison")
+    if _mismatch:
+        print("  page count: %d record(s) carry want != pages but are NOT marked refused - the"
+              " status field and the numbers disagree, and the numbers are the evidence" % _mismatch)
 
     # THE REFUSALS DID NOT DISAPPEAR BECAUSE THEY STOPPED COUNTING.
     #

@@ -510,5 +510,7 @@
  },
  "document": "73_marksheet_subject_marks_grade",
  "source_file": "/scratch/work/p2w/corpus/73_marksheet_subject_marks_grade.pdf",
- "render_file": "/scratch/work/renders-new/73_marksheet_subject_marks_grade.pdf"
+ "render_file": "/scratch/work/renders-new/73_marksheet_subject_marks_grade.pdf",
+ "want": 1,
+ "pages": 1
 }

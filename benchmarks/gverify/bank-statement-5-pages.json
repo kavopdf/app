@@ -577,5 +577,7 @@
  },
  "document": "bank-statement-5-pages",
  "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
- "render_file": "/scratch/work/renders-new/bank-statement-5-pages.pdf"
+ "render_file": "/scratch/work/renders-new/bank-statement-5-pages.pdf",
+ "want": 5,
+ "pages": 5
 }

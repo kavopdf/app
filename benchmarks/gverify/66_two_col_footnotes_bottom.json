@@ -414,5 +414,7 @@
  },
  "document": "66_two_col_footnotes_bottom",
  "source_file": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
- "render_file": "/scratch/work/renders-new/66_two_col_footnotes_bottom.pdf"
+ "render_file": "/scratch/work/renders-new/66_two_col_footnotes_bottom.pdf",
+ "want": 1,
+ "pages": 1
 }

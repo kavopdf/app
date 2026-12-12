@@ -511,5 +511,7 @@
  },
  "document": "68_journal_wide_table_spanning",
  "source_file": "/scratch/work/p2w/corpus/68_journal_wide_table_spanning.pdf",
- "render_file": "/scratch/work/renders-new/68_journal_wide_table_spanning.pdf"
+ "render_file": "/scratch/work/renders-new/68_journal_wide_table_spanning.pdf",
+ "want": 1,
+ "pages": 1
 }

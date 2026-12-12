@@ -511,5 +511,7 @@
  },
  "document": "question-paper-marks-right-margin",
  "source_file": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
- "render_file": "/scratch/work/renders-new/question-paper-marks-right-margin.pdf"
+ "render_file": "/scratch/work/renders-new/question-paper-marks-right-margin.pdf",
+ "want": 1,
+ "pages": 1
 }

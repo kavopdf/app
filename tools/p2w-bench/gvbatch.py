@@ -94,6 +94,63 @@ def refusal(n, d):
             "superseded": d}
 
 
+def with_pages(d):
+    """Copy the two page numbers out of `checks.01_page_count` onto the record itself.
+
+    WHY THIS IS NOT COSMETIC. `gverify.py --report` counts how many scored records CARRY the two
+    page numbers, and on 12 Dec 2026 it printed
+
+        page count: 0 of 223 scored carry the numbers; the other 223 record the match as status ok
+
+    over 223 records that every one of which HAS the numbers, inside
+    `checks.01_page_count` as `{source, render, ok}`. The report looked for a top-level `pages` /
+    `want` pair and for `status == "ok"`, and this batch path writes neither, so a measurement
+    present in every record was reported as absent in every record - the same failure `refusal()`
+    already documents: a count taken over a field that is not there.
+
+    It matters beyond the printed line. With `want` and `pages` on the record, the page-count
+    refusal is RECOMPUTABLE from the two numbers instead of trusted from a status string:
+    `want != pages` must equal the number of `page_count_refused` records, and any run can check
+    that. A detector whose verdict can be recomputed from its own evidence is the only kind this
+    pipeline can audit.
+
+    `status` is deliberately NOT set here. `gvrecord.scored()` and `charter.py` both already read a
+    record with no `status` as scored when it carries a `failed` list, and `reduce-repro.py`
+    filters on `status != "ok"` - writing `ok` would silently change what that tool includes.
+    """
+    _ch = d.get("checks")
+    c = (_ch.get("01_page_count") or {}) if isinstance(_ch, dict) else {}
+    if c.get("source") is not None and c.get("render") is not None:
+        d["want"] = c["source"]
+        d["pages"] = c["render"]
+    return d
+
+
+def restamp_pages():
+    """Apply `with_pages()` to every verdict already on disk, without re-scoring anything.
+
+    The numbers are already in every record; this only lifts them where the report reads them.
+    """
+    n = 0
+    for f in sorted(os.listdir(RES)):
+        if not f.endswith(".json"):
+            continue
+        p = os.path.join(RES, f)
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("status") == "page_count_refused":
+            continue
+        before = (d.get("want"), d.get("pages"))
+        d = with_pages(d)
+        if (d.get("want"), d.get("pages")) != before:
+            json.dump(d, open(p, "w", encoding="utf-8"), indent=1)
+            n += 1
+    print("stamped page numbers onto %d record(s) in %s" % (n, RES))
+    return 0
+
+
 def restamp():
     """Apply `refusal()` to every verdict already on disk, without re-scoring anything.
 
@@ -126,6 +183,8 @@ def main(argv):
     ap.add_argument("--slice", type=int, default=12)
     ap.add_argument("--restamp", action="store_true",
                     help="apply the page-count refusal rule to verdicts already on disk")
+    ap.add_argument("--restamp-pages", action="store_true",
+                    help="lift checks.01_page_count onto every verdict's pages/want, no re-scoring")
     ap.add_argument("--renders", default="")
     ap.add_argument("--engine", default="")
     ap.add_argument("--jobs", type=int, default=4)
@@ -137,6 +196,9 @@ def main(argv):
 
     if a.restamp:
         return restamp()
+
+    if a.restamp_pages:
+        return restamp_pages()
 
     eng = a.engine or engine_now()
     names = sorted(f[:-4] for f in os.listdir(a.renders) if f.endswith(".pdf"))
@@ -204,7 +266,7 @@ def main(argv):
             return 0
         d["engine"] = eng
         d["render"] = "google"
-        rec = refusal(n, d) or d
+        rec = refusal(n, with_pages(d)) or d
         json.dump(rec, open(out, "w", encoding="utf-8"), indent=1)
         return 1
 

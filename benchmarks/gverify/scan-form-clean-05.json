@@ -253,5 +253,7 @@
  },
  "document": "scan-form-clean-05",
  "source_file": "/scratch/work/p2w/corpus/scan-form-clean-05.pdf",
- "render_file": "/scratch/work/renders-new/scan-form-clean-05.pdf"
+ "render_file": "/scratch/work/renders-new/scan-form-clean-05.pdf",
+ "want": 1,
+ "pages": 1
 }

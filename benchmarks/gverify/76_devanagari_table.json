@@ -500,5 +500,7 @@
  },
  "document": "76_devanagari_table",
  "source_file": "/scratch/work/p2w/corpus/76_devanagari_table.pdf",
- "render_file": "/scratch/work/renders-new/76_devanagari_table.pdf"
+ "render_file": "/scratch/work/renders-new/76_devanagari_table.pdf",
+ "want": 1,
+ "pages": 1
 }

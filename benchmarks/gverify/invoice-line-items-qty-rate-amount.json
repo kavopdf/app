@@ -535,5 +535,7 @@
  },
  "document": "invoice-line-items-qty-rate-amount",
  "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
- "render_file": "/scratch/work/renders-new/invoice-line-items-qty-rate-amount.pdf"
+ "render_file": "/scratch/work/renders-new/invoice-line-items-qty-rate-amount.pdf",
+ "want": 1,
+ "pages": 1
 }

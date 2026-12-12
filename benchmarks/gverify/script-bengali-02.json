@@ -382,5 +382,7 @@
  },
  "document": "script-bengali-02",
  "source_file": "/scratch/work/p2w/corpus/script-bengali-02.pdf",
- "render_file": "/scratch/work/renders-new/script-bengali-02.pdf"
+ "render_file": "/scratch/work/renders-new/script-bengali-02.pdf",
+ "want": 1,
+ "pages": 1
 }

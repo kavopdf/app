@@ -267,5 +267,7 @@
  },
  "document": "62_two_col_newsletter_pull_quote",
  "source_file": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
- "render_file": "/scratch/work/renders-new/62_two_col_newsletter_pull_quote.pdf"
+ "render_file": "/scratch/work/renders-new/62_two_col_newsletter_pull_quote.pdf",
+ "want": 1,
+ "pages": 1
 }

@@ -509,5 +509,7 @@
  },
  "document": "71_invoice_space_aligned_no_rules",
  "source_file": "/scratch/work/p2w/corpus/71_invoice_space_aligned_no_rules.pdf",
- "render_file": "/scratch/work/renders-new/71_invoice_space_aligned_no_rules.pdf"
+ "render_file": "/scratch/work/renders-new/71_invoice_space_aligned_no_rules.pdf",
+ "want": 1,
+ "pages": 1
 }

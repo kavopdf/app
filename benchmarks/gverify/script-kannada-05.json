@@ -474,5 +474,7 @@
  },
  "document": "script-kannada-05",
  "source_file": "/scratch/work/p2w/corpus/script-kannada-05.pdf",
- "render_file": "/scratch/work/renders-new/script-kannada-05.pdf"
+ "render_file": "/scratch/work/renders-new/script-kannada-05.pdf",
+ "want": 1,
+ "pages": 1
 }

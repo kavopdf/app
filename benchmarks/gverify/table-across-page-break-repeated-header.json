@@ -556,5 +556,7 @@
  },
  "document": "table-across-page-break-repeated-header",
  "source_file": "/scratch/work/p2w/corpus/table-across-page-break-repeated-header.pdf",
- "render_file": "/scratch/work/renders-new/table-across-page-break-repeated-header.pdf"
+ "render_file": "/scratch/work/renders-new/table-across-page-break-repeated-header.pdf",
+ "want": 3,
+ "pages": 3
 }

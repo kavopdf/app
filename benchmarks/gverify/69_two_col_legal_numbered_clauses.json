@@ -369,5 +369,7 @@
  },
  "document": "69_two_col_legal_numbered_clauses",
  "source_file": "/scratch/work/p2w/corpus/69_two_col_legal_numbered_clauses.pdf",
- "render_file": "/scratch/work/renders-new/69_two_col_legal_numbered_clauses.pdf"
+ "render_file": "/scratch/work/renders-new/69_two_col_legal_numbered_clauses.pdf",
+ "want": 1,
+ "pages": 1
 }

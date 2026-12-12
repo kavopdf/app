@@ -535,5 +535,7 @@
  },
  "document": "eway-bill",
  "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
- "render_file": "/scratch/work/renders-new/eway-bill.pdf"
+ "render_file": "/scratch/work/renders-new/eway-bill.pdf",
+ "want": 1,
+ "pages": 1
 }

@@ -429,5 +429,7 @@
  },
  "document": "602_bookmarked_annual_report",
  "source_file": "/scratch/work/p2w/corpus/602_bookmarked_annual_report.pdf",
- "render_file": "/scratch/work/renders-new/602_bookmarked_annual_report.pdf"
+ "render_file": "/scratch/work/renders-new/602_bookmarked_annual_report.pdf",
+ "want": 3,
+ "pages": 3
 }

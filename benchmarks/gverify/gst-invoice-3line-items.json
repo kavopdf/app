@@ -534,5 +534,7 @@
  },
  "document": "gst-invoice-3line-items",
  "source_file": "/scratch/work/p2w/corpus/gst-invoice-3line-items.pdf",
- "render_file": "/scratch/work/renders-new/gst-invoice-3line-items.pdf"
+ "render_file": "/scratch/work/renders-new/gst-invoice-3line-items.pdf",
+ "want": 1,
+ "pages": 1
 }

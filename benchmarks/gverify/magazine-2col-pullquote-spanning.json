@@ -307,5 +307,7 @@
  },
  "document": "magazine-2col-pullquote-spanning",
  "source_file": "/scratch/work/p2w/corpus/magazine-2col-pullquote-spanning.pdf",
- "render_file": "/scratch/work/renders-new/magazine-2col-pullquote-spanning.pdf"
+ "render_file": "/scratch/work/renders-new/magazine-2col-pullquote-spanning.pdf",
+ "want": 1,
+ "pages": 1
 }

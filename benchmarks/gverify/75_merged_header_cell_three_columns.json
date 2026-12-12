@@ -538,5 +538,7 @@
  },
  "document": "75_merged_header_cell_three_columns",
  "source_file": "/scratch/work/p2w/corpus/75_merged_header_cell_three_columns.pdf",
- "render_file": "/scratch/work/renders-new/75_merged_header_cell_three_columns.pdf"
+ "render_file": "/scratch/work/renders-new/75_merged_header_cell_three_columns.pdf",
+ "want": 1,
+ "pages": 1
 }
