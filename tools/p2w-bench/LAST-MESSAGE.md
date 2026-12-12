@@ -179,4 +179,4 @@ and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
 
 Google 20 refused, LibreOffice 7 refused, 242 pending rows of which 16 are `[page-count]`. The line box is exhausted as a lever - the ledger records that 17 of the 20 refused pages are already over budget in the writer's own model before the rewrite, the rewrite fires, and Google still answers two pages. The work left on this class is the writer's model of where a page ends, and 401 should be reclassified out of the class first.
 
-Slot released.
+**Slot.** A second run claimed the fixer slot at 19:36 while this run was still working, so the tree's claim record is no longer mine and this run did not release it - `round.py --release-fixer` declined, and forcing it would have killed a live claim. That overlap is the pipeline's own defect and it is recorded here rather than hidden.
