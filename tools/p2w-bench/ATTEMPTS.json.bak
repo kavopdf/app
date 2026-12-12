@@ -2019,7 +2019,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:320_balance_sheet_statutory": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -2059,9 +2059,15 @@
     "outcome": "lead",
     "reason": "flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffic",
     "total": null
+   },
+   {
+    "at": "2026-12-12 17:00",
+    "outcome": "reverted",
+    "reason": "cell-growth budget arm (cellUnpaidTw subtracted from the rewrite budget): 341 and 390 cleared 2->1, newsletter cleared 2->1 in LO, 0 worse on page count; 320 itself stayed 2 pages - its page 2 carries"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-12T11:30Z",
   "last_engine": "3968ab0",
   "outcomes": [
    "reverted",
@@ -2341,7 +2347,7 @@
   "state": "open"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2367,18 +2373,32 @@
     "outcome": "reverted",
     "reason": "Measured the reachability of the ranked lead 'charge flowParagraph lines in the model': flowParagraph is the only emitter both halves of the height model charge nothing for, but it writes ZERO paragra",
     "total": null
+   },
+   {
+    "at": "2026-12-12 17:23",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "auto line box (-Dp2w.lineRule=auto -Dp2w.autoEm=1.18) measured live through Drive: Google 2 pages before and 2 after, source 1. Pitch is NOT the defect - Google lays the body at 12.1 pt against the so",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "5093a3f7c",
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "Measured the reachability of the ranked lead 'charge flowParagraph lines in the model': flowParagraph is the only emitter both halves of the height model charge nothing for, but it writes ZERO paragraphs in all 20 Google refusals (counted on the built .docx: every refusal 0 of 54-1307 paragraphs match the flow shape <w:pPr> with snapToGrid and no w:spacing). It can therefore clear none of the 20 and was not built. Also censused the model on all 20 with -Dp2w.debugBudget=1: 17 of 20 are already OVER the budget in the writer's own model before the rewrite (e.g. 320 written 15640 + extra 1271 > 16836; newsletter 16847+19944), and the AUTOPAGE rewrite fires and still Google answers 2 pages - so the refusal is not a model that under-counts on those, it is a rewrite whose own sum is still short of what Google lays. FINDINGS/FLOW-PARAGRAPH-IS-NOT-ON-ANY-REFUSED-PAGE-AND-THE-MODEL-ALREADY-SAYS-OVER-12DEC-fixer.md",
+  "reason": "auto line box (-Dp2w.lineRule=auto -Dp2w.autoEm=1.18) measured live through Drive: Google 2 pages before and 2 after, source 1. Pitch is NOT the defect - Google lays the body at 12.1 pt against the source's 12.4. The page count is set by the column-band row: -Dp2w.debugRow=1 prints subTop=363.89 subBottom=717.49 bandPt=353.60 while the row is declared w:trHeight 11532 tw = 576.6 pt under hRule=exact with w:cantSplit, so 363.89+576.6=940 pt on an 842 pt sheet and both renderers move the whole row to page 2. The engine's own band model and its own row disagree by 223 pt.",
   "reasons": [
    "ONE_SHEET_AUTO (flow lines) + page-level tight guard, built and measured on the full corpus: LO page counts on the 20 Google refusals improved 1 (newspaper-2col 2->1) and held 300_prescription_rx at 1; but the full-corpus pixel measure regressed 15 documents (script-devanagari-heavy-08 1.69->93.21, script-bengali-02 2.84->78.39, script-mixed-indian-07 6.39->74.42, script-kannada-05 8.47->75.49, script-telugu-03 3.67->70.30, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.21, 46_chart_coloured_labels 7.30->46.54, eq-inline-01 6.16->30.02, 600_reviewed_invoice 8.22->28.04, script-gujarati-04 0.01->14.39, 30_mixed_font_sizes 7.13->20.75, 304_package_insert 2.47->14.10, 411_nested_xobject 0.00->8.58, eq-matrix-05 23.67->32.00). Rendered evidence: a table header row is emptied and its text overflows the row. Reproduced with the cell box removed (flow-only) and with the exact-flip disabled, so the damage is the flow auto box itself on these documents, not the guard. Engine reverted, regress.py --check PASS.",
-   "Measured the reachability of the ranked lead 'charge flowParagraph lines in the model': flowParagraph is the only emitter both halves of the height model charge nothing for, but it writes ZERO paragraphs in all 20 Google refusals (counted on the built .docx: every refusal 0 of 54-1307 paragraphs match the flow shape <w:pPr> with snapToGrid and no w:spacing). It can therefore clear none of the 20 and was not built. Also censused the model on all 20 with -Dp2w.debugBudget=1: 17 of 20 are already OVER the budget in the writer's own model before the rewrite (e.g. 320 written 15640 + extra 1271 > 16836; newsletter 16847+19944), and the AUTOPAGE rewrite fires and still Google answers 2 pages - so the refusal is not a model that under-counts on those, it is a rewrite whose own sum is still short of what Google lays. FINDINGS/FLOW-PARAGRAPH-IS-NOT-ON-ANY-REFUSED-PAGE-AND-THE-MODEL-ALREADY-SAYS-OVER-12DEC-fixer.md"
+   "Measured the reachability of the ranked lead 'charge flowParagraph lines in the model': flowParagraph is the only emitter both halves of the height model charge nothing for, but it writes ZERO paragraphs in all 20 Google refusals (counted on the built .docx: every refusal 0 of 54-1307 paragraphs match the flow shape <w:pPr> with snapToGrid and no w:spacing). It can therefore clear none of the 20 and was not built. Also censused the model on all 20 with -Dp2w.debugBudget=1: 17 of 20 are already OVER the budget in the writer's own model before the rewrite (e.g. 320 written 15640 + extra 1271 > 16836; newsletter 16847+19944), and the AUTOPAGE rewrite fires and still Google answers 2 pages - so the refusal is not a model that under-counts on those, it is a rewrite whose own sum is still short of what Google lays. FINDINGS/FLOW-PARAGRAPH-IS-NOT-ON-ANY-REFUSED-PAGE-AND-THE-MODEL-ALREADY-SAYS-OVER-12DEC-fixer.md",
+   "auto line box (-Dp2w.lineRule=auto -Dp2w.autoEm=1.18) measured live through Drive: Google 2 pages before and 2 after, source 1. Pitch is NOT the defect - Google lays the body at 12.1 pt against the source's 12.4. The page count is set by the column-band row: -Dp2w.debugRow=1 prints subTop=363.89 subBottom=717.49 bandPt=353.60 while the row is declared w:trHeight 11532 tw = 576.6 pt under hRule=exact with w:cantSplit, so 363.89+576.6=940 pt on an 842 pt sheet and both renderers move the whole row to page 2. The engine's own band model and its own row disagree by 223 pt."
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -2417,15 +2437,39 @@
   "state": "open"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-12 16:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot ab",
+    "total": 244
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T13:55Z",
+  "last_engine": "5093a3f7c",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
+  "reasons": [
+   "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md"
+  ],
   "state": "open"
  },
  "regression/row-rung-zero-arm": {

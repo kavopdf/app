@@ -584,3 +584,5 @@
 {"at": "2026-12-12 12:19", "attempt": 3, "class": "page-count:320_balance_sheet_statutory", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-12 14:22", "attempt": 1, "class": "page-count:newspaper-2col-fullwidth-headline", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-12 16:52", "attempt": 2, "class": "page-count:price-list-right-aligned-amounts", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-12 17:23", "attempt": 3, "class": "page-count:newspaper-2col-fullwidth-headline", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-12 17:25", "attempt": 4, "class": "page-count:newspaper-2col-fullwidth-headline", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

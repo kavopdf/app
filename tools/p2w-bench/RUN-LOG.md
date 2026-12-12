@@ -1,8 +1,3 @@
-| 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
-| 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
-| 09 Dec 05:17 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 09 Dec 04:56 | fixer | slot claimed - fixer running |
-| 09 Dec 06:11 | fixer | attempt 51_field_values -> kept (2/243 moved) |
 | 09 Dec 06:24 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 06:44 | fixer | attempt content-partly-lost-and-displaced -> kept (1/1 moved) |
 | 09 Dec 08:44 | classifier | slot claimed - classifier running |
@@ -200,3 +195,6 @@
 | 12 Dec 14:54 | fixer | slot claimed - fixer running |
 | 12 Dec 16:52 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/244 moved) |
 | 12 Dec 16:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 12 Dec 17:15 | fixer | slot claimed - fixer running |
+| 12 Dec 17:23 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
+| 12 Dec 17:25 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |

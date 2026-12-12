@@ -352,10 +352,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "06:44",
-   "text": "attempt 2 on content-partly-lost-and-displaced -> kept (1/1 moved)"
-  },
-  {
    "at": "23:35",
    "text": "attempt 1 on 01_stamp_rotated_15deg_upright -> reverted (0/1 moved)"
   },
@@ -590,6 +586,10 @@
   {
    "at": "17:23",
    "text": "attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted"
+  },
+  {
+   "at": "17:25",
+   "text": "attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted"
   }
  ],
  "plan": "",

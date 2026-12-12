@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 14:54 |
-| ended | 16:55 |
-| how it ended | forced |
+| started | 17:15 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -64,8 +64,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `22:29` attempt 26 on 00_page_count -> kept
-- `23:36` attempt 1 on page-count:320_balance_sheet_statutory -> reverted
 - `23:37` attempt 2 on page-count:300_prescription_rx -> reverted
 - `23:39` attempt 3 on page-count:300_prescription_rx -> reverted
 - `23:42` attempt 2 on page-count:320_balance_sheet_statutory -> reverted
@@ -89,6 +87,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:52` attempt 2 on page-count:price-list-right-aligned-amounts -> reverted (0/244 moved)
 - `16:54` agent deployed: page-count / A - reconstruct the reverted one-sheet auto arm's exact engine diff and the tight-pi
 - `16:54` agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum
+- `17:23` attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted
+- `17:25` attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted
 
 ## Where the rest of the state lives
 
