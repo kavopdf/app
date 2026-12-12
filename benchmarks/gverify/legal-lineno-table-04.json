@@ -1,8 +1,6 @@
 {
- "name": "legal-lineno-table-04",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T18:03:11",
+ "source": "/scratch/work/p2w/corpus/legal-lineno-table-04.pdf",
+ "render": "google",
  "passed": 40,
  "total": 47,
  "failed": [
@@ -14,221 +12,491 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 161.0,
-  "worst_dy": 190.1,
-  "med_dx": 0.5,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 32,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 32,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 392,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 42,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 484704,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 57,
+   "render": 32,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 161.0,
+    "worst_dy": 190.1,
+    "med_dx": 0.5,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 32,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 32,
+      "n_out": 32,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 190.1,
+      "worst_over_tolerance": 51.73
+     }
+    ],
     "n_out": 32,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 190.1,
-    "worst_over_tolerance": 51.73
+    "out_runs": [
+     {
+      "abs_pt": 190.1,
+      "dy": 190.1,
+      "size": 10.5,
+      "text": "31 Jan 2024"
+     },
+     {
+      "abs_pt": 190.1,
+      "dy": 190.1,
+      "size": 10.5,
+      "text": "Total balance due and owing"
+     },
+     {
+      "abs_pt": 190.1,
+      "dy": 190.1,
+      "size": 10.5,
+      "text": "80,672.60"
+     },
+     {
+      "abs_pt": 184.28,
+      "dy": 184.28,
+      "size": 10.5,
+      "text": "01 Dec 2023"
+     },
+     {
+      "abs_pt": 184.28,
+      "dy": 184.28,
+      "size": 10.5,
+      "text": "Late charge assessed"
+     },
+     {
+      "abs_pt": 184.28,
+      "dy": 184.28,
+      "size": 10.5,
+      "text": "150.00"
+     },
+     {
+      "abs_pt": 178.45,
+      "dy": 178.45,
+      "size": 10.5,
+      "text": "01 Nov 2023"
+     },
+     {
+      "abs_pt": 178.45,
+      "dy": 178.45,
+      "size": 10.5,
+      "text": "Part payment received"
+     },
+     {
+      "abs_pt": 178.45,
+      "dy": 178.45,
+      "size": 10.5,
+      "text": "(5,000.00)"
+     },
+     {
+      "abs_pt": 172.63,
+      "dy": 172.63,
+      "size": 10.5,
+      "text": "05 Oct 2023"
+     },
+     {
+      "abs_pt": 172.63,
+      "dy": 172.63,
+      "size": 10.5,
+      "text": "Interest accrued at 7.25 per cent"
+     },
+     {
+      "abs_pt": 172.63,
+      "dy": 172.63,
+      "size": 10.5,
+      "text": "1,272.60"
+     },
+     {
+      "abs_pt": 166.81,
+      "dy": 166.81,
+      "size": 10.5,
+      "text": "12 Sep 2023"
+     },
+     {
+      "abs_pt": 166.81,
+      "dy": 166.81,
+      "size": 10.5,
+      "text": "Opening principal balance"
+     },
+     {
+      "abs_pt": 166.81,
+      "dy": 166.81,
+      "size": 10.5,
+      "text": "84,250.00"
+     },
+     {
+      "abs_pt": 160.98,
+      "dy": 160.98,
+      "size": 10.5,
+      "text": "Date"
+     },
+     {
+      "abs_pt": 160.98,
+      "dy": 160.98,
+      "size": 10.5,
+      "text": "Particulars"
+     },
+     {
+      "abs_pt": 160.98,
+      "dy": 160.98,
+      "size": 10.5,
+      "text": "Amount (USD)"
+     },
+     {
+      "abs_pt": 131.71,
+      "dy": 131.71,
+      "size": 12.0,
+      "text": "the sums due and owing as at 31 January "
+     },
+     {
+      "abs_pt": 117.5,
+      "dy": 117.5,
+      "size": 10.0,
+      "text": "8"
+     },
+     {
+      "abs_pt": 107.88,
+      "dy": 107.88,
+      "size": 12.0,
+      "text": "account described below and that the fol"
+     },
+     {
+      "abs_pt": 93.68,
+      "dy": 93.68,
+      "size": 10.0,
+      "text": "7"
+     },
+     {
+      "abs_pt": 83.0,
+      "dy": 83.0,
+      "size": 10.0,
+      "text": "6"
+     },
+     {
+      "abs_pt": 83.0,
+      "dy": 83.0,
+      "size": 12.0,
+      "text": "I, ROBERT J. HALVORSEN, declare that I a"
+     },
+     {
+      "abs_pt": 69.44,
+      "dy": 69.44,
+      "size": 10.0,
+      "text": "5"
+     },
+     {
+      "abs_pt": 59.82,
+      "dy": 59.82,
+      "size": 12.0,
+      "text": "DECLARATION OF ARREARS AND STATEMENT OF "
+     },
+     {
+      "abs_pt": 45.62,
+      "dy": 45.62,
+      "size": 10.0,
+      "text": "4"
+     },
+     {
+      "abs_pt": 34.94,
+      "dy": 34.94,
+      "size": 10.0,
+      "text": "3"
+     },
+     {
+      "abs_pt": 24.26,
+      "dy": 24.26,
+      "size": 10.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 24.26,
+      "dy": 24.26,
+      "size": 12.0,
+      "text": "COUNTY OF ALAMEDA - UNLIMITED CIVIL DIVI"
+     },
+     {
+      "abs_pt": 10.7,
+      "dy": 10.7,
+      "size": 10.0,
+      "text": "1"
+     },
+     {
+      "abs_pt": 10.7,
+      "dy": 10.7,
+      "size": 12.0,
+      "text": "SUPERIOR COURT OF THE STATE OF CALIFORNI"
+     }
+    ]
    }
-  ],
-  "n_out": 32,
-  "out_runs": [
-   {
-    "abs_pt": 190.1,
-    "dy": 190.1,
-    "size": 10.5,
-    "text": "31 Jan 2024"
-   },
-   {
-    "abs_pt": 190.1,
-    "dy": 190.1,
-    "size": 10.5,
-    "text": "Total balance due and owing"
-   },
-   {
-    "abs_pt": 190.1,
-    "dy": 190.1,
-    "size": 10.5,
-    "text": "80,672.60"
-   },
-   {
-    "abs_pt": 184.28,
-    "dy": 184.28,
-    "size": 10.5,
-    "text": "01 Dec 2023"
-   },
-   {
-    "abs_pt": 184.28,
-    "dy": 184.28,
-    "size": 10.5,
-    "text": "Late charge assessed"
-   },
-   {
-    "abs_pt": 184.28,
-    "dy": 184.28,
-    "size": 10.5,
-    "text": "150.00"
-   },
-   {
-    "abs_pt": 178.45,
-    "dy": 178.45,
-    "size": 10.5,
-    "text": "01 Nov 2023"
-   },
-   {
-    "abs_pt": 178.45,
-    "dy": 178.45,
-    "size": 10.5,
-    "text": "Part payment received"
-   },
-   {
-    "abs_pt": 178.45,
-    "dy": 178.45,
-    "size": 10.5,
-    "text": "(5,000.00)"
-   },
-   {
-    "abs_pt": 172.63,
-    "dy": 172.63,
-    "size": 10.5,
-    "text": "05 Oct 2023"
-   },
-   {
-    "abs_pt": 172.63,
-    "dy": 172.63,
-    "size": 10.5,
-    "text": "Interest accrued at 7.25 per cent"
-   },
-   {
-    "abs_pt": 172.63,
-    "dy": 172.63,
-    "size": 10.5,
-    "text": "1,272.60"
-   },
-   {
-    "abs_pt": 166.81,
-    "dy": 166.81,
-    "size": 10.5,
-    "text": "12 Sep 2023"
-   },
-   {
-    "abs_pt": 166.81,
-    "dy": 166.81,
-    "size": 10.5,
-    "text": "Opening principal balance"
-   },
-   {
-    "abs_pt": 166.81,
-    "dy": 166.81,
-    "size": 10.5,
-    "text": "84,250.00"
-   },
-   {
-    "abs_pt": 160.98,
-    "dy": 160.98,
-    "size": 10.5,
-    "text": "Date"
-   },
-   {
-    "abs_pt": 160.98,
-    "dy": 160.98,
-    "size": 10.5,
-    "text": "Particulars"
-   },
-   {
-    "abs_pt": 160.98,
-    "dy": 160.98,
-    "size": 10.5,
-    "text": "Amount (USD)"
-   },
-   {
-    "abs_pt": 131.71,
-    "dy": 131.71,
-    "size": 12.0,
-    "text": "the sums due and owing as at 31 January "
-   },
-   {
-    "abs_pt": 117.5,
-    "dy": 117.5,
-    "size": 10.0,
-    "text": "8"
-   },
-   {
-    "abs_pt": 107.88,
-    "dy": 107.88,
-    "size": 12.0,
-    "text": "account described below and that the fol"
-   },
-   {
-    "abs_pt": 93.68,
-    "dy": 93.68,
-    "size": 10.0,
-    "text": "7"
-   },
-   {
-    "abs_pt": 83.0,
-    "dy": 83.0,
-    "size": 10.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 83.0,
-    "dy": 83.0,
-    "size": 12.0,
-    "text": "I, ROBERT J. HALVORSEN, declare that I a"
-   },
-   {
-    "abs_pt": 69.44,
-    "dy": 69.44,
-    "size": 10.0,
-    "text": "5"
-   },
-   {
-    "abs_pt": 59.82,
-    "dy": 59.82,
-    "size": 12.0,
-    "text": "DECLARATION OF ARREARS AND STATEMENT OF "
-   },
-   {
-    "abs_pt": 45.62,
-    "dy": 45.62,
-    "size": 10.0,
-    "text": "4"
-   },
-   {
-    "abs_pt": 34.94,
-    "dy": 34.94,
-    "size": 10.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 24.26,
-    "dy": 24.26,
-    "size": 10.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 24.26,
-    "dy": 24.26,
-    "size": 12.0,
-    "text": "COUNTY OF ALAMEDA - UNLIMITED CIVIL DIVI"
-   },
-   {
-    "abs_pt": 10.7,
-    "dy": 10.7,
-    "size": 10.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 10.7,
-    "dy": 10.7,
-    "size": 12.0,
-    "text": "SUPERIOR COURT OF THE STATE OF CALIFORNI"
+  },
+  "23_line_pitch": {
+   "source": 21.0,
+   "render": 26.8,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 18,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 42,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 57,
+   "ok": false
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 99835,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 18,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [
+    {
+     "page": 1,
+     "source": 50,
+     "render": 56
+    }
+   ],
+   "indent_bad": []
+  }
+ },
+ "document": "legal-lineno-table-04",
+ "source_file": "/scratch/work/p2w/corpus/legal-lineno-table-04.pdf",
+ "render_file": "/scratch/work/renders-new/legal-lineno-table-04.pdf"
 }

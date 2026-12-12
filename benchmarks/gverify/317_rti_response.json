@@ -1,8 +1,6 @@
 {
- "name": "317_rti_response",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:17:26",
+ "source": "/scratch/work/p2w/corpus/317_rti_response.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,185 +8,424 @@
   "23_line_pitch",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 148.6,
-  "worst_dy": 289.1,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 26,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 26,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 26,
+   "render": 26,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 148.6,
+    "worst_dy": 289.1,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 26,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 26,
+      "n_out": 26,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 289.08,
+      "worst_over_tolerance": 97.17
+     }
+    ],
     "n_out": 26,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 289.08,
-    "worst_over_tolerance": 97.17
+    "out_runs": [
+     {
+      "abs_pt": 289.08,
+      "dy": 289.08,
+      "size": 8.5,
+      "text": "Enclosure: fee receipt no. 4471 dated 26"
+     },
+     {
+      "abs_pt": 279.12,
+      "dy": 279.12,
+      "size": 10.0,
+      "text": "Department of Commercial Taxes"
+     },
+     {
+      "abs_pt": 267.77,
+      "dy": 267.77,
+      "size": 10.0,
+      "text": "Public Information Officer"
+     },
+     {
+      "abs_pt": 256.42,
+      "dy": 256.42,
+      "size": 10.0,
+      "text": "Sd/-"
+     },
+     {
+      "abs_pt": 245.07,
+      "dy": 245.07,
+      "size": 10.0,
+      "text": "Yours faithfully,"
+     },
+     {
+      "abs_pt": 233.72,
+      "dy": 233.72,
+      "size": 10.0,
+      "text": "within 30 days under Section 19(1) of th"
+     },
+     {
+      "abs_pt": 222.37,
+      "dy": 222.37,
+      "size": 10.0,
+      "text": "If you are aggrieved by this reply, you "
+     },
+     {
+      "abs_pt": 211.02,
+      "dy": 211.02,
+      "size": 10.0,
+      "text": "5. The information at points 1 to 3 was "
+     },
+     {
+      "abs_pt": 199.67,
+      "dy": 199.67,
+      "size": 10.0,
+      "text": "domain under Section 8(2) of the Act."
+     },
+     {
+      "abs_pt": 188.32,
+      "dy": 188.32,
+      "size": 10.0,
+      "text": "departmental portal and are not being fu"
+     },
+     {
+      "abs_pt": 176.97,
+      "dy": 176.97,
+      "size": 10.0,
+      "text": "4. Copies of the circulars issued on thi"
+     },
+     {
+      "abs_pt": 165.62,
+      "dy": 165.62,
+      "size": 10.0,
+      "text": "3. The average time taken to dispose of "
+     },
+     {
+      "abs_pt": 154.27,
+      "dy": 154.27,
+      "size": 10.0,
+      "text": "2. The number of appeals filed against s"
+     },
+     {
+      "abs_pt": 142.92,
+      "dy": 142.92,
+      "size": 10.0,
+      "text": "4,412."
+     },
+     {
+      "abs_pt": 131.57,
+      "dy": 131.57,
+      "size": 10.0,
+      "text": "1. The number of registrations cancelled"
+     },
+     {
+      "abs_pt": 120.22,
+      "dy": 120.22,
+      "size": 10.0,
+      "text": "February 2024, the information sought is"
+     },
+     {
+      "abs_pt": 108.87,
+      "dy": 108.87,
+      "size": 10.0,
+      "text": "With reference to your application dated"
+     },
+     {
+      "abs_pt": 97.52,
+      "dy": 97.52,
+      "size": 10.0,
+      "text": "Madam,"
+     },
+     {
+      "abs_pt": 86.27,
+      "dy": 86.27,
+      "size": 9.5,
+      "text": "Sub: Reply to application under the Righ"
+     },
+     {
+      "abs_pt": 75.4,
+      "dy": 75.4,
+      "size": 10.0,
+      "text": "Flat 402, Palm Meadows, Whitefield, Beng"
+     },
+     {
+      "abs_pt": 64.05,
+      "dy": 64.05,
+      "size": 10.0,
+      "text": "Ms. Ananya Rao"
+     },
+     {
+      "abs_pt": 52.7,
+      "dy": 52.7,
+      "size": 10.0,
+      "text": "To"
+     },
+     {
+      "abs_pt": 41.44,
+      "dy": 41.44,
+      "size": 9.5,
+      "text": "Date: 18 March 2024"
+     },
+     {
+      "abs_pt": 30.81,
+      "dy": 30.81,
+      "size": 9.0,
+      "text": "No. CT/RTI/2024/00871"
+     },
+     {
+      "abs_pt": 20.61,
+      "dy": 20.61,
+      "size": 9.0,
+      "text": "Department of Commercial Taxes, Governme"
+     },
+     {
+      "abs_pt": 9.98,
+      "dy": 9.98,
+      "size": 11.0,
+      "text": "OFFICE OF THE PUBLIC INFORMATION OFFICER"
+     }
+    ]
    }
-  ],
-  "n_out": 26,
-  "out_runs": [
-   {
-    "abs_pt": 289.08,
-    "dy": 289.08,
-    "size": 8.5,
-    "text": "Enclosure: fee receipt no. 4471 dated 26"
-   },
-   {
-    "abs_pt": 279.12,
-    "dy": 279.12,
-    "size": 10.0,
-    "text": "Department of Commercial Taxes"
-   },
-   {
-    "abs_pt": 267.77,
-    "dy": 267.77,
-    "size": 10.0,
-    "text": "Public Information Officer"
-   },
-   {
-    "abs_pt": 256.42,
-    "dy": 256.42,
-    "size": 10.0,
-    "text": "Sd/-"
-   },
-   {
-    "abs_pt": 245.07,
-    "dy": 245.07,
-    "size": 10.0,
-    "text": "Yours faithfully,"
-   },
-   {
-    "abs_pt": 233.72,
-    "dy": 233.72,
-    "size": 10.0,
-    "text": "within 30 days under Section 19(1) of th"
-   },
-   {
-    "abs_pt": 222.37,
-    "dy": 222.37,
-    "size": 10.0,
-    "text": "If you are aggrieved by this reply, you "
-   },
-   {
-    "abs_pt": 211.02,
-    "dy": 211.02,
-    "size": 10.0,
-    "text": "5. The information at points 1 to 3 was "
-   },
-   {
-    "abs_pt": 199.67,
-    "dy": 199.67,
-    "size": 10.0,
-    "text": "domain under Section 8(2) of the Act."
-   },
-   {
-    "abs_pt": 188.32,
-    "dy": 188.32,
-    "size": 10.0,
-    "text": "departmental portal and are not being fu"
-   },
-   {
-    "abs_pt": 176.97,
-    "dy": 176.97,
-    "size": 10.0,
-    "text": "4. Copies of the circulars issued on thi"
-   },
-   {
-    "abs_pt": 165.62,
-    "dy": 165.62,
-    "size": 10.0,
-    "text": "3. The average time taken to dispose of "
-   },
-   {
-    "abs_pt": 154.27,
-    "dy": 154.27,
-    "size": 10.0,
-    "text": "2. The number of appeals filed against s"
-   },
-   {
-    "abs_pt": 142.92,
-    "dy": 142.92,
-    "size": 10.0,
-    "text": "4,412."
-   },
-   {
-    "abs_pt": 131.57,
-    "dy": 131.57,
-    "size": 10.0,
-    "text": "1. The number of registrations cancelled"
-   },
-   {
-    "abs_pt": 120.22,
-    "dy": 120.22,
-    "size": 10.0,
-    "text": "February 2024, the information sought is"
-   },
-   {
-    "abs_pt": 108.87,
-    "dy": 108.87,
-    "size": 10.0,
-    "text": "With reference to your application dated"
-   },
-   {
-    "abs_pt": 97.52,
-    "dy": 97.52,
-    "size": 10.0,
-    "text": "Madam,"
-   },
-   {
-    "abs_pt": 86.27,
-    "dy": 86.27,
-    "size": 9.5,
-    "text": "Sub: Reply to application under the Righ"
-   },
-   {
-    "abs_pt": 75.4,
-    "dy": 75.4,
-    "size": 10.0,
-    "text": "Flat 402, Palm Meadows, Whitefield, Beng"
-   },
-   {
-    "abs_pt": 64.05,
-    "dy": 64.05,
-    "size": 10.0,
-    "text": "Ms. Ananya Rao"
-   },
-   {
-    "abs_pt": 52.7,
-    "dy": 52.7,
-    "size": 10.0,
-    "text": "To"
-   },
-   {
-    "abs_pt": 41.44,
-    "dy": 41.44,
-    "size": 9.5,
-    "text": "Date: 18 March 2024"
-   },
-   {
-    "abs_pt": 30.81,
-    "dy": 30.81,
-    "size": 9.0,
-    "text": "No. CT/RTI/2024/00871"
-   },
-   {
-    "abs_pt": 20.61,
-    "dy": 20.61,
-    "size": 9.0,
-    "text": "Department of Commercial Taxes, Governme"
-   },
-   {
-    "abs_pt": 9.98,
-    "dy": 9.98,
-    "size": 11.0,
-    "text": "OFFICE OF THE PUBLIC INFORMATION OFFICER"
+  },
+  "23_line_pitch": {
+   "source": 21.0,
+   "render": 32.3,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.3,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.3,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "317_rti_response",
+ "source_file": "/scratch/work/p2w/corpus/317_rti_response.pdf",
+ "render_file": "/scratch/work/renders-new/317_rti_response.pdf"
 }

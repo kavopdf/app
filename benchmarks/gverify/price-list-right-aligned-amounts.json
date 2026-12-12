@@ -3,17 +3,527 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-11T18:03:54",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 41,
-   "chars": 202,
-   "drawings": 1,
-   "images": 0
-  }
- ],
- "export": "price-list-right-aligned-amounts.refused.pdf",
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "at": "2026-12-12T00:43:41",
+ "engine": "73963ce9cfcf57b9",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
+  "render": "google",
+  "passed": 35,
+  "total": 42,
+  "failed": [
+   "01_page_count",
+   "17_matched_runs",
+   "18_displacement",
+   "23_line_pitch",
+   "53_embedded_faces",
+   "55_orientation_mix",
+   "60_text_column_right_edge"
+  ],
+  "engine": "73963ce9cfcf57b9",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "08_image_count": {
+    "source": 0,
+    "render": 42,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 6,
+    "render": 6,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 3,
+    "render": 3,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 576,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 201,
+    "render": 143,
+    "ok": false
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 35.1,
+     "worst_dy": 551.5,
+     "med_dx": -0.2,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 143,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 143,
+       "n_out": 124,
+       "budget": 8,
+       "every_run_out": false,
+       "worst_pt": 551.55,
+       "worst_over_tolerance": 187.6
+      }
+     ],
+     "n_out": 124,
+     "out_runs": [
+      {
+       "abs_pt": 551.55,
+       "dy": 551.55,
+       "size": 8.4,
+       "text": "6"
+      },
+      {
+       "abs_pt": 350.72,
+       "dy": 350.72,
+       "size": 8.4,
+       "text": "4"
+      },
+      {
+       "abs_pt": 326.97,
+       "dy": 326.97,
+       "size": 8.4,
+       "text": "6"
+      },
+      {
+       "abs_pt": 196.0,
+       "dy": 196.0,
+       "size": 8.4,
+       "text": "2"
+      },
+      {
+       "abs_pt": 163.52,
+       "dy": 163.52,
+       "size": 8.3,
+       "text": "Spice grinder, manual, ceramic burr"
+      },
+      {
+       "abs_pt": 161.88,
+       "dy": 161.88,
+       "size": 7.4,
+       "text": "KAS-SG-01"
+      },
+      {
+       "abs_pt": 161.6,
+       "dy": 161.6,
+       "size": 8.3,
+       "text": "Serving tray, 35 x 25 cm, SS 304"
+      },
+      {
+       "abs_pt": 160.01,
+       "dy": 160.01,
+       "size": 7.4,
+       "text": "KAS-ST-35"
+      },
+      {
+       "abs_pt": 155.42,
+       "dy": 155.42,
+       "size": 8.3,
+       "text": "Steel tumbler, 300 ml, set of 6"
+      },
+      {
+       "abs_pt": 153.83,
+       "dy": 153.83,
+       "size": 7.4,
+       "text": "KAS-TB-30"
+      },
+      {
+       "abs_pt": 149.2,
+       "dy": 149.2,
+       "size": 8.3,
+       "text": "Handi with lid, 3 litre, induction base"
+      },
+      {
+       "abs_pt": 147.56,
+       "dy": 147.56,
+       "size": 7.4,
+       "text": "KAS-HD-03"
+      },
+      {
+       "abs_pt": 147.23,
+       "dy": 147.23,
+       "size": 8.3,
+       "text": "Dosa tawa, 30 cm, 5 mm base"
+      },
+      {
+       "abs_pt": 147.23,
+       "dy": 147.23,
+       "size": 8.4,
+       "text": "2"
+      },
+      {
+       "abs_pt": 145.58,
+       "dy": 145.58,
+       "size": 7.4,
+       "text": "KAS-DT-30"
+      },
+      {
+       "abs_pt": 145.25,
+       "dy": 145.25,
+       "size": 8.3,
+       "text": "Appam patra, 12 cavity, non-stick"
+      },
+      {
+       "abs_pt": 145.14,
+       "dy": 145.14,
+       "size": 8.4,
+       "text": "12"
+      },
+      {
+       "abs_pt": 143.61,
+       "dy": 143.61,
+       "size": 7.4,
+       "text": "KAS-AP-12"
+      },
+      {
+       "abs_pt": 143.28,
+       "dy": 143.28,
+       "size": 8.3,
+       "text": "Milk boiler, 1.5 litre, induction base"
+      },
+      {
+       "abs_pt": 142.58,
+       "dy": 142.58,
+       "size": 8.4,
+       "text": "4"
+      },
+      {
+       "abs_pt": 141.64,
+       "dy": 141.64,
+       "size": 7.4,
+       "text": "KAS-MB-15"
+      },
+      {
+       "abs_pt": 141.35,
+       "dy": 141.35,
+       "size": 8.3,
+       "text": "Colander, 24 cm, perforated, SS 304"
+      },
+      {
+       "abs_pt": 139.76,
+       "dy": 139.76,
+       "size": 7.4,
+       "text": "KAS-CL-24"
+      },
+      {
+       "abs_pt": 135.18,
+       "dy": 135.18,
+       "size": 8.3,
+       "text": "Scissors, kitchen, 21 cm, forged"
+      },
+      {
+       "abs_pt": 133.59,
+       "dy": 133.59,
+       "size": 7.4,
+       "text": "KAS-SC-21"
+      },
+      {
+       "abs_pt": 128.95,
+       "dy": 128.95,
+       "size": 8.3,
+       "text": "Knife set, 3 pieces, SS blade, wood hand"
+      },
+      {
+       "abs_pt": 127.31,
+       "dy": 127.31,
+       "size": 7.4,
+       "text": "KAS-KN-03"
+      },
+      {
+       "abs_pt": 127.03,
+       "dy": 127.03,
+       "size": 8.3,
+       "text": "Cutting board, 40 x 28 cm, acacia"
+      },
+      {
+       "abs_pt": 125.44,
+       "dy": 125.44,
+       "size": 7.4,
+       "text": "KAS-CB-40"
+      },
+      {
+       "abs_pt": 120.81,
+       "dy": 120.81,
+       "size": 8.3,
+       "text": "Casserole, 1.5 litre, casserole set of 2"
+      },
+      {
+       "abs_pt": 119.17,
+       "dy": 119.17,
+       "size": 7.4,
+       "text": "KAS-CS-15"
+      },
+      {
+       "abs_pt": 118.83,
+       "dy": 118.83,
+       "size": 8.3,
+       "text": "Lunch box, 3 tier, insulated"
+      },
+      {
+       "abs_pt": 117.19,
+       "dy": 117.19,
+       "size": 7.4,
+       "text": "KAS-LB-03"
+      },
+      {
+       "abs_pt": 116.91,
+       "dy": 116.91,
+       "size": 8.3,
+       "text": "Water bottle, 1 litre, single wall"
+      },
+      {
+       "abs_pt": 115.32,
+       "dy": 115.32,
+       "size": 7.4,
+       "text": "KAS-WB-10"
+      },
+      {
+       "abs_pt": 110.73,
+       "dy": 110.73,
+       "size": 8.3,
+       "text": "Oil dispenser, 500 ml, glass with SS spo"
+      },
+      {
+       "abs_pt": 109.14,
+       "dy": 109.14,
+       "size": 7.4,
+       "text": "KAS-OD-05"
+      },
+      {
+       "abs_pt": 107.76,
+       "dy": 107.76,
+       "size": 8.4,
+       "text": "12"
+      },
+      {
+       "abs_pt": 105.21,
+       "dy": 105.21,
+       "size": 8.4,
+       "text": "4"
+      },
+      {
+       "abs_pt": 104.56,
+       "dy": 104.56,
+       "size": 8.3,
+       "text": "Tong, 24 cm, SS 304, scalloped grip"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 15.6,
+    "render": 17.6,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 41,
+    "render": 0,
+    "ok": true
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 40,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "39_image_position": {
+    "source": 0,
+    "render": 42,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "44_header_footer": {
+    "source": 7,
+    "render": 7,
+    "ok": true
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "46_text_crossing_rule": {
+    "source": 37,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.2,
+    "render": 4,
+    "ok": true
+   },
+   "48_image_area": {
+    "source": 0,
+    "render": 16530,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 1,
+    "ok": true,
+    "detail": "source has no outline; render adds 1 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 4,
+    "render": 3,
+    "ok": false
+   },
+   "54_image_dpi": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 1,
+    "ok": false
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.2,
+    "worst_unregistered": 4,
+    "margin_bad": [],
+    "indent_bad": []
+   }
+  },
+  "document": "price-list-right-aligned-amounts",
+  "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
+  "render_file": "/scratch/work/renders-new/price-list-right-aligned-amounts.pdf"
+ }
 }

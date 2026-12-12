@@ -1,287 +1,549 @@
 {
- "name": "form16-part-b",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T18:01:49",
+ "source": "/scratch/work/p2w/corpus/form16-part-b.pdf",
+ "render": "google",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "44_header_footer"
  ],
- "displacement": {
-  "med_dy": -2.5,
-  "worst_dy": 139.9,
-  "med_dx": 0.3,
-  "bad_pages": [
-   0,
-   1
-  ],
-  "runs_matched": 114,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 54,
-    "n_out": 50,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 104.87,
-    "worst_over_tolerance": 46.82
-   },
-   {
-    "page": 2,
-    "runs": 60,
-    "n_out": 54,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 139.89,
-    "worst_over_tolerance": 62.45
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 6,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 1003120,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 114,
+   "render": 114,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 2,
+   "ok": false,
+   "detail": {
+    "med_dy": -2.5,
+    "worst_dy": 139.9,
+    "med_dx": 0.3,
+    "bad_pages": [
+     0,
+     1
+    ],
+    "runs_matched": 114,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 54,
+      "n_out": 50,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 104.87,
+      "worst_over_tolerance": 46.82
+     },
+     {
+      "page": 2,
+      "runs": 60,
+      "n_out": 54,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 139.89,
+      "worst_over_tolerance": 62.45
+     }
+    ],
+    "n_out": 104,
+    "out_runs": [
+     {
+      "abs_pt": 139.89,
+      "dy": -139.89,
+      "size": 6.4,
+      "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
+     },
+     {
+      "abs_pt": 139.89,
+      "dy": -139.89,
+      "size": 6.4,
+      "text": "Page 2 of 2"
+     },
+     {
+      "abs_pt": 131.84,
+      "dy": -131.84,
+      "size": 7.2,
+      "text": "0.00"
+     },
+     {
+      "abs_pt": 104.87,
+      "dy": -104.87,
+      "size": 6.4,
+      "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
+     },
+     {
+      "abs_pt": 104.87,
+      "dy": -104.87,
+      "size": 6.4,
+      "text": "Page 1 of 2"
+     },
+     {
+      "abs_pt": 39.37,
+      "dy": -39.37,
+      "size": 12.0,
+      "text": "FORM 16"
+     },
+     {
+      "abs_pt": 39.37,
+      "dy": -39.37,
+      "size": 9.0,
+      "text": "PART B"
+     },
+     {
+      "abs_pt": 39.37,
+      "dy": -39.37,
+      "size": 8.6,
+      "text": "Certificate under section 203 of the Inc"
+     },
+     {
+      "abs_pt": 38.28,
+      "dy": -38.28,
+      "size": 7.0,
+      "text": "Employee: Sandeep Kulkarni  \u00b7  PAN AKPPK"
+     },
+     {
+      "abs_pt": 38.28,
+      "dy": -38.28,
+      "size": 7.0,
+      "text": "Table 2. Chapter VI-A deductions and tax"
+     },
+     {
+      "abs_pt": 38.17,
+      "dy": -38.17,
+      "size": 6.6,
+      "text": "See rule 31(1)(b)"
+     },
+     {
+      "abs_pt": 26.69,
+      "dy": -26.69,
+      "size": 7.2,
+      "text": "Sl."
+     },
+     {
+      "abs_pt": 26.69,
+      "dy": -26.69,
+      "size": 7.2,
+      "text": "Particulars"
+     },
+     {
+      "abs_pt": 26.69,
+      "dy": -26.69,
+      "size": 7.2,
+      "text": "Eligible (Rs)"
+     },
+     {
+      "abs_pt": 26.69,
+      "dy": -26.69,
+      "size": 7.2,
+      "text": "Allowed (Rs)"
+     },
+     {
+      "abs_pt": 25.94,
+      "dy": -25.94,
+      "size": 7.2,
+      "text": "6"
+     },
+     {
+      "abs_pt": 25.94,
+      "dy": -25.94,
+      "size": 7.2,
+      "text": "Deductions under Chapter VI-A"
+     },
+     {
+      "abs_pt": 25.19,
+      "dy": -25.19,
+      "size": 7.2,
+      "text": "    (a) Section 80C \u2014 provident fund and"
+     },
+     {
+      "abs_pt": 25.19,
+      "dy": -25.19,
+      "size": 7.2,
+      "text": "1,50,000.00"
+     },
+     {
+      "abs_pt": 25.19,
+      "dy": -25.19,
+      "size": 7.2,
+      "text": "1,50,000.00"
+     },
+     {
+      "abs_pt": 25.13,
+      "dy": 25.13,
+      "size": 7.2,
+      "text": "5"
+     },
+     {
+      "abs_pt": 25.13,
+      "dy": 25.13,
+      "size": 7.2,
+      "text": "Income chargeable under the head Salarie"
+     },
+     {
+      "abs_pt": 25.13,
+      "dy": 25.13,
+      "size": 7.2,
+      "text": "3,84,400.00"
+     },
+     {
+      "abs_pt": 24.69,
+      "dy": -24.69,
+      "size": 7.2,
+      "text": "    (b) Section 80CCD(1B) \u2014 national pen"
+     },
+     {
+      "abs_pt": 24.69,
+      "dy": -24.69,
+      "size": 7.2,
+      "text": "50,000.00"
+     },
+     {
+      "abs_pt": 24.69,
+      "dy": -24.69,
+      "size": 7.2,
+      "text": "50,000.00"
+     },
+     {
+      "abs_pt": 24.63,
+      "dy": 24.63,
+      "size": 7.2,
+      "text": "    (c) Professional tax under section 1"
+     },
+     {
+      "abs_pt": 24.63,
+      "dy": 24.63,
+      "size": 7.2,
+      "text": "2,400.00"
+     },
+     {
+      "abs_pt": 24.59,
+      "dy": -24.59,
+      "size": 6.6,
+      "text": "Note: this certificate is issued in resp"
+     },
+     {
+      "abs_pt": 24.46,
+      "dy": -24.46,
+      "size": 6.6,
+      "text": "Authorised signatory  \u00b7  TAN PNEN04412B"
+     },
+     {
+      "abs_pt": 24.44,
+      "dy": -24.44,
+      "size": 7.0,
+      "text": "provisions of the Income-tax Act, 1961."
+     },
+     {
+      "abs_pt": 24.44,
+      "dy": -24.44,
+      "size": 7.0,
+      "text": "Date: 31 May 2026"
+     },
+     {
+      "abs_pt": 24.44,
+      "dy": -24.44,
+      "size": 7.0,
+      "text": "For Nirvaan Packaging Industries"
+     },
+     {
+      "abs_pt": 24.44,
+      "dy": -24.44,
+      "size": 7.0,
+      "text": "Verification"
+     },
+     {
+      "abs_pt": 24.44,
+      "dy": -24.44,
+      "size": 7.0,
+      "text": "I, A. Deshpande, do hereby certify that "
+     },
+     {
+      "abs_pt": 24.44,
+      "dy": -24.44,
+      "size": 7.0,
+      "text": "Place: Pune"
+     },
+     {
+      "abs_pt": 23.94,
+      "dy": -23.94,
+      "size": 7.2,
+      "text": "    (c) Section 80D \u2014 medical insurance"
+     },
+     {
+      "abs_pt": 23.94,
+      "dy": -23.94,
+      "size": 7.2,
+      "text": "25,000.00"
+     },
+     {
+      "abs_pt": 23.94,
+      "dy": -23.94,
+      "size": 7.2,
+      "text": "25,000.00"
+     },
+     {
+      "abs_pt": 23.88,
+      "dy": 23.88,
+      "size": 7.2,
+      "text": "    (b) Entertainment allowance under se"
+     }
+    ]
    }
-  ],
-  "n_out": 104,
-  "out_runs": [
-   {
-    "abs_pt": 139.89,
-    "dy": -139.89,
-    "size": 6.4,
-    "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
-   },
-   {
-    "abs_pt": 139.89,
-    "dy": -139.89,
-    "size": 6.4,
-    "text": "Page 2 of 2"
-   },
-   {
-    "abs_pt": 131.84,
-    "dy": -131.84,
-    "size": 7.2,
-    "text": "0.00"
-   },
-   {
-    "abs_pt": 104.87,
-    "dy": -104.87,
-    "size": 6.4,
-    "text": "Form 16 Part B  \u00b7  Nirvaan Packaging Ind"
-   },
-   {
-    "abs_pt": 104.87,
-    "dy": -104.87,
-    "size": 6.4,
-    "text": "Page 1 of 2"
-   },
-   {
-    "abs_pt": 39.37,
-    "dy": -39.37,
-    "size": 12.0,
-    "text": "FORM 16"
-   },
-   {
-    "abs_pt": 39.37,
-    "dy": -39.37,
-    "size": 9.0,
-    "text": "PART B"
-   },
-   {
-    "abs_pt": 39.37,
-    "dy": -39.37,
-    "size": 8.6,
-    "text": "Certificate under section 203 of the Inc"
-   },
-   {
-    "abs_pt": 38.28,
-    "dy": -38.28,
-    "size": 7.0,
-    "text": "Employee: Sandeep Kulkarni  \u00b7  PAN AKPPK"
-   },
-   {
-    "abs_pt": 38.28,
-    "dy": -38.28,
-    "size": 7.0,
-    "text": "Table 2. Chapter VI-A deductions and tax"
-   },
-   {
-    "abs_pt": 38.17,
-    "dy": -38.17,
-    "size": 6.6,
-    "text": "See rule 31(1)(b)"
-   },
-   {
-    "abs_pt": 26.69,
-    "dy": -26.69,
-    "size": 7.2,
-    "text": "Sl."
-   },
-   {
-    "abs_pt": 26.69,
-    "dy": -26.69,
-    "size": 7.2,
-    "text": "Particulars"
-   },
-   {
-    "abs_pt": 26.69,
-    "dy": -26.69,
-    "size": 7.2,
-    "text": "Eligible (Rs)"
-   },
-   {
-    "abs_pt": 26.69,
-    "dy": -26.69,
-    "size": 7.2,
-    "text": "Allowed (Rs)"
-   },
-   {
-    "abs_pt": 25.94,
-    "dy": -25.94,
-    "size": 7.2,
-    "text": "6"
-   },
-   {
-    "abs_pt": 25.94,
-    "dy": -25.94,
-    "size": 7.2,
-    "text": "Deductions under Chapter VI-A"
-   },
-   {
-    "abs_pt": 25.19,
-    "dy": -25.19,
-    "size": 7.2,
-    "text": "    (a) Section 80C \u2014 provident fund and"
-   },
-   {
-    "abs_pt": 25.19,
-    "dy": -25.19,
-    "size": 7.2,
-    "text": "1,50,000.00"
-   },
-   {
-    "abs_pt": 25.19,
-    "dy": -25.19,
-    "size": 7.2,
-    "text": "1,50,000.00"
-   },
-   {
-    "abs_pt": 25.13,
-    "dy": 25.13,
-    "size": 7.2,
-    "text": "5"
-   },
-   {
-    "abs_pt": 25.13,
-    "dy": 25.13,
-    "size": 7.2,
-    "text": "Income chargeable under the head Salarie"
-   },
-   {
-    "abs_pt": 25.13,
-    "dy": 25.13,
-    "size": 7.2,
-    "text": "3,84,400.00"
-   },
-   {
-    "abs_pt": 24.69,
-    "dy": -24.69,
-    "size": 7.2,
-    "text": "    (b) Section 80CCD(1B) \u2014 national pen"
-   },
-   {
-    "abs_pt": 24.69,
-    "dy": -24.69,
-    "size": 7.2,
-    "text": "50,000.00"
-   },
-   {
-    "abs_pt": 24.69,
-    "dy": -24.69,
-    "size": 7.2,
-    "text": "50,000.00"
-   },
-   {
-    "abs_pt": 24.63,
-    "dy": 24.63,
-    "size": 7.2,
-    "text": "    (c) Professional tax under section 1"
-   },
-   {
-    "abs_pt": 24.63,
-    "dy": 24.63,
-    "size": 7.2,
-    "text": "2,400.00"
-   },
-   {
-    "abs_pt": 24.59,
-    "dy": -24.59,
-    "size": 6.6,
-    "text": "Note: this certificate is issued in resp"
-   },
-   {
-    "abs_pt": 24.46,
-    "dy": -24.46,
-    "size": 6.6,
-    "text": "Authorised signatory  \u00b7  TAN PNEN04412B"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "provisions of the Income-tax Act, 1961."
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "Date: 31 May 2026"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "For Nirvaan Packaging Industries"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "Verification"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "I, A. Deshpande, do hereby certify that "
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "Place: Pune"
-   },
-   {
-    "abs_pt": 23.94,
-    "dy": -23.94,
-    "size": 7.2,
-    "text": "    (c) Section 80D \u2014 medical insurance"
-   },
-   {
-    "abs_pt": 23.94,
-    "dy": -23.94,
-    "size": 7.2,
-    "text": "25,000.00"
-   },
-   {
-    "abs_pt": 23.94,
-    "dy": -23.94,
-    "size": 7.2,
-    "text": "25,000.00"
-   },
-   {
-    "abs_pt": 23.88,
-    "dy": 23.88,
-    "size": 7.2,
-    "text": "    (b) Entertainment allowance under se"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 19.1,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 6,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 81,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 6,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 12,
+   "render": 8,
+   "ok": false
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.7,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 2010,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    2
+   ],
+   "render": [
+    0,
+    2
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 80,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.7,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "form16-part-b",
+ "source_file": "/scratch/work/p2w/corpus/form16-part-b.pdf",
+ "render_file": "/scratch/work/renders-new/form16-part-b.pdf"
 }

@@ -1,8 +1,6 @@
 {
- "name": "67_two_col_with_sidebar",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:11:32",
+ "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,209 +8,453 @@
   "26_text_overlap",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": -4.7,
-  "worst_dy": 24.7,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 47,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 47,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 4,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 43345,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 47,
+   "render": 47,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -4.7,
+    "worst_dy": 24.7,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 47,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 47,
+      "n_out": 30,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 24.71,
+      "worst_over_tolerance": 9.06
+     }
+    ],
     "n_out": 30,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 24.71,
-    "worst_over_tolerance": 9.06
+    "out_runs": [
+     {
+      "abs_pt": 24.71,
+      "dy": -24.71,
+      "size": 8.0,
+      "text": "Dr. H. S. Prakash"
+     },
+     {
+      "abs_pt": 22.82,
+      "dy": -22.82,
+      "size": 7.2,
+      "text": "Coordinator"
+     },
+     {
+      "abs_pt": 22.36,
+      "dy": -22.36,
+      "size": 8.0,
+      "text": "Cormen, Leiserson, Rivest"
+     },
+     {
+      "abs_pt": 20.47,
+      "dy": -20.47,
+      "size": 7.2,
+      "text": "Reference"
+     },
+     {
+      "abs_pt": 20.01,
+      "dy": -20.01,
+      "size": 8.0,
+      "text": "Horowitz and Sahni"
+     },
+     {
+      "abs_pt": 18.12,
+      "dy": -18.12,
+      "size": 7.2,
+      "text": "Text"
+     },
+     {
+      "abs_pt": 17.66,
+      "dy": -17.66,
+      "size": 8.0,
+      "text": "40 in SEE, 40 aggregate"
+     },
+     {
+      "abs_pt": 15.77,
+      "dy": -15.77,
+      "size": 7.2,
+      "text": "Passing"
+     },
+     {
+      "abs_pt": 15.31,
+      "dy": -15.31,
+      "size": 8.0,
+      "text": "100"
+     },
+     {
+      "abs_pt": 13.42,
+      "dy": -13.42,
+      "size": 7.2,
+      "text": "SEE marks"
+     },
+     {
+      "abs_pt": 12.96,
+      "dy": -12.96,
+      "size": 8.0,
+      "text": "50"
+     },
+     {
+      "abs_pt": 11.07,
+      "dy": -11.07,
+      "size": 7.2,
+      "text": "CIE marks"
+     },
+     {
+      "abs_pt": 10.61,
+      "dy": -10.61,
+      "size": 8.0,
+      "text": "4 theory + 2 lab"
+     },
+     {
+      "abs_pt": 8.72,
+      "dy": -8.72,
+      "size": 7.2,
+      "text": "Hours a week"
+     },
+     {
+      "abs_pt": 8.25,
+      "dy": -8.25,
+      "size": 8.0,
+      "text": "III"
+     },
+     {
+      "abs_pt": 6.37,
+      "dy": -6.37,
+      "size": 7.2,
+      "text": "Semester"
+     },
+     {
+      "abs_pt": 6.34,
+      "dy": -6.34,
+      "size": 8.8,
+      "text": "hundred marks and is conducted by the un"
+     },
+     {
+      "abs_pt": 5.99,
+      "dy": -5.99,
+      "size": 8.8,
+      "text": "the best two, and a laboratory component"
+     },
+     {
+      "abs_pt": 5.9,
+      "dy": -5.9,
+      "size": 8.0,
+      "text": "4 (3:0:1)"
+     },
+     {
+      "abs_pt": 5.64,
+      "dy": -5.64,
+      "size": 8.8,
+      "text": "Continuous internal evaluation carries f"
+     },
+     {
+      "abs_pt": 5.27,
+      "dy": -5.27,
+      "size": 8.5,
+      "text": "Assessment"
+     },
+     {
+      "abs_pt": 5.1,
+      "dy": -5.1,
+      "size": 8.5,
+      "text": "Graphs: representations, traversal, span"
+     },
+     {
+      "abs_pt": 4.9,
+      "dy": -4.9,
+      "size": 8.5,
+      "text": "Trees: binary trees, traversals, binary "
+     },
+     {
+      "abs_pt": 4.71,
+      "dy": -4.71,
+      "size": 8.5,
+      "text": "Linked lists: singly, doubly and circula"
+     },
+     {
+      "abs_pt": 4.19,
+      "dy": -4.19,
+      "size": 8.5,
+      "text": "evaluation."
+     },
+     {
+      "abs_pt": 4.01,
+      "dy": -4.01,
+      "size": 7.2,
+      "text": "Credits"
+     },
+     {
+      "abs_pt": 3.71,
+      "dy": -3.71,
+      "size": 8.5,
+      "text": "Module 5"
+     },
+     {
+      "abs_pt": 3.55,
+      "dy": -3.55,
+      "size": 8.0,
+      "text": "CS403"
+     },
+     {
+      "abs_pt": 3.52,
+      "dy": -3.52,
+      "size": 8.5,
+      "text": "Module 4"
+     },
+     {
+      "abs_pt": 3.32,
+      "dy": -3.32,
+      "size": 8.5,
+      "text": "Module 3"
+     }
+    ]
    }
-  ],
-  "n_out": 30,
-  "out_runs": [
-   {
-    "abs_pt": 24.71,
-    "dy": -24.71,
-    "size": 8.0,
-    "text": "Dr. H. S. Prakash"
-   },
-   {
-    "abs_pt": 22.82,
-    "dy": -22.82,
-    "size": 7.2,
-    "text": "Coordinator"
-   },
-   {
-    "abs_pt": 22.36,
-    "dy": -22.36,
-    "size": 8.0,
-    "text": "Cormen, Leiserson, Rivest"
-   },
-   {
-    "abs_pt": 20.47,
-    "dy": -20.47,
-    "size": 7.2,
-    "text": "Reference"
-   },
-   {
-    "abs_pt": 20.01,
-    "dy": -20.01,
-    "size": 8.0,
-    "text": "Horowitz and Sahni"
-   },
-   {
-    "abs_pt": 18.12,
-    "dy": -18.12,
-    "size": 7.2,
-    "text": "Text"
-   },
-   {
-    "abs_pt": 17.66,
-    "dy": -17.66,
-    "size": 8.0,
-    "text": "40 in SEE, 40 aggregate"
-   },
-   {
-    "abs_pt": 15.77,
-    "dy": -15.77,
-    "size": 7.2,
-    "text": "Passing"
-   },
-   {
-    "abs_pt": 15.31,
-    "dy": -15.31,
-    "size": 8.0,
-    "text": "100"
-   },
-   {
-    "abs_pt": 13.42,
-    "dy": -13.42,
-    "size": 7.2,
-    "text": "SEE marks"
-   },
-   {
-    "abs_pt": 12.96,
-    "dy": -12.96,
-    "size": 8.0,
-    "text": "50"
-   },
-   {
-    "abs_pt": 11.07,
-    "dy": -11.07,
-    "size": 7.2,
-    "text": "CIE marks"
-   },
-   {
-    "abs_pt": 10.61,
-    "dy": -10.61,
-    "size": 8.0,
-    "text": "4 theory + 2 lab"
-   },
-   {
-    "abs_pt": 8.72,
-    "dy": -8.72,
-    "size": 7.2,
-    "text": "Hours a week"
-   },
-   {
-    "abs_pt": 8.25,
-    "dy": -8.25,
-    "size": 8.0,
-    "text": "III"
-   },
-   {
-    "abs_pt": 6.37,
-    "dy": -6.37,
-    "size": 7.2,
-    "text": "Semester"
-   },
-   {
-    "abs_pt": 6.34,
-    "dy": -6.34,
-    "size": 8.8,
-    "text": "hundred marks and is conducted by the un"
-   },
-   {
-    "abs_pt": 5.99,
-    "dy": -5.99,
-    "size": 8.8,
-    "text": "the best two, and a laboratory component"
-   },
-   {
-    "abs_pt": 5.9,
-    "dy": -5.9,
-    "size": 8.0,
-    "text": "4 (3:0:1)"
-   },
-   {
-    "abs_pt": 5.64,
-    "dy": -5.64,
-    "size": 8.8,
-    "text": "Continuous internal evaluation carries f"
-   },
-   {
-    "abs_pt": 5.27,
-    "dy": -5.27,
-    "size": 8.5,
-    "text": "Assessment"
-   },
-   {
-    "abs_pt": 5.1,
-    "dy": -5.1,
-    "size": 8.5,
-    "text": "Graphs: representations, traversal, span"
-   },
-   {
-    "abs_pt": 4.9,
-    "dy": -4.9,
-    "size": 8.5,
-    "text": "Trees: binary trees, traversals, binary "
-   },
-   {
-    "abs_pt": 4.71,
-    "dy": -4.71,
-    "size": 8.5,
-    "text": "Linked lists: singly, doubly and circula"
-   },
-   {
-    "abs_pt": 4.19,
-    "dy": -4.19,
-    "size": 8.5,
-    "text": "evaluation."
-   },
-   {
-    "abs_pt": 4.01,
-    "dy": -4.01,
-    "size": 7.2,
-    "text": "Credits"
-   },
-   {
-    "abs_pt": 3.71,
-    "dy": -3.71,
-    "size": 8.5,
-    "text": "Module 5"
-   },
-   {
-    "abs_pt": 3.55,
-    "dy": -3.55,
-    "size": 8.0,
-    "text": "CS403"
-   },
-   {
-    "abs_pt": 3.52,
-    "dy": -3.52,
-    "size": 8.5,
-    "text": "Module 4"
-   },
-   {
-    "abs_pt": 3.32,
-    "dy": -3.32,
-    "size": 8.5,
-    "text": "Module 3"
+  },
+  "23_line_pitch": {
+   "source": 12.0,
+   "render": 11.5,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 20,
+   "ok": false,
+   "detail": {
+    "wrap": 0,
+    "line_on_line": 20,
+    "anchored": 0
    }
-  ]
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 4,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 88397,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 21,
+   "render": 2,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "67_two_col_with_sidebar",
+ "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
+ "render_file": "/scratch/work/renders-new/67_two_col_with_sidebar.pdf"
 }

@@ -1,8 +1,6 @@
 {
- "name": "bank-statement-5-pages",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:11:44",
+ "source": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
+ "render": "google",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -11,309 +9,573 @@
   "44_header_footer",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": -4.8,
-  "worst_dy": 189.5,
-  "med_dx": 0.1,
-  "bad_pages": [
-   0,
-   1,
-   2,
-   3,
-   4
-  ],
-  "runs_matched": 585,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 117,
-    "n_out": 110,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 148.61,
-    "worst_over_tolerance": 66.34
-   },
-   {
-    "page": 2,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   },
-   {
-    "page": 3,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   },
-   {
-    "page": 4,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   },
-   {
-    "page": 5,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 75,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 646946,
+   "render": 2507799,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 585,
+   "render": 585,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 5,
+   "ok": false,
+   "detail": {
+    "med_dy": -4.8,
+    "worst_dy": 189.5,
+    "med_dx": 0.1,
+    "bad_pages": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "runs_matched": 585,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 117,
+      "n_out": 110,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 148.61,
+      "worst_over_tolerance": 66.34
+     },
+     {
+      "page": 2,
+      "runs": 117,
+      "n_out": 89,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 189.46,
+      "worst_over_tolerance": 84.58
+     },
+     {
+      "page": 3,
+      "runs": 117,
+      "n_out": 89,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 189.46,
+      "worst_over_tolerance": 84.58
+     },
+     {
+      "page": 4,
+      "runs": 117,
+      "n_out": 89,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 189.46,
+      "worst_over_tolerance": 84.58
+     },
+     {
+      "page": 5,
+      "runs": 117,
+      "n_out": 89,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 189.46,
+      "worst_over_tolerance": 84.58
+     }
+    ],
+    "n_out": 466,
+    "out_runs": [
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "Page 2 of 5"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "Page 3 of 5"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "Page 4 of 5"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+     },
+     {
+      "abs_pt": 189.46,
+      "dy": -189.46,
+      "size": 6.4,
+      "text": "Page 5 of 5"
+     },
+     {
+      "abs_pt": 148.61,
+      "dy": -148.61,
+      "size": 6.4,
+      "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
+     },
+     {
+      "abs_pt": 148.61,
+      "dy": -148.61,
+      "size": 6.4,
+      "text": "Page 1 of 5"
+     },
+     {
+      "abs_pt": 78.65,
+      "dy": 78.65,
+      "size": 6.8,
+      "text": "ATM CASH WDL/MUMBAI BANDRA/4412"
+     },
+     {
+      "abs_pt": 75.4,
+      "dy": 75.4,
+      "size": 6.8,
+      "text": "02/05/2026"
+     },
+     {
+      "abs_pt": 53.75,
+      "dy": 53.75,
+      "size": 6.8,
+      "text": "CHQ PAID 441122/SUNRISE FASTENERS"
+     },
+     {
+      "abs_pt": 49.25,
+      "dy": 49.25,
+      "size": 6.8,
+      "text": "INT CR/SAVINGS ACCOUNT/QTRLY"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 13.0,
+      "text": "HDFC BANK"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 8.5,
+      "text": "STATEMENT OF ACCOUNT"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 13.0,
+      "text": "HDFC BANK"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 8.5,
+      "text": "STATEMENT OF ACCOUNT"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 13.0,
+      "text": "HDFC BANK"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 8.5,
+      "text": "STATEMENT OF ACCOUNT"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 13.0,
+      "text": "HDFC BANK"
+     },
+     {
+      "abs_pt": 43.55,
+      "dy": -43.55,
+      "size": 8.5,
+      "text": "STATEMENT OF ACCOUNT"
+     },
+     {
+      "abs_pt": 42.6,
+      "dy": 42.6,
+      "size": 6.8,
+      "text": "02/06/2026"
+     },
+     {
+      "abs_pt": 42.6,
+      "dy": 42.6,
+      "size": 6.8,
+      "text": "GST PAYMENT/CGST/JUL 2026/CHALLAN 4412"
+     },
+     {
+      "abs_pt": 42.6,
+      "dy": 42.6,
+      "size": 6.8,
+      "text": "1,62,636.78"
+     },
+     {
+      "abs_pt": 42.6,
+      "dy": 42.6,
+      "size": 6.8,
+      "text": "10,47,571.81"
+     },
+     {
+      "abs_pt": 42.11,
+      "dy": -42.11,
+      "size": 6.0,
+      "text": "Statement of account generated on 03 Nov"
+     },
+     {
+      "abs_pt": 42.11,
+      "dy": -42.11,
+      "size": 6.0,
+      "text": "Statement of account generated on 03 Nov"
+     },
+     {
+      "abs_pt": 42.11,
+      "dy": -42.11,
+      "size": 6.0,
+      "text": "Statement of account generated on 03 Nov"
+     },
+     {
+      "abs_pt": 42.11,
+      "dy": -42.11,
+      "size": 6.0,
+      "text": "Statement of account generated on 03 Nov"
+     },
+     {
+      "abs_pt": 41.85,
+      "dy": 41.85,
+      "size": 6.8,
+      "text": "22/04/2026"
+     },
+     {
+      "abs_pt": 41.85,
+      "dy": 41.85,
+      "size": 6.8,
+      "text": "2,81,753.88"
+     },
+     {
+      "abs_pt": 41.85,
+      "dy": 41.85,
+      "size": 6.8,
+      "text": "12,10,208.59"
+     },
+     {
+      "abs_pt": 41.35,
+      "dy": 41.35,
+      "size": 6.8,
+      "text": "08/06/2026"
+     },
+     {
+      "abs_pt": 41.35,
+      "dy": 41.35,
+      "size": 6.8,
+      "text": "NEFT CR/ANAND AGRO EXPORTS/INV 2214"
+     },
+     {
+      "abs_pt": 41.35,
+      "dy": 41.35,
+      "size": 6.8,
+      "text": "1,74,574.69"
+     },
+     {
+      "abs_pt": 41.35,
+      "dy": 41.35,
+      "size": 6.8,
+      "text": "14,91,962.47"
+     },
+     {
+      "abs_pt": 40.6,
+      "dy": 40.6,
+      "size": 6.8,
+      "text": "05/05/2026"
+     },
+     {
+      "abs_pt": 40.6,
+      "dy": 40.6,
+      "size": 6.8,
+      "text": "2,40,335.40"
+     },
+     {
+      "abs_pt": 40.6,
+      "dy": 40.6,
+      "size": 6.8,
+      "text": "13,17,387.78"
+     }
+    ]
    }
-  ],
-  "n_out": 466,
-  "out_runs": [
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "Page 2 of 5"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "Page 3 of 5"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "Page 4 of 5"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-   },
-   {
-    "abs_pt": 189.46,
-    "dy": -189.46,
-    "size": 6.4,
-    "text": "Page 5 of 5"
-   },
-   {
-    "abs_pt": 148.61,
-    "dy": -148.61,
-    "size": 6.4,
-    "text": "HDFC Bank Ltd.  \u00b7  A/c 50100234567890"
-   },
-   {
-    "abs_pt": 148.61,
-    "dy": -148.61,
-    "size": 6.4,
-    "text": "Page 1 of 5"
-   },
-   {
-    "abs_pt": 78.65,
-    "dy": 78.65,
-    "size": 6.8,
-    "text": "ATM CASH WDL/MUMBAI BANDRA/4412"
-   },
-   {
-    "abs_pt": 75.4,
-    "dy": 75.4,
-    "size": 6.8,
-    "text": "02/05/2026"
-   },
-   {
-    "abs_pt": 53.75,
-    "dy": 53.75,
-    "size": 6.8,
-    "text": "CHQ PAID 441122/SUNRISE FASTENERS"
-   },
-   {
-    "abs_pt": 49.25,
-    "dy": 49.25,
-    "size": 6.8,
-    "text": "INT CR/SAVINGS ACCOUNT/QTRLY"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 13.0,
-    "text": "HDFC BANK"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 8.5,
-    "text": "STATEMENT OF ACCOUNT"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 13.0,
-    "text": "HDFC BANK"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 8.5,
-    "text": "STATEMENT OF ACCOUNT"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 13.0,
-    "text": "HDFC BANK"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 8.5,
-    "text": "STATEMENT OF ACCOUNT"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 13.0,
-    "text": "HDFC BANK"
-   },
-   {
-    "abs_pt": 43.55,
-    "dy": -43.55,
-    "size": 8.5,
-    "text": "STATEMENT OF ACCOUNT"
-   },
-   {
-    "abs_pt": 42.6,
-    "dy": 42.6,
-    "size": 6.8,
-    "text": "02/06/2026"
-   },
-   {
-    "abs_pt": 42.6,
-    "dy": 42.6,
-    "size": 6.8,
-    "text": "GST PAYMENT/CGST/JUL 2026/CHALLAN 4412"
-   },
-   {
-    "abs_pt": 42.6,
-    "dy": 42.6,
-    "size": 6.8,
-    "text": "1,62,636.78"
-   },
-   {
-    "abs_pt": 42.6,
-    "dy": 42.6,
-    "size": 6.8,
-    "text": "10,47,571.81"
-   },
-   {
-    "abs_pt": 42.11,
-    "dy": -42.11,
-    "size": 6.0,
-    "text": "Statement of account generated on 03 Nov"
-   },
-   {
-    "abs_pt": 42.11,
-    "dy": -42.11,
-    "size": 6.0,
-    "text": "Statement of account generated on 03 Nov"
-   },
-   {
-    "abs_pt": 42.11,
-    "dy": -42.11,
-    "size": 6.0,
-    "text": "Statement of account generated on 03 Nov"
-   },
-   {
-    "abs_pt": 42.11,
-    "dy": -42.11,
-    "size": 6.0,
-    "text": "Statement of account generated on 03 Nov"
-   },
-   {
-    "abs_pt": 41.85,
-    "dy": 41.85,
-    "size": 6.8,
-    "text": "22/04/2026"
-   },
-   {
-    "abs_pt": 41.85,
-    "dy": 41.85,
-    "size": 6.8,
-    "text": "2,81,753.88"
-   },
-   {
-    "abs_pt": 41.85,
-    "dy": 41.85,
-    "size": 6.8,
-    "text": "12,10,208.59"
-   },
-   {
-    "abs_pt": 41.35,
-    "dy": 41.35,
-    "size": 6.8,
-    "text": "08/06/2026"
-   },
-   {
-    "abs_pt": 41.35,
-    "dy": 41.35,
-    "size": 6.8,
-    "text": "NEFT CR/ANAND AGRO EXPORTS/INV 2214"
-   },
-   {
-    "abs_pt": 41.35,
-    "dy": 41.35,
-    "size": 6.8,
-    "text": "1,74,574.69"
-   },
-   {
-    "abs_pt": 41.35,
-    "dy": 41.35,
-    "size": 6.8,
-    "text": "14,91,962.47"
-   },
-   {
-    "abs_pt": 40.6,
-    "dy": 40.6,
-    "size": 6.8,
-    "text": "05/05/2026"
-   },
-   {
-    "abs_pt": 40.6,
-    "dy": 40.6,
-    "size": 6.8,
-    "text": "2,40,335.40"
-   },
-   {
-    "abs_pt": 40.6,
-    "dy": 40.6,
-    "size": 6.8,
-    "text": "13,17,387.78"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 19.1,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 8,
+   "ok": false
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 10,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 505,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 75,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 9,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 55,
+   "render": 45,
+   "ok": false
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 688961,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 5,
+   "ok": true,
+   "detail": "source has no outline; render adds 5 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    5
+   ],
+   "render": [
+    0,
+    5
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 520,
+   "render": 5,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 5,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "bank-statement-5-pages",
+ "source_file": "/scratch/work/p2w/corpus/bank-statement-5-pages.pdf",
+ "render_file": "/scratch/work/renders-new/bank-statement-5-pages.pdf"
 }

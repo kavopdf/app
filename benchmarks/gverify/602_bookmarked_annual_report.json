@@ -1,8 +1,6 @@
 {
- "name": "602_bookmarked_annual_report",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:11:27",
+ "source": "/scratch/work/p2w/corpus/602_bookmarked_annual_report.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,187 +8,426 @@
   "23_line_pitch",
   "52_outline"
  ],
- "displacement": {
-  "med_dy": 1.5,
-  "worst_dy": 57.8,
-  "med_dx": -0.5,
-  "bad_pages": [
-   0,
-   1,
-   2
-  ],
-  "runs_matched": 25,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 4,
-    "n_out": 4,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 44.04,
-    "worst_over_tolerance": 13.98
-   },
-   {
-    "page": 2,
-    "runs": 10,
-    "n_out": 9,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 57.81,
-    "worst_over_tolerance": 15.0
-   },
-   {
-    "page": 3,
-    "runs": 11,
-    "n_out": 10,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 57.81,
-    "worst_over_tolerance": 15.0
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 1504680,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 25,
+   "render": 25,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 3,
+   "ok": false,
+   "detail": {
+    "med_dy": 1.5,
+    "worst_dy": 57.8,
+    "med_dx": -0.5,
+    "bad_pages": [
+     0,
+     1,
+     2
+    ],
+    "runs_matched": 25,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 4,
+      "n_out": 4,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 44.04,
+      "worst_over_tolerance": 13.98
+     },
+     {
+      "page": 2,
+      "runs": 10,
+      "n_out": 9,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 57.81,
+      "worst_over_tolerance": 15.0
+     },
+     {
+      "page": 3,
+      "runs": 11,
+      "n_out": 10,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 57.81,
+      "worst_over_tolerance": 15.0
+     }
+    ],
+    "n_out": 23,
+    "out_runs": [
+     {
+      "abs_pt": 57.81,
+      "dy": -57.81,
+      "size": 13.0,
+      "text": "Directors' Report"
+     },
+     {
+      "abs_pt": 57.81,
+      "dy": -57.81,
+      "size": 13.0,
+      "text": "Financial Statements"
+     },
+     {
+      "abs_pt": 47.26,
+      "dy": -47.26,
+      "size": 9.0,
+      "text": "To the Members,"
+     },
+     {
+      "abs_pt": 47.26,
+      "dy": -47.26,
+      "size": 9.0,
+      "text": "Balance Sheet as at 31 March 2026"
+     },
+     {
+      "abs_pt": 44.04,
+      "dy": 44.04,
+      "size": 9.0,
+      "text": "Board's Report and Financial Statements"
+     },
+     {
+      "abs_pt": 40.48,
+      "dy": 40.48,
+      "size": 9.0,
+      "text": "Total                          2,165.43"
+     },
+     {
+      "abs_pt": 37.51,
+      "dy": -37.51,
+      "size": 9.0,
+      "text": "Your Directors present the Thirty-Fourth"
+     },
+     {
+      "abs_pt": 37.51,
+      "dy": -37.51,
+      "size": 9.0,
+      "text": "EQUITY AND LIABILITIES"
+     },
+     {
+      "abs_pt": 34.29,
+      "dy": 34.29,
+      "size": 9.0,
+      "text": "Annual Report 2025-26"
+     },
+     {
+      "abs_pt": 30.73,
+      "dy": 30.73,
+      "size": 9.0,
+      "text": "The Board recommends a final dividend of"
+     },
+     {
+      "abs_pt": 30.73,
+      "dy": 30.73,
+      "size": 9.0,
+      "text": "Current assets                 1,179.19"
+     },
+     {
+      "abs_pt": 27.76,
+      "dy": -27.76,
+      "size": 9.0,
+      "text": "audited financial statements for the yea"
+     },
+     {
+      "abs_pt": 27.76,
+      "dy": -27.76,
+      "size": 9.0,
+      "text": "Shareholders' funds            1,204.86"
+     },
+     {
+      "abs_pt": 24.54,
+      "dy": 24.54,
+      "size": 9.0,
+      "text": "Kirloskar Precision Components Limited"
+     },
+     {
+      "abs_pt": 20.98,
+      "dy": 20.98,
+      "size": 9.0,
+      "text": "Dividend"
+     },
+     {
+      "abs_pt": 20.98,
+      "dy": 20.98,
+      "size": 9.0,
+      "text": "Non-current assets               986.24"
+     },
+     {
+      "abs_pt": 18.01,
+      "dy": -18.01,
+      "size": 9.0,
+      "text": "Financial highlights"
+     },
+     {
+      "abs_pt": 18.01,
+      "dy": -18.01,
+      "size": 9.0,
+      "text": "Non-current liabilities          318.42"
+     },
+     {
+      "abs_pt": 13.57,
+      "dy": 13.57,
+      "size": 15.0,
+      "text": "Cover"
+     },
+     {
+      "abs_pt": 11.24,
+      "dy": 11.24,
+      "size": 9.0,
+      "text": "Profit after tax was Rs 128.44 crore, up"
+     },
+     {
+      "abs_pt": 11.24,
+      "dy": 11.24,
+      "size": 9.0,
+      "text": "ASSETS"
+     },
+     {
+      "abs_pt": 8.26,
+      "dy": -8.26,
+      "size": 9.0,
+      "text": "Revenue from operations rose 11.4 per ce"
+     },
+     {
+      "abs_pt": 8.26,
+      "dy": -8.26,
+      "size": 9.0,
+      "text": "Current liabilities              642.15"
+     }
+    ]
    }
-  ],
-  "n_out": 23,
-  "out_runs": [
-   {
-    "abs_pt": 57.81,
-    "dy": -57.81,
-    "size": 13.0,
-    "text": "Directors' Report"
-   },
-   {
-    "abs_pt": 57.81,
-    "dy": -57.81,
-    "size": 13.0,
-    "text": "Financial Statements"
-   },
-   {
-    "abs_pt": 47.26,
-    "dy": -47.26,
-    "size": 9.0,
-    "text": "To the Members,"
-   },
-   {
-    "abs_pt": 47.26,
-    "dy": -47.26,
-    "size": 9.0,
-    "text": "Balance Sheet as at 31 March 2026"
-   },
-   {
-    "abs_pt": 44.04,
-    "dy": 44.04,
-    "size": 9.0,
-    "text": "Board's Report and Financial Statements"
-   },
-   {
-    "abs_pt": 40.48,
-    "dy": 40.48,
-    "size": 9.0,
-    "text": "Total                          2,165.43"
-   },
-   {
-    "abs_pt": 37.51,
-    "dy": -37.51,
-    "size": 9.0,
-    "text": "Your Directors present the Thirty-Fourth"
-   },
-   {
-    "abs_pt": 37.51,
-    "dy": -37.51,
-    "size": 9.0,
-    "text": "EQUITY AND LIABILITIES"
-   },
-   {
-    "abs_pt": 34.29,
-    "dy": 34.29,
-    "size": 9.0,
-    "text": "Annual Report 2025-26"
-   },
-   {
-    "abs_pt": 30.73,
-    "dy": 30.73,
-    "size": 9.0,
-    "text": "The Board recommends a final dividend of"
-   },
-   {
-    "abs_pt": 30.73,
-    "dy": 30.73,
-    "size": 9.0,
-    "text": "Current assets                 1,179.19"
-   },
-   {
-    "abs_pt": 27.76,
-    "dy": -27.76,
-    "size": 9.0,
-    "text": "audited financial statements for the yea"
-   },
-   {
-    "abs_pt": 27.76,
-    "dy": -27.76,
-    "size": 9.0,
-    "text": "Shareholders' funds            1,204.86"
-   },
-   {
-    "abs_pt": 24.54,
-    "dy": 24.54,
-    "size": 9.0,
-    "text": "Kirloskar Precision Components Limited"
-   },
-   {
-    "abs_pt": 20.98,
-    "dy": 20.98,
-    "size": 9.0,
-    "text": "Dividend"
-   },
-   {
-    "abs_pt": 20.98,
-    "dy": 20.98,
-    "size": 9.0,
-    "text": "Non-current assets               986.24"
-   },
-   {
-    "abs_pt": 18.01,
-    "dy": -18.01,
-    "size": 9.0,
-    "text": "Financial highlights"
-   },
-   {
-    "abs_pt": 18.01,
-    "dy": -18.01,
-    "size": 9.0,
-    "text": "Non-current liabilities          318.42"
-   },
-   {
-    "abs_pt": 13.57,
-    "dy": 13.57,
-    "size": 15.0,
-    "text": "Cover"
-   },
-   {
-    "abs_pt": 11.24,
-    "dy": 11.24,
-    "size": 9.0,
-    "text": "Profit after tax was Rs 128.44 crore, up"
-   },
-   {
-    "abs_pt": 11.24,
-    "dy": 11.24,
-    "size": 9.0,
-    "text": "ASSETS"
-   },
-   {
-    "abs_pt": 8.26,
-    "dy": -8.26,
-    "size": 9.0,
-    "text": "Revenue from operations rose 11.4 per ce"
-   },
-   {
-    "abs_pt": 8.26,
-    "dy": -8.26,
-    "size": 9.0,
-    "text": "Current liabilities              642.15"
+  },
+  "23_line_pitch": {
+   "source": 15.0,
+   "render": 24.8,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.0,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 6,
+   "render": 3,
+   "ok": false,
+   "detail": "structure differs: 6 -> 3 entries; missing [(1, \"Directors' Report\"), (2, 'Financial highlights'), (2, 'Dividend'), (1, 'Financial Statements')]; added [(2, \"Directors' Report\"), (2, 'Financial Statements')]"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    3
+   ],
+   "render": [
+    0,
+    3
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.0,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "602_bookmarked_annual_report",
+ "source_file": "/scratch/work/p2w/corpus/602_bookmarked_annual_report.pdf",
+ "render_file": "/scratch/work/renders-new/602_bookmarked_annual_report.pdf"
 }

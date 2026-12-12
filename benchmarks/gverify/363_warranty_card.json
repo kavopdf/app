@@ -3,17 +3,430 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-11T18:07:50",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 128,
-   "drawings": 1,
-   "images": 15
-  }
- ],
- "export": "363_warranty_card.refused.pdf",
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "at": "2026-12-12T00:40:53",
+ "engine": "73963ce9cfcf57b9",
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
+  "render": "google",
+  "passed": 36,
+  "total": 42,
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "23_line_pitch",
+   "44_header_footer",
+   "55_orientation_mix",
+   "60_text_column_right_edge"
+  ],
+  "engine": "73963ce9cfcf57b9",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 1,
+    "render": 2,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "08_image_count": {
+    "source": 0,
+    "render": 15,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 7,
+    "render": 7,
+    "ok": true
+   },
+   "13_text_colours": {
+    "source": 2,
+    "render": 2,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 2546,
+    "render": 1003120,
+    "ok": true
+   },
+   "17_matched_runs": {
+    "source": 30,
+    "render": 28,
+    "ok": true
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 1,
+    "ok": false,
+    "detail": {
+     "med_dy": 47.9,
+     "worst_dy": 62.3,
+     "med_dx": -0.1,
+     "bad_pages": [
+      0
+     ],
+     "runs_matched": 28,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 28,
+       "n_out": 24,
+       "budget": 2,
+       "every_run_out": false,
+       "worst_pt": 62.31,
+       "worst_over_tolerance": 28.43
+      }
+     ],
+     "n_out": 24,
+     "out_runs": [
+      {
+       "abs_pt": 62.31,
+       "dy": 62.31,
+       "size": 7.5,
+       "text": "6. The company's decision on any claim s"
+      },
+      {
+       "abs_pt": 61.98,
+       "dy": 61.98,
+       "size": 7.5,
+       "text": "5. Consumables such as filters, lamps an"
+      },
+      {
+       "abs_pt": 61.66,
+       "dy": 61.66,
+       "size": 7.5,
+       "text": "4. The warranty card and the original in"
+      },
+      {
+       "abs_pt": 61.33,
+       "dy": 61.33,
+       "size": 7.5,
+       "text": "3. Damage caused by voltage fluctuation,"
+      },
+      {
+       "abs_pt": 61.01,
+       "dy": 61.01,
+       "size": 7.5,
+       "text": "2. Warranty is applicable only within th"
+      },
+      {
+       "abs_pt": 60.68,
+       "dy": 60.68,
+       "size": 7.5,
+       "text": "1. This warranty is valid for 24 months "
+      },
+      {
+       "abs_pt": 60.66,
+       "dy": 60.66,
+       "size": 7.0,
+       "text": "TERMS AND CONDITIONS"
+      },
+      {
+       "abs_pt": 60.23,
+       "dy": 60.23,
+       "size": 6.5,
+       "text": "www.meridianappliances.example/register"
+      },
+      {
+       "abs_pt": 59.7,
+       "dy": 59.7,
+       "size": 6.0,
+       "text": "HERE"
+      },
+      {
+       "abs_pt": 59.68,
+       "dy": 59.68,
+       "size": 7.0,
+       "text": "activate the extended warranty."
+      },
+      {
+       "abs_pt": 59.31,
+       "dy": 59.31,
+       "size": 6.0,
+       "text": "AFFIX SERIAL NUMBER STICKER"
+      },
+      {
+       "abs_pt": 59.22,
+       "dy": 59.22,
+       "size": 7.0,
+       "text": "Scan to register your product online and"
+      },
+      {
+       "abs_pt": 52.63,
+       "dy": 52.63,
+       "size": 8.5,
+       "text": "ANANYA RAO"
+      },
+      {
+       "abs_pt": 52.63,
+       "dy": 52.63,
+       "size": 8.5,
+       "text": "+91 98450 11223"
+      },
+      {
+       "abs_pt": 43.22,
+       "dy": 43.22,
+       "size": 7.0,
+       "text": "CUSTOMER NAME"
+      },
+      {
+       "abs_pt": 43.22,
+       "dy": 43.22,
+       "size": 7.0,
+       "text": "CONTACT"
+      },
+      {
+       "abs_pt": 38.9,
+       "dy": 38.9,
+       "size": 8.5,
+       "text": "Shreeji Electronics, Bengaluru"
+      },
+      {
+       "abs_pt": 38.9,
+       "dy": 38.9,
+       "size": 8.5,
+       "text": "SHE/2024/4471"
+      },
+      {
+       "abs_pt": 28.18,
+       "dy": 28.18,
+       "size": 7.0,
+       "text": "DEALER"
+      },
+      {
+       "abs_pt": 28.18,
+       "dy": 28.18,
+       "size": 7.0,
+       "text": "INVOICE NO."
+      },
+      {
+       "abs_pt": 23.86,
+       "dy": 23.86,
+       "size": 8.5,
+       "text": "MR-540 / SN-4471A91B"
+      },
+      {
+       "abs_pt": 23.86,
+       "dy": 23.86,
+       "size": 8.5,
+       "text": "18-03-2024"
+      },
+      {
+       "abs_pt": 13.14,
+       "dy": 13.14,
+       "size": 7.0,
+       "text": "MODEL / SERIAL NO."
+      },
+      {
+       "abs_pt": 13.14,
+       "dy": 13.14,
+       "size": 7.0,
+       "text": "DATE OF PURCHASE"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 14.0,
+    "render": 18.3,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 1,
+    "render": 0,
+    "ok": true
+   },
+   "32_stroke_lines": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     0
+    ],
+    "render": 0,
+    "ok": true
+   },
+   "38_list_markers": {
+    "source": 6,
+    "render": 6,
+    "ok": true
+   },
+   "39_image_position": {
+    "source": 0,
+    "render": 15,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "44_header_footer": {
+    "source": 4,
+    "render": 2,
+    "ok": false
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "46_text_crossing_rule": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 0.2,
+    "render": 0,
+    "ok": true
+   },
+   "48_image_area": {
+    "source": 0,
+    "render": 102635,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 0,
+    "render": 0,
+    "ok": true,
+    "detail": {
+     "state": "none",
+     "widgets": 0,
+     "empty": 0,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 2,
+    "ok": true,
+    "detail": "source has no outline; render adds 2 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 2,
+    "render": 2,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     1
+    ],
+    "render": [
+     0,
+     2
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 18,
+    "render": 0,
+    "ok": true
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 1,
+    "ok": false
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 0.2,
+    "worst_unregistered": 0,
+    "margin_bad": [],
+    "indent_bad": []
+   }
+  },
+  "document": "363_warranty_card",
+  "source_file": "/scratch/work/p2w/corpus/363_warranty_card.pdf",
+  "render_file": "/scratch/work/renders-new/363_warranty_card.pdf"
+ }
 }

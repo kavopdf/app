@@ -1,8 +1,6 @@
 {
- "name": "80_gstin_pan_cin_ifsc_table",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:11:38",
+ "source": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
+ "render": "google",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -14,269 +12,508 @@
   "45_char_accuracy",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 50.0,
-  "worst_dy": 517.1,
-  "med_dx": -0.9,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 60,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 60,
-    "n_out": 60,
-    "budget": 3,
-    "every_run_out": true,
-    "worst_pt": 517.1,
-    "worst_over_tolerance": 211.06
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 63,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 8,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 73,
+   "render": 60,
+   "ok": false
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 28.4,
+    "worst_dy": 423.1,
+    "med_dx": -0.9,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 60,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 60,
+      "n_out": 55,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 423.05,
+      "worst_over_tolerance": 172.67
+     }
+    ],
+    "n_out": 55,
+    "out_runs": [
+     {
+      "abs_pt": 423.05,
+      "dy": 423.05,
+      "size": 7.0,
+      "text": "CIN"
+     },
+     {
+      "abs_pt": 416.05,
+      "dy": 416.05,
+      "size": 7.0,
+      "text": "PAN"
+     },
+     {
+      "abs_pt": 416.05,
+      "dy": 416.05,
+      "size": 7.0,
+      "text": "Address"
+     },
+     {
+      "abs_pt": 412.96,
+      "dy": 412.96,
+      "size": 7.0,
+      "text": "GSTIN"
+     },
+     {
+      "abs_pt": 412.96,
+      "dy": 412.96,
+      "size": 7.0,
+      "text": "IFSC"
+     },
+     {
+      "abs_pt": 303.74,
+      "dy": 303.74,
+      "size": 9.0,
+      "text": "\u2014"
+     },
+     {
+      "abs_pt": 147.87,
+      "dy": 147.87,
+      "size": 9.0,
+      "text": "U51909KA2011PTC088412"
+     },
+     {
+      "abs_pt": 146.14,
+      "dy": 146.14,
+      "size": 8.5,
+      "text": "two identifiers on one line, and a mono "
+     },
+     {
+      "abs_pt": 146.11,
+      "dy": 146.11,
+      "size": 8.5,
+      "text": "Identifiers appear here as whole tokens "
+     },
+     {
+      "abs_pt": 146.03,
+      "dy": 146.03,
+      "size": 9.0,
+      "text": "Deputy Commissioner (Commercial Taxes), "
+     },
+     {
+      "abs_pt": 140.98,
+      "dy": 140.98,
+      "size": 9.0,
+      "text": "AACFB2214J"
+     },
+     {
+      "abs_pt": 140.96,
+      "dy": 140.96,
+      "size": 8.2,
+      "text": "Yeshwanthpur APMC Yard, Bengaluru 560 02"
+     },
+     {
+      "abs_pt": 137.78,
+      "dy": 137.78,
+      "size": 9.0,
+      "text": "29AACFB2214J1ZM"
+     },
+     {
+      "abs_pt": 137.78,
+      "dy": 137.78,
+      "size": 9.0,
+      "text": "ICIC0000441"
+     },
+     {
+      "abs_pt": 112.84,
+      "dy": 112.84,
+      "size": 9.0,
+      "text": "AABCS1123R"
+     },
+     {
+      "abs_pt": 112.82,
+      "dy": 112.82,
+      "size": 8.2,
+      "text": "Perundurai Road, Erode 638 001"
+     },
+     {
+      "abs_pt": 109.65,
+      "dy": 109.65,
+      "size": 9.0,
+      "text": "33AABCS1123R1Z4"
+     },
+     {
+      "abs_pt": 109.65,
+      "dy": 109.65,
+      "size": 9.0,
+      "text": "NUCB0000189"
+     },
+     {
+      "abs_pt": 84.7,
+      "dy": 84.7,
+      "size": 9.0,
+      "text": "AAGFA7712L"
+     },
+     {
+      "abs_pt": 84.68,
+      "dy": 84.68,
+      "size": 8.2,
+      "text": "Chikpet Market, Bengaluru 560 053"
+     },
+     {
+      "abs_pt": 81.51,
+      "dy": 81.51,
+      "size": 9.0,
+      "text": "29AAGFA7712L1ZR"
+     },
+     {
+      "abs_pt": 81.51,
+      "dy": 81.51,
+      "size": 9.0,
+      "text": "HDFC0000512"
+     },
+     {
+      "abs_pt": 56.57,
+      "dy": 56.57,
+      "size": 9.0,
+      "text": "AAECK9921M"
+     },
+     {
+      "abs_pt": 56.54,
+      "dy": 56.54,
+      "size": 8.2,
+      "text": "Sarcarsamakulam, Coimbatore 641 107"
+     },
+     {
+      "abs_pt": 53.37,
+      "dy": 53.37,
+      "size": 9.0,
+      "text": "33AAECK9921M1ZP"
+     },
+     {
+      "abs_pt": 53.37,
+      "dy": 53.37,
+      "size": 9.0,
+      "text": "NUCB0000189"
+     },
+     {
+      "abs_pt": 39.46,
+      "dy": -39.46,
+      "size": 7.0,
+      "text": "GSTIN"
+     },
+     {
+      "abs_pt": 39.46,
+      "dy": -39.46,
+      "size": 7.0,
+      "text": "IFSC"
+     },
+     {
+      "abs_pt": 36.36,
+      "dy": -36.36,
+      "size": 7.0,
+      "text": "PAN"
+     },
+     {
+      "abs_pt": 36.36,
+      "dy": -36.36,
+      "size": 7.0,
+      "text": "Address"
+     },
+     {
+      "abs_pt": 35.32,
+      "dy": 35.32,
+      "size": 9.0,
+      "text": "U27240KA2009PTC041882"
+     },
+     {
+      "abs_pt": 34.5,
+      "dy": 34.5,
+      "size": 7.0,
+      "text": "CIN"
+     },
+     {
+      "abs_pt": 33.71,
+      "dy": 33.71,
+      "size": 7.5,
+      "text": "Status: VERIFIED"
+     },
+     {
+      "abs_pt": 30.15,
+      "dy": -30.15,
+      "size": 7.5,
+      "text": "Status: VERIFIED"
+     },
+     {
+      "abs_pt": 29.37,
+      "dy": -29.37,
+      "size": 7.0,
+      "text": "CIN"
+     },
+     {
+      "abs_pt": 28.54,
+      "dy": -28.54,
+      "size": 9.0,
+      "text": "\u2014"
+     },
+     {
+      "abs_pt": 28.43,
+      "dy": 28.43,
+      "size": 9.0,
+      "text": "AABCS4821K"
+     },
+     {
+      "abs_pt": 28.4,
+      "dy": 28.4,
+      "size": 8.2,
+      "text": "Peenya Industrial Area, Bengaluru 560 05"
+     },
+     {
+      "abs_pt": 27.5,
+      "dy": 27.5,
+      "size": 7.0,
+      "text": "PAN"
+     },
+     {
+      "abs_pt": 27.5,
+      "dy": 27.5,
+      "size": 7.0,
+      "text": "Address"
+     }
+    ]
    }
-  ],
-  "n_out": 60,
-  "out_runs": [
-   {
-    "abs_pt": 517.1,
-    "dy": 517.1,
-    "size": 7.0,
-    "text": "CIN"
-   },
-   {
-    "abs_pt": 513.81,
-    "dy": 513.81,
-    "size": 7.0,
-    "text": "PAN"
-   },
-   {
-    "abs_pt": 513.81,
-    "dy": 513.81,
-    "size": 7.0,
-    "text": "Address"
-   },
-   {
-    "abs_pt": 513.06,
-    "dy": 513.06,
-    "size": 7.0,
-    "text": "GSTIN"
-   },
-   {
-    "abs_pt": 513.06,
-    "dy": 513.06,
-    "size": 7.0,
-    "text": "IFSC"
-   },
-   {
-    "abs_pt": 309.99,
-    "dy": 309.99,
-    "size": 9.0,
-    "text": "\u2014"
-   },
-   {
-    "abs_pt": 176.08,
-    "dy": 176.08,
-    "size": 9.0,
-    "text": "Deputy Commissioner (Commercial Taxes), "
-   },
-   {
-    "abs_pt": 166.44,
-    "dy": 166.44,
-    "size": 8.5,
-    "text": "two identifiers on one line, and a mono "
-   },
-   {
-    "abs_pt": 157.27,
-    "dy": 157.27,
-    "size": 8.5,
-    "text": "Identifiers appear here as whole tokens "
-   },
-   {
-    "abs_pt": 149.88,
-    "dy": 149.88,
-    "size": 9.0,
-    "text": "U51909KA2011PTC088412"
-   },
-   {
-    "abs_pt": 146.73,
-    "dy": 146.73,
-    "size": 9.0,
-    "text": "AACFB2214J"
-   },
-   {
-    "abs_pt": 146.71,
-    "dy": 146.71,
-    "size": 8.2,
-    "text": "Yeshwanthpur APMC Yard, Bengaluru 560 02"
-   },
-   {
-    "abs_pt": 145.94,
-    "dy": 145.94,
-    "size": 9.0,
-    "text": "29AACFB2214J1ZM"
-   },
-   {
-    "abs_pt": 145.94,
-    "dy": 145.94,
-    "size": 9.0,
-    "text": "ICIC0000441"
-   },
-   {
-    "abs_pt": 122.74,
-    "dy": 122.74,
-    "size": 9.0,
-    "text": "AABCS1123R"
-   },
-   {
-    "abs_pt": 122.72,
-    "dy": 122.72,
-    "size": 8.2,
-    "text": "Perundurai Road, Erode 638 001"
-   },
-   {
-    "abs_pt": 121.95,
-    "dy": 121.95,
-    "size": 9.0,
-    "text": "33AABCS1123R1Z4"
-   },
-   {
-    "abs_pt": 121.95,
-    "dy": 121.95,
-    "size": 9.0,
-    "text": "NUCB0000189"
-   },
-   {
-    "abs_pt": 98.76,
-    "dy": 98.76,
-    "size": 9.0,
-    "text": "AAGFA7712L"
-   },
-   {
-    "abs_pt": 98.73,
-    "dy": 98.73,
-    "size": 8.2,
-    "text": "Chikpet Market, Bengaluru 560 053"
-   },
-   {
-    "abs_pt": 97.96,
-    "dy": 97.96,
-    "size": 9.0,
-    "text": "29AAGFA7712L1ZR"
-   },
-   {
-    "abs_pt": 97.96,
-    "dy": 97.96,
-    "size": 9.0,
-    "text": "HDFC0000512"
-   },
-   {
-    "abs_pt": 74.77,
-    "dy": 74.77,
-    "size": 9.0,
-    "text": "AAECK9921M"
-   },
-   {
-    "abs_pt": 74.74,
-    "dy": 74.74,
-    "size": 8.2,
-    "text": "Sarcarsamakulam, Coimbatore 641 107"
-   },
-   {
-    "abs_pt": 73.97,
-    "dy": 73.97,
-    "size": 9.0,
-    "text": "33AAECK9921M1ZP"
-   },
-   {
-    "abs_pt": 73.97,
-    "dy": 73.97,
-    "size": 9.0,
-    "text": "NUCB0000189"
-   },
-   {
-    "abs_pt": 54.02,
-    "dy": 54.02,
-    "size": 9.0,
-    "text": "U27240KA2009PTC041882"
-   },
-   {
-    "abs_pt": 50.78,
-    "dy": 50.78,
-    "size": 9.0,
-    "text": "AABCS4821K"
-   },
-   {
-    "abs_pt": 50.75,
-    "dy": 50.75,
-    "size": 8.2,
-    "text": "Peenya Industrial Area, Bengaluru 560 05"
-   },
-   {
-    "abs_pt": 49.98,
-    "dy": 49.98,
-    "size": 9.0,
-    "text": "29AABCS4821K1Z6"
-   },
-   {
-    "abs_pt": 49.98,
-    "dy": 49.98,
-    "size": 9.0,
-    "text": "HDFC0000512"
-   },
-   {
-    "abs_pt": 42.89,
-    "dy": -42.89,
-    "size": 7.0,
-    "text": "GSTIN"
-   },
-   {
-    "abs_pt": 42.89,
-    "dy": -42.89,
-    "size": 7.0,
-    "text": "IFSC"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": -42.15,
-    "size": 7.0,
-    "text": "PAN"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": -42.15,
-    "size": 7.0,
-    "text": "Address"
-   },
-   {
-    "abs_pt": 40.53,
-    "dy": 40.53,
-    "size": 7.5,
-    "text": "Status: VERIFIED"
-   },
-   {
-    "abs_pt": 38.85,
-    "dy": -38.85,
-    "size": 7.0,
-    "text": "CIN"
-   },
-   {
-    "abs_pt": 34.34,
-    "dy": 34.34,
-    "size": 10.5,
-    "text": "DEALER REGISTRATION AND BANK VERIFICATIO"
-   },
-   {
-    "abs_pt": 33.11,
-    "dy": 33.11,
-    "size": 7.0,
-    "text": "CIN"
-   },
-   {
-    "abs_pt": 31.44,
-    "dy": -31.44,
-    "size": 7.5,
-    "text": "Status: VERIFIED"
+  },
+  "23_line_pitch": {
+   "source": 14.0,
+   "render": 17.2,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 1,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 2,
+   "ok": false
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 94,
+   "ok": false
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 211073,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 65,
+   "render": 3,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "80_gstin_pan_cin_ifsc_table",
+ "source_file": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
+ "render_file": "/scratch/work/renders-new/80_gstin_pan_cin_ifsc_table.pdf"
 }

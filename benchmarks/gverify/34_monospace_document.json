@@ -1,277 +1,514 @@
 {
- "name": "34_monospace_document",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T18:07:31",
+ "source": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
+ "render": "google",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "displacement": {
-  "med_dy": -23.3,
-  "worst_dy": 45.0,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 42,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 42,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 42,
+   "render": 42,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -23.3,
+    "worst_dy": 45.0,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 42,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 42,
+      "n_out": 40,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 44.98,
+      "worst_over_tolerance": 14.28
+     }
+    ],
     "n_out": 40,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 44.98,
-    "worst_over_tolerance": 14.28
+    "out_runs": [
+     {
+      "abs_pt": 44.98,
+      "dy": -44.98,
+      "size": 9.0,
+      "text": "any proportional substitution will destr"
+     },
+     {
+      "abs_pt": 44.03,
+      "dy": -44.03,
+      "size": 9.0,
+      "text": "Note: the source is set in Courier throu"
+     },
+     {
+      "abs_pt": 42.16,
+      "dy": -42.16,
+      "size": 8.6,
+      "text": "0360      END-IF."
+     },
+     {
+      "abs_pt": 41.14,
+      "dy": -41.14,
+      "size": 8.6,
+      "text": "0350          ADD WS-GROSS TO WS-GROSS-T"
+     },
+     {
+      "abs_pt": 40.13,
+      "dy": -40.13,
+      "size": 8.6,
+      "text": "0340          COMPUTE WS-GROSS = EMP-BAS"
+     },
+     {
+      "abs_pt": 39.1,
+      "dy": -39.1,
+      "size": 8.6,
+      "text": "0330      ELSE"
+     },
+     {
+      "abs_pt": 38.08,
+      "dy": -38.08,
+      "size": 8.6,
+      "text": "0320          MOVE 'BASIC NOT NUMERIC' T"
+     },
+     {
+      "abs_pt": 37.06,
+      "dy": -37.06,
+      "size": 8.6,
+      "text": "0310          ADD 1 TO WS-ERROR-COUNT"
+     },
+     {
+      "abs_pt": 36.04,
+      "dy": -36.04,
+      "size": 8.6,
+      "text": "0300      IF EMP-BASIC NOT NUMERIC"
+     },
+     {
+      "abs_pt": 35.03,
+      "dy": -35.03,
+      "size": 8.6,
+      "text": "0290      ADD 1 TO WS-READ-COUNT"
+     },
+     {
+      "abs_pt": 34.0,
+      "dy": -34.0,
+      "size": 8.6,
+      "text": "0280  1000-PROCESS-EMPLOYEE."
+     },
+     {
+      "abs_pt": 32.98,
+      "dy": -32.98,
+      "size": 8.6,
+      "text": "0270      STOP RUN."
+     },
+     {
+      "abs_pt": 31.95,
+      "dy": -31.95,
+      "size": 8.6,
+      "text": "0260      DISPLAY 'RECORDS IN ERROR: ' W"
+     },
+     {
+      "abs_pt": 30.93,
+      "dy": -30.93,
+      "size": 8.6,
+      "text": "0250      DISPLAY 'RECORDS READ    : ' W"
+     },
+     {
+      "abs_pt": 29.92,
+      "dy": -29.92,
+      "size": 8.6,
+      "text": "0240      CLOSE EMPLOYEE-FILE"
+     },
+     {
+      "abs_pt": 28.89,
+      "dy": -28.89,
+      "size": 8.6,
+      "text": "0230      END-PERFORM"
+     },
+     {
+      "abs_pt": 27.87,
+      "dy": -27.87,
+      "size": 8.6,
+      "text": "0220          END-READ"
+     },
+     {
+      "abs_pt": 26.85,
+      "dy": -26.85,
+      "size": 8.6,
+      "text": "0210              NOT AT END PERFORM 100"
+     },
+     {
+      "abs_pt": 25.83,
+      "dy": -25.83,
+      "size": 8.6,
+      "text": "0200              AT END MOVE 'Y' TO WS-"
+     },
+     {
+      "abs_pt": 24.82,
+      "dy": -24.82,
+      "size": 8.6,
+      "text": "0190          READ EMPLOYEE-FILE"
+     },
+     {
+      "abs_pt": 23.79,
+      "dy": -23.79,
+      "size": 8.6,
+      "text": "0180      PERFORM UNTIL WS-END-OF-FILE"
+     },
+     {
+      "abs_pt": 22.77,
+      "dy": -22.77,
+      "size": 8.6,
+      "text": "0170      OPEN INPUT EMPLOYEE-FILE"
+     },
+     {
+      "abs_pt": 21.74,
+      "dy": -21.74,
+      "size": 8.6,
+      "text": "0160  PROCEDURE DIVISION."
+     },
+     {
+      "abs_pt": 20.72,
+      "dy": -20.72,
+      "size": 8.6,
+      "text": "0150      05  WS-GROSS-TOTAL     PIC 9(1"
+     },
+     {
+      "abs_pt": 19.71,
+      "dy": -19.71,
+      "size": 8.6,
+      "text": "0140      05  WS-ERROR-COUNT     PIC 9(0"
+     },
+     {
+      "abs_pt": 18.68,
+      "dy": -18.68,
+      "size": 8.6,
+      "text": "0130      05  WS-READ-COUNT      PIC 9(0"
+     },
+     {
+      "abs_pt": 17.67,
+      "dy": -17.67,
+      "size": 8.6,
+      "text": "0120  01  WS-COUNTERS."
+     },
+     {
+      "abs_pt": 16.64,
+      "dy": -16.64,
+      "size": 8.6,
+      "text": "0110  WORKING-STORAGE SECTION."
+     },
+     {
+      "abs_pt": 15.62,
+      "dy": -15.62,
+      "size": 8.6,
+      "text": "0100  DATA DIVISION."
+     },
+     {
+      "abs_pt": 14.61,
+      "dy": -14.61,
+      "size": 8.6,
+      "text": "0090          RECORD KEY IS EMP-CODE."
+     },
+     {
+      "abs_pt": 13.57,
+      "dy": -13.57,
+      "size": 8.6,
+      "text": "0080          ACCESS MODE IS SEQUENTIAL"
+     },
+     {
+      "abs_pt": 12.56,
+      "dy": -12.56,
+      "size": 8.6,
+      "text": "0070          ORGANIZATION IS INDEXED"
+     },
+     {
+      "abs_pt": 11.53,
+      "dy": -11.53,
+      "size": 8.6,
+      "text": "0060      SELECT EMPLOYEE-FILE ASSIGN TO"
+     },
+     {
+      "abs_pt": 10.51,
+      "dy": -10.51,
+      "size": 8.6,
+      "text": "0050  FILE-CONTROL."
+     },
+     {
+      "abs_pt": 9.5,
+      "dy": -9.5,
+      "size": 8.6,
+      "text": "0040  INPUT-OUTPUT SECTION."
+     },
+     {
+      "abs_pt": 8.47,
+      "dy": -8.47,
+      "size": 8.6,
+      "text": "0030  ENVIRONMENT DIVISION."
+     },
+     {
+      "abs_pt": 7.46,
+      "dy": -7.46,
+      "size": 8.6,
+      "text": "0020  PROGRAM-ID. PAYBATCH."
+     },
+     {
+      "abs_pt": 6.43,
+      "dy": -6.43,
+      "size": 8.6,
+      "text": "0010  IDENTIFICATION DIVISION."
+     },
+     {
+      "abs_pt": 4.91,
+      "dy": -4.91,
+      "size": 9.0,
+      "text": "System: payroll processing, nightly batc"
+     },
+     {
+      "abs_pt": 4.5,
+      "dy": -4.5,
+      "size": 11.0,
+      "text": "ANNEXURE B \u00b7 EXTRACT OF THE BATCH CONTRO"
+     }
+    ]
    }
-  ],
-  "n_out": 40,
-  "out_runs": [
-   {
-    "abs_pt": 44.98,
-    "dy": -44.98,
-    "size": 9.0,
-    "text": "any proportional substitution will destr"
-   },
-   {
-    "abs_pt": 44.03,
-    "dy": -44.03,
-    "size": 9.0,
-    "text": "Note: the source is set in Courier throu"
-   },
-   {
-    "abs_pt": 42.16,
-    "dy": -42.16,
-    "size": 8.6,
-    "text": "0360      END-IF."
-   },
-   {
-    "abs_pt": 41.14,
-    "dy": -41.14,
-    "size": 8.6,
-    "text": "0350          ADD WS-GROSS TO WS-GROSS-T"
-   },
-   {
-    "abs_pt": 40.13,
-    "dy": -40.13,
-    "size": 8.6,
-    "text": "0340          COMPUTE WS-GROSS = EMP-BAS"
-   },
-   {
-    "abs_pt": 39.1,
-    "dy": -39.1,
-    "size": 8.6,
-    "text": "0330      ELSE"
-   },
-   {
-    "abs_pt": 38.08,
-    "dy": -38.08,
-    "size": 8.6,
-    "text": "0320          MOVE 'BASIC NOT NUMERIC' T"
-   },
-   {
-    "abs_pt": 37.06,
-    "dy": -37.06,
-    "size": 8.6,
-    "text": "0310          ADD 1 TO WS-ERROR-COUNT"
-   },
-   {
-    "abs_pt": 36.04,
-    "dy": -36.04,
-    "size": 8.6,
-    "text": "0300      IF EMP-BASIC NOT NUMERIC"
-   },
-   {
-    "abs_pt": 35.03,
-    "dy": -35.03,
-    "size": 8.6,
-    "text": "0290      ADD 1 TO WS-READ-COUNT"
-   },
-   {
-    "abs_pt": 34.0,
-    "dy": -34.0,
-    "size": 8.6,
-    "text": "0280  1000-PROCESS-EMPLOYEE."
-   },
-   {
-    "abs_pt": 32.98,
-    "dy": -32.98,
-    "size": 8.6,
-    "text": "0270      STOP RUN."
-   },
-   {
-    "abs_pt": 31.95,
-    "dy": -31.95,
-    "size": 8.6,
-    "text": "0260      DISPLAY 'RECORDS IN ERROR: ' W"
-   },
-   {
-    "abs_pt": 30.93,
-    "dy": -30.93,
-    "size": 8.6,
-    "text": "0250      DISPLAY 'RECORDS READ    : ' W"
-   },
-   {
-    "abs_pt": 29.92,
-    "dy": -29.92,
-    "size": 8.6,
-    "text": "0240      CLOSE EMPLOYEE-FILE"
-   },
-   {
-    "abs_pt": 28.89,
-    "dy": -28.89,
-    "size": 8.6,
-    "text": "0230      END-PERFORM"
-   },
-   {
-    "abs_pt": 27.87,
-    "dy": -27.87,
-    "size": 8.6,
-    "text": "0220          END-READ"
-   },
-   {
-    "abs_pt": 26.85,
-    "dy": -26.85,
-    "size": 8.6,
-    "text": "0210              NOT AT END PERFORM 100"
-   },
-   {
-    "abs_pt": 25.83,
-    "dy": -25.83,
-    "size": 8.6,
-    "text": "0200              AT END MOVE 'Y' TO WS-"
-   },
-   {
-    "abs_pt": 24.82,
-    "dy": -24.82,
-    "size": 8.6,
-    "text": "0190          READ EMPLOYEE-FILE"
-   },
-   {
-    "abs_pt": 23.79,
-    "dy": -23.79,
-    "size": 8.6,
-    "text": "0180      PERFORM UNTIL WS-END-OF-FILE"
-   },
-   {
-    "abs_pt": 22.77,
-    "dy": -22.77,
-    "size": 8.6,
-    "text": "0170      OPEN INPUT EMPLOYEE-FILE"
-   },
-   {
-    "abs_pt": 21.74,
-    "dy": -21.74,
-    "size": 8.6,
-    "text": "0160  PROCEDURE DIVISION."
-   },
-   {
-    "abs_pt": 20.72,
-    "dy": -20.72,
-    "size": 8.6,
-    "text": "0150      05  WS-GROSS-TOTAL     PIC 9(1"
-   },
-   {
-    "abs_pt": 19.71,
-    "dy": -19.71,
-    "size": 8.6,
-    "text": "0140      05  WS-ERROR-COUNT     PIC 9(0"
-   },
-   {
-    "abs_pt": 18.68,
-    "dy": -18.68,
-    "size": 8.6,
-    "text": "0130      05  WS-READ-COUNT      PIC 9(0"
-   },
-   {
-    "abs_pt": 17.67,
-    "dy": -17.67,
-    "size": 8.6,
-    "text": "0120  01  WS-COUNTERS."
-   },
-   {
-    "abs_pt": 16.64,
-    "dy": -16.64,
-    "size": 8.6,
-    "text": "0110  WORKING-STORAGE SECTION."
-   },
-   {
-    "abs_pt": 15.62,
-    "dy": -15.62,
-    "size": 8.6,
-    "text": "0100  DATA DIVISION."
-   },
-   {
-    "abs_pt": 14.61,
-    "dy": -14.61,
-    "size": 8.6,
-    "text": "0090          RECORD KEY IS EMP-CODE."
-   },
-   {
-    "abs_pt": 13.57,
-    "dy": -13.57,
-    "size": 8.6,
-    "text": "0080          ACCESS MODE IS SEQUENTIAL"
-   },
-   {
-    "abs_pt": 12.56,
-    "dy": -12.56,
-    "size": 8.6,
-    "text": "0070          ORGANIZATION IS INDEXED"
-   },
-   {
-    "abs_pt": 11.53,
-    "dy": -11.53,
-    "size": 8.6,
-    "text": "0060      SELECT EMPLOYEE-FILE ASSIGN TO"
-   },
-   {
-    "abs_pt": 10.51,
-    "dy": -10.51,
-    "size": 8.6,
-    "text": "0050  FILE-CONTROL."
-   },
-   {
-    "abs_pt": 9.5,
-    "dy": -9.5,
-    "size": 8.6,
-    "text": "0040  INPUT-OUTPUT SECTION."
-   },
-   {
-    "abs_pt": 8.47,
-    "dy": -8.47,
-    "size": 8.6,
-    "text": "0030  ENVIRONMENT DIVISION."
-   },
-   {
-    "abs_pt": 7.46,
-    "dy": -7.46,
-    "size": 8.6,
-    "text": "0020  PROGRAM-ID. PAYBATCH."
-   },
-   {
-    "abs_pt": 6.43,
-    "dy": -6.43,
-    "size": 8.6,
-    "text": "0010  IDENTIFICATION DIVISION."
-   },
-   {
-    "abs_pt": 4.91,
-    "dy": -4.91,
-    "size": 9.0,
-    "text": "System: payroll processing, nightly batc"
-   },
-   {
-    "abs_pt": 4.5,
-    "dy": -4.5,
-    "size": 11.0,
-    "text": "ANNEXURE B \u00b7 EXTRACT OF THE BATCH CONTRO"
+  },
+  "23_line_pitch": {
+   "source": 12.4,
+   "render": 11.4,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 2,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 724,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "34_monospace_document",
+ "source_file": "/scratch/work/p2w/corpus/34_monospace_document.pdf",
+ "render_file": "/scratch/work/renders-new/34_monospace_document.pdf"
 }

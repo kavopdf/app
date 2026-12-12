@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render": "/scratch/tmp/lo-one-asejgegu/360_restaurant_menu.pdf",
+  "render": "/scratch/tmp/lo-one-3ogj6wx2/360_restaurant_menu.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "26_text_overlap",
     "47_margins"
   ],
-  "engine": "fd52b32025558764",
+  "engine": "73963ce9cfcf57b9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,8 +57,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 19.0,
-        "worst_dy": 35.5,
+        "med_dy": 26.7,
+        "worst_dy": 42.7,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,254 +68,254 @@
           {
             "page": 1,
             "runs": 61,
-            "n_out": 47,
+            "n_out": 48,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 35.5,
-            "worst_over_tolerance": 11.93
+            "worst_pt": 42.7,
+            "worst_over_tolerance": 14.35
           }
         ],
-        "n_out": 47,
+        "n_out": 48,
         "out_runs": [
           {
-            "abs_pt": 35.5,
-            "dy": 35.5,
+            "abs_pt": 42.7,
+            "dy": 42.7,
             "size": 8.5,
             "text": "Mutton Seekh"
           },
           {
-            "abs_pt": 35.5,
-            "dy": 35.5,
+            "abs_pt": 42.7,
+            "dy": 42.7,
             "size": 8.5,
             "text": "440"
           },
           {
-            "abs_pt": 35.5,
-            "dy": 35.5,
+            "abs_pt": 42.7,
+            "dy": 42.7,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 35.5,
-            "dy": 35.5,
+            "abs_pt": 42.7,
+            "dy": 42.7,
             "size": 8.5,
             "text": "Fish Curry"
           },
           {
-            "abs_pt": 35.5,
-            "dy": 35.5,
+            "abs_pt": 42.7,
+            "dy": 42.7,
             "size": 8.5,
             "text": "450"
           },
           {
-            "abs_pt": 35.5,
-            "dy": 35.5,
+            "abs_pt": 42.7,
+            "dy": 42.7,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 32.7,
+            "dy": 32.7,
             "size": 8.5,
             "text": "340"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 32.7,
+            "dy": 32.7,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 32.7,
+            "dy": 32.7,
             "size": 8.5,
             "text": "Veg Biryani"
           },
           {
-            "abs_pt": 26.8,
-            "dy": 26.8,
+            "abs_pt": 32.7,
+            "dy": 32.7,
             "size": 8.5,
             "text": "320"
           },
           {
+            "abs_pt": 32.7,
+            "dy": 32.7,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 30.6,
+            "dy": 30.6,
+            "size": 10.0,
+            "text": "BREADS & RICE"
+          },
+          {
+            "abs_pt": 30.6,
+            "dy": 30.6,
+            "size": 10.0,
+            "text": "DESSERTS & DRINKS"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "Butter Naan"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "60"
+          },
+          {
             "abs_pt": 26.8,
             "dy": 26.8,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 23.3,
-            "dy": 23.3,
-            "size": 10.0,
-            "text": "BREADS & RICE"
-          },
-          {
-            "abs_pt": 23.3,
-            "dy": 23.3,
-            "size": 10.0,
-            "text": "DESSERTS & DRINKS"
-          },
-          {
-            "abs_pt": 20.92,
-            "dy": 20.92,
-            "size": 7.0,
-            "text": "All prices in INR, exclusive of applicab"
-          },
-          {
-            "abs_pt": 20.92,
-            "dy": 20.92,
-            "size": 7.0,
-            "text": "Green mark = vegetarian, red mark = non-"
-          },
-          {
-            "abs_pt": 20.92,
-            "dy": 20.92,
-            "size": 6.5,
-            "text": "Spice Route Hospitality Pvt Ltd | FSSAI "
-          },
-          {
-            "abs_pt": 20.0,
-            "dy": 20.0,
-            "size": 8.5,
-            "text": "90"
-          },
-          {
-            "abs_pt": 19.1,
-            "dy": 19.1,
-            "size": 8.5,
-            "text": "Laccha Paratha"
-          },
-          {
-            "abs_pt": 19.1,
-            "dy": 19.1,
-            "size": 8.5,
-            "text": "70"
-          },
-          {
-            "abs_pt": 19.1,
-            "dy": 19.1,
-            "size": 8.5,
-            "text": "Rasmalai"
-          },
-          {
-            "abs_pt": 19.1,
-            "dy": 19.1,
-            "size": 8.5,
-            "text": "160"
-          },
-          {
-            "abs_pt": 19.1,
-            "dy": 19.1,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 19.0,
-            "dy": 19.0,
-            "size": 8.5,
-            "text": "Butter Naan"
-          },
-          {
-            "abs_pt": 19.0,
-            "dy": 19.0,
-            "size": 8.5,
-            "text": "60"
-          },
-          {
-            "abs_pt": 19.0,
-            "dy": 19.0,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 19.0,
-            "dy": 19.0,
+            "abs_pt": 26.8,
+            "dy": 26.8,
             "size": 8.5,
             "text": "Gulab Jamun (2 pc)"
           },
           {
-            "abs_pt": 19.0,
-            "dy": 19.0,
+            "abs_pt": 26.8,
+            "dy": 26.8,
             "size": 8.5,
             "text": "140"
           },
           {
-            "abs_pt": 19.0,
-            "dy": 19.0,
+            "abs_pt": 26.8,
+            "dy": 26.8,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 19.0,
-            "dy": 19.0,
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "Laccha Paratha"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "70"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
             "size": 8.5,
             "text": "140"
           },
           {
-            "abs_pt": 19.0,
-            "dy": 19.0,
+            "abs_pt": 26.8,
+            "dy": 26.8,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 19.0,
-            "dy": 19.0,
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "Rasmalai"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "160"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 26.8,
+            "dy": 26.8,
             "size": 8.5,
             "text": "Fresh Lime Soda"
           },
           {
-            "abs_pt": 18.9,
-            "dy": 18.9,
+            "abs_pt": 26.8,
+            "dy": 26.8,
+            "size": 8.5,
+            "text": "90"
+          },
+          {
+            "abs_pt": 26.7,
+            "dy": 26.7,
             "size": 8.5,
             "text": "Jeera Rice"
           },
           {
-            "abs_pt": 18.9,
-            "dy": 18.9,
+            "abs_pt": 26.7,
+            "dy": 26.7,
             "size": 8.5,
             "text": "180"
           },
           {
-            "abs_pt": 18.9,
-            "dy": 18.9,
+            "abs_pt": 26.7,
+            "dy": 26.7,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 18.9,
-            "dy": 18.9,
+            "abs_pt": 26.7,
+            "dy": 26.7,
             "size": 8.5,
             "text": "Masala Chai"
           },
           {
-            "abs_pt": 18.9,
-            "dy": 18.9,
+            "abs_pt": 26.7,
+            "dy": 26.7,
             "size": 8.5,
             "text": "60"
           },
           {
-            "abs_pt": 18.9,
-            "dy": 18.9,
+            "abs_pt": 26.7,
+            "dy": 26.7,
             "size": 8.5,
             "text": "........................................"
           },
           {
-            "abs_pt": 18.1,
-            "dy": 18.1,
+            "abs_pt": 22.7,
+            "dy": 22.7,
             "size": 8.5,
             "text": "Prawn Koliwada"
           },
           {
-            "abs_pt": 18.1,
-            "dy": 18.1,
+            "abs_pt": 22.7,
+            "dy": 22.7,
             "size": 8.5,
             "text": "420"
           },
           {
-            "abs_pt": 18.1,
-            "dy": 18.1,
+            "abs_pt": 22.7,
+            "dy": 22.7,
             "size": 8.5,
             "text": "........................................"
+          },
+          {
+            "abs_pt": 22.7,
+            "dy": 22.7,
+            "size": 8.5,
+            "text": "390"
+          },
+          {
+            "abs_pt": 22.7,
+            "dy": 22.7,
+            "size": 8.5,
+            "text": "........................................"
+          },
+          {
+            "abs_pt": 12.7,
+            "dy": 12.7,
+            "size": 8.5,
+            "text": "Veg Spring Roll"
           }
         ]
       }
@@ -382,7 +382,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 0,
+      "render": 2,
       "ok": true
     },
     "37_super_subscript": {
@@ -529,5 +529,5 @@
   },
   "document": "360_restaurant_menu",
   "source_file": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render_file": "/scratch/tmp/lo-one-asejgegu/360_restaurant_menu.pdf"
+  "render_file": "/scratch/tmp/lo-one-3ogj6wx2/360_restaurant_menu.pdf"
 }

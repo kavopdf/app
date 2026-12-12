@@ -1,8 +1,6 @@
 {
- "name": "403_crossword_puzzle",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:11:03",
+ "source": "/scratch/work/p2w/corpus/403_crossword_puzzle.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,155 +8,394 @@
   "23_line_pitch",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 6.1,
-  "worst_dy": 104.6,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 27,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 27,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 169,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 81796,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 28,
+   "render": 27,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 6.1,
+    "worst_dy": 104.6,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 27,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 27,
+      "n_out": 21,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 104.56,
+      "worst_over_tolerance": 42.68
+     }
+    ],
     "n_out": 21,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 104.56,
-    "worst_over_tolerance": 42.68
+    "out_runs": [
+     {
+      "abs_pt": 104.56,
+      "dy": 104.56,
+      "size": 7.0,
+      "text": "11. Loading bay (4)"
+     },
+     {
+      "abs_pt": 104.56,
+      "dy": 104.56,
+      "size": 7.0,
+      "text": "10. Vehicle (3)"
+     },
+     {
+      "abs_pt": 96.55,
+      "dy": 96.55,
+      "size": 7.0,
+      "text": "9. Not in stock (3,2,5)"
+     },
+     {
+      "abs_pt": 96.55,
+      "dy": 96.55,
+      "size": 7.0,
+      "text": "7. Shelf (4)"
+     },
+     {
+      "abs_pt": 88.54,
+      "dy": 88.54,
+      "size": 7.0,
+      "text": "8. Storage charge (4)"
+     },
+     {
+      "abs_pt": 88.54,
+      "dy": 88.54,
+      "size": 7.0,
+      "text": "5. Consignment (8)"
+     },
+     {
+      "abs_pt": 80.54,
+      "dy": 80.54,
+      "size": 7.0,
+      "text": "6. Despatch document (7)"
+     },
+     {
+      "abs_pt": 80.54,
+      "dy": 80.54,
+      "size": 7.0,
+      "text": "3. Stock count (9)"
+     },
+     {
+      "abs_pt": 72.53,
+      "dy": 72.53,
+      "size": 7.0,
+      "text": "4. Pallet measure, briefly (4)"
+     },
+     {
+      "abs_pt": 72.53,
+      "dy": 72.53,
+      "size": 7.0,
+      "text": "2. Freight charge (6)"
+     },
+     {
+      "abs_pt": 56.02,
+      "dy": 56.02,
+      "size": 7.0,
+      "text": "1. Warehouse worker's complaint (8)"
+     },
+     {
+      "abs_pt": 50.9,
+      "dy": 50.9,
+      "size": 7.5,
+      "text": "ACROSS"
+     },
+     {
+      "abs_pt": 50.9,
+      "dy": 50.9,
+      "size": 7.5,
+      "text": "DOWN"
+     },
+     {
+      "abs_pt": 6.13,
+      "dy": 6.13,
+      "size": 5.0,
+      "text": "3"
+     },
+     {
+      "abs_pt": 5.31,
+      "dy": 5.31,
+      "size": 5.0,
+      "text": "4"
+     },
+     {
+      "abs_pt": 5.26,
+      "dy": 5.26,
+      "size": 5.0,
+      "text": "1"
+     },
+     {
+      "abs_pt": 5.26,
+      "dy": 5.26,
+      "size": 5.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 4.49,
+      "dy": 4.49,
+      "size": 5.0,
+      "text": "5"
+     },
+     {
+      "abs_pt": 3.66,
+      "dy": 3.66,
+      "size": 5.0,
+      "text": "6"
+     },
+     {
+      "abs_pt": 2.84,
+      "dy": 2.84,
+      "size": 5.0,
+      "text": "7"
+     },
+     {
+      "abs_pt": 2.02,
+      "dy": 2.02,
+      "size": 5.0,
+      "text": "8"
+     }
+    ]
    }
-  ],
-  "n_out": 21,
-  "out_runs": [
-   {
-    "abs_pt": 104.56,
-    "dy": 104.56,
-    "size": 7.0,
-    "text": "11. Loading bay (4)"
-   },
-   {
-    "abs_pt": 104.56,
-    "dy": 104.56,
-    "size": 7.0,
-    "text": "10. Vehicle (3)"
-   },
-   {
-    "abs_pt": 96.55,
-    "dy": 96.55,
-    "size": 7.0,
-    "text": "9. Not in stock (3,2,5)"
-   },
-   {
-    "abs_pt": 96.55,
-    "dy": 96.55,
-    "size": 7.0,
-    "text": "7. Shelf (4)"
-   },
-   {
-    "abs_pt": 88.54,
-    "dy": 88.54,
-    "size": 7.0,
-    "text": "8. Storage charge (4)"
-   },
-   {
-    "abs_pt": 88.54,
-    "dy": 88.54,
-    "size": 7.0,
-    "text": "5. Consignment (8)"
-   },
-   {
-    "abs_pt": 80.54,
-    "dy": 80.54,
-    "size": 7.0,
-    "text": "6. Despatch document (7)"
-   },
-   {
-    "abs_pt": 80.54,
-    "dy": 80.54,
-    "size": 7.0,
-    "text": "3. Stock count (9)"
-   },
-   {
-    "abs_pt": 72.53,
-    "dy": 72.53,
-    "size": 7.0,
-    "text": "4. Pallet measure, briefly (4)"
-   },
-   {
-    "abs_pt": 72.53,
-    "dy": 72.53,
-    "size": 7.0,
-    "text": "2. Freight charge (6)"
-   },
-   {
-    "abs_pt": 56.02,
-    "dy": 56.02,
-    "size": 7.0,
-    "text": "1. Warehouse worker's complaint (8)"
-   },
-   {
-    "abs_pt": 50.9,
-    "dy": 50.9,
-    "size": 7.5,
-    "text": "ACROSS"
-   },
-   {
-    "abs_pt": 50.9,
-    "dy": 50.9,
-    "size": 7.5,
-    "text": "DOWN"
-   },
-   {
-    "abs_pt": 6.13,
-    "dy": 6.13,
-    "size": 5.0,
-    "text": "3"
-   },
-   {
-    "abs_pt": 5.31,
-    "dy": 5.31,
-    "size": 5.0,
-    "text": "4"
-   },
-   {
-    "abs_pt": 5.26,
-    "dy": 5.26,
-    "size": 5.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 5.26,
-    "dy": 5.26,
-    "size": 5.0,
-    "text": "2"
-   },
-   {
-    "abs_pt": 4.49,
-    "dy": 4.49,
-    "size": 5.0,
-    "text": "5"
-   },
-   {
-    "abs_pt": 3.66,
-    "dy": 3.66,
-    "size": 5.0,
-    "text": "6"
-   },
-   {
-    "abs_pt": 2.84,
-    "dy": 2.84,
-    "size": 5.0,
-    "text": "7"
-   },
-   {
-    "abs_pt": 2.02,
-    "dy": 2.02,
-    "size": 5.0,
-    "text": "8"
+  },
+  "23_line_pitch": {
+   "source": 11.0,
+   "render": 19.0,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 12,
+   "render": 12,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 169,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 85556,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 12,
+   "render": 6,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "403_crossword_puzzle",
+ "source_file": "/scratch/work/p2w/corpus/403_crossword_puzzle.pdf",
+ "render_file": "/scratch/work/renders-new/403_crossword_puzzle.pdf"
 }

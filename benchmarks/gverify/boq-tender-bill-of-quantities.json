@@ -1,277 +1,539 @@
 {
- "name": "boq-tender-bill-of-quantities",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T18:09:28",
+ "source": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
+ "render": "google",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 23.3,
-  "worst_dy": 270.5,
-  "med_dx": -0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 157,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 157,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 6,
+   "render": 6,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 157,
+   "render": 157,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 23.3,
+    "worst_dy": 270.5,
+    "med_dx": -0.2,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 157,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 157,
+      "n_out": 151,
+      "budget": 8,
+      "every_run_out": false,
+      "worst_pt": 270.53,
+      "worst_over_tolerance": 110.42
+     }
+    ],
     "n_out": 151,
-    "budget": 8,
-    "every_run_out": false,
-    "worst_pt": 270.53,
-    "worst_over_tolerance": 110.42
+    "out_runs": [
+     {
+      "abs_pt": 270.53,
+      "dy": 270.53,
+      "size": 7.0,
+      "text": "Sqm"
+     },
+     {
+      "abs_pt": 150.88,
+      "dy": 150.88,
+      "size": 7.0,
+      "text": "Cu.m"
+     },
+     {
+      "abs_pt": 101.81,
+      "dy": -101.81,
+      "size": 6.4,
+      "text": "Tender PWD/2026/114  \u00b7  Bill of quantiti"
+     },
+     {
+      "abs_pt": 101.81,
+      "dy": -101.81,
+      "size": 6.4,
+      "text": "Page 1 of 1"
+     },
+     {
+      "abs_pt": 33.08,
+      "dy": 33.08,
+      "size": 7.0,
+      "text": "Grand total"
+     },
+     {
+      "abs_pt": 33.08,
+      "dy": 33.08,
+      "size": 7.0,
+      "text": "2,38,30,760.80"
+     },
+     {
+      "abs_pt": 32.58,
+      "dy": 32.58,
+      "size": 7.0,
+      "text": "GST at 18 per cent"
+     },
+     {
+      "abs_pt": 32.58,
+      "dy": 32.58,
+      "size": 7.0,
+      "text": "36,35,200.80"
+     },
+     {
+      "abs_pt": 31.83,
+      "dy": 31.83,
+      "size": 7.0,
+      "text": "Sub-total"
+     },
+     {
+      "abs_pt": 31.83,
+      "dy": 31.83,
+      "size": 7.0,
+      "text": "2,01,95,560.00"
+     },
+     {
+      "abs_pt": 31.33,
+      "dy": 31.33,
+      "size": 7.0,
+      "text": "22"
+     },
+     {
+      "abs_pt": 31.33,
+      "dy": 31.33,
+      "size": 7.0,
+      "text": "Landscaping and turfing, including 60 mm"
+     },
+     {
+      "abs_pt": 31.33,
+      "dy": 31.33,
+      "size": 7.0,
+      "text": "380"
+     },
+     {
+      "abs_pt": 31.33,
+      "dy": 31.33,
+      "size": 7.0,
+      "text": "385.00"
+     },
+     {
+      "abs_pt": 31.33,
+      "dy": 31.33,
+      "size": 7.0,
+      "text": "1,46,300.00"
+     },
+     {
+      "abs_pt": 30.58,
+      "dy": 30.58,
+      "size": 7.0,
+      "text": "21"
+     },
+     {
+      "abs_pt": 30.58,
+      "dy": 30.58,
+      "size": 7.0,
+      "text": "Internal road, 3 m wide, with 100 mm WMM"
+     },
+     {
+      "abs_pt": 30.58,
+      "dy": 30.58,
+      "size": 7.0,
+      "text": "640"
+     },
+     {
+      "abs_pt": 30.58,
+      "dy": 30.58,
+      "size": 7.0,
+      "text": "1,420.00"
+     },
+     {
+      "abs_pt": 30.58,
+      "dy": 30.58,
+      "size": 7.0,
+      "text": "9,08,800.00"
+     },
+     {
+      "abs_pt": 29.83,
+      "dy": 29.83,
+      "size": 7.0,
+      "text": "20"
+     },
+     {
+      "abs_pt": 29.83,
+      "dy": 29.83,
+      "size": 7.0,
+      "text": "Providing and fixing 5 kVA diesel genera"
+     },
+     {
+      "abs_pt": 29.83,
+      "dy": 29.83,
+      "size": 7.0,
+      "text": "Nos"
+     },
+     {
+      "abs_pt": 29.83,
+      "dy": 29.83,
+      "size": 7.0,
+      "text": "1"
+     },
+     {
+      "abs_pt": 29.83,
+      "dy": 29.83,
+      "size": 7.0,
+      "text": "4,25,000.00"
+     },
+     {
+      "abs_pt": 29.83,
+      "dy": 29.83,
+      "size": 7.0,
+      "text": "4,25,000.00"
+     },
+     {
+      "abs_pt": 29.33,
+      "dy": 29.33,
+      "size": 7.0,
+      "text": "19"
+     },
+     {
+      "abs_pt": 29.33,
+      "dy": 29.33,
+      "size": 7.0,
+      "text": "Internal electrification with FR copper "
+     },
+     {
+      "abs_pt": 29.33,
+      "dy": 29.33,
+      "size": 7.0,
+      "text": "1,460"
+     },
+     {
+      "abs_pt": 29.33,
+      "dy": 29.33,
+      "size": 7.0,
+      "text": "685.00"
+     },
+     {
+      "abs_pt": 29.33,
+      "dy": 29.33,
+      "size": 7.0,
+      "text": "10,00,100.00"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 7.0,
+      "text": "18"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 7.0,
+      "text": "Sewage line with 110 mm PVC pipe, includ"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 7.0,
+      "text": "Rmt"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 7.0,
+      "text": "320"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 7.0,
+      "text": "1,245.00"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 7.0,
+      "text": "3,98,400.00"
+     },
+     {
+      "abs_pt": 28.08,
+      "dy": 28.08,
+      "size": 7.0,
+      "text": "17"
+     },
+     {
+      "abs_pt": 28.08,
+      "dy": 28.08,
+      "size": 7.0,
+      "text": "Underground water tank, 20,000 litre, RC"
+     },
+     {
+      "abs_pt": 28.08,
+      "dy": 28.08,
+      "size": 7.0,
+      "text": "Nos"
+     }
+    ]
    }
-  ],
-  "n_out": 151,
-  "out_runs": [
-   {
-    "abs_pt": 270.53,
-    "dy": 270.53,
-    "size": 7.0,
-    "text": "Sqm"
-   },
-   {
-    "abs_pt": 150.88,
-    "dy": 150.88,
-    "size": 7.0,
-    "text": "Cu.m"
-   },
-   {
-    "abs_pt": 101.81,
-    "dy": -101.81,
-    "size": 6.4,
-    "text": "Tender PWD/2026/114  \u00b7  Bill of quantiti"
-   },
-   {
-    "abs_pt": 101.81,
-    "dy": -101.81,
-    "size": 6.4,
-    "text": "Page 1 of 1"
-   },
-   {
-    "abs_pt": 33.08,
-    "dy": 33.08,
-    "size": 7.0,
-    "text": "Grand total"
-   },
-   {
-    "abs_pt": 33.08,
-    "dy": 33.08,
-    "size": 7.0,
-    "text": "2,38,30,760.80"
-   },
-   {
-    "abs_pt": 32.58,
-    "dy": 32.58,
-    "size": 7.0,
-    "text": "GST at 18 per cent"
-   },
-   {
-    "abs_pt": 32.58,
-    "dy": 32.58,
-    "size": 7.0,
-    "text": "36,35,200.80"
-   },
-   {
-    "abs_pt": 31.83,
-    "dy": 31.83,
-    "size": 7.0,
-    "text": "Sub-total"
-   },
-   {
-    "abs_pt": 31.83,
-    "dy": 31.83,
-    "size": 7.0,
-    "text": "2,01,95,560.00"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.0,
-    "text": "22"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.0,
-    "text": "Landscaping and turfing, including 60 mm"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.0,
-    "text": "380"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.0,
-    "text": "385.00"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.0,
-    "text": "1,46,300.00"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "21"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "Internal road, 3 m wide, with 100 mm WMM"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "640"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "1,420.00"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "9,08,800.00"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 7.0,
-    "text": "20"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 7.0,
-    "text": "Providing and fixing 5 kVA diesel genera"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 7.0,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 7.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 7.0,
-    "text": "4,25,000.00"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 7.0,
-    "text": "4,25,000.00"
-   },
-   {
-    "abs_pt": 29.33,
-    "dy": 29.33,
-    "size": 7.0,
-    "text": "19"
-   },
-   {
-    "abs_pt": 29.33,
-    "dy": 29.33,
-    "size": 7.0,
-    "text": "Internal electrification with FR copper "
-   },
-   {
-    "abs_pt": 29.33,
-    "dy": 29.33,
-    "size": 7.0,
-    "text": "1,460"
-   },
-   {
-    "abs_pt": 29.33,
-    "dy": 29.33,
-    "size": 7.0,
-    "text": "685.00"
-   },
-   {
-    "abs_pt": 29.33,
-    "dy": 29.33,
-    "size": 7.0,
-    "text": "10,00,100.00"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 7.0,
-    "text": "18"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 7.0,
-    "text": "Sewage line with 110 mm PVC pipe, includ"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 7.0,
-    "text": "Rmt"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 7.0,
-    "text": "320"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 7.0,
-    "text": "1,245.00"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 7.0,
-    "text": "3,98,400.00"
-   },
-   {
-    "abs_pt": 28.08,
-    "dy": 28.08,
-    "size": 7.0,
-    "text": "17"
-   },
-   {
-    "abs_pt": 28.08,
-    "dy": 28.08,
-    "size": 7.0,
-    "text": "Underground water tank, 20,000 litre, RC"
-   },
-   {
-    "abs_pt": 28.08,
-    "dy": 28.08,
-    "size": 7.0,
-    "text": "Nos"
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 19.1,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 144,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.4,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 1647,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 144,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.4,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "boq-tender-bill-of-quantities",
+ "source_file": "/scratch/work/p2w/corpus/boq-tender-bill-of-quantities.pdf",
+ "render_file": "/scratch/work/renders-new/boq-tender-bill-of-quantities.pdf"
 }

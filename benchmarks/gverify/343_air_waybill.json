@@ -1,8 +1,6 @@
 {
- "name": "343_air_waybill",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T18:07:25",
+ "source": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
+ "render": "google",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -11,239 +9,478 @@
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 35.2,
-  "worst_dy": 70.4,
-  "med_dx": -0.4,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 38,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 38,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 46,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 9,
+   "render": 9,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 10185,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 39,
+   "render": 38,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 35.2,
+    "worst_dy": 70.4,
+    "med_dx": -0.4,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 38,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 38,
+      "n_out": 35,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 70.39,
+      "worst_over_tolerance": 32.29
+     }
+    ],
     "n_out": 35,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 70.39,
-    "worst_over_tolerance": 32.29
+    "out_runs": [
+     {
+      "abs_pt": 70.39,
+      "dy": 70.39,
+      "size": 7.5,
+      "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
+     },
+     {
+      "abs_pt": 70.07,
+      "dy": 70.07,
+      "size": 6.2,
+      "text": "It is agreed that the goods described he"
+     },
+     {
+      "abs_pt": 69.85,
+      "dy": 69.85,
+      "size": 6.2,
+      "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
+     },
+     {
+      "abs_pt": 69.01,
+      "dy": 69.01,
+      "size": 6.5,
+      "text": "Executed at BOM on 18-03-2024"
+     },
+     {
+      "abs_pt": 66.26,
+      "dy": 66.26,
+      "size": 7.5,
+      "text": "12"
+     },
+     {
+      "abs_pt": 66.26,
+      "dy": 66.26,
+      "size": 7.5,
+      "text": "C"
+     },
+     {
+      "abs_pt": 66.26,
+      "dy": 66.26,
+      "size": 7.5,
+      "text": "1,144.0"
+     },
+     {
+      "abs_pt": 66.26,
+      "dy": 66.26,
+      "size": 7.5,
+      "text": "182.50"
+     },
+     {
+      "abs_pt": 66.26,
+      "dy": 66.26,
+      "size": 7.5,
+      "text": "2,08,780.00"
+     },
+     {
+      "abs_pt": 63.05,
+      "dy": 63.05,
+      "size": 7.5,
+      "text": "Pieces"
+     },
+     {
+      "abs_pt": 63.05,
+      "dy": 63.05,
+      "size": 7.5,
+      "text": "Gross weight"
+     },
+     {
+      "abs_pt": 63.05,
+      "dy": 63.05,
+      "size": 7.5,
+      "text": "Rate class"
+     },
+     {
+      "abs_pt": 63.05,
+      "dy": 63.05,
+      "size": 7.5,
+      "text": "Chargeable wt"
+     },
+     {
+      "abs_pt": 63.05,
+      "dy": 63.05,
+      "size": 7.5,
+      "text": "Rate"
+     },
+     {
+      "abs_pt": 63.05,
+      "dy": 63.05,
+      "size": 7.5,
+      "text": "Charge"
+     },
+     {
+      "abs_pt": 35.61,
+      "dy": 35.61,
+      "size": 5.5,
+      "text": "Declared value"
+     },
+     {
+      "abs_pt": 35.61,
+      "dy": 35.61,
+      "size": 5.5,
+      "text": "Handling information"
+     },
+     {
+      "abs_pt": 35.25,
+      "dy": 35.25,
+      "size": 9.0,
+      "text": "BOM"
+     },
+     {
+      "abs_pt": 35.25,
+      "dy": 35.25,
+      "size": 9.0,
+      "text": "CMB"
+     },
+     {
+      "abs_pt": 35.25,
+      "dy": 35.25,
+      "size": 8.0,
+      "text": "INR"
+     },
+     {
+      "abs_pt": 35.25,
+      "dy": 35.25,
+      "size": 8.0,
+      "text": "42,00,000"
+     },
+     {
+      "abs_pt": 35.25,
+      "dy": 35.25,
+      "size": 6.5,
+      "text": "PRIORITY CARGO - KEEP DRY"
+     },
+     {
+      "abs_pt": 32.22,
+      "dy": 32.22,
+      "size": 5.5,
+      "text": "Airport of departure"
+     },
+     {
+      "abs_pt": 32.22,
+      "dy": 32.22,
+      "size": 5.5,
+      "text": "Airport of destination"
+     },
+     {
+      "abs_pt": 32.22,
+      "dy": 32.22,
+      "size": 5.5,
+      "text": "Currency"
+     },
+     {
+      "abs_pt": 26.54,
+      "dy": 26.54,
+      "size": 6.5,
+      "text": "SHREEJI AIR CARGO, BOM"
+     },
+     {
+      "abs_pt": 26.54,
+      "dy": 26.54,
+      "size": 6.5,
+      "text": "ACC-447112"
+     },
+     {
+      "abs_pt": 20.87,
+      "dy": 20.87,
+      "size": 5.5,
+      "text": "Issuing carrier's agent"
+     },
+     {
+      "abs_pt": 20.87,
+      "dy": 20.87,
+      "size": 5.5,
+      "text": "Account no."
+     },
+     {
+      "abs_pt": 15.24,
+      "dy": 15.24,
+      "size": 6.5,
+      "text": "SHREEJI LOGISTICS PVT LTD, Plot 14, Chak"
+     },
+     {
+      "abs_pt": 15.24,
+      "dy": 15.24,
+      "size": 6.5,
+      "text": "MERIDIAN CONSULTING PVT LTD, 14 Residenc"
+     },
+     {
+      "abs_pt": 9.56,
+      "dy": 9.56,
+      "size": 5.5,
+      "text": "Shipper's name and address"
+     },
+     {
+      "abs_pt": 9.56,
+      "dy": 9.56,
+      "size": 5.5,
+      "text": "Consignee's name and address"
+     },
+     {
+      "abs_pt": 2.98,
+      "dy": 2.98,
+      "size": 6.0,
+      "text": "Member of IATA  |  AWB issued by"
+     },
+     {
+      "abs_pt": 2.98,
+      "dy": 2.98,
+      "size": 6.0,
+      "text": "Air Waybill No."
+     }
+    ]
    }
-  ],
-  "n_out": 35,
-  "out_runs": [
-   {
-    "abs_pt": 70.39,
-    "dy": 70.39,
-    "size": 7.5,
-    "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
-   },
-   {
-    "abs_pt": 70.07,
-    "dy": 70.07,
-    "size": 6.2,
-    "text": "It is agreed that the goods described he"
-   },
-   {
-    "abs_pt": 69.85,
-    "dy": 69.85,
-    "size": 6.2,
-    "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
-   },
-   {
-    "abs_pt": 69.01,
-    "dy": 69.01,
-    "size": 6.5,
-    "text": "Executed at BOM on 18-03-2024"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "12"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "C"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "1,144.0"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "182.50"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "2,08,780.00"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
-    "size": 7.5,
-    "text": "Pieces"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
-    "size": 7.5,
-    "text": "Gross weight"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
-    "size": 7.5,
-    "text": "Rate class"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
-    "size": 7.5,
-    "text": "Chargeable wt"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
-    "size": 7.5,
-    "text": "Rate"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
-    "size": 7.5,
-    "text": "Charge"
-   },
-   {
-    "abs_pt": 35.61,
-    "dy": 35.61,
-    "size": 5.5,
-    "text": "Declared value"
-   },
-   {
-    "abs_pt": 35.61,
-    "dy": 35.61,
-    "size": 5.5,
-    "text": "Handling information"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 9.0,
-    "text": "BOM"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 9.0,
-    "text": "CMB"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 8.0,
-    "text": "INR"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 8.0,
-    "text": "42,00,000"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.5,
-    "text": "PRIORITY CARGO - KEEP DRY"
-   },
-   {
-    "abs_pt": 32.22,
-    "dy": 32.22,
-    "size": 5.5,
-    "text": "Airport of departure"
-   },
-   {
-    "abs_pt": 32.22,
-    "dy": 32.22,
-    "size": 5.5,
-    "text": "Airport of destination"
-   },
-   {
-    "abs_pt": 32.22,
-    "dy": 32.22,
-    "size": 5.5,
-    "text": "Currency"
-   },
-   {
-    "abs_pt": 26.54,
-    "dy": 26.54,
-    "size": 6.5,
-    "text": "SHREEJI AIR CARGO, BOM"
-   },
-   {
-    "abs_pt": 26.54,
-    "dy": 26.54,
-    "size": 6.5,
-    "text": "ACC-447112"
-   },
-   {
-    "abs_pt": 20.87,
-    "dy": 20.87,
-    "size": 5.5,
-    "text": "Issuing carrier's agent"
-   },
-   {
-    "abs_pt": 20.87,
-    "dy": 20.87,
-    "size": 5.5,
-    "text": "Account no."
-   },
-   {
-    "abs_pt": 15.24,
-    "dy": 15.24,
-    "size": 6.5,
-    "text": "SHREEJI LOGISTICS PVT LTD, Plot 14, Chak"
-   },
-   {
-    "abs_pt": 15.24,
-    "dy": 15.24,
-    "size": 6.5,
-    "text": "MERIDIAN CONSULTING PVT LTD, 14 Residenc"
-   },
-   {
-    "abs_pt": 9.56,
-    "dy": 9.56,
-    "size": 5.5,
-    "text": "Shipper's name and address"
-   },
-   {
-    "abs_pt": 9.56,
-    "dy": 9.56,
-    "size": 5.5,
-    "text": "Consignee's name and address"
-   },
-   {
-    "abs_pt": 2.98,
-    "dy": 2.98,
-    "size": 6.0,
-    "text": "Member of IATA  |  AWB issued by"
-   },
-   {
-    "abs_pt": 2.98,
-    "dy": 2.98,
-    "size": 6.0,
-    "text": "Air Waybill No."
+  },
+  "23_line_pitch": {
+   "source": 14.0,
+   "render": 14.7,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 31,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 46,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 1,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 9,
+   "render": 9,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 98,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 548107,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 39,
+   "render": 7,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "343_air_waybill",
+ "source_file": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
+ "render_file": "/scratch/work/renders-new/343_air_waybill.pdf"
 }

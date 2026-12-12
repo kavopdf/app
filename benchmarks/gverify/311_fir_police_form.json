@@ -1,8 +1,6 @@
 {
- "name": "311_fir_police_form",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:17:23",
+ "source": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
+ "render": "google",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -12,269 +10,533 @@
   "45_char_accuracy",
   "60_text_column_right_edge"
  ],
- "displacement": {
-  "med_dy": 76.6,
-  "worst_dy": 164.4,
-  "med_dx": 0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 67,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 67,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 176,
+   "ok": false
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 65,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 4,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 8288,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 72,
+   "render": 67,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 76.6,
+    "worst_dy": 164.4,
+    "med_dx": 0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 67,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 67,
+      "n_out": 67,
+      "budget": 4,
+      "every_run_out": true,
+      "worst_pt": 164.41,
+      "worst_over_tolerance": 72.27
+     }
+    ],
     "n_out": 67,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 164.41,
-    "worst_over_tolerance": 72.27
+    "out_runs": [
+     {
+      "abs_pt": 164.41,
+      "dy": 164.41,
+      "size": 6.5,
+      "text": "Signature / thumb impression of informan"
+     },
+     {
+      "abs_pt": 156.4,
+      "dy": 156.4,
+      "size": 8.0,
+      "text": "available for the period."
+     },
+     {
+      "abs_pt": 147.35,
+      "dy": 147.35,
+      "size": 8.0,
+      "text": "morning he found the shutter lock broken"
+     },
+     {
+      "abs_pt": 138.3,
+      "dy": 138.3,
+      "size": 8.0,
+      "text": "The complainant states that on 17/03/202"
+     },
+     {
+      "abs_pt": 129.49,
+      "dy": 129.49,
+      "size": 8.0,
+      "text": "7. Brief facts of the case"
+     },
+     {
+      "abs_pt": 124.83,
+      "dy": 124.83,
+      "size": 7.5,
+      "text": "3"
+     },
+     {
+      "abs_pt": 124.83,
+      "dy": 124.83,
+      "size": 7.5,
+      "text": "Cash"
+     },
+     {
+      "abs_pt": 124.83,
+      "dy": 124.83,
+      "size": 7.5,
+      "text": "-"
+     },
+     {
+      "abs_pt": 124.83,
+      "dy": 124.83,
+      "size": 7.5,
+      "text": "-"
+     },
+     {
+      "abs_pt": 124.83,
+      "dy": 124.83,
+      "size": 7.5,
+      "text": "12,500"
+     },
+     {
+      "abs_pt": 120.61,
+      "dy": 120.61,
+      "size": 7.5,
+      "text": "2"
+     },
+     {
+      "abs_pt": 120.61,
+      "dy": 120.61,
+      "size": 7.5,
+      "text": "Mobile phone"
+     },
+     {
+      "abs_pt": 120.61,
+      "dy": 120.61,
+      "size": 7.5,
+      "text": "Samsung S23"
+     },
+     {
+      "abs_pt": 120.61,
+      "dy": 120.61,
+      "size": 7.5,
+      "text": "IMEI 351234567890123"
+     },
+     {
+      "abs_pt": 120.61,
+      "dy": 120.61,
+      "size": 7.5,
+      "text": "62,000"
+     },
+     {
+      "abs_pt": 116.4,
+      "dy": 116.4,
+      "size": 7.5,
+      "text": "1"
+     },
+     {
+      "abs_pt": 116.4,
+      "dy": 116.4,
+      "size": 7.5,
+      "text": "Laptop"
+     },
+     {
+      "abs_pt": 116.4,
+      "dy": 116.4,
+      "size": 7.5,
+      "text": "Dell Latitude 5440"
+     },
+     {
+      "abs_pt": 116.4,
+      "dy": 116.4,
+      "size": 7.5,
+      "text": "SN-4471A91B"
+     },
+     {
+      "abs_pt": 116.4,
+      "dy": 116.4,
+      "size": 7.5,
+      "text": "78,000"
+     },
+     {
+      "abs_pt": 112.18,
+      "dy": 112.18,
+      "size": 7.5,
+      "text": "Sr."
+     },
+     {
+      "abs_pt": 112.18,
+      "dy": 112.18,
+      "size": 7.5,
+      "text": "Description"
+     },
+     {
+      "abs_pt": 112.18,
+      "dy": 112.18,
+      "size": 7.5,
+      "text": "Make / Model"
+     },
+     {
+      "abs_pt": 112.18,
+      "dy": 112.18,
+      "size": 7.5,
+      "text": "Serial / IMEI"
+     },
+     {
+      "abs_pt": 112.18,
+      "dy": 112.18,
+      "size": 7.5,
+      "text": "Value (INR)"
+     },
+     {
+      "abs_pt": 98.84,
+      "dy": 98.84,
+      "size": 8.0,
+      "text": "6. Details of property stolen"
+     },
+     {
+      "abs_pt": 94.18,
+      "dy": 94.18,
+      "size": 7.5,
+      "text": "ID document"
+     },
+     {
+      "abs_pt": 94.18,
+      "dy": 94.18,
+      "size": 7.5,
+      "text": "Aadhaar ending 4471"
+     },
+     {
+      "abs_pt": 94.18,
+      "dy": 94.18,
+      "size": 7.5,
+      "text": "Passport No."
+     },
+     {
+      "abs_pt": 94.18,
+      "dy": 94.18,
+      "size": 7.5,
+      "text": "-"
+     },
+     {
+      "abs_pt": 80.85,
+      "dy": 80.85,
+      "size": 7.5,
+      "text": "Address"
+     },
+     {
+      "abs_pt": 80.85,
+      "dy": 80.85,
+      "size": 7.5,
+      "text": "+91 98450 11223"
+     },
+     {
+      "abs_pt": 76.63,
+      "dy": 76.63,
+      "size": 7.5,
+      "text": "Occupation"
+     },
+     {
+      "abs_pt": 76.63,
+      "dy": 76.63,
+      "size": 7.5,
+      "text": "Godown supervisor"
+     },
+     {
+      "abs_pt": 76.63,
+      "dy": 76.63,
+      "size": 7.5,
+      "text": "Caste / Religion"
+     },
+     {
+      "abs_pt": 76.63,
+      "dy": 76.63,
+      "size": 7.5,
+      "text": "General / Hindu"
+     },
+     {
+      "abs_pt": 72.42,
+      "dy": 72.42,
+      "size": 7.5,
+      "text": "Date / Year of birth"
+     },
+     {
+      "abs_pt": 72.42,
+      "dy": 72.42,
+      "size": 7.5,
+      "text": "14-08-1982"
+     },
+     {
+      "abs_pt": 72.42,
+      "dy": 72.42,
+      "size": 7.5,
+      "text": "Nationality"
+     },
+     {
+      "abs_pt": 72.42,
+      "dy": 72.42,
+      "size": 7.5,
+      "text": "Indian"
+     }
+    ]
    }
-  ],
-  "n_out": 67,
-  "out_runs": [
-   {
-    "abs_pt": 164.41,
-    "dy": 164.41,
-    "size": 6.5,
-    "text": "Signature / thumb impression of informan"
-   },
-   {
-    "abs_pt": 156.4,
-    "dy": 156.4,
-    "size": 8.0,
-    "text": "available for the period."
-   },
-   {
-    "abs_pt": 147.35,
-    "dy": 147.35,
-    "size": 8.0,
-    "text": "morning he found the shutter lock broken"
-   },
-   {
-    "abs_pt": 138.3,
-    "dy": 138.3,
-    "size": 8.0,
-    "text": "The complainant states that on 17/03/202"
-   },
-   {
-    "abs_pt": 129.49,
-    "dy": 129.49,
-    "size": 8.0,
-    "text": "7. Brief facts of the case"
-   },
-   {
-    "abs_pt": 124.83,
-    "dy": 124.83,
-    "size": 7.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 124.83,
-    "dy": 124.83,
-    "size": 7.5,
-    "text": "Cash"
-   },
-   {
-    "abs_pt": 124.83,
-    "dy": 124.83,
-    "size": 7.5,
-    "text": "-"
-   },
-   {
-    "abs_pt": 124.83,
-    "dy": 124.83,
-    "size": 7.5,
-    "text": "-"
-   },
-   {
-    "abs_pt": 124.83,
-    "dy": 124.83,
-    "size": 7.5,
-    "text": "12,500"
-   },
-   {
-    "abs_pt": 120.61,
-    "dy": 120.61,
-    "size": 7.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 120.61,
-    "dy": 120.61,
-    "size": 7.5,
-    "text": "Mobile phone"
-   },
-   {
-    "abs_pt": 120.61,
-    "dy": 120.61,
-    "size": 7.5,
-    "text": "Samsung S23"
-   },
-   {
-    "abs_pt": 120.61,
-    "dy": 120.61,
-    "size": 7.5,
-    "text": "IMEI 351234567890123"
-   },
-   {
-    "abs_pt": 120.61,
-    "dy": 120.61,
-    "size": 7.5,
-    "text": "62,000"
-   },
-   {
-    "abs_pt": 116.4,
-    "dy": 116.4,
-    "size": 7.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 116.4,
-    "dy": 116.4,
-    "size": 7.5,
-    "text": "Laptop"
-   },
-   {
-    "abs_pt": 116.4,
-    "dy": 116.4,
-    "size": 7.5,
-    "text": "Dell Latitude 5440"
-   },
-   {
-    "abs_pt": 116.4,
-    "dy": 116.4,
-    "size": 7.5,
-    "text": "SN-4471A91B"
-   },
-   {
-    "abs_pt": 116.4,
-    "dy": 116.4,
-    "size": 7.5,
-    "text": "78,000"
-   },
-   {
-    "abs_pt": 112.18,
-    "dy": 112.18,
-    "size": 7.5,
-    "text": "Sr."
-   },
-   {
-    "abs_pt": 112.18,
-    "dy": 112.18,
-    "size": 7.5,
-    "text": "Description"
-   },
-   {
-    "abs_pt": 112.18,
-    "dy": 112.18,
-    "size": 7.5,
-    "text": "Make / Model"
-   },
-   {
-    "abs_pt": 112.18,
-    "dy": 112.18,
-    "size": 7.5,
-    "text": "Serial / IMEI"
-   },
-   {
-    "abs_pt": 112.18,
-    "dy": 112.18,
-    "size": 7.5,
-    "text": "Value (INR)"
-   },
-   {
-    "abs_pt": 98.84,
-    "dy": 98.84,
-    "size": 8.0,
-    "text": "6. Details of property stolen"
-   },
-   {
-    "abs_pt": 94.18,
-    "dy": 94.18,
-    "size": 7.5,
-    "text": "ID document"
-   },
-   {
-    "abs_pt": 94.18,
-    "dy": 94.18,
-    "size": 7.5,
-    "text": "Aadhaar ending 4471"
-   },
-   {
-    "abs_pt": 94.18,
-    "dy": 94.18,
-    "size": 7.5,
-    "text": "Passport No."
-   },
-   {
-    "abs_pt": 94.18,
-    "dy": 94.18,
-    "size": 7.5,
-    "text": "-"
-   },
-   {
-    "abs_pt": 80.85,
-    "dy": 80.85,
-    "size": 7.5,
-    "text": "Address"
-   },
-   {
-    "abs_pt": 80.85,
-    "dy": 80.85,
-    "size": 7.5,
-    "text": "+91 98450 11223"
-   },
-   {
-    "abs_pt": 76.63,
-    "dy": 76.63,
-    "size": 7.5,
-    "text": "Occupation"
-   },
-   {
-    "abs_pt": 76.63,
-    "dy": 76.63,
-    "size": 7.5,
-    "text": "Godown supervisor"
-   },
-   {
-    "abs_pt": 76.63,
-    "dy": 76.63,
-    "size": 7.5,
-    "text": "Caste / Religion"
-   },
-   {
-    "abs_pt": 76.63,
-    "dy": 76.63,
-    "size": 7.5,
-    "text": "General / Hindu"
-   },
-   {
-    "abs_pt": 72.42,
-    "dy": 72.42,
-    "size": 7.5,
-    "text": "Date / Year of birth"
-   },
-   {
-    "abs_pt": 72.42,
-    "dy": 72.42,
-    "size": 7.5,
-    "text": "14-08-1982"
-   },
-   {
-    "abs_pt": 72.42,
-    "dy": 72.42,
-    "size": 7.5,
-    "text": "Nationality"
-   },
-   {
-    "abs_pt": 72.42,
-    "dy": 72.42,
-    "size": 7.5,
-    "text": "Indian"
+  },
+  "23_line_pitch": {
+   "source": 16.0,
+   "render": 20.2,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 57,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 7,
+   "render": 6,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 65,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 8,
+   "render": 8,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 85,
+   "ok": false
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 136817,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 61,
+   "render": 4,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 1,
+   "ok": false
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 3,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "311_fir_police_form",
+ "source_file": "/scratch/work/p2w/corpus/311_fir_police_form.pdf",
+ "render_file": "/scratch/work/renders-new/311_fir_police_form.pdf"
 }

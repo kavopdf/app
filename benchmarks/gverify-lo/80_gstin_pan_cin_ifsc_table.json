@@ -1,13 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
-  "render": "/scratch/tmp/lo-one-2qqt6bho/80_gstin_pan_cin_ifsc_table.pdf",
-  "passed": 40,
+  "render": "/scratch/tmp/lo-one-k_mz2tzj/80_gstin_pan_cin_ifsc_table.pdf",
+  "passed": 41,
   "total": 42,
   "failed": [
-    "18_displacement",
-    "59_shape_anchor"
+    "18_displacement"
   ],
-  "engine": "fd52b32025558764",
+  "engine": "73963ce9cfcf57b9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +54,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -1.0,
+        "med_dy": 0.1,
         "worst_dy": 3.8,
         "med_dx": 0.1,
         "bad_pages": [
@@ -66,201 +65,51 @@
           {
             "page": 1,
             "runs": 68,
-            "n_out": 30,
+            "n_out": 5,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 3.79,
-            "worst_over_tolerance": 1.51
+            "worst_pt": 3.81,
+            "worst_over_tolerance": 1.21
           }
         ],
-        "n_out": 30,
+        "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 3.79,
-            "dy": -3.79,
+            "abs_pt": 3.81,
+            "dy": 3.81,
             "size": 9.0,
-            "text": "U51909KA2011PTC088412"
+            "text": "1."
           },
           {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "CIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "GSTIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
+            "abs_pt": 3.31,
+            "dy": 3.31,
             "size": 9.0,
-            "text": "33AABCS1123R1Z4"
+            "text": "2."
           },
           {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "IFSC"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
+            "abs_pt": 3.31,
+            "dy": 3.31,
             "size": 9.0,
-            "text": "NUCB0000189"
+            "text": "3."
           },
           {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "GSTIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
+            "abs_pt": 3.31,
+            "dy": 3.31,
             "size": 9.0,
-            "text": "29AABCS4821K1Z6"
+            "text": "5."
           },
           {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "CIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
+            "abs_pt": 3.31,
+            "dy": 3.31,
             "size": 9.0,
-            "text": "U27240KA2009PTC041882"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "IFSC"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "HDFC0000512"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "GSTIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "33AAECK9921M1ZP"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "CIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "\u2014"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "IFSC"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "NUCB0000189"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "GSTIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "29AAGFA7712L1ZR"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "CIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "\u2014"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "IFSC"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "HDFC0000512"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "CIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "\u2014"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "GSTIN"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "29AACFB2214J1ZM"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 7.0,
-            "text": "IFSC"
-          },
-          {
-            "abs_pt": 3.69,
-            "dy": -3.69,
-            "size": 9.0,
-            "text": "ICIC0000441"
+            "text": "4."
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 14.0,
-      "render": 16.7,
+      "render": 15.5,
       "ok": true
     },
     "25_invisible_text": {
@@ -426,8 +275,8 @@
     },
     "59_shape_anchor": {
       "source": 65,
-      "render": 25,
-      "ok": false
+      "render": 55,
+      "ok": true
     },
     "60_text_column_right_edge": {
       "source": 0,
@@ -450,5 +299,5 @@
   },
   "document": "80_gstin_pan_cin_ifsc_table",
   "source_file": "/scratch/work/p2w/corpus/80_gstin_pan_cin_ifsc_table.pdf",
-  "render_file": "/scratch/tmp/lo-one-2qqt6bho/80_gstin_pan_cin_ifsc_table.pdf"
+  "render_file": "/scratch/tmp/lo-one-k_mz2tzj/80_gstin_pan_cin_ifsc_table.pdf"
 }

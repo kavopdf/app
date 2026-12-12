@@ -1,8 +1,6 @@
 {
- "name": "392_statistical_console_output",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T18:08:55",
+ "source": "/scratch/work/p2w/corpus/392_statistical_console_output.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,149 +8,394 @@
   "23_line_pitch",
   "47_margins"
  ],
- "displacement": {
-  "med_dy": 81.0,
-  "worst_dy": 159.6,
-  "med_dx": -0.6,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 20,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 20,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 0,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 22,
+   "render": 20,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 81.0,
+    "worst_dy": 159.6,
+    "med_dx": -0.6,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 20,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 20,
+      "n_out": 20,
+      "budget": 2,
+      "every_run_out": true,
+      "worst_pt": 159.62,
+      "worst_over_tolerance": 65.68
+     }
+    ],
     "n_out": 20,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 159.62,
-    "worst_over_tolerance": 65.68
+    "out_runs": [
+     {
+      "abs_pt": 159.62,
+      "dy": 159.62,
+      "size": 7.0,
+      "text": "Note: standard errors are heteroskedasti"
+     },
+     {
+      "abs_pt": 151.72,
+      "dy": 151.72,
+      "size": 6.6,
+      "text": "F-statistic: 228.4 on 4 and 172 DF,  p-v"
+     },
+     {
+      "abs_pt": 136.82,
+      "dy": 136.82,
+      "size": 6.6,
+      "text": "Residual standard error: 62.41 on 172 de"
+     },
+     {
+      "abs_pt": 129.37,
+      "dy": 129.37,
+      "size": 6.6,
+      "text": "Signif. codes:  0 '***' 0.001 '**' 0.01 "
+     },
+     {
+      "abs_pt": 121.92,
+      "dy": 121.92,
+      "size": 6.6,
+      "text": "---"
+     },
+     {
+      "abs_pt": 114.47,
+      "dy": 114.47,
+      "size": 6.6,
+      "text": "factor(hub)Gurugram 18.7712    10.4410  "
+     },
+     {
+      "abs_pt": 107.02,
+      "dy": 107.02,
+      "size": 6.6,
+      "text": "factor(hub)Chennai -24.1184     9.8821  "
+     },
+     {
+      "abs_pt": 99.57,
+      "dy": 99.57,
+      "size": 6.6,
+      "text": "utilisation         -1.8842     0.4118  "
+     },
+     {
+      "abs_pt": 92.12,
+      "dy": 92.12,
+      "size": 6.6,
+      "text": "pallets              0.0184     0.0021  "
+     },
+     {
+      "abs_pt": 84.68,
+      "dy": 84.68,
+      "size": 6.6,
+      "text": "(Intercept)        412.8842    38.1142  "
+     },
+     {
+      "abs_pt": 77.23,
+      "dy": 77.23,
+      "size": 6.6,
+      "text": "                    Estimate Std. Error "
+     },
+     {
+      "abs_pt": 69.78,
+      "dy": 69.78,
+      "size": 6.6,
+      "text": "Coefficients:"
+     },
+     {
+      "abs_pt": 62.33,
+      "dy": 62.33,
+      "size": 6.6,
+      "text": "-184.220  -42.115   -6.408   38.902  212"
+     },
+     {
+      "abs_pt": 54.88,
+      "dy": 54.88,
+      "size": 6.6,
+      "text": "     Min       1Q   Median       3Q     "
+     },
+     {
+      "abs_pt": 47.43,
+      "dy": 47.43,
+      "size": 6.6,
+      "text": "Residuals:"
+     },
+     {
+      "abs_pt": 39.98,
+      "dy": 39.98,
+      "size": 6.6,
+      "text": "lm(formula = cost ~ pallets + utilisatio"
+     },
+     {
+      "abs_pt": 32.53,
+      "dy": 32.53,
+      "size": 6.6,
+      "text": "Call:"
+     },
+     {
+      "abs_pt": 25.08,
+      "dy": 25.08,
+      "size": 6.6,
+      "text": "> summary(fit)"
+     },
+     {
+      "abs_pt": 17.63,
+      "dy": 17.63,
+      "size": 6.6,
+      "text": "> fit <- lm(cost ~ pallets + utilisation"
+     },
+     {
+      "abs_pt": 9.49,
+      "dy": 9.49,
+      "size": 10.0,
+      "text": "R console output - linear model of handl"
+     }
+    ]
    }
-  ],
-  "n_out": 20,
-  "out_runs": [
-   {
-    "abs_pt": 159.62,
-    "dy": 159.62,
-    "size": 7.0,
-    "text": "Note: standard errors are heteroskedasti"
-   },
-   {
-    "abs_pt": 151.72,
-    "dy": 151.72,
-    "size": 6.6,
-    "text": "F-statistic: 228.4 on 4 and 172 DF,  p-v"
-   },
-   {
-    "abs_pt": 136.82,
-    "dy": 136.82,
-    "size": 6.6,
-    "text": "Residual standard error: 62.41 on 172 de"
-   },
-   {
-    "abs_pt": 129.37,
-    "dy": 129.37,
-    "size": 6.6,
-    "text": "Signif. codes:  0 '***' 0.001 '**' 0.01 "
-   },
-   {
-    "abs_pt": 121.92,
-    "dy": 121.92,
-    "size": 6.6,
-    "text": "---"
-   },
-   {
-    "abs_pt": 114.47,
-    "dy": 114.47,
-    "size": 6.6,
-    "text": "factor(hub)Gurugram 18.7712    10.4410  "
-   },
-   {
-    "abs_pt": 107.02,
-    "dy": 107.02,
-    "size": 6.6,
-    "text": "factor(hub)Chennai -24.1184     9.8821  "
-   },
-   {
-    "abs_pt": 99.57,
-    "dy": 99.57,
-    "size": 6.6,
-    "text": "utilisation         -1.8842     0.4118  "
-   },
-   {
-    "abs_pt": 92.12,
-    "dy": 92.12,
-    "size": 6.6,
-    "text": "pallets              0.0184     0.0021  "
-   },
-   {
-    "abs_pt": 84.68,
-    "dy": 84.68,
-    "size": 6.6,
-    "text": "(Intercept)        412.8842    38.1142  "
-   },
-   {
-    "abs_pt": 77.23,
-    "dy": 77.23,
-    "size": 6.6,
-    "text": "                    Estimate Std. Error "
-   },
-   {
-    "abs_pt": 69.78,
-    "dy": 69.78,
-    "size": 6.6,
-    "text": "Coefficients:"
-   },
-   {
-    "abs_pt": 62.33,
-    "dy": 62.33,
-    "size": 6.6,
-    "text": "-184.220  -42.115   -6.408   38.902  212"
-   },
-   {
-    "abs_pt": 54.88,
-    "dy": 54.88,
-    "size": 6.6,
-    "text": "     Min       1Q   Median       3Q     "
-   },
-   {
-    "abs_pt": 47.43,
-    "dy": 47.43,
-    "size": 6.6,
-    "text": "Residuals:"
-   },
-   {
-    "abs_pt": 39.98,
-    "dy": 39.98,
-    "size": 6.6,
-    "text": "lm(formula = cost ~ pallets + utilisatio"
-   },
-   {
-    "abs_pt": 32.53,
-    "dy": 32.53,
-    "size": 6.6,
-    "text": "Call:"
-   },
-   {
-    "abs_pt": 25.08,
-    "dy": 25.08,
-    "size": 6.6,
-    "text": "> summary(fit)"
-   },
-   {
-    "abs_pt": 17.63,
-    "dy": 17.63,
-    "size": 6.6,
-    "text": "> fit <- lm(cost ~ pallets + utilisation"
-   },
-   {
-    "abs_pt": 9.49,
-    "dy": 9.49,
-    "size": 10.0,
-    "text": "R console output - linear model of handl"
+  },
+  "23_line_pitch": {
+   "source": 9.6,
+   "render": 17.1,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 95,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.2,
+   "render": 2,
+   "ok": false
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797011633"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 2,
+   "margin_bad": [],
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 2,
+     "worst_pt": 34.1
+    }
+   ]
+  }
+ },
+ "document": "392_statistical_console_output",
+ "source_file": "/scratch/work/p2w/corpus/392_statistical_console_output.pdf",
+ "render_file": "/scratch/work/renders-new/392_statistical_console_output.pdf"
 }

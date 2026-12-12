@@ -1,8 +1,6 @@
 {
- "name": "79_inr_indian_digit_grouping_table",
- "status": "ok",
- "rc": 1,
- "at": "2026-12-11T17:11:37",
+ "source": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
+ "render": "google",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -10,269 +8,508 @@
   "23_line_pitch",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 21.2,
-  "worst_dy": 65.8,
-  "med_dx": -0.1,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 47,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 47,
+ "engine": "73963ce9cfcf57b9",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 5,
+   "render": 5,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 3,
+   "render": 3,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 9680,
+   "render": 501560,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 49,
+   "render": 47,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": 21.2,
+    "worst_dy": 65.8,
+    "med_dx": -0.1,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 47,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 47,
+      "n_out": 40,
+      "budget": 3,
+      "every_run_out": false,
+      "worst_pt": 65.85,
+      "worst_over_tolerance": 22.4
+     }
+    ],
     "n_out": 40,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 65.85,
-    "worst_over_tolerance": 22.4
+    "out_runs": [
+     {
+      "abs_pt": 65.85,
+      "dy": 65.85,
+      "size": 8.4,
+      "text": "\u0000 6.40"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "Total"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "56"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "5,55,580"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "\u2014"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "\u0000 35,55,712.00"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "\u0000 4,26,685.44"
+     },
+     {
+      "abs_pt": 31.3,
+      "dy": 31.3,
+      "size": 8.4,
+      "text": "\u0000 39,82,397.44"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 9.0,
+      "text": "For SRI LAKSHMI FABRICS"
+     },
+     {
+      "abs_pt": 28.58,
+      "dy": 28.58,
+      "size": 9.0,
+      "text": "Verified: R. Sundaram"
+     },
+     {
+      "abs_pt": 27.39,
+      "dy": 27.39,
+      "size": 8.5,
+      "text": "Note the Indian digit grouping: 1,23,456"
+     },
+     {
+      "abs_pt": 27.37,
+      "dy": 27.37,
+      "size": 8.5,
+      "text": "Amount in words: Rupees Thirty Nine Lakh"
+     },
+     {
+      "abs_pt": 27.29,
+      "dy": 27.29,
+      "size": 9.0,
+      "text": "Bank details for remittance"
+     },
+     {
+      "abs_pt": 27.07,
+      "dy": 27.07,
+      "size": 8.8,
+      "text": "Nagar Urban Co-operative Bank, Basavanag"
+     },
+     {
+      "abs_pt": 26.74,
+      "dy": 26.74,
+      "size": 8.8,
+      "text": "A/c No. 0189 2210 4471   \u2022   IFSC NUCB00"
+     },
+     {
+      "abs_pt": 26.42,
+      "dy": 26.42,
+      "size": 8.8,
+      "text": "Please quote the invoice numbers in the "
+     },
+     {
+      "abs_pt": 25.85,
+      "dy": 25.85,
+      "size": 8.4,
+      "text": "June 2025"
+     },
+     {
+      "abs_pt": 25.85,
+      "dy": 25.85,
+      "size": 8.4,
+      "text": "16"
+     },
+     {
+      "abs_pt": 25.85,
+      "dy": 25.85,
+      "size": 8.4,
+      "text": "1,62,880"
+     },
+     {
+      "abs_pt": 25.85,
+      "dy": 25.85,
+      "size": 8.4,
+      "text": "\u0000 10,42,432.00"
+     },
+     {
+      "abs_pt": 25.85,
+      "dy": 25.85,
+      "size": 8.4,
+      "text": "\u0000 1,25,091.84"
+     },
+     {
+      "abs_pt": 25.85,
+      "dy": 25.85,
+      "size": 8.4,
+      "text": "\u0000 11,67,523.84"
+     },
+     {
+      "abs_pt": 21.16,
+      "dy": 21.16,
+      "size": 8.4,
+      "text": "May 2025"
+     },
+     {
+      "abs_pt": 21.16,
+      "dy": 21.16,
+      "size": 8.4,
+      "text": "22"
+     },
+     {
+      "abs_pt": 21.16,
+      "dy": 21.16,
+      "size": 8.4,
+      "text": "2,08,460"
+     },
+     {
+      "abs_pt": 21.16,
+      "dy": 21.16,
+      "size": 8.4,
+      "text": "\u0000 13,34,144.00"
+     },
+     {
+      "abs_pt": 21.16,
+      "dy": 21.16,
+      "size": 8.4,
+      "text": "\u0000 1,60,097.28"
+     },
+     {
+      "abs_pt": 21.16,
+      "dy": 21.16,
+      "size": 8.4,
+      "text": "\u0000 14,94,241.28"
+     },
+     {
+      "abs_pt": 16.46,
+      "dy": 16.46,
+      "size": 8.4,
+      "text": "April 2025"
+     },
+     {
+      "abs_pt": 16.46,
+      "dy": 16.46,
+      "size": 8.4,
+      "text": "18"
+     },
+     {
+      "abs_pt": 16.46,
+      "dy": 16.46,
+      "size": 8.4,
+      "text": "1,84,240"
+     },
+     {
+      "abs_pt": 16.46,
+      "dy": 16.46,
+      "size": 8.4,
+      "text": "\u0000 11,79,136.00"
+     },
+     {
+      "abs_pt": 16.46,
+      "dy": 16.46,
+      "size": 8.4,
+      "text": "\u0000 1,41,496.32"
+     },
+     {
+      "abs_pt": 16.46,
+      "dy": 16.46,
+      "size": 8.4,
+      "text": "\u0000 13,20,632.32"
+     },
+     {
+      "abs_pt": 11.79,
+      "dy": 11.79,
+      "size": 8.4,
+      "text": "Month"
+     },
+     {
+      "abs_pt": 11.79,
+      "dy": 11.79,
+      "size": 8.4,
+      "text": "Lots"
+     },
+     {
+      "abs_pt": 11.79,
+      "dy": 11.79,
+      "size": 8.4,
+      "text": "Amount"
+     },
+     {
+      "abs_pt": 11.79,
+      "dy": 11.79,
+      "size": 8.4,
+      "text": "GST @ 12%"
+     },
+     {
+      "abs_pt": 11.79,
+      "dy": 11.79,
+      "size": 8.4,
+      "text": "Invoice value"
+     },
+     {
+      "abs_pt": 3.54,
+      "dy": -3.54,
+      "size": 8.4,
+      "text": "\u0000 6.40"
+     }
+    ]
    }
-  ],
-  "n_out": 40,
-  "out_runs": [
-   {
-    "abs_pt": 65.85,
-    "dy": 65.85,
-    "size": 8.4,
-    "text": "\u0000 6.40"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "Total"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "56"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "5,55,580"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "\u2014"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "\u0000 35,55,712.00"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "\u0000 4,26,685.44"
-   },
-   {
-    "abs_pt": 31.3,
-    "dy": 31.3,
-    "size": 8.4,
-    "text": "\u0000 39,82,397.44"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 9.0,
-    "text": "For SRI LAKSHMI FABRICS"
-   },
-   {
-    "abs_pt": 28.58,
-    "dy": 28.58,
-    "size": 9.0,
-    "text": "Verified: R. Sundaram"
-   },
-   {
-    "abs_pt": 27.39,
-    "dy": 27.39,
-    "size": 8.5,
-    "text": "Note the Indian digit grouping: 1,23,456"
-   },
-   {
-    "abs_pt": 27.37,
-    "dy": 27.37,
-    "size": 8.5,
-    "text": "Amount in words: Rupees Thirty Nine Lakh"
-   },
-   {
-    "abs_pt": 27.29,
-    "dy": 27.29,
-    "size": 9.0,
-    "text": "Bank details for remittance"
-   },
-   {
-    "abs_pt": 27.07,
-    "dy": 27.07,
-    "size": 8.8,
-    "text": "Nagar Urban Co-operative Bank, Basavanag"
-   },
-   {
-    "abs_pt": 26.74,
-    "dy": 26.74,
-    "size": 8.8,
-    "text": "A/c No. 0189 2210 4471   \u2022   IFSC NUCB00"
-   },
-   {
-    "abs_pt": 26.42,
-    "dy": 26.42,
-    "size": 8.8,
-    "text": "Please quote the invoice numbers in the "
-   },
-   {
-    "abs_pt": 25.85,
-    "dy": 25.85,
-    "size": 8.4,
-    "text": "June 2025"
-   },
-   {
-    "abs_pt": 25.85,
-    "dy": 25.85,
-    "size": 8.4,
-    "text": "16"
-   },
-   {
-    "abs_pt": 25.85,
-    "dy": 25.85,
-    "size": 8.4,
-    "text": "1,62,880"
-   },
-   {
-    "abs_pt": 25.85,
-    "dy": 25.85,
-    "size": 8.4,
-    "text": "\u0000 10,42,432.00"
-   },
-   {
-    "abs_pt": 25.85,
-    "dy": 25.85,
-    "size": 8.4,
-    "text": "\u0000 1,25,091.84"
-   },
-   {
-    "abs_pt": 25.85,
-    "dy": 25.85,
-    "size": 8.4,
-    "text": "\u0000 11,67,523.84"
-   },
-   {
-    "abs_pt": 21.16,
-    "dy": 21.16,
-    "size": 8.4,
-    "text": "May 2025"
-   },
-   {
-    "abs_pt": 21.16,
-    "dy": 21.16,
-    "size": 8.4,
-    "text": "22"
-   },
-   {
-    "abs_pt": 21.16,
-    "dy": 21.16,
-    "size": 8.4,
-    "text": "2,08,460"
-   },
-   {
-    "abs_pt": 21.16,
-    "dy": 21.16,
-    "size": 8.4,
-    "text": "\u0000 13,34,144.00"
-   },
-   {
-    "abs_pt": 21.16,
-    "dy": 21.16,
-    "size": 8.4,
-    "text": "\u0000 1,60,097.28"
-   },
-   {
-    "abs_pt": 21.16,
-    "dy": 21.16,
-    "size": 8.4,
-    "text": "\u0000 14,94,241.28"
-   },
-   {
-    "abs_pt": 16.46,
-    "dy": 16.46,
-    "size": 8.4,
-    "text": "April 2025"
-   },
-   {
-    "abs_pt": 16.46,
-    "dy": 16.46,
-    "size": 8.4,
-    "text": "18"
-   },
-   {
-    "abs_pt": 16.46,
-    "dy": 16.46,
-    "size": 8.4,
-    "text": "1,84,240"
-   },
-   {
-    "abs_pt": 16.46,
-    "dy": 16.46,
-    "size": 8.4,
-    "text": "\u0000 11,79,136.00"
-   },
-   {
-    "abs_pt": 16.46,
-    "dy": 16.46,
-    "size": 8.4,
-    "text": "\u0000 1,41,496.32"
-   },
-   {
-    "abs_pt": 16.46,
-    "dy": 16.46,
-    "size": 8.4,
-    "text": "\u0000 13,20,632.32"
-   },
-   {
-    "abs_pt": 11.79,
-    "dy": 11.79,
-    "size": 8.4,
-    "text": "Month"
-   },
-   {
-    "abs_pt": 11.79,
-    "dy": 11.79,
-    "size": 8.4,
-    "text": "Lots"
-   },
-   {
-    "abs_pt": 11.79,
-    "dy": 11.79,
-    "size": 8.4,
-    "text": "Amount"
-   },
-   {
-    "abs_pt": 11.79,
-    "dy": 11.79,
-    "size": 8.4,
-    "text": "GST @ 12%"
-   },
-   {
-    "abs_pt": 11.79,
-    "dy": 11.79,
-    "size": 8.4,
-    "text": "Invoice value"
-   },
-   {
-    "abs_pt": 3.54,
-    "dy": -3.54,
-    "size": 8.4,
-    "text": "\u0000 6.40"
+  },
+  "23_line_pitch": {
+   "source": 20.0,
+   "render": 24.7,
+   "ok": false
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 2,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 7,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 10,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.5,
+   "render": 0,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 62207,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
    }
-  ]
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 3,
+   "ok": true,
+   "detail": "source has no outline; render adds 3 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 2,
+   "render": 2,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 35,
+   "render": 0,
+   "ok": false
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  }
  },
- "engine": "fd52b32025558764",
- "checks": "410325-1797008179"
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.5,
+   "worst_unregistered": 0,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "79_inr_indian_digit_grouping_table",
+ "source_file": "/scratch/work/p2w/corpus/79_inr_indian_digit_grouping_table.pdf",
+ "render_file": "/scratch/work/renders-new/79_inr_indian_digit_grouping_table.pdf"
 }

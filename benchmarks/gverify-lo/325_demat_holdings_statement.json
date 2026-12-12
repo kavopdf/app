@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/325_demat_holdings_statement.pdf",
-  "render": "/scratch/tmp/lo-one-1uor6qvk/325_demat_holdings_statement.pdf",
+  "render": "/scratch/tmp/lo-one-4yxg2ua9/325_demat_holdings_statement.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "fd52b32025558764",
+  "engine": "73963ce9cfcf57b9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -2.1,
-        "worst_dy": 3.2,
+        "med_dy": -1.6,
+        "worst_dy": 4.5,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -65,254 +65,68 @@
           {
             "page": 1,
             "runs": 84,
-            "n_out": 40,
+            "n_out": 9,
             "budget": 5,
             "every_run_out": false,
-            "worst_pt": 3.2,
-            "worst_over_tolerance": 1.23
+            "worst_pt": 4.5,
+            "worst_over_tolerance": 1.46
           }
         ],
-        "n_out": 40,
+        "n_out": 9,
         "out_runs": [
           {
-            "abs_pt": 3.2,
-            "dy": -3.2,
+            "abs_pt": 4.5,
+            "dy": -4.5,
             "size": 9.0,
             "text": "Total portfolio value"
           },
           {
-            "abs_pt": 3.2,
-            "dy": -3.2,
+            "abs_pt": 4.5,
+            "dy": -4.5,
             "size": 9.0,
             "text": "11,60,285.00"
           },
           {
-            "abs_pt": 3.2,
-            "dy": -3.2,
+            "abs_pt": 4.1,
+            "dy": -4.1,
             "size": 8.0,
             "text": "TRANSACTIONS DURING THE PERIOD"
           },
           {
-            "abs_pt": 3.1,
-            "dy": -3.1,
+            "abs_pt": 2.6,
+            "dy": -2.6,
             "size": 7.2,
             "text": "INE669E01016"
           },
           {
-            "abs_pt": 3.1,
-            "dy": -3.1,
+            "abs_pt": 2.6,
+            "dy": -2.6,
             "size": 7.2,
             "text": "Vodafone Idea"
           },
           {
-            "abs_pt": 3.1,
-            "dy": -3.1,
+            "abs_pt": 2.6,
+            "dy": -2.6,
             "size": 7.2,
             "text": "1,200"
           },
           {
-            "abs_pt": 3.1,
-            "dy": -3.1,
+            "abs_pt": 2.6,
+            "dy": -2.6,
             "size": 7.2,
             "text": "10.00"
           },
           {
-            "abs_pt": 3.1,
-            "dy": -3.1,
+            "abs_pt": 2.6,
+            "dy": -2.6,
             "size": 7.2,
             "text": "13.42"
           },
           {
-            "abs_pt": 3.1,
-            "dy": -3.1,
+            "abs_pt": 2.6,
+            "dy": -2.6,
             "size": 7.2,
             "text": "16,104.00"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "28-02-2024"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "INE669E01016"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "SELL"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "800"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "14.10"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Settlement T+1"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "15-03-2024"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "INE009A01021"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "BUY"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "50"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "1,498.00"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Settlement T+1"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Date"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "ISIN"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Type"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Qty"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Rate"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Remarks"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "12-01-2024"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "INE040A01034"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "BUY"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "40"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "1,412.00"
-          },
-          {
-            "abs_pt": 2.8,
-            "dy": -2.8,
-            "size": 7.2,
-            "text": "Settlement T+1"
-          },
-          {
-            "abs_pt": 2.6,
-            "dy": -2.6,
-            "size": 7.2,
-            "text": "INE154A01025"
-          },
-          {
-            "abs_pt": 2.6,
-            "dy": -2.6,
-            "size": 7.2,
-            "text": "ITC Ltd"
-          },
-          {
-            "abs_pt": 2.6,
-            "dy": -2.6,
-            "size": 7.2,
-            "text": "300"
-          },
-          {
-            "abs_pt": 2.6,
-            "dy": -2.6,
-            "size": 7.2,
-            "text": "1.00"
-          },
-          {
-            "abs_pt": 2.6,
-            "dy": -2.6,
-            "size": 7.2,
-            "text": "428.60"
-          },
-          {
-            "abs_pt": 2.6,
-            "dy": -2.6,
-            "size": 7.2,
-            "text": "1,28,580.00"
-          },
-          {
-            "abs_pt": 2.38,
-            "dy": -2.38,
-            "size": 6.5,
-            "text": "This statement is generated electronical"
           }
         ]
       }
@@ -485,7 +299,7 @@
     },
     "59_shape_anchor": {
       "source": 74,
-      "render": 68,
+      "render": 73,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -534,5 +348,5 @@
   },
   "document": "325_demat_holdings_statement",
   "source_file": "/scratch/work/p2w/corpus/325_demat_holdings_statement.pdf",
-  "render_file": "/scratch/tmp/lo-one-1uor6qvk/325_demat_holdings_statement.pdf"
+  "render_file": "/scratch/tmp/lo-one-4yxg2ua9/325_demat_holdings_statement.pdf"
 }

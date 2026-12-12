@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render": "/scratch/tmp/lo-one-8lov3uaz/406_passport_mrz_page.pdf",
+  "render": "/scratch/tmp/lo-one-_r0k3gx1/406_passport_mrz_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "fd52b32025558764",
+  "engine": "73963ce9cfcf57b9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,8 +55,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -2.7,
-        "worst_dy": 4.9,
+        "med_dy": -0.3,
+        "worst_dy": 3.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -66,126 +66,42 @@
           {
             "page": 1,
             "runs": 31,
-            "n_out": 19,
+            "n_out": 5,
             "budget": 2,
             "every_run_out": false,
-            "worst_pt": 4.9,
-            "worst_over_tolerance": 2.33
+            "worst_pt": 3.78,
+            "worst_over_tolerance": 1.62
           }
         ],
-        "n_out": 19,
+        "n_out": 5,
         "out_runs": [
           {
-            "abs_pt": 4.9,
-            "dy": -4.9,
+            "abs_pt": 3.78,
+            "dy": -3.78,
+            "size": 9.5,
+            "text": "P<INDRAO<<ANANYA<<<<<<<<<<<<<<<<<<<<<<<<"
+          },
+          {
+            "abs_pt": 3.68,
+            "dy": -3.68,
+            "size": 9.5,
+            "text": "Z44718204IND9007128F3105032<<<<<<<<<<<<<"
+          },
+          {
+            "abs_pt": 3.4,
+            "dy": -3.4,
             "size": 6.0,
-            "text": "Nationality"
+            "text": "PHOTOGRAPH"
           },
           {
-            "abs_pt": 4.9,
-            "dy": -4.9,
+            "abs_pt": 3.18,
+            "dy": -3.18,
             "size": 6.0,
-            "text": "Date of birth"
+            "text": "This passport is the property of the Rep"
           },
           {
-            "abs_pt": 4.6,
-            "dy": -4.6,
-            "size": 6.0,
-            "text": "Sex"
-          },
-          {
-            "abs_pt": 4.6,
-            "dy": -4.6,
-            "size": 6.0,
-            "text": "Place of birth"
-          },
-          {
-            "abs_pt": 4.4,
-            "dy": -4.4,
-            "size": 6.0,
-            "text": "Surname"
-          },
-          {
-            "abs_pt": 4.4,
-            "dy": -4.4,
-            "size": 6.0,
-            "text": "Given names"
-          },
-          {
-            "abs_pt": 4.1,
-            "dy": -4.1,
-            "size": 8.5,
-            "text": "INDIAN"
-          },
-          {
-            "abs_pt": 4.1,
-            "dy": -4.1,
-            "size": 8.5,
-            "text": "12/07/1990"
-          },
-          {
-            "abs_pt": 3.6,
-            "dy": -3.6,
-            "size": 8.5,
-            "text": "RAO"
-          },
-          {
-            "abs_pt": 3.6,
-            "dy": -3.6,
-            "size": 8.5,
-            "text": "ANANYA"
-          },
-          {
-            "abs_pt": 3.2,
-            "dy": -3.2,
-            "size": 6.0,
-            "text": "Father's name"
-          },
-          {
-            "abs_pt": 3.2,
-            "dy": -3.2,
-            "size": 8.5,
-            "text": "SURESH RAO"
-          },
-          {
-            "abs_pt": 3.2,
-            "dy": -3.2,
-            "size": 6.0,
-            "text": "Mother's name"
-          },
-          {
-            "abs_pt": 3.1,
-            "dy": -3.1,
-            "size": 8.5,
-            "text": "LAKSHMI RAO"
-          },
-          {
-            "abs_pt": 2.7,
-            "dy": -2.7,
-            "size": 6.0,
-            "text": "Passport no."
-          },
-          {
-            "abs_pt": 2.7,
-            "dy": -2.7,
-            "size": 6.0,
-            "text": "Place of issue"
-          },
-          {
-            "abs_pt": 2.2,
-            "dy": -2.2,
-            "size": 6.0,
-            "text": "Date of issue"
-          },
-          {
-            "abs_pt": 2.2,
-            "dy": -2.2,
-            "size": 6.0,
-            "text": "Date of expiry"
-          },
-          {
-            "abs_pt": 1.98,
-            "dy": -1.98,
+            "abs_pt": 2.68,
+            "dy": -2.68,
             "size": 5.5,
             "text": "Machine readable zone - do not write bel"
           }
@@ -194,7 +110,7 @@
     },
     "23_line_pitch": {
       "source": 11.8,
-      "render": 13.7,
+      "render": 12.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -360,7 +276,7 @@
     },
     "59_shape_anchor": {
       "source": 32,
-      "render": 17,
+      "render": 27,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -384,5 +300,5 @@
   },
   "document": "406_passport_mrz_page",
   "source_file": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-8lov3uaz/406_passport_mrz_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-_r0k3gx1/406_passport_mrz_page.pdf"
 }

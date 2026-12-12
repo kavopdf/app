@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
-  "render": "/scratch/tmp/lo-one-0cykgvy_/333_datasheet_spec_tables.pdf",
+  "render": "/scratch/tmp/lo-one-whyxpkul/333_datasheet_spec_tables.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "66_table_cell_width"
   ],
-  "engine": "fd52b32025558764",
+  "engine": "73963ce9cfcf57b9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,21 +54,14 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": -0.6,
-        "worst_dy": 2.4,
+        "med_dy": 0.9,
+        "worst_dy": 2.7,
         "med_dx": 0.4,
         "bad_pages": [],
         "runs_matched": 122,
         "pages": [],
         "n_out": 0,
-        "out_runs": [
-          {
-            "abs_pt": 2.38,
-            "dy": -2.38,
-            "size": 6.5,
-            "text": "Shreeji Semiconductors Pvt Ltd | Pune 41"
-          }
-        ]
+        "out_runs": []
       }
     },
     "23_line_pitch": {
@@ -128,7 +121,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 1,
+      "render": 36,
       "ok": true
     },
     "37_super_subscript": {
@@ -239,7 +232,7 @@
     },
     "59_shape_anchor": {
       "source": 118,
-      "render": 118,
+      "render": 117,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -288,5 +281,5 @@
   },
   "document": "333_datasheet_spec_tables",
   "source_file": "/scratch/work/p2w/corpus/333_datasheet_spec_tables.pdf",
-  "render_file": "/scratch/tmp/lo-one-0cykgvy_/333_datasheet_spec_tables.pdf"
+  "render_file": "/scratch/tmp/lo-one-whyxpkul/333_datasheet_spec_tables.pdf"
 }

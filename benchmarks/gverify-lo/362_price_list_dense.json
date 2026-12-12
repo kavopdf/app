@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render": "/scratch/tmp/lo-one-9izbf9kd/362_price_list_dense.pdf",
+  "render": "/scratch/tmp/lo-one-z2kd88tx/362_price_list_dense.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "fd52b32025558764",
+  "engine": "73963ce9cfcf57b9",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": 0.9,
-        "worst_dy": 4.6,
+        "med_dy": 1.9,
+        "worst_dy": 5.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -65,44 +65,32 @@
           {
             "page": 1,
             "runs": 258,
-            "n_out": 5,
+            "n_out": 3,
             "budget": 13,
             "every_run_out": false,
-            "worst_pt": 4.6,
-            "worst_over_tolerance": 2.27
+            "worst_pt": 5.5,
+            "worst_over_tolerance": 2.24
           }
         ],
-        "n_out": 5,
+        "n_out": 3,
         "out_runs": [
           {
-            "abs_pt": 4.6,
-            "dy": 4.6,
-            "size": 5.8,
-            "text": "403.33"
-          },
-          {
-            "abs_pt": 4.2,
-            "dy": 4.2,
+            "abs_pt": 5.5,
+            "dy": 5.5,
             "size": 7.0,
             "text": "PACKAGING"
           },
           {
-            "abs_pt": 4.2,
-            "dy": 4.2,
+            "abs_pt": 5.5,
+            "dy": 5.5,
             "size": 7.0,
             "text": "HANDLING"
           },
           {
-            "abs_pt": 4.2,
-            "dy": 4.2,
+            "abs_pt": 5.5,
+            "dy": 5.5,
             "size": 7.0,
             "text": "SAFETY"
-          },
-          {
-            "abs_pt": 2.48,
-            "dy": -2.48,
-            "size": 6.0,
-            "text": "Rates are subject to change without noti"
           }
         ]
       }
@@ -299,5 +287,5 @@
   },
   "document": "362_price_list_dense",
   "source_file": "/scratch/work/p2w/corpus/362_price_list_dense.pdf",
-  "render_file": "/scratch/tmp/lo-one-9izbf9kd/362_price_list_dense.pdf"
+  "render_file": "/scratch/tmp/lo-one-z2kd88tx/362_price_list_dense.pdf"
 }
