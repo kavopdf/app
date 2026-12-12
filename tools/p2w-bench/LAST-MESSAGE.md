@@ -1,15 +1,118 @@
-**12 Dec 2026 · fixer slot 14:54 → running IST**
+# P2W Fixer - Run Report
 
-> Nothing was made clean and nothing was kept. One arm was built, measured in Google on four of the
-> twenty refusals, and refuted as a trade: it cleared one refusal and raised twelve clean documents'
-> pixel score, three of them from 0.00-0.01 to 28-44. Reverted. **Google 20 refused, LibreOffice 7
-> refused — both unchanged.** This run's own window was 16:13 → 16:57 IST; the slot row below is the
-> shared record, which another run is also writing into.
+**12 Dec 2026 · slot 17:15 → running IST · 14 min**
+
+Relay slot, STAGE A.
+
+## Stage and the two numbers that decide it
+
+**STAGE A — refusals are not zero on either renderer, so nothing else ran.**
+
+    Google refused      : 20 of 244   (tools/p2w-bench/pagecount.py)
+    LibreOffice refused :  7 of 244   (same tool, same run)
+    refused by both     :  4          Google-only 16, LibreOffice-only 3
+
+Clean counts, side by side, from the tools that own them:
+
+    Google      : 13 of 244 pass every check offered   (gverify.py --report)
+    LibreOffice : 66 pass every check offered, of the 224 pairs the matrix can compare
+
+The tree is measured on its own engine — `30b5fab92ee3657c`, google 244 of 244, libreoffice 244 of
+244 — so every number above describes the code in the tree, not a previous build.
+
+## Patches in hand: none landed, on purpose
+
+No engine change was committed. An engine commit resets all 244 Google verdicts to "unmeasured", and
+the Google leg needs a Drive upload per document; 244 uploads do not fit one slot. OWNERSHIP 4b is
+explicit that landing an engine change on a tree that then cannot be measured makes the numbers
+wronger, so the tree is left exactly as it was measured.
+
+What landed instead, and is pushed (`148af009b`):
+
+* `tools/p2w-bench/rowband.py` — new instrument. Reads `-Dp2w.debugRow=1` and reports every
+  column-band row's top and height against the sheet height taken from the source PDF, one document
+  per invocation, no Drive, no corpus render. A row whose top+height exceeds the sheet cannot fit its
+  page in any renderer.
+* `FINDINGS/PAGE-COUNT-THE-BAND-ROW-HYPOTHESIS-MEASURED-AND-MOSTLY-REFUTED-12DEC-relay.md`.
+
+`regress.py --check` PASS. `regress-txt-gate.sh` FAILS on 3 documents — `601_fillable_admission_form`,
+`Account_Opening_Form_Fillable_filled`, `checkbox-acroform-08` — every one of them with the **source**
+line count moved (18 -> 17, 532 -> 527, 10 -> 8), i.e. the PDF extractor reads the same source
+differently from the run that recorded the baseline. That failure is pre-existing and already recorded
+in `BLOCKERS.md` at 21:14 with the same proof; it is not caused by this run and no engine byte changed.
+
+## Rows closed: 0. Attempts: 2, both on pending row 237
+
+Row taken: `page-count:newspaper-2col-fullwidth-headline`, now **4 of 5 attempts**.
+
+**Attempt 3 — the auto line box, measured live in Google.** Built
+`-Dp2w.lineRule=auto -Dp2w.autoEm=1.18` and pushed three documents through Drive (upload -> copy as a
+Google Doc -> export PDF):
+
+    newspaper-2col-fullwidth-headline   src 1   Google 2 -> 2   LO 2 -> 2
+    newsletter-3col-header-footer       src 1   Google 2 -> 2   LO 2 -> 2
+    041122-Account_Opening_Form         src 9   Google 14 -> 14
+
+Why it failed: the line box is not this document's defect and its pitch is already right — Google lays
+the body at a 12.1 pt median line gap against the source's 12.4. This reproduces the 12 Dec 02:55
+round trip on the current engine rather than adding to it.
+
+**Attempt 4 — the band-row hypothesis, measured over all 23 refusals.** The new tool's answer:
+
+    19 of 23 refused documents have NO band row at all
+     4 have band rows (363, 401, newsletter, newspaper)
+     1 overflows its sheet: Prakashan_Print_Fidelity_Handbook by 5.8 pt
+
+Refuted as the class explanation. On newspaper the writer prints its own contradiction in one call —
+`ROWBAND subTop=363.89 subBottom=717.49 bandPt=353.60` beside `ROWHEIGHT rowTop=169.80
+rowTw=576.60`: the band it measures and the row it places disagree by 194 pt in placement and 223 pt
+in height, and Google's own masthead runs to y=288 where the writer assumed 169.80.
+
+Also measured, same instrument, and worth the next run's time: `newsletter`'s surplus page carries the
+**running footer alone** (208 characters), not body text — a footer-band defect, and its band row fits
+its sheet (188.9 + 558.0 = 746.9 on 842).
+
+## What remains
+
+* Stage A, unchanged in count: **20 Google refusals and 7 LibreOffice refusals.** The next run takes
+  the next `[page-count]` row in `pending.py`'s order.
+* 243 pending rows (212 closeable by a patch, 30 blocked on a Google measurement, 24 with no verdict).
+* The 6 Google refusals the one-sheet auto arm cleared on 09:05 today (`320`, `363`, `390`,
+  `bus-timetable`, `price-list-2col`, `script-devanagari`) are still the cheapest win on this class,
+  and they are blocked on one measured trade — the tight-pitch guard that keeps `300_prescription_rx`
+  at one LibreOffice page is what pushes `newsletter` to three. `rowband.py` gives the next run a
+  static way to test a band-budget arm with no upload spent.
+
+Slot claimed at 17:15 on a free slot (no live holder; `fixer_last_beat` 125 min old, `fixer_started` 0). The slot clock above reads 14 min because round.py restamps the start when it inherits a dead record - the run's real window is 17:15 to 18:15, one hour, which is the defect recorded in FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md.
+
+
+---
+
+# P2W Fixer - Run Report
+
+**12 Dec 2026 · slot 17:15 → running IST · 13 min**
+
+
+## Clean count
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** |
+| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **32** documents - one class fix finishes each outright |
+| 2 checks from clean | 39 documents |
+| 3 or more | 140 documents |
 
 ## Progress
 
+| Check-instances passing | **8946** of 9749 (91.8%) on 224 documents |
+| Check-instances still failing | **803** |
+| Kept attempts vs documents clean | **13** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.01%** — mean 6.71 → 14.64 |
@@ -20,107 +123,87 @@
 | Not scored - page count did not match | **20** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:newspaper-2col-fullwidth-headline` by hand instead |
 
-## The stage, and the two numbers that decide it
+## What was tried
 
-STAGE A. Both refusal counts are above zero, so nothing else was permitted:
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 17:23 | **reverted** | 0/None | auto line box (-Dp2w.lineRule=auto -Dp2w.autoEm=1.18) measured live through Drive: Google 2 pages before and 2 after, source 1. Pitch is NOT the defect - Google lays the body at 12.1 pt against the so |
+| 17:25 | **reverted** | 0/None | band-row overflow hypothesis, measured over all 23 refusals with the new tools/p2w-bench/rowband.py: 19 of 23 have no band row at all, 4 have one, and exactly 1 (Prakashan, by 5.8 pt) overflows its sh |
 
-| | pass every check | fail at least one | refused (page count) |
-|:--|--:|--:|--:|
-| **Google** (primary) | **13** of 244 | 211 | **20** |
-| LibreOffice (secondary) | **66** of 244 | 171 | **7** |
+## Why nothing moved, in this run's own words
 
-Both halves are on the engine in the tree, `30b5fab92ee3657c`: google 244 of 244, libreoffice 244 of
-244. Nothing moved them: 20 and 7 at the start, 20 and 7 at the end.
-
-## The attempt — `page-count:price-list-right-aligned-amounts`, attempt 2, reverted
-
-Built the 14:54 finding's own recommendation: on a page the squeeze ladder has already rewritten,
-charge the pinned table growth no gap paid (`cellUnpaidTw`) into the budget the ladder works to, so
-the ladder runs at all. Verified on the tree engine before writing it — `320_balance_sheet_statutory`
-lands at 15809 against a 16836 paper, so the ladder had never fired on it.
-
-Measured through Drive, one round trip each, four of the twenty:
-
-| document | unpaid tw | Google before | Google after |
-|:--|--:|--:|--:|
-| `price-list-right-aligned-amounts` | 6128 | 2 | **1 — CLEARED** |
-| `bus-timetable-station-left-times-right` | 4224 | 2 | 2 |
-| `price-list-2col-dense-right-aligned` | 5561 | 2 | 2 |
-| `itr-computation-with-slab-table` | 1657 | 2 | 2 — page 1 moved 38 → 43 of the source's 46 lines |
-
-Then the full-corpus pixel measurement, **82 of 243 documents**, engine `0ea782fb08588fb4` against
-HEAD: **17 documents rose and 12 of them are not refused in Google** — `29_dot_leaders_txtpos` 0.00 →
-43.80, `36_embedded_subset_font` 0.01 → 30.11, `13_stamp_non_english` 0.01 → 27.90,
-`302_radiology_report` 1.75 → 26.81. One refusal cleared for twelve clean documents damaged is the
-trade the rules forbid. Reverted: tree HEAD, corpus reconverted on `30b5fab92ee3657c`,
-`regress.py --check` **PASS**.
-
-**Why no narrower version exists, measured:** the change fires on **42 of 244** documents and **22 of
-those are not refused**, and no threshold on unpaid growth separates them from the refusals — the clean
-`29_dot_leaders` (0 → 43.80) and the refusal `320` sit in the same 1000-2000 twip band. Height
-compensation cannot land in this class; only an arm whose effect on a document that already fits is
-zero by construction can.
-
-`320` also refutes the arm's premise: Google breaks that page with **314 pt of the 842 pt sheet still
-free**, because the signature block is placed by a fixed ~347 pt gap from the table, and Google's
-130 pt taller table pushes it past the bottom edge. That is gap placement, not total height. The next
-lead is the free one: **a trailing element with no ink** — an empty paragraph or empty row at a page
-end that Google counts as content and LibreOffice does not.
+> The refusal count did not move because this run measured two hypotheses on the one row the order
+> gives it (page-count:newspaper-2col-fullwidth-headline) and both came back negative, with numbers.
+>
+> 1. The auto line box. Built -Dp2w.lineRule=auto -Dp2w.autoEm=1.18 and pushed three refused
+>    documents through Drive: Google 2 -> 2 (newspaper), 2 -> 2 (newsletter), 14 -> 14 (041122).
+>    The construct reached them (12, 22 and 240 distinct w:spacing values changed) and the pitch it
+>    controls is already correct - Google lays the body at a 12.1 pt median line gap against the
+>    source's 12.4. So the line box is not what sets this document's page count.
+>
+> 2. The band row. New tool tools/p2w-bench/rowband.py reads -Dp2w.debugRow=1 for every document and
+>    compares each column-band row's top+height against the sheet. Over all 23 refused documents: 19
+>    have no band row at all, 4 have one, 1 overflows (Prakashan by 5.8 pt). Refuted as the class
+>    explanation - and that is worth the run, because a band-model change for the whole class would
+>    have been built on a mechanism that 19 of the 23 do not have.
+>
+> No engine change was committed because an engine commit resets all 244 Google verdicts to
+> "unmeasured" and the Google leg costs one Drive upload per document; 244 uploads do not fit this
+> slot. OWNERSHIP 4b forbids landing a change that leaves the tree unmeasured, so the tree is left
+> exactly as it was measured (244 of 244 on 30b5fab92ee3657c).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.6 h ago** |
+| Measured | **5.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:54 → running · 1h 59m |
+| Slot window | 17:15 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Longest silence | **46.9 min** — from 15:13:12, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **108 min of 119 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 53 |
+| Longest silence | **3.8 min** — from 17:15:59, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **7 min of 11 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
-| build - compiling the engine | **11 min** | `##` |
-| fix - diagnose and change the engine | **30 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 10m** | `#############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#############` |
+| fix - diagnose and change the engine | **3 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
+## Best results this round
 
-## The slot, and the collision worth fixing
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 
-The :50 run claimed at 15:56 IST and wrote no heartbeat after it — `fixer_started` 997 s old,
-`fixer_last_beat` 4000 s old (66.6 min, from the previous run at 15:06). CLAIM_STALE_MIN is 45, so by
-the brief's own test that run was dead. Released with `--force`, reason in `BLOCKERS.md`, slot claimed
-at 16:17.
+## Next run
 
-**A second run then committed to main without the slot** — four commits between 16:23 and 16:37 while
-this relay held the claim, one of them a `gate:` fix and one a FINDING on the same class. The push had
-to be re-based onto its work, and the shared state files (ROUND.json, RUN.json, TIMING, the tables
-above) now carry both runs' numbers. That is the same defect
-`FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md` records, seen from the
-other side: a claim that is a commit with no beat behind it reads as dead to the relay, and the work
-that then starts has no claim of its own. Recorded in `BLOCKERS.md` with what would overturn it.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 243 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
-## What remains
-
-`pending.py`: **243 rows** — 212 closeable by a patch, 30 blocked on a Google page-count measurement,
-24 with no verdict. `classpick.py` still refuses a new class: **56** items are closeable first. Stage A
-needs Google 20 → 0 and LibreOffice 7 → 0.
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*

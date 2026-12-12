@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-12 14:54
+# Fixer report - 2026-12-12 17:15
 
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 14:54 → running IST · 1h 59m**
+**12 Dec 2026 · slot 17:15 → running IST · 14 min**
 
 
 ## Clean count
@@ -36,24 +36,42 @@
 | Not scored - page count did not match | **20** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:newspaper-2col-fullwidth-headline` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 15:13 | **reverted** | 0/None | Measured the reachability of the ranked lead 'charge flowParagraph lines in the model': flowParagraph is the only emitter both halves of the height model charge nothing for, but it writes ZERO paragra |
-| 16:52 | **reverted** | 0/244 | THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot ab |
+| 17:23 | **reverted** | 0/None | auto line box (-Dp2w.lineRule=auto -Dp2w.autoEm=1.18) measured live through Drive: Google 2 pages before and 2 after, source 1. Pitch is NOT the defect - Google lays the body at 12.1 pt against the so |
+| 17:25 | **reverted** | 0/None | band-row overflow hypothesis, measured over all 23 refusals with the new tools/p2w-bench/rowband.py: 19 of 23 have no band row at all, 4 have one, and exactly 1 (Prakashan, by 5.8 pt) overflows its sh |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The refusal count did not move because this run measured two hypotheses on the one row the order
+> gives it (page-count:newspaper-2col-fullwidth-headline) and both came back negative, with numbers.
+>
+> 1. The auto line box. Built -Dp2w.lineRule=auto -Dp2w.autoEm=1.18 and pushed three refused
+>    documents through Drive: Google 2 -> 2 (newspaper), 2 -> 2 (newsletter), 14 -> 14 (041122).
+>    The construct reached them (12, 22 and 240 distinct w:spacing values changed) and the pitch it
+>    controls is already correct - Google lays the body at a 12.1 pt median line gap against the
+>    source's 12.4. So the line box is not what sets this document's page count.
+>
+> 2. The band row. New tool tools/p2w-bench/rowband.py reads -Dp2w.debugRow=1 for every document and
+>    compares each column-band row's top+height against the sheet. Over all 23 refused documents: 19
+>    have no band row at all, 4 have one, 1 overflows (Prakashan by 5.8 pt). Refuted as the class
+>    explanation - and that is worth the run, because a band-model change for the whole class would
+>    have been built on a mechanism that 19 of the 23 do not have.
+>
+> No engine change was committed because an engine commit resets all 244 Google verdicts to
+> "unmeasured" and the Google leg costs one Drive upload per document; 244 uploads do not fit this
+> slot. OWNERSHIP 4b forbids landing a change that leaves the tree unmeasured, so the tree is left
+> exactly as it was measured (244 of 244 on 30b5fab92ee3657c).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.6 h ago** |
+| Measured | **5.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -68,12 +86,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 14:54 → running · 1h 59m |
+| Slot window | 17:15 → running · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 76 |
-| Longest silence | **46.9 min** — from 15:13:12, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **108 min of 119 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 53 |
+| Longest silence | **3.8 min** — from 17:15:59, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **7 min of 11 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -81,10 +99,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
-| build - compiling the engine | **11 min** | `##` |
-| fix - diagnose and change the engine | **30 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 10m** | `#############` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#############` |
+| fix - diagnose and change the engine | **3 min** | `######` |
+| record - attempt, handoff, class rows | **1 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
