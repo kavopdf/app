@@ -27,24 +27,32 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
-> **13 DEC — THE AUTO LINE BOX CLEARS NOTHING ON THE ENGINE IN THE TREE. STOP RE-DERIVING IT.**
+> **13 DEC — THE STAGING FOLDER WAS MEASURING THE WRONG BUILD. READ THE TOOL BEFORE THE RESULT.**
 >
-> The 12 DEC block below is measured on `fd52b32025558764`, not on the engine in the tree. Both of
-> its arms were re-run on `30b5fab92ee3657c` through Drive over the 20 documents Google refuses
-> today, and BOTH ARE WORSE THAN DOING NOTHING:
+> `refresh-google.py` resolves a stem with `GOOGLEDRIVE_FIND_FILE(...) -> fs[0]`, and the staging
+> folder is never emptied, so a second upload of the same name is never rendered. Three builds were
+> uploaded under the same 20 names and all three reported 19 / 21 / 4 / 3 / 3 — the FIRST upload.
+> Use `tools/p2w-bench/gpage.py` (unique name per arm, deletes its own copies) for any comparison of
+> two builds. Any number from a re-used stem in one day is suspect.
+>
+> Measured on `30b5fab92ee3657c`, 20 Google page-count refusals:
 >
 > ```
-> cells follow the page rewrite (code change) : 0 cleared, 5 WORSE, 15 unchanged
-> P2W_PROPS="-Dp2w.lineRule=auto -Dp2w.autoEm=1.18" : 0 cleared, 5 WORSE, 15 unchanged
->   041122 14 -> 19     Fillable 14 -> 21     59 3 -> 4     newsletter 2 -> 3    newspaper 2 -> 3
->   320, 363, 390, bus-timetable, price-list-2col, price-list-right, script-devanagari: all still 2.
+> cells follow the page rewrite      : 0 cleared, 5 WORSE (041122 14->19, Fillable 14->21,
+>                                      59 3->4, newsletter 2->3, newspaper 2->3)
+> -Dp2w.lineRule=auto autoEm=1.18    : NOT MEASURED - overwritten in the folder before a render
+> shave the gap that PLACES the band : 4 CLEARED (320, 341, 360, 390: 2 pages -> 1),
+>                                      2 WORSE (25_signature_block_underscores_txtpos 1->2,
+>                                      301_lab_report_panel 1->2). On branch
+>                                      fixer/page-count-band-gap-13dec, not landed.
 > ```
 >
-> Every document the block below calls a win is still refused. Read
-> `FINDINGS/THE-AUTO-LINE-BOX-CLEARS-NOTHING-ON-THIS-ENGINE-13DEC-relay.md` for the full table and
-> for why a cell box cannot move a row that `w:trHeight atLeast` has pinned. **Do not spend an
-> upload on `lineRule=auto` at any `autoEm` until that file is superseded by a measurement on a
-> later engine.**
+> Every document the 12 DEC block below calls a win is still refused on this engine (2 pages, 3 for
+> `59`), so that block is not a target on today's tree. Read
+> `FINDINGS/THE-STAGING-FOLDER-WAS-MEASURING-THE-WRONG-BUILD-13DEC-relay.md`: it has the mechanism
+> of the band-gap defect on `320` (band drawn at 746.2 pt, engine wrote a 342 pt gap because its
+> flow sum is 156 pt short of the renderer's), why a cell box cannot move a row that `w:trHeight
+> atLeast` has pinned, and exactly what the next attempt on this class should do.
 
 > **12 DEC 02:55 — THE PROVEN CONSTRUCT WAS RUN ON ALL 23 REFUSALS THROUGH DRIVE AND IT IS NOT A
 > CORPUS-WIDE FIX. READ `FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-ExplA-01-fixer.md`
