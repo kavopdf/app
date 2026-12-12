@@ -1,46 +1,40 @@
-# Watchdog - 12 Dec 2026
+# P2W Watchdog - Run Report
 
-**Yes, the pipeline is moving.** No stage is stopped. The Google measurement is complete, the matrix is complete, and the fixer is working. Two counters have not moved, and that is written into BLOCKERS.md with the fixer's attempt count beside it.
+**12 Dec 2026 · 15:10 IST**
+
+> Nothing is stopped. All five rows are done or moving, and the two counters that did not move are explained by the queue they sit in, not by a dead run.
 
 ## Stages
 
 | stage | state | progress | age |
-|---|---|---|---|
-| measure-google | done | 244 of 244 | 0.4 h |
-| matrix | done | 244 of 244 | 0.2 h |
-| classify | superseded | - | 0.3 h |
-| fix | moving | 2 attempt(s) in 3 h | 0.8 h |
-| txt | moving | 233 clean, 11 failing | 5.7 h |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 2.2 h |
+| matrix | done | 244 of 244 | 3.2 h |
+| classify | superseded |  | 1.7 h |
+| fix | moving | 3 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 233 clean, 11 failing | 8.6 h |
 
-## The trend row
+## Trend
 
-Today's row already existed and its google count was one behind the live table, so it was amended rather than appended. No past row was touched, and the amended row is committed.
+| | 2026-12-11 | 2026-12-12 | |
+|:--|--:|--:|:--|
+| Google clean | 13 | **13** | no change |
+| Google measured | 221 | **224** | +3 |
+| .docx open | 157 | **157** | no change |
+| .txt failing | 11 | **11** | no change |
 
-| change | from | to |
-|---|---|---|
-| docx open | 157 | 157 no change |
-| txt failing | 11 | 11 no change |
-| google | 221 | 224 |
-| google clean | 13 | 13 no change |
+## What this pass did
 
-The round phase, read from round.py, is fix.
+**Nothing needed moving.** health.py and health.py --stalled both read the five rows above and print "nothing is stopped", so step four A and B had nothing to act on. round.py --phase reads fix, round 1 of 3.
 
-## What was acted on, and what was not
+**The trend row was already present and already correct.** progress.py printed "today already has a row - nothing appended", and today's row matches the live tables on all four counters, so nothing was amended and no past row was touched. Google measured is the one column that moved, +3 against yesterday.
 
-round.py --reopen was run and refused - the phase is fix, not done, so there is nothing to reopen. A refusal is not evidence and nothing was changed by it.
+**.docx open and .txt failing are flat, with the fixer's 3 attempt(s) in 3 h beside them.** The attempts are landing and these two counters are not moving with them. The attempts are page-count work in Google: one kept, one lead, one reverted for making documents worse.
 
-The fix slot was not released. The claim at 06:24:30Z is younger than the first-evidence window this pipeline measured at 00:57Z, so forcing the slot would have thrown away a live fixer's work. The last beat on the slot belongs to the previous run, which released before this claim.
+**The .txt question the last pass left open is answered in BLOCKERS.md, not parked.** The last pass said that if the .txt row still read 11 failing after the restamp while no attempt touched a .txt check, the class was not being worked. The restamp has landed and the row still reads 11, and no attempt since touched a .txt check. But the reason is a refusal, not neglect: classpick.py will not start any new class while a pending work list stands, and the .txt failures sit inside that list, which the fixer is working through. So the class was left open with the evidence and the overturn condition written down, rather than exhausted on a claim nothing supports.
 
-The .txt table is older than the engine's newest commit at 05:53Z, so that row is not current. The baseline run claimed the slot at 06:36:45Z and its own brief orders it to restamp that table. No duplicate measurement was run to watch it happen.
+**The fix slot was not released.** The current claim is minutes old and inside its own first-evidence window; its last heartbeat belongs to the previous run, which released before this one claimed. Releasing inside that window is how a live fixer loses its work.
 
-## Cron level
+**This run has no cron tool, so STEP 3 and step four A and B could not run.** A paused or zombie cron cannot be moved by automation from here. The exact calls are written into BLOCKERS.md with the note that this is a missing tool, not a decision waiting on a person. Both fixer crons, the fifty-past fixer and its ten-past relay sharing one slot, were left in place.
 
-This run has no cron tool, so a paused or zombie cron cannot be moved by automation from here, and the platform steps could not run. The exact calls it would have made are recorded in BLOCKERS.md. Nothing visible to this run is stopped at the cron level, and both fixer crons - the fixer and the relay that share one slot - were left in place.
-
-## The counters that did not move
-
-docx open and txt failing are unchanged from the previous row while the fixer recorded 2 attempt(s) in the last 3 h. The attempts are page-count work in Google: the one kept at 05:53Z took a document from 2 pages to 1. The 11 .txt failures are a different set - two fillable forms, a handbook, two equation documents, one pleading and five Indic-script documents - and google clean has not moved.
-
-## The decision, taken rather than deferred
-
-No stage is stopped and work landed within the hour, so nothing is parked and no approach is declared wrong on this evidence. What would overturn that: after the restamp, the .txt row still reading 11 failing while no attempt touches a .txt check in the next slot window - then the .txt class is not being worked at all and needs a park-or-reassign decision, with the five Indic-script documents named as its evidence.
+**step five decision: no class parked, no approach declared wrong, no instrument touched.** The evidence is in BLOCKERS.md with what would overturn it.

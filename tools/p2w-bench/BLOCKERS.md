@@ -4001,3 +4001,70 @@ cron(action="pause", cron_id="<id>") then cron(action="resume", cron_id="<id>") 
 left paused. That is a missing tool, not a decision waiting on a person. Nothing visible to this run
 is stopped at the cron level, and both fixer crons - the :50 fixer and its :10 relay, which share one
 slot - were left in place.
+
+## 12 DEC 15:10 IST (09:40Z) - watchdog: nothing stopped; the .txt overturn condition from 12:20 met, and the queue - not a dead run - is why it moved nothing
+
+**Nothing is stopped.** health.py reads measure-google done (244 of 244, 2.2 h), matrix done (244 of 244,
+3.2 h), classify superseded (1.7 h), fix moving (3 attempt(s) in 3 h, 0.8 h), txt moving (233 clean, 11
+failing, 8.6 h, inputs 3.8 h, `current: true`). `health.py --stalled` prints "nothing is stopped". STEP 4 A
+and B have nothing to act on.
+
+**STEP 4 C was run and refused.** `round.py --reopen` - "refused: the phase is fix, not done - there is
+nothing to reopen." A refusal is not evidence and changed nothing.
+
+**The trend row was already there and already right, so nothing was appended and nothing amended.**
+progress.py: "today already has a row - nothing appended". Today's row reads docx open 157, txt failing 11,
+google 224, google clean 13, and all four equal the live tables, so there was nothing to correct. Past rows
+untouched. The 11 Dec -> 12 Dec line is docx open 157 -> 157 no change, txt failing 11 -> 11 no change,
+google 221 -> 224 (+3), google clean 13 -> 13 no change.
+
+**A row that does not move, with the fixer's attempt count beside it - and this time the .txt half has an
+explanation that was not there at 12:20.** docx open and txt failing are both unchanged from the previous
+row while the fixer has 3 attempt(s) in the last three hours recorded. The 12:20 entry set an overturn
+condition: "after the baseline restamp, the .txt row still reading 11 failing while no attempt touches a
+.txt check in the next slot window - then the .txt class is not being worked at all". That condition is now
+MET. The restamp has landed (`stages.txt.current = true`, inputs 3.8 h), the row still reads 11 failing, and
+every attempt since is page-count work in GOOGLE: 11:23 `page-count:77_arabic_rtl_document` kept, 12:19
+`page-count:320_balance_sheet_statutory` lead, 14:22 `page-count:newspaper-2col-fullwidth-headline`
+reverted (15 documents worse). No attempt touched a .txt check.
+
+**STEP 5 decision: the .txt residual is NOT parked, and the reason is a refusal from the tool, not an
+impression.** `classpick.py --exhaust` cannot be used to park it: classpick refuses to select anything at
+all - "PENDING FIRST: 56 item(s) you can close. Take them in the order pending.py gives - nothing new starts
+until that list prints zero." `pending.py` puts the queue at 244 items a fixer can close, of which 212 are
+closeable by a patch, 30 are blocked on a Google measurement and 25 have no verdict. So the 11 .txt failures
+sit inside a work list that is supposed to drain before a new class starts, and the fixer is working items
+on that list. Parking the class would record a conclusion the instrument contradicts: the class is
+demonstrably winnable - .txt failing went from 218 to 11 across the 10 Dec -> 11 Dec rows and reads 233
+clean today - so this is residual, not an unwinnable class, and `--exhaust` demands proof it is not. Nothing
+is declared an approach failure either: engine commits landed at 05:53Z, measure-google completed 244 of 244
+and the matrix 244 of 244 on the current engine, and Google measurement advanced 221 -> 224.
+
+**Is the instrument lying? No, on the one check that can be made here.** The .txt table is current against
+the engine after the restamp, and health.py's counts agree with pending.py's own inventory of what fails.
+No disagreement was found, so no instrument was touched. `verify_google.py`, `verify_txt.py`, `regress.py`
+and `progress.py` were not edited.
+
+**What would overturn the STEP 5 decision:** pending.py's list stops shrinking while attempts keep landing
+on items that are not on it - then the fixer is working outside its own queue and the 11 .txt failures are
+not being reached at all. Second: a measured attempt on a .txt check that fails on the current engine and
+cannot be reproduced with anything the engine emits - that is the evidence `classpick.py --exhaust` needs,
+and it does not exist yet.
+
+**The fix slot was NOT released, and the reason is the claim's own age.** `fixer_started` is 09:24:16Z, 16.5
+minutes before this pass. `fixer_last_beat` is 08:37:12Z and belongs to the PREVIOUS run, which released at
+08:55Z, so the only liveness field this claim has is the claim stamp itself - the same shape as the dead
+claim the relay cleared this morning. 16.5 minutes is inside the live first-evidence p90 of 21.9 minutes and
+well inside the 35-minute threshold, so `round.py --release-fixer --force` was NOT run. Releasing a slot
+inside its own evidence window is how a live fixer gets its work thrown away.
+
+**This watchdog has no cron tool.** Its declared tool list carries no `cron` operation - checked before
+anything else, and `tool_search` returns only Hugging Face, Sheets and Drive job/delete tools. So STEP 3 and
+STEP 4 A/B could not run: a paused or zombie cron cannot be moved by automation from this run, and no
+statement in this entry claims otherwise. The exact calls it would have made: cron(action="list"); for a
+wedged run cron(action="delete", cron_id="<id>") then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>) with HEALTH-BRIEF's id table updated afterwards because the id changes; for a stale
+next_fire_at cron(action="pause", cron_id="<id>") then cron(action="resume", cron_id="<id>") in the same run,
+never left paused. That is a missing tool, not a decision waiting on a person. Nothing visible to this run
+is stopped at the cron level, and both fixer crons - the :50 fixer and its :10 relay, which share one slot -
+were left in place.
