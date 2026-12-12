@@ -1093,6 +1093,56 @@ public final class DocxWriter {
     }
 
     /**
+     * Give up {@code wantTw} of the gap that PLACES the page's foot band - not the last gap on the
+     * page, which is a different paragraph.
+     *
+     * <p>Measured 13 Dec on 320_balance_sheet_statutory, the whole defect in one document. The
+     * page's last body line is at 560.3 pt of an 842 pt sheet and the signature band is drawn at
+     * 746.2, so the band's placement gap is 186 pt. The engine wrote {@code w:before="6847"} -
+     * 342 pt - because its own flow sum put the last body line at 404 pt: the page's table rows
+     * grow in the renderer by {@code cellGrowTw} (3507 twips, 175 pt) and the model does not know
+     * it. LibreOffice clamps a space-before that would overflow the sheet, so it lays the band at
+     * 751 and the document is ONE page. Google does not clamp: it moves the paragraph to the next
+     * sheet, which is the refusal. Two blocks of text on page 2 against 282 pt of empty paper on
+     * page 1.
+     *
+     * <p>{@link #shaveLastGap} was handed this debt and gave back 199 twips, because the LAST
+     * w:before on the page belongs to the gap BETWEEN the two signature lines. The gap that pays
+     * is the one that places the band, and on a page that ends in a foot band that is the LARGEST
+     * of the last few top-level gaps - a band is reached by a jump from the body, so its placement
+     * gap is bigger than the gaps inside it.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT, for the reason {@link #shaveLastBodyGap} gives: shaving part of
+     * what a page needs changes its bytes and not its page count.
+     *
+     * @return the twips given up, or 0 if no top-level gap in the last band could hold it.
+     */
+    private static int shaveBandGap(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        java.util.List<Integer> starts = new java.util.ArrayList<>();
+        java.util.List<Integer> vals = new java.util.ArrayList<>();
+        while (m.find()) {
+            starts.add(m.start(1));
+            vals.add(Integer.parseInt(m.group(1)));
+        }
+        int bestAt = -1, bestVal = 0;
+        for (int i = Math.max(0, vals.size() - 3); i < vals.size(); i++) {
+            int at = starts.get(i), val = vals.get(i);
+            if (val <= 0 || tableDepthAt(pg, at) > 0) continue;
+            if (val > bestVal) {
+                bestVal = val;
+                bestAt = at;
+            }
+        }
+        if (bestAt < 0 || bestVal < wantTw) return 0;
+        pg.replace(bestAt, bestAt + Integer.toString(bestVal).length(),
+                Integer.toString(bestVal - wantTw));
+        return wantTw;
+    }
+
+    /**
      * Give up {@code wantTw} of the LAST BODY gap on a page - the gap above the last paragraph that
      * is not the page's final one.
      *
@@ -2225,8 +2275,20 @@ public final class DocxWriter {
                 // growth gives that growth up. A page that fits today is not touched by a byte.
                 int cellGrowTw = ctx.cellGrowTw;
                 int gaveTw = 0;
-                if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
-                    gaveTw = shaveLastGap(pg, cellGrowTw);
+                // AND THE PAGE MUST ALREADY FIT THE WRITER'S OWN MODEL.
+                //
+                // Measured 13 Dec, the first form of this arm on the full corpus: it cleared four
+                // refusals (320, 341, 360, 390 all 2 -> 1) and made two SCORED documents worse -
+                // 25_signature_block_underscores_txtpos and 301_lab_report_panel, both 1 -> 2 pages
+                // where they had been passing. The mechanism is the squeeze ladder below, not the
+                // shave: those pages were over budget, so they were written scaled to fit, and a
+                // shave that took them UNDER the budget skipped the squeeze and emitted the
+                // unscaled page. A shave may not buy a page by cancelling a squeeze it did not
+                // know about, so it only runs where the sum already fits and no squeeze is in
+                // play - which is every page the four wins were measured on (320: 15809 of 16836).
+                if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw <= pageBudgetTw
+                        && autoTw + cellGrowTw > pageBudgetTw) {
+                    gaveTw = shaveBandGap(pg, cellGrowTw);
                     if (gaveTw < cellGrowTw) {
                         // THE PAGE CAN END IN A TABLE, AND THEN THE FOOT'S GAP IS NOT A w:before
                         // THE LAST-PARAGRAPH RULE CAN SEE - it is the w:trHeight of the row the
