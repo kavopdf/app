@@ -1,25 +1,5 @@
 [
  {
-  "agents": [],
-  "attempts": 3,
-  "class": "00_page_count",
-  "counted": [
-   [
-    "00_page_count",
-    23
-   ]
-  ],
-  "docs_improved": 23,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 1,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "01:02",
-  "started_ts": 1796931141.1469145,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "02:53",
   "started_ts": 1796937838.5037203,
   "ended": "(never)",
@@ -860,6 +840,20 @@
   "obstacles_cleared": 0,
   "started": "17:15",
   "started_ts": 1797075937.645192,
+  "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started_ts": 1797078396.4960446,
+  "started": "17:56",
+  "ended_ts": null,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
   "ended_how": "killed - slot cleared by a force release"
  }
 ]

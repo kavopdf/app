@@ -4069,3 +4069,48 @@ next_fire_at cron(action="pause", cron_id="<id>") then cron(action="resume", cro
 never left paused. That is a missing tool, not a decision waiting on a person. Nothing visible to this run
 is stopped at the cron level, and both fixer crons - the :50 fixer and its :10 relay, which share one slot -
 were left in place.
+
+
+## 2026-12-12 21:30 IST (15:59Z) - watchdog: the fix slot was wedged, and I released it
+
+**What was stopped.** `fix` read `stopped` at the start of this pass: health.py's own reason line,
+"a run is still marked running but has not beaconed for 50 min".
+
+**The evidence I read, not the reason line.** ROUND.json on origin carried fixer_started 14:52:09Z and
+fixer_last_beat 09:40:05Z - and that beat is the *previous* run's, the one that released at 09:55Z, so
+the claim had no beat of its own. refs/heads/beacon-fixer, which is where a live run pushes its beats,
+held one beat at 14:52:23Z, the moment of the claim, and nothing after it. RUN.json carried
+started_ts 12:26:36Z with ended_ts null. No attempt and no commit came from the 14:52Z claim: the last
+attempt commit is 14:06Z, before the claim was made.
+
+**What I did.** At 15:52Z that claim was 60 minutes old against round.py's 45-minute stale window, with
+zero work behind it, so `python3 tools/p2w-bench/round.py --release-fixer --force` was run. It printed
+"fixer: releasing after 60 minute(s) with 2 attempt(s), nothing pending", committed 84d870d17
+"release: fixer frees the slot", and origin's ROUND.json now reads fixer_started 0. health.py then read
+`fix` as moving, and `round.py --phase` still says the turn is fix.
+
+**Why the 09:40Z pass withheld and this one did not.** That pass found a claim 16.5 minutes old - inside
+the window and inside the measured first-evidence p90 - and releasing a live fixer's slot throws its
+work away. This pass found an hour with one beat, no attempt and no commit. Same check, opposite answer,
+because the evidence moved.
+
+**The trend, as STEP 2 requires.** Today's row against yesterday's: .docx open 157 -> 157, .txt failing
+11 -> 11, Google measured 221 -> 224 with Google clean 13 -> 13. So two consecutive rows carry no
+movement on either open/failing number. The fixer's attempt count beside it is 2 attempts in the last
+3 hours, both before the claim this pass released.
+
+**No cron tool in this run, so the platform could not be read or moved.** The exact calls it would have
+made: cron(action="list"); for a run that is still `running` with `ended_at` null and no beacon,
+cron(action="delete", cron_id="<the fixer id in HEALTH-BRIEF's table>") then
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>), with that table updated afterwards
+because the id changes; cron(action="pause") then cron(action="resume") in the same run only for a stale
+next_fire_at, never left paused. That is a missing tool, not a decision waiting on a person. Nothing was
+paused and no cron was touched. Both fixer crons - the :50 fixer and the :10 relay - are left in place:
+the relay is a separate cron, it fires whether or not the :50 run is wedged, and it now finds the slot
+free instead of a claim held by a run that is not working.
+
+**STEP 5: not triggered.** The `txt` stage's age is 15.1 h, under the 24-hour bar, and the previous
+pass's STEP 5 decision on the .txt residual stands - the class is demonstrably winnable, so it is
+residual and not parked. What would overturn that is unchanged: pending.py's list stops shrinking while
+attempts land on items that are not on it, or a .txt check fails on the current engine and cannot be
+reproduced with anything the engine emits. Neither was observed this pass.

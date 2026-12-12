@@ -15370,3 +15370,17 @@
 {"t": 1797087382.841806, "ist": "20:26:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797087390.5353987, "ist": "20:26:30", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797087391.0129416, "ist": "20:26:31", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797090745.9058323, "ist": "21:22:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797090861.2052467, "ist": "21:24:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797090950.4445908, "ist": "21:25:50", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797090950.471384, "ist": "21:25:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797090950.4950132, "ist": "21:25:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797091037.4335854, "ist": "21:27:17", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1797092100.8046162, "ist": "21:45:00", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092201.0995667, "ist": "21:46:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092201.1347218, "ist": "21:46:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092222.3213017, "ist": "21:47:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092257.8644419, "ist": "21:47:37", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092258.9685974, "ist": "21:47:38", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092259.0065753, "ist": "21:47:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797092305.902168, "ist": "21:48:25", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

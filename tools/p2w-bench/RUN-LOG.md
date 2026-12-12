@@ -201,3 +201,4 @@
 | 12 Dec 19:19 | fixer | slot claimed - fixer running |
 | 12 Dec 19:36 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/1 moved) |
 | 12 Dec 17:56 | fixer | slot claimed - fixer running |
+| 12 Dec 21:27 | fixer | slot FORCED released - see INCIDENTS.md for why |
