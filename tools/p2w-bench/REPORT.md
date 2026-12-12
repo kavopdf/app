@@ -3,9 +3,8 @@
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 05:20 → running IST · 9 min**
+**12 Dec 2026 · slot 05:20 → running IST · 13 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -28,7 +27,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -39,7 +38,7 @@
 | Not scored - page count did not match | **22** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -53,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > The stage is STAGE A and it did not end: Google refused 23, LibreOffice refused 7, read from
 > `pagecount.py` at the start and again at the end of the run. Both are above zero, so `[page-count]`
 > was the only row kind this run could take, and it took three of them.
@@ -118,7 +119,7 @@
 
 | | |
 |:--|:--|
-| Measured | **1.2 h ago** |
+| Measured | **11 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -133,12 +134,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:20 → running · 9 min |
+| Slot window | 05:20 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 55 |
-| Longest silence | **2.5 min** — from 05:20:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 7 = 32%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 80 |
+| Longest silence | **4.2 min** — from 05:27:54, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **6 min of 13 = 50%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -147,9 +148,9 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `####` |
-| build - compiling the engine | **2 min** | `######` |
-| fix - diagnose and change the engine | **2 min** | `#######` |
-| record - attempt, handoff, class rows | **2 min** | `######` |
+| build - compiling the engine | **3 min** | `########` |
+| fix - diagnose and change the engine | **2 min** | `######` |
+| record - attempt, handoff, class rows | **2 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

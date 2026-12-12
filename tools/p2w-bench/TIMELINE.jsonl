@@ -13807,3 +13807,36 @@
 {"t": 1797033540.873212, "ist": "05:29:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797033571.689064, "ist": "05:29:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797033575.1927586, "ist": "05:29:35", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797033724.1326063, "ist": "05:32:04", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797033739.996464, "ist": "05:32:19", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797033740.327773, "ist": "05:32:20", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797033740.6473548, "ist": "05:32:20", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797033758.9544618, "ist": "05:32:38", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
+{"t": 1797033759.323783, "ist": "05:32:39", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
+{"t": 1797033759.7197583, "ist": "05:32:39", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1797033760.0714548, "ist": "05:32:40", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1797033760.4515173, "ist": "05:32:40", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1797033760.870815, "ist": "05:32:40", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
+{"t": 1797033761.205146, "ist": "05:32:41", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1797033761.5855546, "ist": "05:32:41", "ev": "beat", "d": "corpus-slice: 120 of 228 converted"}
+{"t": 1797033764.3265955, "ist": "05:32:44", "ev": "beat", "d": "corpus-slice: 130 of 228 converted"}
+{"t": 1797033772.617896, "ist": "05:32:52", "ev": "beat", "d": "corpus-slice: 140 of 228 converted"}
+{"t": 1797033772.915206, "ist": "05:32:52", "ev": "beat", "d": "corpus-slice: 150 of 228 converted"}
+{"t": 1797033776.053095, "ist": "05:32:56", "ev": "beat", "d": "corpus-slice: 160 of 228 converted"}
+{"t": 1797033780.3690295, "ist": "05:33:00", "ev": "beat", "d": "corpus-slice: 170 of 228 converted"}
+{"t": 1797033801.6910584, "ist": "05:33:21", "ev": "beat", "d": "corpus-slice: 180 of 228 converted"}
+{"t": 1797033801.7968867, "ist": "05:33:21", "ev": "beat", "d": "corpus-slice: 190 of 228 converted"}
+{"t": 1797033801.8909886, "ist": "05:33:21", "ev": "beat", "d": "corpus-slice: 200 of 228 converted"}
+{"t": 1797033803.0180664, "ist": "05:33:23", "ev": "beat", "d": "corpus-slice: 210 of 228 converted"}
+{"t": 1797033803.0789998, "ist": "05:33:23", "ev": "beat", "d": "corpus-slice: 220 of 228 converted"}
+{"t": 1797033803.1119623, "ist": "05:33:23", "ev": "beat", "d": "corpus-slice: 228 of 228 converted"}
+{"t": 1797033812.0886948, "ist": "05:33:32", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
+{"t": 1797033812.6501284, "ist": "05:33:32", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1797033824.568082, "ist": "05:33:44", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797033828.063482, "ist": "05:33:48", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797033833.6641324, "ist": "05:33:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797033837.0908947, "ist": "05:33:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797033838.358177, "ist": "05:33:58", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797033841.8073807, "ist": "05:34:01", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797033847.3711784, "ist": "05:34:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797033850.7897305, "ist": "05:34:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
