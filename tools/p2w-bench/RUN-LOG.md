@@ -1,7 +1,3 @@
-| 08 Dec 13:57 | fixer | slot claimed - fixer running |
-| 08 Dec 15:12 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 15:08 | baseline | slot claimed - baseline running |
-| 08 Dec 15:23 | fixer | slot claimed - fixer running |
 | 08 Dec 15:45 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 16:08 | baseline | slot claimed - baseline running |
 | 08 Dec 16:18 | baseline | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +195,6 @@
 | 12 Dec 05:27 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 12 Dec 05:34 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 06:08 | baseline | slot claimed - baseline running |
+| 12 Dec 06:33 | fixer | slot claimed - fixer running |
+| 12 Dec 06:33 | fixer | slot claimed - fixer running |
+| 12 Dec 06:40 | fixer | attempt page-count:77_arabic_rtl_document -> reverted |
