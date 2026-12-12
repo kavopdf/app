@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
- "render": "google",
+ "name": "mutual-fund-statement",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:15:44",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -10,545 +12,279 @@
   "59_shape_anchor",
   "66_table_cell_width"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 19,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 25036,
-   "render": 1003120,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 256,
-   "render": 256,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 2,
-   "ok": false,
-   "detail": {
-    "med_dy": 16.0,
-    "worst_dy": 212.1,
-    "med_dx": 0.3,
-    "bad_pages": [
-     0,
-     1
-    ],
-    "runs_matched": 256,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 164,
-      "n_out": 162,
-      "budget": 9,
-      "every_run_out": false,
-      "worst_pt": 212.09,
-      "worst_over_tolerance": 91.81
-     },
-     {
-      "page": 2,
-      "runs": 92,
-      "n_out": 84,
-      "budget": 5,
-      "every_run_out": false,
-      "worst_pt": 94.6,
-      "worst_over_tolerance": 38.61
-     }
-    ],
-    "n_out": 246,
-    "out_runs": [
-     {
-      "abs_pt": 212.09,
-      "dy": 212.09,
-      "size": 6.6,
-      "text": "SIP purchase"
-     },
-     {
-      "abs_pt": 138.49,
-      "dy": 138.49,
-      "size": 6.6,
-      "text": "Kaveri Balanced Advantage"
-     },
-     {
-      "abs_pt": 138.49,
-      "dy": 138.49,
-      "size": 6.6,
-      "text": "7,500.00"
-     },
-     {
-      "abs_pt": 128.22,
-      "dy": -128.22,
-      "size": 6.4,
-      "text": "Kaveri Asset Management Company  \u00b7  Foli"
-     },
-     {
-      "abs_pt": 128.22,
-      "dy": -128.22,
-      "size": 6.4,
-      "text": "Page 1 of 2"
-     },
-     {
-      "abs_pt": 99.69,
-      "dy": 99.69,
-      "size": 6.6,
-      "text": "Purchase"
-     },
-     {
-      "abs_pt": 94.6,
-      "dy": -94.6,
-      "size": 7.0,
-      "text": "Active"
-     },
-     {
-      "abs_pt": 68.66,
-      "dy": -68.66,
-      "size": 6.4,
-      "text": "Kaveri Asset Management Company  \u00b7  Foli"
-     },
-     {
-      "abs_pt": 68.66,
-      "dy": -68.66,
-      "size": 6.4,
-      "text": "Page 2 of 2"
-     },
-     {
-      "abs_pt": 59.64,
-      "dy": 59.64,
-      "size": 6.6,
-      "text": "Kaveri Bluechip Equity"
-     },
-     {
-      "abs_pt": 59.64,
-      "dy": 59.64,
-      "size": 6.6,
-      "text": "10,000.00"
-     },
-     {
-      "abs_pt": 56.6,
-      "dy": -56.6,
-      "size": 7.0,
-      "text": "5,000"
-     },
-     {
-      "abs_pt": 39.06,
-      "dy": -39.06,
-      "size": 10.5,
-      "text": "KAVERI ASSET MANAGEMENT COMPANY PVT. LTD"
-     },
-     {
-      "abs_pt": 39.06,
-      "dy": -39.06,
-      "size": 9.5,
-      "text": "ACCOUNT STATEMENT"
-     },
-     {
-      "abs_pt": 33.03,
-      "dy": -33.03,
-      "size": 6.4,
-      "text": "Consolidated account statement  \u00b7  AMFI "
-     },
-     {
-      "abs_pt": 33.03,
-      "dy": -33.03,
-      "size": 6.4,
-      "text": "01 April 2026 to 30 September 2026"
-     },
-     {
-      "abs_pt": 31.94,
-      "dy": -31.94,
-      "size": 6.8,
-      "text": "Table 3. Systematic investment plan regi"
-     },
-     {
-      "abs_pt": 31.72,
-      "dy": -31.72,
-      "size": 7.0,
-      "text": "Investor: SANDEEP KULKARNI  \u00b7  Folio: 44"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "28/09/2026"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "Kaveri Liquid Fund"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "Redemption"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "(60,000.00)"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "(15.442)"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "3,885.1100"
-     },
-     {
-      "abs_pt": 28.59,
-      "dy": 28.59,
-      "size": 6.6,
-      "text": "33.004"
-     },
-     {
-      "abs_pt": 28.09,
-      "dy": 28.09,
-      "size": 6.6,
-      "text": "05/09/2026"
-     },
-     {
-      "abs_pt": 28.09,
-      "dy": 28.09,
-      "size": 6.6,
-      "text": "172.440"
-     },
-     {
-      "abs_pt": 28.09,
-      "dy": 28.09,
-      "size": 6.6,
-      "text": "43.4940"
-     },
-     {
-      "abs_pt": 28.09,
-      "dy": 28.09,
-      "size": 6.6,
-      "text": "3,296.558"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "19/08/2026"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "Kaveri ELSS Tax Saver"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "Purchase (80C)"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "60,000.00"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "742.118"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "80.8490"
-     },
-     {
-      "abs_pt": 27.34,
-      "dy": 27.34,
-      "size": 6.6,
-      "text": "742.118"
-     },
-     {
-      "abs_pt": 26.84,
-      "dy": 26.84,
-      "size": 6.6,
-      "text": "05/08/2026"
-     },
-     {
-      "abs_pt": 26.84,
-      "dy": 26.84,
-      "size": 6.6,
-      "text": "174.220"
-     },
-     {
-      "abs_pt": 26.84,
-      "dy": 26.84,
-      "size": 6.6,
-      "text": "43.0480"
-     },
-     {
-      "abs_pt": 26.84,
-      "dy": 26.84,
-      "size": 6.6,
-      "text": "3,124.118"
-     }
-    ]
+ "displacement": {
+  "med_dy": 16.0,
+  "worst_dy": 212.1,
+  "med_dx": 0.3,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 256,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 164,
+    "n_out": 162,
+    "budget": 9,
+    "every_run_out": false,
+    "worst_pt": 212.09,
+    "worst_over_tolerance": 91.81
+   },
+   {
+    "page": 2,
+    "runs": 92,
+    "n_out": 84,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 94.6,
+    "worst_over_tolerance": 38.61
    }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 19.1,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 4,
-   "ok": false
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 225,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 19,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 14,
-   "render": 10,
-   "ok": false
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.8,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 31210,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 246,
+  "out_runs": [
+   {
+    "abs_pt": 212.09,
+    "dy": 212.09,
+    "size": 6.6,
+    "text": "SIP purchase"
+   },
+   {
+    "abs_pt": 138.49,
+    "dy": 138.49,
+    "size": 6.6,
+    "text": "Kaveri Balanced Advantage"
+   },
+   {
+    "abs_pt": 138.49,
+    "dy": 138.49,
+    "size": 6.6,
+    "text": "7,500.00"
+   },
+   {
+    "abs_pt": 128.22,
+    "dy": -128.22,
+    "size": 6.4,
+    "text": "Kaveri Asset Management Company  \u00b7  Foli"
+   },
+   {
+    "abs_pt": 128.22,
+    "dy": -128.22,
+    "size": 6.4,
+    "text": "Page 1 of 2"
+   },
+   {
+    "abs_pt": 99.69,
+    "dy": 99.69,
+    "size": 6.6,
+    "text": "Purchase"
+   },
+   {
+    "abs_pt": 94.6,
+    "dy": -94.6,
+    "size": 7.0,
+    "text": "Active"
+   },
+   {
+    "abs_pt": 68.66,
+    "dy": -68.66,
+    "size": 6.4,
+    "text": "Kaveri Asset Management Company  \u00b7  Foli"
+   },
+   {
+    "abs_pt": 68.66,
+    "dy": -68.66,
+    "size": 6.4,
+    "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 59.64,
+    "dy": 59.64,
+    "size": 6.6,
+    "text": "Kaveri Bluechip Equity"
+   },
+   {
+    "abs_pt": 59.64,
+    "dy": 59.64,
+    "size": 6.6,
+    "text": "10,000.00"
+   },
+   {
+    "abs_pt": 56.6,
+    "dy": -56.6,
+    "size": 7.0,
+    "text": "5,000"
+   },
+   {
+    "abs_pt": 39.06,
+    "dy": -39.06,
+    "size": 10.5,
+    "text": "KAVERI ASSET MANAGEMENT COMPANY PVT. LTD"
+   },
+   {
+    "abs_pt": 39.06,
+    "dy": -39.06,
+    "size": 9.5,
+    "text": "ACCOUNT STATEMENT"
+   },
+   {
+    "abs_pt": 33.03,
+    "dy": -33.03,
+    "size": 6.4,
+    "text": "Consolidated account statement  \u00b7  AMFI "
+   },
+   {
+    "abs_pt": 33.03,
+    "dy": -33.03,
+    "size": 6.4,
+    "text": "01 April 2026 to 30 September 2026"
+   },
+   {
+    "abs_pt": 31.94,
+    "dy": -31.94,
+    "size": 6.8,
+    "text": "Table 3. Systematic investment plan regi"
+   },
+   {
+    "abs_pt": 31.72,
+    "dy": -31.72,
+    "size": 7.0,
+    "text": "Investor: SANDEEP KULKARNI  \u00b7  Folio: 44"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "28/09/2026"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "Kaveri Liquid Fund"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "Redemption"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "(60,000.00)"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "(15.442)"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "3,885.1100"
+   },
+   {
+    "abs_pt": 28.59,
+    "dy": 28.59,
+    "size": 6.6,
+    "text": "33.004"
+   },
+   {
+    "abs_pt": 28.09,
+    "dy": 28.09,
+    "size": 6.6,
+    "text": "05/09/2026"
+   },
+   {
+    "abs_pt": 28.09,
+    "dy": 28.09,
+    "size": 6.6,
+    "text": "172.440"
+   },
+   {
+    "abs_pt": 28.09,
+    "dy": 28.09,
+    "size": 6.6,
+    "text": "43.4940"
+   },
+   {
+    "abs_pt": 28.09,
+    "dy": 28.09,
+    "size": 6.6,
+    "text": "3,296.558"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "19/08/2026"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "Kaveri ELSS Tax Saver"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "Purchase (80C)"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "60,000.00"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "742.118"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "80.8490"
+   },
+   {
+    "abs_pt": 27.34,
+    "dy": 27.34,
+    "size": 6.6,
+    "text": "742.118"
+   },
+   {
+    "abs_pt": 26.84,
+    "dy": 26.84,
+    "size": 6.6,
+    "text": "05/08/2026"
+   },
+   {
+    "abs_pt": 26.84,
+    "dy": 26.84,
+    "size": 6.6,
+    "text": "174.220"
+   },
+   {
+    "abs_pt": 26.84,
+    "dy": 26.84,
+    "size": 6.6,
+    "text": "43.0480"
+   },
+   {
+    "abs_pt": 26.84,
+    "dy": 26.84,
+    "size": 6.6,
+    "text": "3,124.118"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": "neither side carries an outline"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    2
-   ],
-   "render": [
-    0,
-    2
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 234,
-   "render": 4,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 4,
-   "render": 1,
-   "ok": false
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.8,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "mutual-fund-statement",
- "source_file": "/scratch/work/p2w/corpus/mutual-fund-statement.pdf",
- "render_file": "/scratch/work/renders-new/mutual-fund-statement.pdf",
- "want": 2,
- "pages": 2
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

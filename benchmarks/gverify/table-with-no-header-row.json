@@ -1,540 +1,276 @@
 {
- "source": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
- "render": "google",
+ "name": "table-with-no-header-row",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:17:39",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 215,
-   "render": 215,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 17.5,
-    "worst_dy": 489.4,
-    "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 215,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 215,
-      "n_out": 196,
-      "budget": 11,
-      "every_run_out": false,
-      "worst_pt": 489.45,
-      "worst_over_tolerance": 188.98
-     }
-    ],
+ "displacement": {
+  "med_dy": 17.5,
+  "worst_dy": 489.4,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 215,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 215,
     "n_out": 196,
-    "out_runs": [
-     {
-      "abs_pt": 489.45,
-      "dy": 489.45,
-      "size": 7.4,
-      "text": "Diesel"
-     },
-     {
-      "abs_pt": 287.05,
-      "dy": 287.05,
-      "size": 7.4,
-      "text": "Chakan"
-     },
-     {
-      "abs_pt": 286.55,
-      "dy": 286.55,
-      "size": 7.4,
-      "text": "Chakan"
-     },
-     {
-      "abs_pt": 186.15,
-      "dy": -186.15,
-      "size": 6.4,
-      "text": "Vehicle log sheet  \u00b7  MH-12-KT-4471  \u00b7  "
-     },
-     {
-      "abs_pt": 186.15,
-      "dy": -186.15,
-      "size": 6.4,
-      "text": "Page 1 of 1"
-     },
-     {
-      "abs_pt": 47.85,
-      "dy": 47.85,
-      "size": 7.4,
-      "text": "312"
-     },
-     {
-      "abs_pt": 47.85,
-      "dy": 47.85,
-      "size": 7.4,
-      "text": "2,640"
-     },
-     {
-      "abs_pt": 46.6,
-      "dy": 46.6,
-      "size": 7.4,
-      "text": "164"
-     },
-     {
-      "abs_pt": 46.6,
-      "dy": 46.6,
-      "size": 7.4,
-      "text": "1,480"
-     },
-     {
-      "abs_pt": 45.2,
-      "dy": 45.2,
-      "size": 7.4,
-      "text": "112"
-     },
-     {
-      "abs_pt": 45.2,
-      "dy": 45.2,
-      "size": 7.4,
-      "text": "920"
-     },
-     {
-      "abs_pt": 43.95,
-      "dy": 43.95,
-      "size": 7.4,
-      "text": "148"
-     },
-     {
-      "abs_pt": 43.95,
-      "dy": 43.95,
-      "size": 7.4,
-      "text": "1,240"
-     },
-     {
-      "abs_pt": 42.7,
-      "dy": 42.7,
-      "size": 7.4,
-      "text": "196"
-     },
-     {
-      "abs_pt": 42.7,
-      "dy": 42.7,
-      "size": 7.4,
-      "text": "1,840"
-     },
-     {
-      "abs_pt": 41.05,
-      "dy": 41.05,
-      "size": 7.4,
-      "text": "42"
-     },
-     {
-      "abs_pt": 41.05,
-      "dy": 41.05,
-      "size": 7.4,
-      "text": "480"
-     },
-     {
-      "abs_pt": 39.8,
-      "dy": 39.8,
-      "size": 7.4,
-      "text": "312"
-     },
-     {
-      "abs_pt": 39.8,
-      "dy": 39.8,
-      "size": 7.4,
-      "text": "2,640"
-     },
-     {
-      "abs_pt": 38.4,
-      "dy": 38.4,
-      "size": 7.4,
-      "text": "148"
-     },
-     {
-      "abs_pt": 38.4,
-      "dy": 38.4,
-      "size": 7.4,
-      "text": "1,240"
-     },
-     {
-      "abs_pt": 37.15,
-      "dy": 37.15,
-      "size": 7.4,
-      "text": "112"
-     },
-     {
-      "abs_pt": 37.15,
-      "dy": 37.15,
-      "size": 7.4,
-      "text": "920"
-     },
-     {
-      "abs_pt": 35.9,
-      "dy": 35.9,
-      "size": 7.4,
-      "text": "164"
-     },
-     {
-      "abs_pt": 35.9,
-      "dy": 35.9,
-      "size": 7.4,
-      "text": "1,480"
-     },
-     {
-      "abs_pt": 34.25,
-      "dy": 34.25,
-      "size": 7.4,
-      "text": "196"
-     },
-     {
-      "abs_pt": 34.25,
-      "dy": 34.25,
-      "size": 7.4,
-      "text": "1,840"
-     },
-     {
-      "abs_pt": 33.0,
-      "dy": 33.0,
-      "size": 7.4,
-      "text": "42"
-     },
-     {
-      "abs_pt": 33.0,
-      "dy": 33.0,
-      "size": 7.4,
-      "text": "480"
-     },
-     {
-      "abs_pt": 31.61,
-      "dy": 31.61,
-      "size": 7.4,
-      "text": "148"
-     },
-     {
-      "abs_pt": 31.61,
-      "dy": 31.61,
-      "size": 7.4,
-      "text": "1,240"
-     },
-     {
-      "abs_pt": 29.45,
-      "dy": 29.45,
-      "size": 7.4,
-      "text": "30-10-2026"
-     },
-     {
-      "abs_pt": 29.45,
-      "dy": 29.45,
-      "size": 7.4,
-      "text": "Surat"
-     },
-     {
-      "abs_pt": 29.45,
-      "dy": 29.45,
-      "size": 7.4,
-      "text": "8,302"
-     },
-     {
-      "abs_pt": 29.45,
-      "dy": 29.45,
-      "size": 7.4,
-      "text": "13.6"
-     },
-     {
-      "abs_pt": 28.95,
-      "dy": 28.95,
-      "size": 7.4,
-      "text": "29-10-2026"
-     },
-     {
-      "abs_pt": 28.95,
-      "dy": 28.95,
-      "size": 7.4,
-      "text": "Surat"
-     },
-     {
-      "abs_pt": 28.95,
-      "dy": 28.95,
-      "size": 7.4,
-      "text": "7,990"
-     },
-     {
-      "abs_pt": 28.95,
-      "dy": 28.95,
-      "size": 7.4,
-      "text": "13.4"
-     },
-     {
-      "abs_pt": 28.95,
-      "dy": 28.95,
-      "size": 7.4,
-      "text": "Diesel"
-     }
-    ]
+    "budget": 11,
+    "every_run_out": false,
+    "worst_pt": 489.45,
+    "worst_over_tolerance": 188.98
    }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 19.1,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 208,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.4,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 1149,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 196,
+  "out_runs": [
+   {
+    "abs_pt": 489.45,
+    "dy": 489.45,
+    "size": 7.4,
+    "text": "Diesel"
+   },
+   {
+    "abs_pt": 287.05,
+    "dy": 287.05,
+    "size": 7.4,
+    "text": "Chakan"
+   },
+   {
+    "abs_pt": 286.55,
+    "dy": 286.55,
+    "size": 7.4,
+    "text": "Chakan"
+   },
+   {
+    "abs_pt": 186.15,
+    "dy": -186.15,
+    "size": 6.4,
+    "text": "Vehicle log sheet  \u00b7  MH-12-KT-4471  \u00b7  "
+   },
+   {
+    "abs_pt": 186.15,
+    "dy": -186.15,
+    "size": 6.4,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 47.85,
+    "dy": 47.85,
+    "size": 7.4,
+    "text": "312"
+   },
+   {
+    "abs_pt": 47.85,
+    "dy": 47.85,
+    "size": 7.4,
+    "text": "2,640"
+   },
+   {
+    "abs_pt": 46.6,
+    "dy": 46.6,
+    "size": 7.4,
+    "text": "164"
+   },
+   {
+    "abs_pt": 46.6,
+    "dy": 46.6,
+    "size": 7.4,
+    "text": "1,480"
+   },
+   {
+    "abs_pt": 45.2,
+    "dy": 45.2,
+    "size": 7.4,
+    "text": "112"
+   },
+   {
+    "abs_pt": 45.2,
+    "dy": 45.2,
+    "size": 7.4,
+    "text": "920"
+   },
+   {
+    "abs_pt": 43.95,
+    "dy": 43.95,
+    "size": 7.4,
+    "text": "148"
+   },
+   {
+    "abs_pt": 43.95,
+    "dy": 43.95,
+    "size": 7.4,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 42.7,
+    "dy": 42.7,
+    "size": 7.4,
+    "text": "196"
+   },
+   {
+    "abs_pt": 42.7,
+    "dy": 42.7,
+    "size": 7.4,
+    "text": "1,840"
+   },
+   {
+    "abs_pt": 41.05,
+    "dy": 41.05,
+    "size": 7.4,
+    "text": "42"
+   },
+   {
+    "abs_pt": 41.05,
+    "dy": 41.05,
+    "size": 7.4,
+    "text": "480"
+   },
+   {
+    "abs_pt": 39.8,
+    "dy": 39.8,
+    "size": 7.4,
+    "text": "312"
+   },
+   {
+    "abs_pt": 39.8,
+    "dy": 39.8,
+    "size": 7.4,
+    "text": "2,640"
+   },
+   {
+    "abs_pt": 38.4,
+    "dy": 38.4,
+    "size": 7.4,
+    "text": "148"
+   },
+   {
+    "abs_pt": 38.4,
+    "dy": 38.4,
+    "size": 7.4,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 37.15,
+    "dy": 37.15,
+    "size": 7.4,
+    "text": "112"
+   },
+   {
+    "abs_pt": 37.15,
+    "dy": 37.15,
+    "size": 7.4,
+    "text": "920"
+   },
+   {
+    "abs_pt": 35.9,
+    "dy": 35.9,
+    "size": 7.4,
+    "text": "164"
+   },
+   {
+    "abs_pt": 35.9,
+    "dy": 35.9,
+    "size": 7.4,
+    "text": "1,480"
+   },
+   {
+    "abs_pt": 34.25,
+    "dy": 34.25,
+    "size": 7.4,
+    "text": "196"
+   },
+   {
+    "abs_pt": 34.25,
+    "dy": 34.25,
+    "size": 7.4,
+    "text": "1,840"
+   },
+   {
+    "abs_pt": 33.0,
+    "dy": 33.0,
+    "size": 7.4,
+    "text": "42"
+   },
+   {
+    "abs_pt": 33.0,
+    "dy": 33.0,
+    "size": 7.4,
+    "text": "480"
+   },
+   {
+    "abs_pt": 31.61,
+    "dy": 31.61,
+    "size": 7.4,
+    "text": "148"
+   },
+   {
+    "abs_pt": 31.61,
+    "dy": 31.61,
+    "size": 7.4,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "30-10-2026"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "Surat"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "8,302"
+   },
+   {
+    "abs_pt": 29.45,
+    "dy": 29.45,
+    "size": 7.4,
+    "text": "13.6"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "29-10-2026"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "Surat"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "7,990"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "13.4"
+   },
+   {
+    "abs_pt": 28.95,
+    "dy": 28.95,
+    "size": 7.4,
+    "text": "Diesel"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 208,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.4,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "table-with-no-header-row",
- "source_file": "/scratch/work/p2w/corpus/table-with-no-header-row.pdf",
- "render_file": "/scratch/work/renders-new/table-with-no-header-row.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

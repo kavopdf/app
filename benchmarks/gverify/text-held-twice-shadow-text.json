@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
- "render": "google",
+ "name": "text-held-twice-shadow-text",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:17:38",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -10,536 +12,263 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": false,
-   "detail": "the share of the text a colour carries moved: #FFFFFF +24.5 %, #111111 -24.5 %"
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 50,
-   "render": 45,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 52.2,
-    "worst_dy": 147.5,
-    "med_dx": 0.2,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 45,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 45,
-      "n_out": 39,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 147.47,
-      "worst_over_tolerance": 56.94
-     }
-    ],
+ "displacement": {
+  "med_dy": 52.2,
+  "worst_dy": 147.5,
+  "med_dx": 0.2,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
     "n_out": 39,
-    "out_runs": [
-     {
-      "abs_pt": 147.47,
-      "dy": 147.47,
-      "size": 7.4,
-      "text": "+4.9%"
-     },
-     {
-      "abs_pt": 55.47,
-      "dy": 55.47,
-      "size": 7.4,
-      "text": "Cable Gland PG-16, nylon"
-     },
-     {
-      "abs_pt": 55.47,
-      "dy": 55.47,
-      "size": 7.4,
-      "text": "36.40"
-     },
-     {
-      "abs_pt": 55.47,
-      "dy": 55.47,
-      "size": 7.4,
-      "text": "38.20"
-     },
-     {
-      "abs_pt": 54.97,
-      "dy": 54.97,
-      "size": 7.4,
-      "text": "V-Belt A-42, wrapped"
-     },
-     {
-      "abs_pt": 54.97,
-      "dy": 54.97,
-      "size": 7.4,
-      "text": "214.50"
-     },
-     {
-      "abs_pt": 54.97,
-      "dy": 54.97,
-      "size": 7.4,
-      "text": "228.00"
-     },
-     {
-      "abs_pt": 54.97,
-      "dy": 54.97,
-      "size": 7.4,
-      "text": "+6.3%"
-     },
-     {
-      "abs_pt": 54.02,
-      "dy": 54.02,
-      "size": 7.4,
-      "text": "Bearing 6205 ZZ, sealed"
-     },
-     {
-      "abs_pt": 54.02,
-      "dy": 54.02,
-      "size": 7.4,
-      "text": "285.00"
-     },
-     {
-      "abs_pt": 54.02,
-      "dy": 54.02,
-      "size": 7.4,
-      "text": "296.00"
-     },
-     {
-      "abs_pt": 54.02,
-      "dy": 54.02,
-      "size": 7.4,
-      "text": "+3.9%"
-     },
-     {
-      "abs_pt": 53.47,
-      "dy": 53.47,
-      "size": 7.4,
-      "text": "SS Washer 12mm, SS 304"
-     },
-     {
-      "abs_pt": 53.47,
-      "dy": 53.47,
-      "size": 7.4,
-      "text": "4.25"
-     },
-     {
-      "abs_pt": 53.47,
-      "dy": 53.47,
-      "size": 7.4,
-      "text": "4.50"
-     },
-     {
-      "abs_pt": 53.47,
-      "dy": 53.47,
-      "size": 7.4,
-      "text": "+5.9%"
-     },
-     {
-      "abs_pt": 52.97,
-      "dy": 52.97,
-      "size": 7.4,
-      "text": "Hex Nut M10, galvanised"
-     },
-     {
-      "abs_pt": 52.97,
-      "dy": 52.97,
-      "size": 7.4,
-      "text": "7.80"
-     },
-     {
-      "abs_pt": 52.97,
-      "dy": 52.97,
-      "size": 7.4,
-      "text": "8.15"
-     },
-     {
-      "abs_pt": 52.97,
-      "dy": 52.97,
-      "size": 7.4,
-      "text": "+4.5%"
-     },
-     {
-      "abs_pt": 52.22,
-      "dy": 52.22,
-      "size": 7.4,
-      "text": "MS Hex Bolt M10 x 60mm"
-     },
-     {
-      "abs_pt": 52.22,
-      "dy": 52.22,
-      "size": 7.4,
-      "text": "18.50"
-     },
-     {
-      "abs_pt": 52.22,
-      "dy": 52.22,
-      "size": 7.4,
-      "text": "19.40"
-     },
-     {
-      "abs_pt": 51.72,
-      "dy": 51.72,
-      "size": 7.4,
-      "text": "Item"
-     },
-     {
-      "abs_pt": 51.72,
-      "dy": 51.72,
-      "size": 7.4,
-      "text": "Old trade price (Rs)"
-     },
-     {
-      "abs_pt": 51.72,
-      "dy": 51.72,
-      "size": 7.4,
-      "text": "New trade price (Rs)"
-     },
-     {
-      "abs_pt": 51.72,
-      "dy": 51.72,
-      "size": 7.4,
-      "text": "Change"
-     },
-     {
-      "abs_pt": 48.73,
-      "dy": 48.73,
-      "size": 7.0,
-      "text": "For Sunrise Hardware & Tools  \u00b7  pricing"
-     },
-     {
-      "abs_pt": 48.73,
-      "dy": 48.73,
-      "size": 8.6,
-      "text": "Internal note: do not circulate this rev"
-     },
-     {
-      "abs_pt": 48.61,
-      "dy": 48.61,
-      "size": 8.6,
-      "text": "304 line before the circular is released"
-     },
-     {
-      "abs_pt": 48.5,
-      "dy": 48.5,
-      "size": 8.6,
-      "text": "Internal note: do not circulate this rev"
-     },
-     {
-      "abs_pt": 48.38,
-      "dy": 48.38,
-      "size": 8.6,
-      "text": "304 line before the circular is released"
-     },
-     {
-      "abs_pt": 39.78,
-      "dy": -39.78,
-      "size": 7.4,
-      "text": "+4.9%"
-     },
-     {
-      "abs_pt": 18.31,
-      "dy": 18.31,
-      "size": 9.0,
-      "text": "The extraction of reading order from mul"
-     },
-     {
-      "abs_pt": 18.04,
-      "dy": 18.04,
-      "size": 9.0,
-      "text": "Contemporary engines segment the page in"
-     },
-     {
-      "abs_pt": 17.76,
-      "dy": 17.76,
-      "size": 9.0,
-      "text": "frequently wrong, and a single transposi"
-     },
-     {
-      "abs_pt": 12.97,
-      "dy": 12.97,
-      "size": 9.0,
-      "text": "The extraction of reading order from mul"
-     },
-     {
-      "abs_pt": 12.69,
-      "dy": 12.69,
-      "size": 9.0,
-      "text": "Contemporary engines segment the page in"
-     },
-     {
-      "abs_pt": 12.41,
-      "dy": 12.41,
-      "size": 9.0,
-      "text": "frequently wrong, and a single transposi"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 147.47,
+    "worst_over_tolerance": 56.94
    }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 18.9,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 8,
-   "render": 12,
-   "ok": false
-  },
-  "26_text_overlap": {
-   "source": 12,
-   "render": 6,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 91,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 28,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.6,
-   "render": 3,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 1137,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 39,
+  "out_runs": [
+   {
+    "abs_pt": 147.47,
+    "dy": 147.47,
+    "size": 7.4,
+    "text": "+4.9%"
+   },
+   {
+    "abs_pt": 55.47,
+    "dy": 55.47,
+    "size": 7.4,
+    "text": "Cable Gland PG-16, nylon"
+   },
+   {
+    "abs_pt": 55.47,
+    "dy": 55.47,
+    "size": 7.4,
+    "text": "36.40"
+   },
+   {
+    "abs_pt": 55.47,
+    "dy": 55.47,
+    "size": 7.4,
+    "text": "38.20"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "214.50"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "228.00"
+   },
+   {
+    "abs_pt": 54.97,
+    "dy": 54.97,
+    "size": 7.4,
+    "text": "+6.3%"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "Bearing 6205 ZZ, sealed"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "285.00"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "296.00"
+   },
+   {
+    "abs_pt": 54.02,
+    "dy": 54.02,
+    "size": 7.4,
+    "text": "+3.9%"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "SS Washer 12mm, SS 304"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "4.25"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "4.50"
+   },
+   {
+    "abs_pt": 53.47,
+    "dy": 53.47,
+    "size": 7.4,
+    "text": "+5.9%"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "Hex Nut M10, galvanised"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "7.80"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "8.15"
+   },
+   {
+    "abs_pt": 52.97,
+    "dy": 52.97,
+    "size": 7.4,
+    "text": "+4.5%"
+   },
+   {
+    "abs_pt": 52.22,
+    "dy": 52.22,
+    "size": 7.4,
+    "text": "MS Hex Bolt M10 x 60mm"
+   },
+   {
+    "abs_pt": 52.22,
+    "dy": 52.22,
+    "size": 7.4,
+    "text": "18.50"
+   },
+   {
+    "abs_pt": 52.22,
+    "dy": 52.22,
+    "size": 7.4,
+    "text": "19.40"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "Item"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "Old trade price (Rs)"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "New trade price (Rs)"
+   },
+   {
+    "abs_pt": 51.72,
+    "dy": 51.72,
+    "size": 7.4,
+    "text": "Change"
+   },
+   {
+    "abs_pt": 48.73,
+    "dy": 48.73,
+    "size": 7.0,
+    "text": "For Sunrise Hardware & Tools  \u00b7  pricing"
+   },
+   {
+    "abs_pt": 48.73,
+    "dy": 48.73,
+    "size": 8.6,
+    "text": "Internal note: do not circulate this rev"
+   },
+   {
+    "abs_pt": 48.61,
+    "dy": 48.61,
+    "size": 8.6,
+    "text": "304 line before the circular is released"
+   },
+   {
+    "abs_pt": 48.5,
+    "dy": 48.5,
+    "size": 8.6,
+    "text": "Internal note: do not circulate this rev"
+   },
+   {
+    "abs_pt": 48.38,
+    "dy": 48.38,
+    "size": 8.6,
+    "text": "304 line before the circular is released"
+   },
+   {
+    "abs_pt": 39.78,
+    "dy": -39.78,
+    "size": 7.4,
+    "text": "+4.9%"
+   },
+   {
+    "abs_pt": 18.31,
+    "dy": 18.31,
+    "size": 9.0,
+    "text": "The extraction of reading order from mul"
+   },
+   {
+    "abs_pt": 18.04,
+    "dy": 18.04,
+    "size": 9.0,
+    "text": "Contemporary engines segment the page in"
+   },
+   {
+    "abs_pt": 17.76,
+    "dy": 17.76,
+    "size": 9.0,
+    "text": "frequently wrong, and a single transposi"
+   },
+   {
+    "abs_pt": 12.97,
+    "dy": 12.97,
+    "size": 9.0,
+    "text": "The extraction of reading order from mul"
+   },
+   {
+    "abs_pt": 12.69,
+    "dy": 12.69,
+    "size": 9.0,
+    "text": "Contemporary engines segment the page in"
+   },
+   {
+    "abs_pt": 12.41,
+    "dy": 12.41,
+    "size": 9.0,
+    "text": "frequently wrong, and a single transposi"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 28,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.6,
-   "worst_unregistered": 3,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 3,
-     "worst_pt": 2.4
-    }
-   ]
-  }
- },
- "document": "text-held-twice-shadow-text",
- "source_file": "/scratch/work/p2w/corpus/text-held-twice-shadow-text.pdf",
- "render_file": "/scratch/work/renders-new/text-held-twice-shadow-text.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

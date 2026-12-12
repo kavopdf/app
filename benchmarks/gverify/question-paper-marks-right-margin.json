@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
- "render": "google",
+ "name": "question-paper-marks-right-margin",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:16:20",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -8,510 +10,269 @@
   "23_line_pitch",
   "60_text_column_right_edge"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 65,
-   "render": 61,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 23.1,
-    "worst_dy": 107.6,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 61,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 61,
-      "n_out": 54,
-      "budget": 4,
-      "every_run_out": false,
-      "worst_pt": 107.56,
-      "worst_over_tolerance": 34.15
-     }
-    ],
+ "displacement": {
+  "med_dy": 23.1,
+  "worst_dy": 107.6,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 61,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 61,
     "n_out": 54,
-    "out_runs": [
-     {
-      "abs_pt": 107.56,
-      "dy": 107.56,
-      "size": 9.0,
-      "text": "(3)"
-     },
-     {
-      "abs_pt": 71.86,
-      "dy": 71.86,
-      "size": 9.0,
-      "text": "(3)"
-     },
-     {
-      "abs_pt": 67.79,
-      "dy": 67.79,
-      "size": 9.0,
-      "text": "(10)"
-     },
-     {
-      "abs_pt": 66.14,
-      "dy": 66.14,
-      "size": 9.0,
-      "text": "(6)"
-     },
-     {
-      "abs_pt": 58.76,
-      "dy": 58.76,
-      "size": 9.0,
-      "text": "(8)"
-     },
-     {
-      "abs_pt": 57.29,
-      "dy": 57.29,
-      "size": 9.0,
-      "text": "Calculate the total time and the time pe"
-     },
-     {
-      "abs_pt": 56.86,
-      "dy": 56.86,
-      "size": 9.0,
-      "text": "(d) Six sigma in a machine shop"
-     },
-     {
-      "abs_pt": 56.48,
-      "dy": 56.48,
-      "size": 9.0,
-      "text": "10."
-     },
-     {
-      "abs_pt": 56.48,
-      "dy": 56.48,
-      "size": 9.0,
-      "text": "A batch of 500 components is to be produ"
-     },
-     {
-      "abs_pt": 56.48,
-      "dy": 56.48,
-      "size": 9.0,
-      "text": "(7)"
-     },
-     {
-      "abs_pt": 54.96,
-      "dy": 54.96,
-      "size": 9.0,
-      "text": "(c) Tool signature and its significance"
-     },
-     {
-      "abs_pt": 54.68,
-      "dy": 54.68,
-      "size": 9.0,
-      "text": "consequences for work-in-progress invent"
-     },
-     {
-      "abs_pt": 53.06,
-      "dy": 53.06,
-      "size": 9.0,
-      "text": "(b) Electro-chemical honing"
-     },
-     {
-      "abs_pt": 51.16,
-      "dy": 51.16,
-      "size": 9.0,
-      "text": "(a) Abrasive jet machining"
-     },
-     {
-      "abs_pt": 49.27,
-      "dy": 49.27,
-      "size": 9.0,
-      "text": "(9)"
-     },
-     {
-      "abs_pt": 42.37,
-      "dy": 42.37,
-      "size": 9.0,
-      "text": "thick aluminium sheet. State the number "
-     },
-     {
-      "abs_pt": 41.57,
-      "dy": 41.57,
-      "size": 9.0,
-      "text": "7."
-     },
-     {
-      "abs_pt": 41.57,
-      "dy": 41.57,
-      "size": 9.0,
-      "text": "Calculate the blank size required for dr"
-     },
-     {
-      "abs_pt": 41.57,
-      "dy": 41.57,
-      "size": 9.0,
-      "text": "(12)"
-     },
-     {
-      "abs_pt": 39.29,
-      "dy": 39.29,
-      "size": 9.0,
-      "text": "control with examples."
-     },
-     {
-      "abs_pt": 38.49,
-      "dy": 38.49,
-      "size": 9.0,
-      "text": "6."
-     },
-     {
-      "abs_pt": 38.49,
-      "dy": 38.49,
-      "size": 9.0,
-      "text": "With a neat sketch, explain the working "
-     },
-     {
-      "abs_pt": 36.22,
-      "dy": 36.22,
-      "size": 9.0,
-      "text": "measured on a turning tool as per ISO 36"
-     },
-     {
-      "abs_pt": 36.16,
-      "dy": 36.16,
-      "size": 9.0,
-      "text": "(3)"
-     },
-     {
-      "abs_pt": 35.41,
-      "dy": 35.41,
-      "size": 9.0,
-      "text": "5."
-     },
-     {
-      "abs_pt": 35.41,
-      "dy": 35.41,
-      "size": 9.0,
-      "text": "Discuss the effect of rake angle and rel"
-     },
-     {
-      "abs_pt": 32.34,
-      "dy": 32.34,
-      "size": 9.0,
-      "text": "(c) Describe the principle of resistance"
-     },
-     {
-      "abs_pt": 29.26,
-      "dy": 29.26,
-      "size": 9.0,
-      "text": "(b) Explain the causes of porosity in a "
-     },
-     {
-      "abs_pt": 26.18,
-      "dy": 26.18,
-      "size": 9.0,
-      "text": "(a) Compare TIG and MIG welding with res"
-     },
-     {
-      "abs_pt": 23.1,
-      "dy": 23.1,
-      "size": 9.0,
-      "text": "4."
-     },
-     {
-      "abs_pt": 23.1,
-      "dy": 23.1,
-      "size": 9.0,
-      "text": "Answer any two of the following:"
-     },
-     {
-      "abs_pt": 23.1,
-      "dy": 23.1,
-      "size": 9.0,
-      "text": "(12)"
-     },
-     {
-      "abs_pt": 20.83,
-      "dy": 20.83,
-      "size": 9.0,
-      "text": "and state how the jig ensures positional"
-     },
-     {
-      "abs_pt": 20.03,
-      "dy": 20.03,
-      "size": 9.0,
-      "text": "3."
-     },
-     {
-      "abs_pt": 20.03,
-      "dy": 20.03,
-      "size": 9.0,
-      "text": "Explain the principle of a jig and a fix"
-     },
-     {
-      "abs_pt": 20.03,
-      "dy": 20.03,
-      "size": 9.0,
-      "text": "(10)"
-     },
-     {
-      "abs_pt": 17.75,
-      "dy": 17.75,
-      "size": 9.0,
-      "text": "mm per revolution and a depth of cut of "
-     },
-     {
-      "abs_pt": 17.75,
-      "dy": 17.75,
-      "size": 9.0,
-      "text": "length."
-     },
-     {
-      "abs_pt": 16.95,
-      "dy": 16.95,
-      "size": 9.0,
-      "text": "2."
-     },
-     {
-      "abs_pt": 16.95,
-      "dy": 16.95,
-      "size": 9.0,
-      "text": "A cylindrical mild steel bar of 60 mm di"
-     }
-    ]
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 107.56,
+    "worst_over_tolerance": 34.15
    }
-  },
-  "23_line_pitch": {
-   "source": 16.9,
-   "render": 18.8,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 11,
-   "render": 11,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 2172,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 54,
+  "out_runs": [
+   {
+    "abs_pt": 107.56,
+    "dy": 107.56,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 71.86,
+    "dy": 71.86,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 67.79,
+    "dy": 67.79,
+    "size": 9.0,
+    "text": "(10)"
+   },
+   {
+    "abs_pt": 66.14,
+    "dy": 66.14,
+    "size": 9.0,
+    "text": "(6)"
+   },
+   {
+    "abs_pt": 58.76,
+    "dy": 58.76,
+    "size": 9.0,
+    "text": "(8)"
+   },
+   {
+    "abs_pt": 57.29,
+    "dy": 57.29,
+    "size": 9.0,
+    "text": "Calculate the total time and the time pe"
+   },
+   {
+    "abs_pt": 56.86,
+    "dy": 56.86,
+    "size": 9.0,
+    "text": "(d) Six sigma in a machine shop"
+   },
+   {
+    "abs_pt": 56.48,
+    "dy": 56.48,
+    "size": 9.0,
+    "text": "10."
+   },
+   {
+    "abs_pt": 56.48,
+    "dy": 56.48,
+    "size": 9.0,
+    "text": "A batch of 500 components is to be produ"
+   },
+   {
+    "abs_pt": 56.48,
+    "dy": 56.48,
+    "size": 9.0,
+    "text": "(7)"
+   },
+   {
+    "abs_pt": 54.96,
+    "dy": 54.96,
+    "size": 9.0,
+    "text": "(c) Tool signature and its significance"
+   },
+   {
+    "abs_pt": 54.68,
+    "dy": 54.68,
+    "size": 9.0,
+    "text": "consequences for work-in-progress invent"
+   },
+   {
+    "abs_pt": 53.06,
+    "dy": 53.06,
+    "size": 9.0,
+    "text": "(b) Electro-chemical honing"
+   },
+   {
+    "abs_pt": 51.16,
+    "dy": 51.16,
+    "size": 9.0,
+    "text": "(a) Abrasive jet machining"
+   },
+   {
+    "abs_pt": 49.27,
+    "dy": 49.27,
+    "size": 9.0,
+    "text": "(9)"
+   },
+   {
+    "abs_pt": 42.37,
+    "dy": 42.37,
+    "size": 9.0,
+    "text": "thick aluminium sheet. State the number "
+   },
+   {
+    "abs_pt": 41.57,
+    "dy": 41.57,
+    "size": 9.0,
+    "text": "7."
+   },
+   {
+    "abs_pt": 41.57,
+    "dy": 41.57,
+    "size": 9.0,
+    "text": "Calculate the blank size required for dr"
+   },
+   {
+    "abs_pt": 41.57,
+    "dy": 41.57,
+    "size": 9.0,
+    "text": "(12)"
+   },
+   {
+    "abs_pt": 39.29,
+    "dy": 39.29,
+    "size": 9.0,
+    "text": "control with examples."
+   },
+   {
+    "abs_pt": 38.49,
+    "dy": 38.49,
+    "size": 9.0,
+    "text": "6."
+   },
+   {
+    "abs_pt": 38.49,
+    "dy": 38.49,
+    "size": 9.0,
+    "text": "With a neat sketch, explain the working "
+   },
+   {
+    "abs_pt": 36.22,
+    "dy": 36.22,
+    "size": 9.0,
+    "text": "measured on a turning tool as per ISO 36"
+   },
+   {
+    "abs_pt": 36.16,
+    "dy": 36.16,
+    "size": 9.0,
+    "text": "(3)"
+   },
+   {
+    "abs_pt": 35.41,
+    "dy": 35.41,
+    "size": 9.0,
+    "text": "5."
+   },
+   {
+    "abs_pt": 35.41,
+    "dy": 35.41,
+    "size": 9.0,
+    "text": "Discuss the effect of rake angle and rel"
+   },
+   {
+    "abs_pt": 32.34,
+    "dy": 32.34,
+    "size": 9.0,
+    "text": "(c) Describe the principle of resistance"
+   },
+   {
+    "abs_pt": 29.26,
+    "dy": 29.26,
+    "size": 9.0,
+    "text": "(b) Explain the causes of porosity in a "
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": 26.18,
+    "size": 9.0,
+    "text": "(a) Compare TIG and MIG welding with res"
+   },
+   {
+    "abs_pt": 23.1,
+    "dy": 23.1,
+    "size": 9.0,
+    "text": "4."
+   },
+   {
+    "abs_pt": 23.1,
+    "dy": 23.1,
+    "size": 9.0,
+    "text": "Answer any two of the following:"
+   },
+   {
+    "abs_pt": 23.1,
+    "dy": 23.1,
+    "size": 9.0,
+    "text": "(12)"
+   },
+   {
+    "abs_pt": 20.83,
+    "dy": 20.83,
+    "size": 9.0,
+    "text": "and state how the jig ensures positional"
+   },
+   {
+    "abs_pt": 20.03,
+    "dy": 20.03,
+    "size": 9.0,
+    "text": "3."
+   },
+   {
+    "abs_pt": 20.03,
+    "dy": 20.03,
+    "size": 9.0,
+    "text": "Explain the principle of a jig and a fix"
+   },
+   {
+    "abs_pt": 20.03,
+    "dy": 20.03,
+    "size": 9.0,
+    "text": "(10)"
+   },
+   {
+    "abs_pt": 17.75,
+    "dy": 17.75,
+    "size": 9.0,
+    "text": "mm per revolution and a depth of cut of "
+   },
+   {
+    "abs_pt": 17.75,
+    "dy": 17.75,
+    "size": 9.0,
+    "text": "length."
+   },
+   {
+    "abs_pt": 16.95,
+    "dy": 16.95,
+    "size": 9.0,
+    "text": "2."
+   },
+   {
+    "abs_pt": 16.95,
+    "dy": 16.95,
+    "size": 9.0,
+    "text": "A cylindrical mild steel bar of 60 mm di"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 3,
-   "ok": true,
-   "detail": "source has no outline; render adds 3 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "question-paper-marks-right-margin",
- "source_file": "/scratch/work/p2w/corpus/question-paper-marks-right-margin.pdf",
- "render_file": "/scratch/work/renders-new/question-paper-marks-right-margin.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

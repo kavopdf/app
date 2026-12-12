@@ -1,526 +1,287 @@
 {
- "source": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
- "render": "google",
+ "name": "legal-indian-court-03",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:15:27",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "44_header_footer"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 6,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 1003120,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 110,
-   "render": 110,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 2,
-   "ok": false,
-   "detail": {
-    "med_dy": 1.0,
-    "worst_dy": 28.4,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0,
-     1
-    ],
-    "runs_matched": 110,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 63,
-      "n_out": 27,
-      "budget": 4,
-      "every_run_out": false,
-      "worst_pt": 7.91,
-      "worst_over_tolerance": 1.97
-     },
-     {
-      "page": 2,
-      "runs": 47,
-      "n_out": 47,
-      "budget": 3,
-      "every_run_out": true,
-      "worst_pt": 28.35,
-      "worst_over_tolerance": 9.42
-     }
-    ],
-    "n_out": 74,
-    "out_runs": [
-     {
-      "abs_pt": 28.35,
-      "dy": -28.35,
-      "size": 13.0,
-      "text": "IN THE HIGH COURT OF DELHI AT NEW DELHI"
-     },
-     {
-      "abs_pt": 28.03,
-      "dy": -28.03,
-      "size": 8.5,
-      "text": "33"
-     },
-     {
-      "abs_pt": 27.31,
-      "dy": -27.31,
-      "size": 11.5,
-      "text": "ORDINARY ORIGINAL CIVIL JURISDICTION"
-     },
-     {
-      "abs_pt": 27.29,
-      "dy": -27.29,
-      "size": 11.5,
-      "text": "CS(OS) No. 1284 of 2024"
-     },
-     {
-      "abs_pt": 26.76,
-      "dy": -26.76,
-      "size": 8.5,
-      "text": "4"
-     },
-     {
-      "abs_pt": 26.76,
-      "dy": -26.76,
-      "size": 11.5,
-      "text": "(a) decree the suit in favour of the Pla"
-     },
-     {
-      "abs_pt": 26.58,
-      "dy": -26.58,
-      "size": 8.5,
-      "text": "1"
-     },
-     {
-      "abs_pt": 26.41,
-      "dy": -26.41,
-      "size": 8.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 26.31,
-      "dy": -26.31,
-      "size": 8.5,
-      "text": "6"
-     },
-     {
-      "abs_pt": 26.31,
-      "dy": -26.31,
-      "size": 11.5,
-      "text": "(b) award costs of the suit; and"
-     },
-     {
-      "abs_pt": 26.24,
-      "dy": -26.24,
-      "size": 8.5,
-      "text": "3"
-     },
-     {
-      "abs_pt": 26.02,
-      "dy": -26.02,
-      "size": 8.5,
-      "text": "7"
-     },
-     {
-      "abs_pt": 26.02,
-      "dy": -26.02,
-      "size": 11.5,
-      "text": "(c) pass such further or other orders as"
-     },
-     {
-      "abs_pt": 25.79,
-      "dy": -25.79,
-      "size": 8.5,
-      "text": "5"
-     },
-     {
-      "abs_pt": 25.71,
-      "dy": -25.71,
-      "size": 8.5,
-      "text": "9"
-     },
-     {
-      "abs_pt": 25.71,
-      "dy": -25.71,
-      "size": 11.5,
-      "text": "Plaintiff"
-     },
-     {
-      "abs_pt": 25.28,
-      "dy": -25.28,
-      "size": 8.5,
-      "text": "10"
-     },
-     {
-      "abs_pt": 25.28,
-      "dy": -25.28,
-      "size": 11.5,
-      "text": "Through Counsel"
-     },
-     {
-      "abs_pt": 25.05,
-      "dy": -25.05,
-      "size": 8.5,
-      "text": "8"
-     },
-     {
-      "abs_pt": 24.17,
-      "dy": -24.17,
-      "size": 8.5,
-      "text": "11"
-     },
-     {
-      "abs_pt": 24.14,
-      "dy": -24.14,
-      "size": 8.5,
-      "text": "12"
-     },
-     {
-      "abs_pt": 24.13,
-      "dy": -24.13,
-      "size": 11.5,
-      "text": "subject matter is pending between the pa"
-     },
-     {
-      "abs_pt": 24.12,
-      "dy": -24.12,
-      "size": 8.5,
-      "text": "13"
-     },
-     {
-      "abs_pt": 24.09,
-      "dy": -24.09,
-      "size": 8.5,
-      "text": "14"
-     },
-     {
-      "abs_pt": 24.07,
-      "dy": -24.07,
-      "size": 8.5,
-      "text": "15"
-     },
-     {
-      "abs_pt": 24.05,
-      "dy": -24.05,
-      "size": 8.5,
-      "text": "16"
-     },
-     {
-      "abs_pt": 24.02,
-      "dy": -24.02,
-      "size": 8.5,
-      "text": "17"
-     },
-     {
-      "abs_pt": 24.0,
-      "dy": -24.0,
-      "size": 8.5,
-      "text": "18"
-     },
-     {
-      "abs_pt": 23.97,
-      "dy": -23.97,
-      "size": 8.5,
-      "text": "19"
-     },
-     {
-      "abs_pt": 23.97,
-      "dy": -23.97,
-      "size": 11.5,
-      "text": "PRAYER"
-     },
-     {
-      "abs_pt": 23.95,
-      "dy": -23.95,
-      "size": 8.5,
-      "text": "20"
-     },
-     {
-      "abs_pt": 23.92,
-      "dy": -23.92,
-      "size": 8.5,
-      "text": "21"
-     },
-     {
-      "abs_pt": 23.9,
-      "dy": -23.9,
-      "size": 8.5,
-      "text": "22"
-     },
-     {
-      "abs_pt": 23.88,
-      "dy": -23.88,
-      "size": 8.5,
-      "text": "23"
-     },
-     {
-      "abs_pt": 23.85,
-      "dy": -23.85,
-      "size": 8.5,
-      "text": "24"
-     },
-     {
-      "abs_pt": 23.83,
-      "dy": -23.83,
-      "size": 8.5,
-      "text": "25"
-     },
-     {
-      "abs_pt": 23.8,
-      "dy": -23.8,
-      "size": 8.5,
-      "text": "26"
-     },
-     {
-      "abs_pt": 23.8,
-      "dy": -23.8,
-      "size": 11.5,
-      "text": "In the premises aforesaid, it is most re"
-     },
-     {
-      "abs_pt": 23.78,
-      "dy": -23.78,
-      "size": 8.5,
-      "text": "27"
-     },
-     {
-      "abs_pt": 23.76,
-      "dy": -23.76,
-      "size": 8.5,
-      "text": "28"
-     }
-    ]
+ "displacement": {
+  "med_dy": 1.0,
+  "worst_dy": 28.4,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 110,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 63,
+    "n_out": 27,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 7.91,
+    "worst_over_tolerance": 1.97
+   },
+   {
+    "page": 2,
+    "runs": 47,
+    "n_out": 47,
+    "budget": 3,
+    "every_run_out": true,
+    "worst_pt": 28.35,
+    "worst_over_tolerance": 9.42
    }
-  },
-  "23_line_pitch": {
-   "source": 21.5,
-   "render": 21.7,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 6,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 6,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 8,
-   "render": 7,
-   "ok": false
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 2505,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 74,
+  "out_runs": [
+   {
+    "abs_pt": 28.35,
+    "dy": -28.35,
+    "size": 13.0,
+    "text": "IN THE HIGH COURT OF DELHI AT NEW DELHI"
+   },
+   {
+    "abs_pt": 28.03,
+    "dy": -28.03,
+    "size": 8.5,
+    "text": "33"
+   },
+   {
+    "abs_pt": 27.31,
+    "dy": -27.31,
+    "size": 11.5,
+    "text": "ORDINARY ORIGINAL CIVIL JURISDICTION"
+   },
+   {
+    "abs_pt": 27.29,
+    "dy": -27.29,
+    "size": 11.5,
+    "text": "CS(OS) No. 1284 of 2024"
+   },
+   {
+    "abs_pt": 26.76,
+    "dy": -26.76,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 26.76,
+    "dy": -26.76,
+    "size": 11.5,
+    "text": "(a) decree the suit in favour of the Pla"
+   },
+   {
+    "abs_pt": 26.58,
+    "dy": -26.58,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 26.41,
+    "dy": -26.41,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 26.31,
+    "dy": -26.31,
+    "size": 8.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 26.31,
+    "dy": -26.31,
+    "size": 11.5,
+    "text": "(b) award costs of the suit; and"
+   },
+   {
+    "abs_pt": 26.24,
+    "dy": -26.24,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 26.02,
+    "dy": -26.02,
+    "size": 8.5,
+    "text": "7"
+   },
+   {
+    "abs_pt": 26.02,
+    "dy": -26.02,
+    "size": 11.5,
+    "text": "(c) pass such further or other orders as"
+   },
+   {
+    "abs_pt": 25.79,
+    "dy": -25.79,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 25.71,
+    "dy": -25.71,
+    "size": 8.5,
+    "text": "9"
+   },
+   {
+    "abs_pt": 25.71,
+    "dy": -25.71,
+    "size": 11.5,
+    "text": "Plaintiff"
+   },
+   {
+    "abs_pt": 25.28,
+    "dy": -25.28,
+    "size": 8.5,
+    "text": "10"
+   },
+   {
+    "abs_pt": 25.28,
+    "dy": -25.28,
+    "size": 11.5,
+    "text": "Through Counsel"
+   },
+   {
+    "abs_pt": 25.05,
+    "dy": -25.05,
+    "size": 8.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 24.17,
+    "dy": -24.17,
+    "size": 8.5,
+    "text": "11"
+   },
+   {
+    "abs_pt": 24.14,
+    "dy": -24.14,
+    "size": 8.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 24.13,
+    "dy": -24.13,
+    "size": 11.5,
+    "text": "subject matter is pending between the pa"
+   },
+   {
+    "abs_pt": 24.12,
+    "dy": -24.12,
+    "size": 8.5,
+    "text": "13"
+   },
+   {
+    "abs_pt": 24.09,
+    "dy": -24.09,
+    "size": 8.5,
+    "text": "14"
+   },
+   {
+    "abs_pt": 24.07,
+    "dy": -24.07,
+    "size": 8.5,
+    "text": "15"
+   },
+   {
+    "abs_pt": 24.05,
+    "dy": -24.05,
+    "size": 8.5,
+    "text": "16"
+   },
+   {
+    "abs_pt": 24.02,
+    "dy": -24.02,
+    "size": 8.5,
+    "text": "17"
+   },
+   {
+    "abs_pt": 24.0,
+    "dy": -24.0,
+    "size": 8.5,
+    "text": "18"
+   },
+   {
+    "abs_pt": 23.97,
+    "dy": -23.97,
+    "size": 8.5,
+    "text": "19"
+   },
+   {
+    "abs_pt": 23.97,
+    "dy": -23.97,
+    "size": 11.5,
+    "text": "PRAYER"
+   },
+   {
+    "abs_pt": 23.95,
+    "dy": -23.95,
+    "size": 8.5,
+    "text": "20"
+   },
+   {
+    "abs_pt": 23.92,
+    "dy": -23.92,
+    "size": 8.5,
+    "text": "21"
+   },
+   {
+    "abs_pt": 23.9,
+    "dy": -23.9,
+    "size": 8.5,
+    "text": "22"
+   },
+   {
+    "abs_pt": 23.88,
+    "dy": -23.88,
+    "size": 8.5,
+    "text": "23"
+   },
+   {
+    "abs_pt": 23.85,
+    "dy": -23.85,
+    "size": 8.5,
+    "text": "24"
+   },
+   {
+    "abs_pt": 23.83,
+    "dy": -23.83,
+    "size": 8.5,
+    "text": "25"
+   },
+   {
+    "abs_pt": 23.8,
+    "dy": -23.8,
+    "size": 8.5,
+    "text": "26"
+   },
+   {
+    "abs_pt": 23.8,
+    "dy": -23.8,
+    "size": 11.5,
+    "text": "In the premises aforesaid, it is most re"
+   },
+   {
+    "abs_pt": 23.78,
+    "dy": -23.78,
+    "size": 8.5,
+    "text": "27"
+   },
+   {
+    "abs_pt": 23.76,
+    "dy": -23.76,
+    "size": 8.5,
+    "text": "28"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 30,
-   "ok": true,
-   "detail": "source has no outline; render adds 30 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    2
-   ],
-   "render": [
-    0,
-    2
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "legal-indian-court-03",
- "source_file": "/scratch/work/p2w/corpus/legal-indian-court-03.pdf",
- "render_file": "/scratch/work/renders-new/legal-indian-court-03.pdf",
- "want": 2,
- "pages": 2
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }
