@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797035127.373943
   },
-  "fixer_doing": "verifying the beacon lands",
-  "fixer_doing_since": 1797038581.3971,
+  "fixer_doing": "post-rebase beacon test",
+  "fixer_doing_since": 1797038610.7579782,
   "fixer_engine_at_claim": "97aa1f57d",
-  "fixer_last_beat": 1797038581.3971004,
+  "fixer_last_beat": 1797038610.7579787,
   "fixer_started": 1797038523.677948,
   "history": [
     {
