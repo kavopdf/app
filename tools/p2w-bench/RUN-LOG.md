@@ -1,5 +1,3 @@
-| 09 Dec 04:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
 | 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
 | 09 Dec 05:17 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 04:56 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 12 Dec 14:22 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 14:25 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 14:54 | fixer | slot claimed - fixer running |
+| 12 Dec 16:52 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/244 moved) |

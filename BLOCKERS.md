@@ -903,3 +903,23 @@ one call.
 
 Released with `--force` on that basis: the work is measured, committed and pushed, and nothing was
 left unrecorded that the ledger would take.
+
+## 2026-12-12 16:13 IST - relay released a dead claim: a 15:56 claim that never beat, and a second run on main
+
+The :50 run claimed the fixer slot at 15:56 IST (`5d33a7f9a`) and wrote no heartbeat after it.
+`ROUND.json` on origin at 16:13: `fixer_started` 997 s old, `fixer_last_beat` 4000 s old (66.6 min) -
+the last beat belongs to the PREVIOUS run at 15:06. CLAIM_STALE_MIN is 45, so the brief's own test
+("check the heartbeat time, not the file's existence") said dead, and the slot was released with
+`--force`.
+
+**A SECOND RUN IS COMMITTING TO MAIN WITHOUT THE SLOT.** Between 16:23 and 16:37 IST, while this
+relay held the claim (`4a4825466`), origin/main took four commits from another run that never
+claimed: `87f0158d2 charter: refreshed`, `26b838ff8 gate: ... two more documents ... re-stamped`,
+`e6d68bcbe FINDING: page-count has a 9 percent keep rate`, `72deef74a gate: ... four documents
+re-measured`. Two runs edited the same files and the first push had to be re-based onto the second's
+work. This is `FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md` seen from
+the other side: a claim that is a commit with no beat behind it reads as dead to the relay, and the
+work that then starts has no claim of its own.
+
+**What would overturn this:** a beacon on `refs/heads/beacon-fixer` newer than 16:13 IST - then that
+run was alive, `_beacon_remote()` would have found it, and this release was wrong.
