@@ -4165,3 +4165,75 @@ afterwards because the id changes; for a stale next_fire_at cron(action="pause",
 cron(action="resume", cron_id="<id>") in the same run, never left paused. That is a missing tool, not a
 decision waiting on a person. Nothing visible to this run is stopped at the cron level, and both fixer
 crons - the :50 fixer and its :10 relay, which share one slot - were left in place.
+
+## 2026-12-13 03:05 IST (21:35Z) - watchdog: the fix stage stopped during this pass, the trend has not moved, and there is still no cron tool
+
+**Nothing was released and nothing was reopened. Two stages now read stopped, and one of them stopped
+between two calls in this same pass.**
+
+health.py: measure-google done (244 of 244, 14.1 h), matrix done (244 of 244, 15.1 h), classify
+superseded (13.6 h), fix **stopped** (0 attempt(s) in 3 h, 3.3 h), txt **stopped** (233 clean, 11
+failing, 20.5 h). `health.py --stalled` prints "STOPPED: fix, txt".
+
+**The fix stage crossed into stopped while this pass was running, and that is the evidence, not a
+coincidence.** At 21:33:30Z health.py printed fix as `moving`; at 21:34:30Z the same command printed
+`stopped` with the reason "a run is still marked running but has not beaconed for 45 min". The claim
+reached the 45-minute window between those two calls. status.py then read: verdict LIKELY DEAD, claim 46
+min old, last beacon 46 min ago, this run started 01:16, 108 min elapsed, 0 attempt(s) - 0 kept, 0
+partial, rate 0.0 attempts/hour.
+
+**ROUND.json says this claim never beat once.** fixer_started 2026-12-12 20:49:02Z, fixer_last_beat
+2026-12-12 20:11:54Z - the beat is 37 minutes *older* than the claim, so the run that took the slot at
+20:49 has not beaconed since. The newest beacon commit in the log is 20:11:54Z ("beacon: fixer beat at
+01:41"); the only commits after it are the relay's state at 20:32Z, a release at 20:48:52Z and the claim
+at 20:49:02Z.
+
+**I did NOT run `round.py --release-fixer --force`, and the reason is in round.py's own claim logic.**
+claim() takes the rival's activity from the last beat, not from the claim, and stands down only when
+that is under 45 minutes: `_act = claim_age_min(_other_beat)`. The beat here is 82 minutes old, so the
+slot already reads free to any run that asks, and the :10 relay - the cron that shares this slot by
+design - takes it at 21:40Z, six minutes after this pass. Force-releasing a slot the code frees by
+itself adds nothing, and `--release-fixer --force` is the call that reverts engine work when `_kept`
+stayed False. A run that is merely inside one long step looks exactly like this one from a clone. The
+working tree is clean (`git status --porcelain` empty, nothing uncommitted under engine/), so no engine
+change is at stake either way. **What would overturn this:** the relay's next fire produces no commit
+and no beacon, i.e. the slot is still held by this same claim at 22:40Z with the relay having run
+twice. That is the zombie case, and it needs a cron delete/recreate, which this pass cannot do - see
+below.
+
+**The relay is alive as far as this clone can show.** Its last commit is 20:32:11Z "relay: last
+message - stage A, three page-count arms measured". It produced no commit at 21:10Z, which is what a
+stand-down looks like when it fires into a 21-minute-old claim: claim() reads `_act < 45` and exits.
+So the mechanism that survives a wedged :50 run is working, and both fixer crons were left in place.
+
+**txt is stopped for a reason that is not a dead run.** Its table is 20.5 h old against a 12 h
+threshold while 11 applicable documents still fail, so health.py cannot call it current; the phase is
+fix, so the .txt re-score has not had its turn. `round.py --reopen` refused - "the phase is fix, not
+done - there is nothing to reopen", exit 1. A refusal is not evidence and changed nothing.
+
+**The trend, with the fixer's attempt count beside it.** progress.py: "today already has a row -
+nothing appended", and that row already equals the live tables, so nothing was appended and no past row
+was touched. 11 Dec -> 12 Dec reads docx open 157 -> 157 **no change**, txt failing 11 -> 11 **no
+change**, google 221 -> 224 (+3), google clean 13 -> 13 no change. txt failing has read 11 on every row
+since 08 Dec - five rows - while the fix stage recorded 0 attempt(s) in 3 h. docx open is flat across
+the last two rows and txt failing is flat across five; the only column moving is Google measurement,
+which is the gverify cron's work, not the fixer's.
+
+**STEP 5: not triggered, and the bar is the stage's own age.** txt's age is 20.5 h, under the
+24-hour bar this step sets. The previous pass's decision on the .txt residual stands: the class is
+demonstrably winnable (txt failing fell 218 -> 11 across the 10 Dec -> 11 Dec rows and reads 233 clean
+today), so it is residual and not parked, and `classpick.py --exhaust` cannot be used while
+pending.py's list is non-empty. What would overturn it is unchanged: pending.py's list stops shrinking
+while attempts land on items that are not on it, or a .txt check fails on the current engine and cannot
+be reproduced with anything the engine emits. Neither was observed this pass.
+
+**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Its
+declared tool list carries no `cron` operation - checked before anything else, and `tool_search` returns
+only Netlify, Hugging Face, Sheets and Drive operations. So STEP 3 and STEP 4 A/B could not run, and no
+statement in this entry claims they did. The exact calls it would have made: cron(action="list"); for a
+run still `running` with `ended_at` null and no beacon, cron(action="delete", cron_id="<the id in
+HEALTH-BRIEF's table>") then cron(action="create", name=<same>, schedule=<same>, prompt=<same>), with
+that table updated afterwards because the id changes; for a stale next_fire_at cron(action="pause",
+cron_id="<id>") then cron(action="resume", cron_id="<id>") in the same run, never left paused. That is a
+missing tool, not a decision waiting on a person. Both fixer crons - the :50 fixer and its :10 relay,
+which share one slot - were left in place, and neither was deleted or recreated by this pass.
