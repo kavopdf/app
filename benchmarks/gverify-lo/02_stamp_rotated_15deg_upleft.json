@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render": "/scratch/tmp/lo-one-oujbnylt/02_stamp_rotated_15deg_upleft.pdf",
+  "render": "/scratch/tmp/lo-one-9nq4zo10/02_stamp_rotated_15deg_upleft.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "35_rotation"
   ],
-  "engine": "73963ce9cfcf57b9",
+  "engine": "30b5fab92ee3657c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -282,5 +282,5 @@
   },
   "document": "02_stamp_rotated_15deg_upleft",
   "source_file": "/scratch/work/p2w/corpus/02_stamp_rotated_15deg_upleft.pdf",
-  "render_file": "/scratch/tmp/lo-one-oujbnylt/02_stamp_rotated_15deg_upleft.pdf"
+  "render_file": "/scratch/tmp/lo-one-9nq4zo10/02_stamp_rotated_15deg_upleft.pdf"
 }
