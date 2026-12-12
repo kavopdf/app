@@ -14436,3 +14436,5 @@
 {"t": 1797054582.5807583, "ist": "11:19:42", "ev": "beat", "d": "score-slice: scoring, 121 s in"}
 {"t": 1797054658.8119195, "ist": "11:20:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797054658.8616586, "ist": "11:20:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797054809.6163373, "ist": "11:23:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797054809.6498847, "ist": "11:23:29", "ev": "beat", "d": "pending.py: reading the pending gate"}

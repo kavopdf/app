@@ -2185,7 +2185,7 @@
   "state": "open"
  },
  "page-count:77_arabic_rtl_document": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2207,17 +2207,34 @@
     "pending_moved": 1,
     "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 244
+   },
+   {
+    "at": "2026-12-12 11:23",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "RTL even-shave (5093a3f7c): a page that carries RTL text and whose Google excess is over the sheet pays it out of its own gaps, each gap moving at most 128 tw. Drive-measured 77_arabic_rtl_document 2 ",
+    "total": 244
    }
   ],
   "last": null,
-  "last_engine": "97aa1f57d",
+  "last_engine": "5093a3f7c",
+  "last_moved": 1,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "pending_moved": 1,
-  "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it.",
+  "reason": "RTL even-shave (5093a3f7c): a page that carries RTL text and whose Google excess is over the sheet pays it out of its own gaps, each gap moving at most 128 tw. Drive-measured 77_arabic_rtl_document 2 -> 1 page, LO 1 page, share5 79.59 -> 73.70. Corpus diff 2 of 244 document.xml changed; the other, Prakashan_Print_Fidelity_Handbook, unchanged in score (68.53) and in Google pages (13). Google refusals 21 -> 20, LO 7 -> 7.",
   "reasons": [
-   "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it."
+   "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it.",
+   "RTL even-shave (5093a3f7c): a page that carries RTL text and whose Google excess is over the sheet pays it out of its own gaps, each gap moving at most 128 tw. Drive-measured 77_arabic_rtl_document 2 -> 1 page, LO 1 page, share5 79.59 -> 73.70. Corpus diff 2 of 244 document.xml changed; the other, Prakashan_Print_Fidelity_Handbook, unchanged in score (68.53) and in Google pages (13). Google refusals 21 -> 20, LO 7 -> 7."
   ],
   "requeues": 0,
   "status": "OPEN"
