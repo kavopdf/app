@@ -14003,3 +14003,14 @@
 {"t": 1797038533.8297842, "ist": "06:52:13", "ev": "beat", "d": "testing beacon propagation"}
 {"t": 1797038581.396857, "ist": "06:53:01", "ev": "beat", "d": "verifying the beacon lands"}
 {"t": 1797038610.7579181, "ist": "06:53:30", "ev": "beat", "d": "post-rebase beacon test"}
+{"t": 1797038662.3354917, "ist": "06:54:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038665.5902016, "ist": "06:54:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038668.492493, "ist": "06:54:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038671.3761036, "ist": "06:54:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038674.235632, "ist": "06:54:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038692.1201148, "ist": "06:54:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797038695.752575, "ist": "06:54:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797038706.9345922, "ist": "06:55:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797038710.600913, "ist": "06:55:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797038720.9432082, "ist": "06:55:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797038724.6288242, "ist": "06:55:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

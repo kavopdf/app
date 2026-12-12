@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-12 06:32
+# Fixer report - 2026-12-12 05:55
 
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 06:32 → running IST · 8 min**
+**12 Dec 2026 · slot 05:55 → running IST · 59 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 1 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 223 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Self-check | **every field agrees with its second source** |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
@@ -36,7 +36,7 @@
 | Not scored - page count did not match | **21** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:77_arabic_rtl_document` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
@@ -46,82 +46,48 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
+> **Nothing moved because the corpus had no true numbers to move, and that came first.**
 >
+> The store held 1 Google row and 4 LibreOffice rows on the engine in the tree and 243 rows on an
+> older one, so every clean count, refusal count and pending row in this pipeline described a
+> different engine. OWNERSHIP 4b says re-measuring is then the only work, and it was: 244 documents
+> through Google in three programs at concurrency 10 with 0 failures, and 244 through LibreOffice in
+> two. Google now reads 244 of 244 measured, 13 clean, 21 page-count refused. LibreOffice reads
+> 244 of 244, 7 refused. Both halves are on 73963ce9cfcf57b9. That is the first time this pipeline
+> has had one engine under both renderers, and it is the reason this run's refusals can be counted at
+> all: 21 and 7, not the 60 and 10 the brief quotes from 10 Dec.
 >
+> **The one attempt was the page-count row, and it is a measured refusal, not a shrug.** The
+> one-sheet auto line box was built, converted on all 244, and measured on BOTH renderers: Google
+> refusals 21 -> 14, nine documents cleared, and two documents that were fine became refused
+> (07_stamp_over_table, bank-statement-horizontal-rules-only); LibreOffice 7 -> 8 with
+> 300_prescription_rx newly refused. A document gets worse, so it does not land. Narrowing it was
+> tried on evidence and does not exist: the three losers share no structural property with each other
+> that no winner has - 07 and 300 carry tables and anchors like the winners, bank-statement has no
+> table at all - and a per-paragraph floor fallback would change four winners, eq-matrix-05 among
+> them with 70 floored paragraphs. A twips model built from both docx (before + 1.15 em box, real
+> w:sizes) reads bank-statement and 300 as TIGHTER under auto, and they still grow a page, so the
+> overflow is not the flow pitch. It is in row height or the page-first adjustment, and that is the
+> next arm, written down in ATTEMPTS.json so the next run starts from the lever.
 >
+> **What did land is three fixes that stop the pipeline lying about itself.** The page-count numbers
+> were present in all 244 Google records inside checks.01_page_count and the report read a top-level
+> field that does not exist, so it printed "0 of 223 scored carry the numbers"; it now reads 243 of
+> 244 and the refusal count can be recomputed from the numbers instead of trusted from a status
+> string - audited: 21 refused, 0 records whose numbers disagree without being refused. The heartbeat
+> never reached origin, so this run was force-reaped as "dead 36.8 min with zero beats" while beating
+> every 12 minutes; it now pushes to refs/heads/beacon-fixer and claim() reads it before reaping. And
+> a run past the 45-minute window restamped its own start, so a 57-minute run reported as 1 minute
+> with 0 attempts; the beacon now proves the run is the same run.
 >
->
->
-> The stage is STAGE A and it did not end: Google refused 23, LibreOffice refused 7, read from
-> `pagecount.py` at the start and again at the end of the run. Both are above zero, so `[page-count]`
-> was the only row kind this run could take, and it took three of them.
->
-> Nothing moved because the one construct that clears Google refusals on this class is now measured on
-> both legs, and it pays in the renderer that is not primary. `-Dp2w.lineRule=auto` was measured on all
-> 23 refusals through Drive by the 02:55 run: 10 cleared, 9 unchanged, 3 worse, and the 3 worse are the
-> only multi-sheet documents in the set. This run built the scope that split implies - the construct
-> applies when the SOURCE has one page, `result.pages.size() == 1`, the predicate `footPart` already
-> uses - converted all 244, and measured the LibreOffice leg on all 23: 22 documents keep their page
-> count and `300_prescription_rx` goes from 1 page to 2. So the trade is Google 23 -> 13 and LibreOffice
-> 7 -> 8. That is a document made worse, `regress.py --check` refuses it, and it is on a branch instead
-> of on main. The reason nothing moved is arithmetic and it is written down, not a blocked tool, not a
-> missing permission, and not a clock.
->
-> What the run bought instead is three measurements that close three levers, each with a number:
->
-> 1. `w:trHeight hRule="exact"` is a hard CLIP in LibreOffice below the content floor - at the 6.55 pt
-> the engine writes for 10.5 pt type the row loses its comma and full stop. The 02:55 brief had put
-> that lever at the top of the queue and named the LibreOffice probe as its own precondition. The
-> probe is committed as `tools/p2w-bench/probe-trheight.py`: one command, no corpus, no Drive.
-> 2. A cell's `w:before` is charged in full by BOTH renderers (0 vs 300 twips moved the laid row pitch
-> exactly 15.00 pt in each). The 01:58 finding said the CELLGAP arm "paid where Google cannot follow
-> it"; it did not, and the change that rested on that claim would have fired the page rewrite on
-> pages that fit.
-> 3. The one-sheet scope above, with the 23-document table that refuses it.
->
-> And one pipeline fix that is landed: a `git pull --rebase` mid-run replaced `ROUND.json` with the
-> previous run's released copy, so the re-claim stamped `time.time()` and moved this run's own start
-> forward 11 minutes - `runclock.py` read "elapsed 2 min" for a run 14 minutes old. `round.py` now keeps
-> the stamp the sandbox already holds, `test_claim_remote.py` case 7 fails on the old line and passes on
-> the new one, and the six cases that guard the opposite direction still agree.
->
-> What is left on the class is `300_prescription_rx`'s own overflow. Its cells carry a hairline
-> `w:line="10" lineRule="exact"` box, LibreOffice honours `exact` and squeezes the row, and the page is
-> one page only because of that squeeze. The auto box reveals the real overflow. A document whose
-> LibreOffice page is right for the wrong reason is the next arm, and it is a document's defect, not a
-> construct's.
->
->
-> No document became clean, and no refusal count moved in the store, because the only change that would
-> have moved it - the auto line box on all 23 refusals - makes three documents 2 to 6 pages longer, and
-> "no document gets worse" outranks a refusal count. That is the whole reason: not a blocked tool, not a
-> missing permission, not a clock.
->
-> What the run bought instead is the negative result that has been costing every previous run its slot,
-> plus one positive measurement. The construct the 11 Dec relay reported as proven on three documents
-> does clear 10 of 23; it does not survive the three multi-sheet documents; its failure is not the face
-> ratio, and it is not one gap at the foot of a page. It must be scoped to one sheet. And the three
-> refusals that break early are one class - table row inflation - whose lever is `w:trHeight`, which
-> Google honours and the engine does not write. That is a decision taken on 43 Google renders instead of
-> on three, and it is committed, so the next run starts from the lever rather than from the same
-> three-document probe.
->
->
->
->
->
->
-> Accounts share 20% of their significant words - a different account (the cut is 50%).
+> **Nothing was made clean, and no document was made worse.** The tree, the engine, the corpus and
+> the store are on one engine and regress.py --check passes on the full corpus.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **16 min ago** |
+| Measured | **30 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -136,12 +102,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:32 → running · 8 min |
+| Slot window | 05:55 → running · 59 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 65 |
-| Longest silence | **2.4 min** — from 06:33:20, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **2 min of 7 = 33%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 141 |
+| Longest silence | **11.2 min** — from 06:08:46, after `baseline claimed the slot` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **31 min of 47 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -149,8 +115,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#########` |
-| build - compiling the engine | **4 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **11 min** | `######` |
+| build - compiling the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###########` |
+| other - not attributed to a tool | **7 min** | `####` |
+
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+
+- `heartbeat from a run that does not hold fixer: gverify: staging 60 docx as release assets`
+- `baseline released`
+- `heartbeat from a run that does not hold fixer: gverify: collecting second batch`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
