@@ -2178,6 +2178,35 @@
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
+ "page-count:77_arabic_rtl_document": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 06:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's first-paragraph gap cannot pay, and a rewrite that paid a real gap is not"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "97aa1f57d",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it.",
+  "reasons": [
+   "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:80_gstin_pan_cin_ifsc_table": {
   "attempts": 1,
   "history": [

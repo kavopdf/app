@@ -3,11 +3,11 @@
  "attempts": 1,
  "class": "",
  "docs_improved": 0,
- "ended": "05:34",
- "ended_ts": 1797033893.6244724,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "05:20",
- "started_ts": 1797033009.505491
+ "started": "06:32",
+ "started_ts": 1797037376.0723312
 }
