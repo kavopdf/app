@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "pageA-02",
+  "pageB-01"
+ ],
  "attempts": 2,
  "class": "page-count:price-list-right-aligned-amounts",
  "docs_improved": 0,

@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 364_Explore-01 | 364_event_ticket | Explore | root-caused the four failing checks to two constructs; measured that t | 05:04 | 04:52 | running |  |
-| 311_Explore-01 | 311_fir_police_form | Explore | bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung),  | 05:04 | 05:15 | running |  |
 | fielA-01 | field | A | does gating readAnnotationAppearances on a text widget's non-empty /V  | 05:38 | 05:22 | landed | FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md |
 | 01_sA-01 | 01_stamp_rotated_15deg_upright | A | census of the 121 refusals: 108 are one drawing on one surplus sheet | 23:36 | 22:58 | landed | FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md |
 | 01_sB-01 | 01_stamp_rotated_15deg_upright | B | ranked lever list for the extra-sheet class, with the refuted arms | 23:36 | 22:58 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | pagepage-fit-1-18em-spec-01 | page-count:300_prescription_rx | page-fit-1-18em-spec | Read DocxWriter's page-fit model and produce a line-numbered spec for  | 04:25 | 04:05 | running |  |
 | rewrA-01 | rewrite-reserve | A | why a rewritten page's Google excess is dropped and which gap can pay  | 10:12 | 09:40 | running |  |
 | lo-rB-01 | lo-refusals | B | the fit test charges the XML, not the reader: lineRule=auto and hRule= | 10:12 | 10:20 | running |  |
+| pageA-02 | page-count | A | reconstruct the reverted one-sheet auto arm's exact engine diff and th | 16:54 | 16:22 | running |  |
+| pageB-01 | page-count | B | refusal census: Google vs source vs LibreOffice pages for all 20+7 ref | 16:54 | 16:30 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:55` attempt 22 on 00_page_count -> kept (1/244 moved)
-- `17:21` attempt 24 on 00_page_count -> reverted
 - `22:29` attempt 26 on 00_page_count -> kept
 - `23:36` attempt 1 on page-count:320_balance_sheet_statutory -> reverted
 - `23:37` attempt 2 on page-count:300_prescription_rx -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:19` attempt 3 on page-count:320_balance_sheet_statutory -> lead
 - `14:22` attempt 1 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `16:52` attempt 2 on page-count:price-list-right-aligned-amounts -> reverted (0/244 moved)
+- `16:54` agent deployed: page-count / A - reconstruct the reverted one-sheet auto arm's exact engine diff and the tight-pi
+- `16:54` agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum
 
 ## Where the rest of the state lives
 

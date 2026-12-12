@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "364_Explore-01",
-   "class": "364_event_ticket",
-   "angle": "Explore",
-   "question": "root-caused the four failing checks to two constructs; measured that the .docx is character-complete (497 chars both sides) so 04/45 are the rotated page-anchored sidebar; gave file, method and line numbers for the line box",
-   "expected": "04:52",
-   "deployed": "05:04",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-09T05:04"
-  },
-  {
-   "id": "311_Explore-01",
-   "class": "311_fir_police_form",
-   "angle": "Explore",
-   "question": "bisected the 5.59 regression to 8fb4f5035 (27 Nov, 10-twip row rung), reproduced 0.00 at 15 Nov and 5.59 at HEAD on a fresh build, isolated it to one hunk by reverting each",
-   "expected": "05:15",
-   "deployed": "05:04",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-09T05:04"
-  },
-  {
    "id": "fielA-01",
    "class": "field",
    "angle": "A",
@@ -56,17 +34,6 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-09T23:36"
-  },
-  {
-   "id": "pagepitch rung + refusal census-01",
-   "class": "page-count:30_mixed",
-   "angle": "pitch rung + refusal census",
-   "question": "which of the 60 refused can the >10-row rung gate even touch, and the exact narrowing diff",
-   "expected": "11:58",
-   "deployed": "12:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-10T12:38"
   },
   {
    "id": "pagemixed-font page overflow-01",
@@ -265,6 +232,17 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-12T10:12"
+  },
+  {
+   "id": "pageA-02",
+   "class": "page-count",
+   "angle": "A",
+   "question": "reconstruct the reverted one-sheet auto arm's exact engine diff and the tight-pitch guard that keeps 300_prescription_rx at 1 LO page",
+   "expected": "16:22",
+   "deployed": "16:54",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-12T16:54"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -373,14 +351,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 243 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "05:38",
-   "text": "agent deployed: field / A - does gating readAnnotationAppearances on a text widget's non-empty /V place the "
-  },
-  {
-   "at": "05:38",
-   "text": "agent landed: field / A -> FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md"
-  },
   {
    "at": "06:11",
    "text": "attempt 1 on 51_field_values -> kept (2/243 moved)"
@@ -612,6 +582,14 @@
   {
    "at": "16:52",
    "text": "attempt 2 on page-count:price-list-right-aligned-amounts -> reverted (0/244 moved)"
+  },
+  {
+   "at": "16:54",
+   "text": "agent deployed: page-count / A - reconstruct the reverted one-sheet auto arm's exact engine diff and the tight-pi"
+  },
+  {
+   "at": "16:54",
+   "text": "agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum"
   }
  ],
  "plan": "",
