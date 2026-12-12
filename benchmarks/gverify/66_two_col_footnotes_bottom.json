@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
- "render": "google",
+ "name": "66_two_col_footnotes_bottom",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:11:10",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -12,409 +14,167 @@
   "44_header_footer",
   "45_char_accuracy"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 374,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 12,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 4,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": false,
-   "detail": "the share of the text a colour carries moved: #595959 -21.9 %, #000000 +19.8 %"
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 31,
-   "render": 23,
-   "ok": false
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 116.0,
-    "worst_dy": 211.3,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 23,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 23,
-      "n_out": 23,
-      "budget": 2,
-      "every_run_out": true,
-      "worst_pt": 211.29,
-      "worst_over_tolerance": 68.6
-     }
-    ],
+ "displacement": {
+  "med_dy": 116.0,
+  "worst_dy": 211.3,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 23,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 23,
     "n_out": 23,
-    "out_runs": [
-     {
-      "abs_pt": 211.29,
-      "dy": 211.29,
-      "size": 8.8,
-      "text": "per cent of the samples below the minimu"
-     },
-     {
-      "abs_pt": 202.12,
-      "dy": 202.12,
-      "size": 8.8,
-      "text": "dispersion across societies. Ten societi"
-     },
-     {
-      "abs_pt": 193.57,
-      "dy": 193.57,
-      "size": 8.8,
-      "text": "outcome."
-     },
-     {
-      "abs_pt": 183.79,
-      "dy": 183.79,
-      "size": 8.8,
-      "text": "standard deviation of 0.61 percentage po"
-     },
-     {
-      "abs_pt": 175.23,
-      "dy": 175.23,
-      "size": 8.8,
-      "text": "has suspended procurement from one of th"
-     },
-     {
-      "abs_pt": 165.45,
-      "dy": 165.45,
-      "size": 8.8,
-      "text": "minimum of 4.0 per cent prescribed for c"
-     },
-     {
-      "abs_pt": 155.39,
-      "dy": 155.39,
-      "size": 8.8,
-      "text": "Fat content averaged 4.12 per cent, marg"
-     },
-     {
-      "abs_pt": 155.39,
-      "dy": 155.39,
-      "size": 8.8,
-      "text": "societies concerned have been asked to i"
-     },
-     {
-      "abs_pt": 143.48,
-      "dy": 143.48,
-      "size": 8.8,
-      "text": "Two samples tested positive for starch a"
-     },
-     {
-      "abs_pt": 134.33,
-      "dy": 134.33,
-      "size": 8.8,
-      "text": "procurement price mechanism."
-     },
-     {
-      "abs_pt": 125.76,
-      "dy": 125.76,
-      "size": 8.8,
-      "text": "against two hours and twenty minutes for"
-     },
-     {
-      "abs_pt": 115.99,
-      "dy": 115.99,
-      "size": 8.8,
-      "text": "results are summarised below and are dis"
-     },
-     {
-      "abs_pt": 107.44,
-      "dy": 107.44,
-      "size": 8.8,
-      "text": "interval for the affected samples was fo"
-     },
-     {
-      "abs_pt": 97.66,
-      "dy": 97.66,
-      "size": 8.8,
-      "text": "adulterants, following the methods presc"
-     },
-     {
-      "abs_pt": 89.1,
-      "dy": 89.1,
-      "size": 8.8,
-      "text": "time elapsed between milking and receipt"
-     },
-     {
-      "abs_pt": 79.32,
-      "dy": 79.32,
-      "size": 8.8,
-      "text": "June 2025. Samples were tested for fat, "
-     },
-     {
-      "abs_pt": 70.77,
-      "dy": 70.77,
-      "size": 8.8,
-      "text": "afternoon collection. The association be"
-     },
-     {
-      "abs_pt": 61.0,
-      "dy": 61.0,
-      "size": 8.8,
-      "text": "fourteen chilling centres of the distric"
-     },
-     {
-      "abs_pt": 52.43,
-      "dy": 52.43,
-      "size": 8.8,
-      "text": "Acidity exceeded the limit in nineteen s"
-     },
-     {
-      "abs_pt": 42.66,
-      "dy": 42.66,
-      "size": 8.8,
-      "text": "The audit covered four hundred and twelv"
-     },
-     {
-      "abs_pt": 32.83,
-      "dy": 32.83,
-      "size": 11.5,
-      "text": "Quality of milk received at the chilling"
-     },
-     {
-      "abs_pt": 21.05,
-      "dy": 21.05,
-      "size": 8.0,
-      "text": "Technical report  \u2022  Procurement quality"
-     },
-     {
-      "abs_pt": 11.1,
-      "dy": 11.1,
-      "size": 11.0,
-      "text": "KARNATAKA CO-OPERATIVE MILK PRODUCERS' F"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 211.29,
+    "worst_over_tolerance": 68.6
    }
-  },
-  "23_line_pitch": {
-   "source": 10.7,
-   "render": 29.0,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 12,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 2,
-   "ok": false
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 75,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 16310,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 23,
+  "out_runs": [
+   {
+    "abs_pt": 211.29,
+    "dy": 211.29,
+    "size": 8.8,
+    "text": "per cent of the samples below the minimu"
+   },
+   {
+    "abs_pt": 202.12,
+    "dy": 202.12,
+    "size": 8.8,
+    "text": "dispersion across societies. Ten societi"
+   },
+   {
+    "abs_pt": 193.57,
+    "dy": 193.57,
+    "size": 8.8,
+    "text": "outcome."
+   },
+   {
+    "abs_pt": 183.79,
+    "dy": 183.79,
+    "size": 8.8,
+    "text": "standard deviation of 0.61 percentage po"
+   },
+   {
+    "abs_pt": 175.23,
+    "dy": 175.23,
+    "size": 8.8,
+    "text": "has suspended procurement from one of th"
+   },
+   {
+    "abs_pt": 165.45,
+    "dy": 165.45,
+    "size": 8.8,
+    "text": "minimum of 4.0 per cent prescribed for c"
+   },
+   {
+    "abs_pt": 155.39,
+    "dy": 155.39,
+    "size": 8.8,
+    "text": "Fat content averaged 4.12 per cent, marg"
+   },
+   {
+    "abs_pt": 155.39,
+    "dy": 155.39,
+    "size": 8.8,
+    "text": "societies concerned have been asked to i"
+   },
+   {
+    "abs_pt": 143.48,
+    "dy": 143.48,
+    "size": 8.8,
+    "text": "Two samples tested positive for starch a"
+   },
+   {
+    "abs_pt": 134.33,
+    "dy": 134.33,
+    "size": 8.8,
+    "text": "procurement price mechanism."
+   },
+   {
+    "abs_pt": 125.76,
+    "dy": 125.76,
+    "size": 8.8,
+    "text": "against two hours and twenty minutes for"
+   },
+   {
+    "abs_pt": 115.99,
+    "dy": 115.99,
+    "size": 8.8,
+    "text": "results are summarised below and are dis"
+   },
+   {
+    "abs_pt": 107.44,
+    "dy": 107.44,
+    "size": 8.8,
+    "text": "interval for the affected samples was fo"
+   },
+   {
+    "abs_pt": 97.66,
+    "dy": 97.66,
+    "size": 8.8,
+    "text": "adulterants, following the methods presc"
+   },
+   {
+    "abs_pt": 89.1,
+    "dy": 89.1,
+    "size": 8.8,
+    "text": "time elapsed between milking and receipt"
+   },
+   {
+    "abs_pt": 79.32,
+    "dy": 79.32,
+    "size": 8.8,
+    "text": "June 2025. Samples were tested for fat, "
+   },
+   {
+    "abs_pt": 70.77,
+    "dy": 70.77,
+    "size": 8.8,
+    "text": "afternoon collection. The association be"
+   },
+   {
+    "abs_pt": 61.0,
+    "dy": 61.0,
+    "size": 8.8,
+    "text": "fourteen chilling centres of the distric"
+   },
+   {
+    "abs_pt": 52.43,
+    "dy": 52.43,
+    "size": 8.8,
+    "text": "Acidity exceeded the limit in nineteen s"
+   },
+   {
+    "abs_pt": 42.66,
+    "dy": 42.66,
+    "size": 8.8,
+    "text": "The audit covered four hundred and twelv"
+   },
+   {
+    "abs_pt": 32.83,
+    "dy": 32.83,
+    "size": 11.5,
+    "text": "Quality of milk received at the chilling"
+   },
+   {
+    "abs_pt": 21.05,
+    "dy": 21.05,
+    "size": 8.0,
+    "text": "Technical report  \u2022  Procurement quality"
+   },
+   {
+    "abs_pt": 11.1,
+    "dy": 11.1,
+    "size": 11.0,
+    "text": "KARNATAKA CO-OPERATIVE MILK PRODUCERS' F"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "66_two_col_footnotes_bottom",
- "source_file": "/scratch/work/p2w/corpus/66_two_col_footnotes_bottom.pdf",
- "render_file": "/scratch/work/renders-new/66_two_col_footnotes_bottom.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

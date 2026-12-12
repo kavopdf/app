@@ -1,503 +1,264 @@
 {
- "source": "/scratch/work/p2w/corpus/46_chart_coloured_labels_body_text.pdf",
- "render": "google",
+ "name": "46_chart_coloured_labels_body_text",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:10:18",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 24,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 7,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 16,
-   "render": 16,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 42979,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 43,
-   "render": 43,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -9.1,
-    "worst_dy": 12.4,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 43,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 43,
-      "n_out": 38,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 12.43,
-      "worst_over_tolerance": 5.07
-     }
-    ],
+ "displacement": {
+  "med_dy": -9.1,
+  "worst_dy": 12.4,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 43,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 43,
     "n_out": 38,
-    "out_runs": [
-     {
-      "abs_pt": 12.43,
-      "dy": -12.43,
-      "size": 7.0,
-      "text": "0"
-     },
-     {
-      "abs_pt": 12.02,
-      "dy": -12.02,
-      "size": 7.0,
-      "text": "10"
-     },
-     {
-      "abs_pt": 11.61,
-      "dy": -11.61,
-      "size": 7.0,
-      "text": "20"
-     },
-     {
-      "abs_pt": 11.19,
-      "dy": -11.19,
-      "size": 7.0,
-      "text": "30"
-     },
-     {
-      "abs_pt": 11.09,
-      "dy": -11.09,
-      "size": 10.0,
-      "text": "and twelve new member societies."
-     },
-     {
-      "abs_pt": 10.83,
-      "dy": -10.83,
-      "size": 10.0,
-      "text": "Realisation per litre of milk sold impro"
-     },
-     {
-      "abs_pt": 10.78,
-      "dy": -10.78,
-      "size": 7.0,
-      "text": "40"
-     },
-     {
-      "abs_pt": 9.61,
-      "dy": -9.61,
-      "size": 10.0,
-      "text": "bulk milk cooler at the Kunigal dairy."
-     },
-     {
-      "abs_pt": 9.46,
-      "dy": -9.46,
-      "size": 6.5,
-      "text": "48.2"
-     },
-     {
-      "abs_pt": 9.36,
-      "dy": -9.36,
-      "size": 6.5,
-      "text": "51.4"
-     },
-     {
-      "abs_pt": 9.34,
-      "dy": -9.34,
-      "size": 10.0,
-      "text": "over the year. The December peak coincid"
-     },
-     {
-      "abs_pt": 9.17,
-      "dy": -9.17,
-      "size": 7.0,
-      "text": "50"
-     },
-     {
-      "abs_pt": 9.08,
-      "dy": -9.08,
-      "size": 10.0,
-      "text": "Procurement rose from 48.2 lakh litres i"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Apr"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "May"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Jun"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Jul"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Aug"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Sep"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Oct"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Nov"
-     },
-     {
-      "abs_pt": 9.07,
-      "dy": -9.07,
-      "size": 7.5,
-      "text": "Dec"
-     },
-     {
-      "abs_pt": 8.33,
-      "dy": -8.33,
-      "size": 8.5,
-      "text": "Figure 3. Monthly milk procurement, Tuma"
-     },
-     {
-      "abs_pt": 8.09,
-      "dy": -8.09,
-      "size": 6.5,
-      "text": "54.8"
-     },
-     {
-      "abs_pt": 7.54,
-      "dy": -7.54,
-      "size": 6.5,
-      "text": "55.6"
-     },
-     {
-      "abs_pt": 6.84,
-      "dy": -6.84,
-      "size": 6.5,
-      "text": "56.9"
-     },
-     {
-      "abs_pt": 5.87,
-      "dy": -5.87,
-      "size": 7.0,
-      "text": "60"
-     },
-     {
-      "abs_pt": 5.82,
-      "dy": -5.82,
-      "size": 6.5,
-      "text": "58.1"
-     },
-     {
-      "abs_pt": 5.81,
-      "dy": -5.81,
-      "size": 6.5,
-      "text": "57.3"
-     },
-     {
-      "abs_pt": 5.68,
-      "dy": -5.68,
-      "size": 7.5,
-      "text": "Jan"
-     },
-     {
-      "abs_pt": 5.68,
-      "dy": -5.68,
-      "size": 7.5,
-      "text": "Feb"
-     },
-     {
-      "abs_pt": 5.68,
-      "dy": -5.68,
-      "size": 7.5,
-      "text": "Mar"
-     },
-     {
-      "abs_pt": 5.34,
-      "dy": -5.34,
-      "size": 6.5,
-      "text": "58.8"
-     },
-     {
-      "abs_pt": 4.11,
-      "dy": -4.11,
-      "size": 6.5,
-      "text": "60.2"
-     },
-     {
-      "abs_pt": 3.95,
-      "dy": -3.95,
-      "size": 6.5,
-      "text": "61.5"
-     },
-     {
-      "abs_pt": 3.39,
-      "dy": -3.39,
-      "size": 6.5,
-      "text": "63.4"
-     },
-     {
-      "abs_pt": 3.34,
-      "dy": -3.34,
-      "size": 7.0,
-      "text": "70"
-     },
-     {
-      "abs_pt": 2.41,
-      "dy": -2.41,
-      "size": 6.5,
-      "text": "62.1"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 12.43,
+    "worst_over_tolerance": 5.07
    }
-  },
-  "23_line_pitch": {
-   "source": 25.7,
-   "render": 25.3,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 24,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 98,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 48045,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 38,
+  "out_runs": [
+   {
+    "abs_pt": 12.43,
+    "dy": -12.43,
+    "size": 7.0,
+    "text": "0"
+   },
+   {
+    "abs_pt": 12.02,
+    "dy": -12.02,
+    "size": 7.0,
+    "text": "10"
+   },
+   {
+    "abs_pt": 11.61,
+    "dy": -11.61,
+    "size": 7.0,
+    "text": "20"
+   },
+   {
+    "abs_pt": 11.19,
+    "dy": -11.19,
+    "size": 7.0,
+    "text": "30"
+   },
+   {
+    "abs_pt": 11.09,
+    "dy": -11.09,
+    "size": 10.0,
+    "text": "and twelve new member societies."
+   },
+   {
+    "abs_pt": 10.83,
+    "dy": -10.83,
+    "size": 10.0,
+    "text": "Realisation per litre of milk sold impro"
+   },
+   {
+    "abs_pt": 10.78,
+    "dy": -10.78,
+    "size": 7.0,
+    "text": "40"
+   },
+   {
+    "abs_pt": 9.61,
+    "dy": -9.61,
+    "size": 10.0,
+    "text": "bulk milk cooler at the Kunigal dairy."
+   },
+   {
+    "abs_pt": 9.46,
+    "dy": -9.46,
+    "size": 6.5,
+    "text": "48.2"
+   },
+   {
+    "abs_pt": 9.36,
+    "dy": -9.36,
+    "size": 6.5,
+    "text": "51.4"
+   },
+   {
+    "abs_pt": 9.34,
+    "dy": -9.34,
+    "size": 10.0,
+    "text": "over the year. The December peak coincid"
+   },
+   {
+    "abs_pt": 9.17,
+    "dy": -9.17,
+    "size": 7.0,
+    "text": "50"
+   },
+   {
+    "abs_pt": 9.08,
+    "dy": -9.08,
+    "size": 10.0,
+    "text": "Procurement rose from 48.2 lakh litres i"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Apr"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "May"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Jun"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Jul"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Aug"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Sep"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Oct"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Nov"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": -9.07,
+    "size": 7.5,
+    "text": "Dec"
+   },
+   {
+    "abs_pt": 8.33,
+    "dy": -8.33,
+    "size": 8.5,
+    "text": "Figure 3. Monthly milk procurement, Tuma"
+   },
+   {
+    "abs_pt": 8.09,
+    "dy": -8.09,
+    "size": 6.5,
+    "text": "54.8"
+   },
+   {
+    "abs_pt": 7.54,
+    "dy": -7.54,
+    "size": 6.5,
+    "text": "55.6"
+   },
+   {
+    "abs_pt": 6.84,
+    "dy": -6.84,
+    "size": 6.5,
+    "text": "56.9"
+   },
+   {
+    "abs_pt": 5.87,
+    "dy": -5.87,
+    "size": 7.0,
+    "text": "60"
+   },
+   {
+    "abs_pt": 5.82,
+    "dy": -5.82,
+    "size": 6.5,
+    "text": "58.1"
+   },
+   {
+    "abs_pt": 5.81,
+    "dy": -5.81,
+    "size": 6.5,
+    "text": "57.3"
+   },
+   {
+    "abs_pt": 5.68,
+    "dy": -5.68,
+    "size": 7.5,
+    "text": "Jan"
+   },
+   {
+    "abs_pt": 5.68,
+    "dy": -5.68,
+    "size": 7.5,
+    "text": "Feb"
+   },
+   {
+    "abs_pt": 5.68,
+    "dy": -5.68,
+    "size": 7.5,
+    "text": "Mar"
+   },
+   {
+    "abs_pt": 5.34,
+    "dy": -5.34,
+    "size": 6.5,
+    "text": "58.8"
+   },
+   {
+    "abs_pt": 4.11,
+    "dy": -4.11,
+    "size": 6.5,
+    "text": "60.2"
+   },
+   {
+    "abs_pt": 3.95,
+    "dy": -3.95,
+    "size": 6.5,
+    "text": "61.5"
+   },
+   {
+    "abs_pt": 3.39,
+    "dy": -3.39,
+    "size": 6.5,
+    "text": "63.4"
+   },
+   {
+    "abs_pt": 3.34,
+    "dy": -3.34,
+    "size": 7.0,
+    "text": "70"
+   },
+   {
+    "abs_pt": 2.41,
+    "dy": -2.41,
+    "size": 6.5,
+    "text": "62.1"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "46_chart_coloured_labels_body_text",
- "source_file": "/scratch/work/p2w/corpus/46_chart_coloured_labels_body_text.pdf",
- "render_file": "/scratch/work/renders-new/46_chart_coloured_labels_body_text.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

@@ -1,551 +1,287 @@
 {
- "source": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
- "render": "google",
+ "name": "balance-sheet-and-profit-loss",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:12:32",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "44_header_footer"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 1003120,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 175,
-   "render": 172,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 2,
-   "ok": false,
-   "detail": {
-    "med_dy": -8.4,
-    "worst_dy": 178.4,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0,
-     1
-    ],
-    "runs_matched": 172,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 85,
-      "n_out": 83,
-      "budget": 5,
-      "every_run_out": false,
-      "worst_pt": 172.39,
-      "worst_over_tolerance": 76.96
-     },
-     {
-      "page": 2,
-      "runs": 87,
-      "n_out": 86,
-      "budget": 5,
-      "every_run_out": false,
-      "worst_pt": 178.36,
-      "worst_over_tolerance": 79.63
-     }
-    ],
-    "n_out": 169,
-    "out_runs": [
-     {
-      "abs_pt": 178.36,
-      "dy": -178.36,
-      "size": 6.4,
-      "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
-     },
-     {
-      "abs_pt": 178.36,
-      "dy": -178.36,
-      "size": 6.4,
-      "text": "Page 2 of 2"
-     },
-     {
-      "abs_pt": 172.39,
-      "dy": -172.39,
-      "size": 6.4,
-      "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
-     },
-     {
-      "abs_pt": 172.39,
-      "dy": -172.39,
-      "size": 6.4,
-      "text": "Page 1 of 2"
-     },
-     {
-      "abs_pt": 43.64,
-      "dy": 43.64,
-      "size": 7.2,
-      "text": "11"
-     },
-     {
-      "abs_pt": 40.01,
-      "dy": -40.01,
-      "size": 7.2,
-      "text": "19"
-     },
-     {
-      "abs_pt": 37.04,
-      "dy": -37.04,
-      "size": 12.0,
-      "text": "ORBIT POLYMERS PVT. LTD."
-     },
-     {
-      "abs_pt": 35.87,
-      "dy": -35.87,
-      "size": 11.0,
-      "text": "Statement of Profit and Loss for the yea"
-     },
-     {
-      "abs_pt": 35.57,
-      "dy": -35.57,
-      "size": 6.8,
-      "text": "Table 2. Statement of profit and loss"
-     },
-     {
-      "abs_pt": 34.81,
-      "dy": -34.81,
-      "size": 6.4,
-      "text": "CIN U25209PN2011PTC140882  \u00b7  GSTIN 27AA"
-     },
-     {
-      "abs_pt": 33.51,
-      "dy": -33.51,
-      "size": 7.2,
-      "text": "24"
-     },
-     {
-      "abs_pt": 29.74,
-      "dy": 29.74,
-      "size": 7.2,
-      "text": "    Total"
-     },
-     {
-      "abs_pt": 29.74,
-      "dy": 29.74,
-      "size": 7.2,
-      "text": "5,398.33"
-     },
-     {
-      "abs_pt": 29.74,
-      "dy": 29.74,
-      "size": 7.2,
-      "text": "5,077.19"
-     },
-     {
-      "abs_pt": 28.99,
-      "dy": 28.99,
-      "size": 7.2,
-      "text": "    (d) Other current assets"
-     },
-     {
-      "abs_pt": 28.99,
-      "dy": 28.99,
-      "size": 7.2,
-      "text": "16"
-     },
-     {
-      "abs_pt": 28.99,
-      "dy": 28.99,
-      "size": 7.2,
-      "text": "94.38"
-     },
-     {
-      "abs_pt": 28.99,
-      "dy": 28.99,
-      "size": 7.2,
-      "text": "90.95"
-     },
-     {
-      "abs_pt": 28.49,
-      "dy": 28.49,
-      "size": 7.2,
-      "text": "    (c) Cash and cash equivalents"
-     },
-     {
-      "abs_pt": 28.49,
-      "dy": 28.49,
-      "size": 7.2,
-      "text": "15"
-     },
-     {
-      "abs_pt": 28.49,
-      "dy": 28.49,
-      "size": 7.2,
-      "text": "192.55"
-     },
-     {
-      "abs_pt": 28.49,
-      "dy": 28.49,
-      "size": 7.2,
-      "text": "174.28"
-     },
-     {
-      "abs_pt": 27.74,
-      "dy": 27.74,
-      "size": 7.2,
-      "text": "    (b) Trade receivables"
-     },
-     {
-      "abs_pt": 27.74,
-      "dy": 27.74,
-      "size": 7.2,
-      "text": "14"
-     },
-     {
-      "abs_pt": 27.74,
-      "dy": 27.74,
-      "size": 7.2,
-      "text": "1,268.40"
-     },
-     {
-      "abs_pt": 27.74,
-      "dy": 27.74,
-      "size": 7.2,
-      "text": "1,051.06"
-     },
-     {
-      "abs_pt": 26.99,
-      "dy": 26.99,
-      "size": 7.2,
-      "text": "    (a) Inventories"
-     },
-     {
-      "abs_pt": 26.99,
-      "dy": 26.99,
-      "size": 7.2,
-      "text": "13"
-     },
-     {
-      "abs_pt": 26.99,
-      "dy": 26.99,
-      "size": 7.2,
-      "text": "1,486.16"
-     },
-     {
-      "abs_pt": 26.99,
-      "dy": 26.99,
-      "size": 7.2,
-      "text": "1,301.44"
-     },
-     {
-      "abs_pt": 26.49,
-      "dy": 26.49,
-      "size": 7.2,
-      "text": "2.  Current assets"
-     },
-     {
-      "abs_pt": 25.74,
-      "dy": 25.74,
-      "size": 7.2,
-      "text": "    (c) Intangible assets"
-     },
-     {
-      "abs_pt": 25.74,
-      "dy": 25.74,
-      "size": 7.2,
-      "text": "12"
-     },
-     {
-      "abs_pt": 25.74,
-      "dy": 25.74,
-      "size": 7.2,
-      "text": "26.12"
-     },
-     {
-      "abs_pt": 25.74,
-      "dy": 25.74,
-      "size": 7.2,
-      "text": "31.44"
-     },
-     {
-      "abs_pt": 25.24,
-      "dy": 25.24,
-      "size": 7.2,
-      "text": "    (b) Capital work in progress"
-     },
-     {
-      "abs_pt": 25.24,
-      "dy": 25.24,
-      "size": 7.2,
-      "text": "188.44"
-     },
-     {
-      "abs_pt": 25.24,
-      "dy": 25.24,
-      "size": 7.2,
-      "text": "141.12"
-     },
-     {
-      "abs_pt": 24.86,
-      "dy": -24.86,
-      "size": 7.2,
-      "text": "Particulars"
-     },
-     {
-      "abs_pt": 24.86,
-      "dy": -24.86,
-      "size": 7.2,
-      "text": "Note"
-     }
-    ]
+ "displacement": {
+  "med_dy": -8.4,
+  "worst_dy": 178.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0,
+   1
+  ],
+  "runs_matched": 172,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 85,
+    "n_out": 83,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 172.39,
+    "worst_over_tolerance": 76.96
+   },
+   {
+    "page": 2,
+    "runs": 87,
+    "n_out": 86,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 178.36,
+    "worst_over_tolerance": 79.63
    }
-  },
-  "23_line_pitch": {
-   "source": 18.4,
-   "render": 19.2,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 4,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 153,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 4,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 8,
-   "render": 4,
-   "ok": false
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.3,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 1530,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 169,
+  "out_runs": [
+   {
+    "abs_pt": 178.36,
+    "dy": -178.36,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 178.36,
+    "dy": -178.36,
+    "size": 6.4,
+    "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 172.39,
+    "dy": -172.39,
+    "size": 6.4,
+    "text": "Orbit Polymers Pvt. Ltd.  \u00b7  Annual repo"
+   },
+   {
+    "abs_pt": 172.39,
+    "dy": -172.39,
+    "size": 6.4,
+    "text": "Page 1 of 2"
+   },
+   {
+    "abs_pt": 43.64,
+    "dy": 43.64,
+    "size": 7.2,
+    "text": "11"
+   },
+   {
+    "abs_pt": 40.01,
+    "dy": -40.01,
+    "size": 7.2,
+    "text": "19"
+   },
+   {
+    "abs_pt": 37.04,
+    "dy": -37.04,
+    "size": 12.0,
+    "text": "ORBIT POLYMERS PVT. LTD."
+   },
+   {
+    "abs_pt": 35.87,
+    "dy": -35.87,
+    "size": 11.0,
+    "text": "Statement of Profit and Loss for the yea"
+   },
+   {
+    "abs_pt": 35.57,
+    "dy": -35.57,
+    "size": 6.8,
+    "text": "Table 2. Statement of profit and loss"
+   },
+   {
+    "abs_pt": 34.81,
+    "dy": -34.81,
+    "size": 6.4,
+    "text": "CIN U25209PN2011PTC140882  \u00b7  GSTIN 27AA"
+   },
+   {
+    "abs_pt": 33.51,
+    "dy": -33.51,
+    "size": 7.2,
+    "text": "24"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "    Total"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "5,398.33"
+   },
+   {
+    "abs_pt": 29.74,
+    "dy": 29.74,
+    "size": 7.2,
+    "text": "5,077.19"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "    (d) Other current assets"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "16"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "94.38"
+   },
+   {
+    "abs_pt": 28.99,
+    "dy": 28.99,
+    "size": 7.2,
+    "text": "90.95"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "    (c) Cash and cash equivalents"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "15"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "192.55"
+   },
+   {
+    "abs_pt": 28.49,
+    "dy": 28.49,
+    "size": 7.2,
+    "text": "174.28"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "    (b) Trade receivables"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "14"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "1,268.40"
+   },
+   {
+    "abs_pt": 27.74,
+    "dy": 27.74,
+    "size": 7.2,
+    "text": "1,051.06"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "    (a) Inventories"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "13"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "1,486.16"
+   },
+   {
+    "abs_pt": 26.99,
+    "dy": 26.99,
+    "size": 7.2,
+    "text": "1,301.44"
+   },
+   {
+    "abs_pt": 26.49,
+    "dy": 26.49,
+    "size": 7.2,
+    "text": "2.  Current assets"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "    (c) Intangible assets"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "12"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "26.12"
+   },
+   {
+    "abs_pt": 25.74,
+    "dy": 25.74,
+    "size": 7.2,
+    "text": "31.44"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 7.2,
+    "text": "    (b) Capital work in progress"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 7.2,
+    "text": "188.44"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 7.2,
+    "text": "141.12"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "Particulars"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "Note"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 6,
-   "ok": true,
-   "detail": "source has no outline; render adds 6 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    2
-   ],
-   "render": [
-    0,
-    2
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 152,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.3,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "balance-sheet-and-profit-loss",
- "source_file": "/scratch/work/p2w/corpus/balance-sheet-and-profit-loss.pdf",
- "render_file": "/scratch/work/renders-new/balance-sheet-and-profit-loss.pdf",
- "want": 2,
- "pages": 2
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

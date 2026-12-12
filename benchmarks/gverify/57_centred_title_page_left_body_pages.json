@@ -1,366 +1,127 @@
 {
- "source": "/scratch/work/p2w/corpus/57_centred_title_page_left_body_pages.pdf",
- "render": "google",
+ "name": "57_centred_title_page_left_body_pages",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:10:38",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "44_header_footer"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 1003120,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 30,
-   "render": 30,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": -28.6,
-    "worst_dy": 58.4,
-    "med_dx": -0.1,
-    "bad_pages": [
-     1
-    ],
-    "runs_matched": 30,
-    "pages": [
-     {
-      "page": 2,
-      "runs": 15,
-      "n_out": 15,
-      "budget": 2,
-      "every_run_out": true,
-      "worst_pt": 58.4,
-      "worst_over_tolerance": 19.2
-     }
-    ],
+ "displacement": {
+  "med_dy": -28.6,
+  "worst_dy": 58.4,
+  "med_dx": -0.1,
+  "bad_pages": [
+   1
+  ],
+  "runs_matched": 30,
+  "pages": [
+   {
+    "page": 2,
+    "runs": 15,
     "n_out": 15,
-    "out_runs": [
-     {
-      "abs_pt": 58.4,
-      "dy": -58.4,
-      "size": 12.0,
-      "text": "ABSTRACT"
-     },
-     {
-      "abs_pt": 57.66,
-      "dy": -57.66,
-      "size": 10.5,
-      "text": "Utility bills issued by state electricit"
-     },
-     {
-      "abs_pt": 57.63,
-      "dy": -57.63,
-      "size": 10.5,
-      "text": "administrative practice, and among the h"
-     },
-     {
-      "abs_pt": 57.62,
-      "dy": -57.62,
-      "size": 10.5,
-      "text": "borderless schedules, place right aligne"
-     },
-     {
-      "abs_pt": 57.6,
-      "dy": -57.6,
-      "size": 10.5,
-      "text": "over the printed text. This report measu"
-     },
-     {
-      "abs_pt": 57.57,
-      "dy": -57.57,
-      "size": 10.5,
-      "text": "before it must be replaced by a layout a"
-     },
-     {
-      "abs_pt": 57.54,
-      "dy": -57.54,
-      "size": 10.5,
-      "text": "A corpus of one hundred and twenty bills"
-     },
-     {
-      "abs_pt": 57.51,
-      "dy": -57.51,
-      "size": 10.5,
-      "text": "Nadu. Each bill was processed by three e"
-     },
-     {
-      "abs_pt": 57.5,
-      "dy": -57.5,
-      "size": 10.5,
-      "text": "independently from the PDF text layer. T"
-     },
-     {
-      "abs_pt": 57.48,
-      "dy": -57.48,
-      "size": 10.5,
-      "text": "a document may score ninety eight per ce"
-     },
-     {
-      "abs_pt": 57.44,
-      "dy": -57.44,
-      "size": 10.5,
-      "text": "The report concludes that position fidel"
-     },
-     {
-      "abs_pt": 57.42,
-      "dy": -57.42,
-      "size": 10.5,
-      "text": "usefulness, and proposes a position awar"
-     },
-     {
-      "abs_pt": 57.14,
-      "dy": -57.14,
-      "size": 9.0,
-      "text": "Page 1 is centred throughout\u037e page 2 is "
-     },
-     {
-      "abs_pt": 53.76,
-      "dy": -53.76,
-      "size": 8.0,
-      "text": "Project report  \u2022  Abstract  \u2022  Page 2 o"
-     },
-     {
-      "abs_pt": 53.76,
-      "dy": -53.76,
-      "size": 8.0,
-      "text": "Page 2"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 58.4,
+    "worst_over_tolerance": 19.2
    }
-  },
-  "23_line_pitch": {
-   "source": 14.5,
-   "render": 14.5,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 2,
-   "render": 1,
-   "ok": false
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 946,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 15,
+  "out_runs": [
+   {
+    "abs_pt": 58.4,
+    "dy": -58.4,
+    "size": 12.0,
+    "text": "ABSTRACT"
+   },
+   {
+    "abs_pt": 57.66,
+    "dy": -57.66,
+    "size": 10.5,
+    "text": "Utility bills issued by state electricit"
+   },
+   {
+    "abs_pt": 57.63,
+    "dy": -57.63,
+    "size": 10.5,
+    "text": "administrative practice, and among the h"
+   },
+   {
+    "abs_pt": 57.62,
+    "dy": -57.62,
+    "size": 10.5,
+    "text": "borderless schedules, place right aligne"
+   },
+   {
+    "abs_pt": 57.6,
+    "dy": -57.6,
+    "size": 10.5,
+    "text": "over the printed text. This report measu"
+   },
+   {
+    "abs_pt": 57.57,
+    "dy": -57.57,
+    "size": 10.5,
+    "text": "before it must be replaced by a layout a"
+   },
+   {
+    "abs_pt": 57.54,
+    "dy": -57.54,
+    "size": 10.5,
+    "text": "A corpus of one hundred and twenty bills"
+   },
+   {
+    "abs_pt": 57.51,
+    "dy": -57.51,
+    "size": 10.5,
+    "text": "Nadu. Each bill was processed by three e"
+   },
+   {
+    "abs_pt": 57.5,
+    "dy": -57.5,
+    "size": 10.5,
+    "text": "independently from the PDF text layer. T"
+   },
+   {
+    "abs_pt": 57.48,
+    "dy": -57.48,
+    "size": 10.5,
+    "text": "a document may score ninety eight per ce"
+   },
+   {
+    "abs_pt": 57.44,
+    "dy": -57.44,
+    "size": 10.5,
+    "text": "The report concludes that position fidel"
+   },
+   {
+    "abs_pt": 57.42,
+    "dy": -57.42,
+    "size": 10.5,
+    "text": "usefulness, and proposes a position awar"
+   },
+   {
+    "abs_pt": 57.14,
+    "dy": -57.14,
+    "size": 9.0,
+    "text": "Page 1 is centred throughout\u037e page 2 is "
+   },
+   {
+    "abs_pt": 53.76,
+    "dy": -53.76,
+    "size": 8.0,
+    "text": "Project report  \u2022  Abstract  \u2022  Page 2 o"
+   },
+   {
+    "abs_pt": 53.76,
+    "dy": -53.76,
+    "size": 8.0,
+    "text": "Page 2"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 6,
-   "ok": true,
-   "detail": "source has no outline; render adds 6 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    2
-   ],
-   "render": [
-    0,
-    2
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "57_centred_title_page_left_body_pages",
- "source_file": "/scratch/work/p2w/corpus/57_centred_title_page_left_body_pages.pdf",
- "render_file": "/scratch/work/renders-new/57_centred_title_page_left_body_pages.pdf",
- "want": 2,
- "pages": 2
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }
