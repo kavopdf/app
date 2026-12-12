@@ -1,541 +1,277 @@
 {
- "source": "/scratch/work/p2w/corpus/342_packing_list.pdf",
- "render": "google",
+ "name": "342_packing_list",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:07:05",
  "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 37,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 28959,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 52,
-   "render": 51,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 32.7,
-    "worst_dy": 41.2,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 51,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 51,
-      "n_out": 50,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 41.15,
-      "worst_over_tolerance": 16.8
-     }
-    ],
+ "displacement": {
+  "med_dy": 32.7,
+  "worst_dy": 41.2,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 51,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 51,
     "n_out": 50,
-    "out_runs": [
-     {
-      "abs_pt": 41.15,
-      "dy": 41.15,
-      "size": 7.0,
-      "text": "that the goods are of Indian origin. The"
-     },
-     {
-      "abs_pt": 40.95,
-      "dy": 40.95,
-      "size": 7.0,
-      "text": "SHJ/4471/1-108"
-     },
-     {
-      "abs_pt": 40.8,
-      "dy": 40.8,
-      "size": 7.0,
-      "text": "We hereby declare that the particulars g"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "97-108"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "Pallet, wooden 1200x1000"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "12"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "288.00"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "300.00"
-     },
-     {
-      "abs_pt": 39.41,
-      "dy": 39.41,
-      "size": 7.0,
-      "text": "120x100x15"
-     },
-     {
-      "abs_pt": 39.38,
-      "dy": 39.38,
-      "size": 7.0,
-      "text": "MARKS AND NUMBERS"
-     },
-     {
-      "abs_pt": 39.38,
-      "dy": 39.38,
-      "size": 7.0,
-      "text": "DECLARATION"
-     },
-     {
-      "abs_pt": 39.35,
-      "dy": 39.35,
-      "size": 7.0,
-      "text": "material."
-     },
-     {
-      "abs_pt": 38.0,
-      "dy": 38.0,
-      "size": 6.5,
-      "text": "Authorised signatory"
-     },
-     {
-      "abs_pt": 37.34,
-      "dy": 37.34,
-      "size": 7.5,
-      "text": "For Shreeji Logistics Pvt Ltd"
-     },
-     {
-      "abs_pt": 37.1,
-      "dy": 37.1,
-      "size": 7.0,
-      "text": "PUNE -> BENGALURU"
-     },
-     {
-      "abs_pt": 36.96,
-      "dy": 36.96,
-      "size": 7.0,
-      "text": "MADE IN INDIA"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "73-96"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "Stretch film roll"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "6"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "144"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "216.00"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "228.00"
-     },
-     {
-      "abs_pt": 36.06,
-      "dy": 36.06,
-      "size": 7.0,
-      "text": "45x45x25"
-     },
-     {
-      "abs_pt": 35.08,
-      "dy": 35.08,
-      "size": 8.0,
-      "text": "Total: 108 cartons / 1,284 units / 1,080"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "41-72"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "Bubble wrap roll"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "4"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "128"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "96.00"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "104.00"
-     },
-     {
-      "abs_pt": 32.7,
-      "dy": 32.7,
-      "size": 7.0,
-      "text": "50x30x30"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "1-40"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "Corrugated carton 5-ply"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "25"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "1,000"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "480.00"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "512.00"
-     },
-     {
-      "abs_pt": 29.34,
-      "dy": 29.34,
-      "size": 7.0,
-      "text": "60x40x40"
-     },
-     {
-      "abs_pt": 17.48,
-      "dy": 17.48,
-      "size": 7.0,
-      "text": "Carton nos."
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 41.15,
+    "worst_over_tolerance": 16.8
    }
-  },
-  "23_line_pitch": {
-   "source": 16.0,
-   "render": 19.3,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 29,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 37,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 79065,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 50,
+  "out_runs": [
+   {
+    "abs_pt": 41.15,
+    "dy": 41.15,
+    "size": 7.0,
+    "text": "that the goods are of Indian origin. The"
+   },
+   {
+    "abs_pt": 40.95,
+    "dy": 40.95,
+    "size": 7.0,
+    "text": "SHJ/4471/1-108"
+   },
+   {
+    "abs_pt": 40.8,
+    "dy": 40.8,
+    "size": 7.0,
+    "text": "We hereby declare that the particulars g"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "97-108"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "Pallet, wooden 1200x1000"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "12"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "288.00"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "300.00"
+   },
+   {
+    "abs_pt": 39.41,
+    "dy": 39.41,
+    "size": 7.0,
+    "text": "120x100x15"
+   },
+   {
+    "abs_pt": 39.38,
+    "dy": 39.38,
+    "size": 7.0,
+    "text": "MARKS AND NUMBERS"
+   },
+   {
+    "abs_pt": 39.38,
+    "dy": 39.38,
+    "size": 7.0,
+    "text": "DECLARATION"
+   },
+   {
+    "abs_pt": 39.35,
+    "dy": 39.35,
+    "size": 7.0,
+    "text": "material."
+   },
+   {
+    "abs_pt": 38.0,
+    "dy": 38.0,
+    "size": 6.5,
+    "text": "Authorised signatory"
+   },
+   {
+    "abs_pt": 37.34,
+    "dy": 37.34,
+    "size": 7.5,
+    "text": "For Shreeji Logistics Pvt Ltd"
+   },
+   {
+    "abs_pt": 37.1,
+    "dy": 37.1,
+    "size": 7.0,
+    "text": "PUNE -> BENGALURU"
+   },
+   {
+    "abs_pt": 36.96,
+    "dy": 36.96,
+    "size": 7.0,
+    "text": "MADE IN INDIA"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "73-96"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "Stretch film roll"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "6"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "144"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "216.00"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "228.00"
+   },
+   {
+    "abs_pt": 36.06,
+    "dy": 36.06,
+    "size": 7.0,
+    "text": "45x45x25"
+   },
+   {
+    "abs_pt": 35.08,
+    "dy": 35.08,
+    "size": 8.0,
+    "text": "Total: 108 cartons / 1,284 units / 1,080"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "41-72"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "Bubble wrap roll"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "128"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "96.00"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "104.00"
+   },
+   {
+    "abs_pt": 32.7,
+    "dy": 32.7,
+    "size": 7.0,
+    "text": "50x30x30"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "1-40"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "Corrugated carton 5-ply"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "25"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "1,000"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "480.00"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "512.00"
+   },
+   {
+    "abs_pt": 29.34,
+    "dy": 29.34,
+    "size": 7.0,
+    "text": "60x40x40"
+   },
+   {
+    "abs_pt": 17.48,
+    "dy": 17.48,
+    "size": 7.0,
+    "text": "Carton nos."
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 4,
-   "ok": true,
-   "detail": "source has no outline; render adds 4 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 40,
-   "render": 15,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "342_packing_list",
- "source_file": "/scratch/work/p2w/corpus/342_packing_list.pdf",
- "render_file": "/scratch/work/renders-new/342_packing_list.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

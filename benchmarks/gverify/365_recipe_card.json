@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
- "render": "google",
+ "name": "365_recipe_card",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:07:42",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -9,516 +11,269 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 1,
-   "render": 2,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 45,
-   "render": 45,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 68.8,
-    "worst_dy": 104.3,
-    "med_dx": -0.6,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 45,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 45,
-      "n_out": 41,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 104.28,
-      "worst_over_tolerance": 35.05
-     }
-    ],
+ "displacement": {
+  "med_dy": 68.8,
+  "worst_dy": 104.3,
+  "med_dx": -0.6,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
     "n_out": 41,
-    "out_runs": [
-     {
-      "abs_pt": 104.28,
-      "dy": 104.28,
-      "size": 8.5,
-      "text": "1 tsp"
-     },
-     {
-      "abs_pt": 93.81,
-      "dy": 93.81,
-      "size": 8.5,
-      "text": "minutes. Serve hot with naan."
-     },
-     {
-      "abs_pt": 93.33,
-      "dy": 93.33,
-      "size": 8.5,
-      "text": "5."
-     },
-     {
-      "abs_pt": 93.33,
-      "dy": 93.33,
-      "size": 8.5,
-      "text": "Add the koftas, crush the kasuri methi o"
-     },
-     {
-      "abs_pt": 92.47,
-      "dy": 92.47,
-      "size": 8.5,
-      "text": "minutes."
-     },
-     {
-      "abs_pt": 91.99,
-      "dy": 91.99,
-      "size": 8.5,
-      "text": "4."
-     },
-     {
-      "abs_pt": 91.99,
-      "dy": 91.99,
-      "size": 8.5,
-      "text": "Add cream, garam masala, salt and 1 cup "
-     },
-     {
-      "abs_pt": 91.13,
-      "dy": 91.13,
-      "size": 8.5,
-      "text": "cook for 6 minutes."
-     },
-     {
-      "abs_pt": 90.65,
-      "dy": 90.65,
-      "size": 8.5,
-      "text": "3."
-     },
-     {
-      "abs_pt": 90.65,
-      "dy": 90.65,
-      "size": 8.5,
-      "text": "For the gravy, heat oil, add the tomato "
-     },
-     {
-      "abs_pt": 89.8,
-      "dy": 89.8,
-      "size": 8.5,
-      "text": "paper."
-     },
-     {
-      "abs_pt": 89.32,
-      "dy": 89.32,
-      "size": 8.5,
-      "text": "2."
-     },
-     {
-      "abs_pt": 89.32,
-      "dy": 89.32,
-      "size": 8.5,
-      "text": "Deep fry the balls on medium heat until "
-     },
-     {
-      "abs_pt": 89.28,
-      "dy": 89.28,
-      "size": 8.5,
-      "text": "Kasuri methi"
-     },
-     {
-      "abs_pt": 88.46,
-      "dy": 88.46,
-      "size": 8.5,
-      "text": "ginger-garlic paste. Knead into a soft d"
-     },
-     {
-      "abs_pt": 87.98,
-      "dy": 87.98,
-      "size": 8.5,
-      "text": "1."
-     },
-     {
-      "abs_pt": 87.98,
-      "dy": 87.98,
-      "size": 8.5,
-      "text": "Mix the grated paneer, mashed potato, co"
-     },
-     {
-      "abs_pt": 87.51,
-      "dy": 87.51,
-      "size": 8.0,
-      "text": "METHOD"
-     },
-     {
-      "abs_pt": 82.45,
-      "dy": 82.45,
-      "size": 8.5,
-      "text": "Garam masala"
-     },
-     {
-      "abs_pt": 75.62,
-      "dy": 75.62,
-      "size": 8.5,
-      "text": "Cream"
-     },
-     {
-      "abs_pt": 75.62,
-      "dy": 75.62,
-      "size": 8.5,
-      "text": "3 tbsp"
-     },
-     {
-      "abs_pt": 68.79,
-      "dy": 68.79,
-      "size": 8.5,
-      "text": "Cashew paste"
-     },
-     {
-      "abs_pt": 68.79,
-      "dy": 68.79,
-      "size": 8.5,
-      "text": "2 tbsp"
-     },
-     {
-      "abs_pt": 67.45,
-      "dy": 67.45,
-      "size": 8.5,
-      "text": "1 tsp"
-     },
-     {
-      "abs_pt": 61.96,
-      "dy": 61.96,
-      "size": 8.5,
-      "text": "Tomato puree"
-     },
-     {
-      "abs_pt": 61.96,
-      "dy": 61.96,
-      "size": 8.5,
-      "text": "1 cup"
-     },
-     {
-      "abs_pt": 52.56,
-      "dy": 52.56,
-      "size": 8.5,
-      "text": "Oil for frying"
-     },
-     {
-      "abs_pt": 52.56,
-      "dy": 52.56,
-      "size": 8.5,
-      "text": "as needed"
-     },
-     {
-      "abs_pt": 50.79,
-      "dy": 50.79,
-      "size": 8.0,
-      "text": "FOR THE GRAVY"
-     },
-     {
-      "abs_pt": 45.73,
-      "dy": 45.73,
-      "size": 8.5,
-      "text": "Salt"
-     },
-     {
-      "abs_pt": 45.73,
-      "dy": 45.73,
-      "size": 8.5,
-      "text": "to taste"
-     },
-     {
-      "abs_pt": 38.9,
-      "dy": 38.9,
-      "size": 8.5,
-      "text": "Ginger-garlic paste"
-     },
-     {
-      "abs_pt": 38.9,
-      "dy": 38.9,
-      "size": 8.5,
-      "text": "1 tsp"
-     },
-     {
-      "abs_pt": 32.07,
-      "dy": 32.07,
-      "size": 8.5,
-      "text": "Green chilli, chopped"
-     },
-     {
-      "abs_pt": 32.07,
-      "dy": 32.07,
-      "size": 8.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 25.24,
-      "dy": 25.24,
-      "size": 8.5,
-      "text": "Cornflour"
-     },
-     {
-      "abs_pt": 25.24,
-      "dy": 25.24,
-      "size": 8.5,
-      "text": "2 tbsp"
-     },
-     {
-      "abs_pt": 18.41,
-      "dy": 18.41,
-      "size": 8.5,
-      "text": "Boiled potato, mashed"
-     },
-     {
-      "abs_pt": 18.41,
-      "dy": 18.41,
-      "size": 8.5,
-      "text": "2 medium"
-     },
-     {
-      "abs_pt": 11.58,
-      "dy": 11.58,
-      "size": 8.5,
-      "text": "Paneer, grated"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 104.28,
+    "worst_over_tolerance": 35.05
    }
-  },
-  "23_line_pitch": {
-   "source": 15.5,
-   "render": 21.8,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 5,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 37400,
-   "render": 37799,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 41,
+  "out_runs": [
+   {
+    "abs_pt": 104.28,
+    "dy": 104.28,
+    "size": 8.5,
+    "text": "1 tsp"
+   },
+   {
+    "abs_pt": 93.81,
+    "dy": 93.81,
+    "size": 8.5,
+    "text": "minutes. Serve hot with naan."
+   },
+   {
+    "abs_pt": 93.33,
+    "dy": 93.33,
+    "size": 8.5,
+    "text": "5."
+   },
+   {
+    "abs_pt": 93.33,
+    "dy": 93.33,
+    "size": 8.5,
+    "text": "Add the koftas, crush the kasuri methi o"
+   },
+   {
+    "abs_pt": 92.47,
+    "dy": 92.47,
+    "size": 8.5,
+    "text": "minutes."
+   },
+   {
+    "abs_pt": 91.99,
+    "dy": 91.99,
+    "size": 8.5,
+    "text": "4."
+   },
+   {
+    "abs_pt": 91.99,
+    "dy": 91.99,
+    "size": 8.5,
+    "text": "Add cream, garam masala, salt and 1 cup "
+   },
+   {
+    "abs_pt": 91.13,
+    "dy": 91.13,
+    "size": 8.5,
+    "text": "cook for 6 minutes."
+   },
+   {
+    "abs_pt": 90.65,
+    "dy": 90.65,
+    "size": 8.5,
+    "text": "3."
+   },
+   {
+    "abs_pt": 90.65,
+    "dy": 90.65,
+    "size": 8.5,
+    "text": "For the gravy, heat oil, add the tomato "
+   },
+   {
+    "abs_pt": 89.8,
+    "dy": 89.8,
+    "size": 8.5,
+    "text": "paper."
+   },
+   {
+    "abs_pt": 89.32,
+    "dy": 89.32,
+    "size": 8.5,
+    "text": "2."
+   },
+   {
+    "abs_pt": 89.32,
+    "dy": 89.32,
+    "size": 8.5,
+    "text": "Deep fry the balls on medium heat until "
+   },
+   {
+    "abs_pt": 89.28,
+    "dy": 89.28,
+    "size": 8.5,
+    "text": "Kasuri methi"
+   },
+   {
+    "abs_pt": 88.46,
+    "dy": 88.46,
+    "size": 8.5,
+    "text": "ginger-garlic paste. Knead into a soft d"
+   },
+   {
+    "abs_pt": 87.98,
+    "dy": 87.98,
+    "size": 8.5,
+    "text": "1."
+   },
+   {
+    "abs_pt": 87.98,
+    "dy": 87.98,
+    "size": 8.5,
+    "text": "Mix the grated paneer, mashed potato, co"
+   },
+   {
+    "abs_pt": 87.51,
+    "dy": 87.51,
+    "size": 8.0,
+    "text": "METHOD"
+   },
+   {
+    "abs_pt": 82.45,
+    "dy": 82.45,
+    "size": 8.5,
+    "text": "Garam masala"
+   },
+   {
+    "abs_pt": 75.62,
+    "dy": 75.62,
+    "size": 8.5,
+    "text": "Cream"
+   },
+   {
+    "abs_pt": 75.62,
+    "dy": 75.62,
+    "size": 8.5,
+    "text": "3 tbsp"
+   },
+   {
+    "abs_pt": 68.79,
+    "dy": 68.79,
+    "size": 8.5,
+    "text": "Cashew paste"
+   },
+   {
+    "abs_pt": 68.79,
+    "dy": 68.79,
+    "size": 8.5,
+    "text": "2 tbsp"
+   },
+   {
+    "abs_pt": 67.45,
+    "dy": 67.45,
+    "size": 8.5,
+    "text": "1 tsp"
+   },
+   {
+    "abs_pt": 61.96,
+    "dy": 61.96,
+    "size": 8.5,
+    "text": "Tomato puree"
+   },
+   {
+    "abs_pt": 61.96,
+    "dy": 61.96,
+    "size": 8.5,
+    "text": "1 cup"
+   },
+   {
+    "abs_pt": 52.56,
+    "dy": 52.56,
+    "size": 8.5,
+    "text": "Oil for frying"
+   },
+   {
+    "abs_pt": 52.56,
+    "dy": 52.56,
+    "size": 8.5,
+    "text": "as needed"
+   },
+   {
+    "abs_pt": 50.79,
+    "dy": 50.79,
+    "size": 8.0,
+    "text": "FOR THE GRAVY"
+   },
+   {
+    "abs_pt": 45.73,
+    "dy": 45.73,
+    "size": 8.5,
+    "text": "Salt"
+   },
+   {
+    "abs_pt": 45.73,
+    "dy": 45.73,
+    "size": 8.5,
+    "text": "to taste"
+   },
+   {
+    "abs_pt": 38.9,
+    "dy": 38.9,
+    "size": 8.5,
+    "text": "Ginger-garlic paste"
+   },
+   {
+    "abs_pt": 38.9,
+    "dy": 38.9,
+    "size": 8.5,
+    "text": "1 tsp"
+   },
+   {
+    "abs_pt": 32.07,
+    "dy": 32.07,
+    "size": 8.5,
+    "text": "Green chilli, chopped"
+   },
+   {
+    "abs_pt": 32.07,
+    "dy": 32.07,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 8.5,
+    "text": "Cornflour"
+   },
+   {
+    "abs_pt": 25.24,
+    "dy": 25.24,
+    "size": 8.5,
+    "text": "2 tbsp"
+   },
+   {
+    "abs_pt": 18.41,
+    "dy": 18.41,
+    "size": 8.5,
+    "text": "Boiled potato, mashed"
+   },
+   {
+    "abs_pt": 18.41,
+    "dy": 18.41,
+    "size": 8.5,
+    "text": "2 medium"
+   },
+   {
+    "abs_pt": 11.58,
+    "dy": 11.58,
+    "size": 8.5,
+    "text": "Paneer, grated"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 157,
-   "render": 157,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 5,
-   "margin_bad": [],
-   "indent_bad": [
-    {
-     "page": 1,
-     "unregistered": 5,
-     "worst_pt": 2.8
-    }
-   ]
-  }
- },
- "document": "365_recipe_card",
- "source_file": "/scratch/work/p2w/corpus/365_recipe_card.pdf",
- "render_file": "/scratch/work/renders-new/365_recipe_card.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }
