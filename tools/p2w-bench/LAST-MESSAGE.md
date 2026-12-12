@@ -1,113 +1,119 @@
-# Fixer report - 2026-12-12 05:55
+# Fixer run — 12 Dec 2026
+
+**12 Dec 2026 · slot 08:56 → running IST · 1h 04m**
+
+## The stage, and the two numbers that decide it
+
+**STAGE A.** Google refuses **21** and LibreOffice refuses **7**, so no other kind of work is allowed.
+
+| | count | read from |
+|:--|--:|:--|
+| Google refusals (page count) | **21** | `gverify.py --report` |
+| LibreOffice refusals | **7** | `benchmarks/gverify-lo/*.json` (`status=page_count_refused`) |
+
+## Google and LibreOffice, side by side
+
+| | clean — every check passes | of | source |
+|:--|--:|--:|:--|
+| **Google (primary)** | **13** | 244 | `gverify.py --report` |
+| LibreOffice (secondary) | 66 | 223 | `gverify.py --matrix` |
+
+The two denominators are different universes on purpose: Google's report counts all 244 documents,
+the matrix counts the 223 that carry a pair of results. Neither number is quoted alone.
+
+The store is current: `244 verified … on the engine in the tree (73963ce9cfcf57b9): google 244 of
+244, libreoffice 244 of 244`.
+
+## Patches in hand, and which one landed
+
+**None landed. Two arms were measured and both were refused by the gate; both were reverted, and
+the tree ends the run on `73963ce9cfcf57b9` with `regress.py --check` printing PASS.**
+
+The diagnosis came first, from a sub-agent reading the artefacts, and it is recorded as evidence in
+`FINDINGS/REWRITE-RESERVE-THE-RIGHT-NUMBER-THE-WRONG-SHAVE-12DEC-fixer.md`:
+
+> A page the rewrite fires on has `ctx.googleExtraTw` zeroed (`DocxWriter.java:2045`) and both
+> accumulation sites are guarded by `if (!ctx.autoPage)` (`:5205`, `:6136`), so the rewritten page is
+> charged the writer's 1.15 em box on every line while Google lays its own taller one, and the only
+> reserve left to catch the difference is the flat 96 tw (4.8 pt).
+
+### Arm 1 — reserve = the page's own Google excess, paid by `shaveToFit()`
+
+Measured on **Google's own renderer**, one Drive round trip per row (upload → create Google Doc →
+export PDF → page count), on `300_prescription_rx`:
+
+| reserve | model's written height | Google pages | page 1 ends at |
+|--:|--:|--:|--:|
+| 96 tw (default) | 833.2 pt | **2** | 836.4 |
+| 1040 tw (52 pt) | 789.8 pt | **2** | 793.0 |
+| 2000 tw | 741.8 pt | **2** | 830.9 |
+| 2400 tw | 721.8 pt | **1** | 820.8 |
+| the page's own excess (2751 tw) | 704.3 pt | **1** | 803.2 |
+
+LibreOffice renders **all six** at one page. So the lever is real and the number is ~2400 tw.
+
+It was built, the corpus converted (**83 of 244** `word/document.xml` moved), the LibreOffice leg
+re-measured on the full corpus (243/243) — and `regress.py --check` **REFUSED**:
 
 ```
-# P2W Fixer - Run Report
+debt ratchet: 40 document(s) move the debt and are NOT justified in this commit
+  21_form_labels_x60_values_x300_txtpos 1.49 -> 89.65   DEEPENED
+  24_address_block_indents_txtpos       0.01 -> 86.12   DEEPENED
+  18_centred_heading_left_body_txtpos   0.66 -> 60.96   DEEPENED
+  ... 37 more
+```
 
-**12 Dec 2026 · slot 05:55 → running IST · 59 min**
+`shaveToFit()` takes the page's largest `w:before` — the top margin on a page whose only top-level
+gap is that margin — so up to 137 pt of it translates the whole body. This is the **second** time
+this family has been refused: `ATTEMPTS.json` records 11 Dec 17:21 reverted for the same reason on
+`341_shipping_manifest`.
 
+### Arm 2 — the same reserve, paid by `shaveLastGap()` so the body never moves
 
-## Clean count
+Instrumented on the same document: `autoRewrote=true extra=2751 fitReserve=96 written=16664
+budget=16836`, so `wantLast = 2579` — and `shaveLastGap` returned **0**. It reads the *last*
+`w:before` on the page, which here is the trailing shape-carrier paragraph's `w:before="0"`; the
+footer's real 1371 tw gap is the last **non-zero** one, a paragraph earlier. Reverted without
+converting the corpus.
 
-| | |
-|---|---:|
-| **Documents clean in Google** | **13** |
-| Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
-| **1 check from clean** | **32** documents - one class fix finishes each outright |
-| 2 checks from clean | 39 documents |
-| 3 or more | 139 documents |
+**What that leaves the next run:** the reserve is the right size (2400 tw on `300`), the shave is
+the wrong subject, and `shaveLastGap` as it stands cannot pay it on a page that ends with a carrier
+paragraph. Any next arm must name which gap it means.
 
-## Progress
+## Rows closed
 
-| Check-instances passing | **8906** of 9702 (91.8%) on 223 documents |
-| Check-instances still failing | **796** |
-| Kept attempts vs documents clean | **12** classes with a kept attempt, **13** documents clean - a kept attempt is progress inside a class, not a finished document |
-| **Clean against the full current set** | **0** of those 13 were scored on the full 47-check set; the other 13 carry a verdict from an older, smaller set |
-| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
-| | |
-|:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
-| Documents improved, round total | **41** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
-| Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
-| Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **223** re-measured on this engine - **0** of the 223 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **21** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
-| Moved but still open | **30** — improved, not fixed |
-| Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| row | attempts | outcome |
+|:--|:--|:--|
+| `page-count:300_prescription_rx` | 5 of 5 | **skipped** — attempts exhausted; two measured arms, both refused by the gate |
 
-## What was tried
+No other row was taken: Stage A allows `[page-count]` rows only, and `pending.py` still prints 243.
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 06:40 | **reverted** | None/None | w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not |
+## Attempts, and on which rows
 
-## Why nothing moved, in this run's own words
+| # | row | change | built | measured before/after | outcome |
+|--:|:--|:--|:--|:--|:--|
+| 1 | `page-count:300_prescription_rx` | `fitReserveTw = max(fitReserveTw, googleExtraTwSeen)` on a rewritten page | engine + 244 converted | Google 2 → **1 page** on Drive; LO 243/243 re-scored; **40 docs deepen the debt** | **reverted**, gate REFUSED |
+| 2 | `page-count:300_prescription_rx` | the same reserve paid by `shaveLastGap()` only | engine | `wantLast=2579`, paid **0** (carrier paragraph's `before=0` is the last match) | **reverted**, no corpus change |
 
-> **Nothing moved because the corpus had no true numbers to move, and that came first.**
->
-> The store held 1 Google row and 4 LibreOffice rows on the engine in the tree and 243 rows on an
-> older one, so every clean count, refusal count and pending row in this pipeline described a
-> different engine. OWNERSHIP 4b says re-measuring is then the only work, and it was: 244 documents
-> through Google in three programs at concurrency 10 with 0 failures, and 244 through LibreOffice in
-> two. Google now reads 244 of 244 measured, 13 clean, 21 page-count refused. LibreOffice reads
-> 244 of 244, 7 refused. Both halves are on 73963ce9cfcf57b9. That is the first time this pipeline
-> has had one engine under both renderers, and it is the reason this run's refusals can be counted at
-> all: 21 and 7, not the 60 and 10 the brief quotes from 10 Dec.
->
-> **The one attempt was the page-count row, and it is a measured refusal, not a shrug.** The
-> one-sheet auto line box was built, converted on all 244, and measured on BOTH renderers: Google
-> refusals 21 -> 14, nine documents cleared, and two documents that were fine became refused
-> (07_stamp_over_table, bank-statement-horizontal-rules-only); LibreOffice 7 -> 8 with
-> 300_prescription_rx newly refused. A document gets worse, so it does not land. Narrowing it was
-> tried on evidence and does not exist: the three losers share no structural property with each other
-> that no winner has - 07 and 300 carry tables and anchors like the winners, bank-statement has no
-> table at all - and a per-paragraph floor fallback would change four winners, eq-matrix-05 among
-> them with 70 floored paragraphs. A twips model built from both docx (before + 1.15 em box, real
-> w:sizes) reads bank-statement and 300 as TIGHTER under auto, and they still grow a page, so the
-> overflow is not the flow pitch. It is in row height or the page-first adjustment, and that is the
-> next arm, written down in ATTEMPTS.json so the next run starts from the lever.
->
-> **What did land is three fixes that stop the pipeline lying about itself.** The page-count numbers
-> were present in all 244 Google records inside checks.01_page_count and the report read a top-level
-> field that does not exist, so it printed "0 of 223 scored carry the numbers"; it now reads 243 of
-> 244 and the refusal count can be recomputed from the numbers instead of trusted from a status
-> string - audited: 21 refused, 0 records whose numbers disagree without being refused. The heartbeat
-> never reached origin, so this run was force-reaped as "dead 36.8 min with zero beats" while beating
-> every 12 minutes; it now pushes to refs/heads/beacon-fixer and claim() reads it before reaping. And
-> a run past the 45-minute window restamped its own start, so a 57-minute run reported as 1 minute
-> with 0 attempts; the beacon now proves the run is the same run.
->
-> **Nothing was made clean, and no document was made worse.** The tree, the engine, the corpus and
-> the store are on one engine and regress.py --check passes on the full corpus.
+Both are in `ATTEMPTS.json` with the numbers and the reason.
 
-## The txt
+## What remains
 
-| | |
-|:--|:--|
-| Measured | **30 min ago** |
-| Scored | **244** of 244 |
-| Clean - every applicable check passes | **233** (95.5%) |
-| Failing at least one check | **11** |
-| Moved since the last commit | **none** - nothing changed |
-| Most common failure | `t01_word_accuracy` - 6 documents |
-
-## Subagents
-
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+* 21 Google refusals and 7 LibreOffice refusals — Stage A is not done, so nothing else may be taken.
+* `pending.py` prints **243** (211 closeable by a patch, 32 blocked on a Google measurement).
+* The next attempt on the refusal class is written down: pay a ~2400 tw reserve out of a subject
+  that cannot displace the body, and say explicitly which gap pays.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:55 → running · 59 min |
+| Slot window | 08:56 → running · 1h 04m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 141 |
-| Longest silence | **11.2 min** — from 06:08:46, after `baseline claimed the slot` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **31 min of 47 = 66%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 162 |
+| Longest silence | **11.4 min** — from 09:12:53, after `corpus-slice: 91 of 91 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **27 min of 64 = 43%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -115,37 +121,34 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **11 min** | `######` |
-| build - compiling the engine | **4 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `###########` |
-| other - not attributed to a tool | **7 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| build - compiling the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `##################` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `heartbeat from a run that does not hold fixer: gverify: staging 60 docx as release assets`
-- `baseline released`
-- `heartbeat from a run that does not hold fixer: gverify: collecting second batch`
-## Best results this round
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 207 to go`
+- `score-slice: slice 1 starting, 169 to go`
 
-| Document | Before | After | Change | Google, every applicable check |
-|:--|--:|--:|--:|:--|
-| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
-| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
-| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
-| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
-| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+Wall clock from the claim to this file: 08:56 → 10:34 IST. `report.py` reads the slot window as
+1h 04m because `round.py` restamps the start when a record is inherited — that is the open finding
+`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, not a second measurement.
 
-## Next run
+## The txt
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 249 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+| | |
+|:--|:--|
+| Measured | **3.6 h ago** |
+| Scored | **244** of 244 |
+| Clean - every applicable check passes | **233** (95.5%) |
+| Failing at least one check | **11** |
+| Moved since the last commit | **none** - nothing changed |
+| Most common failure | `t01_word_accuracy` - 6 documents |
 
-> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+## Files this run changed
 
----
-*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+`tools/p2w-bench/FINDINGS/REWRITE-RESERVE-THE-RIGHT-NUMBER-THE-WRONG-SHAVE-12DEC-fixer.md` (new),
+`tools/p2w-bench/ATTEMPTS.json` (2 attempts + 1 skip), plus the pipeline's own beacon records.
+**No engine change and no benchmark table is part of the commit.**
