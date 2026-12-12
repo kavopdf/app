@@ -2019,7 +2019,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:320_balance_sheet_statutory": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -2059,9 +2059,15 @@
     "outcome": "lead",
     "reason": "flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffic",
     "total": null
+   },
+   {
+    "at": "2026-12-12 17:00",
+    "outcome": "reverted",
+    "reason": "cell-growth budget arm (cellUnpaidTw subtracted from the rewrite budget): 341 and 390 cleared 2->1, newsletter cleared 2->1 in LO, 0 worse on page count; 320 itself stayed 2 pages - its page 2 carries"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-12T11:30Z",
   "last_engine": "3968ab0",
   "outcomes": [
    "reverted",
