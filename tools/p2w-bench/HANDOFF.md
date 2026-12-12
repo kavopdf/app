@@ -30,7 +30,7 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 199 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 252 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
@@ -66,6 +66,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `06:12` attempt 17 on 00_page_count -> lead (1/244 moved)
 - `06:12` agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag
 - `06:12` agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87
 - `06:39` attempt 18 on 00_page_count -> reverted (1/244 moved)
@@ -90,7 +91,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:24` attempt 4 on page-count:300_prescription_rx -> lead
 - `04:25` agent deployed: page-count:341_shipping_manifest / LO-trHeight-probe - LibreOffice side of the trHeight probe: does hRule=exact clip a row declared bel
 - `04:25` agent deployed: page-count:300_prescription_rx / page-fit-1-18em-spec - Read DocxWriter's page-fit model and produce a line-numbered spec for charging G
-- `05:27` attempt 27 on 00_page_count -> kept (1/244 moved)
 
 ## Where the rest of the state lives
 

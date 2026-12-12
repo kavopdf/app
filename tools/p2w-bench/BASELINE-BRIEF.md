@@ -23,10 +23,21 @@ retired engine. A score you cannot reproduce is not a score, and `health.py` is 
 
 So, on any run whose phase is not `measure`, before you print `not my turn`:
 
-    python3 tools/p2w-bench/health.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['stages']['txt']['state'])"
+    python3 tools/p2w-bench/health.py --json | python3 -c "import json,sys; print(json.load(sys.stdin)['stages']['txt']['current'])"
 
-If that prints `superseded`, the table is current - print `not my turn` and stop. If it prints
-anything else, refresh the `.txt` half and commit only the `.txt` files:
+If that prints `True`, the table is current - print `not my turn` and stop. If it prints anything
+else, refresh the `.txt` half and commit only the `.txt` files:
+
+**TEST `current`, NOT `state`.** This check used to read `stages.txt.state == 'superseded'`, and
+`superseded` is unreachable during a `fix` phase by construction: health.py sets it only when the
+table is current AND no document fails, and a fix phase is a table with documents failing. Measured
+12 Dec 05:12: `current: True` (the table was restamped and committed on engine `d4a98ed8996f9fa1` at
+04:17, 55 min before), `state: stopped`, so this brief ordered a full corpus conversion and 243-document
+re-measurement that could not change a single row - 244 re-scored, 0 changed. `current` is the fact
+this rule is about (the table was committed after the engine, `verify_txt.py` and `restamp_txt.py`
+last changed), it is the same field `round.py --release-baseline` reads at line 1109, and health.py
+carries the same finding at its line 515. `state` is the watchdog's display word for "is this row
+being worked on", which is a different question.
 
     cp benchmarks/p2w.py /scratch/work/ && python3 /scratch/work/p2w.py --validate
     python3 /scratch/work/p2w.py --budget 250            # repeat until it says complete
