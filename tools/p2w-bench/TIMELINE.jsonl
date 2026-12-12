@@ -14283,3 +14283,4 @@
 {"t": 1797051669.8174324, "ist": "10:31:09", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
 {"t": 1797051711.940475, "ist": "10:31:51", "ev": "beat", "d": "relay: converting the full corpus on the evenshave engine"}
 {"t": 1797051749.8988106, "ist": "10:32:29", "ev": "beat", "d": "corpus-slice: 10 of 140 converted"}
+{"t": 1797051760.052494, "ist": "10:32:40", "ev": "beat", "d": "corpus-slice: 20 of 140 converted"}
