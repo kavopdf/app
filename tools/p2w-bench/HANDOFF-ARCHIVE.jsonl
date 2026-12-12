@@ -1183,3 +1183,4 @@
 {"_list": "agents", "_entry": {"id": "eq-dA-01", "class": "eq-display-02", "angle": "A", "question": "which commit after 15 Nov moved 10_stamp_as_image", "expected": "19:40", "deployed": "19:55", "status": "landed", "finding": "FINDINGS/eq-dA-01-08DEC-10_STAMP_AS_IMAGE-BISECT.md", "deployed_at": "2026-12-08T19:55", "landed_at": "2026-12-08T20:06"}}
 {"_list": "notes", "_entry": {"at": "04:30", "text": "attempt 23 on 18_displacement -> kept (3/244 moved)"}}
 {"_list": "agents", "_entry": {"id": "eq-dB-01", "class": "eq-display-02", "angle": "B", "question": "which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a minimal patch restore it", "expected": "19:45", "deployed": "19:56", "status": "landed", "finding": "FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md", "deployed_at": "2026-12-08T19:56", "landed_at": "2026-12-08T20:12"}}
+{"_list": "notes", "_entry": {"at": "05:02", "text": "attempt 2 on 364_event_ticket -> reverted"}}

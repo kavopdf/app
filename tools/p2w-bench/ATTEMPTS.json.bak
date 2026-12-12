@@ -1935,7 +1935,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -1977,10 +1977,15 @@
     "outcome": "lead",
     "reason": "Built the one-sheet scope of the auto line box (ONE_SHEET_AUTO set from result.pages.size()==1; autoFlowLines/autoCellBoxes OR it in). Scope verified on the bytes: 041122 (9 source pages) carries 349 ",
     "total": null
+   },
+   {
+    "at": "2026-12-12 09:58",
+    "outcome": "reverted",
+    "reason": "REWRITE RESERVE = the page's own googleExtraTwSeen paid by shaveToFit on pages the rewrite already fired. VERIFIED ON GOOGLE via a real Drive round trip: 300_prescription_rx 2 pages -> 1 (page 1 ends "
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-11T13:55Z",
+  "last_attempt": "2026-12-12T04:28Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted",
@@ -1993,7 +1998,8 @@
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
    "Built the one-sheet scope of the auto line box (ONE_SHEET_AUTO set from result.pages.size()==1; autoFlowLines/autoCellBoxes OR it in). Scope verified on the bytes: 041122 (9 source pages) carries 349 auto paragraphs on HEAD and 349 on the arm - no leak; 320 7->86, payslip 0->91, 341 4->304. LO leg measured on all 23 Google refusals, HEAD vs arm, soffice page counts: 22 identical, THIS document 1->2. Google side is the 02:55 Drive measurement of the same construct: 10 of 23 cleared. So the trade is Google 23->13 and LO 7->8, i.e. this document is made worse and the arm cannot land. 300 is one page in LO only because its cells carry a hairline exact box (w:line=10), so the auto box reveals a real overflow - the next arm is 300's own overflow, not another construct. Patch: PATCHES/12DEC-ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-COSTS-300-IN-LO.patch (applies clean), branch fixer/one-sheet-auto-12dec. FINDINGS/ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-AND-COSTS-300-IN-LO-12DEC-fixer.md"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:320_balance_sheet_statutory": {
   "attempts": 2,
@@ -2177,6 +2183,44 @@
   ],
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
+ },
+ "page-count:77_arabic_rtl_document": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 06:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's first-paragraph gap cannot pay, and a rewrite that paid a real gap is not"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not",
+    "total": null
+   },
+   {
+    "at": "12 Dec 11:21",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   }
+  ],
+  "last": null,
+  "last_engine": "97aa1f57d",
+  "outcomes": [
+   "reverted"
+  ],
+  "pending_moved": 1,
+  "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it.",
+  "reasons": [
+   "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not run-level. Then measured the real mechanism: this page is written in the auto construct (ctx.autoPage), whose line box is AUTO_LINE_EM=1.15 em; -Dp2w.autoEm=1.7 on the same document renders 1 page in Google (last body block 782.3 -> 742.1 pt) against the source's 1 page. The auto box for a NotoNaskhArabic face is bigger than 1.15 em, so the paragraph pitch is under-charged and the signature is pushed to a second sheet. Arm for the next run: choose the auto box per face, and run the full-corpus regression before landing it."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "page-count:80_gstin_pan_cin_ifsc_table": {
   "attempts": 1,
