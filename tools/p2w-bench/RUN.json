@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Google page-count refusals: evidence table",
-  "LibreOffice page-count refusals"
- ],
- "attempts": 3,
- "class": "page-count:newspaper-2col-fullwidth-headline",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797078396.4960446,
+ "started": "17:56",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "17:15",
- "started_ts": 1797075937.645192
+ "needs_human": 0
 }
