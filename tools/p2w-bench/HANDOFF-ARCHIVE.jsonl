@@ -1185,3 +1185,4 @@
 {"_list": "agents", "_entry": {"id": "eq-dB-01", "class": "eq-display-02", "angle": "B", "question": "which commit after 15 Nov moved eq-display-02 4.35->9.45 and can a minimal patch restore it", "expected": "19:45", "deployed": "19:56", "status": "landed", "finding": "FINDINGS/eq-dB-01-08DEC-EQ-DISPLAY-02-BISECT.md", "deployed_at": "2026-12-08T19:56", "landed_at": "2026-12-08T20:12"}}
 {"_list": "notes", "_entry": {"at": "05:02", "text": "attempt 2 on 364_event_ticket -> reverted"}}
 {"_list": "notes", "_entry": {"at": "05:02", "text": "attempt 3 on 364_event_ticket -> reverted"}}
+{"_list": "notes", "_entry": {"at": "05:04", "text": "agent deployed: 364_event_ticket / Explore - root-caused the four failing checks to two constructs; measured that the .docx i"}}

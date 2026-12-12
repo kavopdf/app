@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:40` agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87
 - `13:52` attempt 2 on 360_restaurant_menu -> lead (1/244 moved)
 - `14:55` attempt 22 on 00_page_count -> kept (1/244 moved)
 - `17:21` attempt 24 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:12` agent deployed: lo-refusals / B - the fit test charges the XML, not the reader: lineRule=auto and hRule=atLeast ar
 - `11:23` attempt 2 on page-count:77_arabic_rtl_document -> kept (1/244 moved)
 - `12:19` attempt 3 on page-count:320_balance_sheet_statutory -> lead
+- `14:22` attempt 1 on page-count:newspaper-2col-fullwidth-headline -> reverted
 
 ## Where the rest of the state lives
 

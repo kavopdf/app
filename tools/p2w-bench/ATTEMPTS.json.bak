@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 27,
+  "attempts": 28,
   "first_seen": null,
   "history": [
    {
@@ -236,6 +236,21 @@
     "outcome": "kept",
     "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt un",
     "total": 244
+   },
+   {
+    "at": "2026-12-12 12:57",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: reverted - no engine change landed this run"
+    },
+    "completed": 0,
+    "moved": 0,
+    "google": 6,
+    "outcome": "reverted",
+    "total": 20,
+    "reason": "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. The tight-pitch guard that keeps 300_prescription_rx at 1 LO page is exactly what makes newsletter 3, and every variant that fixes newsletter costs 300 its LO page (1->2). Reverted; tree HEAD; regress.py --check PASS."
    }
   ],
   "last": null,
@@ -270,7 +285,8 @@
    "reverted",
    "lead",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "pending_moved": 1,
   "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
@@ -301,7 +317,8 @@
    "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Measured through Drive: still 2 pages of 1; the shave reached the bytes (last body gap 3767 -> 2446 twips) and Google still broke the page. Residue on this landscape sheet ~1680 twips, above the 1531 the constant records. Gate PASS, 5 debt movements all page-count class, no Google refusal cleared - reverted.",
    "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewrites document.xml on 99 of 244 documents and the Google leg cannot be re-measured in a slot - see FINDINGS/11DEC-THE-FLOORED-AUTO-BOX",
    "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->23, LO refusals 8->7; landed 656a096d9",
-   "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS."
+   "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
+   "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE ("
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -2002,7 +2019,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:320_balance_sheet_statutory": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2030,18 +2047,32 @@
     "outcome": "reverted",
     "reason": "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets ",
     "total": null
+   },
+   {
+    "at": "2026-12-12 12:19",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify: last document measured, Google side complete at 244 of 244"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffic",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "656a096d9+4e63194f6f",
+  "last_engine": "3968ab0",
   "outcomes": [
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured.",
+  "reason": "flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffice page count identical to HEAD; the 300_prescription_rx 1->2 LO regression belongs to the CELL box arm (autoflow), not the flow line. Scope to single-sheet sources, flow lines only: the 12DEC one-sheet patch with '|| ONE_SHEET_AUTO' removed from autoCellBoxes(). Not landed: the fixer slot was taken by a second fixer process at 12:16 while this run's beacons could not push. Full table in FINDINGS/FLOW-ONLY-AUTO-COSTS-LO-NOTHING-AND-THE-CELL-BOX-IS-THE-300-REGRESSION-12DEC-fixer.md",
   "reasons": [
    "cell pitch-in-line arm (w:before=0, w:line=before+line, exact) scoped to ctx.autoPage at DocxWriter 9121/9426: CLEARS the Google refusal live (2 pages -> 1, source 1) and leaves the LibreOffice page count at 1 on all 7 refused docs measured; refused corpus-wide - regress.py --check names 53 documents moving the debt (03_stamp_vertical_90deg 22.80->27.50, 23_timetable_grid_txtpos 10.51->23.16, 29_dot_leaders_txtpos 0.00->4.76). LO places the baseline at before+0.8*line, so zeroing before moves every baseline by 0.8*before. Patch kept: PATCHES/12DEC-CELL-INLINE-ARM-REFUTED-ON-THE-LO-LEG.patch",
-   "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured."
+   "the inline construct narrowed by BASELINE_SHIFT_MAX_TW=20 twips (0.8*before <= 20, i.e. never move a LibreOffice baseline by more than 1 pt): REFUTED as a narrowing - 320_balance_sheet_statutory gets 0 inline cells under the threshold, so the arm that cleared its Google refusal (2 pages -> 1) no longer fires at all. The construct that clears it needs cell gaps above 25 twips, and those are exactly the cells whose 0.8*before shift is the 53-document cost. Narrowing by document is forbidden; narrowing by shift kills the fix. Both directions are now measured.",
+   "flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffice page count identical to HEAD; the 300_prescription_rx 1->2 LO regression belongs to the CELL box arm (autoflow), not the flow line. Scope to single-sheet sources, flow lines only: the 12DEC one-sheet patch with '|| ONE_SHEET_AUTO' removed from autoCellBoxes(). Not landed: the fixer slot was taken by a second fixer process at 12:16 while this run's beacons could not push. Full table in FINDINGS/FLOW-ONLY-AUTO-COSTS-LO-NOTHING-AND-THE-CELL-BOX-IS-THE-300-REGRESSION-12DEC-fixer.md"
   ],
   "requeues": 0,
   "status": "OPEN"

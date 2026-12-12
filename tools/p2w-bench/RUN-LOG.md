@@ -1,4 +1,3 @@
-| 09 Dec 02:56 | fixer | slot claimed - fixer running |
 | 09 Dec 04:30 | fixer | attempt 18_displacement -> kept (3/244 moved) |
 | 09 Dec 04:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 05:02 | fixer | attempt 364_event_ticket -> reverted |
@@ -198,3 +197,4 @@
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
+| 12 Dec 14:22 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
