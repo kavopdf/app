@@ -7,7 +7,8 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
     documents in the store   244
     clean, every check       13
     failing at least one     208
-    not scored (page count)  23
+    not scored (page count)  22
+    on another engine        1   <- their verdict is not this engine's
     engine                   fd52b32025558764
 
 ## Distance to clean
@@ -284,9 +285,14 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `itr-computation-with-slab-table` |
 | `newsletter-3col-header-footer` |
 | `newspaper-2col-fullwidth-headline` |
-| `payslip-label-left-amount-right` |
 | `Prakashan_Print_Fidelity_Handbook` |
 | `price-list-2col-dense-right-aligned` |
 | `price-list-right-aligned-amounts` |
 | `script-devanagari-heavy-08` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `payslip-label-left-amount-right` | `73963ce9cfcf57b9` |
 
