@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-12 10:23
+# Fixer report - 2026-12-12 12:03
 
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 10:23 → running IST · 1h 57m**
+**12 Dec 2026 · slot 12:16 → running IST · 57 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -27,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       13 clean of 223 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 224 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.01%** — mean 6.71 → 14.64 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -37,14 +36,14 @@
 | Not scored - page count did not match | **20** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:320_balance_sheet_statutory` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 11:23 | **kept** | 1/244 | RTL even-shave (5093a3f7c): a page that carries RTL text and whose Google excess is over the sheet pays it out of its own gaps, each gap moving at most 128 tw. Drive-measured 77_arabic_rtl_document 2 |
 | 12:19 | **lead** | 1/None | flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffic |
+| 12:57 | **reverted** | 0/20 | LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. T |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,12 +51,13 @@
 
 ### The run before this one said
 
+>
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.9 h ago** |
+| Measured | **41 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -72,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 10:23 → running · 1h 57m |
+| Slot window | 12:16 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 196 |
-| Longest silence | **55.1 min** — from 11:23:48, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **70 min of 116 = 61%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 83 |
+| Longest silence | **28.3 min** — from 12:24:09, after `corpus-slice: 20 of 201 converted` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **34 min of 43 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,18 +85,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| build - compiling the engine | **5 min** | `#` |
-| fix - diagnose and change the engine | **9 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 29m** | `#################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **7 min** | `#` |
-
-The unattributed row is 15 distinct beat(s) that matched no phase. They said:
-
-- `relay: prep the pod (corpus, jdk, engine)`
-- `relay: implementing the Google-line fit test on page-count:77_arabic_rtl_document`
-- `relay: building the evenshave arm`
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| build - compiling the engine | **4 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -109,7 +100,7 @@ The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 257 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 244 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

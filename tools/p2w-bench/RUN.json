@@ -1,19 +1,14 @@
 {
  "agents": [],
  "attempts": 2,
- "class": "page-count:320_balance_sheet_statutory",
- "counted": [
-  [
-   "page-count:77_arabic_rtl_document",
-   1
-  ]
- ],
- "docs_improved": 1,
+ "class": "00_page_count",
+ "counted": [],
+ "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
- "kept": 1,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "10:23",
- "started_ts": 1797051191.267212
+ "started": "12:16",
+ "started_ts": 1797057191.0
 }
