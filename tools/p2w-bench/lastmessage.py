@@ -426,6 +426,15 @@ def verify_engine_claim(text, data):
                 if ("not in the tree" in _l or "were measured with" in _l
                         or "not counted above" in _l):
                     continue
+                # AND THE SELF-CHECK ROW IS report.py's OWN QUARREL WITH THE CHARTER, NOT A CLAIM.
+                # It reads "FIXER-BRIEF says: today  13 clean of 223 scored in Google;  233 clean of
+                # 244 in txt vs the stores say: ['today  0 clean of 1 scored in Google']" - the 13 is
+                # the stale charter's number, quoted to show that it is stale, and the guard refused
+                # report.py's own output for it. Measured 12 Dec 11:22: the base report.py text,
+                # unedited, exited 3 on this row alone, so no fixer run on this engine could send a
+                # report without hand-deleting a correct line.
+                if "self-check" in _l or "charter" in _l:
+                    continue
                 # A CLAIM IS "N CLEAN", NOT EVERY DIGIT ON THE LINE.
                 # The guard read every integer on a line carrying "clean" and "google", so
                 # report.py's own charter row - "today  0 clean of 54 scored in Google;
