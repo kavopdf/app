@@ -6,11 +6,11 @@ Row taken: `page-count:newspaper-2col-fullwidth-headline`
 (class id `page-count:newspaper-2col-fullwidth-headline`) (pending row 237, attempt 2 -> 3 of 5).
 This file also records attempt 4 on the same row: the band-row geometry, measured over all 23.
 
-**CORRECTION, same run.** An earlier draft of this file, and the `--reason` of attempt 3, said the
-band row is "placed at 363.89 and 576.6 pt tall, so 940 pt on an 842 pt sheet". The 940 is wrong: the
-same call that prints `subTop=363.89` prints `rowTop=169.80`, and the row is written at 169.80.
-The two numbers disagree with each other, which is the real finding; the arithmetic built on the wrong
-one is withdrawn here and nowhere else.
+**CORRECTION, same run, twice.** An earlier draft said the row is "placed at 363.89 and 576.6 pt
+tall, so 940 pt on an 842 pt sheet" — wrong, the row is written at `rowTop=169.80`. A second draft
+called the 194 pt gap between `subTop` and `rowTop` a contradiction — also wrong, they are different
+quantities. Section 2 now carries the one comparison that survives: the writer's 169.80 against
+Google's actual 288.0.
 
 ## 1. The attempt that was taken: the auto line box, live through Drive
 
@@ -41,7 +41,7 @@ And the pitch it controls is already right, which is why it cannot buy these pag
     Google, body on page 2 : median line gap 12.1 pt
     source, body on page 1 : median line gap 12.4 pt
 
-## 2. What the writer says about its own band — the new number
+## 2. What the writer says about its own band, and where it disagrees with Google
 
 `-Dp2w.debugRow=1`, newspaper, HEAD:
 
@@ -55,20 +55,33 @@ and under `-Dp2w.lineRule=auto -Dp2w.autoEm=1.18`:
     ROWBAND   subTop=363.89 subBottom=717.49 bandPt=353.60 mode=2
     ROWHEIGHT rowTw=11532 = 576.60 pt, rowTop=169.80 cols=2 mode=2
 
-Three things the same call prints that do not agree:
+**Read carefully, because a first draft of this file read it wrong.** `subTop`/`subBottom` is the
+*text* band inside the cell; `rowTop` is the *row's* top edge. They are different quantities and their
+194 pt difference is not an error. The `ROWHEIGHT` line prints `rowEndPt` before the row is charged
+against it, so the second HEAD row's real top is 169.80 + 538.80 = 708.60 pt — 583.35 pt tall on a
+842 pt sheet, i.e. HEAD's second band row runs 450 pt past the foot of the paper.
 
-1. **the band is 353.60 pt** (363.89 .. 717.49) but **the row is 576.60 pt** — 223 pt more than the
-   band it was measured against;
-2. **the row is placed at 169.80**, 194 pt *above* the band's own top, so the overflow arithmetic does
-   not follow from the band at all;
-3. **auto collapses two rows into one** (HEAD writes 538.80 + 583.35 pt, auto writes 576.60 pt) and the
-   single row then fits the model's sheet (169.80 + 576.60 = 746.40 < 842) — while Google still
-   renders two pages, with the body beginning at y=228 on page 2 and page 1's body area empty below
-   y=288. Google's own masthead+headline is taller than the 169.80 the writer assumed, and
-   288 + 576.60 = 864.60 does not fit.
+The one comparison that does hold, and it is against Google, not against the writer's other field:
 
-So on this document the page count is set by where the writer *thinks* the band starts, not by the
-line box. That is a band-placement defect and it is a different arm from every line-box arm.
+    the writer places the band row at    rowTop = 169.80 pt
+    Google's masthead + headline ink ends at       288.0 pt   (page 1 of the Drive render)
+    the auto row is                         576.60 pt
+    288.00 + 576.60                        = 864.60 pt on an 842 pt sheet — 22.6 pt over
+
+So the row does not fit where Google actually starts it, and Google moves it whole to page 2 (where it
+begins at y=228 and ends inside the sheet). **The writer's model is 118 pt optimistic about the
+height of everything above the columns.** That is this document's page-count defect: a 22.6 pt
+overflow of a 576.6 pt row, driven by a 118 pt error in where the writer thinks the row begins.
+
+The line box cannot reach it, and the pitch is already right:
+
+    Google, body on page 2 : median line gap 12.1 pt
+    source, body on page 1 : median line gap 12.4 pt
+
+The columns are also the same width in both renders (source text columns 39.7..286.3 and 303.3..549.9;
+Google 39.8..289.9 and 303.0..552.7) and the document already declares `Arial` and `Times New Roman` —
+faces Google carries — so the extra lines are Google's own wrapping of the substitute face, not a
+column-width defect the writer can fix.
 
 ## 3. The hypothesis that is now refuted, with a tool that refutes it in one conversion
 
