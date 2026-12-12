@@ -15788,3 +15788,13 @@
 {"t": 1797119126.411233, "ist": "05:15:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797119132.551805, "ist": "05:15:32", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797119133.8553267, "ist": "05:15:33", "ev": "beat", "d": "relay: claimed a dead slot, reading live numbers"}
+{"t": 1797119136.3649178, "ist": "05:15:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119139.5003266, "ist": "05:15:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119142.4209595, "ist": "05:15:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119145.3239973, "ist": "05:15:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119148.1842387, "ist": "05:15:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119152.446279, "ist": "05:15:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119157.583509, "ist": "05:15:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119160.7398007, "ist": "05:16:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119163.850453, "ist": "05:16:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797119199.9873748, "ist": "05:16:39", "ev": "beat", "d": "relay: building the engine to measure the band-gap arm"}
