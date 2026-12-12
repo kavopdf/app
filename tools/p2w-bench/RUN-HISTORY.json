@@ -1,20 +1,5 @@
 [
  {
-  "agents": [
-   "--ro-01"
-  ],
-  "attempts": 3,
-  "class": "00_page_count",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "started": "16:21",
-  "started_ts": 1796899860.8543406,
-  "window_for_claim": 1796899860.8543406,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "17:20",
   "started_ts": 1796903417.2549567,
   "ended": "(never)",
@@ -825,5 +810,25 @@
   "started_ts": 1797045974.184082,
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat"
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "page-count:77_arabic_rtl_document",
+  "counted": [
+   [
+    "page-count:77_arabic_rtl_document",
+    1
+   ]
+  ],
+  "docs_improved": 1,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 1,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "10:23",
+  "started_ts": 1797051191.267212,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

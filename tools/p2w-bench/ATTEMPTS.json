@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 27,
+  "attempts": 28,
   "first_seen": null,
   "history": [
    {
@@ -236,6 +236,21 @@
     "outcome": "kept",
     "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt un",
     "total": 244
+   },
+   {
+    "at": "2026-12-12 12:57",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: reverted - no engine change landed this run"
+    },
+    "completed": 0,
+    "moved": 0,
+    "google": 6,
+    "outcome": "reverted",
+    "total": 20,
+    "reason": "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. The tight-pitch guard that keeps 300_prescription_rx at 1 LO page is exactly what makes newsletter 3, and every variant that fixes newsletter costs 300 its LO page (1->2). Reverted; tree HEAD; regress.py --check PASS."
    }
   ],
   "last": null,
@@ -270,7 +285,8 @@
    "reverted",
    "lead",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "pending_moved": 1,
   "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
@@ -301,7 +317,8 @@
    "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Measured through Drive: still 2 pages of 1; the shave reached the bytes (last body gap 3767 -> 2446 twips) and Google still broke the page. Residue on this landscape sheet ~1680 twips, above the 1531 the constant records. Gate PASS, 5 debt movements all page-count class, no Google refusal cleared - reverted.",
    "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewrites document.xml on 99 of 244 documents and the Google leg cannot be re-measured in a slot - see FINDINGS/11DEC-THE-FLOORED-AUTO-BOX",
    "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->23, LO refusals 8->7; landed 656a096d9",
-   "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS."
+   "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
+   "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE ("
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

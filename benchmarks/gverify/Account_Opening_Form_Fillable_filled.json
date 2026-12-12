@@ -1,33 +1,633 @@
 {
  "name": "Account_Opening_Form_Fillable_filled",
  "status": "page_count_refused",
- "pages": 12,
+ "pages": 14,
  "want": 9,
- "at": "2026-12-12T06:12:14",
- "extra_pages": [
-  {
-   "page": 10,
-   "words": 143,
-   "chars": 624,
-   "drawings": 5,
-   "images": 0
-  },
-  {
-   "page": 11,
-   "words": 125,
-   "chars": 259,
-   "drawings": 142,
-   "images": 665
-  },
-  {
-   "page": 12,
-   "words": 0,
-   "chars": 0,
-   "drawings": 1,
-   "images": 15
-  }
- ],
- "export": "Account_Opening_Form_Fillable_filled.refused.pdf",
+ "at": "2026-12-12T07:22:20",
  "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "render": "google",
+ "export": null,
+ "superseded": {
+  "source": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
+  "render": "/scratch/work/head/grenders/Account_Opening_Form_Fillable_filled.pdf",
+  "passed": 22,
+  "total": 47,
+  "failed": [
+   "01_page_count",
+   "04_chars_missing",
+   "05_chars_extra",
+   "10_font_sizes",
+   "14_filled_shapes",
+   "17_matched_runs",
+   "18_displacement",
+   "23_line_pitch",
+   "31_pages_lost_their_text",
+   "32_stroke_lines",
+   "34a_span_size_match",
+   "37_super_subscript",
+   "38_list_markers",
+   "43_within_10pt_x",
+   "44_header_footer",
+   "45_char_accuracy",
+   "47_margins",
+   "51_field_values",
+   "55_orientation_mix",
+   "59_shape_anchor",
+   "60_text_column_right_edge",
+   "62_table_columns",
+   "63_table_rows",
+   "65_table_span_down",
+   "66_table_cell_width"
+  ],
+  "engine": "30b5fab92ee3657c",
+  "ok": false,
+  "checks": {
+   "01_page_count": {
+    "source": 9,
+    "render": 14,
+    "ok": false
+   },
+   "04_chars_missing": {
+    "source": 0,
+    "render": 3363,
+    "ok": false
+   },
+   "05_chars_extra": {
+    "source": 0,
+    "render": 303,
+    "ok": false
+   },
+   "08_image_count": {
+    "source": 1,
+    "render": 2656,
+    "ok": true
+   },
+   "10_font_sizes": {
+    "source": 10,
+    "render": 2,
+    "ok": false
+   },
+   "13_text_colours": {
+    "source": 4,
+    "render": 4,
+    "ok": true
+   },
+   "14_filled_shapes": {
+    "source": 6929282,
+    "render": 7021838,
+    "ok": false,
+    "detail": "covered by a fill of another colour: page 1 #231F20 -> #FFFFFF (dE00 81.8); page 1 #231F20 -> #FFFFFF (dE00 81.8); page 2 #231F20 -> #FFFFFF (dE00 81.8); page 2 #231F20 -> #FFFFFF (dE00 81.8); page 3 #231F20 -> #FFFFFF (dE00 81.8); page 4 #231F20 -> #FFFFFF (dE00 81.8)"
+   },
+   "17_matched_runs": {
+    "source": 1358,
+    "render": 377,
+    "ok": false
+   },
+   "18_displacement": {
+    "source": 0,
+    "render": 9,
+    "ok": false,
+    "detail": {
+     "med_dy": 12.4,
+     "worst_dy": 448.9,
+     "med_dx": -0.5,
+     "bad_pages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "runs_matched": 377,
+     "pages": [
+      {
+       "page": 1,
+       "runs": 233,
+       "n_out": 232,
+       "budget": 12,
+       "every_run_out": false,
+       "worst_pt": 235.81,
+       "worst_over_tolerance": 112.29
+      },
+      {
+       "page": 2,
+       "runs": 110,
+       "n_out": 110,
+       "budget": 6,
+       "every_run_out": true,
+       "worst_pt": 308.12,
+       "worst_over_tolerance": 146.72
+      },
+      {
+       "page": 3,
+       "runs": 26,
+       "n_out": 26,
+       "budget": 2,
+       "every_run_out": true,
+       "worst_pt": 448.85,
+       "worst_over_tolerance": 213.74
+      },
+      {
+       "page": 8,
+       "runs": 3,
+       "n_out": 2,
+       "budget": 2,
+       "every_run_out": false,
+       "worst_pt": 11.11,
+       "worst_over_tolerance": 3.17
+      },
+      {
+       "page": 9,
+       "runs": 5,
+       "n_out": 4,
+       "budget": 2,
+       "every_run_out": false,
+       "worst_pt": 332.81,
+       "worst_over_tolerance": 95.09
+      }
+     ],
+     "n_out": 374,
+     "out_runs": [
+      {
+       "abs_pt": 448.85,
+       "dy": 448.85,
+       "size": 6.0,
+       "text": "c) Master"
+      },
+      {
+       "abs_pt": 448.85,
+       "dy": 448.85,
+       "size": 6.0,
+       "text": "c) Master"
+      },
+      {
+       "abs_pt": 448.39,
+       "dy": 448.39,
+       "size": 6.0,
+       "text": "b) Visa"
+      },
+      {
+       "abs_pt": 448.38,
+       "dy": 448.38,
+       "size": 6.0,
+       "text": "b) Visa"
+      },
+      {
+       "abs_pt": 447.39,
+       "dy": 447.39,
+       "size": 6.0,
+       "text": "a) Rupay"
+      },
+      {
+       "abs_pt": 447.34,
+       "dy": 447.34,
+       "size": 6.0,
+       "text": "a) Rupay"
+      },
+      {
+       "abs_pt": 446.86,
+       "dy": 446.86,
+       "size": 6.0,
+       "text": "Ist Applicant"
+      },
+      {
+       "abs_pt": 446.85,
+       "dy": 446.85,
+       "size": 6.0,
+       "text": "2nd Applicant"
+      },
+      {
+       "abs_pt": 446.14,
+       "dy": 446.14,
+       "size": 6.0,
+       "text": "Card Type"
+      },
+      {
+       "abs_pt": 332.81,
+       "dy": -332.81,
+       "size": 10.0,
+       "text": "9"
+      },
+      {
+       "abs_pt": 308.12,
+       "dy": -308.12,
+       "size": 6.0,
+       "text": "M"
+      },
+      {
+       "abs_pt": 308.12,
+       "dy": -308.12,
+       "size": 6.0,
+       "text": "M"
+      },
+      {
+       "abs_pt": 304.69,
+       "dy": -304.69,
+       "size": 6.0,
+       "text": "Date"
+      },
+      {
+       "abs_pt": 235.81,
+       "dy": 235.81,
+       "size": 6.0,
+       "text": "M"
+      },
+      {
+       "abs_pt": 217.89,
+       "dy": 217.89,
+       "size": 6.0,
+       "text": "E"
+      },
+      {
+       "abs_pt": 203.54,
+       "dy": -203.54,
+       "size": 6.0,
+       "text": "Pin:*"
+      },
+      {
+       "abs_pt": 203.54,
+       "dy": -203.54,
+       "size": 6.0,
+       "text": "Country Name*"
+      },
+      {
+       "abs_pt": 203.54,
+       "dy": -203.54,
+       "size": 6.0,
+       "text": "State:*"
+      },
+      {
+       "abs_pt": 199.71,
+       "dy": 199.71,
+       "size": 6.0,
+       "text": "S"
+      },
+      {
+       "abs_pt": 199.71,
+       "dy": 199.71,
+       "size": 6.0,
+       "text": "T"
+      },
+      {
+       "abs_pt": 199.71,
+       "dy": 199.71,
+       "size": 6.0,
+       "text": "N"
+      },
+      {
+       "abs_pt": 199.71,
+       "dy": 199.71,
+       "size": 6.0,
+       "text": "A"
+      },
+      {
+       "abs_pt": 199.71,
+       "dy": 199.71,
+       "size": 6.0,
+       "text": "E"
+      },
+      {
+       "abs_pt": 198.0,
+       "dy": -198.0,
+       "size": 6.0,
+       "text": "City/Village*"
+      },
+      {
+       "abs_pt": 197.2,
+       "dy": -197.2,
+       "size": 6.0,
+       "text": "District*:"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "viii. Depositor"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "Illiterate"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "Blind"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "Sta"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "Risk Category:*"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "High"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "Medium"
+      },
+      {
+       "abs_pt": 191.32,
+       "dy": -191.32,
+       "size": 6.0,
+       "text": "Low"
+      },
+      {
+       "abs_pt": 190.03,
+       "dy": 190.03,
+       "size": 6.0,
+       "text": "Others"
+      },
+      {
+       "abs_pt": 188.66,
+       "dy": -188.66,
+       "size": 6.0,
+       "text": "Permitted to open CIF"
+      },
+      {
+       "abs_pt": 188.05,
+       "dy": -188.05,
+       "size": 6.0,
+       "text": "In person veri"
+      },
+      {
+       "abs_pt": 186.11,
+       "dy": -186.11,
+       "size": 10.0,
+       "text": "2"
+      },
+      {
+       "abs_pt": 184.41,
+       "dy": -184.41,
+       "size": 6.0,
+       "text": "v. Threshold Limt"
+      },
+      {
+       "abs_pt": 184.41,
+       "dy": -184.41,
+       "size": 6.0,
+       "text": "vi. BIS Organistion Code"
+      },
+      {
+       "abs_pt": 184.41,
+       "dy": -184.41,
+       "size": 6.0,
+       "text": "vii. Customer Segment"
+      }
+     ]
+    }
+   },
+   "23_line_pitch": {
+    "source": 25.5,
+    "render": 9.1,
+    "ok": false
+   },
+   "25_invisible_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "26_text_overlap": {
+    "source": 524,
+    "render": 0,
+    "ok": true
+   },
+   "27_text_off_page": {
+    "source": 9,
+    "render": 0,
+    "ok": true
+   },
+   "28_clipped_at_edge": {
+    "source": 0,
+    "render": 14,
+    "ok": true
+   },
+   "31_pages_lost_their_text": {
+    "source": 9,
+    "render": 2,
+    "ok": false
+   },
+   "32_stroke_lines": {
+    "source": 12,
+    "render": 10,
+    "ok": false
+   },
+   "34a_span_size_match": {
+    "source": 100,
+    "render": 2,
+    "ok": false
+   },
+   "34b_span_colour_match": {
+    "source": 100,
+    "render": 93,
+    "ok": true
+   },
+   "34c_span_weight_match": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "35_rotation": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "36_underline_rules": {
+    "source": 0,
+    "render": 354,
+    "ok": true
+   },
+   "37_super_subscript": {
+    "source": [
+     0,
+     1
+    ],
+    "render": 0,
+    "ok": false
+   },
+   "38_list_markers": {
+    "source": 52,
+    "render": 43,
+    "ok": false
+   },
+   "39_image_position": {
+    "source": 1,
+    "render": 1,
+    "ok": true
+   },
+   "40_link_targets": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "42_justification_edges": {
+    "source": 0,
+    "render": 3,
+    "ok": true
+   },
+   "43_within_10pt_x": {
+    "source": 100,
+    "render": 81,
+    "ok": false
+   },
+   "44_header_footer": {
+    "source": 17,
+    "render": 8,
+    "ok": false
+   },
+   "45_char_accuracy": {
+    "source": 100,
+    "render": 92,
+    "ok": false
+   },
+   "46_text_crossing_rule": {
+    "source": 124,
+    "render": 0,
+    "ok": true
+   },
+   "47_margins": {
+    "source": 89.2,
+    "render": 60,
+    "ok": false
+   },
+   "48_image_area": {
+    "source": 7088,
+    "render": 9822487,
+    "ok": true
+   },
+   "49_page_size": {
+    "source": 9,
+    "render": 9,
+    "ok": true
+   },
+   "50_annotation_text": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "51_field_values": {
+    "source": 142,
+    "render": 84,
+    "ok": false,
+    "detail": {
+     "state": "asked",
+     "widgets": 352,
+     "empty": 210,
+     "unreadable": 0
+    }
+   },
+   "52_outline": {
+    "source": 0,
+    "render": 6,
+    "ok": true,
+    "detail": "source has no outline; render adds 6 entries (not scored)"
+   },
+   "53_embedded_faces": {
+    "source": 5,
+    "render": 5,
+    "ok": true
+   },
+   "54_image_dpi": {
+    "source": 100,
+    "render": 100,
+    "ok": true
+   },
+   "55_orientation_mix": {
+    "source": [
+     0,
+     9
+    ],
+    "render": [
+     0,
+     14
+    ],
+    "ok": false
+   },
+   "59_shape_anchor": {
+    "source": 1358,
+    "render": 17,
+    "ok": false
+   },
+   "60_text_column_right_edge": {
+    "source": 0,
+    "render": 7,
+    "ok": false
+   },
+   "61_blank_not_filled": {
+    "source": 0,
+    "render": 0,
+    "ok": true
+   },
+   "62_table_columns": {
+    "source": 24,
+    "render": 14,
+    "ok": false
+   },
+   "63_table_rows": {
+    "source": 24,
+    "render": 1,
+    "ok": false
+   },
+   "64_table_span_across": {
+    "source": 9,
+    "render": 0,
+    "ok": true
+   },
+   "65_table_span_down": {
+    "source": 9,
+    "render": 1,
+    "ok": false
+   },
+   "66_table_cell_width": {
+    "source": 9,
+    "render": 3,
+    "ok": false
+   }
+  },
+  "detail": {
+   "47_margins": {
+    "worst_median_pt": 89.2,
+    "worst_unregistered": 60,
+    "margin_bad": [],
+    "indent_bad": [
+     {
+      "page": 1,
+      "unregistered": 60,
+      "worst_pt": 101.1
+     },
+     {
+      "page": 2,
+      "unregistered": 18,
+      "worst_pt": 127.9
+     },
+     {
+      "page": 9,
+      "unregistered": 5,
+      "worst_pt": 555.6
+     }
+    ]
+   }
+  },
+  "document": "Account_Opening_Form_Fillable_filled",
+  "source_file": "/scratch/work/p2w/corpus/Account_Opening_Form_Fillable_filled.pdf",
+  "render_file": "/scratch/work/head/grenders/Account_Opening_Form_Fillable_filled.pdf"
+ }
 }
