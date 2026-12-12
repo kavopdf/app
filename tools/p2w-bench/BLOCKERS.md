@@ -4115,3 +4115,53 @@ pass's STEP 5 decision on the .txt residual stands - the class is demonstrably w
 residual and not parked. What would overturn that is unchanged: pending.py's list stops shrinking while
 attempts land on items that are not on it, or a .txt check fails on the current engine and cannot be
 reproduced with anything the engine emits. Neither was observed this pass.
+
+## 2026-12-13 00:05 IST (18:35Z) - watchdog: nothing stopped at the cron level, the fix slot is beating, and the trend has not moved for a fifth row
+
+**Nothing to release and nothing to reopen.** health.py: measure-google done (244 of 244, 11.1 h), matrix
+done (244 of 244, 12.1 h), classify superseded (10.6 h), fix moving (3 attempt(s) in 3 h, 0.3 h), txt
+stopped (233 clean, 11 failing, 17.6 h, inputs 12.7 h, current true). `health.py --stalled` prints
+"STOPPED: txt". `round.py --reopen` refused - "the phase is fix, not done - there is nothing to reopen." A
+refusal is not evidence and changed nothing.
+
+**The fix slot is alive, so `round.py --release-fixer --force` was NOT run.** ROUND.json in this clone:
+fixer_started 17:47:47Z, fixer_last_beat 18:18:32Z - 17 minutes before this pass, well inside the 45-minute
+window round.py sizes for the fixer - fixer_doing "corpus-slice: 1 of 1 converted", fixer_engine_at_claim
+5093a3f7c. Work is landing: the newest attempt commit is 18:09Z, "attempt: page-count:390_wide_data_appendix
+-> reverted (0 of 0)". Releasing a claim that is beating is how a live fixer loses its work.
+
+**txt reads stopped for a reason that is not a dead run.** Its table is 17.6 h old against a 12 h threshold
+while 11 applicable documents still fail, so health.py cannot call it current; the phase is fix, so the .txt
+re-score has not had its turn. All 11 failing documents are on pending.py's list - script-tamil-01,
+script-kannada-05, legal-pleading-us-02 and eq-matrix-05 as regressions, script-malayalam-06,
+script-telugu-03 and script-bengali-02 as open, 041122-Account_Opening_Form and
+Prakashan_Print_Fidelity_Handbook as page-count, with Account_Opening_Form_Fillable_filled and eq-inline-01
+alongside them. Nothing is orphaned, so nothing here needs a class reopened or parked.
+
+**The trend, with the fixer's attempt count beside it.** progress.py: "today already has a row - nothing
+appended", and that row already equals the live tables, so nothing was appended and no past row was touched.
+11 Dec -> 12 Dec reads docx open 157 -> 157 no change, txt failing 11 -> 11 no change, google 221 -> 224
+(+3), google clean 13 -> 13 no change. txt failing has read 11 on every row since 08 Dec - five rows - while
+the fixer recorded 3 attempts in the last 3 h, all page-count work in GOOGLE, none on a .txt check.
+
+**STEP 5: the .txt residual is still not parked, on the evidence of the 15:10Z pass, and the bar is the
+stage's own age.** Its age is under the bar STEP 5 sets, and `classpick.py --exhaust` still cannot be used
+to park it: classpick refuses while pending.py's list is non-empty (242 items a fixer can close). The class
+is demonstrably winnable - txt failing fell 218 -> 11 across the 10 Dec -> 11 Dec rows and reads 233 clean
+today - so this is residual, not an unwinnable class. What would overturn the decision: pending.py's list
+stops shrinking while attempts keep landing on items that are not on it, or a .txt check fails on the
+current engine and cannot be reproduced with anything the engine emits. Neither was observed this pass. The
+instrument is not lying where it can be checked here: the .txt table reads current against the engine, and
+health.py's counts agree with pending.py's inventory. `verify_google.py`, `verify_txt.py`, `regress.py` and
+`progress.py` were not edited.
+
+**This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Its declared
+tool list carries no `cron` operation - checked before anything else, and `tool_search` returns only
+Netlify, Hugging Face, Sheets and Drive operations. So STEP 3 and STEP 4 A/B could not run, and no statement
+in this entry claims they did. The exact calls it would have made: cron(action="list"); for a run still
+`running` with `ended_at` null and no beacon, cron(action="delete", cron_id="<the id in HEALTH-BRIEF's
+table>") then cron(action="create", name=<same>, schedule=<same>, prompt=<same>), with that table updated
+afterwards because the id changes; for a stale next_fire_at cron(action="pause", cron_id="<id>") then
+cron(action="resume", cron_id="<id>") in the same run, never left paused. That is a missing tool, not a
+decision waiting on a person. Nothing visible to this run is stopped at the cron level, and both fixer
+crons - the :50 fixer and its :10 relay, which share one slot - were left in place.
