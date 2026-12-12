@@ -1,0 +1,65 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 2b1d5025e..588254a16 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -2157,6 +2157,31 @@ public final class DocxWriter {
+             // pinned growth (0 on 324_loan_amortisation_schedule's 246 rows, 258 on
+             // 07_stamp_over_table) - so a page whose sum clears the sheet is written as it was.
+             int cellUnpaidTw = Math.max(0, cellPinnedTw - cellPaidTw);
++            // THE REWRITE MUST FIT IN GOOGLE'S CURRENCY, NOT THE EXACT MODEL'S.
++            //
++            // The test two lines below already decides this page is over the sheet BY cellUnpaidTw
++            // (`writtenTw + googleExtraTwSeen + cellUnpaidTw > pageBudgetTw`), and then the rewrite
++            // that answers it is given `pageBudgetTw - overheadTw` as its target - the same budget
++            // that excluded the growth. So the page is judged over by a term the rewrite is then
++            // never asked to pay. Measured 13 Dec on the tree engine with -Dp2w.debugBudget=1:
++            //
++            //   320_balance_sheet_statutory  written=15640 extra=1271 pinned=1814 cellGrow=3507
++            //                                budget=16836  -> rewrite lands at auto=15809
++            //   15809 + 1814 = 17623, i.e. 787 twips (39 pt) over the sheet, and Google answers
++            //   a second page for a document whose source is one.
++            //
++            // The growth is a real height: a row's w:trHeight hRule="atLeast" cannot absorb it, so
++            // Google lays it. Charging it to the rewrite's target makes the ladder squeeze the page
++            // until the height it emits PLUS the growth fits the paper - the page the reader opens
++            // has the page count the source has. Scoped to pages the test above already rewrote, so
++            // a page that fits today is not touched by a byte.
++            // AND ONLY ON THE PAGE THE REWRITE ANSWERS. A page the ladder squeezes WITHOUT a
++            // rewrite has no auto construct taking its Google excess back, so charging it there
++            // moves pixels for no page: measured 13 Dec on the full corpus, the un-scoped charge
++            // changed 38 documents of which 25 were not refused by Google at all, and five of
++            // them gained a w:before instance. autoRewrote is the discriminator the rewrite
++            // itself uses, so the charge and the construct it pays for are the same set.
++            int rewriteChargeTw = 0;
+             // THE FLOW ALONE FITS: this page is one the pinned-growth term is about to rewrite, and
+             // no page the pre-existing arm already rewrote is in scope for anything below.
+             boolean pinnedOnlyRewrite = writtenTw + googleExtraTwSeen <= pageBudgetTw;
+@@ -2194,7 +2219,9 @@ public final class DocxWriter {
+                 ctx.cellRightPt = 0f;
+                 ctx.afterTablePt = -1f;
+                 int googleTw = writtenTw + googleExtraTwSeen;
+-                ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
++                rewriteChargeTw = "1".equals(System.getProperty("p2w.cellbudget", "1"))
++                        && !pinnedOnlyRewrite ? cellUnpaidTw : 0;
++                ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw - rewriteChargeTw);
+                 ctx.measuring = true;
+                 pageBody(pg, page, ctx, pw, ph, secGap);
+                 ctx.measuring = false;
+@@ -2473,7 +2500,7 @@ public final class DocxWriter {
+                     ctx.cellLeftPt = 0f;
+                     ctx.cellRightPt = 0f;
+                     ctx.afterTablePt = -1f;
+-                    ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw);
++                    ctx.budgetTw = Math.max(1, pageBudgetTw - overheadTw - rewriteChargeTw);
+                     pageBody(pg, page, ctx, pw, ph, secGap);
+                     int w = spacingTw(pg);
+                     if (w < bestWritten) {
+@@ -2481,7 +2508,7 @@ public final class DocxWriter {
+                         bestXml = pg.toString();
+                         usedF = f;
+                     }
+-                    if (w <= pageBudgetTw) break;
++                    if (w <= pageBudgetTw - rewriteChargeTw) break;
+                     float next = Math.min(1f, f * (float) pageBudgetTw / (float) w);
+                     if (next <= SQUEEZE_FLOOR) {
+                         if (f == SQUEEZE_FLOOR) break;

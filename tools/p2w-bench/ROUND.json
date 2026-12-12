@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797114148.1810396
   },
-  "fixer_doing": "corpus-slice: 30 of 188 converted",
-  "fixer_doing_since": 1797114255.2695994,
+  "fixer_doing": "cellbudget arm built; converting full corpus for regression gate",
+  "fixer_doing_since": 1797114926.7915118,
   "fixer_engine_at_claim": "5093a3f7c",
-  "fixer_last_beat": 1797114255.2696,
+  "fixer_last_beat": 1797114926.7915123,
   "fixer_started": 1797114148.1810396,
   "history": [
     {

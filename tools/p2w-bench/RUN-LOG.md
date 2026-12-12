@@ -1,4 +1,3 @@
-| 09 Dec 23:36 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 22:53 | fixer | slot claimed - fixer running |
 | 09 Dec 23:35 | fixer | attempt 01_stamp_rotated_15deg_upright -> reverted (0/1 moved) |
 | 09 Dec 23:47 | classifier | slot claimed - classifier running |
