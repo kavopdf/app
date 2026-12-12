@@ -3,27 +3,12 @@
   "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "17:30",
-        "claim": 1797075937.645192,
-        "result": "20 Google refusals enumerated; 8 clear under auto, 3 multi-sheet regressions are the only documents emitting w:br w:type=page; recommended a no-hard-break gate",
-        "role": "Explore",
-        "title": "Google page-count refusals: evidence table"
-      },
-      {
-        "at": "17:30",
-        "claim": 1797075937.645192,
-        "result": "LO refused 7 (pagecount.py); 3 are LO-only, all by +1 sheet; no single scoped change lowers both counts",
-        "role": "Explore",
-        "title": "LibreOffice page-count refusals"
-      }
-    ],
-    "agents_for_claim": 1797075937.645192
+    "agents": [],
+    "agents_for_claim": 1797078396.4960446
   },
   "fixer_engine_at_claim": "5093a3f7c",
   "fixer_last_beat": 1797068405.6256444,
-  "fixer_started": 0,
+  "fixer_started": 1797078396.4960446,
   "history": [
     {
       "at": "2026-12-04 22:08",
