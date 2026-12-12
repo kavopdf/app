@@ -1,466 +1,229 @@
 {
- "source": "/scratch/work/p2w/corpus/361_product_catalogue_grid.pdf",
- "render": "google",
+ "name": "361_product_catalogue_grid",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T01:00:26",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "59_shape_anchor"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 6,
-   "render": 91,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 21023,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 33,
-   "render": 33,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 4.9,
-    "worst_dy": 6.2,
-    "med_dx": 0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 33,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 33,
-      "n_out": 32,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 6.2,
-      "worst_over_tolerance": 2.73
-     }
-    ],
+ "displacement": {
+  "med_dy": 4.9,
+  "worst_dy": 6.2,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 33,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 33,
     "n_out": 32,
-    "out_runs": [
-     {
-      "abs_pt": 6.2,
-      "dy": 6.2,
-      "size": 6.5,
-      "text": "Min order: 10 units"
-     },
-     {
-      "abs_pt": 6.2,
-      "dy": 6.2,
-      "size": 6.5,
-      "text": "Min order: 10 units"
-     },
-     {
-      "abs_pt": 6.2,
-      "dy": 6.2,
-      "size": 6.5,
-      "text": "Min order: 10 units"
-     },
-     {
-      "abs_pt": 6.15,
-      "dy": 6.15,
-      "size": 6.5,
-      "text": "Min order: 10 units"
-     },
-     {
-      "abs_pt": 6.15,
-      "dy": 6.15,
-      "size": 6.5,
-      "text": "Min order: 10 units"
-     },
-     {
-      "abs_pt": 6.15,
-      "dy": 6.15,
-      "size": 6.5,
-      "text": "Min order: 10 units"
-     },
-     {
-      "abs_pt": 5.75,
-      "dy": 5.75,
-      "size": 6.5,
-      "text": "Code PT-4865"
-     },
-     {
-      "abs_pt": 5.75,
-      "dy": 5.75,
-      "size": 6.5,
-      "text": "Code WP-1210"
-     },
-     {
-      "abs_pt": 5.75,
-      "dy": 5.75,
-      "size": 6.5,
-      "text": "Code PC-1214"
-     },
-     {
-      "abs_pt": 5.7,
-      "dy": 5.7,
-      "size": 6.5,
-      "text": "Code BW-500"
-     },
-     {
-      "abs_pt": 5.7,
-      "dy": 5.7,
-      "size": 6.5,
-      "text": "Code SF-2300"
-     },
-     {
-      "abs_pt": 5.7,
-      "dy": 5.7,
-      "size": 6.5,
-      "text": "Code CC-5440"
-     },
-     {
-      "abs_pt": 4.93,
-      "dy": 4.93,
-      "size": 8.5,
-      "text": "MRP 38.00"
-     },
-     {
-      "abs_pt": 4.93,
-      "dy": 4.93,
-      "size": 8.5,
-      "text": "MRP 1,250.00"
-     },
-     {
-      "abs_pt": 4.93,
-      "dy": 4.93,
-      "size": 8.5,
-      "text": "MRP 210.00"
-     },
-     {
-      "abs_pt": 4.88,
-      "dy": 4.88,
-      "size": 8.5,
-      "text": "MRP 340.00"
-     },
-     {
-      "abs_pt": 4.88,
-      "dy": 4.88,
-      "size": 8.5,
-      "text": "MRP 620.00"
-     },
-     {
-      "abs_pt": 4.88,
-      "dy": 4.88,
-      "size": 8.5,
-      "text": "MRP 78.00"
-     },
-     {
-      "abs_pt": 4.61,
-      "dy": 4.61,
-      "size": 7.0,
-      "text": "48 mm x 65 m, clear"
-     },
-     {
-      "abs_pt": 4.61,
-      "dy": 4.61,
-      "size": 7.0,
-      "text": "1200 x 1000 mm, heat treated"
-     },
-     {
-      "abs_pt": 4.61,
-      "dy": 4.61,
-      "size": 7.0,
-      "text": "LDPE, 1200 x 1000 x 1400"
-     },
-     {
-      "abs_pt": 4.56,
-      "dy": 4.56,
-      "size": 7.0,
-      "text": "500 mm x 100 m"
-     },
-     {
-      "abs_pt": 4.56,
-      "dy": 4.56,
-      "size": 7.0,
-      "text": "500 mm x 300 m, 23 mic"
-     },
-     {
-      "abs_pt": 4.56,
-      "dy": 4.56,
-      "size": 7.0,
-      "text": "5-ply, 600x400x400 mm"
-     },
-     {
-      "abs_pt": 4.14,
-      "dy": 4.14,
-      "size": 6.5,
-      "text": "Meridian Industrial Supplies Pvt Ltd | P"
-     },
-     {
-      "abs_pt": 3.73,
-      "dy": 3.73,
-      "size": 9.0,
-      "text": "Packing Tape"
-     },
-     {
-      "abs_pt": 3.73,
-      "dy": 3.73,
-      "size": 9.0,
-      "text": "Wooden Pallet"
-     },
-     {
-      "abs_pt": 3.73,
-      "dy": 3.73,
-      "size": 9.0,
-      "text": "Pallet Cover"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": 3.68,
-      "size": 9.0,
-      "text": "Bubble Wrap Roll"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": 3.68,
-      "size": 9.0,
-      "text": "Stretch Film"
-     },
-     {
-      "abs_pt": 3.68,
-      "dy": 3.68,
-      "size": 9.0,
-      "text": "Corrugated Carton"
-     },
-     {
-      "abs_pt": 3.41,
-      "dy": 3.41,
-      "size": 7.5,
-      "text": "Product catalogue - Q1 2024 | Prices exc"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 6.2,
+    "worst_over_tolerance": 2.73
    }
-  },
-  "23_line_pitch": {
-   "source": 18.0,
-   "render": 18.3,
-   "ok": true
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 78,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.5,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 100800,
-   "render": 329515,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 32,
+  "out_runs": [
+   {
+    "abs_pt": 6.2,
+    "dy": 6.2,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.2,
+    "dy": 6.2,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.2,
+    "dy": 6.2,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 6.15,
+    "dy": 6.15,
+    "size": 6.5,
+    "text": "Min order: 10 units"
+   },
+   {
+    "abs_pt": 5.75,
+    "dy": 5.75,
+    "size": 6.5,
+    "text": "Code PT-4865"
+   },
+   {
+    "abs_pt": 5.75,
+    "dy": 5.75,
+    "size": 6.5,
+    "text": "Code WP-1210"
+   },
+   {
+    "abs_pt": 5.75,
+    "dy": 5.75,
+    "size": 6.5,
+    "text": "Code PC-1214"
+   },
+   {
+    "abs_pt": 5.7,
+    "dy": 5.7,
+    "size": 6.5,
+    "text": "Code BW-500"
+   },
+   {
+    "abs_pt": 5.7,
+    "dy": 5.7,
+    "size": 6.5,
+    "text": "Code SF-2300"
+   },
+   {
+    "abs_pt": 5.7,
+    "dy": 5.7,
+    "size": 6.5,
+    "text": "Code CC-5440"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 8.5,
+    "text": "MRP 38.00"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 8.5,
+    "text": "MRP 1,250.00"
+   },
+   {
+    "abs_pt": 4.93,
+    "dy": 4.93,
+    "size": 8.5,
+    "text": "MRP 210.00"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MRP 340.00"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MRP 620.00"
+   },
+   {
+    "abs_pt": 4.88,
+    "dy": 4.88,
+    "size": 8.5,
+    "text": "MRP 78.00"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 7.0,
+    "text": "48 mm x 65 m, clear"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 7.0,
+    "text": "1200 x 1000 mm, heat treated"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 7.0,
+    "text": "LDPE, 1200 x 1000 x 1400"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 7.0,
+    "text": "500 mm x 100 m"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 7.0,
+    "text": "500 mm x 300 m, 23 mic"
+   },
+   {
+    "abs_pt": 4.56,
+    "dy": 4.56,
+    "size": 7.0,
+    "text": "5-ply, 600x400x400 mm"
+   },
+   {
+    "abs_pt": 4.14,
+    "dy": 4.14,
+    "size": 6.5,
+    "text": "Meridian Industrial Supplies Pvt Ltd | P"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": 3.73,
+    "size": 9.0,
+    "text": "Packing Tape"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": 3.73,
+    "size": 9.0,
+    "text": "Wooden Pallet"
+   },
+   {
+    "abs_pt": 3.73,
+    "dy": 3.73,
+    "size": 9.0,
+    "text": "Pallet Cover"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 9.0,
+    "text": "Bubble Wrap Roll"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 9.0,
+    "text": "Stretch Film"
+   },
+   {
+    "abs_pt": 3.68,
+    "dy": 3.68,
+    "size": 9.0,
+    "text": "Corrugated Carton"
+   },
+   {
+    "abs_pt": 3.41,
+    "dy": 3.41,
+    "size": 7.5,
+    "text": "Product catalogue - Q1 2024 | Prices exc"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 13,
-   "ok": true,
-   "detail": "source has no outline; render adds 13 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 216,
-   "render": 216,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 32,
-   "render": 8,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.5,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "361_product_catalogue_grid",
- "source_file": "/scratch/work/p2w/corpus/361_product_catalogue_grid.pdf",
- "render_file": "/scratch/work/renders-new/361_product_catalogue_grid.pdf"
+ "engine": "73963ce9cfcf57b9",
+ "checks": "410325-1797036731"
 }

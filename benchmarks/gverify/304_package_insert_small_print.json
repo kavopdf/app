@@ -1,478 +1,241 @@
 {
- "source": "/scratch/work/p2w/corpus/304_package_insert_small_print.pdf",
- "render": "google",
+ "name": "304_package_insert_small_print",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T00:57:45",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 34,
-   "render": 34,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 128.8,
-    "worst_dy": 243.2,
-    "med_dx": -0.1,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 34,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 34,
-      "n_out": 34,
-      "budget": 2,
-      "every_run_out": true,
-      "worst_pt": 243.2,
-      "worst_over_tolerance": 112.07
-     }
-    ],
+ "displacement": {
+  "med_dy": 128.8,
+  "worst_dy": 243.2,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 34,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 34,
     "n_out": 34,
-    "out_runs": [
-     {
-      "abs_pt": 243.2,
-      "dy": 243.2,
-      "size": 6.2,
-      "text": "Formulations, Hyderabad. Leaflet revised"
-     },
-     {
-      "abs_pt": 236.36,
-      "dy": 236.36,
-      "size": 6.2,
-      "text": "Marketing authorisation holder: Shreeji "
-     },
-     {
-      "abs_pt": 229.52,
-      "dy": 229.52,
-      "size": 6.2,
-      "text": "containing hypromellose, titanium dioxid"
-     },
-     {
-      "abs_pt": 222.68,
-      "dy": 222.68,
-      "size": 6.2,
-      "text": "starch glycolate, colloidal anhydrous si"
-     },
-     {
-      "abs_pt": 215.83,
-      "dy": 215.83,
-      "size": 6.2,
-      "text": "potassium clavulanate). The other ingred"
-     },
-     {
-      "abs_pt": 208.99,
-      "dy": 208.99,
-      "size": 6.2,
-      "text": "Each tablet contains 500 mg amoxicillin "
-     },
-     {
-      "abs_pt": 202.05,
-      "dy": 202.05,
-      "size": 6.8,
-      "text": "6. Contents of the pack"
-     },
-     {
-      "abs_pt": 194.71,
-      "dy": 194.71,
-      "size": 6.2,
-      "text": "pharmacist."
-     },
-     {
-      "abs_pt": 187.87,
-      "dy": 187.87,
-      "size": 6.2,
-      "text": "after the expiry date on the carton and "
-     },
-     {
-      "abs_pt": 181.03,
-      "dy": 181.03,
-      "size": 6.2,
-      "text": "Keep out of the sight and reach of child"
-     },
-     {
-      "abs_pt": 174.09,
-      "dy": 174.09,
-      "size": 6.8,
-      "text": "5. How to store Amoxil"
-     },
-     {
-      "abs_pt": 166.74,
-      "dy": 166.74,
-      "size": 6.2,
-      "text": "10,000): serious allergic reactions, con"
-     },
-     {
-      "abs_pt": 159.9,
-      "dy": 159.9,
-      "size": 6.2,
-      "text": "1 in 1,000): reversible increase in live"
-     },
-     {
-      "abs_pt": 153.06,
-      "dy": 153.06,
-      "size": 6.2,
-      "text": "thrush. Uncommon (up to 1 in 100): dizzi"
-     },
-     {
-      "abs_pt": 146.22,
-      "dy": 146.22,
-      "size": 6.2,
-      "text": "them. Common (may affect up to 1 in 10 p"
-     },
-     {
-      "abs_pt": 139.38,
-      "dy": 139.38,
-      "size": 6.2,
-      "text": "Like all medicines, this medicine can ca"
-     },
-     {
-      "abs_pt": 132.44,
-      "dy": 132.44,
-      "size": 6.8,
-      "text": "4. Possible side effects"
-     },
-     {
-      "abs_pt": 125.09,
-      "dy": 125.09,
-      "size": 6.2,
-      "text": "Do not crush or chew. Complete the full "
-     },
-     {
-      "abs_pt": 118.25,
-      "dy": 118.25,
-      "size": 6.2,
-      "text": "tablet twice a day. Swallow the tablet w"
-     },
-     {
-      "abs_pt": 111.41,
-      "dy": 111.41,
-      "size": 6.2,
-      "text": "Always take this medicine exactly as you"
-     },
-     {
-      "abs_pt": 104.47,
-      "dy": 104.47,
-      "size": 6.8,
-      "text": "3. How to take Amoxil"
-     },
-     {
-      "abs_pt": 97.13,
-      "dy": 97.13,
-      "size": 6.2,
-      "text": "antibiotic with a yellowing of the skin "
-     },
-     {
-      "abs_pt": 90.29,
-      "dy": 90.29,
-      "size": 6.2,
-      "text": "any of the other ingredients; or if you "
-     },
-     {
-      "abs_pt": 83.44,
-      "dy": 83.44,
-      "size": 6.2,
-      "text": "Do not take Amoxil if you are allergic t"
-     },
-     {
-      "abs_pt": 76.51,
-      "dy": 76.51,
-      "size": 6.8,
-      "text": "2. What you need to know before you take"
-     },
-     {
-      "abs_pt": 69.16,
-      "dy": 69.16,
-      "size": 6.2,
-      "text": "urinary tract, the skin and soft tissue,"
-     },
-     {
-      "abs_pt": 62.32,
-      "dy": 62.32,
-      "size": 6.2,
-      "text": "in adults and children to treat infectio"
-     },
-     {
-      "abs_pt": 55.48,
-      "dy": 55.48,
-      "size": 6.2,
-      "text": "Amoxil is an antibiotic that works by ki"
-     },
-     {
-      "abs_pt": 48.54,
-      "dy": 48.54,
-      "size": 6.8,
-      "text": "1. What Amoxil is and what it is used fo"
-     },
-     {
-      "abs_pt": 41.2,
-      "dy": 41.2,
-      "size": 6.2,
-      "text": "important information for you."
-     },
-     {
-      "abs_pt": 34.36,
-      "dy": 34.36,
-      "size": 6.2,
-      "text": "Read all of this leaflet carefully befor"
-     },
-     {
-      "abs_pt": 27.18,
-      "dy": 27.18,
-      "size": 7.5,
-      "text": "film-coated tablets"
-     },
-     {
-      "abs_pt": 18.58,
-      "dy": 18.58,
-      "size": 7.5,
-      "text": "Amoxil 625 \u2014 amoxicillin 500 mg and clav"
-     },
-     {
-      "abs_pt": 9.49,
-      "dy": 9.49,
-      "size": 10.0,
-      "text": "PACKAGE LEAFLET: INFORMATION FOR THE USE"
-     }
-    ]
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 243.2,
+    "worst_over_tolerance": 112.07
    }
-  },
-  "23_line_pitch": {
-   "source": 7.8,
-   "render": 14.7,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 34,
+  "out_runs": [
+   {
+    "abs_pt": 243.2,
+    "dy": 243.2,
+    "size": 6.2,
+    "text": "Formulations, Hyderabad. Leaflet revised"
+   },
+   {
+    "abs_pt": 236.36,
+    "dy": 236.36,
+    "size": 6.2,
+    "text": "Marketing authorisation holder: Shreeji "
+   },
+   {
+    "abs_pt": 229.52,
+    "dy": 229.52,
+    "size": 6.2,
+    "text": "containing hypromellose, titanium dioxid"
+   },
+   {
+    "abs_pt": 222.68,
+    "dy": 222.68,
+    "size": 6.2,
+    "text": "starch glycolate, colloidal anhydrous si"
+   },
+   {
+    "abs_pt": 215.83,
+    "dy": 215.83,
+    "size": 6.2,
+    "text": "potassium clavulanate). The other ingred"
+   },
+   {
+    "abs_pt": 208.99,
+    "dy": 208.99,
+    "size": 6.2,
+    "text": "Each tablet contains 500 mg amoxicillin "
+   },
+   {
+    "abs_pt": 202.05,
+    "dy": 202.05,
+    "size": 6.8,
+    "text": "6. Contents of the pack"
+   },
+   {
+    "abs_pt": 194.71,
+    "dy": 194.71,
+    "size": 6.2,
+    "text": "pharmacist."
+   },
+   {
+    "abs_pt": 187.87,
+    "dy": 187.87,
+    "size": 6.2,
+    "text": "after the expiry date on the carton and "
+   },
+   {
+    "abs_pt": 181.03,
+    "dy": 181.03,
+    "size": 6.2,
+    "text": "Keep out of the sight and reach of child"
+   },
+   {
+    "abs_pt": 174.09,
+    "dy": 174.09,
+    "size": 6.8,
+    "text": "5. How to store Amoxil"
+   },
+   {
+    "abs_pt": 166.74,
+    "dy": 166.74,
+    "size": 6.2,
+    "text": "10,000): serious allergic reactions, con"
+   },
+   {
+    "abs_pt": 159.9,
+    "dy": 159.9,
+    "size": 6.2,
+    "text": "1 in 1,000): reversible increase in live"
+   },
+   {
+    "abs_pt": 153.06,
+    "dy": 153.06,
+    "size": 6.2,
+    "text": "thrush. Uncommon (up to 1 in 100): dizzi"
+   },
+   {
+    "abs_pt": 146.22,
+    "dy": 146.22,
+    "size": 6.2,
+    "text": "them. Common (may affect up to 1 in 10 p"
+   },
+   {
+    "abs_pt": 139.38,
+    "dy": 139.38,
+    "size": 6.2,
+    "text": "Like all medicines, this medicine can ca"
+   },
+   {
+    "abs_pt": 132.44,
+    "dy": 132.44,
+    "size": 6.8,
+    "text": "4. Possible side effects"
+   },
+   {
+    "abs_pt": 125.09,
+    "dy": 125.09,
+    "size": 6.2,
+    "text": "Do not crush or chew. Complete the full "
+   },
+   {
+    "abs_pt": 118.25,
+    "dy": 118.25,
+    "size": 6.2,
+    "text": "tablet twice a day. Swallow the tablet w"
+   },
+   {
+    "abs_pt": 111.41,
+    "dy": 111.41,
+    "size": 6.2,
+    "text": "Always take this medicine exactly as you"
+   },
+   {
+    "abs_pt": 104.47,
+    "dy": 104.47,
+    "size": 6.8,
+    "text": "3. How to take Amoxil"
+   },
+   {
+    "abs_pt": 97.13,
+    "dy": 97.13,
+    "size": 6.2,
+    "text": "antibiotic with a yellowing of the skin "
+   },
+   {
+    "abs_pt": 90.29,
+    "dy": 90.29,
+    "size": 6.2,
+    "text": "any of the other ingredients; or if you "
+   },
+   {
+    "abs_pt": 83.44,
+    "dy": 83.44,
+    "size": 6.2,
+    "text": "Do not take Amoxil if you are allergic t"
+   },
+   {
+    "abs_pt": 76.51,
+    "dy": 76.51,
+    "size": 6.8,
+    "text": "2. What you need to know before you take"
+   },
+   {
+    "abs_pt": 69.16,
+    "dy": 69.16,
+    "size": 6.2,
+    "text": "urinary tract, the skin and soft tissue,"
+   },
+   {
+    "abs_pt": 62.32,
+    "dy": 62.32,
+    "size": 6.2,
+    "text": "in adults and children to treat infectio"
+   },
+   {
+    "abs_pt": 55.48,
+    "dy": 55.48,
+    "size": 6.2,
+    "text": "Amoxil is an antibiotic that works by ki"
+   },
+   {
+    "abs_pt": 48.54,
+    "dy": 48.54,
+    "size": 6.8,
+    "text": "1. What Amoxil is and what it is used fo"
+   },
+   {
+    "abs_pt": 41.2,
+    "dy": 41.2,
+    "size": 6.2,
+    "text": "important information for you."
+   },
+   {
+    "abs_pt": 34.36,
+    "dy": 34.36,
+    "size": 6.2,
+    "text": "Read all of this leaflet carefully befor"
+   },
+   {
+    "abs_pt": 27.18,
+    "dy": 27.18,
+    "size": 7.5,
+    "text": "film-coated tablets"
+   },
+   {
+    "abs_pt": 18.58,
+    "dy": 18.58,
+    "size": 7.5,
+    "text": "Amoxil 625 \u2014 amoxicillin 500 mg and clav"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 10.0,
+    "text": "PACKAGE LEAFLET: INFORMATION FOR THE USE"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 9,
-   "ok": true,
-   "detail": "source has no outline; render adds 9 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "304_package_insert_small_print",
- "source_file": "/scratch/work/p2w/corpus/304_package_insert_small_print.pdf",
- "render_file": "/scratch/work/renders-new/304_package_insert_small_print.pdf"
+ "engine": "73963ce9cfcf57b9",
+ "checks": "410325-1797036731"
 }

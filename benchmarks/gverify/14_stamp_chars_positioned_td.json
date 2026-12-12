@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
- "render": "google",
+ "name": "14_stamp_chars_positioned_td",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T00:57:31",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -12,496 +14,257 @@
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 30,
-   "ok": false
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 16,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 7,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 5,
-   "render": 4,
-   "ok": false
-  },
-  "14_filled_shapes": {
-   "source": 18306,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 51,
-   "render": 49,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 22.6,
-    "worst_dy": 136.1,
-    "med_dx": -0.9,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 49,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 49,
-      "n_out": 38,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 136.07,
-      "worst_over_tolerance": 45.74
-     }
-    ],
+ "displacement": {
+  "med_dy": 22.6,
+  "worst_dy": 136.1,
+  "med_dx": -0.9,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 49,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 49,
     "n_out": 38,
-    "out_runs": [
-     {
-      "abs_pt": 136.07,
-      "dy": 136.07,
-      "size": 8.5,
-      "text": "Pass"
-     },
-     {
-      "abs_pt": 57.65,
-      "dy": 57.65,
-      "size": 8.5,
-      "text": "Pass"
-     },
-     {
-      "abs_pt": 46.07,
-      "dy": 46.07,
-      "size": 8.5,
-      "text": "6"
-     },
-     {
-      "abs_pt": 46.07,
-      "dy": 46.07,
-      "size": 8.5,
-      "text": "Salt spray corrosion"
-     },
-     {
-      "abs_pt": 46.07,
-      "dy": 46.07,
-      "size": 8.5,
-      "text": "96 hours, no red rust"
-     },
-     {
-      "abs_pt": 46.07,
-      "dy": 46.07,
-      "size": 8.5,
-      "text": "No red rust"
-     },
-     {
-      "abs_pt": 43.26,
-      "dy": 43.26,
-      "size": 8.0,
-      "text": "Quality Head"
-     },
-     {
-      "abs_pt": 43.15,
-      "dy": 43.15,
-      "size": 8.5,
-      "text": "For SUNRISE FASTENERS PVT LTD"
-     },
-     {
-      "abs_pt": 43.13,
-      "dy": 43.13,
-      "size": 8.5,
-      "text": "Inspector: K. Suresh Babu, QA Engineer"
-     },
-     {
-      "abs_pt": 43.0,
-      "dy": 43.0,
-      "size": 9.0,
-      "text": "Batch No. SF/HDG/2025/0821   |   Lot siz"
-     },
-     {
-      "abs_pt": 43.0,
-      "dy": 43.0,
-      "size": 9.0,
-      "text": "The above lot is certified as conforming"
-     },
-     {
-      "abs_pt": 39.65,
-      "dy": 39.65,
-      "size": 8.5,
-      "text": "5"
-     },
-     {
-      "abs_pt": 39.65,
-      "dy": 39.65,
-      "size": 8.5,
-      "text": "Thread gauge \u2014 GO / NO-GO"
-     },
-     {
-      "abs_pt": 39.65,
-      "dy": 39.65,
-      "size": 8.5,
-      "text": "IS 4218"
-     },
-     {
-      "abs_pt": 39.65,
-      "dy": 39.65,
-      "size": 8.5,
-      "text": "Accepted"
-     },
-     {
-      "abs_pt": 33.97,
-      "dy": 33.97,
-      "size": 8.5,
-      "text": "4"
-     },
-     {
-      "abs_pt": 33.97,
-      "dy": 33.97,
-      "size": 8.5,
-      "text": "Zinc coating thickness"
-     },
-     {
-      "abs_pt": 33.97,
-      "dy": 33.97,
-      "size": 8.5,
-      "text": "45 microns minimum"
-     },
-     {
-      "abs_pt": 33.97,
-      "dy": 33.97,
-      "size": 8.5,
-      "text": "52 microns"
-     },
-     {
-      "abs_pt": 28.3,
-      "dy": 28.3,
-      "size": 8.5,
-      "text": "3"
-     },
-     {
-      "abs_pt": 28.3,
-      "dy": 28.3,
-      "size": 8.5,
-      "text": "Hardness (HRB)"
-     },
-     {
-      "abs_pt": 28.3,
-      "dy": 28.3,
-      "size": 8.5,
-      "text": "70 to 100"
-     },
-     {
-      "abs_pt": 28.3,
-      "dy": 28.3,
-      "size": 8.5,
-      "text": "84"
-     },
-     {
-      "abs_pt": 22.62,
-      "dy": 22.62,
-      "size": 8.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 22.62,
-      "dy": 22.62,
-      "size": 8.5,
-      "text": "Proof load test"
-     },
-     {
-      "abs_pt": 22.62,
-      "dy": 22.62,
-      "size": 8.5,
-      "text": "8,300 N minimum"
-     },
-     {
-      "abs_pt": 22.62,
-      "dy": 22.62,
-      "size": 8.5,
-      "text": "8,640 N"
-     },
-     {
-      "abs_pt": 16.95,
-      "dy": 16.95,
-      "size": 8.5,
-      "text": "1"
-     },
-     {
-      "abs_pt": 16.95,
-      "dy": 16.95,
-      "size": 8.5,
-      "text": "Chemical composition (C, Mn, Si)"
-     },
-     {
-      "abs_pt": 16.95,
-      "dy": 16.95,
-      "size": 8.5,
-      "text": "IS 1367 Part 3"
-     },
-     {
-      "abs_pt": 16.95,
-      "dy": 16.95,
-      "size": 8.5,
-      "text": "Within limits"
-     },
-     {
-      "abs_pt": 11.0,
-      "dy": 11.0,
-      "size": 8.5,
-      "text": "Sl"
-     },
-     {
-      "abs_pt": 11.0,
-      "dy": 11.0,
-      "size": 8.5,
-      "text": "Test parameter"
-     },
-     {
-      "abs_pt": 11.0,
-      "dy": 11.0,
-      "size": 8.5,
-      "text": "Specification"
-     },
-     {
-      "abs_pt": 11.0,
-      "dy": 11.0,
-      "size": 8.5,
-      "text": "Observed"
-     },
-     {
-      "abs_pt": 11.0,
-      "dy": 11.0,
-      "size": 8.5,
-      "text": "Result"
-     },
-     {
-      "abs_pt": 7.7,
-      "dy": -7.7,
-      "size": 8.5,
-      "text": "Pass"
-     },
-     {
-      "abs_pt": 4.62,
-      "dy": 4.62,
-      "size": 8.5,
-      "text": "Pass"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 136.07,
+    "worst_over_tolerance": 45.74
    }
-  },
-  "23_line_pitch": {
-   "source": 18.0,
-   "render": 23.7,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 3,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 10,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 16,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 96,
-   "ok": false
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.5,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 101841,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 38,
+  "out_runs": [
+   {
+    "abs_pt": 136.07,
+    "dy": 136.07,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 57.65,
+    "dy": 57.65,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 46.07,
+    "dy": 46.07,
+    "size": 8.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 46.07,
+    "dy": 46.07,
+    "size": 8.5,
+    "text": "Salt spray corrosion"
+   },
+   {
+    "abs_pt": 46.07,
+    "dy": 46.07,
+    "size": 8.5,
+    "text": "96 hours, no red rust"
+   },
+   {
+    "abs_pt": 46.07,
+    "dy": 46.07,
+    "size": 8.5,
+    "text": "No red rust"
+   },
+   {
+    "abs_pt": 43.26,
+    "dy": 43.26,
+    "size": 8.0,
+    "text": "Quality Head"
+   },
+   {
+    "abs_pt": 43.15,
+    "dy": 43.15,
+    "size": 8.5,
+    "text": "For SUNRISE FASTENERS PVT LTD"
+   },
+   {
+    "abs_pt": 43.13,
+    "dy": 43.13,
+    "size": 8.5,
+    "text": "Inspector: K. Suresh Babu, QA Engineer"
+   },
+   {
+    "abs_pt": 43.0,
+    "dy": 43.0,
+    "size": 9.0,
+    "text": "Batch No. SF/HDG/2025/0821   |   Lot siz"
+   },
+   {
+    "abs_pt": 43.0,
+    "dy": 43.0,
+    "size": 9.0,
+    "text": "The above lot is certified as conforming"
+   },
+   {
+    "abs_pt": 39.65,
+    "dy": 39.65,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 39.65,
+    "dy": 39.65,
+    "size": 8.5,
+    "text": "Thread gauge \u2014 GO / NO-GO"
+   },
+   {
+    "abs_pt": 39.65,
+    "dy": 39.65,
+    "size": 8.5,
+    "text": "IS 4218"
+   },
+   {
+    "abs_pt": 39.65,
+    "dy": 39.65,
+    "size": 8.5,
+    "text": "Accepted"
+   },
+   {
+    "abs_pt": 33.97,
+    "dy": 33.97,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 33.97,
+    "dy": 33.97,
+    "size": 8.5,
+    "text": "Zinc coating thickness"
+   },
+   {
+    "abs_pt": 33.97,
+    "dy": 33.97,
+    "size": 8.5,
+    "text": "45 microns minimum"
+   },
+   {
+    "abs_pt": 33.97,
+    "dy": 33.97,
+    "size": 8.5,
+    "text": "52 microns"
+   },
+   {
+    "abs_pt": 28.3,
+    "dy": 28.3,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 28.3,
+    "dy": 28.3,
+    "size": 8.5,
+    "text": "Hardness (HRB)"
+   },
+   {
+    "abs_pt": 28.3,
+    "dy": 28.3,
+    "size": 8.5,
+    "text": "70 to 100"
+   },
+   {
+    "abs_pt": 28.3,
+    "dy": 28.3,
+    "size": 8.5,
+    "text": "84"
+   },
+   {
+    "abs_pt": 22.62,
+    "dy": 22.62,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 22.62,
+    "dy": 22.62,
+    "size": 8.5,
+    "text": "Proof load test"
+   },
+   {
+    "abs_pt": 22.62,
+    "dy": 22.62,
+    "size": 8.5,
+    "text": "8,300 N minimum"
+   },
+   {
+    "abs_pt": 22.62,
+    "dy": 22.62,
+    "size": 8.5,
+    "text": "8,640 N"
+   },
+   {
+    "abs_pt": 16.95,
+    "dy": 16.95,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 16.95,
+    "dy": 16.95,
+    "size": 8.5,
+    "text": "Chemical composition (C, Mn, Si)"
+   },
+   {
+    "abs_pt": 16.95,
+    "dy": 16.95,
+    "size": 8.5,
+    "text": "IS 1367 Part 3"
+   },
+   {
+    "abs_pt": 16.95,
+    "dy": 16.95,
+    "size": 8.5,
+    "text": "Within limits"
+   },
+   {
+    "abs_pt": 11.0,
+    "dy": 11.0,
+    "size": 8.5,
+    "text": "Sl"
+   },
+   {
+    "abs_pt": 11.0,
+    "dy": 11.0,
+    "size": 8.5,
+    "text": "Test parameter"
+   },
+   {
+    "abs_pt": 11.0,
+    "dy": 11.0,
+    "size": 8.5,
+    "text": "Specification"
+   },
+   {
+    "abs_pt": 11.0,
+    "dy": 11.0,
+    "size": 8.5,
+    "text": "Observed"
+   },
+   {
+    "abs_pt": 11.0,
+    "dy": 11.0,
+    "size": 8.5,
+    "text": "Result"
+   },
+   {
+    "abs_pt": 7.7,
+    "dy": -7.7,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 4.62,
+    "dy": 4.62,
+    "size": 8.5,
+    "text": "Pass"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 36,
-   "render": 1,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.5,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "14_stamp_chars_positioned_td",
- "source_file": "/scratch/work/p2w/corpus/14_stamp_chars_positioned_td.pdf",
- "render_file": "/scratch/work/renders-new/14_stamp_chars_positioned_td.pdf"
+ "engine": "73963ce9cfcf57b9",
+ "checks": "410325-1797036731"
 }

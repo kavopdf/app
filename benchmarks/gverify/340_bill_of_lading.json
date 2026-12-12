@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
- "render": "google",
+ "name": "340_bill_of_lading",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T01:00:17",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -9,508 +11,269 @@
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 56,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 6,
-   "render": 6,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 8076,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 50,
-   "render": 50,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 73.3,
-    "worst_dy": 82.5,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 50,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 50,
-      "n_out": 48,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 82.55,
-      "worst_over_tolerance": 40.33
-     }
-    ],
+ "displacement": {
+  "med_dy": 73.3,
+  "worst_dy": 82.5,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 50,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 50,
     "n_out": 48,
-    "out_runs": [
-     {
-      "abs_pt": 82.55,
-      "dy": 82.55,
-      "size": 6.0,
-      "text": "As agent only"
-     },
-     {
-      "abs_pt": 81.82,
-      "dy": 81.82,
-      "size": 7.0,
-      "text": "Pune, 18-03-2024"
-     },
-     {
-      "abs_pt": 81.82,
-      "dy": 81.82,
-      "size": 7.0,
-      "text": "Shreeji Logistics Pvt Ltd"
-     },
-     {
-      "abs_pt": 81.82,
-      "dy": 81.82,
-      "size": 7.0,
-      "text": "THREE (3)"
-     },
-     {
-      "abs_pt": 81.06,
-      "dy": 81.06,
-      "size": 7.0,
-      "text": "SHJ/4471/9-12"
-     },
-     {
-      "abs_pt": 81.06,
-      "dy": 81.06,
-      "size": 7.0,
-      "text": "4 pallets"
-     },
-     {
-      "abs_pt": 81.06,
-      "dy": 81.06,
-      "size": 7.0,
-      "text": "Machine parts, non-hazardous"
-     },
-     {
-      "abs_pt": 81.06,
-      "dy": 81.06,
-      "size": 7.0,
-      "text": "2,180.00"
-     },
-     {
-      "abs_pt": 81.06,
-      "dy": 81.06,
-      "size": 7.0,
-      "text": "6.20"
-     },
-     {
-      "abs_pt": 77.64,
-      "dy": 77.64,
-      "size": 5.5,
-      "text": "PLACE AND DATE OF ISSUE"
-     },
-     {
-      "abs_pt": 77.64,
-      "dy": 77.64,
-      "size": 5.5,
-      "text": "SIGNED FOR THE CARRIER"
-     },
-     {
-      "abs_pt": 77.64,
-      "dy": 77.64,
-      "size": 5.5,
-      "text": "NO. OF ORIGINALS"
-     },
-     {
-      "abs_pt": 77.2,
-      "dy": 77.2,
-      "size": 7.0,
-      "text": "SHJ/4471/1-8"
-     },
-     {
-      "abs_pt": 77.2,
-      "dy": 77.2,
-      "size": 7.0,
-      "text": "8 pallets"
-     },
-     {
-      "abs_pt": 77.2,
-      "dy": 77.2,
-      "size": 7.0,
-      "text": "Corrugated cartons, general cargo"
-     },
-     {
-      "abs_pt": 77.2,
-      "dy": 77.2,
-      "size": 7.0,
-      "text": "4,260.00"
-     },
-     {
-      "abs_pt": 77.2,
-      "dy": 77.2,
-      "size": 7.0,
-      "text": "18.40"
-     },
-     {
-      "abs_pt": 76.67,
-      "dy": 76.67,
-      "size": 7.0,
-      "text": "Total: 12 packages  |  6,440.00 kg  |  2"
-     },
-     {
-      "abs_pt": 75.48,
-      "dy": 75.48,
-      "size": 6.5,
-      "text": "SHIPPED on board the vessel named above "
-     },
-     {
-      "abs_pt": 75.06,
-      "dy": 75.06,
-      "size": 6.5,
-      "text": "surrendered duly endorsed in exchange fo"
-     },
-     {
-      "abs_pt": 74.63,
-      "dy": 74.63,
-      "size": 6.5,
-      "text": "pages, whether written, printed or stamp"
-     },
-     {
-      "abs_pt": 73.34,
-      "dy": 73.34,
-      "size": 7.0,
-      "text": "Marks & nos."
-     },
-     {
-      "abs_pt": 73.34,
-      "dy": 73.34,
-      "size": 7.0,
-      "text": "No. of pkgs"
-     },
-     {
-      "abs_pt": 73.34,
-      "dy": 73.34,
-      "size": 7.0,
-      "text": "Description of goods"
-     },
-     {
-      "abs_pt": 73.34,
-      "dy": 73.34,
-      "size": 7.0,
-      "text": "Gross wt (kg)"
-     },
-     {
-      "abs_pt": 73.34,
-      "dy": 73.34,
-      "size": 7.0,
-      "text": "Meas. (cbm)"
-     },
-     {
-      "abs_pt": 30.29,
-      "dy": 30.29,
-      "size": 7.0,
-      "text": "MV SAGAR RATNA / 042E"
-     },
-     {
-      "abs_pt": 30.29,
-      "dy": 30.29,
-      "size": 7.0,
-      "text": "NHAVA SHEVA"
-     },
-     {
-      "abs_pt": 30.29,
-      "dy": 30.29,
-      "size": 7.0,
-      "text": "COLOMBO"
-     },
-     {
-      "abs_pt": 25.87,
-      "dy": 25.87,
-      "size": 5.5,
-      "text": "VESSEL / VOYAGE"
-     },
-     {
-      "abs_pt": 25.87,
-      "dy": 25.87,
-      "size": 5.5,
-      "text": "PORT OF LOADING"
-     },
-     {
-      "abs_pt": 25.87,
-      "dy": 25.87,
-      "size": 5.5,
-      "text": "PORT OF DISCHARGE"
-     },
-     {
-      "abs_pt": 22.17,
-      "dy": 22.17,
-      "size": 7.0,
-      "text": "MERIDIAN CONSULTING PVT LTD"
-     },
-     {
-      "abs_pt": 22.17,
-      "dy": 22.17,
-      "size": 7.0,
-      "text": "SAME AS CONSIGNEE"
-     },
-     {
-      "abs_pt": 21.61,
-      "dy": 21.61,
-      "size": 7.0,
-      "text": "14 Residency Road"
-     },
-     {
-      "abs_pt": 21.17,
-      "dy": 21.17,
-      "size": 7.0,
-      "text": "Bengaluru 560025, India"
-     },
-     {
-      "abs_pt": 21.09,
-      "dy": 21.09,
-      "size": 6.5,
-      "text": "SHJ202400871"
-     },
-     {
-      "abs_pt": 17.75,
-      "dy": 17.75,
-      "size": 5.5,
-      "text": "CONSIGNEE"
-     },
-     {
-      "abs_pt": 17.75,
-      "dy": 17.75,
-      "size": 5.5,
-      "text": "NOTIFY PARTY"
-     },
-     {
-      "abs_pt": 11.77,
-      "dy": 11.77,
-      "size": 7.0,
-      "text": "Pune 410501, India"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 82.55,
+    "worst_over_tolerance": 40.33
    }
-  },
-  "23_line_pitch": {
-   "source": 15.0,
-   "render": 18.5,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 29,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 15,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 56,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 8,
-   "render": 8,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 99,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 604294,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 48,
+  "out_runs": [
+   {
+    "abs_pt": 82.55,
+    "dy": 82.55,
+    "size": 6.0,
+    "text": "As agent only"
+   },
+   {
+    "abs_pt": 81.82,
+    "dy": 81.82,
+    "size": 7.0,
+    "text": "Pune, 18-03-2024"
+   },
+   {
+    "abs_pt": 81.82,
+    "dy": 81.82,
+    "size": 7.0,
+    "text": "Shreeji Logistics Pvt Ltd"
+   },
+   {
+    "abs_pt": 81.82,
+    "dy": 81.82,
+    "size": 7.0,
+    "text": "THREE (3)"
+   },
+   {
+    "abs_pt": 81.06,
+    "dy": 81.06,
+    "size": 7.0,
+    "text": "SHJ/4471/9-12"
+   },
+   {
+    "abs_pt": 81.06,
+    "dy": 81.06,
+    "size": 7.0,
+    "text": "4 pallets"
+   },
+   {
+    "abs_pt": 81.06,
+    "dy": 81.06,
+    "size": 7.0,
+    "text": "Machine parts, non-hazardous"
+   },
+   {
+    "abs_pt": 81.06,
+    "dy": 81.06,
+    "size": 7.0,
+    "text": "2,180.00"
+   },
+   {
+    "abs_pt": 81.06,
+    "dy": 81.06,
+    "size": 7.0,
+    "text": "6.20"
+   },
+   {
+    "abs_pt": 77.64,
+    "dy": 77.64,
+    "size": 5.5,
+    "text": "PLACE AND DATE OF ISSUE"
+   },
+   {
+    "abs_pt": 77.64,
+    "dy": 77.64,
+    "size": 5.5,
+    "text": "SIGNED FOR THE CARRIER"
+   },
+   {
+    "abs_pt": 77.64,
+    "dy": 77.64,
+    "size": 5.5,
+    "text": "NO. OF ORIGINALS"
+   },
+   {
+    "abs_pt": 77.2,
+    "dy": 77.2,
+    "size": 7.0,
+    "text": "SHJ/4471/1-8"
+   },
+   {
+    "abs_pt": 77.2,
+    "dy": 77.2,
+    "size": 7.0,
+    "text": "8 pallets"
+   },
+   {
+    "abs_pt": 77.2,
+    "dy": 77.2,
+    "size": 7.0,
+    "text": "Corrugated cartons, general cargo"
+   },
+   {
+    "abs_pt": 77.2,
+    "dy": 77.2,
+    "size": 7.0,
+    "text": "4,260.00"
+   },
+   {
+    "abs_pt": 77.2,
+    "dy": 77.2,
+    "size": 7.0,
+    "text": "18.40"
+   },
+   {
+    "abs_pt": 76.67,
+    "dy": 76.67,
+    "size": 7.0,
+    "text": "Total: 12 packages  |  6,440.00 kg  |  2"
+   },
+   {
+    "abs_pt": 75.48,
+    "dy": 75.48,
+    "size": 6.5,
+    "text": "SHIPPED on board the vessel named above "
+   },
+   {
+    "abs_pt": 75.06,
+    "dy": 75.06,
+    "size": 6.5,
+    "text": "surrendered duly endorsed in exchange fo"
+   },
+   {
+    "abs_pt": 74.63,
+    "dy": 74.63,
+    "size": 6.5,
+    "text": "pages, whether written, printed or stamp"
+   },
+   {
+    "abs_pt": 73.34,
+    "dy": 73.34,
+    "size": 7.0,
+    "text": "Marks & nos."
+   },
+   {
+    "abs_pt": 73.34,
+    "dy": 73.34,
+    "size": 7.0,
+    "text": "No. of pkgs"
+   },
+   {
+    "abs_pt": 73.34,
+    "dy": 73.34,
+    "size": 7.0,
+    "text": "Description of goods"
+   },
+   {
+    "abs_pt": 73.34,
+    "dy": 73.34,
+    "size": 7.0,
+    "text": "Gross wt (kg)"
+   },
+   {
+    "abs_pt": 73.34,
+    "dy": 73.34,
+    "size": 7.0,
+    "text": "Meas. (cbm)"
+   },
+   {
+    "abs_pt": 30.29,
+    "dy": 30.29,
+    "size": 7.0,
+    "text": "MV SAGAR RATNA / 042E"
+   },
+   {
+    "abs_pt": 30.29,
+    "dy": 30.29,
+    "size": 7.0,
+    "text": "NHAVA SHEVA"
+   },
+   {
+    "abs_pt": 30.29,
+    "dy": 30.29,
+    "size": 7.0,
+    "text": "COLOMBO"
+   },
+   {
+    "abs_pt": 25.87,
+    "dy": 25.87,
+    "size": 5.5,
+    "text": "VESSEL / VOYAGE"
+   },
+   {
+    "abs_pt": 25.87,
+    "dy": 25.87,
+    "size": 5.5,
+    "text": "PORT OF LOADING"
+   },
+   {
+    "abs_pt": 25.87,
+    "dy": 25.87,
+    "size": 5.5,
+    "text": "PORT OF DISCHARGE"
+   },
+   {
+    "abs_pt": 22.17,
+    "dy": 22.17,
+    "size": 7.0,
+    "text": "MERIDIAN CONSULTING PVT LTD"
+   },
+   {
+    "abs_pt": 22.17,
+    "dy": 22.17,
+    "size": 7.0,
+    "text": "SAME AS CONSIGNEE"
+   },
+   {
+    "abs_pt": 21.61,
+    "dy": 21.61,
+    "size": 7.0,
+    "text": "14 Residency Road"
+   },
+   {
+    "abs_pt": 21.17,
+    "dy": 21.17,
+    "size": 7.0,
+    "text": "Bengaluru 560025, India"
+   },
+   {
+    "abs_pt": 21.09,
+    "dy": 21.09,
+    "size": 6.5,
+    "text": "SHJ202400871"
+   },
+   {
+    "abs_pt": 17.75,
+    "dy": 17.75,
+    "size": 5.5,
+    "text": "CONSIGNEE"
+   },
+   {
+    "abs_pt": 17.75,
+    "dy": 17.75,
+    "size": 5.5,
+    "text": "NOTIFY PARTY"
+   },
+   {
+    "abs_pt": 11.77,
+    "dy": 11.77,
+    "size": 7.0,
+    "text": "Pune 410501, India"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 1,
-   "ok": true,
-   "detail": "source has no outline; render adds 1 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 50,
-   "render": 2,
-   "ok": false
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 1,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "340_bill_of_lading",
- "source_file": "/scratch/work/p2w/corpus/340_bill_of_lading.pdf",
- "render_file": "/scratch/work/renders-new/340_bill_of_lading.pdf"
+ "engine": "73963ce9cfcf57b9",
+ "checks": "410325-1797036731"
 }
