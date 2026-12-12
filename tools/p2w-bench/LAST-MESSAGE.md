@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 23:17 → running IST · 25 min**
+**13 Dec 2026 · slot 01:16 → running IST · 45 min**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 11.4 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 13.7 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.01%** — mean 6.71 → 14.64 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -35,14 +35,49 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 23:39 | **reverted** | 0/0 | the body-gap arm's double-counted Google excess made it unable to fire; fixed and it fires, and at 2400 it clears 300_prescription_rx and 341_shipping_manifest through Drive, but it changes 72 of 244 |
-| 23:55 | **reverted** | 0/0 | JUDGED SLACK DOUBLE-COUNT. The BODYGAP arm read pageBudgetTw - (writtenTw + googleExtraTwSeen) AFTER the rewrite had already put Google's excess into writtenTw, so on every rewritten page the slack came out deeply negative and the arm returned. Measured with -Dp2w.debugFlow=1: 300_prescription_rx AU |
-
 ## Why nothing moved, in this run's own words
+
+> Three arms on the page-count class, all measured through Drive over the 20 documents Google refuses,
+> and none of them landed on the engine. Two failed outright. The third cleared four documents and
+> broke two, and breaking two is not a trade this pipeline is allowed to make.
+>
+> **The first arm is refuted by its own arithmetic.** The per-page rewrite writes a rewritten page's
+> flow with `lineRule="auto"` and left its table cells on the hairline; making the cells auto took
+> `cellGrow` from 3308 to 0 on `320_balance_sheet_statutory`, the page's own sum then fitted with 828
+> twips to spare, and Google still answered two pages. A cell's paragraph box cannot shrink a row that
+> `w:trHeight w:hRule="atLeast"` has pinned, and that is the whole of why the line box is the wrong
+> lever on a table page.
+>
+> **The second arm is not a result, it is a lesson about the instrument.** `refresh-google.py` resolves
+> a stem with `GOOGLEDRIVE_FIND_FILE(...) -> fs[0]` and the staging folder is never emptied, so a
+> second upload under the same name is never rendered. Three different engine builds were uploaded
+> under the same 20 names and all three reported 19 / 21 / 4 / 3 / 3 - the first upload. Two constructs
+> came within one line of being recorded as refuted having never been rendered. `gpage.py` is now the
+> tool for this: unique name per arm, export exactly that, delete only its own copies.
+>
+> **The third arm found the defect and then paid for it twice.** On `320_balance_sheet_statutory` the
+> source draws its last body line at 560.3 pt of an 842 pt sheet and its signature band at 746.2 - a
+> 186 pt gap. The engine wrote `w:before="6847"`, 342 pt, because its own flow sum puts the last body
+> line at 404 pt: the table's rows grow in the renderer by `cellGrowTw` (3507 twips) and the model does
+> not know it. LibreOffice clamps a space-before that would overflow the sheet and lays the band at
+> 751, one page. Google does not clamp; it moves the paragraph to sheet 2, and sheet 2 carries three
+> blocks of signature text while sheet 1 has 282 pt of empty paper. That is the refusal, whole.
+> `shaveLastGap` was handed that debt and gave back 199 twips, because the last `w:before` on the page
+> is the gap between the two signature lines, not the gap that places the band.
+>
+> Shaving the gap that places the band cleared four refusals - 320, 341, 360 and 390, all from two
+> pages to one - and made two scored documents worse, `25_signature_block_underscores_txtpos` and
+> `301_lab_report_panel`, one page to two. The mechanism is the squeeze ladder, not the shave: the
+> shave takes the page's sum under budget, which skips the squeeze on a page that was written scaled to
+> fit, and the unscaled page spills. The patch and its numbers are on branch
+> `fixer/page-count-band-gap-13dec`, and the next attempt should scope the shave to the first paragraph
+> after the page's last `</w:tbl>` and re-measure those two documents first.
+>
+> The whole corpus was converted twice, once with HEAD and once with the arm, and `word/document.xml`
+> hashed: 27 of 244 differ and the other 217 are byte-identical, so the two regressions could not hide
+> in a document nobody rendered.
+
+### The run before this one said
 
 > The refusal count did not move because the one arm that can pay this class was unreachable by
 > arithmetic, and once it was reached the only size that clears a page is the size already measured to
@@ -92,9 +127,8 @@
 >
 > Everything is written up in
 > `FINDINGS/BODYGAP-DOUBLE-COUNT-AND-THE-SIZE-THAT-DISPLACES-12DEC-relay.md`.
-
-### The run before this one said
-
+>
+>
 > The refusal count did not move because the one row this run was given - `page-count:390_wide_data_appendix`, the first page-count row with zero attempts - was measured end to end, live through Drive, and the arm its own guidance points at cannot reach it.
 >
 > 1. **What the surplus sheet carries, measured not inferred.** The document was put through Drive
@@ -131,14 +165,16 @@
 > `FINDINGS/PAGECOUNT-390-THE-SURPLUS-SHEET-CARRIES-THE-TWO-FOOTNOTES-12DEC-fixer.md`, including the
 > one arm this leaves - carry the Google cell excess across the page rewrite in a field that `:2181`
 > does not reset - so the next run does not have to find it again.
+>
+> Accounts share 19% of their significant words - a different account (the cut is 50%).
 
-Accounts share 19% of their significant words - a different account (the cut is 50%).
+Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **13.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -153,12 +189,12 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 23:17 → running · 25 min |
+| Slot window | 01:16 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **10.8 min** — from 23:18:46, after `pending.py: reading the pending gate` |
+| Tool beats | 46 |
+| Longest silence | **10.6 min** — from 01:20:20, after `corpus-slice: 1 of 1 converted` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 23 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **23 min of 25 = 89%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -166,10 +202,10 @@ Accounts share 19% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **7 min** | `#######` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `##########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **10 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -190,3 +226,10 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## Which stage
+
+**STAGE A.** Google refused **20** of **244** - not zero, so the only row this run was allowed to
+take is `[page-count]`, and that is the only class it worked. Google is the primary renderer and it
+is the number quoted first: **13** documents pass every check offered, **20** are refused on page
+count, and the LibreOffice proxy agrees with neither in the 50 documents where the two disagree.
