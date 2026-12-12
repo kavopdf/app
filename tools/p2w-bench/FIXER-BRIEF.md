@@ -27,6 +27,25 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **13 DEC — THE AUTO LINE BOX CLEARS NOTHING ON THE ENGINE IN THE TREE. STOP RE-DERIVING IT.**
+>
+> The 12 DEC block below is measured on `fd52b32025558764`, not on the engine in the tree. Both of
+> its arms were re-run on `30b5fab92ee3657c` through Drive over the 20 documents Google refuses
+> today, and BOTH ARE WORSE THAN DOING NOTHING:
+>
+> ```
+> cells follow the page rewrite (code change) : 0 cleared, 5 WORSE, 15 unchanged
+> P2W_PROPS="-Dp2w.lineRule=auto -Dp2w.autoEm=1.18" : 0 cleared, 5 WORSE, 15 unchanged
+>   041122 14 -> 19     Fillable 14 -> 21     59 3 -> 4     newsletter 2 -> 3    newspaper 2 -> 3
+>   320, 363, 390, bus-timetable, price-list-2col, price-list-right, script-devanagari: all still 2.
+> ```
+>
+> Every document the block below calls a win is still refused. Read
+> `FINDINGS/THE-AUTO-LINE-BOX-CLEARS-NOTHING-ON-THIS-ENGINE-13DEC-relay.md` for the full table and
+> for why a cell box cannot move a row that `w:trHeight atLeast` has pinned. **Do not spend an
+> upload on `lineRule=auto` at any `autoEm` until that file is superseded by a measurement on a
+> later engine.**
+
 > **12 DEC 02:55 — THE PROVEN CONSTRUCT WAS RUN ON ALL 23 REFUSALS THROUGH DRIVE AND IT IS NOT A
 > CORPUS-WIDE FIX. READ `FINDINGS/AUTO-LINE-BOX-CLEARS-10-OF-23-AND-REGRESSES-3-12DEC-ExplA-01-fixer.md`
 > BEFORE SPENDING A SINGLE UPLOAD ON THIS CLASS.**
