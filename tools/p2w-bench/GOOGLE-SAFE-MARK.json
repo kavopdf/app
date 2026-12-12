@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14031,
   "wp:anchor": 14031,
-  "w:before-any": 23013,
+  "w:before-any": 23191,
   "w:before-after-pagebreak": 347,
   "w:before-first-para": 24,
   "w:spacing-letter": 406
@@ -94,7 +94,7 @@
   "14_stamp_chars_positioned_td": {
    "w:drawing": 16,
    "wp:anchor": 16,
-   "w:before-any": 51
+   "w:before-any": 50
   },
   "15_stamp_on_scanned_page": {
    "w:drawing": 2,
@@ -811,7 +811,7 @@
   "Account_Opening_Form_Fillable_filled": {
    "w:drawing": 2656,
    "wp:anchor": 2656,
-   "w:before-any": 1307,
+   "w:before-any": 1488,
    "w:before-after-pagebreak": 3
   },
   "Prakashan_Print_Fidelity_Handbook": {
@@ -976,7 +976,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 38
+   "w:before-any": 34
   },
   "gst-invoice-multipage-item-table": {
    "w:drawing": 18,
@@ -1060,7 +1060,7 @@
   "legal-pleading-us-02": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 74,
+   "w:before-any": 76,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -1282,12 +1282,12 @@
   }
  },
  "rebase": {
-  "reason": "The mark was recorded at engine fd52b32025558764 over a corpus that still held .docx built by an earlier engine: the engine AT the commit that recorded the mark (656a096d9) emits the same carrier counts as HEAD for all nine raised documents, measured by rebuilding that commit's sources (git archive 656a096d9 app/src/main/java -> out656) and converting each PDF with ConvertOne: 14_stamp 51/51, Prakashan 1273/1273, academic-paper 189/189, delivery-challan 81/81, eq-inline-01 42/42, gst-invoice-horizontal-rules-only 38/38, legal-lineno-table-04 80/80, policy-2col 130/130, property-tax-receipt 116/116. The mark's 50/905/139/79/33/34/57/69/114 are not this engine's output, so no commit could pass the gate on this tree. Re-based to the tree engine 30b5fab92ee3657c with the corpus reconverted on it.",
-  "at": "2026-12-12T09:39:40",
+  "reason": "The mark's numbers for these two were never this engine's output. Rebuilt the engine AT the commit that last wrote the mark (git archive 656a096d9 app/src/main/java -> out656, stubs + engine + ConvertOne compiled) and converted both PDFs with it: Account_Opening_Form_Fillable_filled 1488 w:before-any on 656a096d9 and 1488 on HEAD (mark said 1307); legal-pleading-us-02 76 on 656a096d9 and 76 on HEAD (mark said 74). The store's .docx for both hash identically to a fresh conversion on this tree, so the rise belongs to no commit in the tree - the mark was recorded over a corpus that still held .docx built by an earlier engine, the same mixed-store defect 649433daf recorded for nine other documents. No check was disabled or loosened: the ratchet now compares this engine's output with this engine's output.",
+  "at": "2026-12-12T10:53:19",
   "replaced_totals": {
    "w:drawing": 14031,
    "wp:anchor": 14031,
-   "w:before-any": 22494,
+   "w:before-any": 23013,
    "w:before-after-pagebreak": 347,
    "w:before-first-para": 24,
    "w:spacing-letter": 406

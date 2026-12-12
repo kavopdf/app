@@ -14812,3 +14812,22 @@
 {"t": 1797068589.9483573, "ist": "15:13:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797068589.9726882, "ist": "15:13:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797068592.900796, "ist": "15:13:12", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797071409.4749155, "ist": "16:00:09", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797071409.5176995, "ist": "16:00:09", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797071409.54103, "ist": "16:00:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797071466.7505064, "ist": "16:01:06", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797071486.2029536, "ist": "16:01:26", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797071496.6541262, "ist": "16:01:36", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797071506.6976998, "ist": "16:01:46", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797071510.2866118, "ist": "16:01:50", "ev": "beat", "d": "corpus-slice: 10 of 188 converted"}
+{"t": 1797071520.9226997, "ist": "16:02:00", "ev": "beat", "d": "corpus-slice: 20 of 188 converted"}
+{"t": 1797071530.617914, "ist": "16:02:10", "ev": "beat", "d": "corpus-slice: 30 of 188 converted"}
+{"t": 1797071722.023975, "ist": "16:05:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797071725.1040897, "ist": "16:05:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797071728.4408662, "ist": "16:05:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797071731.3079314, "ist": "16:05:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797071734.2070816, "ist": "16:05:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797072660.8148773, "ist": "16:21:00", "ev": "beat", "d": "stage A: measured pitchinline dead (LO 1 worse, 0 better); now testing the unpaid-cell-growth budget on rewritten table pages"}
+{"t": 1797072705.9792783, "ist": "16:21:45", "ev": "beat", "d": "corpus-slice: 10 of 91 converted"}
+{"t": 1797072716.5946448, "ist": "16:21:56", "ev": "beat", "d": "corpus-slice: 20 of 91 converted"}
+{"t": 1797072725.5987253, "ist": "16:22:05", "ev": "beat", "d": "corpus-slice: 2 of 2 converted"}
