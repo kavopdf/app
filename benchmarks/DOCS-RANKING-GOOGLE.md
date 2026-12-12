@@ -6,10 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     208
-    not scored (page count)  22
-    on another engine        1   <- their verdict is not this engine's
-    engine                   fd52b32025558764
+    failing at least one     210
+    not scored (page count)  21
+    engine                   73963ce9cfcf57b9
 
 ## Distance to clean
 
@@ -18,8 +17,8 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 32 |
-| 2 | 38 |
-| 3 | 54 |
+| 2 | 39 |
+| 3 | 55 |
 | 4 | 20 |
 | 5 | 23 |
 | 6 | 10 |
@@ -72,6 +71,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `29_dot_leaders_txtpos` | **2** | `18_displacement`, `23_line_pitch` |
 | `303_discharge_summary` | **2** | `18_displacement`, `23_line_pitch` |
 | `304_package_insert_small_print` | **2** | `18_displacement`, `23_line_pitch` |
+| `325_demat_holdings_statement` | **2** | `18_displacement`, `23_line_pitch` |
 | `334_patent_document` | **2** | `18_displacement`, `59_shape_anchor` |
 | `342_packing_list` | **2** | `18_displacement`, `23_line_pitch` |
 | `34_monospace_document` | **2** | `18_displacement`, `23_line_pitch` |
@@ -112,6 +112,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `306_clinical_protocol_synopsis` | **3** | `18_displacement`, `23_line_pitch`, `25_invisible_text` |
 | `30_mixed_font_sizes_one_baseline_txtpos` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
 | `317_rti_response` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
+| `333_datasheet_spec_tables` | **3** | `18_displacement`, `23_line_pitch`, `66_table_cell_width` |
 | `33_sans_nondefault_body` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
 | `350_question_paper` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
 | `351_omr_answer_sheet` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
@@ -159,10 +160,9 @@ A document with one check left is finished outright by one class fix. This is th
 | `table-of-contents-dot-leaders` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
 | `very-long-single-column-table` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
-| `325_demat_holdings_statement` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `47_margins` |
+| `324_loan_amortisation_schedule` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer` |
 | `326_itr_computation` | **4** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge`, `63_table_rows` |
 | `332_bom_on_drawing` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `60_text_column_right_edge` |
-| `333_datasheet_spec_tables` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `66_table_cell_width` |
 | `340_bill_of_lading` | **4** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `343_air_waybill` | **4** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `365_recipe_card` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `60_text_column_right_edge` |
@@ -175,6 +175,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `bank-statement-5-pages` | **4** | `18_displacement`, `25_invisible_text`, `44_header_footer`, `59_shape_anchor` |
 | `gst-invoice-multipage-item-table` | **4** | `18_displacement`, `25_invisible_text`, `44_header_footer`, `59_shape_anchor` |
 | `gst-invoice-with-qr-code` | **4** | `18_displacement`, `26_text_overlap`, `59_shape_anchor`, `66_table_cell_width` |
+| `payslip-label-left-amount-right` | **4** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `53_embedded_faces` |
 | `product-catalogue-code-left-price-right` | **4** | `18_displacement`, `23_line_pitch`, `26_text_overlap`, `47_margins` |
 | `property-tax-receipt` | **4** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `59_shape_anchor` |
 | `salary-slip-corporate` | **4** | `17_matched_runs`, `18_displacement`, `47_margins`, `53_embedded_faces` |
@@ -183,7 +184,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `311_fir_police_form` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `60_text_column_right_edge` |
 | `312_affidavit_stamp_paper` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `60_text_column_right_edge` |
 | `314_tender_rfp_boq` | **5** | `18_displacement`, `23_line_pitch`, `42_justification_edges`, `60_text_column_right_edge`, `63_table_rows` |
-| `324_loan_amortisation_schedule` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `44_header_footer`, `61_blank_not_filled` |
 | `335_msds_safety_data_sheet` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `344_customs_declaration` | **5** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
 | `352_certificate_ornate_border` | **5** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy` |
@@ -191,6 +191,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `380_runbook_terminal_output` | **5** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `47_margins`, `59_shape_anchor` |
 | `38_faux_bold_italic_synthesised` | **5** | `04_chars_missing`, `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `39_small_caps_letter_spacing` | **5** | `18_displacement`, `25_invisible_text`, `26_text_overlap`, `43_within_10pt_x`, `47_margins` |
+| `406_passport_mrz_page` | **5** | `18_displacement`, `23_line_pitch`, `26_text_overlap`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `40_devanagari_shaping_font` | **5** | `17_matched_runs`, `18_displacement`, `23_line_pitch`, `38_list_markers`, `47_margins` |
 | `60_page_border` | **5** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `75_merged_header_cell_three_columns` | **5** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `64_table_span_across`, `65_table_span_down` |
@@ -276,7 +277,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `363_warranty_card` |
 | `390_wide_data_appendix` |
 | `401_trifold_brochure` |
-| `406_passport_mrz_page` |
 | `59_landscape_mixed_portrait` |
 | `77_arabic_rtl_document` |
 | `Account_Opening_Form_Fillable_filled` |
@@ -289,10 +289,4 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `price-list-2col-dense-right-aligned` |
 | `price-list-right-aligned-amounts` |
 | `script-devanagari-heavy-08` |
-
-## On another engine — do not read as this engine's
-
-| document | engine |
-|---|---|
-| `payslip-label-left-amount-right` | `73963ce9cfcf57b9` |
 

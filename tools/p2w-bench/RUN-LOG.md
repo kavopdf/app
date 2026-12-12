@@ -1,33 +1,3 @@
-| 08 Dec 16:08 | baseline | slot claimed - baseline running |
-| 08 Dec 16:18 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 16:21 | fixer | slot claimed - fixer running |
-| 08 Dec 16:54 | fixer | attempt 00_page_count -> kept (92/243 moved) |
-| 08 Dec 16:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 17:15 | fixer | slot claimed - fixer running |
-| 08 Dec 17:47 | fixer | attempt 35_four_typefaces_one_page -> reverted (0/1 moved) |
-| 08 Dec 17:48 | fixer | attempt 33_sans_nondefault_body -> reverted (1/1 moved) |
-| 08 Dec 17:48 | fixer | attempt 10_stamp_as_image -> reverted (1/1 moved) |
-| 08 Dec 17:51 | classifier | slot claimed - classifier running |
-| 08 Dec 18:09 | baseline | slot claimed - baseline running |
-| 08 Dec 18:23 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 19:04 | fixer | attempt 35_four_typefaces_one_page -> reverted (11/? moved) |
-| 08 Dec 19:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 19:04 | baseline | slot claimed - baseline running |
-| 08 Dec 19:16 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 19:17 | fixer | slot claimed - fixer running |
-| 08 Dec 20:09 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 19:54 | fixer | slot claimed - fixer running |
-| 08 Dec 20:12 | fixer | attempt 00_page_count -> error (0/? moved) |
-| 08 Dec 20:13 | fixer | attempt 00_page_count -> error (0/? moved) |
-| 08 Dec 20:13 | fixer | attempt 00_page_count -> error (0/? moved) |
-| 08 Dec 20:13 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 20:21 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 20:21 | fixer | slot claimed - fixer running |
-| 08 Dec 21:15 | fixer | attempt 18_displacement -> kept (1/243 moved) |
-| 08 Dec 21:17 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 20:54 | fixer | slot claimed - fixer running |
-| 08 Dec 22:22 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 08 Dec 23:03 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 23:11 | fixer | slot claimed - fixer running |
 | 08 Dec 23:17 | fixer | attempt 10_stamp_as_image -> reverted (0/243 moved) |
 | 08 Dec 23:18 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -228,3 +198,4 @@
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
+| 12 Dec 07:50 | classifier | slot claimed - classifier running |
