@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 06:32 → running IST · 7 min**
+**12 Dec 2026 · slot 06:32 → running IST · 8 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - charter: FIXER-BRIEF says: today       0 clean of 1 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 223 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -50,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -119,7 +121,7 @@
 
 | | |
 |:--|:--|
-| Measured | **15 min ago** |
+| Measured | **16 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -134,7 +136,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:32 → running · 7 min |
+| Slot window | 06:32 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 65 |
 | Longest silence | **2.4 min** — from 06:33:20, after `pending.py: reading the pending gate` |
