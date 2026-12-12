@@ -86,6 +86,15 @@ outcome is the same: **the reserve is the right size, the shave is the wrong sub
   the body — `shaveLastGap()` (the last paragraph's own absolute gap), or by writing the reserve as
   a smaller `w:pgMar/@w:bottom` on the rewritten page so the flow is not re-laid at all. The number
   to hit is 2400 tw on `300_prescription_rx`; anything below it is measured to stay at 2 pages.
+* **Tried second, and it returns 0 — do not rebuild it blind:** paying the reserve through
+  `shaveLastGap(pg, wantLast)` on the same page pays **nothing**. Instrumented at
+  `-Dp2w.debugFlow=1`: `autoRewrote=true extra=2751 fitReserve=96 written=16664 budget=16836`, so
+  `wantLast = 16664 − (16836 − 2751) = 2579`, and `shaveLastGap` returned **0**. The reason is that
+  it reads the **last** `w:before` on the page (`DocxWriter.java:966-978`) and this page's last
+  paragraph is the trailing shape-carrier — `<w:p>` with `w:before="0" w:line="1" w:lineRule="exact"`
+  — so `val == 0` and it exits. The footer's real gap (1371 tw = 68.6 pt) is the **last non-zero**
+  `w:before`, one paragraph earlier. Any next attempt has to say which gap it means; the helper's
+  "last gap" is not the footer on a page that ends with a carrier paragraph.
 * The 21 Google refusals, measured 12 Dec 00:42–01:01 on `73963ce9cfcf57b9`, are 18 documents of
   `source=1 → Google=2` plus `59_landscape_mixed_portrait` (2→3), `041122-Account_Opening_Form`
   (9→12), `Account_Opening_Form_Fillable_filled` (9→12) and `Prakashan_Print_Fidelity_Handbook`
