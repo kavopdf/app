@@ -2179,7 +2179,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2197,9 +2197,33 @@
     "engine": "30b5fab92ee3657c",
     "outcome": "reverted",
     "reason": "Scoped auto box (AUTO_LINE_EM_HI=1.45 taken only out of a paragraph whose own leading pays it, never flooring): 185 docs rendered through Drive, the same 2 correct and 12 documents that were right one page more. 370_offer_letter's XML shows the mechanism is not the floor but the rewrite-abandon guard: a legitimately shorter auto page reads as 'paid nothing' and the exact bytes are restored, so Google lays 1.18 em per line again. Refuted; the guard is the next target, not the box."
+   },
+   {
+    "at": "2026-12-13 03:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "lead",
+    "reason": "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either render",
+    "total": 244
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-12T15:35Z",
+  "last_engine": "5093a3f7c",
+  "last_moved": 2,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
+  "reasons": [
+   "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md"
+  ],
   "state": "open"
  },
  "page-count:370_offer_letter": {
