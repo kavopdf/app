@@ -1,28 +1,46 @@
-# Health report - 2026-12-12
+# Watchdog - 12 Dec 2026
 
-Nothing is stopped. All five stages are done, moving or superseded, and the oldest age is under its stage threshold.
+**Yes, the pipeline is moving.** No stage is stopped. The Google measurement is complete, the matrix is complete, and the fixer is working. Two counters have not moved, and that is written into BLOCKERS.md with the fixer's attempt count beside it.
 
-## Stages (health.py)
+## Stages
 
-- measure-google - done, 244 of 244, age 2.3 h
-- matrix - done, 244 of 244, age 2.7 h
-- classify - superseded, age 1.3 h
-- fix - moving, 1 attempt(s) in 3 h, age 2.4 h
-- txt - moving, 233 clean, 11 failing, age 2.6 h
+| stage | state | progress | age |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 0.4 h |
+| matrix | done | 244 of 244 | 0.2 h |
+| classify | superseded | - | 0.3 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 233 clean, 11 failing | 5.7 h |
 
-## Trend (progress.py)
+## The trend row
 
-Today's row: google clean 13, google measured 223, docx open 157, txt failing 11. Against 2026-12-11: docx open 157 -> 157 no change, txt failing 11 -> 11 no change, google 221 -> 223, google clean 13 -> 13 no change.
+Today's row already existed and its google count was one behind the live table, so it was amended rather than appended. No past row was touched, and the amended row is committed.
 
-I amended today's row because it had been written with the values shifted by one column. No past row was touched.
+| change | from | to |
+|---|---|---|
+| docx open | 157 | 157 no change |
+| txt failing | 11 | 11 no change |
+| google | 221 | 224 |
+| google clean | 13 | 13 no change |
 
-## Round (round.py --phase)
+The round phase, read from round.py, is fix.
 
-Round 1 of 3, phase fix, with classes still open, so the fixer is the stage that owns the work.
+## What was acted on, and what was not
 
-## What I did
+round.py --reopen was run and refused - the phase is fix, not done, so there is nothing to reopen. A refusal is not evidence and nothing was changed by it.
 
-- No cron was recreated, paused or resumed, and no id changed. This run has no cron tool, so a paused or zombie cron cannot be moved by automation here; the call I would have made is cron(action="list"), read against the ids in HEALTH-BRIEF, then pause and resume on a stale one. This is written into BLOCKERS.md as a missing tool, not as a decision for a person.
-- Did not reopen a round: the phase is fix, not done, so there is nothing to reopen.
-- Did not force-release the fixer slot: status.py shows the run's claim is fresh and the fixer pushed its claim commit minutes ago, so the slot is held by a live run, not a dead one.
-- BLOCKERS.md carries the flat trend with the fixer's attempt count beside it, and the evidence that would overturn my decision to keep the fixer working.
+The fix slot was not released. The claim at 06:24:30Z is younger than the first-evidence window this pipeline measured at 00:57Z, so forcing the slot would have thrown away a live fixer's work. The last beat on the slot belongs to the previous run, which released before this claim.
+
+The .txt table is older than the engine's newest commit at 05:53Z, so that row is not current. The baseline run claimed the slot at 06:36:45Z and its own brief orders it to restamp that table. No duplicate measurement was run to watch it happen.
+
+## Cron level
+
+This run has no cron tool, so a paused or zombie cron cannot be moved by automation from here, and the platform steps could not run. The exact calls it would have made are recorded in BLOCKERS.md. Nothing visible to this run is stopped at the cron level, and both fixer crons - the fixer and the relay that share one slot - were left in place.
+
+## The counters that did not move
+
+docx open and txt failing are unchanged from the previous row while the fixer recorded 2 attempt(s) in the last 3 h. The attempts are page-count work in Google: the one kept at 05:53Z took a document from 2 pages to 1. The 11 .txt failures are a different set - two fillable forms, a handbook, two equation documents, one pleading and five Indic-script documents - and google clean has not moved.
+
+## The decision, taken rather than deferred
+
+No stage is stopped and work landed within the hour, so nothing is parked and no approach is declared wrong on this evidence. What would overturn that: after the restamp, the .txt row still reading 11 failing while no attempt touches a .txt check in the next slot window - then the .txt class is not being worked at all and needs a park-or-reassign decision, with the five Indic-script documents named as its evidence.
