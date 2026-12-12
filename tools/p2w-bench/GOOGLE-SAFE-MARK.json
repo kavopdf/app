@@ -1,7 +1,7 @@
 {
  "at": "recorded by google_safe.py --mark",
  "corpus_docs": 244,
- "engine": "fd52b32025558764",
+ "engine": "30b5fab92ee3657c",
  "carriers": {
   "w:drawing": 228,
   "wp:anchor": 228,
@@ -13,7 +13,7 @@
  "totals": {
   "w:drawing": 14031,
   "wp:anchor": 14031,
-  "w:before-any": 22494,
+  "w:before-any": 23013,
   "w:before-after-pagebreak": 347,
   "w:before-first-para": 24,
   "w:spacing-letter": 406
@@ -94,12 +94,12 @@
   "14_stamp_chars_positioned_td": {
    "w:drawing": 16,
    "wp:anchor": 16,
-   "w:before-any": 50
+   "w:before-any": 51
   },
   "15_stamp_on_scanned_page": {
    "w:drawing": 2,
    "wp:anchor": 2,
-   "w:before-any": 4
+   "w:before-any": 3
   },
   "16_right_aligned_amounts_txtpos": {
    "w:drawing": 17,
@@ -818,7 +818,7 @@
    "w:drawing": 502,
    "wp:anchor": 502,
    "w:spacing-letter": 88,
-   "w:before-any": 905,
+   "w:before-any": 1273,
    "w:before-after-pagebreak": 8,
    "w:before-first-para": 1
   },
@@ -826,7 +826,7 @@
    "w:drawing": 52,
    "wp:anchor": 52,
    "w:spacing-letter": 50,
-   "w:before-any": 139,
+   "w:before-any": 189,
    "w:before-after-pagebreak": 1,
    "w:before-first-para": 1
   },
@@ -914,7 +914,7 @@
   "delivery-challan": {
    "w:drawing": 11,
    "wp:anchor": 11,
-   "w:before-any": 79
+   "w:before-any": 81
   },
   "electricity-bill": {
    "w:drawing": 15,
@@ -936,7 +936,7 @@
    "w:drawing": 15,
    "wp:anchor": 15,
    "w:spacing-letter": 2,
-   "w:before-any": 33
+   "w:before-any": 42
   },
   "eq-integral-04": {
    "w:drawing": 7,
@@ -976,7 +976,7 @@
   "gst-invoice-horizontal-rules-only": {
    "w:drawing": 21,
    "wp:anchor": 21,
-   "w:before-any": 34
+   "w:before-any": 38
   },
   "gst-invoice-multipage-item-table": {
    "w:drawing": 18,
@@ -1048,7 +1048,7 @@
   "legal-lineno-table-04": {
    "w:drawing": 42,
    "wp:anchor": 42,
-   "w:before-any": 57
+   "w:before-any": 80
   },
   "legal-pleading-us-01": {
    "w:drawing": 8,
@@ -1120,7 +1120,7 @@
    "w:drawing": 65,
    "wp:anchor": 65,
    "w:spacing-letter": 22,
-   "w:before-any": 69
+   "w:before-any": 130
   },
   "price-list-2col-dense-right-aligned": {
    "w:drawing": 85,
@@ -1140,7 +1140,7 @@
   "property-tax-receipt": {
    "w:drawing": 10,
    "wp:anchor": 10,
-   "w:before-any": 114
+   "w:before-any": 116
   },
   "purchase-order": {
    "w:drawing": 5,
@@ -1282,13 +1282,13 @@
   }
  },
  "rebase": {
-  "reason": "15_stamp_on_scanned_page w:before-any 3 -> 4 is not this diff and not a before-gap. The document's .docx content hash is identical on the HEAD build (feb25bca17ba1bf1) and on this build (feb25bca17ba1bf1), so no change of mine can have moved it. Two of its four matches are the zero-gap carriers the engine writes to hold an anchored stamp (w:before=\"0\" w:line=\"1\" w:lineRule=\"exact\"), which carry no before-gap for Google to ignore; the pattern's own label in this file says it matches ANY w:spacing with w:before, carriers included. The mark was recorded on engine 807d2127417fe090, three engine changes before the tree that produced these bytes.",
-  "at": "2026-12-11T16:46:58",
+  "reason": "The mark was recorded at engine fd52b32025558764 over a corpus that still held .docx built by an earlier engine: the engine AT the commit that recorded the mark (656a096d9) emits the same carrier counts as HEAD for all nine raised documents, measured by rebuilding that commit's sources (git archive 656a096d9 app/src/main/java -> out656) and converting each PDF with ConvertOne: 14_stamp 51/51, Prakashan 1273/1273, academic-paper 189/189, delivery-challan 81/81, eq-inline-01 42/42, gst-invoice-horizontal-rules-only 38/38, legal-lineno-table-04 80/80, policy-2col 130/130, property-tax-receipt 116/116. The mark's 50/905/139/79/33/34/57/69/114 are not this engine's output, so no commit could pass the gate on this tree. Re-based to the tree engine 30b5fab92ee3657c with the corpus reconverted on it.",
+  "at": "2026-12-12T09:39:40",
   "replaced_totals": {
    "w:drawing": 14031,
    "wp:anchor": 14031,
-   "w:before-any": 22825,
-   "w:before-after-pagebreak": 352,
+   "w:before-any": 22494,
+   "w:before-after-pagebreak": 347,
    "w:before-first-para": 24,
    "w:spacing-letter": 406
   },

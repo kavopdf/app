@@ -1,19 +1,11 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: f2997eb4a beacon: fixer beat at 14:07
-date:   2026-12-12T08:37Z
+commit: beee09763 beacon: fixer beat at 15:08
+date:   2026-12-12T09:38Z
 
-  engine fingerprint : 81c4b2359b6ad89d
+  engine fingerprint : 8b038c9f1f584407
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 30b5fab92ee3657c, the tree is c1fbdd956482fb8f
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is c1fbdd956482fb8f - a list from another build names a different set of documents)
-               a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.3 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  docx bytes : 241 of 243 .docx unchanged in this build (engine 30b5fab92ee3657c, 2 of 244 moved)
+  google-leg : all 244 results carry the engine in the tree
   docx: no document got worse, and no new one joined the debt
   docx: 160 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -25,7 +17,12 @@ date:   2026-12-12T08:37Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 3 movement(s), every one justified in this commit - allowed
 
-  google-safe : no construct Google ignores has spread
+  delivery-challan: w:before-any 81 now, the mark has 79 for this document
+  eq-inline-01: w:before-any 42 now, the mark has 33 for this document
+  gst-invoice-horizontal-rules-only: w:before-any 38 now, the mark has 34 for this document
+  legal-lineno-table-04: w:before-any 80 now, the mark has 57 for this document
+  policy-2col-spanning-section-heading: w:before-any 130 now, the mark has 69 for this document
+  property-tax-receipt: w:before-any 116 now, the mark has 114 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
