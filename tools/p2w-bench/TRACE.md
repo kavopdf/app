@@ -6,20 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 10 Dec 23:31 | fixer | build-engine | started |
-| 10 Dec 23:31 | fixer | build-engine | engine built in 7s |
-| 10 Dec 23:33 | fixer | build-engine | started |
-| 10 Dec 23:33 | fixer | build-engine | engine built in 7s |
-| 10 Dec 23:34 | fixer | build-engine | started |
-| 10 Dec 23:35 | fixer | build-engine | engine built in 7s |
-| 10 Dec 23:36 | fixer | build-engine | started |
-| 10 Dec 23:36 | fixer | build-engine | engine built in 8s |
-| 11 Dec 00:17 | fixer | build-engine | started |
-| 11 Dec 00:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 11 Dec 00:22 | fixer | build-engine | started |
-| 11 Dec 00:22 | fixer | build-engine | engine unchanged, compile skipped |
-| 11 Dec 00:26 | fixer | build-engine | started |
-| 11 Dec 00:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 11 Dec 00:41 | fixer | build-engine | started |
 | 11 Dec 00:41 | fixer | build-engine | engine built in 7s |
 | 11 Dec 01:02 | fixer | claim | fixer claimed the slot |
@@ -406,3 +392,17 @@
 | 12 Dec 07:50 | classifier | claim | classifier claimed the slot |
 | 12 Dec 08:56 | fixer | claim | fixer claimed the slot |
 | 12 Dec 08:56 | fixer | stale-claim | fixer slot was stale (98 min) - the previous run ended without releasing it |
+| 12 Dec 09:24 | fixer | build-engine | started |
+| 12 Dec 09:24 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 09:29 | fixer | build-engine | started |
+| 12 Dec 09:29 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 09:34 | fixer | build-engine | started |
+| 12 Dec 09:34 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 09:39 | fixer | build-engine | started |
+| 12 Dec 09:39 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 09:43 | fixer | build-engine | started |
+| 12 Dec 09:43 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 09:48 | fixer | build-engine | started |
+| 12 Dec 09:48 | fixer | build-engine | engine unchanged, compile skipped |
+| 12 Dec 09:53 | fixer | build-engine | started |
+| 12 Dec 09:53 | fixer | build-engine | engine unchanged, compile skipped |
