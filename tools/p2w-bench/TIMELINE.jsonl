@@ -15381,3 +15381,4 @@
 {"t": 1797087136.6384928, "ist": "20:22:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797087143.5934532, "ist": "20:22:23", "ev": "beat", "d": "relay claimed stale slot (prev claim 19:36, zero beats); Stage A: page-count rows, Google refused 20"}
 {"t": 1797088724.777838, "ist": "20:48:44", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797088772.56497, "ist": "20:49:32", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
