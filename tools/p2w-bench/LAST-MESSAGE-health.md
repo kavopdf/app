@@ -1,49 +1,28 @@
-**The pipeline is moving. Nothing is stopped, and nothing was moved this pass.**
+# Health report - 2026-12-12
 
-## Stages, from health.py
+Nothing is stopped. All five stages are done, moving or superseded, and the oldest age is under its stage threshold.
 
-| stage | state | progress | age |
-| --- | --- | --- | --- |
-| measure-google | done | 244 of 244 | 3.4 h |
-| matrix | done | 244 of 244 | 4.6 h |
-| classify | superseded | - | 2.6 h |
-| fix | moving | 1 attempt in 3 h | 0.8 h |
-| txt | moving | 233 clean, 11 failing | 11.7 h |
+## Stages (health.py)
 
-health.py --stalled prints "nothing is stopped" and exits 0. The .txt row at 11.7 h is inside its own
-12 h threshold, so it is slow, not stopped.
+- measure-google - done, 244 of 244, age 2.3 h
+- matrix - done, 244 of 244, age 2.7 h
+- classify - superseded, age 1.3 h
+- fix - moving, 1 attempt(s) in 3 h, age 2.4 h
+- txt - moving, 233 clean, 11 failing, age 2.6 h
 
-## Trend, from progress.py
+## Trend (progress.py)
 
-Today already has a row (2026-12-11), so nothing was appended and there was nothing to commit.
+Today's row: google clean 13, google measured 223, docx open 157, txt failing 11. Against 2026-12-11: docx open 157 -> 157 no change, txt failing 11 -> 11 no change, google 221 -> 223, google clean 13 -> 13 no change.
 
-| measure | previous | today |
-| --- | --- | --- |
-| docx open | 155 | 157 |
-| txt failing | 11 | 11 |
-| google | 222 | 221 |
-| google clean | 13 | 13 |
+I amended today's row because it had been written with the values shifted by one column. No past row was touched.
 
-docx open moved by 2. txt failing did not move, for a sixth consecutive dated row.
+## Round (round.py --phase)
 
-## Round, from round.py --phase
+Round 1 of 3, phase fix, with classes still open, so the fixer is the stage that owns the work.
 
-round 1 of 3, phase fix. The classes are still open and the fixer runs until none is.
+## What I did
 
-## What I acted on
-
-Nothing was released. status.py reads WORKING with a beacon 3 min old and 1 attempt, 0 kept, so the fix
-slot is held by a live run and round.py --release-fixer --force was not run.
-
-Nothing was reopened. The phase is fix, not done, so round.py --reopen would refuse.
-
-The flat .txt row was re-verified rather than inherited: gverify.py --report on the engine in the tree
-still records page-count refusals, so OWNERSHIP's order keeps the fixer on the page-count row and that
-class cannot be taken yet. The decision recorded at the previous pass stands, the class is not parked,
-and the evidence and what would overturn it are in BLOCKERS.md.
-
-## Missing tool
-
-This run has no cron tool. No cron was listed, paused, resumed, deleted or created, and a paused or
-zombie cron cannot be moved by automation from here. The exact calls it would have made are written in
-BLOCKERS.md. Both fixer crons - the hourly fixer and its relay, which share one slot - were left in place.
+- No cron was recreated, paused or resumed, and no id changed. This run has no cron tool, so a paused or zombie cron cannot be moved by automation here; the call I would have made is cron(action="list"), read against the ids in HEALTH-BRIEF, then pause and resume on a stale one. This is written into BLOCKERS.md as a missing tool, not as a decision for a person.
+- Did not reopen a round: the phase is fix, not done, so there is nothing to reopen.
+- Did not force-release the fixer slot: status.py shows the run's claim is fresh and the fixer pushed its claim commit minutes ago, so the slot is held by a live run, not a dead one.
+- BLOCKERS.md carries the flat trend with the fixer's attempt count beside it, and the evidence that would overturn my decision to keep the fixer working.

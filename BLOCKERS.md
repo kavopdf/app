@@ -1,3 +1,82 @@
+# WATCHDOG - 12 Dec 09:06 IST
+
+**No stage is stopped, but two of the four trend numbers have not moved, and the fixer is running at
+one attempt per three hours. This run has no cron tool.**
+
+health.py, all five rows, ages against thresholds (measure-google 4 h, matrix 4 h, classify 6 h, fix 3 h,
+txt 12 h):
+
+    measure-google   done       244 of 244             2.3 h
+    matrix           done       244 of 244             2.7 h
+    classify         superseded                        1.3 h
+    fix              moving     1 attempt(s) in 3 h    2.4 h
+    txt              moving     233 clean, 11 failing  2.6 h
+
+`health.py --stalled` exits 0: nothing is stopped.
+
+**The trend is the part that is not moving.** progress.py, 2026-12-11 -> 2026-12-12: docx open 157 -> 157
+no change, txt failing 11 -> 11 no change, google 221 -> 223, google clean 13 -> 13 no change. Reading
+further back: txt failing has been 11 on every row from 2026-12-08 to today, and docx open has been 157 on
+both of the last two rows. Two days of Google measurement moved the measured count and no document
+crossed into clean.
+
+Beside that, the fixer's own status.py: this run started 05:55, has made 1 attempt, 0 kept, 0.3
+attempts per hour, and the tool says of itself that under 1.5 attempts an hour is not a slow run but a run
+not making attempts. So the flat rows and the low attempt count are the same fact, and it is a throughput
+fact, not a proof that a class is unwinnable.
+
+**Decisions this run, and why:**
+
+* **Nothing parked, no class exhausted.** classpick.py --exhaust wants "what you proved". I have proved
+  nothing about these classes; I have observed the fixer making one attempt in three hours. Parking a
+  class on that evidence would bury work that may be one attempt from moving. What would overturn this:
+  the fixer making its attempts and a class still failing every check on repeated tries - then the class
+  is not winnable with what the engine emits and it gets parked with that record.
+* **Fixer slot not force-released.** status.py reports the claim fresh and the fixer pushed its claim
+  commit minutes ago, so the slot is held by a live run, not a dead one. Releasing it would put two runs
+  in the engine at once, which is what the claim exists to prevent. What would overturn this: a claim
+  older than the stale window with no beacon and no commit behind it - then round.py --release-fixer
+  --force, with that evidence written here.
+* **No reopen.** round.py --phase is fix, not done, so there is nothing to reopen.
+* **Today's PROGRESS row amended, no past row touched.** The row had been written with the values shifted
+  by one column (google measured 11, txt 222); progress.py --amend rewrote today's row from the live
+  tables and named what it used to say. The same shifted-column pattern is visible in the amend notes of
+  several earlier rows, so the writer of those rows had the same defect - that is a note for whoever owns
+  progress.py, and I did not edit it.
+
+---
+
+# BLOCKER - 12 Dec 09:06 IST - this watchdog has no cron tool
+
+**this watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.**
+
+That is a missing tool, not a judgement call and not something a person has to decide. Two tool_search
+calls for the platform's cron operations returned nothing that lists, pauses, resumes, deletes or creates
+a cron - only Netlify, Hugging Face and Drive operations. So STEP 3 and STEP 4 A/B of this watchdog's
+prompt cannot run here, and nothing in this report should be read as having checked the cron platform.
+
+The exact calls I would have made, in order, if the tool existed:
+
+    cron(action="list")
+      read next_fire_at and status for the six ids in HEALTH-BRIEF.md's table (baseline, classifier,
+      fixer, fixer relay, apk, gverify) - a paused cron and a next_fire_at in the past are the two things
+      health.py can never see
+
+    cron(action="runs", cron_id="<fixer id from HEALTH-BRIEF, not from memory>")
+      only if the fix stage were stopped: is the newest run `running` with ended_at null and started over
+      an hour ago, with the slot free? Then delete and recreate, and update HEALTH-BRIEF's table and the
+      watchdog prompt with the new id
+
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")
+      once per stalled stage per run, never left paused
+
+What this means in practice: a wedged :50 fixer run is still survivable without me, because the :10 relay
+fires, finds the slot free and claims it. A *paused* cron, or one whose next_fire_at is in the past with
+no run, would go unnoticed by this watchdog - the file evidence would age until a stage crossed its
+threshold, and even then this run could only record it. The fix is to give this agent the cron tool.
+
+---
+
 # NOTE - 08 Dec, gverify slot 07:00 IST
 
 **A page-count refusal counts as done on whatever engine recorded it, so 191 Google results from five
