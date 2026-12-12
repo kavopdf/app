@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 01:16
+# Fixer report - 2026-12-13 02:19
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 01:16 → running IST · 45 min**
+**13 Dec 2026 · slot 02:19 → running IST · 58 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 13.7 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 15.0 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.01%** — mean 6.71 → 14.64 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,9 +36,46 @@
 | Not scored - page count did not match | **20** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:363_warranty_card` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 03:16 | **lead** | 2/244 | guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either render |
 
 ## Why nothing moved, in this run's own words
+
+> The row was not the wrong row and the arm was not refuted - **the arm worked and the slot ran out of
+> the measurement that landing it needs.**
+>
+> `363_warranty_card` is 1 page in the source, 1 in LibreOffice and 2 in Google, and the hand-off from
+> the 21:25 run said why: a bigger auto box makes the rewritten page's own sum legitimately shorter and
+> the abandon guard reads that as "the rewrite paid nothing", so the correct rewrite is thrown away.
+> That diagnosis was right. Pinning the guard's discriminator at its own constant and raising the box to
+> 1.45 clears `363_warranty_card` 2 -> 1 and `59_landscape_mixed_portrait` 3 -> 2 in Google and
+> `newspaper-2col-fullwidth-headline` 2 -> 1 in LibreOffice, with **0 documents worse on either
+> renderer**, measured on all 244 both ways. The eleven documents the 21:25 run measured as broken are
+> all still correct, because their rewrites are no longer abandoned.
+>
+> What stopped it is the price of an engine commit, not the arm: `regress.py --check` will not pass a
+> tree whose 243 documents have not been re-scored on the new engine, and that re-score is ~43 minutes of
+> `score-slice.py` plus a full `gverify.py` Google leg. This slot spent its measuring budget on the two
+> 185-document Drive renders that prove the arm, and had 58 minutes.
+>
+> Two smaller things are also true and neither is a reason not to land it. `google_safe.py` records a
+> one-instance rise of a construct Google ignores in two documents that are refused before and after
+> with the same page count on both renderers - `w:before-after-pagebreak` 8 -> 9 in
+> `Prakashan_Print_Fidelity_Handbook`, `w:before-any` 117 -> 118 in `newsletter-3col-header-footer`.
+> And the first draft of the guard patch had a real bug - the floor test ran before the first-line
+> bonus, so it would have abandoned rewrites HEAD keeps - which an audit caught and which was fixed
+> before a single document was measured.
+>
+> The slot itself was taken from a holder that had finished and not released: its `LAST-MESSAGE.md` was
+> committed at 20:32:11Z and its last beacon is 20:11:54Z, so it was released with `--force` on that
+> evidence rather than left to block the next two fires.
+
+### The run before this one said
 
 > Three arms on the page-count class, all measured through Drive over the 20 documents Google refuses,
 > and none of them landed on the engine. Two failed outright. The third cleared four documents and
@@ -79,9 +116,8 @@
 > The whole corpus was converted twice, once with HEAD and once with the arm, and `word/document.xml`
 > hashed: 27 of 244 differ and the other 217 are byte-identical, so the two regressions could not hide
 > in a document nobody rendered.
-
-### The run before this one said
-
+>
+>
 > The refusal count did not move because the one arm that can pay this class was unreachable by
 > arithmetic, and once it was reached the only size that clears a page is the size already measured to
 > displace 40 documents.
@@ -170,14 +206,16 @@
 > does not reset - so the next run does not have to find it again.
 >
 > Accounts share 19% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
-Accounts share 21% of their significant words - a different account (the cut is 50%).
+Accounts share 11% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **13.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **15.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -192,12 +230,12 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 01:16 → running · 45 min |
+| Slot window | 02:19 → running · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 46 |
-| Longest silence | **10.6 min** — from 01:20:20, after `corpus-slice: 1 of 1 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **23 min of 25 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 67 |
+| Longest silence | **29.3 min** — from 02:35:06, after `corpus-slice: 20 of 201 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **48 min of 57 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -205,10 +243,17 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **10 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **8 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **2 min** | `#` |
+| fix - diagnose and change the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **47 min** | `##################` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+
+- `fixer released (forced)`
+- `dead claim cleared by force release`
+- `measuring 185 changed documents through Drive at patched-guard 1.45`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

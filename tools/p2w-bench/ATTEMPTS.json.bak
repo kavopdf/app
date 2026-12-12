@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 28,
+  "attempts": 29,
   "first_seen": null,
   "history": [
    {
@@ -251,9 +251,24 @@
     "outcome": "reverted",
     "reason": "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. The tight-pitch guard that keeps 300_prescription_rx at 1 LO page is exactly what makes newsletter 3, and every variant that fixes newsletter costs 300 its LO page (1->2). Reverted; tree HEAD; regress.py --check PASS.",
     "total": 20
+   },
+   {
+    "at": "2026-12-12 23:55",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "relay 12 Dec: the body-gap arm double-counted the Google excess on a rewritten page, so it could never fire; fixed, it fires, and at 2400 tw it clears 2 of the 20 Google refusals - but it changes 72 of 244 docx. Reverted; tree back to 30b5fab92ee3657c."
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "JUDGED SLACK DOUBLE-COUNT. The BODYGAP arm read pageBudgetTw - (writtenTw + googleExtraTwSeen) AFTER the rewrite had already put Google's excess into writtenTw, so on every rewritten page the slack came out deeply negative and the arm returned. Measured with -Dp2w.debugFlow=1: 300_prescription_rx AUTOPAGE auto=16664 extra=2751 budget=16836 -> true slack 172, read -2579. Fixing the arithmetic and paying from shaveGapThatCanPay (last footer-scale gap outside a table, all-or-nothing) makes the arm fire on 7 pages of the 17 +1-page refusals. At GOOGLE_UNDERCOUNT_TW (1531) it fires and buys NO page: Drive renders n300 2 pages (page 1 ink 768.5 of 841.9, the two-line disclaimer still on sheet 2), n341 2 pages (469.2 of 595.2, its 122 pt trailing pin 8 pt too tall), n330 2 pages (593.9 of 595.2), nprice 2 pages (831.6). At 2400 it CLEARS two: 300_prescription_rx 2 -> 1 (ink 820.8) and 341_shipping_manifest 2 -> 1 (ink 564.9 of 595.2), nprice stays 2. But 2400 is exactly the fitreserve value the 12 Dec sweep measured and the gate refused, and the corpus diff says so: 72 of 244 word/document.xml change, because the same shave lands on pages of documents that are not refused. Displacement bought for two pages across 72 documents is the trade OWNERSHIP 5 forbids, so the change was reverted whole and the tree rebuilt to HEAD. The finding is that the size is not the lever: any reserve that clears a page moves the page's trailing block, and the trailing block is what Google pushes to the next sheet. The next arm must move WHERE that block is written, not how much gap is above it.",
+    "total": 0
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-12T18:30Z",
   "last_engine": "97aa1f57d",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -2164,15 +2179,27 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 1,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 19:25",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-12 20:20",
+    "engine": "30b5fab92ee3657c",
+    "outcome": "reverted",
+    "reason": "autoEm 1.45 corpus-wide: the 185 auto-construct documents rendered through Drive give 363 and 59_landscape_mixed_portrait the right Google page count and 11 documents that were right one page more (05_round_company_seal_curved_text, 305_vaccination_certificate, 312_affidavit_stamp_paper, 352_certificate_ornate_border, 361_product_catalogue_grid, 370_offer_letter, 371_experience_certificate, 52_one_cm_margin_wide_body, 60_page_border, 80_gstin_pan_cin_ifsc_table, academic-paper-ieee-2col-abstract). Refuted; FINDINGS/AUTO-BOX-RAISE-TRADES-2-FOR-11-12DEC-relay.md"
+   },
+   {
+    "at": "2026-12-12 21:05",
+    "engine": "30b5fab92ee3657c",
+    "outcome": "reverted",
+    "reason": "Scoped auto box (AUTO_LINE_EM_HI=1.45 taken only out of a paragraph whose own leading pays it, never flooring): 185 docs rendered through Drive, the same 2 correct and 12 documents that were right one page more. 370_offer_letter's XML shows the mechanism is not the floor but the rewrite-abandon guard: a legitimately shorter auto page reads as 'paid nothing' and the exact bytes are restored, so Google lays 1.18 em per line again. Refuted; the guard is the next target, not the box."
    }
   ],
-  "last_attempt": "2026-12-11T13:55Z",
+  "last_attempt": "2026-12-12T15:35Z",
   "state": "open"
  },
  "page-count:370_offer_letter": {
@@ -2191,6 +2218,71 @@
   ],
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
+ },
+ "page-count:390_wide_data_appendix": {
+  "attempts": 2,
+  "history": [
+   {
+    "at": "2026-12-12 23:08",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-12 23:39",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "the body-gap arm's double-counted Google excess made it unable to fire; fixed and it fires, and at 2400 it clears 300_prescription_rx and 341_shipping_manifest through Drive, but it changes 72 of 244 ",
+    "total": 0
+   }
+  ],
+  "last": null,
+  "last_attempt": "2026-12-12T17:38Z",
+  "last_engine": "5093a3f7c",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "the body-gap arm's double-counted Google excess made it unable to fire; fixed and it fires, and at 2400 it clears 300_prescription_rx and 341_shipping_manifest through Drive, but it changes 72 of 244 docx and reproduces the fitreserve=2400 displacement the 12 Dec sweep was refused for. Reverted, tree back to 30b5fab92ee3657c.",
+  "reasons": [
+   "the body-gap arm's double-counted Google excess made it unable to fire; fixed and it fires, and at 2400 it clears 300_prescription_rx and 341_shipping_manifest through Drive, but it changes 72 of 244 docx and reproduces the fitreserve=2400 displacement the 12 Dec sweep was refused for. Reverted, tree back to 30b5fab92ee3657c."
+  ],
+  "state": "open"
+ },
+ "page-count:401_trifold_brochure": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 19:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs move",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "5093a3f7c",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md",
+  "reasons": [
+   "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "page-count:52_one_cm_margin_wide_body": {
   "attempts": 2,
@@ -2335,15 +2427,21 @@
   "state": "open"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-12 02:09",
     "outcome": "reverted",
     "reason": "4 Google-render levers measured and refuted: tcPr/noWrap on all 92 cells, tblLayout autofit with no tcW/gridCol, trHeight hRule=exact on all 11 rows - each exported render is byte-identical in layout "
+   },
+   {
+    "at": "2026-12-12 19:19",
+    "outcome": "reverted",
+    "reason": "THE FRAGMENT MERGE, built and measured end to end, and it CLEARS the refusal in Google but costs four documents in LibreOffice - so it is not landable. Change: PdfToWord.touching() joins a line into the paragraph before it when the two TOUCH (no white space: gap in [-1.0,+1.5] pt) on a near-baseline (<= max(1.2, 0.40 em)), and buildPara merges that fragment's runs into the box before it instead of giving it a tab stop. Ground: the engine emitted 'a' x289.29 y140.83 s10.91 and '11' x295.05 y142.47 s7.97 as two top-level paragraphs (gap 0.31 pt, baseline 1.64 pt apart), and Google - which does not honour w:line exact - laid them as two lines at 13.4 pt pitch: 32 Google lines for the source's 26. MEASURED BEFORE/AFTER, one Drive render each, same engine family: before 2 pages (page1 671.9 pt, 123 w; page2 104.4 pt, 49 w); after 1 PAGE - page count matches, 654.1 pt of content on one sheet. Corpus: 11 of 244 .docx changed by content hash (78_mixed, Prakashan, eq-display-02, eq-fraction-03, eq-inline-01, eq-integral-04, eq-matrix-05, eq-mixed-06, script-gujarati-04, script-mixed-indian-07, script-tamil-01). Full corpus re-measured 243/243 on the merge engine (engine eb44963ae4cd83ea): regress.py --check REFUSED with 4 documents worse in the LibreOffice leg - 78_mixed_english_devanagari_line 68.11 -> 70.17, script-tamil-01 75.64 -> 81.40, eq-mixed-06 70.67 -> 71.47, eq-inline-01 6.16 -> 6.18 - and eq-matrix-05 itself 33.92 -> 65.18. Cause: a page that cuts a word or a formula into fragments 1 pt apart is reproduced faithfully only while each fragment keeps its own drawn x; merged into one box the renderer lays the concatenation from its own metrics and every later glyph drifts. Two narrower arms were also built and measured: (a) restricting the merge to fragments at a DIFFERENT size (sub/superscript only) passes google_safe but no longer clears eq-matrix-05 (2 pages, 756.6 pt, 36 Google lines - worse than HEAD's 671.9 pt); (b) inheriting the first fragment's stretchPt put w:spacing letter-spacing on 2 documents (eq-display-02 11 -> 16, eq-inline-01 2 -> 6) and google_safe.py --check refused it - zeroing the merged box's stretch fixes that and was kept in the arm that cleared the page. Engine reverted to HEAD, corpus rebuilt, regress.py --check PASS on the full corpus. THE ARM IS CLOSED: any future attempt on this class must reproduce the drawn x of each fragment without paying LO displacement - a w:position raise is not available (google_safe lists it as ignored by Google)."
    }
   ],
-  "last_attempt": "2026-12-11T20:39Z",
+  "kept": false,
+  "last_attempt": "2026-12-12T13:49Z",
   "state": "open"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
