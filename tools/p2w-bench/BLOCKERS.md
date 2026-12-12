@@ -3918,3 +3918,30 @@ fixer and its :10 relay, which share one slot - were left in place.
 **What would overturn it.** A .txt age past a day with no re-score commit; the engine fingerprint
 moving away from d4a98ed8996f9fa1 while the table stays put; a beacon older than the claim window
 with the slot free; or the fixer recording attempts and no keeps for a whole claim window.
+
+## 12 DEC 06:27 IST (00:57Z) - relay: the :50 fixer claim was dead, 36.8 minutes, zero beats of its own
+
+The `:50` run claimed at 00:25:27Z (commit `d3d1262bd`, ROUND.json only) and produced **no beat, no
+tool call, no commit of its own** for the 36.8 minutes that followed. Its slot's only liveness field
+was the claim stamp itself: `fixer_last_beat` was 1797033812 (00:03:32Z), 53.6 minutes old at the
+decision, and belonged to the PREVIOUS run, which released at 00:04:44Z (`2e88b1e68`).
+
+Evidence, from origin's ROUND.json and TIMELINE.jsonl, and from a measurement of the claim history
+rather than an impression of it (sub-agent, 131 `claim: fixer takes the slot` commits, 07-12 Dec):
+
+    fixer_started   1797035127  (00:25:27Z)   the claim
+    fixer_last_beat 1797033812  (00:03:32Z)   the PREVIOUS run's last beat
+    silence of dead claims    n=53  median 3.2 min  p75 9.9  p90 18.2
+    time to first evidence, live claims  n=78  median 9.4 min  p90 21.9
+    the 5 dead claims that actually held the slot were cleared at 35.8, 35.8, 37.9, 47.4, 54.4 min
+
+36.8 minutes is past the dead-claim p90 (18.2), past the live first-evidence p90 (21.9), and past
+the 35-minute threshold the sweep recommends as the largest window that still catches all five dead
+claims that held the slot. So the slot was released with `--force` and re-claimed at 06:29 IST.
+
+A second run is live in the same window and is NOT a rival for this slot: a baseline claim at
+00:38:39Z (`f2cff459`) 23.6 minutes old. `health.py --json` reports `stages.txt.current = False`
+(the engine moved at 23:56:45Z, after the 04:17 restamp), so BASELINE-BRIEF.md section 0 orders that
+run a full `p2w.py --budget` conversion plus `restamp_txt.py` - a job that by design pushes nothing
+for tens of minutes. Its silence is explained by its own instruction set; the fixer's was not. That
+is the whole difference between the two, and it is why the baseline was left alone.
