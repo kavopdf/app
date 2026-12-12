@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 05:20 → running IST · 13 min**
+**12 Dec 2026 · slot 05:20 → 05:34 IST · 14 min**
 
 
 ## Clean count
@@ -119,7 +119,7 @@
 
 | | |
 |:--|:--|
-| Measured | **11 min ago** |
+| Measured | **12 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -134,12 +134,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:20 → running · 13 min |
+| Slot window | 05:20 → 05:34 · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 80 |
+| Tool beats | 85 |
 | Longest silence | **4.2 min** — from 05:27:54, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **6 min of 13 = 50%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **6 min of 14 = 45%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -149,8 +149,8 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `####` |
 | build - compiling the engine | **3 min** | `########` |
-| fix - diagnose and change the engine | **2 min** | `######` |
-| record - attempt, handoff, class rows | **2 min** | `#####` |
+| fix - diagnose and change the engine | **2 min** | `#####` |
+| record - attempt, handoff, class rows | **2 min** | `####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
