@@ -1,108 +1,109 @@
-**12 Dec 2026 · slot 12:16 → running IST · 57 min**
+# Relay 12 Dec — STAGE A, one `[page-count]` row, one measured refutation
 
-**STAGE A. Both refusal counts are above zero, so nothing but a `[page-count]` row was in scope.**
-I took the slot from a dead :50 run (heartbeat 53 minutes old, its last commit its own closing
-report at 06:28), then spent the run on the page-count class.
+**slot 13:20 -> running IST** (63 min)
 
-## The numbers that decide the stage
+## Stage and the two numbers that decide it
 
-| | refused | clean | engine |
-|:--|--:|--:|:--|
-| **Google (primary)** | **20** | **13 of 244** | 30b5fab92ee3657c |
-| **LibreOffice (secondary)** | **7** | **66 of 244** | 30b5fab92ee3657c |
+**STAGE A.** Google refused **20** of 244, LibreOffice refused **7** of 244, both read from
+`gverify.py --report` / the LO store on the engine in the tree (`30b5fab92ee3657c`). Google > 0, so
+the only row a run may take is `[page-count]`. Pending is 244 rows and none of it is in scope while a
+refusal stands.
 
-Both from the tools this run: `gverify.py --report` for Google, the `benchmarks/gverify-lo` store
-for LibreOffice. Nothing was measured on a stale engine - 244 of 244 carry the tree's hash on both
-renderers.
+## Clean counts, both renderers, side by side
 
-## Patches in hand, and what landed
+| | pass every check offered | refused (page count) | denominator |
+|:--|--:|--:|--:|
+| **Google Docs (primary)** | **13** | **20** | 244 verified (224 with the 42-check pair) |
+| LibreOffice (secondary) | 66 | 7 | 224 pairs |
 
-**No engine change landed.** One attempt was built, measured on both renderers and reverted; the
-tree is HEAD and `regress.py --check` prints **PASS** (both formats, no document worse,
-google-safe clean).
+Google first, as it must be. Google is the renderer the phone shows; LO is the second gate.
 
-One commit landed (`1bb3c040a`), and it is a measurement, not a fix: **20 Google verdicts re-scored
-from renders of the bytes the tree actually produces**, plus the finding and the attempt record.
+## Patches in hand and what landed
 
-## The attempt: the LO-safe one-sheet auto arm, 28th on `00_page_count`
+One engine change was built, measured and **reverted** — nothing landed on the engine this run.
 
-Built: the one-sheet auto line box from 12 Dec with a tight-pitch guard - a paragraph whose own
-pitch is under one box keeps HEAD's exact bytes, byte for byte, because the auto form cannot go
-below a reader's natural box and only LibreOffice pays for trying.
+* **What was built**: the 12 Dec 12:05 finding's named next arm — the auto line box scoped to
+  one-sheet sources, flow lines, with a page-level guard (`ctx.flowTw <= pageBudgetTw` flips the
+  floored box back to `exact`, keeping the pitch) and a foot-band exclusion (a one-sheet document
+  whose last text line is a foot line is left byte-identical, because the construct cost six
+  documents their section footer and each gained a `w:before` the google-safe ratchet counts).
+* **Built, converted, measured before and after**: yes — `benchmarks/gate.py` over all 243 scored
+  documents, and `soffice` page counts on the 20 refusals.
+* **Compared against HEAD**: `gate.py --ratchet-only` against the committed baseline.
+* **Why it failed**: 15 documents got worse, 14 of them clean before it —
+  `script-devanagari-heavy-08` 1.69 → **93.21**, `script-bengali-02` 2.84 → 78.39,
+  `script-mixed-indian-07` 6.39 → 74.42, `script-kannada-05` 8.47 → 75.49,
+  `script-telugu-03` 3.67 → 70.30, `script-malayalam-06` 5.29 → 60.32,
+  `76_devanagari_table` 12.47 → 63.21, `46_chart_coloured_labels_body_text` 7.30 → 46.54,
+  `eq-inline-01` 6.16 → 30.02, `600_reviewed_invoice_with_annotations` 8.22 → 28.04,
+  `script-gujarati-04` 0.01 → 14.39, `30_mixed_font_sizes_one_baseline_txtpos` 7.13 → 20.75,
+  `304_package_insert_small_print` 2.47 → 14.10, `411_nested_xobject_transforms` 0.00 → 8.58,
+  `eq-matrix-05` 23.67 → 32.00. Rendered: the table header row is emptied and the next line
+  overflows onto it, at the same page count. Two controls (cell box removed; exact-flip disabled)
+  reproduce it, so the flow auto box itself is the damage — not the guard this run added.
 
-Measured in one Drive batch, all 20 Google page-count refusals, HEAD against the arm:
+The LO leg of the refusal set was clean and is worth keeping: `newspaper-2col-fullwidth-headline`
+2 → 1 page, `300_prescription_rx` held at 1 by the page guard, the other 18 unchanged.
 
-```
-Google       6 CLEARED   320, 363, 390, bus-timetable, price-list-2col, script-devanagari (2 -> 1)
-            13 unchanged
-             1 WORSE     newsletter-3col-header-footer 2 -> 3
-LibreOffice 19 same, 1 BETTER (newspaper-2col 2 -> 1), 0 worse
-```
+## Rows closed, attempts
 
-Reverted because a document got worse. Four variants were built (guard on cells only; arm off the
-pages the fit rewrite touches; the writer's own Google model made truthful): every one that fixes
-newsletter costs `300_prescription_rx` its LibreOffice page, 1 -> 2. The trade is per paragraph and
-cannot be scoped away by any predicate over the document - under one box of pitch Google is already
-at its floor and cannot be helped, while LibreOffice is pulled up to its natural box. The next arm
-is named in the finding: a page-level LibreOffice height budget, not a document predicate.
-
-Rows closed: **0**. Attempts: **1**, on `00_page_count`, recorded in `ATTEMPTS.json` (28).
-
-## What else the run found, and fixed
-
-**The warm corpus cache is not the tree's output.** Four of the twenty `.docx` differ from a fresh
-build of the same engine while the stamp says `WARM`, and their Google verdicts carried the same
-engine hash so nothing re-measured them. Rendered from the tree's own bytes:
-
-```
-041122-Account_Opening_Form            store 12 pages -> 14
-Account_Opening_Form_Fillable_filled   store 12       -> 14
-Prakashan_Print_Fidelity_Handbook      store 13       -> 19
-```
-
-`Prakashan` is the sharpest case: its cached `.docx` is **byte-identical** to a fresh build and
-Google renders those exact bytes at 19 pages today against the store's 13. Either it was rebuilt
-between measurement and now, or Google's layout for the same bytes is not stable across runs. Both
-are worth their own run, because every page-count decision rests on that number. All 20 are
-re-scored now, so the table describes the tree; refused stays 20 and three of them are further from
-their source than the table said.
+* Attempts: **1**, on `page-count:newspaper-2col-fullwidth-headline` (the first page-count row with
+  zero attempts), outcome **reverted**, recorded in `ATTEMPTS.json`.
+* Rows closed: **0**. No document became clean; the refusal counts are where they were.
+* What the attempt bought: the arm that three runs had recommended is now measured on the **full
+  corpus** instead of on the 20 refusals, and it is refuted there. Finding committed:
+  `FINDINGS/THE-ONE-SHEET-AUTO-BOX-IS-NOT-FREE-ON-THE-FULL-CORPUS-15-DOCUMENTS-WORSE-12DEC-relay.md`.
 
 ## What remains
 
-Google 20 refused, LibreOffice 7 refused, 241 pending rows. Stage A is unchanged and the only work:
-a `[page-count]` row. The 16 one-sheet refusals are 2 pages for 1; the six the arm cleared prove the
-construct works where a page has room, and the LO height budget is what would let it land.
+Google 20 refusals, LO 7 refusals, 244 pending rows (30 of them blocked on a Google measurement).
+The next arm on this class is named in the finding: exclude a page that carries a table header row
+from the flow construct, and check any such arm with `gate.py` over the full corpus before calling it
+a lead.
+
+## Tree state
+
+Engine reverted to `30b5fab92ee3657c`, corpus reconverted against it, `regress.py --check` prints
+**PASS** (no document worse in either format, google-safe clean, table matches the engine). Committed
+and pushed: the finding, the attempt record, the run record. No engine change.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **41 min ago** |
+| Measured | **2.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Timing, from report.py
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:16 → running · 56 min |
+| Slot window | 13:20 → running · 1h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 83 |
-| Longest silence | **28.3 min** — from 12:24:09, after `corpus-slice: 20 of 201 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **34 min of 43 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 142 |
+| Longest silence | **15.2 min** — from 14:07:12, after `p2w.py: scoring Account_Opening_Form_Fillabl (4 in this pass)` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **35 min of 63 = 56%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| build - compiling the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| fix - diagnose and change the engine | **15 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **3 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `page-count:newspaper-2col-fullwidth-headline -> reverted`
+
+## How long the run took
+
+Claim at **13:20 IST**, released at **14:22 IST** — **62 minutes**.
