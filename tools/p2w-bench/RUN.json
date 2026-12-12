@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "page-count:77_arabic_rtl_document",
- "docs_improved": 0,
- "ended": "06:41",
- "ended_ts": 1797037897.36292,
+ "started_ts": 1797038523.677948,
+ "started": "06:52",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "06:32",
- "started_ts": 1797037376.0723312
+ "needs_human": 0
 }

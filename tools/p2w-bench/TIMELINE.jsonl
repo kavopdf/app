@@ -13996,3 +13996,8 @@
 {"t": 1797037894.4050448, "ist": "06:41:34", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797037894.4313068, "ist": "06:41:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797037894.4537494, "ist": "06:41:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038520.6752682, "ist": "06:52:00", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: testing beacon propagation"}
+{"t": 1797038530.7240653, "ist": "06:52:10", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797038530.7580726, "ist": "06:52:10", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797038530.7796807, "ist": "06:52:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797038533.8297842, "ist": "06:52:13", "ev": "beat", "d": "testing beacon propagation"}
