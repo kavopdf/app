@@ -243,6 +243,28 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-12T16:54"
+  },
+  {
+   "id": "pageA-03",
+   "class": "page-count",
+   "angle": "A",
+   "question": "what exactly is the rewrite-abandon guard's condition and what makes it read the box instead of the page",
+   "expected": "the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers",
+   "deployed": "03:18",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T03:18"
+  },
+  {
+   "id": "pageB-01",
+   "class": "page-count",
+   "angle": "B",
+   "question": "is the proposed guard patch sound - accumulator complete, arithmetic identical to spacing(), state restore in scope",
+   "expected": "a verdict with file:line evidence and the single most dangerous thing about it",
+   "deployed": "03:18",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T03:18"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -351,14 +373,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 242 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "23:36",
-   "text": "agent deployed: 01_stamp_rotated_15deg_upright / B - ranked lever list for the extra-sheet class, with the refuted arms"
-  },
-  {
-   "at": "23:36",
-   "text": "agent landed: 01_stamp_rotated_15deg_upright / A -> FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md"
-  },
   {
    "at": "12:37",
    "text": "attempt 5 on 00_page_count -> kept"
@@ -590,6 +604,14 @@
   {
    "at": "03:16",
    "text": "attempt 4 on page-count:363_warranty_card -> lead (2/244 moved)"
+  },
+  {
+   "at": "03:18",
+   "text": "agent deployed: page-count / A - what exactly is the rewrite-abandon guard's condition and what makes it read the"
+  },
+  {
+   "at": "03:18",
+   "text": "agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t"
   }
  ],
  "plan": "",

@@ -58,14 +58,14 @@ unfinished work, not as a result.
 | rewrA-01 | rewrite-reserve | A | why a rewritten page's Google excess is dropped and which gap can pay  | 10:12 | 09:40 | running |  |
 | lo-rB-01 | lo-refusals | B | the fit test charges the XML, not the reader: lineRule=auto and hRule= | 10:12 | 10:20 | running |  |
 | pageA-02 | page-count | A | reconstruct the reverted one-sheet auto arm's exact engine diff and th | 16:54 | 16:22 | running |  |
+| pageA-03 | page-count | A | what exactly is the rewrite-abandon guard's condition and what makes i | 03:18 | the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers | running |  |
+| pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:42` attempt 2 on page-count:320_balance_sheet_statutory -> reverted
-- `00:13` agent deployed: runc / A - why a fixer run's clock restarts and why claims never release
 - `00:13` agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals
 - `02:20` agent deployed: design / A - is a Google line break a table row boundary or a paragraph boundary - byte-read 
 - `02:20` agent deployed: design / B - same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538-4544, w:p
@@ -89,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:25` attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `17:30` attempt 5 on page-count:newspaper-2col-fullwidth-headline -> lead
 - `03:16` attempt 4 on page-count:363_warranty_card -> lead (2/244 moved)
+- `03:18` agent deployed: page-count / A - what exactly is the rewrite-abandon guard's condition and what makes it read the
+- `03:18` agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t
 
 ## Where the rest of the state lives
 

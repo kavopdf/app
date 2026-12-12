@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "pageA-03",
+  "pageB-01"
+ ],
  "attempts": 1,
  "class": "page-count:363_warranty_card",
  "docs_improved": 0,
