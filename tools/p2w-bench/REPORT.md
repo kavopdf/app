@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 08:56 → running IST · 1h 05m**
+**12 Dec 2026 · slot 08:56 → running IST · 1h 16m**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries rewrA-01, lo-rB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-117.36%** — mean 6.71 → 14.59 |
@@ -48,50 +48,11 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> **Nothing moved because the corpus had no true numbers to move, and that came first.**
->
-> The store held 1 Google row and 4 LibreOffice rows on the engine in the tree and 243 rows on an
-> older one, so every clean count, refusal count and pending row in this pipeline described a
-> different engine. OWNERSHIP 4b says re-measuring is then the only work, and it was: 244 documents
-> through Google in three programs at concurrency 10 with 0 failures, and 244 through LibreOffice in
-> two. Google now reads 244 of 244 measured, 13 clean, 21 page-count refused. LibreOffice reads
-> 244 of 244, 7 refused. Both halves are on 73963ce9cfcf57b9. That is the first time this pipeline
-> has had one engine under both renderers, and it is the reason this run's refusals can be counted at
-> all: 21 and 7, not the 60 and 10 the brief quotes from 10 Dec.
->
-> **The one attempt was the page-count row, and it is a measured refusal, not a shrug.** The
-> one-sheet auto line box was built, converted on all 244, and measured on BOTH renderers: Google
-> refusals 21 -> 14, nine documents cleared, and two documents that were fine became refused
-> (07_stamp_over_table, bank-statement-horizontal-rules-only); LibreOffice 7 -> 8 with
-> 300_prescription_rx newly refused. A document gets worse, so it does not land. Narrowing it was
-> tried on evidence and does not exist: the three losers share no structural property with each other
-> that no winner has - 07 and 300 carry tables and anchors like the winners, bank-statement has no
-> table at all - and a per-paragraph floor fallback would change four winners, eq-matrix-05 among
-> them with 70 floored paragraphs. A twips model built from both docx (before + 1.15 em box, real
-> w:sizes) reads bank-statement and 300 as TIGHTER under auto, and they still grow a page, so the
-> overflow is not the flow pitch. It is in row height or the page-first adjustment, and that is the
-> next arm, written down in ATTEMPTS.json so the next run starts from the lever.
->
-> **What did land is three fixes that stop the pipeline lying about itself.** The page-count numbers
-> were present in all 244 Google records inside checks.01_page_count and the report read a top-level
-> field that does not exist, so it printed "0 of 223 scored carry the numbers"; it now reads 243 of
-> 244 and the refusal count can be recomputed from the numbers instead of trusted from a status
-> string - audited: 21 refused, 0 records whose numbers disagree without being refused. The heartbeat
-> never reached origin, so this run was force-reaped as "dead 36.8 min with zero beats" while beating
-> every 12 minutes; it now pushes to refs/heads/beacon-fixer and claim() reads it before reaping. And
-> a run past the 45-minute window restamped its own start, so a 57-minute run reported as 1 minute
-> with 0 attempts; the beacon now proves the run is the same run.
->
-> **Nothing was made clean, and no document was made worse.** The tree, the engine, the corpus and
-> the store are on one engine and regress.py --check passes on the full corpus.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.6 h ago** |
+| Measured | **3.8 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -100,18 +61,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `rewrA-01` | why a rewritten page's Google excess is dropped and  | 10:12 | - | - |
+| `lo-rB-01` | the fit test charges the XML, not the reader: lineRu | 10:12 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:56 → running · 1h 05m |
+| Slot window | 08:56 → running · 1h 16m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 162 |
-| Longest silence | **11.4 min** — from 09:12:53, after `corpus-slice: 91 of 91 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 64 = 43%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 169 |
+| Longest silence | **12.1 min** — from 10:00:17, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **39 min of 76 = 52%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -119,9 +83,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
 | build - compiling the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `###################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 7 distinct beat(s) that matched no phase. They said:

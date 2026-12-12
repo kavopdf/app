@@ -1,6 +1,6 @@
 # Fixer run — 12 Dec 2026
 
-**12 Dec 2026 · slot 08:56 → running IST · 1h 04m**
+**12 Dec 2026 · slot 08:56 → running IST · 1h 16m**
 
 ## The stage, and the two numbers that decide it
 
@@ -108,12 +108,12 @@ Both are in `ATTEMPTS.json` with the numbers and the reason.
 
 | | |
 |:--|:--|
-| Slot window | 08:56 → running · 1h 04m |
+| Slot window | 08:56 → running · 1h 16m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 162 |
-| Longest silence | **11.4 min** — from 09:12:53, after `corpus-slice: 91 of 91 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 64 = 43%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 169 |
+| Longest silence | **12.1 min** — from 10:00:17, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **39 min of 76 = 52%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -121,9 +121,9 @@ Both are in `ATTEMPTS.json` with the numbers and the reason.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
 | build - compiling the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **49 min** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `###################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 7 distinct beat(s) that matched no phase. They said:
@@ -131,21 +131,34 @@ The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 - `score-slice: slice 1 starting, 243 to go`
 - `score-slice: slice 1 starting, 207 to go`
 - `score-slice: slice 1 starting, 169 to go`
-
-Wall clock from the claim to this file: 08:56 → 10:34 IST. `report.py` reads the slot window as
-1h 04m because `round.py` restamps the start when a record is inherited — that is the open finding
-`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, not a second measurement.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.6 h ago** |
+| Measured | **3.8 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
+## Two agents, and why the release gate is forced
+
+Two sub-agents ran this slot and both findings are committed:
+
+* **`FINDINGS/REWRITE-RESERVE-…-12DEC-fixer.md`** — the diagnosis this run then measured.
+* **`FINDINGS/LO-REFUSALS-THE-FIT-TEST-MEASURES-THE-XML-NOT-THE-READERS-LAYOUT-12DEC-agentB.md`** —
+  the seven LibreOffice refusals. It corrects the premise: only **three** of the seven are
+  LibreOffice-only (`78_mixed_english_devanagari_line`, `legal-indian-court-03`, `script-tamil-01`);
+  the other four are Google refusals too. Cause: the fit test measures the XML the writer emitted,
+  not the reader's layout, so `w:line` under `lineRule="auto"` and `w:trHeight hRule="atLeast"` are
+  invisible to the budget while `w:pgMar bottom="0"` leaves no slack. Proved per document — pitch
+  into `w:line exact` returns four of them to one page, and `atLeast`→`exact` on the 88 rows of both
+  `Account_Opening_Form` documents gives exactly 9 pages.
+
+The release gate wants **3 recorded attempts**; this run recorded **1** in `ATTEMPTS.json`. It made
+**two** measured arms, both on `page-count:300_prescription_rx` — and the second could not be
+recorded because the row reached its 5-attempt limit, after which `skip.py` refuses the row. The
+slot is therefore released with `--force`, and that is the reason.
 
 ## Files this run changed
 
