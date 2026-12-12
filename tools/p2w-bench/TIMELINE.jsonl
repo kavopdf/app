@@ -14803,3 +14803,8 @@
 {"t": 1797068480.140141, "ist": "15:11:20", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797068483.5301745, "ist": "15:11:23", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797068405.6253362, "ist": "15:10:05", "ev": "beat", "d": "mark re-based and pushed; measuring the flow-paragraph model arm"}
+{"t": 1797068571.8600059, "ist": "15:12:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797068576.5495813, "ist": "15:12:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797068576.6002357, "ist": "15:12:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797068579.5751345, "ist": "15:12:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797068582.5106025, "ist": "15:13:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
