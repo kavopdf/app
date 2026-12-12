@@ -15798,3 +15798,4 @@
 {"t": 1797119160.7398007, "ist": "05:16:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797119163.850453, "ist": "05:16:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797119199.9873748, "ist": "05:16:39", "ev": "beat", "d": "relay: building the engine to measure the band-gap arm"}
+{"t": 1797119272.5821795, "ist": "05:17:52", "ev": "beat", "d": "relay: arm implemented (gap after last table), building"}
