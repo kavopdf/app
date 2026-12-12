@@ -3877,3 +3877,44 @@ is converting the corpus, and whose `--heartbeat` beats land on the timeline onl
 run that does not hold unclaimed") because that sandbox never called `claim()`. That is
 `corpus-slice.py:_beat_slot()` behaving as designed - an unclaimed conversion refreshes nobody's
 slot - and it is why its beacons are not evidence about the fixer.
+
+## 12 DEC 06:00 IST (00:30Z 12 Dec) - watchdog: nothing stopped that this run can move; the .txt row is red for a measured, benign reason
+
+Read on a full clone (8183 commits), health at 00:30Z: measure-google moving 1 of 244 at 0.5 h,
+matrix done 244 of 244 at 0.5 h, classify waiting at 0.3 h, fix moving with 8 attempts in 3 h at
+0.5 h, txt stopped 233 clean and 11 failing at 14.7 h. round.py --phase is fix. The trend row for
+today moved google 221 to 222 and nothing else: docx open 157 to 157, txt failing 11 to 11,
+google clean 13 to 13. The .txt row is flat at 11 for a seventh consecutive dated row.
+
+**The fix slot is live, so it was not released.** status.py reads WORKING, beacon 6 min ago, claim
+6 min old, 1 attempt in 42 min elapsed. round.py --release-fixer --force was NOT run: the slot's
+evidence is a fresh beacon, and the rule from 03 Dec is that claim age alone is not evidence a run
+died.
+
+**round.py --reopen was run and refused** - "the phase is fix, not done - there is nothing to
+reopen." A refusal is not evidence, and nothing was changed by it.
+
+**Why the .txt row reads stopped, measured rather than assumed.** health.py's `current` is false
+because the engine directory's newest commit (23:56:45Z) is later than the .txt stamp commit
+(23:53:53Z). But the stamp names engine d4a98ed8996f9fa1 and `regress.engine_fingerprint("txt")`
+on this tree is the same d4a98ed8996f9fa1 - the 23:56 engine commit does not move the .txt
+fingerprint. So the table's content is correct for the live engine, and a re-score would reproduce
+it byte for byte. This is the documented false alarm class in health.py's own comment, tripped here
+by a commit-time test rather than a content test. The feeder is working: the .txt table was
+re-scored at 21:47, 22:48 and 23:53Z, so the next gverify .txt pass will restamp it after the engine
+commit and the row will go current on its own. Nothing to move; the instrument was not touched
+because the stall is under a day and the feeder is alive.
+
+**This watchdog has no cron tool.** Its declared tool list carries no `cron` operation and two
+`tool_search` calls for one returned nothing, so a paused or zombie cron cannot be moved by
+automation from this run. The exact calls it would have made: cron(action="list"); for a wedged run
+cron(action="delete", cron_id="<id>") then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>) with HEALTH-BRIEF's id table updated afterwards because the id changes; for a stale
+next_fire_at cron(action="pause", cron_id="<id>") then cron(action="resume", cron_id="<id>") in the
+same run, never left paused. That is a missing tool, not a decision waiting on a person. Nothing was
+stopped at the cron level that this run can see, so nothing was lost, and both fixer crons - the :50
+fixer and its :10 relay, which share one slot - were left in place.
+
+**What would overturn it.** A .txt age past a day with no re-score commit; the engine fingerprint
+moving away from d4a98ed8996f9fa1 while the table stays put; a beacon older than the claim window
+with the slot free; or the fixer recording attempts and no keeps for a whole claim window.
