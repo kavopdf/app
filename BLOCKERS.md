@@ -1,3 +1,57 @@
+# WATCHDOG - 12 Dec 18:01 IST
+
+**Nothing is stopped. Two of the four trend numbers are unchanged from the previous row, and the fixer
+has made 6 attempts in 3 h with nothing crossing into clean. This run has no cron tool.**
+
+health.py, all five rows, ages against the brief's thresholds:
+
+    measure-google   done       244 of 244             5.0 h
+    matrix           done       244 of 244             6.1 h
+    classify         superseded                        4.6 h
+    fix              moving     6 attempt(s) in 3 h    0.5 h
+    txt              moving     233 clean, 11 failing  11.5 h
+
+`health.py --stalled` exits 0: nothing is stopped.
+
+**The trend, and the attempt count beside it.** progress.py, 2026-12-11 -> 2026-12-12: docx open
+157 -> 157 no change, txt failing 11 -> 11 no change, google 221 -> 224, google clean 13 -> 13 no change.
+The fixer's attempt count for the same period is 6 in 3 h. So this is not the 09:06 picture of a fixer
+making one attempt in three hours - attempts are being made and measured - and the headline numbers are
+still flat. Today already had a row, so progress.py appended nothing; no past row was touched.
+
+**What this run did, and why:**
+
+* **No reopen.** `round.py --reopen` refused: the phase is fix, not done.
+* **Fixer slot not force-released.** `ROUND.json` on origin has `fixer_started` at 2026-12-12 12:26 UTC,
+  six minutes before this pass, and the claim commit `1e3a8e0d2` landed at 12:26 with attempts and
+  releases behind it at 12:01 and 12:00. That is a live run holding the slot, not a dead one; releasing
+  it would put a second run in the engine at once.
+* **No cron tool.** This run's tool list carries no cron operation, so STEP 3 and STEP 4 A/B cannot run
+  here. The exact calls are in the BLOCKER entry below; nothing in this entry was checked against the
+  cron platform, and a paused or zombie cron cannot be moved by this automation.
+
+**STEP 5 decision - the approach on page-count is wrong; the class is not parked.**
+
+The evidence: `gverify.py --report` reads 244 verified, 13 pass every check offered, 211 fail at least
+one, 20 refused (page count). Today's measured page-count arms, all reverted, are trades rather than
+wins - one cleared 3 refusals and cost 2 documents their share@5, another cleared 1 and cost 12 clean
+documents. The 16:57 entry above measured the reason: height compensation cannot be scoped from inside
+the writer (42 of 244 documents fire, 22 of them not refused, no threshold separates them).
+
+* **What is wrong is the approach, not the class.** In-writer height and cell-growth compensation is
+  refuted as a trade, twice today, with the measurement written down.
+* **What replaces it:** a trailing element with no ink, whose effect on a document that already fits is
+  zero by construction. That is the candidate the 16:57 entry names and no run has built yet.
+* **Why page-count is not exhausted.** It is the only row OWNERSHIP section 4 permits while Google
+  refusals are above zero, and it is not unwinnable - `shaveFootRow` (`f0121d29d`) kept on 11 Dec and
+  moved a refused document to 35/42. `classpick.py` also refuses while the pending queue has 56 items
+  it can close, so exhausting a class now would skip that queue.
+* **What would overturn this:** a threshold on `cellUnpaidTw` that excludes all 22 non-refused documents
+  and still reaches a refusal, or a page-count arm measured on the refusals that moves one to passing
+  without costing a clean document. Either turns this back into an approach that works.
+
+---
+
 # WATCHDOG - 12 Dec 09:06 IST
 
 **No stage is stopped, but two of the four trend numbers have not moved, and the fixer is running at
