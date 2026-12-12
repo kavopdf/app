@@ -13879,3 +13879,4 @@
 {"t": 1797036600.1599183, "ist": "06:20:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797036606.4874592, "ist": "06:20:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797037098.7469904, "ist": "06:28:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797037148.5421124, "ist": "06:29:08", "ev": "release", "d": "baseline released"}
