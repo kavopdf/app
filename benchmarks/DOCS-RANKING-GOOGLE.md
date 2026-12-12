@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     210
-    not scored (page count)  21
-    engine                   73963ce9cfcf57b9
+    failing at least one     211
+    not scored (page count)  20
+    engine                   30b5fab92ee3657c
 
 ## Distance to clean
 
@@ -22,7 +22,7 @@ A document with one check left is finished outright by one class fix. This is th
 | 4 | 20 |
 | 5 | 23 |
 | 6 | 10 |
-| 7 | 9 |
+| 7 | 10 |
 | 8 | 8 |
 | 9 | 7 |
 | 10 | 3 |
@@ -218,6 +218,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `383_api_docs_page` | **7** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `400_comic_page_speech_bubbles` | **7** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
 | `66_two_col_footnotes_bottom` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
+| `77_arabic_rtl_document` | **7** | `17_matched_runs`, `18_displacement`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `80_gstin_pan_cin_ifsc_table` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
 | `eq-display-02` | **7** | `17_matched_runs`, `18_displacement`, `34c_span_weight_match`, `37_super_subscript`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge` |
 | `legal-lineno-table-04` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `47_margins`, `60_text_column_right_edge` |
@@ -278,7 +279,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `390_wide_data_appendix` |
 | `401_trifold_brochure` |
 | `59_landscape_mixed_portrait` |
-| `77_arabic_rtl_document` |
 | `Account_Opening_Form_Fillable_filled` |
 | `bus-timetable-station-left-times-right` |
 | `eq-matrix-05` |
