@@ -80,14 +80,18 @@ class's keep rate is 9 percent.
 * Not refuted: `cellGap`/`FOOTERGAP`/`OWEDGAP` already in the tree, which pay the growth out of the
   page's own gaps rather than out of the model.
 
-## The gate itself is the next blocker, and it is not this arm's fault
+## The gate is not blind, and an earlier draft of this finding said it was
 
-With any engine edit the tree's engine fingerprint changes and `regress.py --check` answers
+The first draft of this file claimed that `regress.py --check` refuses on `google-leg : BLIND - no
+Google result carries the engine in the tree`, and that no engine change can therefore land without
+244 Drive renders first. **That is wrong and it was checked.** `regress.py` prints the BLIND lines as
+warnings; `fail` is set only by the docx, txt, debt-ratchet and `google_safe` legs (read at
+`regress.py:1700-1728`). The reverted tree prints both BLIND lines and then
 
-    google-leg : BLIND - no Google result carries the engine in the tree
-    lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+    google-safe : no construct Google ignores has spread
+    PASS - nothing got worse in both formats, and the table matches this engine.
 
-so **no engine change can land in a run that does not re-measure the corpus in Google first**, and
-the Google leg is 244 Drive round trips. That is OWNERSHIP.md §4b working as written, and it is the
-real reason the page-count class has a 9 percent keep rate: the arms are measured on 23 documents
-and the gate needs 244.
+So the arm above was refused for what it did - three documents' share@5 deepened and five gained a
+`w:before` - and not for a missing Google measurement. An engine change CAN land on the LibreOffice
+leg alone. What it cannot do is be *claimed* as a Google improvement without the Google leg, and this
+arm claimed nothing in Google: its one page-count win was LibreOffice.
