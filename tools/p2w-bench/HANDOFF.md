@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 17:15 |
+| started | 19:19 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -64,7 +64,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:39` attempt 3 on page-count:300_prescription_rx -> reverted
 - `23:42` attempt 2 on page-count:320_balance_sheet_statutory -> reverted
 - `00:13` agent deployed: runc / A - why a fixer run's clock restarts and why claims never release
 - `00:13` agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals
@@ -89,6 +88,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:23` attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `17:25` attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `17:30` attempt 5 on page-count:newspaper-2col-fullwidth-headline -> lead
+- `19:36` attempt 1 on page-count:401_trifold_brochure -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 

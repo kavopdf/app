@@ -353,10 +353,6 @@
  "notes": [
   {
    "at": "23:36",
-   "text": "agent deployed: 01_stamp_rotated_15deg_upright / A - census of the 121 refusals: 108 are one drawing on one surplus sheet"
-  },
-  {
-   "at": "23:36",
    "text": "agent deployed: 01_stamp_rotated_15deg_upright / B - ranked lever list for the extra-sheet class, with the refuted arms"
   },
   {
@@ -590,6 +586,10 @@
   {
    "at": "17:30",
    "text": "attempt 5 on page-count:newspaper-2col-fullwidth-headline -> lead"
+  },
+  {
+   "at": "19:36",
+   "text": "attempt 1 on page-count:401_trifold_brochure -> reverted (0/1 moved)"
   }
  ],
  "plan": "",

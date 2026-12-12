@@ -1,17 +1,5 @@
 [
  {
-  "started": "01:02",
-  "started_ts": 1796931132.2546535,
-  "ended": "(never)",
-  "ended_ts": 1796931138.3680081,
-  "attempts": 0,
-  "kept": 0,
-  "agents": [],
-  "docs_improved": 0,
-  "ended_how": "killed - never released the slot",
-  "ended_source": "found dead, no beat"
- },
- {
   "agents": [],
   "attempts": 3,
   "class": "00_page_count",
@@ -855,6 +843,23 @@
   "obstacles_cleared": 0,
   "started": "14:54",
   "started_ts": 1797067456.6014066,
+  "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "agents": [
+   "Google page-count refusals: evidence table",
+   "LibreOffice page-count refusals"
+  ],
+  "attempts": 3,
+  "class": "page-count:newspaper-2col-fullwidth-headline",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "17:15",
+  "started_ts": 1797075937.645192,
   "ended_how": "killed - slot cleared by a force release"
  }
 ]

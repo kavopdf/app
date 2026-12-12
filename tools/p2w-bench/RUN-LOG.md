@@ -1,6 +1,3 @@
-| 09 Dec 06:44 | fixer | attempt content-partly-lost-and-displaced -> kept (1/1 moved) |
-| 09 Dec 08:44 | classifier | slot claimed - classifier running |
-| 09 Dec 10:59 | fixer | slot claimed - fixer running |
 | 09 Dec 15:05 | baseline | slot claimed - baseline running |
 | 09 Dec 15:20 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 09 Dec 14:55 | fixer | slot claimed - fixer running |
@@ -198,3 +195,6 @@
 | 12 Dec 17:23 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 17:25 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 17:30 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> lead (0/? moved) |
+| 12 Dec 19:19 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 12 Dec 19:19 | fixer | slot claimed - fixer running |
+| 12 Dec 19:36 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/1 moved) |

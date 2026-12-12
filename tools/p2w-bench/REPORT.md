@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-12 17:15
+# Fixer report - 2026-12-12 19:19
 
 ```
 # P2W Fixer - Run Report
 
-**12 Dec 2026 · slot 17:15 → running IST · 15 min**
+**12 Dec 2026 · slot 19:19 → running IST · 18 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Google page-coun, LibreOffice page - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 7.3 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.01%** — mean 6.71 → 14.64 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,43 +36,71 @@
 | Not scored - page count did not match | **20** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:newspaper-2col-fullwidth-headline` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:401_trifold_brochure` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 17:23 | **reverted** | 0/None | auto line box (-Dp2w.lineRule=auto -Dp2w.autoEm=1.18) measured live through Drive: Google 2 pages before and 2 after, source 1. Pitch is NOT the defect - Google lays the body at 12.1 pt against the so |
-| 17:25 | **reverted** | 0/None | band-row overflow hypothesis, measured over all 23 refusals with the new tools/p2w-bench/rowband.py: 19 of 23 have no band row at all, 4 have one, and exactly 1 (Prakashan, by 5.8 pt) overflows its sh |
-| 17:30 | **lead** | 0/None | the writer's own band placement, measured against Google: it writes the band row at rowTop=169.80 pt and Google's masthead+headline ink ends at 288.0 pt, so a 576.60 pt row starts 118 pt lower than th |
+| 19:36 | **reverted** | 0/1 | The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs move |
 
 ## Why nothing moved, in this run's own words
+
+> The refusal count did not move because the one row this run was given, page-count:401_trifold_brochure,
+> turned out not to be a page-count defect at all, and the second experiment measured a lever that
+> LibreOffice rewards and Google ignores.
+>
+> 1. 401_trifold_brochure. The last open hypothesis was that its empty trailing paragraph, carrying 21
+>    anchored drawings, IS Google's page 2. Three variants were built from the HEAD .docx and each was
+>    rendered through Drive: anchors moved onto the last text-bearing paragraph -> 3 pages with an empty
+>    page 1; both full-sheet anchors shrunk 595.3 -> 594.3 pt -> 2 pages; the carrier paragraph and all
+>    21 anchors deleted -> 2 pages, page 2 still empty. Deleting the thing that was supposed to be page
+>    2 does not remove page 2. What the document actually does is lose text: source page 1 is 444
+>    characters, the .docx carries 421, Google page 1 carries 342, page 2 carries none, and the whole
+>    contact block is in the .docx and absent from the render. That is content loss, and no page-count
+>    arm can close it.
+>
+> 2. The auto line box at the ratio Google lays. -Dp2w.autoEm=1.30 on all 20 refused documents moved
+>    LibreOffice page counts from 16 of 20 correct to 17 of 20 (newsletter 2 -> 1) with nothing worse,
+>    and moved Google not at all on 300_prescription_rx (2 pages before, 2 after; the .docx delta is 252
+>    twips of w:before out of 17,802). It was not landed: it costs a 244-document Google re-measure for
+>    one LibreOffice page count.
+>
+> No engine change was committed, and that was verified rather than assumed: a one-word comment edit to
+> DocxWriter.java moved gverify.py --report from "google 244 of 244" to "0 of them measured on the engine
+> in the tree". The verdict is stamped per engine, so any engine commit resets all 244 Google verdicts at
+> once. OWNERSHIP 4b forbids landing a change that leaves the tree unmeasured, so the tree is left exactly
+> as it was measured: 244 of 244 on 30b5fab92ee3657c.
+
+### The run before this one said
 
 > The refusal count did not move because this run measured two hypotheses on the one row the order
 > gives it (page-count:newspaper-2col-fullwidth-headline) and both came back negative, with numbers.
 >
 > 1. The auto line box. Built -Dp2w.lineRule=auto -Dp2w.autoEm=1.18 and pushed three refused
->    documents through Drive: Google 2 -> 2 (newspaper), 2 -> 2 (newsletter), 14 -> 14 (041122).
->    The construct reached them (12, 22 and 240 distinct w:spacing values changed) and the pitch it
->    controls is already correct - Google lays the body at a 12.1 pt median line gap against the
->    source's 12.4. So the line box is not what sets this document's page count.
+> documents through Drive: Google 2 -> 2 (newspaper), 2 -> 2 (newsletter), 14 -> 14 (041122).
+> The construct reached them (12, 22 and 240 distinct w:spacing values changed) and the pitch it
+> controls is already correct - Google lays the body at a 12.1 pt median line gap against the
+> source's 12.4. So the line box is not what sets this document's page count.
 >
 > 2. The band row. New tool tools/p2w-bench/rowband.py reads -Dp2w.debugRow=1 for every document and
->    compares each column-band row's top+height against the sheet. Over all 23 refused documents: 19
->    have no band row at all, 4 have one, 1 overflows (Prakashan by 5.8 pt). Refuted as the class
->    explanation - and that is worth the run, because a band-model change for the whole class would
->    have been built on a mechanism that 19 of the 23 do not have.
+> compares each column-band row's top+height against the sheet. Over all 23 refused documents: 19
+> have no band row at all, 4 have one, 1 overflows (Prakashan by 5.8 pt). Refuted as the class
+> explanation - and that is worth the run, because a band-model change for the whole class would
+> have been built on a mechanism that 19 of the 23 do not have.
 >
 > No engine change was committed because an engine commit resets all 244 Google verdicts to
 > "unmeasured" and the Google leg costs one Drive upload per document; 244 uploads do not fit this
 > slot. OWNERSHIP 4b forbids landing a change that leaves the tree unmeasured, so the tree is left
 > exactly as it was measured (244 of 244 on 30b5fab92ee3657c).
 
+Accounts share 23% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.2 h ago** |
+| Measured | **7.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -87,12 +115,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 17:15 → running · 15 min |
+| Slot window | 19:19 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 63 |
-| Longest silence | **3.8 min** — from 17:15:59, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **10 min of 15 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 22 |
+| Longest silence | **15.1 min** — from 19:19:28, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **15 min of 17 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -100,9 +128,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `##############` |
-| fix - diagnose and change the engine | **3 min** | `######` |
-| record - attempt, handoff, class rows | **1 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| fix - diagnose and change the engine | **15 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
