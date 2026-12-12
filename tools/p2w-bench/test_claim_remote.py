@@ -57,16 +57,25 @@ _spec.loader.exec_module(round_mod)
 class Fake:
     """Stands in for sh(), load() and save() so the claim can be driven without a repository."""
 
-    def __init__(self, local, remote, push_ok=True):
+    def __init__(self, local, remote, push_ok=True, beacon=None):
         self.local = local
         self.remote = remote
         self.push_ok = push_ok
+        # THE BEACON BRANCH, WHICH IS A DIFFERENT THING FROM origin/main.
+        # A run that is measuring the corpus commits nothing for forty minutes, so origin/main's
+        # `fixer_last_beat` is still its claim and every other slot reads it as dead. --heartbeat
+        # now pushes the beat to refs/heads/beacon-<slot> and claim() reads that before reaping.
+        self.beacon = beacon
         self.calls = []
 
     def sh(self, cmd, timeout=290):
         self.calls.append(cmd)
         if cmd.startswith("git show origin/main"):
             return 0, json.dumps(self.remote)
+        if cmd.startswith("git show refs/remotes/origin/beacon-"):
+            if self.beacon is None:
+                return 1, "fatal: path does not exist in the beacon branch"
+            return 0, json.dumps(self.beacon)
         if cmd.startswith("git fetch"):
             return 0, ""
         if "git push" in cmd:
@@ -88,10 +97,10 @@ class Fake:
         self.local.update(s)
 
 
-def run_case(name, local, remote, push_ok, want, note="", own=None, here=None):
+def run_case(name, local, remote, push_ok, want, note="", own=None, here=None, beacon=None):
     """own: the stamp THIS sandbox claimed with (None = this sandbox never claimed)."""
     tmp = tempfile.mkdtemp(prefix="p2w-claim-")
-    f = Fake(local, remote, push_ok)
+    f = Fake(local, remote, push_ok, beacon=beacon)
     orig = (round_mod.sh, round_mod.load, round_mod.save, round_mod.note,
             round_mod._timeline, round_mod._run_record, round_mod._handoff,
             round_mod.OWN_CLAIM_DIR, round_mod.HERE)
@@ -172,6 +181,22 @@ def main():
     # 3. a rival that has gone stale
     ok &= run_case("stale rival claim on origin, 6 h old",
                    {"fixer_started": 0}, {"fixer_started": stale}, True, 0)
+
+    # 3b. THE 12 DEC BUG. The committed ROUND.json says the rival's claim is six hours old, but the
+    # rival's beacon branch carries a beat two minutes ago: the run is MEASURING, not dead, and it
+    # has committed nothing for six hours because measuring commits nothing. This run's own slot was
+    # force-released on exactly this evidence - "dead 36.8 min with zero beats" - while it was
+    # beating every twelve minutes locally. It must read busy.
+    ok &= run_case("stale claim on origin, rival beacon 2 min old",
+                   {"fixer_started": 0}, {"fixer_started": stale}, True, 1,
+                   "(the 12 Dec reaped-live-run)",
+                   beacon={"fixer_started": stale, "fixer_last_beat": fresh})
+
+    # 3c. the same, but the beacon is stale too: a dead run's beacon must not hold the slot for ever.
+    ok &= run_case("stale claim on origin, rival beacon also stale",
+                   {"fixer_started": 0}, {"fixer_started": stale}, True, 0,
+                   "(a stale beacon is not a heartbeat)",
+                   beacon={"fixer_started": stale, "fixer_last_beat": stale})
 
     # 4. origin already holds exactly what we wrote - it is ours
     ok &= run_case("origin equals the claim we just wrote",

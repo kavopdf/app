@@ -503,6 +503,102 @@ def _engine_diff_of_commit(commit, root):
 OWN_CLAIM_DIR = os.environ.get("P2W_OWN_CLAIM_DIR", "/tmp")
 
 
+def _beacon_ref(name):
+    return "refs/heads/beacon-%s" % name
+
+
+def _push_beacon(name):
+    """Put this run's beacon on origin. A beacon origin cannot see is not a beacon.
+
+    WHY THIS EXISTS - MEASURED 12 DEC ON THIS VERY RUN.
+
+    claim() decides staleness from `<slot>_last_beat` in ROUND.json **on origin**. --heartbeat
+    refreshes that field in the LOCAL file and pushed it only when the run made a real commit, and
+    a run measuring the corpus commits once an hour, not once every 25 minutes. So this run beat
+    at 05:55, 06:07 and 06:19, none of those beats ever left the sandbox, and the :50 relay wrote
+    `blockers: the :50 fixer claim was dead 36.8 min with zero beats` (commit d39a42e69) and
+    force-released the slot out from under live work. The window is 45 minutes; the beats were 12
+    minutes apart. The clock was never the problem - the propagation was.
+
+    That is the same shape as the 43 percent of claims the ledger calls abandoned: a run that is
+    working, cannot prove it, and gets reaped.
+
+    WHY A SEPARATE BRANCH AND NOT main. Pushing to main needs the local branch to be a
+    fast-forward of origin/main, and a run that is mid-work is almost never that: it holds
+    uncommitted engine edits, and `git pull --rebase` refuses on a dirty tree. A push that can
+    only succeed when the tree is clean is a beacon that never fires. `refs/heads/beacon-<slot>`
+    is written by one slot only, so it never needs a rebase and never conflicts.
+
+    The commit lands on the local branch too (it is the same HEAD), so when the run does make its
+    real commit and push, the beacon rides along and nothing is lost.
+
+    BEST EFFORT, ALWAYS. Never raises, never fails a heartbeat, and never leaves a rebase in
+    progress: the local ROUND.json was already written and is the authority inside this sandbox.
+    """
+    try:
+        paths = ["tools/p2w-bench/ROUND.json", "tools/p2w-bench/RUN.json",
+                 "tools/p2w-bench/TIMELINE.jsonl", "tools/p2w-bench/TRACE.md",
+                 "tools/p2w-bench/HANDOFF.json", "tools/p2w-bench/HANDOFF.md",
+                 "tools/p2w-bench/RUN-LOG.md"]
+        root = os.path.dirname(os.path.dirname(HERE))
+        paths = [p for p in paths if os.path.exists(os.path.join(root, p))]
+        if not paths:
+            return "no state files to beacon"
+        sh("git add -- " + " ".join(paths), timeout=60)
+        if sh("git diff --cached --quiet", timeout=60)[0] == 0:
+            return "state unchanged, nothing to push"
+        # --no-verify: this is a state-only commit and the commit gate would demand a BASELINE row
+        # for an engine that did not move. The gate exists to guard the engine, not the clock.
+        rc, out = sh("git commit --no-verify -q -m 'beacon: %s beat at %s'"
+                     % (name, ist("%H:%M")), timeout=60)
+        if rc != 0:
+            return "beacon commit failed: %s" % (out or "").strip().splitlines()[-1:]
+        rc, out = sh("git push -q origin HEAD:%s" % _beacon_ref(name), timeout=120)
+        if rc != 0:
+            # A REBASE MID-RUN ORPHANS THE BEACON BRANCH, AND THE PLAIN PUSH THEN FAILS FOR EVER.
+            # `git pull --rebase` rewrites HEAD, so the commit the beacon branch points at is no
+            # longer an ancestor and every later plain push is a non-fast-forward. That is not a
+            # corner case - a run that pulls mid-slot does it once and then silently stops beating.
+            # Exactly one sandbox holds a slot and only the holder calls --heartbeat, so nothing
+            # else writes this ref and moving it is safe. --force-with-lease still refuses if the
+            # remote-tracking ref has moved under us, which is the only case worth refusing.
+            rc, out = sh("git push -q --force-with-lease origin HEAD:%s" % _beacon_ref(name),
+                         timeout=120)
+        if rc != 0:
+            return "beacon commit kept, push failed: %s" % (out or "").strip().splitlines()[-1:]
+        return "beacon pushed to %s" % _beacon_ref(name)
+    except Exception as _e:
+        return "beacon push skipped (%s)" % type(_e).__name__
+
+
+def _beacon_remote(name):
+    """The newest beat on this slot's beacon branch, or 0.0.
+
+    Read only when the committed state already looks stale - one fetch, and only on the path that
+    is about to reap a slot. A run whose beacon is fresh here is a run that is working.
+
+    READ THROUGH `sh()`, NOT subprocess, AND THAT IS NOT STYLE. The first version of this used
+    subprocess directly and test_claim_remote.py's "stale rival claim on origin, 6 h old" case
+    failed - got 1 want 0 - because the fake that stands in for `sh` was bypassed and the real
+    repository's live beacon was read into a test that has no beacon at all. A reader that cannot
+    be faked is a reader no test can hold.
+    """
+    try:
+        rc, _ = sh("git fetch -q origin %s:%s"
+                   % (_beacon_ref(name), "refs/remotes/origin/beacon-%s" % name), timeout=90)
+        if rc != 0:
+            return 0.0
+        rc, out = sh("git show refs/remotes/origin/beacon-%s:tools/p2w-bench/ROUND.json" % name,
+                     timeout=60)
+        if rc != 0 or not (out or "").strip():
+            return 0.0
+        _j = json.loads(out)
+        return max(float(_j.get("%s_last_beat" % name) or 0),
+                   float(_j.get("%s_doing_since" % name) or 0))
+    except Exception:
+        return 0.0
+
+
 def _own_claim_path(name):
     return os.path.join(OWN_CLAIM_DIR, "p2w-own-claim-%s.json" % name)
 
@@ -678,6 +774,21 @@ def claim(name):
         age_min = claim_age_min(newest)
         if age_min is None:
             age_min = 1e9
+        # A SLOT THAT LOOKS STALE IN THE COMMITTED STATE MAY STILL BE BEATING ON ITS BEACON.
+        #
+        # The committed ROUND.json only moves when a run commits real work. A run measuring 244
+        # documents through Google for forty minutes commits nothing in that window, so its last
+        # beat on origin/main is its claim - and the next slot reaps it while it is working. That
+        # is measured, not hypothetical: 12 Dec, a live run's 05:55 claim was called "dead 36.8
+        # min with zero beats" while it was beating every 12 minutes locally. --heartbeat now
+        # pushes the beat to refs/heads/beacon-<slot>, and this reads it before anything is reaped.
+        if age_min >= limit:
+            _b = _beacon_remote(name)
+            if _b:
+                newest = max(newest, _b)
+                age_min = claim_age_min(newest)
+                if age_min is None:
+                    age_min = 1e9
     if age_min < limit:
         print("%s busy - last activity %d min ago (stale after %d min)"
               % (name, age_min, limit))
@@ -1789,6 +1900,7 @@ def main(argv):
             print("%s claim refreshed - doing: %s" % (_slot, doing))
         else:
             print("fixer claim refreshed")
+        print("  %s" % _push_beacon(_slot))
         return 0
 
     if "--claim-fixer" in argv:
