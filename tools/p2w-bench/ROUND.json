@@ -6,8 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797051191.267212
   },
+  "fixer_doing": "relay: prep the pod (corpus, jdk, engine)",
+  "fixer_doing_since": 1797051311.5048876,
   "fixer_engine_at_claim": "97aa1f57d",
-  "fixer_last_beat": 1797049532.4794147,
+  "fixer_last_beat": 1797051311.5048878,
   "fixer_started": 1797051191.267212,
   "history": [
     {
