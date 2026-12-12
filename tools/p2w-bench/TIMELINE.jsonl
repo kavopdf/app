@@ -15491,3 +15491,11 @@
 {"t": 1797098730.9917018, "ist": "23:35:30", "ev": "beat", "d": "corpus-slice: 10 of 45 converted"}
 {"t": 1797098735.4703398, "ist": "23:35:35", "ev": "beat", "d": "corpus-slice: 20 of 45 converted"}
 {"t": 1797098740.2488976, "ist": "23:35:40", "ev": "beat", "d": "corpus-slice: 60 of 117 converted"}
+{"t": 1797098740.5489428, "ist": "23:35:40", "ev": "beat", "d": "corpus-slice: 10 of 10 converted"}
+{"t": 1797098746.3670824, "ist": "23:35:46", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1797098750.3811057, "ist": "23:35:50", "ev": "beat", "d": "corpus-slice: 70 of 117 converted"}
+{"t": 1797098750.8966334, "ist": "23:35:50", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
+{"t": 1797098760.2907565, "ist": "23:36:00", "ev": "beat", "d": "corpus-slice: 80 of 117 converted"}
+{"t": 1797098967.122237, "ist": "23:39:27", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797098972.3132534, "ist": "23:39:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797098972.3596435, "ist": "23:39:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
