@@ -15583,3 +15583,11 @@
 {"t": 1797106310.9274473, "ist": "01:41:50", "ev": "beat", "d": "corpus-slice: 230 of 244 converted"}
 {"t": 1797106312.8463595, "ist": "01:41:52", "ev": "beat", "d": "corpus-slice: 240 of 244 converted"}
 {"t": 1797106314.777838, "ist": "01:41:54", "ev": "beat", "d": "corpus-slice: 244 of 244 converted"}
+{"t": 1797107483.602797, "ist": "02:01:23", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797107487.2742696, "ist": "02:01:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797107488.738802, "ist": "02:01:28", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797107492.3959832, "ist": "02:01:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797107519.5526152, "ist": "02:01:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797107523.2067635, "ist": "02:02:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797107526.3069785, "ist": "02:02:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797107529.9521084, "ist": "02:02:09", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
