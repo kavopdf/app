@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render": "/scratch/tmp/lo-one-04g_65k9/38_faux_bold_italic_synthesised.pdf",
+  "render": "/scratch/tmp/lo-one-v5lvp7m9/38_faux_bold_italic_synthesised.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "73963ce9cfcf57b9",
+  "engine": "30b5fab92ee3657c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -500,5 +500,5 @@
   },
   "document": "38_faux_bold_italic_synthesised",
   "source_file": "/scratch/work/p2w/corpus/38_faux_bold_italic_synthesised.pdf",
-  "render_file": "/scratch/tmp/lo-one-04g_65k9/38_faux_bold_italic_synthesised.pdf"
+  "render_file": "/scratch/tmp/lo-one-v5lvp7m9/38_faux_bold_italic_synthesised.pdf"
 }
