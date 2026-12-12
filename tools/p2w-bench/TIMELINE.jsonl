@@ -14572,3 +14572,4 @@
 {"t": 1797060657.004864, "ist": "13:00:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797060657.0248573, "ist": "13:00:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797060660.0867279, "ist": "13:01:00", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1797062261.5276504, "ist": "13:27:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify classify: regenerating the capability table from the tree-engine results"}
