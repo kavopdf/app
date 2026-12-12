@@ -1,37 +1,30 @@
-# P2W Google Verify - Run Report
+# Google verify - run report
 
-**12 Dec 2026 · 00:27 IST · stage fix**
+**Stage: classify.** This run measured its Google batch, and the store now holds every corpus document on the engine in the tree (`73963ce9cfcf57b9`) on both halves: google 244 of 244, libreoffice 244 of 244.
 
-> 244 of 244 measured in Google (221 scored, 23 refused on page count). Google passes every check on 13 of the 221 scored; LibreOffice on 66 of the 221 pairs measured on the same engine.
+| what | count |
+|---|---:|
+| verified | 244 |
+| pass every check offered | 13 |
+| fail at least one | 210 |
+| refused - page count did not match | 21 |
+| scored | 223 |
 
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **68 of 221** |
-## Measured
+**What is next:** classify 210 failing documents - the table is older than the results. Not this cron's stage after that.
 
-| | |
-|:--|--:|
-| scored | **221** |
-| refused on page count | **23** |
-| clean in Google | **13** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **66** of 221 |
+## Where the two renderers disagree, same engine, 223 scored documents
 
-## Checks Google fails and LibreOffice does not
+LibreOffice passes 66 of 223. Google passes 13 of 223. The rows that name a construct Google drops:
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `23\_line\_pitch` | **102** | 14 |
-| `18\_displacement` | **195** | 119 |
-| `04\_chars\_missing` | **53** | 6 |
-| `45\_char\_accuracy` | **38** | 1 |
-| `13\_text\_colours` | **41** | 9 |
-| `17\_matched\_runs` | **43** | 11 |
-| `59\_shape\_anchor` | **72** | 45 |
-| `60\_text\_column\_right\_edge` | **46** | 24 |
+| check | LibreOffice fails | Google fails | stricter |
+|---|---:|---:|---|
+| `23\_line\_pitch` | 14 | 104 | Google |
+| `18\_displacement` | 121 | 197 | Google |
+| `04\_chars\_missing` | 6 | 53 | Google |
+| `45\_char\_accuracy` | 1 | 38 | Google |
+| `17\_matched\_runs` | 11 | 44 | Google |
+| `13\_text\_colours` | 9 | 41 | Google |
+| `59\_shape\_anchor` | 45 | 73 | Google |
+| `60\_text\_column\_right\_edge` | 24 | 47 | Google |
 
-The first row is the class to take: `23\_line\_pitch`, 102 documents in Google against 14 in LibreOffice.
-
-
-**This slot did the classify work, not measurement.** At run start `stage.py` read `classify`: every document already carried a Google result and every pair carried a LibreOffice one, both on the engine in the tree. What was behind was the capability table, whose engine-coverage line still described an older mix of engines. It was regenerated from the results, committed on its own, and the stage now reads `fix` - not this cron's stage, so the run stops there.
+Google is stricter on every construct in that table; LibreOffice is stricter on `32\_stroke\_lines`, `14\_filled\_shapes` and `01\_page\_count`, where Google's renderer draws nothing to compare.
