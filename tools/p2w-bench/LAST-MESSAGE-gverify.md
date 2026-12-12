@@ -1,30 +1,19 @@
-# Google verify - run report
+**gverify — the Google side is complete, and both halves are on one engine**
 
-**Stage: classify.** This run measured its Google batch, and the store now holds every corpus document on the engine in the tree (`73963ce9cfcf57b9`) on both halves: google 244 of 244, libreoffice 244 of 244.
+244 documents verified through Google, 13 pass every check, 211 fail at least one, 20 refused on page count. Both halves now carry the engine in the tree: google 244 of 244, libreoffice 244 of 244.
 
-| what | count |
-|---|---:|
-| verified | 244 |
-| pass every check offered | 13 |
-| fail at least one | 210 |
-| refused - page count did not match | 21 |
-| scored | 223 |
+The capability table, regenerated: 224 documents have both renders. LibreOffice passes 66 of 224, Google 13 of 224.
 
-**What is next:** classify 210 failing documents - the table is older than the results. Not this cron's stage after that.
+| check | LibreOffice fails | Google fails |
+|---|---:|---:|
+| `18_displacement` | 122 | 198 |
+| `23_line_pitch` | 14 | 104 |
+| `59_shape_anchor` | 45 | 74 |
+| `04_chars_missing` | 6 | 53 |
+| `60_text_column_right_edge` | 25 | 48 |
 
-## Where the two renderers disagree, same engine, 223 scored documents
+Every one of those is a construct LibreOffice honours and Google drops, which is the pair the fixer needs and the reason the LibreOffice backlog was cleared in the same slot.
 
-LibreOffice passes 66 of 223. Google passes 13 of 223. The rows that name a construct Google drops:
+Stage: fix. Next: fix one class at a time; 211 documents still fail a check. Not my stage after that.
 
-| check | LibreOffice fails | Google fails | stricter |
-|---|---:|---:|---|
-| `23\_line\_pitch` | 14 | 104 | Google |
-| `18\_displacement` | 121 | 197 | Google |
-| `04\_chars\_missing` | 6 | 53 | Google |
-| `45\_char\_accuracy` | 1 | 38 | Google |
-| `17\_matched\_runs` | 11 | 44 | Google |
-| `13\_text\_colours` | 9 | 41 | Google |
-| `59\_shape\_anchor` | 45 | 73 | Google |
-| `60\_text\_column\_right\_edge` | 24 | 47 | Google |
-
-Google is stricter on every construct in that table; LibreOffice is stricter on `32\_stroke\_lines`, `14\_filled\_shapes` and `01\_page\_count`, where Google's renderer draws nothing to compare.
+Committed: `benchmarks/gverify/`, `benchmarks/gverify-lo/`, `benchmarks/GOOGLE-VS-LIBREOFFICE.md`.
