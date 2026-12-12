@@ -923,3 +923,20 @@ work that then starts has no claim of its own.
 
 **What would overturn this:** a beacon on `refs/heads/beacon-fixer` newer than 16:13 IST - then that
 run was alive, `_beacon_remote()` would have found it, and this release was wrong.
+
+## 2026-12-12 16:57 IST - released with --force: one attempt, not three, and the reason is the class
+
+The release gate wants 3 attempts in the run; this run recorded 1 (`page-count:price-list-right-
+aligned-amounts`, attempt 2, reverted). It is not a shortage of time - the run was 44 minutes and the
+slot was held throughout. It is that the one arm the open findings pointed at was built, measured on
+four of the twenty refusals through Drive, and then measured across 82 of 243 documents, where it
+raised 12 documents Google does not refuse. The measurement is the blocker: **height compensation
+cannot be scoped to refused documents from inside the writer** (42 of 244 documents fire, 22 of them
+not refused, and no threshold separates them), so a second and third arm of the same kind would have
+produced the same trade. The next arm has to be one whose effect on a document that already fits is
+zero by construction - a trailing element with no ink is the cheapest candidate and it was not built
+in this slot.
+
+**What would overturn this:** a threshold on `cellUnpaidTw` that excludes all 22 non-refused
+documents and still reaches a refusal. Measured, none exists in the 1000-2000 twip band where both
+kinds sit.

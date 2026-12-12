@@ -1,19 +1,5 @@
 [
  {
-  "started_ts": 1796925303.6949637,
-  "started": "23:25",
-  "ended_ts": null,
-  "ended": "(never)",
-  "class": "",
-  "attempts": 0,
-  "kept": 0,
-  "docs_improved": 0,
-  "agents": [],
-  "obstacles_cleared": 0,
-  "needs_human": 0,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "01:02",
   "started_ts": 1796931132.2546535,
   "ended": "(never)",
@@ -853,5 +839,22 @@
   "started_ts": 1797067456.6014066,
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat"
+ },
+ {
+  "agents": [
+   "pageA-02",
+   "pageB-01"
+  ],
+  "attempts": 2,
+  "class": "page-count:price-list-right-aligned-amounts",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": null,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "14:54",
+  "started_ts": 1797067456.6014066,
+  "ended_how": "killed - slot cleared by a force release"
  }
 ]

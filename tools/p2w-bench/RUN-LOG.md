@@ -198,3 +198,4 @@
 | 12 Dec 14:25 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 14:54 | fixer | slot claimed - fixer running |
 | 12 Dec 16:52 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/244 moved) |
+| 12 Dec 16:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
