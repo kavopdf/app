@@ -4237,3 +4237,28 @@ that table updated afterwards because the id changes; for a stale next_fire_at c
 cron_id="<id>") then cron(action="resume", cron_id="<id>") in the same run, never left paused. That is a
 missing tool, not a decision waiting on a person. Both fixer crons - the :50 fixer and its :10 relay,
 which share one slot - were left in place, and neither was deleted or recreated by this pass.
+## 12 Dec 20:50Z (02:20 IST) - the 01:16 slot was force-released as FINISHED, not as stale
+
+The slot was held with `fixer_started` 1797104767.8 (19:46:07Z) and `fixer_last_beat` 1797106314.8
+(20:11:54Z), which `round.py --claim-fixer` read as "fixer busy - last activity 36 min ago (stale after
+45 min)" and refused. The 45-minute window is a proxy for "silent but still working"; here the silence is
+AFTER the run finished, so the proxy is wrong and `--release-fixer --force` is the honest exit.
+
+The evidence that the holder is finished, not working:
+* `54cacd436` (20:32:11Z) committed `tools/p2w-bench/LAST-MESSAGE.md` - "relay: last message - stage A,
+  three page-count arms measured, the staging folder was measuring the wrong build" - and `81260bb37`
+  (20:32:16Z) committed "relay: state". Writing the final report is the last act of a run.
+* TIMELINE.jsonl's last real events are lastmessage.py's own beats at 20:31:23-20:32:09Z, immediately
+  before those two commits. Nothing has been written since.
+* refs/heads/beacon-fixer has not moved off `29afc0154` (20:11:54Z) - a live run refreshes its beacon
+  every few minutes while it measures.
+* The corpus-slice beats that appear in TIMELINE.jsonl at 02:16-02:17 IST are this run's own
+  `tools/install-gate.sh` debt-ratchet rebuild (244 -> 228 -> 16 of 16), logged as "heartbeat from a run
+  that does not hold unclaimed". They are not the holder beating.
+
+So this is the documented 43% failure - a claim that dies without releasing
+(FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md) - and the release is
+recorded here rather than silently forced. Nothing about the holder's work was discarded: its commits
+stand, its LAST-MESSAGE.md stands.
+
+| 2026-12-13 02:20 | the relay slot: force-released a finished holder, then took the `[page-count]` arm the 12 Dec 21:25 hand-off named - **the guard, not the box** | **the arm works and it is not landed: it clears 2 Google refusals and 1 LibreOffice refusal with nothing worse, and the gate refuses it for the cost of an engine change plus a 2-instance construct rise.** Pinning the abandon guard's box at its own constant (`GUARD_BOX_EM` = 1.15) and raising `AUTO_LINE_EM` to 1.45 gives, measured on all 244: Google refused 20 -> 18 (`363_warranty_card` 2->1, `59_landscape_mixed_portrait` 3->2), LibreOffice refused 7 -> 6 (`newspaper-2col-fullwidth-headline` 2->1), **0 documents worse on either renderer**, 185 of 244 documents changed, all 185 rendered through Drive at both builds and through soffice at both builds. At the default box the patch is a byte no-op: 244 of 244 `word/document.xml` identical to HEAD. `regress.py --check` refuses on two honest grounds - `google-leg`/`lo-leg` BLIND (243 documents must be re-scored on the new engine and the Google check table re-measured, ~70 min, more than this slot had left after the two 185-document Drive renders), and `w:before-after-pagebreak` 8 -> 9 in `Prakashan_Print_Fidelity_Handbook` plus `w:before-any` 117 -> 118 in `newsletter-3col-header-footer` - one instance each, in two documents that are refused before and after with the same page count on both renderers. | no - nothing blocks the next run: apply `PATCHES/auto-box-1.45-guard-pinned.patch`, `score-slice.py` to DONE, `rank.py`, `gverify.py` for the Google leg, then `regress.py --check`; if the only refusal left is the two rises, re-stamp `google_safe.py --corpus --mark --reason` naming `FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md`. Expect Google 18, LO 6. |

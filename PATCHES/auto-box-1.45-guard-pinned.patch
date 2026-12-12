@@ -1,0 +1,210 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 2b1d5025e..859eac572 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -258,7 +258,33 @@ public final class DocxWriter {
+     }
+     /** The reader's own single line height, in em, for the face it substitutes. */
+     private static final float AUTO_LINE_EM =
+-            Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));
++            Float.parseFloat(System.getProperty("p2w.autoEm", "1.45"));
++    /**
++     * THE BOX THE REWRITE-ABANDON GUARD'S DISCRIMINATOR IS MEASURED AT - not the box the page is
++     * written with.
++     *
++     * <p>The guard below asks whether the auto construct makes the writer's own sum taller than
++     * the exact construct it replaced, and takes the answer from {@code spacingTw} on the two
++     * byte strings. That difference is not a property of the page: {@code spacing} writes
++     * {@code before' = before + line - box} and {@code line = 240}, so for every paragraph the
++     * reference box does not floor,
++     *
++     * <pre>    delta = (before' + 240) - (before + line) = 240 - box = 240 - 20*EM*size</pre>
++     *
++     * which is positive exactly while {@code size < 12 / EM} and negative above it. At
++     * {@code EM = 1.15} the sign therefore flips at 10.43 pt - just above the corpus's body
++     * sizes - and at 1.45 it flips at 8.28 pt, i.e. below them, so every Latin body page reports
++     * "the rewrite paid nothing" and the correct rewrite is thrown away. That is why no value of
++     * {@code -Dp2w.autoEm} can be landed: the guard is reading the knob, not the page.
++     *
++     * <p>So the discriminator is evaluated here, at the box it was calibrated on (1.15, the
++     * default the 11 Dec measurement of 370/344/76 was taken with), whatever box the page is
++     * emitted with. The guard's decision then cannot move when {@code p2w.autoEm} moves, and at
++     * {@code p2w.autoEm=1.15} the sum is exactly the number it always was. Separate property so
++     * a run can sweep the discriminator without changing a byte of the output.
++     */
++    private static final float GUARD_BOX_EM =
++            Float.parseFloat(System.getProperty("p2w.guardEm", "1.15"));
+     /** Paragraphs whose auto remainder had to be floored at zero: leading tighter than 1.15 em. */
+     private static int autoFloorHits = 0;
+     private static boolean autoFlowLines() { return LINE_MODE != 0; }
+@@ -1576,6 +1602,13 @@ public final class DocxWriter {
+          * tested for a Google-side overrun.
+          */
+         int googleExtraTw;
++        /**
++         * The abandon guard's discriminator for this page, in twips: the sum of
++         * {@link #guardLineDeltaTw} over the page's flow lines, i.e. how much taller the auto
++         * construct makes the writer's own sum at {@link #GUARD_BOX_EM}. Accumulated only while
++         * {@code !autoPage}, like {@link #googleExtraTw}, so the rewrite pass cannot double it.
++         */
++        int guardDeltaTw;
+         /**
+          * The height Google adds INSIDE table cells: one line box of 1.18 em per cell line,
+          * over the w:line the writer declared. Kept apart from {@link #googleExtraTw} on
+@@ -1961,6 +1994,7 @@ public final class DocxWriter {
+             ctx.afterTablePt = -1f;
+             ctx.flowTw = 0;
+             ctx.googleExtraTw = 0;
++            ctx.guardDeltaTw = 0;
+             ctx.cellGrowTw = 0;
+             ctx.cellGrowPinnedTw = 0;
+         ctx.cellGrowPinnedTw = 0;
+@@ -2086,6 +2120,7 @@ public final class DocxWriter {
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            int guardDeltaTw = ctx.guardDeltaTw;
+             if (System.getProperty("p2w.debugBudget") != null) {
+                 System.err.println("BUDGET written=" + writtenTw
+                         + " flow=" + ctx.flowTw + " extra=" + googleExtraTwSeen
+@@ -2315,31 +2350,70 @@ public final class DocxWriter {
+                     System.err.println("AUTOPAGE exact=" + writtenTw + " google="
+                             + googleTw + " extra=" + googleExtraTwSeen + " budget=" + pageBudgetTw + " auto=" + autoTw);
+                 }
+-                // A REWRITE THAT DOES NOT RAISE THE WRITER'S OWN HEIGHT HAS PAID NOTHING, AND IS
+-                // TAKEN BACK.
++                // A REWRITE THAT DID NOT PAY AT THE CALIBRATED BOX IS TAKEN BACK - AND THE BOX
++                // THE PAGE IS WRITTEN WITH IS NOT THAT BOX.
+                 //
+                 // The rewrite exists to make the writer's sum honest about a page Google lays
+-                // TALLER than the exact model does: it takes AUTO_LINE_EM out of w:before and puts
+-                // the box in w:line, so the page the model describes is the page Google draws. A
+-                // rewrite whose own sum came out SHORTER than the exact page it replaced is
+-                // therefore not describing that page - it moved bytes and paid no debt.
++                // TALLER than the exact model does: it takes the box out of w:before and puts it
++                // in w:line, so the page the model describes is the page Google draws. A rewrite
++                // that does not raise that sum has moved bytes and paid no debt, and the page it
++                // replaced is the one to keep.
+                 //
+                 // Measured 11 Dec on the three documents the pinned-growth arm reached through
+                 // Drive and the LibreOffice leg: 370_offer_letter exact 11929 -> auto 12022 (+93)
+                 // and Google 2 pages -> 1; 344_customs_declaration 14971 -> 15578 (+607) and
+                 // Google 2 -> 1; 76_devanagari_table 12447 -> 12265 (-182), Google was ALREADY
+                 // correct at 44/47, and the rewrite cost it 12.47 -> 58.83 on the LibreOffice leg.
+-                // The one that went backwards is the one that paid nothing, so the sign of this
+-                // difference is the discriminator the numbers give, and it needs no threshold.
+-                if (pinnedOnlyRewrite && autoTw <= writtenTw && gaveTw <= 0) {
++                // The one that went backwards is the one that paid nothing.
++                //
++                // THE SIGN IS NOT A PROPERTY OF THE PAGE, IT IS A PROPERTY OF THE BOX. For every
++                // paragraph the box does not floor, the auto construct adds exactly
++                // `240 - 20*EM*size` twips to the page's own sum (see {@link #GUARD_BOX_EM}), so
++                // the difference is positive while the page's type is under 12/EM pt and negative
++                // above it - 10.43 pt at HEAD's 1.15, 8.28 pt at 1.45. That is why the 11 Dec
++                // reading held for 370/344 (body type, positive) and for 76 (large devanagari,
++                // negative) and why raising the box inverts it on every Latin body page: measured
++                // 12 Dec, `-Dp2w.autoEm=1.45` corpus-wide fixes 363_warranty_card 2->1 and
++                // 59_landscape_mixed_portrait 3->2 and gives 11 documents that were right one
++                // page more, because their correct rewrites are abandoned here and the exact
++                // bytes restored. 370_offer_letter's patched XML is the proof: w:line="13"
++                // lineRule="exact", the construct this branch puts back.
++                //
++                // So the discriminator is read at {@link #GUARD_BOX_EM} - the box the three
++                // documents above were measured at - and NOT at the box in use. The decision then
++                // cannot move when p2w.autoEm moves, and at p2w.autoEm = 1.15 it is exactly the
++                // number it has always been, so the HEAD corpus cannot move by this change.
++                // 363_warranty_card is not in this branch at all: its AUTOPAGE line reads
++                // exact=15681 google=18666 extra=2985 budget=16836, so pinnedOnlyRewrite is false
++                // and the box alone is what gives it its page back.
++                if (pinnedOnlyRewrite && guardDeltaTw <= 0 && gaveTw <= 0) {
++                    // THE BYTES AND THE WRITER'S STATE BOTH GO BACK. The rewrite reset the media
++                    // list, the id counters and the shape-consumed flags before its second pass;
++                    // the auto pass then spent them again. Restoring pg alone leaves every one of
++                    // them spent, so an abandoned page is not the page HEAD writes - it is that
++                    // page plus a duplicate media entry per image the auto pass re-emitted and
++                    // shifted shape/anchor/textbox ids for everything after it. The rewrite
++                    // arm resets them (above, before its pass) and the squeeze ladder resets them
++                    // (below, before each attempt); this arm is the only one that did not.
+                     pg.setLength(0);
+                     pg.append(exactXmlBefore);
++                    ctx.media.subList(mediaMark, ctx.media.size()).clear();
++                    ctx.shapeSeq = shapeMark;
++                    ctx.anchorCount = anchorMark;
++                    ctx.flowCount = flowMark;
++                    ctx.fitted = fittedMark;
++                    ctx.brokePage = brokeMark;
++                    for (int i = 0; i < outlines.size(); i++) {
++                        outlines.get(i).consumed = consumedMark.get(i);
++                    }
+                     ctx.autoPage = false;
+                     autoRewrote = false;
+                     autoScopeTw = 0;
+                     autoTw = writtenTw;
+                     if (System.getProperty("p2w.debugFlow") != null) {
+-                        System.err.println("AUTOPAGE ABANDONED - the rewrite paid nothing");
++                        System.err.println("AUTOPAGE ABANDONED - the rewrite paid nothing at box "
++                                + GUARD_BOX_EM + " (delta=" + guardDeltaTw
++                                + " box=" + AUTO_LINE_EM + ")");
+                     }
+                 }
+                 writtenTw = autoTw;
+@@ -5378,7 +5452,10 @@ public final class DocxWriter {
+             tabs.append("<w:tab w:val=\"left\" w:pos=\"").append(posTw).append("\"/>");
+         }
+ 
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size);
++        if (!ctx.autoPage) {
++            ctx.googleExtraTw += googleLineExcessTw(size);
++            ctx.guardDeltaTw += guardLineDeltaTw(beforeTw, lineTw, size, ctx.newPage);
++        }
+         sb.append("<w:p><w:pPr>")
+                 // w:tabs comes first, before w:snapToGrid. CT_PPr defines a sequence and tabs
+                 // precedes snapToGrid in it; written last - which it was - every one of these
+@@ -5691,6 +5768,35 @@ public final class DocxWriter {
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }
+ 
++    /**
++     * One flow line's share of the abandon guard's discriminator, in twips, at
++     * {@link #GUARD_BOX_EM}.
++     *
++     * <p>It repeats {@link #spacing}'s own arithmetic - the same box, the same floor test, the
++     * same first-line bonus - and returns the DIFFERENCE between the paragraph the auto
++     * construct would write and the one the exact construct writes, so that at
++     * {@code p2w.autoEm = GUARD_BOX_EM} the page's sum of this is exactly
++     * {@code spacingTw(auto) - spacingTw(exact)}. A floored paragraph returns 0 because the floor
++     * sets the auto line to the paragraph's own pitch, so its sum is the exact sum - the bytes are
++     * not identical (lineRule flips to auto), only the height `spacingTw` reads is.
++     */
++    private static int guardLineDeltaTw(int beforeTw, int lineTw, float size, boolean pageFirst) {
++        int boxTw = (int) Math.round(GUARD_BOX_EM * Math.max(1f, size) * TWIPS_PER_PT);
++        long b = (long) beforeTw + lineTw - boxTw;
++        // THE BONUS COMES BEFORE THE FLOOR TEST, BECAUSE THAT IS THE ORDER `spacing` USES.
++        //
++        // This helper exists to predict `spacingTw(auto) - spacingTw(exact)`, so every step of
++        // `spacing` must appear here in the same order. It did not: the floor test ran first, so a
++        // page-first paragraph whose own pitch sits inside one box but under it once the first-line
++        // bonus is returned (b in (-bonus, 0)) was read as "paid nothing" and its rewrite thrown
++        // away - while `spacing` returns the bonus, does not floor, and emits a genuinely shorter
++        // paragraph. That is a rewrite HEAD keeps being abandoned, i.e. a document moving the wrong
++        // way, which is the one direction this guard must never move in.
++        if (pageFirst) b += Math.round((1f - LINE_BASE) * (boxTw - lineTw));
++        if (b < 0) return 0;
++        return (int) (b + 240L - ((long) beforeTw + lineTw));
++    }
++
+     private static float hairlinePt(float size) {
+         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
+         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
+@@ -6309,7 +6415,10 @@ public final class DocxWriter {
+             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+         }
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
++        if (!ctx.autoPage) {
++            ctx.googleExtraTw += googleLineExcessTw(b.size);
++            ctx.guardDeltaTw += guardLineDeltaTw(beforeTw, lineTw, b.size, ctx.newPage);
++        }
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                 .append("<w:ind w:left=\"").append(pIndentTw)

@@ -1,21 +1,5 @@
 [
  {
-  "agents": [
-   "gene-01"
-  ],
-  "attempts": 2,
-  "class": "00_page_count",
-  "docs_improved": 0,
-  "ended": "(never)",
-  "ended_ts": null,
-  "kept": 0,
-  "needs_human": 0,
-  "obstacles_cleared": 0,
-  "started": "02:54",
-  "started_ts": 1796937847.4011743,
-  "ended_how": "killed - slot cleared by a force release"
- },
- {
   "started": "03:22",
   "started_ts": 1796939541.0800245,
   "ended": "(never)",
@@ -856,6 +840,20 @@
   "obstacles_cleared": 0,
   "started": "23:17",
   "started_ts": 1797097667.1879432,
+  "ended_how": "killed - slot cleared by a force release"
+ },
+ {
+  "started_ts": 1797104767.7842765,
+  "started": "01:16",
+  "ended_ts": null,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
   "ended_how": "killed - slot cleared by a force release"
  }
 ]

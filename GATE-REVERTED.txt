@@ -1,11 +1,19 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: dfa441759 beacon: fixer beat at 16:22
-date:   2026-12-12T10:52Z
+commit: e9f537a06 beacon: fixer beat at 03:08
+date:   2026-12-12T21:38Z
 
-  engine fingerprint : 8b038c9f1f584407
+  engine fingerprint : ac1ccf23ac2ed3db
   scope of the change: docx, txt   (scope.py: both)
-  docx bytes : 241 of 243 .docx unchanged in this build (engine 30b5fab92ee3657c, 2 of 244 moved)
-  google-leg : all 244 results carry the engine in the tree
+  ENGINE CHANGED (docx): table measured on 30b5fab92ee3657c, the tree is 70ea6b42d23d1bf8
+             An unmeasured change is not a pass. Re-measure, then --stamp.
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 70ea6b42d23d1bf8 - a list from another build names a different set of documents)
+               a rise is judged as a regression, as before
+  google-leg : BLIND - no Google result carries the engine in the tree
+               (244 rows on other engines or with no stamp; the newest is 0.8 h older than the newest .java)
+               A PASS here covers the LibreOffice leg only. Collect the Google
+               results into benchmarks/gverify/ and re-run before believing it.
+  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt
   docx: 160 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -17,10 +25,10 @@ date:   2026-12-12T10:52Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 3 movement(s), every one justified in this commit - allowed
 
-  w:before-first-para        24       24
-  w:before-after-pagebreak       22      347
-  Account_Opening_Form_Fillable_filled: w:before-any 1488 now, the mark has 1307 for this document
-  legal-pleading-us-02: w:before-any 76 now, the mark has 74 for this document
+  to a commit before fixing it, and re-stamp with --reason when the old number is
+  shown to be a measurement of another engine's output.
+  Prakashan_Print_Fidelity_Handbook: w:before-after-pagebreak 9 now, the mark has 8 for this document
+  newsletter-3col-header-footer: w:before-any 118 now, the mark has 117 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
