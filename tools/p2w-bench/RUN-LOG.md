@@ -1,4 +1,3 @@
-| 08 Dec 23:11 | fixer | slot claimed - fixer running |
 | 08 Dec 23:17 | fixer | attempt 10_stamp_as_image -> reverted (0/243 moved) |
 | 08 Dec 23:18 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 08 Dec 23:21 | baseline | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +198,4 @@
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 07:50 | classifier | slot claimed - classifier running |
+| 12 Dec 08:56 | fixer | slot claimed - fixer running |
