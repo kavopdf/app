@@ -15505,3 +15505,10 @@
 {"t": 1797099031.2792954, "ist": "23:40:31", "ev": "beat", "d": "corpus-slice: 10 of 201 converted"}
 {"t": 1797099036.1919963, "ist": "23:40:36", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
 {"t": 1797099041.4020793, "ist": "23:40:41", "ev": "beat", "d": "corpus-slice: 20 of 201 converted"}
+{"t": 1797099190.3910263, "ist": "23:43:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797099194.0667772, "ist": "23:43:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797099195.4864624, "ist": "23:43:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797099199.2867877, "ist": "23:43:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797099228.7096837, "ist": "23:43:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797099232.3265367, "ist": "23:43:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797099281.5954301, "ist": "23:44:41", "ev": "beat", "d": "corpus-slice: 10 of 139 converted"}

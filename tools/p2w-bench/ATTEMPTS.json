@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 28,
+  "attempts": 29,
   "first_seen": null,
   "history": [
    {
@@ -251,9 +251,24 @@
     "outcome": "reverted",
     "reason": "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (newsletter-3col-header-footer 2->3); LibreOffice 19 same, 1 better (newspaper-2col 2->1), 0 worse. The tight-pitch guard that keeps 300_prescription_rx at 1 LO page is exactly what makes newsletter 3, and every variant that fixes newsletter costs 300 its LO page (1->2). Reverted; tree HEAD; regress.py --check PASS.",
     "total": 20
+   },
+   {
+    "at": "2026-12-12 23:55",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "relay 12 Dec: the body-gap arm double-counted the Google excess on a rewritten page, so it could never fire; fixed, it fires, and at 2400 tw it clears 2 of the 20 Google refusals - but it changes 72 of 244 docx. Reverted; tree back to 30b5fab92ee3657c."
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "JUDGED SLACK DOUBLE-COUNT. The BODYGAP arm read pageBudgetTw - (writtenTw + googleExtraTwSeen) AFTER the rewrite had already put Google's excess into writtenTw, so on every rewritten page the slack came out deeply negative and the arm returned. Measured with -Dp2w.debugFlow=1: 300_prescription_rx AUTOPAGE auto=16664 extra=2751 budget=16836 -> true slack 172, read -2579. Fixing the arithmetic and paying from shaveGapThatCanPay (last footer-scale gap outside a table, all-or-nothing) makes the arm fire on 7 pages of the 17 +1-page refusals. At GOOGLE_UNDERCOUNT_TW (1531) it fires and buys NO page: Drive renders n300 2 pages (page 1 ink 768.5 of 841.9, the two-line disclaimer still on sheet 2), n341 2 pages (469.2 of 595.2, its 122 pt trailing pin 8 pt too tall), n330 2 pages (593.9 of 595.2), nprice 2 pages (831.6). At 2400 it CLEARS two: 300_prescription_rx 2 -> 1 (ink 820.8) and 341_shipping_manifest 2 -> 1 (ink 564.9 of 595.2), nprice stays 2. But 2400 is exactly the fitreserve value the 12 Dec sweep measured and the gate refused, and the corpus diff says so: 72 of 244 word/document.xml change, because the same shave lands on pages of documents that are not refused. Displacement bought for two pages across 72 documents is the trade OWNERSHIP 5 forbids, so the change was reverted whole and the tree rebuilt to HEAD. The finding is that the size is not the lever: any reserve that clears a page moves the page's trailing block, and the trailing block is what Google pushes to the next sheet. The next arm must move WHERE that block is written, not how much gap is above it.",
+    "total": 0
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-12T18:30Z",
   "last_engine": "97aa1f57d",
   "last_moved": 1,
   "last_moved_from": "google",
