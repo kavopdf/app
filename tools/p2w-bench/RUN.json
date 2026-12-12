@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "Google page-count refusals: evidence table",
+  "LibreOffice page-count refusals"
+ ],
+ "attempts": 3,
  "class": "page-count:newspaper-2col-fullwidth-headline",
  "docs_improved": 0,
  "ended": null,
