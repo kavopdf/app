@@ -1,6 +1,8 @@
 {
- "source": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
- "render": "google",
+ "name": "332_bom_on_drawing",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:05:44",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -9,541 +11,269 @@
   "47_margins",
   "60_text_column_right_edge"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 58,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 6270,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 52,
-   "render": 50,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 33.7,
-    "worst_dy": 66.8,
-    "med_dx": 0.0,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 50,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 50,
-      "n_out": 47,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 66.76,
-      "worst_over_tolerance": 29.35
-     }
-    ],
+ "displacement": {
+  "med_dy": 33.7,
+  "worst_dy": 66.8,
+  "med_dx": 0.0,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 50,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 50,
     "n_out": 47,
-    "out_runs": [
-     {
-      "abs_pt": 66.76,
-      "dy": 66.76,
-      "size": 6.5,
-      "text": "8"
-     },
-     {
-      "abs_pt": 49.58,
-      "dy": 49.58,
-      "size": 6.0,
-      "text": "2"
-     },
-     {
-      "abs_pt": 48.07,
-      "dy": 48.07,
-      "size": 6.0,
-      "text": "3"
-     },
-     {
-      "abs_pt": 45.61,
-      "dy": 45.61,
-      "size": 6.0,
-      "text": "4"
-     },
-     {
-      "abs_pt": 43.66,
-      "dy": 43.66,
-      "size": 6.0,
-      "text": "5"
-     },
-     {
-      "abs_pt": 42.86,
-      "dy": 42.86,
-      "size": 6.5,
-      "text": "6"
-     },
-     {
-      "abs_pt": 42.86,
-      "dy": 42.86,
-      "size": 6.5,
-      "text": "RF-2206"
-     },
-     {
-      "abs_pt": 42.86,
-      "dy": 42.86,
-      "size": 6.5,
-      "text": "Beam end connector"
-     },
-     {
-      "abs_pt": 42.86,
-      "dy": 42.86,
-      "size": 6.5,
-      "text": "MS 5 mm"
-     },
-     {
-      "abs_pt": 42.86,
-      "dy": 42.86,
-      "size": 6.5,
-      "text": "16"
-     },
-     {
-      "abs_pt": 42.86,
-      "dy": 42.86,
-      "size": 6.5,
-      "text": "0.62"
-     },
-     {
-      "abs_pt": 39.81,
-      "dy": 39.81,
-      "size": 6.5,
-      "text": "5"
-     },
-     {
-      "abs_pt": 39.81,
-      "dy": 39.81,
-      "size": 6.5,
-      "text": "RF-2205"
-     },
-     {
-      "abs_pt": 39.81,
-      "dy": 39.81,
-      "size": 6.5,
-      "text": "Anchor bolt M16x150"
-     },
-     {
-      "abs_pt": 39.81,
-      "dy": 39.81,
-      "size": 6.5,
-      "text": "GI"
-     },
-     {
-      "abs_pt": 39.81,
-      "dy": 39.81,
-      "size": 6.5,
-      "text": "32"
-     },
-     {
-      "abs_pt": 39.81,
-      "dy": 39.81,
-      "size": 6.5,
-      "text": "0.18"
-     },
-     {
-      "abs_pt": 38.51,
-      "dy": 38.51,
-      "size": 6.0,
-      "text": "1"
-     },
-     {
-      "abs_pt": 37.45,
-      "dy": 37.45,
-      "size": 6.5,
-      "text": "Total assembly weight: 148.6 kg (excludi"
-     },
-     {
-      "abs_pt": 36.76,
-      "dy": 36.76,
-      "size": 6.5,
-      "text": "4"
-     },
-     {
-      "abs_pt": 36.76,
-      "dy": 36.76,
-      "size": 6.5,
-      "text": "RF-2204"
-     },
-     {
-      "abs_pt": 36.76,
-      "dy": 36.76,
-      "size": 6.5,
-      "text": "Base plate 150x150x8"
-     },
-     {
-      "abs_pt": 36.76,
-      "dy": 36.76,
-      "size": 6.5,
-      "text": "MS plate"
-     },
-     {
-      "abs_pt": 36.76,
-      "dy": 36.76,
-      "size": 6.5,
-      "text": "1.42"
-     },
-     {
-      "abs_pt": 33.71,
-      "dy": 33.71,
-      "size": 6.5,
-      "text": "3"
-     },
-     {
-      "abs_pt": 33.71,
-      "dy": 33.71,
-      "size": 6.5,
-      "text": "RF-2203"
-     },
-     {
-      "abs_pt": 33.71,
-      "dy": 33.71,
-      "size": 6.5,
-      "text": "Horizontal bracing"
-     },
-     {
-      "abs_pt": 33.71,
-      "dy": 33.71,
-      "size": 6.5,
-      "text": "MS 40x40x2"
-     },
-     {
-      "abs_pt": 33.71,
-      "dy": 33.71,
-      "size": 6.5,
-      "text": "12"
-     },
-     {
-      "abs_pt": 33.71,
-      "dy": 33.71,
-      "size": 6.5,
-      "text": "2.15"
-     },
-     {
-      "abs_pt": 30.66,
-      "dy": 30.66,
-      "size": 6.5,
-      "text": "2"
-     },
-     {
-      "abs_pt": 30.66,
-      "dy": 30.66,
-      "size": 6.5,
-      "text": "RF-2202"
-     },
-     {
-      "abs_pt": 30.66,
-      "dy": 30.66,
-      "size": 6.5,
-      "text": "Upright 2400 mm"
-     },
-     {
-      "abs_pt": 30.66,
-      "dy": 30.66,
-      "size": 6.5,
-      "text": "MS 80x40x2.5"
-     },
-     {
-      "abs_pt": 30.66,
-      "dy": 30.66,
-      "size": 6.5,
-      "text": "6.20"
-     },
-     {
-      "abs_pt": 27.61,
-      "dy": 27.61,
-      "size": 6.5,
-      "text": "1"
-     },
-     {
-      "abs_pt": 27.61,
-      "dy": 27.61,
-      "size": 6.5,
-      "text": "RF-2201"
-     },
-     {
-      "abs_pt": 27.61,
-      "dy": 27.61,
-      "size": 6.5,
-      "text": "Top tie beam"
-     },
-     {
-      "abs_pt": 27.61,
-      "dy": 27.61,
-      "size": 6.5,
-      "text": "MS 100x50x3"
-     },
-     {
-      "abs_pt": 27.61,
-      "dy": 27.61,
-      "size": 6.5,
-      "text": "2"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 66.76,
+    "worst_over_tolerance": 29.35
    }
-  },
-  "23_line_pitch": {
-   "source": 15.0,
-   "render": 18.1,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 42,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 58,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.1,
-   "render": 0,
-   "ok": false
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 545750,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 47,
+  "out_runs": [
+   {
+    "abs_pt": 66.76,
+    "dy": 66.76,
+    "size": 6.5,
+    "text": "8"
+   },
+   {
+    "abs_pt": 49.58,
+    "dy": 49.58,
+    "size": 6.0,
+    "text": "2"
+   },
+   {
+    "abs_pt": 48.07,
+    "dy": 48.07,
+    "size": 6.0,
+    "text": "3"
+   },
+   {
+    "abs_pt": 45.61,
+    "dy": 45.61,
+    "size": 6.0,
+    "text": "4"
+   },
+   {
+    "abs_pt": 43.66,
+    "dy": 43.66,
+    "size": 6.0,
+    "text": "5"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 6.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 6.5,
+    "text": "RF-2206"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 6.5,
+    "text": "Beam end connector"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 6.5,
+    "text": "MS 5 mm"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 6.5,
+    "text": "16"
+   },
+   {
+    "abs_pt": 42.86,
+    "dy": 42.86,
+    "size": 6.5,
+    "text": "0.62"
+   },
+   {
+    "abs_pt": 39.81,
+    "dy": 39.81,
+    "size": 6.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 39.81,
+    "dy": 39.81,
+    "size": 6.5,
+    "text": "RF-2205"
+   },
+   {
+    "abs_pt": 39.81,
+    "dy": 39.81,
+    "size": 6.5,
+    "text": "Anchor bolt M16x150"
+   },
+   {
+    "abs_pt": 39.81,
+    "dy": 39.81,
+    "size": 6.5,
+    "text": "GI"
+   },
+   {
+    "abs_pt": 39.81,
+    "dy": 39.81,
+    "size": 6.5,
+    "text": "32"
+   },
+   {
+    "abs_pt": 39.81,
+    "dy": 39.81,
+    "size": 6.5,
+    "text": "0.18"
+   },
+   {
+    "abs_pt": 38.51,
+    "dy": 38.51,
+    "size": 6.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 37.45,
+    "dy": 37.45,
+    "size": 6.5,
+    "text": "Total assembly weight: 148.6 kg (excludi"
+   },
+   {
+    "abs_pt": 36.76,
+    "dy": 36.76,
+    "size": 6.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 36.76,
+    "dy": 36.76,
+    "size": 6.5,
+    "text": "RF-2204"
+   },
+   {
+    "abs_pt": 36.76,
+    "dy": 36.76,
+    "size": 6.5,
+    "text": "Base plate 150x150x8"
+   },
+   {
+    "abs_pt": 36.76,
+    "dy": 36.76,
+    "size": 6.5,
+    "text": "MS plate"
+   },
+   {
+    "abs_pt": 36.76,
+    "dy": 36.76,
+    "size": 6.5,
+    "text": "1.42"
+   },
+   {
+    "abs_pt": 33.71,
+    "dy": 33.71,
+    "size": 6.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 33.71,
+    "dy": 33.71,
+    "size": 6.5,
+    "text": "RF-2203"
+   },
+   {
+    "abs_pt": 33.71,
+    "dy": 33.71,
+    "size": 6.5,
+    "text": "Horizontal bracing"
+   },
+   {
+    "abs_pt": 33.71,
+    "dy": 33.71,
+    "size": 6.5,
+    "text": "MS 40x40x2"
+   },
+   {
+    "abs_pt": 33.71,
+    "dy": 33.71,
+    "size": 6.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 33.71,
+    "dy": 33.71,
+    "size": 6.5,
+    "text": "2.15"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": 30.66,
+    "size": 6.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": 30.66,
+    "size": 6.5,
+    "text": "RF-2202"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": 30.66,
+    "size": 6.5,
+    "text": "Upright 2400 mm"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": 30.66,
+    "size": 6.5,
+    "text": "MS 80x40x2.5"
+   },
+   {
+    "abs_pt": 30.66,
+    "dy": 30.66,
+    "size": 6.5,
+    "text": "6.20"
+   },
+   {
+    "abs_pt": 27.61,
+    "dy": 27.61,
+    "size": 6.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 27.61,
+    "dy": 27.61,
+    "size": 6.5,
+    "text": "RF-2201"
+   },
+   {
+    "abs_pt": 27.61,
+    "dy": 27.61,
+    "size": 6.5,
+    "text": "Top tie beam"
+   },
+   {
+    "abs_pt": 27.61,
+    "dy": 27.61,
+    "size": 6.5,
+    "text": "MS 100x50x3"
+   },
+   {
+    "abs_pt": 27.61,
+    "dy": 27.61,
+    "size": 6.5,
+    "text": "2"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    1,
-    0
-   ],
-   "render": [
-    1,
-    0
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 52,
-   "render": 8,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 1,
-   "render": 0,
-   "ok": false
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "62_table_columns": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "63_table_rows": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "64_table_span_across": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "65_table_span_down": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "66_table_cell_width": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.1,
-   "worst_unregistered": 0,
-   "margin_bad": [
-    {
-     "page": 1,
-     "source": 300,
-     "render": 316
-    }
-   ],
-   "indent_bad": []
-  }
- },
- "document": "332_bom_on_drawing",
- "source_file": "/scratch/work/p2w/corpus/332_bom_on_drawing.pdf",
- "render_file": "/scratch/work/renders-new/332_bom_on_drawing.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }

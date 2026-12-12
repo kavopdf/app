@@ -1,492 +1,253 @@
 {
- "source": "/scratch/work/p2w/corpus/17_three_column_widths_txtpos.pdf",
- "render": "google",
+ "name": "17_three_column_widths_txtpos",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-12T06:04:00",
  "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
   "23_line_pitch"
  ],
- "engine": "73963ce9cfcf57b9",
- "ok": false,
- "checks": {
-  "01_page_count": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "04_chars_missing": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "05_chars_extra": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "08_image_count": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "10_font_sizes": {
-   "source": 5,
-   "render": 5,
-   "ok": true
-  },
-  "13_text_colours": {
-   "source": 3,
-   "render": 3,
-   "ok": true
-  },
-  "14_filled_shapes": {
-   "source": 0,
-   "render": 501560,
-   "ok": true
-  },
-  "17_matched_runs": {
-   "source": 42,
-   "render": 42,
-   "ok": true
-  },
-  "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
-   "detail": {
-    "med_dy": 18.7,
-    "worst_dy": 36.3,
-    "med_dx": -0.4,
-    "bad_pages": [
-     0
-    ],
-    "runs_matched": 42,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 42,
-      "n_out": 36,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 36.34,
-      "worst_over_tolerance": 12.22
-     }
-    ],
+ "displacement": {
+  "med_dy": 18.7,
+  "worst_dy": 36.3,
+  "med_dx": -0.4,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 42,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 42,
     "n_out": 36,
-    "out_runs": [
-     {
-      "abs_pt": 36.34,
-      "dy": 36.34,
-      "size": 8.5,
-      "text": "Checked by Traffic Controller"
-     },
-     {
-      "abs_pt": 36.34,
-      "dy": 36.34,
-      "size": 8.5,
-      "text": "Verified by Depot Manager"
-     },
-     {
-      "abs_pt": 36.34,
-      "dy": 36.34,
-      "size": 8.5,
-      "text": "Accounts"
-     },
-     {
-      "abs_pt": 33.57,
-      "dy": 33.57,
-      "size": 8.5,
-      "text": "Remarks: Trip T-05 delayed by 22 minutes"
-     },
-     {
-      "abs_pt": 33.55,
-      "dy": 33.55,
-      "size": 8.5,
-      "text": "Conductor: B. Muniraju (badge 4471)   | "
-     },
-     {
-      "abs_pt": 33.53,
-      "dy": 33.53,
-      "size": 8.5,
-      "text": "Fuel issued: 68.4 litres diesel (opening"
-     },
-     {
-      "abs_pt": 32.59,
-      "dy": 32.59,
-      "size": 9.0,
-      "text": "TOTALS"
-     },
-     {
-      "abs_pt": 32.59,
-      "dy": 32.59,
-      "size": 9.0,
-      "text": "8 trips operated   |   312 km scheduled "
-     },
-     {
-      "abs_pt": 32.59,
-      "dy": 32.59,
-      "size": 9.0,
-      "text": "32,380"
-     },
-     {
-      "abs_pt": 29.51,
-      "dy": 29.51,
-      "size": 9.0,
-      "text": "T-08"
-     },
-     {
-      "abs_pt": 29.51,
-      "dy": 29.51,
-      "size": 9.0,
-      "text": "Tumakuru to Kunigal via Yediyur \u2014 dep 22"
-     },
-     {
-      "abs_pt": 29.51,
-      "dy": 29.51,
-      "size": 9.0,
-      "text": "2,940"
-     },
-     {
-      "abs_pt": 26.43,
-      "dy": 26.43,
-      "size": 9.0,
-      "text": "T-07"
-     },
-     {
-      "abs_pt": 26.43,
-      "dy": 26.43,
-      "size": 9.0,
-      "text": "Bengaluru (Majestic) to Tumakuru via Gub"
-     },
-     {
-      "abs_pt": 26.43,
-      "dy": 26.43,
-      "size": 9.0,
-      "text": "6,180"
-     },
-     {
-      "abs_pt": 23.36,
-      "dy": 23.36,
-      "size": 9.0,
-      "text": "T-06"
-     },
-     {
-      "abs_pt": 23.36,
-      "dy": 23.36,
-      "size": 9.0,
-      "text": "Bengaluru (Majestic) to Yeshwanthpur dep"
-     },
-     {
-      "abs_pt": 23.36,
-      "dy": 23.36,
-      "size": 9.0,
-      "text": "1,240"
-     },
-     {
-      "abs_pt": 20.28,
-      "dy": 20.28,
-      "size": 9.0,
-      "text": "T-05"
-     },
-     {
-      "abs_pt": 20.28,
-      "dy": 20.28,
-      "size": 9.0,
-      "text": "Tumakuru to Bengaluru (Majestic) via Nel"
-     },
-     {
-      "abs_pt": 20.28,
-      "dy": 20.28,
-      "size": 9.0,
-      "text": "5,620"
-     },
-     {
-      "abs_pt": 17.2,
-      "dy": 17.2,
-      "size": 9.0,
-      "text": "T-04"
-     },
-     {
-      "abs_pt": 17.2,
-      "dy": 17.2,
-      "size": 9.0,
-      "text": "Kunigal to Tumakuru via Yediyur \u2014 dep 13"
-     },
-     {
-      "abs_pt": 17.2,
-      "dy": 17.2,
-      "size": 9.0,
-      "text": "2,480"
-     },
-     {
-      "abs_pt": 14.12,
-      "dy": 14.12,
-      "size": 9.0,
-      "text": "T-03"
-     },
-     {
-      "abs_pt": 14.12,
-      "dy": 14.12,
-      "size": 9.0,
-      "text": "Bengaluru (Majestic) to Kunigal via Nela"
-     },
-     {
-      "abs_pt": 14.12,
-      "dy": 14.12,
-      "size": 9.0,
-      "text": "3,960"
-     },
-     {
-      "abs_pt": 11.05,
-      "dy": 11.05,
-      "size": 9.0,
-      "text": "T-02"
-     },
-     {
-      "abs_pt": 11.05,
-      "dy": 11.05,
-      "size": 9.0,
-      "text": "Tumakuru to Bengaluru (Majestic) via Gub"
-     },
-     {
-      "abs_pt": 11.05,
-      "dy": 11.05,
-      "size": 9.0,
-      "text": "5,140"
-     },
-     {
-      "abs_pt": 7.97,
-      "dy": 7.97,
-      "size": 9.0,
-      "text": "T-01"
-     },
-     {
-      "abs_pt": 7.97,
-      "dy": 7.97,
-      "size": 9.0,
-      "text": "Bengaluru (Majestic) to Tumakuru via Nel"
-     },
-     {
-      "abs_pt": 7.97,
-      "dy": 7.97,
-      "size": 9.0,
-      "text": "4,820"
-     },
-     {
-      "abs_pt": 4.89,
-      "dy": 4.89,
-      "size": 8.0,
-      "text": "TRIP"
-     },
-     {
-      "abs_pt": 4.89,
-      "dy": 4.89,
-      "size": 8.0,
-      "text": "ROUTE AND TIMING DETAILS"
-     },
-     {
-      "abs_pt": 4.89,
-      "dy": 4.89,
-      "size": 8.0,
-      "text": "REVENUE"
-     }
-    ]
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 36.34,
+    "worst_over_tolerance": 12.22
    }
-  },
-  "23_line_pitch": {
-   "source": 22.0,
-   "render": 25.1,
-   "ok": false
-  },
-  "25_invisible_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "26_text_overlap": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "27_text_off_page": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "28_clipped_at_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "31_pages_lost_their_text": {
-   "source": 1,
-   "render": 0,
-   "ok": true
-  },
-  "32_stroke_lines": {
-   "source": 2,
-   "render": 0,
-   "ok": true
-  },
-  "34a_span_size_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34b_span_colour_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "34c_span_weight_match": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "35_rotation": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "36_underline_rules": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "37_super_subscript": {
-   "source": [
-    0,
-    0
-   ],
-   "render": 0,
-   "ok": true
-  },
-  "38_list_markers": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "39_image_position": {
-   "source": 0,
-   "render": 2,
-   "ok": true
-  },
-  "40_link_targets": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "42_justification_edges": {
-   "source": 0,
-   "render": 3,
-   "ok": true
-  },
-  "43_within_10pt_x": {
-   "source": 100,
-   "render": 100,
-   "ok": true
-  },
-  "44_header_footer": {
-   "source": 4,
-   "render": 4,
-   "ok": true
-  },
-  "45_char_accuracy": {
-   "source": 100,
-   "render": 98,
-   "ok": true
-  },
-  "46_text_crossing_rule": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "47_margins": {
-   "source": 0.2,
-   "render": 0,
-   "ok": true
-  },
-  "48_image_area": {
-   "source": 0,
-   "render": 1088,
-   "ok": true
-  },
-  "49_page_size": {
-   "source": 1,
-   "render": 1,
-   "ok": true
-  },
-  "50_annotation_text": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
-   "detail": {
-    "state": "none",
-    "widgets": 0,
-    "empty": 0,
-    "unreadable": 0
+  ],
+  "n_out": 36,
+  "out_runs": [
+   {
+    "abs_pt": 36.34,
+    "dy": 36.34,
+    "size": 8.5,
+    "text": "Checked by Traffic Controller"
+   },
+   {
+    "abs_pt": 36.34,
+    "dy": 36.34,
+    "size": 8.5,
+    "text": "Verified by Depot Manager"
+   },
+   {
+    "abs_pt": 36.34,
+    "dy": 36.34,
+    "size": 8.5,
+    "text": "Accounts"
+   },
+   {
+    "abs_pt": 33.57,
+    "dy": 33.57,
+    "size": 8.5,
+    "text": "Remarks: Trip T-05 delayed by 22 minutes"
+   },
+   {
+    "abs_pt": 33.55,
+    "dy": 33.55,
+    "size": 8.5,
+    "text": "Conductor: B. Muniraju (badge 4471)   | "
+   },
+   {
+    "abs_pt": 33.53,
+    "dy": 33.53,
+    "size": 8.5,
+    "text": "Fuel issued: 68.4 litres diesel (opening"
+   },
+   {
+    "abs_pt": 32.59,
+    "dy": 32.59,
+    "size": 9.0,
+    "text": "TOTALS"
+   },
+   {
+    "abs_pt": 32.59,
+    "dy": 32.59,
+    "size": 9.0,
+    "text": "8 trips operated   |   312 km scheduled "
+   },
+   {
+    "abs_pt": 32.59,
+    "dy": 32.59,
+    "size": 9.0,
+    "text": "32,380"
+   },
+   {
+    "abs_pt": 29.51,
+    "dy": 29.51,
+    "size": 9.0,
+    "text": "T-08"
+   },
+   {
+    "abs_pt": 29.51,
+    "dy": 29.51,
+    "size": 9.0,
+    "text": "Tumakuru to Kunigal via Yediyur \u2014 dep 22"
+   },
+   {
+    "abs_pt": 29.51,
+    "dy": 29.51,
+    "size": 9.0,
+    "text": "2,940"
+   },
+   {
+    "abs_pt": 26.43,
+    "dy": 26.43,
+    "size": 9.0,
+    "text": "T-07"
+   },
+   {
+    "abs_pt": 26.43,
+    "dy": 26.43,
+    "size": 9.0,
+    "text": "Bengaluru (Majestic) to Tumakuru via Gub"
+   },
+   {
+    "abs_pt": 26.43,
+    "dy": 26.43,
+    "size": 9.0,
+    "text": "6,180"
+   },
+   {
+    "abs_pt": 23.36,
+    "dy": 23.36,
+    "size": 9.0,
+    "text": "T-06"
+   },
+   {
+    "abs_pt": 23.36,
+    "dy": 23.36,
+    "size": 9.0,
+    "text": "Bengaluru (Majestic) to Yeshwanthpur dep"
+   },
+   {
+    "abs_pt": 23.36,
+    "dy": 23.36,
+    "size": 9.0,
+    "text": "1,240"
+   },
+   {
+    "abs_pt": 20.28,
+    "dy": 20.28,
+    "size": 9.0,
+    "text": "T-05"
+   },
+   {
+    "abs_pt": 20.28,
+    "dy": 20.28,
+    "size": 9.0,
+    "text": "Tumakuru to Bengaluru (Majestic) via Nel"
+   },
+   {
+    "abs_pt": 20.28,
+    "dy": 20.28,
+    "size": 9.0,
+    "text": "5,620"
+   },
+   {
+    "abs_pt": 17.2,
+    "dy": 17.2,
+    "size": 9.0,
+    "text": "T-04"
+   },
+   {
+    "abs_pt": 17.2,
+    "dy": 17.2,
+    "size": 9.0,
+    "text": "Kunigal to Tumakuru via Yediyur \u2014 dep 13"
+   },
+   {
+    "abs_pt": 17.2,
+    "dy": 17.2,
+    "size": 9.0,
+    "text": "2,480"
+   },
+   {
+    "abs_pt": 14.12,
+    "dy": 14.12,
+    "size": 9.0,
+    "text": "T-03"
+   },
+   {
+    "abs_pt": 14.12,
+    "dy": 14.12,
+    "size": 9.0,
+    "text": "Bengaluru (Majestic) to Kunigal via Nela"
+   },
+   {
+    "abs_pt": 14.12,
+    "dy": 14.12,
+    "size": 9.0,
+    "text": "3,960"
+   },
+   {
+    "abs_pt": 11.05,
+    "dy": 11.05,
+    "size": 9.0,
+    "text": "T-02"
+   },
+   {
+    "abs_pt": 11.05,
+    "dy": 11.05,
+    "size": 9.0,
+    "text": "Tumakuru to Bengaluru (Majestic) via Gub"
+   },
+   {
+    "abs_pt": 11.05,
+    "dy": 11.05,
+    "size": 9.0,
+    "text": "5,140"
+   },
+   {
+    "abs_pt": 7.97,
+    "dy": 7.97,
+    "size": 9.0,
+    "text": "T-01"
+   },
+   {
+    "abs_pt": 7.97,
+    "dy": 7.97,
+    "size": 9.0,
+    "text": "Bengaluru (Majestic) to Tumakuru via Nel"
+   },
+   {
+    "abs_pt": 7.97,
+    "dy": 7.97,
+    "size": 9.0,
+    "text": "4,820"
+   },
+   {
+    "abs_pt": 4.89,
+    "dy": 4.89,
+    "size": 8.0,
+    "text": "TRIP"
+   },
+   {
+    "abs_pt": 4.89,
+    "dy": 4.89,
+    "size": 8.0,
+    "text": "ROUTE AND TIMING DETAILS"
+   },
+   {
+    "abs_pt": 4.89,
+    "dy": 4.89,
+    "size": 8.0,
+    "text": "REVENUE"
    }
-  },
-  "52_outline": {
-   "source": 0,
-   "render": 2,
-   "ok": true,
-   "detail": "source has no outline; render adds 2 entries (not scored)"
-  },
-  "53_embedded_faces": {
-   "source": 2,
-   "render": 2,
-   "ok": true
-  },
-  "54_image_dpi": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
-   "render": [
-    0,
-    1
-   ],
-   "ok": true
-  },
-  "59_shape_anchor": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "60_text_column_right_edge": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  },
-  "61_blank_not_filled": {
-   "source": 0,
-   "render": 0,
-   "ok": true
-  }
+  ]
  },
- "detail": {
-  "47_margins": {
-   "worst_median_pt": 0.2,
-   "worst_unregistered": 0,
-   "margin_bad": [],
-   "indent_bad": []
-  }
- },
- "document": "17_three_column_widths_txtpos",
- "source_file": "/scratch/work/p2w/corpus/17_three_column_widths_txtpos.pdf",
- "render_file": "/scratch/work/renders-new/17_three_column_widths_txtpos.pdf",
- "want": 1,
- "pages": 1
+ "engine": "30b5fab92ee3657c",
+ "checks": "410325-1797055151"
 }
