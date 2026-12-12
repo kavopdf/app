@@ -129,10 +129,10 @@ def run_case(name, local, remote, push_ok, want, note="", own=None, here=None, b
     return ok
 
 
-def stamp_case(name, own):
+def stamp_case(name, own, beacon=None, want_own=True):
     """Claim with our own marker set and NO claim anywhere, and assert the stamp we claim with."""
     tmp = tempfile.mkdtemp(prefix="p2w-claim-")
-    f = Fake({"fixer_started": 0}, {"fixer_started": 0}, True)
+    f = Fake({"fixer_started": 0}, {"fixer_started": 0}, True, beacon=beacon)
     orig = (round_mod.sh, round_mod.load, round_mod.save, round_mod.note,
             round_mod._timeline, round_mod._run_record, round_mod._handoff,
             round_mod.OWN_CLAIM_DIR)
@@ -154,9 +154,11 @@ def stamp_case(name, own):
          round_mod._timeline, round_mod._run_record, round_mod._handoff,
          round_mod.OWN_CLAIM_DIR) = orig
         shutil.rmtree(tmp, ignore_errors=True)
-    ok = got == 0 and stamp is not None and abs(float(stamp) - float(own)) < 1.0
-    print("  %-4s %-52s claimed %d, stamp %s, want our own %.0f"
-          % ("PASS" if ok else "FAIL", name, got, "%.0f" % stamp if stamp else stamp, own))
+    ok = got == 0 and stamp is not None and (
+        abs(float(stamp) - float(own)) < 1.0 if want_own else abs(float(stamp) - float(own)) > 60.0)
+    print("  %-4s %-52s claimed %d, stamp %s, want %s"
+          % ("PASS" if ok else "FAIL", name, got, "%.0f" % stamp if stamp else stamp,
+             "our own %.0f" % own if want_own else "a fresh stamp"))
     return ok
 
 
@@ -228,6 +230,23 @@ def main():
     # 115 minutes old, and the 60-minute checkpoint never arrived because the clock kept restarting.
     # The sandbox's own marker is the witness that it already held the slot, so the window is kept.
     ok &= stamp_case("rebase mid-run: origin released, our own marker 11 min old", fresh10)
+
+    # 8. THE 12 DEC LONG-RUN BUG - A RUN PAST THE 45-MINUTE WINDOW IS STILL THE SAME RUN.
+    # A run that measures the corpus passes 45 minutes without re-claiming; the pull brings origin's
+    # released ROUND.json, and the next --claim-fixer used to restamp the clock. Measured 12 Dec on
+    # the fixer itself: claimed 05:55, re-claimed 06:52, and runclock.py printed "CHECKPOINT IN
+    # 58 MIN" for a run 57 minutes old. The beacon this run pushes on every --heartbeat is the
+    # witness: a beat at or after the marker means the sandbox has been alive and working since it
+    # claimed.
+    long_ago = now - 57 * 60
+    ok &= stamp_case("re-claim at 57 min, our own beacon is fresh", long_ago,
+                     beacon={"fixer_started": long_ago, "fixer_last_beat": now - 60})
+
+    # 8b. AND THE PROPERTY THE WINDOW EXISTS TO PROTECT: a slot whose run really died still restamps,
+    # because its beacon stopped advancing. If this ever passes the other way, a dead run holds the
+    # slot for ever.
+    ok &= stamp_case("re-claim at 57 min, our beacon also 57 min old", long_ago,
+                     beacon={"fixer_started": long_ago, "fixer_last_beat": long_ago}, want_own=False)
 
     print("\n  %s" % ("all cases agree" if ok else "FAILURES ABOVE - the claim is not fixed"))
     return 0 if ok else 1

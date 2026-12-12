@@ -819,6 +819,32 @@ def claim(name):
     # stamp is correct - the slot must still be reclaimable.
     _own_age = claim_age_min(_own_stamp) if _own_stamp else None
     _own_fresh = _own_age is not None and _own_age < limit
+    # A RUN LONGER THAN THE WINDOW IS STILL THE SAME RUN, AND ITS OWN BEACON SAYS SO.
+    #
+    # The test above compares the sandbox's marker against the 45-minute window, so a run that
+    # re-enters its own slot after 45 minutes is treated as a NEW run and restamped. That is the
+    # common case, not the corner: a run that measures the whole corpus, or rebuilds it, passes 45
+    # minutes without a re-claim, then does a `git pull --rebase` that brings origin's released
+    # ROUND.json into the tree, and the next `--claim-fixer` restarts its clock.
+    #
+    # Measured 12 Dec on this run: claimed 05:55, worked, pulled, re-claimed 06:52, and runclock.py
+    # then printed "CHECKPOINT IN 58 MIN" for a run 57 minutes old. The report's own duration, its
+    # attempt count and the 60-minute checkpoint are all read off that window, so the run looks
+    # idle exactly when it is busiest - which is the user's standing complaint that runs are short.
+    #
+    # The witness is the beacon this run pushes on every --heartbeat: a beat at or after the marker
+    # means this sandbox has been alive and working since it claimed, whatever the window says. A
+    # dead run's beacon stops advancing, so a slot whose run really died still restamps and stays
+    # reclaimable - which is the property the window exists to protect.
+    if not _own_fresh and _own_stamp:
+        _b = _beacon_remote(name)
+        _b_age = claim_age_min(_b) if _b else None
+        # THE BEACON MUST BE FRESH, NOT MERELY NEWER THAN THE MARKER. A beacon whose last beat is
+        # at the marker itself is a run that claimed and then died - it proves nothing, and treating
+        # it as a witness would hold the slot for ever. test_claim_remote case 8b is exactly this
+        # and it failed on the first version of this condition.
+        if _b_age is not None and _b_age < limit and _b >= float(_own_stamp) - 1:
+            _own_fresh = True
     s[key] = float(_own_stamp) if (_own or _own_fresh) else time.time()
     save(s)
     # Remember, in THIS sandbox only, the stamp we are claiming with - so a re-entry into our own
