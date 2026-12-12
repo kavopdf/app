@@ -2192,6 +2192,38 @@
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
+ "page-count:401_trifold_brochure": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-12 19:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs move",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "5093a3f7c",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md",
+  "reasons": [
+   "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md"
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:52_one_cm_margin_wide_body": {
   "attempts": 2,
   "history": [
