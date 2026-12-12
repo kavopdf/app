@@ -2417,15 +2417,39 @@
   "state": "open"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
     "outcome": "reverted",
     "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
+   },
+   {
+    "at": "2026-12-12 16:52",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot ab",
+    "total": 244
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T13:55Z",
+  "last_engine": "5093a3f7c",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
+  "reasons": [
+   "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md"
+  ],
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
