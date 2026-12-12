@@ -3946,3 +3946,57 @@ A second run is live in the same window and is NOT a rival for this slot: a base
 run a full `p2w.py --budget` conversion plus `restamp_txt.py` - a job that by design pushes nothing
 for tens of minutes. Its silence is explained by its own instruction set; the fixer's was not. That
 is the whole difference between the two, and it is why the baseline was left alone.
+
+## 12 DEC 12:20 IST (06:50Z) - watchdog: no stage stopped, but the outcome counters are flat and that is written down
+
+**Nothing is stopped.** health.py reads measure-google done (244 of 244), matrix done (244 of 244),
+classify superseded, fix moving (2 attempts in the last three hours), txt moving (233 clean, 11
+failing). No stage is `stopped`, so STEP 4 A and B have nothing to act on, and STEP 4 C does not
+apply: `round.py --reopen` was run and refused - "the phase is fix, not done - there is nothing to
+reopen." A refusal is not evidence; nothing was changed by it.
+
+**The trend row was amended, not appended.** progress.py found today's row already present and
+disagreeing with the live tables - google stored 223 against a live 224 - so `--amend` rewrote
+today's row only. No past row was touched. The row reads: docx open 157 -> 157 no change, txt
+failing 11 -> 11 no change, google 221 -> 224, google clean 13 -> 13 no change.
+
+**A row that does not move, with the fixer's attempt count beside it.** docx open and txt failing are
+both unchanged from the previous row, and the fixer has recorded 2 attempt(s) in the last three
+hours. So the attempts are landing and the two counters are not moving with them. That is the signal
+this file exists to carry, not a fault in the counters: the attempts are page-count work in GOOGLE
+(the 05:53Z keep, `77_arabic_rtl_document`, Google 2 -> 1 page) and the 11 .txt failures are a
+different set - two fillable-form documents, a handbook, two equation documents, one pleading and
+five Indic-script documents. google clean has read 13 for four rows in a row.
+
+**The fix slot was NOT released, and the reason is the measurement from 12 Dec 00:57Z, not an
+impression.** `fixer_started` is 06:24:30Z, 16.5 minutes old at this decision. `fixer_last_beat` is
+05:49:42Z and belongs to the PREVIOUS run, which released at 05:55Z, so the only liveness field this
+claim has is the claim stamp itself. That is the exact shape of the dead claim the relay cleared this
+morning - and 16.5 minutes is under the live first-evidence p90 of 21.9 minutes and well under the
+35-minute threshold that sweep recommends. `round.py --release-fixer --force` was therefore NOT run:
+releasing a slot inside its own evidence window is how a live fixer gets its work thrown away.
+
+**The .txt row is stale against the engine, and a live run is the feeder.** `stages.txt.current` is
+false: the engine's newest commit is 05:53Z and the .txt table is 5.6 h old. The baseline cron
+claimed the slot at 06:36:45Z, and BASELINE-BRIEF section 0 orders exactly that run a conversion plus
+`restamp_txt.py` when the table is not current. So the 11 failing may be stale by one engine change,
+a re-score is already scheduled by another cron, and this run did not duplicate an expensive
+measurement to watch it happen.
+
+**STEP 5 decision, taken here rather than left as a question.** No stage is stopped and the flat
+counters are not a stall that nothing moved: engine commits landed at 05:53Z, Google measurement
+completed 244 of 244 at 06:18Z, the matrix completed 224 of 224 at 06:27Z. So nothing is parked with
+`classpick.py --exhaust` and no approach is declared wrong on this evidence. **What would overturn
+that:** after the baseline restamp, the .txt row still reading 11 failing while no attempt touches a
+.txt check in the next slot window - then the .txt class is not being worked at all and needs a
+park-or-reassign decision, with the five Indic-script documents named as its evidence.
+
+**This watchdog has no cron tool.** Its declared tool list carries no `cron` operation, so a paused
+or zombie cron cannot be moved by automation from this run, and STEP 3 and STEP 4 A/B could not run.
+The exact calls it would have made: cron(action="list"); for a wedged run cron(action="delete",
+cron_id="<id>") then cron(action="create", name=<same>, schedule=<same>, prompt=<same>) with
+HEALTH-BRIEF's id table updated afterwards because the id changes; for a stale next_fire_at
+cron(action="pause", cron_id="<id>") then cron(action="resume", cron_id="<id>") in the same run, never
+left paused. That is a missing tool, not a decision waiting on a person. Nothing visible to this run
+is stopped at the cron level, and both fixer crons - the :50 fixer and its :10 relay, which share one
+slot - were left in place.
