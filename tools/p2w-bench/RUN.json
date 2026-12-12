@@ -1,13 +1,13 @@
 {
- "agents": [],
- "attempts": 1,
- "class": "page-count:401_trifold_brochure",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797078396.4960446,
+ "started": "17:56",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "19:19",
- "started_ts": 1797083341.1353123
+ "needs_human": 0
 }

@@ -166,8 +166,12 @@ The route above ran three times in one slot and took the corpus from a partial G
   the clock still running should keep planning.
 * **`--collect` exit 4 is the page-count refusal**, and it is recorded, not lost. It is not a failure of
   the route and needs no retry.
-* **Delete the staging branch when the collection is done.** It is the only public copy of the corpus
-  and nothing needs it afterwards.
+* **Do NOT delete the staging branch.** This line used to say "delete the staging branch when the
+  collection is done", and that contradicts `OWNERSHIP.md` section 5 - *"Do not delete anything - not
+  a file, a row, a branch"* - which outranks every brief in this repository. Nothing needs the branch
+  after the collection, and that is not a reason to delete it: a rule that permits one deletion is a
+  rule that permits the next. Leave it; it costs nothing and it is the only public copy of the corpus
+  for the engine that built it.
 
 ## STEP 1 — stage and upload
 
