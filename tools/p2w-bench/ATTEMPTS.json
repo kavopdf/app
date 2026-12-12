@@ -2204,6 +2204,18 @@
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
+ "page-count:390_wide_data_appendix": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-12 23:08",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-12T17:38Z",
+  "state": "open"
+ },
  "page-count:401_trifold_brochure": {
   "attempts": 1,
   "first_seen": null,
