@@ -1,16 +1,13 @@
 {
- "started_ts": 1797129877.702864,
- "started": "08:14",
- "ended_ts": 1797130833.994311,
- "ended": "08:30",
+ "started_ts": 1797132737.8972514,
+ "started": "09:02",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [
-  "pageplus-one-cause-01",
-  "pageattempt-ledger-01"
- ],
+ "agents": [],
  "obstacles_cleared": 0,
  "needs_human": 0
 }

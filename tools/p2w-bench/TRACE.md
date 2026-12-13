@@ -6,11 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 11 Dec 13:51 | fixer | build-engine | started |
-| 11 Dec 13:51 | fixer | build-engine | engine built in 14s |
-| 11 Dec 13:52 | fixer | attempt | 360_restaurant_menu -> lead (1/244 moved) |
-| 11 Dec 14:02 | fixer | claim | fixer claimed the slot |
-| 11 Dec 14:04 | fixer | build-engine | started |
 | 11 Dec 14:04 | fixer | build-engine | engine built in 7s |
 | 11 Dec 14:04 | fixer | build-engine | started |
 | 11 Dec 14:05 | fixer | build-engine | engine built in 7s |
@@ -406,3 +401,8 @@
 | 13 Dec 08:14 | fixer | claim | fixer claimed the slot |
 | 13 Dec 08:21 | fixer | build-engine | started |
 | 13 Dec 08:21 | fixer | build-engine | engine unchanged, compile skipped |
+| 13 Dec 09:02 | fixer | claim | fixer claimed the slot |
+| 13 Dec 09:25 | fixer | build-engine | started |
+| 13 Dec 09:25 | fixer | build-engine | engine unchanged, compile skipped |
+| 13 Dec 09:26 | fixer | build-engine | started |
+| 13 Dec 09:26 | fixer | build-engine | engine built in 8s |

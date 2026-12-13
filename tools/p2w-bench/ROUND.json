@@ -6,8 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797132737.8972514
   },
-  "fixer_engine_at_claim": "cb833d0",
-  "fixer_last_beat": 1797129894.6730356,
+  "fixer_doing": "STAGE A: measured BANDGAP/BUDGET on all 16 refusals; the partial-payment proposal is arithmetically short - mapping the real deficit per document",
+  "fixer_doing_since": 1797134234.7504783,
+  "fixer_engine_at_claim": "cb833d054",
+  "fixer_last_beat": 1797134234.7504792,
   "fixer_started": 1797132737.8972514,
   "history": [
     {
