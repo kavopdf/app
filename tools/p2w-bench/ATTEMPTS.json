@@ -2609,7 +2609,7 @@
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2620,9 +2620,14 @@
     "at": "2026-12-13 06:20",
     "outcome": "reverted",
     "reason": "13 Dec fixer STAGE A: band-gap arm declines - band gap 414 twips against a 6303-twip debt (6.6%). Partial payment refuted by arithmetic on the emitted bytes: 5889 twips would remain, the band still la"
+   },
+   {
+    "at": "2026-12-13 23:16",
+    "outcome": "reverted",
+    "reason": "PREDICTOR ARM (googleLineExcessTw -> Google's documented hairline charge, r=1.277), built and measured both legs. This doc: LibreOffice page-1 bottom 686.8 -> 807.7 against a source 809.4 (was 122.6 p"
    }
   ],
-  "last_attempt": "2026-12-13T00:50Z",
+  "last_attempt": "2026-12-13T17:46Z",
   "state": "open"
  },
  "page-count:eq-matrix-05": {
