@@ -1,33 +1,12 @@
 {
- "name": "17_three_column_widths_txtpos",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:04:00",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 18.7,
-  "worst_dy": 36.3,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 42,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 42,
-    "n_out": 36,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 36.34,
-    "worst_over_tolerance": 12.22
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 18.7,
   "n_out": 36,
   "out_runs": [
    {
@@ -246,8 +225,32 @@
     "size": 8.0,
     "text": "REVENUE"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 36,
+    "page": 1,
+    "runs": 42,
+    "worst_over_tolerance": 12.22,
+    "worst_pt": 36.34
+   }
+  ],
+  "runs_matched": 42,
+  "worst_dy": 36.3
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
+ ],
+ "name": "17_three_column_widths_txtpos",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

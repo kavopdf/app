@@ -16025,3 +16025,4 @@
 {"t": 1797122823.3255332, "ist": "06:17:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797122826.2988133, "ist": "06:17:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797122872.5263245, "ist": "06:17:52", "ev": "beat", "d": "arm landed and pushed cb833d054; writing the report"}
+{"t": 1797122907.418891, "ist": "06:18:27", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -1,32 +1,12 @@
 {
- "name": "landscape-page-inside-portrait-document",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:15:29",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 15.8,
-  "worst_dy": 187.0,
-  "med_dx": 0.5,
   "bad_pages": [
    1
   ],
-  "runs_matched": 124,
-  "pages": [
-   {
-    "page": 2,
-    "runs": 92,
-    "n_out": 88,
-    "budget": 5,
-    "every_run_out": false,
-    "worst_pt": 187.03,
-    "worst_over_tolerance": 72.21
-   }
-  ],
+  "med_dx": 0.5,
+  "med_dy": 15.8,
   "n_out": 88,
   "out_runs": [
    {
@@ -269,8 +249,31 @@
     "size": 7.4,
     "text": "5"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 5,
+    "every_run_out": false,
+    "n_out": 88,
+    "page": 2,
+    "runs": 92,
+    "worst_over_tolerance": 72.21,
+    "worst_pt": 187.03
+   }
+  ],
+  "runs_matched": 124,
+  "worst_dy": 187.0
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "landscape-page-inside-portrait-document",
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

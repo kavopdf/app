@@ -1,34 +1,12 @@
 {
- "name": "33_sans_nondefault_body",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:06:50",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 31.9,
-  "worst_dy": 54.3,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 35,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 35,
-    "n_out": 26,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 54.29,
-    "worst_over_tolerance": 17.54
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 31.9,
   "n_out": 26,
   "out_runs": [
    {
@@ -187,8 +165,33 @@
     "size": 10.0,
     "text": "3.1  Timing requirements"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 26,
+    "page": 1,
+    "runs": 35,
+    "worst_over_tolerance": 17.54,
+    "worst_pt": 54.29
+   }
+  ],
+  "runs_matched": 35,
+  "worst_dy": 54.3
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "59_shape_anchor"
+ ],
+ "name": "33_sans_nondefault_body",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

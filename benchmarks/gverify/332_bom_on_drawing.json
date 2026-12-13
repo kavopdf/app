@@ -1,35 +1,12 @@
 {
- "name": "332_bom_on_drawing",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:05:44",
- "passed": 43,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 33.7,
-  "worst_dy": 66.8,
-  "med_dx": 0.0,
   "bad_pages": [
    0
   ],
-  "runs_matched": 50,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 50,
-    "n_out": 47,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 66.76,
-    "worst_over_tolerance": 29.35
-   }
-  ],
+  "med_dx": 0.0,
+  "med_dy": 33.7,
   "n_out": 47,
   "out_runs": [
    {
@@ -272,8 +249,34 @@
     "size": 6.5,
     "text": "2"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 47,
+    "page": 1,
+    "runs": 50,
+    "worst_over_tolerance": 29.35,
+    "worst_pt": 66.76
+   }
+  ],
+  "runs_matched": 50,
+  "worst_dy": 66.8
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "332_bom_on_drawing",
+ "passed": 43,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

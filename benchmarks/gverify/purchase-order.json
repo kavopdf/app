@@ -1,32 +1,12 @@
 {
- "name": "purchase-order",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:16:10",
- "passed": 46,
- "total": 47,
- "failed": [
-  "18_displacement"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 32.2,
-  "worst_dy": 164.2,
-  "med_dx": 0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 106,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 106,
-    "n_out": 101,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 164.25,
-    "worst_over_tolerance": 67.04
-   }
-  ],
+  "med_dx": 0.4,
+  "med_dy": 32.2,
   "n_out": 101,
   "out_runs": [
    {
@@ -269,8 +249,31 @@
     "size": 7.0,
     "text": "5"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 101,
+    "page": 1,
+    "runs": 106,
+    "worst_over_tolerance": 67.04,
+    "worst_pt": 164.25
+   }
+  ],
+  "runs_matched": 106,
+  "worst_dy": 164.2
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement"
+ ],
+ "name": "purchase-order",
+ "passed": 46,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

@@ -1,36 +1,12 @@
 {
- "name": "39_small_caps_letter_spacing",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:08:22",
- "passed": 37,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "25_invisible_text",
-  "26_text_overlap",
-  "43_within_10pt_x",
-  "47_margins"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 6.3,
-  "worst_dy": 10.4,
-  "med_dx": -3.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 74,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 74,
-    "n_out": 54,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 10.42,
-    "worst_over_tolerance": 4.25
-   }
-  ],
+  "med_dx": -3.2,
+  "med_dy": 6.3,
   "n_out": 54,
   "out_runs": [
    {
@@ -273,8 +249,35 @@
     "size": 7.8,
     "text": "M A N A G I N G"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 54,
+    "page": 1,
+    "runs": 74,
+    "worst_over_tolerance": 4.25,
+    "worst_pt": 10.42
+   }
+  ],
+  "runs_matched": 74,
+  "worst_dy": 10.4
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "25_invisible_text",
+  "26_text_overlap",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "39_small_caps_letter_spacing",
+ "passed": 37,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

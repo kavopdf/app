@@ -1,34 +1,12 @@
 {
- "name": "375_attendance_register",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:08:04",
- "passed": 44,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "43_within_10pt_x",
-  "47_margins"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 9.0,
-  "worst_dy": 207.5,
-  "med_dx": 4.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 459,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 459,
-    "n_out": 458,
-    "budget": 23,
-    "every_run_out": false,
-    "worst_pt": 207.49,
-    "worst_over_tolerance": 105.86
-   }
-  ],
+  "med_dx": 4.6,
+  "med_dy": 9.0,
   "n_out": 458,
   "out_runs": [
    {
@@ -271,8 +249,33 @@
     "size": 5.6,
     "text": "P"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 23,
+    "every_run_out": false,
+    "n_out": 458,
+    "page": 1,
+    "runs": 459,
+    "worst_over_tolerance": 105.86,
+    "worst_pt": 207.49
+   }
+  ],
+  "runs_matched": 459,
+  "worst_dy": 207.5
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
+ "name": "375_attendance_register",
+ "passed": 44,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

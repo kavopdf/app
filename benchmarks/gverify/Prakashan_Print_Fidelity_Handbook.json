@@ -1,93 +1,58 @@
 {
- "name": "Prakashan_Print_Fidelity_Handbook",
- "status": "page_count_refused",
- "pages": 19,
- "want": 10,
  "at": "2026-12-12T07:22:20",
- "engine": "30b5fab92ee3657c",
- "render": "google",
+ "engine": "a8562a56bb5e7cb3",
  "export": null,
+ "name": "Prakashan_Print_Fidelity_Handbook",
+ "pages": 19,
+ "render": "google",
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "page_count_refused",
  "superseded": {
-  "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/work/head/grenders/Prakashan_Print_Fidelity_Handbook.pdf",
-  "passed": 24,
-  "total": 47,
-  "failed": [
-   "01_page_count",
-   "04_chars_missing",
-   "05_chars_extra",
-   "10_font_sizes",
-   "17_matched_runs",
-   "18_displacement",
-   "25_invisible_text",
-   "26_text_overlap",
-   "31_pages_lost_their_text",
-   "32_stroke_lines",
-   "34c_span_weight_match",
-   "37_super_subscript",
-   "38_list_markers",
-   "39_image_position",
-   "43_within_10pt_x",
-   "44_header_footer",
-   "45_char_accuracy",
-   "47_margins",
-   "52_outline",
-   "53_embedded_faces",
-   "55_orientation_mix",
-   "59_shape_anchor",
-   "60_text_column_right_edge"
-  ],
-  "engine": "30b5fab92ee3657c",
-  "ok": false,
   "checks": {
    "01_page_count": {
-    "source": 10,
+    "ok": false,
     "render": 19,
-    "ok": false
+    "source": 10
    },
    "04_chars_missing": {
-    "source": 0,
+    "ok": false,
     "render": 10160,
-    "ok": false
+    "source": 0
    },
    "05_chars_extra": {
-    "source": 0,
+    "ok": false,
     "render": 2,
-    "ok": false
+    "source": 0
    },
    "08_image_count": {
-    "source": 33,
+    "ok": true,
     "render": 480,
-    "ok": true
+    "source": 33
    },
    "10_font_sizes": {
-    "source": 15,
+    "ok": false,
     "render": 10,
-    "ok": false
+    "source": 15
    },
    "13_text_colours": {
-    "source": 14,
+    "ok": true,
     "render": 14,
-    "ok": true
+    "source": 14
    },
    "14_filled_shapes": {
-    "source": 2436693,
+    "ok": true,
     "render": 9529638,
-    "ok": true
+    "source": 2436693
    },
    "17_matched_runs": {
-    "source": 1110,
+    "ok": false,
     "render": 34,
-    "ok": false
+    "source": 1110
    },
    "18_displacement": {
-    "source": 0,
-    "render": 10,
-    "ok": false,
     "detail": {
-     "med_dy": 142.1,
-     "worst_dy": 162.1,
-     "med_dx": -0.3,
      "bad_pages": [
       0,
       1,
@@ -100,63 +65,8 @@
       8,
       9
      ],
-     "runs_matched": 34,
-     "pages": [
-      {
-       "page": 1,
-       "runs": 29,
-       "n_out": 29,
-       "budget": 2,
-       "every_run_out": true,
-       "worst_pt": 162.07,
-       "worst_over_tolerance": 55.13
-      },
-      {
-       "page": 2,
-       "runs": 1,
-       "n_out": 1,
-       "budget": 2,
-       "every_run_out": true,
-       "worst_pt": 91.8,
-       "worst_over_tolerance": 40.98
-      },
-      {
-       "page": 3,
-       "runs": 1,
-       "n_out": 1,
-       "budget": 2,
-       "every_run_out": true,
-       "worst_pt": 30.48,
-       "worst_over_tolerance": 12.44
-      },
-      {
-       "page": 6,
-       "runs": 1,
-       "n_out": 1,
-       "budget": 2,
-       "every_run_out": true,
-       "worst_pt": 30.48,
-       "worst_over_tolerance": 12.44
-      },
-      {
-       "page": 8,
-       "runs": 1,
-       "n_out": 1,
-       "budget": 2,
-       "every_run_out": true,
-       "worst_pt": 30.48,
-       "worst_over_tolerance": 12.44
-      },
-      {
-       "page": 9,
-       "runs": 1,
-       "n_out": 1,
-       "budget": 2,
-       "every_run_out": true,
-       "worst_pt": 30.48,
-       "worst_over_tolerance": 12.44
-      }
-     ],
+     "med_dx": -0.3,
+     "med_dy": 142.1,
      "n_out": 34,
      "out_runs": [
       {
@@ -363,243 +273,336 @@
        "size": 6.9,
        "text": "EDITION 1.0 \u00b7 NOVEMBER 2026"
       }
-     ]
-    }
+     ],
+     "pages": [
+      {
+       "budget": 2,
+       "every_run_out": true,
+       "n_out": 29,
+       "page": 1,
+       "runs": 29,
+       "worst_over_tolerance": 55.13,
+       "worst_pt": 162.07
+      },
+      {
+       "budget": 2,
+       "every_run_out": true,
+       "n_out": 1,
+       "page": 2,
+       "runs": 1,
+       "worst_over_tolerance": 40.98,
+       "worst_pt": 91.8
+      },
+      {
+       "budget": 2,
+       "every_run_out": true,
+       "n_out": 1,
+       "page": 3,
+       "runs": 1,
+       "worst_over_tolerance": 12.44,
+       "worst_pt": 30.48
+      },
+      {
+       "budget": 2,
+       "every_run_out": true,
+       "n_out": 1,
+       "page": 6,
+       "runs": 1,
+       "worst_over_tolerance": 12.44,
+       "worst_pt": 30.48
+      },
+      {
+       "budget": 2,
+       "every_run_out": true,
+       "n_out": 1,
+       "page": 8,
+       "runs": 1,
+       "worst_over_tolerance": 12.44,
+       "worst_pt": 30.48
+      },
+      {
+       "budget": 2,
+       "every_run_out": true,
+       "n_out": 1,
+       "page": 9,
+       "runs": 1,
+       "worst_over_tolerance": 12.44,
+       "worst_pt": 30.48
+      }
+     ],
+     "runs_matched": 34,
+     "worst_dy": 162.1
+    },
+    "ok": false,
+    "render": 10,
+    "source": 0
    },
    "23_line_pitch": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "25_invisible_text": {
-    "source": 0,
+    "ok": false,
     "render": 21,
-    "ok": false
+    "source": 0
    },
    "26_text_overlap": {
-    "source": 35,
-    "render": 71,
-    "ok": false,
     "detail": {
-     "wrap": 12,
+     "anchored": 20,
      "line_on_line": 39,
-     "anchored": 20
-    }
+     "wrap": 12
+    },
+    "ok": false,
+    "render": 71,
+    "source": 35
    },
    "27_text_off_page": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "28_clipped_at_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "31_pages_lost_their_text": {
-    "source": 10,
+    "ok": false,
     "render": 4,
-    "ok": false
+    "source": 10
    },
    "32_stroke_lines": {
-    "source": 40,
+    "ok": false,
     "render": 28,
-    "ok": false
+    "source": 40
    },
    "34a_span_size_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34b_span_colour_match": {
-    "source": 100,
+    "ok": true,
     "render": 97,
-    "ok": true
+    "source": 100
    },
    "34c_span_weight_match": {
-    "source": 100,
+    "ok": false,
     "render": 62,
-    "ok": false
+    "source": 100
    },
    "35_rotation": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "36_underline_rules": {
-    "source": 0,
+    "ok": true,
     "render": 231,
-    "ok": true
+    "source": 0
    },
    "37_super_subscript": {
+    "ok": false,
+    "render": 0,
     "source": [
      0,
      4
-    ],
-    "render": 0,
-    "ok": false
+    ]
    },
    "38_list_markers": {
-    "source": 19,
+    "ok": false,
     "render": 13,
-    "ok": false
+    "source": 19
    },
    "39_image_position": {
-    "source": 33,
+    "ok": false,
     "render": 1,
-    "ok": false
+    "source": 33
    },
    "40_link_targets": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "42_justification_edges": {
-    "source": 0,
+    "ok": true,
     "render": 3,
-    "ok": true
+    "source": 0
    },
    "43_within_10pt_x": {
-    "source": 100,
+    "ok": false,
     "render": 76,
-    "ok": false
+    "source": 100
    },
    "44_header_footer": {
-    "source": 35,
+    "ok": false,
     "render": 7,
-    "ok": false
+    "source": 35
    },
    "45_char_accuracy": {
-    "source": 100,
+    "ok": false,
     "render": 47,
-    "ok": false
+    "source": 100
    },
    "46_text_crossing_rule": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "47_margins": {
-    "source": 5.1,
+    "ok": false,
     "render": 19,
-    "ok": false
+    "source": 5.1
    },
    "48_image_area": {
-    "source": 774955,
+    "ok": true,
     "render": 1497184,
-    "ok": true
+    "source": 774955
    },
    "49_page_size": {
-    "source": 10,
+    "ok": true,
     "render": 10,
-    "ok": true
+    "source": 10
    },
    "50_annotation_text": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "51_field_values": {
-    "source": 0,
-    "render": 0,
-    "ok": true,
     "detail": {
-     "state": "none",
-     "widgets": 0,
      "empty": 0,
-     "unreadable": 0
-    }
+     "state": "none",
+     "unreadable": 0,
+     "widgets": 0
+    },
+    "ok": true,
+    "render": 0,
+    "source": 0
    },
    "52_outline": {
-    "source": 39,
-    "render": 18,
+    "detail": "structure differs: 39 -> 18 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'Print Fidelity'), (1, 'Handbook'), (1, 'A complete specimen of typography, tabular matter, data graphics, machine-readable'), (1, 'marks and official seals \u2014 set in ten pages.')]",
     "ok": false,
-    "detail": "structure differs: 39 -> 18 entries; missing [(1, 'Print FidelityHandbook'), (2, 'Contents'), (2, 'At a glance'), (2, 'Executive summary')]; added [(1, 'Print Fidelity'), (1, 'Handbook'), (1, 'A complete specimen of typography, tabular matter, data graphics, machine-readable'), (1, 'marks and official seals \u2014 set in ten pages.')]"
+    "render": 18,
+    "source": 39
    },
    "53_embedded_faces": {
-    "source": 27,
+    "ok": false,
     "render": 17,
-    "ok": false
+    "source": 27
    },
    "54_image_dpi": {
-    "source": 299,
+    "ok": true,
     "render": 299,
-    "ok": true
+    "source": 299
    },
    "55_orientation_mix": {
-    "source": [
-     0,
-     10
-    ],
+    "ok": false,
     "render": [
      0,
      19
     ],
-    "ok": false
+    "source": [
+     0,
+     10
+    ]
    },
    "59_shape_anchor": {
-    "source": 756,
+    "ok": false,
     "render": 0,
-    "ok": false
+    "source": 756
    },
    "60_text_column_right_edge": {
-    "source": 0,
+    "ok": false,
     "render": 6,
-    "ok": false
+    "source": 0
    },
    "61_blank_not_filled": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "62_table_columns": {
-    "source": 6,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 6
    },
    "63_table_rows": {
-    "source": 6,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 6
    },
    "64_table_span_across": {
-    "source": 6,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 6
    },
    "65_table_span_down": {
-    "source": 6,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 6
    },
    "66_table_cell_width": {
-    "source": 6,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 6
    }
   },
   "detail": {
    "47_margins": {
-    "worst_median_pt": 5.1,
-    "worst_unregistered": 19,
-    "margin_bad": [
-     {
-      "page": 2,
-      "source": 40,
-      "render": 49
-     }
-    ],
     "indent_bad": [
      {
       "page": 1,
       "unregistered": 19,
       "worst_pt": 151.8
      }
-    ]
+    ],
+    "margin_bad": [
+     {
+      "page": 2,
+      "render": 49,
+      "source": 40
+     }
+    ],
+    "worst_median_pt": 5.1,
+    "worst_unregistered": 19
    }
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
+  "engine": "30b5fab92ee3657c",
+  "failed": [
+   "01_page_count",
+   "04_chars_missing",
+   "05_chars_extra",
+   "10_font_sizes",
+   "17_matched_runs",
+   "18_displacement",
+   "25_invisible_text",
+   "26_text_overlap",
+   "31_pages_lost_their_text",
+   "32_stroke_lines",
+   "34c_span_weight_match",
+   "37_super_subscript",
+   "38_list_markers",
+   "39_image_position",
+   "43_within_10pt_x",
+   "44_header_footer",
+   "45_char_accuracy",
+   "47_margins",
+   "52_outline",
+   "53_embedded_faces",
+   "55_orientation_mix",
+   "59_shape_anchor",
+   "60_text_column_right_edge"
+  ],
+  "ok": false,
+  "passed": 24,
+  "render": "/scratch/work/head/grenders/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render_file": "/scratch/work/head/grenders/Prakashan_Print_Fidelity_Handbook.pdf",
+  "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/work/head/grenders/Prakashan_Print_Fidelity_Handbook.pdf"
- }
+  "total": 47
+ },
+ "want": 10
 }

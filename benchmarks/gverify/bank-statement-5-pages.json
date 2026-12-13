@@ -1,20 +1,7 @@
 {
- "name": "bank-statement-5-pages",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:12:45",
- "passed": 43,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "25_invisible_text",
-  "44_header_footer",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": -4.8,
-  "worst_dy": 189.5,
-  "med_dx": 0.1,
   "bad_pages": [
    0,
    1,
@@ -22,54 +9,8 @@
    3,
    4
   ],
-  "runs_matched": 585,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 117,
-    "n_out": 110,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 148.61,
-    "worst_over_tolerance": 66.34
-   },
-   {
-    "page": 2,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   },
-   {
-    "page": 3,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   },
-   {
-    "page": 4,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   },
-   {
-    "page": 5,
-    "runs": 117,
-    "n_out": 89,
-    "budget": 6,
-    "every_run_out": false,
-    "worst_pt": 189.46,
-    "worst_over_tolerance": 84.58
-   }
-  ],
+  "med_dx": 0.1,
+  "med_dy": -4.8,
   "n_out": 466,
   "out_runs": [
    {
@@ -312,8 +253,70 @@
     "size": 6.8,
     "text": "13,17,387.78"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 110,
+    "page": 1,
+    "runs": 117,
+    "worst_over_tolerance": 66.34,
+    "worst_pt": 148.61
+   },
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 89,
+    "page": 2,
+    "runs": 117,
+    "worst_over_tolerance": 84.58,
+    "worst_pt": 189.46
+   },
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 89,
+    "page": 3,
+    "runs": 117,
+    "worst_over_tolerance": 84.58,
+    "worst_pt": 189.46
+   },
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 89,
+    "page": 4,
+    "runs": 117,
+    "worst_over_tolerance": 84.58,
+    "worst_pt": 189.46
+   },
+   {
+    "budget": 6,
+    "every_run_out": false,
+    "n_out": 89,
+    "page": 5,
+    "runs": 117,
+    "worst_over_tolerance": 84.58,
+    "worst_pt": 189.46
+   }
+  ],
+  "runs_matched": 585,
+  "worst_dy": 189.5
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "25_invisible_text",
+  "44_header_footer",
+  "59_shape_anchor"
+ ],
+ "name": "bank-statement-5-pages",
+ "passed": 43,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

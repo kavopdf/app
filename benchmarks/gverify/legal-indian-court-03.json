@@ -1,43 +1,13 @@
 {
- "name": "legal-indian-court-03",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:15:27",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 1.0,
-  "worst_dy": 28.4,
-  "med_dx": -0.4,
   "bad_pages": [
    0,
    1
   ],
-  "runs_matched": 110,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 63,
-    "n_out": 27,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 7.91,
-    "worst_over_tolerance": 1.97
-   },
-   {
-    "page": 2,
-    "runs": 47,
-    "n_out": 47,
-    "budget": 3,
-    "every_run_out": true,
-    "worst_pt": 28.35,
-    "worst_over_tolerance": 9.42
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 1.0,
   "n_out": 74,
   "out_runs": [
    {
@@ -280,8 +250,41 @@
     "size": 8.5,
     "text": "28"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 27,
+    "page": 1,
+    "runs": 63,
+    "worst_over_tolerance": 1.97,
+    "worst_pt": 7.91
+   },
+   {
+    "budget": 3,
+    "every_run_out": true,
+    "n_out": 47,
+    "page": 2,
+    "runs": 47,
+    "worst_over_tolerance": 9.42,
+    "worst_pt": 28.35
+   }
+  ],
+  "runs_matched": 110,
+  "worst_dy": 28.4
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "name": "legal-indian-court-03",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

@@ -1,34 +1,12 @@
 {
- "name": "12_stamp_across_page_break",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:03:47",
- "passed": 39,
- "total": 42,
- "failed": [
-  "05_chars_extra",
-  "18_displacement",
-  "27_text_off_page"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 1.9,
-  "worst_dy": 13.4,
-  "med_dx": -0.1,
   "bad_pages": [
    1
   ],
-  "runs_matched": 48,
-  "pages": [
-   {
-    "page": 2,
-    "runs": 23,
-    "n_out": 8,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 13.42,
-    "worst_over_tolerance": 4.79
-   }
-  ],
+  "med_dx": -0.1,
+  "med_dy": 1.9,
   "n_out": 8,
   "out_runs": [
    {
@@ -91,8 +69,33 @@
     "size": 8.0,
     "text": "Draft No. KAV/AGR/2025/0091"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 8,
+    "page": 2,
+    "runs": 23,
+    "worst_over_tolerance": 4.79,
+    "worst_pt": 13.42
+   }
+  ],
+  "runs_matched": 48,
+  "worst_dy": 13.4
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "05_chars_extra",
+  "18_displacement",
+  "27_text_off_page"
+ ],
+ "name": "12_stamp_across_page_break",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

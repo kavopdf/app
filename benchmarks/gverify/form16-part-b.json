@@ -1,43 +1,13 @@
 {
- "name": "form16-part-b",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:14:16",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "44_header_footer"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": -2.5,
-  "worst_dy": 139.9,
-  "med_dx": 0.3,
   "bad_pages": [
    0,
    1
   ],
-  "runs_matched": 114,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 54,
-    "n_out": 50,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 104.87,
-    "worst_over_tolerance": 46.82
-   },
-   {
-    "page": 2,
-    "runs": 60,
-    "n_out": 54,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 139.89,
-    "worst_over_tolerance": 62.45
-   }
-  ],
+  "med_dx": 0.3,
+  "med_dy": -2.5,
   "n_out": 104,
   "out_runs": [
    {
@@ -280,8 +250,41 @@
     "size": 7.2,
     "text": "    (b) Entertainment allowance under se"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 50,
+    "page": 1,
+    "runs": 54,
+    "worst_over_tolerance": 46.82,
+    "worst_pt": 104.87
+   },
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 54,
+    "page": 2,
+    "runs": 60,
+    "worst_over_tolerance": 62.45,
+    "worst_pt": 139.89
+   }
+  ],
+  "runs_matched": 114,
+  "worst_dy": 139.9
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "name": "form16-part-b",
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

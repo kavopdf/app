@@ -1,92 +1,63 @@
 {
- "name": "bus-timetable-station-left-times-right",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
  "at": "2026-12-12T07:22:20",
- "engine": "30b5fab92ee3657c",
- "render": "google",
+ "engine": "a8562a56bb5e7cb3",
  "export": null,
+ "name": "bus-timetable-station-left-times-right",
+ "pages": 2,
+ "render": "google",
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "page_count_refused",
  "superseded": {
-  "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/work/head/grenders/bus-timetable-station-left-times-right.pdf",
-  "passed": 35,
-  "total": 42,
-  "failed": [
-   "01_page_count",
-   "18_displacement",
-   "23_line_pitch",
-   "43_within_10pt_x",
-   "44_header_footer",
-   "47_margins",
-   "55_orientation_mix"
-  ],
-  "engine": "30b5fab92ee3657c",
-  "ok": false,
   "checks": {
    "01_page_count": {
-    "source": 1,
+    "ok": false,
     "render": 2,
-    "ok": false
+    "source": 1
    },
    "04_chars_missing": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "05_chars_extra": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "08_image_count": {
-    "source": 0,
+    "ok": true,
     "render": 36,
-    "ok": true
+    "source": 0
    },
    "10_font_sizes": {
-    "source": 7,
+    "ok": true,
     "render": 7,
-    "ok": true
+    "source": 7
    },
    "13_text_colours": {
-    "source": 3,
+    "ok": true,
     "render": 3,
-    "ok": true
+    "source": 3
    },
    "14_filled_shapes": {
-    "source": 0,
+    "ok": true,
     "render": 1003120,
-    "ok": true
+    "source": 0
    },
    "17_matched_runs": {
-    "source": 177,
+    "ok": true,
     "render": 168,
-    "ok": true
+    "source": 177
    },
    "18_displacement": {
-    "source": 0,
-    "render": 1,
-    "ok": false,
     "detail": {
-     "med_dy": 34.6,
-     "worst_dy": 679.0,
-     "med_dx": 0.2,
      "bad_pages": [
       0
      ],
-     "runs_matched": 168,
-     "pages": [
-      {
-       "page": 1,
-       "runs": 168,
-       "n_out": 152,
-       "budget": 9,
-       "every_run_out": false,
-       "worst_pt": 679.04,
-       "worst_over_tolerance": 294.83
-      }
-     ],
+     "med_dx": 0.2,
+     "med_dy": 34.6,
      "n_out": 152,
      "out_runs": [
       {
@@ -329,207 +300,239 @@
        "size": 8.6,
        "text": "10:45"
       }
-     ]
-    }
+     ],
+     "pages": [
+      {
+       "budget": 9,
+       "every_run_out": false,
+       "n_out": 152,
+       "page": 1,
+       "runs": 168,
+       "worst_over_tolerance": 294.83,
+       "worst_pt": 679.04
+      }
+     ],
+     "runs_matched": 168,
+     "worst_dy": 679.0
+    },
+    "ok": false,
+    "render": 1,
+    "source": 0
    },
    "23_line_pitch": {
-    "source": 16.4,
+    "ok": false,
     "render": 22.4,
-    "ok": false
+    "source": 16.4
    },
    "25_invisible_text": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "26_text_overlap": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "27_text_off_page": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "28_clipped_at_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "31_pages_lost_their_text": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "32_stroke_lines": {
-    "source": 36,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 36
    },
    "34a_span_size_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34b_span_colour_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34c_span_weight_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "35_rotation": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "36_underline_rules": {
-    "source": 0,
+    "ok": true,
     "render": 40,
-    "ok": true
+    "source": 0
    },
    "37_super_subscript": {
+    "ok": true,
+    "render": 0,
     "source": [
      0,
      0
-    ],
-    "render": 0,
-    "ok": true
+    ]
    },
    "38_list_markers": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "39_image_position": {
-    "source": 0,
+    "ok": true,
     "render": 36,
-    "ok": true
+    "source": 0
    },
    "40_link_targets": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "42_justification_edges": {
-    "source": 0,
+    "ok": true,
     "render": 3,
-    "ok": true
+    "source": 0
    },
    "43_within_10pt_x": {
-    "source": 100,
+    "ok": false,
     "render": 98,
-    "ok": false
+    "source": 100
    },
    "44_header_footer": {
-    "source": 10,
+    "ok": false,
     "render": 9,
-    "ok": false
+    "source": 10
    },
    "45_char_accuracy": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "46_text_crossing_rule": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "47_margins": {
-    "source": 0.6,
+    "ok": false,
     "render": 3,
-    "ok": false
+    "source": 0.6
    },
    "48_image_area": {
-    "source": 0,
+    "ok": true,
     "render": 14537,
-    "ok": true
+    "source": 0
    },
    "49_page_size": {
-    "source": 1,
+    "ok": true,
     "render": 1,
-    "ok": true
+    "source": 1
    },
    "50_annotation_text": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "51_field_values": {
-    "source": 0,
-    "render": 0,
-    "ok": true,
     "detail": {
-     "state": "none",
-     "widgets": 0,
      "empty": 0,
-     "unreadable": 0
-    }
+     "state": "none",
+     "unreadable": 0,
+     "widgets": 0
+    },
+    "ok": true,
+    "render": 0,
+    "source": 0
    },
    "52_outline": {
-    "source": 0,
-    "render": 1,
+    "detail": "source has no outline; render adds 1 entries (not scored)",
     "ok": true,
-    "detail": "source has no outline; render adds 1 entries (not scored)"
+    "render": 1,
+    "source": 0
    },
    "53_embedded_faces": {
-    "source": 2,
+    "ok": true,
     "render": 2,
-    "ok": true
+    "source": 2
    },
    "54_image_dpi": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "55_orientation_mix": {
-    "source": [
-     0,
-     1
-    ],
+    "ok": false,
     "render": [
      0,
      2
     ],
-    "ok": false
+    "source": [
+     0,
+     1
+    ]
    },
    "59_shape_anchor": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "60_text_column_right_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "61_blank_not_filled": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    }
   },
   "detail": {
    "47_margins": {
-    "worst_median_pt": 0.6,
-    "worst_unregistered": 3,
-    "margin_bad": [],
     "indent_bad": [
      {
       "page": 1,
       "unregistered": 3,
       "worst_pt": 50.8
      }
-    ]
+    ],
+    "margin_bad": [],
+    "worst_median_pt": 0.6,
+    "worst_unregistered": 3
    }
   },
   "document": "bus-timetable-station-left-times-right",
+  "engine": "30b5fab92ee3657c",
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "23_line_pitch",
+   "43_within_10pt_x",
+   "44_header_footer",
+   "47_margins",
+   "55_orientation_mix"
+  ],
+  "ok": false,
+  "passed": 35,
+  "render": "/scratch/work/head/grenders/bus-timetable-station-left-times-right.pdf",
+  "render_file": "/scratch/work/head/grenders/bus-timetable-station-left-times-right.pdf",
+  "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/work/head/grenders/bus-timetable-station-left-times-right.pdf"
- }
+  "total": 42
+ },
+ "want": 1
 }

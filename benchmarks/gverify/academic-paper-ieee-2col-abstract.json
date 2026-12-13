@@ -1,49 +1,13 @@
 {
- "name": "academic-paper-ieee-2col-abstract",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:12:27",
- "passed": 39,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "26_text_overlap",
-  "44_header_footer",
-  "45_char_accuracy",
-  "47_margins"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": -33.7,
-  "worst_dy": 169.8,
-  "med_dx": -0.3,
   "bad_pages": [
    0,
    1
   ],
-  "runs_matched": 82,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 19,
-    "n_out": 19,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 169.84,
-    "worst_over_tolerance": 54.52
-   },
-   {
-    "page": 2,
-    "runs": 63,
-    "n_out": 63,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 112.27,
-    "worst_over_tolerance": 40.1
-   }
-  ],
+  "med_dx": -0.3,
+  "med_dy": -33.7,
   "n_out": 82,
   "out_runs": [
    {
@@ -286,8 +250,47 @@
     "size": 7.4,
     "text": "reading order,\" in Proc. ACM Symp. Docum"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 19,
+    "page": 1,
+    "runs": 19,
+    "worst_over_tolerance": 54.52,
+    "worst_pt": 169.84
+   },
+   {
+    "budget": 4,
+    "every_run_out": true,
+    "n_out": 63,
+    "page": 2,
+    "runs": 63,
+    "worst_over_tolerance": 40.1,
+    "worst_pt": 112.27
+   }
+  ],
+  "runs_matched": 82,
+  "worst_dy": 169.8
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "26_text_overlap",
+  "44_header_footer",
+  "45_char_accuracy",
+  "47_margins"
+ ],
+ "name": "academic-paper-ieee-2col-abstract",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

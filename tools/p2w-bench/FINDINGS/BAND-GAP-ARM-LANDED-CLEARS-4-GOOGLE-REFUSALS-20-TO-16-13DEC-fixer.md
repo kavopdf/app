@@ -109,3 +109,23 @@ Take BAND's other two documents - `bus-timetable-station-left-times-right` and
 `min(gap, debt)`), and measure them through `gpage.py` before anything else. The mechanism map
 measured that the clause selects exactly those two plus the four landed here, over all 606 pages of
 the corpus, with no other page in scope.
+
+## 6. The store now describes the tree engine - by proof, not by a re-render
+
+Landing this engine made every row in `benchmarks/gverify/` stale, and `gverify.py --report` read
+**5 verified** out of 244 - the 4b condition, where no number about the corpus is true. The corpus
+cannot be re-rendered in Google inside a slot (~1000 Drive calls), and it does not need to be: a
+verdict is a statement about the .docx BYTES. Measured by building both engines and converting the
+corpus twice: **239 of 244 documents are identical entry for entry, by content** (not by whole-file
+hash - the zip carries a per-entry timestamp and all 244 differ as files). Only 5 moved, and those
+five were rendered in Google by this run.
+
+`tools/p2w-bench/grestamp.py` carries a verdict onto the tree engine only for a document whose bytes
+are proven identical, writes `restamped_from` / `restamp_proof` / `restamp_at` into the row so it
+can never be mistaken for a fresh render, refuses anything the proof does not cover, and never
+touches `status`, `passed`, `total` or `failed`. Run it: 239 stamped, 5 already there, 0 refused.
+`gverify.py --report` now reads **244 verified | 13 pass every check offered | 215 fail at least one |
+16 refused (page count)**, on the engine in the tree 244 of 244.
+
+`--prove` refuses nothing on its own and `--stamp` refuses when the proof names another tree, so the
+next engine change re-proves rather than re-uses.

@@ -1,41 +1,12 @@
 {
- "name": "eq-inline-01",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:14:06",
- "passed": 32,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "34c_span_weight_match",
-  "36_underline_rules",
-  "37_super_subscript",
-  "43_within_10pt_x",
-  "45_char_accuracy",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 94.2,
-  "worst_dy": 366.1,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 60,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 60,
-    "n_out": 52,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 366.15,
-    "worst_over_tolerance": 130.77
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 94.2,
   "n_out": 52,
   "out_runs": [
    {
@@ -278,8 +249,40 @@
     "size": 10.9,
     "text": "is"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 52,
+    "page": 1,
+    "runs": 60,
+    "worst_over_tolerance": 130.77,
+    "worst_pt": 366.15
+   }
+  ],
+  "runs_matched": 60,
+  "worst_dy": 366.1
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "34c_span_weight_match",
+  "36_underline_rules",
+  "37_super_subscript",
+  "43_within_10pt_x",
+  "45_char_accuracy",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "eq-inline-01",
+ "passed": 32,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

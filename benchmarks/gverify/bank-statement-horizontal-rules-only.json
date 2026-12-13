@@ -1,34 +1,12 @@
 {
- "name": "bank-statement-horizontal-rules-only",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:12:42",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "45_char_accuracy"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 39.8,
-  "worst_dy": 252.7,
-  "med_dx": -0.3,
   "bad_pages": [
    0
   ],
-  "runs_matched": 197,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 197,
-    "n_out": 188,
-    "budget": 10,
-    "every_run_out": false,
-    "worst_pt": 252.68,
-    "worst_over_tolerance": 109.39
-   }
-  ],
+  "med_dx": -0.3,
+  "med_dy": 39.8,
   "n_out": 188,
   "out_runs": [
    {
@@ -271,8 +249,33 @@
     "size": 6.6,
     "text": "24-09-2026"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 10,
+    "every_run_out": false,
+    "n_out": 188,
+    "page": 1,
+    "runs": 197,
+    "worst_over_tolerance": 109.39,
+    "worst_pt": 252.68
+   }
+  ],
+  "runs_matched": 197,
+  "worst_dy": 252.7
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "45_char_accuracy"
+ ],
+ "name": "bank-statement-horizontal-rules-only",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

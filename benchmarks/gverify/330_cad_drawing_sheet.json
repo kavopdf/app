@@ -1,95 +1,63 @@
 {
- "name": "330_cad_drawing_sheet",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
  "at": "2026-12-12T07:22:20",
- "engine": "30b5fab92ee3657c",
- "render": "google",
+ "engine": "a8562a56bb5e7cb3",
  "export": null,
+ "name": "330_cad_drawing_sheet",
+ "pages": 2,
+ "render": "google",
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "page_count_refused",
  "superseded": {
-  "source": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
-  "render": "/scratch/work/head/grenders/330_cad_drawing_sheet.pdf",
-  "passed": 37,
-  "total": 47,
-  "failed": [
-   "01_page_count",
-   "04_chars_missing",
-   "17_matched_runs",
-   "18_displacement",
-   "23_line_pitch",
-   "44_header_footer",
-   "45_char_accuracy",
-   "47_margins",
-   "55_orientation_mix",
-   "59_shape_anchor"
-  ],
-  "engine": "30b5fab92ee3657c",
-  "ok": false,
   "checks": {
    "01_page_count": {
-    "source": 1,
+    "ok": false,
     "render": 2,
-    "ok": false
+    "source": 1
    },
    "04_chars_missing": {
-    "source": 0,
+    "ok": false,
     "render": 65,
-    "ok": false
+    "source": 0
    },
    "05_chars_extra": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "08_image_count": {
-    "source": 0,
+    "ok": true,
     "render": 115,
-    "ok": true
+    "source": 0
    },
    "10_font_sizes": {
-    "source": 5,
+    "ok": true,
     "render": 5,
-    "ok": true
+    "source": 5
    },
    "13_text_colours": {
-    "source": 2,
+    "ok": true,
     "render": 2,
-    "ok": true
+    "source": 2
    },
    "14_filled_shapes": {
-    "source": 4032,
+    "ok": true,
     "render": 1003120,
-    "ok": true
+    "source": 4032
    },
    "17_matched_runs": {
-    "source": 40,
+    "ok": false,
     "render": 26,
-    "ok": false
+    "source": 40
    },
    "18_displacement": {
-    "source": 0,
-    "render": 1,
-    "ok": false,
     "detail": {
-     "med_dy": 52.8,
-     "worst_dy": 105.2,
-     "med_dx": 0.9,
      "bad_pages": [
       0
      ],
-     "runs_matched": 26,
-     "pages": [
-      {
-       "page": 1,
-       "runs": 26,
-       "n_out": 25,
-       "budget": 2,
-       "every_run_out": false,
-       "worst_pt": 105.16,
-       "worst_over_tolerance": 54.14
-      }
-     ],
+     "med_dx": 0.9,
+     "med_dy": 52.8,
      "n_out": 25,
      "out_runs": [
       {
@@ -242,232 +210,267 @@
        "size": 6.5,
        "text": "Meridian Consulting Pvt Ltd | Structural"
       }
-     ]
-    }
+     ],
+     "pages": [
+      {
+       "budget": 2,
+       "every_run_out": false,
+       "n_out": 25,
+       "page": 1,
+       "runs": 26,
+       "worst_over_tolerance": 54.14,
+       "worst_pt": 105.16
+      }
+     ],
+     "runs_matched": 26,
+     "worst_dy": 105.2
+    },
+    "ok": false,
+    "render": 1,
+    "source": 0
    },
    "23_line_pitch": {
-    "source": 12.0,
+    "ok": false,
     "render": 15.1,
-    "ok": false
+    "source": 12.0
    },
    "25_invisible_text": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "26_text_overlap": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "27_text_off_page": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "28_clipped_at_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "31_pages_lost_their_text": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "32_stroke_lines": {
-    "source": 3,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 3
    },
    "34a_span_size_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34b_span_colour_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34c_span_weight_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "35_rotation": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "36_underline_rules": {
-    "source": 0,
+    "ok": true,
     "render": 32,
-    "ok": true
+    "source": 0
    },
    "37_super_subscript": {
+    "ok": true,
+    "render": 0,
     "source": [
      0,
      0
-    ],
-    "render": 0,
-    "ok": true
+    ]
    },
    "38_list_markers": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "39_image_position": {
-    "source": 0,
+    "ok": true,
     "render": 115,
-    "ok": true
+    "source": 0
    },
    "40_link_targets": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "42_justification_edges": {
-    "source": 0,
+    "ok": true,
     "render": 3,
-    "ok": true
+    "source": 0
    },
    "43_within_10pt_x": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "44_header_footer": {
-    "source": 8,
+    "ok": false,
     "render": 7,
-    "ok": false
+    "source": 8
    },
    "45_char_accuracy": {
-    "source": 100,
+    "ok": false,
     "render": 84,
-    "ok": false
+    "source": 100
    },
    "46_text_crossing_rule": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "47_margins": {
-    "source": 1.0,
+    "ok": false,
     "render": 0,
-    "ok": false
+    "source": 1.0
    },
    "48_image_area": {
-    "source": 0,
+    "ok": true,
     "render": 870915,
-    "ok": true
+    "source": 0
    },
    "49_page_size": {
-    "source": 1,
+    "ok": true,
     "render": 1,
-    "ok": true
+    "source": 1
    },
    "50_annotation_text": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "51_field_values": {
-    "source": 0,
-    "render": 0,
-    "ok": true,
     "detail": {
-     "state": "none",
-     "widgets": 0,
      "empty": 0,
-     "unreadable": 0
-    }
+     "state": "none",
+     "unreadable": 0,
+     "widgets": 0
+    },
+    "ok": true,
+    "render": 0,
+    "source": 0
    },
    "52_outline": {
-    "source": 0,
-    "render": 2,
+    "detail": "source has no outline; render adds 2 entries (not scored)",
     "ok": true,
-    "detail": "source has no outline; render adds 2 entries (not scored)"
+    "render": 2,
+    "source": 0
    },
    "53_embedded_faces": {
-    "source": 1,
+    "ok": true,
     "render": 1,
-    "ok": true
+    "source": 1
    },
    "54_image_dpi": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "55_orientation_mix": {
-    "source": [
-     1,
-     0
-    ],
+    "ok": false,
     "render": [
      2,
      0
     ],
-    "ok": false
+    "source": [
+     1,
+     0
+    ]
    },
    "59_shape_anchor": {
-    "source": 40,
+    "ok": false,
     "render": 2,
-    "ok": false
+    "source": 40
    },
    "60_text_column_right_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "61_blank_not_filled": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "62_table_columns": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "63_table_rows": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "64_table_span_across": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "65_table_span_down": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "66_table_cell_width": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    }
   },
   "detail": {
    "47_margins": {
-    "worst_median_pt": 1.0,
-    "worst_unregistered": 0,
+    "indent_bad": [],
     "margin_bad": [
      {
       "page": 1,
-      "source": 20,
-      "render": 24
+      "render": 24,
+      "source": 20
      }
     ],
-    "indent_bad": []
+    "worst_median_pt": 1.0,
+    "worst_unregistered": 0
    }
   },
   "document": "330_cad_drawing_sheet",
+  "engine": "30b5fab92ee3657c",
+  "failed": [
+   "01_page_count",
+   "04_chars_missing",
+   "17_matched_runs",
+   "18_displacement",
+   "23_line_pitch",
+   "44_header_footer",
+   "45_char_accuracy",
+   "47_margins",
+   "55_orientation_mix",
+   "59_shape_anchor"
+  ],
+  "ok": false,
+  "passed": 37,
+  "render": "/scratch/work/head/grenders/330_cad_drawing_sheet.pdf",
+  "render_file": "/scratch/work/head/grenders/330_cad_drawing_sheet.pdf",
+  "source": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
   "source_file": "/scratch/work/p2w/corpus/330_cad_drawing_sheet.pdf",
-  "render_file": "/scratch/work/head/grenders/330_cad_drawing_sheet.pdf"
- }
+  "total": 47
+ },
+ "want": 1
 }

@@ -1,33 +1,12 @@
 {
- "name": "374_org_chart",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:07:50",
- "passed": 40,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 12.3,
-  "worst_dy": 72.1,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 21,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 21,
-    "n_out": 20,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 72.07,
-    "worst_over_tolerance": 37.15
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 12.3,
   "n_out": 20,
   "out_runs": [
    {
@@ -150,8 +129,32 @@
     "size": 5.5,
     "text": "Reports to MD"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 20,
+    "page": 1,
+    "runs": 21,
+    "worst_over_tolerance": 37.15,
+    "worst_pt": 72.07
+   }
+  ],
+  "runs_matched": 21,
+  "worst_dy": 72.1
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "name": "374_org_chart",
+ "passed": 40,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

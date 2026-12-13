@@ -1,35 +1,12 @@
 {
- "name": "365_recipe_card",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:07:42",
- "passed": 38,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 68.8,
-  "worst_dy": 104.3,
-  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 45,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 45,
-    "n_out": 41,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 104.28,
-    "worst_over_tolerance": 35.05
-   }
-  ],
+  "med_dx": -0.6,
+  "med_dy": 68.8,
   "n_out": 41,
   "out_runs": [
    {
@@ -272,8 +249,34 @@
     "size": 8.5,
     "text": "Paneer, grated"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 41,
+    "page": 1,
+    "runs": 45,
+    "worst_over_tolerance": 35.05,
+    "worst_pt": 104.28
+   }
+  ],
+  "runs_matched": 45,
+  "worst_dy": 104.3
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "name": "365_recipe_card",
+ "passed": 38,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

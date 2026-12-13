@@ -1,10 +1,36 @@
 {
- "name": "400_comic_page_speech_bubbles",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:08:37",
- "passed": 35,
- "total": 42,
+ "checks": "410325-1797055151",
+ "displacement": {
+  "bad_pages": [
+   0
+  ],
+  "med_dx": -0.6,
+  "med_dy": 10.2,
+  "n_out": 1,
+  "out_runs": [
+   {
+    "abs_pt": 10.22,
+    "dy": 10.22,
+    "size": 7.0,
+    "text": "THE WAREHOUSE CHRONICLES - page 4"
+   }
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 1,
+    "page": 1,
+    "runs": 1,
+    "worst_over_tolerance": 4.17,
+    "worst_pt": 10.22
+   }
+  ],
+  "runs_matched": 1,
+  "worst_dy": 10.2
+ },
+ "engine": "a8562a56bb5e7cb3",
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
@@ -14,35 +40,12 @@
   "45_char_accuracy",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 10.2,
-  "worst_dy": 10.2,
-  "med_dx": -0.6,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 1,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 1,
-    "n_out": 1,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 10.22,
-    "worst_over_tolerance": 4.17
-   }
-  ],
-  "n_out": 1,
-  "out_runs": [
-   {
-    "abs_pt": 10.22,
-    "dy": 10.22,
-    "size": 7.0,
-    "text": "THE WAREHOUSE CHRONICLES - page 4"
-   }
-  ]
- },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "name": "400_comic_page_speech_bubbles",
+ "passed": 35,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

@@ -1,38 +1,12 @@
 {
- "name": "04_stamp_180deg_upside_down",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:03:23",
- "passed": 35,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "23_line_pitch",
-  "35_rotation",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 48.5,
-  "worst_dy": 80.2,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 48,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 48,
-    "n_out": 44,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 80.15,
-    "worst_over_tolerance": 28.63
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 48.5,
   "n_out": 44,
   "out_runs": [
    {
@@ -275,8 +249,37 @@
     "size": 8.5,
     "text": "Receipt No."
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 44,
+    "page": 1,
+    "runs": 48,
+    "worst_over_tolerance": 28.63,
+    "worst_pt": 80.15
+   }
+  ],
+  "runs_matched": 48,
+  "worst_dy": 80.2
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "name": "04_stamp_180deg_upside_down",
+ "passed": 35,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

@@ -1,33 +1,12 @@
 {
- "name": "eway-bill",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:14:15",
- "passed": 45,
- "total": 47,
- "failed": [
-  "18_displacement",
-  "25_invisible_text"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 64.1,
-  "worst_dy": 173.7,
-  "med_dx": 0.2,
   "bad_pages": [
    0
   ],
-  "runs_matched": 129,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 129,
-    "n_out": 127,
-    "budget": 7,
-    "every_run_out": false,
-    "worst_pt": 173.72,
-    "worst_over_tolerance": 68.94
-   }
-  ],
+  "med_dx": 0.2,
+  "med_dy": 64.1,
   "n_out": 127,
   "out_runs": [
    {
@@ -270,8 +249,32 @@
     "size": 7.0,
     "text": "Bearing 6205 ZZ, sealed"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 7,
+    "every_run_out": false,
+    "n_out": 127,
+    "page": 1,
+    "runs": 129,
+    "worst_over_tolerance": 68.94,
+    "worst_pt": 173.72
+   }
+  ],
+  "runs_matched": 129,
+  "worst_dy": 173.7
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "25_invisible_text"
+ ],
+ "name": "eway-bill",
+ "passed": 45,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

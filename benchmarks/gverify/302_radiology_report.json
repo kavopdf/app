@@ -1,34 +1,12 @@
 {
- "name": "302_radiology_report",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:04:37",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 54.3,
-  "worst_dy": 61.8,
-  "med_dx": -0.6,
   "bad_pages": [
    0
   ],
-  "runs_matched": 32,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 32,
-    "n_out": 29,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 61.82,
-    "worst_over_tolerance": 27.17
-   }
-  ],
+  "med_dx": -0.6,
+  "med_dy": 54.3,
   "n_out": 29,
   "out_runs": [
    {
@@ -205,8 +183,33 @@
     "size": 7.0,
     "text": "ACCESSION"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 29,
+    "page": 1,
+    "runs": 32,
+    "worst_over_tolerance": 27.17,
+    "worst_pt": 61.82
+   }
+  ],
+  "runs_matched": 32,
+  "worst_dy": 61.8
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "60_text_column_right_edge"
+ ],
+ "name": "302_radiology_report",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

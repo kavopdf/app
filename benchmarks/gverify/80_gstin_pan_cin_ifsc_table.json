@@ -1,38 +1,12 @@
 {
- "name": "80_gstin_pan_cin_ifsc_table",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:11:35",
- "passed": 35,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "44_header_footer",
-  "45_char_accuracy",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 28.4,
-  "worst_dy": 423.1,
-  "med_dx": -0.9,
   "bad_pages": [
    0
   ],
-  "runs_matched": 60,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 60,
-    "n_out": 55,
-    "budget": 3,
-    "every_run_out": false,
-    "worst_pt": 423.05,
-    "worst_over_tolerance": 172.67
-   }
-  ],
+  "med_dx": -0.9,
+  "med_dy": 28.4,
   "n_out": 55,
   "out_runs": [
    {
@@ -275,8 +249,37 @@
     "size": 7.0,
     "text": "Address"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 3,
+    "every_run_out": false,
+    "n_out": 55,
+    "page": 1,
+    "runs": 60,
+    "worst_over_tolerance": 172.67,
+    "worst_pt": 423.05
+   }
+  ],
+  "runs_matched": 60,
+  "worst_dy": 423.1
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "44_header_footer",
+  "45_char_accuracy",
+  "59_shape_anchor"
+ ],
+ "name": "80_gstin_pan_cin_ifsc_table",
+ "passed": 35,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

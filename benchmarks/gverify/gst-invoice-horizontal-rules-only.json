@@ -1,37 +1,12 @@
 {
- "name": "gst-invoice-horizontal-rules-only",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:14:22",
- "passed": 36,
- "total": 42,
- "failed": [
-  "04_chars_missing",
-  "18_displacement",
-  "23_line_pitch",
-  "44_header_footer",
-  "45_char_accuracy",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 190.3,
-  "worst_dy": 385.7,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 80,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 80,
-    "n_out": 80,
-    "budget": 4,
-    "every_run_out": true,
-    "worst_pt": 385.7,
-    "worst_over_tolerance": 153.06
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 190.3,
   "n_out": 80,
   "out_runs": [
    {
@@ -274,8 +249,36 @@
     "size": 7.2,
     "text": "49,860.00"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": true,
+    "n_out": 80,
+    "page": 1,
+    "runs": 80,
+    "worst_over_tolerance": 153.06,
+    "worst_pt": 385.7
+   }
+  ],
+  "runs_matched": 80,
+  "worst_dy": 385.7
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "23_line_pitch",
+  "44_header_footer",
+  "45_char_accuracy",
+  "60_text_column_right_edge"
+ ],
+ "name": "gst-invoice-horizontal-rules-only",
+ "passed": 36,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

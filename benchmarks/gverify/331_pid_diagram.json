@@ -1,10 +1,36 @@
 {
- "name": "331_pid_diagram",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:05:41",
- "passed": 33,
- "total": 42,
+ "checks": "410325-1797055151",
+ "displacement": {
+  "bad_pages": [
+   0
+  ],
+  "med_dx": 0.2,
+  "med_dy": 12.8,
+  "n_out": 1,
+  "out_runs": [
+   {
+    "abs_pt": 12.78,
+    "dy": 12.78,
+    "size": 8.0,
+    "text": "PIPING AND INSTRUMENTATION DIAGRAM - CHI"
+   }
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": true,
+    "n_out": 1,
+    "page": 1,
+    "runs": 1,
+    "worst_over_tolerance": 4.56,
+    "worst_pt": 12.78
+   }
+  ],
+  "runs_matched": 1,
+  "worst_dy": 12.8
+ },
+ "engine": "a8562a56bb5e7cb3",
  "failed": [
   "04_chars_missing",
   "10_font_sizes",
@@ -16,35 +42,12 @@
   "47_margins",
   "59_shape_anchor"
  ],
- "displacement": {
-  "med_dy": 12.8,
-  "worst_dy": 12.8,
-  "med_dx": 0.2,
-  "bad_pages": [
-   0
-  ],
-  "runs_matched": 1,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 1,
-    "n_out": 1,
-    "budget": 2,
-    "every_run_out": true,
-    "worst_pt": 12.78,
-    "worst_over_tolerance": 4.56
-   }
-  ],
-  "n_out": 1,
-  "out_runs": [
-   {
-    "abs_pt": 12.78,
-    "dy": 12.78,
-    "size": 8.0,
-    "text": "PIPING AND INSTRUMENTATION DIAGRAM - CHI"
-   }
-  ]
- },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "name": "331_pid_diagram",
+ "passed": 33,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 42
 }

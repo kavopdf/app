@@ -1,39 +1,12 @@
 {
- "name": "script-tamil-01",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-12T06:17:18",
- "passed": 39,
- "total": 47,
- "failed": [
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "38_list_markers",
-  "47_margins",
-  "53_embedded_faces",
-  "60_text_column_right_edge"
- ],
+ "checks": "410325-1797055151",
  "displacement": {
-  "med_dy": 89.0,
-  "worst_dy": 324.6,
-  "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 31,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 31,
-    "n_out": 29,
-    "budget": 2,
-    "every_run_out": false,
-    "worst_pt": 324.65,
-    "worst_over_tolerance": 84.32
-   }
-  ],
+  "med_dx": 0.1,
+  "med_dy": 89.0,
   "n_out": 29,
   "out_runs": [
    {
@@ -210,8 +183,38 @@
     "size": 11.0,
     "text": "\u0bae\u0bc8"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 2,
+    "every_run_out": false,
+    "n_out": 29,
+    "page": 1,
+    "runs": 31,
+    "worst_over_tolerance": 84.32,
+    "worst_pt": 324.65
+   }
+  ],
+  "runs_matched": 31,
+  "worst_dy": 324.6
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "38_list_markers",
+  "47_margins",
+  "53_embedded_faces",
+  "60_text_column_right_edge"
+ ],
+ "name": "script-tamil-01",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "ok",
+ "total": 47
 }

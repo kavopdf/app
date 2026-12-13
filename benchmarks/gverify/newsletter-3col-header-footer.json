@@ -1,93 +1,63 @@
 {
- "name": "newsletter-3col-header-footer",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
  "at": "2026-12-12T07:22:20",
- "engine": "30b5fab92ee3657c",
- "render": "google",
+ "engine": "a8562a56bb5e7cb3",
  "export": null,
+ "name": "newsletter-3col-header-footer",
+ "pages": 2,
+ "render": "google",
+ "restamp_at": "2026-12-13T00:48Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "30b5fab92ee3657c",
+ "status": "page_count_refused",
  "superseded": {
-  "source": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "render": "/scratch/work/head/grenders/newsletter-3col-header-footer.pdf",
-  "passed": 34,
-  "total": 42,
-  "failed": [
-   "01_page_count",
-   "18_displacement",
-   "25_invisible_text",
-   "26_text_overlap",
-   "32_stroke_lines",
-   "44_header_footer",
-   "55_orientation_mix",
-   "59_shape_anchor"
-  ],
-  "engine": "30b5fab92ee3657c",
-  "ok": false,
   "checks": {
    "01_page_count": {
-    "source": 1,
+    "ok": false,
     "render": 2,
-    "ok": false
+    "source": 1
    },
    "04_chars_missing": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "05_chars_extra": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "08_image_count": {
-    "source": 0,
+    "ok": true,
     "render": 6,
-    "ok": true
+    "source": 0
    },
    "10_font_sizes": {
-    "source": 10,
+    "ok": true,
     "render": 9,
-    "ok": true
+    "source": 10
    },
    "13_text_colours": {
-    "source": 5,
+    "ok": true,
     "render": 5,
-    "ok": true
+    "source": 5
    },
    "14_filled_shapes": {
-    "source": 101728,
+    "ok": true,
     "render": 1003120,
-    "ok": true
+    "source": 101728
    },
    "17_matched_runs": {
-    "source": 129,
+    "ok": true,
     "render": 121,
-    "ok": true
+    "source": 129
    },
    "18_displacement": {
-    "source": 0,
-    "render": 1,
-    "ok": false,
     "detail": {
-     "med_dy": -4.0,
-     "worst_dy": 107.0,
-     "med_dx": -0.2,
      "bad_pages": [
       0
      ],
-     "runs_matched": 121,
-     "pages": [
-      {
-       "page": 1,
-       "runs": 121,
-       "n_out": 78,
-       "budget": 7,
-       "every_run_out": false,
-       "worst_pt": 107.03,
-       "worst_over_tolerance": 47.78
-      }
-     ],
+     "med_dx": -0.2,
+     "med_dy": -4.0,
      "n_out": 78,
      "out_runs": [
       {
@@ -330,206 +300,239 @@
        "size": 8.6,
        "text": "two"
       }
-     ]
-    }
+     ],
+     "pages": [
+      {
+       "budget": 7,
+       "every_run_out": false,
+       "n_out": 78,
+       "page": 1,
+       "runs": 121,
+       "worst_over_tolerance": 47.78,
+       "worst_pt": 107.03
+      }
+     ],
+     "runs_matched": 121,
+     "worst_dy": 107.0
+    },
+    "ok": false,
+    "render": 1,
+    "source": 0
    },
    "23_line_pitch": {
-    "source": 12.0,
+    "ok": true,
     "render": 11.9,
-    "ok": true
+    "source": 12.0
    },
    "25_invisible_text": {
-    "source": 0,
+    "ok": false,
     "render": 2,
-    "ok": false
+    "source": 0
    },
    "26_text_overlap": {
-    "source": 0,
-    "render": 4,
-    "ok": false,
     "detail": {
-     "wrap": 0,
+     "anchored": 1,
      "line_on_line": 4,
-     "anchored": 1
-    }
+     "wrap": 0
+    },
+    "ok": false,
+    "render": 4,
+    "source": 0
    },
    "27_text_off_page": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "28_clipped_at_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "31_pages_lost_their_text": {
-    "source": 1,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 1
    },
    "32_stroke_lines": {
-    "source": 3,
+    "ok": false,
     "render": 3,
-    "ok": false
+    "source": 3
    },
    "34a_span_size_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34b_span_colour_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "34c_span_weight_match": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "35_rotation": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "36_underline_rules": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "37_super_subscript": {
+    "ok": true,
+    "render": 0,
     "source": [
      0,
      0
-    ],
-    "render": 0,
-    "ok": true
+    ]
    },
    "38_list_markers": {
-    "source": 1,
+    "ok": true,
     "render": 1,
-    "ok": true
+    "source": 1
    },
    "39_image_position": {
-    "source": 0,
+    "ok": true,
     "render": 6,
-    "ok": true
+    "source": 0
    },
    "40_link_targets": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "42_justification_edges": {
-    "source": 0,
+    "ok": true,
     "render": 3,
-    "ok": true
+    "source": 0
    },
    "43_within_10pt_x": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "44_header_footer": {
-    "source": 9,
+    "ok": false,
     "render": 6,
-    "ok": false
+    "source": 9
    },
    "45_char_accuracy": {
-    "source": 100,
+    "ok": true,
     "render": 100,
-    "ok": true
+    "source": 100
    },
    "46_text_crossing_rule": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "47_margins": {
-    "source": 0.2,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0.2
    },
    "48_image_area": {
-    "source": 0,
+    "ok": true,
     "render": 104572,
-    "ok": true
+    "source": 0
    },
    "49_page_size": {
-    "source": 1,
+    "ok": true,
     "render": 1,
-    "ok": true
+    "source": 1
    },
    "50_annotation_text": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "51_field_values": {
-    "source": 0,
-    "render": 0,
-    "ok": true,
     "detail": {
-     "state": "none",
-     "widgets": 0,
      "empty": 0,
-     "unreadable": 0
-    }
+     "state": "none",
+     "unreadable": 0,
+     "widgets": 0
+    },
+    "ok": true,
+    "render": 0,
+    "source": 0
    },
    "52_outline": {
-    "source": 0,
-    "render": 1,
+    "detail": "source has no outline; render adds 1 entries (not scored)",
     "ok": true,
-    "detail": "source has no outline; render adds 1 entries (not scored)"
+    "render": 1,
+    "source": 0
    },
    "53_embedded_faces": {
-    "source": 3,
+    "ok": true,
     "render": 3,
-    "ok": true
+    "source": 3
    },
    "54_image_dpi": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "55_orientation_mix": {
-    "source": [
-     0,
-     1
-    ],
+    "ok": false,
     "render": [
      0,
      2
     ],
-    "ok": false
+    "source": [
+     0,
+     1
+    ]
    },
    "59_shape_anchor": {
-    "source": 9,
+    "ok": false,
     "render": 0,
-    "ok": false
+    "source": 9
    },
    "60_text_column_right_edge": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    },
    "61_blank_not_filled": {
-    "source": 0,
+    "ok": true,
     "render": 0,
-    "ok": true
+    "source": 0
    }
   },
   "detail": {
    "47_margins": {
-    "worst_median_pt": 0.2,
-    "worst_unregistered": 0,
+    "indent_bad": [],
     "margin_bad": [],
-    "indent_bad": []
+    "worst_median_pt": 0.2,
+    "worst_unregistered": 0
    }
   },
   "document": "newsletter-3col-header-footer",
+  "engine": "30b5fab92ee3657c",
+  "failed": [
+   "01_page_count",
+   "18_displacement",
+   "25_invisible_text",
+   "26_text_overlap",
+   "32_stroke_lines",
+   "44_header_footer",
+   "55_orientation_mix",
+   "59_shape_anchor"
+  ],
+  "ok": false,
+  "passed": 34,
+  "render": "/scratch/work/head/grenders/newsletter-3col-header-footer.pdf",
+  "render_file": "/scratch/work/head/grenders/newsletter-3col-header-footer.pdf",
+  "source": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
   "source_file": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "render_file": "/scratch/work/head/grenders/newsletter-3col-header-footer.pdf"
- }
+  "total": 42
+ },
+ "want": 1
 }
