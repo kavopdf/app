@@ -994,3 +994,34 @@ in this slot.
 **What would overturn this:** a threshold on `cellUnpaidTw` that excludes all 22 non-refused
 documents and still reaches a refusal. Measured, none exists in the 1000-2000 twip band where both
 kinds sit.
+
+## 2026-12-13 08:05 IST - the 1.45 box is refuted corpus-wide; the box to try is 1.18, and it is one document short of an arm
+
+**Refuted, measured, committed** (`FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md`).
+`lineRule=auto` + `AUTO_LINE_EM=1.45` + the pinned abandon guard clears two Google page-count
+refusals (`363_warranty_card` 2 -> 1, `59_landscape_mixed_portrait` 3 -> 2, fresh bytes through
+Drive) and **deepens 197 of 243 documents in the LibreOffice table**. `autoflow` deepens 187, so the
+flow line box is the damage, not the cells. The gate refused both. The previous run had measured 185
+documents on **page count alone** and called it "no document worse"; a page count cannot see ink that
+has moved, and three runs carried that sentence forward. `FIXER-BRIEF.md` §2b now carries the numbers
+and the rule.
+
+**The next arm, and it is nearly measured.** `FINDINGS/THE-LINE-BOX-IS-1-18EM-IN-GOOGLE-11DEC-relay.md`
+already proves Google charges **1.18 em** per flow line, and its three hand-edited documents went
+2 -> 1 in Google. 1.45 is not that number: it over-charges by 0.27 em on every line, which is why
+LibreOffice walks 45 percent taller. This run built `auto` at **1.18** (guard pinned at 1.15) and
+converted `01_stamp_rotated_15deg_upright` - the document whose 1.45 render had the banner band
+swallowing the invoice row and the BILL TO box drawn over the goods table. At 1.18 that page renders
+**clean in LibreOffice**: band, invoice row, both address boxes and all five table rows in place, one
+page. That is one document of 244 and it is not an attempt; the corpus table was not scored.
+
+**What is left to do with it, in order:** convert the corpus on `auto`/1.18, `score-slice.py` to DONE,
+`rank.py`, `regress.py --check` (~25 min, all local). If the LO table holds, `google-safe.py`'s
+`w:before` marks must be re-measured for the construct before the gate will accept it, and only then
+is the Drive side worth spending on. Do not start with Drive.
+
+**Slot note.** This run held the slot from 06:13 IST. At 02:37 UTC it ran `git reset --hard origin/main`
+to rebase its pushed finding onto a main that had moved, which discarded its own `ROUND.json` claim
+record; `--claim-fixer` then reported the slot busy with a beat 2 minutes old and this run stood down
+rather than release a slot it could not prove was its own. The engine change it was measuring was
+reverted in the tree before stopping. Nothing unmeasured was pushed.

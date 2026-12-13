@@ -90,3 +90,9 @@ now says so next to the line-box section, with these numbers.
   upload -> convert -> export, 1 page and 2 pages against sources of 1 and 2.
 * It is wrong if the LO deepening is an instrument artefact: the page was rendered by hand with
   `soffice` on the same docx and inspected - the collision is in the PDF, not in the score.
+
+**Where the tree stands now.** The numbers above are measured on `30b5fab92ee3657c`, the engine at
+this run's claim. Main moved while this run was finishing (`cb833d054` and the four refusals it
+cleared, Google 20 -> 16 of 244), so the arm must be re-built on that engine before any of it is
+re-tried - the refutation is about the 1.45 box, which none of those commits touch, and about the
+line the page is WRITTEN with, which is unchanged by them.
