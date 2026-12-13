@@ -1,4 +1,4 @@
-# THE 1.18 em LINE CHARGE IS 25x GOOGLE'S REAL GROWTH: REMOVING IT IMPROVES 37 DOCUMENTS AND WORSENS 8
+# THE 1.18 em LINE CHARGE IS NOT ONE NUMBER: REMOVING IT IMPROVES 37 DOCUMENTS AND WORSENS 8
 
 **13 Dec 2026, fixer slot, engine `a8562a56bb5e7cb3` + the `-Dp2w.gxfloor=1` variant. 125 of 244
 documents change `word/document.xml` under the variant; all 125 were rendered with `soffice` and
@@ -13,14 +13,15 @@ Nothing landed: 8 documents get worse and the gate refuses a trade. The full tab
 
 `googleLineExcessTw(size)` charges `(1.18*size - hairline) * 20` twips per flow line: **246 twips
 (12.3 pt) on 11 pt type**. It is the trigger of every page-count arm in `DocxWriter` — BODYGAP,
-EVENSHAVE, the pinned-cell rewrite, the auto page rewrite.
+EVENSHAVE, the pinned-cell rewrite, the auto page rewrite. It is ~100x too big on one document and
+1.7x too big on another, which is the whole finding.
 
 Two store verdicts say Google does not lay that:
 
 | document | Google verdict | model's charge on its page |
 |:--|:--|--:|
 | `54_two_column_body_full_width_header_footer` | 42/42 pass, `med_dy` -2.2, `worst_dy` 2.5 | 5365 tw = 268 pt |
-| `300_prescription_rx` | refused 2 pages for 1 | 2751 tw = 138 pt; the page is over by ~6 pt |
+| `300_prescription_rx` | refused 2 pages for 1 | 2751 tw = 138 pt; Google's measured growth on it is 82 pt |
 
 ## 1. The variant
 

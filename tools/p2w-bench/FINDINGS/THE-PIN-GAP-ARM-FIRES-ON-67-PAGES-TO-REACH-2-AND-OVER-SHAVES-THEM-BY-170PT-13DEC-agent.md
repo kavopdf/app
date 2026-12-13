@@ -57,13 +57,14 @@ Google lays that page within 2.5 pt of the source on every run. The model charge
 `(1.18*size - hairline) * 20` twips per flow line; on 11 pt text that is 246 twips a line, and it is
 the whole of the trigger.
 
-The same over-charge on the document the arm was written for: `300_prescription_rx` needs about
-**6 pt**, not 1917 twips. Measured from the 23:55 run's own Drive export (quoted in
-`ATTEMPTS.json`): at a 1531-twip shave Google's page 1 ended at 768.5 pt with the two-line disclaimer
-on sheet 2, and the disclaimer's own gap plus two lines is 93.5 pt, so the unsheared page ends at
-768.5 + 76.5 + 93.5 = **938.5 pt against the model's 937.7** — the model is right about the page and
-wrong about the cause: the page is over by ~96 pt because the block before it is 96 pt too low, not
-because Google grows the lines by 137 pt.
+The same over-charge on the document the arm was written for, measured on a real Google export
+this run (`probe-docx.sh`, the floor build, 2 pages still): page 1 ends at **836.4 pt** with the
+two-line disclaimer on sheet 2, so the page is over by about **24 pt (480 twips)** and the arm
+shaved **4110**. That is 8.6x the debt. Google's growth on that page against our own LibreOffice
+render is 82.3 pt (body ends 428.2 in Google, 345.9 in LibreOffice, 310.9 in the source), against
+the model's 137.6 pt charge - 1.7x too big there and ~100x too big on
+`54_two_column_body_full_width_header_footer`. **The charge is not one number**: it is nearly right
+on one document and two orders of magnitude wrong on another, and no constant is both.
 
 ## 4. What it costs when it does fire
 
@@ -113,7 +114,7 @@ The arm is **reverted, nothing committed**. Two things are now measured that wer
 
 1. **`googleExtraTw` is not a usable trigger.** It over-states Google's height by up to 268 pt on a
    page Google lays to 2.5 pt, so every arm keyed on it (BODYGAP, EVEN_SHAVE, the auto rewrite, this
-   one) fires on pages that need nothing and, when it does fire, pays 16x the real debt. The
+   one) fires on pages that need nothing and, when it does fire, pays up to 8.6x the real debt. The
    calibration of `googleLineExcessTw()` against real Drive exports is the prerequisite for the whole
    page-count class, and it has never been done: the constant is a 1.18 em assumption from 08 Dec,
    and the store's own 42/42 verdicts contradict it.
