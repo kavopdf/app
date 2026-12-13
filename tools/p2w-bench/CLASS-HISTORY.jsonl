@@ -601,3 +601,5 @@
 {"at": "2026-12-13 16:57", "attempt": 5, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-13 16:57", "attempt": 3, "class": "page-count:newsletter-3col-header-footer", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-13 17:04", "attempt": 4, "class": "page-count:newsletter-3col-header-footer", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-14 01:08", "attempt": 36, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-14 01:09", "attempt": 37, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

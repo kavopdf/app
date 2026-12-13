@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 22:59
+# Fixer report - 2026-12-14 00:08
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 22:59 → running IST · 32 min**
+**14 Dec 2026 · slot 00:08 → running IST · 0 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 16.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (36 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 16.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (37 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -38,13 +38,6 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 23:16 | **reverted** | None/None | PREDICTOR ARM (googleLineExcessTw -> Google's documented hairline charge, r=1.277), built and measured both legs. This doc: LibreOffice page-1 bottom 686.8 -> 807.7 against a source 809.4 (was 122.6 p |
-| 23:31 | **reverted** | None/None | ATLEAST WITH THE READER-FACE GUARD (patch saved): built, 19 converted, LO rendered, 19 Drive round trips. Google 363 2->1 page CLEARED; cluster 6 cleared (363, 59, bus-timetable, price-list-2col, pric |
-
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
@@ -53,7 +46,7 @@
 
 | | |
 |:--|:--|
-| Measured | **16.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **16.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -68,23 +61,13 @@
 
 | | |
 |:--|:--|
-| Slot window | 22:59 → running · 32 min |
+| Slot window | 00:08 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
-| Longest silence | **11.8 min** — from 23:03:48, after `stage A: reading page-count decision tree` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **29 min of 32 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 9 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| build - compiling the engine | **5 min** | `###` |
-| fix - diagnose and change the engine | **11 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

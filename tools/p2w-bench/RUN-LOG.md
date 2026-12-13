@@ -1,5 +1,3 @@
-| 10 Dec 18:19 | fixer | slot claimed - fixer running |
-| 10 Dec 18:42 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 18:48 | classifier | slot claimed - classifier running |
 | 10 Dec 18:56 | fixer | slot claimed - fixer running |
 | 10 Dec 18:58 | fixer | attempt 36_embedded_subset_font -> reverted (0/? moved) |
@@ -198,3 +196,5 @@
 | 13 Dec 22:16 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 22:59 | fixer | slot claimed - fixer running |
 | 14 Dec 00:08 | fixer | slot claimed - fixer running |
+| 14 Dec 01:09 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 14 Dec 01:09 | fixer | attempt 00_page_count -> reverted (0/? moved) |

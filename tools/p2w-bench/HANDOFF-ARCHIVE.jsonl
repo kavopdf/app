@@ -1227,3 +1227,5 @@
 {"_list": "agents", "_entry": {"id": "runcA-01", "class": "runc", "angle": "A", "question": "why a fixer run's clock restarts and why claims never release", "expected": "done", "deployed": "00:13", "status": "running", "finding": "", "deployed_at": "2026-12-12T00:13"}}
 {"_list": "notes", "_entry": {"at": "13:52", "text": "attempt 2 on 360_restaurant_menu -> lead (1/244 moved)"}}
 {"_list": "agents", "_entry": {"id": "pageA-01", "class": "pagec", "angle": "A", "question": "the page-delta table and the budget arithmetic behind 23 Google refusals", "expected": "done", "deployed": "00:13", "status": "running", "finding": "", "deployed_at": "2026-12-12T00:13"}}
+{"_list": "notes", "_entry": {"at": "14:55", "text": "attempt 22 on 00_page_count -> kept (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "17:21", "text": "attempt 24 on 00_page_count -> reverted"}}

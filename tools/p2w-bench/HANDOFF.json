@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "17:21",
-   "text": "attempt 24 on 00_page_count -> reverted"
-  },
-  {
    "at": "22:29",
    "text": "attempt 26 on 00_page_count -> kept"
   },
@@ -610,6 +606,10 @@
   {
    "at": "01:09",
    "text": "attempt 36 on 00_page_count -> reverted"
+  },
+  {
+   "at": "01:09",
+   "text": "attempt 37 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

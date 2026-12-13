@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:09` agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one
-- `06:09` agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement
 - `06:19` attempt 31 on 00_page_count -> kept (4/20 moved)
 - `07:45` attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)
 - `08:30` agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:04` attempt 4 on page-count:newsletter-3col-header-footer -> reverted
 - `21:53` agent deployed: 00_page_count / page-count band geometry: why four documents are refused on BOTH renderers - completed
 - `22:16` agent deployed: 00_page_count / verify the lineRule=atLeast patch with a reader-line-height guard - partial
+- `01:09` attempt 36 on 00_page_count -> reverted
+- `01:09` attempt 37 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 
