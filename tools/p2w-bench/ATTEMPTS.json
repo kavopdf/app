@@ -2620,7 +2620,7 @@
   "state": "open"
  },
  "page-count:newsletter-3col-header-footer": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2634,16 +2634,30 @@
     "outcome": "reverted",
     "reason": "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identi",
     "total": 0
+   },
+   {
+    "at": "2026-12-13 15:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's",
+    "total": 0
    }
   ],
   "last": null,
   "last_engine": "cb833d054",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identical on 180 of 244, changed on 64; LO refusals on those 64 went 5 -> 4 with no new refusal. The model's height reserve is not the payer for this class.",
+  "reason": "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed.",
   "reasons": [
-   "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identical on 180 of 244, changed on 64; LO refusals on those 64 went 5 -> 4 with no new refusal. The model's height reserve is not the payer for this class."
+   "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identical on 180 of 244, changed on 64; LO refusals on those 64 went 5 -> 4 with no new refusal. The model's height reserve is not the payer for this class.",
+   "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed."
   ],
   "requeues": 0,
   "status": "OPEN"

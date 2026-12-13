@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:09",
-   "text": "attempt 15 on 00_page_count -> reverted (0/244 moved)"
-  },
-  {
    "at": "03:54",
    "text": "attempt 16 on 00_page_count -> kept"
   },
@@ -610,6 +606,10 @@
   {
    "at": "13:38",
    "text": "agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in"
+  },
+  {
+   "at": "15:28",
+   "text": "attempt 1 on page-count:newsletter-3col-header-footer -> reverted"
   }
  ],
  "plan": "",
