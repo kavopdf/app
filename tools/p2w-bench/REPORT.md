@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 13:55
+# Fixer report - 2026-12-13 14:41
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 13:55 → running IST · 1h 32m**
+**13 Dec 2026 · slot 14:41 → running IST · 47 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,15 +36,21 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:newsletter-3col-header-footer` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 15:26 | **reverted** | 0/244 | ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRu |
+| 15:28 | **reverted** | 0/0 | fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identi |
+| 15:28 | **reverted** | 0/0 | multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The class is a PITCH overrun, and this run found the construct that fixes it. The engine writes a flow
 > line as a hairline `w:line` under `lineRule="exact"`. LibreOffice honours exact, so it lays the pitch
@@ -72,9 +78,8 @@
 > nobody has measured: the line height LibreOffice and Google lay for the FAMILY written into `w:rFonts`
 > (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure it
 > per family, put that table in the guard, and this construct clears six refusals with nothing worse.
-
-### The run before this one said
-
+>
+>
 > Three arms were built and measured on the refusal class and none of them can land, and the reason is
 > the same each time: this class cannot be bought without a document getting worse somewhere.
 >
@@ -102,14 +107,14 @@
 > GOOGLE_LINE_EM is 1.18 em, and the deltas measured here imply Google is laying 1.35 em or more. Both
 > constants are corpus-wide, and script-devanagari-heavy-08 says the box is not one number across
 > scripts.
-
-Accounts share 22% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 22% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -124,12 +129,12 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 13:55 → running · 1h 32m |
+| Slot window | 14:41 → running · 47 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 260 |
-| Longest silence | **27.0 min** — from 13:55:44, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **37 min of 91 = 41%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 47 |
+| Longest silence | **43.4 min** — from 14:44:38, after `corpus-slice: 16 of 16 converted` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **43 min of 47 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -137,16 +142,9 @@ Accounts share 22% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| build - compiling the engine | **8 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 17m** | `###################` |
-| other - not attributed to a tool | **4 min** | `#` |
-
-The unattributed row is 14 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 40 min, last heartbeat`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 207 to go`
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **43 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -159,7 +157,7 @@ The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 238 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 238 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
