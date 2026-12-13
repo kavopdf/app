@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 238 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 239 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| reseA-02 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:40 | 06:02 | running |  |
-| explA-02 | explore | A | find every site that writes w:before/w:line for a table cell: DocxWrit | 06:40 | 06:06 | running |  |
 | runcA-01 | runc | A | why a fixer run's clock restarts and why claims never release | 00:13 | done | running |  |
 | pageA-01 | pagec | A | the page-delta table and the budget arithmetic behind 23 Google refusa | 00:13 | done | running |  |
 | desiA-01 | design | A | is a Google line break a table row boundary or a paragraph boundary -  | 02:20 | 22:44 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | geneB-01 | general-purpose | B | a verified patch to round.py so a run's clock is its own claim and a d | 10:39 | 09:15 | running |  |
 | lineA-01 | line-box | A | Google's real line advance per face - r is 1.555 on Devanagari, and Go | 13:38 | 13:50 | running |  |
 | plusA-01 | plus-three | A | byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 p | 13:38 | 14:05 | running |  |
+| pageA-05 | page-count:300_prescription_rx | A | byte-level census of all 16 Google-refused documents: what each body c | 16:50 | 16:31 | running |  |
+| pageB-03 | page-count:300_prescription_rx | B | Drive render of all 16 refused documents through gpage.py to confirm t | 16:50 | 16:37 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:25` attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted
-- `17:30` attempt 5 on page-count:newspaper-2col-fullwidth-headline -> lead
 - `03:16` attempt 4 on page-count:363_warranty_card -> lead (2/244 moved)
 - `03:18` agent deployed: page-count / A - what exactly is the rewrite-abandon guard's condition and what makes it read the
 - `03:18` agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:38` agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in
 - `15:28` attempt 1 on page-count:newsletter-3col-header-footer -> reverted
 - `16:49` attempt 4 on page-count:300_prescription_rx -> reverted
+- `16:50` agent deployed: page-count:300_prescription_rx / A - byte-level census of all 16 Google-refused documents: what each body carries aft
+- `16:50` agent deployed: page-count:300_prescription_rx / B - Drive render of all 16 refused documents through gpage.py to confirm the page co
 
 ## Where the rest of the state lives
 

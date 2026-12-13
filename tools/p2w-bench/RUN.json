@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "pageA-05",
+  "pageB-03"
+ ],
+ "attempts": 1,
  "class": "page-count:300_prescription_rx",
  "docs_improved": 0,
  "ended": null,
