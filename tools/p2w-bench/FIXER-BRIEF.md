@@ -181,6 +181,24 @@ document towards 99% is wasted time however tidy it looks.
 > baselines by up to **−70.3 pt**. See
 > `FINDINGS/08DEC-PAGECOUNT-IS-THE-FOOTER-BEFORE-MEASURED-IN-GOOGLE-7-ARMS-fixer.md`.
 >
+> **2b. AND THE 1.45 BOX AT `LINE_MODE=2` WAS MEASURED ON THE FULL CORPUS ON 13 DEC: IT IS WORSE, NOT
+> BETTER.** `auto` + `AUTO_LINE_EM=1.45` + the pinned abandon guard does clear two Google page-count
+> refusals (`363_warranty_card` 2 -> 1, `59_landscape_mixed_portrait` 3 -> 2, both re-measured on
+> fresh bytes, upload -> convert -> export), and it **deepens 197 of 243 documents in the LibreOffice
+> table** - `01_stamp_rotated_15deg_upright` 4.05 -> 20.60, `05_round_company_seal_curved_text`
+> 0.78 -> 53.84, `09_stamp_font_not_embedded` 0.00 -> 59.94 JOINED the debt. `autoflow` (cells kept
+> exact) deepens 187, so the flow line box is the damage, not the cells. `regress.py --check` REFUSED
+> both. Do not re-try this box. See
+> `FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md`.
+>
+> **A PAGE-COUNT ARM'S "NOTHING WORSE" IS THE LO TABLE PLUS THE GOOGLE CHECKS - NEVER THE PAGE COUNT.**
+> The 13 Dec finding that proposed that box measured 185 documents on page count alone and wrote "no
+> document worse on either renderer", and three runs carried it forward on that sentence. A page count
+> cannot see ink that has moved: the pages were the right NUMBER and every line on them had walked
+> 45 percent taller into the next block. Page count is the refusal you are fixing; it is not the
+> regression test. Convert, `score-slice.py` to DONE, `rank.py`, `regress.py --check` - and only then
+> spend Drive round trips on the Google side.
+>
 > **3. WHAT THE REFUSAL ACTUALLY IS, ON THE ONE DOCUMENT MEASURED.** The engine writes the page footer as
 > a BODY paragraph whose distance to the foot of the sheet is `w:before="7027"` (351.35 pt). LibreOffice
 > lets a space-before that overflows the sheet overflow; Google moves the paragraph to the next page.

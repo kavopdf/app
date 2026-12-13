@@ -4,8 +4,8 @@
   "pageA-04",
   "pageB-02"
  ],
- "attempts": 8,
- "class": "00_page_count",
+ "attempts": 9,
+ "class": "page-count:363_warranty_card",
  "counted": [
   [
    "00_page_count",
