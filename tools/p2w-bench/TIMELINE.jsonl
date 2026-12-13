@@ -16250,3 +16250,4 @@
 {"t": 1797132761.5516968, "ist": "09:02:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797134234.7501996, "ist": "09:27:14", "ev": "beat", "d": "STAGE A: measured BANDGAP/BUDGET on all 16 refusals; the partial-payment proposal is arithmetically short - mapping the real deficit per document"}
 {"t": 1797134243.6743193, "ist": "09:27:23", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797134266.3731558, "ist": "09:27:46", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
