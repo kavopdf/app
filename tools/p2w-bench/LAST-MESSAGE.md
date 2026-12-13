@@ -34,8 +34,9 @@ Stage A is therefore the only legal work - Google refused 16 and LibreOffice ref
 
 ## What this run did
 
-No patch, no attempt, no row closed, no document changed, no commit, no push, no release. Four
-minutes spent establishing that the slot is alive, because taking it would have been the worse error.
+No patch, no attempt, no row closed, no document changed, no engine commit, no slot release. The
+only commit this run made is this report. Four minutes went to establishing that the slot is alive,
+because taking it would have been the worse error.
 
 ## Clean count
 
