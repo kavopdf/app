@@ -1,6 +1,9 @@
+# Fixer report - 2026-12-14 00:08
+
+```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 00:08 → running IST · 0 min**
+**14 Dec 2026 · slot 00:08 → running IST · 1h 01m**
 
 
 ## Clean count
@@ -22,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 16.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (37 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 17.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (38 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -33,17 +36,53 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 01:08 | **reverted** | 0/None | body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGa |
+| 01:09 | **reverted** | 0/None | floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2, |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Both arms were built, converted, and measured on the full corpus, and both were refused by
+> measurement rather than by opinion.
+>
+> The first was the arm `FIXER-BRIEF.md` names for today: include `cellUnpaidTw` in `judgedSlackTw`
+> so the body-gap arm can fire on a page whose flow fits and whose table growth does not. It reaches
+> its branch on `eq-matrix-05` — slack 3829, unpaid 3904, over 75, want 1606 — and `shaveLastBodyGap`
+> returns 0, correctly. The page's last two `w:before` are 0, and all 54 of its in-table gaps, 5063
+> twips in total, are the first paragraph in their cell, which `shaveTableGaps` skips because the
+> renderer collapses a cell's first space-before. There is no gap on that page any arm can pay from,
+> so the body-gap route to it is closed by structure, not by a threshold.
+>
+> The second was the floored line box written as `w:lineRule="exact"` when the advance is under one
+> line. The 11 Dec relay reverted it for a reason it stated plainly: the LibreOffice leg of the full
+> corpus had not been re-measured, and an engine change with a 99-document radius that three documents
+> were measured on is not landable. That leg is now measured, 244 of 244, and the arm does what it was
+> said to do — LibreOffice page-count refusals 7 to 4, no new ones, 23 documents gaining checks, no new
+> `04_chars_missing`, no glyph lost. It also moves two documents' ink by 12 to 14 points:
+> `46_chart_coloured_labels_body_text` 7.30 to 46.54 and `30_mixed_font_sizes_one_baseline_txtpos` 7.13
+> to 20.75 on share5. The render says why, and it is not the reason anyone expected — on `30_mixed` the
+> `exact` box is TALLER than the `auto` box it replaced, 20.0 pt to 22.6 pt, and every line below it
+> moves 12.7 pt. The construct is not uniformly tighter in LibreOffice, so it is a trade and the gate
+> refused it.
+>
+> Neither is a document fix, and neither was reported as one. What the run bought is the knowledge that
+> one of these two roads ends, and the exact full-corpus price of the other before a third run pays it.
+
+### The run before this one said
+
+
+Accounts share 2% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **16.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **17.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -58,13 +97,30 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:08 → running · 0 min |
+| Slot window | 00:08 → running · 1h 01m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 9 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 172 |
+| Longest silence | **26.4 min** — from 00:08:54, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **33 min of 61 = 55%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
+| fix - diagnose and change the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **51 min** | `##################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 22 min, last heartbeat`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 207 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -83,3 +139,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
