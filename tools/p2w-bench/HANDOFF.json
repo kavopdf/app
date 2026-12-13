@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "pagemixed-font page overflow-01",
-   "class": "page-count:30_mixed",
-   "angle": "mixed-font page overflow",
-   "question": "why 30_mixed draws 2 pages in Google and the scoped auto line box that closes it",
-   "expected": "11:58",
-   "deployed": "12:38",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-10T12:38"
-  },
-  {
-   "id": "--ro-01",
-   "class": "--role",
-   "angle": "",
-   "question": "",
-   "expected": "",
-   "deployed": "16:46",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-10T16:46"
-  },
-  {
    "id": "Explcompleted-01",
    "class": "Explore",
    "angle": "completed",
@@ -263,15 +241,32 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-13T06:09"
+  },
+  {
+   "id": "pageplus-one-cause-01",
+   "class": "page-count",
+   "angle": "plus-one-cause",
+   "question": "what is the last block element and the page height budget on the 13 Google-plus-one documents",
+   "expected": "08:19",
+   "deployed": "08:30",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T08:30"
+  },
+  {
+   "id": "pageattempt-ledger-01",
+   "class": "page-count",
+   "angle": "attempt-ledger",
+   "question": "what has already been tried on the page-count class and what was refuted, with the number",
+   "expected": "08:19",
+   "deployed": "08:30",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T08:30"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
  "history": [
-  {
-   "at": "19:02",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "20:59",
    "how": "forced",
@@ -366,19 +361,16 @@
    "at": "08:14",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "08:30",
+   "how": "forced",
+   "plan": ""
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 256 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "16:59",
-   "text": "attempt 7 on 00_page_count -> reverted (0/2 moved)"
-  },
-  {
-   "at": "17:01",
-   "text": "attempt 8 on 00_page_count -> reverted (0/5 moved)"
-  },
   {
    "at": "17:33",
    "text": "attempt 9 on 00_page_count -> reverted"
@@ -610,13 +602,21 @@
   {
    "at": "07:45",
    "text": "attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)"
+  },
+  {
+   "at": "08:30",
+   "text": "agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-"
+  },
+  {
+   "at": "08:30",
+   "text": "agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t"
   }
  ],
  "plan": "",
  "run": {
   "started": "08:14",
-  "ended": null,
-  "ended_how": null
+  "ended": "08:30",
+  "ended_how": "forced"
  },
  "needs_human": [
   {

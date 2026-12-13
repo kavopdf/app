@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 08:14 |
-| ended | still running |
-| how it ended | - |
+| ended | 08:30 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pagemixed-font page overflow-01 | page-count:30_mixed | mixed-font page overflow | why 30_mixed draws 2 pages in Google and the scoped auto line box that | 12:38 | 11:58 | running |  |
-| --ro-01 | --role |  |  | 16:46 |  | running |  |
 | Explcompleted-01 | Explore | completed | what distinguishes the 57 page-count refusals: all are OVER, 54 by exa | 17:37 | 17:24 | running |  |
 | gene-01 | general-purpose |  |  | 03:07 |  | running |  |
 | reseA-01 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:12 | 06:02 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | row--01 | row-height spec: trHeight is written before the cells; buffer one row |  |  | 06:08 |  | running |  |
 | pageA-04 | page-count | A | row-height spec: trHeight is written before the cells that decide it;  | 06:09 | 06:15 | running |  |
 | pageB-02 | page-count | B | next-run decision tree with the stop/go line for each cheap measuremen | 06:09 | 06:16 | running |  |
+| pageplus-one-cause-01 | page-count | plus-one-cause | what is the last block element and the page height budget on the 13 Go | 08:30 | 08:19 | running |  |
+| pageattempt-ledger-01 | page-count | attempt-ledger | what has already been tried on the page-count class and what was refut | 08:30 | 08:19 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:08` attempt 2 on page-count:payslip-label-left-amount-right -> reverted
-- `04:24` attempt 4 on page-count:300_prescription_rx -> lead
 - `04:25` agent deployed: page-count:341_shipping_manifest / LO-trHeight-probe - LibreOffice side of the trHeight probe: does hRule=exact clip a row declared bel
 - `04:25` agent deployed: page-count:300_prescription_rx / page-fit-1-18em-spec - Read DocxWriter's page-fit model and produce a line-numbered spec for charging G
 - `06:40` attempt 1 on page-count:77_arabic_rtl_document -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:09` agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement
 - `06:19` attempt 31 on 00_page_count -> kept (4/20 moved)
 - `07:45` attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)
+- `08:30` agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-
+- `08:30` agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t
 
 ## Where the rest of the state lives
 
