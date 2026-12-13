@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "12:37",
-   "text": "attempt 5 on 00_page_count -> kept"
-  },
-  {
    "at": "12:38",
    "text": "agent deployed: page-count:30_mixed / pitch rung + refusal census - which of the 60 refused can the >10-row rung gate even touch, and the exact narr"
   },
@@ -612,6 +608,10 @@
   {
    "at": "03:18",
    "text": "agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t"
+  },
+  {
+   "at": "06:05",
+   "text": "attempt 30 on 00_page_count -> reverted (0/20 moved)"
   }
  ],
  "plan": "",

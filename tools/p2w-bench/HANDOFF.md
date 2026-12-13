@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:13` agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals
 - `02:20` agent deployed: design / A - is a Google line break a table row boundary or a paragraph boundary - byte-read 
 - `02:20` agent deployed: design / B - same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538-4544, w:p
 - `03:31` agent deployed: Explore / A - inventory of the 23 Google page-count refusals from the store and the built docx
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:16` attempt 4 on page-count:363_warranty_card -> lead (2/244 moved)
 - `03:18` agent deployed: page-count / A - what exactly is the rewrite-abandon guard's condition and what makes it read the
 - `03:18` agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t
+- `06:05` attempt 30 on 00_page_count -> reverted (0/20 moved)
 
 ## Where the rest of the state lives
 

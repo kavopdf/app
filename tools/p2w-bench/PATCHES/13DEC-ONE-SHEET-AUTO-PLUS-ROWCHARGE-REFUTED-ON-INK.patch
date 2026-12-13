@@ -1,0 +1,110 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 219d2a648..ccf6bfc53 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -261,8 +261,22 @@ public final class DocxWriter {
+             Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));
+     /** Paragraphs whose auto remainder had to be floored at zero: leading tighter than 1.15 em. */
+     private static int autoFloorHits = 0;
+-    private static boolean autoFlowLines() { return LINE_MODE != 0; }
+-    private static boolean autoCellBoxes() { return LINE_MODE == 2; }
++    /**
++     * TRUE FOR THE WHOLE OF A ONE-SHEET DOCUMENT - the construct that clears the page-count refusals.
++     *
++     * <p>MEASURED 12 DEC, THROUGH DRIVE, ON ALL 23 GOOGLE REFUSALS: the auto line box (flow AND
++     * cells) cleared 10 of them, left 9 unchanged, and made the 3 MULTI-SHEET documents worse
++     * (041122 12->14, Fillable 12->14, Prakashan 13->19 pages). Every win is a single-sheet source
++     * and the 3 losses are the only multi-sheet ones: a one-sheet source has no hard page break for
++     * the shortened pitch to displace, and a multi-sheet one has nothing but.
++     *
++     * <p>Re-measured 13 Dec on the tree engine, 20 Google refusals, through gpage.py: 8 cleared
++     * (320, 363, 390, bus-timetable, eq-matrix-05, price-list-2col, price-list-right,
++     * script-devanagari), 12 unchanged, 0 worse, and all 20 LibreOffice page counts unchanged.
++     */
++    private static boolean ONE_SHEET_AUTO = false;
++    private static boolean autoFlowLines() { return LINE_MODE != 0 || ONE_SHEET_AUTO; }
++    private static boolean autoCellBoxes() { return LINE_MODE == 2 || ONE_SHEET_AUTO; }
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
+@@ -1918,6 +1932,8 @@ public final class DocxWriter {
+     // ------------------------------------------------------------------ document
+ 
+     private static String documentXml(PdfToWord.Result result, Ctx ctx) {
++        // THE SCOPE OF THE AUTO LINE BOX IS THE SOURCE'S SHEET COUNT, AND IT IS SET HERE, ONCE.
++        ONE_SHEET_AUTO = result != null && result.pages.size() == 1;
+         StringBuilder sb = new StringBuilder(1 << 18);
+         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>");
+         sb.append("<w:document xmlns:w=\"").append(NS_W).append("\" xmlns:r=\"").append(NS_R)
+@@ -9386,10 +9402,24 @@ public final class DocxWriter {
+                     c += span;
+                     continue;
+                 }
++                // A CELL KEEPS THE HAIRLINE BOX WHERE THE HONEST BOX WOULD MAKE THE ROW GROW.
++                //
++                // The auto box is AUTO_LINE_EM em tall; the page drew the cell at a pitch that can
++                // be tighter than that. Where it is, the row is w:trHeight atLeast the DRAWN pitch
++                // and the taller box grows the row - the page overflows by a line it had no room
++                // for. Measured 13 Dec on 300_prescription_rx: the auto box took its LibreOffice
++                // render from one page to two, and that one document is the whole reason the
++                // one-sheet construct was not landed on 12 Dec.
++                boolean cellAutoHere = autoCellBoxes();
++                if (cellAutoHere) {
++                    int autoBoxTw = (int) Math.max(1L, Math.round(
++                            AUTO_LINE_EM * (Float.isNaN(cellSz) ? 10f : cellSz) * TWIPS_PER_PT));
++                    if (autoBoxTw > cellBoxTw) cellAutoHere = false;
++                }
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, cellAutoHere, false));
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {
+@@ -9479,15 +9509,26 @@ public final class DocxWriter {
+                 // per line the cell holds. It is the number the renderer lays the cell out
+                 // with, and the row is w:trHeight tall whatever this says - the difference is
+                 // the slack the flow anchor after the table is about.
++                // THE MODEL MUST CHARGE THE BOX IT ACTUALLY WROTE. In the auto mode the line box
++                // emitted above is AUTO_LINE_EM * size, not the pitch the page drew, and the
++                // drawn pitch is tighter than a real line on most of the corpus's cells. Charging
++                // the drawn pitch here made the writer's sum say the page fitted while the
++                // renderer laid it one line over.
++                int cellChargeTw = cellBoxTw;
++                if (autoCellBoxes()) {
++                    int autoBoxTw = (int) Math.max(1L, Math.round(
++                            AUTO_LINE_EM * (Float.isNaN(cellSz) ? 10f : cellSz) * TWIPS_PER_PT));
++                    cellChargeTw = Math.max(cellChargeTw, autoBoxTw);
++                }
+                 if (r == keepRows - 1) {
+                     int lines = Math.max(1, cell.split("\n", -1).length);
+                     lastRowContentTw = Math.max(lastRowContentTw,
+-                            cellBeforeTw + lines * cellBoxTw);
++                            cellBeforeTw + lines * cellChargeTw);
+                 }
+                 int cellLines = Math.max(1, cell.split("\n", -1).length);
+                 int cellExcessTw = cellLines * googleLineExcessTw(cellSz);
+                 rowGrowTw = Math.max(rowGrowTw, cellExcessTw);
+-                rowContentTw = Math.max(rowContentTw, cellBeforeTw + cellLines * cellBoxTw);
++                rowContentTw = Math.max(rowContentTw, cellBeforeTw + cellLines * cellChargeTw);
+                 rowPinnedExcessTw = Math.max(rowPinnedExcessTw, cellExcessTw);
+                 c += span;
+             }
+@@ -9505,6 +9546,16 @@ public final class DocxWriter {
+             ctx.cellGrowPinnedTw += Math.max(0,
+                     Math.max(rowHeightTw, rowContentTw + rowPinnedExcessTw)
+                             - Math.max(rowHeightTw, rowContentTw));
++            // THE ROW THE RENDERER LAYS IS THE TALLER OF ITS BOX AND ITS CONTENT.
++            //
++            // The row is written w:trHeight="atLeast" at the page's drawn pitch, and the flow
++            // above was charged that pitch before a single cell was written. Where the cell's own
++            // box is taller than the pitch - which is every tight cell once the auto line box is
++            // on - the renderer grows the row and the flow is short by the difference. Measured
++            // 13 Dec on 300_prescription_rx: the writer reported flowTw 16071 of a 16836 budget
++            // ("fits, 765 to spare") while LibreOffice laid its last line on a second sheet.
++            int rowChargedTw = Math.max(pitchTwHere, Math.max(rowTwHere, rowLineTw) + ruleTwHere);
++            if (rowContentTw > rowChargedTw) writtenRowsTw += rowContentTw - rowChargedTw;
+             inner.append("</w:tr>");
+         }
+         inner.append("</w:tbl>");

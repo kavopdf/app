@@ -589,3 +589,4 @@
 {"at": "2026-12-12 17:30", "attempt": 5, "class": "page-count:newspaper-2col-fullwidth-headline", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-12 19:36", "attempt": 1, "class": "page-count:401_trifold_brochure", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-13 03:16", "attempt": 4, "class": "page-count:363_warranty_card", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-13 06:05", "attempt": 30, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

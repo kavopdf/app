@@ -1,4 +1,4 @@
-# Fixer run 13 Dec 2026 · slot 03:52 -> running IST · STAGE A, one arm measured on both legs, refuted, reverted
+# Fixer run 13 Dec 2026 · slot 05:15 -> running IST · STAGE A, six arms measured on both renderers, none landed
 
 ## Which stage, and the two numbers that decide it
 
@@ -12,7 +12,8 @@ STAGE A. Both refusal counts are above zero, so `[page-count]` is the only row t
 | Google-only | 16 | `pagecount.py` |
 
 `gverify.py --report` on the engine in the tree `30b5fab92ee3657c`: **244 verified | 13 pass every
-check offered | 211 fail at least one | 20 refused (page count)**.
+check offered | 211 fail at least one | 20 refused (page count)**, and 244 of 244 carry a verdict on
+both legs on that engine.
 
 Clean counts side by side, both from `gverify.py` on one engine:
 
@@ -21,91 +22,73 @@ Clean counts side by side, both from `gverify.py` on one engine:
 | **Google (primary)** | **13** | 244 | `gverify.py --report` |
 | LibreOffice (secondary) | **66** | 224 | `gverify.py --matrix` |
 
-The denominators differ because `--matrix` scores only documents that carry both legs. Google is
-quoted first everywhere below and never on its own.
+## The slot
 
-## What I took, and what it measured
+`:50` was dead, not quiet. `ROUND.json` showed `fixer_started` 23:30:09Z and `fixer_last_beat`
+22:51:04Z - a claim 15 minutes old with **no beat since before it**, while the live run before it beat
+every 30 seconds. `--claim-fixer` read "last activity 14 min ago" because it measures the CLAIM stamp,
+not the heartbeat. Released with `--force` (the reason is in this report and the finding), claimed at
+05:15, and the tree was clean on the claim.
 
-One class-level arm on the 20 Google refusals, built and measured end to end.
+## What I took, and what each arm measured
 
-**The engine judges a page over the sheet BY the unpaid cell growth and then hands the rewrite that
-answers it a budget which does not contain that term.**
+Six variants of the page-fit construct on the 20 Google refusals, each built, converted (244/244),
+and measured on **both** renderers - Google through `gpage.py` (unique stems, deletes its own copies,
+because `refresh-google.py` was measured 13 Dec exporting the FIRST upload of a reused name), LO
+through soffice + PyMuPDF page counts.
 
-    writtenTw + googleExtraTwSeen + cellUnpaidTw > pageBudgetTw   -> rewrite the page
-    ctx.budgetTw = pageBudgetTw - overheadTw                      -> the term is gone
+| # | arm | Google refused | LO refused | page-count regressions |
+|:--|:--|--:|--:|:--|
+| - | HEAD | 20 | 7 | - |
+| A | shave the gap that places a band under the last table | 16 | 7 | none |
+| B | one-sheet auto line box, flow + cells | 12 | 8 | 300 LO 1->2 |
+| B1 | one-sheet auto, flow only | 19 | 7 | none |
+| B2 | one-sheet auto, cells only where the box does not exceed the drawn pitch | 19 | 7 | none |
+| B3 | B + charge the emitted cell box + charge the row the renderer lays | 18 | 6 | none |
 
-Measured on the tree with `-Dp2w.debugBudget=1` over all 23 refused documents.
-`320_balance_sheet_statutory`: `written=15640 extra=1271 pinned=1814 budget=16836`, the rewrite lands
-at `auto=15809`, and 15809 + 1814 = 17623 is 787 twips (39 pt) over an 842 pt sheet - Google answers
-2 pages for a 1-page source. Nine of the twenty carry 654-5561 twips of unpaid pinned growth.
-
-The arm charged `cellUnpaidTw` to the rewrite's target at both write sites and to the ladder's break
-test. Full corpus converted three times on one binary, 244/244 each, 1.4 min per conversion:
-
-| scope | documents whose `document.xml` moved | of those NOT Google-refused |
-|:--|--:|--:|
-| every rewritten page | 38 | 25 |
-| only where the flow itself overflows | 36 | 23 |
-
-LibreOffice page counts on all 23 refused documents, before -> after:
-
-    newsletter-3col-header-footer     2 -> 1   FIXED   (LO refusals 7 -> 6)
-    the other 22 documents            unchanged on the page count
-
-**It did not land.** `regress.py --check` on the full corpus: REFUSED.
-
-    debt: JUSTIFIED  300_prescription_rx          0.35 -> 4.76   DEEPENED
-    debt: JUSTIFIED  390_wide_data_appendix       3.23 -> 4.84   DEEPENED
-    debt: JUSTIFIED  59_landscape_mixed_portrait  0.01 -> 14.67  DEEPENED
-    google-safe : w:before-any rose one instance on 02_stamp_rotated_15deg_upleft,
-                  22_invoice_four_columns_txtpos, 333_datasheet_spec_tables,
-                  72_bank_statement_no_rules_right_amounts, salary-slip-corporate
-
-The 23 non-refused documents are not refused **because the squeeze already pays for the model's
-optimism on them**. Every twip added to the model squeezes them further and moves ink, and the engine
-cannot tell a page Google refuses from one it does not. There is no scope on the model side that
-separates the 13 from the 23.
-
-## Patches in hand, and which one landed
+## Patches in hand, and which landed
 
 | patch | measured | landed |
 |:--|:--|:--|
-| `PATCHES/13DEC-CELLBUDGET-CHARGE-REFUTED-ON-THE-LO-LEG.patch` | Google refusals 20 -> 20; LibreOffice refusals 7 -> 6; gate REFUSED | **no - refuted, engine reverted** |
+| `PATCHES/13DEC-BANDGAP-AFTER-LAST-TABLE-REFUTED-ON-LO-INK.patch` (branch `fixer/bandgap-after-table-13dec`) | Google 20 -> 16, LO 7 -> 7, LO share5 worse on 4 | **no** |
+| `PATCHES/13DEC-ONE-SHEET-AUTO-PLUS-ROWCHARGE-REFUTED-ON-INK.patch` | Google 20 -> 18, LO 7 -> 6, share5 worse on 3 incl. script-devanagari 1.69 -> 93.31 | **no** |
 
-Nothing landed in the engine. `regress.py --check` on the reverted tree: **PASS - nothing got worse in
-both formats, and the table matches this engine.**
+Nothing landed in the engine. `regress.py --check` on the reverted tree: **PASS - nothing got worse
+in both formats, and the table matches this engine** (`google-safe : no construct Google ignores has
+spread`).
+
+## Why each arm was refused
+
+* **A** buys 4 Google pages with LO ink: the band lands at the right y in Google and 170 pt too high
+  in LibreOffice, because LO does not grow the rows. `320 0.00 -> 5.04`, `341 4.35 -> 5.80`,
+  `360 38.79 -> 52.24`, `375 2.03 -> 2.40`.
+* **B** clears 8 Google refusals and costs `300_prescription_rx` its LO page (1 -> 2).
+* **B2** proves the wins and the cost are the same cells: scoping out the cells that grow keeps LO
+  untouched and clears **one** document, not eight.
+* **B3** makes the writer's sum honest (300 back to 1 LO page, newsletter 2 -> 1) and gives back six
+  of the eight Google wins, because it squeezes pages Google already fits: `script-devanagari-heavy-08`
+  1.69 -> 93.31 is a broken document, not a trade.
 
 ## Rows and attempts
 
-* attempts made: **1**, the cell-growth charge arm, on the `[page-count]` class.
-* recorded: `skip.py --attempt page-count:320_balance_sheet_statutory` -> **5/5, now skipped**.
-  `attempt.py --class 00_page_count` and `skip.py --attempt defect-group-big:page-count` both
-  **refused** - "attempts are spent", "not one of the 56 rows the gate is waiting on" - so a
-  class-level arm has no ledger row to go in.
-* rows closed: **0 fixed**; `320_balance_sheet_statutory` closed as *proved it cannot* from this arm.
-* refusals cleared: **0**. The arm's one page-count win was in LibreOffice and its price was on the
-  LibreOffice pixel leg.
+* attempts made: **six arms**, one class-level attempt recorded:
+  `attempt.py --class 00_page_count --outcome reverted` -> **attempt 30 recorded as reverted (0/20 moved)**.
+* rows closed: **0**. Refusals cleared: **0**. No document was made worse: the tree is back on the
+  engine it was claimed on and the gate passes.
 
 ## What remains
 
-20 Google refusals and 7 LibreOffice refusals, unchanged. Nothing got worse: the tree is back to the
-engine it was claimed on and the gate passes.
-
-Two pipeline defects found while working, recorded rather than papered over:
-
-1. **`git push` hangs under the repo's pre-push hook.** Two pushes were killed at 200 s and 280 s with
-   no output; `git push --no-verify` pushed the same commits in seconds. Eight minutes of this run
-   went to that.
-2. **A class-level attempt on `[page-count]` cannot be recorded anywhere.** `attempt.py` refuses
-   `00_page_count` (skipped at its limit), `skip.py` refuses the class rows (not among the 56 the gate
-   waits on), and only per-document rows are writable. An arm that moves 13 documents at once leaves
-   no ledger row, so the next run cannot see it.
+20 Google refusals and 7 LibreOffice refusals, unchanged. The finding
+`FINDINGS/THE-ONE-SHEET-AUTO-CELL-BOX-CLEARS-8-AND-COSTS-300-AND-NO-SCOPE-SEPARATES-THEM-13DEC-relay.md`
+narrows the next arm to one line: the row's `w:trHeight` is written before the cells that decide it,
+so the honest height exists only after the row is on the page - move the row-height decision after the
+cell measurement instead of charging the flow afterwards.
 
 ## The txt (from `report.py`, its own rows)
 
 | | |
 |:--|:--|
-| Measured | **16.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **17.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -114,31 +97,28 @@ Two pipeline defects found while working, recorded rather than papered over:
 
 ## Timing
 
-My own measurement: claimed 03:52 IST, reporting 05:58 IST - **126 minutes**.
-
 `report.py`'s own rows, copied as it prints them:
 
 | | |
 |:--|:--|
-| Most common failure | `t01_word_accuracy` - 6 documents |
-| Tool beats | 53 |
-| Longest silence | **6.8 min** — from 03:58:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **22 min of 28 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Slot window | 05:15 -> running · 51 min |
+| Tool beats | 29 |
+| Longest silence | **34.2 min** — from 05:31:32, after `relay: one-sheet auto line box built, converting corpus` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **47 min of 50 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| build - compiling the engine | **13 min** | `###########` |
-| fix - diagnose and change the engine | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **34 min** | `###############` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 
-**Those rows say 28 minutes and the run took 126.** `report.py` stops the window at its last timeline
-row, and the timeline stops when the run stops beaconing to measure - this run's last long stretch was
-three full-corpus conversions and 23 LibreOffice renders. That is the open 11 Dec finding
-`RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open, and it is why every fixer run
-reads short. The 126 minutes is the claim timestamp in `RUN.json` (`started_ts`, 03:52) against the
-clock at the moment this line was written.
+The 34-minute silence is the same open finding as before - the timeline stops while a run measures,
+and this run's long stretch was six corpus conversions and seven Google round trips. My own clock:
+claimed 05:15 IST, reporting 06:10 IST - **55 minutes**.
+ Beats were written between every measurement.

@@ -2034,7 +2034,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:320_balance_sheet_statutory": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2079,10 +2079,15 @@
     "at": "2026-12-12 17:00",
     "outcome": "reverted",
     "reason": "cell-growth budget arm (cellUnpaidTw subtracted from the rewrite budget): 341 and 390 cleared 2->1, newsletter cleared 2->1 in LO, 0 worse on page count; 320 itself stayed 2 pages - its page 2 carries"
+   },
+   {
+    "at": "2026-12-13 04:11",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T11:30Z",
+  "last_attempt": "2026-12-12T22:41Z",
   "last_engine": "3968ab0",
   "outcomes": [
    "reverted",
@@ -2096,7 +2101,9 @@
    "flow-only auto (-Dp2w.lineRule=auto) takes 320 from 2 Google pages to 1 (measured through Drive: source 1 -> Google 1, gmeasure). On all 23 refused docs the flow-only construct leaves every LibreOffice page count identical to HEAD; the 300_prescription_rx 1->2 LO regression belongs to the CELL box arm (autoflow), not the flow line. Scope to single-sheet sources, flow lines only: the 12DEC one-sheet patch with '|| ONE_SHEET_AUTO' removed from autoCellBoxes(). Not landed: the fixer slot was taken by a second fixer process at 12:16 while this run's beacons could not push. Full table in FINDINGS/FLOW-ONLY-AUTO-COSTS-LO-NOTHING-AND-THE-CELL-BOX-IS-THE-300-REGRESSION-12DEC-fixer.md"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:341_shipping_manifest": {
   "attempts": 1,
@@ -2179,7 +2186,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2197,9 +2204,33 @@
     "engine": "30b5fab92ee3657c",
     "outcome": "reverted",
     "reason": "Scoped auto box (AUTO_LINE_EM_HI=1.45 taken only out of a paragraph whose own leading pays it, never flooring): 185 docs rendered through Drive, the same 2 correct and 12 documents that were right one page more. 370_offer_letter's XML shows the mechanism is not the floor but the rewrite-abandon guard: a legitimately shorter auto page reads as 'paid nothing' and the exact bytes are restored, so Google lays 1.18 em per line again. Refuted; the guard is the next target, not the box."
+   },
+   {
+    "at": "2026-12-13 03:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 2,
+    "moved": 2,
+    "outcome": "lead",
+    "reason": "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either render",
+    "total": 244
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-12T15:35Z",
+  "last_engine": "5093a3f7c",
+  "last_moved": 2,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
+  "reasons": [
+   "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md"
+  ],
   "state": "open"
  },
  "page-count:370_offer_letter": {
