@@ -4339,3 +4339,13 @@ A policy that only accepts a release when something landed makes a run whose arm
 which is the normal outcome of a measurement run - either lie or leave the slot frozen for the next
 cron. Released with `--force`, reason here and in `LAST-MESSAGE.md`. The number the policy should read
 is "an attempt was measured and recorded", not "a patch landed".
+
+## 13 Dec 08:15 - relay force-released a slot its own run abandoned
+
+The :50 fixer claimed at 07:45:42 (`fixer_started` 1797128142), pushed its report at 07:52:10
+(333ac0f), and stopped without `--release-fixer`. Evidence, all measured:
+`fixer_last_beat` 1797122872 = 06:20 IST (113 min old), last TIMELINE tool event 07:52:08 (52 min
+old), no `release: fixer frees the slot` commit after 333ac0f, and its own `lastmessage.py` beats
+(07:51:31-07:52:08) are the end-of-run step. `--claim-fixer` still read "busy - last activity 28 min"
+because the claim stamp, not the last activity, was 28 min old. Force-released and re-claimed so the
+slot is not idle for 17 more minutes.
