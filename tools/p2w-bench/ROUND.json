@@ -6,8 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797129877.702864
   },
+  "fixer_doing": "relay 08:15: slot reclaimed, reading stage numbers",
+  "fixer_doing_since": 1797129894.6730351,
   "fixer_engine_at_claim": "cb833d0",
-  "fixer_last_beat": 1797122872.526382,
+  "fixer_last_beat": 1797129894.6730356,
   "fixer_started": 1797129877.702864,
   "history": [
     {
