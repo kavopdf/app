@@ -1,58 +1,58 @@
-# Watchdog: the pipeline is moving, and one row is wrong
+# Pipeline watchdog - 13 Dec, 09:05 IST
 
-## The five stages, from health.py
+**Nothing is stopped.** All five stages are done or moving, each with the age health.py gives it:
 
-| stage | state | progress | age |
-|---|---|---|---|
-| measure-google | done | 244 of 244 | 17.1 h |
-| matrix | done | 244 of 244 | 18.1 h |
-| classify | superseded | — | 16.6 h |
-| fix | stopped | 2 attempt(s) in 3 h | 1.9 h |
-| txt | stopped | 233 clean, 11 failing | 23.5 h |
+- measure-google: done, 244 of 244, 2.8 h
+- matrix: done, 244 of 244, 2.5 h
+- classify: superseded, 2.2 h
+- fix: moving, 8 attempt(s) in 3 h, 1.4 h
+- txt: moving, 233 clean and 11 failing of 244, 1.8 h
 
-## The trend, from progress.py
+health.py --stalled exits clean, so the two dead-slot steps had nothing to act on. round.py --phase says
+fix. The fixer slot is live: ROUND.json's fixer_started is minutes before this pass and status.py
+reads WORKING on a fresh beacon, so no release was due and none was made. No engine file, no verify
+script and no past row of the trend was touched.
 
-Today's row, 2026-12-13, against the row before it: docx open 157 to 157 no change, txt failing 11 to 11
-no change, google 224 to 224 no change, google clean 13 to 13 no change. Round phase: fix. A flat row
-with the fixer at 2 attempt(s) in 3 h is the signal this pass had to explain, and it is recorded in
-BLOCKERS.md rather than reported as progress.
+## The trend
 
-## The fix row is the instrument, not the slot
+2026-12-12 to 2026-12-13, with the fixer's attempt count beside it:
 
-health.py calls fix stopped on a claim that has not moved inside the window round.py frees it at, and
-status.py returns LIKELY DEAD on the same reading. Both read the committed claim. I fetched
-refs/heads/beacon-fixer directly: it moved inside that window, and a working branch was pushed in the
-same minute, so a live run holds the slot and is mid-arm. round.py --claim-fixer reads that beacon, so no
-run is blocked; the cost is that a watchdog reading only health.py releases a live run, which is what
-this pass nearly did.
+- docx open 157 to 158, one worse
+- txt failing 11 to 11, no change
+- google measured 224 to 228
+- google clean 13 to 13, no change
 
-## What this pass did, and did not
+txt failing has read 11 on every row since the eighth of December and google clean has read 13 on
+every row since the tenth, with the fix stage at 8 attempt(s) in 3 h. progress.py --amend was run on
+today's own row because the row it found disagreed with the live tables - stored docx 157 against live
+158, stored google 224 against live 228. No past row was edited.
 
-The dead-slot release was attempted on the stopped row and refused, on the ground that the slot recorded
-no agents and there was no unresolved blocker from today. The refusal was right: the slot is live.
-Nothing was released, nothing was discarded, no engine file was touched, no Drive file was deleted, and
-no past row of PROGRESS.md was edited.
+## What moved that the row cannot see
 
-This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation, and the cron
-listing and the pause/resume steps did not run and are not claimed to have run. The exact calls it would
-have made: cron(action="list"); for a run still running with ended_at null and no beacon,
-cron(action="delete", cron_id=<id>) then cron(action="create", name=<same>, schedule=<same>,
-prompt=<same>), with HEALTH-BRIEF's table updated afterwards because the id changes; for a stale
-next_fire_at, cron(action="pause") then cron(action="resume") in the same run, never left paused. Both
-fixer crons, the hourly fixer and its relay, were left in place and neither was deleted or recreated. The
-reopen step did not apply: the phase is fix, not a finished phase with documents still failing.
+gverify.py --report, on the engine in the tree: 244 verified, 13 pass every check offered, and the
+rest fail at least one, with both renderers at 244 of 244. Its page-count refusal count is the gate
+OWNERSHIP's order reads, and today's engine commit reports clearing Google
+page-count refusals with LibreOffice unchanged. The two columns the trend leads with cannot show that:
+they count documents passing every check, so a refusal cleared appears there only when the document's
+next failure is cleared too.
 
-## The stall, decided
+The one column that moved, moved worse: docx open 157 to 158. That is share@5px above 1.0, not a
+refusal, and the same commit is the only engine change between the two rows. Not proven to be its
+cause; recorded in BLOCKERS.md so the next baseline run checks it instead of re-deriving it.
 
-txt failing has not moved in a week and its stage age is 23.5 h, so the stall is past the bar and is
-decided here. The class is not parked: 233 of 244 are clean and the residual is 11 documents, and
-classpick.py --exhaust cannot be used while pending.py's list is non-empty, which it refuses on. The
-fault I can evidence is that measured arms do not land. The last engine commit is from 12 Dec and is the
-one the current slot claimed against; the guard-pinned arm measured earlier today is unlanded, with the
-engine still carrying its old line-box constant and no pinned guard box in it, and PATCHES/ holds the
-earlier unlanded arms. Each slot measures a full-corpus arm and releases before landing it, so the next
-slot measures a different arm and the headline never crosses.
+## The flat row is decided here, not left
 
-Decision, in BLOCKERS.md: the next fixer slot lands an already-measured arm before it measures a new
-one. What would overturn it: a slot that lands an arm and the headline still does not move, or
-pending.py's list shrinking while attempts land on items that are not on it.
+The stall passes the twenty-four hour bar, so it is not left open for anyone. Not parked: classpick.py
+--exhaust is unavailable while pending.py's list is non-empty, and nothing measured says the class is
+unwinnable. Not the approach: the fixer is on page-count, the only row OWNERSHIP's order allows while
+either renderer refuses anything, and it landed one arm today. The instrument is coarse rather than
+wrong, and BLOCKERS.md records what would overturn that - further rows where google clean stays 13
+while the refusal count falls.
+
+## Missing tool: this watchdog has no cron
+
+There is no cron operation in this watchdog's tool list, so the platform step and both cron repairs
+could not run. A paused or zombie cron cannot be moved by automation from here. The exact calls are
+written out in BLOCKERS.md, including that a recreated cron gets a new id and HEALTH-BRIEF's table
+must be updated with it. Both fixer crons, the hourly one and its relay, are in place; neither
+was deleted or recreated by this pass. That is a missing tool, not a decision waiting on a person.
