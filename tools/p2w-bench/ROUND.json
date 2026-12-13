@@ -3,14 +3,27 @@
   "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "20:56",
+        "claim": 1797172222.43987,
+        "result": "measured 10 Google-refused docs: source vs rendered pages, sectPr, trHeight, ink extents; ranked 3 engine hypotheses (page budget, line box, trHeight inert)",
+        "role": "Explore",
+        "title": "Page-count diagnosis"
+      },
+      {
+        "at": "20:56",
+        "claim": 1797172222.43987,
+        "result": "box-charge patch LO 7->3, 4 fixed 0 broken; pageTopBeforeArm cures the 12_stamp refusal, saved as a patch; blocked on the unmeasured-engine scoring leg",
+        "role": "general-purpose",
+        "title": "Next page-count cut"
+      }
+    ],
     "agents_for_claim": 1797172222.43987
   },
-  "fixer_doing": "box-charge arm built+converted: LO refusals 7->3, 0 broken; running regress",
-  "fixer_doing_since": 1797173247.6551535,
   "fixer_engine_at_claim": "cb833d054",
   "fixer_last_beat": 1797173247.655154,
-  "fixer_started": 1797172222.43987,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
