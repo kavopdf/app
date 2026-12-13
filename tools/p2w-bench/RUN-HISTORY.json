@@ -469,5 +469,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 22.5
+ },
+ {
+  "agents": [
+   "00_pLibreOffice refusal root causes-01",
+   "00_pAccount form page surplus-01"
+  ],
+  "attempts": 2,
+  "class": "00_page_count",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797190470.605839,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "00:08",
+  "started_ts": 1797187096.6385386,
+  "ended_source": "last heartbeat",
+  "ended_how": "killed - slot cleared by a force release",
+  "duration_min": 56.2
  }
 ]

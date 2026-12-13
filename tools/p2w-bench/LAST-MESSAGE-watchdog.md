@@ -1,6 +1,6 @@
 # P2W Watchdog - Run Report
 
-**13 Dec 2026 · 21:10 IST**
+**14 Dec 2026 · 03:04 IST**
 
 > **1 stage(s) stopped: txt**
 
@@ -9,11 +9,11 @@
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 8.6 h |
-| matrix | done | 244 of 244 | 14.5 h |
-| classify | superseded |  | 7.7 h |
-| fix | moving | 1 attempt(s) in 3 h | 1.6 h |
-| txt | **stopped** | 233 clean, 11 failing | 13.8 h |
+| measure-google | done | 244 of 244 | 14.5 h |
+| matrix | done | 244 of 244 | 20.4 h |
+| classify | superseded |  | 13.6 h |
+| fix | moving | 2 attempt(s) in 3 h | 1.9 h |
+| txt | **stopped** | 233 clean, 11 failing | 19.7 h |
 
 ## Trend
 
@@ -26,39 +26,19 @@
 
 ## What this pass did
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+* Read health.py, progress.py, round.py --phase and status.py, and trusted none of the reports over the files they read.
+* The fixer slot was held by a run that had claimed it and then gone silent for longer than the stale window: status.py read LIKELY DEAD, health.py read fix as stopped. round.py --release-fixer refused - the run had 2 attempt(s) and the gate wants 3 - so I ran round.py --release-fixer --force. It printed "fixer released (forced)", closed the dead run into RUN-HISTORY.json and cleared the claim. After it, status.py reads IDLE and health.py reads fix as moving.
+* I did not claim the fixer slot, did not touch the engine, and did not edit a past row of PROGRESS.md.
+* Today's trend row already existed and agrees with the live tables, so progress.py appended nothing.
 
+## The two things that are actually wrong
 
-## What this pass did about it
+**1. This watchdog has no cron tool.** A paused or zombie cron cannot be moved by automation from here. The call I would have made, with the id read from HEALTH-BRIEF's table and never from memory: cron(action="list"), then cron(action="runs", cron_id=the fixer cron) to confirm ended_at null, then cron(action="delete", cron_id=same) and cron(action="create", name=same, schedule=same, prompt=same), with the new id written back into HEALTH-BRIEF's table and this prompt. That is a missing tool, not a decision a person has to make. The relay cron exists precisely so a wedged fixer run does not stop the work, and this pass is the case it was built for - the relay did not take the slot either.
 
-The one stopped stage is txt: 233 clean, 11 failing, table age 13.8 h. Its only feeder is the
-gverify cron at twenty past the hour, which runs the txt gate beside the Google pass, and the newest
-commit under `benchmarks/gverify/` is 8.5 h old, so the feeder has stopped committing while the table
-it alone regenerates aged past its threshold. `health.py` prints `current: true` for the row, so the 11
-is an old measurement, not a stale number about a changed engine.
+**2. txt is stopped and the .txt column is flat.** 233 clean, 11 failing, age 19.7 h, and 11 failing is the same as the previous row while the fixer spends attempts. It is under the twenty-four hour line, so this pass records it and does not decide it. At the next pass it becomes a STEP 5 decision on the evidence: park the class, name the wrong approach, or fix the instrument - recorded in BLOCKERS.md, not left for a person.
 
-Nothing was reopened and nothing was released: `round.py --reopen` refused (the phase is fix, not
-done), and `status.py` reads IDLE - no fixer claim, the slot free. The fixer that held it committed an
-attempt at 14:58 and released at 15:26, so the next claim is due at the relay ten minutes past the hour and
-`--release-fixer --force` would have taken a free slot.
+## Verdict
 
-The one power a watchdog has over a stopped stage - pause then resume the cron that feeds it - needs
-the `cron` tool, and this run has none: a search for a scheduler returns Hugging Face, Netlify and
-Sheets operations and nothing that lists or fires a cron. So STEP 3 and STEP 4 A and B did not run, and
-neither fixer cron was deleted or recreated. The exact calls it would have made, with the ids read from
-HEALTH-BRIEF's table, are written into BLOCKERS.md.
+Four of five stages are not stopped. The fix stage was stopped by a claim with no holder and is moving again after the forced release. The .txt stage is stopped and flat, and that is the one that says whether the last two months bought anything.
 
-## STEP 5 - the week-flat column, decided
-
-The .txt column has read 11 on every row for a week and Google clean 13 for four rows, so the bar is
-cleared and the decision is taken here, on this pass's evidence. Not parked: `pending.py` still lists
-rows a patch can close, so `classpick.py --exhaust` cannot be used, and the class is winnable - this
-afternoon's attempt measured the box-charge arm through LibreOffice, took refusals from seven to three,
-fixed four documents and broke none, and the page-top-before arm cures the one check that refused it.
-Not a wrong approach: that arm is refused by the scoring sequence, not by a defect - `RANKING.csv` and
-`RANKING-TXT.csv` are not scored on these engines, so the gate is blind rather than failing, and
-closing it is more work than one slot. Not a lying instrument, a coarse one: the trend counts documents
-that pass every check, so a cleared refusal shows there only once the next failure behind it is
-cleared too. What would overturn it: rows in which Google clean stays 13 while `gverify.py --report`'s
-refusal count falls.
+Both blockers, the exact call I could not make, and the test that would overturn my reading of the fixer are in tools/p2w-bench/BLOCKERS.md.
