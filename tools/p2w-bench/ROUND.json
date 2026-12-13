@@ -3,27 +3,12 @@
   "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "12:20",
-        "claim": 1797144483.4557104,
-        "result": "origin/fixer/page-count-band-gap-13dec 385942a7d already landed on main as shaveBandGap (cb833d054, line 1097, pinned guard at 2303); it is what took Google refusals 20->16. Cleared 320/341/360/390 to 1 page; regressions 25_signature and 301_lab_report are byte-identical on main via cellGrowPinnedTw*4>=cellGrowTw guard.",
-        "role": "Explore",
-        "title": "Band-gap branch brief"
-      },
-      {
-        "at": "12:21",
-        "claim": 1797144483.4557104,
-        "result": "Google 16 refused (12 google-only, 4 also LO), LO 7 refused (3 LO-only). Largest defects: 041122 14->9 and Fillable 14->9 (both stores), Prakashan 19->10. Single-page spills: 300_prescription_rx, 330_cad, 363_warranty, 401_trifold, eq-matrix-05, itr-slab, price-list x2, script-devanagari-08, bus-timetable, newsletter-3col, newspaper-2col, 59_landscape 3->2.",
-        "role": "Explore",
-        "title": "Refusal inventory"
-      }
-    ],
-    "agents_for_claim": 1797144483.4557104
+    "agents": [],
+    "agents_for_claim": 1797146835.3392456
   },
   "fixer_engine_at_claim": "cb833d054",
   "fixer_last_beat": 1797139776.1122901,
-  "fixer_started": 0,
+  "fixer_started": 1797146835.3392456,
   "history": [
     {
       "at": "2026-12-04 22:08",
