@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797153104.9817102
   },
-  "fixer_doing": "relay 14:10 IST: claimed the recovered slot, building the engine for a page-count arm",
-  "fixer_doing_since": 1797153113.878744,
+  "fixer_doing": "corpus-slice: 10 of 228 converted",
+  "fixer_doing_since": 1797153170.688878,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797153113.8787444,
+  "fixer_last_beat": 1797153170.6888788,
   "fixer_started": 1797153104.9817102,
   "history": [
     {
