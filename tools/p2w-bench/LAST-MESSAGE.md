@@ -1,18 +1,7 @@
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 10:55 → running IST · 1h 01m**
+**13 Dec 2026 · slot 12:18 → running IST · 25 min**
 
-
-# STAGE A — 16 Google refusals, 7 LibreOffice refusals, three measured arms, the best of them 85 documents better
-
-**Stage A is the only work and it still is.** Google refused **16** of 244 and LibreOffice refused
-**7** of 244, so nothing outside `[page-count]` was touched. Three arms were built, converted over the
-full corpus, measured in both renderers and reverted — the gate refuses a trade and every one was a
-trade. Nothing landed; three findings did, and one number this run first wrote down was wrong and is
-corrected on the record.
-
-Google is primary and it is the number that has not moved: **13 clean of 244**. LibreOffice is
-**66 clean of the 228 pairs compared**.
 
 ## Clean count
 
@@ -33,8 +22,8 @@ Google is primary and it is the number that has not moved: **13 clean of 244**. 
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Band-gap branch , Refusal inventor - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -44,73 +33,71 @@ Google is primary and it is the number that has not moved: **13 clean of 244**. 
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:330_cad_drawing_sheet` by hand instead |
 
 ## What was tried
 
-| At | Outcome | What it measured |
-|:--|:--|:--|
-| 11:10 | **reverted** | **PIN-GAP ARM.** Pay a page's Google-judged overrun out of its nearest footer-scale gap when the Google height overruns the paper — the case the shipped BODYGAP arm is guarded out of. Full corpus with `-Dp2w.pinpay=1`: **73 pages on 67 documents fire and only 2 of the 16 Google refusals are among them.** The trigger is `googleExtraTw` and it is not a measurement: `54_two_column` passes 42/42 in Google at `worst_dy` 2.5 pt while the model charges its page 268 pt of growth. On the two it reaches it over-shaves — `300_prescription_rx` is over by ~24 pt and was given 206 pt, moving its disclaimer from 822.6 to 632.7 pt in LibreOffice against the source's 802.5. |
-| 11:27 | **reverted** | **FLOOR CHARGE.** `googleLineExcessTw = max(0, 0.069*size - hairline)` instead of `1.18*size - hairline` — 0.11 pt a line on 11 pt type instead of 12.3. 125 of 244 `document.xml` change; all 125 rendered and scored: **80 unchanged, 37 BETTER, 8 WORSE**, LibreOffice refusals **7 → 5** with none added. The 8 that lose are the documents the 1.18 em charge was landed for on 10 Dec (`purchase-order` 18.44 → 51.42, `form16-part-b` 3.74 → 33.85). |
-| 11:52 | **reverted** | **BOX-DEPENDENT CHARGE.** Google reads `w:line` as a *multiple* (`L/240`) of the face's line height, so the excess is a function of the declared box: `max(0, max((L/240)*1.18*size, 0.069*size) - (L/240)*size)*20` — **3 twips on a hairline line at 11 pt, 40 on an auto line, where the constant form charged 246 for both.** Flow-line call sites only. 163 of 244 `document.xml` change; all 244 rendered and the 163 scored: **74 unchanged, 85 BETTER, 4 WORSE**, LibreOffice refusals **7 → 3 with none added** (`legal-indian-court-03` 94.04 → 0.01, `newspaper-2col` 89.20 → 0.42, `script-tamil-01` 75.64 → 4.26, `78_mixed` 68.11 → 1.73). The 4 that lose: `64_newspaper_uneven_columns_ad_boxes` 5.67 → 18.81, `363_warranty_card`, `370_offer_letter`, `salary-slip-factory-wages`. The two table-cell call sites had to stay on the constant form — with them switched, `Prakashan_Print_Fidelity_Handbook` went 10 → 11 LibreOffice pages, a NEW refusal, while Google stayed at 19 pages for 10. |
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 12:32 | **reverted** | 0/30 | box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12-> |
+| 12:37 | **reverted** | 0/2 | byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip |
+| 12:42 | **reverted** | 0/1 | 401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure ST |
 
-All three arms are kept as patches and full score tables under `tools/p2w-bench/PATCHES/`, not deleted.
+## Why nothing moved, in this run's own words
 
-## Why nothing moved
-
-The page-count class is blocked by one thing and this run measured it: **`googleExtraTw` is not a
-measurement of Google.** It drives every page-count arm (BODYGAP, EVENSHAVE, the pinned-cell
-rewrite, the auto page rewrite, and the pin-gap arm built today), and against the store's own renders
-it is ~100× too big on `54_two_column` (268 pt predicted, 2.5 pt of `worst_dy` measured) and 1.7×
-too big on `300_prescription_rx` (137.6 pt predicted, 82.3 pt measured on a real Google export this
-run). It is not one number, and the box-dependent form in the third row is the proof: it is right for
-85 documents, wrong for 4, and no constant is both.
-
-The third arm is the closest the class has been — **85 documents better, LibreOffice refusals 7 → 3,
-no new refusal** — blocked by 4 documents that lose ink and, under the variant, fire **no arm at
-all** while each of them did at HEAD (`debugFlow`, all four). The writer cannot tell an arm that is
-helping from an arm that is harming; that is a per-document measurement
-(`benchmarks/gverify/*.json` `displacement.med_dy`) and the writer does not have it. Landing 85
-against 4 is a recorded decision on that table, not a patch, and this run did not take it.
-
-Second, the cause of `300_prescription_rx`'s +36.2 pt is located on the bytes, not guessed: the 26 pt
-`Rx` glyph the source draws **inside** the patient table's row is emitted as a block-level `Heading1`
-paragraph *after* the table on a `w:line="477"` auto box. It is the only document in the corpus that
-carries that construct.
-
-### What remains
-
-1. The box-dependent charge, narrowed: it needs the 4 documents that lose, and the only honest
-   discriminator is Google's measured growth per document. Patch and table are in `PATCHES/`.
-2. `Prakashan_Print_Fidelity_Handbook` (10 source pages, Google renders 19, `share5` 68.53) needs a
-   charge LARGER than the constant form, which no box formula produces. It is a table-row mechanism,
-   and it is what stops the table-cell call sites moving.
-3. The in-row text block — a run whose ink lies inside a table's row band must be a run in that row,
-   not a paragraph after the table.
-4. `regress-txt-gate.sh` FAILS at HEAD with no engine change in the tree: 3 rows regressed on a
-   **population shrink** (t08 partners 18 → 17, 264 → 261) with both sides' verdicts `pass`, while
-   `tools/commit-gate.sh`'s own txt leg says "no document worse than baseline". Nothing here touched
-   the `.txt` path; re-recording a stale baseline without knowing which engine change invalidated it
-   would hide a regression, so it was not re-recorded.
-
-### Rows
-
-`page-count:300_prescription_rx` — 3 attempts this run, 6 recorded overall, reset to open because
-this run located its cause on the bytes and produced a lever that improves 85 documents.
-
-### Committed
-
-    19f1e9acf  attempt 3: the box-dependent line charge improves 85 documents and takes LibreOffice refusals 7 -> 3, and loses 4
-    a197653f6  attempt 2: the 1.18 em line charge is 25x Google's real growth - 37 better, 8 worse, reverted
-    f04a2dfca  correction: the Google growth is measured, and the charge is not one number
-    bfc4009f6  finding: the floor charge takes LibreOffice refusals 7 -> 5, and the 8 losses are not separable by arm
-    11a896aba  attempt: page-count:300_prescription_rx -> reverted (2 of 16); the pin-gap trigger is not a measurement
-
-`regress.py --check` PASS on the full corpus at HEAD after all three reverts; no engine change from
-this run.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+> The page-count class is blocked by one thing and this run measured it: **`googleExtraTw` is not a
+> measurement of Google.** It drives every page-count arm (BODYGAP, EVENSHAVE, the pinned-cell
+> rewrite, the auto page rewrite, and the pin-gap arm built today), and against the store's own renders
+> it is ~100× too big on `54_two_column` (268 pt predicted, 2.5 pt of `worst_dy` measured) and 1.7×
+> too big on `300_prescription_rx` (137.6 pt predicted, 82.3 pt measured on a real Google export this
+> run). It is not one number, and the box-dependent form in the third row is the proof: it is right for
+> 85 documents, wrong for 4, and no constant is both.
+>
+> The third arm is the closest the class has been — **85 documents better, LibreOffice refusals 7 → 3,
+> no new refusal** — blocked by 4 documents that lose ink and, under the variant, fire **no arm at
+> all** while each of them did at HEAD (`debugFlow`, all four). The writer cannot tell an arm that is
+> helping from an arm that is harming; that is a per-document measurement
+> (`benchmarks/gverify/*.json` `displacement.med_dy`) and the writer does not have it. Landing 85
+> against 4 is a recorded decision on that table, not a patch, and this run did not take it.
+>
+> Second, the cause of `300_prescription_rx`'s +36.2 pt is located on the bytes, not guessed: the 26 pt
+> `Rx` glyph the source draws **inside** the patient table's row is emitted as a block-level `Heading1`
+> paragraph *after* the table on a `w:line="477"` auto box. It is the only document in the corpus that
+> carries that construct.
+>
+>
+> 1. The box-dependent charge, narrowed: it needs the 4 documents that lose, and the only honest
+> discriminator is Google's measured growth per document. Patch and table are in `PATCHES/`.
+> 2. `Prakashan_Print_Fidelity_Handbook` (10 source pages, Google renders 19, `share5` 68.53) needs a
+> charge LARGER than the constant form, which no box formula produces. It is a table-row mechanism,
+> and it is what stops the table-cell call sites moving.
+> 3. The in-row text block — a run whose ink lies inside a table's row band must be a run in that row,
+> not a paragraph after the table.
+> 4. `regress-txt-gate.sh` FAILS at HEAD with no engine change in the tree: 3 rows regressed on a
+> **population shrink** (t08 partners 18 → 17, 264 → 261) with both sides' verdicts `pass`, while
+> `tools/commit-gate.sh`'s own txt leg says "no document worse than baseline". Nothing here touched
+> the `.txt` path; re-recording a stale baseline without knowing which engine change invalidated it
+> would hide a regression, so it was not re-recorded.
+>
+>
+> `page-count:300_prescription_rx` — 3 attempts this run, 6 recorded overall, reset to open because
+> this run located its cause on the bytes and produced a lever that improves 85 documents.
+>
+>
+> 19f1e9acf  attempt 3: the box-dependent line charge improves 85 documents and takes LibreOffice refusals 7 -> 3, and loses 4
+> a197653f6  attempt 2: the 1.18 em line charge is 25x Google's real growth - 37 better, 8 worse, reverted
+> f04a2dfca  correction: the Google growth is measured, and the charge is not one number
+> bfc4009f6  finding: the floor charge takes LibreOffice refusals 7 -> 5, and the 8 losses are not separable by arm
+> 11a896aba  attempt: page-count:300_prescription_rx -> reverted (2 of 16); the pin-gap trigger is not a measurement
+>
+> `regress.py --check` PASS on the full corpus at HEAD after all three reverts; no engine change from
+> this run.
+>
+>
 > The page-count class is blocked by one thing and this run measured it: **`googleExtraTw` is not a
 > measurement of Google.** It charges 1.18 em a line and it is the trigger of every page-count arm
 > (BODYGAP, EVENSHAVE, the pinned-cell rewrite, the auto page rewrite, and the pin-gap arm built
@@ -188,7 +175,7 @@ this run.
 
 | | |
 |:--|:--|
-| Measured | **4.6 h ago** |
+| Measured | **5.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -203,12 +190,12 @@ this run.
 
 | | |
 |:--|:--|
-| Slot window | 10:55 → running · 1h 01m |
+| Slot window | 12:18 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 15 |
-| Longest silence | **29.3 min** — from 11:27:03, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **58 min of 60 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 37 |
+| Longest silence | **13.3 min** — from 12:18:54, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **22 min of 24 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -216,8 +203,8 @@ this run.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **51 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| fix - diagnose and change the engine | **22 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -230,11 +217,9 @@ this run.
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 239 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 238 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
