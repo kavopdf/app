@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 03:08 |
-| ended | 03:10 |
-| how it ended | forced |
+| started | 01:54 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,12 +30,14 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> STAGE A is still the only work: Google refused 16, LibreOffice refused 7, Google clean 13 of 244, LibreOffice clean 66 of 228. DO NOT RE-TRY THE atLeast ARM AS A PAGE-WIDE DEFAULT. It was run through the full-corpus ink gate on 13 Dec and refused: 153 of 244 bodies differ from HEAD and rank.py returns REGRESSION 19 documents worse (script-devanagari-heavy-08 1.69 -> 47.62 - the identical number the descriptor-guarded arm produced, so the per-family reader-height table is NOT the missing piece; it is already in that patch and changes nothing). Read FINDINGS/THE-ATLEAST-ARM-MEASURED-ON-THE-INK-GATE-19-WORSE-AND-ITS-PAGE-FIRST-LEAD-IS-DEAD-13DEC-relay.md before touching the class. The mechanism is measured: under lineRule=atLeast LibreOffice puts the baseline the face's descent ABOVE the bottom of its advance, so a box of the drawn pitch advances by the pitch but places the page 6.7 pt high - one offset per page, not per line, so the pitch is right and only the page's first line is wrong. The arm's own page-first lead is dead code (ctx.newPage is cleared 77 lines before the spacing() call that reads it, so it fired on 0 of 153 documents) and its formula is wrong (0.2 x pitch where the quantity to return is 0.4 x naturalEm(face) x size). Both are fixed in FINDINGS/patches/atleast-reader-face-guard-LEAD-FIXED-13DEC-relay.patch (228 lines, applies to a8562a56b, builds) - with them the arm is still 19 worse, so it was not landed. NEXT ATTEMPT, in order: give the construct a page-first signal true on BOTH flow paths (DocxWriter.java:5595 and :6522) and check it on script-devanagari-heavy-08 ALONE - render the arm's .docx and HEAD's and diff every line's y; the first line must land within 0.5 pt - before any corpus build. If that offset does not go to zero, the flow line box is not this class's lever and the work is the row/cell content box. ALSO CLOSED BY MEASUREMENT, do not build it: the 'partial payment' band-gap arm (bus-timetable band gap 414 twips against 4224 owed, price-list-right-aligned 1898 against 6128 - 10% and 31%). CORPUS: python3 tools/p2w-bench/corpus-convert.py --force -j 4 converts all 244 in 1.5 minutes; score-slice.py --budget 240 then rank.py gives the ink verdict. That is a full corpus build plus a verdict in about 6 minutes, and it is how this arm was measured.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
+| ExplA-01 | Explore | A | inventory of the 23 Google page-count refusals from the store and the  | 03:31 | 02:20 | running |  |
+| geneA-01 | general-purpose | A | why Google breaks early on 341, 330, 401 - XML and export analysis | 03:31 | 03:15 | running |  |
 | pageLO-trHeight-probe-01 | page-count:341_shipping_manifest | LO-trHeight-probe | LibreOffice side of the trHeight probe: does hRule=exact clip a row de | 04:25 | 04:06 | running |  |
 | pagepage-fit-1-18em-spec-01 | page-count:300_prescription_rx | page-fit-1-18em-spec | Read DocxWriter's page-fit model and produce a line-numbered spec for  | 04:25 | 04:05 | running |  |
 | rewrA-01 | rewrite-reserve | A | why a rewritten page's Google excess is dropped and which gap can pay  | 10:12 | 09:40 | running |  |
@@ -58,14 +60,14 @@ unfinished work, not as a result.
 | 00_pverify the lineRule=atLeast patch with a reader-line-height guard-01 | 00_page_count | verify the lineRule=atLeast patch with a reader-line-height guard | partial | 22:16 | 21:59 | running |  |
 | 00_pLibreOffice refusal root causes-01 | 00_page_count | LibreOffice refusal root causes | Which engine lever clears each of the 7 LibreOffice page-count refusal | 01:10 | measured table: 3 share the floored-line-box mechanism, 4 are three singletons (two account forms = font-size carry, newsletter = foot band, newspaper = band-row top model) | running |  |
 | 00_pAccount form page surplus-01 | 00_page_count | Account form page surplus | Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surp | 01:20 | refuted: the 1 pt carry is real but suppresses pages (10 at 1 pt, 12 at 6 pt, 19 at style sizes); the surplus page is a 24-row table with w:ind left 9452/4610 inside a 532 pt cell. General rule proposed: w:sz = max(drawn point size, Tf operand), fires on 2 of 244, closes no refusal | running |  |
-| pageA-01 | page-count | A | inventory the 16 Google page-count refusals, their mechanism, and the  | 03:09 | 02:20 | running |  |
-| pageA-06 | page-count | A | audit FINDINGS/patches - which apply, which already landed, which are  | 03:09 | 02:22 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `08:30` agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-
+- `08:30` agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t
 - `10:11` attempt 32 on 00_page_count -> reverted (4/16 moved)
 - `10:38` attempt 33 on 00_page_count -> reverted (4/16 moved)
 - `10:39` agent deployed: explore / A - which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with 
@@ -89,8 +91,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:09` attempt 37 on 00_page_count -> reverted
 - `01:10` agent deployed: 00_page_count / LibreOffice refusal root causes - Which engine lever clears each of the 7 LibreOffice page-count refusals, and whi
 - `01:20` agent deployed: 00_page_count / Account form page surplus - Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surplus on the
-- `03:09` agent deployed: page-count / A - inventory the 16 Google page-count refusals, their mechanism, and the two BAND d
-- `03:09` agent deployed: page-count / A - audit FINDINGS/patches - which apply, which already landed, which are refuted; q
 
 ## Where the rest of the state lives
 
