@@ -16528,3 +16528,7 @@
 {"t": 1797139570.6294656, "ist": "10:56:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797139576.2314317, "ist": "10:56:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797139776.1119943, "ist": "10:59:36", "ev": "beat", "d": "STAGE A: probing page-count refusals, LO Indic pitch +37pt measured"}
+{"t": 1797143666.465341, "ist": "12:04:26", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797143666.480119, "ist": "12:04:26", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 4 min, last heartbeat"}
+{"t": 1797143666.506274, "ist": "12:04:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797143666.5270252, "ist": "12:04:26", "ev": "beat", "d": "pending.py: reading the pending gate"}

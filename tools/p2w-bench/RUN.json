@@ -1,8 +1,8 @@
 {
  "started_ts": 1797139545.0341847,
  "started": "10:55",
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1797139776.1122901,
+ "ended": "(never)",
  "class": "",
  "attempts": 0,
  "kept": 0,
