@@ -16087,3 +16087,5 @@
 {"t": 1797124904.7051225, "ist": "06:51:44", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1797124921.4954796, "ist": "06:52:01", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797124935.3797057, "ist": "06:52:15", "ev": "release", "d": "classifier released"}
+{"t": 1797128032.9055324, "ist": "07:43:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797128032.9390771, "ist": "07:43:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
