@@ -2510,7 +2510,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -2521,9 +2521,33 @@
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
     "reason": "12 -> 14 pages under auto, 15 under autoflow. Refuted; same empty-sheet mechanism as 041122."
+   },
+   {
+    "at": "2026-12-13 12:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one o",
+    "total": 2
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T21:53Z",
+  "last_engine": "cb833d054",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 2,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
+  "reasons": [
+   "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress."
+  ],
   "state": "open"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
