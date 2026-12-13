@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 01:54 → running IST · 1h 36m**
+**14 Dec 2026 · slot 01:54 → 03:31 IST · 1h 37m**
 
 
 ## Stage, and the two numbers that decide it
@@ -155,6 +155,8 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 >
 >
+>
+>
 > Nothing moved because the only lead on this class that had a measured Google win behind it — the
 > `atLeast` reader-face-guard patch, which clears 6 Google refusals — turns out to move 47 percent of
 > the ink on `script-devanagari-heavy-08`, and the ink gate refuses it. The interesting part is not
@@ -204,12 +206,12 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 1h 36m |
+| Slot window | 01:54 → 03:31 · 1h 37m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 347 |
+| Tool beats | 354 |
 | Longest silence | **11.3 min** — from 02:05:26, after `corpus-slice: 50 of 205 converted` |
 | Silences over 2 min | 6 |
-| Time with no tool call | **36 min of 96 = 38%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **36 min of 97 = 38%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -217,9 +219,9 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `##` |
 | build - compiling the engine | **9 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `#################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
