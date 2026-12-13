@@ -13,7 +13,7 @@ told apart from a hope.
     python3 tools/p2w-bench/report.py            # the report
     python3 tools/p2w-bench/report.py --json     # same, machine-readable
 """
-import csv, json, os, re, sys, time
+import csv, glob, json, os, re, sys, time
 
 # THE REPORT IS NOT WORK, AND IT MUST NOT BE COUNTED AS ANY. This is set BEFORE the helpers below
 # are called, so the beats pending.py, chain.py and gaps.py write while building this report are
@@ -479,6 +479,54 @@ def self_check():
             out.append((".txt age", "measured %.1f h ago" % _a, "nothing re-measures it on a schedule"))
     except Exception as _e:
         out.append(("self-check", "the txt age check raised " + _e.__class__.__name__ + ": " + str(_e)[:60], "it did not run, so it cannot vouch for anything"))
+
+    # 4a. HOW OLD THE NUMBERS ARE, AND WHETHER THEY ARE ONE ENGINE.
+    #
+    # The three faults that have cost the most in this repo are not wrong arithmetic. They are a
+    # number that is stale, a store that mixes engines, and a verdict that was inherited instead of
+    # measured - and every one of them reads as current. Measured 13 Dec: 239 of 244 Google rows
+    # carried restamp_at and had never been measured on the engine in the tree, so the whole corpus
+    # was reporting inherited verdicts; GATE-SNAPSHOT.json had been frozen since 07 Dec while the
+    # gate read it as today's work list. Nobody asked, so nobody saw. This block asks every run.
+    try:
+        _rs = 0
+        _old = None
+        for _leg in ("gverify", "gverify-lo"):
+            _c = {}
+            for _p in glob.glob(os.path.join(ROOT, "benchmarks", _leg, "*.json")):
+                try:
+                    _d = json.load(open(_p, encoding="utf-8"))
+                except Exception:
+                    continue
+                if str(_d.get("name", "")).startswith("."):
+                    continue
+                _e = _d.get("engine")
+                _c[_e] = _c.get(_e, 0) + 1
+                if _leg == "gverify":
+                    if _d.get("restamp_at"):
+                        _rs += 1
+                    _at = str(_d.get("at") or "")
+                    if _at and (_old is None or _at < _old):
+                        _old = _at
+            if len(_c) > 1:
+                _top = sorted(_c.items(), key=lambda x: -x[1])[:3]
+                out.append(("%s engines" % _leg,
+                            "%d engines: %s" % (len(_c), ", ".join("%s=%d" % (k, v) for k, v in _top)),
+                            "a store must hold one engine, or every count is a sum across builds"))
+        if _rs:
+            out.append(("restamped rows", "%d rows carry restamp_at" % _rs,
+                        "those verdicts are inherited, not measured on the engine in the tree"))
+        if _old:
+            try:
+                _h = (time.time() - time.mktime(time.strptime(_old[:19], "%Y-%m-%dT%H:%M:%S"))) / 3600.0
+            except Exception:
+                _h = None
+            if _h is not None and _h >= 24.0:
+                out.append(("oldest Google stamp", "%s (%.0f h ago)" % (_old, _h),
+                            "the oldest verdict in the store is a day or more old"))
+    except Exception as _e:
+        out.append(("self-check", "the freshness check raised " + _e.__class__.__name__ + ": " + str(_e)[:60],
+                    "it did not run, so it cannot vouch for the age or the engine of the numbers"))
 
     # 4b. THE RUN WINDOW AGAINST ITS OWN CLAIM. RUN.json is a whole file that a rebase can conflict on and
     # a merge can take from the remote side, which wipes the claim; round.py --claim-fixer then writes a
