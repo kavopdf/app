@@ -117,3 +117,29 @@ the brief is three to six pages optimistic". Re-rendered in this run from the tr
 (`gpage.py`, suffix `relay1`, HEAD bytes): **12 and 13**. The store was right and the sub-agent was
 wrong, and the only thing that separated them was re-running the measurement on bytes this run built
 itself. Two of the three documents it flagged would have been "corrected" into a false number.
+
+## 7. Two more attempts on the same chain, both reverted, one with a lead in it
+
+**Attempt 2 - `shaveBandGap` pays the first gap that can HOLD the debt, not the first gap it meets.**
+2 of 244 change (`300_prescription_rx`, `301_lab_report_panel`), LO `share5` identical on both
+(4.76, 1.11), and the sweep in §1 already read 2 Google pages at the 1535 twips this pays: **0
+refusals cleared**, a byte change with no number behind it. Reverted.
+
+**Attempt 3 - `shaveLastGap` takes the last `w:before` that HOLDS something, not the last one in the
+string.** On `300_prescription_rx` the page's last `w:before` is a trailing `0`, which is why the
+landed chain gave up nothing there. 11 of 244 change, 5 of them refused documents:
+
+    Google (gpage.py, suffix a3)   300_rx 2   bus-timetable 2   newsletter 2
+                                   price-list-right 2   Prakashan 13 -> 12   -> 0 refusals cleared
+    LibreOffice share5, same pod   newsletter        90.37 ->  7.02   better by 83
+                                   property-tax-receipt 32.49 -> 4.95 better by 27
+                                   admit-card        31.93 -> 12.66  better by 19
+                                   80_gstin_pan_cin_ifsc_table 5.41 -> 12.99  worse
+                                   Prakashan         68.53 -> 68.95  worse
+                                   350_question_paper 58.96 -> 59.07 worse
+
+Reverted: it clears no Google refusal and costs three documents. **But the LO payoff on three
+documents is the largest single movement this class has produced**, and it says the trailing-zero
+read in `shaveLastGap` is a real defect, not a scoping choice. A future arm should take the fix and
+scope it away from the three it damages - `80_gstin` (12.99) is the one to study first, because its
+HEAD 5.41 means the gap it finds is not the foot's.

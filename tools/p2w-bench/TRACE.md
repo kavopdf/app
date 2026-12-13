@@ -6,14 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 11 Dec 20:12 | fixer | build-engine | started |
-| 11 Dec 20:12 | fixer | build-engine | engine unchanged, compile skipped |
-| 11 Dec 20:17 | fixer | build-engine | started |
-| 11 Dec 20:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 11 Dec 20:19 | fixer | build-engine | started |
-| 11 Dec 20:19 | fixer | build-engine | engine built in 7s |
-| 11 Dec 20:21 | fixer | build-engine | started |
-| 11 Dec 20:21 | fixer | build-engine | engine unchanged, compile skipped |
 | 11 Dec 20:25 | fixer | build-engine | started |
 | 11 Dec 20:25 | fixer | build-engine | engine unchanged, compile skipped |
 | 11 Dec 20:27 | fixer | build-engine | started |
@@ -406,3 +398,11 @@
 | 13 Dec 16:44 | fixer | build-engine | started |
 | 13 Dec 16:44 | fixer | build-engine | engine built in 8s |
 | 13 Dec 16:49 | fixer | attempt | page-count:300_prescription_rx -> reverted |
+| 13 Dec 16:51 | fixer | build-engine | started |
+| 13 Dec 16:51 | fixer | build-engine | engine built in 7s |
+| 13 Dec 16:53 | fixer | build-engine | started |
+| 13 Dec 16:53 | fixer | build-engine | engine built in 7s |
+| 13 Dec 16:57 | fixer | attempt | page-count:300_prescription_rx -> reverted |
+| 13 Dec 16:57 | fixer | attempt | page-count:newsletter-3col-header-footer -> reverted |
+| 13 Dec 16:58 | fixer | build-engine | started |
+| 13 Dec 16:58 | fixer | build-engine | engine built in 7s |

@@ -3,8 +3,8 @@
   "pageA-05",
   "pageB-03"
  ],
- "attempts": 1,
- "class": "page-count:300_prescription_rx",
+ "attempts": 4,
+ "class": "page-count:newsletter-3col-header-footer",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

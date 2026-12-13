@@ -1,5 +1,3 @@
-| 10 Dec 15:54 | fixer | slot claimed - fixer running |
-| 10 Dec 16:20 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 16:21 | fixer | slot claimed - fixer running |
 | 10 Dec 16:45 | fixer | attempt 00_page_count -> reverted (4/6 moved) |
 | 10 Dec 16:59 | fixer | attempt 00_page_count -> reverted (0/2 moved) |
@@ -198,3 +196,5 @@
 | 13 Dec 14:41 | fixer | slot claimed - fixer running |
 | 13 Dec 16:22 | fixer | slot claimed - fixer running |
 | 13 Dec 16:49 | fixer | attempt page-count:300_prescription_rx -> reverted |
+| 13 Dec 16:57 | fixer | attempt page-count:300_prescription_rx -> reverted |
+| 13 Dec 16:57 | fixer | attempt page-count:newsletter-3col-header-footer -> reverted |
