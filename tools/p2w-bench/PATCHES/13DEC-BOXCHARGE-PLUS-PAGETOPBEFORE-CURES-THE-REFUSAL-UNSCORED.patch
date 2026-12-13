@@ -1,0 +1,167 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 193ea1010..76d021946 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -2667,6 +2667,7 @@ public final class DocxWriter {
+                 .append("</w:sectPr>");
+         sb.append("</w:body></w:document>");
+         String xml = sb.toString();
++        xml = pageTopBeforeArm(xml);
+         if (result.pages.size() != 1) return xml;
+         xml = foldTopGapIntoMargin(xml);
+         if (System.getProperty("p2w.nofootpart") != null) return xml;
+@@ -2948,6 +2949,96 @@ public final class DocxWriter {
+         return head + tail;
+     }
+ 
++    /**
++     * A {@code w:before} ON A PARAGRAPH THAT BEGINS A PAGE IS A PAGE-TOP GAP, AND THE TWO READERS
++     * DISAGREE ABOUT WHETHER IT EXISTS.
++     *
++     * <p>The writer places the first line of every page by {@code w:before}: the section carries
++     * zero margins, so the gap is the whole distance from the sheet's top edge to the top of that
++     * line's box (see the {@code ctx.newPage} branch of the paragraph emitter). LibreOffice and
++     * Word charge it, exactly as asked. Google Docs does not: measured at 55.15 pt asked and
++     * 0.33 pt rendered ({@code w:before-after-pagebreak}, the page-top-gap construct). So the same
++     * .docx lays the first line of page two in two different places depending on who reads it, and
++     * {@code google_safe.py} ratchets the count of these gaps so that it may only fall.
++     *
++     * <p>This is the arm {@code foldTopGapIntoMargin} generalises: that method folds the page-one
++     * gap into the page's top margin, but only for a ONE-PAGE document, because a margin applies
++     * to every page of the section. A page that starts in the middle of the document has no
++     * per-page margin to fold into, so the gap is cleared here instead, wherever a page starts:
++     * after a hard break ({@code w:br w:type="page"}), after a next-page section break
++     * ({@code w:type w:val="nextPage"}), and - for a multi-page document - on page one.
++     *
++     * <p>TWO ARMS, BECAUSE "ZERO IT" AND "KEEP THE HEIGHT" ARE DIFFERENT CLAIMS:
++     *
++     * <ul>
++     *   <li>{@code -Dp2w.pagetopbefore=zero} - the gap is zeroed and the line moves up to the top
++     *       of the sheet. This is the literal "the gap is wasted space at the top of a page"
++     *       claim, and it is what a reader that ignores the gap already does.</li>
++     *   <li>{@code -Dp2w.pagetopbefore=box} - the gap is moved into the line's own box
++     *       ({@code w:before="0"}, {@code w:line=line+before}, exact). The paragraph's total height
++     *       is unchanged, so the flow below it does not move, and only the gap's own
++     *       {@code (1 - LINE_BASE)} lands as a shift of this line. This is "the gap is not a gap,
++     *       it is the height of the box".</li>
++     * </ul>
++     *
++     * <p>Nothing here is keyed on a document: the rule is "a paragraph that begins a page may not
++     * carry a space-before", and it is applied to every paragraph the writer put at the top of a
++     * page, in every document.
++     */
++    private static String pageTopBeforeArm(String xml) {
++        String mode = System.getProperty("p2w.pagetopbefore", "off");
++        if (!"zero".equals(mode) && !"box".equals(mode)) return xml;
++        java.util.regex.Matcher starts = java.util.regex.Pattern
++                .compile("<w:br\\s+w:type=\"page\"\\s*/>|<w:type\\s+w:val=\"nextPage\"\\s*/>")
++                .matcher(xml);
++        StringBuilder out = new StringBuilder(xml);
++        // Collect edits first, apply from the end so earlier offsets stay valid.
++        java.util.List<int[]> spans = new java.util.ArrayList<>();
++        while (starts.find()) {
++            int close = xml.indexOf("</w:p>", starts.end());
++            if (close < 0) break;
++            int p = indexOfParaStart(xml, close);
++            if (p < 0) continue;
++            int pprEnd = xml.indexOf("</w:pPr>", p);
++            int pEnd = xml.indexOf("</w:p>", p);
++            if (pprEnd < 0 || (pEnd >= 0 && pEnd < pprEnd)) continue;
++            spans.add(new int[]{p, pprEnd});
++        }
++        for (int i = spans.size() - 1; i >= 0; i--) {
++            int a = spans.get(i)[0], b = spans.get(i)[1];
++            String pPr = out.substring(a, b);
++            java.util.regex.Matcher bm = java.util.regex.Pattern
++                    .compile("w:before=\"([1-9]\\d*)\"").matcher(pPr);
++            if (!bm.find()) continue;
++            int before = Integer.parseInt(bm.group(1));
++            String repl = pPr.substring(0, bm.start()) + "w:before=\"0\"" + pPr.substring(bm.end());
++            if ("box".equals(mode)) {
++                // The gap becomes the box: before + line is the height the paragraph asked for,
++                // so a reader that honours exact lays it at the same total height as before.
++                java.util.regex.Matcher lm = java.util.regex.Pattern
++                        .compile("w:line=\"(\\d+)\"\\s+w:lineRule=\"exact\"").matcher(repl);
++                if (lm.find()) {
++                    int line = Integer.parseInt(lm.group(1));
++                    repl = repl.substring(0, lm.start()) + "w:line=\"" + (line + before)
++                            + "\" w:lineRule=\"exact\"" + repl.substring(lm.end());
++                }
++            }
++            out.replace(a, b, repl);
++        }
++        return out.toString();
++    }
++
++    /** The {@code <w:p} that starts the paragraph after position {@code from}, or -1. */
++    private static int indexOfParaStart(String xml, int from) {
++        int i = from;
++        while ((i = xml.indexOf("<w:p", i)) >= 0) {
++            char c = i + 4 < xml.length() ? xml.charAt(i + 4) : ' ';
++            if (c == ' ' || c == '>' || c == '/') return i;
++            i += 4;
++        }
++        return -1;
++    }
++
+     /**
+      * One page's blocks, in the order the page drew them.
+      *
+@@ -5458,7 +5549,7 @@ public final class DocxWriter {
+             tabs.append("<w:tab w:val=\"left\" w:pos=\"").append(posTw).append("\"/>");
+         }
+ 
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size);
++        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size, lineTw);
+         sb.append("<w:p><w:pPr>")
+                 // w:tabs comes first, before w:snapToGrid. CT_PPr defines a sequence and tabs
+                 // precedes snapToGrid in it; written last - which it was - every one of these
+@@ -5771,6 +5862,39 @@ public final class DocxWriter {
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }
+ 
++    /**
++     * The excess with the DECLARED BOX taken into account, because Google reads {@code w:line} as a
++     * MULTIPLE and not as a length.
++     *
++     * <p>{@link #googleLineExcessTw(float)} charges {@code 1.18 em - hairline} on every line whatever
++     * box the line was written with, and that is the same charge for a hairline line and for a line
++     * declared two lines tall. Google reads {@code w:line} as {@code L/240} of the face's own line
++     * height, so what it lays is {@code max((L/240) * r * size, 0.069 * size)} and what the writer
++     * charged is {@code (L/240) * size}; the excess is the difference, and it is a function of the
++     * box as much as of the size.
++     *
++     * <p>Measured 13 Dec against the store's own renders, which is why the constant form is
++     * refuted: {@code 54_two_column_body_full_width_header_footer} passes 42/42 in Google at
++     * {@code worst_dy} 2.5 pt while the constant form charges its page 5365 twips, and
++     * {@code 300_prescription_rx} carries a 477-twip box on a 26 pt run where the constant form
++     * charges 9.3 pt a line too little relative to its real growth of 82 pt. Under this form a
++     * hairline line at 11 pt is charged 3 twips and an auto line 40, where the constant form
++     * charges 246 for both.
++     *
++     * <p>The face ratio is still the substitute face's and still unknown, so {@link #GOOGLE_LINE_EM}
++     * is used for it exactly as before - what changes is the box, which the writer does know.
++     */
++    private static int googleLineExcessTw(float size, int lineTw) {
++        float em = Math.max(4f, size);
++        // In auto mode the declaration IS the reader's own line height, so what the writer charged
++        // for it is AUTO_LINE_EM em and not the declared box.
++        float declared = autoFlowLines() ? AUTO_LINE_EM * em : (Math.max(1, lineTw) / 240f) * em;
++        float units = Math.max(1, lineTw) / 240f;
++        float laid = Math.max(units * GOOGLE_LINE_EM * em, 0.069f * em);
++        if (autoFlowLines()) laid = Math.max(GOOGLE_LINE_EM * em, 0.069f * em);
++        return (int) Math.max(0L, Math.round((laid - declared) * TWIPS_PER_PT));
++    }
++
+     private static float hairlinePt(float size) {
+         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
+         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
+@@ -6389,7 +6513,7 @@ public final class DocxWriter {
+             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+         }
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
++        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size, lineTw);
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                 .append("<w:ind w:left=\"").append(pIndentTw)
