@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 01:54 → running IST · 1h 24m**
+**14 Dec 2026 · slot 01:54 → running IST · 1h 36m**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 20.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 20.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -52,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing moved because the only lead on this class that had a measured Google win behind it — the
 > `atLeast` reader-face-guard patch, which clears 6 Google refusals — turns out to move 47 percent of
 > the ink on `script-devanagari-heavy-08`, and the ink gate refuses it. The interesting part is not
@@ -83,7 +85,7 @@
 
 | | |
 |:--|:--|
-| Measured | **20.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **20.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -92,18 +94,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-01` | diagnose why fixer runs die early and the run window | 03:19 | - | - |
+| `pageB-04` | page-level mechanism of the 14/14/19 forms - refuted | 03:30 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 1h 24m |
+| Slot window | 01:54 → running · 1h 36m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 337 |
+| Tool beats | 347 |
 | Longest silence | **11.3 min** — from 02:05:26, after `corpus-slice: 50 of 205 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **25 min of 84 = 31%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **36 min of 96 = 38%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,7 +118,7 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **7 min** | `##` |
 | build - compiling the engine | **9 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 02m** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 

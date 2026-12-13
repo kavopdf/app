@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 01:54 → running IST · 1h 24m**
+**14 Dec 2026 · slot 01:54 → running IST · 1h 36m**
 
 
 ## Stage, and the two numbers that decide it
@@ -74,6 +74,31 @@ in its reason. One instrument attempt (the `p2w.py` retry fix), which landed.
 instrument, not a document. About 12 of its 87 minutes went to the unbounded retry loop before it was
 found.
 
+## The two agents
+
+Both ran inside the slot and both landed a finding.
+
+**Angle A — the run window and the claim leaks.** The 11 Dec finding that says `round.py` restamps a
+run's start on a re-claim is **refuted at HEAD as written**: the archive branch it cites is not at
+`round.py:833-868` (that is the staleness test inside `claim()`), `_run_record("start")` does not stamp
+`time.time()` at write time (`round.py:161` takes `ts`), and `_run_start` comes from the first stamp of
+the occupancy (`round.py:1136`, `_own_claim_first()` at `648-663`). A residual defect survives and a
+patch is on disk at `/scratch/input/round.py.patch`; it is not applied, because it was not measured in
+this slot and this run will not commit an unmeasured tool change to the thing that hands out slots.
+
+**Angle B — the three biggest refusals.** `041122-Account_Opening_Form`,
+`Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` are **+3 / +3 / +3 pages,
+not +5 / +5 / +9**: the store's page numbers are `pages_previous` and stale, and a fresh render gives
+12 / 12 / 13 against sources of 9 / 9 / 10. The mechanism is accumulated line-height drift, and (a) a
+displaced hard page break, (b) empty paragraphs and rows, (c) each anchored drawing forcing a page and
+(d) a footer space-before are each **refuted by a measurement** - deleting every empty paragraph and row
+leaves LibreOffice at 10/10/10, and inlining the 2,653 anchors gives 36 sheets, not 12. The drift is
+**about 0.3 pt per 0.05 pt line box**, one number that yields 12/12/13 with exactly three sections
+spilling, and the cheapest lever is to coalesce each page's 1 pt text layer into one paragraph with
+`<w:br/>` separators (157/152/193 boxes on one page each). Written up in
+`FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md`.
+That is the first page-level mechanism anyone has put a number on for these three.
+
 ## What remains
 
 Google **16 refused, 13 of the 228 scored pass every check**. LibreOffice **7 refused**. Pending 237 rows.
@@ -101,7 +126,7 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 20.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 20.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -128,6 +153,8 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 ### The run before this one said
 
+>
+>
 > Nothing moved because the only lead on this class that had a measured Google win behind it — the
 > `atLeast` reader-face-guard patch, which clears 6 Google refusals — turns out to move 47 percent of
 > the ink on `script-devanagari-heavy-08`, and the ink gate refuses it. The interesting part is not
@@ -159,7 +186,7 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 | | |
 |:--|:--|
-| Measured | **20.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **20.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -168,18 +195,21 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-01` | diagnose why fixer runs die early and the run window | 03:19 | - | - |
+| `pageB-04` | page-level mechanism of the 14/14/19 forms - refuted | 03:30 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 1h 24m |
+| Slot window | 01:54 → running · 1h 36m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 337 |
+| Tool beats | 347 |
 | Longest silence | **11.3 min** — from 02:05:26, after `corpus-slice: 50 of 205 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **25 min of 84 = 31%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **36 min of 96 = 38%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -189,7 +219,7 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **7 min** | `##` |
 | build - compiling the engine | **9 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 02m** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 13m** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
@@ -200,6 +230,39 @@ constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 | `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
 | `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+
+## The two agents
+
+Both ran inside the slot and both landed a finding.
+
+**Angle A — the run window and the claim leaks.** The 11 Dec finding that says `round.py` restamps a
+run's start on a re-claim is **refuted at HEAD as written**: the archive branch it cites is not at
+`round.py:833-868` (that is the staleness test inside `claim()`), `_run_record("start")` does not stamp
+`time.time()` at write time (`round.py:161` takes `ts`), and `_run_start` comes from the first stamp of
+the occupancy (`round.py:1136`, `_own_claim_first()` at `648-663`). A residual defect survives and a
+patch is on disk at `/scratch/input/round.py.patch`; it is not applied, because it was not measured in
+this slot and this run will not commit an unmeasured tool change to the thing that hands out slots.
+
+**Angle B — the three biggest refusals.** `041122-Account_Opening_Form`,
+`Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` are **+3 / +3 / +3 pages,
+not +5 / +5 / +9**: the store's page numbers are `pages_previous` and stale, and a fresh render gives
+12 / 12 / 13 against sources of 9 / 9 / 10. The mechanism is accumulated line-height drift, and (a) a
+displaced hard page break, (b) empty paragraphs and rows, (c) each anchored drawing forcing a page and
+(d) a footer space-before are each **refuted by a measurement** - deleting every empty paragraph and row
+leaves LibreOffice at 10/10/10, and inlining the 2,653 anchors gives 36 sheets, not 12. The drift is
+**about 0.3 pt per 0.05 pt line box**, one number that yields 12/12/13 with exactly three sections
+spilling, and the cheapest lever is to coalesce each page's 1 pt text layer into one paragraph with
+`<w:br/>` separators (157/152/193 boxes on one page each). Written up in
+`FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md`.
+That is the first page-level mechanism anyone has put a number on for these three.
+
+## What remains
+
+Google **16 refused, 13 of the 228 scored pass every check**. LibreOffice **7 refused**. Pending 237 rows.
+The next attempt on this class is to **scope the atLeast construct to the pages the engine's own model
+says overflow**, the way the landed `6fc88ecea` scoped the auto line box (`ctx.autoPage`,
+`googleLineExcessTw`; 121 of 244 carrying it, `share5` moved 0 of 243) - not a wider guard, not a moved
+constant. That is written into `HANDOFF.json`'s `next` field with these numbers.
 
 ## Next run
 
