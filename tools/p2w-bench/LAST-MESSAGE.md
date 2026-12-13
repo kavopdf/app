@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 21:20 → running IST · 32 min**
+**13 Dec 2026 · slot 21:20 → 22:16 IST · 56 min**
 
 
 ## Patches in hand, and rows closed
@@ -20,6 +20,9 @@ The attempt met all five conditions - a change that differed from HEAD, built, m
 after on all 244 documents, compared against HEAD, and a line saying why it failed - and it failed
 on the gate, not on the measurement. Every number, the mechanism and the three guards that were
 tried are in `FINDINGS/13DEC-COLUMN-BAND-CLAMP-FIXES-ONE-SPREADS-ONE-REFUSED-relay.md`.
+`attempt.py` would not write a ledger row for it: the row is not a name in
+`benchmarks/DEFECT-CLASSES.md` (the classifier only sees the LibreOffice leg, where that document
+is `none`/FIXED), and `00_page_count` is SKIPPED with 62 rows still in the queue.
 
 The slot was taken from a dead run, not a quiet one: its heartbeat was 59.2 min old against a 45
 min limit and `refs/heads/beacon-fixer` had last moved 68 min before this run started. Reason
@@ -45,7 +48,7 @@ recorded in `BLOCKERS.md`.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 14.5 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (34 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 15.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (35 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -84,17 +87,11 @@ recorded in `BLOCKERS.md`.
 > intervention: stripping every `w:cantSplit` from all four both-refused documents leaves every page
 > count unchanged. The next attempt must fix the double charge in `cellTw`, not the row height.
 
-### The run before this one said
-
->
-
-Accounts share 2% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **14.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **15.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -103,18 +100,21 @@ Accounts share 2% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_ppage-count band geometry: why four documents are refused on BOTH renderers-01` | completed | 21:53 | - | - |
+| `00_pverify the lineRule=atLeast patch with a reader-line-height guard-01` | partial | 22:16 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:20 → running · 32 min |
+| Slot window | 21:20 → 22:16 · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
-| Longest silence | **10.5 min** — from 21:20:42, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **26 min of 31 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 72 |
+| Longest silence | **13.2 min** — from 22:03:23, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **48 min of 56 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -122,10 +122,10 @@ Accounts share 2% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **9 min** | `#######` |
-| fix - diagnose and change the engine | **7 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| build - compiling the engine | **9 min** | `####` |
+| fix - diagnose and change the engine | **7 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `#############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 
