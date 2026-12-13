@@ -2494,6 +2494,35 @@
   "last_attempt": "2026-12-11T15:28Z",
   "state": "open"
  },
+ "page-count:59_landscape_mixed_portrait": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-14 03:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 24,
+    "outcome": "reverted",
+    "reason": "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute d",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "cb833d054",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute declaration (script-devanagari 1.69->47.62, kannada 8.47->50.81, telugu 3.67->42.70, bengali 2.84->40.34, malayalam 5.29->34.38), so the reader-face table does not gate the construct. The 6 Google wins it buys cost 81 LibreOffice ink moves; refused.",
+  "reasons": [
+   "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute declaration (script-devanagari 1.69->47.62, kannada 8.47->50.81, telugu 3.67->42.70, bengali 2.84->40.34, malayalam 5.29->34.38), so the reader-face table does not gate the construct. The 6 Google wins it buys cost 81 LibreOffice ink moves; refused."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:76_devanagari_table": {
   "attempts": 1,
   "history": [

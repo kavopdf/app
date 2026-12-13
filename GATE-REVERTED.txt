@@ -1,33 +1,49 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: c79d658a3 beacon: fixer beat at 21:41
-date:   2026-12-13T16:11Z
+commit: ec2130b48 beacon: fixer beat at 03:13
+date:   2026-12-13T21:43Z
 
-  engine fingerprint : f5a7e1194435fd32
+  engine fingerprint : 5ec01bfe0d08a78b
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on a8562a56bb5e7cb3, the tree is afee37a63a2661c5
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is afee37a63a2661c5 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is a8562a56bb5e7cb3 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.4 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: no document got worse, and no new one joined the debt
-  docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
+  google-leg : all 244 results carry the engine in the tree
+  docx: 82 REGRESSION(S)
+    392_statistical_console_output               1.61 -> 1.68   share@5 up 1.61 -> 1.68 vs the last commit
+    script-bengali-02                            2.84 -> 40.34   share@5 up 2.84 -> 40.34 vs the last commit
+    66_two_col_footnotes_bottom                  2.92 -> 3.09   share@5 up 2.92 -> 3.09 vs the last commit
+    purchase-order                               18.44 -> 29.14   share@5 up 18.44 -> 29.14 vs the last commit
+    policy-2col-spanning-section-heading         2.36 -> 2.39   share@5 up 2.36 -> 2.39 vs the last commit
+    340_bill_of_lading                           27.66 -> 32.26   share@5 up 27.66 -> 32.26 vs the last commit
+    marksheet-subject-left-marks-right           30.59 -> 38.27   share@5 up 30.59 -> 38.27 vs the last commit
+    payslip-label-left-amount-right              8.74 -> 15.75   share@5 up 8.74 -> 15.75 vs the last commit
+    gst-invoice-3line-items                      13.19 -> 16.52   share@5 up 13.19 -> 16.52 vs the last commit
+    23_timetable_grid_txtpos                     10.51 -> 13.47   share@5 up 10.51 -> 13.47 vs the last commit
   txt : no document worse than baseline
   debt ratchet: 161 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
-  debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
-  debt ratchet: 2 movement(s), every one justified in this commit - allowed
+  debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.72   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
+  debt: JUSTIFIED  330_cad_drawing_sheet              7.08 -> 9.50   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
+  debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 16.15   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
+  debt: JUSTIFIED  price-list-right-aligned-amounts   2.08 -> 12.38   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
+  debt: JUSTIFIED  script-devanagari-heavy-08         1.70 -> 47.62   JOINED   (page-count class: Google renders 2 pages for 1 - judged ther)
+  debt ratchet: 59 document(s) move the debt and are NOT justified in this commit
+    03_stamp_vertical_90deg                  DEEPENED 22.80 -> 22.94
+    06_rect_paid_stamp_red_transparent       DEEPENED 3.66 -> 3.67
+    07_stamp_over_table                      DEEPENED 4.05 -> 4.69
+    08_two_overlapping_stamps                DEEPENED 0.90 -> 1.21
+    10_stamp_as_image                        DEEPENED 15.76 -> 19.21
+    14_stamp_chars_positioned_td             DEEPENED 6.84 -> 7.83
+    23_timetable_grid_txtpos                 DEEPENED 10.51 -> 13.47
+    25_signature_block_underscores_txtpos    DEEPENED 2.05 -> 3.59
+    29_dot_leaders_txtpos                    JOINED   0.00 -> 2.72
+    314_tender_rfp_boq                       DEEPENED 2.37 -> 3.07
+    322_mutual_fund_factsheet                JOINED   0.00 -> 1.23
+    325_demat_holdings_statement             DEEPENED 0.55 -> 2.10
+    ... and 47 more
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
 
-  to a commit before fixing it, and re-stamp with --reason when the old number is
-  shown to be a measurement of another engine's output.
-  Prakashan_Print_Fidelity_Handbook: w:before-after-pagebreak 9 now, the mark has 8 for this document
-  newsletter-3col-header-footer: w:before-any 118 now, the mark has 117 for this document
+  google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
