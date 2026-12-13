@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 21:20
+# Fixer report - 2026-12-13 22:59
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 21:20 → 22:16 IST · 56 min**
+**13 Dec 2026 · slot 22:59 → running IST · 24 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 15.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (35 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 16.1 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (36 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -38,7 +38,17 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 23:16 | **reverted** | None/None | PREDICTOR ARM (googleLineExcessTw -> Google's documented hairline charge, r=1.277), built and measured both legs. This doc: LibreOffice page-1 bottom 686.8 -> 807.7 against a source 809.4 (was 122.6 p |
+
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > **STAGE A, and the one lever measured was refused by the gate, not by the measurement.**
 >
@@ -68,7 +78,7 @@
 
 | | |
 |:--|:--|
-| Measured | **15.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **16.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -77,21 +87,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_ppage-count band geometry: why four documents are refused on BOTH renderers-01` | completed | 21:53 | - | - |
-| `00_pverify the lineRule=atLeast patch with a reader-line-height guard-01` | partial | 22:16 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:20 → 22:16 · 56 min |
+| Slot window | 22:59 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
-| Longest silence | **13.2 min** — from 22:03:23, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **48 min of 56 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **11.8 min** — from 23:03:48, after `stage A: reading page-count decision tree` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **19 min of 22 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -99,17 +106,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **9 min** | `####` |
-| fix - diagnose and change the engine | **7 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `#############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `fixer released (forced)`
-- `relay: building engine + corpus`
+| setup - claim, housekeeping, reading the gate | **6 min** | `######` |
+| build - compiling the engine | **5 min** | `#####` |
+| fix - diagnose and change the engine | **11 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
