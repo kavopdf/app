@@ -17568,3 +17568,4 @@
 {"t": 1797194099.9131455, "ist": "02:04:59", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
 {"t": 1797194103.6309109, "ist": "02:05:03", "ev": "beat", "d": "corpus-slice: 10 of 169 converted"}
 {"t": 1797194114.1271856, "ist": "02:05:14", "ev": "beat", "d": "corpus-slice: 20 of 169 converted"}
+{"t": 1797194115.7617586, "ist": "02:05:15", "ev": "beat", "d": "corpus-slice: 40 of 205 converted"}
