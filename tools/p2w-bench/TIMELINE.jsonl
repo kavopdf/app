@@ -17087,3 +17087,4 @@
 {"t": 1797177042.841284, "ist": "21:20:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797177673.3970408, "ist": "21:31:13", "ev": "beat", "d": "relay: building engine + corpus"}
 {"t": 1797177735.8080409, "ist": "21:32:15", "ev": "beat", "d": "relay: rowband clamp built; converting corpus"}
+{"t": 1797177745.2192338, "ist": "21:32:25", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
