@@ -1093,6 +1093,55 @@ public final class DocxWriter {
     }
 
     /**
+     * Give up {@code wantTw} of the gap that PLACES the band drawn under a page's last table.
+     *
+     * <p>WHY THIS GAP AND NOT THE PAGE'S LAST ONE. On a page that ends in a table followed by a
+     * note or a signature band, the band's {@code w:before} is measured from the table's BOTTOM -
+     * and the table's bottom is the one position in the page the writer's flow sum does not know:
+     * the rows grow in the renderer by {@code cellGrowTw} and the model charges that growth
+     * nowhere. So the band is placed from a y that is too high by exactly the growth, the renderer
+     * puts it that much lower than the page drew it, and it lands off the sheet.
+     *
+     * <p>Measured 13 Dec on {@code 320_balance_sheet_statutory}: last body line 560.3 pt of 842,
+     * band drawn at 746.2, engine wrote {@code w:before="6847"} (342 pt) because its own sum put
+     * the last body line at 404 - the rows add {@code cellGrowTw} = 3507 twips (175 pt). Taking
+     * that 3507 out of the band's own gap answered ONE Google page, and LibreOffice, which clamps
+     * the gap rather than moving the paragraph, was already at one. Same shape and same result on
+     * {@code 341_shipping_manifest}, {@code 360_restaurant_menu} and
+     * {@code 390_wide_data_appendix}.
+     *
+     * <p>THE SUBJECT IS FIXED BY STRUCTURE, NOT BY SIZE. The first form of this arm took the
+     * LARGEST of the last three top-level gaps, and on {@code 25_signature_block_underscores_txtpos}
+     * and {@code 301_lab_report_panel} that is a gap INSIDE the signature band, not the gap that
+     * places it: both went from one Google page to two. The paragraph after the last
+     * {@code </w:tbl>} is the only one whose position is measured from the table bottom the model
+     * under-counts, so it is the only one this arm will touch.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT, like {@link #shaveLastBodyGap}: a gap that cannot hold the whole
+     * of {@code wantTw} is left exactly as it was written, and the caller falls back to the page's
+     * own foot gap.
+     *
+     * @return the twips actually given up, or 0 if there is no such gap or it cannot pay.
+     */
+    private static int shaveGapAfterLastTable(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        int tblEnd = pg.lastIndexOf("</w:tbl>");
+        if (tblEnd < 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        m.region(tblEnd, pg.length());
+        if (!m.find()) return 0;
+        int at = m.start(1);
+        int val = Integer.parseInt(m.group(1));
+        // ONLY A BAND-SCALE GAP, and only one that is a paragraph rather than a cell's own gap: a
+        // w:before inside the table is a row's content and shaving it collapses the row.
+        if (val < FOOTER_SHAVE_MIN_TW || val < wantTw) return 0;
+        if (tableDepthAt(pg, at) > 0) return 0;
+        pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
+        return wantTw;
+    }
+
+    /**
      * Give up {@code wantTw} of the LAST BODY gap on a page - the gap above the last paragraph that
      * is not the page's final one.
      *
@@ -2226,7 +2275,11 @@ public final class DocxWriter {
                 int cellGrowTw = ctx.cellGrowTw;
                 int gaveTw = 0;
                 if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
-                    gaveTw = shaveLastGap(pg, cellGrowTw);
+                    // THE BAND UNDER A TABLE IS PLACED FROM THE TABLE'S BOTTOM, WHICH IS THE ONE Y
+                    // THE MODEL UNDER-COUNTS. It pays first, and in full or not at all; a page
+                    // with no such band falls through to the foot's own gap exactly as before.
+                    gaveTw = shaveGapAfterLastTable(pg, cellGrowTw);
+                    if (gaveTw == 0) gaveTw = shaveLastGap(pg, cellGrowTw);
                     if (gaveTw < cellGrowTw) {
                         // THE PAGE CAN END IN A TABLE, AND THEN THE FOOT'S GAP IS NOT A w:before
                         // THE LAST-PARAGRAPH RULE CAN SEE - it is the w:trHeight of the row the
