@@ -4,13 +4,13 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797139545.0341847
+    "agents_for_claim": 1797143664.692286
   },
   "fixer_doing": "STAGE A: probing page-count refusals, LO Indic pitch +37pt measured",
   "fixer_doing_since": 1797139776.1122894,
   "fixer_engine_at_claim": "cb833d054",
   "fixer_last_beat": 1797139776.1122901,
-  "fixer_started": 1797139545.0341847,
+  "fixer_started": 1797143664.692286,
   "history": [
     {
       "at": "2026-12-04 22:08",
