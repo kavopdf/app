@@ -119,3 +119,32 @@ left truncated by a conversion killed at the 300 s call limit, and one of them w
 loop. They were re-converted (`ConvertAll`, `rc=0`, 8386 / 18105 / 8558 bytes, valid zips) and the
 measurement then ran. The unbounded retry is a tool defect, not a corpus defect, and it is fixed in
 this run's commit.
+
+## The scoping the next run must do, and the structural obstacle this run found in the code
+
+The arm scopes with `atLeastInScope()` = `SOURCE_PAGES <= 2`. That is a **document**-level scope
+true of most of the corpus, which is why 81 documents move. The scope that matters is **page**-level:
+fire only on a page the engine's own model says overflows the sheet.
+
+That model exists at HEAD and the arm does not use it. `DocxWriter.java:2216-2231` decides it:
+
+```java
+if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0
+        && writtenTw + googleExtraTwSeen + cellUnpaidTw > pageBudgetTw) {
+    autoRewrote = true; ... ctx.autoPage = true; ...
+```
+
+So the page the model calls over is rewritten with `ctx.autoPage = true` — and **that page can never
+reach the atLeast declaration**, because the declaration sits inside `if (!auto)` at
+`DocxWriter.java:spacing()` and every caller passes `auto = autoFlowLines() || ctx.autoPage`
+(`DocxWriter.java:5468`, `:6394`). On an `autoPage` page the atLeast branch is unreachable by
+construction; the page takes the existing `lineRule="auto"` path instead.
+
+**Consequence for the next run: "put the construct behind the overflow test" is not a predicate
+change.** It means moving the atLeast declaration **into the auto path** — either emitting the drawn
+pitch as `lineRule="atLeast"` where `ctx.autoPage` is true, instead of the 1.18-em auto box, or
+letting the `autoPage` rewrite select it. That is an engine change inside the landed construct's own
+code path, so it must be measured against the same control table (which is free — see above), and the
+prediction to falsify first is cheap and does not need Drive: **count how many of the 244
+`document.xml` differ from HEAD**. The arm as patched changes most of them; a page-scoped construct
+should change roughly the pages the model rewrites, and that census costs one conversion.
