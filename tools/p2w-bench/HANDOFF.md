@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:22` attempt 1 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `16:52` attempt 2 on page-count:price-list-right-aligned-amounts -> reverted (0/244 moved)
 - `16:54` agent deployed: page-count / A - reconstruct the reverted one-sheet auto arm's exact engine diff and the tight-pi
 - `16:54` agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:32` attempt 5 on page-count:041122-Account_Opening_Form -> reverted (0/30 moved)
 - `12:38` attempt 3 on page-count:401_trifold_brochure -> reverted (0/2 moved)
 - `12:42` attempt 1 on page-count:330_cad_drawing_sheet -> reverted (0/1 moved)
+- `12:45` attempt 3 on page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved)
 
 ## Where the rest of the state lives
 

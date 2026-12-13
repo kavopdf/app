@@ -2124,6 +2124,38 @@
   "status": "OPEN",
   "why": "reached 5 attempts without closing"
  },
+ "page-count:330_cad_drawing_sheet": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-13 12:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure ST",
+    "total": 1
+   }
+  ],
+  "last": null,
+  "last_engine": "cb833d054",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 1,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
+  "reasons": [
+   "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:341_shipping_manifest": {
   "attempts": 2,
   "first_seen": null,
