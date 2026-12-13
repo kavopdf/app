@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 21:20 |
-| ended | still running |
-| how it ended | - |
+| ended | 22:16 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| runcA-01 | runc | A | why a fixer run's clock restarts and why claims never release | 00:13 | done | running |  |
-| pageA-01 | pagec | A | the page-delta table and the budget arithmetic behind 23 Google refusa | 00:13 | done | running |  |
 | desiA-01 | design | A | is a Google line break a table row boundary or a paragraph boundary -  | 02:20 | 22:44 | running |  |
 | desiB-01 | design | B | same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538 | 02:20 | 22:44 | running |  |
 | ExplA-01 | Explore | A | inventory of the 23 Google page-count refusals from the store and the  | 03:31 | 02:20 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | plusA-01 | plus-three | A | byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 p | 13:38 | 14:05 | running |  |
 | pageA-05 | page-count:300_prescription_rx | A | byte-level census of all 16 Google-refused documents: what each body c | 16:50 | 16:31 | running |  |
 | pageB-03 | page-count:300_prescription_rx | B | Drive render of all 16 refused documents through gpage.py to confirm t | 16:50 | 16:37 | running |  |
+| 00_ppage-count band geometry: why four documents are refused on BOTH renderers-01 | 00_page_count | page-count band geometry: why four documents are refused on BOTH renderers | completed | 21:53 | 21:26 | running |  |
+| 00_pverify the lineRule=atLeast patch with a reader-line-height guard-01 | 00_page_count | verify the lineRule=atLeast patch with a reader-line-height guard | partial | 22:16 | 21:59 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:05` attempt 30 on 00_page_count -> reverted (0/20 moved)
-- `06:08` agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - 
 - `06:09` agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one
 - `06:09` agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement
 - `06:19` attempt 31 on 00_page_count -> kept (4/20 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:57` attempt 5 on page-count:300_prescription_rx -> reverted
 - `16:57` attempt 3 on page-count:newsletter-3col-header-footer -> reverted
 - `17:04` attempt 4 on page-count:newsletter-3col-header-footer -> reverted
+- `21:53` agent deployed: 00_page_count / page-count band geometry: why four documents are refused on BOTH renderers - completed
+- `22:16` agent deployed: 00_page_count / verify the lineRule=atLeast patch with a reader-line-height guard - partial
 
 ## Where the rest of the state lives
 

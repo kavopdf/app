@@ -1,13 +1,16 @@
 {
  "started_ts": 1797177012.7891383,
  "started": "21:20",
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1797180416.5919442,
+ "ended": "22:16",
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "agents": [
+  "00_ppage-count band geometry: why four documents are refused on BOTH renderers-01",
+  "00_pverify the lineRule=atLeast patch with a reader-line-height guard-01"
+ ],
  "obstacles_cleared": 0,
  "needs_human": 0
 }

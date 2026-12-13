@@ -1223,3 +1223,7 @@
 {"_list": "notes", "_entry": {"at": "06:12", "text": "agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87"}}
 {"_list": "notes", "_entry": {"at": "06:39", "text": "attempt 18 on 00_page_count -> reverted (1/244 moved)"}}
 {"_list": "notes", "_entry": {"at": "06:40", "text": "agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag"}}
+{"_list": "notes", "_entry": {"at": "06:40", "text": "agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87"}}
+{"_list": "agents", "_entry": {"id": "runcA-01", "class": "runc", "angle": "A", "question": "why a fixer run's clock restarts and why claims never release", "expected": "done", "deployed": "00:13", "status": "running", "finding": "", "deployed_at": "2026-12-12T00:13"}}
+{"_list": "notes", "_entry": {"at": "13:52", "text": "attempt 2 on 360_restaurant_menu -> lead (1/244 moved)"}}
+{"_list": "agents", "_entry": {"id": "pageA-01", "class": "pagec", "angle": "A", "question": "the page-delta table and the budget arithmetic behind 23 Google refusals", "expected": "done", "deployed": "00:13", "status": "running", "finding": "", "deployed_at": "2026-12-12T00:13"}}
