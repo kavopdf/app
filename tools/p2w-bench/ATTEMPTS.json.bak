@@ -1,32 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 31,
+  "attempts": 33,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 01:53",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "stage A: the stamp after the foot line is body text \u2014 Google refusals 23 -> 0 on the 37 to"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the",
-    "total": 244
-   },
-   {
-    "at": "2026-12-11 03:09",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "stage A: the stamp after the foot line is body text \u2014 Google refusals 23 -> 0 on the 37 to"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "Two arms on 300_prescription_rx, both measured through Drive, both left Google at 2 pages: (a) shaveLastGap skips a zero w:before, so FOOTERGAP fires but picks the nearest non-zero gap (31 tw) instead",
-    "total": 244
-   },
    {
     "at": "2026-12-11 03:54",
     "changed": {
@@ -239,6 +215,30 @@
     "outcome": "kept",
     "reason": "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56b",
     "total": 20
+   },
+   {
+    "at": "2026-12-13 10:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (",
+    "total": 16
+   },
+   {
+    "at": "2026-12-13 10:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.",
+    "total": 16
    }
   ],
   "last": null,
@@ -246,7 +246,7 @@
   "last_engine": "cb833d054",
   "last_moved": 4,
   "last_moved_from": "google",
-  "last_total": 20,
+  "last_total": 16,
   "outcomes": [
    "kept",
    "error",
@@ -277,10 +277,12 @@
    "kept",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted",
+   "reverted"
   ],
   "pending_moved": 1,
-  "reason": "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054.",
+  "reason": "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -311,7 +313,9 @@
    "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
    "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (",
    "six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanagari-heavy-08 share5 1.69->93.31. See FINDINGS/THE-ONE-SHEET-AUTO-CELL-BOX-CLEARS-8-AND-COSTS-300-AND-NO-SCOPE-SEPARATES-THEM-13DEC-relay.md",
-   "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054."
+   "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054.",
+   "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (price-list-right, price-list-2col-dense, bus-timetable, 363 all 2->1). REFUSED by regress.py --check: 14 LibreOffice documents worse, worst mutual-fund-statement +15.30. Cause measured: LO lays r*size (187 tw at sz=16, r=1.169) where the arm's 1.18em is 189, so every row shrinks 2 tw and the ink drifts up. Next: probe-cellbox.py to read r per face, then before'=before+line-r*size. Patch kept.",
+   "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -1886,7 +1890,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -1902,10 +1906,36 @@
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
     "reason": "Auto line box on all 23 Google refusals: this one goes 12 -> 14 pages under -Dp2w.lineRule=auto, 15 under autoflow, and 14 again at autoEm=1.28. Refuted: it is the multi-sheet documents that the construct displaces, and the export shows page 1 filled to 463pt of 842 then two EMPTY sheets - a hard break landing wrong, not a height overrun."
+   },
+   {
+    "at": "2026-12-13 12:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->",
+    "total": 30
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T21:53Z",
-  "state": "open"
+  "last_engine": "cb833d054",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 30,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
+  "reasons": [
+   "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer."
+  ],
+  "skipped_at": "13 Dec 12:32",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:07_stamp_over_table": {
   "attempts": 6,
@@ -1945,7 +1975,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 5,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -1992,10 +2022,20 @@
     "at": "2026-12-12 09:58",
     "outcome": "reverted",
     "reason": "REWRITE RESERVE = the page's own googleExtraTwSeen paid by shaveToFit on pages the rewrite already fired. VERIFIED ON GOOGLE via a real Drive round trip: 300_prescription_rx 2 pages -> 1 (page 1 ends "
+   },
+   {
+    "at": "2026-12-13 11:27",
+    "outcome": "reverted",
+    "reason": "GXFLOOR CHARGE (reverted): googleLineExcessTw = max(0, 0.069*size - hairline) instead of (1.18*size - hairline). 125 of 244 document.xml change; all rendered with soffice and scored with p2w.py::measu"
+   },
+   {
+    "at": "2026-12-13 11:56",
+    "outcome": "reverted",
+    "reason": "BOX-DEPENDENT LINE CHARGE (reverted): charge = max(0, max((L/240)*1.18*size, 0.069*size) - (L/240)*size)*20 per flow line, L = the declared w:line - Google reads w:line as a multiple of the face's lin"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T04:28Z",
+  "last_attempt": "2026-12-13T06:26Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted",
@@ -2006,10 +2046,11 @@
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
-   "Built the one-sheet scope of the auto line box (ONE_SHEET_AUTO set from result.pages.size()==1; autoFlowLines/autoCellBoxes OR it in). Scope verified on the bytes: 041122 (9 source pages) carries 349 auto paragraphs on HEAD and 349 on the arm - no leak; 320 7->86, payslip 0->91, 341 4->304. LO leg measured on all 23 Google refusals, HEAD vs arm, soffice page counts: 22 identical, THIS document 1->2. Google side is the 02:55 Drive measurement of the same construct: 10 of 23 cleared. So the trade is Google 23->13 and LO 7->8, i.e. this document is made worse and the arm cannot land. 300 is one page in LO only because its cells carry a hairline exact box (w:line=10), so the auto box reveals a real overflow - the next arm is 300's own overflow, not another construct. Patch: PATCHES/12DEC-ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-COSTS-300-IN-LO.patch (applies clean), branch fixer/one-sheet-auto-12dec. FINDINGS/ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-AND-COSTS-300-IN-LO-12DEC-fixer.md"
+   "Built the one-sheet scope of the auto line box (ONE_SHEET_AUTO set from result.pages.size()==1; autoFlowLines/autoCellBoxes OR it in). Scope verified on the bytes: 041122 (9 source pages) carries 349 auto paragraphs on HEAD and 349 on the arm - no leak; 320 7->86, payslip 0->91, 341 4->304. LO leg measured on all 23 Google refusals, HEAD vs arm, soffice page counts: 22 identical, THIS document 1->2. Google side is the 02:55 Drive measurement of the same construct: 10 of 23 cleared. So the trade is Google 23->13 and LO 7->8, i.e. this document is made worse and the arm cannot land. 300 is one page in LO only because its cells carry a hairline exact box (w:line=10), so the auto box reveals a real overflow - the next arm is 300's own overflow, not another construct. Patch: PATCHES/12DEC-ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-COSTS-300-IN-LO.patch (applies clean), branch fixer/one-sheet-auto-12dec. FINDINGS/ONE-SHEET-AUTO-CLEARS-10-GOOGLE-REFUSALS-AND-COSTS-300-IN-LO-12DEC-fixer.md",
+   "CORRECTION, same run, measured on a real Google export (probe-docx.sh, floor build): 300_prescription_rx page 1 ends at 836.4pt with the two-line disclaimer on sheet 2, so the page is over by ~24pt (480 twips) and PINPAY shaved 4110 - 8.6x the debt, not 16x. Google's growth on the page is 82.3pt (body ends 428.2 in Google vs 345.9 in LibreOffice, 310.9 in the source) against the model's 137.6pt charge: 1.7x too big here and ~100x too big on 54_two_column. The charge is not one number."
   ],
-  "state": "skipped",
-  "why": "reached 5 attempts without closing"
+  "reset_at": "2026-12-13T05:37Z",
+  "state": "open"
  },
  "page-count:320_balance_sheet_statutory": {
   "attempts": 5,
@@ -2170,7 +2211,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2200,22 +2241,38 @@
     "outcome": "lead",
     "reason": "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either render",
     "total": 244
+   },
+   {
+    "at": "2026-12-13 07:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 2,
+    "outcome": "reverted",
+    "reason": "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --c",
+    "total": 244
    }
   ],
   "last": null,
   "last_attempt": "2026-12-12T15:35Z",
-  "last_engine": "5093a3f7c",
+  "last_engine": "cb833d054",
   "last_moved": 2,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
+  "reason": "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md",
   "reasons": [
-   "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md"
+   "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
+   "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md"
   ],
-  "state": "open"
+  "skipped_at": "13 Dec 07:43",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:370_offer_letter": {
   "attempts": 2,

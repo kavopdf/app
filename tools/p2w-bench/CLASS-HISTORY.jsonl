@@ -594,3 +594,4 @@
 {"at": "2026-12-13 07:43", "attempt": 5, "class": "page-count:363_warranty_card", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-13 10:11", "attempt": 32, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-13 10:38", "attempt": 33, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-13 12:37", "attempt": 3, "class": "page-count:401_trifold_brochure", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

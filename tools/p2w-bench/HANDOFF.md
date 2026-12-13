@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `11:23` attempt 2 on page-count:77_arabic_rtl_document -> kept (1/244 moved)
 - `12:19` attempt 3 on page-count:320_balance_sheet_statutory -> lead
 - `14:22` attempt 1 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `16:52` attempt 2 on page-count:price-list-right-aligned-amounts -> reverted (0/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:39` agent deployed: explore / A - which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with 
 - `10:39` agent deployed: general-purpose / B - a verified patch to round.py so a run's clock is its own claim and a dead claim 
 - `12:32` attempt 5 on page-count:041122-Account_Opening_Form -> reverted (0/30 moved)
+- `12:38` attempt 3 on page-count:401_trifold_brochure -> reverted (0/2 moved)
 
 ## Where the rest of the state lives
 
