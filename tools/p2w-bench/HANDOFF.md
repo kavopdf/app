@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:15 |
-| ended | still running |
-| how it ended | - |
+| ended | 06:09 |
+| how it ended | relay: six arms measured, none landed, slot released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,9 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| fielA-01 | field | A | does gating readAnnotationAppearances on a text widget's non-empty /V  | 05:38 | 05:22 | landed | FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md |
-| 01_sA-01 | 01_stamp_rotated_15deg_upright | A | census of the 121 refusals: 108 are one drawing on one surplus sheet | 23:36 | 22:58 | landed | FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md |
-| 01_sB-01 | 01_stamp_rotated_15deg_upright | B | ranked lever list for the extra-sheet class, with the refuted arms | 23:36 | 22:58 | running |  |
 | pagemixed-font page overflow-01 | page-count:30_mixed | mixed-font page overflow | why 30_mixed draws 2 pages in Google and the scoped auto line box that | 12:38 | 11:58 | running |  |
 | --ro-01 | --role |  |  | 16:46 |  | running |  |
 | Explcompleted-01 | Explore | completed | what distinguishes the 57 page-count refusals: all are OVER, 54 by exa | 17:37 | 17:24 | running |  |
@@ -60,15 +57,15 @@ unfinished work, not as a result.
 | pageA-02 | page-count | A | reconstruct the reverted one-sheet auto arm's exact engine diff and th | 16:54 | 16:22 | running |  |
 | pageA-03 | page-count | A | what exactly is the rewrite-abandon guard's condition and what makes i | 03:18 | the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers | running |  |
 | pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | running |  |
+| row--01 | row-height spec: trHeight is written before the cells; buffer one row |  |  | 06:08 |  | running |  |
+| pageA-04 | page-count | A | row-height spec: trHeight is written before the cells that decide it;  | 06:09 | 06:15 | running |  |
+| pageB-02 | page-count | B | next-run decision tree with the stop/go line for each cheap measuremen | 06:09 | 06:16 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:20` agent deployed: design / A - is a Google line break a table row boundary or a paragraph boundary - byte-read 
-- `02:20` agent deployed: design / B - same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538-4544, w:p
-- `03:31` agent deployed: Explore / A - inventory of the 23 Google page-count refusals from the store and the built docx
 - `03:31` agent deployed: general-purpose / A - why Google breaks early on 341, 330, 401 - XML and export analysis
 - `04:07` attempt 1 on page-count:341_shipping_manifest -> reverted
 - `04:08` attempt 2 on page-count:payslip-label-left-amount-right -> reverted
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:18` agent deployed: page-count / A - what exactly is the rewrite-abandon guard's condition and what makes it read the
 - `03:18` agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t
 - `06:05` attempt 30 on 00_page_count -> reverted (0/20 moved)
+- `06:08` agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - 
+- `06:09` agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one
+- `06:09` agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement
 
 ## Where the rest of the state lives
 

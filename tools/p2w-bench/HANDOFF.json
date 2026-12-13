@@ -1,41 +1,6 @@
 {
  "agents": [
   {
-   "id": "fielA-01",
-   "class": "field",
-   "angle": "A",
-   "question": "does gating readAnnotationAppearances on a text widget's non-empty /V place the answer at its /Rect instead of the page top-left",
-   "expected": "05:22",
-   "deployed": "05:38",
-   "status": "landed",
-   "finding": "FINDINGS/09DEC-FORM-VALUE-WORDS-PLACE-THE-ANSWER-2-DOCS-CLEAN-ON-LO-THE-MARK-REFUSES-IT-fixer.md",
-   "deployed_at": "2026-12-09T05:38",
-   "landed_at": "2026-12-09T05:38"
-  },
-  {
-   "id": "01_sA-01",
-   "class": "01_stamp_rotated_15deg_upright",
-   "angle": "A",
-   "question": "census of the 121 refusals: 108 are one drawing on one surplus sheet",
-   "expected": "22:58",
-   "deployed": "23:36",
-   "status": "landed",
-   "finding": "FINDINGS/09DEC-THE-LADDER-SQUEEZED-THE-LAYOUT-THE-PAGE-HAD-JUST-REFUSED-fixer.md",
-   "deployed_at": "2026-12-09T23:36",
-   "landed_at": "2026-12-09T23:36"
-  },
-  {
-   "id": "01_sB-01",
-   "class": "01_stamp_rotated_15deg_upright",
-   "angle": "B",
-   "question": "ranked lever list for the extra-sheet class, with the refuted arms",
-   "expected": "22:58",
-   "deployed": "23:36",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-09T23:36"
-  },
-  {
    "id": "pagemixed-font page overflow-01",
    "class": "page-count:30_mixed",
    "angle": "mixed-font page overflow",
@@ -265,15 +230,43 @@
    "status": "running",
    "finding": "",
    "deployed_at": "2026-12-13T03:18"
+  },
+  {
+   "id": "row--01",
+   "class": "row-height spec: trHeight is written before the cells; buffer one row",
+   "angle": "",
+   "question": "",
+   "expected": "",
+   "deployed": "06:08",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T06:08"
+  },
+  {
+   "id": "pageA-04",
+   "class": "page-count",
+   "angle": "A",
+   "question": "row-height spec: trHeight is written before the cells that decide it; buffer one row",
+   "expected": "06:15",
+   "deployed": "06:09",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T06:09"
+  },
+  {
+   "id": "pageB-02",
+   "class": "page-count",
+   "angle": "B",
+   "question": "next-run decision tree with the stop/go line for each cheap measurement",
+   "expected": "06:16",
+   "deployed": "06:09",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-13T06:09"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
  "history": [
-  {
-   "at": "13:00",
-   "how": "forced",
-   "plan": ""
-  },
   {
    "at": "15:44",
    "how": "forced",
@@ -368,23 +361,16 @@
    "at": "05:15",
    "how": "forced",
    "plan": ""
+  },
+  {
+   "at": "06:09",
+   "how": "relay: six arms measured, none landed, slot released",
+   "plan": ""
   }
  ],
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 244 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.",
  "next_class": "",
  "notes": [
-  {
-   "at": "12:38",
-   "text": "agent deployed: page-count:30_mixed / pitch rung + refusal census - which of the 60 refused can the >10-row rung gate even touch, and the exact narr"
-  },
-  {
-   "at": "12:38",
-   "text": "agent deployed: page-count:30_mixed / mixed-font page overflow - why 30_mixed draws 2 pages in Google and the scoped auto line box that closes it"
-  },
-  {
-   "at": "13:14",
-   "text": "attempt 1 on 07_stamp_over_table -> reverted"
-  },
   {
    "at": "16:45",
    "text": "attempt 6 on 00_page_count -> reverted (4/6 moved)"
@@ -612,13 +598,25 @@
   {
    "at": "06:05",
    "text": "attempt 30 on 00_page_count -> reverted (0/20 moved)"
+  },
+  {
+   "at": "06:08",
+   "text": "agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - "
+  },
+  {
+   "at": "06:09",
+   "text": "agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one"
+  },
+  {
+   "at": "06:09",
+   "text": "agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement"
   }
  ],
  "plan": "",
  "run": {
   "started": "05:15",
-  "ended": null,
-  "ended_how": null
+  "ended": "06:09",
+  "ended_how": "relay: six arms measured, none landed, slot released"
  },
  "needs_human": [
   {

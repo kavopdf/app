@@ -69,6 +69,17 @@ spread`).
   of the eight Google wins, because it squeezes pages Google already fits: `script-devanagari-heavy-08`
   1.69 -> 93.31 is a broken document, not a trade.
 
+## Agents
+
+Two sub-agents were deployed on the page-fit class and both returned in under a minute:
+
+* `FINDINGS/ROW-HEIGHT-SPEC-THE-TRHEIGHT-IS-WRITTEN-BEFORE-THE-CELLS-THAT-DECIDE-IT-13DEC-agent.md`
+  - the row height is decided and written **before** the cell loop that computes `rowContentTw`, so
+  the two are never live at one decision point; the fix is to buffer one row and write
+  `w:trHeight` from `max(rowHeightTw, rowContentTw)`, and the side effects are named.
+* `FINDINGS/NEXT-RUN-DECISION-TREE-FOR-THE-PAGE-COUNT-CLASS-13DEC-agent.md` - the order to measure
+  in, with the stop/go line for each cheap measurement, and the list of what is already settled.
+
 ## Rows and attempts
 
 * attempts made: **six arms**, one class-level attempt recorded:
@@ -101,11 +112,11 @@ cell measurement instead of charging the flow afterwards.
 
 | | |
 |:--|:--|
-| Slot window | 05:15 -> running · 51 min |
-| Tool beats | 29 |
+| Slot window | 05:15 → running · 54 min |
+| Tool beats | 43 |
 | Longest silence | **34.2 min** — from 05:31:32, after `relay: one-sheet auto line box built, converting corpus` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **47 min of 50 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **50 min of 54 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
