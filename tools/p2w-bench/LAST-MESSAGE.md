@@ -2,7 +2,7 @@
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 20:00 → running IST · 28 min**
+**13 Dec 2026 · slot 20:00 → running IST · 55 min**
 
 
 ## Clean count
@@ -24,7 +24,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 13.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (33 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 13.6 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (34 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -41,11 +41,14 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **13.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **13.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -60,7 +63,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:00 → running · 28 min |
+| Slot window | 20:00 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 21 |
 | Longest silence | **10.3 min** — from 20:17:27, after `box-charge arm built+converted: LO refusals 7->3, 0 broken; running re` |
@@ -160,3 +163,30 @@ why the LO number above is the second reading, not the first.
 
 Engine reverted to HEAD, corpus reconverted and stamped `a8562a56bb5e7cb3`,
 `benchmarks/gverify-lo/` reverted to its committed rows. Nothing left half-built.
+
+### Update, same run: the one refusal is cured
+
+A second agent took this finding's own follow-up and it worked. `pageTopBeforeArm(xml)`, called
+beside `foldTopGapIntoMargin`: scan every hard break and every next-page section break, take the
+paragraph that begins the page, and if it carries `w:before="N"` act on it — no document name, no
+threshold, no scope key. Saved as
+`PATCHES/13DEC-BOXCHARGE-PLUS-PAGETOPBEFORE-CURES-THE-REFUSAL-UNSCORED.patch`.
+
+| variant | LO refusals | fixed | broken | `regress.py --check` |
+|---|---:|---|---:|---|
+| HEAD `a8562a56bb5e7cb3` | **7** | — | — | baseline |
+| box-charge patch alone | **3** | 4 | **0** | REFUSED — `12_stamp_across_page_break: w:before-after-pagebreak 1 now, the mark has 0` |
+| box-charge + `pagetopbefore=zero` | **3** | same 4 | **0** | REFUSED — unmeasured engine `92fd5576b8884df9` |
+| box-charge + `pagetopbefore=box` | **3** | same 4 | **0** | REFUSED — unmeasured engine `5d89a8d63791f07a`, google-safe leg **passes** |
+
+The named refusal disappears under both modes, all four fixes survive, nothing breaks on the
+page-count leg, and `zero` and `box` are page-for-page identical. What still blocks the landing is
+evidence, not a defect: with the construct refusal cured, `--check` falls through to its
+unmeasured-engine leg — `RANKING.csv` and `RANKING-TXT.csv` were not scored on these engines, and
+45 of 243 documents were scored before the agent's budget ran out. The gate is BLIND, not failing.
+
+The next run applies that patch, takes `box` (height-preserving by construction, and page-for-page
+identical to `zero`), and finishes the scoring sequence the gate names: `score-slice.py` until DONE,
+`rank.py`, `regress.py --stamp --only docx`, `--check`. The Google leg for this arm is unmeasured;
+it needs a release tag, `grefresh.py` with `names=`, and about 20 minutes for the 16 refused
+documents.
