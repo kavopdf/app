@@ -1,0 +1,62 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 193ea1010..faf27adef 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -5458,7 +5458,7 @@ public final class DocxWriter {
+             tabs.append("<w:tab w:val=\"left\" w:pos=\"").append(posTw).append("\"/>");
+         }
+ 
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size);
++        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size, lineTw);
+         sb.append("<w:p><w:pPr>")
+                 // w:tabs comes first, before w:snapToGrid. CT_PPr defines a sequence and tabs
+                 // precedes snapToGrid in it; written last - which it was - every one of these
+@@ -5771,6 +5771,39 @@ public final class DocxWriter {
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }
+ 
++    /**
++     * The excess with the DECLARED BOX taken into account, because Google reads {@code w:line} as a
++     * MULTIPLE and not as a length.
++     *
++     * <p>{@link #googleLineExcessTw(float)} charges {@code 1.18 em - hairline} on every line whatever
++     * box the line was written with, and that is the same charge for a hairline line and for a line
++     * declared two lines tall. Google reads {@code w:line} as {@code L/240} of the face's own line
++     * height, so what it lays is {@code max((L/240) * r * size, 0.069 * size)} and what the writer
++     * charged is {@code (L/240) * size}; the excess is the difference, and it is a function of the
++     * box as much as of the size.
++     *
++     * <p>Measured 13 Dec against the store's own renders, which is why the constant form is
++     * refuted: {@code 54_two_column_body_full_width_header_footer} passes 42/42 in Google at
++     * {@code worst_dy} 2.5 pt while the constant form charges its page 5365 twips, and
++     * {@code 300_prescription_rx} carries a 477-twip box on a 26 pt run where the constant form
++     * charges 9.3 pt a line too little relative to its real growth of 82 pt. Under this form a
++     * hairline line at 11 pt is charged 3 twips and an auto line 40, where the constant form
++     * charges 246 for both.
++     *
++     * <p>The face ratio is still the substitute face's and still unknown, so {@link #GOOGLE_LINE_EM}
++     * is used for it exactly as before - what changes is the box, which the writer does know.
++     */
++    private static int googleLineExcessTw(float size, int lineTw) {
++        float em = Math.max(4f, size);
++        // In auto mode the declaration IS the reader's own line height, so what the writer charged
++        // for it is AUTO_LINE_EM em and not the declared box.
++        float declared = autoFlowLines() ? AUTO_LINE_EM * em : (Math.max(1, lineTw) / 240f) * em;
++        float units = Math.max(1, lineTw) / 240f;
++        float laid = Math.max(units * GOOGLE_LINE_EM * em, 0.069f * em);
++        if (autoFlowLines()) laid = Math.max(GOOGLE_LINE_EM * em, 0.069f * em);
++        return (int) Math.max(0L, Math.round((laid - declared) * TWIPS_PER_PT));
++    }
++
+     private static float hairlinePt(float size) {
+         // Google's floor is 0.069 em of the RUN, so the box only lands inside it while
+         // 0.069 * size twips-of-points is below 16.56 / r twips - 12.97 twips for the widest
+@@ -6389,7 +6422,7 @@ public final class DocxWriter {
+             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+         }
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
++        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size, lineTw);
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                 .append("<w:ind w:left=\"").append(pIndentTw)

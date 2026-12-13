@@ -1949,7 +1949,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2001,10 +2001,15 @@
     "at": "2026-12-13 11:27",
     "outcome": "reverted",
     "reason": "GXFLOOR CHARGE (reverted): googleLineExcessTw = max(0, 0.069*size - hairline) instead of (1.18*size - hairline). 125 of 244 document.xml change; all rendered with soffice and scored with p2w.py::measu"
+   },
+   {
+    "at": "2026-12-13 11:56",
+    "outcome": "reverted",
+    "reason": "BOX-DEPENDENT LINE CHARGE (reverted): charge = max(0, max((L/240)*1.18*size, 0.069*size) - (L/240)*size)*20 per flow line, L = the declared w:line - Google reads w:line as a multiple of the face's lin"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T05:57Z",
+  "last_attempt": "2026-12-13T06:26Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted",
