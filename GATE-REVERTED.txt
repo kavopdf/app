@@ -1,15 +1,15 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 6bcc9248f beacon: fixer beat at 20:17
-date:   2026-12-13T14:47Z
+commit: c79d658a3 beacon: fixer beat at 21:41
+date:   2026-12-13T16:11Z
 
-  engine fingerprint : 34a4881fbc9f05d4
+  engine fingerprint : f5a7e1194435fd32
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on a8562a56bb5e7cb3, the tree is a6b1d1ec28ae3a2f
+  ENGINE CHANGED (docx): table measured on a8562a56bb5e7cb3, the tree is afee37a63a2661c5
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is a6b1d1ec28ae3a2f - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is afee37a63a2661c5 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
   google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.2 h older than the newest .java)
+               (244 rows on other engines or with no stamp; the newest is 0.4 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
@@ -24,10 +24,10 @@ date:   2026-12-13T14:47Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 2 movement(s), every one justified in this commit - allowed
 
-  A per-document rise below may be the engine change and not this diff. Attribute it
   to a commit before fixing it, and re-stamp with --reason when the old number is
   shown to be a measurement of another engine's output.
-  12_stamp_across_page_break: w:before-after-pagebreak 1 now, the mark has 0 for this document
+  Prakashan_Print_Fidelity_Handbook: w:before-after-pagebreak 9 now, the mark has 8 for this document
+  newsletter-3col-header-footer: w:before-any 118 now, the mark has 117 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 

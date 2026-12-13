@@ -1044,3 +1044,15 @@ length. So the slot goes back clean, with the tree at HEAD and every measurement
 
 Google 16 refused, LibreOffice 7 refused, 13 clean in Google, 66 clean in LibreOffice. Unchanged from
 the start of the run - this run's product is evidence, not a document.
+
+## 2026-12-13 21:20 IST - relay took a dead :50 slot (recorded by the :10 relay)
+
+`round.py --status` read phase `fix`. The slot was held and its heartbeat was 59.2 minutes old
+(`fixer_last_beat` 1797173247.65 = 14:47:27Z, run start 15:46:40Z), and `refs/heads/beacon-fixer`
+had last moved at 14:37:58Z, 68 minutes before the run. `CLAIM_STALE_MIN["fixer"]` is 45, so the
+run that held it was dead, not quiet. Released with `round.py --release-fixer --force` and claimed
+at 21:20 IST. Nothing was released that was still beating.
+
+Two unlanded page-count branches were left by that dead run and are still unmerged:
+`fixer/page-count-band-gap-13dec` (385942a7d) and `fixer/bandgap-after-table-13dec` (247609e18).
+Neither was measured in this run; both are candidates for the next.

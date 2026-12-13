@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 20:00
+# Fixer report - 2026-12-13 21:20
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 20:00 → running IST · 55 min**
+**13 Dec 2026 · slot 21:20 → running IST · 32 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 13.6 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (34 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 14.5 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (34 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -40,16 +40,41 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> **STAGE A, and the one lever measured was refused by the gate, not by the measurement.**
+>
+> The row taken was `[page-count]` on `newspaper-2col-fullwidth-headline`, refused on both renderers
+> (Google 2 pages, LibreOffice 2 pages, source 1). The change clamped `columnPage()`'s row to the band
+> the page actually drew instead of the tallest cell's own flow height, and it worked: newspaper
+> 2 -> 1 page in LibreOffice on a full 244-document conversion. It also raised
+> `w:before-after-pagebreak` from 8 to 9 on `Prakashan_Print_Fidelity_Handbook`, a `w:before` at a
+> page top after a hard break, which Google drops (55.15 pt asked, 0.33 rendered). `google_safe.py
+> --corpus --check` refused the tree and `regress.py --check` refused the commit with it, so
+> `DocxWriter.java` was reverted and the corpus re-converted on the tree engine.
+>
+> Three narrower guards were each built and measured over all 244 documents - `subs.size() <= 2`,
+> `subs.size() == 1`, and `rowTw > 1.5 * band` - and all three still spread that construct. The
+> reason no guard separates them: `rowEndPt = rowEndPt + rowTw` feeds the NEXT band's cells
+> (`ctx.afterTablePt = rowEndPt`), so clamping one row reflows a later row on the same page. The
+> newspaper and Prakashan cases are not distinguished by band geometry.
+>
+> What the measurement did establish: the newspaper's row is 4595 tw taller than its band, and the
+> cell's first paragraph carries `w:before="3821"` = 191.05 pt, which matches the anchored picture's
+> band (source bbox 175.7 -> 340.1) to 0.05 pt. The picture is drawn absolutely AND its band is
+> written again as paragraph spacing, so the band is charged twice. `w:cantSplit` was refuted by
+> intervention: stripping every `w:cantSplit` from all four both-refused documents leaves every page
+> count unchanged. The next attempt must fix the double charge in `cellTw`, not the row height.
 
 ### The run before this one said
 
+>
+
+Accounts share 2% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **13.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **14.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -64,12 +89,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:00 → running · 55 min |
+| Slot window | 21:20 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Longest silence | **10.3 min** — from 20:17:27, after `box-charge arm built+converted: LO refusals 7->3, 0 broken; running re` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **26 min of 27 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 36 |
+| Longest silence | **10.5 min** — from 21:20:42, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **26 min of 31 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -78,8 +103,16 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **10 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#############` |
+| build - compiling the engine | **9 min** | `#######` |
+| fix - diagnose and change the engine | **7 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `fixer released (forced)`
+- `relay: building engine + corpus`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
