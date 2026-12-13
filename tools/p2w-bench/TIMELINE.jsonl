@@ -16663,3 +16663,7 @@
 {"t": 1797147282.5625288, "ist": "13:04:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797147295.920925, "ist": "13:04:55", "ev": "beat", "d": "attempt 3/5 on page-count:eq-matrix-05 recorded, finding written, engine reverted"}
 {"t": 1797147339.2124522, "ist": "13:05:39", "ev": "beat", "d": "writing the report"}
+{"t": 1797147361.8241723, "ist": "13:06:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797147365.6139257, "ist": "13:06:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797147368.1317751, "ist": "13:06:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797147371.9463356, "ist": "13:06:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
