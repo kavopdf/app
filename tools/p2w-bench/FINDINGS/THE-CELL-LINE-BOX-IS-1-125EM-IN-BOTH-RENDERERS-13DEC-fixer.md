@@ -70,3 +70,29 @@ move, `gpage.py` on the four documents the arm clears.
 The four are `price-list-right-aligned-amounts`, `price-list-2col-dense-right-aligned`,
 `bus-timetable-station-left-times-right` and `363_warranty_card`; all four measured 2 -> 1 page in
 Google on this run's build, and two of them are the ones whose LibreOffice ink the 1.18 em cost.
+
+## And the constant was tried on the corpus the same run — it is necessary and NOT sufficient
+
+The arm was rebuilt with `CELL_LINE_EM = 1.15f` in place of `GOOGLE_LINE_EM`, the corpus reconverted
+(244, engine `acb10fcc99439eaa`, the same 110 documents changed) and scored 243 of 243:
+
+```
+rank.py --dry-run:  REGRESSION: 9 document(s) worse than baseline     (1.18 em: 14)
+   +13.11 mutual-fund-statement              19.50 -> 32.61
+   +12.84 electricity-bill                   28.83 -> 41.67
+   +11.70 mobile-bill                        29.56 -> 41.26
+   +11.37 invoice-line-items-qty-rate-amount 11.52 -> 22.89
+   +10.30 price-list-right-aligned-amounts    2.08 -> 12.38
+    +7.75 price-list-2col-dense-right-aligned 2.66 -> 10.41
+```
+
+So `1.15 em` recovers 5 of the 14 and no more. **The row height is not the whole cost** - which the
+probe's own numbers say: the transform also moves the BASELINE inside the row, from
+`before + 0.8 * line` to `before' + 0.8 * natural`, and the two are equal only when
+`before + line = before' + natural`, which the construct makes true for the ROW and not for the
+line. A run that wants this arm must fix the baseline too, or measure the ink of one document per
+face before paying 25 minutes of scoring for the answer.
+
+The engine was reverted to `a8562a56bb5e7cb3`, the corpus reconverted, `regress.py --check` PASS.
+Nothing from this arm is in the tree; the patch is kept, the constant and the probe are kept, and the
+next attempt has both numbers it needs.
