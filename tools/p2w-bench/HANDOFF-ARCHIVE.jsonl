@@ -1237,3 +1237,9 @@
 {"_list": "agents", "_entry": {"id": "ExplA-01", "class": "Explore", "angle": "A", "question": "inventory of the 23 Google page-count refusals from the store and the built docx", "expected": "02:20", "deployed": "03:31", "status": "running", "finding": "", "deployed_at": "2026-12-12T03:31"}}
 {"_list": "notes", "_entry": {"at": "23:39", "text": "attempt 3 on page-count:300_prescription_rx -> reverted"}}
 {"_list": "agents", "_entry": {"id": "geneA-01", "class": "general-purpose", "angle": "A", "question": "why Google breaks early on 341, 330, 401 - XML and export analysis", "expected": "03:15", "deployed": "03:31", "status": "running", "finding": "", "deployed_at": "2026-12-12T03:31"}}
+{"_list": "notes", "_entry": {"at": "23:39", "text": "attempt 3 on page-count:300_prescription_rx -> reverted"}}
+{"_list": "agents", "_entry": {"id": "ExplA-01", "class": "Explore", "angle": "A", "question": "inventory of the 23 Google page-count refusals from the store and the built docx", "expected": "02:20", "deployed": "03:31", "status": "running", "finding": "", "deployed_at": "2026-12-12T03:31"}}
+{"_list": "notes", "_entry": {"at": "23:42", "text": "attempt 2 on page-count:320_balance_sheet_statutory -> reverted"}}
+{"_list": "notes", "_entry": {"at": "00:13", "text": "agent deployed: runc / A - why a fixer run's clock restarts and why claims never release"}}
+{"_list": "agents", "_entry": {"id": "geneA-01", "class": "general-purpose", "angle": "A", "question": "why Google breaks early on 341, 330, 401 - XML and export analysis", "expected": "03:15", "deployed": "03:31", "status": "running", "finding": "", "deployed_at": "2026-12-12T03:31"}}
+{"_list": "notes", "_entry": {"at": "00:13", "text": "agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals"}}
