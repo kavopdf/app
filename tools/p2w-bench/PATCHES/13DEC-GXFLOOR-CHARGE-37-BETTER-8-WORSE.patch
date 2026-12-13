@@ -1,0 +1,30 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 193ea1010..86fffa132 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -5767,6 +5767,25 @@ public final class DocxWriter {
+      * "36 pt of room" overruns by 434 pt on forty lines.
+      */
+     private static int googleLineExcessTw(float size) {
++        // THE FLOOR, NOT THE FACE - MEASURED 13 DEC, AND THE 1.18 em CHARGE IS REFUTED BY THE STORE.
++        //
++        // The charge above is `1.18 em - hairline`, i.e. 12.3 pt on an 11 pt line, 246 twips a line.
++        // It is what every page-count arm in this file is keyed on, and the Google store's own
++        // verdicts say it is not what Google lays: 54_two_column_body_full_width_header_footer
++        // passes 42 of 42 in Google at med_dy -2.2 and worst_dy 2.5 pt, and the model charges its
++        // page 5365 twips (268 pt) of growth. `300_prescription_rx` is over by about 6 pt and the
++        // model charges it 2751.
++        //
++        // What is left when the 1.18 em is taken away is the FLOOR: Google lays at least
++        // 0.069 em of the run, and `hairlinePt()` already clamps what the writer declares to that
++        // floor only up to 9.4 pt of type. Above it the declaration is BELOW the floor and Google
++        // lays the floor - a difference of 0.069*size - 0.6485 pt a line, 0.11 pt on 11 pt type,
++        // which over the ~35 lines of a page is 3.9 pt: the size of the residual the two documents
++        // above actually show.
++        if ("1".equals(System.getProperty("p2w.gxfloor"))) {
++            float floor = Math.max(4f, size * 0.069f);
++            return (int) Math.max(0L, Math.round((floor - hairlinePt(size)) * TWIPS_PER_PT));
++        }
+         float real = Math.max(4f, size * GOOGLE_LINE_EM);
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }

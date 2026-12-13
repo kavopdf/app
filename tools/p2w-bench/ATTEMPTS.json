@@ -1949,7 +1949,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 0,
+  "attempts": 1,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -1996,10 +1996,15 @@
     "at": "2026-12-12 09:58",
     "outcome": "reverted",
     "reason": "REWRITE RESERVE = the page's own googleExtraTwSeen paid by shaveToFit on pages the rewrite already fired. VERIFIED ON GOOGLE via a real Drive round trip: 300_prescription_rx 2 pages -> 1 (page 1 ends "
+   },
+   {
+    "at": "2026-12-13 11:27",
+    "outcome": "reverted",
+    "reason": "GXFLOOR CHARGE (reverted): googleLineExcessTw = max(0, 0.069*size - hairline) instead of (1.18*size - hairline). 125 of 244 document.xml change; all rendered with soffice and scored with p2w.py::measu"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T04:28Z",
+  "last_attempt": "2026-12-13T05:57Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted",
