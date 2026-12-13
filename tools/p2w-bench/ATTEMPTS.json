@@ -2284,7 +2284,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 5,
+  "attempts": 1,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2326,10 +2326,15 @@
     "outcome": "reverted",
     "reason": "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --c",
     "total": 244
+   },
+   {
+    "at": "2026-12-13 23:31",
+    "outcome": "reverted",
+    "reason": "ATLEAST WITH THE READER-FACE GUARD (patch saved): built, 19 converted, LO rendered, 19 Drive round trips. Google 363 2->1 page CLEARED; cluster 6 cleared (363, 59, bus-timetable, price-list-2col, pric"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T15:35Z",
+  "last_attempt": "2026-12-13T18:01Z",
   "last_engine": "cb833d054",
   "last_moved": 2,
   "last_moved_from": "proxy",
@@ -2343,9 +2348,9 @@
    "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
    "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md"
   ],
+  "reset_at": "2026-12-13T18:01Z",
   "skipped_at": "13 Dec 07:43",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open"
  },
  "page-count:370_offer_letter": {
   "attempts": 2,

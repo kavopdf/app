@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 22:59 → running IST · 24 min**
+**13 Dec 2026 · slot 22:59 → running IST · 32 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 16.1 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (36 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 16.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (36 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -43,42 +43,17 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 23:16 | **reverted** | None/None | PREDICTOR ARM (googleLineExcessTw -> Google's documented hairline charge, r=1.277), built and measured both legs. This doc: LibreOffice page-1 bottom 686.8 -> 807.7 against a source 809.4 (was 122.6 p |
+| 23:31 | **reverted** | None/None | ATLEAST WITH THE READER-FACE GUARD (patch saved): built, 19 converted, LO rendered, 19 Drive round trips. Google 363 2->1 page CLEARED; cluster 6 cleared (363, 59, bus-timetable, price-list-2col, pric |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> **STAGE A, and the one lever measured was refused by the gate, not by the measurement.**
->
-> The row taken was `[page-count]` on `newspaper-2col-fullwidth-headline`, refused on both renderers
-> (Google 2 pages, LibreOffice 2 pages, source 1). The change clamped `columnPage()`'s row to the band
-> the page actually drew instead of the tallest cell's own flow height, and it worked: newspaper
-> 2 -> 1 page in LibreOffice on a full 244-document conversion. It also raised
-> `w:before-after-pagebreak` from 8 to 9 on `Prakashan_Print_Fidelity_Handbook`, a `w:before` at a
-> page top after a hard break, which Google drops (55.15 pt asked, 0.33 rendered). `google_safe.py
-> --corpus --check` refused the tree and `regress.py --check` refused the commit with it, so
-> `DocxWriter.java` was reverted and the corpus re-converted on the tree engine.
->
-> Three narrower guards were each built and measured over all 244 documents - `subs.size() <= 2`,
-> `subs.size() == 1`, and `rowTw > 1.5 * band` - and all three still spread that construct. The
-> reason no guard separates them: `rowEndPt = rowEndPt + rowTw` feeds the NEXT band's cells
-> (`ctx.afterTablePt = rowEndPt`), so clamping one row reflows a later row on the same page. The
-> newspaper and Prakashan cases are not distinguished by band geometry.
->
-> What the measurement did establish: the newspaper's row is 4595 tw taller than its band, and the
-> cell's first paragraph carries `w:before="3821"` = 191.05 pt, which matches the anchored picture's
-> band (source bbox 175.7 -> 340.1) to 0.05 pt. The picture is drawn absolutely AND its band is
-> written again as paragraph spacing, so the band is charged twice. `w:cantSplit` was refuted by
-> intervention: stripping every `w:cantSplit` from all four both-refused documents leaves every page
-> count unchanged. The next attempt must fix the double charge in `cellTw`, not the row height.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **16.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **16.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -93,12 +68,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 22:59 → running · 24 min |
+| Slot window | 22:59 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
+| Tool beats | 37 |
 | Longest silence | **11.8 min** — from 23:03:48, after `stage A: reading page-count decision tree` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **19 min of 22 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 32 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -106,9 +81,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `######` |
-| build - compiling the engine | **5 min** | `#####` |
-| fix - diagnose and change the engine | **11 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **5 min** | `###` |
+| fix - diagnose and change the engine | **11 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -121,7 +97,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 236 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

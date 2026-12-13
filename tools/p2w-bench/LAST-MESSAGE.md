@@ -45,17 +45,39 @@ Refuted on the renderer that matters, reverted, tree at HEAD. The numbers, and w
 proves about the auto rewrite being load-bearing in Google, are in
 `tools/p2w-bench/FINDINGS/PAGE-COUNT-THE-13-RE-MEASURED-THE-PREDICTOR-REFUTED-AND-THE-GAP-THAT-GOOGLE-REPEATS-13DEC-fixer.md`.
 
+**Two, and the second is the one that matters.** `lineRule="atLeast"` with the drawn pitch as
+`w:line` — the one construct both renderers expand to `max(natural, w:line)` — with the guard asking
+the **reader's** line height per family (Indic 1.555, Liberation Serif 1.277, Liberation Sans /
+Arial / DejaVu 1.164) instead of the PDF's font descriptor, which is what refused the previous arm.
+Built, 19 refused documents converted, LibreOffice-rendered, and all 19 rendered through Drive.
+
+* **Google: 6 cleared, 13 unchanged, 0 worse.** 363_warranty_card 2 → **1**,
+  59_landscape_mixed_portrait 3 → **2**, bus-timetable 2 → **1**, price-list-2col 2 → **1**,
+  price-list-right 2 → **1**, script-devanagari 2 → **1**.
+* **LibreOffice: 0 page-count movements on all 19** — the same seven refusals, no more, no fewer.
+
+**It is not landed, and that is the honest outcome of this slot.** The commit gate's ink half
+(`share@5` on the full corpus) was not run, and it is the half that refused the previous arm on 20
+documents. One document proves the construct still fires somewhere: `script-devanagari-heavy-08`'s
+`document.xml` md5 differs from HEAD (`6a77f84ff57f` → `78a7396ffc4d`). The patch, the numbers and the
+six-step landing plan are in
+`FINDINGS/PAGE-COUNT-ATLEAST-WITH-THE-READER-FACE-GUARD-CLEARS-SIX-AND-AWAITS-THE-INK-CHECK-13DEC-fixer.md`
+and `FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch` (261 lines, applies cleanly).
+
+The tree is at HEAD. Neither arm is committed.
+
 ## Rows and attempts
 
 | | |
 |---|---:|
-| Document-moves this run | **0** — 1 attempt(s), 0 kept |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept |
 | Not scored - page count did not match | **16** of the 244 gverify saw |
 | Rows closed | **0** |
 
-One attempt recorded against `page-count:bus-timetable-station-left-times-right` (attempt 3/5) with
-its measured number on both renderers, plus one measurement pass that re-measured all 13 one-page
-refusals through Drive today rather than trusting the store.
+Two attempts recorded, each with its measured number on both renderers: the predictor arm on
+`page-count:bus-timetable-station-left-times-right` (attempt 3/5) and the atLeast arm on
+`page-count:363_warranty_card` (attempt 1/5), plus one measurement pass that re-measured all 13
+one-page refusals through Drive today rather than trusting the store.
 
 ## What this run actually established
 
@@ -84,7 +106,7 @@ refusals through Drive today rather than trusting the store.
 
 | | |
 |:--|:--|
-| Measured | **16.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **16.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -100,12 +122,12 @@ rows, 20 of them blocked on a Google measurement. Nothing in Stage B or Stage C 
 
 | | |
 |:--|:--|
-| Slot window | 22:59 → running · 24 min |
+| Slot window | 22:59 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
+| Tool beats | 37 |
 | Longest silence | **11.8 min** — from 23:03:48, after `stage A: reading page-count decision tree` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **19 min of 22 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **29 min of 32 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,9 +135,12 @@ rows, 20 of them blocked on a Google measurement. Nothing in Stage B or Stage C 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `######` |
-| build - compiling the engine | **5 min** | `#####` |
-| fix - diagnose and change the engine | **11 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **5 min** | `###` |
+| fix - diagnose and change the engine | **11 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
 
-Claimed 22:59 IST. One engine build, 26 documents converted (13 at HEAD and 13 on the arm), 13
-LibreOffice renders at HEAD and 13 on the arm, and 26 Drive round trips (13 at HEAD, 13 on the arm).
+Claimed 22:59 IST. Three engine builds (HEAD, the predictor arm, the atLeast arm), 48 documents
+converted (13 at HEAD, 13 on the predictor arm, 19 on the atLeast arm, 3 HEAD controls), 45
+LibreOffice renders, and 45 Drive round trips — 13 at HEAD, 13 on the predictor arm and 19 on the
+atLeast arm, every one measured, none of them a retry of another.

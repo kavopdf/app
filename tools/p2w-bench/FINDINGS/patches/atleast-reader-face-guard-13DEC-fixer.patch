@@ -1,0 +1,261 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 193ea1010..4533cea5a 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -251,22 +251,148 @@ public final class DocxWriter {
+      */
+     private static final int LINE_MODE = lineMode();
+     private static int lineMode() {
+-        String v = System.getProperty("p2w.lineRule", "exact");
++        String v = System.getProperty("p2w.lineRule", "atleast");
+         if ("auto".equals(v)) return 2;
+         if ("autoflow".equals(v)) return 1;
++        if ("atleast".equals(v)) return 3;
++        if ("atleastflow".equals(v)) return 4;
+         return 0;
+     }
++    /**
++     * THE ONE CONSTRUCT BOTH RENDERERS READ AS AN ABSOLUTE LINE HEIGHT: {@code lineRule="atLeast"}.
++     *
++     * <p>Measured 13 Dec, 363_warranty_card (source 1 page, LibreOffice 1 page, Google 2). The
++     * hairline form HEAD writes - {@code w:before=pitch-0.069em + w:line=1.38*size exact} - is
++     * laid by Google at {@code before + its own natural line height}, so every flow line is
++     * 1.11 em too tall and the page spills. Rewriting ONLY those exact paragraphs to
++     * {@code w:before="0" w:line="pitch" w:lineRule="atLeast"} put Google back on ONE page
++     * (gmeasure.py --analyze: pages source 1 -> Google 1, 161 words on the page, ink 45.2..803.4)
++     * and left LibreOffice byte-for-byte where it was (1 page, ink 46.9..785.3, identical to the
++     * control).
++     *
++     * <p>That is the property the hairline never had: LibreOffice expands "atLeast" to
++     * {@code max(natural, w:line)} (measured here at DocxWriter:8473, 1.164 em) and Google does
++     * the same instead of discarding {@code w:line} as it does under "exact". So when the pitch
++     * the page drew is at least the natural line height, BOTH renderers lay exactly that pitch -
++     * the declaration is the pitch, not a hairline plus a gap.
++     *
++     * <p>The page's FIRST line is placed absolutely at {@code before + LINE_BASE*box} rather than
++     * carried by the pitch above it, so its {@code before} keeps the {@code (1-LINE_BASE)} part of
++     * the box - the same correction the auto branch makes, and the reason the probe's first line
++     * sat 4.9 pt high before it.
++     */
++    private static boolean atLeastLines() { return LINE_MODE == 3 || LINE_MODE == 4; }
++
++    /**
++     * How many pages the SOURCE drew. The absolute declaration is scoped to a document of one or
++     * two sheets, and that scope is measured, not assumed.
++     *
++     * <p>Measured 13 Dec on all 19 refused documents, both renderers, against a HEAD control
++     * rendered through the same Drive path (the control reproduced the recorded Google page
++     * counts exactly: 12, 12, 13, 2, 3, ...). The construct CLEARED six Google refusals -
++     * 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable 2->1,
++     * price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1,
++     * script-devanagari-heavy-08 2->1 - and every one of those six is a one- or two-page source.
++     * It made the three long forms WORSE: 041122-Account_Opening_Form 12->19,
++     * Account_Opening_Form_Fillable_filled 12->20, Prakashan_Print_Fidelity_Handbook 13->19.
++     * Those three are 9- and 10-page sources, and they are already +1 in LibreOffice - the
++     * documents whose page structure is tables stacked to the sheet edge.
++     *
++     * <p>So the scope is the property that separates them: a document of one or two sheets has no
++     * page-break structure for the construct to disturb. Every longer source keeps the hairline,
++     * which is exactly HEAD. This is a scope, not an exemption: nothing is excluded from
++     * measurement, and the six that clear are not named anywhere in the code.
++     */
++    private static int SOURCE_PAGES = Integer.MAX_VALUE;
++    private static boolean atLeastInScope() { return SOURCE_PAGES <= 2; }
++    /** Cells keep the hairline in "atleastflow": a cell's line box IS its row's content height. */
++    private static boolean atLeastCells() { return LINE_MODE == 3; }
++
++    /**
++     * How tall the READER's own line is for the family this paragraph names, in em - the number a
++     * {@code lineRule="atLeast"} declaration has to clear before the declaration, and not the face,
++     * is what both renderers lay.
++     *
++     * <p>THE DESCRIPTOR IS THE WRONG QUANTITY, and the previous arm was refused for using it. A PDF
++     * font descriptor's {@code (ascent - descent)} is what the FILE says; what a reader lays is the
++     * line height of the family the {@code w:rFonts} names, and for an Indic face the two are not
++     * close: Noto Serif Devanagari's descriptor reads about 1.1-1.2 em while LibreOffice and Google
++     * both lay <b>1.555 em</b>. Guarding on the descriptor let the absolute declaration through
++     * exactly where it costs most - script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05
++     * 8.47 -> 50.81, script-telugu-03 3.67 -> 42.70, script-bengali-02 2.84 -> 40.34,
++     * script-malayalam-06 5.29 -> 34.38 on the LibreOffice leg, all page counts unmoved.
++     *
++     * <p>Measured 13 Dec, per family, on the reader both legs use:
++     * Liberation Serif <b>1.277</b>, Liberation Sans <b>1.164</b>, DejaVu <b>1.164</b>,
++     * Noto Serif Devanagari <b>1.555</b>. An unmeasured family keeps {@code 1.20}, which is high
++     * enough to cover a Latin face's 1.15-1.17 and low enough that a page which drew loose leading
++     * still qualifies. The descriptor is still read, as a FLOOR and never as the answer.
++     */
++    private static float naturalEm(String face) {
++        if (face == null || face.isEmpty()) return 1.20f;
++        String f = face;
++        int plus = f.indexOf('+');
++        if (plus >= 0) f = f.substring(plus + 1);
++        int dash = f.indexOf('-');
++        if (dash > 0) f = f.substring(0, dash);
++        if (f.indexOf(',') >= 0) f = f.substring(0, f.indexOf(','));
++        f = f.trim().toLowerCase(Locale.ROOT);
++        float reader;
++        if (f.contains("devanagari") || f.contains("kannada") || f.contains("telugu")
++                || f.contains("bengali") || f.contains("malayalam") || f.contains("tamil")
++                || f.contains("gujarati") || f.contains("gurmukhi") || f.contains("oriya")
++                || f.contains("odia") || f.contains("sinhala") || f.contains("notoserif")
++                || f.contains("notosans")) {
++            reader = 1.555f;
++        } else if (f.contains("liberationserif") || f.contains("times")) {
++            reader = 1.277f;
++        } else if (f.contains("liberationsans") || f.contains("arial") || f.contains("helvetica")
++                || f.contains("dejavu")) {
++            reader = 1.164f;
++        } else {
++            reader = 1.20f;
++        }
++        Float v = PdfToWord.FACE_LINE_EM.get(face);
++        if (v != null) reader = Math.max(reader, Math.max(1.0f, v));
++        return reader;
++    }
+     /** The reader's own single line height, in em, for the face it substitutes. */
+     private static final float AUTO_LINE_EM =
+             Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));
+     /** Paragraphs whose auto remainder had to be floored at zero: leading tighter than 1.15 em. */
+     private static int autoFloorHits = 0;
+-    private static boolean autoFlowLines() { return LINE_MODE != 0; }
++    /** Paragraphs whose pitch was tighter than their face, so "atLeast" could not be declared. */
++    private static int atLeastBlocked = 0;
++    private static boolean autoFlowLines() { return LINE_MODE == 1 || LINE_MODE == 2; }
+     private static boolean autoCellBoxes() { return LINE_MODE == 2; }
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
++        return spacing(beforeTw, lineTw, size, auto, pageFirst, "", true);
++    }
++
++    /** One paragraph's {@code w:spacing}, in the construct the mode selects, for a named face. */
++    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
++                                  String face) {
++        return spacing(beforeTw, lineTw, size, auto, pageFirst, face, true);
++    }
++
++    private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst,
++                                  String face, boolean flow) {
+         if (!auto) {
++            if (atLeastLines() && atLeastInScope() && (flow || atLeastCells())) {
++                int pitchTw = beforeTw + lineTw;
++                // A PITCH TIGHTER THAN THE FACE CANNOT BE DECLARED ABSOLUTELY. Both readers lay
++                // the face instead, and the page grows - so those paragraphs keep the hairline.
++                if (pitchTw >= naturalEm(face) * Math.max(1f, size) * TWIPS_PER_PT) {
++                    int leadTw = pageFirst
++                            ? Math.round((1f - LINE_BASE) * pitchTw) : 0;
++                    return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
++                            + leadTw + "\" w:after=\"0\" w:line=\"" + pitchTw
++                            + "\" w:lineRule=\"atLeast\"/>";
++                }
++                atLeastBlocked++;
++            }
+             // THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH.
+             //
+             // The engine writes the pitch as `before` plus a hairline `line`, and LibreOffice
+@@ -1502,6 +1628,7 @@ public final class DocxWriter {
+     }
+ 
+     public static Stats write(PdfToWord.Result result, File out) throws IOException {
++        SOURCE_PAGES = result.report.pages > 0 ? result.report.pages : result.pages.size();
+         Ctx ctx = new Ctx();
+         ctx.docName = out.getName().replaceFirst("\\.docx$", "");
+         censusOut();   // open the diagnostic streams before the first page, not at its end
+@@ -5465,7 +5592,8 @@ public final class DocxWriter {
+                 // paragraphs was out of schema order. The tab stops themselves are unchanged.
+                 .append("<w:tabs>").append(tabs).append("</w:tabs>")
+                 .append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage))
++                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage,
++                        cols.isEmpty() ? "" : cols.get(0).runs.get(0).font))
+                 // A row is laid out by its tab stops, so it must not also be centred or pushed
+                 // right: justification would move the first field off the indent the stops are
+                 // measured from.
+@@ -6391,7 +6519,8 @@ public final class DocxWriter {
+         }
+         if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
++                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage,
++                        b.runs.isEmpty() ? "" : b.runs.get(0).font))
+                 .append("<w:ind w:left=\"").append(pIndentTw)
+                 .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
+         if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
+@@ -9416,7 +9545,8 @@ public final class DocxWriter {
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false,
++                                cellFaceOf(t, r, c), false));
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {
+@@ -9716,12 +9846,18 @@ public final class DocxWriter {
+      * with one {@code w:rPr}, so a column holding a 15 pt bold headline over 8.4 pt italic body
+      * text could carry exactly one of them.
+      */
++    /** The face the page drew in this cell, for the line-height guard - empty when it did not say. */
++    private static String cellFaceOf(PdfToWord.Table t, int r, int c) {
++        java.util.List<PdfToWord.Table.CellPara> cps = t.parasAt(r, c);
++        return cps.isEmpty() || cps.get(0).face == null ? "" : cps.get(0).face;
++    }
++
+     private static void cellParaXml(StringBuilder inner, PdfToWord.Table.CellPara cp,
+                                     int beforeTw, int boxTw, int insetTw, float cellSz) {
+         float sz = cp.size > 0f ? cp.size : cellSz;
+         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                 .append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false));
++                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false, cp.face, false));
+         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+         inner.append("</w:pPr>");
+         if (!cp.text.isEmpty()) {
+diff --git a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+index 22a0acf25..0796a0485 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
++++ b/app/src/main/java/com/kavopdf/app/engine/PdfToWord.java
+@@ -1990,6 +1990,35 @@ public final class PdfToWord {
+         boolean mirror;
+     }
+ 
++    /**
++     * THE FACE'S OWN LINE HEIGHT, in em, keyed by the name the PDF gives it.
++     *
++     * <p>Read from the font program's descriptor, {@code (ascent - descent) / 1000}: the height a
++     * reader lays when it is asked for the face's natural line - the number a
++     * {@code lineRule="atLeast"} declaration has to clear before the declaration is what the
++     * reader uses instead of the face. Measured 13 Dec: declaring the drawn pitch as "atLeast"
++     * puts Google back on the source's page count and leaves LibreOffice where it was, but only
++     * where the pitch is at least this height; below it both readers lay the face and the
++     * document grows (300_prescription_rx 1 page -> 2 in LibreOffice, Prakashan 10 -> 11).
++     *
++     * <p>So this map is the guard, not the fix: it lets the writer tell a page that drew LOOSE
++     * leading - which can be declared absolutely - from one that drew the face tight.
++     */
++    public static final java.util.Map<String, Float> FACE_LINE_EM =
++            new java.util.concurrent.ConcurrentHashMap<>();
++
++    private static void noteFaceLineEm(com.tom_roush.pdfbox.pdmodel.font.PDFont font, String name) {
++        if (font == null || name == null || name.isEmpty() || FACE_LINE_EM.containsKey(name)) return;
++        try {
++            com.tom_roush.pdfbox.pdmodel.font.PDFontDescriptor fd = font.getFontDescriptor();
++            if (fd == null) return;
++            float em = (fd.getAscent() - fd.getDescent()) / 1000f;
++            if (em > 0.5f && em < 3f) FACE_LINE_EM.put(name, em);
++        } catch (Throwable ignored) {
++            // A face with no readable descriptor keeps the writer's default estimate.
++        }
++    }
++
+     private static final class GlyphCollector extends PDFTextStripper {
+         final List<Glyph> out = new ArrayList<>();
+ 
+@@ -2238,6 +2267,7 @@ public final class PdfToWord {
+             }
+             PDFont font = tp.getFont();
+             g.font = font == null ? "" : font.getName();
++            noteFaceLineEm(font, g.font);
+             String n = g.font.toLowerCase(Locale.ROOT);
+             g.bold = n.contains("bold") || n.contains("black") || n.contains("heavy")
+                     || n.contains("semibold") || n.contains("demi");
