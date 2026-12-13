@@ -1,0 +1,111 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 193ea1010..26706cfd3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1113,6 +1113,89 @@ public final class DocxWriter {
+         return wantTw;
+     }
+ 
++    /**
++     * Put a TABLE CELL's paragraph into the auto line box, but only where the box FITS the pitch
++     * the page drew - the one scope under which neither renderer can move a line.
++     *
++     * <p>Measured 13 Dec on {@code price-list-right-aligned-amounts}, the whole defect in one
++     * table. Every data row is written {@code w:trHeight="312" hRule="atLeast"} with a cell
++     * paragraph of {@code w:before="156" w:line="156" w:lineRule="exact"} at {@code sz=16}
++     * (8 pt): the page drew a 15.6 pt pitch, and LibreOffice and Word lay 15.6. Google does not
++     * implement {@code lineRule="exact"}: it lays the line at {@code 1.18 em} = 9.44 pt, so the
++     * cell's content is {@code 7.8 + 9.44 = 17.24 pt} and the {@code atLeast} row grows to 17.24.
++     * Measured through Drive by {@code gpage.py} and read off the exported PDF: the source's row
++     * pitch is 15.6 pt, Google's is 17.6, over 37 rows - 2.05 pt a row, 76 pt of growth the page
++     * does not have, and the last two rows and the closing note land on a second sheet.
++     *
++     * <p>The construct is {@link #spacing}'s, applied inside the table: {@code before' = before +
++     * line - 1.18 em}, {@code w:line="240" w:lineRule="auto"}. Google then lays {@code before' +
++     * 1.18 em = before + line} - the pitch the page drew - and LibreOffice lays {@code before' +
++     * its own natural line}, which is under the {@code atLeast} height, so the row is pinned at
++     * 15.6 in both renderers and NO LINE MOVES.
++     *
++     * <p>SCOPED TO THE PITCH, AND THAT IS THE WHOLE SAFETY ARGUMENT. {@code boxTw <= before + line}
++     * is the condition under which {@code before'} is not negative and the laid height cannot
++     * exceed the height the row was drawn at. A cell drawn TIGHTER than a line (the hairline rows
++     * the 13 Dec arms measured) fails it and keeps its bytes: there the auto box is taller than
++     * the drawn pitch, LibreOffice grows the row, and the ink moves - {@code
++     * script-devanagari-heavy-08} 1.69 -> 93.31 and {@code 300_prescription_rx}'s lost LO page,
++     * both from that population.
++     *
++     * <p>ONLY ON A PAGE THAT WAS ALREADY REWRITTEN, so a page Google already renders at its source
++     * count is written to the bytes it had before this arm existed.
++     *
++     * @return the twips of Google growth removed, which is also the height the page's own sum
++     *         keeps - the transform does not change {@code before + line}.
++     */
++    private static int autoCellBoxFit(StringBuilder pg) {
++        int paid = 0, depth = 0, i = 0, n = pg.length();
++        while (i < n) {
++            if (startsWith(pg, "<w:tbl>", i)) { depth++; i += 7; continue; }
++            if (startsWith(pg, "</w:tbl>", i)) { if (depth > 0) depth--; i += 8; continue; }
++            if (depth == 0 || !startsWith(pg, "<w:p>", i)) { i++; continue; }
++            int end = indexOf(pg, "</w:p>", i + 5);
++            if (end < 0) end = n;
++            int sp = indexOf(pg, "<w:spacing ", i);
++            if (sp >= 0 && sp < end) {
++                int spEnd = indexOf(pg, "/>", sp);
++                if (spEnd > 0 && spEnd < end) {
++                    String el = pg.substring(sp, spEnd + 2);
++                    int before = attr(el, "w:before=\""), line = attr(el, "w:line=\"");
++                    int maxSz = 0;
++                    for (int k = i; k < end; ) {
++                        if (startsWith(pg, "<w:sz w:val=\"", k)) {
++                            int v = digits(pg, k + 13);
++                            if (v > maxSz) maxSz = v;
++                            k += 13;
++                        } else k++;
++                    }
++                    if (el.contains("w:lineRule=\"exact\"") && before >= 0 && line > 0 && maxSz > 0) {
++                        int boxTw = (int) Math.round(GOOGLE_LINE_EM * (maxSz / 2f) * TWIPS_PER_PT);
++                        // THE SCOPE: the box must fit the pitch the page drew.
++                        if (boxTw > 0 && boxTw <= before + line && boxTw > line) {
++                            int b = before + line - boxTw;
++                            String out = "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\""
++                                    + " w:before=\"" + b + "\" w:after=\"0\" w:line=\"240\""
++                                    + " w:lineRule=\"auto\"/>";
++                            pg.replace(sp, spEnd + 2, out);
++                            end += out.length() - el.length();
++                            paid += boxTw - line;
++                        }
++                    }
++                }
++            }
++            i = end + 6;
++        }
++        return paid;
++    }
++
++    /** One integer attribute's value inside a {@code <w:spacing .../>} element, or -1. */
++    private static int attr(CharSequence el, String name) {
++        int i = indexOf(el, name, 0);
++        if (i < 0) return -1;
++        return digits(el, i + name.length());
++    }
++
+     /**
+      * Give up {@code wantTw} of the LAST paragraph gap in a page that is already written.
+      *
+@@ -2424,6 +2507,16 @@ public final class DocxWriter {
+                 }
+                 writtenTw = autoTw;
+                 autoRewriteTw = autoTw;
++                // THE ROWS ON THIS PAGE STOP GROWING IN GOOGLE, WITHOUT A LINE MOVING.
++                // Measured 13 Dec on price-list-right-aligned-amounts: 37 rows of a 15.6 pt
++                // pitch that Google lays at 17.6 because it ignores lineRule="exact" inside a
++                // cell - 76 pt of growth on a page with 5.6 pt left. See autoCellBoxFit.
++                if (autoRewrote) {
++                    int cellBoxPaidTw = autoCellBoxFit(pg);
++                    if (System.getProperty("p2w.debugFlow") != null) {
++                        System.err.println("CELLBOX paid=" + cellBoxPaidTw);
++                    }
++                }
+             }
+ 
+             // THE JUDGED HEIGHT UNDER-COUNTS GOOGLE, AND THE LAST BODY GAP PAYS THE DIFFERENCE.

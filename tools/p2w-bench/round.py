@@ -163,14 +163,47 @@ def _run_record(action, ts=None, **kw):
              "class": "", "attempts": 0, "kept": 0, "docs_improved": 0, "agents": [],
              "obstacles_cleared": 0, "needs_human": 0}
     elif action == "end":
-        d["ended_ts"] = time.time()
-        d["ended"] = ist("%H:%M")
+        # A RECORD THAT ALREADY HAS AN END IS NOT RE-CLOSED. A force release of a DEAD claim
+        # closes the dead run's record at its last beat and writes it back (see release()); the
+        # `end` that follows would then stamp `now` over it, giving the run a duration that ends
+        # when somebody noticed rather than when it died - the same lie in the other direction.
+        if not d.get("ended_ts"):
+            d["ended_ts"] = time.time()
+            d["ended"] = ist("%H:%M")
     else:
         d.update(kw)
     try:
         _j.dump(d, open(fp, "w", encoding="utf-8"), indent=1)
     except Exception:
         pass
+
+
+def _close_dead_record(prev, how, beat=None, now=None):
+    """End a dead run's record at its LAST BEAT, and say which timestamp was used.
+
+    A run that was killed never wrote ended_ts, so every duration question about it - how long it
+    survived, how much of the slot it used, whether the next run inherited its clock - was
+    unanswerable from the record. `now` is not the answer: a run that died at 15:20 and was found
+    at 15:47 stopped at 15:20, and stamping `now` overstates its life by 27 minutes.
+
+    A beat EARLIER than the record's own start is not this run's beat - it is the previous
+    occupancy's, still sitting in ROUND.json - and reading it would give the run a negative
+    duration. That falls back to `now` and says so in `ended_source`.
+    """
+    now = float(now or time.time())
+    start = float(prev.get("started_ts") or 0)
+    b = float(beat or 0)
+    if b and b >= start:
+        prev["ended_ts"] = min(b, now)
+        prev["ended_source"] = "last heartbeat"
+    else:
+        prev["ended_ts"] = now
+        prev["ended_source"] = "found dead, no beat"
+    prev["ended_how"] = how
+    prev["ended"] = prev.get("ended") or "(never)"
+    if start:
+        prev["duration_min"] = round((float(prev["ended_ts"]) - start) / 60.0, 1)
+    return prev
 
 
 def _handoff(*args):
@@ -612,11 +645,29 @@ def _own_claim_stamp(name):
         return 0.0
 
 
-def _write_own_claim(name, stamp):
+def _own_claim_first(name):
+    """The epoch this sandbox's CURRENT occupancy began, or 0.0 if it has never claimed.
+
+    `_own_claim_stamp` answers "is the claim I just read mine?", and a re-entry rewrites it, so it
+    always holds the LATEST claim. That is the right answer for ownership and the wrong one for a
+    run's duration: a run's window starts at the FIRST claim it made, and a re-claim inside the
+    same occupancy is the same window. Both stamps live in the one witness a fresh sandbox cannot
+    inherit - see FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md.
+    """
+    try:
+        with open(_own_claim_path(name), encoding="utf-8") as f:
+            d = json.load(f)
+        return float(d.get("first") or d.get("stamp") or 0)
+    except Exception:
+        return 0.0
+
+
+def _write_own_claim(name, stamp, first=None):
     try:
         os.makedirs(OWN_CLAIM_DIR, exist_ok=True)
         with open(_own_claim_path(name), "w", encoding="utf-8") as f:
-            json.dump({"stamp": float(stamp), "at": ist("%H:%M")}, f)
+            json.dump({"stamp": float(stamp), "first": float(first or stamp),
+                       "at": ist("%H:%M")}, f)
     except Exception:
         pass
 
@@ -845,12 +896,43 @@ def claim(name):
         # and it failed on the first version of this condition.
         if _b_age is not None and _b_age < limit and _b >= float(_own_stamp) - 1:
             _own_fresh = True
-    s[key] = float(_own_stamp) if (_own or _own_fresh) else time.time()
+    # THE WINDOW STARTS AT THIS RUN'S FIRST CLAIM, AND A RE-CLAIM IS THE SAME WINDOW.
+    #
+    # `s[key]` is two things at once: the claim other slots test for liveness, and - through
+    # RUN.json's started_ts, which report.py and status.py read the duration off - the clock this
+    # run's own length is measured against. It was written from `_own_stamp`, which every re-entry
+    # overwrote, so a run that claimed at 21:17 and re-claimed at 22:55 reported 22:55: 98 minutes
+    # of a real run missing from its own record (measured 11 Dec, see the finding above).
+    #
+    # The occupancy's FIRST stamp is kept in the same marker file and is not moved by a re-claim.
+    # Liveness does not depend on the restamp: the stale test above takes the newest of the claim,
+    # <slot>_last_beat and <slot>_doing_since, and a live run beats every few minutes. A run whose
+    # beats stop is reaped by the window, which is what the window is for.
+    #
+    # A marker with no fresh witness behind it is not continuity on its own. The third test is the
+    # open RUN.json record THIS sandbox started: a fresh sandbox has no marker at all, and a run
+    # that released has closed its record, so neither can inherit another occupancy's window.
+    _own_first = _own_claim_first(name)
+    _cont = bool(_own or _own_fresh)
+    if _cont and not _own_first:
+        # a marker written before this field existed
+        _own_first = float(_own_stamp or 0)
+    if not _cont and _own_first:
+        try:
+            import json as _j
+            _o = _j.load(open(os.path.join(HERE, "RUN.json"), encoding="utf-8"))
+            _cont = (_o.get("ended_ts") is None
+                     and float(_o.get("started_ts") or 0) >= _own_first - 120)
+        except Exception:
+            _cont = False
+    if not _cont:
+        _own_first = 0.0
+    s[key] = float(_own_first) if _cont else time.time()
     save(s)
     # Remember, in THIS sandbox only, the stamp we are claiming with - so a re-entry into our own
     # claim is recognised and a fresh sandbox's is not. Written before the push: a push that fails
     # leaves the marker pointing at our own stamp, which only ever matches our own local file.
-    _write_own_claim(name, s[key])
+    _write_own_claim(name, s[key], first=_own_first or s[key])
 
     # A NEW RUN MUST NOT INHERIT THE LAST ONE'S LEDGER, OR THE GUARDS THAT READ IT ARE BLIND.
     #
@@ -1050,6 +1132,8 @@ def claim(name):
         # overwrote it and the dead run's attempts, kept count and duration vanished - so the
         # report under-counted the day and chain.py judged the next run's productivity against a
         # record that had just been wiped. Archive it first.
+        # THIS RUN'S WINDOW, WHICH IS THE FIRST CLAIM IT MADE - NOT THE LAST ONE.
+        _run_start = float(_own_first or s.get(key) or time.time())
         _resume = False
         try:
             import json as _j
@@ -1058,8 +1142,10 @@ def claim(name):
             # A RE-ENTRY IS THE SAME RUN, AND ITS OWN OPEN RECORD IS NOT A DEAD ONE. Measured
             # 11 Dec: this branch fired on a re-claim and labelled the live run "killed - never
             # released the slot" 98 minutes into its own work, then reset its attempts to 0.
-            _resume = bool(_own) and abs(float(_prev.get("started_ts") or 0)
-                                         - float(_own_stamp or 0)) < 120
+            # The window is the occupancy's first claim, so the record this sandbox opened at that
+            # stamp is ours however many times the claim has been restamped since.
+            _resume = (bool(_cont) and _prev.get("ended_ts") is None
+                       and abs(float(_prev.get("started_ts") or 0) - _run_start) < 120)
             if _prev.get("started") and _prev.get("ended") is None and not _resume:
                 _prev["ended_how"] = "killed - never released the slot"
                 # AND RECORD WHEN IT STOPPED, OR NOBODY CAN EVER MEASURE A SLOT.
@@ -1072,15 +1158,12 @@ def claim(name):
                 # The honest timestamp is the LAST HEARTBEAT, not now: a run that died at 15:20 and was
                 # found at 15:47 stopped at 15:20, and `now` would overstate its life by 27 minutes. Fall
                 # back to now only when there is no beat to read, and say which one was used.
-                import time as _t
                 # last_beat_ts is read here and written by NOTHING - the heartbeat writes
                 # <slot>_last_beat into ROUND.json - so this branch always fell through to `now`
                 # and every archived run was stamped "found dead, no beat". Ask both files.
                 _beat = (_prev.get("last_beat_ts") or _prev.get("fixer_last_beat")
                          or s.get("%s_last_beat" % name))
-                _prev["ended_ts"] = float(_beat) if _beat else _t.time()
-                _prev["ended_source"] = "last heartbeat" if _beat else "found dead, no beat"
-                _prev["ended"] = _prev.get("ended") or "(never)"
+                _close_dead_record(_prev, "killed - never released the slot", _beat)
                 _hp = os.path.join(HERE, "RUN-HISTORY.json")
                 try:
                     _hist = _j.load(open(_hp, encoding="utf-8"))
@@ -1088,6 +1171,23 @@ def claim(name):
                     _hist = []
                 _hist.append(_prev)
                 _j.dump(_hist[-60:], open(_hp, "w", encoding="utf-8"), indent=1)
+                # AN ABANDONED CLAIM IS RECOVERED HERE, AND IT SAYS SO WHERE THE RECORD IS READ.
+                #
+                # Measured 11 Dec: 77 claims, 63 releases, 33 killed in one day - 43 percent of
+                # claims abandoned the slot - and TIMELINE.jsonl carried no line saying so for any
+                # of them, because the only `killed` writer was a force release. A claim that died
+                # and a claim that was still running therefore looked the same to gaps.py, to
+                # report.py's self-check and to every later run. This branch is where a dead claim
+                # is actually found, so the line belongs here - before the new claim's own line -
+                # and every window the timeline opens is now closed by a release or a kill.
+                # See FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md.
+                _mins = float(_prev.get("duration_min") or 0)
+                _timeline("killed", "%s: dead claim cleared by a new claim - ran %.0f min, %s"
+                          % (name, _mins, _prev.get("ended_source") or "found dead"))
+                print("recovered a dead %s claim: it started %s, %s, ran %.0f min - archived to "
+                      "RUN-HISTORY.json and closed on TIMELINE.jsonl"
+                      % (name, _prev.get("started") or "?",
+                         _prev.get("ended_source") or "found dead", _mins))
         except Exception:
             pass
         # A RE-ENTRY DOES NOT RESET THE LEDGER EITHER. RUN.json's attempts and agents are this
@@ -1095,7 +1195,7 @@ def claim(name):
         # run that had recorded an attempt came to release as if it had recorded none.
         if not _resume:
             _handoff("--run-start")
-            _run_record("start", ts=s.get(key))
+            _run_record("start", ts=_run_start)
     # A stale claim means the previous run ended WITHOUT releasing. That is a real failure -
     # on 16 Nov the fixer finished at 08:05 and left its slot held - and it used to be
     # silent: the next run simply took over and nobody could see a run had ended untidily.
@@ -1645,12 +1745,23 @@ def release(name, force=False):
                 # line. Measured 11 Dec: all 34 `killed` events land 2.3-3.0 s after a forced
                 # release (median 2.8 s), none after a discovery of a dead slot. This sandbox's
                 # own claim marker is the only witness of whose record it is.
+                # AND "MINE" IS THE WINDOW'S FIRST STAMP, NOT ONLY THE LATEST RE-CLAIM. A run
+                # whose claim was restamped mid-slot has started_ts at the FIRST claim and a marker
+                # at the LAST, so comparing the record against the latest stamp alone would autopsy
+                # a live run's own record - the exact fault this test was added to stop.
                 _self_ts = _own_claim_stamp(name)
-                _is_self = bool(_self_ts) and abs(float(_prev.get("started_ts") or 0)
-                                                  - float(_self_ts)) < 120
+                _win_ts = _own_claim_first(name)
+                _is_self = bool(_self_ts) and (
+                    abs(float(_prev.get("started_ts") or 0) - float(_self_ts)) < 120
+                    or (bool(_win_ts)
+                        and abs(float(_prev.get("started_ts") or 0) - float(_win_ts)) < 120))
                 if _prev.get("started") and not _prev.get("ended_ts") and not _is_self:
-                    _prev["ended_how"] = "killed - slot cleared by a force release"
-                    _prev["ended"] = _prev.get("ended") or "(never)"
+                    # A FORCED RELEASE IS AN AUTOPSY, AND AN AUTOPSY NEEDS A TIME OF DEATH. This
+                    # stamped the label and never ended_ts, so every record cleared this way had
+                    # an unmeasurable duration - the same 0-of-60 defect the claim branch already
+                    # fixed for the other archive path. The last beat is the honest end.
+                    _close_dead_record(_prev, "killed - slot cleared by a force release",
+                                       s.get("%s_last_beat" % name))
                     _hp = os.path.join(HERE, "RUN-HISTORY.json")
                     try:
                         _hist = _j.load(open(_hp, encoding="utf-8"))
@@ -1658,7 +1769,12 @@ def release(name, force=False):
                         _hist = []
                     _hist.append(_prev)
                     _j.dump(_hist[-60:], open(_hp, "w", encoding="utf-8"), indent=1)
-                    _timeline("killed", "dead claim cleared by force release")
+                    # AND THE FILE ITSELF CARRIES IT. The archive is the record; RUN.json is what
+                    # the next reader opens, and leaving the dead run's end as `now` there would
+                    # keep the lie the archive has just corrected.
+                    _j.dump(_prev, open(_rp, "w", encoding="utf-8"), indent=1)
+                    _timeline("killed", "%s: dead claim cleared by a force release - ran %.0f min"
+                              % (name, float(_prev.get("duration_min") or 0)))
             except Exception:
                 pass
         _run_record("end")
@@ -1870,7 +1986,14 @@ def main(argv):
         # this run, whatever wrote it, and the claim's own timestamp is the authority. Repairing here
         # rather than in the brief means it holds for every caller - the prompt, a human, a future
         # cron - and it cannot be skipped by doing the steps in a different order.
+        # THE WINDOW THIS RUN'S CLAIM OPENED, NOT THE STAMP OF THE LATEST RE-CLAIM.
+        #
+        # The repair below exists to overwrite a RUN.json that describes the PREVIOUS run. Written
+        # from the claim stamp it also overwrote THIS run's own start with the time of a re-claim -
+        # the same 98-minute understatement by the other road. claim() keeps the first stamp of the
+        # occupancy and this repair must use it, or the repair undoes the fix one command later.
         _claimed = s2.get(key) or 0
+        _win = _own_claim_first(_slot) or _claimed
         try:
             _rp = os.path.join(HERE, "RUN.json")
             _run = {}
@@ -1879,8 +2002,8 @@ def main(argv):
                     _run = json.load(_f)
             except Exception:
                 _run = {}
-            if float(_run.get("started_ts") or 0) < float(_claimed) and \
-                    float(_run.get("window_for_claim") or 0) != float(_claimed):
+            if float(_run.get("started_ts") or 0) < float(_win) and \
+                    float(_run.get("window_for_claim") or 0) != float(_win):
                 # NEVER ZERO THE COUNTER - READ IT BACK FROM THE HISTORY. Measured 26 Nov: attempt.py
                 # bumped attempts 0 -> 1 at 06:04 so that report.py's self-check would stop printing
                 # "counter 0 vs history 1"; a git pull --rebase then brought in state from another cron,
@@ -1907,13 +2030,13 @@ def main(argv):
                                                                 "%Y-%m-%d %H:%M")) - 19800
                             except Exception:
                                 continue
-                            if _ts >= float(_claimed) - 60:
+                            if _ts >= float(_win) - 60:
                                 _att += 1
                 except Exception:
                     _att = 0
-                _fresh = {"started_ts": _claimed,
-                          "started": time.strftime("%H:%M", time.gmtime(float(_claimed) + 5 * 3600 + 30 * 60)),
-                          "window_for_claim": float(_claimed),
+                _fresh = {"started_ts": _win,
+                          "started": time.strftime("%H:%M", time.gmtime(float(_win) + 5 * 3600 + 30 * 60)),
+                          "window_for_claim": float(_win),
                           "ended_ts": None, "ended": None, "attempts": _att, "kept": 0,
                           "agents": [], "docs_improved": 0}
                 with open(_rp, "w", encoding="utf-8") as _f:

@@ -13,7 +13,7 @@ that cannot work.
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 19 | 169.3% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
+| text-missing | 19 | 168.9% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
 | none-identified | 127 | 3084.6% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
 
@@ -35,7 +35,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 77_arabic_rtl_document | 73.7 | 0.5 | 32.2 | 20.0 | 1.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
-| Prakashan_Print_Fidelity_Handbook | 68.53 | 51.3 | -58.8 | 0.0 | 19.0% |
+| Prakashan_Print_Fidelity_Handbook | 68.53 | 51.4 | -57.8 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 68.11 | 0.0 | 89.8 | 6.0 | 20.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
@@ -48,7 +48,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | eq-fraction-03 | 57.1 | 1.4 | 0.0 | 1.0 | 23.0% |
 | text-held-twice-shadow-text | 56.12 | 0.0 | -2.4 | 4.0 | 43.0% |
 | 40_devanagari_shaping_font | 55.65 | 0.5 | 11.5 | 12.0 | 2.0% |
-| 360_restaurant_menu | 52.24 | 0.0 | -4.8 | 11.0 | 16.0% |
+| 360_restaurant_menu | 52.24 | 0.0 | -4.8 | 8.0 | 16.0% |
 | 34_monospace_document | 51.54 | 0.0 | -7.2 | 6.0 | 12.0% |
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
@@ -97,8 +97,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 571 | 15 | 0 |
 | magazine-2col-pullquote-spanning | 2.58 | 1 | 1 | 1 | 2426 | 205 | 4 | 0 |
 | 69_two_col_legal_numbered_clauses | 2.53 | 1 | 0 | 0 | 2068 | 665 | 3 | 0 |
-| 375_attendance_register | 2.4 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
 | policy-2col-spanning-section-headi | 2.36 | 1 | 0 | 0 | 3384 | 283 | 3 | 0 |
+| 375_attendance_register | 2.03 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
 | 65_two_col_full_width_figure_capti | 1.75 | 1 | 0 | 0 | 1932 | 1260 | 49 | 0 |
 | 403_crossword_puzzle | 1.39 | 1 | 0 | 0 | 438 | 337 | 169 | 14 |
 

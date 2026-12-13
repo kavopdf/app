@@ -9,7 +9,7 @@ script-tamil-01,content-missing-partly-replaced,75.64,45.12,1,1,944,892,0,0,21,1
 77_arabic_rtl_document,content-missing-partly-replaced,73.7,42.72,1,1,681,647,0,0,16,1,25,0,0,none-identified,0.5,32.2,20.0,1.0
 eq-mixed-06,content-missing-partly-replaced,70.67,47.04,1,1,826,829,0,0,12,0,0,0,0,none-identified,-1.9,9.6,4.0,15.0
 product-catalogue-code-left-price-right,content-partly-lost-and-displaced,70.44,219.36,1,1,2238,2234,0,0,21,1,2,0,0,none-identified,0.0,-8.2,7.0,20.0
-Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.53,276.48,9,10,23231,10999,300,33,1280,13,316,0,300,images-mostly-missing,51.3,-58.8,0.0,19.0
+Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.53,276.48,9,10,23231,10999,300,33,1280,13,316,0,300,images-mostly-missing,51.4,-57.8,0.0,19.0
 78_mixed_english_devanagari_line,content-missing-partly-replaced,68.11,79.2,1,1,814,755,0,0,0,0,0,0,0,none-identified,0.0,89.8,6.0,20.0
 312_affidavit_stamp_paper,content-partly-lost-and-displaced,64.13,49.92,1,1,1387,1297,0,0,4,0,0,0,0,none-identified,0.0,19.7,25.0,1.0
 legal-pleading-us-02,content-missing-partly-replaced,64.03,55.2,1,2,1758,1571,0,0,8,0,0,0,0,none-identified,0.0,0.0,0.0,10.0
@@ -22,7 +22,7 @@ eq-integral-04,content-missing-partly-replaced,58.77,65.76,1,1,688,667,0,0,7,0,0
 eq-fraction-03,content-missing-partly-replaced,57.1,64.8,1,1,824,787,0,0,25,1,9,0,0,none-identified,1.4,0.0,1.0,23.0
 text-held-twice-shadow-text,content-missing-partly-replaced,56.12,92.64,1,1,2165,2122,0,0,16,1,28,0,0,none-identified,0.0,-2.4,4.0,43.0
 40_devanagari_shaping_font,content-present-wholly-displaced,55.65,23.04,1,1,891,865,0,0,12,1,14,0,0,none-identified,0.5,11.5,12.0,2.0
-360_restaurant_menu,content-partly-lost-and-displaced,52.24,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,-4.8,11.0,16.0
+360_restaurant_menu,content-partly-lost-and-displaced,52.24,46.08,1,1,1778,2116,0,0,45,2,82,0,0,none-identified,0.0,-4.8,8.0,16.0
 34_monospace_document,content-partly-lost-and-displaced,51.54,46.56,1,1,1657,1555,0,0,2,0,0,0,0,none-identified,0.0,-7.2,6.0,12.0
 checkbox-mixed-07,content-missing-partly-replaced,50.91,34.08,1,1,755,742,0,0,18,0,0,0,0,none-identified,0.0,33.6,3.0,5.0
 boq-horizontal-rules-only,content-partly-lost-and-displaced,49.69,49.44,1,1,2289,2326,0,0,33,0,0,0,0,rules-not-tables,0.0,0.0,0.0,6.0
@@ -131,7 +131,6 @@ price-list-2col-dense-right-aligned,content-present-partly-displaced,2.66,6.72,1
 magazine-2col-pullquote-spanning,content-partly-lost,2.58,17.76,1,1,2426,205,1,1,4,0,0,0,1,text-missing,,,,
 69_two_col_legal_numbered_clauses,content-missing-nothing-in-its-place,2.53,12.48,1,1,2068,665,0,0,3,0,0,0,0,text-missing,,,,
 304_package_insert_small_print,content-present-partly-displaced,2.47,12.96,1,1,2272,2238,0,0,0,0,0,0,0,none-identified,,,,
-375_attendance_register,single-element-far-out,2.4,86.4,1,1,1258,799,0,0,456,1,455,0,0,text-missing,,,,
 314_tender_rfp_boq,content-present-wholly-displaced,2.37,4.8,1,1,1808,1638,0,0,79,3,66,0,0,none-identified,,,,
 policy-2col-spanning-section-heading,content-present-wholly-displaced,2.36,14.4,1,1,3384,283,0,0,3,0,0,0,0,text-missing,,,,
 very-long-single-column-table,content-present-partly-displaced,2.36,5.76,1,3,5112,4611,0,0,129,3,495,0,0,none-identified,,,,
@@ -140,6 +139,7 @@ balance-sheet-two-columns-of-figures,content-present-partly-displaced,2.32,6.24,
 price-list-right-aligned-amounts,content-present-partly-displaced,2.08,5.76,1,1,2473,2320,0,0,42,1,152,0,0,none-identified,,,,
 344_customs_declaration,single-element-far-out,2.07,49.92,1,1,1128,1058,0,0,57,2,54,0,0,none-identified,,,,
 25_signature_block_underscores_txtpos,content-present-wholly-displaced,2.05,10.08,1,1,1555,1520,0,0,2,2,20,0,0,none-identified,,,,
+375_attendance_register,content-present-partly-displaced,2.03,7.2,1,1,1258,799,0,0,456,1,455,0,0,text-missing,,,,
 boq-tender-bill-of-quantities,content-present-partly-displaced,2.01,12.96,1,1,2794,2643,0,0,38,1,156,0,0,none-identified,,,,
 table-across-page-break-repeated-header,content-present-partly-displaced,2.01,12.0,3,3,4168,3712,0,0,90,3,450,0,0,none-identified,,,,
 405_sheet_music_lyrics,content-present-wholly-displaced,1.93,4.8,1,1,371,382,0,0,144,0,0,0,0,rules-not-tables,,,,
