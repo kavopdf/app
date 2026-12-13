@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:45",
-   "text": "attempt 6 on 00_page_count -> reverted (4/6 moved)"
-  },
-  {
    "at": "16:46",
    "text": "agent deployed: --role /  - "
   },
@@ -610,6 +606,10 @@
   {
    "at": "06:09",
    "text": "agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement"
+  },
+  {
+   "at": "06:19",
+   "text": "attempt 31 on 00_page_count -> kept (4/20 moved)"
   }
  ],
  "plan": "",

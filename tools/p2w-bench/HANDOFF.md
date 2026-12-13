@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:31` agent deployed: general-purpose / A - why Google breaks early on 341, 330, 401 - XML and export analysis
 - `04:07` attempt 1 on page-count:341_shipping_manifest -> reverted
 - `04:08` attempt 2 on page-count:payslip-label-left-amount-right -> reverted
 - `04:24` attempt 4 on page-count:300_prescription_rx -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:08` agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - 
 - `06:09` agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one
 - `06:09` agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement
+- `06:19` attempt 31 on 00_page_count -> kept (4/20 moved)
 
 ## Where the rest of the state lives
 

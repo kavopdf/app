@@ -1,46 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 29,
+  "attempts": 30,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-10 17:42",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert the tab-run size change: it fixes ten page counts and costs four documents a Google"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "reverted",
-    "reason": "Body-gap shave sized by the judged slack (JUDGED_RESERVE_TW 1500): closes 76_devanagari_table 2 -> 1 page on Google, verified through a real Drive round trip, and leaves 370_offer_letter at 2 as predi",
-    "total": null
-   },
-   {
-    "at": "2026-12-10 17:49",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "revert the tab-run size change: it fixes ten page counts and costs four documents a Google"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "lead",
-    "reason": "Body-gap shave sized by the measured Google under-count (GOOGLE_UNDERCOUNT_TW 1531), refusing a partial payment. 12 of 244 document.xml changed. All 12 measured through a real Drive round trip: every ",
-    "total": null
-   },
-   {
-    "at": "2026-12-10 20:22",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the last body gap pays the Google under-count on a page the model calls full"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "cantSplit arm (fixer 19:52 run): drop w:cantSplit from atLeast-height rows so a row Google grows can break instead of being pushed whole to the next sheet. Built, 244 reconverted. GOOGLE, real Drive r",
-    "total": null
-   },
    {
     "at": "2026-12-11 01:49",
     "changed": {
@@ -265,14 +227,26 @@
     "outcome": "reverted",
     "reason": "JUDGED SLACK DOUBLE-COUNT. The BODYGAP arm read pageBudgetTw - (writtenTw + googleExtraTwSeen) AFTER the rewrite had already put Google's excess into writtenTw, so on every rewritten page the slack came out deeply negative and the arm returned. Measured with -Dp2w.debugFlow=1: 300_prescription_rx AUTOPAGE auto=16664 extra=2751 budget=16836 -> true slack 172, read -2579. Fixing the arithmetic and paying from shaveGapThatCanPay (last footer-scale gap outside a table, all-or-nothing) makes the arm fire on 7 pages of the 17 +1-page refusals. At GOOGLE_UNDERCOUNT_TW (1531) it fires and buys NO page: Drive renders n300 2 pages (page 1 ink 768.5 of 841.9, the two-line disclaimer still on sheet 2), n341 2 pages (469.2 of 595.2, its 122 pt trailing pin 8 pt too tall), n330 2 pages (593.9 of 595.2), nprice 2 pages (831.6). At 2400 it CLEARS two: 300_prescription_rx 2 -> 1 (ink 820.8) and 341_shipping_manifest 2 -> 1 (ink 564.9 of 595.2), nprice stays 2. But 2400 is exactly the fitreserve value the 12 Dec sweep measured and the gate refused, and the corpus diff says so: 72 of 244 word/document.xml change, because the same shave lands on pages of documents that are not refused. Displacement bought for two pages across 72 documents is the trade OWNERSHIP 5 forbids, so the change was reverted whole and the tree rebuilt to HEAD. The finding is that the size is not the lever: any reserve that clears a page moves the page's trailing block, and the trailing block is what Google pushes to the next sheet. The next arm must move WHERE that block is written, not how much gap is above it.",
     "total": 0
+   },
+   {
+    "at": "2026-12-13 06:05",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a page that carries right-to-left text pays its Google excess out of its own g"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanag",
+    "total": 20
    }
   ],
   "last": null,
   "last_attempt": "2026-12-12T18:30Z",
-  "last_engine": "97aa1f57d",
-  "last_moved": 1,
-  "last_moved_from": "google",
-  "last_total": 244,
+  "last_engine": "5093a3f7c",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 20,
   "outcomes": [
    "kept",
    "error",
@@ -301,10 +275,11 @@
    "lead",
    "kept",
    "kept",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
-  "reason": "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
+  "reason": "six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanagari-heavy-08 share5 1.69->93.31. See FINDINGS/THE-ONE-SHEET-AUTO-CELL-BOX-CLEARS-8-AND-COSTS-300-AND-NO-SCOPE-SEPARATES-THEM-13DEC-relay.md",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -333,7 +308,8 @@
    "the floored auto box is written in twips under lineRule=auto: 3 LibreOffice refusals close (script-tamil-01 2->1, 78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2) but the change rewrites document.xml on 99 of 244 documents and the Google leg cannot be re-measured in a slot - see FINDINGS/11DEC-THE-FLOORED-AUTO-BOX",
    "auto construct leaked past its page: ctx.autoPage now reset per page; 3 of 244 .docx moved (041122 Google 15->12, Fillable 15->12, Prakashan 20->13; Prakashan LO 11->10 = source); Google refusals 23->23, LO refusals 8->7; landed 656a096d9",
    "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
-   "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE ("
+   "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (",
+   "six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanagari-heavy-08 share5 1.69->93.31. See FINDINGS/THE-ONE-SHEET-AUTO-CELL-BOX-CLEARS-8-AND-COSTS-300-AND-NO-SCOPE-SEPARATES-THEM-13DEC-relay.md"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -2106,7 +2082,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:341_shipping_manifest": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2120,9 +2096,15 @@
     "outcome": "reverted",
     "reason": "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender i",
     "total": null
+   },
+   {
+    "at": "2026-12-13 06:17",
+    "outcome": "reverted",
+    "reason": "13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED."
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-13T00:47Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted"
@@ -2251,7 +2233,7 @@
   "state": "open"
  },
  "page-count:390_wide_data_appendix": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-12 23:08",
@@ -2269,10 +2251,15 @@
     "outcome": "reverted",
     "reason": "the body-gap arm's double-counted Google excess made it unable to fire; fixed and it fires, and at 2400 it clears 300_prescription_rx and 341_shipping_manifest through Drive, but it changes 72 of 244 ",
     "total": 0
+   },
+   {
+    "at": "2026-12-13 06:17",
+    "outcome": "reverted",
+    "reason": "13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED."
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T17:38Z",
+  "last_attempt": "2026-12-13T00:47Z",
   "last_engine": "5093a3f7c",
   "outcomes": [
    "reverted"
