@@ -1,32 +1,37 @@
-**gverify — stage `classify`: LibreOffice backlog cleared, capability table regenerated and pushed**
+# P2W Google Verify - Run Report
 
-Both halves now sit on one engine, `a8562a56bb5e7cb3`. `--report` reads google 244 of 244 and libreoffice 244 of 244; the matrix reads 228 of 228 pairs on the tree engine in both columns, up from 0 pairs when this run started. Every row in the table now names a construct rather than a stale conversion.
+**13 Dec 2026 · 13:27 IST · stage fix**
 
-**Where the corpus stands**
+> 244 of 244 measured in Google (228 scored, 16 refused on page count). Google passes every check on 13 of the 228 scored; LibreOffice on 66 of the 228 pairs measured on the same engine.
 
-| | number |
-|---|---:|
-| documents verified through Google | 244 |
-| pass every check offered | 13 |
-| fail at least one check | 215 |
-| refused on page count (not a pass) | 16 |
+This run took the classify stage: both halves were already complete on the tree engine, so I regenerated the Google defect-class table from the committed results, wrote the capability table, committed both and pushed. Nothing was measured and no engine code was touched. The stage now reads fix.
 
-**What Google drops, by check**
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **72 of 228** |
+## Measured
 
-| check | LibreOffice fails | Google fails |
-|---|---:|---:|
-| `18\_displacement` | 126 | 202 |
-| `23\_line\_pitch` | 14 | 108 |
-| `59\_shape\_anchor` | 46 | 74 |
-| `04\_chars\_missing` | 6 | 53 |
-| `60\_text\_column\_right\_edge` | 25 | 48 |
-| `17\_matched\_runs` | 12 | 45 |
-| `13\_text\_colours` | 9 | 41 |
+| | |
+|:--|--:|
+| scored | **228** |
+| refused on page count | **16** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **66** of 228 |
 
-Of the 228 documents both renderers can score, LibreOffice passes 66 and Google 13. Google is the stricter column on every check above, which is the flowing-text model showing up where the users see it.
+## Checks Google fails and LibreOffice does not
 
-**Stage**
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `23\_line\_pitch` | **108** | 14 |
+| `18\_displacement` | **202** | 126 |
+| `04\_chars\_missing` | **53** | 6 |
+| `45\_char\_accuracy` | **38** | 1 |
+| `17\_matched\_runs` | **45** | 12 |
+| `13\_text\_colours` | **41** | 9 |
+| `59\_shape\_anchor` | **74** | 46 |
+| `60\_text\_column\_right\_edge` | **48** | 25 |
 
-`stage.py` says `classify`, next: classify 215 failing documents. That is not this cron's stage after this run — the table is written and committed, and the classifier cron takes it from here.
+The first row is the class to take: `23\_line\_pitch`, 108 documents in Google against 14 in LibreOffice.
 
-Commit `43d90ee72`.
