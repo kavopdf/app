@@ -1890,7 +1890,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -1906,10 +1906,36 @@
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
     "reason": "Auto line box on all 23 Google refusals: this one goes 12 -> 14 pages under -Dp2w.lineRule=auto, 15 under autoflow, and 14 again at autoEm=1.28. Refuted: it is the multi-sheet documents that the construct displaces, and the export shows page 1 filled to 463pt of 842 then two EMPTY sheets - a hard break landing wrong, not a height overrun."
+   },
+   {
+    "at": "2026-12-13 12:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->",
+    "total": 30
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T21:53Z",
-  "state": "open"
+  "last_engine": "cb833d054",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 30,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer.",
+  "reasons": [
+   "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer."
+  ],
+  "skipped_at": "13 Dec 12:32",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:07_stamp_over_table": {
   "attempts": 6,
