@@ -99,3 +99,30 @@ The engine is back at HEAD. `regress.py --check` on the full corpus PASSES.
   either constant: both are corpus-wide.
 * `script-devanagari-heavy-08` says the box is NOT a constant across scripts. Whatever is done with
   `AUTO_LINE_EM` must be measured on the Devanagari and Tamil documents before it is believed.
+
+---
+
+## Addendum, same run: the measured `em` does not rescue it either
+
+The subagent's measurement (`13DEC-GOOGLE-DISCARDS-W-LINE-ON-EXACT-AND-R-IS-1.55-ON-DEVANAGARI-agent.md`)
+says Google **discards `w:line` on `lineRule="exact"`** and lays the face's natural line height, so the
+advance is `w:before + r*size` with `r` per face: 1.149 Times, 1.150 Arial, 1.200 substituted Latin,
+**1.555 Noto Serif Devanagari**. The engine charges 1.15 em (`AUTO_LINE_EM`). So the construct was run
+again with the MEASURED number instead of the constant - `-Dp2w.lineRule=auto -Dp2w.autoEm=<r>`:
+
+| document | HEAD share@5px | 1.15 em | measured em |
+|:--|--:|--:|--:|
+| `script-devanagari-heavy-08` (r = 1.555) | 0.90 | 87.53 | **6.85** |
+| `eq-matrix-05` (r = 1.20) | 25.48 | 37.90 | **39.65** |
+
+The measured `em` takes the Devanagari document from catastrophic (87.53) to merely worse (6.85), and it
+does not help the Latin one at all (39.65 against 37.90). Both are still a rise, so neither can land.
+
+The reason is now clear and it is not the constant: **the auto construct changes the line box for every
+paragraph on the page, and the page's own leading is not the same for every line.** Lines whose drawn
+pitch is narrower than one box have their `w:before` floored at zero and grow; the box is a per-page
+constant applied to a page whose leading is not constant. No value of `em` fixes that, because a value
+that is right for the median line is wrong for the narrow ones - and `script-devanagari-heavy-08`'s
+median pitch is 30.60 pt at 11 pt type (2.78 em), so the narrow lines are far from the median.
+
+Attempts recorded: `eq-matrix-05` 4/5, `script-devanagari-heavy-08` 3/5.

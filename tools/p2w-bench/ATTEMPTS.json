@@ -2590,7 +2590,7 @@
   "state": "open"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -2606,10 +2606,15 @@
     "at": "2026-12-13 13:04",
     "outcome": "reverted",
     "reason": "tab-at-drawn-x fragment merge: Google 2->1 pages (CLEARED) but LO share5 25.48->42.20, a document made worse - reverted"
+   },
+   {
+    "at": "2026-12-13 13:38",
+    "outcome": "reverted",
+    "reason": "auto line box with the MEASURED latin em (1.20) instead of 1.15: LO share5 25.48->39.65 - still worse, reverted"
    }
   ],
   "kept": false,
-  "last_attempt": "2026-12-13T07:34Z",
+  "last_attempt": "2026-12-13T08:08Z",
   "state": "open"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
@@ -2775,7 +2780,7 @@
   "state": "open"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -2786,9 +2791,14 @@
     "at": "2026-12-13 13:17",
     "outcome": "reverted",
     "reason": "single-sheet flow-auto (ONE_SHEET_AUTO, cells excluded): Google 2->1 pages CLEARED but LO share5 0.90->87.53 - worse, reverted"
+   },
+   {
+    "at": "2026-12-13 13:38",
+    "outcome": "reverted",
+    "reason": "auto line box with the MEASURED devanagari em (1.555) instead of 1.15: LO share5 0.90->6.85, better than 87.53 but still a rise - reverted"
    }
   ],
-  "last_attempt": "2026-12-13T07:47Z",
+  "last_attempt": "2026-12-13T08:08Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
