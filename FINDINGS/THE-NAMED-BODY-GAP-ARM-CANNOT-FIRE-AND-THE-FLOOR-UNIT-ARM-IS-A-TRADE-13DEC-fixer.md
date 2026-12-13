@@ -171,3 +171,28 @@ nobody authorised it.
 No document became clean. No engine change is in the tree. Google refused **16 -> 16** and
 LibreOffice **7 -> 7**. The only thing this run produced is two measured dead ends and the full-corpus
 LibreOffice numbers for an arm that had been carried for three days on a page-count-only measurement.
+
+---
+
+## CORRECTION, same run, from the second agent on this slot
+
+Point 3 above said the two `Account_Opening_Form` documents are "one mechanism, not four defects, and
+nothing in `FINDINGS/` has measured their font-size carry". **Both halves of that are wrong**, and the
+second agent on this slot measured why:
+
+* the font-size carry IS now measured, and it is a real defect — 1,211 of 4,069 runs carry
+  `w:sz w:val="2"` (1 pt) for 46,887 of 57,037 characters, so the body of pages 1–6 and 9–10 is
+  drawn at 1 pt and is invisible. It comes from `PdfToWord.processTextPosition` holding
+  `g.sizePt = 6.0` and `g.size = 1.0`, with the run built from `g.size`;
+* but it is **not** the cause of the surplus page, and it pushes the other way: at 1 pt the file is
+  10 LibreOffice pages, at 6 pt it is 12, at the style sizes 19. Fixing the carry therefore makes the
+  page-count refusal **worse**, not better;
+* the one surplus LibreOffice page is a single table — 24 rows, 6,281 characters — whose rows carry
+  `w:ind w:left="9452"` (472.6 pt) and `"4610"` (230.5 pt) inside a 531.8 pt cell, so two rows render
+  280 pt and 373 pt against 84 pt and 231 pt declared.
+
+So the two documents are **two** mechanisms pushing in opposite directions, not one. The general rule
+the agent proposes — a run's `w:sz` is the larger of the point size the page draws and the `Tf`
+operand — fires on exactly 2 of 244 documents and closes no refusal, so it is a lead, not a fix, and
+it was not built this run. Full measurement in
+`FINDINGS/THE-1PT-BODY-IS-A-SIZE-CARRY-AND-THE-SURPLUS-PAGE-IS-AN-INDENT-13DEC-fixer.md`.

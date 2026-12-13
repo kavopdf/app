@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 00:08 → running IST · 1h 01m**
+**14 Dec 2026 · slot 00:08 → running IST · 1h 12m**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 17.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (38 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 18.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (38 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -73,16 +73,11 @@
 > Neither is a document fix, and neither was reported as one. What the run bought is the knowledge that
 > one of these two roads ends, and the exact full-corpus price of the other before a third run pays it.
 
-### The run before this one said
-
-
-Accounts share 2% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **17.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **18.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -91,18 +86,21 @@ Accounts share 2% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pLibreOffice refusal root causes-01` | Which engine lever clears each of the 7 LibreOffice  | 01:10 | - | - |
+| `00_pAccount form page surplus-01` | Is the 1 pt font-size carry the cause of the 12-Goog | 01:20 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:08 → running · 1h 01m |
+| Slot window | 00:08 → running · 1h 12m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 172 |
+| Tool beats | 178 |
 | Longest silence | **26.4 min** — from 00:08:54, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **33 min of 61 = 55%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **44 min of 72 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -112,7 +110,7 @@ Accounts share 2% of their significant words - a different account (the cut is 5
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **4 min** | `#` |
 | fix - diagnose and change the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **51 min** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 01m** | `###################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 
