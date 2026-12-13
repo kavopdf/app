@@ -4,11 +4,13 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797122636.21746
+    "agents_for_claim": 1797118209.6669936
   },
+  "fixer_doing": "score-slice: scoring, 120 s in",
+  "fixer_doing_since": 1797122697.3117654,
   "fixer_engine_at_claim": "5093a3f7c",
-  "fixer_last_beat": 1797120092.1404405,
-  "fixer_started": 1797122636.21746,
+  "fixer_last_beat": 1797122697.311766,
+  "fixer_started": 1797118209.6669936,
   "history": [
     {
       "at": "2026-12-04 22:08",

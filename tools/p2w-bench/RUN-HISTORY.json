@@ -850,12 +850,13 @@
   "class": "",
   "docs_improved": 0,
   "ended": "(never)",
-  "ended_ts": null,
+  "ended_ts": 1797115864.2649908,
   "kept": 0,
   "needs_human": 0,
   "obstacles_cleared": 0,
   "started": "03:52",
   "started_ts": 1797114148.1810396,
-  "ended_how": "killed - slot cleared by a force release"
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat"
  }
 ]

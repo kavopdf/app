@@ -7,15 +7,15 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**157 defective documents censused.**
+**158 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 19 | 167.5% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
+| text-missing | 19 | 169.3% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 126 | 3069.7% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
+| none-identified | 127 | 3084.6% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -31,8 +31,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | newsletter-3col-header-footer | 90.37 | 4.8 | 117.1 | 3.0 | 16.0% |
 | newspaper-2col-fullwidth-headline | 89.2 | -12.0 | -265.9 | 5.0 | 56.0% |
 | itr-computation-with-slab-table | 80.81 | 0.0 | -23.5 | 10.0 | 1.0% |
-| 77_arabic_rtl_document | 79.59 | 0.5 | 32.2 | 20.0 | 1.0% |
 | script-tamil-01 | 75.64 | 0.0 | 56.2 | 5.0 | 17.0% |
+| 77_arabic_rtl_document | 73.7 | 0.5 | 32.2 | 20.0 | 1.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
 | Prakashan_Print_Fidelity_Handbook | 68.53 | 51.3 | -58.8 | 0.0 | 19.0% |
@@ -48,13 +48,13 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | eq-fraction-03 | 57.1 | 1.4 | 0.0 | 1.0 | 23.0% |
 | text-held-twice-shadow-text | 56.12 | 0.0 | -2.4 | 4.0 | 43.0% |
 | 40_devanagari_shaping_font | 55.65 | 0.5 | 11.5 | 12.0 | 2.0% |
+| 360_restaurant_menu | 52.24 | 0.0 | -4.8 | 11.0 | 16.0% |
 | 34_monospace_document | 51.54 | 0.0 | -7.2 | 6.0 | 12.0% |
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
 | academic-paper-ieee-2col-abstract | 47.63 | 0.0 | -3.0 | 2.0 | 4.0% |
 | journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
-| legal-pleading-us-01 | 44.1 | 0.0 | 22.4 | 35.0 | 7.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -83,8 +83,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
 | academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
+| eq-matrix-05 | 23.67 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | 03_stamp_vertical_90deg | 22.8 | 1 | 0 | 0 | 1611 | 1364 | 23 | 108 |
-| eq-matrix-05 | 22.26 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | 332_bom_on_drawing | 10.67 | 1 | 0 | 0 | 650 | 545 | 58 | 42 |
 | 23_timetable_grid_txtpos | 10.51 | 1 | 0 | 0 | 909 | 769 | 26 | 56 |
 | 330_cad_drawing_sheet | 7.08 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
@@ -97,8 +97,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 60_page_border | 2.87 | 1 | 0 | 0 | 782 | 571 | 15 | 0 |
 | magazine-2col-pullquote-spanning | 2.58 | 1 | 1 | 1 | 2426 | 205 | 4 | 0 |
 | 69_two_col_legal_numbered_clauses | 2.53 | 1 | 0 | 0 | 2068 | 665 | 3 | 0 |
+| 375_attendance_register | 2.4 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
 | policy-2col-spanning-section-headi | 2.36 | 1 | 0 | 0 | 3384 | 283 | 3 | 0 |
-| 375_attendance_register | 2.03 | 1 | 0 | 0 | 1258 | 799 | 456 | 455 |
 | 65_two_col_full_width_figure_capti | 1.75 | 1 | 0 | 0 | 1932 | 1260 | 49 | 0 |
 | 403_crossword_puzzle | 1.39 | 1 | 0 | 0 | 438 | 337 | 169 | 14 |
 
@@ -108,7 +108,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 8.22 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (126 documents)
+## none-identified (127 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -118,8 +118,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | newsletter-3col-header-footer | 90.37 | 1 | 0 | 0 | 4531 | 4518 | 6 | 14 |
 | newspaper-2col-fullwidth-headline | 89.2 | 1 | 1 | 1 | 3590 | 3426 | 4 | 2 |
 | itr-computation-with-slab-table | 80.81 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
-| 77_arabic_rtl_document | 79.59 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | script-tamil-01 | 75.64 | 1 | 0 | 0 | 944 | 892 | 21 | 20 |
+| 77_arabic_rtl_document | 73.7 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | eq-mixed-06 | 70.67 | 1 | 0 | 0 | 826 | 829 | 12 | 0 |
 | product-catalogue-code-left-price- | 70.44 | 1 | 0 | 0 | 2238 | 2234 | 21 | 2 |
 | 78_mixed_english_devanagari_line | 68.11 | 1 | 0 | 0 | 814 | 755 | 0 | 0 |
@@ -134,7 +134,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | eq-fraction-03 | 57.1 | 1 | 0 | 0 | 824 | 787 | 25 | 9 |
 | text-held-twice-shadow-text | 56.12 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
 | 40_devanagari_shaping_font | 55.65 | 1 | 0 | 0 | 891 | 865 | 12 | 14 |
+| 360_restaurant_menu | 52.24 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
-| journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
-| ... 101 more | | | | | | | | |
+| ... 102 more | | | | | | | | |

@@ -1,6 +1,6 @@
 {
  "baseline": "benchmarks/RANKING-BASELINE.csv",
- "count": 160,
+ "count": 161,
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
@@ -35,6 +35,7 @@
   "315_gazette_notification": 4.23,
   "316_contract_with_schedules": 2.6,
   "31_times_body_arial_headings": 4.28,
+  "320_balance_sheet_statutory": 5.04,
   "323_credit_card_statement": 0.09,
   "325_demat_holdings_statement": 0.55,
   "326_itr_computation": 4.61,
@@ -45,7 +46,7 @@
   "334_patent_document": 43.13,
   "33_sans_nondefault_body": 41.24,
   "340_bill_of_lading": 27.66,
-  "341_shipping_manifest": 4.35,
+  "341_shipping_manifest": 5.8,
   "342_packing_list": 0.27,
   "343_air_waybill": 5.95,
   "344_customs_declaration": 2.07,
@@ -70,7 +71,7 @@
   "382_architecture_diagram": 9.88,
   "383_api_docs_page": 0.8,
   "38_faux_bold_italic_synthesised": 25.18,
-  "390_wide_data_appendix": 3.23,
+  "390_wide_data_appendix": 4.84,
   "391_survey_questionnaire_grid": 17.98,
   "394_map_with_legend": 25.06,
   "39_small_caps_letter_spacing": 57.37,
@@ -164,5 +165,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-12 05:50"
+ "taken_at": "2026-12-13 00:46"
 }

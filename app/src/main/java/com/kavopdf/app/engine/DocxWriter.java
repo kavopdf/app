@@ -1060,6 +1060,60 @@ public final class DocxWriter {
     }
 
     /**
+     * Give up {@code wantTw} of the gap that PLACES the page's foot band - the first top-level
+     * paragraph after the page's last {@code </w:tbl>}.
+     *
+     * <p>Measured 13 Dec on 320_balance_sheet_statutory, the whole defect in one document. The
+     * page's last body line is at 560.3 pt of an 842 pt sheet and the signature band is drawn at
+     * 746.2, so the band's placement gap is 186 pt. The engine wrote {@code w:before="6847"} -
+     * 342 pt - because its own flow sum put the last body line at 404 pt: the page's table rows
+     * grow in the renderer by {@code cellGrowTw} (3507 twips, 175 pt) and the model does not know
+     * it. LibreOffice clamps a space-before that would overflow the sheet, so it lays the band at
+     * 751 and the document is ONE page. Google does not clamp: it moves the paragraph to the next
+     * sheet, which is the refusal.
+     *
+     * <p>{@link #shaveLastGap} was handed this debt and gave back 199 twips on that page, because
+     * the LAST w:before on the page belongs to the gap BETWEEN the two signature lines. The gap
+     * that pays is the one that places the band, and it is identifiable by POSITION and by nothing
+     * else: it is the first paragraph after the last table, because everything the model
+     * under-counts is inside that table.
+     *
+     * <p>WHY THIS IS AN ADDITION AND NOT A REPLACEMENT - measured 13 Dec, the first form of this
+     * arm on the full corpus. It cleared four refusals (320, 341, 360, 390 all 2 -> 1) and made
+     * two SCORED documents worse: 25_signature_block_underscores_txtpos and 301_lab_report_panel,
+     * both 1 -> 2 pages where they had been passing. Neither of those pages carries the construct:
+     * on 25 the paragraph after the last table has a 272-twip gap against a 2034-twip debt, and on
+     * 301 a 115-twip gap against 2492, so the band gap cannot pay - but the arm had REPLACED
+     * {@link #shaveLastGap}, so the 1253 and 851 twips that function had been taking away were
+     * left on those pages and each spilled onto a second sheet. So this function is tried FIRST
+     * and, when it pays nothing, the caller runs the old chain unchanged: every page that does not
+     * carry the construct is written to the bytes it had before this arm existed.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT, like {@link #shaveLastBodyGap}: a band gap that cannot hold the
+     * whole of the growth is left exactly as it was written, and the caller falls through.
+     *
+     * @return the twips given up, or 0 if the page does not carry the construct or the gap is short.
+     */
+    private static int shaveBandGap(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        int tbl = pg.lastIndexOf("</w:tbl>");
+        if (tbl < 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        m.region(tbl + 8, pg.length());
+        int at = -1, val = 0;
+        while (m.find()) {
+            if (tableDepthAt(pg, m.start(1)) > 0) continue;
+            at = m.start(1);
+            val = Integer.parseInt(m.group(1));
+            break;
+        }
+        if (at < 0 || val < wantTw) return 0;
+        pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
+        return wantTw;
+    }
+
+    /**
      * Give up {@code wantTw} of the LAST paragraph gap in a page that is already written.
      *
      * <p>The last paragraph on a page is the one placed by an absolute gap to the bottom of the
@@ -2226,7 +2280,33 @@ public final class DocxWriter {
                 int cellGrowTw = ctx.cellGrowTw;
                 int gaveTw = 0;
                 if (cellGrowTw >= FOOTER_SHAVE_MIN_TW && autoTw + cellGrowTw > pageBudgetTw) {
-                    gaveTw = shaveLastGap(pg, cellGrowTw);
+                    // THE BAND'S OWN PLACEMENT GAP PAYS FIRST, AND ONLY WHERE THE PAGE'S MODEL
+                    // ALREADY FITS. A page the writer believes overflows is a page the squeeze
+                    // ladder below has already scaled to fit, and a shave that took it under the
+                    // budget would skip that squeeze and emit the unscaled page - the 25 / 301
+                    // regression this arm's first form was measured into. A page that fits has no
+                    // squeeze to cancel, and that is every page the four wins were measured on
+                    // (320: 15809 of 16836).
+                    // AND THE GROWTH MUST BE REAL. `cellGrowTw` is what the writer CHARGES;
+                    // `cellGrowPinnedTw` is the part of it a row's own trHeight cannot absorb,
+                    // i.e. the growth the renderer will actually apply. Measured 13 Dec, the
+                    // first scoped form of this arm moved 17 documents and one of them,
+                    // 375_attendance_register, got worse on the LibreOffice leg (share@5
+                    // 2.03 -> 2.40) for a page Google already renders at its source count: its
+                    // pinned growth is 26 twips of a 1612-twip charge - 1.6 percent, so the
+                    // growth is invented and moving the band pays nothing. The four refusals
+                    // this arm clears are 320 (1814 of 3507 pinned, 52%), 341 (1300 of 3450,
+                    // 38%), 360 (1960 of 2336, 84%) and 390 (1311 of 2280, 57%). A quarter is
+                    // the line between 1.6 and 38 percent, and it is the same question the
+                    // scoped rewrite at :2157 asks - is the growth the row's own height cannot
+                    // absorb - so it needs no new twip constant.
+                    if (autoTw <= pageBudgetTw && ctx.cellGrowPinnedTw * 4 >= cellGrowTw) {
+                        gaveTw = shaveBandGap(pg, cellGrowTw);
+                    }
+                    // NOT A REPLACEMENT: a page without the construct is written to its old bytes.
+                    if (gaveTw == 0) {
+                        gaveTw = shaveLastGap(pg, cellGrowTw);
+                    }
                     if (gaveTw < cellGrowTw) {
                         // THE PAGE CAN END IN A TABLE, AND THEN THE FOOT'S GAP IS NOT A w:before
                         // THE LAST-PARAGRAPH RULE CAN SEE - it is the w:trHeight of the row the

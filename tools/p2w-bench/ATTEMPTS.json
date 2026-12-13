@@ -2082,7 +2082,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:341_shipping_manifest": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2096,9 +2096,15 @@
     "outcome": "reverted",
     "reason": "trHeight hRule=exact is a HARD CLIP in LibreOffice below the content floor: at the 6.55pt the engine writes for 10.5pt type the row loses the comma and the full stop (text layer 24 tokens, descender i",
     "total": null
+   },
+   {
+    "at": "2026-12-13 06:17",
+    "outcome": "reverted",
+    "reason": "13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED."
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-13T00:47Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted"
@@ -2227,7 +2233,7 @@
   "state": "open"
  },
  "page-count:390_wide_data_appendix": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-12 23:08",
@@ -2245,10 +2251,15 @@
     "outcome": "reverted",
     "reason": "the body-gap arm's double-counted Google excess made it unable to fire; fixed and it fires, and at 2400 it clears 300_prescription_rx and 341_shipping_manifest through Drive, but it changes 72 of 244 ",
     "total": 0
+   },
+   {
+    "at": "2026-12-13 06:17",
+    "outcome": "reverted",
+    "reason": "13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED."
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T17:38Z",
+  "last_attempt": "2026-12-13T00:47Z",
   "last_engine": "5093a3f7c",
   "outcomes": [
    "reverted"

@@ -2,7 +2,7 @@
  "name": "351_omr_answer_sheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-12T06:07:20",
+ "at": "2026-12-13T00:45:33",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -224,6 +224,18 @@
     "text": "53"
    },
    {
+    "abs_pt": 35.36,
+    "dy": -35.36,
+    "size": 6.0,
+    "text": "Signature of candidate"
+   },
+   {
+    "abs_pt": 35.36,
+    "dy": -35.36,
+    "size": 6.0,
+    "text": "Signature of invigilator"
+   },
+   {
     "abs_pt": 33.57,
     "dy": -33.57,
     "size": 7.0,
@@ -258,21 +270,9 @@
     "dy": 28.88,
     "size": 5.5,
     "text": "6"
-   },
-   {
-    "abs_pt": 28.88,
-    "dy": 28.88,
-    "size": 5.5,
-    "text": "21"
-   },
-   {
-    "abs_pt": 28.88,
-    "dy": 28.88,
-    "size": 5.5,
-    "text": "36"
    }
   ]
  },
- "engine": "30b5fab92ee3657c",
- "checks": "410325-1797055151"
+ "engine": "a8562a56bb5e7cb3",
+ "checks": "410325-1797118205"
 }
