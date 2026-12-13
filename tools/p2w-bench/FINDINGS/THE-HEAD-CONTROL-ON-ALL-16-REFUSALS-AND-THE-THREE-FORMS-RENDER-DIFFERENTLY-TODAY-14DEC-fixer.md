@@ -121,3 +121,39 @@ Four facts the table settles, each of which a previous arm assumed differently:
    left to pay with, so the lever must **reduce the charge**, not shave a gap.
 3. **Do not re-run** the atLeast arm (refuted, 81 worse), the auto cell box (costs 300 its LO page) or
    the `autoEm` constant (measured above, wrong direction).
+
+## 4. The next arm, named with its file:line and its evidence
+
+`script-devanagari-heavy-08` is the case that does not fit the model at all, and it names the lever.
+
+    written=12791  extra=2717  pinned=0  cellGrow=1729  budget=16836   -> 1328 twips of SLACK
+    Google: 2 pages.
+
+A page with 1328 twips (66 pt) of slack in the writer's own model, no rewrite and no squeeze, and
+Google lays a second sheet. The model is not a little short there, it is short by more than a page's
+worth of line box. The reason is written in the code:
+
+* `DocxWriter.java:192` `GOOGLE_LINE_EM = 1.18f`, calibrated on ONE Latin 13 pt run
+  (`41_coloured_headings_white_bg`, "15.3 pt = 1.18 em").
+* The 13 Dec measurement in
+  `PAGE-COUNT-ATLEAST-WITH-THE-READER-FACE-GUARD-CLEARS-SIX-AND-AWAITS-THE-INK-CHECK-13DEC-fixer.md`
+  puts the same number for **Noto Serif Devanagari at 1.555 em** - and `googleLineExcessTw` is handed
+  `size` only (`:5769`), never the face, so every Devanagari line is predicted at 1.18 em and the
+  shortfall (0.375 em a line, ~7.5 pt at 10 pt) is never charged to any page.
+
+So the arm is: **give the prediction a per-face line height** - the table the refuted atLeast arm
+already built (Indic 1.555, Liberation Serif 1.277, Liberation Sans / Arial / Helvetica / DejaVu 1.164,
+unmeasured 1.20) - and use it in `googleLineExcessTw` at its four call sites (`:5461`, `:6392`,
+`:9404`, `:9515`), which all have the run's face in scope at the call and pass only `size` today.
+
+Why this is not the refuted arm: the atLeast arm WROTE a construct into the XML and cost 81 documents
+their LibreOffice ink. This one writes **nothing** - it is a prediction, so the only bytes it can move
+are on pages whose judged height now crosses the paper, and those are pages Google already overflows.
+Its risk is the opposite one: a Devanagari page that Google renders correctly today gets rewritten,
+and the rewrite moves its LibreOffice ink. `regress.py --check` on the full corpus is the arbiter, and
+`script-tamil-01` / `78_mixed_english_devanagari_line` (both LibreOffice refusals) are the two
+documents to read first if it moves.
+
+The cheapest discriminating measurement before the full gate: build it, convert the 16, and count how
+many of them cross the paper that did not before (`BUDGET`/`AUTOPAGE` lines). If `script-devanagari-heavy-08`
+does not fire, the table is not being reached and the arm is dead before any render.
