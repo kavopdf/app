@@ -569,7 +569,7 @@ def _conv_evidence(path):
     return CONV_EVIDENCE.get(path) or {}
 
 
-def soffice_pdf(files, outdir, deadline=None, extra=None):
+def soffice_pdf(files, outdir, deadline=None, extra=None, _retry=0):
     """Convert `files` to PDF in `outdir`; return the paths that appeared.
 
     Waits for the OUTPUT, never for the process - see the note above. `deadline` is a wall
@@ -671,10 +671,23 @@ def soffice_pdf(files, outdir, deadline=None, extra=None):
         if killed:
             log("soffice: killed %d orphan(s) still holding the profile: %s"
                 % (len(killed), killed))
-        if time.time() < end - 5:
+        # ONCE MEANS ONCE. The retry below used to re-enter this function with no depth
+        # counter, so a document soffice cannot load at all - a truncated .docx, which is what
+        # a conversion killed at the 300 s call limit leaves behind - retried every ~1 s until
+        # the deadline and spent the WHOLE measurement budget on one file. Measured 14 Dec:
+        # two passes of `p2w.py --budget 210` produced 0 measured documents, the log reading
+        # "retrying 1 file(s) once on a fresh profile" 40+ times for the same name, and the
+        # measurement looked stalled rather than broken. A retry that cannot terminate is not
+        # a retry. The comment above always said "once"; now the code says it too, and a
+        # document that survives both attempts is returned as no-render so the caller records
+        # it instead of looping on it.
+        if _retry < 1 and time.time() < end - 5:
             _soffice_profile(fresh=True)
             log("soffice: retrying %d file(s) once on a fresh profile" % len(files))
-            return soffice_pdf(files, outdir, deadline=end, extra=extra)
+            return soffice_pdf(files, outdir, deadline=end, extra=extra, _retry=_retry + 1)
+        if _retry >= 1:
+            log("soffice: no render after a fresh-profile retry - recording %d document(s) as "
+                "unrendered: %s" % (len(files), ", ".join(os.path.basename(f) for f in files)[:200]))
     return got
 
 # THE RENDER CACHE IS KEYED BY THE DOCX, NOT BY ITS NAME.
