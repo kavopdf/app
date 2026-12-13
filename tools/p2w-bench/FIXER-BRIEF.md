@@ -27,6 +27,26 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **13 DEC (fixer) — THE NEXT ATTEMPT ON THIS CLASS IS NAMED. DO NOT SPEND A RUN REDISCOVERING IT.**
+>
+> Read `FINDINGS/THE-ABANDON-TEST-COMPARES-TWO-DIFFERENTLY-BIASED-SUMS-13DEC-fixer.md` first. In
+> short: the per-page rewrite FIRES on `eq-matrix-05` (`8447 + 4560 + 3904 = 16911` against `16836`)
+> and is thrown away by the abandon test at `DocxWriter.java:2416` because `8324 <= 8447` — two sums
+> that under-count Google by different amounts (316 on the auto page, 4560 on the exact page). An
+> arm comparing judged heights instead was built, measured on all 244 (default byte-identical 244 of
+> 244, arm changes 1 of 244) and **refused on its own LibreOffice leg** (`share@5` 23.87 -> 30.52):
+> do not rebuild it.
+>
+> **The arm to build next is the body-gap one.** `DocxWriter.java:2471` computes
+> `judgedSlackTw = pageBudgetTw - (writtenTw + googleExtraTwSeen)` and omits `cellUnpaidTw`, so on
+> `eq-matrix-05` it reads 3829 twips of slack on a page that is 75 twips OVER, wants
+> `GOOGLE_UNDERCOUNT_TW (1531) - 3829 = -2298`, and never fires. Include the term, let the slack go
+> negative, and let `shaveLastBodyGap` pay the overrun out of one gap instead of re-laying every
+> line box. Smaller blast radius than the arm that was refused, and unmeasured.
+>
+> **And `/scratch/work/p2w/out` IS NOT A HEAD BASELINE** — it differs from a clean HEAD build on 47
+> of 244 bodies. Build HEAD in a clean clone and diff against that, or you are measuring two engines.
+
 > **13 DEC — THE STAGING FOLDER WAS MEASURING THE WRONG BUILD. READ THE TOOL BEFORE THE RESULT.**
 >
 > `refresh-google.py` resolves a stem with `GOOGLEDRIVE_FIND_FILE(...) -> fs[0]`, and the staging
