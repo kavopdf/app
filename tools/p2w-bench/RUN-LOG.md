@@ -1,4 +1,3 @@
-| 10 Dec 13:16 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 13:49 | classifier | slot claimed - classifier running |
 | 10 Dec 13:58 | fixer | slot claimed - fixer running |
 | 10 Dec 14:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +197,4 @@
 | 13 Dec 12:38 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/2 moved) |
 | 13 Dec 12:42 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/1 moved) |
 | 13 Dec 12:45 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved) |
+| 13 Dec 12:57 | fixer | slot claimed - fixer running |

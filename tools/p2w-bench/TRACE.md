@@ -6,11 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 11 Dec 18:45 | fixer | build-engine | engine unchanged, compile skipped |
-| 11 Dec 18:46 | fixer | build-engine | started |
-| 11 Dec 18:46 | fixer | build-engine | engine built in 7s |
-| 11 Dec 18:58 | fixer | build-engine | started |
-| 11 Dec 18:58 | fixer | build-engine | engine built in 7s |
 | 11 Dec 19:14 | fixer | claim | fixer claimed the slot |
 | 11 Dec 19:22 | fixer | build-engine | started |
 | 11 Dec 19:22 | fixer | build-engine | engine built in 7s |
@@ -406,3 +401,8 @@
 | 13 Dec 12:42 | fixer | build-engine | engine built in 8s |
 | 13 Dec 12:42 | fixer | attempt | page-count:330_cad_drawing_sheet -> reverted (0/1 moved) |
 | 13 Dec 12:45 | fixer | attempt | page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved) |
+| 13 Dec 12:57 | fixer | claim | fixer claimed the slot |
+| 13 Dec 12:59 | fixer | build-engine | started |
+| 13 Dec 13:00 | fixer | build-engine | engine built in 8s |
+| 13 Dec 13:03 | fixer | build-engine | started |
+| 13 Dec 13:03 | fixer | build-engine | engine built in 42s |
