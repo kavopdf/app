@@ -17555,3 +17555,4 @@
 {"t": 1797193499.9869459, "ist": "01:54:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797193511.5892794, "ist": "01:55:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797193799.4924145, "ist": "01:59:59", "ev": "beat", "d": "engine built with atleast+reader-face patch, converting corpus"}
+{"t": 1797193808.5900912, "ist": "02:00:08", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
