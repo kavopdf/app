@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  "pageA-06",
+  "pageB-05"
+ ],
+ "attempts": 2,
  "class": "",
  "docs_improved": 0,
  "ended": null,

@@ -1,28 +1,6 @@
 {
  "agents": [
   {
-   "id": "pageLO-trHeight-probe-01",
-   "class": "page-count:341_shipping_manifest",
-   "angle": "LO-trHeight-probe",
-   "question": "LibreOffice side of the trHeight probe: does hRule=exact clip a row declared below its content height?",
-   "expected": "04:06",
-   "deployed": "04:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-12T04:25"
-  },
-  {
-   "id": "pagepage-fit-1-18em-spec-01",
-   "class": "page-count:300_prescription_rx",
-   "angle": "page-fit-1-18em-spec",
-   "question": "Read DocxWriter's page-fit model and produce a line-numbered spec for charging Google's 1.18em per flow line; found the charge already exists and that flowParagraph charges nothing",
-   "expected": "04:05",
-   "deployed": "04:25",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-12T04:25"
-  },
-  {
    "id": "rewrA-01",
    "class": "rewrite-reserve",
    "angle": "A",
@@ -63,9 +41,10 @@
    "question": "what exactly is the rewrite-abandon guard's condition and what makes it read the box instead of the page",
    "expected": "the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers",
    "deployed": "03:18",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-13T03:18"
+   "status": "landed",
+   "finding": "FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md",
+   "deployed_at": "2026-12-13T03:18",
+   "landed_at": "2026-12-14T04:56"
   },
   {
    "id": "pageB-01",
@@ -74,9 +53,10 @@
    "question": "is the proposed guard patch sound - accumulator complete, arithmetic identical to spacing(), state restore in scope",
    "expected": "a verdict with file:line evidence and the single most dangerous thing about it",
    "deployed": "03:18",
-   "status": "running",
-   "finding": "",
-   "deployed_at": "2026-12-13T03:18"
+   "status": "landed",
+   "finding": "FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md",
+   "deployed_at": "2026-12-13T03:18",
+   "landed_at": "2026-12-14T04:56"
   },
   {
    "id": "row--01",
@@ -265,6 +245,28 @@
    "finding": "tools/p2w-bench/FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md",
    "deployed_at": "2026-12-14T03:30",
    "landed_at": "2026-12-14T03:30"
+  },
+  {
+   "id": "pageA-06",
+   "class": "page-count",
+   "angle": "A",
+   "question": "spec for scoping a lineRule=atLeast emission to the pages the engine's own model rewrites (ctx.autoPage / googleLineExcessTw), with the exact file:line threading and a diff",
+   "expected": "04:05",
+   "deployed": "04:56",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-14T04:56"
+  },
+  {
+   "id": "pageB-05",
+   "class": "page-count",
+   "angle": "B",
+   "question": "independent structural census of that scope on the full corpus: does it leak, and what does the writer's own spacing sum do when the construct changes",
+   "expected": "04:05",
+   "deployed": "04:56",
+   "status": "running",
+   "finding": "",
+   "deployed_at": "2026-12-14T04:56"
   }
  ],
  "context": "06 Dec 04:24 run: NO engine attempt, and that is the honest state - the gate refused every .docx commit and both refusals were instrument defects, closed this run. (1) GOOGLE-SAFE-MARK.json did not record which engine produced it; five w:before-any rises (policy-2col 69->130, legal-lineno-table-04 57->80, gst-invoice 34->38, delivery-challan 80->82, property-tax-receipt 115->117) were a corpus that still held the previous engine's documents - no engine commit since b27469b4, and the tree's engine emits 130 twice with a byte-identical document.xml. google_safe.py now writes engine_now() into the mark and --check prints ENGINE MOVED; mark re-stamped with that reason. (2) RANKING.csv was stamped 60d23885 = HEAD + the never-landed below-baseline charge patch; re-measured 243/243 on ebbffd9f, rank.py published, regress --stamp, measure_gate READY. Honest corpus vs 15 Nov: 84 worse (unchanged), 56 better (was 52), mean share5 7.6548->7.6515. NEXT RUN CAN LAND AN ENGINE CHANGE - that is the first time in two days. Do not re-measure the docx corpus unless the engine moves.",
@@ -373,22 +375,6 @@
  "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.",
  "next_class": "",
  "notes": [
-  {
-   "at": "02:20",
-   "text": "agent deployed: design / A - is a Google line break a table row boundary or a paragraph boundary - byte-read "
-  },
-  {
-   "at": "02:20",
-   "text": "agent deployed: design / B - same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538-4544, w:p"
-  },
-  {
-   "at": "03:31",
-   "text": "agent deployed: Explore / A - inventory of the 23 Google page-count refusals from the store and the built docx"
-  },
-  {
-   "at": "03:31",
-   "text": "agent deployed: general-purpose / A - why Google breaks early on 341, 330, 401 - XML and export analysis"
-  },
   {
    "at": "04:07",
    "text": "attempt 1 on page-count:341_shipping_manifest -> reverted"
@@ -612,6 +598,22 @@
   {
    "at": "03:30",
    "text": "agent landed: page-count:041122-Account_Opening_Form / B -> tools/p2w-bench/FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md"
+  },
+  {
+   "at": "04:56",
+   "text": "agent deployed: page-count / A - spec for scoping a lineRule=atLeast emission to the pages the engine's own model"
+  },
+  {
+   "at": "04:56",
+   "text": "agent deployed: page-count / B - independent structural census of that scope on the full corpus: does it leak, an"
+  },
+  {
+   "at": "04:56",
+   "text": "agent landed: page-count / A -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md"
+  },
+  {
+   "at": "04:56",
+   "text": "agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md"
   }
  ],
  "plan": "",
