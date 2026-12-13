@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797132737.8972514
   },
-  "fixer_doing": "probe-cellbox measured: cell line box is 1.15em in both renderers; next attempt specified",
-  "fixer_doing_since": 1797137118.0526469,
+  "fixer_doing": "score-slice: scoring, 115 s in",
+  "fixer_doing_since": 1797138367.2200031,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797137118.0526474,
+  "fixer_last_beat": 1797138367.2200038,
   "fixer_started": 1797132737.8972514,
   "history": [
     {
