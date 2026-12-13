@@ -1,4 +1,3 @@
-| 10 Dec 18:56 | fixer | slot claimed - fixer running |
 | 10 Dec 18:58 | fixer | attempt 36_embedded_subset_font -> reverted (0/? moved) |
 | 10 Dec 18:58 | fixer | attempt 36_embedded_subset_font -> reverted (0/12 moved) |
 | 10 Dec 18:59 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -201,3 +200,4 @@
 | 14 Dec 03:08 | fixer | slot claimed - fixer running |
 | 14 Dec 03:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 14 Dec 01:54 | fixer | slot claimed - fixer running |
+| 14 Dec 03:14 | fixer | attempt page-count:59_landscape_mixed_portrait -> reverted (24/? moved) |

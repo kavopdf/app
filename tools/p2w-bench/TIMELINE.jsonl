@@ -17826,3 +17826,7 @@
 {"t": 1797198265.4638803, "ist": "03:14:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797198268.4616628, "ist": "03:14:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797198271.369661, "ist": "03:14:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797198278.3926682, "ist": "03:14:38", "ev": "attempt", "d": "page-count:59_landscape_mixed_portrait -> reverted"}
+{"t": 1797198278.4142826, "ist": "03:14:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797198278.4338517, "ist": "03:14:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797198281.4801133, "ist": "03:14:41", "ev": "beat", "d": "classrow.py: refreshing the class file"}

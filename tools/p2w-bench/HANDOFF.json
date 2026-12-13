@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "23:37",
-   "text": "attempt 2 on page-count:300_prescription_rx -> reverted"
-  },
-  {
    "at": "23:39",
    "text": "attempt 3 on page-count:300_prescription_rx -> reverted"
   },
@@ -610,6 +606,10 @@
   {
    "at": "01:20",
    "text": "agent deployed: 00_page_count / Account form page surplus - Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surplus on the"
+  },
+  {
+   "at": "03:14",
+   "text": "attempt 1 on page-count:59_landscape_mixed_portrait -> reverted"
   }
  ],
  "plan": "",

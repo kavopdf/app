@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:30` agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-
 - `08:30` agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t
 - `10:11` attempt 32 on 00_page_count -> reverted (4/16 moved)
 - `10:38` attempt 33 on 00_page_count -> reverted (4/16 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:09` attempt 37 on 00_page_count -> reverted
 - `01:10` agent deployed: 00_page_count / LibreOffice refusal root causes - Which engine lever clears each of the 7 LibreOffice page-count refusals, and whi
 - `01:20` agent deployed: 00_page_count / Account form page surplus - Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surplus on the
+- `03:14` attempt 1 on page-count:59_landscape_mixed_portrait -> reverted
 
 ## Where the rest of the state lives
 
