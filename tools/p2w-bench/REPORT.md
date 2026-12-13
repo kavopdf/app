@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 02:12 → running IST · 57 min**
+**14 Dec 2026 · slot 02:12 → running IST · 58 min**
 
 
 ## Clean count
@@ -96,7 +96,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:12 → running · 57 min |
+| Slot window | 02:12 → running · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 16 |
 | Longest silence | **4.4 min** — from 03:04:06, after `fixer: dead claim cleared by a force release - ran 56 min` |
