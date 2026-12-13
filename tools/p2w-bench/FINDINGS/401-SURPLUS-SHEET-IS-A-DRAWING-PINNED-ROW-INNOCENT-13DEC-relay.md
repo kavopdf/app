@@ -37,12 +37,21 @@ a refused document fine.
 
 ## The next step, and why it was not taken in this run
 
-The general rule this points at is *a trailing paragraph that carries no text and only page-relative
-anchors is merged into the preceding paragraph*, which removes one line box from the flow and cannot
-invent a page. It is a real engine change with a corpus-wide consequence (every document whose body
-ends in an anchor-only paragraph changes bytes), so it needs a 244-document convert, `p2w.py` scoring
-and `regress.py --check` before it can land — and this run had already spent its build and Google
-budget on the refutation below. It is written down here rather than half-done.
+Two further probes ran and both are negative, which narrows the target:
+
+* **Merging the trailing anchor-only paragraph into the paragraph above** (engine
+  `mergeTrailingAnchorParagraph`, built and rendered): **still 2 pages.** The paragraph's line box
+  is not the cause.
+* **Bisecting the 26 anchors.** Dropping indices 0–6 clears it to 1 page; dropping 0–2, 3–4, 5–6,
+  5 alone or 6 alone each leaves it at 2. **No tested subset smaller than seven clears it**, so this
+  is not one bad shape — it is the cluster's aggregate.
+
+That last result is the useful one: the source is a **trifold brochure with fold marks**, and the
+engine emits **26 hairline shapes at x 0–11.4 pt, y 0–8.3 pt** where the source drew a handful of
+rules. Twenty-six fragment shapes out of a few drawn lines is an **emission** defect, not a
+placement one, and the next run should count the source's drawn paths against the shapes emitted
+before touching any page geometry. The engine change was built, measured, did not clear the
+document, and was reverted — no engine change from this run is in the tree.
 
 ## The same run's larger result
 

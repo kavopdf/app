@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "20:22",
-   "text": "attempt 12 on 00_page_count -> reverted"
-  },
-  {
    "at": "01:49",
    "text": "attempt 13 on 00_page_count -> kept (23/244 moved)"
   },
@@ -610,6 +606,10 @@
   {
    "at": "12:38",
    "text": "attempt 3 on page-count:401_trifold_brochure -> reverted (0/2 moved)"
+  },
+  {
+   "at": "12:42",
+   "text": "attempt 1 on page-count:330_cad_drawing_sheet -> reverted (0/1 moved)"
   }
  ],
  "plan": "",

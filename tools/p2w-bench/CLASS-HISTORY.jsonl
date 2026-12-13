@@ -595,3 +595,4 @@
 {"at": "2026-12-13 10:11", "attempt": 32, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-13 10:38", "attempt": 33, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-13 12:37", "attempt": 3, "class": "page-count:401_trifold_brochure", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-13 12:42", "attempt": 1, "class": "page-count:330_cad_drawing_sheet", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

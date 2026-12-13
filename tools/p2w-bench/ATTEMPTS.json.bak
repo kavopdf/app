@@ -2330,7 +2330,7 @@
   "state": "open"
  },
  "page-count:401_trifold_brochure": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2349,20 +2349,34 @@
     "at": "2026-12-13 06:22",
     "outcome": "reverted",
     "reason": "13 Dec fixer STAGE A: measured the surplus sheet through Drive (gpage.py) - it is EMPTY (0 chars, one 0.5pt mark at page top-left) while page 1 text ends at 351 of 596 pt. Probe: removed the trailing "
+   },
+   {
+    "at": "2026-12-13 12:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip",
+    "total": 2
    }
   ],
   "last": null,
   "last_attempt": "2026-12-13T00:52Z",
-  "last_engine": "5093a3f7c",
+  "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 1,
+  "last_total": 2,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md",
+  "reason": "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip all 26 wp:anchor drawings) 1 Google page. So 401's empty surplus sheet is a DRAWING/anchor defect, not a height defect and not the pinned row - it confirms the 13 Dec finding's hypothesis 1 and refutes its refuted hypothesis (the trailing anchor paragraph) in a narrower form: the offending anchors are among the 5 the earlier probe left in place. All 26 anchors sit at x 0-11.4pt, y 0-8.3pt, relativeFrom=page, none off-page, so the mark on sheet 2 is the trailing paragraph itself landing on sheet 2. Next step: merge a trailing text-less page-relative-anchor paragraph into the preceding paragraph, which removes one line box from the flow.",
   "reasons": [
-   "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md"
+   "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md",
+   "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip all 26 wp:anchor drawings) 1 Google page. So 401's empty surplus sheet is a DRAWING/anchor defect, not a height defect and not the pinned row - it confirms the 13 Dec finding's hypothesis 1 and refutes its refuted hypothesis (the trailing anchor paragraph) in a narrower form: the offending anchors are among the 5 the earlier probe left in place. All 26 anchors sit at x 0-11.4pt, y 0-8.3pt, relativeFrom=page, none off-page, so the mark on sheet 2 is the trailing paragraph itself landing on sheet 2. Next step: merge a trailing text-less page-relative-anchor paragraph into the preceding paragraph, which removes one line box from the flow."
   ],
   "requeues": 0,
   "status": "OPEN"
