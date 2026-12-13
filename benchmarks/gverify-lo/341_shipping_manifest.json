@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render": "/scratch/tmp/lo-one-9ex5_rls/341_shipping_manifest.pdf",
+  "render": "/scratch/tmp/lo-one-gspbsy66/341_shipping_manifest.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "30b5fab92ee3657c",
+  "engine": "a8562a56bb5e7cb3",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 4.0,
-        "worst_dy": 4.0,
+        "worst_dy": 169.9,
         "med_dx": 0.4,
         "bad_pages": [
           0
@@ -65,15 +65,27 @@
           {
             "page": 1,
             "runs": 304,
-            "n_out": 301,
+            "n_out": 302,
             "budget": 16,
             "every_run_out": false,
-            "worst_pt": 3.99,
-            "worst_over_tolerance": 1.84
+            "worst_pt": 169.89,
+            "worst_over_tolerance": 80.8
           }
         ],
-        "n_out": 301,
+        "n_out": 302,
         "out_runs": [
+          {
+            "abs_pt": 169.89,
+            "dy": -169.89,
+            "size": 7.0,
+            "text": "Total packages: 4,412   |   Total gross "
+          },
+          {
+            "abs_pt": 169.69,
+            "dy": -169.69,
+            "size": 6.0,
+            "text": "This manifest is generated from the vess"
+          },
           {
             "abs_pt": 3.99,
             "dy": 3.99,
@@ -301,18 +313,6 @@
             "dy": 3.99,
             "size": 6.2,
             "text": "SHJ4471013"
-          },
-          {
-            "abs_pt": 3.99,
-            "dy": 3.99,
-            "size": 6.2,
-            "text": "40'"
-          },
-          {
-            "abs_pt": 3.99,
-            "dy": 3.99,
-            "size": 6.2,
-            "text": "HC"
           }
         ]
       }
@@ -534,5 +534,5 @@
   },
   "document": "341_shipping_manifest",
   "source_file": "/scratch/work/p2w/corpus/341_shipping_manifest.pdf",
-  "render_file": "/scratch/tmp/lo-one-9ex5_rls/341_shipping_manifest.pdf"
+  "render_file": "/scratch/tmp/lo-one-gspbsy66/341_shipping_manifest.pdf"
 }

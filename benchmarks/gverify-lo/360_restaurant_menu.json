@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render": "/scratch/tmp/lo-one-b7hedba2/360_restaurant_menu.pdf",
+  "render": "/scratch/tmp/lo-one-bj0abkkg/360_restaurant_menu.pdf",
   "passed": 38,
   "total": 42,
   "failed": [
@@ -9,7 +9,7 @@
     "26_text_overlap",
     "47_margins"
   ],
-  "engine": "30b5fab92ee3657c",
+  "engine": "a8562a56bb5e7cb3",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -58,7 +58,7 @@
       "ok": false,
       "detail": {
         "med_dy": 26.7,
-        "worst_dy": 42.7,
+        "worst_dy": 91.5,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -71,12 +71,30 @@
             "n_out": 48,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 42.7,
-            "worst_over_tolerance": 14.35
+            "worst_pt": 91.48,
+            "worst_over_tolerance": 40.04
           }
         ],
         "n_out": 48,
         "out_runs": [
+          {
+            "abs_pt": 91.48,
+            "dy": -91.48,
+            "size": 7.0,
+            "text": "All prices in INR, exclusive of applicab"
+          },
+          {
+            "abs_pt": 91.38,
+            "dy": -91.38,
+            "size": 7.0,
+            "text": "Green mark = vegetarian, red mark = non-"
+          },
+          {
+            "abs_pt": 91.08,
+            "dy": -91.08,
+            "size": 6.5,
+            "text": "Spice Route Hospitality Pvt Ltd | FSSAI "
+          },
           {
             "abs_pt": 42.7,
             "dy": 42.7,
@@ -298,24 +316,6 @@
             "dy": 22.7,
             "size": 8.5,
             "text": "........................................"
-          },
-          {
-            "abs_pt": 22.7,
-            "dy": 22.7,
-            "size": 8.5,
-            "text": "390"
-          },
-          {
-            "abs_pt": 22.7,
-            "dy": 22.7,
-            "size": 8.5,
-            "text": "........................................"
-          },
-          {
-            "abs_pt": 12.7,
-            "dy": 12.7,
-            "size": 8.5,
-            "text": "Veg Spring Roll"
           }
         ]
       }
@@ -529,5 +529,5 @@
   },
   "document": "360_restaurant_menu",
   "source_file": "/scratch/work/p2w/corpus/360_restaurant_menu.pdf",
-  "render_file": "/scratch/tmp/lo-one-b7hedba2/360_restaurant_menu.pdf"
+  "render_file": "/scratch/tmp/lo-one-bj0abkkg/360_restaurant_menu.pdf"
 }

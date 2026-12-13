@@ -1,46 +1,46 @@
-# Google Docs vs LibreOffice - the 42 checks, 224 documents
+# Google Docs vs LibreOffice - the 42 checks, 228 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 66 of 224 pass every check offered
-    Google Docs : 13 of 224 pass every check offered
+    LibreOffice : 66 of 228 pass every check offered
+    Google Docs : 13 of 228 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 30b5fab92ee3657c
-    tree now           : 30b5fab92ee3657c
-    Google on the tree engine      : 224 of 224 pairs
-    LibreOffice on the tree engine : 224 of 224 pairs
+    measured on        : a8562a56bb5e7cb3
+    tree now           : a8562a56bb5e7cb3
+    Google on the tree engine      : 228 of 228 pairs
+    LibreOffice on the tree engine : 228 of 228 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `23_line_pitch` | 14 | 104 | **Google** |
-| `18_displacement` | 122 | 198 | **Google** |
+| `23_line_pitch` | 14 | 108 | **Google** |
+| `18_displacement` | 126 | 202 | **Google** |
 | `04_chars_missing` | 6 | 53 | **Google** |
 | `45_char_accuracy` | 1 | 38 | **Google** |
-| `17_matched_runs` | 11 | 45 | **Google** |
+| `17_matched_runs` | 12 | 45 | **Google** |
 | `13_text_colours` | 9 | 41 | **Google** |
-| `59_shape_anchor` | 45 | 74 | **Google** |
+| `59_shape_anchor` | 46 | 74 | **Google** |
 | `60_text_column_right_edge` | 25 | 48 | **Google** |
 | `44_header_footer` | 9 | 27 | **Google** |
 | `25_invisible_text` | 4 | 16 | **Google** |
-| `47_margins` | 28 | 36 | **Google** |
+| `47_margins` | 29 | 38 | **Google** |
+| `43_within_10pt_x` | 17 | 23 | **Google** |
 | `10_font_sizes` | 1 | 7 | **Google** |
-| `43_within_10pt_x` | 17 | 22 | **Google** |
 | `05_chars_extra` | 14 | 16 | **Google** |
-| `26_text_overlap` | 9 | 11 | **Google** |
 | `34c_span_weight_match` | 5 | 7 | **Google** |
 | `38_list_markers` | 1 | 3 | **Google** |
 | `34b_span_colour_match` | 0 | 2 | **Google** |
 | `51_field_values` | 0 | 2 | **Google** |
+| `26_text_overlap` | 10 | 11 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `46_text_crossing_rule` | 0 | 1 | **Google** |
 | `35_rotation` | 12 | 12 | same |
 | `28_clipped_at_edge` | 8 | 8 | same |
 | `37_super_subscript` | 6 | 6 | same |
-| `66_table_cell_width` | 5 | 5 | same |
+| `66_table_cell_width` | 6 | 6 | same |
 | `63_table_rows` | 4 | 4 | same |
 | `53_embedded_faces` | 3 | 3 | same |
 | `62_table_columns` | 3 | 3 | same |

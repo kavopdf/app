@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render": "/scratch/tmp/lo-one-7ibcs2hp/351_omr_answer_sheet.pdf",
+  "render": "/scratch/tmp/lo-one-t7cy9grk/351_omr_answer_sheet.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "30b5fab92ee3657c",
+  "engine": "a8562a56bb5e7cb3",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -69,7 +69,7 @@
             "budget": 4,
             "every_run_out": false,
             "worst_pt": 100.38,
-            "worst_over_tolerance": 40.97
+            "worst_over_tolerance": 47.75
           }
         ],
         "n_out": 3,
@@ -81,14 +81,14 @@
             "text": "OMR/2024/CS401/4471"
           },
           {
-            "abs_pt": 74.28,
-            "dy": -74.28,
+            "abs_pt": 100.28,
+            "dy": -100.28,
             "size": 6.0,
             "text": "Signature of candidate"
           },
           {
-            "abs_pt": 74.28,
-            "dy": -74.28,
+            "abs_pt": 100.28,
+            "dy": -100.28,
             "size": 6.0,
             "text": "Signature of invigilator"
           }
@@ -287,5 +287,5 @@
   },
   "document": "351_omr_answer_sheet",
   "source_file": "/scratch/work/p2w/corpus/351_omr_answer_sheet.pdf",
-  "render_file": "/scratch/tmp/lo-one-7ibcs2hp/351_omr_answer_sheet.pdf"
+  "render_file": "/scratch/tmp/lo-one-t7cy9grk/351_omr_answer_sheet.pdf"
 }
