@@ -6,11 +6,9 @@
     "agents": [],
     "agents_for_claim": 1797146835.3392456
   },
-  "fixer_doing": "two agent findings committed, releasing",
-  "fixer_doing_since": 1797149218.733672,
   "fixer_engine_at_claim": "cb833d054",
   "fixer_last_beat": 1797149218.7336724,
-  "fixer_started": 1797146835.3392456,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
