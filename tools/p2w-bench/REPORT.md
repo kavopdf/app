@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 08:14 → running IST · 15 min**
+**13 Dec 2026 · slot 08:14 → 08:30 IST · 15 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| Self-check | **every field agrees with its second source** |
+| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries pageplus-one-cau, pageattempt-ledg - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -58,11 +58,6 @@
 > moved, and then did not move one. The next run starts with the three named documents and the
 > trigger, each with its number attached.
 
-### The run before this one said
-
-
-Accounts share 4% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -76,18 +71,21 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageplus-one-cause-01` | what is the last block element and the page height b | 08:30 | - | - |
+| `pageattempt-ledger-01` | what has already been tried on the page-count class  | 08:30 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:14 → running · 15 min |
+| Slot window | 08:14 → 08:30 · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 9 |
+| Tool beats | 24 |
 | Longest silence | **13.7 min** — from 08:14:54, after `relay 08:15: slot reclaimed, reading stage numbers` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **13 min of 14 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **13 min of 16 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -95,7 +93,7 @@ Accounts share 4% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#####################` |
 ## Best results this round
 
