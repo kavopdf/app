@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 03:59 → running IST · 59 min**
+**14 Dec 2026 · slot 03:59 → running IST · 1h 02m**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - .txt age: measured 21.7 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (42 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -46,6 +46,7 @@
 | 04:57 | **reverted** | 0/None | autoEm arm (this slot's second measurement): built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. 300_prescription_rx judged |
 | 04:57 | **lead** | 0/None | HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and |
 | 04:58 | **reverted** | 0/None | PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps |
+| 05:01 | **reverted** | 0/None | OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 |
 
 ## Why nothing moved, in this run's own words
 
@@ -102,12 +103,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 59 min |
+| Slot window | 03:59 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 53 |
+| Tool beats | 60 |
 | Longest silence | **43.0 min** — from 04:00:19, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **55 min of 59 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **55 min of 62 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -115,9 +116,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `###################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

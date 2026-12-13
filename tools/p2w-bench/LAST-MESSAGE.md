@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 03:59 → running IST · 59 min**
+**14 Dec 2026 · slot 03:59 → running IST · 1h 02m**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - .txt age: measured 21.7 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (42 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -43,6 +43,7 @@
 | 04:57 | **reverted** | 0/None | autoEm arm (this slot's second measurement): built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. 300_prescription_rx judged |
 | 04:57 | **lead** | 0/None | HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and |
 | 04:58 | **reverted** | 0/None | PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps |
+| 05:01 | **reverted** | 0/None | OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 |
 
 ## Why nothing moved, in this run's own words
 
@@ -99,12 +100,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 59 min |
+| Slot window | 03:59 → running · 1h 02m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 53 |
+| Tool beats | 60 |
 | Longest silence | **43.0 min** — from 04:00:19, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **55 min of 59 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **55 min of 62 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -112,9 +113,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `###################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -143,44 +144,43 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 | **LibreOffice refused** | **7** of 244 (`benchmarks/gverify-lo`) |
 | Google, pass every check offered | **13** of 244 verified |
 | LibreOffice, pass every check offered | **66** of the 228 scored documents |
-| Patches in hand that landed | **0** |
+| Patches landed | **0** |
 | Rows closed | **0** |
-| Attempts | **5** - the HEAD control of all 16, the autoEm constant, the per-face line-em arm (reverted), and the `page-count:363_warranty_card` row at 3 of 5 |
+| Attempts | **6** - the HEAD control of all 16, the autoEm constant, the per-face line-em arm, the off-page anchor arm, and the `page-count:363_warranty_card` row at 3 of 5 |
 
 Google is the number that matters; LibreOffice is the second gate and is reported beside it, never
 alone. Neither moved this run.
 
-**Landed, all measured and committed in this run:**
+**What landed (all measured, all committed):**
 
-1. A HEAD control render of **all 16** Google refusals through Drive (`gpage.py`, unique names, two
-   suffixes, release `p2w-head16-14dec-fixer`). **13 of 16 agree with the store exactly**, and every
-   one of those 13 is a one-page document Google lays as two.
-2. The other three do not agree, and they are the **same bytes**: the `word/document.xml` inside
-   yesterday's release asset and inside today's build are byte-identical (`d630223987a8ce25b04cfd80148501b8`
-   for `041122-Account_Opening_Form`, `036d731247242c7f0503c8fadd123ae4` for
-   `Prakashan_Print_Fidelity_Handbook`). Same bytes, 12/12/13 yesterday, 14/14/19 today. **This was
-   then settled in the same slot**: `041122-Account_Opening_Form` was rendered three more times under
-   fresh suffixes and came back 14 every time - five renders today, five times 14. The render is stable
-   within a day and yesterday's 12/12/13 is the outlier, so the three forms are ordinary refusals the
-   next run can arm on, against 14/14/19.
+1. **A HEAD control of all 16 Google refusals through Drive** (`gpage.py`, unique names, two suffixes,
+   release `p2w-head16-14dec-fixer`). **13 of 16 agree with the store exactly**, and every one of those
+   13 is a one-page document Google lays as two.
+2. The other three are the **same bytes** as yesterday's render (`word/document.xml` md5
+   `d630223987a8ce25b04cfd80148501b8`, `036d731247242c7f0503c8fadd123ae4`), and `041122-Account_Opening_Form`
+   came back **14 on five renders today**. The render is stable within a day and the 13 Dec
+   12/12/13 is the outlier, so those three are ordinary refusals the next run can arm on.
 3. The store's three stale counts were corrected **by tool** (`pagecount-fix.py`, both renders and the
-   md5 equality written into the provenance): 12 -> 14, 12 -> 14, 13 -> 19. The verdict does not move;
-   all three stay refused, and the correction makes the defect look larger, not smaller.
-4. The judge/owed table for all 16 is on disk, with the four facts it settles: the rewrite lands 172
-   twips under budget and Google still breaks the page; `autoScopeTw` reads `total=0` on nine of the
-   thirteen; the gaps are already exhausted so a wider scope pays nothing; and two of the sixteen are
-   not this mechanism at all.
+   md5 equality in the provenance): 12 -> 14, 12 -> 14, 13 -> 19. All three stay refused; the
+   correction makes the defect look larger, not smaller.
+4. **The geometry out of the Google-rendered PDFs**, which nobody had read: the 16 are **at least three
+   mechanisms**. `401_trifold_brochure`'s second page carries **zero** text lines - its 23 anchored
+   boxes sit at y = 595..819 pt on a 595.3 pt sheet and none carries a character. `363_warranty_card`
+   ends page 1 at 437.0 of 842 and still spills two lines, because a `w:trHeight w:val="8076"` row with
+   `cantSplit` moves whole. Only the rest are genuine one-to-three-line spills.
+5. **Two arms built and measured, both refuted with numbers.** The per-face Google line-em arm moves
+   the predicted excess 2717 -> 3620 on `script-devanagari-heavy-08` and leaves it **425 twips short**,
+   changing `word/document.xml` on **0 of the 13**. The off-page anchor arm dropped the boxes on
+   neither of the two emitters it was added to (**0 drops**), so the emitter is a third path - named
+   with its three candidate line numbers.
 
-**What remains:** the same 16 refusals, now with a measured map. Thirteen are one line short on a page
-with no gap left to pay with, so the next lever must **reduce the charge**, not shave a gap. The three
-big forms are measurable (five renders, five times 14) and their real counts are 14 / 14 / 19 against
-9 / 9 / 10.
+**What remains:** the same 16 refusals, now split by mechanism and instrumented. The next run's order
+is in the finding: `401_trifold_brochure`'s blank sheet first (one edit, one render), then the
+`cantSplit` rows on 363 / 330 / Prakashan, then the one-to-three-line spills.
 
-**Two arms were built and measured, and both are refuted with numbers, not opinions.** The per-face
-Google line-em arm (`googleLineExcessTw(size,face)` - Indic 1.555, Liberation Serif 1.277, Liberation
-Sans/DejaVu 1.164) moves the predicted excess 2717 -> 3620 on `script-devanagari-heavy-08` and leaves it
-**425 twips short** of its budget, and it changes `word/document.xml` on **0 of the 13** single-page
-refusals. It cannot clear a refusal, so it was reverted rather than carried to a gate. The next run must
-not re-implement it per paragraph: it needs the face at the RUN and it needs that document to move by
-more than 425 twips before anything is rendered.
-
+**Why the slot is released with `--force`:** every remaining lever on the one-to-three-line spills is an
+ink-moving shave that this repository has already refuted at least once (`shaveToFit` on the top
+margin, the auto cell box costing 300 its LibreOffice page, the atLeast arm at 81 documents), and the
+two mechanisms that are new - the blank sheet and the `cantSplit` rows - need the emitter located by
+measurement, not another guess. Six attempts is what this slot had; handing the map to the next run is
+worth more than a seventh guess at the same class.
