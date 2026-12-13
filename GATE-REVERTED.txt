@@ -1,15 +1,15 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 8a316394e attempt: page-count:newsletter-3col-header-footer -> reverted (None of None)
-date:   2026-12-13T11:34Z
+commit: 6bcc9248f beacon: fixer beat at 20:17
+date:   2026-12-13T14:47Z
 
-  engine fingerprint : b98c944006594172
+  engine fingerprint : 34a4881fbc9f05d4
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on a8562a56bb5e7cb3, the tree is b41e468016891cf7
+  ENGINE CHANGED (docx): table measured on a8562a56bb5e7cb3, the tree is a6b1d1ec28ae3a2f
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is b41e468016891cf7 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is a6b1d1ec28ae3a2f - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
   google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.7 h older than the newest .java)
+               (244 rows on other engines or with no stamp; the newest is 0.2 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
@@ -24,7 +24,10 @@ date:   2026-12-13T11:34Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 2 movement(s), every one justified in this commit - allowed
 
-  google-safe : no construct Google ignores has spread
+  A per-document rise below may be the engine change and not this diff. Attribute it
+  to a commit before fixing it, and re-stamp with --reason when the old number is
+  shown to be a measurement of another engine's output.
+  12_stamp_across_page_break: w:before-after-pagebreak 1 now, the mark has 0 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
