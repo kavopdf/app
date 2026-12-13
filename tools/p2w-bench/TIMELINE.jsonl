@@ -16667,3 +16667,6 @@
 {"t": 1797147365.6139257, "ist": "13:06:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797147368.1317751, "ist": "13:06:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797147371.9463356, "ist": "13:06:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797148040.9423318, "ist": "13:17:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797148044.1014628, "ist": "13:17:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797148057.2070563, "ist": "13:17:37", "ev": "beat", "d": "two auto-line-box attempts recorded and reverted, finding written"}

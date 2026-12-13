@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797146835.3392456
   },
-  "fixer_doing": "writing the report",
-  "fixer_doing_since": 1797147339.2125497,
+  "fixer_doing": "two auto-line-box attempts recorded and reverted, finding written",
+  "fixer_doing_since": 1797148057.2071207,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797147339.2125502,
+  "fixer_last_beat": 1797148057.2071211,
   "fixer_started": 1797146835.3392456,
   "history": [
     {
