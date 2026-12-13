@@ -2288,7 +2288,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2335,6 +2335,18 @@
     "at": "2026-12-13 23:31",
     "outcome": "reverted",
     "reason": "ATLEAST WITH THE READER-FACE GUARD (patch saved): built, 19 converted, LO rendered, 19 Drive round trips. Google 363 2->1 page CLEARED; cluster 6 cleared (363, 59, bus-timetable, price-list-2col, pric"
+   },
+   {
+    "at": "2026-12-14 03:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-0",
+    "total": null
    }
   ],
   "last": null,
@@ -2345,12 +2357,14 @@
   "last_total": 244,
   "outcomes": [
    "lead",
+   "reverted",
    "reverted"
   ],
-  "reason": "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md",
+  "reason": "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3.",
   "reasons": [
    "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
-   "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md"
+   "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md",
+   "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3."
   ],
   "reset_at": "2026-12-13T18:01Z",
   "skipped_at": "13 Dec 07:43",
@@ -2618,7 +2632,7 @@
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2634,9 +2648,30 @@
     "at": "2026-12-13 23:16",
     "outcome": "reverted",
     "reason": "PREDICTOR ARM (googleLineExcessTw -> Google's documented hairline charge, r=1.277), built and measured both legs. This doc: LibreOffice page-1 bottom 686.8 -> 807.7 against a source 809.4 (was 122.6 p"
+   },
+   {
+    "at": "2026-12-14 03:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-",
+    "total": null
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-13T17:46Z",
+  "last_engine": "cb833d054",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap.",
+  "reasons": [
+   "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap."
+  ],
   "state": "open"
  },
  "page-count:eq-matrix-05": {

@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 36,
+  "attempts": 37,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 12:57",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: the foot band's own gap pays a page that is over by under two lines"
-    },
-    "completed": 1,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "FOOT-BAND NUDGE (301_lab_report_panel): a rewritten page whose own foot gap already paid something and which is still over the paper by <=400tw pays the remainder out of the nearest footer-scale gap (",
-    "total": 244
-   },
    {
     "at": "2026-12-11 12:58",
     "changed": {
@@ -239,6 +227,18 @@
     "outcome": "reverted",
     "reason": "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGa",
     "total": null
+   },
+   {
+    "at": "2026-12-14 01:09",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2,",
+    "total": null
    }
   ],
   "last": null,
@@ -282,10 +282,11 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
-  "reason": "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGap returns 0: the page's last two w:before are 0 and all 54 in-table gaps (5063 twips) are first-in-cell, so 0 twips payable. The arm is inert on the one document it was named for.",
+  "reason": "floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1, 0 new), 23 docs gain checks, 7 lose one, 0 new 04_chars_missing. Full-corpus docx pixel leg refused it: 46_chart_coloured_labels_body_text 7.30->46.54, 30_mixed_font_sizes_one_baseline_txtpos 7.13->20.75; regress.py --stamp REFUSED. Reverted.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -321,7 +322,8 @@
    "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS.",
    "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRule=atLeast (before=0; a page's first line keeps (1-LINE_BASE) of the pitch) CLEARS SIX Google page-count refusals - 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1, price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - with no Google document worse. It CANNOT LAND: full-corpus rank.py on that engine reports 20 documents worse, worst script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, mutual-fund-statement 19.50->32.61. LibreOffice page counts move 0 on all 19 but its line boxes grow wherever the substitute face is taller than the declared pitch: the guard used the PDF descriptor's (ascent-descent), which under-reports Noto Devanagari's 1.555 em. Next run: guard on the READER's per-face line height, measured, not the embedded font's. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch",
    "FLOOR CONSTRUCT AS EXACT (35th attempt), full corpus both legs. The auto floor writes lineOut=beforeTw+lineTw (TWIPS) into w:line under lineRule=auto, where w:line is 240ths of a line, so a 13-twip pitch declares 13/240 of a line, no reader lays it and the paragraph advances a full natural line. Arm returns the exact construct (before=beforeTw, line=lineTw) when the floor fires. LibreOffice page count on all 244 (soffice + PyMuPDF, own profile per worker): refusals 7 -> 3, four documents reach their source page count (newspaper-2col 2->1, legal-indian-court-03 3->2, 78_mixed_english_devanagari_line 2->1, script-tamil-01 2->1) and NO document moves the wrong way. 77 of 244 change at word/document.xml. share@5 same-pod vs a HEAD control that reproduces RANKING.csv to the digit: 65 better, 8 unchanged, 12 WORSE (46_chart_coloured_labels 7.30->46.54, 30_mixed_font_sizes 7.13->20.75, brochure-3col 21.73->27.03, 77_arabic 73.70->78.47, eq-integral-04 58.77->61.84, 343_air_waybill 5.95->8.70, 374_org_chart 5.47->7.37, 316_contract 2.60->3.86, 332_bom 10.67->11.44, price-list-2col 2.66->3.27, price-list-right 2.08->2.43, 315_gazette 4.23->4.55); 10 of the 12 exceed DEBT-SNAPSHOT and the gate refuses the trade. Discriminators computed over all 77 changed documents and all refuted: cell vs flow, beforeTw==0, pitch magnitude, gap magnitude. Refuted, not narrowed: in the floor case before+line is a SOLVE not an observation and no spacing-element feature separates a same-baseline fragment from a failed solve. Diff kept at PATCHES/13DEC-FLOOR-CONSTRUCT-EXACT-LO-7-TO-3-REFUTED-ON-12-DOCS.patch; tree back at HEAD, corpus reconverted on a8562a56bb5e7cb3, regress.py --check PASS.",
-   "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGap returns 0: the page's last two w:before are 0 and all 54 in-table gaps (5063 twips) are first-in-cell, so 0 twips payable. The arm is inert on the one document it was named for."
+   "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGap returns 0: the page's last two w:before are 0 and all 54 in-table gaps (5063 twips) are first-in-cell, so 0 twips payable. The arm is inert on the one document it was named for.",
+   "floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1, 0 new), 23 docs gain checks, 7 lose one, 0 new 04_chars_missing. Full-corpus docx pixel leg refused it: 46_chart_coloured_labels_body_text 7.30->46.54, 30_mixed_font_sizes_one_baseline_txtpos 7.13->20.75; regress.py --stamp REFUSED. Reverted."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -2286,7 +2288,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2333,6 +2335,18 @@
     "at": "2026-12-13 23:31",
     "outcome": "reverted",
     "reason": "ATLEAST WITH THE READER-FACE GUARD (patch saved): built, 19 converted, LO rendered, 19 Drive round trips. Google 363 2->1 page CLEARED; cluster 6 cleared (363, 59, bus-timetable, price-list-2col, pric"
+   },
+   {
+    "at": "2026-12-14 03:07",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-0",
+    "total": null
    }
   ],
   "last": null,
@@ -2343,12 +2357,14 @@
   "last_total": 244,
   "outcomes": [
    "lead",
+   "reverted",
    "reverted"
   ],
-  "reason": "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md",
+  "reason": "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3.",
   "reasons": [
    "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
-   "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md"
+   "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md",
+   "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3."
   ],
   "reset_at": "2026-12-13T18:01Z",
   "skipped_at": "13 Dec 07:43",

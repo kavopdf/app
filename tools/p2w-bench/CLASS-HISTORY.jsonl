@@ -603,3 +603,5 @@
 {"at": "2026-12-13 17:04", "attempt": 4, "class": "page-count:newsletter-3col-header-footer", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-14 01:08", "attempt": 36, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-14 01:09", "attempt": 37, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-14 03:07", "attempt": 2, "class": "page-count:363_warranty_card", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-14 03:07", "attempt": 4, "class": "page-count:bus-timetable-station-left-times-right", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
