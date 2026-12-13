@@ -1,50 +1,35 @@
-## Pipeline is moving - no stage is stopped
+# P2W Watchdog - Run Report
 
-health.py, 21:01 IST, corpus 244:
+**13 Dec 2026 · 18:02 IST**
 
-- measure-google: moving, 39 of 244, age 0.1 h
-- matrix: done, 244 of 244, age 5.5 h
-- classify: waiting, age 5.3 h
-- fix: moving, 17 attempts in 3 h, age 0.1 h
-- txt: moving, 233 clean, 11 failing, age 5.7 h
+> Nothing is stopped.
 
-Every stage sits inside its own threshold, so there is no zombie to delete and no stale
-next\_fire\_at to bounce.
+## Stages
 
-## Trend, today against yesterday
 
-Today's row: docx open 157, txt failing 11, google measured 221, google clean 13.
-Against 10 Dec: docx open 155 -> 157 (+2), txt failing 11 -> 11 (no change), google 222 -> 221 (-1),
-google clean 13 -> 13 (no change).
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 5.4 h |
+| matrix | done | 244 of 244 | 11.4 h |
+| classify | superseded |  | 4.6 h |
+| fix | moving | 8 attempt(s) in 3 h | 0.4 h |
+| txt | moving | 233 clean, 11 failing | 10.7 h |
 
-Today's row already existed and disagreed with the live tables, so it was amended in place. No past
-row was touched.
+## Trend
 
-## Round
+| | 2026-12-12 | 2026-12-13 | |
+|:--|--:|--:|:--|
+| Google clean | 13 | **13** | no change |
+| Google measured | 224 | **228** | +4 |
+| .docx open | 157 | **158** | +1 |
+| .txt failing | 11 | **11** | no change |
 
-Phase is fix. round.py --reopen refused: the phase is fix, not done, so there is nothing to reopen.
+## What this pass did
 
-## What I could not do
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* Nothing needed moving.
 
-This watchdog has no cron tool. No cron was listed, read, paused, resumed, deleted or recreated, and
-nothing is claimed to have been. If a stage had been stopped, the call would have been
-cron(action="list") and then, for a zombie, cron(action="delete") followed by cron(action="create")
-with the same name, schedule and prompt - and the health table would have had to be updated because the
-id changes. A paused or zombie cron cannot be moved by automation from here.
 
-Nothing was force-released either: status.py reads verdict IDLE, no fixer claim, the slot is free, so
-there was no dead run holding it. Both fixer crons stay in place; the pair sharing one slot is how a
-zombie is survived.
+## What this pass did about it
 
-## The one flat line
-
-txt failing is 11, unchanged for a fourth consecutive row, against 17 fixer attempts in the last 3 h.
-That is not the fixer idling: the page-count refusals in gverify.py --report are still above zero, so
-the ranking keeps the fixer on that row and the .txt class is not the one it reaches. The deferral
-decision recorded earlier today stands, the class is not parked, and no baseline was re-recorded.
-
-What would overturn it: a health row reading stopped at its threshold, a status verdict of IDLE with
-no claim while attempts stop being recorded, a fixer claim older than an hour with the slot free, or
-the page-count refusals reaching zero while .txt failing stays at 11.
-
-Recorded in BLOCKERS.md with the same evidence.
+Nothing was stopped, so no release, reopen or delete was due. round.py --phase prints fix, so STEP 4 C does not apply, and the fixer slot is live rather than dead: ROUND.json carries a claim from 11:48:40Z, git log origin/main shows a committed attempt after it, and status.py reads SILENT because the run has not announced its step. The claim is still inside CLAIM_STALE_MIN, so a force-release would take the slot from work in progress; if it wedges, the relay takes it on the tool's own rule. This watchdog has no cron tool, so STEP 3 and STEP 4 A/B could not run - the exact calls it would have made are in BLOCKERS.md. The .txt failing column is unchanged at 11 against the previous row, with the fix stage at 8 attempt(s) in 3 h beside it.

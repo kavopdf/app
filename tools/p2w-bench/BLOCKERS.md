@@ -4466,3 +4466,61 @@ recreated by this pass.
 | 2026-12-13 16:22 | relay: the `:50` fixer claim from 14:41 was dead - it started at 14:41, its last heartbeat was minutes later, it ran 3 min, and it produced no commit and no timeline line beyond its own beacons. `round.py --claim-fixer` archived it to RUN-HISTORY.json and closed it on TIMELINE.jsonl; nothing was force-released. | no - the slot was free and this run took it. Stage A: Google 16 refused, LibreOffice 7 refused, 13 clean of 244, all unchanged by this run. One page-count arm built, measured on the bytes and through Drive, and reverted (4 LO documents worse, one of them clean, for 1 Google refusal) - `FINDINGS/THE-OVERRUN-IS-EXACT-ON-ONE-PAGE-AND-COSTS-FOUR-ON-THE-REST-13DEC-relay.md`, diff kept in `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch`. |
 
 | 2026-12-13 17:12 | relay: four page-count arms built, measured on the bytes, through Drive and on both legs, all four reverted - the band gap paying the model's Google overrun (clears 300_prescription_rx 2 -> 1 page, costs four LO documents, one of them clean), the band gap skipping a small heading gap (no number behind it), `shaveLastGap` skipping a trailing zero (no refusal cleared, three LO documents worse, three much better), and a foot-band guard on that fix (0 of 244 change). | released with `--force`: `pending.py` will always hold ~239 rows, so the release gate cannot be satisfied by finishing the queue inside one slot, and the one lead that remains - the band as a real section footer - needs `PATCHES/10DEC-FOOTER-PART-V5-...patch` rebased onto today's tree plus a full-corpus gate, which is a run of its own. Tree is at HEAD `a8562a56bb5e7cb3`, corpus converted and stamped to it, `regress.py --check` PASS, nothing left half-built. |
+
+## 13 Dec 18:02 IST (12:32Z) - the watchdog: still nothing stopped, the flat columns hold, the slot is live and working
+
+Every fact below is a tool read.
+
+* `health.py`: measure-google done 244 of 244 (5.4 h), matrix done 244 of 244 (11.4 h), classify
+  superseded (4.6 h), fix moving 8 attempt(s) in 3 h (0.4 h), txt moving 233 clean of 244 with 11
+  failing (10.7 h). `health.py --stalled` exits 0 and prints "nothing is stopped", so STEP 4 C
+  (`--reopen`, which only applies when the phase is done) and STEP 4 D (`--release-fixer --force`)
+  had nothing to act on. Nothing was released, nothing deleted, no engine file opened.
+* `round.py --phase`: `fix`. The slot is claimed and the claim is **producing**, not just held:
+  `ROUND.json` carries `fixer_started` 11:48:40Z, and `git log origin/main` shows `a09e390e1 claim:
+  fixer takes the slot` at 11:48:40Z followed by `4a03b7a63 attempt: 00_page_count -> reverted (4 of
+  244)` at 12:08:54Z. `status.py` reads **SILENT** - "no beacon for 43 min" - because the run has not
+  announced its step, but an attempt landed inside that silence, which is the difference between a
+  silent run and a dead one. The claim is inside `CLAIM_STALE_MIN["fixer"] = 45`, so force-releasing
+  here would take the slot from work in progress; if it wedges, the :10 relay takes it on the tool's
+  own staleness rule with nobody doing anything.
+* `progress.py` appended nothing - today already carries a row. Trend 2026-12-12 -> 2026-12-13:
+  Google clean 13 -> 13 **no change**, Google measured 224 -> 228 (+4), .docx open 157 -> 158 (+1, the
+  wrong way), .txt failing 11 -> 11 **no change**, with the fix stage at **8 attempt(s) in 3 h**. The
+  .txt failing column is unchanged from the previous row for the fifth consecutive row (11 on 09, 10,
+  11, 12 and 13 Dec); Google clean is unchanged for the fourth (13 on 10, 11, 12 and 13 Dec). That is
+  the third watchdog pass on a row that has not moved in the two columns that matter.
+* `gverify.py --report` on the engine in the tree (`a8562a56bb5e7cb3`): 244 verified, 13 pass every
+  check offered, 16 refused on page count, google 244 of 244 and libreoffice 244 of 244. **The
+  measurement is current** - OWNERSHIP 4b is satisfied, so no clean count here is quoted off a stale
+  engine hash.
+* `pending.py`: 239 rows open, 216 closeable by a patch, 21 blocked on a Google measurement, 25 with
+  no verdict. `--exhaust` therefore still cannot be used to park a class: the list is not empty.
+
+**STEP 5 decision (carried forward on fresh evidence, not re-argued).** The flat columns clear the
+24-hour bar again, so it is decided here, and the decision is the same one the 15:01 pass recorded.
+**Not parked:** `classpick.py --exhaust` is unavailable while `pending.py` holds 239 rows, and nothing
+measured says page count is unwinnable - it is winnable and each arm costs more than it pays.
+**Not the approach:** OWNERSHIP's order makes `[page-count]` the only row while either renderer
+refuses anything, and the remaining lead - the band as a real section footer, `PATCHES/10DEC-FOOTER-
+PART-V5-...patch` rebased onto today's tree plus a full-corpus gate - is a run of its own, not a new
+approach. **Not a lying instrument, a coarse one:** the trend counts documents passing *every* check,
+so a cleared refusal only appears there once the next failure behind it is cleared too. Today's
+evidence is consistent with coarse rather than lying: 16 page-count refusals and 13 clean at 17:12,
+16 and 13 now, with every page-count arm reverted in between - the column is flat because the arms
+were reverted, not because it cannot see a change. What would overturn it: two more rows in which
+Google clean stays 13 while `gverify.py --report`'s refusal count falls - then the trend column is
+measuring the wrong thing and must be replaced by the refusal count, not re-argued.
+
+**STEP 3 and STEP 4 A/B could not run: this watchdog has no `cron` tool.** Its tool list carries
+shell, file, search and web tools and no cron operation at all, so a paused or zombie cron cannot be
+moved by automation. The exact calls it would have made: `cron(action="list")`; for a run still
+`running` with `ended_at` null, started over an hour ago with the slot free,
+`cron(action="delete", cron_id="<the id in HEALTH-BRIEF's table>")` then `cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>)`, with that table updated afterwards because the id
+changes; for a stale `next_fire_at`, `cron(action="pause", cron_id="<id>")` then
+`cron(action="resume", cron_id="<id>")` in the same run, never left paused. That is a missing tool,
+not a decision waiting on a person. Both fixer crons - `:50` and the `:10` relay, one owner, one slot -
+were left in place and neither was deleted or recreated by this pass.
+
+| 2026-12-13 18:02 | the watchdog pass: five stages, the trend, the stall | **nothing stopped**: measure-google 244 of 244 (5.4 h), matrix 244 of 244 (11.4 h), classify superseded (4.6 h), fix moving 8 attempt(s) in 3 h (0.4 h), txt 233 clean / 11 failing (10.7 h); phase `fix`; the fixer slot claimed 11:48:40Z and committed a reverted page-count attempt at 12:08:54Z, so no release was due. Trend 157 -> 158 docx open, 11 -> 11 txt failing, 224 -> 228 google measured, 13 -> 13 clean; 16 refused on page count, unchanged. | no - nothing blocks the next run. No cron was recreated, because this watchdog has no `cron` tool. The next fixer slot continues on page count; the open lead is the foot-band-as-section-footer patch, which needs its own slot. |
