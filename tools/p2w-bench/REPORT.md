@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-13 05:15
+# Fixer report - 2026-12-13 08:14
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 05:15 → 06:22 IST · 1h 07m**
+**13 Dec 2026 · slot 08:14 → running IST · 15 min**
 
-> **4 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -26,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 3 deployed vs no FINDINGS filename carries row--01, pageA-04 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **4** — 8 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -37,30 +36,38 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:363_warranty_card` by hand instead |
-
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 06:05 | **reverted** | 0/20 | six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanag |
-| 06:17 | **reverted** | None/None | 13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED. |
-| 06:17 | **reverted** | None/None | 13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED. |
-| 06:19 | **kept** | 4/20 | band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56b |
-| 06:20 | **reverted** | None/None | 13 Dec fixer STAGE A: band-gap arm declines - band gap 414 twips against a 6303-twip debt (6.6%). Partial payment refuted by arithmetic on the emitted bytes: 5889 twips would remain, the band still la |
-| 06:20 | **reverted** | None/None | 13 Dec fixer STAGE A: band gap 1898 against a 7448-twip debt (25.5%); partial payment leaves 5550 twips. Refuted without a build. |
-| 06:22 | **reverted** | None/None | 13 Dec fixer STAGE A: measured the surplus sheet through Drive (gpage.py) - it is EMPTY (0 chars, one 0.5pt mark at page top-left) while page 1 text ends at 351 of 596 pt. Probe: removed the trailing |
-| 06:22 | **reverted** | None/None | 13 Dec fixer STAGE A: surplus sheet carries ONE line (73 chars, the exercise line) - a height defect of one line, LO page count already 1. |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The slot was dead when this run opened: the :50 run claimed at 07:45:42, pushed its report at
+> 07:52:10 and never released, and --claim-fixer still read "busy - last activity 28 min" because
+> the claim stamp, not the last activity, was 28 min old. Force-released on the evidence (last beat
+> 06:20, 113 min old; last tool event 07:52:08) and re-claimed at 08:14.
+>
+> After that: STAGE A, Google 16 refused and LibreOffice 7 refused, so the only row a run may take is
+> [page-count]. No engine change was attempted, and that is the run's failure. What was done instead
+> was the measurement the class was missing: refusal-map.py renders each refused document in both
+> renderers and measures the lowest TEXT ink per page, and it separates the 16 into G-expands 10,
+> tail-spill 2, equal 4. On 10 of them the arm that could fix the page never fires, because the
+> rewrite's trigger reads the writer's own sum (6233 of a 11904 budget on eq-matrix-05) against a
+> page Google lays at 1035.8 pt. On 401_trifold_brochure the surplus page holds 0.0 pt of text - an
+> empty second sheet, which is a trailing-element defect and needs no render to diagnose.
+>
+> So nothing moved because the run spent its slot finding out which of the sixteen it could have
+> moved, and then did not move one. The next run starts with the three named documents and the
+> trigger, each with its number attached.
+
+### The run before this one said
+
+
+Accounts share 4% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **32 min ago** |
+| Measured | **1.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -69,22 +76,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `row--01` | row-height spec: trHeight is written before the cell | 06:08 | - | - |
-| `pageA-04` | row-height spec: trHeight is written before the cell | 06:09 | - | - |
-| `pageB-02` | next-run decision tree with the stop/go line for eac | 06:09 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 05:15 → 06:22 · 1h 07m |
+| Slot window | 08:14 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 219 |
-| Longest silence | **13.7 min** — from 05:17:52, after `relay: arm implemented (gap after last table), building` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **26 min of 67 = 40%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 9 |
+| Longest silence | **13.7 min** — from 08:14:54, after `relay 08:15: slot reclaimed, reading stage numbers` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **13 min of 14 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -92,18 +95,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **47 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **2 min** | `#` |
-
-The unattributed row is 14 distinct beat(s) that matched no phase. They said:
-
-- `fixer released (forced)`
-- `dead claim cleared by force release`
-- `relay: arm implemented (gap after last table), building`
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -116,7 +109,7 @@ The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 240 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 256 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
