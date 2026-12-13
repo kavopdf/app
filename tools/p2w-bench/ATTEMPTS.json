@@ -1,16 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 39,
+  "attempts": 40,
   "first_seen": null,
   "history": [
-   {
-    "at": "11 Dec 14:54",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 244
-   },
    {
     "at": "11 Dec 14:55",
     "moved": null,
@@ -239,6 +231,18 @@
     "outcome": "lead",
     "reason": "HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and ",
     "total": null
+   },
+   {
+    "at": "2026-12-14 04:58",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps",
+    "total": null
    }
   ],
   "last": null,
@@ -285,10 +289,11 @@
    "reverted",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "pending_moved": 1,
-  "reason": "HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and are all one-page documents Google lays as two; the other three (041122, Fillable, Prakashan) render 14/14/19 against the store's 12/12/13 on word/document.xml that is byte-identical to the 13 Dec release asset (md5 d630223987a8ce25b04cfd80148501b8, 036d731247242c7f0503c8fadd123ae4). Five renders of 041122 today, five times 14 -> the render is stable within a day and the 13 Dec count is the outlier. Store corrected by tool (pagecount-fix.py), all three still refused. No engine change; this is a measurement, and it is the map the next arm needs (FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-...-14DEC-fixer.md).",
+  "reason": "PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps 1.18; face taken from the paragraph's largest named run at the two flow call sites :5461 and :6392). Built (6 s) and converted the 13 single-page refusals with -Dp2w.debugFlow=1 -Dp2w.debugBudget=1. MEASURED: the predicted excess moves 2717 -> 3620 on script-devanagari-heavy-08, 3302 -> 3540 on 59_landscape_mixed_portrait, 2751 -> 2767 on 300_prescription_rx, and 766 -> 754 on 330_cad_drawing_sheet (DejaVu 1.164 is BELOW 1.18, so that page is charged less, not more). Not one page crosses the paper: script-devanagari still reads written 12791 + extra 3620 = 16411 against a 16836 budget, 425 twips short. DOCUMENT.XML DIFF: 0 of the 13 changed - the arm is a no-op on the whole refused set, so it cannot clear a refusal and has no upside to weigh against its corpus risk. Reverted, tree back at HEAD.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -327,7 +332,8 @@
    "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGap returns 0: the page's last two w:before are 0 and all 54 in-table gaps (5063 twips) are first-in-cell, so 0 twips payable. The arm is inert on the one document it was named for.",
    "floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1, 0 new), 23 docs gain checks, 7 lose one, 0 new 04_chars_missing. Full-corpus docx pixel leg refused it: 46_chart_coloured_labels_body_text 7.30->46.54, 30_mixed_font_sizes_one_baseline_txtpos 7.13->20.75; regress.py --stamp REFUSED. Reverted.",
    "autoEm arm (this slot's second measurement): built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. 300_prescription_rx judged sum 16664 -> 16605 and 363_warranty_card 16465 -> 16406 - 59 twips the WRONG WAY, because the constant is consumed as pitch-box. Both pages are already written UNDER budget (172 and 371 twips of slack) and Google still lays 2, so the constant cannot pay the debt. Reverted, no Google render: the model's own number refutes it first. --force because 00_page_count's attempts are spent (37) and the row I measured it on, page-count:363_warranty_card, is at 3/5 through skip.py.",
-   "HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and are all one-page documents Google lays as two; the other three (041122, Fillable, Prakashan) render 14/14/19 against the store's 12/12/13 on word/document.xml that is byte-identical to the 13 Dec release asset (md5 d630223987a8ce25b04cfd80148501b8, 036d731247242c7f0503c8fadd123ae4). Five renders of 041122 today, five times 14 -> the render is stable within a day and the 13 Dec count is the outlier. Store corrected by tool (pagecount-fix.py), all three still refused. No engine change; this is a measurement, and it is the map the next arm needs (FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-...-14DEC-fixer.md)."
+   "HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and are all one-page documents Google lays as two; the other three (041122, Fillable, Prakashan) render 14/14/19 against the store's 12/12/13 on word/document.xml that is byte-identical to the 13 Dec release asset (md5 d630223987a8ce25b04cfd80148501b8, 036d731247242c7f0503c8fadd123ae4). Five renders of 041122 today, five times 14 -> the render is stable within a day and the 13 Dec count is the outlier. Store corrected by tool (pagecount-fix.py), all three still refused. No engine change; this is a measurement, and it is the map the next arm needs (FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-...-14DEC-fixer.md).",
+   "PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps 1.18; face taken from the paragraph's largest named run at the two flow call sites :5461 and :6392). Built (6 s) and converted the 13 single-page refusals with -Dp2w.debugFlow=1 -Dp2w.debugBudget=1. MEASURED: the predicted excess moves 2717 -> 3620 on script-devanagari-heavy-08, 3302 -> 3540 on 59_landscape_mixed_portrait, 2751 -> 2767 on 300_prescription_rx, and 766 -> 754 on 330_cad_drawing_sheet (DejaVu 1.164 is BELOW 1.18, so that page is charged less, not more). Not one page crosses the paper: script-devanagari still reads written 12791 + extra 3620 = 16411 against a 16836 budget, 425 twips short. DOCUMENT.XML DIFF: 0 of the 13 changed - the arm is a no-op on the whole refused set, so it cannot clear a refusal and has no upside to weigh against its corpus risk. Reverted, tree back at HEAD."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
