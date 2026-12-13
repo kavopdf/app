@@ -189,3 +189,43 @@ not explain. It is not a mystery gap: it is the wrong constant for the face.
 That is why this is the arm to take next, and why it must be the **prediction** (`googleLineExcessTw`)
 and not the XML: 1.18 em is right for a 13 pt Latin run and wrong by up to 0.375 em for a Devanagari
 one, and the page-fit guard cannot see the difference today.
+
+## 6. The per-face arm, BUILT AND MEASURED IN THIS SLOT — it is a no-op on the refused set
+
+Not left as advice. Implemented as the prediction only:
+
+* `googleLineExcessTw(size, face)` + `googleLineEm(face)`: Indic (devanagari/kannada/telugu/bengali/
+  malayalam/tamil/gujarati/gurmukhi/oriya/odia/sinhala/lohit) **1.555**, Liberation Serif / Times
+  **1.277**, Liberation Sans / Arial / Helvetica / DejaVu **1.164**, anything unmeasured keeps
+  **1.18** so no unmeasured document is written differently.
+* The face is the paragraph's largest named run (`dominantFace(Para)`), passed at the two flow call
+  sites only (`:5461`, `:6392`). Cell paragraphs keep 1.18; they are charged through `cellGrowTw`.
+
+Built in 6 s, converted the 13 single-page refusals with `-Dp2w.debugFlow=1 -Dp2w.debugBudget=1`:
+
+| document | extra, HEAD | extra, arm | judged | budget |
+|---|---:|---:|---:|---:|
+| script-devanagari-heavy-08 | 2717 | **3620** | 16411 | 16836 |
+| 59_landscape_mixed_portrait | 3302 | **3540** | 19657 → rewritten | 16836 |
+| 300_prescription_rx | 2751 | 2767 | 18769 → rewritten | 16836 |
+| 330_cad_drawing_sheet | 766 | **754** | 12093 → rewritten | 11904 |
+
+**Not one page crosses the paper that did not cross it before, and `word/document.xml` is
+byte-identical on 13 of 13.** `script-devanagari-heavy-08` — the document this arm was built for —
+ends 425 twips short of its budget and is still written as it was. So the arm clears no refusal, and
+it is reverted (attempt 40 on `00_page_count`, `reverted`, moved 0).
+
+Two things that measurement settles:
+
+1. **The line-em constant is not the whole 700–930 twip gap.** Correcting 1.18 → 1.555 on a
+   Devanagari page buys 903 twips of predicted excess, not the ~3000 the arithmetic suggests, because
+   `dominantFace` hands most of those paragraphs a Latin run (the document is NotoSans *and*
+   NotoSerifDevanagari). A per-RUN charge, not a per-paragraph one, is what that arithmetic needs.
+2. **DejaVu is charged less, not more.** 1.164 < 1.18, so `330_cad_drawing_sheet` loses 12 twips of
+   predicted excess under this table. If the table is right, the model was *over*-charging that page
+   and its surplus is a different mechanism again - which is the same conclusion §3 reached from the
+   other end.
+
+The next run should not re-implement this as a per-paragraph table. If the per-face idea is taken up
+again it needs the face at the RUN, inside `flowFromBox`'s run loop, and it needs `script-devanagari-heavy-08`
+to move by more than 425 twips before anything is rendered.

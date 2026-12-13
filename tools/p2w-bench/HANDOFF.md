@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `13:38` agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in
 - `15:28` attempt 1 on page-count:newsletter-3col-header-footer -> reverted
 - `16:49` attempt 4 on page-count:300_prescription_rx -> reverted
 - `16:50` agent deployed: page-count:300_prescription_rx / A - byte-level census of all 16 Google-refused documents: what each body carries aft
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:56` agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
 - `04:57` attempt 38 on 00_page_count -> reverted
 - `04:57` attempt 39 on 00_page_count -> lead
+- `04:58` attempt 40 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

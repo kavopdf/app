@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "04:24",
-   "text": "attempt 4 on page-count:300_prescription_rx -> lead"
-  },
-  {
    "at": "04:25",
    "text": "agent deployed: page-count:341_shipping_manifest / LO-trHeight-probe - LibreOffice side of the trHeight probe: does hRule=exact clip a row declared bel"
   },
@@ -614,6 +610,10 @@
   {
    "at": "04:57",
    "text": "attempt 39 on 00_page_count -> lead"
+  },
+  {
+   "at": "04:58",
+   "text": "attempt 40 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
