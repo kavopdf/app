@@ -42,4 +42,4 @@ watchdog's job is to find out why.
 | 2026-12-10 | 13 | 222 | 155 | 11 | amended: was google 11/10, docx 154, txt 192 |
 | 2026-12-11 | 13 | 221 | 157 | 11 | amended: was google 11/13, docx 156, txt 218 |
 | 2026-12-12 | 13 | 224 | 157 | 11 | amended: was google 11/13, docx 157, txt 223 |
-| 2026-12-13 | 13 | 224 | 157 | 11 |  |
+| 2026-12-13 | 13 | 228 | 158 | 11 | amended: was google 11/13, docx 157, txt 224 |
