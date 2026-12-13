@@ -1,4 +1,3 @@
-| 10 Dec 03:54 | fixer | slot claimed - fixer running |
 | 10 Dec 04:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 06:07 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 06:17 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 13 Dec 06:05 | fixer | attempt 00_page_count -> reverted (0/20 moved) |
 | 13 Dec 06:19 | fixer | attempt 00_page_count -> kept (4/20 moved) |
 | 13 Dec 06:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 13 Dec 06:52 | classifier | slot claimed - classifier running |

@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     211
-    not scored (page count)  20
-    engine                   30b5fab92ee3657c
+    failing at least one     215
+    not scored (page count)  16
+    engine                   a8562a56bb5e7cb3
 
 ## Distance to clean
 
@@ -17,9 +17,9 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 32 |
-| 2 | 39 |
+| 2 | 41 |
 | 3 | 55 |
-| 4 | 20 |
+| 4 | 22 |
 | 5 | 23 |
 | 6 | 10 |
 | 7 | 10 |
@@ -71,8 +71,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `29_dot_leaders_txtpos` | **2** | `18_displacement`, `23_line_pitch` |
 | `303_discharge_summary` | **2** | `18_displacement`, `23_line_pitch` |
 | `304_package_insert_small_print` | **2** | `18_displacement`, `23_line_pitch` |
+| `320_balance_sheet_statutory` | **2** | `18_displacement`, `23_line_pitch` |
 | `325_demat_holdings_statement` | **2** | `18_displacement`, `23_line_pitch` |
 | `334_patent_document` | **2** | `18_displacement`, `59_shape_anchor` |
+| `341_shipping_manifest` | **2** | `18_displacement`, `23_line_pitch` |
 | `342_packing_list` | **2** | `18_displacement`, `23_line_pitch` |
 | `34_monospace_document` | **2** | `18_displacement`, `23_line_pitch` |
 | `361_product_catalogue_grid` | **2** | `18_displacement`, `59_shape_anchor` |
@@ -165,8 +167,10 @@ A document with one check left is finished outright by one class fix. This is th
 | `332_bom_on_drawing` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `60_text_column_right_edge` |
 | `340_bill_of_lading` | **4** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `343_air_waybill` | **4** | `18_displacement`, `23_line_pitch`, `59_shape_anchor`, `60_text_column_right_edge` |
+| `360_restaurant_menu` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `365_recipe_card` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `60_text_column_right_edge` |
 | `381_incident_report_timeline` | **4** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `60_text_column_right_edge` |
+| `390_wide_data_appendix` | **4** | `18_displacement`, `23_line_pitch`, `47_margins`, `66_table_cell_width` |
 | `404_sudoku_grid` | **4** | `18_displacement`, `23_line_pitch`, `43_within_10pt_x`, `47_margins` |
 | `405_sheet_music_lyrics` | **4** | `18_displacement`, `45_char_accuracy`, `46_text_crossing_rule`, `60_text_column_right_edge` |
 | `43_red_stamp_over_black_text` | **4** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `35_rotation` |
@@ -271,12 +275,8 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 |---|
 | `041122-Account_Opening_Form` |
 | `300_prescription_rx` |
-| `320_balance_sheet_statutory` |
 | `330_cad_drawing_sheet` |
-| `341_shipping_manifest` |
-| `360_restaurant_menu` |
 | `363_warranty_card` |
-| `390_wide_data_appendix` |
 | `401_trifold_brochure` |
 | `59_landscape_mixed_portrait` |
 | `Account_Opening_Form_Fillable_filled` |
