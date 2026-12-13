@@ -1,9 +1,6 @@
-# Fixer report - 2026-12-14 00:08
-
-```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 00:08 → running IST · 1h 12m**
+**14 Dec 2026 · slot 02:12 → running IST · 57 min**
 
 
 ## Clean count
@@ -25,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 18.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (38 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 19.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -36,16 +33,45 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:08 | **reverted** | 0/None | body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGa |
-| 01:09 | **reverted** | 0/None | floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2, |
+| 03:07 | **reverted** | 0/None | atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-0 |
+| 03:07 | **reverted** | 0/None | The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus- |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the only lead on this class that had a measured Google win behind it — the
+> `atLeast` reader-face-guard patch, which clears 6 Google refusals — turns out to move 47 percent of
+> the ink on `script-devanagari-heavy-08`, and the ink gate refuses it. The interesting part is not
+> that it failed; it is *why*, because the same "why" explains the five arms before it.
+>
+> Under `lineRule="atLeast"` LibreOffice places the baseline the face's descent above the bottom of
+> the declared box; under `exact` it places it at the bottom. A box of `pitch` therefore advances by
+> `pitch` in both forms but puts its text 6.7 pt higher, once per page. Measured by rendering both
+> `.docx` and diffing every line's y: every delta is the same 6.7 pt and it does not accumulate. The
+> construct preserves the pitch, which is what Google needed, and loses the baseline, which is what
+> LibreOffice needed. That is a structural conflict, not a tuning error — and it is why replacing the
+> PDF descriptor with a per-family table of the reader's real line height (the fix the previous slot
+> asked for) changed the number not at all: 47.62 either way.
+>
+> Two defects made it worse than it had to be, and both are now fixed in a saved patch. The patch's
+> own page-first lead — the one correction that would have put the page back where it belongs — is
+> dead code: `ctx.newPage` is cleared 77 lines before the `spacing()` call that reads it, so the lead
+> fired on 0 of the 153 documents the arm touches. And the lead's formula is `0.2 x pitch` where the
+> quantity to give back is the face's descent, `0.4 x naturalEm x size`. With both fixed the arm is
+> 19 documents worse instead of 20. Still refused, and I did not land it.
+>
+> The second attempt did not need a build. The previous finding names "partial payment on the band gap"
+> as the next thing to try on `bus-timetable` and `price-list-right-aligned`; the engine's own debug
+> budget says their band-placement gaps are 414 and 1898 twips against 4224 and 6128 owed. Ten and
+> thirty-one percent. Even `min(gap, debt)` leaves the page over. Those two documents are not waiting on
+> the band gap, and a future run does not have to build that arm to find out.
+
+### The run before this one said
 
 > Both arms were built, converted, and measured on the full corpus, and both were refused by
 > measurement rather than by opinion.
@@ -73,11 +99,13 @@
 > Neither is a document fix, and neither was reported as one. What the run bought is the knowledge that
 > one of these two roads ends, and the exact full-corpus price of the other before a third run pays it.
 
+Accounts share 12% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **18.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **19.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -86,21 +114,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pLibreOffice refusal root causes-01` | Which engine lever clears each of the 7 LibreOffice  | 01:10 | - | - |
-| `00_pAccount form page surplus-01` | Is the 1 pt font-size carry the cause of the 12-Goog | 01:20 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:08 → running · 1h 12m |
+| Slot window | 02:12 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 178 |
-| Longest silence | **26.4 min** — from 00:08:54, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **44 min of 72 = 61%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 10 |
+| Longest silence | **4.4 min** — from 03:04:06, after `fixer: dead claim cleared by a force release - ran 56 min` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **4 min of 4 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,17 +133,12 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#` |
-| fix - diagnose and change the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 01m** | `###################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
+| other - not attributed to a tool | **0 min** | `######################` |
 
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 22 min, last heartbeat`
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 207 to go`
+- `fixer released (forced)`
+- `fixer: dead claim cleared by a force release - ran 56 min`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -129,6 +149,34 @@ The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 | `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
 
+
+## Rows closed, patches in hand
+
+| | |
+|:--|:--|
+| Rows closed | **0** |
+| Refusal counts | **16 Google / 7 LibreOffice**, unchanged from the start of the run |
+| Documents clean, Google | **13**, unchanged |
+| Patches in hand, not landed | **1** - `FINDINGS/patches/atleast-reader-face-guard-LEAD-FIXED-13DEC-relay.patch`, 228 lines, applies to `a8562a56b`, builds; held back because with it the arm is still a 19-document ink regression |
+| Engine | back at `a8562a56bb5e7cb3`, the engine the committed tables describe |
+
+## What remains, and the next attempt
+
+16 Google refusals (11 of them 1 page -> 2) and 7 LibreOffice; 237 pending rows. The next attempt on
+this class is small and written down: give the `atLeast` construct a page-first signal that is true on
+**both** flow paths (`DocxWriter.java:5595` and `:6522`) with the lead `0.4 x naturalEm(face) x size`,
+and check it on `script-devanagari-heavy-08` alone - the first line must land within 0.5 pt - before
+any corpus build. If that offset does not go to zero, the flow line box is not this class's lever and
+the work is the row/cell content box.
+
+## A defect in the pipeline itself
+
+A watchdog force-released this run's slot while it was alive and beating, because it read
+`fixer_last_beat` - which the claim had not refreshed - rather than the beacon. Re-claiming then
+failed twice on a conflicting beacon commit and cost two rebases. Same class of fault as
+`FINDINGS/BEACON-FROM-A-SANDBOX-THAT-HOLDS-NOTHING-11DEC-relay.md`: a slot's liveness answered from a
+file rather than from the sandbox that holds it.
+
 ## Next run
 
 READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
@@ -138,8 +186,4 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
