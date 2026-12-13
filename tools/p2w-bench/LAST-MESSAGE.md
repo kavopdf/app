@@ -1,25 +1,18 @@
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 09:02 → 10:39 IST · 1h 37m**
+**13 Dec 2026 · slot 10:55 → running IST · 34 min**
 
 
-## Stage, and the two refusal counts that decide it
+# STAGE A — 16 Google refusals, 7 LibreOffice refusals, two measured arms, neither landed
 
-**STAGE A.** Google refused **16** and LibreOffice refused **7**, both on the engine in the tree
-`a8562a56bb5e7cb3`, 244 of 244 measured. Both above zero, so the only row kind taken was
-`[page-count]` and nothing else was started. Google is quoted first because it is primary; the two
-renderers disagree on 50 documents and a run that quotes the LibreOffice number alone is lying.
+**Stage A is the only work and it still is.** Google refused **16** of 244 and LibreOffice refused
+**7** of 244, so nothing outside `[page-count]` was touched. Two arms were built, converted over the
+full corpus, measured in both renderers and reverted — the gate refuses a trade and both were trades.
+Nothing landed; two findings did, and one number this run first wrote down was wrong and is now
+corrected on the record.
 
-## Patches in hand, and what landed
-
-One engine arm built, measured twice and **refused both times**: the scoped auto cell box took Google
-refusals from **16** to **12** on fresh bytes, and cost 14 LibreOffice documents at `1.18 em` and 9 at
-the measured `1.15 em`, so `regress.py --check` refused it and the tree is back on
-`a8562a56bb5e7cb3`. Patch kept at
-`PATCHES/13DEC-SCOPED-AUTO-CELL-BOX-CLEARS-4-GOOGLE-COSTS-14-LO.patch`, with `probe-cellbox.py` and
-its finding beside it. What did land is `round.py`'s run clock (`4047e9e24`): a run's duration is
-measured from its own first claim, and a claim killed without a release is closed at its last beat
-and named on the timeline. Its test fails 8 of 14 cases on the previous code and passes here.
+Google is primary and it is the number that has not moved: **13 clean of 244**. LibreOffice is
+**66 clean of the 228 pairs compared**.
 
 ## Clean count
 
@@ -40,8 +33,8 @@ and named on the timeline. Its test fails 8 of 14 cases on the previous code and
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries explA-03, geneB-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -51,50 +44,101 @@ and named on the timeline. Its test fails 8 of 14 cases on the previous code and
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 10:11 | **reverted** | 4/16 | scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes ( |
-| 10:38 | **reverted** | 4/16 | auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32. |
+| At | Outcome | What it measured |
+|:--|:--|:--|
+| 11:10 | **reverted** | **PIN-GAP ARM.** Pay a page's Google-judged overrun out of its nearest footer-scale gap when the Google height overruns the paper — the case the shipped BODYGAP arm is guarded out of. Full corpus with `-Dp2w.pinpay=1`: **73 pages on 67 documents fire and only 2 of the 16 Google refusals are among them.** The trigger is `googleExtraTw` and it is not a measurement: `54_two_column` passes 42/42 in Google at `worst_dy` 2.5 pt while the model charges its page 268 pt of growth. On the two it reaches it over-shaves — `300_prescription_rx` is over by ~24 pt and was given 206 pt, moving its disclaimer from 822.6 to 632.7 pt in LibreOffice against the source's 802.5. |
+| 11:27 | **reverted** | **FLOOR CHARGE.** `googleLineExcessTw = max(0, 0.069*size - hairline)` instead of `1.18*size - hairline` — 0.11 pt a line on 11 pt type instead of 12.3. 125 of 244 `document.xml` change; all 125 rendered and scored: **80 unchanged, 37 BETTER, 8 WORSE**, and LibreOffice refusals **7 → 5** with none added (`script-tamil-01` 75.64 → 4.26, `78_mixed_english_devanagari_line` 68.11 → 1.73). The 8 that lose: `purchase-order` 18.44 → 51.42, `form16-part-b` 3.74 → 33.85, `gst-invoice-3line-items`, `invoice-line-items-qty-rate-amount`, `374_org_chart`, `370_offer_letter`, `marksheet-university-consolidated`, `330_cad_drawing_sheet`. |
 
-## Why nothing moved, in this run's own words
+Both arms are kept as patches and full score tables under `tools/p2w-bench/PATCHES/`, not deleted.
 
-The engine arm this run built is the scoped auto cell box: the auto line box inside table cells,
-only where it fits the pitch the page drew, and only on a page the rewrite already touched.
+## Why nothing moved
 
-It works in Google. Measured on fresh bytes through gpage.py (unique stems, its own copies deleted),
-four documents went from two pages to one: price-list-right-aligned-amounts,
-price-list-2col-dense-right-aligned, bus-timetable-station-left-times-right and 363_warranty_card.
+The page-count class is blocked by one thing and this run measured it: **`googleExtraTw` is not a
+measurement of Google.** It charges 1.18 em a line and it is the trigger of every page-count arm
+(BODYGAP, EVENSHAVE, the pinned-cell rewrite, the auto page rewrite, and the pin-gap arm built
+today). Against the store's own renders it is ~100× too big on `54_two_column` (268 pt predicted,
+2.5 pt of `worst_dy` measured) and 1.7× too big on `300_prescription_rx` (137.6 pt predicted, 82.3 pt
+measured on a real Google export this run). It is not one number, so no constant fixes it: removing
+it improves 37 documents and takes LibreOffice refusals from 7 to 5, and costs 8 documents their ink.
+The 8 are not separable by which arm they depend on — `debugFlow` puts both arms on both sides of the
+loss, with and without a full payment — so "keep 1.18 em for the shave and the floor for the rewrite"
+is refuted before it was built.
 
-It does not work in LibreOffice. Full corpus, 243 of 244 converted and scored on the arm's engine:
-the table reports 14 documents worse, worst mutual-fund-statement 19.50 -> 34.80, and two of the
-four Google wins pay ink for their page.
+Second, the cause of `300_prescription_rx`'s +36.2 pt is located on the bytes, not guessed: the 26 pt
+`Rx` glyph the source draws **inside** the patient table's row is emitted as a block-level `Heading1`
+paragraph *after* the table on a `w:line="477"` auto box. It is the only document in the corpus that
+carries that construct, so it is a general rule with a population of one — not something a patch can
+be proven against in one run.
 
-The cost was then measured rather than argued, twice. probe-cellbox.py (written this run) renders one
-table, one row per face and size, two lines a cell, in LibreOffice locally and in Google through
-Drive: the line a cell lays with lineRule="auto" is round(1.15 * size) to the point in BOTH
-renderers - 9.0 pt at 8 pt, where the arm wrote 1.18 em = 9.44. Rebuilt with 1.15 em, reconverted
-and re-scored: REGRESSION 9 documents worse, down from 14 and not to 0, worst mutual-fund-statement
-19.50 -> 32.61. So the row height is necessary and not sufficient: the construct also moves the
-baseline inside the row, from before + 0.8 * line to before' + 0.8 * natural.
+### What remains
 
-A second arm was refuted before it cost an upload. The 05:00 finding proposed paying the band gap
-partially, min(gap, debt). The tree's own debug numbers say no: on bus-timetable the band gap is 414
-twips against a 6303 debt and the existing chain already pays 2482, so a partial payment pays less
-than the code it would replace; and the same clause captures 25_signature_block_underscores_txtpos
-(272) and 301_lab_report_panel (115), the two documents the first form of the band arm regressed.
+1. Calibrate `googleLineExcessTw` against `benchmarks/gverify/*.json`'s `displacement.med_dy` /
+   `worst_dy`, which is Google's measured vertical growth on all 244 renders, and re-run the
+   comparison this run built: `PATCHES/13DEC-GXFLOOR-SCORES.csv` plus the pre-render-then-patch-
+   `p2w.conv` harness, which fits a 125-document before/after in one call.
+2. Then the in-row text block — a run whose ink lies inside a table's row band must be a run in that
+   row, not a paragraph after the table.
+3. `regress-txt-gate.sh` FAILS at HEAD with no engine change in the tree: 3 rows regressed on a
+   **population shrink** (t08 partners 18 → 17, 264 → 261) with both sides' verdicts `pass`.
+   `tools/commit-gate.sh`'s own txt leg says "no document worse than baseline", so the two txt
+   instruments disagree. Nothing here touched the `.txt` path; re-recording a stale baseline without
+   knowing which engine change invalidated it would hide a regression, so it was not re-recorded.
 
-What did land is the run clock in round.py: a run's duration is measured from its own first claim,
-and a claim killed without a release is closed at its last beat and named on the timeline.
+### Rows
+
+`page-count:300_prescription_rx` — 2 attempts this run, 5 recorded overall. The attempt limit marked
+it SKIPPED at the first recording; it is **reset to open** because this run found the cause on the
+bytes, which no previous attempt had.
+
+### Committed
+
+    a197653f6  attempt 2: the 1.18 em line charge is 25x Google's real growth - 37 better, 8 worse, reverted
+    f04a2dfca  correction: the Google growth is measured, and the charge is not one number
+    bfc4009f6  finding: the floor charge takes LibreOffice refusals 7 -> 5, and the 8 losses are not separable by arm
+    11a896aba  attempt: page-count:300_prescription_rx -> reverted (2 of 16); the pin-gap trigger is not a measurement
+
+`regress.py --check` PASS on the full corpus at HEAD after both reverts; no engine change from this
+run. This run took about 50 minutes.
+
+### The run before this one said
+
+> The engine arm this run built is the scoped auto cell box: the auto line box inside table cells,
+> only where it fits the pitch the page drew, and only on a page the rewrite already touched.
+>
+> It works in Google. Measured on fresh bytes through gpage.py (unique stems, its own copies deleted),
+> four documents went from two pages to one: price-list-right-aligned-amounts,
+> price-list-2col-dense-right-aligned, bus-timetable-station-left-times-right and 363_warranty_card.
+>
+> It does not work in LibreOffice. Full corpus, 243 of 244 converted and scored on the arm's engine:
+> the table reports 14 documents worse, worst mutual-fund-statement 19.50 -> 34.80, and two of the
+> four Google wins pay ink for their page.
+>
+> The cost was then measured rather than argued, twice. probe-cellbox.py (written this run) renders one
+> table, one row per face and size, two lines a cell, in LibreOffice locally and in Google through
+> Drive: the line a cell lays with lineRule="auto" is round(1.15 * size) to the point in BOTH
+> renderers - 9.0 pt at 8 pt, where the arm wrote 1.18 em = 9.44. Rebuilt with 1.15 em, reconverted
+> and re-scored: REGRESSION 9 documents worse, down from 14 and not to 0, worst mutual-fund-statement
+> 19.50 -> 32.61. So the row height is necessary and not sufficient: the construct also moves the
+> baseline inside the row, from before + 0.8 * line to before' + 0.8 * natural.
+>
+> A second arm was refuted before it cost an upload. The 05:00 finding proposed paying the band gap
+> partially, min(gap, debt). The tree's own debug numbers say no: on bus-timetable the band gap is 414
+> twips against a 6303 debt and the existing chain already pays 2482, so a partial payment pays less
+> than the code it would replace; and the same clause captures 25_signature_block_underscores_txtpos
+> (272) and 301_lab_report_panel (115), the two documents the first form of the band arm regressed.
+>
+> What did land is the run clock in round.py: a run's duration is measured from its own first claim,
+> and a claim killed without a release is closed at its last beat and named on the timeline.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.3 h ago** |
+| Measured | **4.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -103,21 +147,18 @@ and a claim killed without a release is closed at its last beat and named on the
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `explA-03` | which of the 16 page-count refusals the mechanism ma | 10:39 | - | - |
-| `geneB-01` | a verified patch to round.py so a run's clock is its | 10:39 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:02 → 10:39 · 1h 37m |
+| Slot window | 10:55 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 244 |
-| Longest silence | **24.6 min** — from 09:02:41, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 11 |
-| Time with no tool call | **50 min of 97 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 14 |
+| Longest silence | **17.8 min** — from 11:09:15, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **29 min of 31 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,18 +166,8 @@ and a claim killed without a release is closed at its last beat and named on the
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **8 min** | `##` |
-| fix - diagnose and change the engine | **5 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 15m** | `#################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 15 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 199 to go`
-- `score-slice: slice 1 starting, 159 to go`
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `##################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -149,7 +180,7 @@ The unattributed row is 15 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 238 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 239 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
