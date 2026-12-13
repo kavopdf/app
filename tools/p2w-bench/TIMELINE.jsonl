@@ -15800,3 +15800,6 @@
 {"t": 1797119199.9873748, "ist": "05:16:39", "ev": "beat", "d": "relay: building the engine to measure the band-gap arm"}
 {"t": 1797119272.5821795, "ist": "05:17:52", "ev": "beat", "d": "relay: arm implemented (gap after last table), building"}
 {"t": 1797120092.1403394, "ist": "05:31:32", "ev": "beat", "d": "relay: one-sheet auto line box built, converting corpus"}
+{"t": 1797122141.5733633, "ist": "06:05:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797122151.4426758, "ist": "06:05:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797122152.9871714, "ist": "06:05:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
