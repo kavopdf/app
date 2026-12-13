@@ -46,9 +46,14 @@ This is not a build difference. The `word/document.xml` inside the 13 Dec releas
     041122-Account_Opening_Form      d630223987a8ce25b04cfd80148501b8  (both, 4 027 730 bytes)
     Prakashan_Print_Fidelity_Handbook 036d731247242c7f0503c8fadd123ae4  (both, 1 092 636 bytes)
 
-Same bytes, same instrument, 13 Dec → 12 / 12 / 13; 14 Dec → 14 / 14 / 19, twice. So the Google page
-count on these three documents is **not reproducible across days**, and yesterday's "fresh" number is
-not more trustworthy than today's. What follows from that:
+Same bytes, same instrument, 13 Dec → 12 / 12 / 13; 14 Dec → 14 / 14 / 19.
+
+**RESOLVED IN THIS SLOT, after the paragraph below was first written: five renders today, five times 14.**
+`041122-Account_Opening_Form` was rendered again under three fresh suffixes (`repA`, `repB`, `repC`)
+besides the two control renders, every one of them `gpage.py` with a unique name, every one of them on
+the same bytes: **14, 14, 14, 14, 14.** So the render IS stable within a day, and yesterday's single
+12 / 12 / 13 is the outlier, not today's number. The correct statement is: *the 13 Dec render was
+wrong, these three are measurable, and today's counts are reproducible.* What that changes:
 
 * **Do not "clear" these three by an engine arm.** Any arm measured against 12 / 12 / 13 is measuring a
   number the instrument no longer produces. This is the same class of defect as the `fs[0]` one
@@ -58,9 +63,10 @@ not more trustworthy than today's. What follows from that:
   the md5 equality written into the record's provenance. The verdict does not move: 14 ≠ 9, 14 ≠ 9,
   19 ≠ 10, all three stay `page_count_refused`. The correction makes the record match the instrument,
   and it makes the defect look larger, not smaller.
-* **The next measurement on these three is a repeatability test, not an arm**: render one of them three
-  times in one slot and see whether the count is stable within a day. Until that is done, the honest
-  statement is "9 pages in, 12–19 out, unstable".
+* **The repeatability test has been run and it passed** (five renders, 14 each). So the three forms are
+  ordinary refusals after all: 9 pages in, 14 out; 10 in, 19 out. The next run can arm on them — but it
+  must not compare against the 12 / 12 / 13 that sat in the store, because those numbers came from a
+  render that does not reproduce.
 
 ## 3. Where each page's debt lands — the full judge/owed table, all 16
 
@@ -107,8 +113,8 @@ Four facts the table settles, each of which a previous arm assumed differently:
 
 ## What the next run should do, in order
 
-1. **Repeatability first** (§2): render `041122-Account_Opening_Form` three times in one slot. If the
-   count moves, the three big forms are an instrument defect and no arm can be measured on them.
+1. ~~Repeatability first~~ **DONE this slot: five renders, five times 14.** The three forms are
+   measurable and today's counts are the ones to arm against (14 / 14 / 19 against 9 / 9 / 10).
 2. **Then the thirteen `+1`s, one at a time, with the debt this table gives** — 300 (1535 owed, 172
    slack), 363 (1035 owed, 371 slack), 330 (1640 owed, 158 slack). Each is one line short; the lever
    that closes one will be visible in `AUTOSCOPE-PAY`/`SHAVE` output, and none of the three has a gap

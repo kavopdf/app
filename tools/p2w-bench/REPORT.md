@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 03:59 → running IST · 44 min**
+**14 Dec 2026 · slot 03:59 → running IST · 56 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 21.4 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (41 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 21.6 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (42 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -77,48 +77,11 @@
 > 1.15. It moves the judged sum the wrong way - 16664 to 16605, 59 twips - because the constant is
 > consumed as pitch minus box. Reverted, with no Google render: the model's own number refuted it first.
 
-### The run before this one said
-
->
->
->
->
->
->
-> Nothing moved because the only lead on this class that had a measured Google win behind it — the
-> `atLeast` reader-face-guard patch, which clears 6 Google refusals — turns out to move 47 percent of
-> the ink on `script-devanagari-heavy-08`, and the ink gate refuses it. The interesting part is not
-> that it failed; it is *why*, because the same "why" explains the five arms before it.
->
-> Under `lineRule="atLeast"` LibreOffice places the baseline the face's descent above the bottom of
-> the declared box; under `exact` it places it at the bottom. A box of `pitch` therefore advances by
-> `pitch` in both forms but puts its text 6.7 pt higher, once per page. Measured by rendering both
-> `.docx` and diffing every line's y: every delta is the same 6.7 pt and it does not accumulate. The
-> construct preserves the pitch, which is what Google needed, and loses the baseline, which is what
-> LibreOffice needed. That is a structural conflict, not a tuning error — and it is why replacing the
-> PDF descriptor with a per-family table of the reader's real line height (the fix the previous slot
-> asked for) changed the number not at all: 47.62 either way.
->
-> Two defects made it worse than it had to be, and both are now fixed in a saved patch. The patch's
-> own page-first lead — the one correction that would have put the page back where it belongs — is
-> dead code: `ctx.newPage` is cleared 77 lines before the `spacing()` call that reads it, so the lead
-> fired on 0 of the 153 documents the arm touches. And the lead's formula is `0.2 x pitch` where the
-> quantity to give back is the face's descent, `0.4 x naturalEm x size`. With both fixed the arm is
-> 19 documents worse instead of 20. Still refused, and I did not land it.
->
-> The second attempt did not need a build. The previous finding names "partial payment on the band gap"
-> as the next thing to try on `bus-timetable` and `price-list-right-aligned`; the engine's own debug
-> budget says their band-placement gaps are 414 and 1898 twips against 4224 and 6128 owed. Ten and
-> thirty-one percent. Even `min(gap, debt)` leaves the page over. Those two documents are not waiting on
-> the band gap, and a future run does not have to build that arm to find out.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **21.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **21.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -133,7 +96,7 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 44 min |
+| Slot window | 03:59 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 26 |
 | Longest silence | **43.0 min** — from 04:00:19, after `pending.py: reading the pending gate` |

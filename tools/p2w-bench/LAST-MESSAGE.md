@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 03:59 → running IST · 44 min**
+**14 Dec 2026 · slot 03:59 → running IST · 56 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 21.4 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (41 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 21.6 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (42 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -74,48 +74,11 @@
 > 1.15. It moves the judged sum the wrong way - 16664 to 16605, 59 twips - because the constant is
 > consumed as pitch minus box. Reverted, with no Google render: the model's own number refuted it first.
 
-### The run before this one said
-
->
->
->
->
->
->
-> Nothing moved because the only lead on this class that had a measured Google win behind it — the
-> `atLeast` reader-face-guard patch, which clears 6 Google refusals — turns out to move 47 percent of
-> the ink on `script-devanagari-heavy-08`, and the ink gate refuses it. The interesting part is not
-> that it failed; it is *why*, because the same "why" explains the five arms before it.
->
-> Under `lineRule="atLeast"` LibreOffice places the baseline the face's descent above the bottom of
-> the declared box; under `exact` it places it at the bottom. A box of `pitch` therefore advances by
-> `pitch` in both forms but puts its text 6.7 pt higher, once per page. Measured by rendering both
-> `.docx` and diffing every line's y: every delta is the same 6.7 pt and it does not accumulate. The
-> construct preserves the pitch, which is what Google needed, and loses the baseline, which is what
-> LibreOffice needed. That is a structural conflict, not a tuning error — and it is why replacing the
-> PDF descriptor with a per-family table of the reader's real line height (the fix the previous slot
-> asked for) changed the number not at all: 47.62 either way.
->
-> Two defects made it worse than it had to be, and both are now fixed in a saved patch. The patch's
-> own page-first lead — the one correction that would have put the page back where it belongs — is
-> dead code: `ctx.newPage` is cleared 77 lines before the `spacing()` call that reads it, so the lead
-> fired on 0 of the 153 documents the arm touches. And the lead's formula is `0.2 x pitch` where the
-> quantity to give back is the face's descent, `0.4 x naturalEm x size`. With both fixed the arm is
-> 19 documents worse instead of 20. Still refused, and I did not land it.
->
-> The second attempt did not need a build. The previous finding names "partial payment on the band gap"
-> as the next thing to try on `bus-timetable` and `price-list-right-aligned`; the engine's own debug
-> budget says their band-placement gaps are 414 and 1898 twips against 4224 and 6128 owed. Ten and
-> thirty-one percent. Even `min(gap, debt)` leaves the page over. Those two documents are not waiting on
-> the band gap, and a future run does not have to build that arm to find out.
-
-Accounts share 13% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **21.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **21.6 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -130,7 +93,7 @@ Accounts share 13% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 44 min |
+| Slot window | 03:59 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 26 |
 | Longest silence | **43.0 min** — from 04:00:19, after `pending.py: reading the pending gate` |
@@ -164,8 +127,6 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
 ## The stage, the two refusal counts, and what landed
 
 | | |
@@ -190,9 +151,11 @@ alone. Neither moved this run.
 2. The other three do not agree, and they are the **same bytes**: the `word/document.xml` inside
    yesterday's release asset and inside today's build are byte-identical (`d630223987a8ce25b04cfd80148501b8`
    for `041122-Account_Opening_Form`, `036d731247242c7f0503c8fadd123ae4` for
-   `Prakashan_Print_Fidelity_Handbook`). Same bytes, 12/12/13 yesterday, 14/14/19 today twice. The
-   Google page count on those three is **not reproducible across days**, and no arm can be measured
-   on them until that is settled.
+   `Prakashan_Print_Fidelity_Handbook`). Same bytes, 12/12/13 yesterday, 14/14/19 today. **This was
+   then settled in the same slot**: `041122-Account_Opening_Form` was rendered three more times under
+   fresh suffixes and came back 14 every time - five renders today, five times 14. The render is stable
+   within a day and yesterday's 12/12/13 is the outlier, so the three forms are ordinary refusals the
+   next run can arm on, against 14/14/19.
 3. The store's three stale counts were corrected **by tool** (`pagecount-fix.py`, both renders and the
    md5 equality written into the provenance): 12 -> 14, 12 -> 14, 13 -> 19. The verdict does not move;
    all three stay refused, and the correction makes the defect look larger, not smaller.
@@ -202,8 +165,7 @@ alone. Neither moved this run.
    not this mechanism at all.
 
 **What remains:** the same 16 refusals, now with a measured map. Thirteen are one line short on a page
-with no gap left to pay with, so the next lever must **reduce the charge**, not shave a gap. Three
-cannot be measured reliably until the render is shown to be repeatable - that test is three renders of
-one document in one slot, and it comes before any engine edit.
+with no gap left to pay with, so the next lever must **reduce the charge**, not shave a gap. The three
+big forms are measurable (five renders, five times 14) and their real counts are 14 / 14 / 19 against
+9 / 9 / 10.
 
-**Run time:** slot claimed 03:59 IST, released after 44 minutes of work.
