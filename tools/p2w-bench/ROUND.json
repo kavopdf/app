@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797119124.7591434
   },
-  "fixer_doing": "relay: arm implemented (gap after last table), building",
-  "fixer_doing_since": 1797119272.5824313,
+  "fixer_doing": "relay: one-sheet auto line box built, converting corpus",
+  "fixer_doing_since": 1797120092.14044,
   "fixer_engine_at_claim": "5093a3f7c",
-  "fixer_last_beat": 1797119272.5824318,
+  "fixer_last_beat": 1797120092.1404405,
   "fixer_started": 1797119124.7591434,
   "history": [
     {
