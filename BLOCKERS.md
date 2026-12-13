@@ -1025,3 +1025,22 @@ to rebase its pushed finding onto a main that had moved, which discarded its own
 record; `--claim-fixer` then reported the slot busy with a beat 2 minutes old and this run stood down
 rather than release a slot it could not prove was its own. The engine change it was measuring was
 reverted in the tree before stopping. Nothing unmeasured was pushed.
+
+## 13 Dec relay (:10 slot) - released with --force, and why
+
+Not a blocker from outside; a stopping point I am recording rather than leaving the slot held.
+
+The run landed no engine change on purpose. Four attempts, all measured, all reverted:
+the box-dependent line charge (refuted in Google, 16 -> 28 of 30 refusals), the `401` anchor merge
+(still 2 pages), the `401` bisect (the cluster's aggregate, no single shape), and the shape-emission
+probe (both 9-page forms 12 -> 11 pages with their drawings stripped).
+
+**The next job on this class is a real engine change and it needs a full cycle, not a slice:** emit one
+shape per drawn path instead of one per fragment, then convert 244, score with `p2w.py`, and
+`regress.py --check`. `041122` carries 2,653 anchored shapes for a source that has one image, and
+stripping them is worth a page on both forms. Starting that build with minutes left would leave the
+corpus half-converted under a new fingerprint, which is the defect `corpus-convert.py` documents at
+length. So the slot goes back clean, with the tree at HEAD and every measurement committed.
+
+Google 16 refused, LibreOffice 7 refused, 13 clean in Google, 66 clean in LibreOffice. Unchanged from
+the start of the run - this run's product is evidence, not a document.
