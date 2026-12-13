@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 09:02 |
-| ended | still running |
-| how it ended | - |
+| ended | 10:39 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -30,14 +30,12 @@ unfinished work, not as a result.
 
 ## What the next run should do first
 
-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
+> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 238 item(s) you can close - run pending.py and take them in its order before the class below. GATE IS OPEN (06 Dec 04:24 run): google_safe.py now records the engine in GOOGLE-SAFE-MARK.json and the mark is re-stamped to this tree with its reason on the record; the docx table was re-measured 243/243 on ebbffd9f and measure_gate says READY. regress.py --check PASSES. So an engine change can be committed again for the first time since 04 Dec - convert, measure, commit. Do NOT re-measure the docx corpus unless the engine moves. The 84 regressions against 15 Nov are confirmed real at this engine (worst: table-with-no-header-row +45.97) and are the first item in pending.py.
 
 ## Agents deployed and not yet accounted for
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| Explcompleted-01 | Explore | completed | what distinguishes the 57 page-count refusals: all are OVER, 54 by exa | 17:37 | 17:24 | running |  |
-| gene-01 | general-purpose |  |  | 03:07 |  | running |  |
 | reseA-01 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:12 | 06:02 | running |  |
 | explA-01 | explore | A | find every site that writes w:before/w:line for a table cell: DocxWrit | 06:12 | 06:06 | running |  |
 | reseA-02 | research | A | characterise all 28 Google page-count refusals against 20 controls: al | 06:40 | 06:02 | running |  |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | pageB-02 | page-count | B | next-run decision tree with the stop/go line for each cheap measuremen | 06:09 | 06:16 | running |  |
 | pageplus-one-cause-01 | page-count | plus-one-cause | what is the last block element and the page height budget on the 13 Go | 08:30 | 08:19 | running |  |
 | pageattempt-ledger-01 | page-count | attempt-ledger | what has already been tried on the page-count class and what was refut | 08:30 | 08:19 | running |  |
+| explA-03 | explore | A | which of the 16 page-count refusals the mechanism map calls PIN and EX | 10:39 | 09:15 | running |  |
+| geneB-01 | general-purpose | B | a verified patch to round.py so a run's clock is its own claim and a d | 10:39 | 09:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:25` agent deployed: page-count:300_prescription_rx / page-fit-1-18em-spec - Read DocxWriter's page-fit model and produce a line-numbered spec for charging G
-- `06:40` attempt 1 on page-count:77_arabic_rtl_document -> reverted
-- `10:12` agent deployed: rewrite-reserve / A - why a rewritten page's Google excess is dropped and which gap can pay it
 - `10:12` agent deployed: lo-refusals / B - the fit test charges the XML, not the reader: lineRule=auto and hRule=atLeast ar
 - `11:23` attempt 2 on page-count:77_arabic_rtl_document -> kept (1/244 moved)
 - `12:19` attempt 3 on page-count:320_balance_sheet_statutory -> lead
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:30` agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-
 - `08:30` agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t
 - `10:11` attempt 32 on 00_page_count -> reverted (4/16 moved)
+- `10:38` attempt 33 on 00_page_count -> reverted (4/16 moved)
+- `10:39` agent deployed: explore / A - which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with 
+- `10:39` agent deployed: general-purpose / B - a verified patch to round.py so a run's clock is its own claim and a dead claim 
 
 ## Where the rest of the state lives
 

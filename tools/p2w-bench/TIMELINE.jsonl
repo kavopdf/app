@@ -16476,3 +16476,20 @@
 {"t": 1797138280.9985232, "ist": "10:34:40", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (4 in this pass)"}
 {"t": 1797138367.2197325, "ist": "10:36:07", "ev": "beat", "d": "score-slice: scoring, 115 s in"}
 {"t": 1797138491.3848634, "ist": "10:38:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797138496.8686879, "ist": "10:38:16", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797138496.8951623, "ist": "10:38:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797138496.915326, "ist": "10:38:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797138499.8945036, "ist": "10:38:19", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797138518.4445248, "ist": "10:38:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797138522.2361872, "ist": "10:38:42", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797138538.1893058, "ist": "10:38:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797138538.214246, "ist": "10:38:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797138544.9130194, "ist": "10:39:04", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797138544.9411972, "ist": "10:39:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797138548.0390973, "ist": "10:39:08", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797138548.0659087, "ist": "10:39:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797138552.609261, "ist": "10:39:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797138555.7913685, "ist": "10:39:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797138565.5446699, "ist": "10:39:25", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797138565.5696824, "ist": "10:39:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797138565.589952, "ist": "10:39:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
