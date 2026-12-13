@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 19.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 19.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -74,36 +74,6 @@
 > thirty-one percent. Even `min(gap, debt)` leaves the page over. Those two documents are not waiting on
 > the band gap, and a future run does not have to build that arm to find out.
 
-### The run before this one said
-
-> Both arms were built, converted, and measured on the full corpus, and both were refused by
-> measurement rather than by opinion.
->
-> The first was the arm `FIXER-BRIEF.md` names for today: include `cellUnpaidTw` in `judgedSlackTw`
-> so the body-gap arm can fire on a page whose flow fits and whose table growth does not. It reaches
-> its branch on `eq-matrix-05` — slack 3829, unpaid 3904, over 75, want 1606 — and `shaveLastBodyGap`
-> returns 0, correctly. The page's last two `w:before` are 0, and all 54 of its in-table gaps, 5063
-> twips in total, are the first paragraph in their cell, which `shaveTableGaps` skips because the
-> renderer collapses a cell's first space-before. There is no gap on that page any arm can pay from,
-> so the body-gap route to it is closed by structure, not by a threshold.
->
-> The second was the floored line box written as `w:lineRule="exact"` when the advance is under one
-> line. The 11 Dec relay reverted it for a reason it stated plainly: the LibreOffice leg of the full
-> corpus had not been re-measured, and an engine change with a 99-document radius that three documents
-> were measured on is not landable. That leg is now measured, 244 of 244, and the arm does what it was
-> said to do — LibreOffice page-count refusals 7 to 4, no new ones, 23 documents gaining checks, no new
-> `04_chars_missing`, no glyph lost. It also moves two documents' ink by 12 to 14 points:
-> `46_chart_coloured_labels_body_text` 7.30 to 46.54 and `30_mixed_font_sizes_one_baseline_txtpos` 7.13
-> to 20.75 on share5. The render says why, and it is not the reason anyone expected — on `30_mixed` the
-> `exact` box is TALLER than the `auto` box it replaced, 20.0 pt to 22.6 pt, and every line below it
-> moves 12.7 pt. The construct is not uniformly tighter in LibreOffice, so it is a trade and the gate
-> refused it.
->
-> Neither is a document fix, and neither was reported as one. What the run bought is the knowledge that
-> one of these two roads ends, and the exact full-corpus price of the other before a third run pays it.
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -117,7 +87,10 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-01` | inventory the 16 Google page-count refusals, their m | 03:09 | - | - |
+| `pageA-06` | audit FINDINGS/patches - which apply, which already  | 03:09 | - | - |
 
 ## Timing
 
@@ -125,10 +98,10 @@ Accounts share 12% of their significant words - a different account (the cut is 
 |:--|:--|
 | Slot window | 02:12 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
+| Tool beats | 16 |
 | Longest silence | **4.4 min** — from 03:04:06, after `fixer: dead claim cleared by a force release - ran 56 min` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **4 min of 4 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **4 min of 5 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -136,7 +109,8 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| other - not attributed to a tool | **0 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `###########` |
+| other - not attributed to a tool | **0 min** | `###########` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 

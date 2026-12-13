@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 19.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 19.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (40 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -71,36 +71,6 @@
 > thirty-one percent. Even `min(gap, debt)` leaves the page over. Those two documents are not waiting on
 > the band gap, and a future run does not have to build that arm to find out.
 
-### The run before this one said
-
-> Both arms were built, converted, and measured on the full corpus, and both were refused by
-> measurement rather than by opinion.
->
-> The first was the arm `FIXER-BRIEF.md` names for today: include `cellUnpaidTw` in `judgedSlackTw`
-> so the body-gap arm can fire on a page whose flow fits and whose table growth does not. It reaches
-> its branch on `eq-matrix-05` — slack 3829, unpaid 3904, over 75, want 1606 — and `shaveLastBodyGap`
-> returns 0, correctly. The page's last two `w:before` are 0, and all 54 of its in-table gaps, 5063
-> twips in total, are the first paragraph in their cell, which `shaveTableGaps` skips because the
-> renderer collapses a cell's first space-before. There is no gap on that page any arm can pay from,
-> so the body-gap route to it is closed by structure, not by a threshold.
->
-> The second was the floored line box written as `w:lineRule="exact"` when the advance is under one
-> line. The 11 Dec relay reverted it for a reason it stated plainly: the LibreOffice leg of the full
-> corpus had not been re-measured, and an engine change with a 99-document radius that three documents
-> were measured on is not landable. That leg is now measured, 244 of 244, and the arm does what it was
-> said to do — LibreOffice page-count refusals 7 to 4, no new ones, 23 documents gaining checks, no new
-> `04_chars_missing`, no glyph lost. It also moves two documents' ink by 12 to 14 points:
-> `46_chart_coloured_labels_body_text` 7.30 to 46.54 and `30_mixed_font_sizes_one_baseline_txtpos` 7.13
-> to 20.75 on share5. The render says why, and it is not the reason anyone expected — on `30_mixed` the
-> `exact` box is TALLER than the `auto` box it replaced, 20.0 pt to 22.6 pt, and every line below it
-> moves 12.7 pt. The construct is not uniformly tighter in LibreOffice, so it is a trade and the gate
-> refused it.
->
-> Neither is a document fix, and neither was reported as one. What the run bought is the knowledge that
-> one of these two roads ends, and the exact full-corpus price of the other before a third run pays it.
-
-Accounts share 12% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -114,7 +84,10 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-01` | inventory the 16 Google page-count refusals, their m | 03:09 | - | - |
+| `pageA-06` | audit FINDINGS/patches - which apply, which already  | 03:09 | - | - |
 
 ## Timing
 
@@ -122,10 +95,10 @@ Accounts share 12% of their significant words - a different account (the cut is 
 |:--|:--|
 | Slot window | 02:12 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
+| Tool beats | 16 |
 | Longest silence | **4.4 min** — from 03:04:06, after `fixer: dead claim cleared by a force release - ran 56 min` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **4 min of 4 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **4 min of 5 = 75%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,7 +106,8 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| other - not attributed to a tool | **0 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `###########` |
+| other - not attributed to a tool | **0 min** | `###########` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -148,7 +122,6 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 | `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
 | `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
 | `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
-
 
 ## Rows closed, patches in hand
 
@@ -176,6 +149,17 @@ A watchdog force-released this run's slot while it was alive and beating, becaus
 failed twice on a conflicting beacon commit and cost two rebases. Same class of fault as
 `FINDINGS/BEACON-FROM-A-SANDBOX-THAT-HOLDS-NOTHING-11DEC-relay.md`: a slot's liveness answered from a
 file rather than from the sandbox that holds it.
+
+## Next run
+
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
+
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
+
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
 
 ## Next run
 

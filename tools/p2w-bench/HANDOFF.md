@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| ExplA-01 | Explore | A | inventory of the 23 Google page-count refusals from the store and the  | 03:31 | 02:20 | running |  |
-| geneA-01 | general-purpose | A | why Google breaks early on 341, 330, 401 - XML and export analysis | 03:31 | 03:15 | running |  |
 | pageLO-trHeight-probe-01 | page-count:341_shipping_manifest | LO-trHeight-probe | LibreOffice side of the trHeight probe: does hRule=exact clip a row de | 04:25 | 04:06 | running |  |
 | pagepage-fit-1-18em-spec-01 | page-count:300_prescription_rx | page-fit-1-18em-spec | Read DocxWriter's page-fit model and produce a line-numbered spec for  | 04:25 | 04:05 | running |  |
 | rewrA-01 | rewrite-reserve | A | why a rewritten page's Google excess is dropped and which gap can pay  | 10:12 | 09:40 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 00_pverify the lineRule=atLeast patch with a reader-line-height guard-01 | 00_page_count | verify the lineRule=atLeast patch with a reader-line-height guard | partial | 22:16 | 21:59 | running |  |
 | 00_pLibreOffice refusal root causes-01 | 00_page_count | LibreOffice refusal root causes | Which engine lever clears each of the 7 LibreOffice page-count refusal | 01:10 | measured table: 3 share the floored-line-box mechanism, 4 are three singletons (two account forms = font-size carry, newsletter = foot band, newspaper = band-row top model) | running |  |
 | 00_pAccount form page surplus-01 | 00_page_count | Account form page surplus | Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surp | 01:20 | refuted: the 1 pt carry is real but suppresses pages (10 at 1 pt, 12 at 6 pt, 19 at style sizes); the surplus page is a 24-row table with w:ind left 9452/4610 inside a 532 pt cell. General rule proposed: w:sz = max(drawn point size, Tf operand), fires on 2 of 244, closes no refusal | running |  |
+| pageA-01 | page-count | A | inventory the 16 Google page-count refusals, their mechanism, and the  | 03:09 | 02:20 | running |  |
+| pageA-06 | page-count | A | audit FINDINGS/patches - which apply, which already landed, which are  | 03:09 | 02:22 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:30` agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-
-- `08:30` agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t
 - `10:11` attempt 32 on 00_page_count -> reverted (4/16 moved)
 - `10:38` attempt 33 on 00_page_count -> reverted (4/16 moved)
 - `10:39` agent deployed: explore / A - which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:09` attempt 37 on 00_page_count -> reverted
 - `01:10` agent deployed: 00_page_count / LibreOffice refusal root causes - Which engine lever clears each of the 7 LibreOffice page-count refusals, and whi
 - `01:20` agent deployed: 00_page_count / Account form page surplus - Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surplus on the
+- `03:09` agent deployed: page-count / A - inventory the 16 Google page-count refusals, their mechanism, and the two BAND d
+- `03:09` agent deployed: page-count / A - audit FINDINGS/patches - which apply, which already landed, which are refuted; q
 
 ## Where the rest of the state lives
 
