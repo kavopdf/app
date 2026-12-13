@@ -1169,7 +1169,20 @@ def claim(name):
                     _hist = _j.load(open(_hp, encoding="utf-8"))
                 except Exception:
                     _hist = []
-                _hist.append(_prev)
+                # ONE RUN IS ARCHIVED ONCE. Measured 13 Dec: the 09:02 run appeared SEVEN times
+                # in RUN-HISTORY.json with one started_ts and ended_ts values 1.4 ms apart, so a
+                # single occupancy was archived seven times. Nothing here deduped, and every
+                # statistic built on this file - kills per day, attempts per run, how much of a
+                # slot a dead run used - counted that one run seven times. The started_ts is the
+                # occupancy's identity: two records that share it are the same run.
+                _seen = set()
+                for _r in _hist:
+                    try:
+                        _seen.add(round(float(_r.get("started_ts") or 0), 3))
+                    except Exception:
+                        pass
+                if round(float(_prev.get("started_ts") or 0), 3) not in _seen:
+                    _hist.append(_prev)
                 _j.dump(_hist[-60:], open(_hp, "w", encoding="utf-8"), indent=1)
                 # AN ABANDONED CLAIM IS RECOVERED HERE, AND IT SAYS SO WHERE THE RECORD IS READ.
                 #
