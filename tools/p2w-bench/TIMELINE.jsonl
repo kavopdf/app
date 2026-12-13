@@ -16953,3 +16953,4 @@
 {"t": 1797168328.1931415, "ist": "18:55:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797168332.8053186, "ist": "18:55:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797168758.1781013, "ist": "19:02:38", "ev": "beat", "d": "engine built, measuring eq-matrix-05 page budget"}
+{"t": 1797170312.2828195, "ist": "19:28:32", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
