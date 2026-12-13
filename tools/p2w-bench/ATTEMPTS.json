@@ -1975,7 +1975,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2032,10 +2032,15 @@
     "at": "2026-12-13 11:56",
     "outcome": "reverted",
     "reason": "BOX-DEPENDENT LINE CHARGE (reverted): charge = max(0, max((L/240)*1.18*size, 0.069*size) - (L/240)*size)*20 per flow line, L = the declared w:line - Google reads w:line as a multiple of the face's lin"
+   },
+   {
+    "at": "2026-12-13 13:17",
+    "outcome": "reverted",
+    "reason": "single-sheet cell box with advance>=box guard: LO 1->2 pages (a new LO refusal), 47 auto cell paragraphs vs 13 - reverted"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T06:26Z",
+  "last_attempt": "2026-12-13T07:47Z",
   "last_engine": "656a096d9",
   "outcomes": [
    "reverted",
@@ -2770,15 +2775,20 @@
   "state": "open"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-13 06:22",
     "outcome": "reverted",
     "reason": "13 Dec fixer STAGE A: surplus sheet carries ONE line (73 chars, the exercise line) - a height defect of one line, LO page count already 1."
+   },
+   {
+    "at": "2026-12-13 13:17",
+    "outcome": "reverted",
+    "reason": "single-sheet flow-auto (ONE_SHEET_AUTO, cells excluded): Google 2->1 pages CLEARED but LO share5 0.90->87.53 - worse, reverted"
    }
   ],
-  "last_attempt": "2026-12-13T00:52Z",
+  "last_attempt": "2026-12-13T07:47Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
