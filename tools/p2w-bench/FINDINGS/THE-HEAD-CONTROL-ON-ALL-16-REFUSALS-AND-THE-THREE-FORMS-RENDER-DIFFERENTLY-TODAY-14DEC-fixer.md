@@ -229,3 +229,51 @@ Two things that measurement settles:
 The next run should not re-implement this as a per-paragraph table. If the per-face idea is taken up
 again it needs the face at the RUN, inside `flowFromBox`'s run loop, and it needs `script-devanagari-heavy-08`
 to move by more than 425 twips before anything is rendered.
+
+## 7. The measurement nobody had taken: geometry out of the GOOGLE-rendered PDF
+
+`gpage.py` already exports the Google render as a PDF and leaves it in `/scratch/work/gpage-<suffix>-<stem>.pdf`.
+Nobody had read the geometry out of it. Read with PyMuPDF — page 1's lowest baseline, the line count,
+and how many text lines land on the pages after it:
+
+| document | pages | source p1 bottom / lines | Google p1 bottom / lines | text lines on the surplus pages |
+|---|---|---:|---:|---:|
+| 401_trifold_brochure | 1→2 | 535.3 / 24 | 348.9 / 20 | **0** |
+| 300_prescription_rx | 1→2 | 800.9 / 50 | 833.7 / 49 | 2 |
+| 363_warranty_card | 1→2 | 783.9 / 30 | **437.0** / 28 | 2 |
+| script-devanagari-heavy-08 | 1→2 | 639.4 / 59 | 805.9 / 39 | 3 |
+| newsletter-3col-header-footer | 1→2 | 822.0 / 129 | 825.0 / 129 | 6 |
+| bus-timetable | 1→2 | 807.9 / 177 | 818.4 / 172 | 10 |
+| itr-computation-with-slab-table | 1→2 | 840.6 / 114 | 828.6 / 106 | 10 |
+| price-list-right-aligned-amounts | 1→2 | 802.2 / 201 | 829.1 / 158 | 10 |
+| 330_cad_drawing_sheet | 1→2 | 581.3 / 40 | **585.8** / 27 | 12 |
+| price-list-2col-dense-right-aligned | 1→2 | 810.7 / 254 | 825.7 / 229 | 27 |
+| 59_landscape_mixed_portrait | 2→3 | 805.9 / 16 | 808.2 / 17 | 41 |
+| newspaper-2col-fullwidth-headline | 1→2 | 819.2 / 62 | 816.9 / 12 | 54 |
+| eq-matrix-05 | 1→2 | 495.1 / 183 | 838.7 / 69 | 70 |
+| 041122-Account_Opening_Form | 9→14 | 836.6 / 293 | 643.8 / 355 | 1585 |
+| Account_Opening_Form_Fillable_filled | 9→14 | 836.6 / 307 | 795.7 / 385 | 1585 |
+| Prakashan_Print_Fidelity_Handbook | 10→19 | 757.7 / 81 | **399.6** / 39 | 699 |
+
+**This splits the class into three mechanisms, and the split is not the one the arms assumed:**
+
+1. **A blank trailing page** — `401_trifold_brochure` has **zero** text lines on its second page. Its
+   surplus is not content at all. No line-pitch or cell-growth arithmetic can be its fix.
+2. **A page that ends a third of the way down the paper and still spills** — `363_warranty_card`
+   (Google page 1 ends at 437.0 of 842), `330_cad_drawing_sheet` (585.8), `Prakashan` (399.6). These
+   are **forced breaks**, not pitch overflow: 363's `document.xml` ends in a `w:trHeight w:val="8076"`
+   row (403.8 pt) with `cantSplit` among eight, so the whole row moves when Google's cell boxes grow it
+   past the paper. That is `cellGrowTw` = 1035 twips on a page whose `FOOTERGAP` arm never ran because
+   1035 < `FOOTER_SHAVE_MIN_TW` = 1500.
+3. **A genuine one-to-three-line spill** — 300 (2 lines), script-devanagari (3), newsletter (6),
+   bus-timetable (10), itr (10), price-list-right (10). Here the page really is full and the residue is
+   one line of Google's own box, which is the case §3's arithmetic covers.
+
+So: **the fifteen documents are at least three defects**, and the three `cantSplit` cases and the blank
+page are reachable by construct-level work that no previous arm on this class tried. That is the next
+run's work, in this order: (a) `401_trifold_brochure`'s blank sheet, (b) the `cantSplit` row on 363 /
+330 / Prakashan, (c) only then the one-line spills.
+
+**The instrument for all of it now exists and costs one render per document**: `gpage.py` leaves the
+Google PDF on disk, and the four numbers above (page 1's bottom, its line count, the surplus pages'
+line count, and the source's own geometry) separate the mechanisms without an engine build.
