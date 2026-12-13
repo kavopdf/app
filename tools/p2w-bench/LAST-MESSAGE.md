@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 12:57 → running IST · 8 min**
+**13 Dec 2026 · slot 12:57 → running IST · 20 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | Self-check | **every field agrees with its second source** |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -40,8 +40,40 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:04 | **reverted** | None/None | tab-at-drawn-x fragment merge: Google 2->1 pages (CLEARED) but LO share5 25.48->42.20, a document made worse - reverted |
+| 13:17 | **reverted** | None/None | single-sheet cell box with advance>=box guard: LO 1->2 pages (a new LO refusal), 47 auto cell paragraphs vs 13 - reverted |
+| 13:17 | **reverted** | None/None | single-sheet flow-auto (ONE_SHEET_AUTO, cells excluded): Google 2->1 pages CLEARED but LO share5 0.90->87.53 - worse, reverted |
 
 ## Why nothing moved, in this run's own words
+
+> Three arms were built and measured on the refusal class and none of them can land, and the reason is
+> the same each time: this class cannot be bought without a document getting worse somewhere.
+>
+> The class is a PITCH overrun, not a line split. Four of the one-page-to-two refusals were rendered
+> through Drive and measured line by line: every one draws the same number of lines as the source and
+> lays them 2.9 to 6.0 pt further apart. So the fragment merge that this run built first was aimed at
+> the wrong mechanism - and the measurement said so plainly, because it reached exactly one of the
+> sixteen.
+>
+> The lever that does address a pitch overrun is the automatic line box, which moves the pitch out of
+> `w:before` into `w:line` so Google lays its own box instead of its own box plus the whole pitch. Three
+> scopings were measured. The unscoped flag clears 2 of 5 in Google and takes 300_prescription_rx from 1
+> page to 2 on the LibreOffice render - a new refusal. Scoped to single-sheet documents and flow lines
+> only, it is LibreOffice page-count free on all 19 refused documents and clears 1 of 12 in Google, but
+> share@5px rises on 3 of 19 and the document it clears is the document it destroys:
+> script-devanagari-heavy-08 goes 0.90 -> 87.53. Adding the cell box back with a guard that only applies
+> it where the leading has room for it makes it worse, not better: 47 of 300's 56 paragraphs became auto
+> where 13 had, and the page still went to 2.
+>
+> Google is primary, but primary does not license a document getting worse. Every version of this lever
+> trades one renderer for the other, so the engine is back at HEAD and the gate passes on the tree.
+>
+> What the next run inherits is the number nobody has measured: Google's actual line box for the
+> substituted face on one of these documents, taken directly. AUTO_LINE_EM is 1.15 em and
+> GOOGLE_LINE_EM is 1.18 em, and the deltas measured here imply Google is laying 1.35 em or more. Both
+> constants are corpus-wide, and script-devanagari-heavy-08 says the box is not one number across
+> scripts.
+
+### The run before this one said
 
 > The refusal class was treated as one defect and it is not. This run built the arm the 12 Dec finding
 > named and did not build - one paragraph per drawn line, a tab stop at the x the page drew each
@@ -64,9 +96,8 @@
 > (auto 1.15 em against hairline exact), and that asymmetry is what makes a merge that should be
 > height-neutral grow a page. That is a change with its own corpus-wide blast radius and it is the next
 > thing to measure, alone, before any further merge work.
-
-### The run before this one said
-
+>
+>
 > The page-count class was blocked by a claim, not by a measurement, and this run killed the claim.
 >
 > Three attempts on 13 Dec (05:57, 06:26, and the one before them) scored the box-dependent line charge
@@ -96,14 +127,16 @@
 > What this run leaves: the line charge closed with 30 documents of Google evidence, three store page
 > counts corrected from a named render instead of retyped, a bisect that names the right mechanism for
 > `401`, and no engine change in the tree that was not measured.
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+Accounts share 20% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.8 h ago** |
+| Measured | **6.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -118,12 +151,12 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 12:57 → running · 8 min |
+| Slot window | 12:57 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Longest silence | **6.9 min** — from 12:57:49, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **6 min of 8 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **11.7 min** — from 13:05:39, after `writing the report` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **18 min of 20 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,11 +164,11 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#################` |
-| other - not attributed to a tool | **1 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `###################` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 39 min, found dead, no beat`
 - `attempt 3/5 on page-count:eq-matrix-05 recorded, finding written, engine reverted`
@@ -182,46 +215,54 @@ Google alone.
 
 ## Patches in hand
 
-**None landed.** One patch was built, compiled, converted and measured, and it was reverted because
-a document got worse - not because it did not work.
+**None landed. Three arms were built, compiled, converted and measured, and all three were reverted
+because a document got worse - not because they did not work.**
 
 | Arm | Google | LibreOffice | Verdict |
 |:--|--:|--:|:--|
-| HEAD, `eq-matrix-05` | 2 pages (refused) | share@5px 25.48 | control |
-| fragment merge, tab at the drawn x, row written as an auto line | **1 page - refusal cleared** | 45.70 | **worse - reverted** |
-| the same, row written as a hairline `exact` line | - | 42.20 | **worse - reverted** |
+| fragment merge, tab at the drawn x (`eq-matrix-05`) | **2 -> 1 page, CLEARED** | share@5px 25.48 -> 42.20 | **worse - reverted** |
+| one-sheet flow-auto (`script-devanagari-heavy-08`) | **2 -> 1 page, CLEARED** | share@5px 0.90 -> 87.53 | **worse - reverted** |
+| one-sheet cell box, guarded (`300_prescription_rx`) | 2 pages | **1 -> 2 pages - a NEW LO refusal** | **worse - reverted** |
+| `-Dp2w.lineRule=auto`, flow + cells, 5 docs | 2 of 5 **CLEARED** (363, bus-timetable) | `300` 1 -> 2 pages | **worse - reverted** |
 
-`git checkout` restored both engine files; `regress.py --check` on the full corpus **PASSES** on the
-committed tree, and the debt ratchet reports "no document got worse, and no new one joined the debt".
+`git checkout` restored the engine; `regress.py --check` on the full corpus **PASSES** on the
+committed tree - "no document got worse, and no new one joined the debt".
 
 ## Rows and attempts
 
 | | |
 |---|---:|
 | Rows closed | **0** - nothing landed, and no row was proven unclosable |
-| Attempts recorded | **1** - `page-count:eq-matrix-05`, attempt 3 of 5 |
-| Documents re-measured in Google | 1 (`gmeasure.py`, one upload and one export) |
-| Documents converted and rendered on the arm | 12 refused documents, LibreOffice, HEAD against arm |
+| Attempts recorded | **3** - `eq-matrix-05` (3/5), `script-devanagari-heavy-08` (2/5), `300_prescription_rx` (3/5) |
+| Documents rendered through Google | **21** - 5 HEAD controls, 5 unscoped, 12 scoped |
+| Documents converted and rendered in LibreOffice | 19 refused documents, HEAD against each arm |
 
-The attempt is not a null result: **the Google page count for `eq-matrix-05` moved from 2 to 1 for
-the first time in three attempts.** It cannot land because `flowRow` charges a row an automatic
-1.15 em line where the single-box path charges a hairline `exact` line, so the merged line is 153 pt
-taller over 26 lines in LibreOffice and share@5px goes 25.48 -> 42.20.
+## What the measurement found, which is the run's real product
+
+* **The class is a pitch overrun, not a line split.** Four refusals rendered through Drive draw the
+  SAME number of lines as the source and lay them **+2.85 to +6.02 pt** further apart
+  (`300_prescription_rx` 14.38 -> 17.23, `363_warranty_card` 14.12 -> 18.56,
+  `330_cad_drawing_sheet` 14.24 -> 18.55, `bus-timetable` 16.40 -> 22.42).
+* **The auto line box is the lever for that, and every scoping of it costs more than it buys** -
+  measured three ways, on 5 documents in Google and 19 in LibreOffice with share@5px computed for all
+  19.
+* **`AUTO_LINE_EM` 1.15 and `GOOGLE_LINE_EM` 1.18 are both too small for these documents**, and
+  `script-devanagari-heavy-08` says the box is not one number across scripts. That is the next
+  measurement, and it is a measurement, not an engine change.
 
 ## What remains
 
-* **Google 16 and LibreOffice 7 refused, and they are not one class.** The same arm was run over the
-  other eleven one-page-to-two refusals and every one is byte-identical in score - `touching` does not
-  fire on them. A fragment merge can reach exactly one of the 16.
-* The next lever, named and not built: make the row path's line height agree with the single-box
-  path's. That asymmetry is what turned a merge that should have been height-neutral into a page of
-  growth. It is a change with its own corpus-wide blast radius and must be measured alone.
-* Stage B is 238 pending rows away and has not started, and cannot start until both refusal counts
+* **Google 16 and LibreOffice 7 refused.** 12 are one page that Google renders as two, and 3 are
+  9- and 10-page forms rendered at 12 and 13.
+* Stage B is 238 pending rows away and has not started; it cannot start until both refusal counts
   read 0.
+* Two FINDINGS committed this run carry every number above:
+  `13DEC-TAB-AT-DRAWN-X-CLEARS-THE-GOOGLE-PAGE-AND-COSTS-THE-LO-PAGE-fixer.md` and
+  `13DEC-THE-AUTO-LINE-BOX-CLEARS-GOOGLE-AND-THE-PIXEL-MEASURE-FORBIDS-IT-fixer.md`.
 
 ## How long the run took
 
-Claimed 12:57 IST, cloned 12:54, report written at 14:35 - **1 h 41 m** at the time of writing.
+Claimed 12:57 IST, cloned 12:54, report written at 13:26 - **32 minutes** at the time of writing.
 `report.py`'s own "Slot window" row reads 8 min because `round.py` restamps the start when it inherits
 a dead record - that is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still
 open, and it understates every run that recovers a dead claim (this one recovered a 39-minute claim
