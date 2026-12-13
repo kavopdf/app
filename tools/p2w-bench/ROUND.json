@@ -6,11 +6,11 @@
     "agents": [],
     "agents_for_claim": 1797132737.8972514
   },
-  "fixer_doing": "clock repair check",
-  "fixer_doing_since": 1797136969.8706317,
+  "fixer_doing": "STAGE A: arm measured and refused; run-clock fix landed and pushed",
+  "fixer_doing_since": 1797136982.1779702,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797136969.8706322,
-  "fixer_started": 1797136886.5075276,
+  "fixer_last_beat": 1797136982.1779704,
+  "fixer_started": 1797132737.8972514,
   "history": [
     {
       "at": "2026-12-04 22:08",
