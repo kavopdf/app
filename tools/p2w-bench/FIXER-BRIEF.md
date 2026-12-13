@@ -3413,8 +3413,14 @@ no new class, no "quick look" at anything else.
 
 A refusal is not a measurement error. It means Google (or LO) renders the document at a different
 number of pages than the source has, so it is never compared line by line and the page the user
-opens is the wrong number of pages. Today 110 of the Google-refused documents are already clean on
-the pixel measurement - the page count is the entire defect for those.
+opens is the wrong number of pages.
+
+This line used to say "Today 110 of the Google-refused documents are already clean on the pixel
+measurement - the page count is the entire defect for those." That claim cannot be checked: there
+is no pixel store in this repository. `benchmarks/pix` does not exist, and no tool here writes it.
+So the number was unverifiable and it has been used to justify decisions. Do not plan against it.
+If you want to know whether a refused document is otherwise clean, measure it - do not read a
+figure that has no source in the tree.
 
 Google is PRIMARY. If a change clears refusals in Google and adds them in LibreOffice, say so
 plainly and weigh it that way; if it clears LO and adds them in Google, it is not a fix.

@@ -524,6 +524,19 @@ def self_check():
             if _h is not None and _h >= 24.0:
                 out.append(("oldest Google stamp", "%s (%.0f h ago)" % (_old, _h),
                             "the oldest verdict in the store is a day or more old"))
+        # THE GATE'S OWN SNAPSHOT. pending.py decides what blocks a new class by reading this
+        # file, and a snapshot frozen a week ago is a week-old answer to "is the queue clear".
+        # Measured 13 Dec: frozen 07 Dec 11:40 while the gate read it as today's work list.
+        try:
+            _gs = json.load(open(os.path.join(HERE, "GATE-SNAPSHOT.json"), encoding="utf-8"))
+            _gt = float(_gs.get("taken_ts") or 0)
+            if _gt:
+                _gh = (time.time() - _gt) / 3600.0
+                if _gh >= 48.0:
+                    out.append(("gate snapshot", "taken %s (%.0f h ago)" % (str(_gs.get("taken_at") or "?")[:16], _gh),
+                                "the gate is answering with a snapshot older than two days"))
+        except Exception:
+            pass
     except Exception as _e:
         out.append(("self-check", "the freshness check raised " + _e.__class__.__name__ + ": " + str(_e)[:60],
                     "it did not run, so it cannot vouch for the age or the engine of the numbers"))
