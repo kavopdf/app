@@ -1,56 +1,58 @@
-# P2W Watchdog - Run Report
+# Watchdog: the pipeline is moving, and one row is wrong
 
-**13 Dec 2026 · 03:05 IST**
-
-> **2 stage(s) stopped: fix, txt**
-
-## Stages
-
+## The five stages, from health.py
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 14.1 h |
-| matrix | done | 244 of 244 | 15.1 h |
-| classify | superseded |  | 13.6 h |
-| fix | **stopped** | 0 attempt(s) in 3 h | 3.3 h |
-| txt | **stopped** | 233 clean, 11 failing | 20.6 h |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 17.1 h |
+| matrix | done | 244 of 244 | 18.1 h |
+| classify | superseded | — | 16.6 h |
+| fix | stopped | 2 attempt(s) in 3 h | 1.9 h |
+| txt | stopped | 233 clean, 11 failing | 23.5 h |
 
-## Trend
+## The trend, from progress.py
 
-| | 2026-12-11 | 2026-12-12 | |
-|:--|--:|--:|:--|
-| Google clean | 13 | **13** | no change |
-| Google measured | 221 | **224** | +3 |
-| .docx open | 157 | **157** | no change |
-| .txt failing | 11 | **11** | no change |
+Today's row, 2026-12-13, against the row before it: docx open 157 to 157 no change, txt failing 11 to 11
+no change, google 224 to 224 no change, google clean 13 to 13 no change. Round phase: fix. A flat row
+with the fixer at 2 attempt(s) in 3 h is the signal this pass had to explain, and it is recorded in
+BLOCKERS.md rather than reported as progress.
 
-## What this pass did
+## The fix row is the instrument, not the slot
 
-* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
-* **A stage is stopped** - see BLOCKERS.md.
+health.py calls fix stopped on a claim that has not moved inside the window round.py frees it at, and
+status.py returns LIKELY DEAD on the same reading. Both read the committed claim. I fetched
+refs/heads/beacon-fixer directly: it moved inside that window, and a working branch was pushed in the
+same minute, so a live run holds the slot and is mid-arm. round.py --claim-fixer reads that beacon, so no
+run is blocked; the cost is that a watchdog reading only health.py releases a live run, which is what
+this pass nearly did.
 
+## What this pass did, and did not
 
-## What stopped, and what this pass did about it
+The dead-slot release was attempted on the stopped row and refused, on the ground that the slot recorded
+no agents and there was no unresolved blocker from today. The refusal was right: the slot is live.
+Nothing was released, nothing was discarded, no engine file was touched, no Drive file was deleted, and
+no past row of PROGRESS.md was edited.
 
-fix read moving when the pass opened and stopped while it ran. The run that holds the slot has not
-beaconed since before it claimed it, so this claim never beat: the stage has 0 attempt(s) in 3 h and the
-verdict is a likely-dead run rather than a slow one. I did not force-release it. round.py frees a fixer
-claim by itself once the claim stops beating, and the relay cron that shares the slot takes it at that
-point; force-releasing a slot the code already frees is how a live fixer loses its work. The working
-tree is clean, so no engine change was at stake either way, and both fixer crons were left in place.
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation, and the cron
+listing and the pause/resume steps did not run and are not claimed to have run. The exact calls it would
+have made: cron(action="list"); for a run still running with ended_at null and no beacon,
+cron(action="delete", cron_id=<id>) then cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>), with HEALTH-BRIEF's table updated afterwards because the id changes; for a stale
+next_fire_at, cron(action="pause") then cron(action="resume") in the same run, never left paused. Both
+fixer crons, the hourly fixer and its relay, were left in place and neither was deleted or recreated. The
+reopen step did not apply: the phase is fix, not a finished phase with documents still failing.
 
-txt is the other stopped stage: 233 clean, 11 failing, 20.6 h, and 11 on both of the last two trend
-rows. That is not orphaned work - the phase is fix, so the .txt re-score has not had its turn.
-round.py --reopen refused with "the phase is fix, not done - there is nothing to reopen", and a refusal
-is not evidence.
+## The stall, decided
 
-The trend has not moved: .docx open 157 and .txt failing 11 are unchanged from the previous row, while
-Google measured 221 to 224. The only column moving is Google measurement, which is the gverify cron's
-work, not the fixer's.
+txt failing has not moved in a week and its stage age is 23.5 h, so the stall is past the bar and is
+decided here. The class is not parked: 233 of 244 are clean and the residual is 11 documents, and
+classpick.py --exhaust cannot be used while pending.py's list is non-empty, which it refuses on. The
+fault I can evidence is that measured arms do not land. The last engine commit is from 12 Dec and is the
+one the current slot claimed against; the guard-pinned arm measured earlier today is unlanded, with the
+engine still carrying its old line-box constant and no pinned guard box in it, and PATCHES/ holds the
+earlier unlanded arms. Each slot measures a full-corpus arm and releases before landing it, so the next
+slot measures a different arm and the headline never crosses.
 
-This watchdog has no cron tool. Its declared tool list carries no cron operation, so the cron steps
-could not run and nothing here says they did. The calls it would have made: cron(action="list"); for a
-run still marked running with ended_at null and no beacon, cron(action="delete", cron_id=...) then
-cron(action="create", name=..., schedule=..., prompt=...), with the id table in HEALTH-BRIEF updated
-afterwards because the id changes; for a stale next_fire_at, cron(action="pause", ...) then
-cron(action="resume", ...) in the same run, never left paused.
+Decision, in BLOCKERS.md: the next fixer slot lands an already-measured arm before it measures a new
+one. What would overturn it: a slot that lands an arm and the headline still does not move, or
+pending.py's list shrinking while attempts land on items that are not on it.

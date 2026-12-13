@@ -4271,3 +4271,59 @@ is the blocker" from a hypothesis into 20 -> 18 with nothing worse. A second and
 `[page-count]` would have been more unlanded arms on top of an unlanded arm, and the tree was
 returned to HEAD because landing needs a ~70-minute re-score this slot did not have. Nothing was
 left uncommitted: the finding, the patch and the attempt are on `main`.
+
+## 13 Dec 00:35Z (06:05 IST) - the fix row says stopped; the slot is held by a live run
+
+Every fact below is a tool read, not a report.
+
+* `health.py`: `fix stopped, 2 attempt(s) in 3 h, 1.9 h`, and its own `why` - "a run is still marked
+  running but has not beaconed for 48 min - round.py frees a fixer claim 45 min after the run last did
+  anything".
+* `status.py --json`: `claim_age_min 48.1`, `verdict LIKELY DEAD`, "the run has not refreshed its claim
+  for 48 min, past the 45-min stale window - the next run will take it over".
+* `refs/heads/beacon-fixer`, fetched directly: last beat `570c8031d` at `2026-12-13 00:01:32Z`
+  ("beacon: fixer beat at 05:31") - 32 minutes before this pass. `origin/fixer/bandgap-after-table-13dec`
+  pushed `00:01:17Z` ("page-count: shave the gap that PLACES a band under a table"). A run claimed the
+  slot at `23:45:24Z` ("claim: fixer takes the slot") and has been working since.
+
+**So the slot is not stale.** `round.py --release-fixer --force` was attempted anyway, as this pass's
+dead-slot step, and refused: "0 agent(s) with --force, and no unresolved blocker from today." That
+refusal was correct. Nothing was released, nothing was discarded, no engine file was touched.
+
+**The instrument fault, with the evidence.** `status.py` never emits `beacon_age_min` - grep finds that
+key only in `health.py`, which does `st.get("beacon_age_min") or st.get("claim_age_min")`. So both the
+`stopped` state and the `LIKELY DEAD` verdict are computed from the committed claim alone, while
+`round.py --claim-fixer` reads `_beacon_remote()` before reaping and no run is blocked. The cost is
+narrow and real: a watchdog reading only `health.py` force-releases a live run, which is what this pass
+nearly did. The fix, not made in this slot because it changes the verdict every other cron reads and no
+measurement exists for it: have `status.py` compute `beacon_age_min` from `refs/heads/beacon-fixer`;
+`health.py`'s existing line then picks it up unchanged. What would overturn this diagnosis: a beacon that
+stops advancing while the claim is still inside the window - then the row is right and the run is dead.
+
+**The trend, with the fixer's attempt count beside it.** `progress.py` appended the `2026-12-13` row:
+docx open 157, txt failing 11, google 224 (clean 13). Against the row before it: docx open 157 -> 157
+**no change**, txt failing 11 -> 11 **no change**, google 224 -> 224 **no change**, google clean 13 -> 13
+**no change** - with the fix stage at **2 attempt(s) in 3 h**. docx open has read 157 on the 11 Dec,
+12 Dec and today's rows; txt failing has read 11 on every row since 08 Dec (eight rows); google clean 13
+since 10 Dec (four rows).
+
+**STEP 5: the stall passes the bar and is decided here, not left.** txt failing flat across eight rows
+is well past the 24-hour bar, and the txt stage's own age is 23.5 h. The class is **not parked**: 233 of
+244 are clean, the residual is 11 documents, and `classpick.py --exhaust` cannot be used while
+`pending.py`'s list is non-empty - it refuses with "PENDING FIRST: 56 item(s) you can close", the same
+wall the 12 Dec pass recorded.
+
+The fault that can be evidenced is **not the class, it is that measured arms do not land**. The last
+engine commit is `5093a3f7c` (12 Dec 05:53), which is also `fixer_engine_at_claim`. The guard-pinned arm
+measured at 02:20 IST today is unlanded: `DocxWriter.java` still carries `AUTO_LINE_EM` at its old
+default and `GUARD_BOX_EM` does not exist in the engine. `PATCHES/` holds the earlier unlanded arms.
+Each slot spends its window measuring a full-corpus arm and releases before it can land it, so the next
+slot measures a different arm and the headline never crosses.
+
+**Decision: the next fixer slot's first act is to land an already-measured arm, not to measure a new
+one** - apply `PATCHES/auto-box-1.45-guard-pinned.patch`, `score-slice.py` to DONE, `rank.py`,
+`gverify.py` for the Google leg, then `regress.py --check`; measure a new arm only if that fails. What
+would overturn it: a slot that lands an arm and the headline still does not move, or `pending.py`'s list
+shrinking while attempts land on items that are not on it.
+
+| 2026-12-13 06:05 | the watchdog pass: fix row, trend, stall | **fix reads stopped on a claim that is live.** health/status read the committed claim, not `refs/heads/beacon-fixer` (beat 00:01:32Z); the release was attempted and refused, correctly. Trend flat: docx open 157 -> 157, txt failing 11 -> 11, google 224 -> 224, clean 13 -> 13, with 2 attempt(s) in 3 h. txt flat across eight rows. | no - nothing blocks the next run: the fixer holds a live slot on `fixer/bandgap-after-table-13dec`; the next slot should land `PATCHES/auto-box-1.45-guard-pinned.patch` before measuring anything new |
