@@ -1,0 +1,289 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 193ea1010..e18a50b5e 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1113,6 +1113,41 @@ public final class DocxWriter {
+         return wantTw;
+     }
+ 
++    /**
++     * Give up {@code wantTw} of the band's placement gap, skipping the small gaps in front of it.
++     *
++     * <p>WHY THIS IS A SECOND FUNCTION AND NOT A LOOSER {@link #shaveBandGap}. {@code shaveBandGap}
++     * pays the FIRST top-level {@code w:before} after the page's last {@code </w:tbl>} and refuses
++     * when that gap is too small. Measured 13 Dec on {@code 300_prescription_rx}: the first gap
++     * after the table is {@code w:before="168"} - a Heading3's own spacing - and the band's
++     * placement gap is the NEXT one, {@code w:before="7754"} (387.7 pt). So the rule returned 0 on
++     * a page whose band gap could pay four times what was owed, and the document stayed refused.
++     * A heading's 168 twips is not a band's placement; the placement gap is the first gap that can
++     * hold the whole debt, and that is the gap this function pays.
++     *
++     * <p>REFUSES A PARTIAL PAYMENT, like {@link #shaveBandGap}: a gap that cannot hold all of
++     * {@code wantTw} is left exactly as it was written and the caller falls through to the chain
++     * it would have run anyway.
++     *
++     * @return the twips given up, or 0 if no top-level gap after the last table can hold it.
++     */
++    private static int shaveBandGapBy(StringBuilder pg, int wantTw) {
++        if (wantTw <= 0) return 0;
++        int tbl = pg.lastIndexOf("</w:tbl>");
++        if (tbl < 0) return 0;
++        java.util.regex.Matcher m = java.util.regex.Pattern
++                .compile("w:before=\"(\\d+)\"").matcher(pg);
++        m.region(tbl + 8, pg.length());
++        while (m.find()) {
++            if (tableDepthAt(pg, m.start(1)) > 0) continue;
++            int val = Integer.parseInt(m.group(1));
++            if (val < wantTw) continue;
++            pg.replace(m.start(1), m.end(1), Integer.toString(val - wantTw));
++            return wantTw;
++        }
++        return 0;
++    }
++
+     /**
+      * Give up {@code wantTw} of the LAST paragraph gap in a page that is already written.
+      *
+@@ -2323,9 +2358,39 @@ public final class DocxWriter {
+                         gaveTw += shaveFootRow(pg, cellGrowTw - gaveTw);
+                     }
+                     autoTw -= gaveTw;
++                    // THE BAND IS PLACED FROM THE PAPER'S BOTTOM, SO ITS GAP MUST BE COMPUTED IN
++                    // GOOGLE'S FLOW AND NOT THE WRITER'S.
++                    //
++                    // The gap above a bottom-anchored band is not a style choice: it is the
++                    // distance from the flow above to a fixed y near the foot of the sheet, and
++                    // the writer computes it from ITS OWN flow sum. Google's flow is longer by
++                    // `googleExtraTwSeen` (measured: 1.18 em per flow line it does not honour as
++                    // `exact`, plus the growth a table row adds), so the band lands below the
++                    // paper and Google answers with a second sheet. The number Google is short by
++                    // is already in the model: `googleTw - pageBudgetTw`.
++                    //
++                    // MEASURED 13 Dec on 300_prescription_rx through Drive (gpage.py, one unique
++                    // name per arm, each arm its own upload): the band gap is 7754 tw and the
++                    // model's overrun is 1917. Sweeping the gap down by 200/400/800/1200/1535/
++                    // 1917 twips, Google answers 2/2/2/2/2/1 pages - the page clears at exactly
++                    // the model's own overrun and at nothing below it, which is why `cellGrowTw`
++                    // (1535 here) was not enough and the 13 Dec chain gave up nothing at all.
++                    //
++                    // IT IS ADDITIVE AND SCOPED THREE WAYS, so no page outside it moves a byte:
++                    // the page's own model must already fit (a page the squeeze ladder scaled is
++                    // not one whose band can pay), the model's Google overrun must exceed what
++                    // the chain above has already given up, and a top-level gap after the last
++                    // table must be able to hold the WHOLE remainder.
++                    int googleOverTw = googleTw - pageBudgetTw;
++                    if (autoTw <= pageBudgetTw && googleOverTw > gaveTw) {
++                        int moreTw = shaveBandGapBy(pg, googleOverTw - gaveTw);
++                        gaveTw += moreTw;
++                        autoTw -= moreTw;
++                    }
+                     if (System.getProperty("p2w.debugFlow") != null) {
+                         System.err.println("FOOTERGAP grow=" + cellGrowTw + " gave=" + gaveTw
+-                                + " auto=" + autoTw + " budget=" + pageBudgetTw);
++                                + " auto=" + autoTw + " budget=" + pageBudgetTw
++                                + " googleOver=" + googleOverTw);
+                     }
+                 }
+                 // THE GROWTH THE FOOT'S OWN GAP COULD NOT PAY IS STILL OWED, AND THE NEAREST GAP
+diff --git a/tools/p2w-bench/HANDOFF.json b/tools/p2w-bench/HANDOFF.json
+index 282f2fe00..8a440b060 100644
+--- a/tools/p2w-bench/HANDOFF.json
++++ b/tools/p2w-bench/HANDOFF.json
+@@ -614,7 +614,7 @@
+  ],
+  "plan": "",
+  "run": {
+-  "started": "14:41",
++  "started": "16:22",
+   "ended": null,
+   "ended_how": null
+  },
+diff --git a/tools/p2w-bench/HANDOFF.md b/tools/p2w-bench/HANDOFF.md
+index 0c9a1ff8b..598424cba 100644
+--- a/tools/p2w-bench/HANDOFF.md
++++ b/tools/p2w-bench/HANDOFF.md
+@@ -19,7 +19,7 @@ unfinished work, not as a result.
+ 
+ | | |
+ |---|---|
+-| started | 14:41 |
++| started | 16:22 |
+ | ended | still running |
+ | how it ended | - |
+ | plan | - |
+@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
+ 
+ ## What happened, most recent last
+ 
+-- `16:54` agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum
+ - `17:23` attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted
+ - `17:25` attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted
+ - `17:30` attempt 5 on page-count:newspaper-2col-fullwidth-headline -> lead
+@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
+ - `12:45` attempt 3 on page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved)
+ - `13:38` agent deployed: line-box / A - Google's real line advance per face - r is 1.555 on Devanagari, and Google disca
+ - `13:38` agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in
++- `15:28` attempt 1 on page-count:newsletter-3col-header-footer -> reverted
+ 
+ ## Where the rest of the state lives
+ 
+diff --git a/tools/p2w-bench/RUN-HISTORY.json b/tools/p2w-bench/RUN-HISTORY.json
+index f9bb7b846..3ccc68efc 100644
+--- a/tools/p2w-bench/RUN-HISTORY.json
++++ b/tools/p2w-bench/RUN-HISTORY.json
+@@ -1,16 +1,4 @@
+ [
+- {
+-  "started": "14:02",
+-  "started_ts": 1796977944.8091671,
+-  "ended": "(never)",
+-  "ended_ts": 1796977950.7717688,
+-  "attempts": 0,
+-  "kept": 0,
+-  "agents": [],
+-  "docs_improved": 0,
+-  "ended_how": "killed - never released the slot",
+-  "ended_source": "found dead, no beat"
+- },
+  {
+   "agents": [],
+   "attempts": 1,
+@@ -903,5 +891,21 @@
+   "ended_how": "killed - never released the slot",
+   "ended_source": "last heartbeat",
+   "duration_min": 39.7
++ },
++ {
++  "agents": [],
++  "attempts": 3,
++  "class": "page-count:newsletter-3col-header-footer",
++  "docs_improved": 0,
++  "ended": "(never)",
++  "ended_ts": 1797153278.0065637,
++  "kept": 0,
++  "needs_human": 0,
++  "obstacles_cleared": 0,
++  "started": "14:41",
++  "started_ts": 1797153104.9817102,
++  "ended_how": "killed - never released the slot",
++  "ended_source": "last heartbeat",
++  "duration_min": 2.9
+  }
+ ]
+\ No newline at end of file
+diff --git a/tools/p2w-bench/RUN-LOG.md b/tools/p2w-bench/RUN-LOG.md
+index 7e04558f1..790930c00 100644
+--- a/tools/p2w-bench/RUN-LOG.md
++++ b/tools/p2w-bench/RUN-LOG.md
+@@ -1,5 +1,3 @@
+-| 10 Dec 13:49 | classifier | slot claimed - classifier running |
+-| 10 Dec 13:58 | fixer | slot claimed - fixer running |
+ | 10 Dec 14:46 | fixer | slot FORCED released - see INCIDENTS.md for why |
+ | 10 Dec 15:54 | fixer | slot claimed - fixer running |
+ | 10 Dec 16:20 | fixer | slot FORCED released - see INCIDENTS.md for why |
+@@ -199,3 +197,4 @@
+ | 13 Dec 12:45 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved) |
+ | 13 Dec 12:57 | fixer | slot claimed - fixer running |
+ | 13 Dec 14:41 | fixer | slot claimed - fixer running |
++| 13 Dec 16:22 | fixer | slot claimed - fixer running |
+diff --git a/tools/p2w-bench/RUN.json b/tools/p2w-bench/RUN.json
+index d7ed4ba18..6a84deef0 100644
+--- a/tools/p2w-bench/RUN.json
++++ b/tools/p2w-bench/RUN.json
+@@ -1,13 +1,13 @@
+ {
+- "agents": [],
+- "attempts": 3,
+- "class": "page-count:newsletter-3col-header-footer",
+- "docs_improved": 0,
+- "ended": null,
++ "started_ts": 1797159153.382876,
++ "started": "16:22",
+  "ended_ts": null,
++ "ended": null,
++ "class": "",
++ "attempts": 0,
+  "kept": 0,
+- "needs_human": 0,
++ "docs_improved": 0,
++ "agents": [],
+  "obstacles_cleared": 0,
+- "started": "14:41",
+- "started_ts": 1797153104.9817102
++ "needs_human": 0
+ }
+\ No newline at end of file
+diff --git a/tools/p2w-bench/TIMELINE.jsonl b/tools/p2w-bench/TIMELINE.jsonl
+index 35e19a90d..101b6cc3f 100644
+--- a/tools/p2w-bench/TIMELINE.jsonl
++++ b/tools/p2w-bench/TIMELINE.jsonl
+@@ -16756,3 +16756,38 @@
+ {"t": 1797155967.1561434, "ist": "15:29:27", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+ {"t": 1797155983.7877016, "ist": "15:29:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+ {"t": 1797155987.5881104, "ist": "15:29:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
++{"t": 1797159052.1202002, "ist": "16:20:52", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
++{"t": 1797159068.5461485, "ist": "16:21:08", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
++{"t": 1797159068.8661246, "ist": "16:21:08", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
++{"t": 1797159069.2354398, "ist": "16:21:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
++{"t": 1797159087.1127741, "ist": "16:21:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
++{"t": 1797159087.4838512, "ist": "16:21:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
++{"t": 1797159087.8984928, "ist": "16:21:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
++{"t": 1797159088.3147469, "ist": "16:21:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
++{"t": 1797159088.7234287, "ist": "16:21:28", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
++{"t": 1797159089.1157947, "ist": "16:21:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
++{"t": 1797159089.5545907, "ist": "16:21:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
++{"t": 1797159089.937448, "ist": "16:21:29", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
++{"t": 1797159093.0909886, "ist": "16:21:33", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
++{"t": 1797159102.0899394, "ist": "16:21:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
++{"t": 1797159102.4445562, "ist": "16:21:42", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
++{"t": 1797159105.2876081, "ist": "16:21:45", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
++{"t": 1797159110.678039, "ist": "16:21:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
++{"t": 1797159133.9743557, "ist": "16:22:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
++{"t": 1797159134.0863109, "ist": "16:22:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
++{"t": 1797159134.189042, "ist": "16:22:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
++{"t": 1797159134.8592649, "ist": "16:22:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
++{"t": 1797159134.8897913, "ist": "16:22:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
++{"t": 1797159134.9213927, "ist": "16:22:14", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
++{"t": 1797159142.230494, "ist": "16:22:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
++{"t": 1797159142.784325, "ist": "16:22:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
++{"t": 1797159159.8735216, "ist": "16:22:39", "ev": "claim", "d": "fixer claimed the slot"}
++{"t": 1797159159.8870049, "ist": "16:22:39", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 3 min, last heartbeat"}
++{"t": 1797159159.9123712, "ist": "16:22:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
++{"t": 1797159159.93328, "ist": "16:22:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797159164.7302258, "ist": "16:22:44", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797159167.7763393, "ist": "16:22:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797159170.6956704, "ist": "16:22:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797159173.6152108, "ist": "16:22:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797159176.6017184, "ist": "16:22:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797159189.3154414, "ist": "16:23:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+diff --git a/tools/p2w-bench/TRACE.md b/tools/p2w-bench/TRACE.md
+index 964e4df89..3f9389c3a 100644
+--- a/tools/p2w-bench/TRACE.md
++++ b/tools/p2w-bench/TRACE.md
+@@ -6,14 +6,6 @@
+ | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
+ | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+ | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
+-| 11 Dec 20:20 | baseline | build-engine | engine unchanged, compile skipped |
+-| 11 Dec 20:33 | fixer | attempt | 00_page_count -> lead |
+-| 11 Dec 19:57 | fixer | claim | fixer claimed the slot |
+-| 11 Dec 20:00 | fixer | build-engine | started |
+-| 11 Dec 20:00 | fixer | build-engine | engine unchanged, compile skipped |
+-| 11 Dec 20:00 | fixer | build-engine | started |
+-| 11 Dec 20:00 | fixer | build-engine | engine built in 8s |
+-| 11 Dec 20:01 | fixer | build-engine | started |
+ | 11 Dec 20:01 | fixer | build-engine | engine built in 7s |
+ | 11 Dec 20:08 | fixer | build-engine | started |
+ | 11 Dec 20:08 | fixer | build-engine | engine unchanged, compile skipped |
+@@ -406,3 +398,11 @@
+ | 13 Dec 13:17 | fixer | build-engine | engine built in 7s |
+ | 13 Dec 14:41 | fixer | claim | fixer claimed the slot |
+ | 13 Dec 14:41 | fixer | stale-claim | fixer slot was stale (46 min) - the previous run ended without releasing it |
++| 13 Dec 16:22 | fixer | claim | fixer claimed the slot |
++| 13 Dec 16:22 | fixer | stale-claim | fixer slot was stale (54 min) - the previous run ended without releasing it |
++| 13 Dec 16:23 | fixer | build-engine | started |
++| 13 Dec 16:23 | fixer | build-engine | engine unchanged, compile skipped |
++| 13 Dec 16:39 | fixer | build-engine | started |
++| 13 Dec 16:39 | fixer | build-engine | engine built in 7s |
++| 13 Dec 16:43 | fixer | build-engine | started |
++| 13 Dec 16:43 | fixer | build-engine | engine built in 7s |

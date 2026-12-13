@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:54",
-   "text": "attempt 16 on 00_page_count -> kept"
-  },
-  {
    "at": "06:12",
    "text": "attempt 17 on 00_page_count -> lead (1/244 moved)"
   },
@@ -610,6 +606,10 @@
   {
    "at": "15:28",
    "text": "attempt 1 on page-count:newsletter-3col-header-footer -> reverted"
+  },
+  {
+   "at": "16:49",
+   "text": "attempt 4 on page-count:300_prescription_rx -> reverted"
   }
  ],
  "plan": "",

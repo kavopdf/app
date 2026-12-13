@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 33,
+  "attempts": 34,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 03:54",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "stage A: the foot's gap is a table row's height, and Google charges it twice"
-    },
-    "completed": null,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "shaveFootRow: the foot gap is a table row height and Google charges it twice; 07_stamp_over_table Google 2 pages -> 1, refused -> 35/42, measured through Drive on 689aeca8027c0078; full corpus regress",
-    "total": null
-   },
    {
     "at": "2026-12-11 06:12",
     "changed": {
@@ -239,14 +227,26 @@
     "outcome": "reverted",
     "reason": "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.",
     "total": 16
+   },
+   {
+    "at": "2026-12-13 15:26",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRu",
+    "total": 244
    }
   ],
   "last": null,
   "last_attempt": "2026-12-12T18:30Z",
   "last_engine": "cb833d054",
-  "last_moved": 4,
+  "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 16,
+  "last_total": 244,
   "outcomes": [
    "kept",
    "error",
@@ -279,10 +279,11 @@
    "reverted",
    "kept",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
-  "reason": "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS.",
+  "reason": "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRule=atLeast (before=0; a page's first line keeps (1-LINE_BASE) of the pitch) CLEARS SIX Google page-count refusals - 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1, price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - with no Google document worse. It CANNOT LAND: full-corpus rank.py on that engine reports 20 documents worse, worst script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, mutual-fund-statement 19.50->32.61. LibreOffice page counts move 0 on all 19 but its line boxes grow wherever the substitute face is taller than the declared pitch: the guard used the PDF descriptor's (ascent-descent), which under-reports Noto Devanagari's 1.555 em. Next run: guard on the READER's per-face line height, measured, not the embedded font's. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -315,7 +316,8 @@
    "six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanagari-heavy-08 share5 1.69->93.31. See FINDINGS/THE-ONE-SHEET-AUTO-CELL-BOX-CLEARS-8-AND-COSTS-300-AND-NO-SCOPE-SEPARATES-THEM-13DEC-relay.md",
    "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054.",
    "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (price-list-right, price-list-2col-dense, bus-timetable, 363 all 2->1). REFUSED by regress.py --check: 14 LibreOffice documents worse, worst mutual-fund-statement +15.30. Cause measured: LO lays r*size (187 tw at sz=16, r=1.169) where the arm's 1.18em is 189, so every row shrinks 2 tw and the ink drifts up. Next: probe-cellbox.py to read r per face, then before'=before+line-r*size. Patch kept.",
-   "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS."
+   "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS.",
+   "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRule=atLeast (before=0; a page's first line keeps (1-LINE_BASE) of the pitch) CLEARS SIX Google page-count refusals - 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1, price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - with no Google document worse. It CANNOT LAND: full-corpus rank.py on that engine reports 20 documents worse, worst script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, mutual-fund-statement 19.50->32.61. LibreOffice page counts move 0 on all 19 but its line boxes grow wherever the substitute face is taller than the declared pitch: the guard used the PDF descriptor's (ascent-descent), which under-reports Noto Devanagari's 1.555 em. Next run: guard on the READER's per-face line height, measured, not the embedded font's. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch"
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
@@ -2616,6 +2618,49 @@
   "kept": false,
   "last_attempt": "2026-12-13T08:08Z",
   "state": "open"
+ },
+ "page-count:newsletter-3col-header-footer": {
+  "attempts": 2,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-13 15:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identi",
+    "total": 0
+   },
+   {
+    "at": "2026-12-13 15:28",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's",
+    "total": 0
+   }
+  ],
+  "last": null,
+  "last_engine": "cb833d054",
+  "outcomes": [
+   "reverted",
+   "reverted"
+  ],
+  "reason": "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed.",
+  "reasons": [
+   "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identical on 180 of 244, changed on 64; LO refusals on those 64 went 5 -> 4 with no new refusal. The model's height reserve is not the payer for this class.",
+   "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
   "attempts": 5,

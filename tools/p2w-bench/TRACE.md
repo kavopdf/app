@@ -6,17 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 11 Dec 20:20 | baseline | build-engine | engine unchanged, compile skipped |
-| 11 Dec 20:33 | fixer | attempt | 00_page_count -> lead |
-| 11 Dec 19:57 | fixer | claim | fixer claimed the slot |
-| 11 Dec 20:00 | fixer | build-engine | started |
-| 11 Dec 20:00 | fixer | build-engine | engine unchanged, compile skipped |
-| 11 Dec 20:00 | fixer | build-engine | started |
-| 11 Dec 20:00 | fixer | build-engine | engine built in 8s |
-| 11 Dec 20:01 | fixer | build-engine | started |
-| 11 Dec 20:01 | fixer | build-engine | engine built in 7s |
-| 11 Dec 20:08 | fixer | build-engine | started |
-| 11 Dec 20:08 | fixer | build-engine | engine unchanged, compile skipped |
 | 11 Dec 20:12 | fixer | build-engine | started |
 | 11 Dec 20:12 | fixer | build-engine | engine unchanged, compile skipped |
 | 11 Dec 20:17 | fixer | build-engine | started |
@@ -406,3 +395,14 @@
 | 13 Dec 13:17 | fixer | build-engine | engine built in 7s |
 | 13 Dec 14:41 | fixer | claim | fixer claimed the slot |
 | 13 Dec 14:41 | fixer | stale-claim | fixer slot was stale (46 min) - the previous run ended without releasing it |
+| 13 Dec 16:22 | fixer | claim | fixer claimed the slot |
+| 13 Dec 16:22 | fixer | stale-claim | fixer slot was stale (54 min) - the previous run ended without releasing it |
+| 13 Dec 16:23 | fixer | build-engine | started |
+| 13 Dec 16:23 | fixer | build-engine | engine unchanged, compile skipped |
+| 13 Dec 16:39 | fixer | build-engine | started |
+| 13 Dec 16:39 | fixer | build-engine | engine built in 7s |
+| 13 Dec 16:43 | fixer | build-engine | started |
+| 13 Dec 16:43 | fixer | build-engine | engine built in 7s |
+| 13 Dec 16:44 | fixer | build-engine | started |
+| 13 Dec 16:44 | fixer | build-engine | engine built in 8s |
+| 13 Dec 16:49 | fixer | attempt | page-count:300_prescription_rx -> reverted |

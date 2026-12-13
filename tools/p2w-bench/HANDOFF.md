@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 14:41 |
+| started | 16:22 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:54` agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum
-- `17:23` attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `17:25` attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted
 - `17:30` attempt 5 on page-count:newspaper-2col-fullwidth-headline -> lead
 - `03:16` attempt 4 on page-count:363_warranty_card -> lead (2/244 moved)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:45` attempt 3 on page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved)
 - `13:38` agent deployed: line-box / A - Google's real line advance per face - r is 1.555 on Devanagari, and Google disca
 - `13:38` agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in
+- `15:28` attempt 1 on page-count:newsletter-3col-header-footer -> reverted
+- `16:49` attempt 4 on page-count:300_prescription_rx -> reverted
 
 ## Where the rest of the state lives
 
