@@ -99,3 +99,37 @@ If a per-face charge cannot be derived, the fallback that is strictly better tha
 charge plus a gate on the 8: the footer-shave arms may keep the 1.18 em debt ONLY on pages where the
 floor charge would not clear the overrun at all. That is not proven yet and this run did not build
 it.
+
+## 5. The LibreOffice refusal count moves, and the 8 are not separable by which arm fires
+
+All 244 documents were rendered under the variant and their page counts compared with their
+sources:
+
+    LibreOffice refusals at HEAD      : 7
+    LibreOffice refusals under the variant : 5
+
+Two clear and none added: `script-tamil-01` 2 -> 1 and `78_mixed_english_devanagari_line` 2 -> 1,
+both share5 down by 66-71 points. Still refused under the variant:
+`Account_Opening_Form_Fillable_filled`, `legal-indian-court-03`, `041122-Account_Opening_Form`,
+`newspaper-2col-fullwidth-headline`, `newsletter-3col-header-footer`.
+
+So the variant is a real Stage A lever on the secondary gate (LibreOffice 7 -> 5) and a real
+improvement on 37 documents, and it still cannot land because 8 documents lose ink.
+
+The 8 are NOT separable by which arm they depend on. `debugFlow` on HEAD, per document:
+
+    WORSE  purchase-order                      FOOTERGAP grow=1872 gave=1872 + AUTOPAGE
+    WORSE  form16-part-b                       FOOTERGAP grow=2560 + AUTOPAGE
+    WORSE  gst-invoice-3line-items             FOOTERGAP grow=1971 gave=1398 + AUTOPAGE
+    WORSE  invoice-line-items-qty-rate-amount   FOOTERGAP grow=2028 gave=2028 + AUTOPAGE
+    WORSE  374_org_chart                       AUTOPAGE only (extra=1459)
+    WORSE  370_offer_letter                    AUTOPAGE only (extra=4585)
+    BETTER electricity-bill                    FOOTERGAP grow=3700 gave=3700 + AUTOPAGE
+    BETTER 360_restaurant_menu                 FOOTERGAP grow=2336 gave=2336 + AUTOPAGE
+    BETTER mutual-fund-statement               FOOTERGAP grow=3087 gave=3087 + AUTOPAGE
+    BETTER 391_survey_questionnaire_grid       AUTOPAGE only (extra=2239)
+    BETTER checkbox-ticked-06                  AUTOPAGE only (extra=6237)
+
+Both arms appear on both sides, and both arms appear on both sides with and without a full payment.
+So "keep 1.18 em for the shave and the floor for the rewrite" does not separate them either - that
+was the next hypothesis and this table refutes it before it was built.
