@@ -1211,3 +1211,7 @@
 {"_list": "notes", "_entry": {"at": "18:58", "text": "attempt 2 on 36_embedded_subset_font -> reverted (0/12 moved)"}}
 {"_list": "notes", "_entry": {"at": "20:22", "text": "attempt 12 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "01:49", "text": "attempt 13 on 00_page_count -> kept (23/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "01:54", "text": "attempt 14 on 00_page_count -> reverted (0/244 moved)"}}
+{"_list": "agents", "_entry": {"id": "reseA-01", "class": "research", "angle": "A", "question": "characterise all 28 Google page-count refusals against 20 controls: all MORE pages, extra pages carry text, no single separator, 28/28 carry space-before on a table-cell paragraph, LO refuses 3 documents Google renders right", "expected": "06:02", "deployed": "06:12", "status": "running", "finding": "", "deployed_at": "2026-12-11T06:12"}}
+{"_list": "notes", "_entry": {"at": "03:07", "text": "agent deployed: general-purpose /  - "}}
+{"_list": "agents", "_entry": {"id": "explA-01", "class": "explore", "angle": "A", "question": "find every site that writes w:before/w:line for a table cell: DocxWriter.java:8779 and :9165 emit, :284 spacing(), :3265 and :8346 the two w:trHeight paths", "expected": "06:06", "deployed": "06:12", "status": "running", "finding": "", "deployed_at": "2026-12-11T06:12"}}
