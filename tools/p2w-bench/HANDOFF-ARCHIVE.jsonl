@@ -1207,3 +1207,4 @@
 {"_list": "agents", "_entry": {"id": "01_sB-01", "class": "01_stamp_rotated_15deg_upright", "angle": "B", "question": "ranked lever list for the extra-sheet class, with the refuted arms", "expected": "22:58", "deployed": "23:36", "status": "running", "finding": "", "deployed_at": "2026-12-09T23:36"}}
 {"_list": "notes", "_entry": {"at": "16:45", "text": "attempt 6 on 00_page_count -> reverted (4/6 moved)"}}
 {"_list": "notes", "_entry": {"at": "16:46", "text": "agent deployed: --role /  - "}}
+{"_list": "notes", "_entry": {"at": "18:58", "text": "attempt 1 on 36_embedded_subset_font -> reverted"}}

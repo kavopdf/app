@@ -1,6 +1,3 @@
-| 10 Dec 11:56 | fixer | slot claimed - fixer running |
-| 10 Dec 12:37 | fixer | attempt 00_page_count -> kept (1/? moved) |
-| 10 Dec 12:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 12:46 | classifier | slot claimed - classifier running |
 | 10 Dec 13:00 | fixer | slot claimed - fixer running |
 | 10 Dec 13:14 | fixer | attempt 07_stamp_over_table -> reverted |
@@ -199,3 +196,5 @@
 | 13 Dec 10:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 10:55 | fixer | slot claimed - fixer running |
 | 13 Dec 12:04 | fixer | slot claimed - fixer running |
+| 13 Dec 12:18 | fixer | slot claimed - fixer running |
+| 13 Dec 12:32 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/30 moved) |

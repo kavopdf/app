@@ -16581,3 +16581,7 @@
 {"t": 1797145334.2342489, "ist": "12:32:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797145337.2261071, "ist": "12:32:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797145340.1738377, "ist": "12:32:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797145347.4622383, "ist": "12:32:27", "ev": "attempt", "d": "page-count:041122-Account_Opening_Form -> reverted"}
+{"t": 1797145347.4829662, "ist": "12:32:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797145347.5032096, "ist": "12:32:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797145350.46587, "ist": "12:32:30", "ev": "beat", "d": "classrow.py: refreshing the class file"}
