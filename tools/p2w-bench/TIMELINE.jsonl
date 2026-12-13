@@ -17833,3 +17833,31 @@
 {"t": 1797198393.6840131, "ist": "03:16:33", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797198393.7056174, "ist": "03:16:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797198398.8087773, "ist": "03:16:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797198415.750478, "ist": "03:16:55", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797198417.5135603, "ist": "03:16:57", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1797198419.2828774, "ist": "03:16:59", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1797198421.0263078, "ist": "03:17:01", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1797198422.772421, "ist": "03:17:02", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1797198424.6258926, "ist": "03:17:04", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1797198426.3603837, "ist": "03:17:06", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1797198428.3382046, "ist": "03:17:08", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1797198430.0794468, "ist": "03:17:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1797198431.8841581, "ist": "03:17:11", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1797198433.6549397, "ist": "03:17:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1797198435.3198478, "ist": "03:17:15", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1797198437.0840957, "ist": "03:17:17", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1797198438.859577, "ist": "03:17:18", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1797198440.655078, "ist": "03:17:20", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1797198442.427204, "ist": "03:17:22", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1797198444.2428122, "ist": "03:17:24", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1797198445.9549875, "ist": "03:17:25", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1797198447.7198017, "ist": "03:17:27", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 311_fir_police_form (2 in this pass)"}
+{"t": 1797198498.7537777, "ist": "03:18:18", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797198498.7872393, "ist": "03:18:18", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797198498.8075392, "ist": "03:18:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797198517.530198, "ist": "03:18:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797198521.3353007, "ist": "03:18:41", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797198536.4336314, "ist": "03:18:56", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797198540.2101965, "ist": "03:19:00", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797198542.202343, "ist": "03:19:02", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797198546.0031755, "ist": "03:19:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
