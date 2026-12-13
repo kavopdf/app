@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 12:18
+# Fixer report - 2026-12-13 12:57
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 12:18 → running IST · 27 min**
+**13 Dec 2026 · slot 12:57 → running IST · 8 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - subagents: 2 deployed vs no FINDINGS filename carries Band-gap branch , Refusal inventor - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Self-check | **every field agrees with its second source** |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,18 +36,39 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:Account_Opening_Form_Fillable_filled` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:32 | **reverted** | 0/30 | box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12-> |
-| 12:37 | **reverted** | 0/2 | byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip |
-| 12:42 | **reverted** | 0/1 | 401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure ST |
-| 12:45 | **reverted** | 0/2 | byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one o |
+| 13:04 | **reverted** | None/None | tab-at-drawn-x fragment merge: Google 2->1 pages (CLEARED) but LO share5 25.48->42.20, a document made worse - reverted |
 
 ## Why nothing moved, in this run's own words
+
+> The refusal class was treated as one defect and it is not. This run built the arm the 12 Dec finding
+> named and did not build - one paragraph per drawn line, a tab stop at the x the page drew each
+> fragment - and it worked on the renderer that matters: `eq-matrix-05` went from 2 Google pages to 1,
+> the first time this document's refusal has moved in three attempts.
+>
+> It still cannot land, and the reason is the one the last two runs kept tripping over: the merged line
+> is written by `flowRow`, which charges a row an automatic 1.15 em line box, where the fragments were
+> four paragraphs each charged a hairline `exact` line of 0.65 pt. In LibreOffice the page grows 153 pt
+> over 26 lines and `eq-matrix-05`'s share@5px goes 25.48 -> 42.20. A document got worse, so the engine
+> is back at HEAD.
+>
+> The measurement that matters more is the blast radius. The same arm was converted and rendered on the
+> other eleven one-page-to-two refusals and every one of them is byte-identical in score. `touching`
+> does not fire on them at all. So the 16 Google refusals are not one class: a fragment merge could
+> never have cleared more than one document, and any run that spends a slot on "the refusal class" as a
+> single mechanism is buying one page for one document.
+>
+> What this leaves the next run: the row path and the single-box path disagree about line height
+> (auto 1.15 em against hairline exact), and that asymmetry is what makes a merge that should be
+> height-neutral grow a page. That is a change with its own corpus-wide blast radius and it is the next
+> thing to measure, alone, before any further merge work.
+
+### The run before this one said
 
 > The page-count class was blocked by a claim, not by a measurement, and this run killed the claim.
 >
@@ -79,11 +100,13 @@
 > counts corrected from a named render instead of retyped, a bisect that names the right mechanism for
 > `401`, and no engine change in the tree that was not measured.
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.4 h ago** |
+| Measured | **5.8 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,12 +121,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:18 → running · 27 min |
+| Slot window | 12:57 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 47 |
-| Longest silence | **13.3 min** — from 12:18:54, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **22 min of 27 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 16 |
+| Longest silence | **6.9 min** — from 12:57:49, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **6 min of 8 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -111,8 +134,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| fix - diagnose and change the engine | **22 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#################` |
+| other - not attributed to a tool | **1 min** | `###` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 39 min, found dead, no beat`
+- `attempt 3/5 on page-count:eq-matrix-05 recorded, finding written, engine reverted`
+- `writing the report`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
