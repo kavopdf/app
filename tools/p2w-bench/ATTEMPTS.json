@@ -2626,7 +2626,7 @@
   "state": "open"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -2647,11 +2647,37 @@
     "at": "2026-12-13 13:38",
     "outcome": "reverted",
     "reason": "auto line box with the MEASURED latin em (1.20) instead of 1.15: LO share5 25.48->39.65 - still worse, reverted"
+   },
+   {
+    "at": "2026-12-13 19:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
+    "total": 244
    }
   ],
   "kept": false,
+  "last": null,
   "last_attempt": "2026-12-13T08:08Z",
-  "state": "open"
+  "last_engine": "cb833d054",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
+  "reasons": [
+   "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed"
+  ],
+  "skipped_at": "13 Dec 19:35",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 4,
