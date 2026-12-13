@@ -157,3 +157,35 @@ documents to read first if it moves.
 The cheapest discriminating measurement before the full gate: build it, convert the 16, and count how
 many of them cross the paper that did not before (`BUDGET`/`AUTOPAGE` lines). If `script-devanagari-heavy-08`
 does not fire, the table is not being reached and the arm is dead before any render.
+
+## 5. Which faces the 16 are actually set in — the per-face lead reaches more than Devanagari
+
+Read from the source PDFs with PyMuPDF (`page.get_fonts`), so this is the document's own type, not a
+guess:
+
+| document | faces |
+|---|---|
+| 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled | Effra-Bold/Medium/Regular, Webdings |
+| 300_prescription_rx, 330_cad_drawing_sheet, 363_warranty_card, 401_trifold_brochure | DejaVuSans, DejaVuSans-Bold, DejaVuSerif(-Bold), Helvetica |
+| 59_landscape_mixed_portrait, bus-timetable, itr-computation, newsletter, newspaper, price-list-2col, price-list-right | Liberation Sans / Liberation Serif / LiberationMono / Helvetica |
+| eq-matrix-05 | CMEX10, CMMI10, CMR10, CMR8, CMSY10, CMSY8 |
+| Prakashan_Print_Fidelity_Handbook | DejaVu-Sans, DejaVu-Sans-Mono, **Lohit-Devanagari, Lohit-Bengali, Lohit-Gurmukhi** |
+| script-devanagari-heavy-08 | **NotoSerifDevanagari**, NotoSans |
+
+Only **two** of the sixteen are Indic-led. But the per-face table moves six more, because
+`GOOGLE_LINE_EM = 1.18` is a *single* constant and the measured per-face heights are not one number:
+
+    Liberation Serif / Times   1.277   <- 59_landscape, newsletter, newspaper, price-list-2col,
+    Liberation Sans / Arial    1.164      price-list-right, bus-timetable, itr-computation
+    DejaVu                     1.164   <- 300, 330, 363, 401
+    Indic (Noto Serif Dev.)    1.555   <- script-devanagari-heavy-08, Prakashan
+
+For a Liberation Serif page the model under-charges by **0.097 em a line** (1.277 − 1.18). At 10 pt
+that is 0.97 pt a line; over the ~40 lines a one-page form carries it is **39 pt ≈ 780 twips** — which
+is, to the twip, the "under-counts Google by ~700–930 twips" that
+`PAGE-COUNT-THE-SURPLUS-SHEET-IS-NOT-THE-FOOTER-GAP-10DEC-relay.md` measured on two documents and could
+not explain. It is not a mystery gap: it is the wrong constant for the face.
+
+That is why this is the arm to take next, and why it must be the **prediction** (`googleLineExcessTw`)
+and not the XML: 1.18 em is right for a 13 pt Latin run and wrong by up to 0.375 em for a Devanagari
+one, and the page-fit guard cannot see the difference today.

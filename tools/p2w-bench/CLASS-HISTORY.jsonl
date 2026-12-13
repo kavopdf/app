@@ -606,3 +606,5 @@
 {"at": "2026-12-14 03:07", "attempt": 2, "class": "page-count:363_warranty_card", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-14 03:07", "attempt": 4, "class": "page-count:bus-timetable-station-left-times-right", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-14 03:14", "attempt": 1, "class": "page-count:59_landscape_mixed_portrait", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-14 04:57", "attempt": 38, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-14 04:57", "attempt": 39, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}

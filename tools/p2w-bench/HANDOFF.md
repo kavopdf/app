@@ -36,13 +36,11 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageLO-trHeight-probe-01 | page-count:341_shipping_manifest | LO-trHeight-probe | LibreOffice side of the trHeight probe: does hRule=exact clip a row de | 04:25 | 04:06 | running |  |
-| pagepage-fit-1-18em-spec-01 | page-count:300_prescription_rx | page-fit-1-18em-spec | Read DocxWriter's page-fit model and produce a line-numbered spec for  | 04:25 | 04:05 | running |  |
 | rewrA-01 | rewrite-reserve | A | why a rewritten page's Google excess is dropped and which gap can pay  | 10:12 | 09:40 | running |  |
 | lo-rB-01 | lo-refusals | B | the fit test charges the XML, not the reader: lineRule=auto and hRule= | 10:12 | 10:20 | running |  |
 | pageA-02 | page-count | A | reconstruct the reverted one-sheet auto arm's exact engine diff and th | 16:54 | 16:22 | landed | /scratch/input/round.py.patch |
-| pageA-03 | page-count | A | what exactly is the rewrite-abandon guard's condition and what makes i | 03:18 | the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers | running |  |
-| pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | running |  |
+| pageA-03 | page-count | A | what exactly is the rewrite-abandon guard's condition and what makes i | 03:18 | the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
+| pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
 | row--01 | row-height spec: trHeight is written before the cells; buffer one row |  |  | 06:08 |  | running |  |
 | pageA-04 | page-count | A | row-height spec: trHeight is written before the cells that decide it;  | 06:09 | 06:15 | running |  |
 | pageB-02 | page-count | B | next-run decision tree with the stop/go line for each cheap measuremen | 06:09 | 06:16 | running |  |
@@ -60,18 +58,14 @@ unfinished work, not as a result.
 | 00_pAccount form page surplus-01 | 00_page_count | Account form page surplus | Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surp | 01:20 | refuted: the 1 pt carry is real but suppresses pages (10 at 1 pt, 12 at 6 pt, 19 at style sizes); the surplus page is a 24-row table with w:ind left 9452/4610 inside a 532 pt cell. General rule proposed: w:sz = max(drawn point size, Tf operand), fires on 2 of 244, closes no refusal | running |  |
 | pageA-01 | page-count | A | diagnose why fixer runs die early and the run window resets - verified | 03:19 | 02:30 | running |  |
 | pageB-04 | page-count:041122-Account_Opening_Form | B | page-level mechanism of the 14/14/19 forms - refuted a-d, kept e with  | 03:30 | 02:41 | landed | tools/p2w-bench/FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md |
+| pageA-06 | page-count | A | spec for scoping a lineRule=atLeast emission to the pages the engine's | 04:56 | 04:05 | running |  |
+| pageB-05 | page-count | B | independent structural census of that scope on the full corpus: does i | 04:56 | 04:05 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:39` agent deployed: general-purpose / B - a verified patch to round.py so a run's clock is its own claim and a dead claim 
-- `12:32` attempt 5 on page-count:041122-Account_Opening_Form -> reverted (0/30 moved)
-- `12:38` attempt 3 on page-count:401_trifold_brochure -> reverted (0/2 moved)
-- `12:42` attempt 1 on page-count:330_cad_drawing_sheet -> reverted (0/1 moved)
-- `12:45` attempt 3 on page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved)
-- `13:38` agent deployed: line-box / A - Google's real line advance per face - r is 1.555 on Devanagari, and Google disca
 - `13:38` agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in
 - `15:28` attempt 1 on page-count:newsletter-3col-header-footer -> reverted
 - `16:49` attempt 4 on page-count:300_prescription_rx -> reverted
@@ -91,6 +85,12 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:19` agent landed: page-count / A -> /scratch/input/round.py.patch
 - `03:30` agent deployed: page-count:041122-Account_Opening_Form / B - page-level mechanism of the 14/14/19 forms - refuted a-d, kept e with a number
 - `03:30` agent landed: page-count:041122-Account_Opening_Form / B -> tools/p2w-bench/FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md
+- `04:56` agent deployed: page-count / A - spec for scoping a lineRule=atLeast emission to the pages the engine's own model
+- `04:56` agent deployed: page-count / B - independent structural census of that scope on the full corpus: does it leak, an
+- `04:56` agent landed: page-count / A -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
+- `04:56` agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
+- `04:57` attempt 38 on 00_page_count -> reverted
+- `04:57` attempt 39 on 00_page_count -> lead
 
 ## Where the rest of the state lives
 

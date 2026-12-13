@@ -1243,3 +1243,11 @@
 {"_list": "notes", "_entry": {"at": "00:13", "text": "agent deployed: runc / A - why a fixer run's clock restarts and why claims never release"}}
 {"_list": "agents", "_entry": {"id": "geneA-01", "class": "general-purpose", "angle": "A", "question": "why Google breaks early on 341, 330, 401 - XML and export analysis", "expected": "03:15", "deployed": "03:31", "status": "running", "finding": "", "deployed_at": "2026-12-12T03:31"}}
 {"_list": "notes", "_entry": {"at": "00:13", "text": "agent deployed: pagec / A - the page-delta table and the budget arithmetic behind 23 Google refusals"}}
+{"_list": "notes", "_entry": {"at": "02:20", "text": "agent deployed: design / A - is a Google line break a table row boundary or a paragraph boundary - byte-read "}}
+{"_list": "agents", "_entry": {"id": "pageLO-trHeight-probe-01", "class": "page-count:341_shipping_manifest", "angle": "LO-trHeight-probe", "question": "LibreOffice side of the trHeight probe: does hRule=exact clip a row declared below its content height?", "expected": "04:06", "deployed": "04:25", "status": "running", "finding": "", "deployed_at": "2026-12-12T04:25"}}
+{"_list": "notes", "_entry": {"at": "02:20", "text": "agent deployed: design / B - same-baseline merge design: DocxWriter.para() 4494 -> flowFromBox 4538-4544, w:p"}}
+{"_list": "agents", "_entry": {"id": "pagepage-fit-1-18em-spec-01", "class": "page-count:300_prescription_rx", "angle": "page-fit-1-18em-spec", "question": "Read DocxWriter's page-fit model and produce a line-numbered spec for charging Google's 1.18em per flow line; found the charge already exists and that flowParagraph charges nothing", "expected": "04:05", "deployed": "04:25", "status": "running", "finding": "", "deployed_at": "2026-12-12T04:25"}}
+{"_list": "notes", "_entry": {"at": "03:31", "text": "agent deployed: Explore / A - inventory of the 23 Google page-count refusals from the store and the built docx"}}
+{"_list": "notes", "_entry": {"at": "03:31", "text": "agent deployed: general-purpose / A - why Google breaks early on 341, 330, 401 - XML and export analysis"}}
+{"_list": "notes", "_entry": {"at": "04:07", "text": "attempt 1 on page-count:341_shipping_manifest -> reverted"}}
+{"_list": "notes", "_entry": {"at": "04:08", "text": "attempt 2 on page-count:payslip-label-left-amount-right -> reverted"}}
