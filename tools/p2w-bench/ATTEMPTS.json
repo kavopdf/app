@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 34,
+  "attempts": 35,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 06:12",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "stage A: the foot's gap is a table row's height, and Google charges it twice"
-    },
-    "completed": 0,
-    "moved": 1,
-    "outcome": "lead",
-    "reason": "cell w:line is what Google charges and LO does not: measured 300_prescription_rx 40/47 -> 41/47, drift 114.1 -> 77.0 pt, row pitch 21.5 -> 18.0 against the source's 17.0; transform is LO-identical (be",
-    "total": 244
-   },
    {
     "at": "2026-12-11 06:38",
     "changed": {
@@ -239,13 +227,25 @@
     "outcome": "reverted",
     "reason": "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRu",
     "total": 244
+   },
+   {
+    "at": "2026-12-13 17:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "FLOOR CONSTRUCT AS EXACT (35th attempt), full corpus both legs. The auto floor writes lineOut=beforeTw+lineTw (TWIPS) into w:line under lineRule=auto, where w:line is 240ths of a line, so a 13-twip pi",
+    "total": 244
    }
   ],
   "last": null,
   "last_attempt": "2026-12-12T18:30Z",
   "last_engine": "cb833d054",
-  "last_moved": 0,
-  "last_moved_from": "google",
+  "last_moved": 4,
+  "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "kept",
@@ -280,10 +280,11 @@
    "kept",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
-  "reason": "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRule=atLeast (before=0; a page's first line keeps (1-LINE_BASE) of the pitch) CLEARS SIX Google page-count refusals - 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1, price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - with no Google document worse. It CANNOT LAND: full-corpus rank.py on that engine reports 20 documents worse, worst script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, mutual-fund-statement 19.50->32.61. LibreOffice page counts move 0 on all 19 but its line boxes grow wherever the substitute face is taller than the declared pitch: the guard used the PDF descriptor's (ascent-descent), which under-reports Noto Devanagari's 1.555 em. Next run: guard on the READER's per-face line height, measured, not the embedded font's. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch",
+  "reason": "FLOOR CONSTRUCT AS EXACT (35th attempt), full corpus both legs. The auto floor writes lineOut=beforeTw+lineTw (TWIPS) into w:line under lineRule=auto, where w:line is 240ths of a line, so a 13-twip pitch declares 13/240 of a line, no reader lays it and the paragraph advances a full natural line. Arm returns the exact construct (before=beforeTw, line=lineTw) when the floor fires. LibreOffice page count on all 244 (soffice + PyMuPDF, own profile per worker): refusals 7 -> 3, four documents reach their source page count (newspaper-2col 2->1, legal-indian-court-03 3->2, 78_mixed_english_devanagari_line 2->1, script-tamil-01 2->1) and NO document moves the wrong way. 77 of 244 change at word/document.xml. share@5 same-pod vs a HEAD control that reproduces RANKING.csv to the digit: 65 better, 8 unchanged, 12 WORSE (46_chart_coloured_labels 7.30->46.54, 30_mixed_font_sizes 7.13->20.75, brochure-3col 21.73->27.03, 77_arabic 73.70->78.47, eq-integral-04 58.77->61.84, 343_air_waybill 5.95->8.70, 374_org_chart 5.47->7.37, 316_contract 2.60->3.86, 332_bom 10.67->11.44, price-list-2col 2.66->3.27, price-list-right 2.08->2.43, 315_gazette 4.23->4.55); 10 of the 12 exceed DEBT-SNAPSHOT and the gate refuses the trade. Discriminators computed over all 77 changed documents and all refuted: cell vs flow, beforeTw==0, pitch magnitude, gap magnitude. Refuted, not narrowed: in the floor case before+line is a SOLVE not an observation and no spacing-element feature separates a same-baseline fragment from a failed solve. Diff kept at PATCHES/13DEC-FLOOR-CONSTRUCT-EXACT-LO-7-TO-3-REFUTED-ON-12-DOCS.patch; tree back at HEAD, corpus reconverted on a8562a56bb5e7cb3, regress.py --check PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -317,7 +318,8 @@
    "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054.",
    "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (price-list-right, price-list-2col-dense, bus-timetable, 363 all 2->1). REFUSED by regress.py --check: 14 LibreOffice documents worse, worst mutual-fund-statement +15.30. Cause measured: LO lays r*size (187 tw at sz=16, r=1.169) where the arm's 1.18em is 189, so every row shrinks 2 tw and the ink drifts up. Next: probe-cellbox.py to read r per face, then before'=before+line-r*size. Patch kept.",
    "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.61. The row height is not the whole cost - the transform also moves the baseline inside the row (before+0.8*line vs before'+0.8*natural). Reverted; engine back on a8562a56bb5e7cb3, regress PASS.",
-   "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRule=atLeast (before=0; a page's first line keeps (1-LINE_BASE) of the pitch) CLEARS SIX Google page-count refusals - 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1, price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - with no Google document worse. It CANNOT LAND: full-corpus rank.py on that engine reports 20 documents worse, worst script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, mutual-fund-statement 19.50->32.61. LibreOffice page counts move 0 on all 19 but its line boxes grow wherever the substitute face is taller than the declared pitch: the guard used the PDF descriptor's (ascent-descent), which under-reports Noto Devanagari's 1.555 em. Next run: guard on the READER's per-face line height, measured, not the embedded font's. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch"
+   "ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRule=atLeast (before=0; a page's first line keeps (1-LINE_BASE) of the pitch) CLEARS SIX Google page-count refusals - 363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1, price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - with no Google document worse. It CANNOT LAND: full-corpus rank.py on that engine reports 20 documents worse, worst script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, mutual-fund-statement 19.50->32.61. LibreOffice page counts move 0 on all 19 but its line boxes grow wherever the substitute face is taller than the declared pitch: the guard used the PDF descriptor's (ascent-descent), which under-reports Noto Devanagari's 1.555 em. Next run: guard on the READER's per-face line height, measured, not the embedded font's. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch",
+   "FLOOR CONSTRUCT AS EXACT (35th attempt), full corpus both legs. The auto floor writes lineOut=beforeTw+lineTw (TWIPS) into w:line under lineRule=auto, where w:line is 240ths of a line, so a 13-twip pitch declares 13/240 of a line, no reader lays it and the paragraph advances a full natural line. Arm returns the exact construct (before=beforeTw, line=lineTw) when the floor fires. LibreOffice page count on all 244 (soffice + PyMuPDF, own profile per worker): refusals 7 -> 3, four documents reach their source page count (newspaper-2col 2->1, legal-indian-court-03 3->2, 78_mixed_english_devanagari_line 2->1, script-tamil-01 2->1) and NO document moves the wrong way. 77 of 244 change at word/document.xml. share@5 same-pod vs a HEAD control that reproduces RANKING.csv to the digit: 65 better, 8 unchanged, 12 WORSE (46_chart_coloured_labels 7.30->46.54, 30_mixed_font_sizes 7.13->20.75, brochure-3col 21.73->27.03, 77_arabic 73.70->78.47, eq-integral-04 58.77->61.84, 343_air_waybill 5.95->8.70, 374_org_chart 5.47->7.37, 316_contract 2.60->3.86, 332_bom 10.67->11.44, price-list-2col 2.66->3.27, price-list-right 2.08->2.43, 315_gazette 4.23->4.55); 10 of the 12 exceed DEBT-SNAPSHOT and the gate refuses the trade. Discriminators computed over all 77 changed documents and all refuted: cell vs flow, beforeTw==0, pitch magnitude, gap magnitude. Refuted, not narrowed: in the floor case before+line is a SOLVE not an observation and no spacing-element feature separates a same-baseline fragment from a failed solve. Diff kept at PATCHES/13DEC-FLOOR-CONSTRUCT-EXACT-LO-7-TO-3-REFUTED-ON-12-DOCS.patch; tree back at HEAD, corpus reconverted on a8562a56bb5e7cb3, regress.py --check PASS."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

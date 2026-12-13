@@ -1,16 +1,13 @@
 {
- "agents": [
-  "pageA-05",
-  "pageB-03"
- ],
- "attempts": 4,
- "class": "page-count:newsletter-3col-header-footer",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "17:07",
- "ended_ts": 1797161861.6599462,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "16:22",
- "started_ts": 1797159153.382876
+ "started": "17:18",
+ "started_ts": 1797162520.2847311
 }
