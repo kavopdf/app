@@ -1,5 +1,3 @@
-| 10 Dec 17:02 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 10 Dec 17:20 | fixer | slot claimed - fixer running |
 | 10 Dec 17:33 | fixer | attempt 00_page_count -> reverted |
 | 10 Dec 17:42 | fixer | attempt 00_page_count -> reverted |
 | 10 Dec 17:49 | fixer | attempt 00_page_count -> lead |
@@ -199,3 +197,5 @@
 | 13 Dec 18:55 | fixer | slot claimed - fixer running |
 | 13 Dec 20:00 | fixer | slot claimed - fixer running |
 | 13 Dec 20:56 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 13 Dec 21:20 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 13 Dec 21:20 | fixer | slot claimed - fixer running |
