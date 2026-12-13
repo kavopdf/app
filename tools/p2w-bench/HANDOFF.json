@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "04:07",
-   "text": "attempt 1 on page-count:341_shipping_manifest -> reverted"
-  },
-  {
    "at": "04:08",
    "text": "attempt 2 on page-count:payslip-label-left-amount-right -> reverted"
   },
@@ -614,6 +610,10 @@
   {
    "at": "04:56",
    "text": "agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md"
+  },
+  {
+   "at": "04:57",
+   "text": "attempt 38 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
