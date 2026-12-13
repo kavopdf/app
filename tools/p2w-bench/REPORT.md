@@ -48,10 +48,40 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> The page-count class was blocked by a claim, not by a measurement, and this run killed the claim.
+>
+> Three attempts on 13 Dec (05:57, 06:26, and the one before them) scored the box-dependent line charge
+> on the LibreOffice/ink leg and reported it as nearly good: 85 documents better, LibreOffice refusals
+> 7 → 3, 4 documents worse. Each time it was reverted for the 4, and each time the next run was told the
+> missing piece was a discriminator for those 4.
+>
+> It was not a discriminator. Nobody had put the variant through Google. This run did: both builds, 30
+> documents, `gpage.py` with a unique name per arm, and Google refuses **28 of 30** where HEAD refuses
+> 16. Twelve documents that pass today the variant refuses. The reason is mechanical and now written
+> down: the variant charges a hairline `w:line` 3 twips a line where the constant form charges 246, and
+> Google lays a hairline line as a real line — so the page test stops firing, the rewrite arm stops
+> running, and the pages it was rescuing overflow. LibreOffice honours the hairline, which is why the
+> LO leg read the other way and why an arm that looked like 85 wins was 12 losses.
+>
+> That is the whole reason nothing moved: the class's best-looking arm was measured on the renderer the
+> user does not open. Google is primary; the arm is dead.
+>
+> The same lesson cost the second half of the run. `401_trifold_brochure`'s empty surplus sheet was
+> blamed on the pinned table row for a night of attempts. Two byte-level arms say otherwise: unpinning
+> the row leaves 2 pages, stripping the 26 anchored drawings gives 1. Then the merge pass (built,
+> rendered) left 2, and the bisect left 2 for every subset smaller than seven — so it is the anchor
+> cluster's aggregate, which means the defect is in **how many shapes the engine emits**, not where it
+> puts them. 26 hairline shapes at the top-left corner of a trifold with fold marks is a fragmentation
+> defect, and no page-geometry arm can ever pay it.
+>
+> What this run leaves: the line charge closed with 30 documents of Google evidence, three store page
+> counts corrected from a named render instead of retyped, a bisect that names the right mechanism for
+> `401`, and no engine change in the tree that was not measured.
 
 ### The run before this one said
 
+>
+>
 > The page-count class is blocked by one thing and this run measured it: **`googleExtraTw` is not a
 > measurement of Google.** It drives every page-count arm (BODYGAP, EVENSHAVE, the pinned-cell
 > rewrite, the auto page rewrite, and the pin-gap arm built today), and against the store's own renders
@@ -173,6 +203,8 @@
 >
 > What did land is the run clock in round.py: a run's duration is measured from its own first claim,
 > and a claim killed without a release is closed at its last beat and named on the timeline.
+
+Accounts share 17% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
