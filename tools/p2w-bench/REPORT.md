@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 16:22 → running IST · 28 min**
+**13 Dec 2026 · slot 16:22 → running IST · 37 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.5 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries pageA-05, pageB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.7 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries pageA-05, pageB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,85 +36,25 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:300_prescription_rx` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:newsletter-3col-header-footer` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 16:49 | **reverted** | None/None | band gap pays the model's Google overrun (googleTw-budget): 300_prescription_rx 2->1 page in Google (sweep: clears at exactly 1917 tw, the model's own overrun), but 4 other changed documents get worse |
+| 16:57 | **reverted** | None/None | shaveBandGap pays the first top-level gap after the last table that can HOLD the debt instead of the first one it meets (a Heading3's 168-twip gap defeated it on 300_prescription_rx). 2 of 244 change |
+| 16:57 | **reverted** | None/None | shaveLastGap takes the last w:before that holds something, not the last one in the string (a trailing 0 made it return 0 on 300_prescription_rx, which is exhausted at 5 attempts - this is the same mec |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
-> The class is a PITCH overrun, and this run found the construct that fixes it. The engine writes a flow
-> line as a hairline `w:line` under `lineRule="exact"`. LibreOffice honours exact, so it lays the pitch
-> the page drew. Google does not implement exact: it lays its own natural line height and charges
-> `w:before` on top, so every flow line is about 1.11 em too tall. `lineRule="atLeast"` is the one rule
-> both readers expand to `max(natural, w:line)`, so when the drawn pitch is at least the face's natural
-> height, both lay exactly that pitch.
->
-> Measured on all 19 refused documents in both renderers, against a tree-HEAD control rendered through
-> the same Drive path: the construct CLEARS SIX Google page-count refusals - 363_warranty_card 2->1,
-> 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1,
-> price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1,
-> script-devanagari-heavy-08 2->1 - with no Google document worse and no LibreOffice page-count move.
->
-> It cannot land, and the reason is the guard, not the construct. `atLeast` expands to the face wherever
-> the pitch is tighter than the face, and the substitute face is taller than the embedded one. This run's
-> guard asked the PDF's own font descriptor, `(ascent - descent)/1000`, which reads about 1.1-1.2 em for
-> Noto Serif Devanagari while the reader lays 1.555 em. So it let the construct through exactly where it
-> costs most: full-corpus rank.py reports 20 documents worse, worst script-devanagari-heavy-08
-> 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, script-telugu-03 3.67 -> 42.70. Two narrower arms were
-> built and refuted first - flow-only lines (041122 12->14, Fillable 12->14, and 363 loses its win) and
-> 1-2 page sources (the same 20 documents worse).
->
-> The engine is back at HEAD and the gate passes on the tree. What the next run inherits is the one number
-> nobody has measured: the line height LibreOffice and Google lay for the FAMILY written into `w:rFonts`
-> (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure it
-> per family, put that table in the guard, and this construct clears six refusals with nothing worse.
->
->
-> Three arms were built and measured on the refusal class and none of them can land, and the reason is
-> the same each time: this class cannot be bought without a document getting worse somewhere.
->
-> The class is a PITCH overrun, not a line split. Four of the one-page-to-two refusals were rendered
-> through Drive and measured line by line: every one draws the same number of lines as the source and
-> lays them 2.9 to 6.0 pt further apart. So the fragment merge that this run built first was aimed at
-> the wrong mechanism - and the measurement said so plainly, because it reached exactly one of the
-> sixteen.
->
-> The lever that does address a pitch overrun is the automatic line box, which moves the pitch out of
-> `w:before` into `w:line` so Google lays its own box instead of its own box plus the whole pitch. Three
-> scopings were measured. The unscoped flag clears 2 of 5 in Google and takes 300_prescription_rx from 1
-> page to 2 on the LibreOffice render - a new refusal. Scoped to single-sheet documents and flow lines
-> only, it is LibreOffice page-count free on all 19 refused documents and clears 1 of 12 in Google, but
-> share@5px rises on 3 of 19 and the document it clears is the document it destroys:
-> script-devanagari-heavy-08 goes 0.90 -> 87.53. Adding the cell box back with a guard that only applies
-> it where the leading has room for it makes it worse, not better: 47 of 300's 56 paragraphs became auto
-> where 13 had, and the page still went to 2.
->
-> Google is primary, but primary does not license a document getting worse. Every version of this lever
-> trades one renderer for the other, so the engine is back at HEAD and the gate passes on the tree.
->
-> What the next run inherits is the number nobody has measured: Google's actual line box for the
-> substituted face on one of these documents, taken directly. AUTO_LINE_EM is 1.15 em and
-> GOOGLE_LINE_EM is 1.18 em, and the deltas measured here imply Google is laying 1.35 em or more. Both
-> constants are corpus-wide, and script-devanagari-heavy-08 says the box is not one number across
-> scripts.
->
-> Accounts share 22% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **9.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -132,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 28 min |
+| Slot window | 16:22 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
+| Tool beats | 43 |
 | Longest silence | **25.8 min** — from 16:23:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **25 min of 27 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **31 min of 35 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -146,7 +86,7 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **25 min** | `#####################` |
+| fix - diagnose and change the engine | **31 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
@@ -160,7 +100,7 @@
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 240 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 239 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 

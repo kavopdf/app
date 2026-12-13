@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 16:22 → running IST · 27 min**
+**13 Dec 2026 · slot 16:22 → running IST · 37 min**
 
 ## Stage and the two numbers that decide it
 
@@ -26,10 +26,10 @@ All 244 Google records and all 244 LibreOffice records sit on the engine in the 
 
 | | |
 |---|---|
-| Arms built and measured | **1** |
+| Arms built and measured | **3** |
 | Landed on the engine | **0** |
-| Reverted, diff kept | **1** - `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch` |
-| Rows closed | **0** - `page-count:300_prescription_rx` is at 4 of 5 attempts, still OPEN |
+| Reverted | **3** - the first with its diff kept at `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch` |
+| Rows closed | **0** - `page-count:300_prescription_rx` is exhausted at 5 of 5 attempts and still OPEN; `newsletter-3col-header-footer` is at 3 of 5 |
 
 The arm made the band's placement gap pay the model's own Google overrun
 (`googleTw - pageBudgetTw`) instead of the cell growth. On `300_prescription_rx` it is **exactly
@@ -56,6 +56,23 @@ foot-anchored in the source (95.9-97.1 % of the sheet) than the win (95.3 %). Th
 tried - overrun/growth 1.25 against 1.01-1.10, gap share 46 % against 33 % - are fitted thresholds
 with a 6-13 % margin, which is a rule for one document.
 
+## The other two attempts
+
+**Attempt 2** - `shaveBandGap` pays the first gap that can *hold* the debt instead of the first it
+meets. 2 of 244 change, LibreOffice `share5` identical on both (4.76, 1.11), and the Drive sweep in
+§1 already reads 2 Google pages at the 1535 twips this pays. **0 refusals cleared** - a byte change
+with no number behind it.
+
+**Attempt 3** - `shaveLastGap` takes the last `w:before` that *holds* something, not the last one in
+the string. On `300_prescription_rx` the page's last `w:before` is a trailing `0`, which is why the
+landed chain gave up nothing there. 11 of 244 change, 5 of them refused documents. Google, measured
+through Drive: 300_rx 2, bus-timetable 2, newsletter 2, price-list-right 2, Prakashan 13 -> 12 -
+**0 refusals cleared**. LibreOffice same-pod: newsletter **90.37 -> 7.02**, property-tax-receipt
+**32.49 -> 4.95**, admit-card **31.93 -> 12.66** better; 80_gstin **5.41 -> 12.99**, Prakashan
+68.53 -> 68.95, 350_question_paper 58.96 -> 59.07 worse. Reverted for the three it costs, and the
+lead is written down: the trailing-zero read is a real defect and the LO payoff on three documents
+is the largest this class has produced.
+
 ## Two sub-agents, and a number they got wrong
 
 Both ran inside the first ten minutes, on separate clones: A censused the 16 refused documents at the
@@ -81,7 +98,8 @@ two sub-agents recorded in HANDOFF.json:
 
 * `FINDINGS/THE-OVERRUN-IS-EXACT-ON-ONE-PAGE-AND-COSTS-FOUR-ON-THE-REST-13DEC-relay.md`
 * `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch`
-* `ATTEMPTS.json` - `page-count:300_prescription_rx`, attempt 4, `reverted`, with the reason
+* `ATTEMPTS.json` - `page-count:300_prescription_rx` attempts 4 and 5 (row now exhausted at 5 of 5)
+  and `page-count:newsletter-3col-header-footer` attempt 3, all `reverted`, each with its reason
 * `BLOCKERS.md` - the dead claim and this run's numbers
 
 `regress.py --check` **PASS** - no document worse in either format, and the table matches this engine.
@@ -90,25 +108,23 @@ two sub-agents recorded in HANDOFF.json:
 
 | | |
 |:--|:--|
-| Measured | **9.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Subagents
-
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 28 min |
+| Slot window | 16:22 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
+| Tool beats | 43 |
 | Longest silence | **25.8 min** — from 16:23:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **25 min of 27 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **31 min of 35 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,9 +133,8 @@ two sub-agents recorded in HANDOFF.json:
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **25 min** | `#####################` |
+| fix - diagnose and change the engine | **31 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-## Best results this round
 
 ## What remains
 
