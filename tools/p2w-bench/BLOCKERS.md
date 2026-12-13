@@ -4526,3 +4526,68 @@ were left in place and neither was deleted or recreated by this pass.
 | 2026-12-13 18:02 | the watchdog pass: five stages, the trend, the stall | **nothing stopped**: measure-google 244 of 244 (5.4 h), matrix 244 of 244 (11.4 h), classify superseded (4.6 h), fix moving 8 attempt(s) in 3 h (0.4 h), txt 233 clean / 11 failing (10.7 h); phase `fix`; the fixer slot claimed 11:48:40Z and committed a reverted page-count attempt at 12:08:54Z, so no release was due. Trend 157 -> 158 docx open, 11 -> 11 txt failing, 224 -> 228 google measured, 13 -> 13 clean; 16 refused on page count, unchanged. | no - nothing blocks the next run. No cron was recreated, because this watchdog has no `cron` tool. The next fixer slot continues on page count; the open lead is the foot-band-as-section-footer patch, which needs its own slot. |
 
 | 2026-12-13 21:40 | fixer (stage A, page-count): two attempts, both measured on the full corpus and both refused by `regress.py --check`. (1) `PATCHES/13DEC-BOX-DEPENDENT-LINE-CHARGE-85-BETTER-4-WORSE.patch` — LO refusals **7 -> 3**, four documents fixed (`newspaper-2col-fullwidth-headline`, `legal-indian-court-03`, `78_mixed_english_devanagari_line`, `script-tamil-01`), **0 broken**; refused on `12_stamp_across_page_break: w:before-after-pagebreak 1 now, the mark has 0`. (2) the same arm narrowed so a hairline keeps the constant charge — every fix lost, proving the hairline credit is the whole mechanism. Then `pageTopBeforeArm` (general: zero the `w:before` of any paragraph that begins a page, keyed on no document) was added on top and **cures that exact refusal** while keeping all four fixes and breaking nothing; saved as `PATCHES/13DEC-BOXCHARGE-PLUS-PAGETOPBEFORE-CURES-THE-REFUSAL-UNSCORED.patch`. | **Blocker, measured:** the arm cannot land inside one slot. With the construct refusal cured, `regress.py --check` falls through to its unmeasured-engine leg — `RANKING.csv` and `RANKING-TXT.csv` were not scored on these engines, 45 of 243 documents were scored before the budget ran out, and the gate is BLIND rather than failing. Closing it needs `score-slice.py` until DONE, then `rank.py`, then `regress.py --stamp --only docx`, then `--check` — roughly 45 documents per 100 s slice plus ~90 s of build and prerender per invocation, which is more than one 70-minute slot. The Google leg for this arm is also unmeasured: it needs a release tag, `grefresh.py` with `names=`, and ~20 min for the 16 refused documents. Written up in `FINDINGS/THE-HAIRLINE-CREDIT-FIXES-FOUR-LO-REFUSALS-AND-COSTS-ONE-CHECK-13DEC-fixer.md`. Tree at HEAD `a8562a56bb5e7cb3`, corpus reconverted and stamped, `benchmarks/gverify-lo/` reverted to its committed rows, nothing left half-built. |
+
+## 13 Dec 21:12 IST (15:42Z) - the watchdog: one stage stopped (txt), the fixer slot was released cleanly, and the .txt feeder is the thing that went quiet
+
+Every fact below is a tool read.
+
+* `health.py`: measure-google done 244 of 244 (8.5 h), matrix done 244 of 244 (14.5 h), classify
+  superseded (7.7 h), fix moving 1 attempt(s) in 3 h (1.5 h), **txt stopped 233 clean of 244 with 11
+  failing (13.8 h)**. `health.py --stalled` exits 1 and prints "STOPPED: txt" - the first stopped row
+  since the 18:02 pass, and it is the .txt stage crossing its age threshold, not a new failure.
+* `round.py --phase`: `fix` (round 1 of 3). `round.py --reopen` **refused**: "the phase is fix, not
+  done - there is nothing to reopen", so STEP 4 C does not apply and nothing was reopened.
+* `status.py`: verdict **IDLE** - "no fixer claim - the slot is free". `ROUND.json` claim 14:30:22Z,
+  attempt committed 14:58:55Z, slot released at 15:26:13Z and the state row at 15:26:34Z. So the slot
+  is not held by a dead run and **STEP 4 D was NOT run**: `round.py --release-fixer --force` on a free
+  slot would be the move this ledger records as its most expensive. The next claim is due at the :10
+  relay (15:40Z), one minute after this pass read the state.
+* `progress.py` appended nothing - today already carries a row - and the row equals the live tables.
+  Trend 2026-12-12 -> 2026-12-13: .txt failing 11 -> 11 **no change** (the eighth consecutive row at
+  11, back to 06 Dec), Google clean 13 -> 13 **no change** (fourth row, back to 10 Dec), Google
+  measured 224 -> 228 (+4), .docx open 157 -> 158 (+1), with the fix stage at 1 attempt(s) in 3 h.
+* **The stopped stage's cause, measured.** The .txt table has exactly one feeder: the :20 gverify cron
+  runs `txt_gate.py --score 60` beside the Google pass (`gverify.py:838`). The newest commit under
+  `benchmarks/gverify/` is `81d6a88ea` at 07:05:59Z - 8.5 h old - and the newest under
+  `benchmarks/gverify-lo/` is 01:09:03Z. So gverify has not committed for the age of its own stage
+  while it was due hourly, and the table it alone regenerates has aged to 13.8 h against a 6 h
+  threshold. **This is the "cron enabled but not firing" fault, which `health.py` cannot see** - it
+  reads files, not the platform. `health.py --json` prints `current: true` for the row and
+  `inputs_age_h` 14.9, i.e. the table was committed after the engine and `verify_txt.py` last changed:
+  the 11 is a truthful measurement that is simply old, not a stale number about a changed engine.
+* **STEP 3 and STEP 4 A/B could not run: this watchdog has no `cron` tool.** `tool_search` for a
+  scheduler returns Hugging Face, Netlify and Sheets operations and nothing that lists or fires a cron,
+  so a paused or zombie cron cannot be moved by automation and the gverify cron above cannot be
+  pause/resumed into firing. The exact calls it would have made, ids read from HEALTH-BRIEF's table and
+  not from memory: `cron(action="list")`; for the stopped `txt` stage, whose owner is gverify,
+  `cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")` and then
+  `cron(action="pause", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")` followed by
+  `cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")` in this same run, never left paused; if
+  that run is still listed `running` with `ended_at` null, `cron(action="delete", ...)` then
+  `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)` and the new id written back into
+  HEALTH-BRIEF's table and this prompt. On the fixer, nothing: `status.py` reads IDLE and the next claim
+  is a minute away. Both fixer crons - `:50` and the `:10` relay, one owner, one slot - were left in
+  place and neither was deleted or recreated. That is a missing tool, not a decision waiting on a
+  person.
+
+**STEP 5 decision (the .txt column has not moved for a week).** The bar is cleared: 11 on every row
+from 06 Dec to today, and Google clean 13 on every row from 10 Dec. Decided here on fresh evidence:
+**not parked** - `classpick.py --exhaust` is unavailable while `pending.py` holds 236 rows (216
+closeable by a patch, 20 blocked on a Google measurement, 23 with no verdict), and the class is
+demonstrably winnable with what the engine emits: the 14:58Z attempt this afternoon measured the
+box-dependent line charge through LibreOffice and took refusals 7 -> 3, fixed four documents
+(`newspaper-2col-fullwidth-headline`, `legal-indian-court-03`, `78_mixed_english_devanagari_line`,
+`script-tamil-01`), broke none, and the follow-on `pageTopBeforeArm` cures the one check that refused
+it (`12_stamp_across_page_break`). **Not a wrong approach**: the arm is refused by the scoring
+sequence, not by a defect - `regress.py --check` falls through to its unmeasured-engine leg because
+`RANKING.csv` and `RANKING-TXT.csv` are not scored on these engines (45 of 243 documents scored before
+the budget ran out), so the gate is BLIND rather than failing, and closing it needs
+`score-slice.py` until DONE, then `rank.py`, then `regress.py --stamp --only docx`, then `--check` -
+more than one slot. **Not a lying instrument, a coarse one**: the trend counts documents passing
+*every* check, so a cleared refusal only shows there once the next failure behind it is cleared too.
+What would overturn it: two more rows in which Google clean stays 13 while `gverify.py --report`'s
+refusal count falls - then the trend column is measuring the wrong thing and must be replaced by the
+refusal count, not re-argued. A second overturn: a gverify pass that regenerates the .txt table and
+moves the 11 - that would prove the stall was the feeder, which is what this pass measured.
+
+| 2026-12-13 21:12 | the watchdog pass: five stages, the trend, the stopped .txt row | **txt stopped**: 233 clean, 11 failing, age 13.8 h; measure-google 244 of 244 (8.5 h), matrix 244 of 244 (14.5 h), classify superseded (7.7 h), fix moving 1 attempt(s) in 3 h (1.5 h). Phase `fix`, round 1 of 3. `round.py --reopen` refused (phase is fix, not done); `status.py` IDLE so no slot was released and `--release-fixer --force` was NOT run - the fixer released its own slot at 15:26:13Z after committing an attempt at 14:58:55Z. The .txt table's only feeder is the :20 gverify cron, whose newest commit is 8.5 h old (`81d6a88ea`, 07:05:59Z); the table is `current: true`, so the 11 is old, not stale. Trend: 157 -> 158 docx open, 11 -> 11 txt failing (eighth flat row), 224 -> 228 google measured, 13 -> 13 clean (fourth flat row). | **yes, one**: the .txt stage is stopped because its feeder has not committed for 8.5 h, and this watchdog has no `cron` tool, so the pause/resume that would restart it cannot be issued - exact call recorded above. Nothing else blocks the next run. No cron was recreated. |
