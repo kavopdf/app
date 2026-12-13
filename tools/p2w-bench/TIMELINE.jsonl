@@ -16044,3 +16044,11 @@
 {"t": 1797123045.7822347, "ist": "06:20:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797123117.232867, "ist": "06:21:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797123120.2243304, "ist": "06:22:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797123133.2717264, "ist": "06:22:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797123136.3700318, "ist": "06:22:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797123145.7904203, "ist": "06:22:25", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797123145.8135257, "ist": "06:22:25", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797123145.8336701, "ist": "06:22:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797123148.7748396, "ist": "06:22:28", "ev": "killed", "d": "dead claim cleared by force release"}
+{"t": 1797123155.6022513, "ist": "06:22:35", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797123159.21729, "ist": "06:22:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

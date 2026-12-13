@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 05:15 |
-| ended | 06:09 |
-| how it ended | relay: six arms measured, none landed, slot released |
+| ended | 06:22 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
