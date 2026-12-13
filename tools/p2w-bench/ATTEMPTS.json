@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 31,
+  "attempts": 32,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 01:53",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "stage A: the stamp after the foot line is body text \u2014 Google refusals 23 -> 0 on the 37 to"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "Byte arm on 300_prescription_rx, measured in Google: the document as the engine wrote it renders 2 pages; the SAME bytes with the 7754-tw w:before on the signature block set to 0 render 1 page. So the",
-    "total": 244
-   },
    {
     "at": "2026-12-11 03:09",
     "changed": {
@@ -239,6 +227,18 @@
     "outcome": "kept",
     "reason": "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56b",
     "total": 20
+   },
+   {
+    "at": "2026-12-13 10:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 4,
+    "outcome": "reverted",
+    "reason": "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (",
+    "total": 16
    }
   ],
   "last": null,
@@ -246,7 +246,7 @@
   "last_engine": "cb833d054",
   "last_moved": 4,
   "last_moved_from": "google",
-  "last_total": 20,
+  "last_total": 16,
   "outcomes": [
    "kept",
    "error",
@@ -277,10 +277,11 @@
    "kept",
    "reverted",
    "reverted",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "pending_moved": 1,
-  "reason": "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054.",
+  "reason": "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (price-list-right, price-list-2col-dense, bus-timetable, 363 all 2->1). REFUSED by regress.py --check: 14 LibreOffice documents worse, worst mutual-fund-statement +15.30. Cause measured: LO lays r*size (187 tw at sz=16, r=1.169) where the arm's 1.18em is 189, so every row shrinks 2 tw and the ink drifts up. Next: probe-cellbox.py to read r per face, then before'=before+line-r*size. Patch kept.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -311,7 +312,8 @@
    "payslip-label-left-amount-right: a cell's FIRST-paragraph gap cannot pay. shaveTableGaps credited 3153 tw of w:before that space-before collapses at the top of a cell, so the page was judged 165 pt under its true Google height and never rewritten. Skip first-in-cell gaps in the shave, and do not abandon a rewrite that gave up a real gap (gaveTw>0). payslip Google 2 pages -> 1, 38/42 through Drive; LO 40/42, 1 page, unchanged. 244 reconverted, regress docx PASS.",
    "LO-safe one-sheet auto arm, measured through Drive on all 20 Google page-count refusals: 6 CLEARED (320, 363, 390, bus-timetable, price-list-2col, script-devanagari 2->1 page), 13 unchanged, 1 WORSE (",
    "six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanagari-heavy-08 share5 1.69->93.31. See FINDINGS/THE-ONE-SHEET-AUTO-CELL-BOX-CLEARS-8-AND-COSTS-300-AND-NO-SCOPE-SEPARATES-THEM-13DEC-relay.md",
-   "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054."
+   "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56bb5e7cb3: 320, 341, 360, 390 render at 1 page where the source has 1; they were 2 at HEAD. Google refused 20 -> 16. LO page counts unchanged; LO share@5 320 0.00->5.04 and 341 4.35->5.80 measured same-pod both legs, recorded in DEBT-JUSTIFIED.json. Commit cb833d054.",
+   "scoped auto cell box (before'=before+line-1.18em, line=240 auto, cells only where the box fits the drawn pitch, rewritten pages only): Google refusals 16->12 measured through gpage.py on fresh bytes (price-list-right, price-list-2col-dense, bus-timetable, 363 all 2->1). REFUSED by regress.py --check: 14 LibreOffice documents worse, worst mutual-fund-statement +15.30. Cause measured: LO lays r*size (187 tw at sz=16, r=1.169) where the arm's 1.18em is 189, so every row shrinks 2 tw and the ink drifts up. Next: probe-cellbox.py to read r per face, then before'=before+line-r*size. Patch kept."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
