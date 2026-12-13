@@ -16836,3 +16836,18 @@
 {"t": 1797161407.467859, "ist": "17:00:07", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797161413.9871843, "ist": "17:00:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797161417.6677825, "ist": "17:00:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797161426.3930671, "ist": "17:00:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161429.5344136, "ist": "17:00:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161434.0640352, "ist": "17:00:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161437.2259712, "ist": "17:00:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161666.4379394, "ist": "17:04:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797161666.4858224, "ist": "17:04:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161669.4795978, "ist": "17:04:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161674.2486398, "ist": "17:04:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797161674.301114, "ist": "17:04:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161677.286065, "ist": "17:04:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161680.1944628, "ist": "17:04:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161690.6427083, "ist": "17:04:50", "ev": "attempt", "d": "page-count:newsletter-3col-header-footer -> reverted"}
+{"t": 1797161690.6622264, "ist": "17:04:50", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797161690.6821537, "ist": "17:04:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797161693.651429, "ist": "17:04:53", "ev": "beat", "d": "classrow.py: refreshing the class file"}

@@ -1222,3 +1222,4 @@
 {"_list": "agents", "_entry": {"id": "explA-02", "class": "explore", "angle": "A", "question": "find every site that writes w:before/w:line for a table cell: DocxWriter.java:8779 and :9165 emit, :284 spacing(), :3265 and :8346 the two w:trHeight paths", "expected": "06:06", "deployed": "06:40", "status": "running", "finding": "", "deployed_at": "2026-12-11T06:40"}}
 {"_list": "notes", "_entry": {"at": "06:12", "text": "agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87"}}
 {"_list": "notes", "_entry": {"at": "06:39", "text": "attempt 18 on 00_page_count -> reverted (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "06:40", "text": "agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag"}}

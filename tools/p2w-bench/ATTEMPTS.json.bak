@@ -2652,7 +2652,7 @@
   "state": "open"
  },
  "page-count:newsletter-3col-header-footer": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2678,18 +2678,34 @@
     "outcome": "reverted",
     "reason": "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's",
     "total": 0
+   },
+   {
+    "at": "2026-12-13 16:57",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "shaveLastGap takes the last w:before that holds something, not the last one in the string (a trailing 0 made it return 0 on 300_prescription_rx, which is exhausted at 5 attempts - this is the same mec",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "cb833d054",
+  "last_engine": "cb833d054+e72265d65b",
   "outcomes": [
+   "reverted",
    "reverted",
    "reverted"
   ],
-  "reason": "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed.",
+  "reason": "shaveLastGap takes the last w:before that holds something, not the last one in the string (a trailing 0 made it return 0 on 300_prescription_rx, which is exhausted at 5 attempts - this is the same mechanism, measured on this row's document too). 11 of 244 change, 5 of them refused. Google: newsletter 2 pages unchanged, 300_rx 2, bus-timetable 2, price-list-right 2, Prakashan 13->12 - 0 refusals cleared. LO same-pod: newsletter 90.37->7.02, property-tax-receipt 32.49->4.95, admit-card 31.93->12.66 better; 80_gstin 5.41->12.99, Prakashan 68.53->68.95, 350_question_paper 58.96->59.07 worse",
   "reasons": [
    "fitreserve=700 swept on the 9 Google-refused documents that change bytes at that reserve: 0 of 9 cleared, and 041122 and Account_Opening_Form_Fillable_filled went 12 -> 14 pages in Google. Byte-identical on 180 of 244, changed on 64; LO refusals on those 64 went 5 -> 4 with no new refusal. The model's height reserve is not the payer for this class.",
-   "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed."
+   "multi-line foot band moved whole into the section footer (footPart band walk): newsletter LO 2 -> 1 page but Google still 2, because a real footer reserves its height from the body and the KPI table's tail then spilled to sheet 2 - page 1 lost content. 0 of 9 changed refusals cleared in Google; no LO regression on the 71 documents whose bytes change. Not landed.",
+   "shaveLastGap takes the last w:before that holds something, not the last one in the string (a trailing 0 made it return 0 on 300_prescription_rx, which is exhausted at 5 attempts - this is the same mechanism, measured on this row's document too). 11 of 244 change, 5 of them refused. Google: newsletter 2 pages unchanged, 300_rx 2, bus-timetable 2, price-list-right 2, Prakashan 13->12 - 0 refusals cleared. LO same-pod: newsletter 90.37->7.02, property-tax-receipt 32.49->4.95, admit-card 31.93->12.66 better; 80_gstin 5.41->12.99, Prakashan 68.53->68.95, 350_question_paper 58.96->59.07 worse"
   ],
   "requeues": 0,
   "status": "OPEN"

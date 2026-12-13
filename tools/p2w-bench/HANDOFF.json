@@ -373,10 +373,6 @@
  "notes": [
   {
    "at": "06:40",
-   "text": "agent deployed: research / A - characterise all 28 Google page-count refusals against 20 controls: all MORE pag"
-  },
-  {
-   "at": "06:40",
    "text": "agent deployed: explore / A - find every site that writes w:before/w:line for a table cell: DocxWriter.java:87"
   },
   {
@@ -610,6 +606,10 @@
   {
    "at": "16:57",
    "text": "attempt 3 on page-count:newsletter-3col-header-footer -> reverted"
+  },
+  {
+   "at": "17:04",
+   "text": "attempt 4 on page-count:newsletter-3col-header-footer -> reverted"
   }
  ],
  "plan": "",

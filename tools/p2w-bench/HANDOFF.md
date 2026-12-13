@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:18` agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t
 - `06:05` attempt 30 on 00_page_count -> reverted (0/20 moved)
 - `06:08` agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - 
 - `06:09` agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:50` agent deployed: page-count:300_prescription_rx / B - Drive render of all 16 refused documents through gpage.py to confirm the page co
 - `16:57` attempt 5 on page-count:300_prescription_rx -> reverted
 - `16:57` attempt 3 on page-count:newsletter-3col-header-footer -> reverted
+- `17:04` attempt 4 on page-count:newsletter-3col-header-footer -> reverted
 
 ## Where the rest of the state lives
 

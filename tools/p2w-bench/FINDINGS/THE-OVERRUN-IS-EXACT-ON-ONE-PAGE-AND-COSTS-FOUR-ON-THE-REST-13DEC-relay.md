@@ -143,3 +143,14 @@ documents is the largest single movement this class has produced**, and it says 
 read in `shaveLastGap` is a real defect, not a scoping choice. A future arm should take the fix and
 scope it away from the three it damages - `80_gstin` (12.99) is the one to study first, because its
 HEAD 5.41 means the gap it finds is not the foot's.
+
+**Attempt 4 - the foot-band guard, and why a position test cannot be built out of the XML's own
+sum.** The natural way to keep attempt 3's trailing-zero fix away from `80_gstin` is to pay only a
+gap whose paragraph lands in the foot band (0.90 of the sheet, the same test `inFootBand` uses):
+`spacingTw(prefix) + gap >= 0.90 * pageBudget`. Measured: **0 of 244 documents change** - and the
+guard also blocks the four wins the landed 13 Dec arm is built on. The reason is the same defect the
+whole class is about: `spacingTw()` over the page's prefix is the writer's own flow sum, and that sum
+cannot see a table's real row height, so no paying gap ever reads as landing in the band. **A
+position test computed from a sum that is wrong about position cannot work.** The next run needs a
+position measured from the source page (`ctx.footBottomPt`, which the V5 footer patch already
+records in `recordBaseline`) or not at all.
