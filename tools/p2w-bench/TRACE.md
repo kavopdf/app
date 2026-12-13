@@ -6,11 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 12 Dec 08:56 | fixer | claim | fixer claimed the slot |
-| 12 Dec 08:56 | fixer | stale-claim | fixer slot was stale (98 min) - the previous run ended without releasing it |
-| 12 Dec 09:24 | fixer | build-engine | started |
-| 12 Dec 09:24 | fixer | build-engine | engine unchanged, compile skipped |
-| 12 Dec 09:29 | fixer | build-engine | started |
 | 12 Dec 09:29 | fixer | build-engine | engine unchanged, compile skipped |
 | 12 Dec 09:34 | fixer | build-engine | started |
 | 12 Dec 09:34 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +401,8 @@
 | 14 Dec 02:46 | fixer | build-engine | engine built in 7s |
 | 14 Dec 03:14 | fixer | attempt | page-count:59_landscape_mixed_portrait -> reverted (24/? moved) |
 | 14 Dec 03:18 | fixer | claim | fixer claimed the slot |
+| 14 Dec 03:59 | fixer | claim | fixer claimed the slot |
+| 14 Dec 04:34 | fixer | build-engine | started |
+| 14 Dec 04:34 | fixer | build-engine | engine unchanged, compile skipped |
+| 14 Dec 04:34 | fixer | build-engine | started |
+| 14 Dec 04:34 | fixer | build-engine | engine built in 7s |

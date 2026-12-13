@@ -1,0 +1,117 @@
+# The 16 Google refusals, re-rendered on the tree engine today: 13 agree with the store, 3 do not — and those 3 are byte-identical to yesterday's bytes
+
+Fixer slot, 14 Dec 2026, 03:59 IST. Stage A (Google refused 16, LibreOffice refused 7), engine
+`a8562a56bb5e7cb3` = the tree. Nothing in `app/` was changed by this run.
+
+Two things here are new measurement, and both are uncomfortable.
+
+## 1. A HEAD control of all 16, rendered through Drive today
+
+Built from the tree (`tools/p2w-bench/build-engine.sh`, forced recompile), converted with
+`ConvertOne`, published as release `p2w-head16-14dec-fixer`, rendered by `gpage.py --suffix h14f`
+(unique names, nothing reused). `want` is the source PDF's page count.
+
+| document | want | Google today | store said |
+|---|---:|---:|---:|
+| 041122-Account_Opening_Form | 9 | **14** | 12 |
+| Account_Opening_Form_Fillable_filled | 9 | **14** | 12 |
+| Prakashan_Print_Fidelity_Handbook | 10 | **19** | 13 |
+| 59_landscape_mixed_portrait | 2 | 3 | 3 |
+| 300_prescription_rx | 1 | 2 | 2 |
+| 330_cad_drawing_sheet | 1 | 2 | 2 |
+| 363_warranty_card | 1 | 2 | 2 |
+| 401_trifold_brochure | 1 | 2 | 2 |
+| bus-timetable-station-left-times-right | 1 | 2 | 2 |
+| eq-matrix-05 | 1 | 2 | 2 |
+| itr-computation-with-slab-table | 1 | 2 | 2 |
+| newsletter-3col-header-footer | 1 | 2 | 2 |
+| newspaper-2col-fullwidth-headline | 1 | 2 | 2 |
+| price-list-2col-dense-right-aligned | 1 | 2 | 2 |
+| price-list-right-aligned-amounts | 1 | 2 | 2 |
+| script-devanagari-heavy-08 | 1 | 2 | 2 |
+
+**13 of 16 agree exactly.** Every one of the thirteen is a `+1` page: a one-page document that Google
+lays as two. That is the shape of the whole remaining class.
+
+## 2. The three that do not agree are the SAME BYTES as yesterday's render
+
+`FINDINGS/pagecount-fix.py` (written 13 Dec) recorded the store's 14 / 14 / 19 as the *stale* numbers
+and wrote 12 / 12 / 13, from "a fresh unique-name render". Today's fresh unique-name render says
+**14 / 14 / 19** again — twice, under two different suffixes (`h14f`, `h14f2`), both times with
+`gpage.py`, both times the same three numbers.
+
+This is not a build difference. The `word/document.xml` inside the 13 Dec release asset
+(`surplus-pages-13dec`) and inside today's build are **byte-identical**:
+
+    041122-Account_Opening_Form      d630223987a8ce25b04cfd80148501b8  (both, 4 027 730 bytes)
+    Prakashan_Print_Fidelity_Handbook 036d731247242c7f0503c8fadd123ae4  (both, 1 092 636 bytes)
+
+Same bytes, same instrument, 13 Dec → 12 / 12 / 13; 14 Dec → 14 / 14 / 19, twice. So the Google page
+count on these three documents is **not reproducible across days**, and yesterday's "fresh" number is
+not more trustworthy than today's. What follows from that:
+
+* **Do not "clear" these three by an engine arm.** Any arm measured against 12 / 12 / 13 is measuring a
+  number the instrument no longer produces. This is the same class of defect as the `fs[0]` one
+  `gpage.py` was written for, one layer down: the name is unique now, the render is not stable.
+* **The store has been corrected to today's twice-repeated render**, through
+  `tools/p2w-bench/pagecount-fix.py --render … --instrument …` (never by hand), with both renders and
+  the md5 equality written into the record's provenance. The verdict does not move: 14 ≠ 9, 14 ≠ 9,
+  19 ≠ 10, all three stay `page_count_refused`. The correction makes the record match the instrument,
+  and it makes the defect look larger, not smaller.
+* **The next measurement on these three is a repeatability test, not an arm**: render one of them three
+  times in one slot and see whether the count is stable within a day. Until that is done, the honest
+  statement is "9 pages in, 12–19 out, unstable".
+
+## 3. Where each page's debt lands — the full judge/owed table, all 16
+
+`-Dp2w.debugFlow=1 -Dp2w.debugBudget=1`, one JVM per document, tree engine. `written` is the page's own
+sum before the guard, `extra` the Google line excess the model predicts, `cellGrow`/`pinned` the table
+growth, `auto` the sum after the auto rewrite, `budget` the paper.
+
+| document | written | extra | pinned | cellGrow | budget | auto | auto + unpaid |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 300_prescription_rx | 16002 | 2751 | 927 | 1535 | 16836 | 16664 | 18199 |
+| 330_cad_drawing_sheet | 11339 | 766 | 654 | 1640 | 11904 | 11746 | 13386 |
+| 363_warranty_card | 15681 | 2985 | 927 | 1035 | 16836 | 16465 | 17500 |
+| bus-timetable | 16159 | 1299 | 4224 | 6303 | 16836 | 13935 | 17756 |
+| itr-computation-with-slab-table | 16773 | 866 | 1657 | 6619 | 16836 | 17081 | 23700 |
+| price-list-2col-dense-right-aligned | 16215 | 933 | 5561 | 7262 | 16836 | 15231 | 21472 |
+| price-list-right-aligned-amounts | 16056 | 1077 | 6128 | 7448 | 16836 | 16187 | 23635 |
+| newsletter-3col-header-footer | 16847 | 19944 | 533 | 587 | 16836 | 16633 | 17220 |
+| newspaper-2col-fullwidth-headline | 16389 | 12863 | 0 | 0 | 16836 | 16674 | 16674 |
+| eq-matrix-05 | 8447 | 4560 | 3904 | 3904 | 16836 | 8324 (ABANDONED) | 12228 |
+| script-devanagari-heavy-08 | 12791 | 2717 | 0 | 1729 | 16836 | — no rewrite | — |
+| 401_trifold_brochure | 6233 | 2074 | 585 | 835 | 11904 | — no rewrite | — |
+| 59_landscape p2 | 11138 | 1458 | 808 | 1134 | 11904 | 11310 | 12444 |
+
+Four facts the table settles, each of which a previous arm assumed differently:
+
+1. **The rewrite lands under budget and Google still breaks the page.** 300_prescription_rx is written
+   at 16664 of 16836 — 172 twips (8.6 pt, one line) of slack — and Google answers with two pages. So
+   the auto construct's own sum is **not** the height Google lays; it is short by at least one line.
+   `-Dp2w.autoEm=1.18` (the measured Google line box, against the default 1.15) moves that page's sum
+   16664 → **16605**, i.e. the *wrong way*, by 59 twips: the constant is consumed as `pitch − box`, so
+   raising it makes the model's own sum smaller. **The constant is not the lever it looks like.**
+2. **The unpaid cell growth is discarded when the box term is zero.** `autoScopeTw` is
+   `boxTw > 0 ? boxTw + max(0, cellGrow − gave) : 0`, and the debug line proves it: 300_prescription
+   prints `AUTOSCOPE box=0 cellGrow=1535 total=0`. Nine of the thirteen `+1` documents print
+   `total=0` with a non-zero `cellGrow`. Widening that gate is worth measuring — but note fact 3.
+3. **The gaps are already exhausted, so widening the gate pays nothing on most of them.**
+   300_prescription: `FOOTERGAP grow=1535 gave=0`. 330_cad: `grow=1640 gave=0`. price-list-2col:
+   `gave=1088`, then `AUTOSCOPE total=6241` and no `AUTOSCOPE-PAY` line at all — the last gap had
+   nothing left to give. A wider scope that pays out of the same exhausted gap changes no page count.
+4. **Two of the sixteen are not this mechanism at all.** `script-devanagari-heavy-08` (pinned = 0, no
+   rewrite) and `401_trifold_brochure` (written 6233 of a 11904 budget — half a page — and Google
+   makes two) cannot be reached by any page-fit arithmetic; 401's surplus is the Google-side artefact
+   already recorded in `401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md`.
+
+## What the next run should do, in order
+
+1. **Repeatability first** (§2): render `041122-Account_Opening_Form` three times in one slot. If the
+   count moves, the three big forms are an instrument defect and no arm can be measured on them.
+2. **Then the thirteen `+1`s, one at a time, with the debt this table gives** — 300 (1535 owed, 172
+   slack), 363 (1035 owed, 371 slack), 330 (1640 owed, 158 slack). Each is one line short; the lever
+   that closes one will be visible in `AUTOSCOPE-PAY`/`SHAVE` output, and none of the three has a gap
+   left to pay with, so the lever must **reduce the charge**, not shave a gap.
+3. **Do not re-run** the atLeast arm (refuted, 81 worse), the auto cell box (costs 300 its LO page) or
+   the `autoEm` constant (measured above, wrong direction).

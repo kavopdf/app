@@ -2288,7 +2288,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2347,10 +2347,15 @@
     "outcome": "reverted",
     "reason": "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-0",
     "total": null
+   },
+   {
+    "at": "2026-12-14 04:43",
+    "outcome": "reverted",
+    "reason": "autoEm arm: built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. This document's judged sum moved 16465 -> 16406 - 59 twips "
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T18:01Z",
+  "last_attempt": "2026-12-13T23:13Z",
   "last_engine": "cb833d054",
   "last_moved": 2,
   "last_moved_from": "proxy",
