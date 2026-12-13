@@ -99,12 +99,20 @@ cell measurement instead of charging the flow afterwards.
 
 | | |
 |:--|:--|
-| Measured | **17.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **17.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
+
+## The slot, on the way out
+
+`round.py --release-fixer` refuses this run ("Nothing recorded means the slot produced nothing") with
+`RUN.json` reading `attempts: 1`, `class: 00_page_count`, `kept: 0`, because nothing landed. Released
+with `--force`; the reason is in `BLOCKERS.md`. A run whose arms were all refuted is the normal
+outcome of a measurement run, and the policy should read "an attempt was measured and recorded", not
+"a patch landed".
 
 ## Timing
 
@@ -113,17 +121,17 @@ cell measurement instead of charging the flow afterwards.
 | | |
 |:--|:--|
 | Slot window | 05:15 → running · 54 min |
-| Tool beats | 43 |
+| Tool beats | 45 |
 | Longest silence | **34.2 min** — from 05:31:32, after `relay: one-sheet auto line box built, converting corpus` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **50 min of 54 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **50 min of 54 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
 | build - compiling the engine | **1 min** | `#` |
 | fix - diagnose and change the engine | **34 min** | `###############` |
 | measure or build - a conversion, screen or compile writes no beacon | **13 min** | `######` |

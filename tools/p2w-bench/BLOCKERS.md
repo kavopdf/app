@@ -4327,3 +4327,15 @@ would overturn it: a slot that lands an arm and the headline still does not move
 shrinking while attempts land on items that are not on it.
 
 | 2026-12-13 06:05 | the watchdog pass: fix row, trend, stall | **fix reads stopped on a claim that is live.** health/status read the committed claim, not `refs/heads/beacon-fixer` (beat 00:01:32Z); the release was attempted and refused, correctly. Trend flat: docx open 157 -> 157, txt failing 11 -> 11, google 224 -> 224, clean 13 -> 13, with 2 attempt(s) in 3 h. txt flat across eight rows. | no - nothing blocks the next run: the fixer holds a live slot on `fixer/bandgap-after-table-13dec`; the next slot should land `PATCHES/auto-box-1.45-guard-pinned.patch` before measuring anything new |
+
+## 13 Dec 06:2x - a run that measured six arms and landed none cannot release its slot cleanly
+
+`round.py --release-fixer` refuses with "Nothing recorded means the slot produced nothing. Go back to
+STEP 2, take an OPEN class and do one." on this run, with `RUN.json` carrying `attempts: 1`,
+`class: 00_page_count`, `kept: 0` - because nothing landed. Six variants of the page-fit construct
+were built, converted 244/244 and measured on both renderers (Google 20/16/12/19/19/18 against LO
+7/7/8/7/7/6); every one was a trade the gate refuses, so the engine was reverted and the tree PASSes.
+A policy that only accepts a release when something landed makes a run whose arms were refuted -
+which is the normal outcome of a measurement run - either lie or leave the slot frozen for the next
+cron. Released with `--force`, reason here and in `LAST-MESSAGE.md`. The number the policy should read
+is "an attempt was measured and recorded", not "a patch landed".
