@@ -277,3 +277,42 @@ run's work, in this order: (a) `401_trifold_brochure`'s blank sheet, (b) the `ca
 **The instrument for all of it now exists and costs one render per document**: `gpage.py` leaves the
 Google PDF on disk, and the four numbers above (page 1's bottom, its line count, the surplus pages'
 line count, and the source's own geometry) separate the mechanisms without an engine build.
+
+## 8. `401_trifold_brochure`: the blank sheet is 23 EMPTY anchored boxes off the paper — located, not landed
+
+This is the cleanest single refusal in the set and the next run should take it first.
+
+**The measurement.** From the Google-rendered PDF (`/scratch/work/gpage-h14f-401_trifold_brochure.pdf`):
+page 1 ends its text at y = 348.9 of 595.3 (it is landscape), and **page 2 carries zero text lines**.
+The docx's own `document.xml` then gives the cause:
+
+    26 <wp:anchor> boxes
+    23 of them at <wp:positionV><wp:posOffset> beyond 7 560 309 EMU  (595.3 pt, the sheet height)
+       the largest at 10 404 134 EMU = 819 pt on a 595.3 pt page
+     0 of those 23 carry a character - <a:t> is absent from every one
+
+The source page is `Rect(0, 0, 841.9, 595.3)` and cannot show a box at y = 819. So the surplus sheet is
+those boxes: Google gives an anchored box that sits below the paper a page of its own, and LibreOffice
+clips it (which is why the LibreOffice page count is right and Google's is not).
+
+**The fix, and where it is not.** The rule is the vertical analogue of the horizontal clamp that
+already exists at `DocxWriter.java:7691` ("THE BOX HAS TO LAND ON THE PAPER"), with one difference that
+matters: **drop, do not clamp** - these are the brochure's filled colour panels, and clamping a filled
+box onto the sheet paints over the page. A box that is entirely off the paper and carries no text can
+be dropped without losing anything visible, which is exactly what the horizontal clamp's own comment
+establishes ("123 characters the .docx carried and the page never drew").
+
+**Tried in this slot and it did not fire.** The guard was added to `anchorShape` (`:7649`/`:7664`) and
+then to `shapeRun` (`:4647`): `if (s.topPt >= ctx.pageHeightPt || s.topPt + s.hPt <= 0f) return;`.
+Built twice, converted 401 twice, and the drop fired **0 times** while all 23 offsets were still in the
+output - so the boxes are written by a third path. The candidates, all of which write
+`<wp:positionV relativeFrom="page">`:
+
+    :4287  anchoredPicture(...)   offY = p.topPt
+    :4659  shapeRun(...)          offY = s.topPt      <- patched, did not fire
+    :7691  anchorShape(...)       offY = offYpt       <- patched, did not fire
+
+The next run should print `offY` at each of the three emitters for this one document (one build, one
+conversion, no render) and put the guard where the number actually comes from. Then one Drive render
+answers whether 401 becomes one page. Its LibreOffice page count is already correct, so the only leg at
+risk is Google's, and the boxes carry no ink on the source page.

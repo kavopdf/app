@@ -377,10 +377,6 @@
  "notes": [
   {
    "at": "04:25",
-   "text": "agent deployed: page-count:341_shipping_manifest / LO-trHeight-probe - LibreOffice side of the trHeight probe: does hRule=exact clip a row declared bel"
-  },
-  {
-   "at": "04:25",
    "text": "agent deployed: page-count:300_prescription_rx / page-fit-1-18em-spec - Read DocxWriter's page-fit model and produce a line-numbered spec for charging G"
   },
   {
@@ -614,6 +610,10 @@
   {
    "at": "04:58",
    "text": "attempt 40 on 00_page_count -> reverted"
+  },
+  {
+   "at": "05:01",
+   "text": "attempt 41 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
