@@ -17089,3 +17089,4 @@
 {"t": 1797177735.8080409, "ist": "21:32:15", "ev": "beat", "d": "relay: rowband clamp built; converting corpus"}
 {"t": 1797177745.2192338, "ist": "21:32:25", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797177767.6573098, "ist": "21:32:47", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797177777.9376714, "ist": "21:32:57", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
