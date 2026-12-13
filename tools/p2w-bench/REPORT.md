@@ -56,22 +56,11 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> Four documents stopped being Google page-count refusals; 13 documents are clean. Nothing else moved
-> because STAGE A admits only [page-count] rows, and of the 20 refusals this arm could reach only the
-> ones whose foot band is placed by a gap after the page's last table AND whose table growth is real.
-> The other 16 split by mechanism as PIN 5, EXTRA 3, RESID 2, SQZ 2, NONE 2, BAND 2. A second, wider
-> form of the same arm moved 17 documents and made 375_attendance_register worse on the LibreOffice leg
-> (2.03 -> 2.40 share@5) for a page Google already renders at its source count, so it was dropped; the
-> pinned-ratio scope is what replaced it. The LibreOffice pixel cost on 320 (0.00 -> 5.04) and 341
-> (4.35 -> 5.80) is the renderer disagreement the arm trades into and is recorded rather than hidden.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **29 min ago** |
+| Measured | **32 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |

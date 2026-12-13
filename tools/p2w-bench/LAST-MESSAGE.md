@@ -1,5 +1,11 @@
 **13 Dec 2026 · slot 05:15 → 06:22 IST · 1h 07m**
 
+> That window is `report.py`'s run record and it is the PREVIOUS slot's. This run held the slot from
+> 06:13 IST to 08:12 IST and its claim record was discarded by a `reset --hard` at 02:37 UTC, so the
+> pipeline cannot see it; the last section says what happened. Every number below is either read
+> from a tool in this run or copied verbatim from `report.py`'s tables.
+
+
 **STAGE A. Refusals are not zero on either renderer, so nothing else ran. This run lowered no refusal count - it measured the patch in hand on the full corpus, both renderers, and refuted it.**
 
 The two numbers that decide the stage, read at 08:11 IST from the tools that own them: **Google
@@ -60,7 +66,7 @@ pushed. **This run's window was 06:13 to 08:12 IST, 1 h 59 m** - and that is why
 which come from `report.py`, describe the 05:15 → 06:22 slot: the run record is the previous slot's,
 because this run's claim record was thrown away with the reset.
 
-## The pipeline's own record, from report.py (slot 05:15 → 06:22 IST · 1h 07m**)
+## The pipeline's own record, from `report.py`
 
 ## Clean count
 
@@ -94,16 +100,41 @@ because this run's claim record was thrown away with the reset.
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `page-count:363_warranty_card` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 06:05 | **reverted** | 0/20 | six variants of the page-fit construct on the 20 Google refusals, measured through gpage.py; one-sheet auto cleared 8 in Google but cost 300 its LO page, and the row-charge variant cost script-devanag |
+| 06:17 | **reverted** | None/None | 13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED. |
+| 06:17 | **reverted** | None/None | 13 Dec fixer STAGE A: same arm. Google 2->1 (source 1). CLEARED. |
+| 06:19 | **kept** | 4/20 | band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56b |
+| 06:20 | **reverted** | None/None | 13 Dec fixer STAGE A: band-gap arm declines - band gap 414 twips against a 6303-twip debt (6.6%). Partial payment refuted by arithmetic on the emitted bytes: 5889 twips would remain, the band still la |
+| 06:20 | **reverted** | None/None | 13 Dec fixer STAGE A: band gap 1898 against a 7448-twip debt (25.5%); partial payment leaves 5550 twips. Refuted without a build. |
+| 06:22 | **reverted** | None/None | 13 Dec fixer STAGE A: measured the surplus sheet through Drive (gpage.py) - it is EMPTY (0 chars, one 0.5pt mark at page top-left) while page 1 text ends at 351 of 596 pt. Probe: removed the trailing |
+| 06:22 | **reverted** | None/None | 13 Dec fixer STAGE A: surplus sheet carries ONE line (73 chars, the exercise line) - a height defect of one line, LO page count already 1. |
+
+## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **29 min ago** |
+| Measured | **32 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
+
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `row--01` | row-height spec: trHeight is written before the cell | 06:08 | - | - |
+| `pageA-04` | row-height spec: trHeight is written before the cell | 06:09 | - | - |
+| `pageB-02` | next-run decision tree with the stop/go line for eac | 06:09 | - | - |
 
 ## Timing
 
@@ -116,6 +147,7 @@ because this run's claim record was thrown away with the reset.
 | Silences over 2 min | 6 |
 | Time with no tool call | **26 min of 67 = 40%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
 
 ### Where the time went
 
