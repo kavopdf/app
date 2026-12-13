@@ -6,11 +6,11 @@
     "agents": [],
     "agents_for_claim": 1797132737.8972514
   },
-  "fixer_doing": "score-slice: scoring, 144 s in",
-  "fixer_doing_since": 1797136646.636054,
+  "fixer_doing": "STAGE A: arm measured and refused; round.py run-clock fix landed and pushed",
+  "fixer_doing_since": 1797136956.7676105,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797136646.6360545,
-  "fixer_started": 1797132737.8972514,
+  "fixer_last_beat": 1797136956.767611,
+  "fixer_started": 1797136886.5075276,
   "history": [
     {
       "at": "2026-12-04 22:08",

@@ -16399,3 +16399,10 @@
 {"t": 1797136874.5711136, "ist": "10:11:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797136877.5225906, "ist": "10:11:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797136882.4828107, "ist": "10:11:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797136886.5074348, "ist": "10:11:26", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797136886.527193, "ist": "10:11:26", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797136886.547363, "ist": "10:11:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797136889.5393527, "ist": "10:11:29", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797136940.1418638, "ist": "10:12:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797136946.0250847, "ist": "10:12:26", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: STAGE A: arm measured and refused; round.py run-clock fix landed"}
+{"t": 1797136956.767407, "ist": "10:12:36", "ev": "beat", "d": "STAGE A: arm measured and refused; round.py run-clock fix landed and pushed"}

@@ -1,11 +1,3 @@
-| 10 Dec 07:58 | baseline | slot FORCED released - see INCIDENTS.md for why |
-| 10 Dec 08:00 | classifier | slot claimed - classifier running |
-| 10 Dec 08:30 | fixer | attempt 01_stamp_rotated_15deg_upright -> lead |
-| 10 Dec 08:33 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 10 Dec 07:54 | fixer | slot claimed - fixer running |
-| 10 Dec 09:50 | classifier | slot claimed - classifier running |
-| 10 Dec 10:51 | classifier | slot claimed - classifier running |
-| 10 Dec 11:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 11:40 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 10 Dec 12:06 | baseline | slot claimed - baseline running |
 | 10 Dec 12:19 | baseline | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +190,11 @@
 | 13 Dec 08:14 | fixer | slot claimed - fixer running |
 | 13 Dec 08:30 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 09:02 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:09 | fixer | slot claimed - fixer running |
+| 13 Dec 10:11 | fixer | attempt 00_page_count -> reverted (4/16 moved) |
