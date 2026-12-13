@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 02:12 → running IST · 58 min**
+**14 Dec 2026 · slot 02:12 → 03:10 IST · 58 min**
 
 
 ## Clean count
@@ -96,12 +96,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:12 → running · 58 min |
+| Slot window | 02:12 → 03:10 · 58 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 21 |
 | Longest silence | **4.4 min** — from 03:04:06, after `fixer: dead claim cleared by a force release - ran 56 min` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **4 min of 5 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **4 min of 6 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -109,8 +109,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `###########` |
-| other - not attributed to a tool | **0 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `############` |
+| other - not attributed to a tool | **0 min** | `##########` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
@@ -128,7 +128,7 @@ The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 237 item(s) you can close - run pending.py and take them in its order before the class below. READ FINDINGS/ATLEAST-IS-THE-CONSTRUCT-GOOGLE-HONOURS-AND-THE-GUARD-IS-THE-READERS-FACE-13DEC-fixer.md FIRST. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. The construct is measured and does not need re-deriving - lineRule=atLeast with the drawn pitch as w:line clears SIX Google page-count refusals with no Google document worse and no LibreOffice page-count move on any of the 19 refused documents. It was refused only because its guard used the embedded font's descriptor instead of the line height the READER lays for the family in w:rFonts (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure that per family, put the table in the guard at DocxWriter.spacing(), and re-run the 19 through gpage.py against a tree-HEAD control built with -Dp2w.lineRule=exact - that control is byte-identical to a clean-tree build and reproduced the store's Google page counts on 16 of 19. Patch: FINDINGS/patches/atleast-line-rule-13DEC-fixer.patch. SECOND: the cached corpus in /scratch/work/p2w/out is the corpus-v1 RELEASE build, not what a clean build of the tree emits (Prakashan document.xml md5 a332e480 vs 036d7312; Google page counts 12/12/13 vs 14/14/19 on the three 9/10-page forms). Decide which build the store must describe before quoting any corpus number, and note that corpus-convert --ensure re-downloads the release rather than compiling, so a stamp matching the tree does NOT mean the bytes do.
+STAGE A is still the only work: Google refused 16, LibreOffice refused 7, Google clean 13 of 244, LibreOffice clean 66 of 228. DO NOT RE-TRY THE atLeast ARM AS A PAGE-WIDE DEFAULT. It was run through the full-corpus ink gate on 13 Dec and refused: 153 of 244 bodies differ from HEAD and rank.py returns REGRESSION 19 documents worse (script-devanagari-heavy-08 1.69 -> 47.62 - the identical number the descriptor-guarded arm produced, so the per-family reader-height table is NOT the missing piece; it is already in that patch and changes nothing). Read FINDINGS/THE-ATLEAST-ARM-MEASURED-ON-THE-INK-GATE-19-WORSE-AND-ITS-PAGE-FIRST-LEAD-IS-DEAD-13DEC-relay.md before touching the class. The mechanism is measured: under lineRule=atLeast LibreOffice puts the baseline the face's descent ABOVE the bottom of its advance, so a box of the drawn pitch advances by the pitch but places the page 6.7 pt high - one offset per page, not per line, so the pitch is right and only the page's first line is wrong. The arm's own page-first lead is dead code (ctx.newPage is cleared 77 lines before the spacing() call that reads it, so it fired on 0 of 153 documents) and its formula is wrong (0.2 x pitch where the quantity to return is 0.4 x naturalEm(face) x size). Both are fixed in FINDINGS/patches/atleast-reader-face-guard-LEAD-FIXED-13DEC-relay.patch (228 lines, applies to a8562a56b, builds) - with them the arm is still 19 worse, so it was not landed. NEXT ATTEMPT, in order: give the construct a page-first signal true on BOTH flow paths (DocxWriter.java:5595 and :6522) and check it on script-devanagari-heavy-08 ALONE - render the arm's .docx and HEAD's and diff every line's y; the first line must land within 0.5 pt - before any corpus build. If that offset does not go to zero, the flow line box is not this class's lever and the work is the row/cell content box. ALSO CLOSED BY MEASUREMENT, do not build it: the 'partial payment' band-gap arm (bus-timetable band gap 414 twips against 4224 owed, price-list-right-aligned 1898 against 6128 - 10% and 31%). CORPUS: python3 tools/p2w-bench/corpus-convert.py --force -j 4 converts all 244 in 1.5 minutes; score-slice.py --budget 240 then rank.py gives the ink verdict. That is a full corpus build plus a verdict in about 6 minutes, and it is how this arm was measured.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
