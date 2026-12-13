@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-13 12:57
+# Fixer report - 2026-12-13 13:55
 
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 12:57 → running IST · 42 min**
+**13 Dec 2026 · slot 13:55 → running IST · 1h 32m**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.3 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries lineA-01, plusA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,19 +36,44 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:04 | **reverted** | None/None | tab-at-drawn-x fragment merge: Google 2->1 pages (CLEARED) but LO share5 25.48->42.20, a document made worse - reverted |
-| 13:17 | **reverted** | None/None | single-sheet cell box with advance>=box guard: LO 1->2 pages (a new LO refusal), 47 auto cell paragraphs vs 13 - reverted |
-| 13:17 | **reverted** | None/None | single-sheet flow-auto (ONE_SHEET_AUTO, cells excluded): Google 2->1 pages CLEARED but LO share5 0.90->87.53 - worse, reverted |
-| 13:38 | **reverted** | None/None | auto line box with the MEASURED latin em (1.20) instead of 1.15: LO share5 25.48->39.65 - still worse, reverted |
-| 13:38 | **reverted** | None/None | auto line box with the MEASURED devanagari em (1.555) instead of 1.15: LO share5 0.90->6.85, better than 87.53 but still a rise - reverted |
+| 15:26 | **reverted** | 0/244 | ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRu |
 
 ## Why nothing moved, in this run's own words
+
+> The class is a PITCH overrun, and this run found the construct that fixes it. The engine writes a flow
+> line as a hairline `w:line` under `lineRule="exact"`. LibreOffice honours exact, so it lays the pitch
+> the page drew. Google does not implement exact: it lays its own natural line height and charges
+> `w:before` on top, so every flow line is about 1.11 em too tall. `lineRule="atLeast"` is the one rule
+> both readers expand to `max(natural, w:line)`, so when the drawn pitch is at least the face's natural
+> height, both lay exactly that pitch.
+>
+> Measured on all 19 refused documents in both renderers, against a tree-HEAD control rendered through
+> the same Drive path: the construct CLEARS SIX Google page-count refusals - 363_warranty_card 2->1,
+> 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1,
+> price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1,
+> script-devanagari-heavy-08 2->1 - with no Google document worse and no LibreOffice page-count move.
+>
+> It cannot land, and the reason is the guard, not the construct. `atLeast` expands to the face wherever
+> the pitch is tighter than the face, and the substitute face is taller than the embedded one. This run's
+> guard asked the PDF's own font descriptor, `(ascent - descent)/1000`, which reads about 1.1-1.2 em for
+> Noto Serif Devanagari while the reader lays 1.555 em. So it let the construct through exactly where it
+> costs most: full-corpus rank.py reports 20 documents worse, worst script-devanagari-heavy-08
+> 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, script-telugu-03 3.67 -> 42.70. Two narrower arms were
+> built and refuted first - flow-only lines (041122 12->14, Fillable 12->14, and 363 loses its win) and
+> 1-2 page sources (the same 20 documents worse).
+>
+> The engine is back at HEAD and the gate passes on the tree. What the next run inherits is the one number
+> nobody has measured: the line height LibreOffice and Google lay for the FAMILY written into `w:rFonts`
+> (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure it
+> per family, put that table in the guard, and this construct clears six refusals with nothing worse.
+
+### The run before this one said
 
 > Three arms were built and measured on the refusal class and none of them can land, and the reason is
 > the same each time: this class cannot be bought without a document getting worse somewhere.
@@ -78,11 +103,13 @@
 > constants are corpus-wide, and script-devanagari-heavy-08 says the box is not one number across
 > scripts.
 
+Accounts share 22% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -91,21 +118,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `lineA-01` | Google's real line advance per face - r is 1.555 on  | 13:38 | - | - |
-| `plusA-01` | byte bisection of the 9/10-page forms - the group is | 13:38 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:57 → running · 42 min |
+| Slot window | 13:55 → running · 1h 32m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **19.4 min** — from 13:17:37, after `two auto-line-box attempts recorded and reverted, finding written` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **38 min of 41 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 260 |
+| Longest silence | **27.0 min** — from 13:55:44, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **37 min of 91 = 41%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,15 +137,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `####################` |
-| other - not attributed to a tool | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **8 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 17m** | `###################` |
+| other - not attributed to a tool | **4 min** | `#` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 39 min, found dead, no beat`
-- `attempt 3/5 on page-count:eq-matrix-05 recorded, finding written, engine reverted`
-- `writing the report`
+- `fixer: dead claim cleared by a new claim - ran 40 min, last heartbeat`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 207 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

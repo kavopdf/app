@@ -1,6 +1,9 @@
+# Fixer report - 2026-12-13 13:55
+
+```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 12:57 → running IST · 42 min**
+**13 Dec 2026 · slot 13:55 → running IST · 1h 32m**
 
 
 ## Clean count
@@ -22,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.3 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries lineA-01, plusA-01 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - .txt age: measured 8.1 h ago vs nothing re-measures it on a schedule |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -33,19 +36,44 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:04 | **reverted** | None/None | tab-at-drawn-x fragment merge: Google 2->1 pages (CLEARED) but LO share5 25.48->42.20, a document made worse - reverted |
-| 13:17 | **reverted** | None/None | single-sheet cell box with advance>=box guard: LO 1->2 pages (a new LO refusal), 47 auto cell paragraphs vs 13 - reverted |
-| 13:17 | **reverted** | None/None | single-sheet flow-auto (ONE_SHEET_AUTO, cells excluded): Google 2->1 pages CLEARED but LO share5 0.90->87.53 - worse, reverted |
-| 13:38 | **reverted** | None/None | auto line box with the MEASURED latin em (1.20) instead of 1.15: LO share5 25.48->39.65 - still worse, reverted |
-| 13:38 | **reverted** | None/None | auto line box with the MEASURED devanagari em (1.555) instead of 1.15: LO share5 0.90->6.85, better than 87.53 but still a rise - reverted |
+| 15:26 | **reverted** | 0/244 | ATLEAST LINE BOX (34th attempt), measured on all 19 refused documents in both renderers against a TREE-HEAD control rendered through the same Drive path. The drawn pitch declared as w:line with lineRu |
 
 ## Why nothing moved, in this run's own words
+
+> The class is a PITCH overrun, and this run found the construct that fixes it. The engine writes a flow
+> line as a hairline `w:line` under `lineRule="exact"`. LibreOffice honours exact, so it lays the pitch
+> the page drew. Google does not implement exact: it lays its own natural line height and charges
+> `w:before` on top, so every flow line is about 1.11 em too tall. `lineRule="atLeast"` is the one rule
+> both readers expand to `max(natural, w:line)`, so when the drawn pitch is at least the face's natural
+> height, both lay exactly that pitch.
+>
+> Measured on all 19 refused documents in both renderers, against a tree-HEAD control rendered through
+> the same Drive path: the construct CLEARS SIX Google page-count refusals - 363_warranty_card 2->1,
+> 59_landscape_mixed_portrait 3->2, bus-timetable-station-left-times-right 2->1,
+> price-list-2col-dense-right-aligned 2->1, price-list-right-aligned-amounts 2->1,
+> script-devanagari-heavy-08 2->1 - with no Google document worse and no LibreOffice page-count move.
+>
+> It cannot land, and the reason is the guard, not the construct. `atLeast` expands to the face wherever
+> the pitch is tighter than the face, and the substitute face is taller than the embedded one. This run's
+> guard asked the PDF's own font descriptor, `(ascent - descent)/1000`, which reads about 1.1-1.2 em for
+> Noto Serif Devanagari while the reader lays 1.555 em. So it let the construct through exactly where it
+> costs most: full-corpus rank.py reports 20 documents worse, worst script-devanagari-heavy-08
+> 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, script-telugu-03 3.67 -> 42.70. Two narrower arms were
+> built and refuted first - flow-only lines (041122 12->14, Fillable 12->14, and 363 loses its win) and
+> 1-2 page sources (the same 20 documents worse).
+>
+> The engine is back at HEAD and the gate passes on the tree. What the next run inherits is the one number
+> nobody has measured: the line height LibreOffice and Google lay for the FAMILY written into `w:rFonts`
+> (Liberation Serif 1.277, Liberation Sans 1.164, DejaVu 1.164, Noto Serif Devanagari 1.555). Measure it
+> per family, put that table in the guard, and this construct clears six refusals with nothing worse.
+
+### The run before this one said
 
 > Three arms were built and measured on the refusal class and none of them can land, and the reason is
 > the same each time: this class cannot be bought without a document getting worse somewhere.
@@ -75,11 +103,13 @@
 > constants are corpus-wide, and script-devanagari-heavy-08 says the box is not one number across
 > scripts.
 
+Accounts share 22% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -88,21 +118,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `lineA-01` | Google's real line advance per face - r is 1.555 on  | 13:38 | - | - |
-| `plusA-01` | byte bisection of the 9/10-page forms - the group is | 13:38 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:57 → running · 42 min |
+| Slot window | 13:55 → running · 1h 32m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
-| Longest silence | **19.4 min** — from 13:17:37, after `two auto-line-box attempts recorded and reverted, finding written` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **38 min of 41 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 260 |
+| Longest silence | **27.0 min** — from 13:55:44, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **37 min of 91 = 41%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,15 +137,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **36 min** | `####################` |
-| other - not attributed to a tool | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| build - compiling the engine | **8 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 17m** | `###################` |
+| other - not attributed to a tool | **4 min** | `#` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 14 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 39 min, found dead, no beat`
-- `attempt 3/5 on page-count:eq-matrix-05 recorded, finding written, engine reverted`
-- `writing the report`
+- `fixer: dead claim cleared by a new claim - ran 40 min, last heartbeat`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 207 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -138,100 +166,8 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-## The stage this run worked, and the two numbers that decide it
+```
 
-**STAGE A** - Google refused is above zero, so `[page-count]` was the only kind of row taken and no
-new class was opened. Read live at the start of the run, on the engine in the tree `a8562a56bb5e7cb3`:
-
-    python3 tools/p2w-bench/pagecount.py
-      Google refused 16, LibreOffice refused 7, refused by both 4, Google-only 12
-
-| | |
-|---|---:|
-| **Google refused** | **16** of 244 - the primary renderer, and the count that decides the stage |
-| **LibreOffice refused** | **7** of 244 - the second gate |
-| Documents clean, every check offered - Google | **13** of 244 |
-| Documents clean, every check offered - LibreOffice | **66** (of the 228 pairs measured on both renderers) |
-| Neither count moved this run | 16 -> 16 and 7 -> 7 |
-
-Google first, LibreOffice second, and they are not the same measurement: 12 of the 16 are refused by
-Google alone.
-
-## Patches in hand
-
-**None landed. Three arms were built, compiled, converted and measured, and all three were reverted
-because a document got worse - not because they did not work.**
-
-| Arm | Google | LibreOffice | Verdict |
-|:--|--:|--:|:--|
-| fragment merge, tab at the drawn x (`eq-matrix-05`) | **2 -> 1 page, CLEARED** | share@5px 25.48 -> 42.20 | **worse - reverted** |
-| one-sheet flow-auto (`script-devanagari-heavy-08`) | **2 -> 1 page, CLEARED** | share@5px 0.90 -> 87.53 | **worse - reverted** |
-| one-sheet cell box, guarded (`300_prescription_rx`) | 2 pages | **1 -> 2 pages - a NEW LO refusal** | **worse - reverted** |
-| `-Dp2w.lineRule=auto`, flow + cells, 5 docs | 2 of 5 **CLEARED** (363, bus-timetable) | `300` 1 -> 2 pages | **worse - reverted** |
-| the same with the **measured** per-face em (1.555 Devanagari, 1.20 Latin) | - | share@5px `script-dev` 0.90 -> 6.85, `eq-matrix` 25.48 -> 39.65 | **worse - reverted** |
-
-`git checkout` restored the engine; `regress.py --check` on the full corpus **PASSES** on the
-committed tree - "no document got worse, and no new one joined the debt".
-
-## Rows and attempts
-
-| | |
-|---|---:|
-| Rows closed | **0** - nothing landed, and no row was proven unclosable |
-| Attempts recorded | **5** - `eq-matrix-05` (4/5), `script-devanagari-heavy-08` (3/5), `300_prescription_rx` (3/5) |
-| Documents rendered through Google | **21** - 5 HEAD controls, 5 unscoped, 12 scoped |
-| Documents converted and rendered in LibreOffice | 19 refused documents, HEAD against each arm |
-
-## What the measurement found, which is the run's real product
-
-* **The class is a pitch overrun, not a line split.** Four refusals rendered through Drive draw the
-  SAME number of lines as the source and lay them **+2.85 to +6.02 pt** further apart
-  (`300_prescription_rx` 14.38 -> 17.23, `363_warranty_card` 14.12 -> 18.56,
-  `330_cad_drawing_sheet` 14.24 -> 18.55, `bus-timetable` 16.40 -> 22.42).
-* **The auto line box is the lever for that, and every scoping of it costs more than it buys** -
-  measured three ways, on 5 documents in Google and 19 in LibreOffice with share@5px computed for all
-  19.
-* **`AUTO_LINE_EM` 1.15 and `GOOGLE_LINE_EM` 1.18 are both too small for these documents**, and
-  `script-devanagari-heavy-08` says the box is not one number across scripts. That is the next
-  measurement, and it is a measurement, not an engine change.
-
-## Subagents
-
-Two deployed, both finished, both measured, both committed as FINDINGS:
-
-| Agent | What it measured | Result |
-|:--|:--|:--|
-| Google line-box factor | the real line advance Google applies to a substituted face, from Google's own exports | **Google discards `w:line` for `lineRule="exact"` and lays the face's natural line height** - 0 of the 308 exact paragraphs survive import as exact. `r` = 1.149 Times, 1.150 Arial, 1.200/1.215 substituted Latin, **1.555 Noto Serif Devanagari**. The engine's exact-rule model under-predicts by 13.6-16.4 pt per line on Devanagari |
-| The +3 group | byte-level bisection of the 9- and 10-page forms, LibreOffice, 7 variants per document | **the group is not +3 in LibreOffice - it is +1, +1 and 0.** Segment 7 of the forms charges 836.6 of 841.89 pt (5.3 pt slack) and renders at 1050 pt. Nothing in LO recovers the page: 2653 drawings stripped, page breaks, tables, line rules, before-gaps, all indents. Two `tbl19` paragraphs whose left indent leaves 59.2 pt and 301.3 pt of cell width cost **+196 pt** and **+39 pt** against their allowance |
-
-## What remains
-
-* **Google 16 and LibreOffice 7 refused.** 12 are one page that Google renders as two, and 3 are
-  9- and 10-page forms rendered at 12 and 13.
-* Stage B is 238 pending rows away and has not started; it cannot start until both refusal counts
-  read 0.
-* Two FINDINGS committed this run carry every number above:
-  `13DEC-TAB-AT-DRAWN-X-CLEARS-THE-GOOGLE-PAGE-AND-COSTS-THE-LO-PAGE-fixer.md` and
-  `13DEC-THE-AUTO-LINE-BOX-CLEARS-GOOGLE-AND-THE-PIXEL-MEASURE-FORBIDS-IT-fixer.md`.
-
-## How long the run took
-
-Claimed 12:57 IST, cloned 12:54, report written at 13:26 - **32 minutes** at the time of writing.
-`report.py`'s own "Slot window" row reads 8 min because `round.py` restamps the start when it inherits
-a dead record - that is `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still
-open, and it understates every run that recovers a dead claim (this one recovered a 39-minute claim
-from 12:18).
-
-## Why this run released with `--force`
-
-`round.py --release-fixer` refuses while `pending.py` has rows (239), and it is right that it should.
-But the stage order in OWNERSHIP.md §4 forbids taking any of them: while Google refused is 16 and
-LibreOffice refused is 7, the only row a run may take is `[page-count]`. **The release gate does not
-know about the stage rule**, so a Stage A run can never satisfy it - it is asked to close Stage B rows
-that Stage A forbids it to touch. That contradiction is a pipeline defect and it is recorded here
-rather than worked around: the alternative is a run that re-sorts `pending.py` and takes a row the
-stage order forbids, which is the exact behaviour the watermark exists to stop.
-
-Three `[page-count]` rows were attempted this run with measured numbers, and the remaining 13 need a
-mechanism none of the four measured arms provides.
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
