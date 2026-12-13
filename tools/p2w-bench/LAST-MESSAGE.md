@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 16:22 → running IST · 37 min**
+**13 Dec 2026 · slot 16:22 → running IST · 44 min**
 
 ## Stage and the two numbers that decide it
 
@@ -26,9 +26,9 @@ All 244 Google records and all 244 LibreOffice records sit on the engine in the 
 
 | | |
 |---|---|
-| Arms built and measured | **3** |
+| Arms built and measured | **4** |
 | Landed on the engine | **0** |
-| Reverted | **3** - the first with its diff kept at `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch` |
+| Reverted | **4** - the first with its diff kept at `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch` |
 | Rows closed | **0** - `page-count:300_prescription_rx` is exhausted at 5 of 5 attempts and still OPEN; `newsletter-3col-header-footer` is at 3 of 5 |
 
 The arm made the band's placement gap pay the model's own Google overrun
@@ -73,6 +73,12 @@ through Drive: 300_rx 2, bus-timetable 2, newsletter 2, price-list-right 2, Prak
 lead is written down: the trailing-zero read is a real defect and the LO payoff on three documents
 is the largest this class has produced.
 
+**Attempt 4** - a foot-band guard on `shaveLastGap` (pay only a gap whose paragraph lands at 0.90 of
+the sheet), to keep attempt 3's fix away from `80_gstin`. **0 of 244 documents change**, and it also
+blocks the four wins the landed 13 Dec arm rests on: `spacingTw()` over the page prefix is the
+writer's own flow sum, and that sum cannot see a table's real row height, so no paying gap ever reads
+as landing in the band. A position test computed from a sum that is wrong about position cannot work.
+
 ## Two sub-agents, and a number they got wrong
 
 Both ran inside the first ten minutes, on separate clones: A censused the 16 refused documents at the
@@ -99,7 +105,7 @@ two sub-agents recorded in HANDOFF.json:
 * `FINDINGS/THE-OVERRUN-IS-EXACT-ON-ONE-PAGE-AND-COSTS-FOUR-ON-THE-REST-13DEC-relay.md`
 * `PATCHES/13DEC-BAND-GAP-PAYS-THE-GOOGLE-OVERRUN-REFUTED.patch`
 * `ATTEMPTS.json` - `page-count:300_prescription_rx` attempts 4 and 5 (row now exhausted at 5 of 5)
-  and `page-count:newsletter-3col-header-footer` attempt 3, all `reverted`, each with its reason
+  and `page-count:newsletter-3col-header-footer` attempts 3 and 4, all `reverted`, each with its reason
 * `BLOCKERS.md` - the dead claim and this run's numbers
 
 `regress.py --check` **PASS** - no document worse in either format, and the table matches this engine.
@@ -108,7 +114,7 @@ two sub-agents recorded in HANDOFF.json:
 
 | | |
 |:--|:--|
-| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -119,12 +125,12 @@ two sub-agents recorded in HANDOFF.json:
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 37 min |
+| Slot window | 16:22 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 58 |
 | Longest silence | **25.8 min** — from 16:23:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **31 min of 35 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **37 min of 42 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,8 +138,8 @@ two sub-agents recorded in HANDOFF.json:
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **31 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| fix - diagnose and change the engine | **35 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 
 ## What remains

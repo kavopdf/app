@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 16:22 → running IST · 37 min**
+**13 Dec 2026 · slot 16:22 → running IST · 44 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.7 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries pageA-05, pageB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 9.8 h ago vs nothing re-measures it on a schedule; subagents: 2 deployed vs no FINDINGS filename carries pageA-05, pageB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -45,6 +45,7 @@
 | 16:49 | **reverted** | None/None | band gap pays the model's Google overrun (googleTw-budget): 300_prescription_rx 2->1 page in Google (sweep: clears at exactly 1917 tw, the model's own overrun), but 4 other changed documents get worse |
 | 16:57 | **reverted** | None/None | shaveBandGap pays the first top-level gap after the last table that can HOLD the debt instead of the first one it meets (a Heading3's 168-twip gap defeated it on 300_prescription_rx). 2 of 244 change |
 | 16:57 | **reverted** | None/None | shaveLastGap takes the last w:before that holds something, not the last one in the string (a trailing 0 made it return 0 on 300_prescription_rx, which is exhausted at 5 attempts - this is the same mec |
+| 17:04 | **reverted** | None/None | same chain as the previous attempt, recorded on this row because 300_prescription_rx is exhausted at 5 of 5. shaveLastGap guarded by a foot-band test (spacingTw(prefix) + gap >= 0.90 of the sheet): 0 |
 
 ## Why nothing moved, in this run's own words
 
@@ -54,7 +55,7 @@
 
 | | |
 |:--|:--|
-| Measured | **9.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **9.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -72,12 +73,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 37 min |
+| Slot window | 16:22 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 43 |
+| Tool beats | 58 |
 | Longest silence | **25.8 min** — from 16:23:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **31 min of 35 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **37 min of 42 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -85,8 +86,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **31 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| fix - diagnose and change the engine | **35 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
