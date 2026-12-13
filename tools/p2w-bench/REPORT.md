@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**13 Dec 2026 · slot 16:22 → running IST · 44 min**
+**13 Dec 2026 · slot 16:22 → 17:07 IST · 45 min**
 
 
 ## Clean count
@@ -73,12 +73,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 16:22 → running · 44 min |
+| Slot window | 16:22 → 17:07 · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 58 |
+| Tool beats | 63 |
 | Longest silence | **25.8 min** — from 16:23:09, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **37 min of 42 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **40 min of 45 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -86,7 +86,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | fix - diagnose and change the engine | **35 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round

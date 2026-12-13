@@ -198,3 +198,4 @@
 | 13 Dec 16:57 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 13 Dec 16:57 | fixer | attempt page-count:newsletter-3col-header-footer -> reverted |
 | 13 Dec 17:04 | fixer | attempt page-count:newsletter-3col-header-footer -> reverted |
+| 13 Dec 17:07 | fixer | slot FORCED released - see INCIDENTS.md for why |
