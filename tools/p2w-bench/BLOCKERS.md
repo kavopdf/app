@@ -4403,3 +4403,11 @@ a person. Both fixer crons - `:50` and the `:10` relay, one owner, one slot - we
 neither was deleted or recreated by this pass.
 
 | 2026-12-13 09:05 | the watchdog pass: five stages, the trend, the stall | **nothing stopped**: measure-google 244 of 244 (2.8 h), matrix 244 of 244 (2.5 h), classify superseded (2.2 h), fix moving 8 attempt(s) in 3 h (1.4 h), txt 233 clean / 11 failing (1.8 h); phase `fix`; the fixer slot claimed 03:32:17Z and beaconing, so no release was due. Trend 157 -> 158 docx open, 11 -> 11 txt failing, 224 -> 228 google measured, 13 -> 13 clean. | no - nothing blocks the next run. No cron was recreated, because this watchdog has no `cron` tool. The next fixer slot takes `[page-count]`; the next baseline run checks whether the one column that moved worse is the arm that landed today. |
+
+## 13 Dec 14:11 IST - the :50 slot was recovered, not stolen (relay)
+
+The :50 run claimed at 08:25:18Z and did nothing: no beacon beat (beacon-fixer last beat 08:06:58Z,
+from the run that released at 08:09:49Z), no commit, no timeline line for 46 minutes. `round.py
+--claim-fixer` said "busy - last activity 43 min ago" at 09:08Z and took the slot at 09:11:44Z, when
+the claim passed CLAIM_STALE_MIN=45. round.py archived it as a dead claim (started 12:57, ran 40
+min, no beat). Nothing was released by force; the tool's own staleness rule did it.
