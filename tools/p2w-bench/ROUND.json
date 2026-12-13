@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797177012.7891383
   },
-  "fixer_doing": "relay: building engine + corpus",
-  "fixer_doing_since": 1797177673.3973622,
+  "fixer_doing": "relay: rowband clamp built; converting corpus",
+  "fixer_doing_since": 1797177735.808332,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797177673.397363,
+  "fixer_last_beat": 1797177735.8083324,
   "fixer_started": 1797177012.7891383,
   "history": [
     {
