@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:55",
-   "text": "attempt 22 on 00_page_count -> kept (1/244 moved)"
-  },
-  {
    "at": "17:21",
    "text": "attempt 24 on 00_page_count -> reverted"
   },
@@ -610,6 +606,10 @@
   {
    "at": "22:16",
    "text": "agent deployed: 00_page_count / verify the lineRule=atLeast patch with a reader-line-height guard - partial"
+  },
+  {
+   "at": "01:09",
+   "text": "attempt 36 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
