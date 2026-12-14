@@ -3,14 +3,27 @@
   "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "08:36",
+        "claim": 1797215330.218243,
+        "result": "Read FINDINGS for the page-count class: 14 proven mechanisms, 21 refuted, 9 untried arms, and named the single next change",
+        "role": "Research",
+        "title": "Page-count findings synthesis"
+      },
+      {
+        "at": "08:36",
+        "claim": 1797215330.218243,
+        "result": "Refuted the 14 Dec per-line-growth claim with the repo's own numbers (0.5 pt deltas vs a 2.40 pt pixel threshold) and proposed the first-run-vs-tallest-face guard defect",
+        "role": "Research",
+        "title": "Audit of the atLeast per-line conclusion"
+      }
+    ],
     "agents_for_claim": 1797215330.218243
   },
-  "fixer_doing": "corpus-slice: 20 of 201 converted",
-  "fixer_doing_since": 1797216600.859866,
   "fixer_engine_at_claim": "cb833d054",
   "fixer_last_beat": 1797216600.8598661,
-  "fixer_started": 1797215330.218243,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
