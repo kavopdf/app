@@ -20203,3 +20203,4 @@
 {"t": 1797276368.0300708, "ist": "00:56:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797276371.3210547, "ist": "00:56:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797276637.826371, "ist": "01:00:37", "ev": "beat", "d": "STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD"}
+{"t": 1797276734.8959143, "ist": "01:02:14", "ev": "beat", "d": "STAGE A: testing a cheaper Google page-count instrument (local upload, no GitHub release)"}

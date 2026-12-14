@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797276338.013344
   },
-  "fixer_doing": "STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD",
-  "fixer_doing_since": 1797276637.826601,
+  "fixer_doing": "STAGE A: testing a cheaper Google page-count instrument (local upload, no GitHub release)",
+  "fixer_doing_since": 1797276734.8961618,
   "fixer_engine_at_claim": "474c56497",
-  "fixer_last_beat": 1797276637.8266015,
+  "fixer_last_beat": 1797276734.8961623,
   "fixer_started": 1797276338.013344,
   "history": [
     {
