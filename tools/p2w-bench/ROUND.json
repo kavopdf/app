@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797276338.013344
   },
-  "fixer_doing": "corpus-slice: 60 of 244 converted",
-  "fixer_doing_since": 1797276860.2652967,
+  "fixer_doing": "arm built (4697bf80); converting corpus on 1 CPU",
+  "fixer_doing_since": 1797277138.3406992,
   "fixer_engine_at_claim": "474c56497",
-  "fixer_last_beat": 1797276860.2652972,
+  "fixer_last_beat": 1797277138.3407,
   "fixer_started": 1797276338.013344,
   "history": [
     {

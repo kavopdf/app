@@ -20210,3 +20210,4 @@
 {"t": 1797276840.012786, "ist": "01:04:00", "ev": "beat", "d": "corpus-slice: 40 of 244 converted"}
 {"t": 1797276850.4850104, "ist": "01:04:10", "ev": "beat", "d": "corpus-slice: 50 of 244 converted"}
 {"t": 1797276860.265227, "ist": "01:04:20", "ev": "beat", "d": "corpus-slice: 60 of 244 converted"}
+{"t": 1797277138.339289, "ist": "01:08:58", "ev": "beat", "d": "arm built (4697bf80); converting corpus on 1 CPU"}
