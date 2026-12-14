@@ -1,4 +1,3 @@
-| 11 Dec 21:17 | fixer | slot claimed - fixer running |
 | 11 Dec 22:29 | fixer | attempt 00_page_count -> kept (3/? moved) |
 | 11 Dec 22:55 | fixer | slot claimed - fixer running |
 | 11 Dec 23:36 | fixer | attempt page-count:320_balance_sheet_statutory -> reverted |
@@ -199,3 +198,4 @@
 | 14 Dec 19:43 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> lead (1/? moved) |
 | 14 Dec 19:43 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> lead (1/? moved) |
 | 14 Dec 20:09 | fixer | slot FORCED released - no reason given |
+| 14 Dec 20:16 | fixer | slot claimed - fixer running |

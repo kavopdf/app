@@ -1,16 +1,13 @@
 {
- "agents": [
-  "pagemodel-undercharge-01",
-  "pageharness-fidelity-01"
- ],
- "attempts": 9,
- "class": "page-count:Prakashan_Print_Fidelity_Handbook",
- "docs_improved": 0,
- "ended": "20:09",
- "ended_ts": 1797259186.3567715,
+ "started_ts": 1797259593.999732,
+ "started": "20:16",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "18:59",
- "started_ts": 1797254951.6244106
+ "needs_human": 0
 }
