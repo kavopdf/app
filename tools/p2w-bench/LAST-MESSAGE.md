@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 18:59 → running IST · 1h 08m**
+**14 Dec 2026 · slot 18:59 → running IST · 1h 09m**
 
 
 ## Clean count
@@ -126,6 +126,33 @@
 > narrowed to the paragraphs whose pitch can hold the box (`before + line >= AUTO_LINE_EM * size`) -
 > the only case where LibreOffice is provably untouched.
 >
+> 4. The narrowing this run proposed for arm 3 was tried in the same slot and refuted in the same slot:
+> the pitch test takes the blast radius from 122 documents to 121, and the model's own Google excess
+> does not separate the documents the arm helps from the documents it costs (electricity-bill 1279,
+> Google correct; bus-timetable 1299, refused). The only signal that separates them is a Google
+> render, which a writer cannot have.
+>
+>
+> # Why nothing moved, in this run's own words
+>
+> Both refusal counts were above zero, so `[page-count]` was the only row kind and Stage A was the only
+> work. Three arms were carried to a built engine and a full conversion each, and each was refuted or
+> blocked by a measurement rather than by an opinion.
+>
+> 1. The exact anchor-line term changes 10 of 244 documents and none of them is refused; on its own
+> proof document the term is 248 twips against 5671 twips of model slack, so it cannot move a page
+> count.
+> 2. The foot-part transform in the tree is not the remaining mechanism: 13 of the 15 refused documents
+> never reach the guard that decides, and the one that fires is refused for a different reason.
+> 3. The cell box on a page the rewrite already chose is the right mechanism - it closes 5 of the 15
+> refusals through Drive - and it is not landable, because on the whole corpus the same bytes cost
+> the LibreOffice leg: `rank.py` printed `do not commit - the table got worse`, `price-list-right
+> -aligned-amounts 2.08 -> 15.46` among seven rows.
+>
+> So the trade is real and measured, and the run refused to make it. The next arm is that same change
+> narrowed to the paragraphs whose pitch can hold the box (`before + line >= AUTO_LINE_EM * size`) -
+> the only case where LibreOffice is provably untouched.
+>
 >
 > Stage A, both refusal counts above zero, so `[page-count]` was the only row kind and the `atLeast`
 > lead was the only open lead on it - the 07:55 run closed with that one instruction and nothing else.
@@ -158,6 +185,8 @@
 > Accounts share 11% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 50% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 59% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 59% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -176,14 +205,14 @@ Accounts share 59% of their significant words - **the same blocker, named twice*
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `pagemodel-undercharge-01` | why does the writer judge 401_trifold_brochure at 62 | 20:07 | - | not recorded |
-| `pageharness-fidelity-01` | what makes ConvertOne and corpus-convert.py produce  | 20:07 | - | not recorded |
+| `pagemodel-undercharge-01` | why does the writer judge 401_trifold_brochure at 62 | 20:07 | 20:07 | not recorded |
+| `pageharness-fidelity-01` | what makes ConvertOne and corpus-convert.py produce  | 20:07 | 20:07 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:59 → running · 1h 08m |
+| Slot window | 18:59 → running · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 234 |
 | Longest silence | **23.4 min** — from 19:43:58, after `classrow.py: refreshing the class file` |
@@ -199,7 +228,7 @@ Accounts share 59% of their significant words - **the same blocker, named twice*
 | setup - claim, housekeeping, reading the gate | **8 min** | `###` |
 | build - compiling the engine | **5 min** | `##` |
 | fix - diagnose and change the engine | **16 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#########` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
 | other - not attributed to a tool | **3 min** | `#` |
 
@@ -226,3 +255,60 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
+## Stage, refusals, and what is in hand
+
+**STAGE A.** Google refused **15** of 244 and LibreOffice refused **6** of 244 - both above zero, so
+`[page-count]` was the only row and no new class was opened. Google is primary: 13 of 244 pass every
+check offered; LibreOffice: 66 pairs pass every check offered, on the documents that carry both
+renderers' numbers.
+
+**Patches landed: none.** Three are in hand, all measured, all in `PATCHES/`:
+
+* `14DEC-AUTO-CELL-ON-REWRITE-CLOSES-5-REFUSALS-COSTS-7-LO.patch` - the per-page rewrite re-lays a
+  page's flow paragraphs and leaves every table cell at `lineRule="exact"`, which Google does not
+  implement; on a page whose content IS a table that is the whole page. Laid in the auto construct on
+  pages the rewrite already chose, it closes **5 of the 15 refusals** through Drive:
+  `bus-timetable-station-left-times-right` 35/42 refused 1→2 becomes **41/42 PASS**,
+  `price-list-2col-dense-right-aligned` **40/42 PASS**, `363_warranty_card` **39/42 PASS**,
+  `59_landscape_mixed_portrait` 3→2 **40/42 PASS**, `price-list-right-aligned-amounts` **39/42 PASS**;
+  `Prakashan_Print_Fidelity_Handbook` 13→11 and `Account_Opening_Form_Fillable_filled` 12→11 lose a
+  sheet without clearing. Not landed: the whole-corpus LibreOffice leg refuses it - `rank.py` printed
+  `do not commit - the table got worse`, `price-list-right-aligned-amounts 2.08 -> 15.46`,
+  `electricity-bill 28.83 -> 44.26`, `mobile-bill 29.56 -> 44.44`, `mutual-fund-statement 19.50 -> 34.17`,
+  `property-tax-receipt 32.49 -> 44.40`, `invoice-line-items-qty-rate-amount 11.52 -> 23.44`,
+  `64_newspaper_uneven_columns_ad_boxes 5.67 -> 17.57`.
+* `14DEC-AUTO-CELL-PITCH-NARROWED-121-OF-244-NO-SEPARATION.patch` - the narrowing, tried and refuted
+  in this slot: it takes the blast radius from 122 documents to **121**, and the model's Google excess
+  does not separate the winners from the losers (`electricity-bill` 1279, Google correct;
+  `bus-timetable` 1299, refused). No engine-side number separates them, so the arm cannot be scoped by
+  the writer at all.
+* `14DEC-ANCHOR-LINE-TERM-…patch` - changes 10 of 244 and none of them is refused; inert here.
+
+## The two agents, and what they settled
+
+* `pagemodel-undercharge-01` answered why the writer judges `401_trifold_brochure` at 6233 tw of a
+  11904 tw sheet while Google calls the sheet full: the missing **5673 twips are a full-sheet
+  page-relative anchored panel** (a filled rectangle 0,0 → 280.6,595.4 pt, `wp:extent cy` = 11906
+  twips) that the model never charges because it is placed, not flowed. The arm is `anchorFloorTw` -
+  charge `max(0, anchorBottomTw - writtenTw)` in the page test, 0 on any page without page-relative
+  anchors. `FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md`.
+* `pageharness-fidelity-01` refuted this run's own guess that the 6-document `ConvertOne` /
+  `corpus-convert.py` difference is a JVM state leak: with the harnesses doing the same work the two
+  agree on 244 of 244, and the difference is `corpus-convert.py:712` calling `_merge_carriers()` plus
+  `ConvertAll.java:152` calling `ReadingOrder.apply`. The merge is measured elsewhere to change a
+  Google page count, and the shipped app takes the `ConvertOne` path - so the corpus `.docx` the store
+  measures is the merged document and the phone writes an unmerged one. Corrected in the anchor
+  finding, written up in `FINDINGS/CONVERTALL-STATE-LEAK-6-DOCUMENTS-14DEC-agent.md`.
+
+## What remains, and the next arm
+
+15 Google refusals and 6 LibreOffice refusals; 234 pending rows, 54 blocking. The next arm should not
+re-measure the cell box - it is a trade with no in-engine scope. It should implement `anchorFloorTw`
+for `401_trifold_brochure` and the pages like it, which is now specified to file and line.
+
+## How long the run took
+
+Claimed 18:59 IST, released 20:12 IST - 73 minutes.

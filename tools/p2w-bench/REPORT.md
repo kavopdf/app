@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 18:59 → running IST · 1h 08m**
+**14 Dec 2026 · slot 18:59 → running IST · 1h 09m**
 
 
 ## Clean count
@@ -129,6 +129,33 @@
 > narrowed to the paragraphs whose pitch can hold the box (`before + line >= AUTO_LINE_EM * size`) -
 > the only case where LibreOffice is provably untouched.
 >
+> 4. The narrowing this run proposed for arm 3 was tried in the same slot and refuted in the same slot:
+> the pitch test takes the blast radius from 122 documents to 121, and the model's own Google excess
+> does not separate the documents the arm helps from the documents it costs (electricity-bill 1279,
+> Google correct; bus-timetable 1299, refused). The only signal that separates them is a Google
+> render, which a writer cannot have.
+>
+>
+> # Why nothing moved, in this run's own words
+>
+> Both refusal counts were above zero, so `[page-count]` was the only row kind and Stage A was the only
+> work. Three arms were carried to a built engine and a full conversion each, and each was refuted or
+> blocked by a measurement rather than by an opinion.
+>
+> 1. The exact anchor-line term changes 10 of 244 documents and none of them is refused; on its own
+> proof document the term is 248 twips against 5671 twips of model slack, so it cannot move a page
+> count.
+> 2. The foot-part transform in the tree is not the remaining mechanism: 13 of the 15 refused documents
+> never reach the guard that decides, and the one that fires is refused for a different reason.
+> 3. The cell box on a page the rewrite already chose is the right mechanism - it closes 5 of the 15
+> refusals through Drive - and it is not landable, because on the whole corpus the same bytes cost
+> the LibreOffice leg: `rank.py` printed `do not commit - the table got worse`, `price-list-right
+> -aligned-amounts 2.08 -> 15.46` among seven rows.
+>
+> So the trade is real and measured, and the run refused to make it. The next arm is that same change
+> narrowed to the paragraphs whose pitch can hold the box (`before + line >= AUTO_LINE_EM * size`) -
+> the only case where LibreOffice is provably untouched.
+>
 >
 > Stage A, both refusal counts above zero, so `[page-count]` was the only row kind and the `atLeast`
 > lead was the only open lead on it - the 07:55 run closed with that one instruction and nothing else.
@@ -161,6 +188,8 @@
 > Accounts share 11% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 50% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 59% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 Accounts share 59% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
@@ -179,14 +208,14 @@ Accounts share 59% of their significant words - **the same blocker, named twice*
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `pagemodel-undercharge-01` | why does the writer judge 401_trifold_brochure at 62 | 20:07 | - | not recorded |
-| `pageharness-fidelity-01` | what makes ConvertOne and corpus-convert.py produce  | 20:07 | - | not recorded |
+| `pagemodel-undercharge-01` | why does the writer judge 401_trifold_brochure at 62 | 20:07 | 20:07 | not recorded |
+| `pageharness-fidelity-01` | what makes ConvertOne and corpus-convert.py produce  | 20:07 | 20:07 | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 18:59 → running · 1h 08m |
+| Slot window | 18:59 → running · 1h 09m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 234 |
 | Longest silence | **23.4 min** — from 19:43:58, after `classrow.py: refreshing the class file` |
@@ -202,7 +231,7 @@ Accounts share 59% of their significant words - **the same blocker, named twice*
 | setup - claim, housekeeping, reading the gate | **8 min** | `###` |
 | build - compiling the engine | **5 min** | `##` |
 | fix - diagnose and change the engine | **16 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **27 min** | `#########` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
 | other - not attributed to a tool | **3 min** | `#` |
 

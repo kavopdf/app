@@ -1683,6 +1683,13 @@ def subagents():
                 # written, so 30 of 62 agent records carried identical values and every one of them
                 # reported "0 min" - for agents whose findings were real. A zero now says the
                 # recording cannot measure it, which is the truth, instead of claiming the agent was idle.
+                # THE LANDING TIME IS A FACT EVEN WHEN THE DURATION IS NOT MEASURABLE. `land_s`
+                # used to be set only in the branch that could compute a duration, so an agent
+                # deployed and landed in the same minute - which is every agent this pipeline
+                # records, because handoff.py writes both stamps in one call - printed "-" in the
+                # Landed column while its finding sat in the repository. Measured 14 Dec: two agents
+                # landed, both findings committed, both rows said Landed "-".
+                land_s = d1.strftime("%H:%M")
                 if _secs <= 0:
                     # A LANDING BEFORE THE DEPLOY IS NOT A DURATION, IT IS TWO CLOCKS. Older records
                     # carry deployed_at from ist() and landed_at from time.strftime (UTC), so the
