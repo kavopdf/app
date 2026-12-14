@@ -1309,7 +1309,16 @@ def _attempts_this_run():
     return n
 
 
-def release(name, force=False):
+def _argval(argv, flag):
+    """The value after `flag` in argv, or "" when absent."""
+    try:
+        i = argv.index(flag)
+        return argv[i + 1] if i + 1 < len(argv) else ""
+    except (ValueError, IndexError):
+        return ""
+
+
+def release(name, force=False, reason=""):
     """Release a slot, and for the fixer, refuse to waste it.
 
     THE COMMIT GATE COMES FIRST, AND IT IS NOT BYPASSED BY --force. No commit may land, for the
@@ -1816,8 +1825,16 @@ def release(name, force=False):
         try:
             log = os.path.join(HERE, "RUN-LOG.md")
             with open(log, "a", encoding="utf-8") as f:
-                f.write("| %s | %s | slot FORCED released - see INCIDENTS.md for why |\n"
-                        % (ist("%d %b %H:%M"), name))
+                # THE REASON, NOT A POINTER TO ONE. This line said "see INCIDENTS.md for why"
+                # and NOTHING ever wrote a forced release into INCIDENTS.md: measured 14 Dec, six
+                # forced releases in RUN-LOG.md that day and not one entry in INCIDENTS.md, whose
+                # last line was from an earlier day. So the only record of why a run gave up its
+                # slot pointed at an empty page, and every later question about idle slots was
+                # unanswerable. A record that cannot say why is worse than no record, because it
+                # reads as if the reason were known and merely filed elsewhere.
+                _why = (reason or "").strip() or "no reason given"
+                f.write("| %s | %s | slot FORCED released - %s |\n"
+                        % (ist("%d %b %H:%M"), name, _why.replace("|", "/")[:200]))
         except Exception:
             pass
         print("%s released (forced)" % name)
@@ -2093,7 +2110,7 @@ def main(argv):
         return record_agent(argv)
 
     if "--release-fixer" in argv:
-        return release("fixer", force="--force" in argv)
+        return release("fixer", force="--force" in argv, reason=_argval(argv, "--reason"))
 
     # Written out rather than generated, so the flag is greppable in the source.
     # A tool that checks the interface reference against the code cannot see a
@@ -2108,7 +2125,7 @@ def main(argv):
         # passed it - so the escape it promised did not exist. Measured 08 Dec: with 11 genuine
         # .txt failures, `superseded` is unreachable by construction (health.py requires
         # `not failing`), so every baseline release was refused and the slot was held.
-        return release("baseline", force="--force" in argv)
+        return release("baseline", force="--force" in argv, reason=_argval(argv, "--reason"))
 
     if "--claim-classifier" in argv:
         return claim("classifier")
