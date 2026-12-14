@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "15:28",
-   "text": "attempt 1 on page-count:newsletter-3col-header-footer -> reverted"
-  },
-  {
    "at": "16:49",
    "text": "attempt 4 on page-count:300_prescription_rx -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "19:17",
    "text": "attempt 3 on page-count:330_cad_drawing_sheet -> reverted"
+  },
+  {
+   "at": "19:42",
+   "text": "attempt 2 on page-count:price-list-2col-dense-right-aligned -> lead"
   }
  ],
  "plan": "",
