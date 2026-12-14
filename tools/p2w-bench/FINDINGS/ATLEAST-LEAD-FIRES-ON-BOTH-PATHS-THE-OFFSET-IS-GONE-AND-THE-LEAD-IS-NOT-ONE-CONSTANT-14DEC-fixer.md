@@ -183,3 +183,34 @@ script-devanagari-heavy-08, first five lines, LibreOffice, y in points
 Reverting the two lines restores the 13 Dec offset exactly. The fix is load-bearing and the
 mechanism in §5 of the 13 Dec finding was right. The engine was then restored to
 `a8562a56bb5e7cb3`, rebuilt, and `corpus-convert.py --ensure` confirms the corpus is warm on it.
+
+## 11. The lead table alone will NOT make this arm land — read this before spending a slot on it
+
+§7 names the per-family descent table as the next attempt. **It is necessary and it is not
+sufficient**, and the measurements already in this write-up say so:
+
+```
+document                            lead was already right?   HEAD -> arm
+script-devanagari-heavy-08          YES  (-0.10 pt offset)     1.69 -> 5.58   worse +3.89
+script-telugu-03                    YES (Indic, 0.4 em)        3.67 -> 4.56   worse +0.89
+script-bengali-02                   YES (Indic, 0.4 em)        2.84 -> 3.19   worse +0.35
+script-malayalam-06                 YES (Indic, 0.4 em)        5.29 -> 8.53   worse +3.24
+gst-invoice-horizontal-rules-only   NO  (3x too big)           0.38 -> 30.40  worse +30.02
+```
+
+Four of the five are Indic faces where the lead is **already correct to a tenth of a point** and the
+document still loses ink. Fixing the constant removes `gst-invoice`'s 30.02 and leaves `+3.89`, `+0.89`,
+`+0.35` and `+3.24` standing — still a refusal, because one document worse is a refusal.
+
+So the residual is not the lead. It is the construct: `lineRule="atLeast"` lays
+`max(face's natural box, w:line)`, and on these pages some lines are declared at a pitch slightly
+below the face's natural box, so the reader grows them. The lead cannot pay that because the lead is a
+per-page offset and this is a per-line growth.
+
+**The order is therefore: fix the lead table FIRST (it is four documents and eight renders), then
+measure whether what is left is per-line growth — and if it is, this construct is finished for this
+class, because the per-line growth is the same trade `autoEm=1.45` lost on (R3, 197 of 243 LibreOffice
+documents deepened).**
+
+That is a diagnosis, not a refusal to try: the lead table is cheap, it removes the largest single
+regression, and it is the only way to see the residual cleanly.
