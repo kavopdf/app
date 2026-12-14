@@ -19922,3 +19922,4 @@
 {"t": 1797271063.783696, "ist": "23:27:43", "ev": "beat", "d": "relay: read refusal map, evaluating the per-face line-height axis"}
 {"t": 1797271311.903379, "ist": "23:31:51", "ev": "beat", "d": "relay: landed the two-gate report fix; now making the Google render attributable to its bytes"}
 {"t": 1797271410.175455, "ist": "23:33:30", "ev": "beat", "d": "relay: two tooling fixes landed; attempting the page-count class"}
+{"t": 1797271439.4147127, "ist": "23:33:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
