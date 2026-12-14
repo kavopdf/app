@@ -18280,3 +18280,10 @@
 {"t": 1797221539.9071898, "ist": "09:42:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797221542.9219425, "ist": "09:42:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797221615.1493633, "ist": "09:43:35", "ev": "beat", "d": "landed the autoSlack arm: Google 16->15, LO 7->6; committing stores and finding"}
+{"t": 1797221654.8966768, "ist": "09:44:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221671.6614954, "ist": "09:44:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797221675.5501668, "ist": "09:44:35", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797221688.5428293, "ist": "09:44:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797221688.5687973, "ist": "09:44:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221691.592364, "ist": "09:44:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221699.8101387, "ist": "09:44:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
