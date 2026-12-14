@@ -1,5 +1,5 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: de87a89a3 beacon: fixer beat at 01:09
+commit: 273b5beb2 beacon: fixer beat at 01:09
 date:   2026-12-14T19:39Z
 
   engine fingerprint : 2c57fa45c5b28abe
