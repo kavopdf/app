@@ -5183,3 +5183,7 @@ the tree - 74 of 98 renders "refused" at 2 pages for a 1-page source on 15 Dec. 
 (`b33d41169`): the uploader records every id in `drive-manifest.json` and the reader resolves through
 it, else the newest name match. Anyone reading a Google verdict produced before that commit should
 check the manifest exists for it.
+
+| date | what I was doing | the obstacle | state |
+|---|---|---|---|
+| 2026-12-15 | measuring the page-count arm on the Google leg, all 244 | **Drive blocked for measurement**: the shared staging folder holds several builds per stem under the same name, and `refresh-google.py` resolved `name = '<stem>.docx'` -> `fs[0]`, so the leg returned a file from another build - 74 of 98 renders "refused" at 2 pages for a 1-page source, three of them byte-identical to HEAD. The reader is fixed (`b33d41169`: manifest id first, else newest match) and proved on three documents, but the folder still holds the old duplicates (never delete), so any name-based read stays ambiguous until the manifest exists for a stem. A run cannot afford three full-corpus legs to work around it: each is a release, an upload of 244 assets and 10-15 minutes, and the replacement path (`gpage.py --suffix <unique>`) has to be run per arm. | unresolved in part |
