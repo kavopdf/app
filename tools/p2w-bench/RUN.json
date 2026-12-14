@@ -3,8 +3,8 @@
   "relay15-refusal-map",
   "relay15-pagecount-contradiction"
  ],
- "attempts": 1,
- "class": "",
+ "attempts": 2,
+ "class": "regression:newspaper-2col-fullwidth-headline",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

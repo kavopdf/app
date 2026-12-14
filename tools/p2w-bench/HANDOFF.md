@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:01` agent deployed: page-count / per-line-drift - is the auto box's pitch drift one ratio per document or per line
 - `16:02` attempt 52 on 00_page_count -> reverted (0/15 moved)
 - `16:10` agent deployed: explore / A - audit hand-written numbers that disagree with the tool that owns them
 - `16:10` agent deployed: general / B - rank the next page-count arms from the surplus-page tables
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `20:53` cellWrapLines (:5766) is a measured wrap estimator for cell lines that NO code calls (grep -rn: declaration only, introduced 7c1cd3c65 and never wired), while :9591/:9595 charge a cell one line per EXPLICIT break - a wrapped cell is charged 1 line and laid as 2-3, so rowContentTw/rowGrowTw/cellGrowPinnedTw all under-count and the page is judged shorter than Google draws it. 9 of the 15 Google refusals are table-dense. The arm: lift the greedy count to take (text, size, availTw) instead of a Box (the function reads only b.text/rotated/right/x/size, and the branch at :9449-9599 has no Box in scope) and charge it at :9591/:9595. Read FINDINGS/TWO-DEAD-GATES-IN-THE-PAGE-MODEL-ONE-CLEARS-A-REFUSAL-ONE-MOVES-NOTHING-14DEC-relay.md section 6 first.
 - `22:33` agent deployed: page-count / A - spec the cellWrapLines row-height patch, with risks and call sites
 - `22:37` agent deployed: page-count / A - per-face line height: LO lays 1.15-1.56 em by face, AFM says 0.79-0.93, Google m
+- `23:36` attempt 1 on regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved)
 
 ## Where the rest of the state lives
 
