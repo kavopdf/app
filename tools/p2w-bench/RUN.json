@@ -1,16 +1,11 @@
 {
- "agents": [
-  "2-vs-1 overflow cause",
-  "page-count attempt inventory"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "11:48",
- "ended_ts": 1797229120.6516454,
+ "started_ts": 1797229581.8349004,
+ "started": "11:56",
+ "window_for_claim": 1797229581.8349004,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "10:59",
- "started_ts": 1797226178.1017568
+ "agents": [],
+ "docs_improved": 0
 }
