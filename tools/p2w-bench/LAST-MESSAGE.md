@@ -5,55 +5,43 @@
 
 ## Stage
 
-**STAGE A**, and it is the only work: the two refusal counts that decide it are
+**Stage A.** Both refusal counts read live at 08:47Z: **Google refused 15** of 244 (page count),
+**LibreOffice refused 6** of 244 (page count). So the only row this run could take was `[page-count]`,
+and no new class was started.
 
-| | refused (page count) |
-|---|---:|
-| **Google (primary)** | **15** |
-| **LibreOffice (secondary)** | **6** |
+The slot was dead on arrival: `fixer_started` 08:25:27Z against `fixer_last_beat` 08:16:12Z - the beat
+predated the claim by nine minutes, so the run that took the slot had beaten zero times since taking
+it, and `refs/heads/beacon-fixer` had not moved either. Watched at 08:47, 08:52, 08:56 and released at
+45.1 min, the tool's own `CLAIM_STALE_MIN["fixer"] = 45`, then claimed. Reason and timestamps are in
+`BLOCKERS.md`.
 
-Both above zero, so `[page-count]` is the only row kind and no new class was taken.
+## Patches in hand
 
-This run claimed at 13:55 IST and released at 16:35 IST - 2 h 40 m. The header clock above reads
-1 h 08 m because `round.py` restamps the start when it inherits a record; that understatement is
-`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` still live, and it is why the
-duration here is written from the claim and the release rather than from the header.
+**One arm, built, measured on both renderers, not landed.** `DocxWriter.spacing()`, auto branch: the
+floor case writes the solved advance (`beforeTw + lineTw`, twips) into `w:line`, which
+`w:lineRule="auto"` reads as 240ths of a line, so the floor did nothing. The arm declares the floored
+box `exact` and leaves the non-floored box `auto`. Arm engine `3207f5861e337b23`, 244 of 244
+converted, **77 of 244 `document.xml` changed**.
 
-### The two clean counts, side by side
+LibreOffice, the six refused documents: **6 -> 2 refusals**. `78_mixed_english_devanagari_line` 2 ->
+page count matches, `legal-indian-court-03` 3 -> matches and **42/42, every check**,
+`script-tamil-01` 2 -> matches, `newspaper-2col-fullwidth-headline` 2 -> matches; `041122` and
+`Fillable` still 10. Six documents, not a corpus count - the other 238 were not re-rendered.
 
-| | Google | LibreOffice |
-|---|---:|---:|
-| pass every check offered | **13** (229 paired documents, corpus 244) | **66** (same 229 pairs) |
-| refused (page count) | 15 (corpus 244) | 6 (corpus 244) |
+Google through Drive on 6 of the 15 refused, unique names, copies deleted: `newspaper-2col-fullwidth-headline`
+**2 -> 1, cleared**; `Prakashan_Print_Fidelity_Handbook` 19 -> 13, still refused; four unchanged; none
+worse. Nine of the fifteen and 62 of the 77 changed documents were not reached, so `regress.py --check`
+refuses the commit and the engine is back at HEAD.
 
-Google is the number that matters and it is unchanged at 13 this run. LibreOffice is quoted only
-beside it, never alone.
+**The cost that keeps every arm unlanded, measured:** six documents in one 300 s call at
+`gpage.py --jobs 5` is ~50 s a document, so a 77-document leg is ~64 minutes and the 244-document leg
+`OWNERSHIP.md` 4b demands is ~3.4 hours - longer than any slot this pipeline has had.
 
-### Patches in hand, and which one landed
+## What remains
 
-| patch | state | why |
-|---|---|---|
-| one-sheet **flow-only** auto line box (`ONE_SHEET_AUTO`, `autoCellBoxes()` untouched) | **REFUTED, not landed** | full corpus, 244 converted / 243 scored: **41 documents worse**, 56 better, 146 unchanged |
-| `round.py --heartbeat` beacon push | **LANDED** (`e8f2df6f3`) | the beacon never left the sandbox; fetch-before-force verified in this run |
-
-The arm's cost, worst rows: `script-devanagari-heavy-08` 1.69 -> 93.31, `script-bengali-02` 2.84 ->
-88.91, `newsletter-3col-header-footer` 6.31 -> 89.77, `76_devanagari_table` 12.47 -> 63.28,
-`gst-invoice-horizontal-rules-only` 0.38 -> 30.84. Two independent checks put it on the construct and
-not on a guard: five variants built by an isolated agent (construct alone on unmodified HEAD
-reproduces the arm to 0.28), and a sweep of `-Dp2w.autoEm` on the worst document - 93.31 / 67.05 /
-24.60 / 63.88 / 95.27 at 1.15 / 1.30 / 1.45 / 1.60 / 1.75, not monotone, bottoming at 1.45 and still
-fifteen times HEAD's 1.69. A per-face ratio table is therefore not the next arm either.
-
-Google was **not** measured on this arm: the LibreOffice leg refused it before the Drive round trips,
-and a Google number taken on a build that fails the first gate would be a number nobody can use.
-
-### What remains
-
-- 15 Google refusals and 6 LibreOffice refusals before Stage A can end, then the pending list (232 rows).
-- The page-count class needs a construct whose line box follows the face per line. The document-wide
-  constant and the per-document scope are both closed by measurement
-  (`FINDINGS/THE-FLOW-ONLY-AUTO-BOX-COSTS-41-DOCUMENTS-ON-THE-LO-LEG-14DEC-fixer.md`).
-- The beacon now reaches origin, so the next run's claim can be seen to be alive.
+14 Google refusals and 2 LibreOffice refusals on the decisive set, then 233 pending rows. The arm
+needs only the measurement it does not have: the full-corpus LibreOffice leg (`--lo-stale`, local, no
+Drive) and the Google page count on the 77 changed documents. Nothing about it needs rediscovering.
 
 ## Clean count
 
@@ -75,7 +63,7 @@ and a Google number taken on a build that fails the first gate would be a number
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (52 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (166 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -91,9 +79,14 @@ and a Google number taken on a build that fails the first gate would be a number
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 14:41 | **reverted** | 1/15 | FLOORED BOX DECLARED EXACT (spacing(), auto branch: the floor case writes beforeTw+lineTw - twips - into w:line, which lineRule=auto reads as 240ths of a line; declared exact when floored, auto unchanged above the floor). Arm engine 3207f5861e337b23, 244 of 244 converted, 77 of 244 document.xml chan |
 | 14:45 | **reverted** | 0/243 | ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every fl |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved
 >
@@ -124,9 +117,8 @@ and a Google number taken on a build that fails the first gate would be a number
 > The 15 Google refusals stand, and the class now needs a construct whose line box follows the face,
 > not a constant. That is a smaller question than it was this morning, because two of the three
 > candidate routes are now closed by measurement rather than by opinion.
-
-### The run before this one said
-
+>
+>
 >
 >
 > # Why nothing moved
@@ -305,14 +297,14 @@ and a Google number taken on a build that fails the first gate would be a number
 > Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 21% of their significant words - a different account (the cut is 50%).
-
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.5 h ago** |
+| Measured | **4.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -371,3 +363,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
