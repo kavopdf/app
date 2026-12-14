@@ -19653,3 +19653,15 @@
 {"t": 1797257620.256955, "ist": "19:43:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797257623.2601297, "ist": "19:43:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797257626.2478209, "ist": "19:43:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797257634.9937537, "ist": "19:43:54", "ev": "attempt", "d": "page-count:Prakashan_Print_Fidelity_Handbook -> lead"}
+{"t": 1797257635.0182455, "ist": "19:43:55", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797257635.0384676, "ist": "19:43:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797257638.1000793, "ist": "19:43:58", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797257655.3273277, "ist": "19:44:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797257659.270089, "ist": "19:44:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797257686.1100912, "ist": "19:44:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797257689.9925516, "ist": "19:44:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797257691.7428932, "ist": "19:44:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797257695.6406562, "ist": "19:44:55", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797257697.9868705, "ist": "19:44:57", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797257701.94824, "ist": "19:45:01", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

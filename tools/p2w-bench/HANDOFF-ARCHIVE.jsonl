@@ -1297,3 +1297,12 @@
 {"_list": "agents", "_entry": {"id": "explA-03", "class": "explore", "angle": "A", "question": "which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with a discriminator and the cheapest probe for each", "expected": "09:15", "deployed": "10:39", "status": "landed", "finding": "none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill", "deployed_at": "2026-12-13T10:39", "landed_at": "2026-12-14T16:10"}}
 {"_list": "notes", "_entry": {"at": "12:42", "text": "attempt 1 on page-count:330_cad_drawing_sheet -> reverted (0/1 moved)"}}
 {"_list": "agents", "_entry": {"id": "geneB-01", "class": "general-purpose", "angle": "B", "question": "a verified patch to round.py so a run's clock is its own claim and a dead claim is closed and named", "expected": "09:15", "deployed": "10:39", "status": "running", "finding": "", "deployed_at": "2026-12-13T10:39"}}
+{"_list": "notes", "_entry": {"at": "12:45", "text": "attempt 3 on page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved)"}}
+{"_list": "notes", "_entry": {"at": "13:38", "text": "agent deployed: line-box / A - Google's real line advance per face - r is 1.555 on Devanagari, and Google disca"}}
+{"_list": "notes", "_entry": {"at": "13:38", "text": "agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in"}}
+{"_list": "notes", "_entry": {"at": "15:28", "text": "attempt 1 on page-count:newsletter-3col-header-footer -> reverted"}}
+{"_list": "notes", "_entry": {"at": "16:49", "text": "attempt 4 on page-count:300_prescription_rx -> reverted"}}
+{"_list": "notes", "_entry": {"at": "16:50", "text": "agent deployed: page-count:300_prescription_rx / A - byte-level census of all 16 Google-refused documents: what each body carries aft"}}
+{"_list": "notes", "_entry": {"at": "16:50", "text": "agent deployed: page-count:300_prescription_rx / B - Drive render of all 16 refused documents through gpage.py to confirm the page co"}}
+{"_list": "notes", "_entry": {"at": "16:57", "text": "attempt 5 on page-count:300_prescription_rx -> reverted"}}
+{"_list": "notes", "_entry": {"at": "16:57", "text": "attempt 3 on page-count:newsletter-3col-header-footer -> reverted"}}

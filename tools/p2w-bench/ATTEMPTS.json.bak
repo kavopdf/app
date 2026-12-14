@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 52,
+  "attempts": 53,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-13 10:38",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": 0,
-    "moved": 4,
-    "outcome": "reverted",
-    "reason": "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.",
-    "total": 16
-   },
    {
     "at": "2026-12-13 15:26",
     "changed": {
@@ -242,6 +230,30 @@
     "outcome": "reverted",
     "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse, 17 of those refused that were not, 1 cleared; LO 6->2 from the 09:4",
     "total": 15
+   },
+   {
+    "at": "2026-12-14 18:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation San",
+    "total": null
+   },
+   {
+    "at": "2026-12-14 18:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOff",
+    "total": 0
    }
   ],
   "last": null,
@@ -301,12 +313,13 @@
    "kept",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
+  "reason": "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -358,7 +371,8 @@
    "autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Google 2->1 and LibreOffice 2->1, share@5 90.37->6.31, invent5 49.91->4.83, text_recall 97.36->100. Google refused 16->15, LO 7->6. A BROADER version of the same shave was measured first and refused: 29 of 244 changed, 7 pushed through Drive, 1 cleared, and 300_prescription_rx 0.35->4.76 plus 59_landscape 0.01->14.67 displaced for no page.",
    "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r is 1.10-1.29 em centred on 1.17, so GOOGLE_LINE_EM 1.18 is right for a cell and the cellGrowTw/cellGrowPinnedTw row-charge arms charge a debt that does not exist. No engine change: a measurement that kills a family of arms. See FINDINGS/GOOGLE-AND-LO-CHARGE-THE-SAME-CELL-ROW-HEIGHT-SO-THE-ROW-CHARGE-ARMS-CHARGE-NOTHING-14DEC-fixer.md",
    "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot.",
-   "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch"
+   "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
+   "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all"
   ],
   "requeues": 0,
   "reset_at": "2026-12-14T01:50Z",
@@ -1174,6 +1188,14 @@
   "first_seen": null,
   "history": [
    {
+    "at": "07 Dec 01:19",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 2,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   },
+   {
     "at": "2026-12-07 01:14",
     "changed": {
      "files": [],
@@ -1183,14 +1205,6 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_ch",
-    "total": 244
-   },
-   {
-    "at": "07 Dec 01:19",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 2,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 244
    },
    {
@@ -2220,7 +2234,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -2239,20 +2253,34 @@
     "at": "2026-12-14 13:30",
     "outcome": "reverted",
     "reason": "AUTO LINE RULE CLEARS price-list-right-aligned-amounts IN GOOGLE, measured through Drive today (release p2w-auto-14dec, unique names). -Dp2w.lineRule=auto: price-list-right-aligned-amounts renders 1 G"
+   },
+   {
+    "at": "2026-12-14 19:17",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 ",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T08:00Z",
-  "last_engine": "cb833d054",
+  "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
+  "reason": "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715).",
   "reasons": [
-   "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD."
+   "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
+   "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715)."
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -2410,15 +2438,15 @@
     "reason": "autoEm arm: built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. This document's judged sum moved 16465 -> 16406 - 59 twips "
    },
    {
-    "at": "2026-12-14 08:25",
-    "outcome": "reverted",
-    "reason": ""
-   },
-   {
     "at": "2026-12-14 08:12",
     "engine": "a8562a56bb5e7cb3",
     "outcome": "reverted",
     "reason": "atLeast arm with the page-first lead fixed on BOTH flow paths (DocxWriter.java:6497 captured before the reset - the change the 13 Dec finding asked for, never built until now) + the PdfToWord FACE_LINE_EM hunk the saved patch was missing. The 13 Dec criterion is MET: script-devanagari-heavy-08 first-line offset -6.70 -> -0.10 pt in LibreOffice, measured line by line against HEAD. Still REFUSED on the LO ink gate: gst-invoice-horizontal-rules-only 0.38 -> 30.40 (+30.02, the blocker), script-devanagari-heavy-08 1.69 -> 5.58, script-malayalam-06 5.29 -> 8.53, script-telugu-03 3.67 -> 4.56, script-bengali-02 2.84 -> 3.19; only script-kannada-05 improved (8.47 -> 5.97). Root cause measured: the lead 0.4 x naturalEm x size is the descent for Noto (6.70 pt at 11 pt) and 3x too big for Liberation Sans (true D ~1.30 pt at 8.5 pt). Two narrowing arms also refuted the same run: cells-out (5.58 -> 12.10) and fold-top-gap-off (5.58 -> 12.10). Combined patch saved at FINDINGS/patches/atleast-lead-on-both-flow-paths-AND-LATIN-DESCENT-UNSOLVED-14DEC-fixer.patch; write-up FINDINGS/ATLEAST-LEAD-FIRES-ON-BOTH-PATHS-THE-OFFSET-IS-GONE-AND-THE-LEAD-IS-NOT-ONE-CONSTANT-14DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-14 08:25",
+    "outcome": "reverted",
+    "reason": ""
    },
    {
     "at": "2026-12-14 11:42",
@@ -2603,7 +2631,7 @@
   "state": "open"
  },
  "page-count:59_landscape_mixed_portrait": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -2641,23 +2669,37 @@
     "outcome": "reverted",
     "reason": "LAST-PAGE SCOPE ON THE EVEN-SHAVE ARM (44th attempt). The previous attempt this run cleared 59_landscape_mixed_portrait (Google 3 -> 2 = source) but changed 26 of 244 document.xml for it, and I predic",
     "total": 16
+   },
+   {
+    "at": "2026-12-14 19:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page: Google 3 pages -> 2, 40/42, 01_page_count PASS through Drive. LO share@5 0.01 -> 14.67, so the lead is a trade until the floor case is excluded.",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "cb833d054",
+  "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 16,
   "outcomes": [
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "LAST-PAGE SCOPE ON THE EVEN-SHAVE ARM (44th attempt). The previous attempt this run cleared 59_landscape_mixed_portrait (Google 3 -> 2 = source) but changed 26 of 244 document.xml for it, and I predicted the 20 non-refused ones were pages that are NOT the last page. That prediction is WRONG and this attempt is the measurement that says so: gating the shave on pageIdx == lastBodyPage (plus keeping the RTL gate the arm was proven under) changed 21 of 244 - it removed 5 documents, not 20. The reason is in the corpus itself: most of these documents are ONE page, so the last page IS the only page and the property does not discriminate. 21 changed for one cleared page is still the trade OWNERSHIP 5 forbids, so it is reverted and the tree rebuilt to HEAD a8562a56bb5e7cb3, 244 converted on it. THE GENERAL FINDING, and the reason no future run should spend renders on this arm: the documents it moves that do NOT refuse are pages whose model predicts a small Google overflow that Google does not actually have, while the ones that refuse are pages whose model under-predicts a large one. The sign of the model's excess is not a property of the page, so no page-level scope separates them and the arm is a coin flip on the prediction, not a fix.",
+  "reason": "cell box on a rewritten page: Google 3 pages -> 2, 40/42, 01_page_count PASS through Drive. LO share@5 0.01 -> 14.67, so the lead is a trade until the floor case is excluded.",
   "reasons": [
    "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute declaration (script-devanagari 1.69->47.62, kannada 8.47->50.81, telugu 3.67->42.70, bengali 2.84->40.34, malayalam 5.29->34.38), so the reader-face table does not gate the construct. The 6 Google wins it buys cost 81 LibreOffice ink moves; refused.",
    "EVEN-SHAVE SCOPED BY THE DEBT INSTEAD OF THE SCRIPT (43rd attempt). The 13 Dec refusal map names exactly two documents whose surplus sheet is a SHORT TAIL and not a page Google lays taller: 300_prescription_rx (873.9 pt, surplus 31.9) and newsletter-3col-header-footer (899.9, 57.9). The arm that can pay a short tail already exists - shaveEvenly by the page's own Google overrun, capped at EVEN_SHAVE_MAX_TW=1200 tw (60 pt) - and it was gated on carriesRtlText(pg), a property NEITHER of those documents has. This attempt removed that gate, keeping the arm's own three scopes (an excess must exist, it must be over the sheet, and the gaps must cover it in full). Built, converted 244/244 on 1395e95cdb7f8466, and the corpus diff answered before any render: 26 of 244 word/document.xml changed, and NEITHER 300_prescription_rx NOR newsletter-3col-header-footer is among them - the arm does not fire on the two documents it was aimed at. It did change 6 refusals, so they were rendered through Drive (gpage.py, suffix evs1, release p2w-evenshave-14dec-relay): 59_landscape_mixed_portrait 3 -> 2 pages = its source, 041122 12 (was 12), Fillable 12 (was 12), Prakashan 13 (was 13), 330 2 (was 2), price-list-right 2 (was 2). One Google refusal cleared, at the price of 20 non-refused documents' bytes moved for no measured page. That is displacement bought for one page, the trade OWNERSHIP 5 forbids, and the other 20 were not measured in Google so their pixels are unknown. Reverted; tree back at HEAD a8562a56bb5e7cb3 and the corpus reconverted on it.",
-   "LAST-PAGE SCOPE ON THE EVEN-SHAVE ARM (44th attempt). The previous attempt this run cleared 59_landscape_mixed_portrait (Google 3 -> 2 = source) but changed 26 of 244 document.xml for it, and I predicted the 20 non-refused ones were pages that are NOT the last page. That prediction is WRONG and this attempt is the measurement that says so: gating the shave on pageIdx == lastBodyPage (plus keeping the RTL gate the arm was proven under) changed 21 of 244 - it removed 5 documents, not 20. The reason is in the corpus itself: most of these documents are ONE page, so the last page IS the only page and the property does not discriminate. 21 changed for one cleared page is still the trade OWNERSHIP 5 forbids, so it is reverted and the tree rebuilt to HEAD a8562a56bb5e7cb3, 244 converted on it. THE GENERAL FINDING, and the reason no future run should spend renders on this arm: the documents it moves that do NOT refuse are pages whose model predicts a small Google overflow that Google does not actually have, while the ones that refuse are pages whose model under-predicts a large one. The sign of the model's excess is not a property of the page, so no page-level scope separates them and the arm is a coin flip on the prediction, not a fix."
+   "LAST-PAGE SCOPE ON THE EVEN-SHAVE ARM (44th attempt). The previous attempt this run cleared 59_landscape_mixed_portrait (Google 3 -> 2 = source) but changed 26 of 244 document.xml for it, and I predicted the 20 non-refused ones were pages that are NOT the last page. That prediction is WRONG and this attempt is the measurement that says so: gating the shave on pageIdx == lastBodyPage (plus keeping the RTL gate the arm was proven under) changed 21 of 244 - it removed 5 documents, not 20. The reason is in the corpus itself: most of these documents are ONE page, so the last page IS the only page and the property does not discriminate. 21 changed for one cleared page is still the trade OWNERSHIP 5 forbids, so it is reverted and the tree rebuilt to HEAD a8562a56bb5e7cb3, 244 converted on it. THE GENERAL FINDING, and the reason no future run should spend renders on this arm: the documents it moves that do NOT refuse are pages whose model predicts a small Google overflow that Google does not actually have, while the ones that refuse are pages whose model under-predicts a large one. The sign of the model's excess is not a property of the page, so no page-level scope separates them and the arm is a coin flip on the prediction, not a fix.",
+   "cell box on a rewritten page: Google 3 pages -> 2, 40/42, 01_page_count PASS through Drive. LO share@5 0.01 -> 14.67, so the lead is a trade until the floor case is excluded."
   ],
   "requeues": 0,
   "status": "OPEN"
@@ -2679,6 +2721,14 @@
   "first_seen": null,
   "history": [
    {
+    "at": "12 Dec 11:21",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   },
+   {
     "at": "2026-12-12 06:40",
     "changed": {
      "files": [],
@@ -2689,14 +2739,6 @@
     "outcome": "reverted",
     "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not",
     "total": null
-   },
-   {
-    "at": "12 Dec 11:21",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 244
    },
    {
     "at": "2026-12-12 11:23",
@@ -2742,7 +2784,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -2765,20 +2807,34 @@
     "outcome": "reverted",
     "reason": "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one o",
     "total": 2
+   },
+   {
+    "at": "2026-12-14 19:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-11T21:53Z",
-  "last_engine": "cb833d054",
+  "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 2,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
+  "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
   "reasons": [
-   "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress."
+   "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
+   "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47."
   ],
   "state": "open"
  },
@@ -2800,7 +2856,7 @@
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2828,19 +2884,35 @@
     "outcome": "reverted",
     "reason": "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-",
     "total": null
+   },
+   {
+    "at": "2026-12-14 19:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "anchor-line term (-Dp2w.anchorLine=1, PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch): built, converted 244, document.xml changed on 10 documents, none of them refused; this page's ",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-13T17:46Z",
-  "last_engine": "cb833d054",
+  "last_engine": "9414a54dd",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap.",
+  "reason": "anchor-line term (-Dp2w.anchorLine=1, PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch): built, converted 244, document.xml changed on 10 documents, none of them refused; this page's ANCHORLINE=260 tw against an overrun of 622 tw in the model and 1299 tw in Google, and the term did not change its bytes at all. Reverted.",
   "reasons": [
-   "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap."
+   "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap.",
+   "anchor-line term (-Dp2w.anchorLine=1, PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch): built, converted 244, document.xml changed on 10 documents, none of them refused; this page's ANCHORLINE=260 tw against an overrun of 622 tw in the model and 1299 tw in Google, and the term did not change its bytes at all. Reverted."
   ],
-  "state": "open"
+  "skipped_at": "14 Dec 19:16",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
   "attempts": 5,
@@ -2895,6 +2967,35 @@
   "skipped_at": "13 Dec 19:35",
   "state": "skipped",
   "why": "reached 5 attempts without closing (skip.py limit)"
+ },
+ "page-count:itr-computation-with-slab-table": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-14 19:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "9414a54dd",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+  "reasons": [
+   "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 5,
@@ -3114,8 +3215,51 @@
   ],
   "state": "open"
  },
+ "page-count:price-list-2col-dense-right-aligned": {
+  "attempts": 2,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-14 19:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter th",
+    "total": null
+   },
+   {
+    "at": "2026-12-14 19:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "9414a54dd",
+  "outcomes": [
+   "reverted",
+   "lead"
+  ],
+  "reason": "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...).",
+  "reasons": [
+   "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter this document's bytes. Reverted with the arm.",
+   "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...)."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3143,22 +3287,38 @@
     "at": "2026-12-14 13:28",
     "outcome": "reverted",
     "reason": "MODEL CENSUS ACROSS THE OPEN PAGE-COUNT ROWS (-Dp2w.debugFlow, engine ee5a5b45, no change to the tree). The engine's judged slack on page 1 against the sheet budget: price-list-right-aligned-amounts f"
+   },
+   {
+    "at": "2026-12-14 19:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T07:58Z",
-  "last_engine": "5093a3f7c",
+  "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
+  "reason": "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
   "reasons": [
-   "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md"
+   "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
+   "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes."
   ],
-  "state": "open"
+  "skipped_at": "14 Dec 19:42",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:script-devanagari-heavy-08": {
   "attempts": 5,

@@ -1,13 +1,3 @@
-| 11 Dec 15:44 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 11 Dec 15:44 | classifier | slot claimed - classifier running |
-| 11 Dec 16:00 | fixer | slot claimed - fixer running |
-| 11 Dec 17:21 | fixer | attempt 00_page_count -> reverted (0/? moved) |
-| 11 Dec 17:24 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 11 Dec 17:59 | fixer | slot claimed - fixer running |
-| 11 Dec 19:02 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 11 Dec 19:14 | fixer | slot claimed - fixer running |
-| 11 Dec 19:57 | fixer | slot claimed - fixer running |
-| 11 Dec 21:00 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 21:17 | fixer | slot claimed - fixer running |
 | 11 Dec 22:29 | fixer | attempt 00_page_count -> kept (3/? moved) |
 | 11 Dec 22:55 | fixer | slot claimed - fixer running |
@@ -199,3 +189,12 @@
 | 14 Dec 17:54 | fixer | slot claimed - fixer running |
 | 14 Dec 18:08 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 14 Dec 18:59 | fixer | slot claimed - fixer running |
+| 14 Dec 19:16 | fixer | attempt page-count:bus-timetable-station-left-times-right -> reverted (0/? moved) |
+| 14 Dec 19:16 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |
+| 14 Dec 19:17 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
+| 14 Dec 19:42 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> lead (1/? moved) |
+| 14 Dec 19:42 | fixer | attempt page-count:59_landscape_mixed_portrait -> lead (1/? moved) |
+| 14 Dec 19:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (1/? moved) |
+| 14 Dec 19:43 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/? moved) |
+| 14 Dec 19:43 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> lead (1/? moved) |
+| 14 Dec 19:43 | fixer | attempt page-count:Prakashan_Print_Fidelity_Handbook -> lead (1/? moved) |

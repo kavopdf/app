@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:57",
-   "text": "attempt 3 on page-count:newsletter-3col-header-footer -> reverted"
-  },
-  {
    "at": "17:04",
    "text": "attempt 4 on page-count:newsletter-3col-header-footer -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "19:43",
    "text": "attempt 4 on page-count:Account_Opening_Form_Fillable_filled -> lead"
+  },
+  {
+   "at": "19:43",
+   "text": "attempt 3 on page-count:Prakashan_Print_Fidelity_Handbook -> lead"
   }
  ],
  "plan": "",

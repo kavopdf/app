@@ -1,0 +1,64 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..a2f699811 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -264,6 +264,24 @@ public final class DocxWriter {
+     private static boolean autoFlowLines() { return LINE_MODE != 0; }
+     private static boolean autoCellBoxes() { return LINE_MODE == 2; }
+ 
++    /**
++     * Whether a rewritten page lays its TABLE CELLS in the auto construct too.
++     *
++     * <p>The per-page rewrite ({@code ctx.autoPage}) re-lays the page's flow lines in the auto
++     * construct and leaves every cell at {@code lineRule="exact"}. On a page whose content IS a
++     * table that is the whole page: measured 14 Dec on {@code bus-timetable-station-left-times-right},
++     * 166 of the page's 173 paragraphs are cells, the rewrite fires (exact 16159, google 17458,
++     * budget 16836), and the emitted bytes carry 7 auto paragraphs against 166 exact ones - so
++     * Google lays its own box for every cell and the rewrite buys nothing. The page still renders
++     * 2 sheets for 1 (measured through Drive: 01_page_count source=1 render=2).
++     *
++     * <p>SCOPED TO A PAGE THE REWRITE ALREADY CHOSE - a page the exact model says Google overruns.
++     * No page that fits today is touched, and {@code -Dp2w.autoCellOnRewrite=0} restores HEAD's bytes.
++     */
++    private static boolean autoCellOnRewrite(Ctx ctx) {
++        return ctx.autoPage && !"0".equals(System.getProperty("p2w.autoCellOnRewrite", "1"));
++    }
++
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
+         if (!auto) {
+@@ -9455,7 +9473,8 @@ public final class DocxWriter {
+                         stackTw += (q == 0 ? 0 : beforeTw) + boxTw;
+                         int pInset = Float.isNaN(cp.indentPt) ? insetTw
+                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
+-                        cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
++                        cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz,
++                                autoCellBoxes() || autoCellOnRewrite(ctx));
+                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
+                     }
+                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
+@@ -9471,7 +9490,8 @@ public final class DocxWriter {
+                 inner.append("</w:tcPr>")
+                         .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                         .append("<w:snapToGrid w:val=\"0\"/>")
+-                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz, autoCellBoxes(), false));
++                        .append(spacing(cellBeforeTw, cellBoxTw, cellSz,
++                                autoCellBoxes() || autoCellOnRewrite(ctx), false));
+                 if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+                 inner.append("</w:pPr>");
+                 if (!cell.isEmpty()) {
+@@ -9772,11 +9792,12 @@ public final class DocxWriter {
+      * text could carry exactly one of them.
+      */
+     private static void cellParaXml(StringBuilder inner, PdfToWord.Table.CellPara cp,
+-                                    int beforeTw, int boxTw, int insetTw, float cellSz) {
++                                    int beforeTw, int boxTw, int insetTw, float cellSz,
++                                    boolean autoBox) {
+         float sz = cp.size > 0f ? cp.size : cellSz;
+         inner.append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
+                 .append("<w:snapToGrid w:val=\"0\"/>")
+-                .append(spacing(beforeTw, boxTw, sz, autoCellBoxes(), false));
++                .append(spacing(beforeTw, boxTw, sz, autoBox, false));
+         if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
+         inner.append("</w:pPr>");
+         if (!cp.text.isEmpty()) {
