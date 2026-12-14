@@ -1,12 +1,12 @@
 {
  "agents": [],
- "attempts": 2,
+ "attempts": 1,
+ "class": "page-count:300_prescription_rx",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
  "kept": 0,
  "started": "11:56",
  "started_ts": 1797229581.8349004,
- "window_for_claim": 1797229581.8349004,
- "class": "page-count:300_prescription_rx"
+ "window_for_claim": 1797229581.8349004
 }
