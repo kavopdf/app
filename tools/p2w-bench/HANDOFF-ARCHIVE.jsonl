@@ -1285,3 +1285,4 @@
 {"_list": "agents", "_entry": {"id": "pageA-04", "class": "page-count", "angle": "A", "question": "row-height spec: trHeight is written before the cells that decide it; buffer one row", "expected": "06:15", "deployed": "06:09", "status": "running", "finding": "", "deployed_at": "2026-12-13T06:09"}}
 {"_list": "notes", "_entry": {"at": "08:30", "text": "agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-"}}
 {"_list": "agents", "_entry": {"id": "pageB-02", "class": "page-count", "angle": "B", "question": "next-run decision tree with the stop/go line for each cheap measurement", "expected": "06:16", "deployed": "06:09", "status": "running", "finding": "", "deployed_at": "2026-12-13T06:09"}}
+{"_list": "notes", "_entry": {"at": "08:30", "text": "agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t"}}

@@ -373,10 +373,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "08:30",
-   "text": "agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t"
-  },
-  {
    "at": "10:11",
    "text": "attempt 32 on 00_page_count -> reverted (4/16 moved)"
   },
@@ -611,6 +607,10 @@
   {
    "at": "15:01",
    "text": "agent deployed: page-count / per-line-drift - is the auto box's pitch drift one ratio per document or per line"
+  },
+  {
+   "at": "16:02",
+   "text": "attempt 52 on 00_page_count -> reverted (0/15 moved)"
   }
  ],
  "plan": "",

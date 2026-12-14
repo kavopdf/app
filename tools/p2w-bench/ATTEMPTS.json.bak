@@ -2978,7 +2978,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -3040,6 +3040,20 @@
     "outcome": "lead",
     "reason": "the writer's own band placement, measured against Google: it writes the band row at rowTop=169.80 pt and Google's masthead+headline ink ends at 288.0 pt, so a 576.60 pt row starts 118 pt lower than th",
     "total": null
+   },
+   {
+    "at": "2026-12-14 14:41",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "FLOORED BOX DECLARED EXACT - spacing() auto branch floor case wrote w:line in twips under lineRule=auto"
+    },
+    "completed": 15,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "FLOORED BOX DECLARED EXACT (spacing(), auto branch: the floor case writes beforeTw+lineTw - twips - into w:line, which lineRule=auto reads as 240ths of a line; declared exact when floored, auto unchanged above the floor). Arm engine 3207f5861e337b23, 244 of 244 converted, 77 of 244 document.xml changed. LO on the 6 LO-refused: 6 -> 2 refusals (78_mixed 2->match 38/42, legal-indian-court-03 3->match and 42/42 every check, script-tamil-01 2->match 39/47, newspaper-2col 2->match 41/42; 041122 and Fillable still 10). Google through Drive on 6 of the 15 refused: newspaper-2col 2->1 CLEARED, Prakashan 19->13, four unchanged, none worse. NOT LANDED: gate refuses an engine change with both legs blind; full-corpus LO leg and 9 of 15 Google rows unmeasured. Google leg costs ~50 s a document at --jobs 5, so a 77-document leg is ~64 min. FINDINGS/14DEC-FLOORED-BOX-DECLARED-EXACT-CLOSES-4-LO-AND-1-GOOGLE-MEASURED-NOT-LANDED-relay.md",
+    "total": 15
    }
   ],
   "last": null,
@@ -3145,7 +3159,7 @@
   "state": "open"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -3166,10 +3180,36 @@
     "at": "2026-12-14 13:37",
     "outcome": "reverted",
     "reason": "AUTO LINE RULE CLEARS 7 OF THE 15 GOOGLE REFUSALS AND REGRESSES NONE OF THE 13 CLEAN, measured through Drive on all 28 documents (release p2w-autosub-14dec, unique names, -Dp2w.lineRule=auto). CLEARED"
+   },
+   {
+    "at": "2026-12-14 14:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every fl",
+    "total": 243
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-14T08:07Z",
-  "state": "open"
+  "last_engine": "9414a54dd",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 243,
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every flow paragraph of a single-sheet source is written w:line=240 lineRule=auto with the remainder of the pitch in w:before. Built, 244/244 converted, 243/243 scored, compared against the committed clean-HEAD table (which reproduces byte-identically, so it is the control): 41 documents WORSE, 56 better, 146 unchanged. Worst: script-devanagari-heavy-08 1.69->93.31 (+91.62), script-bengali-02 2.84->88.91, newsletter-3col-header-footer 6.31->89.77, script-mixed-indian-07 6.39->79.31, script-kannada-05 8.47->75.49, script-telugu-03 3.67->65.27, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.28, 46_chart_coloured_labels 7.30->44.19, gst-invoice-horizontal-rules-only 0.38->30.84. The 12 Dec claim that flow-only auto costs LibreOffice nothing was measured on 23 documents and does not hold on 244. Mechanism: LibreOffice lays before+line-(AUTO_LINE_EM*size) + its own face line height, so the drift is (r_LO-1.15)*size per line and r_LO is a property of the substitute face - large for complex scripts, which is why the Indic families carry the worst numbers. Google leg NOT measured on this arm; the arm was withdrawn before the Drive round trips because the LibreOffice leg refuses it.",
+  "reasons": [
+   "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every flow paragraph of a single-sheet source is written w:line=240 lineRule=auto with the remainder of the pitch in w:before. Built, 244/244 converted, 243/243 scored, compared against the committed clean-HEAD table (which reproduces byte-identically, so it is the control): 41 documents WORSE, 56 better, 146 unchanged. Worst: script-devanagari-heavy-08 1.69->93.31 (+91.62), script-bengali-02 2.84->88.91, newsletter-3col-header-footer 6.31->89.77, script-mixed-indian-07 6.39->79.31, script-kannada-05 8.47->75.49, script-telugu-03 3.67->65.27, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.28, 46_chart_coloured_labels 7.30->44.19, gst-invoice-horizontal-rules-only 0.38->30.84. The 12 Dec claim that flow-only auto costs LibreOffice nothing was measured on 23 documents and does not hold on 244. Mechanism: LibreOffice lays before+line-(AUTO_LINE_EM*size) + its own face line height, so the drift is (r_LO-1.15)*size per line and r_LO is a property of the substitute face - large for complex scripts, which is why the Indic families carry the worst numbers. Google leg NOT measured on this arm; the arm was withdrawn before the Drive round trips because the LibreOffice leg refuses it."
+  ],
+  "skipped_at": "14 Dec 14:45",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "regression/row-rung-zero-arm": {
   "attempts": 3,

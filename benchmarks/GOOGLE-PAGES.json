@@ -1,0 +1,1234 @@
+{
+ "documents": 244,
+ "engine": "ee5a5b45773ee07f",
+ "google_refused": 15,
+ "instrument": "tools/p2w-bench/gpage-all.py - unique upload name per document, the Drive copy deleted after export, page count read from the exported PDF with PyMuPDF",
+ "measured_at": "2026-12-14T10:12Z-10:27Z",
+ "release": "p2w-head-full-14dec-relay (the 244 .docx this table describes)",
+ "rows": {
+  "01_stamp_rotated_15deg_upright": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "02_stamp_rotated_15deg_upleft": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "03_stamp_vertical_90deg": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "041122-Account_Opening_Form": {
+   "google": 12,
+   "refused": true,
+   "source": 9
+  },
+  "04_stamp_180deg_upside_down": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "05_round_company_seal_curved_text": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "06_rect_paid_stamp_red_transparent": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "07_stamp_over_table": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "08_two_overlapping_stamps": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "09_stamp_font_not_embedded": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "10_stamp_as_image": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "11_stamp_with_signature_image": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "12_stamp_across_page_break": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "13_stamp_non_english": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "14_stamp_chars_positioned_td": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "15_stamp_on_scanned_page": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "16_right_aligned_amounts_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "17_three_column_widths_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "18_centred_heading_left_body_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "19_hanging_indent_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "20_numbered_list_separate_column_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "21_form_labels_x60_values_x300_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "22_invoice_four_columns_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "23_timetable_grid_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "24_address_block_indents_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "25_signature_block_underscores_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "26_footnote_marker_bottom_note_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "27_two_column_left_short_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "28_value_overflows_cell_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "29_dot_leaders_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "300_prescription_rx": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "301_lab_report_panel": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "302_radiology_report": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "303_discharge_summary": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "304_package_insert_small_print": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "305_vaccination_certificate": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "306_clinical_protocol_synopsis": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "30_mixed_font_sizes_one_baseline_txtpos": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "310_court_judgment": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "311_fir_police_form": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "312_affidavit_stamp_paper": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "313_power_of_attorney": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "314_tender_rfp_boq": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "315_gazette_notification": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "316_contract_with_schedules": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "317_rti_response": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "318_court_summons_form": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "31_times_body_arial_headings": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "320_balance_sheet_statutory": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "321_auditors_report": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "322_mutual_fund_factsheet": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "323_credit_card_statement": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "324_loan_amortisation_schedule": {
+   "google": 7,
+   "refused": false,
+   "source": 7
+  },
+  "325_demat_holdings_statement": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "326_itr_computation": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "32_serif_nondefault_body": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "330_cad_drawing_sheet": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "331_pid_diagram": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "332_bom_on_drawing": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "333_datasheet_spec_tables": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "334_patent_document": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "335_msds_safety_data_sheet": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "33_sans_nondefault_body": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "340_bill_of_lading": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "341_shipping_manifest": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "342_packing_list": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "343_air_waybill": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "344_customs_declaration": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "34_monospace_document": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "350_question_paper": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "351_omr_answer_sheet": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "352_certificate_ornate_border": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "353_admit_card": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "35_four_typefaces_one_page": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "360_restaurant_menu": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "361_product_catalogue_grid": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "362_price_list_dense": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "363_warranty_card": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "364_event_ticket": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "365_recipe_card": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "36_embedded_subset_font": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "370_offer_letter": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "371_experience_certificate": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "372_timesheet_grid": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "373_leave_application_form": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "374_org_chart": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "375_attendance_register": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "37_font_not_embedded_substitution": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "380_runbook_terminal_output": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "381_incident_report_timeline": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "382_architecture_diagram": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "383_api_docs_page": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "38_faux_bold_italic_synthesised": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "390_wide_data_appendix": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "391_survey_questionnaire_grid": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "392_statistical_console_output": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "393_spectrum_peak_table": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "394_map_with_legend": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "39_small_caps_letter_spacing": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "400_comic_page_speech_bubbles": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "401_trifold_brochure": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "402_calendar_month_grid": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "403_crossword_puzzle": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "404_sudoku_grid": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "405_sheet_music_lyrics": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "406_passport_mrz_page": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "407_id_card_front_back": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "40_devanagari_shaping_font": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "410_form_xobject_reused": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "411_nested_xobject_transforms": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "412_page_labels_roman": {
+   "google": 5,
+   "refused": false,
+   "source": 5
+  },
+  "413_tagged_pdf_actualtext": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "414_transparency_softmask": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "415_inline_images": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "416_many_tiny_pages": {
+   "google": 300,
+   "refused": false,
+   "source": 300
+  },
+  "417_rotate180_and_mirrored": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "41_coloured_headings_white_bg": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "42_table_coloured_header_alternating_rows": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "43_red_stamp_over_black_text": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "44_coloured_underlined_hyperlinks": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "45_coloured_callout_box": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "46_chart_coloured_labels_body_text": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "47_grey_body_black_headings": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "48_form_coloured_border_coloured_values": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "49_coloured_background_block_paragraph": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "50_invoice_coloured_total_row": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "51_two_cm_margins": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "52_one_cm_margin_wide_body": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "53_single_space_body_15_headings": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "54_two_column_body_full_width_header_footer": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "55_sidebar_box_beside_body": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "56_table_indented_from_margin": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "57_centred_title_page_left_body_pages": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "58_header_rule_footer_rule": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "59_landscape_mixed_portrait": {
+   "google": 3,
+   "refused": true,
+   "source": 2
+  },
+  "600_reviewed_invoice_with_annotations": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "601_fillable_admission_form": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "602_bookmarked_annual_report": {
+   "google": 3,
+   "refused": false,
+   "source": 3
+  },
+  "60_page_border": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "61_two_col_abstract_spanning": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "62_two_col_newsletter_pull_quote": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "63_three_column_brochure": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "64_newspaper_uneven_columns_ad_boxes": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "65_two_col_full_width_figure_caption": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "66_two_col_footnotes_bottom": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "67_two_col_with_sidebar": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "68_journal_wide_table_spanning": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "69_two_col_legal_numbered_clauses": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "70_magazine_drop_cap_photo_caption": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "71_invoice_space_aligned_no_rules": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "72_bank_statement_no_rules_right_amounts": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "73_marksheet_subject_marks_grade": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "74_balance_sheet_indented_subitems": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "75_merged_header_cell_three_columns": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "76_devanagari_table": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "77_arabic_rtl_document": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "78_mixed_english_devanagari_line": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "79_inr_indian_digit_grouping_table": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "80_gstin_pan_cin_ifsc_table": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "Account_Opening_Form_Fillable_filled": {
+   "google": 12,
+   "refused": true,
+   "source": 9
+  },
+  "Prakashan_Print_Fidelity_Handbook": {
+   "google": 13,
+   "refused": true,
+   "source": 10
+  },
+  "academic-paper-ieee-2col-abstract": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "admission-form-labels-left-boxes-right": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "admit-card": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "annual-review-2col-uneven-columns": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "balance-sheet-and-profit-loss": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "balance-sheet-two-columns-of-figures": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "bank-statement-5-pages": {
+   "google": 5,
+   "refused": false,
+   "source": 5
+  },
+  "bank-statement-horizontal-rules-only": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "boq-horizontal-rules-only": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "boq-tender-bill-of-quantities": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "brochure-3col-with-sidebar-box": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "bus-timetable-station-left-times-right": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "checkbox-acroform-08": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "checkbox-blank-05": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "checkbox-mixed-07": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "checkbox-ticked-06": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "delivery-challan": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "electricity-bill": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eq-display-02": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eq-fraction-03": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eq-inline-01": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eq-integral-04": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eq-matrix-05": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "eq-mixed-06": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "eway-bill": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "form16-part-b": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "gst-invoice-3line-items": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "gst-invoice-horizontal-rules-only": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "gst-invoice-multipage-item-table": {
+   "google": 4,
+   "refused": false,
+   "source": 4
+  },
+  "gst-invoice-with-qr-code": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "hand-note-mixed-03": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "hand-note-plain-02": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "hand-note-ruled-01": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "hand-note-stamp-04": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "insurance-policy-schedule": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "invoice-line-items-qty-rate-amount": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "itr-computation-with-slab-table": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "journal-2col-with-footnotes": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "landscape-page-inside-portrait-document": {
+   "google": 3,
+   "refused": false,
+   "source": 3
+  },
+  "legal-indian-court-03": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "legal-lineno-table-04": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "legal-pleading-us-01": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "legal-pleading-us-02": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "magazine-2col-pullquote-spanning": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "marksheet-subject-left-marks-right": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "marksheet-university-consolidated": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "mobile-bill": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "mutual-fund-statement": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "newsletter-3col-header-footer": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "newspaper-2col-fullwidth-headline": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "one-page-rotated-180-degrees": {
+   "google": 2,
+   "refused": false,
+   "source": 2
+  },
+  "payslip-label-left-amount-right": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "policy-2col-spanning-section-heading": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "price-list-2col-dense-right-aligned": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "price-list-right-aligned-amounts": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "product-catalogue-code-left-price-right": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "property-tax-receipt": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "purchase-order": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "question-paper-marks-right-margin": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "report-2col-table-spanning-both-columns": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "salary-slip-corporate": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "salary-slip-factory-wages": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "scan-form-clean-05": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "scan-form-shadow-06": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "scan-receipt-07": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "scan-tilted-08": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-bengali-02": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-devanagari-heavy-08": {
+   "google": 2,
+   "refused": true,
+   "source": 1
+  },
+  "script-gujarati-04": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-kannada-05": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-malayalam-06": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-mixed-indian-07": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-tamil-01": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "script-telugu-03": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "table-across-page-break-repeated-header": {
+   "google": 3,
+   "refused": false,
+   "source": 3
+  },
+  "table-inside-two-column-page": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "table-of-contents-dot-leaders": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "table-with-merged-cells": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "table-with-no-header-row": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "table-with-rotated-header": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "text-held-twice-shadow-text": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "two-tables-stacked-with-no-gap": {
+   "google": 1,
+   "refused": false,
+   "source": 1
+  },
+  "very-long-single-column-table": {
+   "google": 3,
+   "refused": false,
+   "source": 3
+  }
+ },
+ "unmeasured": 0,
+ "wall_clock": "about 11 minutes for 244 documents at concurrency 12 (2.5-2.9 s a document)",
+ "what": "Google Docs page count for every document in the corpus, measured at HEAD",
+ "why": "The store records a page count only for a REFUSED document, so before this table there was no Google page count for any of the 229 clean ones, and an engine change could not be shown not to have pushed one of them onto a surplus sheet. It is also the baseline the next engine change is compared against."
+}

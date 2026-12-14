@@ -1,47 +1,7 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 13:55 → 15:03 IST · 1h 08m**
+**14 Dec 2026 · slot 15:20 → running IST · 39 min**
 
-
-## Stage
-
-**Stage A.** Both refusal counts read live at 08:47Z: **Google refused 15** of 244 (page count),
-**LibreOffice refused 6** of 244 (page count). So the only row this run could take was `[page-count]`,
-and no new class was started.
-
-The slot was dead on arrival: `fixer_started` 08:25:27Z against `fixer_last_beat` 08:16:12Z - the beat
-predated the claim by nine minutes, so the run that took the slot had beaten zero times since taking
-it, and `refs/heads/beacon-fixer` had not moved either. Watched at 08:47, 08:52, 08:56 and released at
-45.1 min, the tool's own `CLAIM_STALE_MIN["fixer"] = 45`, then claimed. Reason and timestamps are in
-`BLOCKERS.md`.
-
-## Patches in hand
-
-**One arm, built, measured on both renderers, not landed.** `DocxWriter.spacing()`, auto branch: the
-floor case writes the solved advance (`beforeTw + lineTw`, twips) into `w:line`, which
-`w:lineRule="auto"` reads as 240ths of a line, so the floor did nothing. The arm declares the floored
-box `exact` and leaves the non-floored box `auto`. Arm engine `3207f5861e337b23`, 244 of 244
-converted, **77 of 244 `document.xml` changed**.
-
-LibreOffice, the six refused documents: **6 -> 2 refusals**. `78_mixed_english_devanagari_line` 2 ->
-page count matches, `legal-indian-court-03` 3 -> matches and **42/42, every check**,
-`script-tamil-01` 2 -> matches, `newspaper-2col-fullwidth-headline` 2 -> matches; `041122` and
-`Fillable` still 10. Six documents, not a corpus count - the other 238 were not re-rendered.
-
-Google through Drive on 6 of the 15 refused, unique names, copies deleted: `newspaper-2col-fullwidth-headline`
-**2 -> 1, cleared**; `Prakashan_Print_Fidelity_Handbook` 19 -> 13, still refused; four unchanged; none
-worse. Nine of the fifteen and 62 of the 77 changed documents were not reached, so `regress.py --check`
-refuses the commit and the engine is back at HEAD.
-
-**The cost that keeps every arm unlanded, measured:** six documents in one 300 s call at
-`gpage.py --jobs 5` is ~50 s a document, so a 77-document leg is ~64 minutes and the 244-document leg
-`OWNERSHIP.md` 4b demands is ~3.4 hours - longer than any slot this pipeline has had.
-
-## What remains
-
-14 Google refusals and 2 LibreOffice refusals on the decisive set, then 233 pending rows. The arm
-needs only the measurement it does not have: the full-corpus LibreOffice leg (`--lo-stale`, local, no
-Drive) and the Google page count on the 77 changed documents. Nothing about it needs rediscovering.
 
 ## Clean count
 
@@ -62,8 +22,8 @@ Drive) and the Google page count on the 77 changed documents. Nothing about it n
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (52 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (166 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 241 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (53 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (167 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -75,19 +35,14 @@ Drive) and the Google page count on the 77 changed documents. Nothing about it n
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 14:41 | **reverted** | 1/15 | FLOORED BOX DECLARED EXACT (spacing(), auto branch: the floor case writes beforeTw+lineTw - twips - into w:line, which lineRule=auto reads as 240ths of a line; declared exact when floored, auto unchanged above the floor). Arm engine 3207f5861e337b23, 244 of 244 converted, 77 of 244 document.xml chan |
-| 14:45 | **reverted** | 0/243 | ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every fl |
-
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved
 >
 > Nothing landed that changed a document, so nothing moved, and the honest reason is that the arm this
@@ -304,7 +259,7 @@ Drive) and the Google page count on the 77 changed documents. Nothing about it n
 
 | | |
 |:--|:--|
-| Measured | **4.7 h ago** |
+| Measured | **5.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -313,21 +268,17 @@ Drive) and the Google page count on the 77 changed documents. Nothing about it n
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageisolate-ink-01` | which component of the one-sheet arm causes the eq-m | 15:01 | - | - |
-| `pageper-line-drift-01` | is the auto box's pitch drift one ratio per document | 15:01 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:55 → 15:03 · 1h 08m |
+| Slot window | 15:20 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 228 |
-| Longest silence | **6.5 min** — from 14:46:52, after `corpus-slice: 20 of 201 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **22 min of 68 = 33%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 10 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -335,16 +286,8 @@ Drive) and the Google page count on the 77 changed documents. Nothing about it n
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **13 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `##############` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 195 to go`
-- `score-slice: slice 1 starting, 157 to go`
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -363,5 +306,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run

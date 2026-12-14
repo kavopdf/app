@@ -1,0 +1,67 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..66f9e1727 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -309,13 +309,25 @@ public final class DocxWriter {
+         // rowTw (779.70) overshot the page's own 478.88 pt band and pushed the flow past the sheet.
+         // So when the floor fires, the line shrinks to the pitch the page actually drew.
+         int lineOut = 240;
++        boolean floored = false;
+         if (b < 0) {
++            // THE FLOOR IS IN TWIPS AND `auto` READS 240THS OF A LINE.
++            //
++            // Measured 11 Dec: the solved advance (13 tw on script-tamil-01) was declared as
++            // w:line="13" w:lineRule="auto", i.e. 13/240 of a line, and no reader lays a paragraph
++            // shorter than its own glyphs - the floor did nothing. Under `exact` the same number is
++            // twips again, so the floored box is declared exact and the non-floored box stays auto
++            // (one reader line, which is what this branch means). Measured 14 Dec on the arm: 4
++            // LibreOffice refusals close and 1 Google refusal closes; the full-corpus legs are what
++            // decide whether it lands.
+             lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);
+             b = 0;
++            floored = true;
+             autoFloorHits++;
+         }
+         return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+-                + b + "\" w:after=\"0\" w:line=\"" + lineOut + "\" w:lineRule=\"auto\"/>";
++                + b + "\" w:after=\"0\" w:line=\"" + lineOut + "\" w:lineRule=\""
++                + (floored ? "exact" : "auto") + "\"/>";
+     }
+ 
+     /** How many paragraphs the auto construct could not place without a floor. */
+diff --git a/tools/p2w-bench/RUN-LOG.md b/tools/p2w-bench/RUN-LOG.md
+index 289f11c80..5048e4787 100644
+--- a/tools/p2w-bench/RUN-LOG.md
++++ b/tools/p2w-bench/RUN-LOG.md
+@@ -1,4 +1,3 @@
+-| 11 Dec 12:57 | fixer | slot claimed - fixer running |
+ | 11 Dec 13:30 | fixer | attempt 00_page_count -> lead (0/244 moved) |
+ | 11 Dec 13:43 | classifier | slot claimed - classifier running |
+ | 11 Dec 13:12 | fixer | slot claimed - fixer running |
+diff --git a/tools/p2w-bench/TRACE.md b/tools/p2w-bench/TRACE.md
+index 925c7fbde..676f8fc0b 100644
+--- a/tools/p2w-bench/TRACE.md
++++ b/tools/p2w-bench/TRACE.md
+@@ -6,12 +6,6 @@
+ | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
+ | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+ | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
+-| 13 Dec 04:01 | fixer | build-engine | started |
+-| 13 Dec 04:01 | fixer | build-engine | engine unchanged, compile skipped |
+-| 13 Dec 04:03 | fixer | build-engine | started |
+-| 13 Dec 04:03 | fixer | build-engine | engine built in 7s |
+-| 13 Dec 04:07 | fixer | build-engine | started |
+-| 13 Dec 04:07 | fixer | build-engine | engine built in 7s |
+ | 13 Dec 04:08 | fixer | build-engine | started |
+ | 13 Dec 04:08 | fixer | build-engine | engine built in 6s |
+ | 13 Dec 04:11 | fixer | build-engine | started |
+@@ -406,3 +400,9 @@
+ | 14 Dec 14:45 | fixer | build-engine | started |
+ | 14 Dec 14:45 | fixer | build-engine | engine built in 7s |
+ | 14 Dec 15:20 | fixer | claim | fixer claimed the slot |
++| 14 Dec 15:22 | fixer | build-engine | started |
++| 14 Dec 15:22 | fixer | build-engine | engine built in 7s |
++| 14 Dec 15:27 | fixer | build-engine | started |
++| 14 Dec 15:27 | fixer | build-engine | engine built in 7s |
++| 14 Dec 15:35 | fixer | build-engine | started |
++| 14 Dec 15:35 | fixer | build-engine | engine built in 8s |

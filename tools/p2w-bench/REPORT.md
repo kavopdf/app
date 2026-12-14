@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-14 13:55
+# Fixer report - 2026-12-14 15:20
 
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 13:55 → 15:03 IST · 1h 08m**
+**14 Dec 2026 · slot 15:20 → running IST · 39 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (52 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (166 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 241 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (53 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (167 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -38,46 +38,14 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 14:45 | **reverted** | 0/243 | ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every fl |
-
 ## Why nothing moved, in this run's own words
 
-> # Why nothing moved
->
-> Nothing landed that changed a document, so nothing moved, and the honest reason is that the arm this
-> run was handed did not survive the second gate.
->
-> The 12 Dec finding left the next run a named arm: take the auto line box, scope it to single-sheet
-> sources, keep it to flow lines only, and it clears the Google page-count refusals at no cost to
-> LibreOffice. It had been measured on 23 documents. This run built it exactly as specified, converted
-> 244 of 244, scored 243 of 243 and compared against the committed clean-HEAD table: **41 documents
-> worse, 56 better, 146 unchanged**, with `script-devanagari-heavy-08` going from 1.69 to 93.31.
->
-> That is not a near miss that a better guard would recover. I tried to prove my own refutation wrong
-> twice. An isolated agent built five variants and showed the construct, not the guard or the floor
-> arithmetic, carries the whole effect. Then I swept the one constant that could plausibly hold it -
-> `-Dp2w.autoEm` - across five values on the worst document: 93.31, 67.05, 24.60, 63.88, 95.27. It
-> bottoms out near 1.45 and rises again, and even the best value leaves the document fifteen times
-> worse than HEAD. A Devanagari line box is not one scalar, so a per-face ratio table is not the next
-> arm either.
->
-> What did land is the reason this run could even be measured: `round.py --heartbeat` could not push
-> its beacon. Both the plain push (`fetch first`) and `--force-with-lease` (`stale info`) were rejected
-> on every beat, because the other slot's beacon commit is always on the remote ref and never in this
-> clone. The beacon now fetches before it forces, verified in this run. That is the mechanism behind
-> the 43 percent of claims the ledger calls abandoned - a run that is working, cannot prove it, and
-> gets reaped - and it is fixed rather than diagnosed.
->
-> The 15 Google refusals stand, and the class now needs a construct whose line box follows the face,
-> not a constant. That is a smaller question than it was this morning, because two of the three
-> candidate routes are now closed by measurement rather than by opinion.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved
 >
 > Nothing landed that changed a document, so nothing moved, and the honest reason is that the arm this
@@ -290,13 +258,11 @@
 >
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 41% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.5 h ago** |
+| Measured | **5.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -305,21 +271,17 @@ Accounts share 41% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageisolate-ink-01` | which component of the one-sheet arm causes the eq-m | 15:01 | - | - |
-| `pageper-line-drift-01` | is the auto box's pitch drift one ratio per document | 15:01 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:55 → 15:03 · 1h 08m |
+| Slot window | 15:20 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 228 |
-| Longest silence | **6.5 min** — from 14:46:52, after `corpus-slice: 20 of 201 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **22 min of 68 = 33%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 10 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -327,16 +289,8 @@ Accounts share 41% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **13 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `##############` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 195 to go`
-- `score-slice: slice 1 starting, 157 to go`
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
