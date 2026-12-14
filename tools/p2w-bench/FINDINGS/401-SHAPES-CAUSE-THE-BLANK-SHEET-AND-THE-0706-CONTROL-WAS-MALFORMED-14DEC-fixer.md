@@ -315,3 +315,33 @@ closed by emitting fewer anchored objects:
 the extreme of this and are the best test bed for the shading construct, because at that count the
 prediction is unambiguous: a construct that removes the anchors must take them from 2 pages to 1,
 and if it does not, this conclusion is wrong.
+
+## 11. THE FALSIFICATION TEST REFUTES SECTION 10's CAUSAL CLAIM - read this before acting on it
+
+Section 10 said the surplus sheet scales with the anchored-object population. That was tested and it
+is **wrong as a causal rule**. A document that passes every check, `47_grey_body_black_headings`
+(2 anchors, no tables, 1 page in Google), had **30 more anchored vectors** copied into its last
+paragraph - each one shifted 4 pt down, unique `wp:docPr` ids, nothing else changed:
+
+| build | anchors | Google pages | images |
+|---|---:|---:|---:|
+| `47` as built | 2 | **1** | 2 |
+| `47` + 30 anchored vectors | 32 | **1** | 15 |
+
+Thirty extra anchored objects cost that document **nothing**. So "the class is the anchored-object
+population" is refuted: a document with slack absorbs any number of them, and `401` - landscape,
+all four margins 0, one table laid to the sheet - is tipped by a single one.
+
+**What survives, and it is narrower.** Google flows a page-relative anchored object inline, so it
+costs flow height (sections 7, 9, 10 all show that on `401`). What decides whether that cost becomes
+a surplus page is the **slack left on the sheet**, not the number of objects. Section 6's census is
+therefore a correlation with the shape-heavy population, not a mechanism, and a run should not use
+the anchor count as a scoping rule for choosing an arm.
+
+**What that leaves as the real question.** Why does `401` have less than one line of slack when its
+source page is a 1-page landscape sheet with all margins 0? Either the engine lays the table to the
+full sheet height, in which case one line is genuinely too much and the answer is that the anchored
+objects must be drawn by a construct that costs no line (section 10's shading proposal is still
+valid, and is still untested), or the engine lays it 1 line short and the fix is in the table's
+height. Distinguishing those two is a measurement of the flow bottom on page 1, and it is the first
+thing the next run should do on this row.
