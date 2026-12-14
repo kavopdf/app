@@ -102,10 +102,28 @@ It is not the patch. Verified twice: a **clean HEAD** build reproduces the commi
 through `ConvertOne` (6 of 6 identical), and the same clean HEAD build differs on the same 6 through
 `corpus-convert.py` (`ConvertAll`, sharded, one JVM per shard). The difference is one invisible
 `<w:p>` with `w:sz w:val="2"` and `w:line="1"` — the paragraph `flushShapes` writes — present in the
-`ConvertOne` bytes and absent from the `ConvertAll` bytes. So a per-document piece of state is not
-reset between documents in a long-lived JVM, and **the corpus the store describes is not byte-for-byte
-the corpus a single conversion produces, on 6 documents.** That is a measurement-fidelity defect, not
-a page-count one, and it is written down here rather than fixed because it is not this class's work.
+`ConvertOne` bytes and absent from the `ConvertAll` bytes.
+
+**CORRECTION, same slot.** This run's first explanation was a JVM state leak, and it is wrong - a
+second agent refuted it (`FINDINGS/CONVERTALL-STATE-LEAK-6-DOCUMENTS-14DEC-agent.md`): with the two
+harnesses made to do the same work, one JVM for all 244 and one JVM per document produce
+byte-identical `word/document.xml` on 244 of 244, and `DocxWriter.write()` builds a fresh `Ctx` per
+document (`DocxWriter.java:1505`).
+
+What actually differs is that **the corpus path runs a Python post-pass that `ConvertOne` does
+not**: `corpus-convert.py:712` calls `_merge_carriers()`, which folds consecutive `anchorShape`
+carrier paragraphs into one, and applying it to `ConvertOne` output reproduces the corpus `.docx` on
+243 of 244. `ConvertAll.java:152` also calls `ReadingOrder.apply` and `ConvertOne.java:34` does not,
+which costs one paragraph on `08_two_overlapping_stamps` and `15_stamp_on_scanned_page`.
+
+**That matters more than a byte difference:** the merge is measured elsewhere in this repo to change
+a Google page count (`60_page_border`, 47 carriers x 0.83 pt = 1.4 pt over, one blank page), and the
+shipped app takes the `ConvertOne` path (`ToolsActivity.kt:591,600` never calls
+`ReadingOrder.apply`). So the corpus `.docx` the store measures is the MERGED document and the phone
+writes an unmerged one, and on these six the extra paragraph carries no text and no ink, so
+`share@5`, the page count and the 42 checks are unchanged there. Written down, not fixed - it is not
+this class's work, and it is a pipeline question for whoever owns the harness.
+
 
 ## What is claimed, exactly
 

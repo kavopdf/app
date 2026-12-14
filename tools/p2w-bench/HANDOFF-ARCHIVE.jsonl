@@ -1306,3 +1306,9 @@
 {"_list": "notes", "_entry": {"at": "16:50", "text": "agent deployed: page-count:300_prescription_rx / B - Drive render of all 16 refused documents through gpage.py to confirm the page co"}}
 {"_list": "notes", "_entry": {"at": "16:57", "text": "attempt 5 on page-count:300_prescription_rx -> reverted"}}
 {"_list": "notes", "_entry": {"at": "16:57", "text": "attempt 3 on page-count:newsletter-3col-header-footer -> reverted"}}
+{"_list": "notes", "_entry": {"at": "17:04", "text": "attempt 4 on page-count:newsletter-3col-header-footer -> reverted"}}
+{"_list": "agents", "_entry": {"id": "lineA-01", "class": "line-box", "angle": "A", "question": "Google's real line advance per face - r is 1.555 on Devanagari, and Google discards w:line on exact", "expected": "13:50", "deployed": "13:38", "status": "running", "finding": "", "deployed_at": "2026-12-13T13:38"}}
+{"_list": "notes", "_entry": {"at": "21:53", "text": "agent deployed: 00_page_count / page-count band geometry: why four documents are refused on BOTH renderers - completed"}}
+{"_list": "agents", "_entry": {"id": "plusA-01", "class": "plus-three", "angle": "A", "question": "byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table indent", "expected": "14:05", "deployed": "13:38", "status": "running", "finding": "", "deployed_at": "2026-12-13T13:38"}}
+{"_list": "notes", "_entry": {"at": "22:16", "text": "agent deployed: 00_page_count / verify the lineRule=atLeast patch with a reader-line-height guard - partial"}}
+{"_list": "notes", "_entry": {"at": "01:09", "text": "attempt 36 on 00_page_count -> reverted"}}
