@@ -1,4 +1,3 @@
-| 11 Dec 22:29 | fixer | attempt 00_page_count -> kept (3/? moved) |
 | 11 Dec 22:55 | fixer | slot claimed - fixer running |
 | 11 Dec 23:36 | fixer | attempt page-count:320_balance_sheet_statutory -> reverted |
 | 11 Dec 23:37 | fixer | attempt page-count:300_prescription_rx -> reverted |
