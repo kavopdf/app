@@ -94,8 +94,10 @@ The 12 Dec numbers are therefore not this build - the exact defect `gpage.py`'s 
 where a reused upload name exports the *first* file that carried it and the engine stamp comes from
 the tree, not from the artifact.
 
-Both rows have been re-written by the tool that owns them (`gverify.collect`, `benchmarks/gverify/`,
-stamped 2026-12-14T10:29:43): `041122` **14 -> 12**, `Prakashan` **19 -> 13**. The refusal stands -
+All three multi-page rows were wrong and all three are re-written by the tool that owns them
+(`gverify.collect`, `benchmarks/gverify/`): `041122` **14 -> 12**, `Prakashan` **19 -> 13**,
+`Account_Opening_Form_Fillable_filled` **14 -> 12** (12 measured again on its own, twice, and by the
+244-document baseline). The refusal stands -
 12 against 9 and 13 against 10 - but the surplus is 3 pages on each, not 5 and 9. Two documents that
 read as unfixable multi-page overruns are 3 pages over.
 
