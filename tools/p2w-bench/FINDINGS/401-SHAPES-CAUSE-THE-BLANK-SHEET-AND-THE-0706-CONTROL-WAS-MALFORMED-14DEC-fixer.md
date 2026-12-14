@@ -274,3 +274,44 @@ and its table laid to the sheet, so it has less than one line of slack and one a
 
 Both are engine changes and both need the full-corpus regression, which is the correct next step
 and is not something this run had the slot to measure honestly.
+
+## 10. In the cell: the images finally land on page 1, and the page still spills
+
+The 21 trailing anchors were appended to an **existing** paragraph of the table's first cell (which
+already held 5 anchors), and the trailing body paragraph was deleted:
+
+| build | Google pages | page 1 | page 2 |
+|---|---:|---|---|
+| HEAD | 2 | 342 chars, 0 images | 0 chars, 21 images |
+| anchors in the header | 2 | 342 chars, 21 images | 0 chars, 21 images |
+| **anchors inside the table cell** | **2** | 342 chars, **21 images** | 0 chars, 0 images |
+| 0 anchors | **1** | 342 chars, 0 images | - |
+
+This is the arm that places the images where the source has them - page 1, all 21 - and the page
+still spills. So the surplus sheet is not about where the anchor paragraph sits, and no arrangement
+of the anchors inside the body removes it.
+
+**The conclusion the ten arms support, and it is a class-level one.** Google converts every
+page-relative anchored object into inline content. The cost is therefore proportional to the number
+of anchored objects and it lands in the flow of whatever cell or paragraph holds them - 26 objects
+in one cell grow the table past the sheet. `401` renders at 1 page only when the objects are gone
+(section 2), and a single object is enough to tip a page that is already laid to the sheet
+(section 7). The 13 documents that pass every check carry 2 anchored objects each and absorb that
+cost; the 15 that are refused carry 6 to 2656 (section 6).
+
+That means **this class cannot be closed by shaving, gaps, `w:before`, `trHeight` or the
+`GOOGLE_UNDERCOUNT_TW` constant** - every one of those attacks a height budget, and the height Google
+adds is the anchored-object population, which the layout model does not count at all. It can only be
+closed by emitting fewer anchored objects:
+
+* a full-sheet background rectangle becomes a single-cell table with cell shading (Word, LibreOffice
+  and Google all honour cell shading at zero flow height);
+* a rule or a small icon that is drawn as an anchored vector becomes a run, a paragraph border or an
+  inline image, which Google flows once instead of as an anchored box;
+* and where an anchor is genuinely needed, the writer should count one line per anchor paragraph in
+  the Google budget, so the pages that still overflow are known rather than modelled.
+
+`041122-Account_Opening_Form` (2653 anchors) and `Account_Opening_Form_Fillable_filled` (2656) are
+the extreme of this and are the best test bed for the shading construct, because at that count the
+prediction is unambiguous: a construct that removes the anchors must take them from 2 pages to 1,
+and if it does not, this conclusion is wrong.
