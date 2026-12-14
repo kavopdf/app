@@ -19415,3 +19415,7 @@
 {"t": 1797251920.2892978, "ist": "18:08:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797251923.3483534, "ist": "18:08:43", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797252150.758132, "ist": "18:12:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: stage A: attempt 53 refuted the atLeast lead; writing the finding with the per-family sweep"}
+{"t": 1797252275.5710733, "ist": "18:14:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797252275.597585, "ist": "18:14:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797252278.8003767, "ist": "18:14:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797252278.8263304, "ist": "18:14:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
