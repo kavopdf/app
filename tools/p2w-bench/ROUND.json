@@ -6,8 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797209572.3791845
   },
+  "fixer_doing": "relay: claimed the dead slot, building the tree for a page-count attempt",
+  "fixer_doing_since": 1797209585.571124,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797190470.605839,
+  "fixer_last_beat": 1797209585.5711246,
   "fixer_started": 1797209572.3791845,
   "history": [
     {
