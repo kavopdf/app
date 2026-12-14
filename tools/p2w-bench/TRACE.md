@@ -6,10 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 12 Dec 19:11 | fixer | build-engine | engine built in 8s |
-| 12 Dec 22:53 | fixer | claim | fixer claimed the slot |
-| 12 Dec 23:07 | fixer | build-engine | started |
-| 12 Dec 23:07 | fixer | build-engine | started |
 | 12 Dec 23:07 | fixer | build-engine | started |
 | 12 Dec 23:07 | fixer | build-engine | started |
 | 12 Dec 23:07 | fixer | build-engine | engine built in 7s |
@@ -406,3 +402,7 @@
 | 14 Dec 12:25 | fixer | attempt | page-count:300_prescription_rx -> reverted (0/? moved) |
 | 14 Dec 12:37 | fixer | attempt | page-count:401_trifold_brochure -> reverted (0/? moved) |
 | 14 Dec 12:52 | fixer | claim | fixer claimed the slot |
+| 14 Dec 13:16 | fixer | build-engine | started |
+| 14 Dec 13:16 | fixer | build-engine | engine built in 8s |
+| 14 Dec 13:18 | fixer | build-engine | started |
+| 14 Dec 13:18 | fixer | build-engine | engine built in 14s |

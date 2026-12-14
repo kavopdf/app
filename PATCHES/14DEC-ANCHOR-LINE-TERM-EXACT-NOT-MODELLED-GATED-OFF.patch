@@ -1,0 +1,171 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b065..f51ca01 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -776,6 +776,88 @@ public final class DocxWriter {
+         return Math.max(0, boxTw - line);
+     }
+ 
++    /**
++     * Whether the exact anchor-line term is added to a page's judged height.
++     *
++     * <p>Default OFF: {@code -Dp2w.anchorLine=1} turns it on. It is a measurement first - the term
++     * exists to be rendered on and off against the same document - and the default build must
++     * emit the bytes it emits today, so nothing below runs unless the property is set.
++     */
++    private static boolean anchorLineTerm() {
++        return "1".equals(System.getProperty("p2w.anchorLine"));
++    }
++
++    /**
++     * The line boxes Google lays for the paragraphs of this page that carry a {@code w:drawing},
++     * in twips - height the writer's own model does not charge them.
++     *
++     * <p>Google Docs flows a page-relative anchor ({@code wp:anchor} with {@code behindDoc="1"},
++     * {@code wp:wrapNone}, {@code relativeFrom="page"}) INLINE: it keeps the paragraph and bills
++     * it a line box, where LibreOffice and Word charge the paragraph nothing. Measured 14 Dec on
++     * {@code 401_trifold_brochure}: the page ends at 595.5 pt of 596.0, and the anchored objects
++     * alone take the document from 1 page to 2.
++     *
++     * <p>Read off the emitted bytes, not off a counter, for the reason {@link #spacingTw} and
++     * {@link #autoBoxDeficitTw} read them: the rewrite below re-lays the page, so a count taken
++     * while the measuring pass was being written would describe a page that is no longer the one
++     * being judged. Top-level paragraphs only, and neither a table's cells nor a text box's - a
++     * cell is charged through its row's {@code w:trHeight} and a text box is placed at a y.
++     */
++    private static int anchorLineTw(CharSequence xml) {
++        int sum = 0, depth = 0, i = 0, n = xml.length();
++        while (i < n) {
++            if (startsWith(xml, "<w:tbl>", i)) {
++                depth++;
++                i += 7;
++            } else if (startsWith(xml, "</w:tbl>", i)) {
++                if (depth > 0) depth--;
++                i += 8;
++            } else if (startsWith(xml, "<w:txbxContent>", i)) {
++                depth++;
++                i += 15;
++            } else if (startsWith(xml, "</w:txbxContent>", i)) {
++                if (depth > 0) depth--;
++                i += 16;
++            } else if (depth == 0 && startsWith(xml, "<w:p>", i)) {
++                int end = indexOf(xml, "</w:p>", i + 5);
++                if (end < 0) end = n;
++                int drawAt = indexOf(xml, "<w:drawing", i);
++                if (drawAt >= 0 && drawAt < end) sum += anchorLineOfParagraph(xml, i, end);
++                i = end + 6;
++            } else {
++                i++;
++            }
++        }
++        return sum;
++    }
++
++    /** One top-level paragraph's share of {@link #anchorLineTw}: its own Google box, or the floor. */
++    private static int anchorLineOfParagraph(CharSequence xml, int from, int to) {
++        int maxSz = 0, boxDepth = 0, i = from;
++        while (i < to) {
++            // A text box inside the paragraph is placed at a y: its own runs do not size the
++            // paragraph's line box, and reading their w:sz would charge a stamp's 22 pt box as
++            // the line the anchor paragraph costs.
++            if (startsWith(xml, "<w:txbxContent>", i)) {
++                boxDepth++;
++                i += 15;
++            } else if (startsWith(xml, "</w:txbxContent>", i)) {
++                if (boxDepth > 0) boxDepth--;
++                i += 16;
++            } else if (boxDepth == 0 && startsWith(xml, "<w:sz w:val=\"", i)) {
++                int v = digits(xml, i + 13);
++                if (v > maxSz) maxSz = v;
++                i += 13;
++            } else {
++                i++;
++            }
++        }
++        int boxTw = maxSz > 0
++                ? (int) Math.round(GOOGLE_LINE_EM * (maxSz / 2f) * TWIPS_PER_PT)
++                : 0;
++        return Math.max(ANCHOR_LINE_TW, boxTw);
++    }
++
+     private static int indexOf(CharSequence xml, String needle, int from) {
+         int n = xml.length();
+         for (int i = Math.max(0, from); i + needle.length() <= n; i++) {
+@@ -1318,6 +1400,25 @@ public final class DocxWriter {
+      */
+     private static final int GOOGLE_UNDERCOUNT_TW = 1531;
+ 
++    /**
++     * The line box Google lays for a paragraph whose ONLY content is an anchored drawing, in
++     * twips.
++     *
++     * <p>Measured 14 Dec on {@code 401_trifold_brochure} (landscape, pgSz 16838x11906 twips, all
++     * four pgMar 0, one table laid to the sheet, page 1 ending at 595.5 pt of 596.0): the same
++     * document renders ONE page with no anchored object and TWO with them, and the one paragraph
++     * that carries them costs Google 12.4 pt = 248 tw of flow. The same document's body lines are
++     * 10.5 pt, and {@code GOOGLE_LINE_EM * 10.5} is 12.39 pt - the box this file already models
++     * for a flow line is the right number for this paragraph too.
++     *
++     * <p>A FLOOR, NOT THE TERM. A paragraph that carries an anchor AND declares a real size is
++     * charged its own {@code GOOGLE_LINE_EM} box, which is larger (see
++     * {@link #anchorLineOfParagraph}). The floor exists because the paragraph {@link #flushShapes}
++     * writes declares {@code w:sz w:val="2"} - a size that exists only to make the paragraph
++     * invisible - and Google does not bill 1.18 pt for it: it bills a line.
++     */
++    private static final int ANCHOR_LINE_TW = 248;
++
+     /**
+      * The largest Google excess, in twips, that a page may pay out of its own gaps by moving them.
+      *
+@@ -2140,6 +2241,24 @@ public final class DocxWriter {
+             // clears it is not touched - not one byte - and only a page that is refused today,
+             // and therefore scores nothing, is written differently.
+             int googleExtraTwSeen = ctx.googleExtraTw;
++            // GOOGLE BILLS THE PARAGRAPH THAT CARRIES AN ANCHOR, AND THIS MODEL BILLS IT NOTHING.
++            //
++            // A page-relative anchor is placed against the paper, so the paragraph it is written
++            // in flows nothing in LibreOffice or Word - and Google Docs, which does not place it
++            // against the paper, keeps the paragraph and lays it a line box. Measured 14 Dec on
++            // 401_trifold_brochure: page 1 ends at 595.5 pt of 596.0 with the anchored objects
++            // removed and the document is 1 page; with them Google spills one line onto sheet 2.
++            //
++            // It is EXACT where GOOGLE_UNDERCOUNT_TW is modelled: one line per paragraph that
++            // carries a w:drawing, at the height the paragraph itself is written with, counted on
++            // the bytes this pass emitted. It is 0 unless -Dp2w.anchorLine=1, so the default build
++            // reads the numbers it read before this term existed; and each arm below re-reads the
++            // term off `pg` where it judges, because the rewrite re-lays the page.
++            int anchorLineMeasuredTw = anchorLineTerm() ? anchorLineTw(pg) : 0;
++            if (anchorLineMeasuredTw > 0 && System.getProperty("p2w.debugFlow") != null) {
++                System.err.println("ANCHORLINE tw=" + anchorLineMeasuredTw
++                        + " written=" + writtenTw + " budget=" + pageBudgetTw);
++            }
+             if (System.getProperty("p2w.debugBudget") != null) {
+                 System.err.println("BUDGET written=" + writtenTw
+                         + " flow=" + ctx.flowTw + " extra=" + googleExtraTwSeen
+@@ -2449,7 +2568,8 @@ public final class DocxWriter {
+             // a page whose gaps cannot hold the whole of it is left exactly as written.
+             if (autoRewrote && googleExtraTwSeen > pageBudgetTw
+                     && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
+-                int autoSlackTw = pageBudgetTw - writtenTw;
++                int autoSlackTw = pageBudgetTw - writtenTw
++                        - (anchorLineTerm() ? anchorLineTw(pg) : 0);
+                 int wantTw = GOOGLE_UNDERCOUNT_TW - autoSlackTw;
+                 if (autoSlackTw >= 0 && wantTw > 0) {
+                     int gaveTw = shaveGapThatCanPay(pg, wantTw);
+@@ -2492,8 +2612,14 @@ public final class DocxWriter {
+             // SCOPED BY WHAT THE GAP CAN PAY, NOT BY THE DOCUMENT. A first arm scoped on the slack
+             // alone (1500) fired on 10 documents and fixed none; shaving what a gap can find,
+             // without the whole debt, changes bytes and not page counts.
+-            if (!autoFlowLines() && !ctx.autoPage && googleExtraTwSeen > 0) {
+-                int judgedSlackTw = pageBudgetTw - (writtenTw + googleExtraTwSeen);
++            // THE ANCHOR TERM IS PART OF THE JUDGED HEIGHT, so the gate is the sum and not the
++            // Google flow excess alone: a page whose content is one table charges no flow excess
++            // and still pays the anchor's line - 401_trifold_brochure is exactly that page.
++            int judgedAnchorTw = anchorLineTerm() ? anchorLineTw(pg) : 0;
++            if (!autoFlowLines() && !ctx.autoPage
++                    && googleExtraTwSeen + judgedAnchorTw > 0) {
++                int judgedSlackTw = pageBudgetTw
++                        - (writtenTw + googleExtraTwSeen + judgedAnchorTw);
+                 int wantTw = GOOGLE_UNDERCOUNT_TW - judgedSlackTw;
+                 if (judgedSlackTw >= 0 && wantTw > 0) {
+                     int gaveTw = shaveLastBodyGap(pg, wantTw);
