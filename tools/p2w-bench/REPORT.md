@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 12:52 → running IST · 28 min**
+**14 Dec 2026 · slot 12:52 → running IST · 40 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (50 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (164 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (50 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (164 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -43,6 +43,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:08 | **reverted** | None/None | SHAPES CAUSE THE BLANK SHEET, NO SINGLE ANCHOR IS RESPONSIBLE. Valid shape-free control (26 w:drawing removed with lxml, XML parses) renders 1 Google page vs HEAD 2 - first valid measurement on this r |
+| 13:28 | **reverted** | None/None | MODEL CENSUS ACROSS THE OPEN PAGE-COUNT ROWS (-Dp2w.debugFlow, engine ee5a5b45, no change to the tree). The engine's judged slack on page 1 against the sheet budget: price-list-right-aligned-amounts f |
+| 13:30 | **reverted** | None/None | AUTO LINE RULE CLEARS price-list-right-aligned-amounts IN GOOGLE, measured through Drive today (release p2w-auto-14dec, unique names). -Dp2w.lineRule=auto: price-list-right-aligned-amounts renders 1 G |
 
 ## Why nothing moved, in this run's own words
 
@@ -50,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -179,7 +183,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.8 h ago** |
+| Measured | **3.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -194,12 +198,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:52 → running · 28 min |
+| Slot window | 12:52 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 22 |
-| Longest silence | **8.8 min** — from 12:58:38, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **12 min of 15 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 29 |
+| Longest silence | **19.7 min** — from 13:08:18, after `findings written, committing` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **31 min of 37 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -207,9 +211,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **4 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#############` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
+| build - compiling the engine | **4 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
