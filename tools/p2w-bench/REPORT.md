@@ -78,6 +78,37 @@
 
 ### The run before this one said
 
+> # Why nothing moved
+>
+> Nothing landed that changed a document, so nothing moved, and the honest reason is that the arm this
+> run was handed did not survive the second gate.
+>
+> The 12 Dec finding left the next run a named arm: take the auto line box, scope it to single-sheet
+> sources, keep it to flow lines only, and it clears the Google page-count refusals at no cost to
+> LibreOffice. It had been measured on 23 documents. This run built it exactly as specified, converted
+> 244 of 244, scored 243 of 243 and compared against the committed clean-HEAD table: **41 documents
+> worse, 56 better, 146 unchanged**, with `script-devanagari-heavy-08` going from 1.69 to 93.31.
+>
+> That is not a near miss that a better guard would recover. I tried to prove my own refutation wrong
+> twice. An isolated agent built five variants and showed the construct, not the guard or the floor
+> arithmetic, carries the whole effect. Then I swept the one constant that could plausibly hold it -
+> `-Dp2w.autoEm` - across five values on the worst document: 93.31, 67.05, 24.60, 63.88, 95.27. It
+> bottoms out near 1.45 and rises again, and even the best value leaves the document fifteen times
+> worse than HEAD. A Devanagari line box is not one scalar, so a per-face ratio table is not the next
+> arm either.
+>
+> What did land is the reason this run could even be measured: `round.py --heartbeat` could not push
+> its beacon. Both the plain push (`fetch first`) and `--force-with-lease` (`stale info`) were rejected
+> on every beat, because the other slot's beacon commit is always on the remote ref and never in this
+> clone. The beacon now fetches before it forces, verified in this run. That is the mechanism behind
+> the 43 percent of claims the ledger calls abandoned - a run that is working, cannot prove it, and
+> gets reaped - and it is fixed rather than diagnosed.
+>
+> The 15 Google refusals stand, and the class now needs a construct whose line box follows the face,
+> not a constant. That is a smaller question than it was this morning, because two of the three
+> candidate routes are now closed by measurement rather than by opinion.
+>
+>
 >
 >
 > # Why nothing moved
@@ -256,8 +287,10 @@
 > Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 21% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 16% of their significant words - a different account (the cut is 50%).
 
-Accounts share 16% of their significant words - a different account (the cut is 50%).
+Accounts share 41% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 

@@ -14,6 +14,11 @@
 
 Both above zero, so `[page-count]` is the only row kind and no new class was taken.
 
+This run claimed at 13:55 IST and released at 16:35 IST - 2 h 40 m. The header clock above reads
+1 h 08 m because `round.py` restamps the start when it inherits a record; that understatement is
+`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` still live, and it is why the
+duration here is written from the claim and the release rather than from the header.
+
 ### The two clean counts, side by side
 
 | | Google | LibreOffice |
