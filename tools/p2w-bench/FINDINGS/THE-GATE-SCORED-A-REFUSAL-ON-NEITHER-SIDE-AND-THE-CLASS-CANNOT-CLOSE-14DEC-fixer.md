@@ -192,3 +192,43 @@ Measured from `benchmarks/gverify-lo`:
 
 `pending.py` is Google-centric and never hands a run those three. Stage A needs **both** counts at
 zero, so the next run must take the three LO-only documents deliberately.
+
+---
+
+## 11. CORRECTION: the "largest lever in the repo" does not apply to HEAD
+
+This run's own ledger and report called
+`PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch` "the largest lever, blocked
+only by `google-safe`, applies clean to HEAD". **That is wrong, and this section is the correction.**
+
+    git apply --check  ... -> error: patch failed: DocxWriter.java:1085 / patch does not apply
+    git apply --3way   ... -> 4 conflicts at 2706, 2719, 2735, 2862
+
+Three are one-line `hasText` vs `hasFlowText`. The fourth is a 39-line context block where **HEAD
+already carries the construct the patch was written to add**:
+
+    :2697  private static String footPart(String xml, int pageHeightTw, Ctx ctx)
+    :2793  + "<w:footerReference w:type=\"default\" r:id=\"rIdFtr1\"/>"
+    :2867  private static boolean hasFlowText(String para)   // excludes anchored txbxContent
+
+`hasFlowText()` landed 11 Dec, after the patch was written, and it is the *better* version of the same
+idea: its own comment cites the 33-refusal measurement (10 refusals end with a foot line plus an
+anchored stamp text box) and it fixes the guard the patch was trying to reach. So the patch predates
+HEAD's implementation of its own feature.
+
+**The patch needs REBASING onto the current `footPart()`, not applying.** Its Google measurements
+(20 of 52 refusals, 12 documents passing all 42 checks, LO moving on 2 of 85) were taken against the
+10 Dec tree and are evidence about *that* tree, not this one. A run that takes this arm must first
+re-measure on the tree engine, because the tree has changed underneath it.
+
+Nobody should resolve this merge blind: it is a 244-document engine. This run reverted it clean,
+rebuilt `a8562a56bb5e7cb3`, and `regress.py --check` PASSES.
+
+### Also worth knowing: the renderer-identity blocker is already fixed
+
+The 10 Dec finding's stated blocker was `_soffice_stamp()` fingerprinting a 6731-byte launcher, so two
+LibreOffice builds were indistinguishable and no docx engine change could be certified. That is now
+fixed in `benchmarks/p2w.py:788` — the stamp digests the version string, the resolved launcher bytes,
+`soffice.bin`, and the program directory's file names and sizes. `regress.py` also carries
+`renderer_boundary()` + `RENDERER-REBASELINE.json`. So that wall is down; the remaining wall on this
+arm is the stale patch itself.

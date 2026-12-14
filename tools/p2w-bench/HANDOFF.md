@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:14` attempt 1 on page-count:59_landscape_mixed_portrait -> reverted
 - `03:19` agent deployed: page-count / A - diagnose why fixer runs die early and the run window resets - verified round.py,
 - `03:19` agent landed: page-count / A -> /scratch/input/round.py.patch
 - `03:30` agent deployed: page-count:041122-Account_Opening_Form / B - page-level mechanism of the 14/14/19 forms - refuted a-d, kept e with a number
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:11` attempt 45 on 00_page_count -> lead
 - `07:16` attempt 46 on 00_page_count -> reverted
 - `07:20` attempt 47 on 00_page_count -> reverted
+- `07:22` attempt 48 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

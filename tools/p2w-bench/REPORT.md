@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:58 → running IST · 22 min**
+**14 Dec 2026 · slot 06:58 → running IST · 23 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - .txt age: measured 24.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -47,6 +47,7 @@
 | 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillab |
 | 07:16 | **reverted** | 0/None | THE NAMED judgedSlackTw ARM - BUILT, MEASURED ON THE FULL CORPUS, REFUTED BEFORE ANY RENDER. Change: DocxWriter BODYGAP arm now sums cellUnpaidTw into the judged height (pageBudgetTw - (writtenTw + go |
 | 07:20 | **reverted** | 0/None | THE auto LINE-RULE ARM, MEASURED FOR ITS BLAST RADIUS AND REFUTED AS A DEFAULT. P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18' on a clean HEAD build, 244 converted, diffed word/document.xml md5 aga |
+| 07:22 | **reverted** | 0/None | TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only |
 
 ## Why nothing moved, in this run's own words
 
@@ -104,9 +105,14 @@
 > Two arms are already measured and still unlanded; both are named in `PAGECOUNT-ARMS-LEDGER.md`, which
 > I built this run from the 767 findings so no later run has to rediscover them:
 >
-> 1. **The foot band as a real footer part, V5** — 20 of 52 refusals closed, 12 documents pass all 42
->    checks, LibreOffice moves on only 2 of 85. Blocked **only** by `google-safe`, a certification gap,
->    not a measurement of harm. Its patch applies clean to HEAD. The largest lever in the repo.
+> 1. **The foot band as a real footer part, V5** — I tested this one and it is **stale, not
+>    gate-blocked**. The ledger said it "applies clean to HEAD"; `git apply --check` fails at
+>    `DocxWriter.java:1085` and `--3way` leaves 4 conflicts. HEAD already carries the construct at
+>    `footPart()` :2697 with `w:footerReference` :2793 and `hasFlowText()` :2867, landed 11 Dec — a
+>    better version of the same idea, which is why the patch conflicts. Its 20-of-52 measurement is
+>    evidence about the 10 Dec tree, not this one. It needs **rebasing onto the current `footPart()`
+>    and re-measuring**, and nobody should resolve that merge blind on a 244-document engine.
+>    (The renderer-identity blocker that finding blamed is already fixed in `benchmarks/p2w.py:788`.)
 > 2. **`-Dp2w.lineRule=auto -Dp2w.autoEm=1.18` scoped to single-sheet sources** — 10 cleared, 9
 >    unchanged, 3 worse, and the 3 worse are exactly the multi-sheet forms the same finding says to
 >    exclude. Six of today's sixteen are among the ten that cleared.
@@ -144,12 +150,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 22 min |
+| Slot window | 06:58 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
+| Tool beats | 64 |
 | Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **17 min of 22 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 23 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -157,9 +163,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
-| fix - diagnose and change the engine | **7 min** | `#########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| fix - diagnose and change the engine | **7 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#######` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
