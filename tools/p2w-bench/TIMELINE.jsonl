@@ -18013,3 +18013,15 @@
 {"t": 1797205527.554972, "ist": "05:15:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797206576.5601282, "ist": "05:32:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797206578.5918496, "ist": "05:32:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797206579.3033378, "ist": "05:32:59", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797206579.323399, "ist": "05:32:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797206579.3442674, "ist": "05:32:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797206582.3459427, "ist": "05:33:02", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797206594.7004504, "ist": "05:33:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797206594.7211015, "ist": "05:33:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797206629.2178738, "ist": "05:33:49", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797206629.2526608, "ist": "05:33:49", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: relay: writing the report"}
+{"t": 1797206658.7691014, "ist": "05:34:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797206662.6538393, "ist": "05:34:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797206664.5886893, "ist": "05:34:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797206668.4117086, "ist": "05:34:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

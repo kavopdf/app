@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "04:25",
-   "text": "agent deployed: page-count:300_prescription_rx / page-fit-1-18em-spec - Read DocxWriter's page-fit model and produce a line-numbered spec for charging G"
-  },
-  {
    "at": "06:40",
    "text": "attempt 1 on page-count:77_arabic_rtl_document -> reverted"
   },
@@ -614,6 +610,10 @@
   {
    "at": "05:01",
    "text": "attempt 41 on 00_page_count -> reverted"
+  },
+  {
+   "at": "05:32",
+   "text": "attempt 42 on 00_page_count -> reverted (0/16 moved)"
   }
  ],
  "plan": "",

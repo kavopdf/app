@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-14 03:59
+# Fixer report - 2026-12-14 05:14
 
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 03:59 → running IST · 1h 02m**
+**14 Dec 2026 · slot 05:14 → running IST · 19 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 21.7 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (42 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 22.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (42 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -42,13 +42,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:43 | **reverted** | None/None | autoEm arm: built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. This document's judged sum moved 16465 -> 16406 - 59 twips |
-| 04:57 | **reverted** | 0/None | autoEm arm (this slot's second measurement): built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. 300_prescription_rx judged |
-| 04:57 | **lead** | 0/None | HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and |
-| 04:58 | **reverted** | 0/None | PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps |
-| 05:01 | **reverted** | 0/None | OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 |
+| 05:32 | **reverted** | 0/16 | RESERVE ON EVERY REWRITTEN PAGE (fitReserve 400 on a rewrite that lands under, not only on one that overruns). Built, converted all 244, rendered through LibreOffice and through Google Docs on all 16 |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The atLeast arm is refuted, so this run did not re-run it. What it did instead was stop trusting
 > the numbers the class is measured against, and two of them did not survive.
@@ -85,7 +85,7 @@
 
 | | |
 |:--|:--|
-| Measured | **21.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **22.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -94,21 +94,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-06` | spec for scoping a lineRule=atLeast emission to the  | 04:56 | - | - |
-| `pageB-05` | independent structural census of that scope on the f | 04:56 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:59 → running · 1h 02m |
+| Slot window | 05:14 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
-| Longest silence | **43.0 min** — from 04:00:19, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **55 min of 62 = 90%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 21 |
+| Longest silence | **17.5 min** — from 05:15:27, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **17 min of 18 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,9 +113,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `###################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **17 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
