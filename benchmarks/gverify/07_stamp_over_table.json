@@ -264,7 +264,7 @@
   "runs_matched": 77,
   "worst_dy": 227.5
  },
- "engine": "5ac247dca2dbd267",
+ "engine": "ee5a5b45773ee07f",
  "failed": [
   "04_chars_missing",
   "13_text_colours",
@@ -277,9 +277,9 @@
  "name": "07_stamp_over_table",
  "passed": 35,
  "rc": 1,
- "restamp_at": "2026-12-14T04:12Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "a8562a56bb5e7cb3",
+ "restamp_at": "2026-12-14T04:38Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 5ac247dca2dbd267 and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "5ac247dca2dbd267",
  "status": "ok",
  "total": 42
 }

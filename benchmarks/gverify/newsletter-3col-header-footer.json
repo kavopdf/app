@@ -2,7 +2,7 @@
  "name": "newsletter-3col-header-footer",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-14T04:12:38",
+ "at": "2026-12-14T04:38:41",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -272,6 +272,6 @@
    }
   ]
  },
- "engine": "5ac247dca2dbd267",
+ "engine": "ee5a5b45773ee07f",
  "checks": "410325-1797218913"
 }

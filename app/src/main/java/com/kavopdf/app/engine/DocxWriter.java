@@ -2454,7 +2454,24 @@ public final class DocxWriter {
                 if (autoSlackTw >= 0 && wantTw > 0) {
                     int gaveTw = shaveGapThatCanPay(pg, wantTw);
                     if (gaveTw > 0) {
-                        writtenTw -= gaveTw;
+                        // READ THE HEIGHT BACK OFF THE BYTES, DO NOT SUBTRACT WHAT WAS ASKED FOR.
+                        //
+                        // `shaveGapThatCanPay` refuses a gap inside a table (`tableDepthAt`) but
+                        // `tableDepthAt` counts `<w:tbl>` only, while `spacingTw` - the function
+                        // that produced `writtenTw` in the first place - also skips
+                        // `<w:txbxContent>` ("a text box is placed at a y, not flowed, so its
+                        // paragraphs are not the page's height"). So a shave can land on a gap the
+                        // page's own sum never counted, and `writtenTw -= gaveTw` would then
+                        // subtract a height that was never added - leaving the model SHORTER than
+                        // the page it emitted, which is the failure the ladder below documents at
+                        // length: "the writer believed a page 42 twips shorter than the one it
+                        // emitted, so the guard could never see the overrun it was supposed to
+                        // remove and the renderer answered with a page break."
+                        //
+                        // Re-reading the sum is exact for a top-level w:before (the only gap the
+                        // walk-back takes) and honest for every other case, and it is what the two
+                        // other shaves in this method already do.
+                        writtenTw = spacingTw(pg);
                         ctx.flowTw -= gaveTw;
                         if (System.getProperty("p2w.debugFlow") != null) {
                             System.err.println("AUTOSLACK slack=" + autoSlackTw + " want=" + wantTw

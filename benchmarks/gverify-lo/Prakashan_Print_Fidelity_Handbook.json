@@ -645,7 +645,7 @@
   }
  },
  "document": "Prakashan_Print_Fidelity_Handbook",
- "engine": "5ac247dca2dbd267",
+ "engine": "ee5a5b45773ee07f",
  "failed": [
   "04_chars_missing",
   "05_chars_extra",
@@ -670,9 +670,9 @@
  "passed": 29,
  "render": "/scratch/tmp/lo-one-1_m3p5av/Prakashan_Print_Fidelity_Handbook.pdf",
  "render_file": "/scratch/tmp/lo-one-1_m3p5av/Prakashan_Print_Fidelity_Handbook.pdf",
- "restamp_at": "2026-12-14T04:12Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "a8562a56bb5e7cb3",
+ "restamp_at": "2026-12-14T04:38Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 5ac247dca2dbd267 and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "5ac247dca2dbd267",
  "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
  "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
  "total": 47

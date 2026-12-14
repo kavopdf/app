@@ -252,7 +252,7 @@
   }
  },
  "document": "script-telugu-03",
- "engine": "5ac247dca2dbd267",
+ "engine": "ee5a5b45773ee07f",
  "failed": [
   "17_matched_runs",
   "34a_span_size_match",
@@ -263,9 +263,9 @@
  "passed": 38,
  "render": "/scratch/tmp/lo-one-755bw7l2/script-telugu-03.pdf",
  "render_file": "/scratch/tmp/lo-one-755bw7l2/script-telugu-03.pdf",
- "restamp_at": "2026-12-14T04:12Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "a8562a56bb5e7cb3",
+ "restamp_at": "2026-12-14T04:38Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 5ac247dca2dbd267 and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "5ac247dca2dbd267",
  "source": "/scratch/work/p2w/corpus/script-telugu-03.pdf",
  "source_file": "/scratch/work/p2w/corpus/script-telugu-03.pdf",
  "total": 42
