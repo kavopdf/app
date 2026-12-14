@@ -1,26 +1,7 @@
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 00:55 → running IST · 52 min**
+**15 Dec 2026 · slot 01:57 → running IST · 57 min**
 
-
-**Stage A.** Google refused **15 of 244**, LibreOffice refused **6 of 244**. Both must read 0 before any other row may be taken, so `[page-count]` was the only work and this run took it.
-
-I took the arm this repository had carried unlanded for six runs — the floored box declared `exact` — because it was the one with a measurement behind it (LibreOffice 6 → 2, one Google refusal closed) and the only thing it lacked was the full-corpus Google leg. I built it, reproduced the LibreOffice result to the page, then measured Google on **all 244 documents**. Google refusals went **15 → 31**: seventeen documents that are clean today became refused, bought with four LibreOffice ones. Reverted, measured, committed as a finding. Nothing landed, and that is the correct outcome — Google is primary.
-
-**The arm, and why it fails.** `DocxWriter.spacing()` floors a paragraph whose pitch is under one line box and wrote the floored value under `lineRule="auto"`, where `w:line` is 240ths of a line, not twips. Declaring the floored box `exact` reads the same number in the unit it was solved in, and LibreOffice lays the pitch the page drew: **refusals 6 → 2**, four documents cleared, reproducing the 14 Dec measurement exactly. In Google it is the opposite: under `auto` Google honours a short `w:line` and lays the paragraph short; under `exact` it ignores the declaration and lays a full line of its own. The floored paragraph gets taller in Google by exactly the amount it gets shorter in LibreOffice, and it compounds down the page. The 14 Dec finding's sentence *"Google ignores `exact` and lays its own line height either way"* is false.
-
-**Why the sample could not see it.** The 14 Dec run measured six of the fifteen documents that were **already refused**, and every one of the seventeen new refusals is a document that was **clean** — outside the population that sample looked at. A refusal-count arm must be measured on the documents that are clean today, because that is the population it can lose.
-
-**What this run fixed in the instrument.** The full-corpus Google page-count leg was quoted at ~3.4 hours and was the mechanical reason six runs ended "measured, not landed". Counting pages needs only the upload, the convert and the export, and the four Drive calls are latency rather than work: at `--jobs 12` this run measured **244 of 244 in four calls of ≤285 s**, about 13 minutes. The leg is affordable; what was missing was chunking it.
-
-
-**Two research agents ran.** The first mapped every measured arm already tried on the 15 refusals; the second ranked what is left and produced `FINDINGS/NEXT-ARMS-ON-THE-15-RANKED-AND-THE-WALL-IS-NOW-THE-PIXEL-LEG-15DEC-fixer.md`. The headline of that work is that the wall has moved: the Google leg is now ~13 minutes, and the long pole is `score-slice.py` at ~43 minutes, because `regress.py --check` will not accept an engine change until `RANKING.csv` carries a measurement from the tree's own engine — and this pod has one CPU.
-
-**The next arm, named with its evidence.** `autoSlack` clears `300_prescription_rx` (2 → 1) and `59_landscape_mixed_portrait` (3 → 2) with ink identical on both, but the gate at `DocxWriter.java:2451` compares a few hundred twips against an 8,000–17,000 twip budget, so the arm has never run at HEAD, and the two properties the 4000 probe used (`p2w.autoSlackAll`, `p2w.autoSlackTw`) do not exist in the tree. That is two Google refusals sitting behind a dead comparison and a missing switch.
-
-**What remains.** Stage A is still the whole job. The three LibreOffice-only refusals (`78_mixed_english_devanagari_line`, `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct at all: a 0.65 pt paragraph is representable under `exact`, which Google ignores, or under `auto`, which LibreOffice floors at glyph height — not both. Any future arm on those three has to leave `w:lineRule` alone.
-
-**Committed:** `662c8de6f` — the finding and three attempt records on `page-count-lo:78_mixed_english_devanagari_line` (2 of 3), `page-count-lo:legal-indian-court-03` (1 of 3) and `page-count-lo:script-tamil-01` (1 of 3). Engine reverted, corpus re-converted on `ee5a5b45773ee07f`, `regress.py --check` PASS on the full corpus, `git status` clean. Rows closed: **0**. Patches in hand: **1 built and measured, 0 landed.**
 
 ## Clean count
 
@@ -41,8 +22,8 @@ I took the arm this repository had carried unlanded for six runs — the floored
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (177 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (64 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (178 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -52,17 +33,63 @@ I took the arm this repository had carried unlanded for six runs — the floored
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:59_landscape_mixed_portrait` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
+| 02:52 | **reverted** | 0/None | WRAP-CHARGE ARM REFUSED BY THE GATE. Charges each cell the lines the RENDERER wraps, not the lines the writer emitted (new cellLinesIn at the row model, DocxWriter :9565). MEASURED: 19 of 244 bodies c |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved: the arm that cleared a Google refusal also moved a page, and the gate will not take a trade
+>
+> The refusal count did not fall this run. Here is the diagnosis in one paragraph, because a table of
+> attempts is not one.
+>
+> The 14 Dec relay named the arm: `cellWrapLines` is a measured wrap estimator that no code calls,
+> while the row model charges one line per explicit break, so a cell the renderer wraps is charged one
+> line and laid as two or three and the page is judged shorter than Google draws it. I built exactly
+> that — `cellLinesIn(cv, sz, availTw)` at the row model, at the CELL's width rather than the first
+> column's — and it works: 19 of 244 bodies change, and of those 19 Google was measured live through
+> Drive for every one, with a same-batch HEAD control on the document that mattered.
+> `59_landscape_mixed_portrait` goes **3 pages to 2** against a source of 2 and a control of 3, and the
+> other 18 keep their source page count, so Google refused **15 → 14** and nothing became refused that
+> was not refused.
+>
+> It cannot land because of one document. On `25_signature_block_underscores_txtpos` the estimator
+> charges a 4-character cell (`"2.40"`) two lines against a 3-character capacity. That is not a wrap —
+> 0.5 em is simply the wrong average for a number in a narrow column — but the charge is enough:
+> `cellGrow` rises, the page's gap payer gives the growth back out of the first paragraph's
+> `w:before` **1734 → 1599**, and because that gap is at the top of the sheet every line on the page
+> moves up 6.75 pt (9 px). `share5` reads **2.05 → 22.62**. The whole document diff is that one
+> attribute.
+>
+> The obvious save is the gate `cellWrapLines` already carries — charge only when the text is at least
+> 3.0× the cell's capacity — and I applied it. At 3.0 the arm is **byte-identical on 244 of 244**: it
+> clears nothing. So I swept the gate on the two documents that decide it, and there is no value that
+> separates them: **at 1.0 both change, at 1.5 and above neither does.** The gain and the cost live in
+> the same band. That is the same wall the floored line reached on 14 Dec (15 documents paid for 4 LO
+> refusals) and the `AUTOSLACK` gate reached the same day (24 clean documents rewritten for 1 refusal),
+> and it is now measured from a third direction.
+>
+> Two things this run leaves that the next one should use rather than rediscover. First, the refusal
+> class splits, and the writer's own `-Dp2w.debugFlow=1` says how: seven of the 15 sit within 650
+> twips of the judged page and are a genuine height class, but `bus-timetable-station-left-times-right`
+> (2,901 twips of room), `price-list-right-aligned-amounts` (4,045) and `363_warranty_card` (5,671)
+> spill with thousands of twips to spare — for those the surplus sheet is **not** the page's height and
+> no shave will pay it. Second, `59_landscape_mixed_portrait` is written at HEAD **over its own paper**
+> (16,313 twips against a 11,904-twip landscape sheet); that is a modelling error worth a run of its
+> own, and it is why the wrap charge was able to move it two sheets.
+>
+> The run before this one spent its whole slot proving the floored box costs 17 Google refusals. This
+> one spent its slot proving the wrap charge costs one document. Both are the same lesson from two
+> sides: on this corpus a height construct has to be measured on the documents that are **clean**
+> today, because that is the population that can be lost — and a 135-twip shave of the first paragraph
+> is 20 points of `share5`.
+
+### The run before this one said
 
 > # Why nothing moved: the arm everyone wanted to land is a Google trade, and Google is primary
 >
@@ -76,7 +103,7 @@ I took the arm this repository had carried unlanded for six runs — the floored
 >
 > * the four Drive calls are latency, not work, and `--jobs 12` turns ~50 s a document into ~3.2 s;
 > * a **page count** needs only the upload, the convert and the export. The 42-check instrument is
->   not needed to count pages, and counting pages is the whole refusal question.
+> not needed to count pages, and counting pages is the whole refusal question.
 >
 > 244 of 244 documents measured. Google refusals **15 → 31**. Seventeen documents that are clean
 > today become refused. LibreOffice refusals 6 → 2, exactly as recorded.
@@ -97,11 +124,13 @@ I took the arm this repository had carried unlanded for six runs — the floored
 > `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct without paying 17
 > Google refusals for them. Any future arm on those three has to leave `w:lineRule` alone.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **27 min ago** |
+| Measured | **1.6 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -110,21 +139,70 @@ I took the arm this repository had carried unlanded for six runs — the floored
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-05` | which arms are proven inert on the 15 Google page-co | 01:44 | - | - |
-| `nextA-01` | ranked arms on the 15 Google refusals + the pixel le | 01:47 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+
+## Patches in hand, and which one landed
+
+**One patch was built, measured on the full corpus and both renderers, and refused. None landed.**
+
+**The wrap charge** (the arm the 14 Dec relay named): a table cell is charged the lines the
+RENDERER wraps instead of only the lines the writer emitted, at the cell's own width.
+
+* 19 of 244 bodies change against a clean `--force` HEAD build.
+* Google page counts taken live through Drive for **all 19**, with a same-batch HEAD control on the
+  one that mattered: `59_landscape_mixed_portrait` **3 → 2 pages** (source 2, control 3) — **CLEARED**;
+  the other 18 keep their source page count, so **no document becomes refused**. Google refused
+  15 → 14.
+* The full-corpus pixel leg, 243 of 243 scored, then `rank.py`:
+  `REGRESSION: 1 document(s) worse — 25_signature_block_underscores_txtpos 2.05 → 22.62`.
+  Mechanism measured, not guessed: the charge there is spurious (a 4-character cell charged two
+  lines against a 3-character capacity), the page's gap payer gives the growth back out of the first
+  paragraph's `w:before` **1734 → 1599** (135 twips, 6.75 pt, 9 px) and the whole sheet moves up.
+* The measured 3.0× capacity gate makes the arm byte-identical on 244 of 244; a gate sweep shows
+  **no value separates the two documents** — at 1.0 both change, at 1.5 and above neither does.
+
+A second arm was **refuted before it was built**: `clipToPaper` (`PdfToWord.java:3558`, no call
+site), whose javadoc blames `itr-computation-with-slab-table`'s refusal on off-page text. Measured:
+`onPage` already drops those lines (`getY` 858.95–988.15 on an 841.89 pt sheet) and the converted
+`.docx` does not contain them. Not armed.
+
+Tree is back at `ee5a5b45773ee07f`; **0 of 244** bodies differ from the clean HEAD snapshot;
+`regress.py --check` **PASS**; pushed as `385bc8321`, `84bcd6ef2`, `f27023c7c`.
+
+## Rows closed
+
+**0.** `page-count:59_landscape_mixed_portrait` attempt 6 recorded, outcome `reverted`.
+
+## Attempts, and on which rows
+
+1. `page-count:59_landscape_mixed_portrait` — attempt 6, the wrap charge. Built, converted over all
+   244, measured before and after on both renderers, compared against a clean HEAD build, reverted
+   with the reason above.
+2. `page-count:itr-computation-with-slab-table` — the `clipToPaper` arm, refuted by measurement
+   before any build.
+
+## What remains
+
+* Google 15 refusals, LibreOffice 6. Seven of the 15 sit inside 650 twips of the judged page and are
+  a height class; `bus-timetable-station-left-times-right`, `price-list-right-aligned-amounts` and
+  `363_warranty_card` have 2,900–5,700 twips of room and still spill, so for those the surplus sheet
+  is not the page's height and no shave will pay it. The full per-document room table is in
+  `FINDINGS/THE-WRAP-CHARGE-CLEARS-ONE-REFUSAL-AND-THE-GATE-REFUSES-IT-15DEC-fixer.md`.
+* Pending: **232** rows, 220 closeable by a patch.
+* A sub-agent's audit of the page model landed as
+  `FINDINGS/DEAD-GATES-AUDIT-20-MORE-BEYOND-THE-KNOWN-SIX-14DEC-explore.md` — 20 dead things beyond
+  the six already known, ranked, with the grep proof for each.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 52 min |
+| Slot window | 01:57 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 86 |
-| Longest silence | **17.2 min** — from 01:11:26, after `corpus-slice: 2 of 2 converted` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **38 min of 51 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 161 |
+| Longest silence | **8.5 min** — from 01:57:27, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **24 min of 56 = 43%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,15 +210,17 @@ I took the arm this repository had carried unlanded for six runs — the floored
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#####` |
-| build - compiling the engine | **19 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `########` |
-| other - not attributed to a tool | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **6 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 13 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD`
-- `STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies`
+- `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
+- `STAGE A: HEAD baseline build before the wrap-charge arm`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

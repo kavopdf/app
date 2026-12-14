@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-15 00:55
+# Fixer report - 2026-12-15 01:57
 
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 00:55 → running IST · 52 min**
+**15 Dec 2026 · slot 01:57 → running IST · 57 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (177 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (64 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (178 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -36,17 +36,63 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:59_landscape_mixed_portrait` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
+| 02:52 | **reverted** | 0/None | WRAP-CHARGE ARM REFUSED BY THE GATE. Charges each cell the lines the RENDERER wraps, not the lines the writer emitted (new cellLinesIn at the row model, DocxWriter :9565). MEASURED: 19 of 244 bodies c |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved: the arm that cleared a Google refusal also moved a page, and the gate will not take a trade
+>
+> The refusal count did not fall this run. Here is the diagnosis in one paragraph, because a table of
+> attempts is not one.
+>
+> The 14 Dec relay named the arm: `cellWrapLines` is a measured wrap estimator that no code calls,
+> while the row model charges one line per explicit break, so a cell the renderer wraps is charged one
+> line and laid as two or three and the page is judged shorter than Google draws it. I built exactly
+> that — `cellLinesIn(cv, sz, availTw)` at the row model, at the CELL's width rather than the first
+> column's — and it works: 19 of 244 bodies change, and of those 19 Google was measured live through
+> Drive for every one, with a same-batch HEAD control on the document that mattered.
+> `59_landscape_mixed_portrait` goes **3 pages to 2** against a source of 2 and a control of 3, and the
+> other 18 keep their source page count, so Google refused **15 → 14** and nothing became refused that
+> was not refused.
+>
+> It cannot land because of one document. On `25_signature_block_underscores_txtpos` the estimator
+> charges a 4-character cell (`"2.40"`) two lines against a 3-character capacity. That is not a wrap —
+> 0.5 em is simply the wrong average for a number in a narrow column — but the charge is enough:
+> `cellGrow` rises, the page's gap payer gives the growth back out of the first paragraph's
+> `w:before` **1734 → 1599**, and because that gap is at the top of the sheet every line on the page
+> moves up 6.75 pt (9 px). `share5` reads **2.05 → 22.62**. The whole document diff is that one
+> attribute.
+>
+> The obvious save is the gate `cellWrapLines` already carries — charge only when the text is at least
+> 3.0× the cell's capacity — and I applied it. At 3.0 the arm is **byte-identical on 244 of 244**: it
+> clears nothing. So I swept the gate on the two documents that decide it, and there is no value that
+> separates them: **at 1.0 both change, at 1.5 and above neither does.** The gain and the cost live in
+> the same band. That is the same wall the floored line reached on 14 Dec (15 documents paid for 4 LO
+> refusals) and the `AUTOSLACK` gate reached the same day (24 clean documents rewritten for 1 refusal),
+> and it is now measured from a third direction.
+>
+> Two things this run leaves that the next one should use rather than rediscover. First, the refusal
+> class splits, and the writer's own `-Dp2w.debugFlow=1` says how: seven of the 15 sit within 650
+> twips of the judged page and are a genuine height class, but `bus-timetable-station-left-times-right`
+> (2,901 twips of room), `price-list-right-aligned-amounts` (4,045) and `363_warranty_card` (5,671)
+> spill with thousands of twips to spare — for those the surplus sheet is **not** the page's height and
+> no shave will pay it. Second, `59_landscape_mixed_portrait` is written at HEAD **over its own paper**
+> (16,313 twips against a 11,904-twip landscape sheet); that is a modelling error worth a run of its
+> own, and it is why the wrap charge was able to move it two sheets.
+>
+> The run before this one spent its whole slot proving the floored box costs 17 Google refusals. This
+> one spent its slot proving the wrap charge costs one document. Both are the same lesson from two
+> sides: on this corpus a height construct has to be measured on the documents that are **clean**
+> today, because that is the population that can be lost — and a 135-twip shave of the first paragraph
+> is 20 points of `share5`.
+
+### The run before this one said
 
 > # Why nothing moved: the arm everyone wanted to land is a Google trade, and Google is primary
 >
@@ -60,7 +106,7 @@
 >
 > * the four Drive calls are latency, not work, and `--jobs 12` turns ~50 s a document into ~3.2 s;
 > * a **page count** needs only the upload, the convert and the export. The 42-check instrument is
->   not needed to count pages, and counting pages is the whole refusal question.
+> not needed to count pages, and counting pages is the whole refusal question.
 >
 > 244 of 244 documents measured. Google refusals **15 → 31**. Seventeen documents that are clean
 > today become refused. LibreOffice refusals 6 → 2, exactly as recorded.
@@ -81,11 +127,13 @@
 > `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct without paying 17
 > Google refusals for them. Any future arm on those three has to leave `w:lineRule` alone.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **27 min ago** |
+| Measured | **1.6 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -94,21 +142,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-05` | which arms are proven inert on the 15 Google page-co | 01:44 | - | - |
-| `nextA-01` | ranked arms on the 15 Google refusals + the pixel le | 01:47 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 52 min |
+| Slot window | 01:57 → running · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 86 |
-| Longest silence | **17.2 min** — from 01:11:26, after `corpus-slice: 2 of 2 converted` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **38 min of 51 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 161 |
+| Longest silence | **8.5 min** — from 01:57:27, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **24 min of 56 = 43%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,15 +161,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#####` |
-| build - compiling the engine | **19 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `########` |
-| other - not attributed to a tool | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **4 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **6 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 13 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD`
-- `STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies`
+- `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
+- `STAGE A: HEAD baseline build before the wrap-charge arm`
+- `score-slice: slice 1 starting, 243 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
