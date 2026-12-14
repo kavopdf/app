@@ -377,10 +377,6 @@
  "notes": [
   {
    "at": "03:30",
-   "text": "agent deployed: page-count:041122-Account_Opening_Form / B - page-level mechanism of the 14/14/19 forms - refuted a-d, kept e with a number"
-  },
-  {
-   "at": "03:30",
    "text": "agent landed: page-count:041122-Account_Opening_Form / B -> tools/p2w-bench/FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md"
   },
   {
@@ -614,6 +610,10 @@
   {
    "at": "01:47",
    "text": "agent deployed: next-page-count-arms / A - ranked arms on the 15 Google refusals + the pixel leg is now the wall"
+  },
+  {
+   "at": "02:52",
+   "text": "attempt 6 on page-count:59_landscape_mixed_portrait -> reverted"
   }
  ],
  "plan": "",

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:10` agent deployed: general / B - rank the next page-count arms from the surplus-page tables
 - `16:10` agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill
 - `16:10` agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first
 - `18:08` attempt 53 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:36` attempt 1 on regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved)
 - `01:44` agent deployed: page-count-attempt-history / A - which arms are proven inert on the 15 Google page-count refusals and which remai
 - `01:47` agent deployed: next-page-count-arms / A - ranked arms on the 15 Google refusals + the pixel leg is now the wall
+- `02:52` attempt 6 on page-count:59_landscape_mixed_portrait -> reverted
 
 ## Where the rest of the state lives
 

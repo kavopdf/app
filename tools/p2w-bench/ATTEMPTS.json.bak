@@ -1931,15 +1931,44 @@
   "state": "open"
  },
  "page-count-lo:78_mixed_english_devanagari_line": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-14 22:39",
     "outcome": "reverted",
     "reason": "the auto path's constant is the charge: at HEAD (-Dp2w.autoEm=1.15) LibreOffice renders 2 pages for this 1-page source; swept on the same docx with soffice, 1.20 / 1.25 / 1.30 / 1.35 all render 1 page"
+   },
+   {
+    "at": "2026-12-15 01:40",
+    "outcome": "reverted",
+    "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
    }
   ],
-  "last_attempt": "2026-12-14T17:09Z",
+  "last_attempt": "2026-12-14T20:10Z",
+  "state": "open"
+ },
+ "page-count-lo:legal-indian-court-03": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-15 01:40",
+    "outcome": "reverted",
+    "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   }
+  ],
+  "last_attempt": "2026-12-14T20:10Z",
+  "state": "open"
+ },
+ "page-count-lo:script-tamil-01": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-15 01:40",
+    "outcome": "reverted",
+    "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   }
+  ],
+  "last_attempt": "2026-12-14T20:10Z",
   "state": "open"
  },
  "page-count:01_stamp_rotated_15deg_upright": {
@@ -2728,10 +2757,11 @@
    "AUTOSLACK gate compared a height excess (2751) to a paper budget (16836) and could never open; gate fixed, arm fires, Google 3 pages -> 2 (source 2) = CLEARED, but the same arm rewrites 24 documents that are not refused (28 of 244 bodies changed), so it is saved as PATCHES/14DEC-AUTOSLACK-... and not landed. FINDINGS/TWO-DEAD-GATES-IN-THE-PAGE-MODEL-ONE-CLEARS-A-REFUSAL-ONE-MOVES-NOTHING-14DEC-relay.md"
   ],
   "requeues": 0,
+  "reset_at": "2026-12-14T21:22Z",
   "skipped_at": "14 Dec 20:44",
-  "state": "skipped",
+  "state": "open",
   "status": "OPEN",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-14T21:22Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:76_devanagari_table": {
   "attempts": 1,
@@ -3518,6 +3548,18 @@
   "last_attempt": "2026-12-08T13:19Z",
   "state": "closed"
  },
+ "regression:350_question_paper": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-15 00:21",
+    "outcome": "reverted",
+    "reason": "Narrowed e46dc8b21's keepAuto to pages whose modelled Google excess is under half the sheet: LibreOffice share5 58.96 -> 0.38 and 4 of 244 documents better, 0 worse, regress.py --check PASS. Then put in front of Google with a HEAD control in the same batch: HEAD 1 page for all four, the arm 2/2/2/3 - four documents that Google renders correctly today become page-count refused. Reverted (f4fba2ddf out)."
+   }
+  ],
+  "last_attempt": "2026-12-14T18:51Z",
+  "state": "open"
+ },
  "regression:35_four_typefaces_one_page": {
   "attempts": 5,
   "history": [
@@ -3682,6 +3724,38 @@
   "last_attempt": "2026-12-08T20:33Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "regression:newspaper-2col-fullwidth-headline": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-14 23:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally ",
+    "total": 244
+   }
+  ],
+  "last": null,
+  "last_engine": "9414a54dd",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally on the tree engine this run - and it is one of only four refusals both renderers agree on. The article is one table row pinned w:trHeight=11667 hRule=exact = 583.35 pt where the source draws that block at 367.18 pt (+216.2 over-count), placed at y 272.4 where the source starts it at 343.4 (-71.0). Either error alone fits; together the row bottom lands 13.2 pt below the 842 pt sheet and all 52 lines break to page 2. Refutes the 13 Dec figure rowTop 169.80 for this document (not this build), and it is why no shave arm can pay here: the model's own row height is what overflows. Axis named and NOT attempted: 583.35/367.18 = 1.59, which is what counting both side-by-side columns instead of the tallest cell would give. Recorded here rather than under 00_page_count because that class is skipped at 55 attempts and this document has no page-count row of its own.",
+  "reasons": [
+   "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally on the tree engine this run - and it is one of only four refusals both renderers agree on. The article is one table row pinned w:trHeight=11667 hRule=exact = 583.35 pt where the source draws that block at 367.18 pt (+216.2 over-count), placed at y 272.4 where the source starts it at 343.4 (-71.0). Either error alone fits; together the row bottom lands 13.2 pt below the 842 pt sheet and all 52 lines break to page 2. Refutes the 13 Dec figure rowTop 169.80 for this document (not this build), and it is why no shave arm can pay here: the model's own row height is what overflows. Axis named and NOT attempted: 583.35/367.18 = 1.59, which is what counting both side-by-side columns instead of the tallest cell would give. Recorded here rather than under 00_page_count because that class is skipped at 55 attempts and this document has no page-count row of its own."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
  },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,
