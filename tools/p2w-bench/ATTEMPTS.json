@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 43,
+  "attempts": 44,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 17:21",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a table page pays its own Google growth out of its own cell gaps, and no line box "
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "341_shipping_manifest: judged a rewritten page on its own height (judgedExtraTw=0 when autoRewrote) instead of the stale googleExtraTwSeen, and paid GOOGLE_UNDERCOUNT_TW out of the last body gap. Meas",
-    "total": null
-   },
    {
     "at": "2026-12-11 20:33",
     "changed": {
@@ -247,6 +235,18 @@
     "outcome": "lead",
     "reason": "GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had",
     "total": null
+   },
+   {
+    "at": "2026-12-14 07:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form",
+    "total": null
    }
   ],
   "last": null,
@@ -297,10 +297,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "lead",
    "lead"
   ],
+  "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
+  "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had no g_before entry, the LibreOffice allowance could never fire for it, and its LO movement was an unconditional regression. Both sides now carry refused_fails()=47, read from the instrument's own max total. Proof: refused_class_test.py 11/11, and regress.py --check output at HEAD is unchanged. Effect: the gate can now score the class's only improving transition; it clears no document by itself.",
+  "reason": "MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline) and 3 are LO-ONLY (78_mixed_english_devanagari_line, legal-indian-court-03, script-tamil-01). Google refuses 16, of which 12 are Google-only. Stage A needs BOTH at zero, and pending.py is Google-centric, so the 3 LO-only documents are work the queue does not hand a run. Next run must take them deliberately.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -343,12 +346,13 @@
    "PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps 1.18; face taken from the paragraph's largest named run at the two flow call sites :5461 and :6392). Built (6 s) and converted the 13 single-page refusals with -Dp2w.debugFlow=1 -Dp2w.debugBudget=1. MEASURED: the predicted excess moves 2717 -> 3620 on script-devanagari-heavy-08, 3302 -> 3540 on 59_landscape_mixed_portrait, 2751 -> 2767 on 300_prescription_rx, and 766 -> 754 on 330_cad_drawing_sheet (DejaVu 1.164 is BELOW 1.18, so that page is charged less, not more). Not one page crosses the paper: script-devanagari still reads written 12791 + extra 3620 = 16411 against a 16836 budget, 425 twips short. DOCUMENT.XML DIFF: 0 of the 13 changed - the arm is a no-op on the whole refused set, so it cannot clear a refusal and has no upside to weigh against its corpus risk. Reverted, tree back at HEAD.",
    "OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 anchored boxes at y=595..819 pt on a 595.3 pt sheet, none of them carrying a character. So the surplus sheet is empty boxes, not content. Patched TWO emitters to drop a shape whose whole box is off the paper (anchorShape, then shapeRun): both fired 0 times - the 23 offsets come from a THIRD path (anchoredPicture or another shape writer) that this slot did not reach. Reverted, tree at HEAD. The mechanism, the counts and the three candidate emitters are written up so the next run finishes it in one edit; this is a located defect, not a refuted idea.",
    "RESERVE ON EVERY REWRITTEN PAGE (fitReserve 400 on a rewrite that lands under, not only on one that overruns). Built, converted all 244, rendered through LibreOffice and through Google Docs on all 16 Google refusals. GOOGLE: 0 of 16 cleared - every one still refuses at the same page count (14,2,2,2,2,3,14,19,2,2,2,2,2,2,2,2). LIBREOFFICE: refusals 4 -> 3, newsletter-3col-header-footer 2 -> 1, and exactly ONE page-count change across 244. Cost: 48 of 244 word/document.xml changed, 32 of them documents that are not refused. A 20 pt reserve buys zero Google pages, and the new shortfall table says why: the model's post-rewrite height is short of Google's laid height by 41 pt on 300_prescription_rx and by 828 pt on newspaper-2col, so no single reserve value is the lever. Reverted; tree back to HEAD a8562a56bb5e7cb3, corpus reconverted.",
-   "GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had no g_before entry, the LibreOffice allowance could never fire for it, and its LO movement was an unconditional regression. Both sides now carry refused_fails()=47, read from the instrument's own max total. Proof: refused_class_test.py 11/11, and regress.py --check output at HEAD is unchanged. Effect: the gate can now score the class's only improving transition; it clears no document by itself."
+   "GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had no g_before entry, the LibreOffice allowance could never fire for it, and its LO movement was an unconditional regression. Both sides now carry refused_fails()=47, read from the instrument's own max total. Proof: refused_class_test.py 11/11, and regress.py --check output at HEAD is unchanged. Effect: the gate can now score the class's only improving transition; it clears no document by itself.",
+   "MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline) and 3 are LO-ONLY (78_mixed_english_devanagari_line, legal-indian-court-03, script-tamil-01). Google refuses 16, of which 12 are Google-only. Stage A needs BOTH at zero, and pending.py is Google-centric, so the 3 LO-only documents are work the queue does not hand a run. Next run must take them deliberately."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",
   "state": "skipped",
-  "status": "OPEN",
+  "status": "PARKED",
   "why": "reached 3 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
