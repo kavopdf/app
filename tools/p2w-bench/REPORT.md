@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 02:51 → running IST · 41 min**
+**15 Dec 2026 · slot 02:51 → running IST · 42 min**
 
 
 ## Clean count
@@ -76,43 +76,6 @@
 > through it (else the newest name match, never fs[0]), and the export through the resolved id renders
 > 1 page for each of the three.
 
-### The run before this one said
-
-> # Why nothing moved: the arm everyone wanted to land is a Google trade, and Google is primary
->
-> The repository had one arm sitting unlanded with a measurement behind it:
-> `FINDINGS/14DEC-FLOORED-BOX-DECLARED-EXACT-CLOSES-4-LO-AND-1-GOOGLE-MEASURED-NOT-LANDED-relay.md`.
-> It closes 4 LibreOffice refusals and 1 Google refusal, it reproduces on a clean build, and the only
-> thing it lacked was the full-corpus Google leg — quoted at ~3.4 hours, longer than any slot this
-> pipeline has had. Six runs in a row ended "measured, not landed" on that cost.
->
-> So this run paid the cost instead of assuming it. Two things made the leg affordable:
->
-> * the four Drive calls are latency, not work, and `--jobs 12` turns ~50 s a document into ~3.2 s;
-> * a **page count** needs only the upload, the convert and the export. The 42-check instrument is
-> not needed to count pages, and counting pages is the whole refusal question.
->
-> 244 of 244 documents measured. Google refusals **15 → 31**. Seventeen documents that are clean
-> today become refused. LibreOffice refusals 6 → 2, exactly as recorded.
->
-> That is the trade `OWNERSHIP.md` §4 forbids, and the reason the 14 Dec sample could not see it is
-> the point worth keeping: the sample was drawn from the **15 documents that were already refused**,
-> and every one of the 17 new refusals is a document that was **clean** — outside the population that
-> sample looked at. A refusal-count arm has to be measured on the documents that are clean today,
-> because that is the population that can be lost.
->
-> Reverted. Nothing landed. The measurement is committed in
-> `FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL-244-fixer.md`.
->
-> What it leaves for the next run: the floored box is not a LibreOffice-only lever. Under
-> `lineRule="auto"` Google honours a short `w:line` and lays the paragraph short; under `exact` it
-> ignores the declaration entirely and lays a full line. The two renderers cannot both be given a
-> 0.65 pt paragraph, so the three LibreOffice-only refusals (`78_mixed_english_devanagari_line`,
-> `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct without paying 17
-> Google refusals for them. Any future arm on those three has to leave `w:lineRule` alone.
-
-Accounts share 14% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -132,12 +95,12 @@ Accounts share 14% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 02:51 → running · 41 min |
+| Slot window | 02:51 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 9 |
+| Tool beats | 10 |
 | Longest silence | **16.6 min** — from 03:15:08, after `relay: 244 uploaded to Drive, exporting and scoring the Google leg` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **39 min of 39 = 100%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **39 min of 41 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

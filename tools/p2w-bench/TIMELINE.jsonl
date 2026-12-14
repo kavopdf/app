@@ -20333,3 +20333,10 @@
 {"t": 1797285765.7001781, "ist": "03:32:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797285767.8011522, "ist": "03:32:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797285771.7914052, "ist": "03:32:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797285800.5607095, "ist": "03:33:20", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797285810.436624, "ist": "03:33:30", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285814.4428074, "ist": "03:33:34", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797285821.335732, "ist": "03:33:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285825.271151, "ist": "03:33:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797285827.9993098, "ist": "03:33:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285831.9823613, "ist": "03:33:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
