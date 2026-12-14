@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:58 → running IST · 23 min**
+**14 Dec 2026 · slot 06:58 → running IST · 24 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 24.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 24.1 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -105,14 +105,13 @@
 > Two arms are already measured and still unlanded; both are named in `PAGECOUNT-ARMS-LEDGER.md`, which
 > I built this run from the 767 findings so no later run has to rediscover them:
 >
-> 1. **The foot band as a real footer part, V5** — I tested this one and it is **stale, not
->    gate-blocked**. The ledger said it "applies clean to HEAD"; `git apply --check` fails at
->    `DocxWriter.java:1085` and `--3way` leaves 4 conflicts. HEAD already carries the construct at
->    `footPart()` :2697 with `w:footerReference` :2793 and `hasFlowText()` :2867, landed 11 Dec — a
->    better version of the same idea, which is why the patch conflicts. Its 20-of-52 measurement is
->    evidence about the 10 Dec tree, not this one. It needs **rebasing onto the current `footPart()`
->    and re-measuring**, and nobody should resolve that merge blind on a 244-document engine.
->    (The renderer-identity blocker that finding blamed is already fixed in `benchmarks/p2w.py:788`.)
+> 1. **The foot band as a real footer part, V5 — already landed, not pending.** The ledger called this
+>    "the largest lever, blocked only by `google-safe`, applies clean to HEAD". Both halves are wrong.
+>    `git apply --check` fails at `DocxWriter.java:1085` and `--3way` leaves 4 conflicts, because the
+>    patch's own added method — `private static String footPart(String xml, int pageHeightTw, Ctx ctx)` —
+>    is **already at HEAD :2697**, together with `w:footerReference` :2793 and `hasFlowText()` :2867,
+>    which the patch does not have and which is the better guard. The refusal count corroborates it:
+>    **52 on 10 Dec, 16 today.** That fall is this arm working. Do not spend a slot rebasing it.
 > 2. **`-Dp2w.lineRule=auto -Dp2w.autoEm=1.18` scoped to single-sheet sources** — 10 cleared, 9
 >    unchanged, 3 worse, and the 3 worse are exactly the multi-sheet forms the same finding says to
 >    exclude. Six of today's sixteen are among the ten that cleared.
@@ -132,7 +131,7 @@
 
 | | |
 |:--|:--|
-| Measured | **24.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **24.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -150,12 +149,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 23 min |
+| Slot window | 06:58 → running · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 64 |
+| Tool beats | 66 |
 | Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **17 min of 23 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 24 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

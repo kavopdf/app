@@ -232,3 +232,44 @@ fixed in `benchmarks/p2w.py:788` — the stamp digests the version string, the r
 `soffice.bin`, and the program directory's file names and sizes. `regress.py` also carries
 `renderer_boundary()` + `RENDERER-REBASELINE.json`. So that wall is down; the remaining wall on this
 arm is the stale patch itself.
+
+## 12. THE FOOTER-PART LEVER IS NOT PENDING. IT IS ALREADY IN HEAD.
+
+The decisive line. The patch's own added method signatures:
+
+    + private static String footPart(String xml, int pageHeightTw, Ctx ctx) {
+
+and HEAD's `DocxWriter.java:2697`:
+
+    private static String footPart(String xml, int pageHeightTw, Ctx ctx) {
+
+**Same signature, same mechanism.** The patch was written to introduce `footPart()`; HEAD already has
+it, plus `hasFlowText()` (:2867) which the patch does not have and which is the better guard. The
+remaining conflicts are HEAD having moved past the patch, not the patch adding anything.
+
+So the ledger's line — "the foot band as a real footer part, V5: 20 of 52 refusals closed, 12
+documents pass all 42 checks, blocked only by google-safe" — describes **work that landed**. The
+refusal count is the corroboration: 52 on 10 Dec, **16 today**. That fall is this arm (and the
+band-gap arm) doing their job.
+
+**What this changes for the next run:** the largest lever on this class is spent. Do not spend a slot
+rebasing `10DEC-FOOTER-PART-V5-…patch` — it would re-add a method HEAD already has. The remaining 16
+need new work on the three mechanisms §6 of this file separates out, starting from the measurements
+that already exist in `FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-
+DIFFERENTLY-TODAY-14DEC-fixer.md`.
+
+## 13. The honest state of this run
+
+    Google refused      16   (was 52 on 10 Dec, 60 on 10 Dec per the brief)
+    LibreOffice refused  7
+    documents clean     13   of 244 in Google
+    rows closed          0
+    attempts             6, all measured, all recorded
+    patches landed       2 tools fixes (b2a058416, 119a41c29)
+    engine arms tested   3, all refuted or already-in-HEAD
+
+Zero rows closed is the number, and it is not a good number. What this run bought is that the next one
+does not have to rediscover: which transition the gate could not score (fixed), which two arms do not
+work (measured), which "largest lever" is already spent (proven), that the LibreOffice refusal set is
+three documents the queue never hands out, and that the txt gate is red at HEAD for a reason that is
+not a regression.
