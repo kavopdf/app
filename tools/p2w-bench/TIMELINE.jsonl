@@ -20660,3 +20660,33 @@
 {"t": 1797291263.1612608, "ist": "05:04:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797291264.5024323, "ist": "05:04:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797291268.498732, "ist": "05:04:28", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797290981.3461516, "ist": "04:59:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 11_stamp_with_signature_imag (2 in this pass)"}
+{"t": 1797290983.0732112, "ist": "04:59:43", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 300_prescription_rx (4 in this pass)"}
+{"t": 1797290984.863349, "ist": "04:59:44", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 302_radiology_report (6 in this pass)"}
+{"t": 1797290986.657103, "ist": "04:59:46", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 305_vaccination_certificate (8 in this pass)"}
+{"t": 1797290988.4184017, "ist": "04:59:48", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 342_packing_list (10 in this pass)"}
+{"t": 1797290990.1997917, "ist": "04:59:50", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 352_certificate_ornate_borde (12 in this pass)"}
+{"t": 1797291003.2042432, "ist": "05:00:03", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 374_org_chart (2 in this pass)"}
+{"t": 1797291004.8883233, "ist": "05:00:04", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 391_survey_questionnaire_gri (4 in this pass)"}
+{"t": 1797291006.579116, "ist": "05:00:06", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 405_sheet_music_lyrics (6 in this pass)"}
+{"t": 1797291008.290331, "ist": "05:00:08", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 44_coloured_underlined_hyper (8 in this pass)"}
+{"t": 1797291010.0265946, "ist": "05:00:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 68_journal_wide_table_spanni (10 in this pass)"}
+{"t": 1797291011.7747552, "ist": "05:00:11", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring newsletter-3col-header-foote (12 in this pass)"}
+{"t": 1797291022.2747858, "ist": "05:00:22", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 12_stamp_across_page_break (2 in this pass)"}
+{"t": 1797291025.6240025, "ist": "05:00:25", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 58_header_rule_footer_rule (4 in this pass)"}
+{"t": 1797291028.925466, "ist": "05:00:28", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring form16-part-b (6 in this pass)"}
+{"t": 1797291032.3226166, "ist": "05:00:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring landscape-page-inside-portra (8 in this pass)"}
+{"t": 1797291037.2026112, "ist": "05:00:37", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring gst-invoice-multipage-item-t (10 in this pass)"}
+{"t": 1797291189.0036914, "ist": "05:03:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797291192.397367, "ist": "05:03:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797291196.6626039, "ist": "05:03:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797291200.0481057, "ist": "05:03:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797291209.7159004, "ist": "05:03:29", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797291209.74038, "ist": "05:03:29", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797291209.7604096, "ist": "05:03:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797291212.8571286, "ist": "05:03:32", "ev": "killed", "d": "fixer: dead claim cleared by a force release - ran 0 min"}
+{"t": 1797291218.4012353, "ist": "05:03:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797291234.810953, "ist": "05:03:54", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797291238.8089485, "ist": "05:03:58", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797291240.2347918, "ist": "05:04:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797291244.208715, "ist": "05:04:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

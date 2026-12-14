@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-14T04:34:54",
- "engine": "c3cb849af+d3b3d5a665",
+ "ran_at": "2026-12-14T23:32:13",
+ "engine": "474c56497+c6baeaacf2",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,27 +13,10 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         10",
-    "  text-missing             19",
-    "  annotations-present      1",
-    "  none-identified          127",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[04:36:45]   content-loss    19 docs  median share@1px  78.2%",
-  "[04:36:45]   displacement   107 docs  median share@1px  37.6%",
-  "[04:36:45]   clean           85 docs  median share@1px   9.4%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
@@ -49,5 +29,10 @@
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine d7195d02345f1a1a == tree d7195d02345f1a1a"
+ ]
 }

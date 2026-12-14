@@ -2724,8 +2724,29 @@ public final class DocxWriter {
         String xml = sb.toString();
         if (result.pages.size() != 1) return xml;
         xml = foldTopGapIntoMargin(xml);
-        if (System.getProperty("p2w.nofootpart") != null) return xml;
-        return footPart(xml, (int) Math.round((secH <= 0 ? 842f : secH) * TWIPS_PER_PT), ctx);
+        if (System.getProperty("p2w.nofootpart") == null) {
+            xml = footPart(xml, (int) Math.round((secH <= 0 ? 842f : secH) * TWIPS_PER_PT), ctx);
+        }
+        // THE HEIGHT THE RUN READS MUST BE THE HEIGHT OF THE DOCUMENT IT WROTE.
+        //
+        // `writtenTw` is the last `spacingTw()` of the flow, and it is taken BEFORE this method
+        // mutates the document twice more: `foldTopGapIntoMargin` moves the top gap into the top
+        // margin, and `footPart` moves the foot paragraph into a section footer. Neither re-measures.
+        // So on every single-page document the AUTOPAGE line reports a height the file does not
+        // have - measured 15 Dec, independently of the engine, by summing w:before + line boxes +
+        // w:trHeight in the emitted word/document.xml: 2984 tw apart on bus-timetable (16159
+        // printed, 13175 in the file), 1649 on eq-matrix-05, 1840 on newspaper, 1330 on
+        // script-devanagari-heavy-08, and 0 on 401_trifold_brochure, whose body starts with a table
+        // so the fold is skipped. Every finding that reasons about whether a page fits has been
+        // reading the pre-fold number.
+        //
+        // The charge is computed here, on the final bytes, and printed beside it. Nothing about the
+        // output changes: this branch only runs with -Dp2w.debugFlow set, and the document is
+        // returned exactly as it was.
+        if (System.getProperty("p2w.debugFlow") != null) {
+            System.err.println("AUTOPAGE-FINAL spacing=" + spacingTw(xml));
+        }
+        return xml;
     }
 
     /**
