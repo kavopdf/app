@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "explA-01",
+  "geneB-02"
+ ],
  "attempts": 1,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "16:11",
+ "ended_ts": 1797244874.2140565,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

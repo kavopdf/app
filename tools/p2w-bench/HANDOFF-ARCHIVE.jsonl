@@ -1286,3 +1286,9 @@
 {"_list": "notes", "_entry": {"at": "08:30", "text": "agent deployed: page-count / plus-one-cause - what is the last block element and the page height budget on the 13 Google-plus-"}}
 {"_list": "agents", "_entry": {"id": "pageB-02", "class": "page-count", "angle": "B", "question": "next-run decision tree with the stop/go line for each cheap measurement", "expected": "06:16", "deployed": "06:09", "status": "running", "finding": "", "deployed_at": "2026-12-13T06:09"}}
 {"_list": "notes", "_entry": {"at": "08:30", "text": "agent deployed: page-count / attempt-ledger - what has already been tried on the page-count class and what was refuted, with t"}}
+{"_list": "notes", "_entry": {"at": "10:11", "text": "attempt 32 on 00_page_count -> reverted (4/16 moved)"}}
+{"_list": "agents", "_entry": {"id": "pageplus-one-cause-01", "class": "page-count", "angle": "plus-one-cause", "question": "what is the last block element and the page height budget on the 13 Google-plus-one documents", "expected": "08:19", "deployed": "08:30", "status": "running", "finding": "", "deployed_at": "2026-12-13T08:30"}}
+{"_list": "notes", "_entry": {"at": "10:38", "text": "attempt 33 on 00_page_count -> reverted (4/16 moved)"}}
+{"_list": "agents", "_entry": {"id": "pageattempt-ledger-01", "class": "page-count", "angle": "attempt-ledger", "question": "what has already been tried on the page-count class and what was refuted, with the number", "expected": "08:19", "deployed": "08:30", "status": "running", "finding": "", "deployed_at": "2026-12-13T08:30"}}
+{"_list": "notes", "_entry": {"at": "10:39", "text": "agent deployed: explore / A - which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with "}}
+{"_list": "notes", "_entry": {"at": "10:39", "text": "agent deployed: general-purpose / B - a verified patch to round.py so a run's clock is its own claim and a dead claim "}}

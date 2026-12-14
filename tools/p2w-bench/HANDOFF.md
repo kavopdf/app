@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 15:20 |
-| ended | still running |
-| how it ended | - |
+| ended | 16:11 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,9 +36,7 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageplus-one-cause-01 | page-count | plus-one-cause | what is the last block element and the page height budget on the 13 Go | 08:30 | 08:19 | running |  |
-| pageattempt-ledger-01 | page-count | attempt-ledger | what has already been tried on the page-count class and what was refut | 08:30 | 08:19 | running |  |
-| explA-03 | explore | A | which of the 16 page-count refusals the mechanism map calls PIN and EX | 10:39 | 09:15 | running |  |
+| explA-03 | explore | A | which of the 16 page-count refusals the mechanism map calls PIN and EX | 10:39 | 09:15 | landed | none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill |
 | geneB-01 | general-purpose | B | a verified patch to round.py so a run's clock is its own claim and a d | 10:39 | 09:15 | running |  |
 | lineA-01 | line-box | A | Google's real line advance per face - r is 1.555 on Devanagari, and Go | 13:38 | 13:50 | running |  |
 | plusA-01 | plus-three | A | byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 p | 13:38 | 14:05 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | pageB-01 | page-count | B | external research: why a trailing anchor-only paragraph with 21 floati | 12:34 | 12:17 | running |  |
 | pageisolate-ink-01 | page-count | isolate-ink | which component of the one-sheet arm causes the eq-matrix-05 regressio | 15:01 | attribution with numbers from five variants | running |  |
 | pageper-line-drift-01 | page-count | per-line-drift | is the auto box's pitch drift one ratio per document or per line | 15:01 | per-line pitch table, source vs HEAD vs construct | running |  |
+| explA-01 | explore | A | audit hand-written numbers that disagree with the tool that owns them | 16:10 | 16:12 | running |  |
+| geneB-02 | general | B | rank the next page-count arms from the surplus-page tables | 16:10 | 16:33 | landed | caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:01` attempt 41 on 00_page_count -> reverted
-- `05:32` attempt 42 on 00_page_count -> reverted (0/16 moved)
-- `06:31` attempt 2 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
-- `06:32` agent deployed: 00_page_count / A - is the eq-matrix shortfall in its table rows? measured from the emitted bytes: 3
 - `06:32` agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, 
 - `06:38` attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
 - `07:07` attempt 43 on 00_page_count -> lead
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:01` agent deployed: page-count / isolate-ink - which component of the one-sheet arm causes the eq-matrix-05 regression - constr
 - `15:01` agent deployed: page-count / per-line-drift - is the auto box's pitch drift one ratio per document or per line
 - `16:02` attempt 52 on 00_page_count -> reverted (0/15 moved)
+- `16:10` agent deployed: explore / A - audit hand-written numbers that disagree with the tool that owns them
+- `16:10` agent deployed: general / B - rank the next page-count arms from the surplus-page tables
+- `16:10` agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill
+- `16:10` agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first
 
 ## Where the rest of the state lives
 
