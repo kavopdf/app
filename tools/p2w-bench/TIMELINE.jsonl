@@ -18216,3 +18216,28 @@
 {"t": 1797215367.4766836, "ist": "07:59:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797215371.4936147, "ist": "07:59:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797215707.694284, "ist": "08:05:07", "ev": "beat", "d": "STAGE A: measuring the page-fit model on all 16 Google refusals with debugBudget"}
+{"t": 1797216021.7563827, "ist": "08:10:21", "ev": "beat", "d": "STAGE A: atLeast arm with both page-first paths fixed; corpus converted, scoring the LO ink gate"}
+{"t": 1797216073.493702, "ist": "08:11:13", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797216081.4497676, "ist": "08:11:21", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1797216089.5257478, "ist": "08:11:29", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1797216097.701713, "ist": "08:11:37", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1797216105.5512474, "ist": "08:11:45", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1797216113.6108203, "ist": "08:11:53", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1797216131.7291803, "ist": "08:12:11", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1797216139.9803264, "ist": "08:12:19", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1797216147.9476871, "ist": "08:12:27", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1797216155.9056005, "ist": "08:12:35", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1797216163.8524313, "ist": "08:12:43", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1797216171.7506502, "ist": "08:12:51", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1797216190.677435, "ist": "08:13:10", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1797216198.67032, "ist": "08:13:18", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1797216206.7050629, "ist": "08:13:26", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1797216214.6696997, "ist": "08:13:34", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1797216222.6441545, "ist": "08:13:42", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1797216230.4530084, "ist": "08:13:50", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1797216248.5655286, "ist": "08:14:08", "ev": "beat", "d": "p2w.py: scoring 311_fir_police_form (2 in this pass)"}
+{"t": 1797216256.5817175, "ist": "08:14:16", "ev": "beat", "d": "p2w.py: scoring 313_power_of_attorney (4 in this pass)"}
+{"t": 1797216264.4959683, "ist": "08:14:24", "ev": "beat", "d": "p2w.py: scoring 315_gazette_notification (6 in this pass)"}
+{"t": 1797216272.4456809, "ist": "08:14:32", "ev": "beat", "d": "p2w.py: scoring 317_rti_response (8 in this pass)"}
+{"t": 1797216280.23978, "ist": "08:14:40", "ev": "beat", "d": "p2w.py: scoring 31_times_body_arial_headings (10 in this pass)"}
+{"t": 1797216544.3122501, "ist": "08:19:04", "ev": "beat", "d": "STAGE A: atLeast arm refused on the LO ink gate; tree restored to HEAD, writing the finding"}

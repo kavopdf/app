@@ -1,4 +1,3 @@
-| 11 Dec 06:12 | fixer | attempt 00_page_count -> lead (1/244 moved) |
 | 11 Dec 06:39 | fixer | attempt 00_page_count -> reverted (1/244 moved) |
 | 11 Dec 07:07 | baseline | slot claimed - baseline running |
 | 11 Dec 06:57 | fixer | slot claimed - fixer running |

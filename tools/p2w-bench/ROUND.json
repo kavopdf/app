@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797215330.218243
   },
-  "fixer_doing": "STAGE A: measuring the page-fit model on all 16 Google refusals with debugBudget",
-  "fixer_doing_since": 1797215707.694549,
+  "fixer_doing": "STAGE A: atLeast arm refused on the LO ink gate; tree restored to HEAD, writing the finding",
+  "fixer_doing_since": 1797216544.312539,
   "fixer_engine_at_claim": "cb833d054",
-  "fixer_last_beat": 1797215707.6945493,
+  "fixer_last_beat": 1797216544.3125393,
   "fixer_started": 1797215330.218243,
   "history": [
     {
