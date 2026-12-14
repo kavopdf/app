@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "16:54",
-   "text": "agent deployed: page-count / A - reconstruct the reverted one-sheet auto arm's exact engine diff and the tight-pi"
-  },
-  {
-   "at": "16:54",
    "text": "agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum"
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "07:11",
    "text": "agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing"
+  },
+  {
+   "at": "07:11",
+   "text": "attempt 44 on 00_page_count -> lead"
   }
  ],
  "plan": "",
