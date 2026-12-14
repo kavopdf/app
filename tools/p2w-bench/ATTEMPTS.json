@@ -3089,7 +3089,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 3,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -3113,20 +3113,42 @@
     "at": "2026-12-14 22:30",
     "outcome": "reverted",
     "reason": "arm 2 - -Dp2w.lineRule=auto at corpus scale: this document's bytes DID change (14 of 15 refusals reached) but LibreOffice share5 rose on 4 of 6 probes and a clean document went 0.72 -> 1.13, so the ar"
+   },
+   {
+    "at": "2026-12-15 02:58",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-15 02:59",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "clipToPaper ARM REFUTED BY MEASUREMENT, NO BUILD SPENT. PdfToWord.java:3558 is declared with no call site, and its javadoc blames this document's refusal on the note and signature block the page draws",
+    "total": null
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T17:00Z",
-  "last_engine": "9414a54dd",
+  "last_attempt": "2026-12-14T21:28Z",
+  "last_engine": "474c56497",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+  "reason": "clipToPaper ARM REFUTED BY MEASUREMENT, NO BUILD SPENT. PdfToWord.java:3558 is declared with no call site, and its javadoc blames this document's refusal on the note and signature block the page draws at y 894-988 on an 841.9 pt sheet. Measured instead of read: the live clip is onPage (:3495, called from glyphsOf :3525) and it already drops them. CropBox equals MediaBox (595.28 x 841.89), the off-page lines sit at getY 858.95/877.35/899.15/925.15/979.15/988.15, and the converted .docx does NOT contain them ('Add: interest', 'Net amount payable', 'R. Subramanian' all OUT; the 'Computation prepared' and 'Page 1 of 1' strings that DO appear are the in-page footer at y 816.38, not the note at 899.15). So itr is refused for another reason and clipToPaper would only tighten the slack from one em to 0.5 pt - against onPage's own documented reason for the slack (a descender or a rotated stamp can have ink inside the box). Not armed. The stale javadoc paragraph is left for whoever next touches PdfToWord.java, because a comment change moves the engine fingerprint and costs a full re-measurement of both legs.",
   "reasons": [
-   "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem."
+   "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+   "clipToPaper ARM REFUTED BY MEASUREMENT, NO BUILD SPENT. PdfToWord.java:3558 is declared with no call site, and its javadoc blames this document's refusal on the note and signature block the page draws at y 894-988 on an 841.9 pt sheet. Measured instead of read: the live clip is onPage (:3495, called from glyphsOf :3525) and it already drops them. CropBox equals MediaBox (595.28 x 841.89), the off-page lines sit at getY 858.95/877.35/899.15/925.15/979.15/988.15, and the converted .docx does NOT contain them ('Add: interest', 'Net amount payable', 'R. Subramanian' all OUT; the 'Computation prepared' and 'Page 1 of 1' strings that DO appear are the in-page footer at y 816.38, not the note at 899.15). So itr is refused for another reason and clipToPaper would only tighten the slack from one em to 0.5 pt - against onPage's own documented reason for the slack (a descender or a rotated stamp can have ink inside the box). Not armed. The stale javadoc paragraph is left for whoever next touches PdfToWord.java, because a comment change moves the engine fingerprint and costs a full re-measurement of both legs."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "15 Dec 02:59",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 5,

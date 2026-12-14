@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  "pageA-08",
+  "pageA-09"
+ ],
+ "attempts": 3,
  "class": "page-count:59_landscape_mixed_portrait",
  "docs_improved": 0,
  "ended": null,
