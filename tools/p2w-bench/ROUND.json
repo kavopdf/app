@@ -21,11 +21,9 @@
     ],
     "agents_for_claim": 1797226178.1017568
   },
-  "fixer_doing": "rendering 244 docx through Drive on the guard-pinned build (chunk 1 of 7)",
-  "fixer_doing_since": 1797227315.8104124,
   "fixer_engine_at_claim": "9414a54dd",
   "fixer_last_beat": 1797227315.810413,
-  "fixer_started": 1797229014.5186052,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
