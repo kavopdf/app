@@ -18577,3 +18577,11 @@
 {"t": 1797233074.6779895, "ist": "12:54:34", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
 {"t": 1797233082.1473098, "ist": "12:54:42", "ev": "beat", "d": "corpus-slice: 30 of 188 converted"}
 {"t": 1797233092.4983177, "ist": "12:54:52", "ev": "beat", "d": "corpus-slice: 40 of 188 converted"}
+{"t": 1797233287.1394074, "ist": "12:58:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233294.3828464, "ist": "12:58:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233299.068459, "ist": "12:58:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233302.1139166, "ist": "12:58:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233305.1633346, "ist": "12:58:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233312.5728743, "ist": "12:58:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233318.0568616, "ist": "12:58:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233843.3976214, "ist": "13:07:23", "ev": "beat", "d": "measured 401 arms through Drive; writing findings + tool fix"}
