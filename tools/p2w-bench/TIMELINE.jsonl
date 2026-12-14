@@ -18109,3 +18109,9 @@
 {"t": 1797211767.8014443, "ist": "06:59:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797211773.0829785, "ist": "06:59:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797212150.2402503, "ist": "07:05:50", "ev": "beat", "d": "read ownership+brief+findings, verified regress.py refused-class blind spot in code, now reading judgedSlackTw"}
+{"t": 1797212208.6485784, "ist": "07:06:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797212210.7577467, "ist": "07:06:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797212210.8118274, "ist": "07:06:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797212213.808133, "ist": "07:06:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797212233.3269606, "ist": "07:07:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797212235.0424323, "ist": "07:07:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
