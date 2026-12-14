@@ -18274,3 +18274,9 @@
 {"t": 1797221285.7599297, "ist": "09:38:05", "ev": "beat", "d": "corpus-slice: 10 of 49 converted"}
 {"t": 1797221515.8732266, "ist": "09:41:55", "ev": "beat", "d": "corpus-slice: 10 of 16 converted"}
 {"t": 1797221523.9596994, "ist": "09:42:03", "ev": "beat", "d": "corpus-slice: 16 of 16 converted"}
+{"t": 1797221533.7132246, "ist": "09:42:13", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797221536.7745938, "ist": "09:42:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221539.8817828, "ist": "09:42:19", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797221539.9071898, "ist": "09:42:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221542.9219425, "ist": "09:42:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221615.1493633, "ist": "09:43:35", "ev": "beat", "d": "landed the autoSlack arm: Google 16->15, LO 7->6; committing stores and finding"}
