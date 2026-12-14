@@ -4,6 +4,8 @@
 
 > Nothing shipped. Round 1 of 3 is in phase `fix`, and the APK ships only when every round is done.
 
+This run did nothing, and that is the right answer: the corpus is still in the fixing stage, so there is no finished work to package. No tag was created, no release was published and no workflow was dispatched.
+
 ## Release
 
 | | |
