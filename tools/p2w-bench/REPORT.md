@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 12:52 → running IST · 17 min**
+**14 Dec 2026 · slot 12:52 → running IST · 20 min**
 
 
 ## Clean count
@@ -50,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved
 >
 > Nothing landed, so nothing moved. The honest reason is one measurement, not a shortage of ideas.
@@ -175,7 +177,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.6 h ago** |
+| Measured | **2.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -190,7 +192,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:52 → running · 17 min |
+| Slot window | 12:52 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 22 |
 | Longest silence | **8.8 min** — from 12:58:38, after `pending.py: reading the pending gate` |
@@ -204,14 +206,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **4 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `############` |
-| other - not attributed to a tool | **2 min** | `###` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 28 min, last heartbeat`
-- `findings written, committing`
+| build - compiling the engine | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

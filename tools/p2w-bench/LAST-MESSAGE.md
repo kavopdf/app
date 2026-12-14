@@ -1,7 +1,99 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 12:52 → running IST · 17 min**
+**14 Dec 2026 · slot 12:52 → running IST · 20 min**
 
+
+## Stage
+
+**Stage A.** Google refused **15**, LibreOffice refused **6**, so `[page-count]` is the only kind of
+row this run could take and no new class was started. Both counts were read on `ee5a5b45773ee07f`,
+the engine in the tree (`gverify.py --report`: google 244 of 244, libreoffice 244 of 244 - the
+measurement is current, nothing is unmeasured).
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** of 244 |
+| Documents clean in LibreOffice | **66** of the 229 pairs measured |
+| Google refused (page count) | **15** |
+| LibreOffice refused (page count) | **6** |
+| Pending rows | **235** |
+
+Google is the number that matters; LibreOffice is the second gate and is quoted beside it, never alone.
+
+## Patches in hand
+
+**None landed. No engine change was made this run, and `regress.py --check` passes on the tree.**
+
+The one patch on disk is the 11:56 run's `PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-
+COLLATERAL.patch`. I did not land it and I did not re-measure it, because this run's own measurements
+made its price clearer rather than smaller: it clears 2 refusals by rewriting 32 healthy documents,
+and nothing measured today suggests those 32 would be unaffected - `47_grey_body_black_headings`
+absorbed 30 extra anchored objects without moving, which is the opposite of a reason to expect a
+129 pt displacement to be free.
+
+## Attempt 1: `page-count:401_trifold_brochure` - the blank sheet is one anchored drawing, and the control that was meant to prove it was a broken file
+
+Twelve Google renders, every one an upload under a name nobody else has used, every copy deleted.
+The row is now at 5 of 5 attempts and is skipped.
+
+The 11:56 run published a "shape-free control" and recorded that `GOOGLEDRIVE_UPLOAD_FROM_URL` failed
+twice, so the shapes question was unmeasured. **The file was malformed XML** - an unclosed
+`txbxContent`, left by a naive `<w:drawing>...</w:drawing>` strip - and Google answered 400 for the
+content, not for the transport. Rebuilt by removing the elements with lxml, the control is a valid
+document and it renders **1 page against HEAD's 2**. So the shapes are necessary, measured for the
+first time.
+
+Then ten arms, each one edit away from HEAD:
+
+| arm | Google pages |
+|---|---:|
+| HEAD (26 anchors) | 2 |
+| `relativeFrom` page to paragraph on all 52 attributes | 2 |
+| drop the full-page panel alone | 2 |
+| drop every anchor `cy >= 7500000` | 2 |
+| drop all three `cy >= 7000000` | 2 |
+| keep only the first 1 / 5 / 13 anchors | 2 / 2 / 2 |
+| every `wp:extent` and `a:xfrm/a:ext` set to 1x1 EMU | 2 |
+| anchors moved into the page header | 2 |
+| anchors moved into the table's own cell | 2 (images land on page 1 at last) |
+| **zero anchors** | **1** |
+
+**Why:** measured on the exported renders, page 1 of HEAD ends at **595.5 of 596.0 pt** - half a
+point of slack. Google flows a page-relative anchored object inline, so it charges a line for it, and
+half a point is not a line. The engine lays the table to the sheet correctly; the defect is that it
+emits anchored objects into a body with no room for the line they cost.
+
+**And I tried to prove it wrong, and it broke.** The first reading was "the surplus sheet scales with
+the anchor count", and the census supported it - 14 of 15 refusals carry 6 or more anchored drawings,
+12 of 13 clean documents carry 6 or fewer. So a clean document was given 30 extra anchored vectors:
+`47_grey_body_black_headings` goes from 2 anchors to 32 and **stays 1 page**. The count is not the
+mechanism; the slack is. The finding file carries the refutation as section 11, above the numbers it
+corrects.
+
+**The change this names, and it is small and exact:** count one line per paragraph that carries a
+`w:drawing` in the Google budget, instead of the modelled `GOOGLE_UNDERCOUNT_TW` (1531) - 12.4 pt
+against the 0.5 pt of slack on `401`. Not landed: it is an engine change and it needs the full-corpus
+Google re-measurement, which is a bigger slot than the one this run had left.
+
+## Tool fix that did land
+
+`gpage.py` reported the malformed control as `FAILED ToolError:GOOGLEDRIVE_UPLOAD_FROM_URL`, which is
+indistinguishable from a Drive outage - and that is exactly how the previous run read it, twice, and
+stopped, losing a whole attempt. It now fetches the arm, opens it as a zip, parses every XML part, and
+names the document defect before it says anything about Drive. Verified against the 07:06 asset:
+
+    FAILED docx-malformed: word/document.xml: Opening and ending tag mismatch: tc line 1 and
+    txbxContent, line 1, column 3304
+
+## What remains
+
+14 Google refusals and 6 LibreOffice refusals before Stage A ends, then 235 pending rows. On this
+class the next run does not need to rediscover anything: take a `[page-count]` row, count that
+document's anchors, and if it is shape-heavy the arm is the exact anchor-line term above, or a
+background drawn as cell shading rather than an anchored rectangle. Both are named in the finding
+file with the evidence for each.
+
+---
 
 ## Clean count
 
@@ -47,6 +139,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved
 >
 > Nothing landed, so nothing moved. The honest reason is one measurement, not a shortage of ideas.
@@ -172,7 +266,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2.6 h ago** |
+| Measured | **2.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -187,7 +281,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:52 → running · 17 min |
+| Slot window | 12:52 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 22 |
 | Longest silence | **8.8 min** — from 12:58:38, after `pending.py: reading the pending gate` |
@@ -201,14 +295,8 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **4 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `############` |
-| other - not attributed to a tool | **2 min** | `###` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 28 min, last heartbeat`
-- `findings written, committing`
+| build - compiling the engine | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `#############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
