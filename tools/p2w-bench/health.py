@@ -270,15 +270,31 @@ def _txt_state():
     # or after its newest input is current.
     inputs = max(_commit_time(p) or 0.0 for p in (ENGINE_DIR, VERIFY_TXT, RESTAMP_TXT))
     table = _commit_time(TXT) or 0.0
+    _stamp = _txt_stamp(inputs)
+    _measured_at = max(table, (_commit_time(STATE_TXT) or 0.0) if _stamp else 0.0)
     return {"measured": len(_app), "clean": clean, "failing": len(_app) - clean,
             "not_applicable": _na, "rows": len(rows),
-            "age_h": round(_age(TXT), 1),
             "inputs_age_h": round(max(0.0, (time.time() - inputs) / HOUR), 1),
             # A RE-SCORE THAT REPRODUCES THE TABLE LEAVES THE CSV'S COMMIT DATE ALONE, so the
             # commit-epoch test alone can never read current on an unchanged table - see
             # _txt_stamp(). Either proof is enough: the CSV committed after its inputs, or a stamp
             # naming the live engine committed after them.
-            "current": (bool(table) and table >= inputs) or _txt_stamp(inputs)}
+            "current": (bool(table) and table >= inputs) or _stamp,
+            # THE AGE IS THE AGE OF THE LAST MEASUREMENT, NOT OF THE LAST BYTE THAT CHANGED.
+            #
+            # Measured 14 Dec: restamp_txt.py --apply re-scored all 244 rows on engine
+            # d4a98ed8996f9fa1 at 04:35 UTC and wrote STATE-TXT.json at 05:03 UTC; no verdict
+            # changed, so RANKING-TXT.csv kept its 13 Dec commit and this row read 40.7 h and
+            # `stopped` while the corpus had been fully re-scored thirteen hours earlier. Three
+            # watchdog passes then re-diagnosed that phantom as a feeder fault, a picker fault and
+            # a queue fault, because the age column said nothing had been measured for two days.
+            #
+            # _txt_stamp() already proves a re-score happened on the engine in this tree and
+            # refuses a stamp from an older engine or one committed before the engine moved, so
+            # its commit time is the last measurement's time whenever it holds. The CSV still
+            # governs when it does not: an engine that has moved since the re-score makes the
+            # stamp worthless and the table as old as its own commit again.
+            "age_h": round(max(0.0, (time.time() - _measured_at) / HOUR), 1) if _measured_at else 1e9}
 
 
 def _attempts_recent(hours=3.0):
