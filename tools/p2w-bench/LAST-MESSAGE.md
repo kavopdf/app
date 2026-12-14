@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 20:16 → running IST · 35 min**
+**14 Dec 2026 · slot 20:16 → running IST · 37 min**
 
 Stage A, and Stage A only: **Google refused 15, LibreOffice refused 6**. Nothing new was started, and neither arm that came out of this slot landed. Two dead gates in the page model were found by arithmetic, built, converted over all 244 and put in front of both renderers — one clears a Google refusal and rewrites 24 documents that are already correct, the other is inert. Both are saved as patches with their numbers. The tree is unchanged (`ee5a5b45773ee07f`), which is why the store's 244 + 244 rows are still true of the engine that produced them.
 
@@ -56,7 +56,11 @@ Two rows were attempted (`page-count:59_landscape_mixed_portrait`, now 5 of 5; `
 
 ## What remains
 
-Stage A is still the only work, at 15 Google and 6 LibreOffice. A sub-agent gate audit, re-checked by grep here, names three more unmeasured dead gates: `BREAK_WHEN_UNFITTABLE` is a `false` constant so `:1448`, three `fit == null` blocks and `breakPage` are unreachable (`ctx.brokePage` can never be incremented); `:8253`'s `roomTw` is declared and never read, so the spacer split's documented room test is not in its condition; `cellWrapLines` (`:5782`) has no call site at all. `Prakashan` (13 for 10) still has no arm — all five of its rewritten pages land under the sheet and Google still answers 13. The next real target is a predicate that separates the four in-band refusals from the clean documents in the same band; slack, `AUTOSCOPE box` and the pinned set all fail to separate them.
+Stage A is still the only work, at 15 Google and 6 LibreOffice. A sub-agent gate audit, re-checked by grep here, names three more unmeasured dead gates: `BREAK_WHEN_UNFITTABLE` is a `false` constant so `:1448`, three `fit == null` blocks and `breakPage` are unreachable (`ctx.brokePage` can never be incremented); `:8253`'s `roomTw` is declared and never read, so the spacer split's documented room test is not in its condition; `cellWrapLines` (`:5782`) has no call site at all. `Prakashan` (13 for 10) still has no arm — all five of its rewritten pages land under the sheet and Google still answers 13.
+
+**The next arm is named, with the line it goes in.** `cellWrapLines` (`:5766`) is a measured wrap estimator for cell lines that **no code calls** — `grep -rn` returns the declaration only; it was introduced in `7c1cd3c65` and never wired. Meanwhile `:9591`/`:9595` charge a cell one line per **explicit break**, so a cell the renderer wraps is charged 1 line and laid as 2–3, and `rowContentTw`, `rowGrowTw` and `cellGrowPinnedTw` all under-count: the page is judged shorter than Google draws it. 9 of the 15 Google refusals are table-dense, and every arm measured today that touches flow height instead of row height has failed to move them. `w:trHeight` is honoured by Google to within 0.8–1.9 pt, so a row charged its true line count is a row Google lays correctly. The wiring problem is small and stated in `FINDINGS/TWO-DEAD-GATES-IN-THE-PAGE-MODEL-ONE-CLEARS-A-REFUSAL-ONE-MOVES-NOTHING-14DEC-relay.md` §6: lift the count to take `(text, size, availTw)` instead of a `Box`, because the branch at `:9449-9599` has no box in scope. It is also the top entry in `HANDOFF.md`.
+
+The other live question on this class is a predicate that separates the four in-band refusals from the clean documents sitting in the same band; slack, `AUTOSCOPE box` and the pinned set all fail to separate them.
 
 `regress.py --check` PASS on the full corpus. Committed and pushed as `7adb67f24`.
 
@@ -74,12 +78,12 @@ Stage A is still the only work, at 15 Google and 6 LibreOffice. A sub-agent gate
 
 | | |
 |:--|:--|
-| Slot window | 20:16 → running · 35 min |
+| Slot window | 20:16 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 48 |
+| Tool beats | 52 |
 | Longest silence | **24.4 min** — from 20:19:28, after `corpus-slice: 40 of 188 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **26 min of 35 = 77%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **26 min of 36 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

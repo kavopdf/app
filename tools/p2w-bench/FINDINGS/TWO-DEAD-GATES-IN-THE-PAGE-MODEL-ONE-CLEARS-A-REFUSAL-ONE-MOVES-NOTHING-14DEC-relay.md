@@ -214,3 +214,48 @@ python3 tools/p2w-bench/corpus-convert.py --force -j 3      # the arm
 # diff word/document.xml inside each .docx: 28 changed, 4 of them Google-refused
 python3 tools/p2w-bench/gpage-local.py --keys keys.json     # live Google page counts
 ```
+
+---
+
+## 6. The arm this run names for the next one, with the line it goes in
+
+**`cellWrapLines` (`:5766`) is a measured repair for wrapped cell lines that is called from
+nowhere.** Verified: `grep -rn cellWrapLines app/src/main/java/` returns exactly one line, the
+declaration. It was introduced in `7c1cd3c65` (14 Nov) and never wired.
+
+**The defect it was written for is still in the tree.** `:9591` and `:9595`, in the row-height model:
+
+```java
+if (r == keepRows - 1) {
+    int lines = Math.max(1, cell.split("\n", -1).length);          // :9591
+    lastRowContentTw = Math.max(lastRowContentTw, cellBeforeTw + lines * cellBoxTw);
+}
+int cellLines = Math.max(1, cell.split("\n", -1).length);          // :9595
+int cellExcessTw = cellLines * googleLineExcessTw(cellSz);
+```
+
+A cell's line count is the number of **explicit breaks** the writer emitted. A cell the renderer
+WRAPS — one long question, a dense right-aligned amount, a Devanagari label — is charged one line
+here and laid as two or three, so `rowContentTw`, `rowGrowTw` and `cellGrowPinnedTw` all under-count
+it, and the page is judged shorter than Google draws it. That is the class's own mechanism, in the
+one place the model has a real lever on a table: `w:trHeight` is honoured by Google to within
+0.8-1.9 pt (measured 12 Dec), so a row charged its true line count is a row Google lays correctly.
+
+`cellWrapLines` already does the arithmetic — a greedy word fill with a character-count floor, gated
+at 3x the cell width so a line the cell can hold is never wrapped (`p2w.wrapgate`, default 3.0), and
+its own comment records the measurement that set the gate (`06_rect_paid_stamp_red_transparent` costs
+`47_margins` at 1.02 and is untouched at 3.0; `350` keeps its gain).
+
+**What the next run has to solve before it can use it:** the function takes a `PdfToWord.Box`, and
+the branch at `:9449-9599` has only the assembled `cell` string — the source box is not in scope
+there. So the arm is either a synthetic box carrying `text`, `size` and the cell's own
+`[cellLeftPt, cellRightPt]`, or the same greedy count lifted to take `(text, size, availTw)`
+directly. `cellWrapLines` reads only `b.text()`, `b.rotated`, `b.right`, `b.x` and `b.size`, so the
+second is the smaller change and the one to measure.
+
+**Supporting evidence that this is where the class lives:** 9 of the 15 Google refusals are
+table-dense documents (`300_prescription_rx`, `330_cad_drawing_sheet`, `363_warranty_card`,
+`59_landscape_mixed_portrait`, `bus-timetable-station-left-times-right`, `eq-matrix-05`,
+`itr-computation-with-slab-table`, `price-list-2col-dense-right-aligned`,
+`price-list-right-aligned-amounts`), and every arm measured in this run that touches flow height
+instead of row height has failed to move them.
