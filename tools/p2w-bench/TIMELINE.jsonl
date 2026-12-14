@@ -19455,3 +19455,4 @@
 {"t": 1797255355.1146908, "ist": "19:05:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797255366.870978, "ist": "19:06:06", "ev": "beat", "d": "Stage A: reading AUTO_LINE_EM mechanism in writer"}
 {"t": 1797255371.172809, "ist": "19:06:11", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
+{"t": 1797255397.243471, "ist": "19:06:37", "ev": "beat", "d": "Stage A: reading 14DEC patch leads"}
