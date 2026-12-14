@@ -150,3 +150,32 @@ A Google render that lays a floored `exact` paragraph at the same height it lays
 one — i.e. a document where the floored paragraphs do not change Google's page count at all. None of
 the 17 newly refused documents has that shape, and any future arm of this family must be measured on
 the 229 documents that are clean today, not on the 15 that are refused.
+
+## Proving the mechanism, not just the correlation
+
+The claim above is that the newly refused documents are refused **because** they carry floored
+paragraphs. Checked directly against the `.docx` in the tree (`w:line="N" w:lineRule="auto"` with
+`N != 240` — the construct the arm rewrites as `exact`):
+
+| document | `auto` boxes | floored | | document | `auto` boxes | floored |
+|---|---:|---:|---|---|---:|---:|
+| `12_stamp_across_page_break` | 42 | 3 | | `legal-indian-court-03` | 96 | 24 |
+| `350_question_paper` | 70 | 35 | | `legal-pleading-us-01` | 106 | 9 |
+| `353_admit_card` | 21 | 5 | | `legal-pleading-us-02` | 69 | 19 |
+| `382_architecture_diagram` | 23 | 13 | | `newsletter-3col-header-footer` | 103 | 33 |
+| `78_mixed_english_devanagari_line` | 31 | 10 | | `payslip-label-left-amount-right` | 7 | 2 |
+| `bank-statement-horizontal-rules-only` | 56 | 19 | | `script-tamil-01` | 41 | 25 |
+| `eq-fraction-03` | 56 | 42 | | `table-of-contents-dot-leaders` | 54 | 31 |
+| `eq-mixed-06` | 65 | 54 | | `text-held-twice-shadow-text` | 17 | 3 |
+| `gst-invoice-3line-items` | 16 | 4 | | | | |
+
+**17 of 17 carry at least one floored box. None of them is a document the arm could not reach.** So
+the refusal is not a rendering accident on a document the change never touched; every one of the
+seventeen has the construct the arm rewrites.
+
+**The magnitude is not fully explained for one document, and that is recorded rather than smoothed
+over.** `12_stamp_across_page_break` goes 2 pages → **4** on three floored boxes, and three extra
+line boxes cannot add two sheets on their own. The plausible reading is a cascade — a page that was
+exactly full loses one line to the next sheet, which was also full — but it was not measured, and a
+future run should measure that document's page fill before quoting this finding as a complete
+account of the arm's damage. Everything else is consistent with one line per floored box.
