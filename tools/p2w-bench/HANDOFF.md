@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:10` agent deployed: 00_page_count / LibreOffice refusal root causes - Which engine lever clears each of the 7 LibreOffice page-count refusals, and whi
 - `01:20` agent deployed: 00_page_count / Account form page surplus - Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surplus on the
 - `03:14` attempt 1 on page-count:59_landscape_mixed_portrait -> reverted
 - `03:19` agent deployed: page-count / A - diagnose why fixer runs die early and the run window resets - verified round.py,
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:11` agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing
 - `07:11` attempt 44 on 00_page_count -> lead
 - `07:11` attempt 45 on 00_page_count -> lead
+- `07:16` attempt 46 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

@@ -18149,3 +18149,7 @@
 {"t": 1797212555.9369385, "ist": "07:12:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797212561.1599095, "ist": "07:12:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gate fix landed+reported; now attempting the engine build for the judgedSlackTw arm"}
 {"t": 1797212806.634968, "ist": "07:16:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797212811.8387847, "ist": "07:16:51", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797212811.8627088, "ist": "07:16:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797212811.8825417, "ist": "07:16:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797212814.8518035, "ist": "07:16:54", "ev": "beat", "d": "classrow.py: refreshing the class file"}

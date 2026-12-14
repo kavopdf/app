@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "17:23",
-   "text": "attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted"
-  },
-  {
    "at": "17:25",
    "text": "attempt 4 on page-count:newspaper-2col-fullwidth-headline -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "07:11",
    "text": "attempt 45 on 00_page_count -> lead"
+  },
+  {
+   "at": "07:16",
+   "text": "attempt 46 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

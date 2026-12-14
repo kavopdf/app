@@ -354,11 +354,11 @@
    "THE NAMED judgedSlackTw ARM - BUILT, MEASURED ON THE FULL CORPUS, REFUTED BEFORE ANY RENDER. Change: DocxWriter BODYGAP arm now sums cellUnpaidTw into the judged height (pageBudgetTw - (writtenTw + googleExtraTwSeen + cellUnpaidTw)) and drops the judgedSlackTw>=0 guard, so a page that is genuinely OVER pays its overrun out of one gap - exactly what FIXER-BRIEF named as 'the next attempt'. Built clean (engine 4d490350586c8552), converted 244/244, then reverted app/, rebuilt (engine a8562a56bb5e7cb3) and converted 244/244 as a clean HEAD control on the same pod, and diffed word/document.xml md5 across all 244. RESULT: 17 of 244 bodies changed, and 0 of the 17 is a Google page-count refusal - the arm touches NONE of the 16 refusals and moves bytes on 17 documents Google already measures as OK. It buys nothing and risks 17 healthy documents, which OWNERSHIP forbids. Reverted whole, app/ is back on HEAD."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-14T01:41Z",
+  "reset_at": "2026-12-14T01:47Z",
   "skipped_at": "14 Dec 07:16",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-14T01:47Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,

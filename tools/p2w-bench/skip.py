@@ -267,13 +267,33 @@ def cmd_skip(d, key, why):
 
 
 def cmd_reset(d, key):
+    # A RESET RE-OPENS A CLASS. IT DOES NOT ERASE ITS HISTORY.
+    #
+    # Measured 14 Dec: `--reset` set `attempts` to 0 and dropped `why`, so 45 recorded attempts on
+    # 00_page_count read as 0 afterwards. Two things went wrong with that.
+    #
+    #   1. The count is EVIDENCE. `attempt.py` parks a class at MAX_ATTEMPTS and the brief's whole
+    #      "N attempts, each a different approach" rule is about that number; zeroing it makes a
+    #      class that has been tried 45 times look untouched, which is the opposite of what the next
+    #      run needs to know. `OWNERSHIP.md` forbids rewriting history to look better, and a reset
+    #      that clears a count does exactly that by accident.
+    #   2. The count is what the SKIP is keyed on, and it is also what the next run reads to decide
+    #      whether another attempt is worth a slot. A reset should lift the skip, not the tally.
+    #
+    # So the attempt tally and the history are preserved; only the skip state is cleared. The reason
+    # the class was skipped is kept too, because "it reached the limit once" is information, and it
+    # is replaced by the caller's own note when there is one.
     e = d.setdefault(key, {})
-    e['attempts'] = 0
+    kept = e.get('attempts') or 0
+    was = e.get('why')
     e['state'] = 'open'
-    e.pop('why', None)
     e['reset_at'] = now()
+    if was:
+        e['why'] = ('re-opened %s; the skip state was lifted, the attempt tally was NOT cleared. '
+                    'It had been skipped because: %s' % (now(), was))
     save(d)
-    print("  %s reset - attempts 0/%d" % (key, limit_for(key)))
+    print("  %s reset - state open, %d attempt(s) kept/%d (a reset lifts the skip, not the tally)"
+          % (key, kept, limit_for(key)))
     return 0
 
 
