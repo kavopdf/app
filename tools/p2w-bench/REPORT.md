@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 07:58 → running IST · 31 min**
+**14 Dec 2026 · slot 07:58 → running IST · 36 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 25.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (45 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 25.3 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (45 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
@@ -46,6 +46,56 @@
 | 08:25 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved, in this run's own words
+>
+> Nothing moved because the one change I made does exactly what it was asked to do and still is not
+> good enough — and because the first explanation I wrote for what was left over was wrong, and I only
+> found that out by auditing it.
+>
+> The row was `page-count:363_warranty_card`. The only unmeasured lead in the repository was the one the
+> 13 Dec finding named and left: a page-first signal that is true on **both** flow paths, because
+> `DocxWriter.java:6497` cleared `ctx.newPage` before the `spacing(...)` call 30 lines below that reads
+> it. I built it. It works — the 6.7 pt per-page baseline offset the arm was refused for is gone
+> (`-6.70` → `-0.10` on `script-devanagari-heavy-08`, measured line by line in LibreOffice), and
+> reverting only those two lines puts it straight back, so the fix is the load-bearing line.
+>
+> It did not land because the arm still costs LibreOffice ink on five documents, and
+> `gst-invoice-horizontal-rules-only` costs the most: **0.38 → 30.40** on `share5`. A document HEAD
+> renders almost perfectly, with 30 % of its ink displaced. `regress.py --check` refuses that and it is
+> right to.
+>
+> **Then I wrote down the wrong reason.** I said the residual was per-line growth from
+> `max(face's natural box, w:line)`. A second agent audited that against the repo's own numbers and
+> broke it in one line: the y-deltas I had measured are at most **0.5 pt**, the ink instrument counts a
+> pixel as displaced at **2.40 pt**, so the geometry I measured cannot be the cause of `share5` 1.69 →
+> 5.58. The two numbers describe different things and I had put one on the other. On three of the four
+> Indic documents there is no line-level measurement anywhere in the repository — only the two I diffed.
+>
+> The audit proposed a specific mechanism: `naturalEm(face)` was reading `runs.get(0).font`, the first
+> run's face, so a paragraph mixing a Latin run with a Noto Indic run was guarded at 1.164–1.277 em where
+> the reader lays 1.555. That is a real defect — a line box is the max over its runs, so its floor must
+> be the max over its runs — and I fixed it. **Measured, it changes nothing:** six documents, identical
+> `share5` to the digit with the first-run guard and with the tallest-face guard. So that was not the
+> load-bearing term either.
+>
+> What does stand, measured: `atLeastCells()` must be **true** (5.58 with cells in, 12.10 with them
+> out); the lead `0.4 × naturalEm × size` is right for Noto (6.70 pt at 11 pt) and three times too big
+> for Liberation Sans (≈1.30 pt at 8.5 pt), read off a `-Dp2w.atleastDescent=0` build; and
+> `gst-invoice-horizontal-rules-only` reads **30.40 in four different builds**, so nothing I tried
+> touches the document that decides whether this arm can ever land.
+>
+> So the next attempt is not another arm and not another constant. It is one line-level diff per
+> document, on the four Indic faces plus `gst-invoice-horizontal-rules-only`, of the arm against HEAD —
+> the same instrument that found the 6.7 pt offset, run on the five documents nobody has run it on.
+> Every claim about *why* the ink moves has so far been made without that diff, and two of them have now
+> been refuted by it. That is written into the finding and into the handoff, so the next run starts from
+> the diff instead of from a story.
+>
+> I did not take a second arm, because every remaining mechanism in this class already has a measured
+> refutation behind it, and a run that spends its slot re-deriving a refutation has moved nothing twice.
+
+### The run before this one said
 
 > # Why nothing moved, in this run's own words
 >
@@ -79,18 +129,17 @@
 > Two other things this run proved and did not have to:
 >
 > - The saved 13 Dec patch **does not build alone** — it calls `PdfToWord.FACE_LINE_EM`, which a
->   different patch adds. A patch that cannot build is a patch the next run cannot use; the combined
->   one is saved.
+> different patch adds. A patch that cannot build is a patch the next run cannot use; the combined
+> one is saved.
 > - The `.txt` gate **fails on pristine HEAD**, with three denominator-drift rows. I stashed the tree
->   and ran it again on a clean `a8562a56b` to prove it rather than reason about it. It is stale against
->   the tree's txt engine. I did not touch it, because silencing it is the one thing I must not do.
+> and ran it again on a clean `a8562a56b` to prove it rather than reason about it. It is stale against
+> the tree's txt engine. I did not touch it, because silencing it is the one thing I must not do.
 >
 > I did not take a second attempt on a different mechanism, because every remaining one in this class
 > has been refuted with a number already, and a run that spends its slot re-deriving a refutation has
 > moved nothing twice.
-
-### The run before this one said
-
+>
+>
 > **STAGE A is the only work.** Google refused 16, LibreOffice refused 7 — both above zero — so every
 > row I was allowed to take was a `[page-count]` row, and that is all I took.
 >
@@ -166,14 +215,16 @@
 > The clock: `round.py` inherited a dead record (`recovered a dead fixer claim: it started 06:22`) and
 > restamped the start, so the minute count above understates this slot. That is
 > `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open.
+>
+> Accounts share 15% of their significant words - a different account (the cut is 50%).
 
-Accounts share 15% of their significant words - a different account (the cut is 50%).
+Accounts share 26% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **25.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **25.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -188,7 +239,7 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 07:58 → running · 31 min |
+| Slot window | 07:58 → running · 36 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 48 |
 | Longest silence | **8.6 min** — from 08:20:00, after `corpus-slice: 20 of 201 converted` |
