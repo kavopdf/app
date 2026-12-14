@@ -18970,3 +18970,15 @@
 {"t": 1797241871.0410802, "ist": "15:21:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797241879.2810917, "ist": "15:21:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797241940.4996572, "ist": "15:22:20", "ev": "beat", "d": "relay: stage A, rebuilding the floored-box-exact arm per the 14 Dec roadmap"}
+{"t": 1797244201.5820312, "ist": "16:00:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244204.7735605, "ist": "16:00:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244207.8030376, "ist": "16:00:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244210.8412702, "ist": "16:00:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244337.3751934, "ist": "16:02:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797244337.4019625, "ist": "16:02:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244340.4533358, "ist": "16:02:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244344.7205877, "ist": "16:02:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797244350.8445675, "ist": "16:02:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797244350.8720303, "ist": "16:02:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244353.962502, "ist": "16:02:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797244364.4300754, "ist": "16:02:44", "ev": "beat", "d": "attempt.py: recording an attempt"}
