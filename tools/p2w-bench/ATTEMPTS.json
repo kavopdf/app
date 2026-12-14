@@ -3064,7 +3064,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -3088,17 +3088,34 @@
     "at": "2026-12-14 22:30",
     "outcome": "reverted",
     "reason": "arm 2 - -Dp2w.lineRule=auto at corpus scale: this document's bytes DID change (14 of 15 refusals reached) but LibreOffice share5 rose on 4 of 6 probes and a clean document went 0.72 -> 1.13, so the ar"
+   },
+   {
+    "at": "2026-12-15 04:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2d",
+    "total": 15
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T17:00Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "474c56497",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 15,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+  "reason": "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2dp); Google page count 0 of 15 refusals cleared, itr still 2 for 1. The construct keeps before+line=spacerTw so it cannot move LO; it removes 68-95 twips per gap and no page boundary crosses.",
   "reasons": [
-   "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem."
+   "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+   "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2dp); Google page count 0 of 15 refusals cleared, itr still 2 for 1. The construct keeps before+line=spacerTw so it cannot move LO; it removes 68-95 twips per gap and no page boundary crosses."
   ],
   "requeues": 0,
   "status": "OPEN"

@@ -20407,3 +20407,14 @@
 {"t": 1797288641.5013072, "ist": "04:20:41", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797288641.521653, "ist": "04:20:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797288646.3572063, "ist": "04:20:46", "ev": "beat", "d": "relay: slot claimed, reading live numbers"}
+{"t": 1797288655.3783202, "ist": "04:20:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797288658.6259105, "ist": "04:20:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797288661.7549326, "ist": "04:21:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797288664.8684764, "ist": "04:21:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797288668.022975, "ist": "04:21:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797288923.0509648, "ist": "04:25:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290190.3046274, "ist": "04:46:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290192.0602684, "ist": "04:46:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290192.1019552, "ist": "04:46:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290195.271993, "ist": "04:46:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290198.349006, "ist": "04:46:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
