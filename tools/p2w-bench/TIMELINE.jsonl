@@ -20269,3 +20269,10 @@
 {"t": 1797279004.9853647, "ist": "01:40:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797279008.1237688, "ist": "01:40:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797279123.2987823, "ist": "01:42:03", "ev": "beat", "d": "STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies"}
+{"t": 1797279143.716193, "ist": "01:42:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797279188.0972, "ist": "01:43:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797279192.0333893, "ist": "01:43:12", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797279193.3416476, "ist": "01:43:13", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797279197.2308862, "ist": "01:43:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797279209.760027, "ist": "01:43:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797279213.6021833, "ist": "01:43:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
