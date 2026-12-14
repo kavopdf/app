@@ -1,40 +1,40 @@
 {
- "started_ts": 1797283307.288779,
- "started": "02:51",
- "ended_ts": null,
- "ended": null,
- "class": "",
- "attempts": 0,
- "kept": 0,
- "docs_improved": 0,
  "agents": [
   {
-   "id": "bandcharge-01",
-   "class": "page-count:newspaper-2col-fullwidth-headline",
    "angle": "the anchored picture's band is charged twice into the cell's first w:before",
-   "question": "where the cell before is computed and what a general suppression would touch",
-   "expected": "spec",
-   "status": "landed",
+   "class": "page-count:newspaper-2col-fullwidth-headline",
    "deployed": "04:45",
-   "finding": "tools/p2w-bench/FINDINGS/NEWSPAPER-BAND-CHARGE-SPEC-15DEC-agent.md",
    "deployed_at": "2026-12-14T23:15",
-   "landed_at": "2026-12-14T23:25"
+   "expected": "spec",
+   "finding": "tools/p2w-bench/FINDINGS/NEWSPAPER-BAND-CHARGE-SPEC-15DEC-agent.md",
+   "id": "bandcharge-01",
+   "landed_at": "2026-12-14T23:25",
+   "question": "where the cell before is computed and what a general suppression would touch",
+   "status": "landed"
   },
   {
-   "id": "surplus-01",
-   "class": "page-count",
    "angle": "what the surplus sheet carries, per refused document",
-   "question": "empty counter or real content, for every refused document",
-   "expected": "census",
-   "status": "landed",
+   "class": "page-count",
    "deployed": "04:47",
-   "finding": "tools/p2w-bench/FINDINGS/SURPLUS-SHEET-CENSUS-OF-THE-15-15DEC-agent.md",
    "deployed_at": "2026-12-14T23:17",
-   "landed_at": "2026-12-14T23:20"
+   "expected": "census",
+   "finding": "tools/p2w-bench/FINDINGS/SURPLUS-SHEET-CENSUS-OF-THE-15-15DEC-agent.md",
+   "id": "surplus-01",
+   "landed_at": "2026-12-14T23:20",
+   "question": "empty counter or real content, for every refused document",
+   "status": "landed"
   },
   "pagebandcharge-01",
   "pagesurplus-01"
  ],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "02:51",
+ "started_ts": 1797283307.288779
 }
