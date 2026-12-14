@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `17:04` attempt 4 on page-count:newsletter-3col-header-footer -> reverted
 - `21:53` agent deployed: 00_page_count / page-count band geometry: why four documents are refused on BOTH renderers - completed
 - `22:16` agent deployed: 00_page_count / verify the lineRule=atLeast patch with a reader-line-height guard - partial
 - `01:09` attempt 36 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:32` agent deployed: 00_page_count / A - is the eq-matrix shortfall in its table rows? measured from the emitted bytes: 3
 - `06:32` agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, 
 - `06:38` attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
+- `07:07` attempt 43 on 00_page_count -> lead
 
 ## Where the rest of the state lives
 

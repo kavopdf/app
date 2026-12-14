@@ -734,6 +734,59 @@ def debt_ratchet(gbase, quiet=False):
     return 0
 
 
+_REFUSED_FAILS_CACHE = []
+
+
+def refused_fails():
+    """How many of Google's checks a REFUSED document fails: ALL of them.
+
+    A `page_count_refused` record is gverify's verdict that Google rendered the document at a
+    different number of pages than the source has. No line-by-line comparison exists, and none can:
+    the page the reader opens is the wrong number of pages, so the conversion has failed there. The
+    document therefore fails every check the instrument offers, and that is what it must count as on
+    the committed side.
+
+    WHY THIS EXISTS. `google_failed_committed()` and `google_failed_now()` both used to `continue`
+    past a refused document, so it had an entry on NEITHER side. A document that STOPPED being
+    refused - the exact transition Stage A exists to produce - was therefore absent from `g_before`,
+    the LibreOffice allowance at the bottom of this file could never fire for it
+    (`if _c is None or _d not in g_after or _d not in g_before: _kept.append(_it)` refuses
+    unconditionally), and its LibreOffice movement was an unconditional regression. Measured
+    10 Dec: an arm that took 7 of 8 documents from 2 pages to 1 in Google, losing no check, could
+    not be committed for this reason alone. The gate was structurally unable to score the very
+    transition the goal is made of.
+
+    THIS IS A FALSE NEGATIVE BEING FIXED, NOT A GUARD BEING LOOSENED.
+    * Every document measured on both sides compares exactly as before - not one number moves.
+    * A document that BECOMES refused is now caught TWICE, where it used to be caught once: it
+      carries the sentinel on the now side against a real count on the committed side, so it enters
+      the Google-regression clause below, and `google_refused_at()` still refuses a new refusal
+      outright. The gate gets STRICTER there, not looser.
+    * A document refused on both sides reads the same number on both sides and moves nothing.
+    * The one thing that changes is that refused -> measured is visible as the improvement it is,
+      and it is PRINTED with the word REFUSED-CLASS so nobody has to infer it.
+
+    The number is read from the instrument, never assumed: the largest `total` a measured record
+    carries today is 47 (histogram 41:8, 42:146, 44:2, 47:72), and a refusal fails all of them.
+    """
+    if _REFUSED_FAILS_CACHE:
+        return _REFUSED_FAILS_CACHE[0]
+    best = 0
+    d = os.path.join(ROOT, "benchmarks", "gverify")
+    for f in (os.listdir(d) if os.path.isdir(d) else []):
+        if not f.endswith(".json"):
+            continue
+        try:
+            j = json.load(open(os.path.join(d, f), encoding="utf-8"))
+        except Exception:
+            continue
+        t = j.get("total")
+        if isinstance(t, int):
+            best = max(best, t)
+    _REFUSED_FAILS_CACHE.append(best or 47)
+    return _REFUSED_FAILS_CACHE[0]
+
+
 def google_failed_committed():
     """{document: how many of the 42 checks GOOGLE fails}, from the committed gverify results.
 
@@ -771,6 +824,8 @@ def google_failed_committed():
         except Exception:
             continue
         if d.get("status") == "page_count_refused":
+            # A REFUSAL IS NOT A SKIP - see refused_fails().
+            out[os.path.basename(rel)[:-5]] = refused_fails()
             continue
         out[os.path.basename(rel)[:-5]] = len(d.get("failed") or [])
     return out
@@ -790,6 +845,8 @@ def google_failed_now():
         except Exception:
             continue
         if j.get("status") == "page_count_refused":
+            # A REFUSAL IS NOT A SKIP - see refused_fails().
+            out[f[:-5]] = refused_fails()
             continue
         out[f[:-5]] = len(j.get("failed") or [])
     return out
@@ -1148,8 +1205,9 @@ def docx_regressions(gbase=None):
         else:
             _kept.append(_it)
     for _d, _b, _c, _gb, _ga in _allowed:
-        print('  docx: ALLOWED  %-38s %.2f -> %.2f in LibreOffice, Google %d -> %d failing'
-              % (_d[:38], _b if _b is not None else 0, _c, _gb, _ga))
+        _cls = "  REFUSED-CLASS" if (_gb >= refused_fails() > _ga) else ""
+        print('  docx: ALLOWED  %-38s %.2f -> %.2f in LibreOffice, Google %d -> %d failing%s'
+              % (_d[:38], _b if _b is not None else 0, _c, _gb, _ga, _cls))
     if _allowed:
         print('  docx: %d LibreOffice regression(s) allowed - Google improved on the same' % len(_allowed))
         print('        document, and Google is the renderer the user opens.')

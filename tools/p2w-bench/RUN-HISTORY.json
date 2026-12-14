@@ -523,5 +523,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "found dead, no beat",
   "duration_min": 68.0
+ },
+ {
+  "agents": [
+   "00_pA-01",
+   "00_pB-01"
+  ],
+  "attempts": 2,
+  "class": "page-count:59_landscape_mixed_portrait",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797209585.5711246,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "06:22",
+  "started_ts": 1797209572.3791845,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 0.2
  }
 ]

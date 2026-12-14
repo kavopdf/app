@@ -6,11 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 12 Dec 11:17 | fixer | build-engine | started |
-| 12 Dec 11:17 | fixer | build-engine | engine unchanged, compile skipped |
-| 12 Dec 11:21 | fixer | build-engine | started |
-| 12 Dec 11:21 | fixer | build-engine | engine unchanged, compile skipped |
-| 12 Dec 11:22 | fixer | build-engine | started |
 | 12 Dec 11:22 | fixer | build-engine | engine unchanged, compile skipped |
 | 12 Dec 11:23 | fixer | attempt | page-count:77_arabic_rtl_document -> kept (1/244 moved) |
 | 12 Dec 12:19 | fixer | attempt | page-count:320_balance_sheet_statutory -> lead (1/? moved) |
@@ -406,3 +401,8 @@
 | 14 Dec 06:36 | fixer | build-engine | engine built in 7s |
 | 14 Dec 06:38 | fixer | attempt | page-count:59_landscape_mixed_portrait -> reverted (0/16 moved) |
 | 14 Dec 06:58 | fixer | claim | fixer claimed the slot |
+| 14 Dec 07:07 | fixer | attempt | 00_page_count -> lead (0/? moved) |
+| 14 Dec 07:07 | fixer | build-engine | started |
+| 14 Dec 07:07 | fixer | build-engine | engine unchanged, compile skipped |
+| 14 Dec 07:08 | fixer | build-engine | started |
+| 14 Dec 07:08 | fixer | build-engine | engine unchanged, compile skipped |

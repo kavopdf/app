@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "12:19",
-   "text": "attempt 3 on page-count:320_balance_sheet_statutory -> lead"
-  },
-  {
    "at": "14:22",
    "text": "attempt 1 on page-count:newspaper-2col-fullwidth-headline -> reverted"
   },
@@ -614,6 +610,10 @@
   {
    "at": "06:38",
    "text": "attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)"
+  },
+  {
+   "at": "07:07",
+   "text": "attempt 43 on 00_page_count -> lead"
   }
  ],
  "plan": "",
