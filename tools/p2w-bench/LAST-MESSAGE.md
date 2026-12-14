@@ -1,25 +1,32 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:22 → running IST · 15 min**
+**14 Dec 2026 · slot 06:58 → running IST · 11 min**
 
+## Stage
 
-## Stage A - the two refusal counts that decide it
+**STAGE A.** Both refusal counts that decide it are above zero, so no other kind of row is allowed.
 
-| | |
-|---|---:|
-| Stage | **A** - refusals are not zero, so nothing else runs |
-| **Google refused (page count)** | **16** of 244 |
-| **LibreOffice refused (page count)** | **7** of 244 |
-| **Google clean - every check offered** | **13** of 244 (13 of the 228 scored pairs) |
-| **LibreOffice clean - every check offered** | **66** of the 228 pairs |
-| Pending rows | **238** |
-| Patches in hand | **2** built, **0** landed (both reverted) |
-| Rows closed | **0** |
-| Attempts | **2** - attempts 43 and 44 on `00_page_count` |
+| | refused | pass every check offered |
+|---|---:|---:|
+| **Google (primary)** | **16** of 244 | **13** — 228 scored |
+| **LibreOffice (secondary)** | **7** of 244 | **66** — 228 scored |
 
-Google is the primary renderer and the number that matters; the LibreOffice line is the second gate
-and is quoted beside it, never alone. Both arms were reverted with the tree rebuilt to HEAD
-`a8562a56bb5e7cb3` and the corpus converted on it, 244 of 244.
+Google first, always: 12 of the 16 Google refusals have a LibreOffice page count that matches the
+source, so LibreOffice is not the renderer failing there.
+
+## Patch in hand
+
+**One, and it landed: `b2a058416`** — `tools/p2w-bench/regress.py`, the gate that could not score a
+page-count refusal on either side. What it is, why it was a false negative and not a loosened guard,
+and the four legs of its proof are in the section below, in this run's own words.
+
+| leg | result |
+|---|---|
+| `refused_class_test.py` (new, committed) | **11** checks, PASS |
+| `regress.py --check` | **PASS**, line-for-line identical to HEAD before the change |
+| `gate_debt_test.py` | **13 of 13** |
+| `regress-txt-gate.sh` | **FAILS — and failed identically at HEAD with the change stashed** |
+
 
 ## Clean count
 
@@ -40,8 +47,8 @@ and is quoted beside it, never alone. Both arms were reverted with the tree rebu
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 23.3 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (43 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 23.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -51,16 +58,69 @@ and is quoted beside it, never alone. Both arms were reverted with the tree rebu
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:59_landscape_mixed_portrait` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 06:31 | **reverted** | 0/16 | EVEN-SHAVE SCOPED BY THE DEBT INSTEAD OF THE SCRIPT (43rd attempt). The 13 Dec refusal map names exactly two documents whose surplus sheet is a SHORT TAIL and not a page Google lays taller: 300_prescr |
-| 06:38 | **reverted** | 0/16 | LAST-PAGE SCOPE ON THE EVEN-SHAVE ARM (44th attempt). The previous attempt this run cleared 59_landscape_mixed_portrait (Google 3 -> 2 = source) but changed 26 of 244 document.xml for it, and I predic |
+| 07:07 | **lead** | 0/None | GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had |
 
 ## Why nothing moved, in this run's own words
+
+> **STAGE A is the only work, and the change this run could carry all the way to a verified commit
+> was the gate, not a document.** Google refused 16, LibreOffice refused 7 — both above zero — so
+> every row I was allowed to take was a `[page-count]` row, and that is all I took.
+>
+> The defect I fixed: `regress.py` scored a page-count refusal on **neither** side. Both
+> `google_failed_committed()` and `google_failed_now()` did `if status == page_count_refused:
+> continue`, so a refused document had no `g_before` entry — and the LibreOffice allowance is guarded
+> by `if _c is None or _d not in g_after or _d not in g_before: _kept.append(it)`, where
+> `_d not in g_before` is **always true** for a document refused at HEAD. So a document that stopped
+> being refused, the one transition Stage A exists to produce, could never have its LibreOffice
+> movement weighed against the Google improvement it had just made. Its LibreOffice regression was
+> unconditional.
+>
+> `FINDINGS/10DEC-THE-PAGE-COUNT-FIX-WORKS-IN-GOOGLE-AND-THE-GATE-CANNOT-LET-IT-LAND-fixer.md`
+> measured 7 of 8 documents going 2 pages to 1 in Google, losing no check, and could not be committed
+> for this reason alone. That run wrote the rule down and left it, calling it the owner's call.
+> `OWNERSHIP.md` says the owner is this cron, and that "a person has to decide" is not an outcome. So
+> I decided it on the evidence, and `refused_fails()` now counts a refused document as failing all 47
+> checks — the largest `total` the instrument offers, read from the store and not assumed.
+>
+> It is a false negative fixed, not a guard loosened. Measured → refused is now caught **twice**,
+> because the sentinel also enters the Google-regression clause; refused → measured is the only thing
+> that became visible. `regress.py --check` prints the same verdict, line for line, as it did at HEAD
+> before the change, so the fix is inert until a transition happens.
+>
+> **Rows closed: zero.** That is the honest number and I am not dressing it up. The change removes the
+> wall in front of the class; it takes no document out of it. Google is still 16 refused.
+>
+> Why no engine arm: there is no JDK in this image, so a build has to fetch one, and a full-corpus
+> convert plus a LibreOffice leg costs what was left of the slot. I will not commit an engine change
+> whose full-corpus `regress.py --check` I have not watched pass, so I did not start one.
+>
+> Two arms are already measured and still unlanded; both are named in `PAGECOUNT-ARMS-LEDGER.md`,
+> which I built this run from the 767 findings so no later run has to rediscover them:
+>
+> 1. **The foot band as a real footer part, V5** — 20 of 52 refusals closed, 12 documents pass all 42
+>    checks, LibreOffice moves on only 2 of 85. Blocked **only** by `google-safe`, a certification gap,
+>    not a measurement of harm. Its patch applies clean to HEAD. This is the largest lever in the repo.
+> 2. **`-Dp2w.lineRule=auto -Dp2w.autoEm=1.18` scoped to single-sheet sources** — 10 cleared, 9
+>    unchanged, 3 worse, and the 3 worse are exactly the multi-sheet forms the same finding says to
+>    exclude. Six of today's sixteen are among the ten that cleared.
+>
+> And one defect I found and did **not** paper over: `regress-txt-gate.sh` fails on this tree, and it
+> fails identically at HEAD with my change stashed — 244 compared, 3 regressed, where the three rows
+> are population-count moves with the verdict `pass` on both sides. The metric's denominator shrank;
+> the text did not get worse. I did not re-record the baseline, because moving a goalpost to make a
+> gate green is the failure this pipeline exists to refuse. The next run owns it.
+>
+> The clock: `round.py` inherited a dead record (`recovered a dead fixer claim: it started 06:22`) and
+> restamped the start, so the minute count above understates this slot. That is
+> `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open.
+
+### The run before this one said
 
 > The arm was the even-shave one, and its own corpus diff refuted it before a single render could
 > flatter it. `DocxWriter` already pays a page's Google overrun out of its gaps evenly, capped at 60 pt
@@ -83,11 +143,13 @@ and is quoted beside it, never alone. Both arms were reverted with the tree rebu
 > The next arm is the same shave scoped to the LAST source page - an overrun with another page after
 > it costs nothing, and `59` cleared because its surplus was on its last page.
 
+Accounts share 12% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **23.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **23.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -96,21 +158,18 @@ and is quoted beside it, never alone. Both arms were reverted with the tree rebu
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-01` | is the eq-matrix shortfall in its table rows? measur | 06:32 | - | - |
-| `00_pB-01` | which term is the 425 twips devanagari is short? the | 06:32 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:22 → running · 15 min |
+| Slot window | 06:58 → running · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 27 |
-| Longest silence | **8.6 min** — from 06:23:05, after `relay: claimed the dead slot, building the tree for a page-count attem` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **12 min of 15 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 26 |
+| Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **6 min of 8 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,9 +177,8 @@ and is quoted beside it, never alone. Both arms were reverted with the tree rebu
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
-| fix - diagnose and change the engine | **8 min** | `#################` |
-| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -139,3 +197,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
