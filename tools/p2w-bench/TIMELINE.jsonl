@@ -20154,3 +20154,16 @@
 {"t": 1797274053.0069163, "ist": "00:17:33", "ev": "beat", "d": "p2w.py: scoring bank-statement-horizontal-ru (2 in this pass)"}
 {"t": 1797274062.9780226, "ist": "00:17:42", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (4 in this pass)"}
 {"t": 1797274257.156168, "ist": "00:20:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797274284.8074126, "ist": "00:21:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797274299.1182318, "ist": "00:21:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797274303.1336293, "ist": "00:21:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797274320.8932838, "ist": "00:22:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797274324.880312, "ist": "00:22:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797274327.3847125, "ist": "00:22:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797274331.5330524, "ist": "00:22:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797274334.8862424, "ist": "00:22:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797274338.8882852, "ist": "00:22:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797274340.733204, "ist": "00:22:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797274344.6714478, "ist": "00:22:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797274347.1335585, "ist": "00:22:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797274351.0347157, "ist": "00:22:31", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
