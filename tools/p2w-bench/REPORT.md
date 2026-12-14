@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 11:56 → running IST · 32 min**
+**14 Dec 2026 · slot 11:56 → running IST · 38 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (163 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (163 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
@@ -85,14 +85,54 @@
 
 ### The run before this one said
 
+> # Why nothing moved
+>
+> Nothing landed, so nothing moved. The honest reason is one measurement, not a shortage of ideas.
+>
+> The page-count class is Stage A's only work and it has 51 recorded attempts. This run took the one
+> arm in it that is already kept (`autoSlack`, `c3cb849af`) and found that its **scope clause is
+> arithmetically impossible**, which is why it has closed exactly one document ever:
+>
+> if (autoRewrote && googleExtraTwSeen > pageBudgetTw
+>
+> `ctx.googleExtraTw` is reset at the head of every page (`:1473`, `:2017`, `:2234`, `:2387`, `:2594`),
+> so this asks for a page where Google's *extra* height exceeds a whole sheet. Over all 15 Google
+> refusals the largest per-page excess is 12863 twips against a 16836-twip sheet, and none of the 15
+> satisfies it.
+>
+> Fixing the clause to the honest test its own comment describes — and to the test its sibling arms at
+> `:2217` and `:2495` already use — **works**: measured through Drive today, `300_prescription_rx` goes
+> 2→1 and `59_landscape_mixed_portrait` 3→2, both exactly `want`. That is 2 of the 15 refusals cleared.
+>
+> It did not land because the same build rewrites `word/document.xml` on 36 documents and only 4 of
+> them are refused. A shave moves text by up to 129 pt, so the price is 32 healthy documents paying a
+> displacement nobody asked for. I measured both candidate scopes that could have narrowed it and
+> neither separates the two groups:
+>
+> * pre-shave slack — refused 158-649, healthy 17-2587, complete overlap;
+> * source ink-bottom gap — refused 10.0-39.4 pt, healthy 0.0-106.3 pt with 19 healthy below 40 pt.
+>
+> So the blocker is not a missing idea and not a missing decision. It is that **the docx does not carry
+> the information that says which pages Google spills** — `googleExtraTw` over-estimates for healthy
+> pages, which is the same conclusion the 13 Dec predictor finding reached from the other side. Landing
+> this win needs the 32 healthy documents rendered through `gverify` (the 42 checks), because `gpage`
+> returns only a page count and cannot see the displacement it would cause.
+>
+> A run that wants these two documents should apply
+> `PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch` and pay that measurement.
+> It is a 2-document win with a known, bounded, honest price — not a refutation.
+>
+>
+>
+> Accounts share 3% of their significant words - a different account (the cut is 50%).
 
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.9 h ago** |
+| Measured | **2.0 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -101,18 +141,21 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-02` | external research: how Google Docs represents w:line | 12:34 | - | - |
+| `pageB-01` | external research: why a trailing anchor-only paragr | 12:34 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → running · 32 min |
+| Slot window | 11:56 → running · 38 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 81 |
-| Longest silence | **6.4 min** — from 12:01:53, after `corpus-slice: 50 of 87 converted` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **13 min of 30 = 44%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 89 |
+| Longest silence | **7.0 min** — from 12:27:34, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **20 min of 37 = 54%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -121,9 +164,9 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| build - compiling the engine | **16 min** | `############` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
-| record - attempt, handoff, class rows | **2 min** | `##` |
+| build - compiling the engine | **16 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#######` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:

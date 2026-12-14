@@ -1276,3 +1276,7 @@
 {"_list": "notes", "_entry": {"at": "03:18", "text": "agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t"}}
 {"_list": "notes", "_entry": {"at": "06:05", "text": "attempt 30 on 00_page_count -> reverted (0/20 moved)"}}
 {"_list": "notes", "_entry": {"at": "06:08", "text": "agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - "}}
+{"_list": "notes", "_entry": {"at": "06:09", "text": "agent deployed: page-count / A - row-height spec: trHeight is written before the cells that decide it; buffer one"}}
+{"_list": "agents", "_entry": {"id": "pageB-01", "class": "page-count", "angle": "B", "question": "is the proposed guard patch sound - accumulator complete, arithmetic identical to spacing(), state restore in scope", "expected": "a verdict with file:line evidence and the single most dangerous thing about it", "deployed": "03:18", "status": "landed", "finding": "FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md", "deployed_at": "2026-12-13T03:18", "landed_at": "2026-12-14T04:56"}}
+{"_list": "notes", "_entry": {"at": "06:09", "text": "agent deployed: page-count / B - next-run decision tree with the stop/go line for each cheap measurement"}}
+{"_list": "agents", "_entry": {"id": "row--01", "class": "row-height spec: trHeight is written before the cells; buffer one row", "angle": "", "question": "", "expected": "", "deployed": "06:08", "status": "running", "finding": "", "deployed_at": "2026-12-13T06:08"}}

@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
-| row--01 | row-height spec: trHeight is written before the cells; buffer one row |  |  | 06:08 |  | running |  |
 | pageA-04 | page-count | A | row-height spec: trHeight is written before the cells that decide it;  | 06:09 | 06:15 | running |  |
 | pageB-02 | page-count | B | next-run decision tree with the stop/go line for each cheap measuremen | 06:09 | 06:16 | running |  |
 | pageplus-one-cause-01 | page-count | plus-one-cause | what is the last block element and the page height budget on the 13 Go | 08:30 | 08:19 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 00_pB-01 | 00_page_count | B | which term is the 425 twips devanagari is short? the cell paragraphs'  | 06:32 | 06:22 | running |  |
 | pageA-07 | page-count | A | built the page-count arm ledger from all 767 findings: every measured  | 07:11 | 07:10 | running |  |
 | pageB-06 | page-count | B | read the store for all 16 Google refusals: source/Google/LO page count | 07:11 | 07:20 | running |  |
+| pageA-02 | page-count | A | external research: how Google Docs represents w:lineRule=exact, and it | 12:34 | 12:15 | running |  |
+| pageB-01 | page-count | B | external research: why a trailing anchor-only paragraph with 21 floati | 12:34 | 12:17 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:56` agent deployed: page-count / B - independent structural census of that scope on the full corpus: does it leak, an
-- `04:56` agent landed: page-count / A -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
 - `04:56` agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
 - `04:57` attempt 38 on 00_page_count -> reverted
 - `04:57` attempt 39 on 00_page_count -> lead
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:46` attempt 50 on 00_page_count -> reverted (0/244 moved)
 - `11:46` attempt 51 on 00_page_count -> reverted (0/244 moved)
 - `12:25` attempt 6 on page-count:300_prescription_rx -> reverted
+- `12:34` agent deployed: page-count / A - external research: how Google Docs represents w:lineRule=exact, and its floor be
+- `12:34` agent deployed: page-count / B - external research: why a trailing anchor-only paragraph with 21 floating shapes 
 
 ## Where the rest of the state lives
 
