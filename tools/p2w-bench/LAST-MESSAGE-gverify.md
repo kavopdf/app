@@ -1,33 +1,37 @@
-# gverify — 14 Dec 16:29 IST — stage `classify` cleared, stage now `fix`
+# P2W Google Verify - Run Report
 
-Entered on `stage.py` reading `classify`: the class table was older than the results. Regenerated it with `classify_google.py`, committed it, released the classifier slot. `stage.py` now reads **fix** (changed from classify) — the measuring work is done and the table is the deliverable.
+**15 Dec 2026 · 00:31 IST · stage classify**
 
-## Both renderers, same 229 pairs
+> 244 of 244 measured in Google (229 scored, 15 refused on page count). Google passes every check on 13 of the 229 scored; LibreOffice on 68 of the 229 pairs measured on the same engine.
 
-| | Google Docs | LibreOffice |
-|---|---:|---:|
-| pass every check offered | 13 | 66 |
-| documents in the pair | 229 | 229 |
+This run measured its planned batch of documents through Google live, pushing the staged .docx files to a branch so Drive could fetch them rather than using one platform upload per document. A rebase on pull brought the restamped results from the other runs into the tree, which completed the Google side, so the slot moved on to the table: the capability matrix is regenerated from the current results and committed. Nothing in the engine was touched.
 
-244 documents verified, 229 scored and 15 refused on page count. Both halves carry the engine in the tree (ee5a5b45773ee07f): google 244 of 244, libreoffice 244 of 244 — no LibreOffice backlog, so no `--lo-stale` pass was needed. 216 documents fail at least one check.
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **72 of 229** |
+## Measured
 
-## The checks that cost the most documents
+| | |
+|:--|--:|
+| scored | **229** |
+| refused on page count | **15** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **68** of 229 |
 
-| check | documents failing in Google |
-|---|---:|
-| `18\_displacement` | 203 |
-| `23\_line\_pitch` | 108 |
-| `59\_shape\_anchor` | 74 |
-| `04\_chars\_missing` | 53 |
-| `60\_text\_column\_right\_edge` | 48 |
-| `17\_matched\_runs` | 45 |
-| `13\_text\_colours` | 41 |
-| `45\_char\_accuracy` | 38 |
-| `47\_margins` | 38 |
-| `44\_header\_footer` | 27 |
+## Checks Google fails and LibreOffice does not
 
-## Committed
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `23\_line\_pitch` | **108** | 12 |
+| `18\_displacement` | **203** | 124 |
+| `04\_chars\_missing` | **53** | 6 |
+| `45\_char\_accuracy` | **38** | 1 |
+| `17\_matched\_runs` | **45** | 12 |
+| `13\_text\_colours` | **41** | 9 |
+| `59\_shape\_anchor` | **74** | 47 |
+| `60\_text\_column\_right\_edge` | **48** | 25 |
 
-`benchmarks/DEFECT-CLASSES-GOOGLE.md` regenerated — 13 clean, 216 failing, 15 refused — with `benchmarks/DOCS-RANKING-GOOGLE.md`. `benchmarks/gverify/` and `benchmarks/gverify-lo/` were already on this engine and unchanged. Gate passed: nothing got worse in either format.
+The first row is the class to take: `23\_line\_pitch`, 108 documents in Google against 12 in LibreOffice.
 
-**Next:** fix one class at a time; 216 documents still fail a check. That is the fixer's slot, not this one.
