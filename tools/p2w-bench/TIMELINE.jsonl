@@ -19637,3 +19637,11 @@
 {"t": 1797257584.3911378, "ist": "19:43:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797257587.504944, "ist": "19:43:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797257590.495583, "ist": "19:43:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797257599.2494316, "ist": "19:43:19", "ev": "attempt", "d": "page-count:itr-computation-with-slab-table -> reverted"}
+{"t": 1797257599.2733703, "ist": "19:43:19", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797257599.2933776, "ist": "19:43:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797257602.3484714, "ist": "19:43:22", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797257602.3909636, "ist": "19:43:22", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797257602.4240332, "ist": "19:43:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797257605.4343483, "ist": "19:43:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797257608.4190319, "ist": "19:43:28", "ev": "beat", "d": "pending.py: reading the pending gate"}

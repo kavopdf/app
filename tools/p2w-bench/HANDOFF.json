@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:50",
-   "text": "agent deployed: page-count:300_prescription_rx / B - Drive render of all 16 refused documents through gpage.py to confirm the page co"
-  },
-  {
    "at": "16:57",
    "text": "attempt 5 on page-count:300_prescription_rx -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "19:43",
    "text": "attempt 5 on page-count:price-list-right-aligned-amounts -> lead"
+  },
+  {
+   "at": "19:43",
+   "text": "attempt 1 on page-count:itr-computation-with-slab-table -> reverted"
   }
  ],
  "plan": "",

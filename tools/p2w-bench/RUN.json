@@ -1,7 +1,7 @@
 {
  "agents": [],
- "attempts": 7,
- "class": "page-count:price-list-right-aligned-amounts",
+ "attempts": 8,
+ "class": "page-count:itr-computation-with-slab-table",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

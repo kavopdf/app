@@ -2784,7 +2784,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -2807,20 +2807,34 @@
     "outcome": "reverted",
     "reason": "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one o",
     "total": 2
+   },
+   {
+    "at": "2026-12-14 19:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-11T21:53Z",
-  "last_engine": "cb833d054",
+  "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 2,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
+  "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
   "reasons": [
-   "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress."
+   "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
+   "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47."
   ],
   "state": "open"
  },
