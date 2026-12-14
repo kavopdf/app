@@ -18448,3 +18448,10 @@
 {"t": 1797229673.9509594, "ist": "11:57:53", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
 {"t": 1797229688.5626328, "ist": "11:58:08", "ev": "beat", "d": "corpus-slice: 20 of 187 converted"}
 {"t": 1797229688.568775, "ist": "11:58:08", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797229761.9970977, "ist": "11:59:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229765.160471, "ist": "11:59:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229768.1719518, "ist": "11:59:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229771.1320689, "ist": "11:59:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229774.092041, "ist": "11:59:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229779.2450187, "ist": "11:59:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229854.6902778, "ist": "12:00:54", "ev": "beat", "d": "stage A: arming 401_trifold_brochure blank sheet, locating the anchor emitter"}
