@@ -20418,3 +20418,23 @@
 {"t": 1797290192.1019552, "ist": "04:46:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797290195.271993, "ist": "04:46:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797290198.349006, "ist": "04:46:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290205.4582984, "ist": "04:46:45", "ev": "attempt", "d": "page-count:itr-computation-with-slab-table -> reverted"}
+{"t": 1797290205.4773583, "ist": "04:46:45", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797290205.4997241, "ist": "04:46:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290208.5698354, "ist": "04:46:48", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797290211.25351, "ist": "04:46:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290211.2977989, "ist": "04:46:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290214.4203749, "ist": "04:46:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290219.292606, "ist": "04:46:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290219.332395, "ist": "04:46:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290222.4246173, "ist": "04:47:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290226.9100444, "ist": "04:47:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290226.9413376, "ist": "04:47:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290230.0347047, "ist": "04:47:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290238.5664897, "ist": "04:47:18", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290238.610829, "ist": "04:47:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290241.7124474, "ist": "04:47:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290246.7388303, "ist": "04:47:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797290246.7812214, "ist": "04:47:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290249.8767772, "ist": "04:47:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797290254.3743768, "ist": "04:47:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
