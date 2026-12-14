@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 41,
+  "attempts": 42,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-11 14:55",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a table page pays its own Google growth out of its own cell gaps, and no line box "
-    },
-    "completed": null,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "CELL-GAP ARM, LANDED at 6600a0dab. A page whose flow does not cross the budget but whose table's PINNED growth does (cellGrowPinnedTw: the part of the growth a row's hRule=atLeast trHeight cannot abso",
-    "total": 244
-   },
    {
     "at": "2026-12-11 15:39",
     "changed": {
@@ -247,14 +235,26 @@
     "outcome": "reverted",
     "reason": "OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23",
     "total": null
+   },
+   {
+    "at": "2026-12-14 05:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "RESERVE ON EVERY REWRITTEN PAGE (fitReserve 400 on a rewrite that lands under, not only on one that overruns). Built, converted all 244, rendered through LibreOffice and through Google Docs on all 16 ",
+    "total": 16
    }
   ],
   "last": null,
   "last_attempt": "2026-12-12T18:30Z",
   "last_engine": "cb833d054",
-  "last_moved": 4,
-  "last_moved_from": "proxy",
-  "last_total": 244,
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 16,
   "outcomes": [
    "kept",
    "error",
@@ -295,10 +295,11 @@
    "reverted",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "pending_moved": 1,
-  "reason": "OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 anchored boxes at y=595..819 pt on a 595.3 pt sheet, none of them carrying a character. So the surplus sheet is empty boxes, not content. Patched TWO emitters to drop a shape whose whole box is off the paper (anchorShape, then shapeRun): both fired 0 times - the 23 offsets come from a THIRD path (anchoredPicture or another shape writer) that this slot did not reach. Reverted, tree at HEAD. The mechanism, the counts and the three candidate emitters are written up so the next run finishes it in one edit; this is a located defect, not a refuted idea.",
+  "reason": "RESERVE ON EVERY REWRITTEN PAGE (fitReserve 400 on a rewrite that lands under, not only on one that overruns). Built, converted all 244, rendered through LibreOffice and through Google Docs on all 16 Google refusals. GOOGLE: 0 of 16 cleared - every one still refuses at the same page count (14,2,2,2,2,3,14,19,2,2,2,2,2,2,2,2). LIBREOFFICE: refusals 4 -> 3, newsletter-3col-header-footer 2 -> 1, and exactly ONE page-count change across 244. Cost: 48 of 244 word/document.xml changed, 32 of them documents that are not refused. A 20 pt reserve buys zero Google pages, and the new shortfall table says why: the model's post-rewrite height is short of Google's laid height by 41 pt on 300_prescription_rx and by 828 pt on newspaper-2col, so no single reserve value is the lever. Reverted; tree back to HEAD a8562a56bb5e7cb3, corpus reconverted.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -339,7 +340,8 @@
    "autoEm arm (this slot's second measurement): built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. 300_prescription_rx judged sum 16664 -> 16605 and 363_warranty_card 16465 -> 16406 - 59 twips the WRONG WAY, because the constant is consumed as pitch-box. Both pages are already written UNDER budget (172 and 371 twips of slack) and Google still lays 2, so the constant cannot pay the debt. Reverted, no Google render: the model's own number refutes it first. --force because 00_page_count's attempts are spent (37) and the row I measured it on, page-count:363_warranty_card, is at 3/5 through skip.py.",
    "HEAD CONTROL of all 16 Google refusals, rendered through Drive today (gpage.py, unique names, release p2w-head16-14dec-fixer, suffixes h14f/h14f2/repA/repB/repC). 13 of 16 match the store exactly and are all one-page documents Google lays as two; the other three (041122, Fillable, Prakashan) render 14/14/19 against the store's 12/12/13 on word/document.xml that is byte-identical to the 13 Dec release asset (md5 d630223987a8ce25b04cfd80148501b8, 036d731247242c7f0503c8fadd123ae4). Five renders of 041122 today, five times 14 -> the render is stable within a day and the 13 Dec count is the outlier. Store corrected by tool (pagecount-fix.py), all three still refused. No engine change; this is a measurement, and it is the map the next arm needs (FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-...-14DEC-fixer.md).",
    "PER-FACE Google line excess in the PREDICTION (googleLineExcessTw(size,face) + googleLineEm(): Indic 1.555, Liberation Serif/Times 1.277, Liberation Sans/Arial/Helvetica/DejaVu 1.164, unmeasured keeps 1.18; face taken from the paragraph's largest named run at the two flow call sites :5461 and :6392). Built (6 s) and converted the 13 single-page refusals with -Dp2w.debugFlow=1 -Dp2w.debugBudget=1. MEASURED: the predicted excess moves 2717 -> 3620 on script-devanagari-heavy-08, 3302 -> 3540 on 59_landscape_mixed_portrait, 2751 -> 2767 on 300_prescription_rx, and 766 -> 754 on 330_cad_drawing_sheet (DejaVu 1.164 is BELOW 1.18, so that page is charged less, not more). Not one page crosses the paper: script-devanagari still reads written 12791 + extra 3620 = 16411 against a 16836 budget, 425 twips short. DOCUMENT.XML DIFF: 0 of the 13 changed - the arm is a no-op on the whole refused set, so it cannot clear a refusal and has no upside to weigh against its corpus risk. Reverted, tree back at HEAD.",
-   "OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 anchored boxes at y=595..819 pt on a 595.3 pt sheet, none of them carrying a character. So the surplus sheet is empty boxes, not content. Patched TWO emitters to drop a shape whose whole box is off the paper (anchorShape, then shapeRun): both fired 0 times - the 23 offsets come from a THIRD path (anchoredPicture or another shape writer) that this slot did not reach. Reverted, tree at HEAD. The mechanism, the counts and the three candidate emitters are written up so the next run finishes it in one edit; this is a located defect, not a refuted idea."
+   "OFF-PAGE ANCHOR arm on 401_trifold_brochure's blank second page. Measured first, from the Google-rendered PDF (gpage.py leaves it on disk): page 2 of 401 carries ZERO text lines, and the docx holds 23 anchored boxes at y=595..819 pt on a 595.3 pt sheet, none of them carrying a character. So the surplus sheet is empty boxes, not content. Patched TWO emitters to drop a shape whose whole box is off the paper (anchorShape, then shapeRun): both fired 0 times - the 23 offsets come from a THIRD path (anchoredPicture or another shape writer) that this slot did not reach. Reverted, tree at HEAD. The mechanism, the counts and the three candidate emitters are written up so the next run finishes it in one edit; this is a located defect, not a refuted idea.",
+   "RESERVE ON EVERY REWRITTEN PAGE (fitReserve 400 on a rewrite that lands under, not only on one that overruns). Built, converted all 244, rendered through LibreOffice and through Google Docs on all 16 Google refusals. GOOGLE: 0 of 16 cleared - every one still refuses at the same page count (14,2,2,2,2,3,14,19,2,2,2,2,2,2,2,2). LIBREOFFICE: refusals 4 -> 3, newsletter-3col-header-footer 2 -> 1, and exactly ONE page-count change across 244. Cost: 48 of 244 word/document.xml changed, 32 of them documents that are not refused. A 20 pt reserve buys zero Google pages, and the new shortfall table says why: the model's post-rewrite height is short of Google's laid height by 41 pt on 300_prescription_rx and by 828 pt on newspaper-2col, so no single reserve value is the lever. Reverted; tree back to HEAD a8562a56bb5e7cb3, corpus reconverted."
   ],
   "requeues": 0,
   "skipped_at": "08 Dec 20:13",

@@ -1,7 +1,10 @@
 {
- "agents": [],
+ "agents": [
+  "00_pA-01",
+  "00_pB-01"
+ ],
  "attempts": 1,
- "class": "",
+ "class": "page-count:59_landscape_mixed_portrait",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,

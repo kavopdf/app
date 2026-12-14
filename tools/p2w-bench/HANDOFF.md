@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| rewrA-01 | rewrite-reserve | A | why a rewritten page's Google excess is dropped and which gap can pay  | 10:12 | 09:40 | running |  |
-| lo-rB-01 | lo-refusals | B | the fit test charges the XML, not the reader: lineRule=auto and hRule= | 10:12 | 10:20 | running |  |
 | pageA-02 | page-count | A | reconstruct the reverted one-sheet auto arm's exact engine diff and th | 16:54 | 16:22 | landed | /scratch/input/round.py.patch |
 | pageA-03 | page-count | A | what exactly is the rewrite-abandon guard's condition and what makes i | 03:18 | the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
 | pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
@@ -60,15 +58,14 @@ unfinished work, not as a result.
 | pageB-04 | page-count:041122-Account_Opening_Form | B | page-level mechanism of the 14/14/19 forms - refuted a-d, kept e with  | 03:30 | 02:41 | landed | tools/p2w-bench/FINDINGS/THE-THREE-BIG-FORMS-ARE-PLUS-THREE-NOT-PLUS-FIVE-AND-IT-IS-0-3PT-PER-BOX-DRIFT-14DEC-agent.md |
 | pageA-06 | page-count | A | spec for scoping a lineRule=atLeast emission to the pages the engine's | 04:56 | 04:05 | running |  |
 | pageB-05 | page-count | B | independent structural census of that scope on the full corpus: does i | 04:56 | 04:05 | running |  |
+| 00_pA-01 | 00_page_count | A | is the eq-matrix shortfall in its table rows? measured from the emitte | 06:32 | 06:15 | running |  |
+| 00_pB-01 | 00_page_count | B | which term is the 425 twips devanagari is short? the cell paragraphs'  | 06:32 | 06:22 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:50` agent deployed: page-count:300_prescription_rx / A - byte-level census of all 16 Google-refused documents: what each body carries aft
-- `16:50` agent deployed: page-count:300_prescription_rx / B - Drive render of all 16 refused documents through gpage.py to confirm the page co
-- `16:57` attempt 5 on page-count:300_prescription_rx -> reverted
 - `16:57` attempt 3 on page-count:newsletter-3col-header-footer -> reverted
 - `17:04` attempt 4 on page-count:newsletter-3col-header-footer -> reverted
 - `21:53` agent deployed: 00_page_count / page-count band geometry: why four documents are refused on BOTH renderers - completed
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:58` attempt 40 on 00_page_count -> reverted
 - `05:01` attempt 41 on 00_page_count -> reverted
 - `05:32` attempt 42 on 00_page_count -> reverted (0/16 moved)
+- `06:31` attempt 2 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
+- `06:32` agent deployed: 00_page_count / A - is the eq-matrix shortfall in its table rows? measured from the emitted bytes: 3
+- `06:32` agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, 
 
 ## Where the rest of the state lives
 

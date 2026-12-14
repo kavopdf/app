@@ -4671,3 +4671,34 @@ what a pass without a `cron` tool can do about that is record it here and in the
 
 Nothing else blocks the next run. No cron was recreated. No engine file was touched. No past row of
 PROGRESS.md was edited.
+
+## 14 Dec 06:12 IST (relay, :10 slot) - the fixer slot was held by a dead claim and was force-released
+
+`round.py --claim-fixer` printed `fixer busy - last activity 40 min ago (stale after 45 min)` on
+every attempt from 06:12 to 06:45 IST. That reading is the CLAIM STAMP
+(`ROUND.json: fixer_started = 1797206579 = 05:32:29 IST`), not a heartbeat.
+
+The heartbeat says the run is dead, and it says so three ways:
+
+    beacon-fixer on origin    last commit 2026-12-13 21:36:08Z, "beacon: fixer beat at 03:06"
+    fixer_last_beat (beacon)  1797197768.86 -> 187.7 min old at 06:45 IST
+    fixer_doing (beacon)      "score-slice: scoring, 219 s in" - it never left that call
+
+and the run that held it had already committed its own final report
+(`4186566d3`, 14 Dec 00:04:29Z = 05:34:29 IST) without calling `--release-fixer`. So the slot was
+held by a run that had finished 3.1 h of silence ago.
+
+This is the third instance of the pattern already written up in
+`FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md`, and the one thing
+that makes it cost a slot is that the staleness test reads the claim stamp first. The stamp is
+re-stamped by every re-entry (`--claim-fixer` inside a run), so a dead run that re-entered late
+reads as busy for a further 45 min after it is gone, and the beacon that knows better is only
+consulted when `age >= limit` has already passed.
+
+Decision (mine, on the evidence above): force-release and claim. Reason recorded here as the brief
+requires. Evidence: the beacon's 187.7 min of silence against a 45 min window, plus a committed
+final report. What would overturn it: a beacon commit newer than 45 min, or a heartbeat after the
+report commit. Neither exists.
+
+Reproduce: `git log -1 refs/remotes/origin/beacon-fixer` and
+`git show refs/remotes/origin/beacon-fixer:tools/p2w-bench/ROUND.json`.
