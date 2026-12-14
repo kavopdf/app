@@ -1,83 +1,47 @@
 {
- "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
- "render": "/scratch/tmp/lo-one-kcej9qnb/041122-Account_Opening_Form.pdf",
- "passed": 25,
- "total": 47,
- "failed": [
-  "01_page_count",
-  "04_chars_missing",
-  "05_chars_extra",
-  "10_font_sizes",
-  "14_filled_shapes",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "25_invisible_text",
-  "34a_span_size_match",
-  "37_super_subscript",
-  "42_justification_edges",
-  "43_within_10pt_x",
-  "44_header_footer",
-  "45_char_accuracy",
-  "47_margins",
-  "55_orientation_mix",
-  "59_shape_anchor",
-  "60_text_column_right_edge",
-  "62_table_columns",
-  "65_table_span_down",
-  "66_table_cell_width"
- ],
- "engine": "ee5a5b45773ee07f",
- "ok": false,
  "checks": {
   "01_page_count": {
-   "source": 9,
+   "ok": false,
    "render": 10,
-   "ok": false
+   "source": 9
   },
   "04_chars_missing": {
-   "source": 0,
+   "ok": false,
    "render": 127,
-   "ok": false
+   "source": 0
   },
   "05_chars_extra": {
-   "source": 0,
+   "ok": false,
    "render": 2581,
-   "ok": false
+   "source": 0
   },
   "08_image_count": {
-   "source": 1,
+   "ok": true,
    "render": 1,
-   "ok": true
+   "source": 1
   },
   "10_font_sizes": {
-   "source": 10,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 10
   },
   "13_text_colours": {
-   "source": 3,
+   "ok": true,
    "render": 3,
-   "ok": true
+   "source": 3
   },
   "14_filled_shapes": {
-   "source": 6929282,
+   "ok": false,
    "render": 6711915,
-   "ok": false
+   "source": 6929282
   },
   "17_matched_runs": {
-   "source": 1344,
+   "ok": false,
    "render": 791,
-   "ok": false
+   "source": 1344
   },
   "18_displacement": {
-   "source": 0,
-   "render": 9,
-   "ok": false,
    "detail": {
-    "med_dy": -186.1,
-    "worst_dy": 734.1,
-    "med_dx": 0.1,
     "bad_pages": [
      0,
      1,
@@ -89,90 +53,8 @@
      7,
      8
     ],
-    "runs_matched": 791,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 230,
-      "n_out": 230,
-      "budget": 12,
-      "every_run_out": true,
-      "worst_pt": 577.07,
-      "worst_over_tolerance": 263.78
-     },
-     {
-      "page": 2,
-      "runs": 107,
-      "n_out": 107,
-      "budget": 6,
-      "every_run_out": true,
-      "worst_pt": 513.99,
-      "worst_over_tolerance": 244.76
-     },
-     {
-      "page": 3,
-      "runs": 149,
-      "n_out": 121,
-      "budget": 8,
-      "every_run_out": false,
-      "worst_pt": 19.33,
-      "worst_over_tolerance": 9.2
-     },
-     {
-      "page": 4,
-      "runs": 128,
-      "n_out": 128,
-      "budget": 7,
-      "every_run_out": true,
-      "worst_pt": 527.77,
-      "worst_over_tolerance": 244.44
-     },
-     {
-      "page": 5,
-      "runs": 75,
-      "n_out": 75,
-      "budget": 4,
-      "every_run_out": true,
-      "worst_pt": 716.07,
-      "worst_over_tolerance": 309.06
-     },
-     {
-      "page": 6,
-      "runs": 76,
-      "n_out": 76,
-      "budget": 4,
-      "every_run_out": true,
-      "worst_pt": 734.15,
-      "worst_over_tolerance": 274.06
-     },
-     {
-      "page": 7,
-      "runs": 22,
-      "n_out": 21,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 413.55,
-      "worst_over_tolerance": 118.16
-     },
-     {
-      "page": 8,
-      "runs": 1,
-      "n_out": 1,
-      "budget": 2,
-      "every_run_out": true,
-      "worst_pt": 103.38,
-      "worst_over_tolerance": 29.54
-     },
-     {
-      "page": 9,
-      "runs": 3,
-      "n_out": 2,
-      "budget": 2,
-      "every_run_out": false,
-      "worst_pt": 583.45,
-      "worst_over_tolerance": 166.7
-     }
-    ],
+    "med_dx": 0.1,
+    "med_dy": -186.1,
     "n_out": 761,
     "out_runs": [
      {
@@ -415,232 +297,306 @@
       "size": 6.5,
       "text": "24.   I hereby declare that the details "
      }
-    ]
-   }
+    ],
+    "pages": [
+     {
+      "budget": 12,
+      "every_run_out": true,
+      "n_out": 230,
+      "page": 1,
+      "runs": 230,
+      "worst_over_tolerance": 263.78,
+      "worst_pt": 577.07
+     },
+     {
+      "budget": 6,
+      "every_run_out": true,
+      "n_out": 107,
+      "page": 2,
+      "runs": 107,
+      "worst_over_tolerance": 244.76,
+      "worst_pt": 513.99
+     },
+     {
+      "budget": 8,
+      "every_run_out": false,
+      "n_out": 121,
+      "page": 3,
+      "runs": 149,
+      "worst_over_tolerance": 9.2,
+      "worst_pt": 19.33
+     },
+     {
+      "budget": 7,
+      "every_run_out": true,
+      "n_out": 128,
+      "page": 4,
+      "runs": 128,
+      "worst_over_tolerance": 244.44,
+      "worst_pt": 527.77
+     },
+     {
+      "budget": 4,
+      "every_run_out": true,
+      "n_out": 75,
+      "page": 5,
+      "runs": 75,
+      "worst_over_tolerance": 309.06,
+      "worst_pt": 716.07
+     },
+     {
+      "budget": 4,
+      "every_run_out": true,
+      "n_out": 76,
+      "page": 6,
+      "runs": 76,
+      "worst_over_tolerance": 274.06,
+      "worst_pt": 734.15
+     },
+     {
+      "budget": 2,
+      "every_run_out": false,
+      "n_out": 21,
+      "page": 7,
+      "runs": 22,
+      "worst_over_tolerance": 118.16,
+      "worst_pt": 413.55
+     },
+     {
+      "budget": 2,
+      "every_run_out": true,
+      "n_out": 1,
+      "page": 8,
+      "runs": 1,
+      "worst_over_tolerance": 29.54,
+      "worst_pt": 103.38
+     },
+     {
+      "budget": 2,
+      "every_run_out": false,
+      "n_out": 2,
+      "page": 9,
+      "runs": 3,
+      "worst_over_tolerance": 166.7,
+      "worst_pt": 583.45
+     }
+    ],
+    "runs_matched": 791,
+    "worst_dy": 734.1
+   },
+   "ok": false,
+   "render": 9,
+   "source": 0
   },
   "23_line_pitch": {
-   "source": 17.0,
+   "ok": false,
    "render": 2.7,
-   "ok": false
+   "source": 17.0
   },
   "25_invisible_text": {
-   "source": 0,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 0
   },
   "26_text_overlap": {
-   "source": 513,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 513
   },
   "27_text_off_page": {
-   "source": 9,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 9
   },
   "28_clipped_at_edge": {
-   "source": 0,
+   "ok": true,
    "render": 21,
-   "ok": true
+   "source": 0
   },
   "31_pages_lost_their_text": {
-   "source": 9,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 9
   },
   "32_stroke_lines": {
-   "source": 12,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 12
   },
   "34a_span_size_match": {
-   "source": 100,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 100
   },
   "34b_span_colour_match": {
-   "source": 100,
+   "ok": true,
    "render": 97,
-   "ok": true
+   "source": 100
   },
   "34c_span_weight_match": {
-   "source": 100,
+   "ok": true,
    "render": 100,
-   "ok": true
+   "source": 100
   },
   "35_rotation": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "36_underline_rules": {
-   "source": 0,
+   "ok": true,
    "render": 37,
-   "ok": true
+   "source": 0
   },
   "37_super_subscript": {
+   "ok": false,
+   "render": 0,
    "source": [
     0,
     1
-   ],
-   "render": 0,
-   "ok": false
+   ]
   },
   "38_list_markers": {
-   "source": 52,
+   "ok": true,
    "render": 52,
-   "ok": true
+   "source": 52
   },
   "39_image_position": {
-   "source": 1,
+   "ok": true,
    "render": 1,
-   "ok": true
+   "source": 1
   },
   "40_link_targets": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "42_justification_edges": {
-   "source": 22,
+   "ok": false,
    "render": 6,
-   "ok": false
+   "source": 22
   },
   "43_within_10pt_x": {
-   "source": 100,
+   "ok": false,
    "render": 88,
-   "ok": false
+   "source": 100
   },
   "44_header_footer": {
-   "source": 17,
+   "ok": false,
    "render": 9,
-   "ok": false
+   "source": 17
   },
   "45_char_accuracy": {
-   "source": 100,
+   "ok": false,
    "render": 94,
-   "ok": false
+   "source": 100
   },
   "46_text_crossing_rule": {
-   "source": 124,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 124
   },
   "47_margins": {
-   "source": 235.3,
+   "ok": false,
    "render": 52,
-   "ok": false
+   "source": 235.3
   },
   "48_image_area": {
-   "source": 7088,
+   "ok": true,
    "render": 7090,
-   "ok": true
+   "source": 7088
   },
   "49_page_size": {
-   "source": 9,
+   "ok": true,
    "render": 9,
-   "ok": true
+   "source": 9
   },
   "50_annotation_text": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
    "detail": {
-    "state": "none",
-    "widgets": 0,
     "empty": 0,
-    "unreadable": 0
-   }
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
   },
   "52_outline": {
-   "source": 0,
-   "render": 0,
+   "detail": "neither side carries an outline",
    "ok": true,
-   "detail": "neither side carries an outline"
+   "render": 0,
+   "source": 0
   },
   "53_embedded_faces": {
-   "source": 3,
+   "ok": true,
    "render": 3,
-   "ok": true
+   "source": 3
   },
   "54_image_dpi": {
-   "source": 100,
+   "ok": true,
    "render": 100,
-   "ok": true
+   "source": 100
   },
   "55_orientation_mix": {
-   "source": [
-    0,
-    9
-   ],
+   "ok": false,
    "render": [
     0,
     10
    ],
-   "ok": false
+   "source": [
+    0,
+    9
+   ]
   },
   "59_shape_anchor": {
-   "source": 1344,
+   "ok": false,
    "render": 27,
-   "ok": false
+   "source": 1344
   },
   "60_text_column_right_edge": {
-   "source": 0,
+   "ok": false,
    "render": 8,
-   "ok": false
+   "source": 0
   },
   "61_blank_not_filled": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "62_table_columns": {
-   "source": 23,
+   "ok": false,
    "render": 14,
-   "ok": false
+   "source": 23
   },
   "63_table_rows": {
-   "source": 23,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 23
   },
   "64_table_span_across": {
-   "source": 9,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 9
   },
   "65_table_span_down": {
-   "source": 9,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 9
   },
   "66_table_cell_width": {
-   "source": 9,
+   "ok": false,
    "render": 3,
-   "ok": false
+   "source": 9
   }
  },
  "detail": {
   "47_margins": {
-   "worst_median_pt": 235.3,
-   "worst_unregistered": 52,
-   "margin_bad": [
-    {
-     "page": 8,
-     "source": 28,
-     "render": 272
-    },
-    {
-     "page": 9,
-     "source": 25,
-     "render": 29
-    }
-   ],
    "indent_bad": [
     {
      "page": 1,
@@ -667,13 +623,60 @@
      "unregistered": 21,
      "worst_pt": 555.5
     }
-   ]
+   ],
+   "margin_bad": [
+    {
+     "page": 8,
+     "render": 272,
+     "source": 28
+    },
+    {
+     "page": 9,
+     "render": 29,
+     "source": 25
+    }
+   ],
+   "worst_median_pt": 235.3,
+   "worst_unregistered": 52
   }
  },
  "document": "041122-Account_Opening_Form",
- "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
- "render_file": "/scratch/tmp/lo-one-kcej9qnb/041122-Account_Opening_Form.pdf",
- "status": "page_count_refused",
+ "engine": "d7195d02345f1a1a",
+ "failed": [
+  "01_page_count",
+  "04_chars_missing",
+  "05_chars_extra",
+  "10_font_sizes",
+  "14_filled_shapes",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "25_invisible_text",
+  "34a_span_size_match",
+  "37_super_subscript",
+  "42_justification_edges",
+  "43_within_10pt_x",
+  "44_header_footer",
+  "45_char_accuracy",
+  "47_margins",
+  "55_orientation_mix",
+  "59_shape_anchor",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "65_table_span_down",
+  "66_table_cell_width"
+ ],
+ "ok": false,
  "pages": 10,
+ "passed": 25,
+ "render": "/scratch/tmp/lo-one-kcej9qnb/041122-Account_Opening_Form.pdf",
+ "render_file": "/scratch/tmp/lo-one-kcej9qnb/041122-Account_Opening_Form.pdf",
+ "restamp_at": "2026-12-14T23:32Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between ee5a5b45773ee07f and d7195d02345f1a1a, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "ee5a5b45773ee07f",
+ "source": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
+ "source_file": "/scratch/work/p2w/corpus/041122-Account_Opening_Form.pdf",
+ "status": "page_count_refused",
+ "total": 47,
  "want": 9
 }

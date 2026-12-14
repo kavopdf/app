@@ -240,7 +240,7 @@
   "runs_matched": 42,
   "worst_dy": 36.3
  },
- "engine": "ee5a5b45773ee07f",
+ "engine": "d7195d02345f1a1a",
  "failed": [
   "18_displacement",
   "23_line_pitch"
@@ -248,9 +248,9 @@
  "name": "17_three_column_widths_txtpos",
  "passed": 40,
  "rc": 1,
- "restamp_at": "2026-12-14T18:49Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 7e81305654a5ce7a and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "7e81305654a5ce7a",
+ "restamp_at": "2026-12-14T23:32Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between ee5a5b45773ee07f and d7195d02345f1a1a, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "ee5a5b45773ee07f",
  "status": "ok",
  "total": 42
 }

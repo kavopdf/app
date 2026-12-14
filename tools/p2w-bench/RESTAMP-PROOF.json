@@ -1,10 +1,10 @@
 {
- "at": "2026-12-14T18:49Z",
+ "at": "2026-12-14T23:32Z",
  "changed": [],
- "from_engine": "7e81305654a5ce7a",
+ "from_engine": "ee5a5b45773ee07f",
  "missing": [],
  "proof": "every zip entry of the .docx, by content, identical between the two builds",
- "to_engine": "ee5a5b45773ee07f",
+ "to_engine": "d7195d02345f1a1a",
  "unchanged": [
   "01_stamp_rotated_15deg_upright",
   "02_stamp_rotated_15deg_upleft",
