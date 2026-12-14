@@ -373,10 +373,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "06:19",
-   "text": "attempt 31 on 00_page_count -> kept (4/20 moved)"
-  },
-  {
    "at": "07:45",
    "text": "attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)"
   },
@@ -611,6 +607,10 @@
   {
    "at": "12:34",
    "text": "agent deployed: page-count / B - external research: why a trailing anchor-only paragraph with 21 floating shapes "
+  },
+  {
+   "at": "12:37",
+   "text": "attempt 4 on page-count:401_trifold_brochure -> reverted"
   }
  ],
  "plan": "",

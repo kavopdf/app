@@ -112,3 +112,52 @@ paragraph 1 instead of paragraph 27. The second is one `gpage.py` call.
 | Docs API has no page-relative positioning base | documented |
 | Docs maps `relativeFrom="page"` to Move-with-text | **unverified** — the crux |
 | 27 paragraphs x ~22 pt = 594 pt fills a 595.3 pt sheet | arithmetic on measured paragraph count and page height |
+
+---
+
+## 5. CORRECTION, measured later the same run: the 27 x 22 pt arithmetic does NOT hold for `401`
+
+This run went on to test the mechanism instead of leaving it as arithmetic, and the arithmetic is
+**wrong for `401_trifold_brochure`**. Recorded here rather than in a new file so the wrong reading
+cannot be found without the correction.
+
+**Test.** Took the HEAD docx of `401`, moved all **21 anchored shapes** out of the trailing paragraph
+and into paragraph 1 (leaving a 1-twip empty trailing paragraph), rebuilt the zip, and rendered it
+through Drive (`gpage.py --tag p2w-mv-14dec --suffix mv14`).
+
+**Result: still 2 pages, and page 2 is completely EMPTY.**
+
+| page | chars | images | drawings | text bottom |
+|---|---:|---:|---:|---:|
+| 1 | 342 (all of it) | 21 (all of them) | 1 (Google's white background) | **351.4 of 596.0** |
+| 2 | 0 | 0 | 1 (Google's white background) | - |
+
+So:
+
+* **The trailing anchor paragraph is not the cause.** Moving all 21 shapes into paragraph 1 did not
+  remove the second page.
+* **Height is not the cause either.** Page 1 carries every character and every image and its text
+  stops at **351 pt of a 596 pt page** - 245 pt of empty space - and Google still emits a second,
+  entirely blank sheet. A page with 245 pt of slack cannot be spilling because it is too tall.
+* Therefore the `27 x ~22 pt = 594 pt` fit in section 2 above is **not the mechanism for `401`**. It
+  may still be the mechanism for the 1→2 documents whose page 1 is actually full, but it must be
+  measured per document before anyone builds on it, and it does **not** explain this one.
+
+**What this leaves.** `401`'s surplus sheet is a *blank page Google adds for a reason that is neither
+height nor the trailing anchor paragraph*. The remaining candidates, none tested:
+the page size rounding (`w:pgSz` 16838x11906 twips = 841.9 x 595.3 pt, while Google's own page
+measures **842.2 x 595.5 pt** - every element is 0.3 pt taller than the sheet the writer declared), or
+zero margins (`w:pgMar` all 0) interacting with Google's own minimum, or the full-page
+`offY=0 ext=(3564000, 7560000)` panel box, which is **7,560,000 EMU against a page of 7,569,200 EMU**
+- 310 EMU inside, a rounding away from over.
+
+**A shape-free control was attempted and could not be measured.** A copy with all 26 anchored shapes
+removed was built and published (`p2w-ns-14dec`) and its asset is reachable (`HTTP 200`), but
+`GOOGLEDRIVE_UPLOAD_FROM_URL` failed twice on it, so whether the shapes are necessary for the blank
+page at all is **unmeasured**. That is the single cheapest test the next run should run first: if the
+shape-free document renders 1 page, the shapes are necessary and the search narrows to the panel box
+and the page-size rounding; if it renders 2, the shapes are irrelevant and the cause is in the section
+properties.
+
+**Do not quote section 2's arithmetic as an explanation.** It is an arithmetic fit that this run's own
+test did not support.

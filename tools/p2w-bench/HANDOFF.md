@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:56` agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
 - `04:57` attempt 38 on 00_page_count -> reverted
 - `04:57` attempt 39 on 00_page_count -> lead
 - `04:58` attempt 40 on 00_page_count -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:25` attempt 6 on page-count:300_prescription_rx -> reverted
 - `12:34` agent deployed: page-count / A - external research: how Google Docs represents w:lineRule=exact, and its floor be
 - `12:34` agent deployed: page-count / B - external research: why a trailing anchor-only paragraph with 21 floating shapes 
+- `12:37` attempt 4 on page-count:401_trifold_brochure -> reverted
 
 ## Where the rest of the state lives
 

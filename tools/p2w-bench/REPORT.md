@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 11:56 → running IST · 38 min**
+**14 Dec 2026 · slot 11:56 → running IST · 41 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (163 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (164 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -36,13 +36,14 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:300_prescription_rx` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:401_trifold_brochure` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 12:25 | **reverted** | 0/None | AUTOSLACK HONEST SCOPE - 2 REFUSALS CLEARED IN GOOGLE, 32 HEALTHY DOCUMENTS REWRITTEN, NOT LANDED. Defect found and measured: the kept autoSlack arm (c3cb849af) gates on 'googleExtraTwSeen > pageBudge |
+| 12:37 | **reverted** | 0/None | TRAILING ANCHOR PARAGRAPH REFUTED AS THE CAUSE OF 401's BLANK SECOND SHEET. Moved all 21 anchored shapes out of the trailing paragraph and into paragraph 1 on the HEAD docx, rebuilt the zip, rendered |
 
 ## Why nothing moved, in this run's own words
 
@@ -123,16 +124,56 @@
 > It is a 2-document win with a known, bounded, honest price — not a refutation.
 >
 >
+> # Why nothing moved
+>
+> Nothing landed, so nothing moved. The honest reason is one measurement, not a shortage of ideas.
+>
+> The page-count class is Stage A's only work and it has 51 recorded attempts. This run took the one
+> arm in it that is already kept (`autoSlack`, `c3cb849af`) and found that its **scope clause is
+> arithmetically impossible**, which is why it has closed exactly one document ever:
+>
+> if (autoRewrote && googleExtraTwSeen > pageBudgetTw
+>
+> `ctx.googleExtraTw` is reset at the head of every page (`:1473`, `:2017`, `:2234`, `:2387`, `:2594`),
+> so this asks for a page where Google's *extra* height exceeds a whole sheet. Over all 15 Google
+> refusals the largest per-page excess is 12863 twips against a 16836-twip sheet, and none of the 15
+> satisfies it.
+>
+> Fixing the clause to the honest test its own comment describes — and to the test its sibling arms at
+> `:2217` and `:2495` already use — **works**: measured through Drive today, `300_prescription_rx` goes
+> 2→1 and `59_landscape_mixed_portrait` 3→2, both exactly `want`. That is 2 of the 15 refusals cleared.
+>
+> It did not land because the same build rewrites `word/document.xml` on 36 documents and only 4 of
+> them are refused. A shave moves text by up to 129 pt, so the price is 32 healthy documents paying a
+> displacement nobody asked for. I measured both candidate scopes that could have narrowed it and
+> neither separates the two groups:
+>
+> * pre-shave slack — refused 158-649, healthy 17-2587, complete overlap;
+> * source ink-bottom gap — refused 10.0-39.4 pt, healthy 0.0-106.3 pt with 19 healthy below 40 pt.
+>
+> So the blocker is not a missing idea and not a missing decision. It is that **the docx does not carry
+> the information that says which pages Google spills** — `googleExtraTw` over-estimates for healthy
+> pages, which is the same conclusion the 13 Dec predictor finding reached from the other side. Landing
+> this win needs the 32 healthy documents rendered through `gverify` (the 42 checks), because `gpage`
+> returns only a page count and cannot see the displacement it would cause.
+>
+> A run that wants these two documents should apply
+> `PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch` and pay that measurement.
+> It is a 2-document win with a known, bounded, honest price — not a refutation.
+>
+>
 >
 > Accounts share 3% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.0 h ago** |
+| Measured | **2.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -150,12 +191,12 @@ Accounts share 94% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → running · 38 min |
+| Slot window | 11:56 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 89 |
+| Tool beats | 99 |
 | Longest silence | **7.0 min** — from 12:27:34, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **20 min of 37 = 54%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **20 min of 40 = 50%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -163,16 +204,17 @@ Accounts share 94% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | build - compiling the engine | **16 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#######` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `stage A: arming 401_trifold_brochure blank sheet, locating the anchor emitter`
 - `page-count:300_prescription_rx -> reverted`
+- `page-count:401_trifold_brochure -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
