@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 09:01 → running IST · 44 min**
+**14 Dec 2026 · slot 09:01 → running IST · 51 min**
 
 > **newsletter-3col-header-footer** improved — 90.37 → 6.31. Corpus ratchet clean across 244 documents.
 
@@ -26,7 +26,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 26.4 h ago vs nothing re-measures it on a schedule; restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (46 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 26.5 h ago vs nothing re-measures it on a schedule; restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (46 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
@@ -52,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved, in this run's own words
 >
 > Nothing moved because the one change I made does exactly what it was asked to do and still is not
@@ -228,7 +230,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **26.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -243,7 +245,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:01 → running · 44 min |
+| Slot window | 09:01 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 26 |
 | Longest silence | **3.8 min** — from 09:38:05, after `corpus-slice: 10 of 49 converted` |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 09:01 → running IST · 44 min**
+**14 Dec 2026 · slot 09:01 → running IST · 51 min**
 
 > **newsletter-3col-header-footer** improved — 90.37 → 6.31. Corpus ratchet clean across 244 documents.
 
@@ -23,7 +23,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 26.4 h ago vs nothing re-measures it on a schedule; restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (46 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 26.5 h ago vs nothing re-measures it on a schedule; restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (46 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
@@ -49,6 +49,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved, in this run's own words
 >
 > Nothing moved because the one change I made does exactly what it was asked to do and still is not
@@ -225,7 +227,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **26.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -240,7 +242,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:01 → running · 44 min |
+| Slot window | 09:01 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 26 |
 | Longest silence | **3.8 min** — from 09:38:05, after `corpus-slice: 10 of 49 converted` |
@@ -328,6 +330,20 @@ share@5 90.37 → 6.31, invent5 49.91 → 4.83, text_recall 97.36 → 100.
 | 1 | `page-count:eq-matrix-05` | the 13 Dec body-gap lead: the document's largest `w:before` is **1469** twips and the arm needs **1606** | **dead** — a measured zero, not the next attempt |
 | 2 | `page-count:*`, broad | shave every auto-rewritten page from its slack to `GOOGLE_UNDERCOUNT_TW` out of one body gap. 29 of 244 `document.xml` changed, 7 pushed through Drive | **refused** — cleared 1 of 7; on the other six it only moved ink (`300_prescription_rx` share@5 0.35 → 4.76, `59_landscape` 0.01 → 14.67), both still refused |
 | 3 | `page-count:newsletter-3col-header-footer`, narrow | same shave, scoped to `googleExtraTwSeen > pageBudgetTw` — the page the exact model is catastrophically wrong about. 1 of 244 changed | **kept** |
+
+## The probe that changes what the next run does
+
+A probe, run after the arm landed and NOT landed: two inert engine properties asked how much slack
+the six pages the rewrite lands at 158–649 twips would actually need. At a 4000-twip target, two
+more documents **cleared through Drive** — `300_prescription_rx` 2 → 1 pages (source 1) and
+`59_landscape_mixed_portrait` 3 → 2 (source 2), both refused at 1531. The cost, on the LibreOffice
+leg, is **none**: share@5 4.76 and 14.67 on both documents at both depths, identical to three
+significant figures, because the gap shaved sits below the last content line.
+
+It is not landed because the same probe over the full corpus changes **50 of 244** documents and
+48 of those are not Google-refused. `GOOGLE_UNDERCOUNT_TW = 1531` is not one boundary — that is now
+a measured fact, not a hypothesis, and the scope for a deeper shave has to come from the refusal
+list rather than from a threshold.
 
 ## What remains
 
