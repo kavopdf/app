@@ -19915,3 +19915,4 @@
 {"t": 1797269269.6013389, "ist": "22:57:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797269272.6183066, "ist": "22:57:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797269463.2138453, "ist": "23:01:03", "ev": "beat", "d": "Stage A: reading 14DEC findings on page-count mechanisms"}
+{"t": 1797269522.8146136, "ist": "23:02:02", "ev": "beat", "d": "Stage A at its measured wall (53 attempts, auto-cell costs 7 LO); reading pending order per owner instruction"}
