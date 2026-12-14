@@ -198,3 +198,4 @@
 | 14 Dec 11:42 | fixer | attempt page-count:363_warranty_card -> reverted (2/244 moved) |
 | 14 Dec 11:46 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 14 Dec 11:46 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
+| 14 Dec 11:48 | fixer | slot FORCED released - see INCIDENTS.md for why |
