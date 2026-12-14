@@ -2318,7 +2318,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2382,11 +2382,22 @@
     "at": "2026-12-14 04:43",
     "outcome": "reverted",
     "reason": "autoEm arm: built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. This document's judged sum moved 16465 -> 16406 - 59 twips "
+   },
+   {
+    "at": "2026-12-14 08:25",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-14 08:12",
+    "engine": "a8562a56bb5e7cb3",
+    "outcome": "reverted",
+    "reason": "atLeast arm with the page-first lead fixed on BOTH flow paths (DocxWriter.java:6497 captured before the reset - the change the 13 Dec finding asked for, never built until now) + the PdfToWord FACE_LINE_EM hunk the saved patch was missing. The 13 Dec criterion is MET: script-devanagari-heavy-08 first-line offset -6.70 -> -0.10 pt in LibreOffice, measured line by line against HEAD. Still REFUSED on the LO ink gate: gst-invoice-horizontal-rules-only 0.38 -> 30.40 (+30.02, the blocker), script-devanagari-heavy-08 1.69 -> 5.58, script-malayalam-06 5.29 -> 8.53, script-telugu-03 3.67 -> 4.56, script-bengali-02 2.84 -> 3.19; only script-kannada-05 improved (8.47 -> 5.97). Root cause measured: the lead 0.4 x naturalEm x size is the descent for Noto (6.70 pt at 11 pt) and 3x too big for Liberation Sans (true D ~1.30 pt at 8.5 pt). Two narrowing arms also refuted the same run: cells-out (5.58 -> 12.10) and fold-top-gap-off (5.58 -> 12.10). Combined patch saved at FINDINGS/patches/atleast-lead-on-both-flow-paths-AND-LATIN-DESCENT-UNSOLVED-14DEC-fixer.patch; write-up FINDINGS/ATLEAST-LEAD-FIRES-ON-BOTH-PATHS-THE-OFFSET-IS-GONE-AND-THE-LEAD-IS-NOT-ONE-CONSTANT-14DEC-fixer.md"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T23:13Z",
-  "last_engine": "cb833d054",
+  "last_attempt": "2026-12-14T02:42Z",
+  "last_engine": "a8562a56bb5e7cb3",
   "last_moved": 2,
   "last_moved_from": "proxy",
   "last_total": 244,
