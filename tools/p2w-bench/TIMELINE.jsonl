@@ -18064,3 +18064,9 @@
 {"t": 1797210390.2316232, "ist": "06:36:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: relay: second arm (last-page scope) built and measured; reverting and reporting"}
 {"t": 1797210492.3447444, "ist": "06:38:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797210492.3978176, "ist": "06:38:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797210497.268712, "ist": "06:38:17", "ev": "attempt", "d": "page-count:59_landscape_mixed_portrait -> reverted"}
+{"t": 1797210497.292399, "ist": "06:38:17", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797210497.3139892, "ist": "06:38:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797210500.2510154, "ist": "06:38:20", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797210509.439698, "ist": "06:38:29", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797210513.1363869, "ist": "06:38:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

@@ -1259,3 +1259,4 @@
 {"_list": "agents", "_entry": {"id": "rewrA-01", "class": "rewrite-reserve", "angle": "A", "question": "why a rewritten page's Google excess is dropped and which gap can pay it", "expected": "09:40", "deployed": "10:12", "status": "running", "finding": "", "deployed_at": "2026-12-12T10:12"}}
 {"_list": "notes", "_entry": {"at": "10:12", "text": "agent deployed: lo-refusals / B - the fit test charges the XML, not the reader: lineRule=auto and hRule=atLeast ar"}}
 {"_list": "agents", "_entry": {"id": "lo-rB-01", "class": "lo-refusals", "angle": "B", "question": "the fit test charges the XML, not the reader: lineRule=auto and hRule=atLeast are invisible", "expected": "10:20", "deployed": "10:12", "status": "running", "finding": "", "deployed_at": "2026-12-12T10:12"}}
+{"_list": "notes", "_entry": {"at": "11:23", "text": "attempt 2 on page-count:77_arabic_rtl_document -> kept (1/244 moved)"}}

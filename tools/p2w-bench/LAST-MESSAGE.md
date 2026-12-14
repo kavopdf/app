@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:22 → running IST · 9 min**
+**14 Dec 2026 · slot 06:22 → running IST · 15 min**
 
 
 ## Stage A - the two refusal counts that decide it
@@ -13,14 +13,13 @@
 | **Google clean - every check offered** | **13** of 244 (13 of the 228 scored pairs) |
 | **LibreOffice clean - every check offered** | **66** of the 228 pairs |
 | Pending rows | **238** |
-| Patches in hand | **1** built, **0** landed (reverted) |
+| Patches in hand | **2** built, **0** landed (both reverted) |
 | Rows closed | **0** |
-| Attempts | **1** - attempt 43 on `00_page_count` |
+| Attempts | **2** - attempts 43 and 44 on `00_page_count` |
 
 Google is the primary renderer and the number that matters; the LibreOffice line is the second gate
-and is quoted beside it, never alone. The slot was recovered from a dead claim first: the beacon on
-origin had not beaten for 187.7 minutes while the claim stamp read 40, and the evidence is in
-`BLOCKERS.md`.
+and is quoted beside it, never alone. Both arms were reverted with the tree rebuilt to HEAD
+`a8562a56bb5e7cb3` and the corpus converted on it, 244 of 244.
 
 ## Clean count
 
@@ -41,8 +40,8 @@ origin had not beaten for 187.7 minutes while the claim stamp read 40, and the e
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 23.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (43 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 23.3 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (43 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -59,6 +58,7 @@ origin had not beaten for 187.7 minutes while the claim stamp read 40, and the e
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 06:31 | **reverted** | 0/16 | EVEN-SHAVE SCOPED BY THE DEBT INSTEAD OF THE SCRIPT (43rd attempt). The 13 Dec refusal map names exactly two documents whose surplus sheet is a SHORT TAIL and not a page Google lays taller: 300_prescr |
+| 06:38 | **reverted** | 0/16 | LAST-PAGE SCOPE ON THE EVEN-SHAVE ARM (44th attempt). The previous attempt this run cleared 59_landscape_mixed_portrait (Google 3 -> 2 = source) but changed 26 of 244 document.xml for it, and I predic |
 
 ## Why nothing moved, in this run's own words
 
@@ -83,91 +83,11 @@ origin had not beaten for 187.7 minutes while the claim stamp read 40, and the e
 > The next arm is the same shave scoped to the LAST source page - an overrun with another page after
 > it costs nothing, and `59` cleared because its surplus was on its last page.
 
-### The run before this one said
-
-> The arm was the reserve. `DocxWriter` pays 20 pt of reserve on a rewritten page only when the
-> rewrite itself still overruns the sheet, so a rewrite that lands *under* is emitted with nothing
-> shaved. I widened it to every page the rewrite touched, on the code's own argument that such a
-> page already refuses in Google. Built, converted all 244, rendered LibreOffice on all 244 and
-> Google on all 16 refusals.
->
-> **Google: 0 of 16 cleared.** Every document came back at its HEAD page count - 14, 2, 2, 2, 2, 3,
-> 14, 19, 2, 2, 2, 2, 2, 2, 2, 2. LibreOffice: refusals 4 -> 3, one page-count change in the whole
-> corpus (`newsletter-3col-header-footer` 2 -> 1). The price was 48 of 244 `document.xml` changed,
-> 32 of them documents that do not refuse. That is the trade OWNERSHIP 5 forbids, so it was reverted
-> whole and the corpus rebuilt.
->
-> Then I measured *why* a 20 pt reserve buys nothing, and it is the number worth keeping. For the
-> thirteen single-sheet refusals, the writer's own post-rewrite height against the height Google
-> actually laid (the 13 Dec `refusal-map.py` render, same engine, same bytes):
->
-> | document | model | Google | short by |
-> |:--|--:|--:|--:|
-> | 300_prescription_rx | 833.2 pt | 873.9 pt | 40.7 pt |
-> | itr-computation-with-slab-table | 854.0 pt | 949.6 pt | 95.6 pt |
-> | 330_cad_drawing_sheet | 587.3 pt | 728.2 pt | 140.9 pt |
-> | script-devanagari-heavy-08 | 775.4 pt | 925.6 pt | 150.2 pt |
-> | price-list-2col-dense-right-aligned | 761.5 pt | 977.9 pt | 216.4 pt |
-> | price-list-right-aligned-amounts | 809.4 pt | 1041.0 pt | 231.6 pt |
-> | bus-timetable-station-left-times-right | 696.8 pt | 956.4 pt | 259.6 pt |
-> | 363_warranty_card | 823.2 pt | 1284.2 pt | 461.0 pt |
-> | eq-matrix-05 | 416.2 pt | 1035.8 pt | 619.6 pt |
-> | newspaper-2col-fullwidth-headline | 833.7 pt | 1661.7 pt | 828.0 pt |
->
-> **The shortfall runs from 41 pt to 828 pt - a factor of twenty.** A reserve is one number and the
-> shortfall is not, which is why 20 pt bought nothing here and 120 pt bought two documents on 12 Dec
-> for 72 documents' bytes. The size is not the lever, and this table is the arithmetic that says so.
->
-> I also refuted two "missing term" hypotheses against the bytes before spending a render on them:
-> the Google line excess IS charged on cell paragraphs (`cellExcessTw = cellLines *
-> googleLineExcessTw(cellSz)`, per row, 1729 twips = 7 rows at 11 pt on script-devanagari), and a
-> single-paragraph cell IS charged (line 9516). What is left is the size of the term, not its
-> presence: `googleLineExcessTw(11)` charges 12.3 pt a line where Google lays 17.1 pt on that
-> document.
->
-> One verification worth recording: a full 244-document LibreOffice render of the tree's own build
-> reproduced the store's four page-number refusals exactly (10, 10, 2, 2), so the LO leg is current
-> and the store is trustworthy on this class.
->
->
-> The atLeast arm is refuted, so this run did not re-run it. What it did instead was stop trusting
-> the numbers the class is measured against, and two of them did not survive.
->
-> FIRST: a HEAD control render of all 16 Google refusals, today, through Drive, with unique names and
-> two separate suffixes. 13 of the 16 came back exactly as the store said, and all 13 are one-page
-> documents Google lays as two - so the class is not a scattering of causes, it is one page that is one
-> line too tall, thirteen times.
->
-> SECOND: the other three did not come back the same. 041122-Account_Opening_Form rendered 14 pages
-> today where the store held 12; Account_Opening_Form_Fillable_filled 14 against 12; Prakashan 19
-> against 13. The document.xml inside yesterday's release asset and inside today's build is
-> byte-identical (md5 d630223987a8ce25b04cfd80148501b8 and 036d731247242c7f0503c8fadd123ae4), so this is
-> not a build difference and not a stale name: the same bytes rendered on two days give different page
-> counts, and today's number repeated twice. Yesterday's "fresh" 12/12/13 is not more trustworthy than
-> today's 14/14/19, and any arm measured against either is measuring the instrument.
->
-> That is why the store's three counts were corrected by tool (pagecount-fix.py, with both renders and
-> the md5 equality in the provenance) rather than left alone, and why the next measurement on those
-> three is a repeatability test - render one of them three times in one slot - not another engine arm.
->
-> THIRD, and this is the part that says where the next lever is: the judge/owed table for all 16, taken
-> with -Dp2w.debugFlow=1 -Dp2w.debugBudget=1. It shows the rewrite landing 172 twips UNDER budget on
-> 300_prescription_rx and Google still breaking the page; autoScopeTw reading total=0 on nine of the
-> thirteen because the cell term is zeroed whenever the box term is zero; and the gaps already exhausted
-> (FOOTERGAP gave=0 on 300 and 330, gave=1088 then no payment at all on price-list-2col). A page with no
-> gap left cannot be shaved into fitting, so the next lever has to reduce the charge, not move a gap.
->
-> The one arm built and measured was -Dp2w.autoEm=1.18, the measured Google line box against the default
-> 1.15. It moves the judged sum the wrong way - 16664 to 16605, 59 twips - because the constant is
-> consumed as pitch minus box. Reverted, with no Google render: the model's own number refuted it first.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **23.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **23.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -185,12 +105,12 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 06:22 → running · 9 min |
+| Slot window | 06:22 → running · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 27 |
 | Longest silence | **8.6 min** — from 06:23:05, after `relay: claimed the dead slot, building the tree for a page-count attem` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 9 = 88%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **12 min of 15 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -199,7 +119,8 @@ Accounts share 20% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `##` |
-| fix - diagnose and change the engine | **8 min** | `####################` |
+| fix - diagnose and change the engine | **8 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

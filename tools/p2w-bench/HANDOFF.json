@@ -376,10 +376,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "11:23",
-   "text": "attempt 2 on page-count:77_arabic_rtl_document -> kept (1/244 moved)"
-  },
-  {
    "at": "12:19",
    "text": "attempt 3 on page-count:320_balance_sheet_statutory -> lead"
   },
@@ -614,6 +610,10 @@
   {
    "at": "06:32",
    "text": "agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, "
+  },
+  {
+   "at": "06:38",
+   "text": "attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)"
   }
  ],
  "plan": "",

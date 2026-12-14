@@ -2518,7 +2518,7 @@
   "state": "open"
  },
  "page-count:59_landscape_mixed_portrait": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2532,16 +2532,33 @@
     "outcome": "reverted",
     "reason": "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute d",
     "total": null
+   },
+   {
+    "at": "2026-12-14 06:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "EVEN-SHAVE SCOPED BY THE DEBT INSTEAD OF THE SCRIPT (43rd attempt). The 13 Dec refusal map names exactly two documents whose surplus sheet is a SHORT TAIL and not a page Google lays taller: 300_prescr",
+    "total": 16
    }
   ],
   "last": null,
   "last_engine": "cb833d054",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 16,
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute declaration (script-devanagari 1.69->47.62, kannada 8.47->50.81, telugu 3.67->42.70, bengali 2.84->40.34, malayalam 5.29->34.38), so the reader-face table does not gate the construct. The 6 Google wins it buys cost 81 LibreOffice ink moves; refused.",
+  "reason": "EVEN-SHAVE SCOPED BY THE DEBT INSTEAD OF THE SCRIPT (43rd attempt). The 13 Dec refusal map names exactly two documents whose surplus sheet is a SHORT TAIL and not a page Google lays taller: 300_prescription_rx (873.9 pt, surplus 31.9) and newsletter-3col-header-footer (899.9, 57.9). The arm that can pay a short tail already exists - shaveEvenly by the page's own Google overrun, capped at EVEN_SHAVE_MAX_TW=1200 tw (60 pt) - and it was gated on carriesRtlText(pg), a property NEITHER of those documents has. This attempt removed that gate, keeping the arm's own three scopes (an excess must exist, it must be over the sheet, and the gaps must cover it in full). Built, converted 244/244 on 1395e95cdb7f8466, and the corpus diff answered before any render: 26 of 244 word/document.xml changed, and NEITHER 300_prescription_rx NOR newsletter-3col-header-footer is among them - the arm does not fire on the two documents it was aimed at. It did change 6 refusals, so they were rendered through Drive (gpage.py, suffix evs1, release p2w-evenshave-14dec-relay): 59_landscape_mixed_portrait 3 -> 2 pages = its source, 041122 12 (was 12), Fillable 12 (was 12), Prakashan 13 (was 13), 330 2 (was 2), price-list-right 2 (was 2). One Google refusal cleared, at the price of 20 non-refused documents' bytes moved for no measured page. That is displacement bought for one page, the trade OWNERSHIP 5 forbids, and the other 20 were not measured in Google so their pixels are unknown. Reverted; tree back at HEAD a8562a56bb5e7cb3 and the corpus reconverted on it.",
   "reasons": [
-   "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute declaration (script-devanagari 1.69->47.62, kannada 8.47->50.81, telugu 3.67->42.70, bengali 2.84->40.34, malayalam 5.29->34.38), so the reader-face table does not gate the construct. The 6 Google wins it buys cost 81 LibreOffice ink moves; refused."
+   "atleast+reader-face-guard arm built and measured on the full corpus against a CLEAN-HEAD control build: 81 documents worse on share5, 24 better, 138 unchanged. Indic families still take the absolute declaration (script-devanagari 1.69->47.62, kannada 8.47->50.81, telugu 3.67->42.70, bengali 2.84->40.34, malayalam 5.29->34.38), so the reader-face table does not gate the construct. The 6 Google wins it buys cost 81 LibreOffice ink moves; refused.",
+   "EVEN-SHAVE SCOPED BY THE DEBT INSTEAD OF THE SCRIPT (43rd attempt). The 13 Dec refusal map names exactly two documents whose surplus sheet is a SHORT TAIL and not a page Google lays taller: 300_prescription_rx (873.9 pt, surplus 31.9) and newsletter-3col-header-footer (899.9, 57.9). The arm that can pay a short tail already exists - shaveEvenly by the page's own Google overrun, capped at EVEN_SHAVE_MAX_TW=1200 tw (60 pt) - and it was gated on carriesRtlText(pg), a property NEITHER of those documents has. This attempt removed that gate, keeping the arm's own three scopes (an excess must exist, it must be over the sheet, and the gaps must cover it in full). Built, converted 244/244 on 1395e95cdb7f8466, and the corpus diff answered before any render: 26 of 244 word/document.xml changed, and NEITHER 300_prescription_rx NOR newsletter-3col-header-footer is among them - the arm does not fire on the two documents it was aimed at. It did change 6 refusals, so they were rendered through Drive (gpage.py, suffix evs1, release p2w-evenshave-14dec-relay): 59_landscape_mixed_portrait 3 -> 2 pages = its source, 041122 12 (was 12), Fillable 12 (was 12), Prakashan 13 (was 13), 330 2 (was 2), price-list-right 2 (was 2). One Google refusal cleared, at the price of 20 non-refused documents' bytes moved for no measured page. That is displacement bought for one page, the trade OWNERSHIP 5 forbids, and the other 20 were not measured in Google so their pixels are unknown. Reverted; tree back at HEAD a8562a56bb5e7cb3 and the corpus reconverted on it."
   ],
   "requeues": 0,
   "status": "OPEN"

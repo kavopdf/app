@@ -89,3 +89,26 @@ resolved under its own `__evs1` name. The blast-radius number is wrong if `word/
 content is not what the renderer sees; it is, and the zip-level sha256 that reads 244 of 244 changed
 is a red herring - `diff -rq` on two extracted docx shows identical content, so the file hash moves
 with zip metadata and only the content hash is a blast radius.
+
+## Second measurement in the same run: the last-page scope does NOT narrow it, and why
+
+The first arm's 20 moved non-refused documents were predicted to be pages that are not the last page.
+Built and measured: gate the shave on `pageIdx == lastBodyPage` (keeping the RTL gate the arm was
+proven under), converted 244 of 244 on `74b7108307899e14`.
+
+    word/document.xml content-changed vs HEAD   21 of 244   (was 26)
+
+It removed **5** documents, not 20, and the corpus explains why: most of these documents are ONE
+page, so the last page is the only page and the property does not discriminate.
+
+**The general finding, and the reason no future run should spend renders on this arm:** the
+documents it moves that do NOT refuse are pages whose model predicts a small Google overflow that
+Google does not actually have; the documents that DO refuse are pages whose model under-predicts a
+large one. The SIGN of the model's excess is not a property of the page, so no page-level scope
+separates them. The arm is a coin flip on the prediction, not a fix. Reverted; tree rebuilt to HEAD
+`a8562a56bb5e7cb3` and 244 converted on it.
+
+What this leaves for the class: the trigger itself. `writtenTw + googleExtraTwSeen > pageBudgetTw`
+reads 8307 against 11904 on `eq-matrix-05` whose Google height is 1035.8 pt, i.e. the model is at
+40 % of the renderer. Every arm that pays a page's predicted overrun is measuring the model's error,
+not the page's, and that is why six different arms have cleared one document each and moved twenty.
