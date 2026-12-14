@@ -4839,3 +4839,94 @@ row carried a stale Google count, so it was rewritten with `progress.py --amend`
 row from the live tables and names what it used to say; no past row was edited. The .txt column is
 unchanged across both rows, with the fixer's 5 attempts in 3 h beside it - the attempts are .docx
 page-count work and cannot move a .txt number.
+
+---
+
+## 2026-12-14 watchdog — the .txt stall is not a starved picker; the 13 Dec decision is withdrawn
+
+**What the evidence says today.** `health.py` prints `txt stopped`, 233 clean of 244 applicable, 11
+failing, age 31.8 h, `current: true` — so the count is sound and the age is the table's commit, as the
+13 Dec entry already recorded. The table that count comes from is `tools/p2w-bench/txt/RANKING-TXT.csv`
+(244 applicable rows, 11 failing). The 11 are: `041122-Account_Opening_Form` (t06_encoding,
+t09_page_furniture), `Account_Opening_Form_Fillable_filled` (t06_encoding, t09_page_furniture),
+`Prakashan_Print_Fidelity_Handbook` (t01_word_accuracy, t03_symbols, t07_symbol_counts,
+t12_word_invention), `eq-inline-01` (t01_word_accuracy), `eq-matrix-05` (t07_symbol_counts,
+t12_word_invention), `legal-pleading-us-02` (t08_line_order), `script-bengali-02`, `script-kannada-05`,
+`script-malayalam-06`, `script-tamil-01` (t01_word_accuracy, t07_symbol_counts), `script-telugu-03`
+(t12_word_invention).
+
+**Eight of those 11 are already in the queue the fixer reads.** `pending.py --json` today prints 232
+rows; the failing .txt documents appear at positions 23, 24, 57, 59, 121, 136, 165, 166 and 169
+(`Account_Opening_Form_Fillable_filled` twice, `Prakashan_Print_Fidelity_Handbook`, `script-tamil-01`,
+`legal-pleading-us-02`, `script-kannada-05`, `script-malayalam-06`, `script-telugu-03`,
+`script-bengali-02`). Only three are absent from the queue: `041122-Account_Opening_Form`,
+`eq-inline-01`, `eq-matrix-05` — and the attempt ledger shows `page-count:eq-matrix-05` and
+`page-count:041122-Account_Opening_Form` were attempted on 12–13 Dec, so they were reachable by some
+route that no longer lists them.
+
+**Therefore the 13 Dec replacement is withdrawn and must not be implemented.** That entry proposed moving
+`classpick.py`'s PENDING FIRST gate below the rotation arithmetic so every fourth slot yields a .txt
+class. Its premise — that the .txt half has no route into the fixer's queue — is false on today's queue.
+Moving the gate would also break the user's 07 Dec instruction that the fixer takes pending items first
+and starts nothing new until the list prints zero. `classpick.py` and `pending.py` are unedited.
+
+**Where the 13 Dec reading came from, and the instrument defect behind it.** It read
+`tools/p2w-bench/RANKING-TXT.csv` — 213 rows, 64 failing — which is a stale table, not the one
+`health.py` reads at `tools/p2w-bench/txt/RANKING-TXT.csv` — 244 rows, 11 failing. Two files with the
+same name in different directories, both plausible, both current-looking. Whichever tool reads the wrong
+one reports a different corpus and nobody can tell from the output. Recorded, not edited: it is not mine
+to delete and the 11-document table is the one the pipeline scores from.
+
+**What actually stops the pipeline: attempts are made and reverted.** The attempt ledger holds 223
+attempts; `00_page_count` alone has 51 for 1 kept. In the last 48 h: `00_page_count` 15 reverted, 1 kept,
+4 leads; `page-count:363_warranty_card` 9 reverted; `page-count:300_prescription_rx` 6;
+`page-count:401_trifold_brochure` 5; `page-count:newsletter-3col-header-footer` 5;
+`page-count:script-devanagari-heavy-08` 5; `page-count:eq-matrix-05` 4; and one `kept` among them.
+`docx open` is 158 on both the 13 Dec row and today's, and Google clean is 13 on both.
+
+**STEP 5 decision, on that evidence.** It is not a class to park: the .txt failures are ordinary
+extraction checks with a working scorer, and eight of the eleven are already queued. It is not the
+instrument lying about the count: `current: true`, and the count reproduces from the real table. **The
+approach is wrong at attempt retirement.** The fixer re-attempts the same document after a reversion —
+`363_warranty_card` nine times and `script-devanagari-heavy-08` five times in 48 h — so the queue head
+never clears, and the .txt rows behind it are never reached. Replacement: when a document's attempt is
+reverted more than twice in one round, `pending.py` must retire that row as attempt-exhausted and hand
+the fixer the next one, so the queue advances past a document the engine cannot currently win. Second,
+smaller gap: the three failing .txt documents named above are not in the queue at all and should be
+emitted as rows.
+
+**Not implemented this run, and why.** The fixer slot is free — `status.py` prints `verdict IDLE`, "no
+fixer claim", claim 13 min old, and `round.py --status` shows a live run 74 min in with 1 attempt and 0
+kept — so this was not the live-slot risk that stopped the 13 Dec run. It is that both changes edit the
+queue a fixer reads while fixer crons fire at :50 and :10, and a queue edit pushed between two fixer runs
+can hand a live run a row list that changes under it. Recorded here for the next watchdog slot to
+implement in a window it can watch, or for a fixer run to do between attempts.
+
+**What would overturn this.** A kept page-count attempt that moves `docx open` off 158, or a .txt row
+closing without any queue change — either means the queue does advance on its own and no retirement rule
+is needed. Equally, a `pending.py` list that no longer carries the eight .txt rows would restore the 13
+Dec finding.
+
+**Slot and reopen.** `round.py --release-fixer` not run: `status.py` reports the slot free, so there is
+no dead claim to release and forcing one would only be a way to look busy. `round.py --reopen` refuses:
+the phase is `fix`, not done, so there is nothing to reopen.
+
+**The cron calls this run would have made, and could not.** Ids read from HEALTH-BRIEF's table, not from
+memory.
+
+    cron(action="list")
+    cron(action="runs",   cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="pause",  cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+    cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+
+and only if `runs` showed the newest run `running` with `ended_at` null and started over an hour ago,
+`cron(action="delete", ...)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`,
+with the new id written back into HEALTH-BRIEF's table and this prompt. None of it was executed: **this
+watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.** Nothing was
+recreated and no cron id changed.
+
+**Trend.** Today's row against 13 Dec: .docx open 158 -> 158, .txt failing 11 -> 11, Google measured
+228 -> 229, Google clean 13 -> 13. `progress.py` reported that today already has a row and appended
+nothing, so no PROGRESS.md row was written and no past row was touched. The .txt column is unchanged
+across both rows with 7 attempts in the last 3 h beside it; those attempts are page-count work, which
+cannot move a .txt number.
