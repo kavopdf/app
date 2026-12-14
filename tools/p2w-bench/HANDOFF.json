@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "06:05",
-   "text": "attempt 30 on 00_page_count -> reverted (0/20 moved)"
-  },
-  {
    "at": "06:08",
    "text": "agent deployed: row-height spec: trHeight is written before the cells; buffer one row /  - "
   },
@@ -612,6 +608,10 @@
   {
    "at": "11:46",
    "text": "attempt 50 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "11:46",
+   "text": "attempt 51 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
