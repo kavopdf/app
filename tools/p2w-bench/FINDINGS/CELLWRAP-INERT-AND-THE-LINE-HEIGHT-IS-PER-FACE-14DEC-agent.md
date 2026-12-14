@@ -145,3 +145,32 @@ and is **not** a valid A/B against the warm cache.
 Both refusal counts are still **15 Google, 6 LibreOffice**. Neither arm closed a document, and
 neither proved the class impossible - what they proved is where the class is not. The stage is still
 A, the only row kind that may be taken is `[page-count]`, and the next arm is named in section 3.
+
+---
+
+## 6. The second renderer's refusals had no row at all - and three of them are one page
+
+`pending.py` builds every row from `benchmarks/gverify`, the **Google** store. A document LibreOffice
+refuses while Google renders it correctly was in no row of the only list a run works from, so no run
+would ever touch it - the same "documents nobody can see" fault the file already names for the
+Google half. Measured this run: 6 LibreOffice refusals, **3 of them Google-clean**.
+
+Re-measured locally on the corpus this run built, with `soffice` and page counts from the rendered
+PDF (so these are this engine's numbers, not the store's):
+
+| document | LibreOffice pages | source pages | what the surplus page carries |
+|---|---:|---:|---|
+| `78_mixed_english_devanagari_line` | 2 | 1 | **one line**, 44 chars - the Kannada/Devanagari header |
+| `script-tamil-01` | 2 | 1 | 129 chars - the closing total and note |
+| `legal-indian-court-03` | 3 | 2 | 674 chars - the whole prayer section |
+
+All three overflow by exactly one page, and all three are Indic-script pages. That is a different
+arm from the Google class: LibreOffice honours `w:lineRule="exact"`, so its pitch is the writer's own
+`w:before + w:line` and the defect is a height the writer charges that the source page did not - not
+the Google line-box problem.
+
+Landed: `pending.py` now appends these as `page-count-lo` rows (skipped where the document already
+has a Google `page-count` row, because that is one document and Google is primary), and `skip.py`
+admits `page-count-lo` under the same "a refusal stands" branch as `page-count` - a row the recorder
+refuses is a row no run can work. Pending went 227 -> **230**; the three new rows are the work, not a
+number moving for its own sake.

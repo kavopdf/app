@@ -202,7 +202,11 @@ def cmd_attempt(d, key, reason=''):
                 # had to use --force to write anything down. While a refusal stands, a page-count row
                 # is admitted. Nothing else is: the frozen set still governs every other kind, and
                 # the moment both counts read zero this branch does nothing at all.
-                if key.split(":", 1)[0] == "page-count" and count_refusals():
+                # `page-count-lo` IS THE SAME DEFECT ON THE SECOND RENDERER and was added to
+                # pending.py on 14 Dec for the 3 documents LibreOffice refuses while Google
+                # renders them correctly. A row that the recorder refuses is a row no run can
+                # work, which is the fault this branch was written to stop.
+                if key.split(":", 1)[0] in ("page-count", "page-count-lo") and count_refusals():
                     _g, _l, _d = count_refusals_by_store()
                     print("  admitted: %r is a page-count row and %d Google + %d LibreOffice = "
                           "%d document(s) are refused - HARD RULE 0 orders it."

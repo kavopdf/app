@@ -732,6 +732,40 @@ def _page_count_refused():
     return out
 
 
+def _lo_page_count_refused():
+    """The .docx LibreOffice could not compare: the SECOND renderer drew the wrong page count.
+
+    THIS HALF HAD NO ROW AT ALL. `_page_count_refused()` reads benchmarks/gverify - the Google
+    store - so a document that LibreOffice refuses while Google renders correctly appeared in no
+    row of this list and no run would ever touch it. Measured 14 Dec 2026: 6 LibreOffice refusals,
+    3 of them Google-clean and therefore invisible here - 78_mixed_english_devanagari_line
+    (LO 2 pages for 1), legal-indian-court-03 (3 for 2), script-tamil-01 (2 for 1). Re-measured
+    locally with soffice on the corpus the run had just built, so the numbers are this engine's.
+
+    The user's order is refusals zero on BOTH renderers, and the brief says LO is the second gate
+    that must also reach 243 because a document clean in Google and broken in LO breaks in Word.
+    A refusal is a defect on either leg; it cannot be a defect on the leg with no row.
+    """
+    out = []
+    _lo = os.path.join(ROOT, "benchmarks", "gverify-lo")
+    try:
+        _files = [os.path.join(_lo, f) for f in os.listdir(_lo) if f.endswith(".json")]
+    except Exception:
+        return []
+    for f in _files:
+        try:
+            r = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if (r.get("status") or "") != "page_count_refused":
+            continue
+        out.append({"doc": r.get("name") or os.path.basename(f)[:-5],
+                    "at": (r.get("at") or "")[:16],
+                    "pages": r.get("pages"), "want": r.get("want")})
+    out.sort(key=lambda d: d["doc"])
+    return out
+
+
 def _txt_unmeasured():
     """The .txt documents nothing was asked of: `applicable` is 0, so no check ran.
 
@@ -989,6 +1023,32 @@ def collect():
                     "different arm from rewriting the page.",
             "why": "refused on %s - a refusal is a defect, not a pass, and the page the user opens is "
                    "the wrong number of pages" % (_pc["at"] or "an unrecorded date")})
+    # 0c-bis. THE SAME DEFECT ON THE SECOND RENDERER, WHICH HAD NO ROW.
+    #
+    # Every row above is built from the GOOGLE store. A document LibreOffice refuses while Google
+    # renders it correctly is in no row here, so the leg the user calls the second gate was
+    # unrepresented in the only list a run works from. Measured 14 Dec: 3 such documents, all three
+    # Indic-script pages overflowing by exactly one page - a Kannada/Devanagari header line alone
+    # on the surplus sheet for 78_mixed_english_devanagari_line, the 129-character tail of
+    # script-tamil-01, and the whole prayer section of legal-indian-court-03.
+    #
+    # Skipped where the document already has a Google page-count row above: that row is the same
+    # document and Google is primary, so it is one row, not two.
+    _already = set(r.get("who") for r in items if r.get("kind") == "page-count")
+    for _lp in _lo_page_count_refused():
+        if _lp["doc"] in _already:
+            continue
+        items.append({
+            "kind": "page-count-lo", "who": _lp["doc"],
+            "what": "LibreOffice drew the wrong number of pages, so the Word document the user opens "
+                    "is the wrong length. Google renders this one correctly, so it is invisible in "
+                    "every Google count and in every row above. Measure the surplus page first: "
+                    "measured 14 Dec locally with soffice, the overflow is ONE page on all three "
+                    "known cases. LibreOffice honours w:lineRule=\"exact\", so the pitch is the "
+                    "writer's own w:before + w:line - the arm is a height the writer charges that "
+                    "the source page did not, not the Google line-box defect.",
+            "why": "refused on %s - LibreOffice rendered %s page(s) for %s, and a refusal is a defect, "
+                   "not a pass" % (_lp["at"] or "an unrecorded date", _lp["pages"], _lp["want"])})
     # 0d. NOTHING FALLS OFF THE LIST.
     #
     # 47 of 244 corpus documents were in no row at all on 08 Dec: 26 clean, and 21 scored and open -
