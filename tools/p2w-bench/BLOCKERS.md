@@ -4617,3 +4617,57 @@ attempt rows, and `LAST-MESSAGE.md`. Released with `--force` so the slot is free
 **Both gate conditions are defects worth fixing, not rules worth working around:** a deploy counter
 that only sees background agents under-counts a run that used agents correctly, and a release gate
 that reads one `class` field cannot see a run that closed rows in two.
+
+## 14 Dec 06:00 IST watchdog — nothing was released, and the feeder is the fault
+
+Read: health.py (txt stopped, 233 clean / 11 failing, 22.7 h), progress.py (row appended for
+2026-12-14; Google clean 13, Google measured 228, .docx open 158, .txt failing 11 — every column
+identical to the 2026-12-13 row), round.py --phase (fix), round.py --reopen (refused: the phase is
+fix, not done), status.py, ROUND.json, RUN.json, RUN-HISTORY.json, CLASS-HISTORY.jsonl.
+
+**The fixer slot was NOT force-released this pass, and that is the decision.** status.py reads SILENT:
+claim 29 min old, 1 attempt recorded, 1.3 attempts/hour. health.py reads fix moving with 9 attempt(s)
+in 3 h, age 0.5 h. A claim inside status.py's own 45-min stale window, on a run that recorded an
+attempt at 05:32 IST, is a run inside a step it did not announce — not a dead one. The 03:05 IST pass
+force-released a slot at 52 min, past that window; releasing at 29 min would throw away the attempt
+the slot is holding. `round.py --release-fixer` without --force was not tried, because the gate wants
+attempts the run does not have yet and a refusal there proves nothing about the slot.
+
+**RUN-HISTORY.json says the fixer pair is the suspect, not this run.** The four runs before this one
+all ended "(never)" — `ended_how` "killed - never released the slot" at 18:55 (40.2 min), 22:59
+(22.5 min), "killed - slot cleared by a force release" at 00:08, and "found dead, no beat" at 03:59
+(75.2 min). The 03:05 IST pass set the overturn test for this: a pass that finds status.py WORKING
+with a beacon inside 20 min after that release means the pair works and that row was a single dead
+run. This pass does not satisfy it — it finds SILENT at 29 min — but it also finds attempts being
+made (CLASS-HISTORY attempt 39 at 04:57, 40 at 04:58, 41 at 05:01, 42 at 05:32, all reverted), so the
+pair is firing and the runs are dying after claiming. That is a cron-level fault this watchdog cannot
+reach: **no `cron` tool.** The calls it would have made, ids read from HEALTH-BRIEF's table and never
+from memory: `cron(action="list")`; for each fixer cron, `cron(action="runs", cron_id=<id>)` to
+confirm the newest run's `ended_at` is null, then `cron(action="delete", cron_id=<same>)` and
+`cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`, the new id written back into
+HEALTH-BRIEF's table and this prompt. Both fixer crons — `:50` and the `:10` relay, one owner, one
+slot — were left in place. Neither was deleted. A missing tool is not a decision waiting on a person.
+
+**The stopped .txt stage's cause, measured again and sharpened.** health.py prints measure-google
+"done, 1.3 h", and that 1.3 h is not a gverify pass: the newest commit under `benchmarks/gverify/` is
+`9b8e38082` at 23:14:45Z on 13 Dec, authored by the **fixer** ("store counts corrected by tool"), and
+it touched three result JSONs and no measurement. The newest real gverify commit is `81d6a88ea` at
+07:05:59Z on 13 Dec. So gverify has not run a measurement pass since then, and the .txt table it alone
+regenerates (`gverify.py` `--plan` runs `txt_gate.py --score 60` in a loop) is 22.7 h old — the same
+22.7 h, from the same non-event. health.py's `current: true` still holds: the table was committed after
+the engine and `verify_txt.py` last changed, so the 11 is an old truthful measurement, not a stale
+number about a changed engine. The stage is stopped because its feeder is not running, and the age
+column under measure-google understates that by 16 h.
+
+**Trend, second interval on the 13 Dec STEP 5 decision.** That decision set one overturn condition:
+two more rows in which Google clean stays 13 while `gverify.py --report`'s refusal count falls. The
+first interval recorded refusals 23 -> 16 with clean at 13. This pass reads 244 verified, 13 pass every
+check, 215 fail at least one, 16 refused (page count) — the refusal count did not fall, and clean did
+not move. The overturn test did not fire, so the decision stands unchanged and is not re-argued: the
+trend column is coarse, not lying. **The .txt stage is 22.7 h old, under the 24 h line, so STEP 5 does
+not bite this pass.** At the next pass it does, and the decision then is already implied by the
+evidence above: the instrument is not lying, the approach is not wrong, the feeder is not firing, and
+what a pass without a `cron` tool can do about that is record it here and in the report.
+
+Nothing else blocks the next run. No cron was recreated. No engine file was touched. No past row of
+PROGRESS.md was edited.
