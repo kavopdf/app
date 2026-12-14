@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-14 22:57
+# Fixer report - 2026-12-14 23:18
 
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 22:57 → running IST · 0 min**
+**14 Dec 2026 · slot 23:18 → 23:37 IST · 19 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 12.4 h ago vs nothing re-measures it on a schedule; restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (60 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 13.1 h ago vs nothing re-measures it on a schedule; restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (60 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -36,67 +36,23 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `regression:newspaper-2col-fullwidth-headline` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 23:36 | **lead** | 0/244 | FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> Two arms were built and measured on both legs, and both were refuted by numbers rather than by
-> argument. Neither refusal count moved (15 Google, 6 LibreOffice) because neither arm could close a
-> refusal without paying for it somewhere the gate forbids.
->
-> **Arm 1 - `cellWrapLines` wired into the row model.** This was the arm the previous slot named: a
-> wrap estimator that no code calls, while the row model charges a cell one line per explicit break.
-> It compiles and it changes bytes, but at HEAD's own gate it changes **0 of 244** documents, and the
-> reason is arithmetic rather than tuning: the row loop passes the cell's own measured text extent as
-> the width the page drew, and that extent can never exceed the cell it was drawn in, so the gate
-> `textW > avail * 3.0` can never open. Opened by hand (gate 0.5, then 0.001) it changes 33 of 244 and
-> reaches exactly **1 of the 15 refusals**. Fourteen are unreachable at any gate value. One refusal for
-> a 33-document Google re-measure is not a trade anyone can take, so it was saved as two patches with
-> its numbers instead of landed. It did leave something behind worth keeping: LibreOffice renders it
-> **identically** - 0.17, 0.03, 5.04, 28.83 to the digit on four changed documents - which is the
-> signature a Google-only fix needs.
->
-> **Arm 2 - `-Dp2w.lineRule=auto`, the engine's own pitch arm.** This one reached **14 of the 15
-> refusals** and changed 181 of 244 documents, the best reach of anything measured since 10 Dec. It is
-> unlandable on the proxy leg: measured with `benchmarks/p2w.py`'s own `measure_doc()`, LibreOffice
-> share@5 rose on 4 of 6 probes - 300_prescription_rx 4.76 -> 6.54, eq-matrix-05 23.87 -> 32.62,
-> mobile-bill 29.56 -> 44.44 - and `table-with-no-header-row`, a **clean** document at 0.72, went to
-> 1.13. `regress.py --check` would refuse it and would be right to.
->
-> **Why arm 2 fails, which is the useful part.** `AUTO_LINE_EM` is one constant, 1.15, for every face,
-> and the whole placement hangs on it being the reader's own single line height. Swept, the layout is
-> chaotic in it, and two documents want two different values: mobile-bill goes 29.56 -> **1.40** at
-> 1.00, while table-with-no-header-row goes 0.72 -> **19.13** at that same 1.00 and 0.72 -> **0.60** at
-> 1.10. The line height is a property of the face, and the engine already loads AFM metrics for every
-> face. The next arm is `(ascent + descent + lineGap) / upem` per face, not another constant - which is
-> also why 08 Dec's "8 of 10 refusals" and today's "4 worse" can both be true.
->
-> The only thing that landed was a tool: the warm-cache test counted a **0-byte `.docx`** as a
-> converted document (`--status` printed WARM over `341_shipping_manifest.docx`, which no zip reader
-> will open), so `have_valid_docx()` now opens each file and `ensure()`/`status()` use it.
->
-> **The third thing measured, on the second renderer, where the numbers are free.** LibreOffice
-> refusals are measurable locally with `soffice` in a minute, so all three Google-clean LO refusals
-> were re-measured on the corpus this run built: `78_mixed_english_devanagari_line` 2 pages for 1,
-> `legal-indian-court-03` 3 for 2, `script-tamil-01` 2 for 1 - one page over, all three Indic-script.
-> On the first of them the charge is named and swept: its 31 paragraphs are written
-> `w:line="240" w:lineRule="auto"`, so LibreOffice lays its own face line height while the writer
-> charged `AUTO_LINE_EM = 1.15`, and the same docx renders **1 page at 1.20, 1.25, 1.30 and 1.35** and
-> 2 pages at 1.15. That is a closed diagnosis of one document and still not a landable patch: 185 of
-> 244 documents already carry auto paragraphs, LibreOffice's own laid ratio runs 1.13 (Liberation Mono)
-> to 1.56 (Noto Serif Devanagari) by face, and moving one constant to 1.20 would fit this corpus
-> instead of proving a rule - which the ownership rules forbid, and which the earlier 4-of-6
-> regressions already priced.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **12.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **13.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -111,11 +67,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 22:57 → running · 0 min |
+| Slot window | 23:18 → 23:37 · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 11 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 42 |
+| Longest silence | **8.9 min** — from 23:18:51, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **13 min of 19 = 68%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,7 +80,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **4 min** | `######` |
+
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+
+- `fixer released (forced)`
+- `fixer: dead claim cleared by a force release - ran 13 min`
+- `relay: read refusal map, evaluating the per-face line-height axis`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

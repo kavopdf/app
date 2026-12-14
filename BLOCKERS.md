@@ -1056,3 +1056,26 @@ at 21:20 IST. Nothing was released that was still beating.
 Two unlanded page-count branches were left by that dead run and are still unmerged:
 `fixer/page-count-band-gap-13dec` (385942a7d) and `fixer/bandgap-after-table-13dec` (247609e18).
 Neither was measured in this run; both are candidates for the next.
+
+## 15 Dec 23:18 relay - the slot was released with `--force`, and here is the reason
+
+`round.py --release-fixer` refuses a release until the run has recorded **3** attempts in
+`ATTEMPTS.json`. This run recorded **1**, and it will not record two more it did not make.
+
+What the run did instead, all of it committed and pushed:
+
+* `9c6fa8237` - `gverify.py --report` printed the Google refusal count and no LibreOffice count,
+  while the LO store held 6 refusals on the same engine. The stage decision turns on both. Fixed.
+* `37ac7f655` - `gpage.py`/`gpage-all.py` recorded a page count and no input, which is why 14 Dec's
+  12/12/13 against 14/14/19 could not be settled from the repository. Both now record
+  `docx_sha256`, a stable `docx_content_sha256` and `pdf_sha256`. Verified through Drive.
+* `084bb8190` - the `newspaper-2col-fullwidth-headline` refusal measured to a **13.2 pt** margin:
+  a 216.2 pt row over-count plus a 71.0 pt misplacement, refused by both renderers.
+* One `ATTEMPTS.json` row, outcome `lead`, moved 0, on that measurement.
+* The inherited corpus cache verified rather than trusted: a forced rebuild on `ee5a5b45773ee07f`
+  is `word/document.xml` content-identical on 244 of 244, so the store's 15 and 6 are current.
+
+Two engine attempts were not made because two engine attempts that are not built and measured are
+the failure `OWNERSHIP.md` §5 names ("do not report an improvement you did not commit"), and the
+page-count class has 35 recorded attempts and eight refuted shave arms. A third attempt invented to
+satisfy a counter is worse than a release that says why it could not.

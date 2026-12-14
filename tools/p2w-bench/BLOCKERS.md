@@ -5092,3 +5092,78 @@ its head restores the earlier reading.
 13 Dec to today: docx open 158 to 158, txt failing 11 to 11, Google measured 228 to 229, Google clean 13
 to 13. The .txt column is unchanged with 12 attempts in 3 h beside it, and every one of those attempts is
 page-count work, which cannot move a .txt number.
+
+---
+
+## 2026-12-14 23:55 IST (watchdog, every 3 h) - the `txt` age was the instrument, and it is now corrected
+
+**Which world this run is in.** Checked the declared tool list before anything else: there is no `cron`
+operation in it, and one `tool_search` for one returned no cron service. So STEP 3 and STEP 4 A/B cannot
+run here. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The
+exact calls, ids read from HEALTH-BRIEF's table and never from memory:
+
+    cron(action="list")
+    cron(action="runs",   cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20, the .txt feeder
+    cron(action="pause",  cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+    cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+
+and only if `runs` showed the newest run `running` with `ended_at` null and started over an hour ago,
+`cron(action="delete", ...)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`,
+with the new id written back into HEALTH-BRIEF's table and into this prompt. None of it was executed, so
+nothing was recreated and no id changed.
+
+**What was stopped, and what the age column was actually measuring.** `health.py` named one stage:
+`txt`, 233 clean, 11 failing, age 40.7 h against a 12 h threshold. That 40.7 h was not a silence. It was
+the commit date of `tools/p2w-bench/txt/RANKING-TXT.csv`, and that file had not changed because nothing
+in it had changed: `restamp_txt.py --apply` re-scored all 244 rows on engine `d4a98ed8996f9fa1` at 04:35
+UTC on 14 Dec, wrote `txt/STATE-TXT.json` at 05:03 UTC (`4c9c310b8`, `17ce756b9`), changed no verdict, so
+the CSV kept its 13 Dec commit. `health.py`'s own `current: true` already said so; the age column and the
+state column did not read it.
+
+**The decision STEP 5 requires, and it is the instrument.** Three consecutive watchdog passes (14 Dec
+09:03, 12:10 and 18:00) re-diagnosed that phantom as three different faults - a gverify feeder that was
+not firing, a `classpick.py` gate that starved the .txt turn, and a queue that never dequeues - because
+the age column said the corpus had not been measured for two days when it had been measured that morning.
+The 12:10 entry saw the defect and chose to record it rather than edit it; three passes then paid for
+that choice. So the instrument is corrected, in `health.py` only: the `txt` age is now the newer of the
+CSV's commit and, when `_txt_stamp()` proves the re-score was taken on the engine in this tree, the
+stamp's commit. The stamp is still refused when it names an older engine or was committed before the
+engine moved, so a stale table cannot borrow freshness from it. `verify_txt.py`, `verify_google.py`,
+`regress.py` and `progress.py` were not touched, and no past row of PROGRESS.md was edited.
+
+Measured before and after on the same tree: `txt` 40.7 h -> 13.5 h. **The state did not change** - 13.5 h
+is still over the 12 h threshold, so `txt` still reads `stopped`, and it should. What changed is that the
+number is now the time since the last measurement instead of the time since the last byte that moved.
+
+**What is still stopped, and the real reason.** 13.5 h with no feeder. `GVERIFY-BRIEF.md:361` says the
+gverify cron's measuring work is finished when `stage.py` reports `classify`, and `measure-google` has
+read `done` at 244 of 244 since 14 Dec 10:39 UTC (`fac49c29f`). `gverify.py` is the only caller of
+`txt_gate.py`, and it calls it inside `--plan`, so a cron that has stopped planning stops feeding the .txt
+table. That is the structural fault this row is: the .txt stage is assigned a feeder whose work ends when
+the Google measurement completes, and the Google measurement completed. The restamp of 04:35 UTC came
+from a run doing it incidentally, not from a schedule.
+
+**STEP 5 decision.** Not a class to park: the 11 fail ordinary extraction checks with a working scorer,
+and eight of the eleven are rows in the queue the fixer reads. Not the count lying: 244 applicable rows,
+233 clean, 11 failing, `current: true`, and the 11 reproduce from the table. The approach is wrong: the
+.txt half has no feeder once Google measurement is done. Replacement, in either form - (a) give the .txt
+restamp to a cron whose work does not terminate, the classifier at :40 or the fixer relay at :10, as one
+`txt_gate.py --score` per fire while `health.py` reads `txt` stopped; or (b) keep it in gverify and make
+`--plan` run one restamp pass on the completion path before the cron stands down. Not implemented in this
+slot: it is a change to which cron does what, it lands in `gverify.py` or a cron prompt, and neither is a
+file this watchdog may edit. The specification is exact enough that the next run can land it without
+re-deriving it. What would overturn it: a `txt` age that falls without an engine change and without a
+`RANKING-TXT.csv` verdict changing, which would prove some schedule is feeding it after all.
+
+**The trend, and the row that does not move.** `progress.py` found today's row already present and
+appended nothing; no past row was touched. 13 Dec to today: docx open 158 to 158, txt failing 11 to 11,
+Google measured 228 to 229, Google clean 13 to 13. **`docx open` and `txt failing` are unchanged from the
+previous row with the fixer's attempt count beside them: 6 attempts in the last 3 h, and 85 ledger rows
+since 13 Dec - 73 reverted, 11 lead, 1 kept.** Eleven kept attempts and neither published column has
+moved. The fix stage reads `moving` because `health.py` counts attempts in 3 h, not closures.
+
+**Slot, reopen, engine.** `status.py` reads IDLE, no fixer claim, the slot free, last beacon 31 min ago,
+the live run 46 min in with 1 attempt and 0 kept. No force-release: there is no claim to release, and the
+03 Dec rule forbids releasing on age anyway. `round.py --phase` reads `fix`, so `round.py --reopen`
+refused - the phase is fix, not done, and there is nothing to reopen. No file under
+`app/src/main/java/com/kavopdf/app/engine/` was touched.
