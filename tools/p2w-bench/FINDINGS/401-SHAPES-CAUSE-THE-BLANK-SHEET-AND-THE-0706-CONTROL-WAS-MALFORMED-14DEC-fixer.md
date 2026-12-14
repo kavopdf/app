@@ -1,0 +1,173 @@
+# 401's blank second sheet is caused by its 26 anchored shapes - and the 07:06 control that was
+# supposed to prove it was malformed XML, so Google rejected it with a 400 that read like an outage
+
+**Run:** 14 Dec 2026, fixer slot 12:52 IST (claimed). Engine in the tree: `ee5a5b45773ee07f`.
+**Stage:** A (Google refused 15, LibreOffice refused 6, so `[page-count]` is the only row kind).
+**Row taken:** `page-count:401_trifold_brochure` (Google 2 pages, source 1, landscape 16838x11906 twips).
+
+Everything below is measured this run. Nothing here is inferred from code.
+
+---
+
+## 1. The previous run's shape-free control is not a document Google will accept
+
+The 11:56 run published a "shape-free control" as release asset
+`p2w-ns-14dec/401_trifold_brochure.docx` (6204 bytes) and recorded:
+
+> A **shape-free control** was built and published (`p2w-ns-14dec`, asset reachable, HTTP 200) but
+> `GOOGLEDRIVE_UPLOAD_FROM_URL` failed twice, so whether the shapes are necessary at all is
+> **unmeasured**.
+
+The asset is reachable - `curl -sIL` returns 200 through the 302 to
+`release-assets.githubusercontent.com`. The failure is not Drive. The document is broken:
+
+    >>> etree.fromstring(zipfile.ZipFile('401_shapefree.docx').read('word/document.xml'))
+    lxml.etree.XMLSyntaxError: Opening and ending tag mismatch: tc line 1 and txbxContent,
+                                line 1, column 3304
+
+and Google's own answer to the same bytes is `400 Bad Request` from
+`GOOGLEDRIVE_UPLOAD_FROM_URL` -> `Failed to finalize Drive resumable upload (400)`.
+
+The part list is **identical** to the HEAD build (9 parts, same `[Content_Types].xml`), so the damage
+is inside `word/document.xml`: a naive removal of `<w:drawing>...</w:drawing>` left a `txbxContent`
+unclosed. A 400 on a malformed body is the tool working correctly.
+
+**The rule this breaks:** a control is a document, and a document that will not open is not a
+control. `gpage.py` now validates every arm before it can report a failure as a Drive error
+(see section 5).
+
+## 2. Rebuilt properly, the control clears the page - the shapes ARE the cause
+
+`401_shapefree_valid.docx` (4919 bytes) was built the same way but by removing the `w:drawing`,
+`w:pict` and `w:object` **elements** with lxml and re-serializing, so the XML stays well-formed
+(`removed: 26`, `valid XML; drawings left 0`). Published as `p2w-sfc-14dec/401_trifold_brochure.docx`.
+
+| build | Google pages | page 1 | page 2 |
+|---|---:|---|---|
+| HEAD `ee5a5b45` (out/) | **2** | 342 chars, 0 images | 0 chars, **21 images** |
+| shape-free, valid control | **1** | 342 chars, 0 images | - |
+
+Same text, same page setup, same zip layout. The only difference is 26 anchored drawings. **The
+shapes are necessary for the surplus sheet** - the first time this has been measured on 401, because
+the earlier attempt never produced a document Google would open.
+
+## 3. The instrument is reproducible, and re-serialization is not a confound
+
+Four uploads, two builds, two runs each, unique names, all measured today:
+
+    HEAD raw bytes             run 1 : 2 pages, [p1 342/0, p2 0/21]
+    HEAD raw bytes             run 2 : 2 pages, [p1 342/0, p2 0/21]
+    HEAD re-serialized by lxml run 1 : 2 pages, [p1 342/0, p2 0/21]
+    HEAD re-serialized by lxml run 2 : 2 pages, [p1 342/0, p2 0/21]
+
+The only byte difference between raw and re-serialized is `<a:srgbClr val="X"></a:srgbClr>` ->
+`<a:srgbClr val="X"/>` (19 hunks, all that). The render is identical, so an lxml-built arm is a
+valid arm.
+
+**Correction to a reading of the previous run.** The asset `p2w-mv-14dec/401_trifold_brochure.docx`
+is the *moved-anchors* build, not HEAD - the release also carries `401_moved.docx` with the same
+digest `a7246dad`. Rendering it gives 2 pages with **21 images on page 1**, the opposite placement to
+HEAD's **21 images on page 2**. Both are 2 pages, so the page-count conclusion of that attempt
+stands; its image-placement detail does not describe HEAD.
+
+## 4. No single anchor is responsible, and page-relative anchoring is not the differentiator
+
+Each arm below differs from HEAD by exactly one edit, was published as its own release asset, was
+uploaded under a name nobody else has used, and was exported and counted:
+
+| arm | edit | Google pages | images per page |
+|---|---|---:|---|
+| HEAD | - | 2 | p1 0, p2 21 |
+| A | `positionV`/`positionH` `relativeFrom="page"` -> `"paragraph"`, 52 attributes | 2 | p1 0, p2 21 |
+| B | drop only the full-page panel, `extent 3564000x7560000` | 2 | p1 0, p2 20 |
+| C | drop every anchor with `cy >= 7500000` (the same one) | 2 | p1 0, p2 20 |
+| D | drop all three anchors with `cy >= 7000000` (panel + two 7052000 side bars) | 2 | p1 0, p2 18 |
+| E | drop all 26 | **1** | p1 0 |
+
+And the extents are all *inside* the sheet - page is 10692130 x 7560310 EMU, the largest object is
+the panel at `bottom = 7560000`, i.e. 310 EMU (0.024 pt) inside. So this is not an object hanging off
+the page edge, and it is not the page-relative base (arm A), and it is not the full-height panel
+(arms B, C, D).
+
+What is left, and it is what the numbers point at: Google charges the anchored-drawing population as
+a whole, so the surplus sheet appears when enough of them are present and disappears when none are.
+**Next test, named so the next run does not have to find it: bisect the count.** Keep the first 1,
+then the first 5, then the first 13 anchors of `401_trifold_brochure` (in document order), one arm
+each, three uploads. That gives the threshold and therefore whether the cost is per-object (a
+constant each) or total-height. Do not rebuild the arms in sections 1-4; they are done.
+
+If the cost is per-object, the construct question becomes: what do Word, LibreOffice **and** Google
+all lay at zero flow height for a full-page background? A single-cell table with cell shading is the
+candidate, and it is measurable in one arm.
+
+## 5. The tool change this run lands
+
+`gpage.py` reported the malformed control as `FAILED ToolError:GOOGLEDRIVE_UPLOAD_FROM_URL`, which is
+indistinguishable from a Drive outage - and that is exactly how the previous run read it, twice, and
+stopped. It now fetches the arm, opens it as a zip, parses every `.xml` part, and if the document is
+malformed it says so, with the parse error, before reporting anything about Drive:
+
+    FAILED docx-malformed: Opening and ending tag mismatch: tc line 1 and txbxContent
+
+That is a defect in the *instrument*, not in the document, and it cost a run a whole attempt.
+
+---
+
+## Measured numbers this run, for the report
+
+    Google refused        15   (unchanged - no patch landed)
+    LibreOffice refused    6
+    Google clean          13 of 244   (gverify.py --report)
+    LibreOffice clean     66 of 229 pairs (gverify.py --matrix)
+    uploads this run      12   (all unique names, all copies deleted)
+    rows closed            0
+    attempts               1   (this row, reverted - no engine change was made)
+
+## What would overturn this
+
+* If the count-bisect in section 4 shows the surplus sheet at 1 anchor, then it is not the
+  population and section 4's conclusion is wrong - the panel is back as the suspect and arm B/C/D
+  need re-reading with the serialization control (which section 3 establishes as clean).
+* If a single-cell-table background arm renders the panel at zero flow height in Google **and**
+  LibreOffice, then section 4's "no construct exists" reading is wrong and the class is landable.
+
+---
+
+## 6. The whole refused set is shape-heavy, and the clean set is not
+
+Counted from the built docx in `/scratch/work/p2w/out` for all 15 Google-refused and all 13
+clean documents on engine `ee5a5b45` (`<w:drawing>`, `<w:pict>`, `<w:tbl>` in `word/document.xml`):
+
+| | anchored drawings |
+|---|---:|
+| `041122-Account_Opening_Form` (refused) | 2653 |
+| `Account_Opening_Form_Fillable_filled` (refused) | 2656 |
+| `Prakashan_Print_Fidelity_Handbook` (refused) | 502 |
+| `330_cad_drawing_sheet` (refused) | 115 |
+| `price-list-2col-dense-right-aligned` (refused) | 85 |
+| `300_prescription_rx` (refused) | 43 |
+| `price-list-right-aligned-amounts` (refused) | 42 |
+| `bus-timetable-station-left-times-right` (refused) | 36 |
+| `eq-matrix-05` (refused) | 36 |
+| `401_trifold_brochure` (refused) | 26 |
+| `363_warranty_card` (refused) | 15 |
+| `59_landscape_mixed_portrait` (refused) | 13 |
+| `script-devanagari-heavy-08` (refused) | 8 |
+| `newspaper-2col-fullwidth-headline` (refused) | 6 |
+| `itr-computation-with-slab-table` (refused) | **2** |
+| the 13 clean documents | **2 to 6**, median 2-3 |
+
+Fourteen of the fifteen refusals carry **6 or more** anchored drawings; twelve of thirteen clean
+documents carry **6 or fewer**, and the two-drawing floor is the engine's own baseline (every clean
+document has it, so it is not a defect by itself). The one refusal with 2 drawings,
+`itr-computation-with-slab-table`, has 4 tables and no shapes - it is the other mechanism, and it
+should be worked separately.
+
+**What this changes.** The page-count class has been attacked for weeks as a *height* problem - line
+boxes, gaps, `w:before`, `trHeight`. This census says the population that fails in Google is
+overwhelmingly the population that carries many anchored drawings, and the population that passes
+carries almost none. Before the next run picks an arm on any `[page-count]` row, it should count that
+document's anchors; if the count is high, the arm to test is the shape one, not another gap.
+
+That is a correlation measured on 28 documents, not a mechanism. The bisect in section 4 is what
+turns it into a mechanism, and it is three uploads.

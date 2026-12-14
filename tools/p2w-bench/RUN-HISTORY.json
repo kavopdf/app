@@ -563,5 +563,23 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 42.5
+ },
+ {
+  "agents": [
+   "pageA-02",
+   "pageB-01"
+  ],
+  "attempts": 2,
+  "class": "page-count:401_trifold_brochure",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797231262.2993042,
+  "kept": 0,
+  "started": "11:56",
+  "started_ts": 1797229581.8349004,
+  "window_for_claim": 1797229581.8349004,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 28.0
  }
 ]
