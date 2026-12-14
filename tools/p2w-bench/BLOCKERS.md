@@ -5167,3 +5167,19 @@ the live run 46 min in with 1 attempt and 0 kept. No force-release: there is no 
 03 Dec rule forbids releasing on age anyway. `round.py --phase` reads `fix`, so `round.py --reopen`
 refused - the phase is fix, not done, and there is nothing to reopen. No file under
 `app/src/main/java/com/kavopdf/app/engine/` was touched.
+
+## 15 Dec (relay) - the txt gate fails at HEAD, and the Google leg was scoring stale files
+
+**`regress-txt-gate.sh` FAILS on this tree and it is not any run's change.** It refuses on population
+changes (`t08` 264 -> 261 on `checkbox-acroform-08` and one other). Proved pre-existing: with every
+change this run made stashed, the gate fails identically on the same rows. The .txt corpus was rebuilt
+on the tree's own txt engine (`e6be9bf51ed2c4ab`) before the test, so this is not a stale cache - it is
+a real difference between the corpus and the gate's expectation that nobody has closed. Not fixed here
+because Stage A forbids taking a non-`[page-count]` row; it needs a run that owns the txt leg.
+
+**`refresh-google.py` scored Drive files by a name `gh-to-drive.py` never writes** (`<stem>.docx` vs
+`<stem>`) and took `fs[0]`, so the Google leg measured an older build and stamped it with the engine in
+the tree - 74 of 98 renders "refused" at 2 pages for a 1-page source on 15 Dec. **Fixed** this run
+(`b33d41169`): the uploader records every id in `drive-manifest.json` and the reader resolves through
+it, else the newest name match. Anyone reading a Google verdict produced before that commit should
+check the manifest exists for it.
