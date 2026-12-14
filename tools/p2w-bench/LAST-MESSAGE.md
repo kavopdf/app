@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 23:18 -> running IST · 16 min**
+**15 Dec 2026 · slot 23:18 -> 23:37 IST · 19 min**
 
 ## Stage, and the two numbers that decide it
 
@@ -9,7 +9,7 @@ before any other row may be taken, so `[page-count]` is the only class in scope 
 opened.
 
 The slot was held by the :50 run with a heartbeat **73.4 minutes** old against a `CLAIM_STALE_MIN` of
-45. It was released with `--force` and re-claimed at 23:18.
+45. It was released with `--force`, re-claimed at 23:18, and released again at 23:37.
 
 ## Clean counts, Google first
 
@@ -22,13 +22,13 @@ Eleven refusals are Google-only, three are LO-only (`78_mixed_english_devanagari
 `legal-indian-court-03`, `script-tamil-01`), and **four are refused by both**
 (`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`,
 `59_landscape_mixed_portrait`, `newspaper-2col-fullwidth-headline`). The four are the documents where
-what the engine wrote is wrong rather than where the renderer disagrees.
+what the engine wrote is wrong rather than where the renderers disagree.
 
 ## .txt
 
 | | |
 |:--|:--|
-| Measured | **13.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **13.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -66,8 +66,10 @@ and the 15 and the 6 are current.
 
 ## Rows closed: 0. Attempts: 1, and it is a measurement, not a landed fix
 
-No `[page-count]` row was closed and **no engine change was landed**, so no `ATTEMPTS.json` row was
-owed and none was written. One measured root cause was produced and committed:
+One `ATTEMPTS.json` row: `regression:newspaper-2col-fullwidth-headline`, outcome **lead**, moved 0.
+(That ledger holds one row; `report.py`'s run block reads 2 because it counts the run's own attempt
+counter as well - the ledger is the record.) **No engine change was landed**, so nothing was claimed
+as improved.
 
 **`084bb8190` - the `newspaper-2col-fullwidth-headline` refusal is 13 points wide.** The article is
 one table row pinned `w:trHeight="11667" hRule="exact"` = **583.35 pt**, where the source draws that
@@ -81,16 +83,21 @@ The axis it leaves is named and **not attempted**: 583.35 / 367.18 = 1.59, which
 both side-by-side columns instead of the tallest cell would give. That is a hypothesis, not a
 measurement, and it is written down as one.
 
+The slot was released with `--force`: the release gate wants 3 attempts and this run made 1. Two more
+were not invented to satisfy a counter; the reason is in `BLOCKERS.md`.
+
+## Timing
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → running · 16 min |
+| Slot window | 23:18 → 23:37 · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 42 |
 | Longest silence | **8.9 min** — from 23:18:51, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 15 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **13 min of 19 = 68%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -98,11 +105,12 @@ measurement, and it is written down as one.
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `###############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **4 min** | `#######` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **4 min** | `######` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 - `fixer released (forced)`
 - `fixer: dead claim cleared by a force release - ran 13 min`
@@ -112,4 +120,4 @@ The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
 Stage A, unchanged: **15 Google refusals and 6 LibreOffice refusals** to zero. Nothing else runs
 until then. The cheapest entry point for the next run is the four documents both renderers refuse,
-of which the smallest is now measured to a 13 pt margin.
+of which the smallest is now measured to a 13.2 pt margin.

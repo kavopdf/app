@@ -198,3 +198,4 @@
 | 14 Dec 23:18 | fixer | slot FORCED released - no reason given |
 | 14 Dec 23:18 | fixer | slot claimed - fixer running |
 | 14 Dec 23:36 | fixer | attempt regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved) |
+| 14 Dec 23:37 | fixer | slot FORCED released - no reason given |
