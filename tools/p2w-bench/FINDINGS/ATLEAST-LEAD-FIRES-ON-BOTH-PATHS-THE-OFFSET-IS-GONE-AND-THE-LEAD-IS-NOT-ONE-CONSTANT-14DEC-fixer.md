@@ -166,3 +166,20 @@ Same verdict, same three rows, no change from this run in the tree. **The .txt b
 separate row for a run that takes the .txt side — not something to be silenced, and not something to
 be loosened to get a commit through. It is recorded here so the next run does not mistake it for
 damage it caused.
+
+## 10. Trying to prove the change wrong — the fix is the load-bearing line
+
+The claim in §3 is that `DocxWriter.java:6497`'s dead `pageFirst` is what stops the lead firing on
+the second flow path. That was tested by reverting **only those two lines** and rebuilding, with the
+rest of the arm untouched:
+
+```
+script-devanagari-heavy-08, first five lines, LibreOffice, y in points
+  HEAD                          58.20   93.70  145.50  176.90  208.40
+  arm WITHOUT the 6497 fix      51.50   86.70  138.80  169.90  201.70   (-6.7 / -7.0)
+  arm WITH the 6497 fix         58.10   93.20  145.40  176.40  208.30   (-0.1 / -0.5)
+```
+
+Reverting the two lines restores the 13 Dec offset exactly. The fix is load-bearing and the
+mechanism in §5 of the 13 Dec finding was right. The engine was then restored to
+`a8562a56bb5e7cb3`, rebuilt, and `corpus-convert.py --ensure` confirms the corpus is warm on it.
