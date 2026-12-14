@@ -1,13 +1,16 @@
 {
- "started_ts": 1797270507.485296,
- "started": "23:18",
- "ended_ts": null,
- "ended": null,
- "class": "",
+ "agents": [
+  "relay15-refusal-map",
+  "relay15-pagecount-contradiction"
+ ],
  "attempts": 0,
- "kept": 0,
+ "class": "",
  "docs_improved": 0,
- "agents": [],
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "23:18",
+ "started_ts": 1797270507.485296
 }
