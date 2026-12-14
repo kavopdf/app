@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Body-gap arm patch",
-  "Anchor-line budget term"
- ],
- "attempts": 4,
+ "started_ts": 1797236727.009502,
+ "started": "13:55",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "13:49",
- "ended_ts": 1797236355.4390845,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "12:52",
- "started_ts": 1797232972.5592225
+ "needs_human": 0
 }
