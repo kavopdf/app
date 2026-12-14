@@ -1,6 +1,9 @@
+# Fixer report - 2026-12-14 12:52
+
+```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 12:52 → running IST · 20 min**
+**14 Dec 2026 · slot 12:52 → running IST · 28 min**
 
 
 ## Stage
@@ -22,14 +25,21 @@ Google is the number that matters; LibreOffice is the second gate and is quoted 
 
 ## Patches in hand
 
-**None landed. No engine change was made this run, and `regress.py --check` passes on the tree.**
+**Two patches on disk, none landed, and the reason for each is different.**
 
-The one patch on disk is the 11:56 run's `PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-
-COLLATERAL.patch`. I did not land it and I did not re-measure it, because this run's own measurements
-made its price clearer rather than smaller: it clears 2 refusals by rewriting 32 healthy documents,
-and nothing measured today suggests those 32 would be unaffected - `47_grey_body_black_headings`
-absorbed 30 extra anchored objects without moving, which is the opposite of a reason to expect a
-129 pt displacement to be free.
+1. **`PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch`** - written this run from
+   this run's measurements. It adds one exact line per paragraph carrying a `w:drawing` to the Google
+   height budget, computed from the emitted bytes, behind `-Dp2w.anchorLine=1`. **Proven inert by
+   default:** built with the flag off it emits byte-identical `word/document.xml` on **244 of 244**
+   documents against the unpatched engine. It is not landed because an engine commit resets the
+   measurement clock (`OWNERSHIP.md` 4b) - the store holds 244 rows on `ee5a5b45773ee07f` and this
+   slot cannot re-measure 244 documents through Google, so landing it would leave the tree unmeasured
+   with no document moved. The run that lands it is the run that also re-measures, and that
+   re-measurement is not wasted because the change cannot land without it.
+
+2. **`PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch`** (11:56 run) - I
+   did not land it and did not re-measure it. It clears 2 refusals by rewriting 32 healthy documents,
+   and nothing measured today suggests those 32 would be unaffected.
 
 ## Attempt 1: `page-count:401_trifold_brochure` - the blank sheet is one anchored drawing, and the control that was meant to prove it was a broken file
 
@@ -139,6 +149,8 @@ file with the evidence for each.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved
@@ -266,7 +278,7 @@ file with the evidence for each.
 
 | | |
 |:--|:--|
-| Measured | **2.7 h ago** |
+| Measured | **2.8 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -281,7 +293,7 @@ file with the evidence for each.
 
 | | |
 |:--|:--|
-| Slot window | 12:52 → running · 20 min |
+| Slot window | 12:52 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 22 |
 | Longest silence | **8.8 min** — from 12:58:38, after `pending.py: reading the pending gate` |
@@ -315,3 +327,9 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+```
+
+Written by report.py from committed files only. Every number above is read from
+ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
+and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
