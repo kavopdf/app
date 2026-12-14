@@ -78,7 +78,25 @@ Three measurements confirm the attribution rather than the code reading:
 2. **`-Dp2w.autoEm=1.18` changes nothing.** Measured on `eq-matrix-05`: 30.52 at 1.15, 30.33 at
    1.18. A constant cannot track a per-face ratio - moving it toward one family moves it away from
    the others, which is the same refutation the 12 Dec `1.18 vs 1.28` probe produced on Google.
-3. **The 12 Dec "flow-only costs LO nothing" was measured on 23 documents.** Every one of those 23
+3. **And the constant is not a fix for the Indic families either - measured 14 Dec on
+   `script-devanagari-heavy-08`, five constants, same document, same pod:**
+
+   ```
+   HEAD (no construct)     1.69
+   autoEm 1.15            93.31   median drift 38.40 pt, max 142.08
+   autoEm 1.30            67.05   median  7.68
+   autoEm 1.45            24.60   median  2.40   <- best of the five
+   autoEm 1.60            63.88   median  4.32
+   autoEm 1.75            95.27   median 55.20
+   ```
+
+   The curve is not monotone: it bottoms out near 1.45 and rises again as the box over-compensates
+   and lines collide. The best constant any run can pick still leaves this document at **24.60
+   against HEAD's 1.69** - fifteen times worse - so a per-face ratio table is not the fix either.
+   The reason is that a Devanagari line box is not one number: the face's ascent/descent and the
+   shaping of each line both move it, and `AUTO_LINE_EM` is a single scalar applied to every line of
+   every document.
+4. **The 12 Dec "flow-only costs LO nothing" was measured on 23 documents.** Every one of those 23
    is in this 244, and the claim holds on 22 of them. The corpus is where it fails: 41 documents,
    not 1.
 
@@ -90,9 +108,10 @@ Three measurements confirm the attribution rather than the code reading:
   already rewrites the one page the engine's model says overflows, and the 13 Dec measurement of
   that route (`FINDINGS/THE-ABANDON-TEST-COMPARES-TWO-DIFFERENTLY-BIASED-SUMS-13DEC-fixer.md`) is
   that it clears the condition and costs the LibreOffice leg on the document it fires on. A
-  page-scoped construct that is free on the LO leg needs the FACE's own ratio, which the engine
-  does not have: `GOOGLE_LINE_EM` is one number for Google, `LINE_FACTOR` is one number for
-  LibreOffice, and the corpus has at least four faces in the top twelve rows above.
+  page-scoped construct that is free on the LO leg needs the FACE's own line height per line, which
+  the engine does not have and cannot approximate with one scalar: measured above, the best of five
+  constants leaves the worst document fifteen times worse than HEAD. The construct itself is the
+  thing that has to change, not its constant.
 * **The 15 Google refusals stand.** Google was NOT measured on this arm - the LibreOffice leg
   refused it before the Drive round trips, and a Google number taken on a build that fails the
   first gate would be a number nobody can use.
