@@ -1,9 +1,6 @@
-# Fixer report - 2026-12-14 21:51
-
-```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 21:51 → running IST · 47 min**
+**14 Dec 2026 · slot 22:57 → running IST · 0 min**
 
 
 ## Clean count
@@ -25,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 12.1 h ago vs nothing re-measures it on a schedule; restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (59 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 12.4 h ago vs nothing re-measures it on a schedule; restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (60 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -38,17 +35,11 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 22:30 | **reverted** | None/None | arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13 |
-| 22:30 | **reverted** | None/None | arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13 |
-| 22:30 | **reverted** | None/None | arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13 |
-| 22:30 | **reverted** | None/None | arm 2 - -Dp2w.lineRule=auto at corpus scale: this document's bytes DID change (14 of 15 refusals reached) but LibreOffice share5 rose on 4 of 6 probes and a clean document went 0.72 -> 1.13, so the ar |
-| 22:39 | **reverted** | None/None | the auto path's constant is the charge: at HEAD (-Dp2w.autoEm=1.15) LibreOffice renders 2 pages for this 1-page source; swept on the same docx with soffice, 1.20 / 1.25 / 1.30 / 1.35 all render 1 page |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Two arms were built and measured on both legs, and both were refuted by numbers rather than by
 > argument. Neither refusal count moved (15 Google, 6 LibreOffice) because neither arm could close a
@@ -102,7 +93,7 @@
 
 | | |
 |:--|:--|
-| Measured | **12.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -111,21 +102,17 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-03` | spec the cellWrapLines row-height patch, with risks  | 22:33 | - | - |
-| `pageA-04` | per-face line height: LO lays 1.15-1.56 em by face,  | 22:37 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:51 → running · 47 min |
+| Slot window | 22:57 → running · 0 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 83 |
-| Longest silence | **20.3 min** — from 22:09:53, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **37 min of 47 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 11 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -133,9 +120,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **15 min** | `########` |
-| build - compiling the engine | **10 min** | `#####` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `######################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -154,52 +139,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
-
-## Patches in hand, and what landed
-
-| patch | in hand | landed |
-|---|---|---|
-| `PATCHES/CELLWRAP-ROW-LINES-14DEC.patch` + `PATCHES/CELLWRAP-CP-STACK-14DEC.patch` | yes - built, 244 converted, measured on both legs | **no** - refuted, saved with its numbers |
-| `-Dp2w.lineRule=auto` (an engine flag, no patch) | measured at corpus scale | **no** - 4 of 6 probes worse on the LO leg, a clean document made dirty |
-| `corpus-convert.py` warm-cache validation | yes | **yes** - `dfeec748b` |
-| `pending.py` + `skip.py` LibreOffice page-count rows | yes | **yes** - `b80003e0c` |
-
-**Arm 1, the arm the last slot named** - `cellWrapLines` wired into the row model (string-cell and
-cp-stack branches). Documents whose `word/document.xml` changed, against a HEAD build from the same
-driver in the same session:
-
-| gate (`-Dp2w.wrapgate`) | changed | refusals touched |
-|---|---:|---:|
-| 3.0 (HEAD default) | **0 of 244** | 0 of 15 |
-| 1.0 | 12 of 244 | 0 of 15 |
-| 0.5 | 33 of 244 | 1 of 15 |
-| 0.001 | 33 of 244 | 1 of 15 |
-
-Inert at HEAD's gate because the cell's own measured extent can never exceed the cell's width, so
-`textW > avail * 3.0` cannot open. Invisible to LibreOffice - 0.17, 0.03, 5.04, 28.83 unchanged to
-the digit on four changed documents.
-
-**Arm 2** - `-Dp2w.lineRule=auto`: 181 of 244 changed, 14 of 15 refusals touched, and LibreOffice
-share@5 rose on 4 of 6 probes (300_prescription_rx 4.76 -> 6.54, eq-matrix-05 23.87 -> 32.62,
-mobile-bill 29.56 -> 44.44, table-with-no-header-row 0.72 -> 1.13 - a clean document made dirty).
-
-**Arm 3, on the second renderer** - the three Google-clean LibreOffice refusals had no row in
-`pending.py` at all, because every row is built from the Google store. Re-measured locally with
-`soffice`: `78_mixed_english_devanagari_line` 2 pages for 1, `legal-indian-court-03` 3 for 2,
-`script-tamil-01` 2 for 1. On the first, the charge is swept and named: its 31 paragraphs are
-`w:line="240" w:lineRule="auto"`, so LO lays its own face line height while the writer charged
-`AUTO_LINE_EM = 1.15` - the same docx renders **1 page at 1.20 / 1.25 / 1.30 / 1.35** and 2 at 1.15.
-Not landed: 185 of 244 documents already carry auto paragraphs and LO's own ratio runs 1.13 to 1.56
-by face, so one constant is a corpus fit, not a rule.
-
-**The next arm this run names** - the line height is a property of the face, and both renderers
-disagree about the same name (LO lays Arial at 1.1499, Google at 0.9583, 1.9 pt per line apart), so
-the table must be scored Google-first. Full write-ups:
-`FINDINGS/CELLWRAP-INERT-AND-THE-LINE-HEIGHT-IS-PER-FACE-14DEC-agent.md` and
-`FINDINGS/LINE-HEIGHT-IS-PER-FACE-AND-NEITHER-RENDERER-AGREES-14DEC-agent.md`.

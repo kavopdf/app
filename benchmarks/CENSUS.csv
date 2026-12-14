@@ -7,7 +7,7 @@ itr-computation-with-slab-table,content-missing-partly-replaced,80.81,36.48,1,1,
 script-tamil-01,content-missing-partly-replaced,75.64,45.12,1,1,944,892,0,0,21,1,20,0,0,none-identified,0.0,56.2,5.0,17.0
 77_arabic_rtl_document,content-missing-partly-replaced,73.7,42.72,1,1,681,647,0,0,16,1,25,0,0,none-identified,0.5,32.2,20.0,1.0
 eq-mixed-06,content-missing-partly-replaced,70.67,47.04,1,1,826,829,0,0,12,0,0,0,0,none-identified,-1.9,9.6,4.0,15.0
-product-catalogue-code-left-price-right,content-partly-lost-and-displaced,70.44,219.36,1,1,2238,2234,0,0,21,1,2,0,0,none-identified,0.0,-8.2,7.0,20.0
+product-catalogue-code-left-price-right,content-partly-lost-and-displaced,70.44,219.36,1,1,2238,2234,0,0,21,1,2,0,0,none-identified,0.0,0.0,0.0,0.0
 Prakashan_Print_Fidelity_Handbook,content-missing-partly-replaced,68.53,276.48,9,10,23231,10999,300,33,1280,13,316,0,300,images-mostly-missing,51.3,-58.8,0.0,19.0
 78_mixed_english_devanagari_line,content-missing-partly-replaced,68.11,79.2,1,1,814,755,0,0,0,0,0,0,0,none-identified,0.0,89.8,6.0,20.0
 312_affidavit_stamp_paper,content-partly-lost-and-displaced,64.13,49.92,1,1,1387,1297,0,0,4,0,0,0,0,none-identified,0.0,19.7,25.0,1.0
@@ -15,7 +15,7 @@ legal-pleading-us-02,content-missing-partly-replaced,64.03,55.2,1,2,1758,1571,0,
 table-of-contents-dot-leaders,content-partly-lost-and-displaced,63.93,80.64,1,1,3358,3215,0,0,2,0,0,0,0,none-identified,3.4,0.0,0.0,12.0
 12_stamp_across_page_break,content-present-wholly-displaced,62.76,7.68,2,2,2861,2856,0,0,10,0,0,0,0,none-identified,0.0,1.5,53.0,0.0
 eq-display-02,content-missing-partly-replaced,59.82,71.04,1,1,809,802,0,0,6,1,12,0,0,none-identified,-0.5,1.4,1.0,15.0
-350_question_paper,content-partly-lost-and-displaced,58.96,81.12,1,1,3090,3054,0,0,1,0,0,0,0,none-identified,0.0,-10.6,2.0,9.0
+350_question_paper,content-partly-lost-and-displaced,58.96,81.12,1,1,3090,3054,0,0,1,0,0,0,0,none-identified,0.0,0.0,0.0,0.0
 eq-integral-04,content-missing-partly-replaced,58.77,65.76,1,1,688,667,0,0,7,0,0,0,0,none-identified,4.8,-1.4,1.0,16.0
 39_small_caps_letter_spacing,content-present-wholly-displaced,57.37,11.52,1,1,1281,1183,0,0,2,1,2,0,0,none-identified,0.0,5.3,33.0,0.0
 eq-fraction-03,content-missing-partly-replaced,57.1,64.8,1,1,824,787,0,0,25,1,9,0,0,none-identified,1.4,0.0,1.0,23.0
@@ -27,7 +27,7 @@ checkbox-mixed-07,content-missing-partly-replaced,50.91,34.08,1,1,755,742,0,0,18
 boq-horizontal-rules-only,content-partly-lost-and-displaced,49.69,49.44,1,1,2289,2326,0,0,33,0,0,0,0,rules-not-tables,0.0,0.0,0.0,6.0
 bank-statement-horizontal-rules-only,content-partly-lost-and-displaced,47.74,24.96,1,1,2903,2918,0,0,39,0,0,0,0,rules-not-tables,0.0,0.0,0.0,0.0
 academic-paper-ieee-2col-abstract,content-partly-lost-and-displaced,47.63,71.04,2,2,6480,3410,0,0,14,1,24,0,0,text-missing,0.0,-3.0,2.0,4.0
-journal-2col-with-footnotes,content-present-wholly-displaced,45.94,82.08,1,1,4346,4311,0,0,2,0,0,0,0,none-identified,0.0,-10.1,11.0,8.0
+journal-2col-with-footnotes,content-present-wholly-displaced,45.94,82.08,1,1,4346,4308,0,0,2,0,0,0,0,none-identified,0.0,0.0,0.0,0.0
 legal-pleading-us-01,content-partly-lost-and-displaced,44.1,52.32,1,2,3303,3281,0,0,8,2,4,0,0,none-identified,0.0,22.4,35.0,7.0
 delivery-challan,content-partly-lost-and-displaced,43.86,16.32,1,1,1432,1256,0,0,26,1,56,0,0,none-identified,,,,
 one-page-rotated-180-degrees,content-present-partly-displaced,43.32,60.48,2,2,1951,1923,0,0,42,2,59,0,0,none-identified,,,,
