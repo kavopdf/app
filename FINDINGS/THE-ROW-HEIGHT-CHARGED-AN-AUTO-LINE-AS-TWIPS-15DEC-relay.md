@@ -98,3 +98,15 @@ reader asks.
 The slot was recovered from a dead claim: the previous holder claimed at 20:27Z, beat once at 20:35:55Z
 and never again — 45 minutes of silence with no commit. The relay waited for the beacon window rather
 than stealing a live slot, then claimed.
+
+---
+
+## Cross-reference: why the newspaper still does not fit after the correction
+
+`tools/p2w-bench/FINDINGS/SURPLUS-SHEET-CENSUS-THE-NEWSPAPER-ROW-IS-11667-TWIPS-AND-CANNOT-SPLIT-15DEC-subagent.md`
+§4 names the mechanism on this document independently and reaches the same conclusion from the other
+side: the row is `w:cantSplit` with a fixed `w:trHeight`, the page has 22.09 pt of slack below the
+lowest ink, and the surplus sheet carries the running footer. The arm removes 59.55 pt from that row
+(583.35 -> 538.80 pt) and it is still taller than the space left above the footer, which is why the
+Google page count does not move. **A row-height correction cannot close this document; the row has to
+stop being taller than the band it describes, and the band is 353.60 pt against a 538.80 pt row.**
