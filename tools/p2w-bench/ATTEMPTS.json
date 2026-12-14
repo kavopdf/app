@@ -240,7 +240,7 @@
     "completed": null,
     "moved": 0,
     "outcome": "reverted",
-    "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:4",
+    "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse, 17 of those refused that were not, 1 cleared; LO 6->2 from the 09:4",
     "total": 15
    }
   ],
