@@ -6,8 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 12 Dec 18:15 | fixer | build-engine | started |
-| 12 Dec 18:17 | fixer | build-engine | started |
 | 12 Dec 18:17 | fixer | build-engine | started |
 | 12 Dec 18:17 | fixer | build-engine | engine built in 7s |
 | 12 Dec 18:25 | fixer | build-engine | started |
@@ -406,3 +404,5 @@
 | 14 Dec 11:42 | fixer | attempt | page-count:363_warranty_card -> reverted (2/244 moved) |
 | 14 Dec 11:46 | fixer | attempt | 00_page_count -> reverted (0/244 moved) |
 | 14 Dec 11:46 | fixer | attempt | 00_page_count -> reverted (0/244 moved) |
+| 14 Dec 12:04 | fixer | build-engine | started |
+| 14 Dec 12:04 | fixer | build-engine | engine built in 7s |
