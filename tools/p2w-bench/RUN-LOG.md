@@ -1,4 +1,3 @@
-| 11 Dec 23:36 | fixer | attempt page-count:320_balance_sheet_statutory -> reverted |
 | 11 Dec 23:37 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 11 Dec 23:39 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 11 Dec 23:42 | fixer | attempt page-count:320_balance_sheet_statutory -> reverted |
@@ -198,3 +197,5 @@
 | 14 Dec 20:09 | fixer | slot FORCED released - no reason given |
 | 14 Dec 20:16 | fixer | slot claimed - fixer running |
 | 14 Dec 21:51 | fixer | slot claimed - fixer running |
+| 14 Dec 23:18 | fixer | slot FORCED released - no reason given |
+| 14 Dec 23:18 | fixer | slot claimed - fixer running |
