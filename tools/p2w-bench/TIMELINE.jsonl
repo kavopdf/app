@@ -19841,3 +19841,4 @@
 {"t": 1797265734.3945103, "ist": "21:58:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797265742.4952972, "ist": "21:59:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797266012.4748976, "ist": "22:03:32", "ev": "beat", "d": "Stage A: wiring cellWrapLines into the row model (patch 1 of 2), building"}
+{"t": 1797266029.127434, "ist": "22:03:49", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
