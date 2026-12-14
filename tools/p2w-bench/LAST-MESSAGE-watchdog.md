@@ -1,6 +1,6 @@
 # P2W Watchdog - Run Report
 
-**14 Dec 2026 · 03:04 IST**
+**14 Dec 2026 · 12:10 IST**
 
 > **1 stage(s) stopped: txt**
 
@@ -9,36 +9,71 @@
 
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 14.5 h |
-| matrix | done | 244 of 244 | 20.4 h |
-| classify | superseded |  | 13.6 h |
-| fix | moving | 2 attempt(s) in 3 h | 1.9 h |
-| txt | **stopped** | 233 clean, 11 failing | 19.7 h |
+| measure-google | done | 244 of 244 | 2.0 h |
+| matrix | done | 244 of 244 | 2.0 h |
+| classify | superseded |  | 1.4 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.4 h |
+| txt | **stopped** | 233 clean, 11 failing | 28.8 h |
 
 ## Trend
 
-| | 2026-12-12 | 2026-12-13 | |
+| | 2026-12-13 | 2026-12-14 | |
 |:--|--:|--:|:--|
 | Google clean | 13 | **13** | no change |
-| Google measured | 224 | **228** | +4 |
-| .docx open | 157 | **158** | +1 |
+| Google measured | 228 | **229** | +1 |
+| .docx open | 158 | **158** | no change |
 | .txt failing | 11 | **11** | no change |
 
-## What this pass did
+## Round
 
-* Read health.py, progress.py, round.py --phase and status.py, and trusted none of the reports over the files they read.
-* The fixer slot was held by a run that had claimed it and then gone silent for longer than the stale window: status.py read LIKELY DEAD, health.py read fix as stopped. round.py --release-fixer refused - the run had 2 attempt(s) and the gate wants 3 - so I ran round.py --release-fixer --force. It printed "fixer released (forced)", closed the dead run into RUN-HISTORY.json and cleared the claim. After it, status.py reads IDLE and health.py reads fix as moving.
-* I did not claim the fixer slot, did not touch the engine, and did not edit a past row of PROGRESS.md.
-* Today's trend row already existed and agrees with the live tables, so progress.py appended nothing.
+The phase is fix, round 1 of 3. The .docx half is the product and it is moving; the .txt half is not.
 
-## The two things that are actually wrong
+## What is stopped, and what I decided
 
-**1. This watchdog has no cron tool.** A paused or zombie cron cannot be moved by automation from here. The call I would have made, with the id read from HEALTH-BRIEF's table and never from memory: cron(action="list"), then cron(action="runs", cron_id=the fixer cron) to confirm ended_at null, then cron(action="delete", cron_id=same) and cron(action="create", name=same, schedule=same, prompt=same), with the new id written back into HEALTH-BRIEF's table and this prompt. That is a missing tool, not a decision a person has to make. The relay cron exists precisely so a wedged fixer run does not stop the work, and this pass is the case it was built for - the relay did not take the slot either.
+health.py names one stage: txt, 233 clean, 11 failing, age 28.8 h against a 12 h threshold. The fixer is
+moving, not stopped.
 
-**2. txt is stopped and the .txt column is flat.** 233 clean, 11 failing, age 19.7 h, and 11 failing is the same as the previous row while the fixer spends attempts. It is under the twenty-four hour line, so this pass records it and does not decide it. At the next pass it becomes a STEP 5 decision on the evidence: park the class, name the wrong approach, or fix the instrument - recorded in BLOCKERS.md, not left for a person.
+**The 09:03 diagnosis is overturned by its own test.** That pass called the .txt stall a gverify feeder
+that was not firing, and set one test: a gverify commit newer than the last real pass that carries a
+measurement. It fired today. All 244 documents were restamped on the current engine and the verdict came
+back 233 clean with no verdict changed. The fingerprint that restamp names is exactly what the live tree
+reports for the .txt instrument, so the 11 is a fresh measurement about this engine. The instrument is
+not lying about the count.
 
-## Verdict
+**The age column is not the last measurement.** health.py dates the txt row from the commit on
+RANKING-TXT.csv. A restamp that changes no verdict rewrites no row, so the file keeps its older commit
+and the row reads 28.8 h while the corpus was re-scored today. The count is sound; the age is a file's,
+not a measurement's. Recorded in BLOCKERS.md, not edited.
 
-Four of five stages are not stopped. The fix stage was stopped by a claim with no holder and is moving again after the forced release. The .txt stage is stopped and flat, and that is the one that says whether the last two months bought anything.
+**The real stop is the picker, and it is a short-circuit.** classpick.py refuses every call with PENDING
+FIRST, and that refusal returns before the rotation arithmetic runs, so the counter that gives the .txt
+half every fourth slot never increments and the next half never becomes txt. The rotation file carries no
+such counter and still reads docx. The pending queue is .docx rows only and does not contain one of the
+11 failing .txt documents, and it never empties. So the .txt half has had no slot at all, while its class
+has sat unchanged.
 
-Both blockers, the exact call I could not make, and the test that would overturn my reading of the fixer are in tools/p2w-bench/BLOCKERS.md.
+**My decision, on that evidence.** Not unwinnable: the 11 fail ordinary extraction checks with a working
+scorer. Not an instrument lying about the count. The approach is wrong - the .txt half is starved, not
+stuck, and waiting moves it never. The replacement is to move that gate below the rotation arithmetic so
+the fourth-slot turn actually fires, or to emit the 11 failing .txt documents as pending rows so the
+fixer's own queue reaches them. I did not edit classpick.py or pending.py: a fixer holds the slot right
+now, and a tool change pushed under a live run is the worse risk. What would overturn this: a picker call
+that prints a .txt class, or a .txt attempt recorded after the last one on record.
+
+## What I could not do, and what I did not do
+
+**This run has no cron tool.** There is no cron operation in the tool list, and a search for one returned
+no cron service. So no cron was inspected, paused, resumed, deleted or recreated, and no id changed. The
+exact calls I would have made for the gverify cron, with its id read from the health brief's table, are
+written into BLOCKERS.md. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation - that is a missing tool, not a decision waiting on a person.
+
+**No slot was force-released.** The fixer's claim and beacon are both inside its stale window, and
+round.py --status shows a live run with attempts against it. A claim inside its window is not a dead run.
+
+**Reopen refused, correctly.** round.py --reopen said the phase is fix, not done, so there is nothing to
+reopen.
+
+**Nothing forbidden was touched.** No engine file, no scoring script, no past row of PROGRESS.md. Today's
+row was rewritten by progress.py --amend, which is the tool that owns it, because the committed row
+carried a stale Google count; it names what the row used to say.

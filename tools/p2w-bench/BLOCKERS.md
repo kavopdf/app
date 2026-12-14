@@ -4763,3 +4763,79 @@ re-argued.
 not done. No force-release: `status.py` reads WORKING, beacon one minute old, claim one minute old, and
 the brief's 03 Dec rule forbids releasing on age. No engine file was touched. No past row of PROGRESS.md
 was edited.
+
+## 14 Dec 12:10 IST (watchdog, every 3 h) - the .txt half is starved by a gate, and the 09:03 diagnosis is overturned
+
+**This run has no `cron` tool.** Checked the declared tool list first: no cron operation in it, and one
+`tool_search` for one returned no cron service. So STEP 3 and STEP 4 A/B cannot run here. A missing tool
+is not a decision waiting on a person, and it is recorded below with the exact calls.
+
+**What is stopped.** `health.py` names one stage: `txt`, 233 clean, 11 failing, age 28.8 h against the
+12 h threshold. `fix` is moving - 5 attempts in 3 h, age 0.4 h. `measure-google` and `matrix` are done,
+`classify` is superseded.
+
+**The 09:03 diagnosis is overturned by its own overturn test.** That pass said the .txt stall was the
+gverify feeder not firing, and set one test: a gverify commit newer than `81d6a88ea` that carries a
+measurement. It fired. `4c9c310b8` restamped all 244 documents on the current engine and its verdict is
+233 clean with no verdict changed; `17ce756b9` wrote STATE-TXT.json from it. The fingerprint in that
+state, `d4a98ed8996f9fa1`, is exactly what `regress.engine_fingerprint("txt")` reads on this tree. So the
+11 is a fresh measurement about the engine this tree carries. The instrument is not lying about the
+count, and the .txt stall is not a feeder problem any more.
+
+**The age column measures a file, not the last measurement.** `health.py` takes the `txt` age from the
+commit time of `RANKING-TXT.csv`. A restamp that changes no verdict rewrites no row, so the CSV keeps its
+13 Dec commit and the row reads 28.8 h while the corpus was re-scored today. `health.py`'s own
+`current: true` is the honest half of that reading. Recorded, not edited - the count is sound and the
+age is not the last measurement.
+
+**The real stop is the picker, and it is a short-circuit.** `classpick.py` refuses every call with
+PENDING FIRST (55 items to close, 0 more needing a decision). That refusal returns before the rotation
+arithmetic runs, so `docx_since_txt` is never incremented and `next` never becomes `txt`. Evidence:
+ROTATION.json carries no `docx_since_txt` key at all and still reads `"next": "docx"`, with the .txt
+class stuck at `t07_symbol_counts` since 2026-12-06 11:33. The pending queue is entirely .docx rows -
+`pending.py` prints 259 rows and not one of the 11 failing .txt documents is among them. The
+every-fourth-slot .txt turn that classpick.py's own comment describes can therefore never fire while any
+.docx row is pending, and .docx rows are never zero (117 regression rows alone). The newest .txt attempt
+on record is `t16_columns` at 2026-12-07 08:47; .docx attempts ran today at 06:16 and 06:17. The .txt
+half has had no slot for seven days while its class sat unchanged.
+
+**STEP 5 decision (mine, on that evidence).** It is not the class being unwinnable - the 11 fail ordinary
+extraction checks with a working scorer (`t01_word_accuracy` 6 documents, `t07_symbol_counts` 6,
+`t12_word_invention` 3, `t06_encoding` 2, `t09_page_furniture` 2, plus `t03_symbols` and
+`t08_line_order` at one each). It is not the instrument lying about the count. It is the approach: the
+.txt half is given a turn by a counter that a gate short-circuits, so it is starved rather than stuck,
+and no amount of waiting moves it. Replacement, in either form: move the PENDING FIRST gate below the
+rotation arithmetic so `docx_since_txt` increments and every fourth slot yields a .txt class even while
+.docx rows are pending; or emit the 11 failing .txt documents as rows in `pending.py`, which puts them in
+the queue the fixer actually reads. I did not edit `classpick.py` or `pending.py`: a fixer holds the slot
+right now (claim and beacon 11 min old), and a tool change pushed under a live run is a worse risk than a
+recorded decision. What would overturn it: a `classpick.py` call that prints a .txt class, or a .txt
+attempt recorded after 2026-12-07 08:47.
+
+**Slot: not released.** `status.py` reads the claim 11 min old and a beacon 11 min old against the
+fixer's 45 min window, and `round.py --status` shows a live run 68 min in with 3 attempts, none kept.
+A claim inside its window is not a dead run; `--release-fixer --force` here would force-release live
+work, which is the exact failure the 03 Dec rule was written against.
+
+**Reopen.** `round.py --reopen` refused: the phase is `fix`, not done, so there is nothing to reopen.
+
+**The cron calls this run would have made, and could not.** Ids read from HEALTH-BRIEF's table, not from
+memory.
+
+    cron(action="list")
+    cron(action="runs",   cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20
+    cron(action="pause",  cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+    cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+
+and only if `runs` showed the newest run `running` with `ended_at` null and started over an hour ago,
+`cron(action="delete", ...)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`,
+with the new id written back into HEALTH-BRIEF's table and into this prompt. None of it was executed, so
+nothing was recreated and no id changed. **This watchdog has no cron tool, so a paused or zombie cron
+cannot be moved by automation.**
+
+**Trend, and no past row touched.** Today's row against 13 Dec: .docx open 158 -> 158, .txt failing
+11 -> 11, Google measured 228 -> 229, Google clean 13 -> 13. `progress.py` warned that today's committed
+row carried a stale Google count, so it was rewritten with `progress.py --amend`, which rewrites TODAY's
+row from the live tables and names what it used to say; no past row was edited. The .txt column is
+unchanged across both rows, with the fixer's 5 attempts in 3 h beside it - the attempts are .docx
+page-count work and cannot move a .txt number.
