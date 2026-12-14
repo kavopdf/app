@@ -6,11 +6,9 @@
     "agents": [],
     "agents_for_claim": 1797211731.3517122
   },
-  "fixer_doing": "read ownership+brief+findings, verified regress.py refused-class blind spot in code, now reading judgedSlackTw",
-  "fixer_doing_since": 1797212150.2404988,
   "fixer_engine_at_claim": "cb833d054",
   "fixer_last_beat": 1797212150.240499,
-  "fixer_started": 1797213138.550353,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
