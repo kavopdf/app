@@ -2839,7 +2839,7 @@
   "state": "open"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -2850,9 +2850,30 @@
     "at": "2026-12-12 03:23",
     "outcome": "reverted",
     "reason": "13 -> 19 pages under auto and under autoflow, unchanged at autoEm=1.28. Refuted with a measured before/after page count from a real Google export."
+   },
+   {
+    "at": "2026-12-14 19:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page: Google 13 -> 11 pages for a 10-page source (two sheets back, still refused), 27/47.",
+    "total": null
    }
   ],
+  "last": null,
   "last_attempt": "2026-12-11T21:53Z",
+  "last_engine": "9414a54dd",
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "cell box on a rewritten page: Google 13 -> 11 pages for a 10-page source (two sheets back, still refused), 27/47.",
+  "reasons": [
+   "cell box on a rewritten page: Google 13 -> 11 pages for a 10-page source (two sheets back, still refused), 27/47."
+  ],
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {
