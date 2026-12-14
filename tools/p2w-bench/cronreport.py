@@ -405,11 +405,22 @@ def baseline():
 
         One definition, read from the gate itself, so the report and the gate can never disagree again.
         """
+        # THE GATE TALKS ON STDOUT, AND THIS REPORT IS THAT STDOUT.
+        #
+        # regress.docx_regressions() narrates its own evidence ("docx bytes : ...", "google-leg :
+        # ...") and this function is called twice per report, so the generated markdown began with
+        # four to six lines of gate chatter above the title. Measured 11 Dec: the previous run
+        # fixed it by deleting the lines from LAST-MESSAGE-baseline.md by hand, and 14 Dec the
+        # lines were back because a hand edit is not a fix. Capture them here instead: the count is
+        # the only thing this report wants, and the narration stays where it belongs, in the gate's
+        # own run. Nothing is hidden - regress.py --check still prints every line of it.
         try:
-            import sys as _s
+            import sys as _s, io, contextlib
             _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-            import regress as _rg
-            got, _why = _rg.docx_regressions()
+            _sink = io.StringIO()
+            with contextlib.redirect_stdout(_sink), contextlib.redirect_stderr(_sink):
+                import regress as _rg
+                got, _why = _rg.docx_regressions()
             return len(got or [])
         except Exception:
             return 0
