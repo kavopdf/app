@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 10:59 → running IST · 48 min**
+**14 Dec 2026 · slot 10:59 → 11:48 IST · 49 min**
 
 
 ## Clean count
@@ -52,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -251,12 +253,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 10:59 → running · 48 min |
+| Slot window | 10:59 → 11:48 · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 41 |
+| Tool beats | 46 |
 | Longest silence | **23.8 min** — from 11:18:35, after `rendering 244 docx through Drive on the guard-pinned build (chunk 1 of` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **44 min of 48 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **44 min of 49 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -264,7 +266,7 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
 | fix - diagnose and change the engine | **23 min** | `###########` |
 | measure or build - a conversion, screen or compile writes no beacon | **15 min** | `#######` |
 | record - attempt, handoff, class rows | **2 min** | `#` |
