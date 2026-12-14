@@ -6,11 +6,9 @@
     "agents": [],
     "agents_for_claim": 1797283307.288779
   },
-  "fixer_doing": "relay: 244 uploaded to Drive, exporting and scoring the Google leg",
-  "fixer_doing_since": 1797284708.7358224,
   "fixer_engine_at_claim": "474c56497",
   "fixer_last_beat": 1797284708.735823,
-  "fixer_started": 1797286393.5216162,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
