@@ -3,7 +3,22 @@
   "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "11:44",
+        "claim": 1797226178.1017568,
+        "result": "11 one-page refusals render 2 pages because the writer's page budget is the paper height minus 2 twips and its height model is not the renderer's; Google lays the same XML 1.18x-2.09x taller. Section page box is exact, zero margins, trailing paragraph refuted.",
+        "role": "Explore",
+        "title": "2-vs-1 overflow cause"
+      },
+      {
+        "at": "11:44",
+        "claim": 1797226178.1017568,
+        "result": "126 history rows on the class: 113 reverted, 10 lead, 3 kept. 25 approaches already disproven with their numbers. Levers and 10 unmeasured gaps tabulated.",
+        "role": "Explore",
+        "title": "page-count attempt inventory"
+      }
+    ],
     "agents_for_claim": 1797226178.1017568
   },
   "fixer_doing": "rendering 244 docx through Drive on the guard-pinned build (chunk 1 of 7)",
