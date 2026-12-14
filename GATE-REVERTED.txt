@@ -1,35 +1,48 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: ee562e4cf beacon: fixer beat at 14:44
-date:   2026-12-14T09:14Z
+commit: 3088abebb beacon: fixer beat at 18:01
+date:   2026-12-14T12:31Z
 
-  engine fingerprint : 7cd4761f9779553c
+  engine fingerprint : e6be9bf51ed2c4ab
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on ee5a5b45773ee07f, the tree is 0628dec3da072d6a
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 0628dec3da072d6a - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is ee5a5b45773ee07f - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.1 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
+  google-leg : all 244 results carry the engine in the tree
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
-  docx: no document got worse, and no new one joined the debt
-  docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
-        baseline - frozen, not forgiven: the table may pay that debt down,
-        never up, and the freeze does not move when the table does
+  docx: 18 REGRESSION(S)
+    form16-part-b                                3.74 -> 25.47   share@5 up 3.74 -> 25.47 vs the last commit
+    gst-invoice-with-qr-code                     9.99 -> 10.54   share@5 up 9.99 -> 10.54 vs the last commit
+    315_gazette_notification                     4.23 -> 4.55   share@5 up 4.23 -> 4.55 vs the last commit
+    353_admit_card                               1.22 -> 1.34   share@5 up 1.22 -> 1.34 vs the last commit
+    journal-2col-with-footnotes                  45.94 -> 47.79   share@5 up 45.94 -> 47.79 vs the last commit
+    marksheet-subject-left-marks-right           30.59 -> 38.60   share@5 up 30.59 -> 38.60 vs the last commit
+    admission-form-labels-left-boxes-right       20.96 -> 21.16   share@5 up 20.96 -> 21.16 vs the last commit
+    77_arabic_rtl_document                       73.70 -> 78.47   share@5 up 73.70 -> 78.47 vs the last commit
+    55_sidebar_box_beside_body                   27.54 -> 38.49   share@5 up 27.54 -> 38.49 vs the last commit
+    343_air_waybill                              5.95 -> 8.70   share@5 up 5.95 -> 8.70 vs the last commit
   txt : no document worse than baseline
   debt ratchet: 161 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
   debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
-  debt ratchet: 2 movement(s), every one justified in this commit - allowed
+  debt ratchet: 17 document(s) move the debt and are NOT justified in this commit
+    30_mixed_font_sizes_one_baseline_txtpos  DEEPENED 7.13 -> 20.75
+    315_gazette_notification                 DEEPENED 4.23 -> 4.55
+    332_bom_on_drawing                       DEEPENED 10.67 -> 11.44
+    343_air_waybill                          DEEPENED 5.95 -> 8.70
+    350_question_paper                       DEEPENED 58.96 -> 62.64
+    353_admit_card                           DEEPENED 1.22 -> 1.34
+    406_passport_mrz_page                    DEEPENED 8.30 -> 13.09
+    46_chart_coloured_labels_body_text       DEEPENED 7.30 -> 43.29
+    55_sidebar_box_beside_body               DEEPENED 27.54 -> 38.49
+    77_arabic_rtl_document                   DEEPENED 73.70 -> 78.47
+    admission-form-labels-left-boxes-right   DEEPENED 20.96 -> 21.16
+    brochure-3col-with-sidebar-box           DEEPENED 21.73 -> 31.15
+    ... and 5 more
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
 
-  325_demat_holdings_statement: w:before-any 81 now, the mark has 80 for this document
-  326_itr_computation: w:before-any 70 now, the mark has 69 for this document
-  333_datasheet_spec_tables: w:before-any 140 now, the mark has 139 for this document
-  381_incident_report_timeline: w:before-any 63 now, the mark has 62 for this document
-  403_crossword_puzzle: w:before-any 28 now, the mark has 27 for this document
-  bank-statement-horizontal-rules-only: w:before-any 57 now, the mark has 56 for this document
+  google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
