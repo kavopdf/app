@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "03:18",
-   "text": "agent deployed: page-count / B - is the proposed guard patch sound - accumulator complete, arithmetic identical t"
-  },
-  {
    "at": "06:05",
    "text": "attempt 30 on 00_page_count -> reverted (0/20 moved)"
   },
@@ -612,6 +608,10 @@
   {
    "at": "11:42",
    "text": "attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)"
+  },
+  {
+   "at": "11:46",
+   "text": "attempt 50 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
