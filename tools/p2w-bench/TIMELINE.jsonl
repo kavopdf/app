@@ -19847,3 +19847,19 @@
 {"t": 1797266069.7277503, "ist": "22:04:29", "ev": "beat", "d": "corpus-slice: 10 of 201 converted"}
 {"t": 1797266072.5851464, "ist": "22:04:32", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
 {"t": 1797266079.8982747, "ist": "22:04:39", "ev": "beat", "d": "corpus-slice: 20 of 201 converted"}
+{"t": 1797267610.2877204, "ist": "22:30:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267613.4433172, "ist": "22:30:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267618.453413, "ist": "22:30:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267625.09935, "ist": "22:30:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267628.2357965, "ist": "22:30:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267631.3623106, "ist": "22:30:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267634.4525983, "ist": "22:30:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267637.5551097, "ist": "22:30:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267640.633933, "ist": "22:30:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267707.6578703, "ist": "22:31:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797267721.9548461, "ist": "22:32:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797267725.8918052, "ist": "22:32:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797267727.8475688, "ist": "22:32:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797267731.8015804, "ist": "22:32:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797267760.812202, "ist": "22:32:40", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797267764.7453604, "ist": "22:32:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
