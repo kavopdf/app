@@ -323,6 +323,34 @@ def have_docx():
         return 0
 
 
+def have_valid_docx():
+    """How many .docx on disk are a DOCUMENT, not a corpse a killed worker left behind.
+
+    THE WARM TEST COUNTED NAMES. `ensure()` decides the cache is warm on
+    `have_docx() == want`, and `have_docx()` counts files ending in .docx. A call that hits the
+    290 s limit kills the JVM mid-write, so the output name exists at 0 bytes and the cache is
+    declared WARM over a document that was never converted. `_docx_ok()` was written for exactly
+    this - it opens the zip, looks for word/document.xml and checks the .txt half - and the warm
+    test never called it.
+
+    Measured 14 Dec 2026 on the pod's own cache: `corpus-convert.py --status` printed
+
+        .docx cached: 244   state: WARM - a run can gate immediately
+
+    while `341_shipping_manifest.docx` was 0 bytes and `zipfile.ZipFile()` raised BadZipFile on
+    it. Every reader downstream - regress.py, gverify.py, corpus-changed.py - would have taken
+    that name as a converted document. A number printed over a corpse is the defect this whole
+    directory exists to refuse, and it was in the one function that decides whether to measure.
+
+    Cheap enough for the warm path: 244 zip headers, measured at 0.2 s here.
+    """
+    try:
+        names = [f for f in os.listdir(CACHE) if f.endswith(".docx")]
+    except Exception:
+        return 0
+    return len([f for f in names if _docx_ok(os.path.join(CACHE, f))])
+
+
 def convert_one(args):
     """One document. Returns (name, ok, seconds, message). Independent, so it runs in any worker."""
     src, out, cp, java = args
@@ -828,9 +856,16 @@ def ensure(jobs, quiet=False):
     txt_eng = engine_sources("txt") or "unknown"
     if (st.get("engine") == eng and st.get("txt_engine") == txt_eng
             and st.get("documents") == want and have == want):
-        if not quiet:
-            print("  corpus is warm: %d documents, engine %s - nothing to rebuild" % (have, eng))
-        return 0
+        # THE NAMES AGREE, SO NOW ASK THE FILES. A killed worker leaves a 0-byte .docx under the
+        # right name and this test used to call that WARM - see have_valid_docx().
+        good = have_valid_docx()
+        if good == want:
+            if not quiet:
+                print("  corpus is warm: %d documents, engine %s - nothing to rebuild" % (have, eng))
+            return 0
+        print("  rebuilding: %d of %d .docx on disk are not readable documents "
+              "(a killed conversion left them behind)" % (want - good, want))
+        return build(jobs, quiet)
     why = []
     if st.get("engine") != eng:
         why.append("engine is %s, the cache is %s" % (eng, st.get("engine") or "unstamped"))
@@ -841,6 +876,10 @@ def ensure(jobs, quiet=False):
         why.append("the corpus has %d PDFs, the cache says %s" % (want, st.get("documents")))
     if have != want:
         why.append("%d .docx on disk for %d PDFs" % (have, want))
+    else:
+        good = have_valid_docx()
+        if good != want:
+            why.append("%d of %d .docx on disk are not readable documents" % (want - good, want))
     print("  rebuilding: %s" % "; ".join(why))
     return build(jobs, quiet)
 
@@ -851,10 +890,15 @@ def status():
     st = read_stamp()
     have = have_docx()
     print("  corpus PDFs : %d%s" % (want, "" if d else "  (none found)"))
+    good = have_valid_docx()
     print("  .docx cached: %d  in %s" % (have, CACHE))
+    if good != have:
+        print("  readable    : %d of %d  (%d corpse(s) a killed conversion left behind)"
+              % (good, have, have - good))
     print("  engine      : %s" % engine_now())
     print("  stamp       : %s" % (json.dumps(st) if st else "none"))
-    warm = st.get("engine") == engine_now() and st.get("documents") == want and have == want
+    warm = (st.get("engine") == engine_now() and st.get("documents") == want
+            and have == want and good == want)
     print("  state       : %s" % ("WARM - a run can gate immediately" if warm
                                   else "COLD - the next --ensure continues from what is on disk, it does not start over"))
     return 0

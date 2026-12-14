@@ -1,0 +1,142 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -5736,18 +5736,18 @@
+     }
+ 
+     /**
+-     * How many lines the renderer will draw for one paragraph inside a cell.
++     * How many lines the renderer will draw for one line of a cell's text.
+      *
+      * <p>A cell is a fixed rectangle. The page's line was drawn at the page's width, so when the
+      * column pass puts it in a narrower cell the renderer breaks it up and charges one line box
+      * per piece - and the model charges one for the whole paragraph. This is the count that
+      * closes the gap, and it is the same question {@link #wrapsAt} answers for a real table
+-     * (:5266), asked of a paragraph instead of a cell string.
++     * (:8013), asked of a paragraph instead of a cell string.
+      *
+      * <p>TWO THINGS KEEP IT HONEST, and both are measurements rather than guesses.
+      *
+      * <p>The first is the gate. Whether the paragraph wraps at all is not a matter of opinion:
+-     * the page drew the line {@code b.right - b.x} wide and the cell is {@code avail} wide, so a
++     * the page drew the line {@code drawnTw} wide and the cell is {@code avail} wide, so a
+      * line that fits cannot wrap and is left exactly alone. That gate is what keeps this off
+      * the documents whose columns are wide enough - an ungated version of this counted wraps in
+      * every two-column layout and moved five of them.
+@@ -5762,22 +5762,60 @@
+      * <p>The count is the larger of that greedy fill and the plain {@code srcW / avail}, so a
+      * line of few long words - where greedy is at its worst - is still charged what its own
+      * width demands.
+-     */
+-    private static int cellWrapLines(PdfToWord.Box b, Ctx ctx, int indTw, int rightTw) {
+-        if (b == null || b.rotated) return 1;
+-        String text = b.text();
+-        if (text == null) return 1;
+-        float avail = (ctx.cellRightPt - ctx.cellLeftPt)
+-                - indTw / (float) TWIPS_PER_PT - rightTw / (float) TWIPS_PER_PT;
++     *
++     * <p>IT IS LIFTED OFF THE {@code Box}. It was written against a {@link PdfToWord.Box} and
++     * read nothing of it but {@code text()}, {@code rotated}, {@code right}, {@code x} and
++     * {@code size} - and the row-height model that needs the count (the string-cell charge in
++     * the row loop, :9564-9573) has no box in scope, only the assembled cell string, its
++     * {@code w:sz} and the width the cell was given. So the signature is the three numbers that
++     * branch actually holds: the text, the point size, and the available width in TWIPS. The
++     * fourth argument is the measured extent in twips - the analogue of {@code b.right - b.x},
++     * which in the row loop is {@link #cellRTw} - and 0 where the page recorded no extent.
++     *
++     * <p>A cell string may hold EXPLICIT breaks, and the model already charges one line for
++     * each of them. So the count is taken per segment and summed: the whole string is never
++     * measured as one flow, which would divide a five-line cell's text by one line's width and
++     * invent a dozen lines. The measured extent is the widest segment's, so it is passed to the
++     * segments only when the cell has no explicit break at all.
++     *
++     * <p>Rotation has no argument here: the row model's cells are strings, and a rotated box
++     * never reaches this branch (the box form returned 1 for it, and so does an unmeasured
++     * extent).
++     */
++    private static int cellWrapLines(String text, float size, int availTw) {
++        return cellWrapLines(text, size, availTw, 0f);
++    }
++
++    private static int cellWrapLines(String text, float size, int availTw, float drawnTw) {
++        if (text == null || text.isEmpty()) return 1;
++        boolean single = text.indexOf('\n') < 0;
++        int total = 0;
++        int from = 0;
++        for (int i = 0; i <= text.length(); i++) {
++            if (i == text.length() || text.charAt(i) == '\n') {
++                total += wrapLinesOf(text.substring(from, i), size, availTw,
++                        single ? drawnTw : 0f);
++                from = i + 1;
++            }
++        }
++        return Math.max(1, total);
++    }
++
++    /** One segment of a cell's text - no explicit break in it - and the lines it wraps to. */
++    private static int wrapLinesOf(String text, float size, int availTw, float drawnTw) {
++        if (text == null || availTw <= 0) return 1;
++        float avail = availTw / (float) TWIPS_PER_PT;
+         if (avail <= 1f) return 1;
+         int n = 0;
+         for (int i = 0; i < text.length(); i++) if (text.charAt(i) > ' ') n++;
+         if (n <= 0) return 1;
+         // HOW WIDE IS THE TEXT, when the box cannot say? A Box's own extent is the extent of the
+         // FIRST span on the line: on 350 the marks paragraph reports x=551.88 right=567.28 - the
+-        // width of "[08]" - while its runs carry all 105 characters of the question. So the box
+-        // is a lower bound and the character count is the other one; take the larger.
+-        float textW = Math.max(b.right - b.x, n * 0.5f * Math.max(1f, b.size));
++        // width of "[08]" - while its runs carry all 105 characters of the question. So the
++        // measured extent is a lower bound and the character count is the other one; take the
++        // larger. In the row loop the measured extent is cellRTw, which is the whole cell's text
++        // and not one span, so there it is the honest number whenever it is larger.
++        float textW = Math.max(drawnTw / (float) TWIPS_PER_PT, n * 0.5f * Math.max(1f, size));
+         // THE GATE: a line the cell can hold is not wrapped, whatever its words look like.
+         //
+         // 3.0 rather than 1.0, and it is a budget argument rather than a tolerance. Below three
+@@ -5787,6 +5825,10 @@
+         // ever drew the text in, the debt is several points a paragraph and it accumulates.
+         // Measured: at 1.02 the gate lets 06_rect_paid_stamp_red_transparent through and costs
+         // it 47_margins; at 3.0 that document is untouched and 350 keeps its gain.
++        //
++        // The gate is also the arm's own OFF SWITCH: -Dp2w.wrapgate=1000 makes every segment
++        // return 1, which is exactly the count the row model charged before this was wired, so
++        // a clean-HEAD control needs no second build.
+         if (textW <= avail * Float.parseFloat(System.getProperty("p2w.wrapgate", "3.0"))) return 1;
+         float em = textW / n;
+         int lines = 1;
+@@ -9561,12 +9603,32 @@
+                 // per line the cell holds. It is the number the renderer lays the cell out
+                 // with, and the row is w:trHeight tall whatever this says - the difference is
+                 // the slack the flow anchor after the table is about.
++                // THE CELL'S LINE COUNT IS THE RENDERER'S, NOT THE WRITER'S.
++                //
++                // It was the number of EXPLICIT breaks this writer emitted, and nothing else. A
++                // cell the renderer WRAPS - one long question, a dense right-aligned amount, a
++                // Devanagari label - was charged one line and laid as two or three, so the row
++                // was charged one line's box and one line's Google excess where the page pays
++                // for three. cellWrapLines answers the other question, from the same three
++                // numbers this branch holds: the text, the size the cell is written at, and the
++                // width the cell was given.
++                //
++                // The width is spanTw less insetTw, because that is exactly what the renderer
++                // sees: w:tblLayout is "fixed" (:8388), every tblCellMar side is 0 (:8392-8395)
++                // and the paragraph's own w:ind w:left is insetTw (:9475). The measured extent
++                // textR is the row model's b.right - b.x and is passed as the box was.
++                //
++                // The count can only RISE: an explicit break is a line the model already
++                // charges, and cellWrapLines counts each segment it finds, so the two agree on
++                // a cell with no wrap and the larger wins where the renderer adds lines.
++                int cellLines = Math.max(1, cell.split("\n", -1).length);
++                int cellWrapTw = spanTw - insetTw;
++                int cellWrap = cellWrapLines(cell, cellSz, cellWrapTw, textR);
++                if (cellWrap > cellLines) cellLines = cellWrap;
+                 if (r == keepRows - 1) {
+-                    int lines = Math.max(1, cell.split("\n", -1).length);
+                     lastRowContentTw = Math.max(lastRowContentTw,
+-                            cellBeforeTw + lines * cellBoxTw);
++                            cellBeforeTw + cellLines * cellBoxTw);
+                 }
+-                int cellLines = Math.max(1, cell.split("\n", -1).length);
+                 int cellExcessTw = cellLines * googleLineExcessTw(cellSz);
+                 rowGrowTw = Math.max(rowGrowTw, cellExcessTw);
+                 rowContentTw = Math.max(rowContentTw, cellBeforeTw + cellLines * cellBoxTw);

@@ -2801,7 +2801,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -2836,10 +2836,15 @@
     "outcome": "lead",
     "reason": "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47.",
     "total": null
+   },
+   {
+    "at": "2026-12-14 22:30",
+    "outcome": "reverted",
+    "reason": "arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-11T21:53Z",
+  "last_attempt": "2026-12-14T17:00Z",
   "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -2853,10 +2858,11 @@
    "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
    "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47."
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -2891,10 +2897,15 @@
     "outcome": "reverted",
     "reason": "PINFITS stale read: pageFits(:5641) skips a pinned paragraph but p.pinned is set by pinShortParas, whose only call site (:3056) is inside pageBody, AFTER pageFits(:2059) - so the skip never skipped an",
     "total": null
+   },
+   {
+    "at": "2026-12-14 22:30",
+    "outcome": "reverted",
+    "reason": "arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-11T21:53Z",
+  "last_attempt": "2026-12-14T17:00Z",
   "last_engine": "9414a54dd",
   "outcomes": [
    "lead",
@@ -2905,7 +2916,8 @@
    "cell box on a rewritten page: Google 13 -> 11 pages for a 10-page source (two sheets back, still refused), 27/47.",
    "PINFITS stale read: pageFits(:5641) skips a pinned paragraph but p.pinned is set by pinShortParas, whose only call site (:3056) is inside pageBody, AFTER pageFits(:2059) - so the skip never skipped and ctx.spendGaps was decided on the unpinned page. Arm: call pinShortParas(page) before pageFits. Measured against a clean --force HEAD build: 2 of 244 bodies change (Prakashan +5670, table-inside-two-column-page +4569). Google: Prakashan 13 -> 13 (source 10), table-inside 1 -> 1, with a HEAD control rendered in the same batch. LibreOffice: 10 -> 10 and 1 -> 1. INERT on page count, not landed. PATCHES/14DEC-PINFITS-READS-THE-PIN-BEFORE-IT-IS-SET-MEASURED-INERT.patch"
   ],
-  "state": "open"
+  "state": "skipped",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:bus-timetable-station-left-times-right": {
   "attempts": 5,
@@ -3021,7 +3033,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 1,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -3035,9 +3047,20 @@
     "outcome": "reverted",
     "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
     "total": null
+   },
+   {
+    "at": "2026-12-14 22:30",
+    "outcome": "reverted",
+    "reason": "arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13"
+   },
+   {
+    "at": "2026-12-14 22:30",
+    "outcome": "reverted",
+    "reason": "arm 2 - -Dp2w.lineRule=auto at corpus scale: this document's bytes DID change (14 of 15 refusals reached) but LibreOffice share5 rose on 4 of 6 probes and a clean document went 0.72 -> 1.13, so the ar"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-14T17:00Z",
   "last_engine": "9414a54dd",
   "outcomes": [
    "reverted"

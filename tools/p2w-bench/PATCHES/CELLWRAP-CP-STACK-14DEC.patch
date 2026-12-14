@@ -1,0 +1,22 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -9494,11 +9494,17 @@
+                         // next one IS the advance. w:before then carries only a paragraph gap.
+                         int boxTw = paraBoxTw(cps, q, rowLineTw);
+                         int beforeTw = q == 0 ? before0 : paraBeforeTw(cps, q, rowLineTw);
+-                        stackTw += (q == 0 ? 0 : beforeTw) + boxTw;
+                         int pInset = Float.isNaN(cp.indentPt) ? insetTw
+                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
++                        // A PAGE-DRAWN LINE THAT IS WIDER THAN ITS CELL IS STILL A LINE THE
++                        // RENDERER WRAPS, and this arm charged it one box and one excess.
++                        float drawnTw = !Float.isNaN(cp.right) && !Float.isNaN(cp.x)
++                                ? (cp.right - cp.x) * TWIPS_PER_PT : 0f;
++                        int paraLines = cellWrapLines(cp.text,
++                                cp.size > 0f ? cp.size : cellSz, spanTw - pInset, drawnTw);
++                        stackTw += (q == 0 ? 0 : beforeTw) + paraLines * boxTw;
+                         cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
+-                        cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
++                        cellGrowTw += paraLines * googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
+                     }
+                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
+                     rowContentTw = Math.max(rowContentTw, stackTw);
