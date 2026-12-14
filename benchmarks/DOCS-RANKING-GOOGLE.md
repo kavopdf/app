@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     215
-    not scored (page count)  16
-    engine                   a8562a56bb5e7cb3
+    failing at least one     216
+    not scored (page count)  15
+    engine                   ee5a5b45773ee07f
 
 ## Distance to clean
 
@@ -17,7 +17,7 @@ A document with one check left is finished outright by one class fix. This is th
 | checks left | documents |
 |---:|---:|
 | 1 | 32 |
-| 2 | 41 |
+| 2 | 42 |
 | 3 | 55 |
 | 4 | 22 |
 | 5 | 23 |
@@ -104,6 +104,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `marksheet-subject-left-marks-right` | **2** | `18_displacement`, `23_line_pitch` |
 | `marksheet-university-consolidated` | **2** | `18_displacement`, `59_shape_anchor` |
 | `mobile-bill` | **2** | `18_displacement`, `59_shape_anchor` |
+| `newsletter-3col-header-footer` | **2** | `18_displacement`, `26_text_overlap` |
 | `salary-slip-factory-wages` | **2** | `18_displacement`, `59_shape_anchor` |
 | `table-inside-two-column-page` | **2** | `18_displacement`, `23_line_pitch` |
 | `10_stamp_as_image` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
@@ -283,7 +284,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `bus-timetable-station-left-times-right` |
 | `eq-matrix-05` |
 | `itr-computation-with-slab-table` |
-| `newsletter-3col-header-footer` |
 | `newspaper-2col-fullwidth-headline` |
 | `Prakashan_Print_Fidelity_Handbook` |
 | `price-list-2col-dense-right-aligned` |
