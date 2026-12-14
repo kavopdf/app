@@ -254,9 +254,9 @@
  "passed": 41,
  "render": "/scratch/tmp/lo-one-zuss3j52/43_red_stamp_over_black_text.pdf",
  "render_file": "/scratch/tmp/lo-one-zuss3j52/43_red_stamp_over_black_text.pdf",
- "restamp_at": "2026-12-14T04:38Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 5ac247dca2dbd267 and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "5ac247dca2dbd267",
+ "restamp_at": "2026-12-14T18:49Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 7e81305654a5ce7a and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "7e81305654a5ce7a",
  "source": "/scratch/work/p2w/corpus/43_red_stamp_over_black_text.pdf",
  "source_file": "/scratch/work/p2w/corpus/43_red_stamp_over_black_text.pdf",
  "total": 42

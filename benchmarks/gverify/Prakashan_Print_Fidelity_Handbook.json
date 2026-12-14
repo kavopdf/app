@@ -1,33 +1,36 @@
 {
- "name": "Prakashan_Print_Fidelity_Handbook",
- "status": "page_count_refused",
- "pages": 13,
- "want": 10,
  "at": "2026-12-14T10:29:43",
+ "checks": "410325-1797241689",
+ "engine": "ee5a5b45773ee07f",
+ "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
  "extra_pages": [
   {
-   "page": 11,
-   "words": 365,
    "chars": 1721,
    "drawings": 14,
-   "images": 11
+   "images": 11,
+   "page": 11,
+   "words": 365
   },
   {
-   "page": 12,
-   "words": 151,
    "chars": 735,
    "drawings": 25,
-   "images": 19
+   "images": 19,
+   "page": 12,
+   "words": 151
   },
   {
-   "page": 13,
-   "words": 19,
    "chars": 117,
    "drawings": 10,
-   "images": 22
+   "images": 22,
+   "page": 13,
+   "words": 19
   }
  ],
- "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
- "engine": "ee5a5b45773ee07f",
- "checks": "410325-1797241689"
+ "name": "Prakashan_Print_Fidelity_Handbook",
+ "pages": 13,
+ "restamp_at": "2026-12-14T18:49Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 7e81305654a5ce7a and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "7e81305654a5ce7a",
+ "status": "page_count_refused",
+ "want": 10
 }

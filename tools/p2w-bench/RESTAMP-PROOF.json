@@ -1,9 +1,7 @@
 {
- "at": "2026-12-14T04:38Z",
- "changed": [
-  "newsletter-3col-header-footer"
- ],
- "from_engine": "a8562a56bb5e7cb3",
+ "at": "2026-12-14T18:49Z",
+ "changed": [],
+ "from_engine": "7e81305654a5ce7a",
  "missing": [],
  "proof": "every zip entry of the .docx, by content, identical between the two builds",
  "to_engine": "ee5a5b45773ee07f",
@@ -217,6 +215,7 @@
   "marksheet-university-consolidated",
   "mobile-bill",
   "mutual-fund-statement",
+  "newsletter-3col-header-footer",
   "newspaper-2col-fullwidth-headline",
   "one-page-rotated-180-degrees",
   "payslip-label-left-amount-right",

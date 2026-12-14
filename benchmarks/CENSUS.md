@@ -33,7 +33,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | script-tamil-01 | 75.64 | 0.0 | 56.2 | 5.0 | 17.0% |
 | 77_arabic_rtl_document | 73.7 | 0.5 | 32.2 | 20.0 | 1.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
-| product-catalogue-code-left-price- | 70.44 | 0.0 | 0.0 | 0.0 | 0.0% |
+| product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
 | Prakashan_Print_Fidelity_Handbook | 68.53 | 51.3 | -58.8 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 68.11 | 0.0 | 89.8 | 6.0 | 20.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
@@ -41,7 +41,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | table-of-contents-dot-leaders | 63.93 | 3.4 | 0.0 | 0.0 | 12.0% |
 | 12_stamp_across_page_break | 62.76 | 0.0 | 1.5 | 53.0 | 0.0% |
 | eq-display-02 | 59.82 | -0.5 | 1.4 | 1.0 | 15.0% |
-| 350_question_paper | 58.96 | 0.0 | 0.0 | 0.0 | 0.0% |
+| 350_question_paper | 58.96 | 0.0 | -10.6 | 2.0 | 9.0% |
 | eq-integral-04 | 58.77 | 4.8 | -1.4 | 1.0 | 16.0% |
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |
 | eq-fraction-03 | 57.1 | 1.4 | 0.0 | 1.0 | 23.0% |
@@ -53,7 +53,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
 | academic-paper-ieee-2col-abstract | 47.63 | 0.0 | -3.0 | 2.0 | 4.0% |
-| journal-2col-with-footnotes | 45.94 | 0.0 | 0.0 | 0.0 | 0.0% |
+| journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
 | legal-pleading-us-01 | 44.1 | 0.0 | 22.4 | 35.0 | 7.0% |
 
 
@@ -136,5 +136,5 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 360_restaurant_menu | 52.24 | 1 | 0 | 0 | 1778 | 2116 | 45 | 82 |
 | 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
-| journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4308 | 2 | 0 |
+| journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
 | ... 102 more | | | | | | | | |

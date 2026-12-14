@@ -37,7 +37,7 @@
   },
   "17_matched_runs": {
    "ok": true,
-   "render": 103,
+   "render": 104,
    "source": 104
   },
   "18_displacement": {
@@ -46,263 +46,29 @@
      0
     ],
     "med_dx": 0.1,
-    "med_dy": -17.0,
-    "n_out": 99,
+    "med_dy": 0.0,
+    "n_out": 1,
     "out_runs": [
      {
-      "abs_pt": 712.1,
-      "dy": -712.1,
-      "size": 7.5,
-      "text": "[08]"
-     },
-     {
-      "abs_pt": 559.3,
-      "dy": -559.3,
-      "size": 8.0,
-      "text": "Explain the concept of normalisation wit"
-     },
-     {
-      "abs_pt": 486.8,
-      "dy": -486.8,
+      "abs_pt": 7.0,
+      "dy": -7.0,
       "size": 8.0,
       "text": "schemas."
-     },
-     {
-      "abs_pt": 468.1,
-      "dy": -468.1,
-      "size": 7.5,
-      "text": "[04]"
-     },
-     {
-      "abs_pt": 466.0,
-      "dy": -466.0,
-      "size": 8.0,
-      "text": "Write SQL queries for the following: (i)"
-     },
-     {
-      "abs_pt": 465.2,
-      "dy": -465.2,
-      "size": 8.0,
-      "text": "highest average salary."
-     },
-     {
-      "abs_pt": 387.9,
-      "dy": -387.9,
-      "size": 8.0,
-      "text": "Differentiate between a clustered and a "
-     },
-     {
-      "abs_pt": 120.2,
-      "dy": -120.2,
-      "size": 7.5,
-      "text": "[08]"
-     },
-     {
-      "abs_pt": 81.6,
-      "dy": -81.6,
-      "size": 8.0,
-      "text": "8c."
-     },
-     {
-      "abs_pt": 79.1,
-      "dy": -79.1,
-      "size": 8.0,
-      "text": "MODULE - 5"
-     },
-     {
-      "abs_pt": 76.6,
-      "dy": -76.6,
-      "size": 8.0,
-      "text": "9a."
-     },
-     {
-      "abs_pt": 75.0,
-      "dy": -75.0,
-      "size": 8.0,
-      "text": "8b."
-     },
-     {
-      "abs_pt": 74.38,
-      "dy": -74.38,
-      "size": 8.0,
-      "text": "* * * * *"
-     },
-     {
-      "abs_pt": 74.2,
-      "dy": -74.2,
-      "size": 8.0,
-      "text": "7c."
-     },
-     {
-      "abs_pt": 73.1,
-      "dy": -73.1,
-      "size": 8.0,
-      "text": "8a."
-     },
-     {
-      "abs_pt": 68.2,
-      "dy": -68.2,
-      "size": 8.0,
-      "text": "MODULE - 4"
-     },
-     {
-      "abs_pt": 67.6,
-      "dy": -67.6,
-      "size": 8.0,
-      "text": "7b."
-     },
-     {
-      "abs_pt": 65.7,
-      "dy": -65.7,
-      "size": 8.0,
-      "text": "7a."
-     },
-     {
-      "abs_pt": 64.6,
-      "dy": -64.6,
-      "size": 8.0,
-      "text": "6c."
-     },
-     {
-      "abs_pt": 58.0,
-      "dy": -58.0,
-      "size": 8.0,
-      "text": "6b."
-     },
-     {
-      "abs_pt": 57.1,
-      "dy": -57.1,
-      "size": 8.0,
-      "text": "5c."
-     },
-     {
-      "abs_pt": 56.1,
-      "dy": -56.1,
-      "size": 8.0,
-      "text": "6a."
-     },
-     {
-      "abs_pt": 51.1,
-      "dy": -51.1,
-      "size": 8.0,
-      "text": "MODULE - 3"
-     },
-     {
-      "abs_pt": 50.5,
-      "dy": -50.5,
-      "size": 8.0,
-      "text": "5b."
-     },
-     {
-      "abs_pt": 48.6,
-      "dy": -48.6,
-      "size": 8.0,
-      "text": "5a."
-     },
-     {
-      "abs_pt": 47.5,
-      "dy": -47.5,
-      "size": 8.0,
-      "text": "4c."
-     },
-     {
-      "abs_pt": 42.8,
-      "dy": 42.8,
-      "size": 8.0,
-      "text": "schemas."
-     },
-     {
-      "abs_pt": 42.0,
-      "dy": 42.0,
-      "size": 8.0,
-      "text": "Explain the concept of normalisation wit"
-     },
-     {
-      "abs_pt": 40.9,
-      "dy": -40.9,
-      "size": 8.0,
-      "text": "4b."
-     },
-     {
-      "abs_pt": 40.9,
-      "dy": 40.9,
-      "size": 8.0,
-      "text": "highest average salary."
-     },
-     {
-      "abs_pt": 40.1,
-      "dy": 40.1,
-      "size": 8.0,
-      "text": "Write SQL queries for the following: (i)"
-     },
-     {
-      "abs_pt": 40.1,
-      "dy": -40.1,
-      "size": 8.0,
-      "text": "3c."
-     },
-     {
-      "abs_pt": 39.1,
-      "dy": 39.1,
-      "size": 8.0,
-      "text": "Differentiate between a clustered and a "
-     },
-     {
-      "abs_pt": 39.0,
-      "dy": -39.0,
-      "size": 8.0,
-      "text": "4a."
-     },
-     {
-      "abs_pt": 38.1,
-      "dy": 38.1,
-      "size": 7.5,
-      "text": "[04]"
-     },
-     {
-      "abs_pt": 37.0,
-      "dy": 37.0,
-      "size": 7.5,
-      "text": "[08]"
-     },
-     {
-      "abs_pt": 35.6,
-      "dy": 35.6,
-      "size": 8.0,
-      "text": "Explain the concept of normalisation wit"
-     },
-     {
-      "abs_pt": 35.3,
-      "dy": -35.3,
-      "size": 8.0,
-      "text": "schemas."
-     },
-     {
-      "abs_pt": 34.5,
-      "dy": 34.5,
-      "size": 8.0,
-      "text": "highest average salary."
-     },
-     {
-      "abs_pt": 34.1,
-      "dy": -34.1,
-      "size": 8.0,
-      "text": "MODULE - 2"
      }
     ],
     "pages": [
      {
       "budget": 6,
       "every_run_out": false,
-      "n_out": 99,
+      "n_out": 1,
       "page": 1,
-      "runs": 103,
-      "worst_over_tolerance": 271.28,
-      "worst_pt": 712.1
+      "runs": 104,
+      "worst_over_tolerance": 2.5,
+      "worst_pt": 7.0
      }
     ],
-    "runs_matched": 103,
-    "worst_dy": 712.1
+    "runs_matched": 104,
+    "worst_dy": 7.0
    },
    "ok": false,
    "render": 1,
@@ -310,7 +76,7 @@
   },
   "23_line_pitch": {
    "ok": true,
-   "render": 17.8,
+   "render": 23.0,
    "source": 23.0
   },
   "25_invisible_text": {
@@ -319,8 +85,13 @@
    "source": 0
   },
   "26_text_overlap": {
-   "ok": true,
-   "render": 2,
+   "detail": {
+    "anchored": 0,
+    "line_on_line": 4,
+    "wrap": 0
+   },
+   "ok": false,
+   "render": 4,
    "source": 2
   },
   "27_text_off_page": {
@@ -365,7 +136,7 @@
   },
   "36_underline_rules": {
    "ok": true,
-   "render": 2,
+   "render": 0,
    "source": 0
   },
   "37_super_subscript": {
@@ -501,15 +272,16 @@
  "document": "350_question_paper",
  "engine": "ee5a5b45773ee07f",
  "failed": [
-  "18_displacement"
+  "18_displacement",
+  "26_text_overlap"
  ],
  "ok": false,
- "passed": 41,
- "render": "/scratch/tmp/lo-one-2aeitqpa/350_question_paper.pdf",
- "render_file": "/scratch/tmp/lo-one-2aeitqpa/350_question_paper.pdf",
- "restamp_at": "2026-12-14T04:38Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 5ac247dca2dbd267 and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "5ac247dca2dbd267",
+ "passed": 40,
+ "render": "/scratch/tmp/lo-one-r16a2gps/350_question_paper.pdf",
+ "render_file": "/scratch/tmp/lo-one-r16a2gps/350_question_paper.pdf",
+ "restamp_at": "2026-12-14T18:49Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 7e81305654a5ce7a and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "7e81305654a5ce7a",
  "source": "/scratch/work/p2w/corpus/350_question_paper.pdf",
  "source_file": "/scratch/work/p2w/corpus/350_question_paper.pdf",
  "total": 42

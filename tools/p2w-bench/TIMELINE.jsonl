@@ -20150,3 +20150,7 @@
 {"t": 1797273372.3720574, "ist": "00:06:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797273372.404482, "ist": "00:06:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797273377.2676728, "ist": "00:06:17", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797274037.7496927, "ist": "00:17:17", "ev": "beat", "d": "score-slice: slice 1 starting, 4 to go"}
+{"t": 1797274053.0069163, "ist": "00:17:33", "ev": "beat", "d": "p2w.py: scoring bank-statement-horizontal-ru (2 in this pass)"}
+{"t": 1797274062.9780226, "ist": "00:17:42", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (4 in this pass)"}
+{"t": 1797274257.156168, "ist": "00:20:57", "ev": "beat", "d": "pending.py: reading the pending gate"}

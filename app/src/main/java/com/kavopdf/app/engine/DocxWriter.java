@@ -2547,44 +2547,6 @@ public final class DocxWriter {
                     }
                 }
             }
-            // THE AUTO CONSTRUCT IS KEPT ONLY WHERE IT PAYS THE PAGE, AND THAT IS A MEASURED
-            // PREDICATE, NOT A PREFERENCE.
-            //
-            // `e46dc8b21` (10 Dec) made EVERY rewritten page keep the auto construct, on the claim
-            // written into the autoreserve comment below - that "every document it touches is
-            // already page_count_refused in Google, so no document that passes today can be moved
-            // by it". Measured 14 Dec 2026, that claim is false and `350_question_paper` is the
-            // counterexample: it is NOT refused in Google (39/42, correct page count) and the arm
-            // took its LibreOffice share@5 from 0.11 to 58.96 by re-pitching 70 of its 71
-            // paragraphs. `-Dp2w.keepauto=0` on the same tree reads 0.38, so the arm owns the
-            // whole of it.
-            //
-            // It is NOT a revert: the same arm clears real Google refusals. The pages it clears
-            // and the pages it costs separate on one number the writer already holds - how wrong
-            // the model is about the page. `-Dp2w.debugFlow=1`, one conversion each, this engine:
-            //
-            //   document                                  exact  extra  budget   auto  Google
-            //   350_question_paper                        16755  12494   16836  19632  correct
-            //   bus-timetable-station-left-times-right    16159   1299   16836  13935  CLEARED
-            //   price-list-2col-dense-right-aligned       16215    933   16836  15231  CLEARED
-            //   363_warranty_card                         15681   2985   16836  16465  CLEARED
-            //   59_landscape_mixed_portrait               16117   3302   16836  16313  CLEARED
-            //   price-list-right-aligned-amounts          16056   1077   16836  16187  CLEARED
-            //   302_radiology_report                      15445   3820   16836  16546  correct
-            //
-            // Every page the construct CLEARS carries a modelled Google excess inside the band the
-            // construct was built for - the line-box excess of a page, thousands of twips at most.
-            // 350's is 12494 twips, 625 pt, three quarters of the sheet: that is not a line-box
-            // excess, it is the model failing to model the page, and re-laying such a page with a
-            // construct whose whole purpose is to give back a line-box excess only re-pitches it.
-            // The bound is half the sheet, which leaves every measured clear (3302 at the widest)
-            // 2.5x of room and still drops 350 by 4076 twips.
-            //
-            // Corpus census, `-Dp2w.debugFlow=1` over all 244: 186 documents rewrite a page, 157
-            // keep the construct on every such page, 29 drop it on at least one.
-            boolean autoKept = autoRewrote && autoRewriteTw > 0
-                    && googleExtraTwSeen <= pageBudgetTw / 2
-                    && !"0".equals(System.getProperty("p2w.keepauto", "1"));
             if (writtenTw > pageBudgetTw) {
                 // budget/height first, then corrected by what the pass really wrote, because a
                 // squeezed page also gives up less of its own gap and the two do not scale quite
@@ -2609,7 +2571,8 @@ public final class DocxWriter {
                 // 353_admit_card: the rewrite lands at 16840 against a 16836 budget, and the
                 // document emitted 15841, the refused layout. Calibrating f on the rewrite instead
                 // of on the pre-rewrite flow makes every candidate a squeezed rewrite.
-                boolean keepAuto = autoKept;
+                boolean keepAuto = autoRewrote
+                        && !"0".equals(System.getProperty("p2w.keepauto", "1"));
                 String bestXml = pg.toString();
                 int bestWritten = writtenTw;
                 float f = Math.min(1f, Math.max(SQUEEZE_FLOOR,
@@ -2686,7 +2649,8 @@ public final class DocxWriter {
             // render 10 pages, 300 renders 5. So the renderer needs more than 7.2 pt of slack on
             // a sheet the model calls full, and 15 pt is the first value that holds.
             int fitReserveTw = Integer.parseInt(System.getProperty("p2w.fitreserve", "96"));
-            if (autoKept && autoRewriteTw > pageBudgetTw) {
+            if (autoRewrote && "1".equals(System.getProperty("p2w.keepauto", "1"))
+                    && autoRewriteTw > pageBudgetTw) {
                 // A rewritten page that still overruns the paper is a page Google WILL break, and
                 // the rewrite is the construct Google lays at its declared height, so the residue
                 // there is a real one: it is paid at 400 twips (20 pt), not at the 96 a page that

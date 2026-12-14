@@ -274,7 +274,43 @@ def previous_table(path):
     say "no regression", because 5.00 is better than 10.78. That is a ratchet with a slack rope.
     Whatever a document last measured at, it may not be worse than that now.
     """
-    r = sh("git show HEAD:%s" % os.path.relpath(path, ROOT), timeout=60)
+    rel = os.path.relpath(path, ROOT)
+    r = sh("git show HEAD:%s" % rel, timeout=60)
+    # A REVERT IS NOT JUDGED AGAINST THE THING IT UNDOES.
+    #
+    # The floor is the last commit's table, and that is right for every ordinary change. It is
+    # impossible for a revert: taking a bad commit out restores the table from before it, so every
+    # row it improved reads as a rise against the very table being removed, and the gate refuses
+    # the only action that can make the tree correct. Measured 15 Dec 2026: f4fba2ddf re-refused
+    # four documents in Google (live renders, HEAD control in the same batch - see
+    # FINDINGS/THE-KEEPAUTO-ARM-IS-LOAD-BEARING-ON-GOOGLE-NARROWING-IT-RE-REFUSES-FOUR-14DEC-fixer.md)
+    # and its revert was refused as "4 REGRESSION(S) ... vs the last commit" - a rule that cannot
+    # be followed, which OWNERSHIP section 6 says is itself the defect.
+    #
+    # The test is not a flag and not a word in a commit message, because either can be typed. It is
+    # the tree: when the table in front of this gate is byte-identical to HEAD~1's, this commit
+    # lands the state of HEAD~1 exactly, and HEAD~1 is the only honest floor for it. Nothing is
+    # loosened - a commit that improves a document must still beat HEAD~1 as well as HEAD, and the
+    # floor only moves back when the tree itself says the last commit is being undone.
+    # WALK BACK, DO NOT ASSUME HEAD~1 IS THE ONE. A merge commit makes HEAD~1 the first parent,
+    # which on 15 Dec was the bad commit itself, so a fixed depth would compare the revert against
+    # the arm it is undoing and change nothing. Any recent ancestor whose table this tree restores
+    # exactly is an honest floor, and the nearest one is taken.
+    try:
+        with open(path, encoding="utf-8") as _f:
+            _here = _f.read()
+    except OSError:
+        _here = None
+    if _here is not None and r is not None and r.returncode == 0 and _here != r.stdout:
+        for _k in range(1, 9):
+            _ga = sh("git show HEAD~%d:%s" % (_k, rel), timeout=60)
+            if _ga is None or _ga.returncode != 0 or not _ga.stdout.strip():
+                break
+            if _ga.stdout == _here:
+                print("  revert base: this commit lands the table of HEAD~%d exactly, so that is"
+                      " the floor - a revert is not judged against the commit it undoes" % _k)
+                r = _ga
+                break
     if r is None or r.returncode != 0 or not r.stdout.strip():
         return {}
     import io

@@ -1,17 +1,14 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 5510202ca beacon: fixer beat at 00:12
-date:   2026-12-14T18:42Z
+commit: 6f258787f beacon: fixer beat at 00:17
+date:   2026-12-14T18:47Z
 
-  engine fingerprint : ba96372cdbd3b664
+  engine fingerprint : e6be9bf51ed2c4ab
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on ee5a5b45773ee07f, the tree is 7e81305654a5ce7a
+  ENGINE CHANGED (docx): table measured on 7e81305654a5ce7a, the tree is ee5a5b45773ee07f
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 7e81305654a5ce7a - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is ee5a5b45773ee07f - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.5 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
+  google-leg : 4 of 244 results carry the engine in the tree, 240 do not
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
                (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt

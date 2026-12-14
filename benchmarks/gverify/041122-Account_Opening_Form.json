@@ -1,33 +1,36 @@
 {
- "name": "041122-Account_Opening_Form",
- "status": "page_count_refused",
- "pages": 12,
- "want": 9,
  "at": "2026-12-14T10:29:43",
+ "checks": "410325-1797241689",
+ "engine": "ee5a5b45773ee07f",
+ "export": "041122-Account_Opening_Form.refused.pdf",
  "extra_pages": [
   {
-   "page": 10,
-   "words": 143,
    "chars": 624,
    "drawings": 5,
-   "images": 0
+   "images": 0,
+   "page": 10,
+   "words": 143
   },
   {
-   "page": 11,
-   "words": 125,
    "chars": 259,
    "drawings": 142,
-   "images": 665
+   "images": 665,
+   "page": 11,
+   "words": 125
   },
   {
-   "page": 12,
-   "words": 0,
    "chars": 0,
    "drawings": 1,
-   "images": 15
+   "images": 15,
+   "page": 12,
+   "words": 0
   }
  ],
- "export": "041122-Account_Opening_Form.refused.pdf",
- "engine": "ee5a5b45773ee07f",
- "checks": "410325-1797241689"
+ "name": "041122-Account_Opening_Form",
+ "pages": 12,
+ "restamp_at": "2026-12-14T18:49Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 7e81305654a5ce7a and ee5a5b45773ee07f, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "7e81305654a5ce7a",
+ "status": "page_count_refused",
+ "want": 9
 }

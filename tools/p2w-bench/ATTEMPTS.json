@@ -3518,6 +3518,18 @@
   "last_attempt": "2026-12-08T13:19Z",
   "state": "closed"
  },
+ "regression:350_question_paper": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-15 00:21",
+    "outcome": "reverted",
+    "reason": "Narrowed e46dc8b21's keepAuto to pages whose modelled Google excess is under half the sheet: LibreOffice share5 58.96 -> 0.38 and 4 of 244 documents better, 0 worse, regress.py --check PASS. Then put in front of Google with a HEAD control in the same batch: HEAD 1 page for all four, the arm 2/2/2/3 - four documents that Google renders correctly today become page-count refused. Reverted (f4fba2ddf out)."
+   }
+  ],
+  "last_attempt": "2026-12-14T18:51Z",
+  "state": "open"
+ },
  "regression:35_four_typefaces_one_page": {
   "attempts": 5,
   "history": [

@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 13 Dec 12:23 | fixer | build-engine | engine built in 8s |
-| 13 Dec 12:31 | fixer | build-engine | started |
-| 13 Dec 12:32 | fixer | build-engine | engine built in 8s |
-| 13 Dec 12:32 | fixer | attempt | page-count:041122-Account_Opening_Form -> reverted (0/30 moved) |
-| 13 Dec 12:33 | fixer | build-engine | started |
-| 13 Dec 12:33 | fixer | build-engine | engine unchanged, compile skipped |
 | 13 Dec 12:38 | fixer | attempt | page-count:401_trifold_brochure -> reverted (0/2 moved) |
 | 13 Dec 12:38 | fixer | build-engine | started |
 | 13 Dec 12:38 | fixer | build-engine | engine built in 8s |
@@ -406,3 +400,9 @@
 | 14 Dec 23:28 | fixer | build-engine | started |
 | 14 Dec 23:28 | fixer | build-engine | engine unchanged, compile skipped |
 | 14 Dec 23:36 | fixer | attempt | regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved) |
+| 15 Dec 00:13 | fixer | build-engine | started |
+| 15 Dec 00:13 | fixer | build-engine | engine built in 7s |
+| 15 Dec 00:15 | fixer | build-engine | started |
+| 15 Dec 00:15 | fixer | build-engine | engine built in 7s |
+| 15 Dec 00:17 | fixer | build-engine | started |
+| 15 Dec 00:17 | fixer | build-engine | engine unchanged, compile skipped |
