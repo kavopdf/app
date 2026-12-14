@@ -1,4 +1,3 @@
-| 12 Dec 02:58 | fixer | slot claimed - fixer running |
 | 12 Dec 03:35 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 03:57 | fixer | slot claimed - fixer running |
 | 12 Dec 04:07 | fixer | attempt page-count:341_shipping_manifest -> reverted |
@@ -198,3 +197,4 @@
 | 15 Dec 02:51 | fixer | slot claimed - fixer running |
 | 15 Dec 03:33 | fixer | slot claimed - fixer running |
 | 15 Dec 03:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 15 Dec 03:54 | fixer | slot claimed - fixer running |

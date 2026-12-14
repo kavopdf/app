@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 55,
+  "attempts": 56,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-14 01:08",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGa",
-    "total": null
-   },
    {
     "at": "2026-12-14 01:09",
     "changed": {
@@ -242,6 +230,18 @@
     "outcome": "reverted",
     "reason": "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->",
     "total": null
+   },
+   {
+    "at": "2026-12-15 04:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "autoslack SCOPE corrected to writtenTw+googleExtraTwSeen>pageBudgetTw and the depth derived as the page's own debt ((written+extra)-(budget-1531)) instead of the 1531 constant. Built, 244 converted, 3",
+    "total": 243
    }
   ],
   "last": null,
@@ -249,7 +249,7 @@
   "last_engine": "474c56497",
   "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 15,
+  "last_total": 243,
   "outcomes": [
    "kept",
    "error",
@@ -303,12 +303,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md",
+  "reason": "autoslack SCOPE corrected to writtenTw+googleExtraTwSeen>pageBudgetTw and the depth derived as the page's own debt ((written+extra)-(budget-1531)) instead of the 1531 constant. Built, 244 converted, 34 of 244 document.xml differ from HEAD, full-corpus pixel measured (243 scored, engine 221dfa9e2e13f840): 3 documents WORSE than HEAD - newsletter-3col-header-footer 6.31->90.37, 57_centred_title_page_left_body_pages 8.46->91.92, 374_org_chart 5.47->15.16 - and the two refusals it was aimed at unchanged (300_prescription_rx 4.76->4.76, 59_landscape 14.67->14.67). Refused on the pixel leg before the Google leg was spent. Patch kept at PATCHES/15DEC-AUTOSLACK-SCOPE-AND-DEBT-REFUTED-ON-THE-PIXEL-LEG.patch",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -362,11 +363,12 @@
    "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot.",
    "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
    "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all",
-   "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md"
+   "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md",
+   "autoslack SCOPE corrected to writtenTw+googleExtraTwSeen>pageBudgetTw and the depth derived as the page's own debt ((written+extra)-(budget-1531)) instead of the 1531 constant. Built, 244 converted, 34 of 244 document.xml differ from HEAD, full-corpus pixel measured (243 scored, engine 221dfa9e2e13f840): 3 documents WORSE than HEAD - newsletter-3col-header-footer 6.31->90.37, 57_centred_title_page_left_body_pages 8.46->91.92, 374_org_chart 5.47->15.16 - and the two refusals it was aimed at unchanged (300_prescription_rx 4.76->4.76, 59_landscape 14.67->14.67). Refused on the pixel leg before the Google leg was spent. Patch kept at PATCHES/15DEC-AUTOSLACK-SCOPE-AND-DEBT-REFUTED-ON-THE-PIXEL-LEG.patch"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-14T01:50Z",
-  "skipped_at": "14 Dec 07:22",
+  "reset_at": "2026-12-14T23:10Z",
+  "skipped_at": "15 Dec 04:40",
   "state": "skipped",
   "status": "PARKED",
   "why": "reached 3 attempts without closing (skip.py limit)"
