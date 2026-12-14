@@ -1,161 +1,54 @@
-# Fixer report - 2026-12-14 12:52
-
-```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 12:52 → 13:49 IST · 56 min**
+**14 Dec 2026 · slot 13:55 → running IST · 1h 03m**
 
 
 ## Stage
 
-**Stage A.** Google refused **15**, LibreOffice refused **6**, so `[page-count]` is the only kind of
-row this run could take and no new class was started. Both counts were read on `ee5a5b45773ee07f`,
-the engine in the tree (`gverify.py --report`: google 244 of 244, libreoffice 244 of 244 - the
-measurement is current, nothing is unmeasured).
+**STAGE A**, and it is the only work: the two refusal counts that decide it are
 
-| | |
+| | refused (page count) |
 |---|---:|
-| **Documents clean in Google** | **13** of 244 |
-| Documents clean in LibreOffice | **66** of the 229 pairs measured |
-| Google refused (page count) | **15** |
-| LibreOffice refused (page count) | **6** |
-| Pending rows | **235** |
+| **Google (primary)** | **15** |
+| **LibreOffice (secondary)** | **6** |
 
-Google is the number that matters; LibreOffice is the second gate and is quoted beside it, never alone.
+Both above zero, so `[page-count]` is the only row kind and no new class was taken.
 
-## Patches in hand
+### The two clean counts, side by side
 
-**Two patches on disk, none landed, and the reason for each is different.**
+| | Google | LibreOffice |
+|---|---:|---:|
+| pass every check offered | **13** (229 paired documents, corpus 244) | **66** (same 229 pairs) |
+| refused (page count) | 15 (corpus 244) | 6 (corpus 244) |
 
-1. **`PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch`** - written this run from
-   this run's measurements. It adds one exact line per paragraph carrying a `w:drawing` to the Google
-   height budget, computed from the emitted bytes, behind `-Dp2w.anchorLine=1`. **Proven inert by
-   default:** built with the flag off it emits byte-identical `word/document.xml` on **244 of 244**
-   documents against the unpatched engine. It is not landed because an engine commit resets the
-   measurement clock (`OWNERSHIP.md` 4b) - the store holds 244 rows on `ee5a5b45773ee07f` and this
-   slot cannot re-measure 244 documents through Google, so landing it would leave the tree unmeasured
-   with no document moved. The run that lands it is the run that also re-measures, and that
-   re-measurement is not wasted because the change cannot land without it.
+Google is the number that matters and it is unchanged at 13 this run. LibreOffice is quoted only
+beside it, never alone.
 
-2. **`PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch`** (11:56 run) - I
-   did not land it and did not re-measure it. It clears 2 refusals by rewriting 32 healthy documents,
-   and nothing measured today suggests those 32 would be unaffected.
+### Patches in hand, and which one landed
 
-## Attempt 1: `page-count:401_trifold_brochure` - the blank sheet is one anchored drawing, and the control that was meant to prove it was a broken file
+| patch | state | why |
+|---|---|---|
+| one-sheet **flow-only** auto line box (`ONE_SHEET_AUTO`, `autoCellBoxes()` untouched) | **REFUTED, not landed** | full corpus, 244 converted / 243 scored: **41 documents worse**, 56 better, 146 unchanged |
+| `round.py --heartbeat` beacon push | **LANDED** (`e8f2df6f3`) | the beacon never left the sandbox; fetch-before-force verified in this run |
 
-Twelve Google renders, every one an upload under a name nobody else has used, every copy deleted.
-The row is now at 5 of 5 attempts and is skipped.
+The arm's cost, worst rows: `script-devanagari-heavy-08` 1.69 -> 93.31, `script-bengali-02` 2.84 ->
+88.91, `newsletter-3col-header-footer` 6.31 -> 89.77, `76_devanagari_table` 12.47 -> 63.28,
+`gst-invoice-horizontal-rules-only` 0.38 -> 30.84. Two independent checks put it on the construct and
+not on a guard: five variants built by an isolated agent (construct alone on unmodified HEAD
+reproduces the arm to 0.28), and a sweep of `-Dp2w.autoEm` on the worst document - 93.31 / 67.05 /
+24.60 / 63.88 / 95.27 at 1.15 / 1.30 / 1.45 / 1.60 / 1.75, not monotone, bottoming at 1.45 and still
+fifteen times HEAD's 1.69. A per-face ratio table is therefore not the next arm either.
 
-The 11:56 run published a "shape-free control" and recorded that `GOOGLEDRIVE_UPLOAD_FROM_URL` failed
-twice, so the shapes question was unmeasured. **The file was malformed XML** - an unclosed
-`txbxContent`, left by a naive `<w:drawing>...</w:drawing>` strip - and Google answered 400 for the
-content, not for the transport. Rebuilt by removing the elements with lxml, the control is a valid
-document and it renders **1 page against HEAD's 2**. So the shapes are necessary, measured for the
-first time.
+Google was **not** measured on this arm: the LibreOffice leg refused it before the Drive round trips,
+and a Google number taken on a build that fails the first gate would be a number nobody can use.
 
-Then ten arms, each one edit away from HEAD:
+### What remains
 
-| arm | Google pages |
-|---|---:|
-| HEAD (26 anchors) | 2 |
-| `relativeFrom` page to paragraph on all 52 attributes | 2 |
-| drop the full-page panel alone | 2 |
-| drop every anchor `cy >= 7500000` | 2 |
-| drop all three `cy >= 7000000` | 2 |
-| keep only the first 1 / 5 / 13 anchors | 2 / 2 / 2 |
-| every `wp:extent` and `a:xfrm/a:ext` set to 1x1 EMU | 2 |
-| anchors moved into the page header | 2 |
-| anchors moved into the table's own cell | 2 (images land on page 1 at last) |
-| **zero anchors** | **1** |
-
-**Why:** measured on the exported renders, page 1 of HEAD ends at **595.5 of 596.0 pt** - half a
-point of slack. Google flows a page-relative anchored object inline, so it charges a line for it, and
-half a point is not a line. The engine lays the table to the sheet correctly; the defect is that it
-emits anchored objects into a body with no room for the line they cost.
-
-**And I tried to prove it wrong, and it broke.** The first reading was "the surplus sheet scales with
-the anchor count", and the census supported it - 14 of 15 refusals carry 6 or more anchored drawings,
-12 of 13 clean documents carry 6 or fewer. So a clean document was given 30 extra anchored vectors:
-`47_grey_body_black_headings` goes from 2 anchors to 32 and **stays 1 page**. The count is not the
-mechanism; the slack is. The finding file carries the refutation as section 11, above the numbers it
-corrects.
-
-**The change this names, and it is small and exact:** count one line per paragraph that carries a
-`w:drawing` in the Google budget, instead of the modelled `GOOGLE_UNDERCOUNT_TW` (1531) - 12.4 pt
-against the 0.5 pt of slack on `401`. Not landed: it is an engine change and it needs the full-corpus
-Google re-measurement, which is a bigger slot than the one this run had left.
-
-## Tool fix that did land
-
-`gpage.py` reported the malformed control as `FAILED ToolError:GOOGLEDRIVE_UPLOAD_FROM_URL`, which is
-indistinguishable from a Drive outage - and that is exactly how the previous run read it, twice, and
-stopped, losing a whole attempt. It now fetches the arm, opens it as a zip, parses every XML part, and
-names the document defect before it says anything about Drive. Verified against the 07:06 asset:
-
-    FAILED docx-malformed: word/document.xml: Opening and ending tag mismatch: tc line 1 and
-    txbxContent, line 1, column 3304
-
-## Attempt 2 and 3, after attempt 1 was exhausted
-
-**Attempt 2 - the exact anchor-line term, built and measured, and it does not fire where it was
-designed to.** The patch is in `PATCHES/`, and with `-Dp2w.anchorLine=1` it changes
-`word/document.xml` on **10 of 244** documents - and `401_trifold_brochure` is not one of them. The
-reason is measured: `-Dp2w.debugFlow` says the engine believes `401`'s page 1 is **4932 of 11904
-twips - 41 % full** - while Google fills 595.5 of 596.0 pt. Every shave arm gates on that slack
-figure, so no arm can fire on that document. That is the mechanical reason this row has now been
-attempted five times without moving, and it is worth more than the patch: the same probe shows the
-model tracks the other rows (`price-list` 780 twips of slack, `330_cad` 381, `eq-matrix` already
--183 over), and three of five sit inside 780 twips while `GOOGLE_UNDERCOUNT_TW` is 1531.
-
-**Attempt 3 - `-Dp2w.lineRule=auto` clears `price-list-right-aligned-amounts` in Google, measured
-through Drive today:** 1 page against HEAD's 2, source 1. A refusal gone, on a document whose
-LibreOffice leg already passes. The same build leaves `330_cad_drawing_sheet` at 2 pages and splits
-its text 378/83, so the construct is not free - it needs the **single-sheet scope** the 11 Dec
-finding already names, because the three regressions are the multi-sheet documents where a hard page
-break lands in the wrong place. Not landed: a global flag regresses the multi-sheets, a per-document
-rule is forbidden, and the general scope needs the full-corpus Google re-measurement this slot does
-not have.
-
-## Attempt 4 - the run's result: `-Dp2w.lineRule=auto` clears 7 of the 15 refusals and regresses none of the clean
-
-All 28 documents that decide the question were converted with `-Dp2w.lineRule=auto`, published under
-unique names, uploaded one at a time and counted in Google:
-
-| document | source | HEAD | `auto` | |
-|---|---:|---:|---:|---|
-| `363_warranty_card` | 1 | 2 | **1** | CLEARED |
-| `59_landscape_mixed_portrait` | 2 | 3 | **2** | CLEARED |
-| `bus-timetable-station-left-times-right` | 1 | 2 | **1** | CLEARED |
-| `eq-matrix-05` | 1 | 2 | **1** | CLEARED |
-| `price-list-2col-dense-right-aligned` | 1 | 2 | **1** | CLEARED |
-| `price-list-right-aligned-amounts` | 1 | 2 | **1** | CLEARED |
-| `script-devanagari-heavy-08` | 1 | 2 | **1** | CLEARED |
-| `300_prescription_rx`, `330_cad_drawing_sheet`, `401_trifold_brochure`, `itr-computation-with-slab-table`, `newspaper-2col-fullwidth-headline` | 1 each | 2 | 2 | no change |
-| `Prakashan_Print_Fidelity_Handbook` | 10 | 11 | **12** | **WORSE** |
-| `041122-Account_Opening_Form` | 9 | 11 | **12** | **WORSE** |
-| `Account_Opening_Form_Fillable_filled` | 9 | 11 | **12** | **WORSE** |
-| **the 12 measured clean documents** | 1 each | 1 | **1** | **none regressed** |
-
-Seven refusals gone, no clean document moved, and the three that get worse are exactly the three
-multi-sheet documents - the same three the 11 Dec run found when it ran this construct on 23
-refusals. Two independent runs a month apart agreeing on the boundary is what makes the scope
-trustworthy.
-
-**Not landed, and the reason is a measurement I could not finish, not a decision I could not make.**
-The flag is global and changes `word/document.xml` on **181 of 244** documents; I measured the 28
-that decide the page-count question, not the ~150 that are failing some other check. Landing it now
-would move the engine fingerprint and leave 244 verdicts stale behind a change nobody measured
-across the corpus. The finding file lists the three steps that land it, in order.
-
-## What remains
-
-14 Google refusals and 6 LibreOffice refusals before Stage A ends, then 235 pending rows. On this
-class the next run does not need to rediscover anything: take a `[page-count]` row, count that
-document's anchors, and if it is shape-heavy the arm is the exact anchor-line term above, or a
-background drawn as cell shading rather than an anchored rectangle. Both are named in the finding
-file with the evidence for each.
-
----
+- 15 Google refusals and 6 LibreOffice refusals before Stage A can end, then the pending list (232 rows).
+- The page-count class needs a construct whose line box follows the face per line. The document-wide
+  constant and the per-document scope are both closed by measurement
+  (`FINDINGS/THE-FLOW-ONLY-AUTO-BOX-COSTS-41-DOCUMENTS-ON-THE-LO-LEG-14DEC-fixer.md`).
+- The beacon now reaches origin, so the next run's claim can be seen to be alive.
 
 ## Clean count
 
@@ -176,8 +69,8 @@ file with the evidence for each.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (50 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (165 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (52 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (166 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -193,12 +86,13 @@ file with the evidence for each.
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 13:08 | **reverted** | None/None | SHAPES CAUSE THE BLANK SHEET, NO SINGLE ANCHOR IS RESPONSIBLE. Valid shape-free control (26 w:drawing removed with lxml, XML parses) renders 1 Google page vs HEAD 2 - first valid measurement on this r |
-| 13:28 | **reverted** | None/None | MODEL CENSUS ACROSS THE OPEN PAGE-COUNT ROWS (-Dp2w.debugFlow, engine ee5a5b45, no change to the tree). The engine's judged slack on page 1 against the sheet budget: price-list-right-aligned-amounts f |
-| 13:30 | **reverted** | None/None | AUTO LINE RULE CLEARS price-list-right-aligned-amounts IN GOOGLE, measured through Drive today (release p2w-auto-14dec, unique names). -Dp2w.lineRule=auto: price-list-right-aligned-amounts renders 1 G |
-| 13:37 | **reverted** | None/None | AUTO LINE RULE CLEARS 7 OF THE 15 GOOGLE REFUSALS AND REGRESSES NONE OF THE 13 CLEAN, measured through Drive on all 28 documents (release p2w-autosub-14dec, unique names, -Dp2w.lineRule=auto). CLEARED |
+| 14:45 | **reverted** | 0/243 | ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every fl |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved
 >
@@ -227,24 +121,23 @@ file with the evidence for each.
 > wrote:
 >
 > * The 11:56 run's shape-free control was **not a document**. Its `word/document.xml` had an unclosed
->   `txbxContent` from a naive `<w:drawing>` strip, Google answered 400, and the run read that as
->   `GOOGLEDRIVE_UPLOAD_FROM_URL` failing twice and stopped. Rebuilt properly it renders 1 page against
->   HEAD's 2, so the shapes question is answered for the first time - and `gpage.py` now names a
->   malformed arm instead of blaming Drive, which is the tool fix this run did land.
+> `txbxContent` from a naive `<w:drawing>` strip, Google answered 400, and the run read that as
+> `GOOGLEDRIVE_UPLOAD_FROM_URL` failing twice and stopped. Rebuilt properly it renders 1 page against
+> HEAD's 2, so the shapes question is answered for the first time - and `gpage.py` now names a
+> malformed arm instead of blaming Drive, which is the tool fix this run did land.
 > * Ten arms on `401` then showed the surplus sheet is not any single anchor, not the page-relative
->   base, not the object's size, and not its population: a clean document took 30 extra anchors and did
->   not move. What it is, measured on the exported renders, is **0.5 pt of slack** - page 1 ends at
->   595.5 of 596.0 pt and Google charges a line for the objects it flows inline.
+> base, not the object's size, and not its population: a clean document took 30 extra anchors and did
+> not move. What it is, measured on the exported renders, is **0.5 pt of slack** - page 1 ends at
+> 595.5 of 596.0 pt and Google charges a line for the objects it flows inline.
 > * And `-Dp2w.debugFlow` gave the mechanical reason five attempts on that row could never fire: the
->   engine believes `401`'s page 1 is **4932 of 11904 twips - 41 % full**. Every shave arm gates on
->   that number. It is not that the arms were wrong; it is that on this document they were blind.
+> engine believes `401`'s page 1 is **4932 of 11904 twips - 41 % full**. Every shave arm gates on
+> that number. It is not that the arms were wrong; it is that on this document they were blind.
 >
 > So: no document became clean this run, and that is the truth. The next run does not have to rediscover
 > any of it, and one scoped change plus one full-corpus measurement is what stands between it and seven
 > refusals gone.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -375,14 +268,14 @@ file with the evidence for each.
 > Accounts share 94% of their significant words - **the same blocker, named twice** (the cut is 50%).
 >
 > Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 21% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.3 h ago** |
+| Measured | **4.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -397,12 +290,12 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 12:52 → 13:49 · 56 min |
+| Slot window | 13:55 → running · 1h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 55 |
-| Longest silence | **19.7 min** — from 13:08:18, after `findings written, committing` |
-| Silences over 2 min | 8 |
-| Time with no tool call | **47 min of 56 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 204 |
+| Longest silence | **6.5 min** — from 14:46:52, after `corpus-slice: 20 of 201 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **18 min of 62 = 30%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -410,9 +303,16 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `#####` |
-| build - compiling the engine | **13 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| build - compiling the engine | **13 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **42 min** | `###############` |
+| other - not attributed to a tool | **3 min** | `#` |
+
+The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 195 to go`
+- `score-slice: slice 1 starting, 157 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -425,15 +325,11 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 233 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 232 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 16, LibreOffice refused 7. DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-```
-
-Written by report.py from committed files only. Every number above is read from
-ROUND.json, RUN.json, ATTEMPTS.json, benchmarks/DEFECT-CLASSES.md, benchmarks/RANKING.csv
-and benchmarks/RANKING-BASELINE.csv - never remembered, never estimated.
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
