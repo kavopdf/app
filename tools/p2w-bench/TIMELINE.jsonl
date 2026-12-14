@@ -19458,3 +19458,8 @@
 {"t": 1797255397.243471, "ist": "19:06:37", "ev": "beat", "d": "Stage A: reading 14DEC patch leads"}
 {"t": 1797255435.9232364, "ist": "19:07:15", "ev": "beat", "d": "Stage A: sizing the anchor-line arm (build+blast radius)"}
 {"t": 1797255527.5413697, "ist": "19:08:47", "ev": "beat", "d": "Stage A: footer arm refuted on 15 refused; reading the Google height budget"}
+{"t": 1797255863.331048, "ist": "19:14:23", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797255975.91127, "ist": "19:16:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797255975.956417, "ist": "19:16:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255979.1044574, "ist": "19:16:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255982.149872, "ist": "19:16:22", "ev": "beat", "d": "pending.py: reading the pending gate"}

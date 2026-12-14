@@ -2814,7 +2814,7 @@
   "state": "open"
  },
  "page-count:bus-timetable-station-left-times-right": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2842,19 +2842,35 @@
     "outcome": "reverted",
     "reason": "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-",
     "total": null
+   },
+   {
+    "at": "2026-12-14 19:16",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "anchor-line term (-Dp2w.anchorLine=1, PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch): built, converted 244, document.xml changed on 10 documents, none of them refused; this page's ",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-13T17:46Z",
-  "last_engine": "cb833d054",
+  "last_engine": "9414a54dd",
   "outcomes": [
+   "reverted",
    "reverted"
   ],
-  "reason": "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap.",
+  "reason": "anchor-line term (-Dp2w.anchorLine=1, PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch): built, converted 244, document.xml changed on 10 documents, none of them refused; this page's ANCHORLINE=260 tw against an overrun of 622 tw in the model and 1299 tw in Google, and the term did not change its bytes at all. Reverted.",
   "reasons": [
-   "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap."
+   "The 'partial payment' arm BAND-GAP-ARM-LANDED section 5 names as the next attempt is arithmetically dead on its own budget numbers, measured with -Dp2w.debugBudget=1 on the tree engine a8562a56b: bus-timetable written=16159 budget=16836 cellGrow=6303 pinned=4224, band-placement gap w:before=414 -> shaveBandGap can pay 414 of the 4224 owed (10%); price-list-right-aligned-amounts written=16056 cellGrow=7448 pinned=6128, band gap=1898 -> 1898 of 6128 (31%). shaveBandGap refuses partial payment at DocxWriter.java:1111 and even allowing min(gap,debt) leaves 3810 and 4230 twips of real growth unpayed, so the page still spills in Google. Not built, because the numbers settle it before a build. The two documents are not waiting on the band gap.",
+   "anchor-line term (-Dp2w.anchorLine=1, PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch): built, converted 244, document.xml changed on 10 documents, none of them refused; this page's ANCHORLINE=260 tw against an overrun of 622 tw in the model and 1299 tw in Google, and the term did not change its bytes at all. Reverted."
   ],
-  "state": "open"
+  "skipped_at": "14 Dec 19:16",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
   "attempts": 5,
