@@ -1,0 +1,29 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..7fbbae4ae 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -2447,7 +2447,23 @@ public final class DocxWriter {
+             // distance from that page's slack to the boundary. A page with 1531 or more of slack is
+             // never touched, and the walk-back in shaveGapThatCanPay refuses a partial payment, so
+             // a page whose gaps cannot hold the whole of it is left exactly as written.
+-            if (autoRewrote && googleExtraTwSeen > pageBudgetTw
++            //
++            // THE GATE ON THIS ARM COMPARED A HEIGHT EXCESS AGAINST A PAPER BUDGET AND SO COULD
++            // NEVER OPEN. Measured 14 Dec on 300_prescription_rx with -Dp2w.debugFlow=1
++            // -Dp2w.debugBudget=1: BUDGET written=16002 extra=2751 budget=16836, the rewrite fires
++            // and lands AUTOPAGE exact=16002 google=18753 auto=16664, i.e. 172 twips of slack on a
++            // 16836-twip sheet - inside the 1531 band this arm exists for. The old condition read
++            // `googleExtraTwSeen > pageBudgetTw`, i.e. 2751 > 16836, false, so `AUTOSLACK` was
++            // never printed once and the arm has never fired on any document. The two quantities
++            // are not comparable: `googleExtraTwSeen` is an excess over the model and
++            // `pageBudgetTw` is the paper.
++            //
++            // The band is judged on the page this arm can see: the rewrite's own height, read back
++            // off the bytes by `spacingTw` after it was written. Scope is unchanged and is a
++            // number - only a page the rewrite itself wrote this pass (autoRewrote), and only the
++            // distance from that page's slack to GOOGLE_UNDERCOUNT_TW. A page with 1531 or more of
++            // slack is never touched, and shaveGapThatCanPay refuses a partial payment.
++            if (autoRewrote && pageBudgetTw - writtenTw < GOOGLE_UNDERCOUNT_TW
+                     && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
+                 int autoSlackTw = pageBudgetTw - writtenTw;
+                 int wantTw = GOOGLE_UNDERCOUNT_TW - autoSlackTw;

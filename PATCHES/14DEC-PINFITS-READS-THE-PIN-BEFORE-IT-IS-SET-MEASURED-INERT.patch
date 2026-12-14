@@ -1,0 +1,28 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..1eddc00e4 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -2056,6 +2056,23 @@ public final class DocxWriter {
+             // exactly what 305 and 311 did. pageFits already answers the real question (would
+             // the flow, gaps and all, fit the sheet?) and 315, the case the proxy existed for,
+             // fails it because its three columns are still stacked into one flow.
++            // THE PIN MUST BE DECIDED BEFORE THE TEST THAT ASKS ABOUT IT.
++            //
++            // pageFits skips a pinned paragraph on purpose ("a pinned line is written as a frame
++            // and charges the flow nothing, exactly as a stamp's line does"), and pinShortParas is
++            // what sets that flag - but pinShortParas is called from pageBody, which runs AFTER
++            // this line, so the flag was always false here and the skip never skipped. Measured 14
++            // Dec: `p.pinned = true` is written at DocxWriter.java:5212 and read at :5641, and the
++            // only call to pinShortParas is at :3056, inside pageBody, after this pageFits call at
++            // :2059. So the two measures of the page disagreed about what is in its flow - the one
++            // thing the comment at :5637 says must not happen - and `spendGaps`, which is what
++            // decides whether a gap is a position (GAP_CAP_SPEND_TW) or flow (GAP_CAP_TW), was
++            // decided on the unpinned page.
++            //
++            // The call is idempotent (pinShortParas skips a paragraph already pinned, a stamp, an
++            // empty one, and one over PIN_MAX_LINES) and it reads only the page's own blocks and
++            // tables, so calling it here decides the same pins earlier rather than differently.
++            pinShortParas(page);
+             ctx.spendGaps = pageFits(page, ph);
+             if (System.getProperty("p2w.debugGaps") != null) {
+                 System.err.println("GAPS fits=" + pageFits(page, ph)
