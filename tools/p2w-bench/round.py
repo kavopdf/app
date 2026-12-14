@@ -593,8 +593,29 @@ def _push_beacon(name):
             # longer an ancestor and every later plain push is a non-fast-forward. That is not a
             # corner case - a run that pulls mid-slot does it once and then silently stops beating.
             # Exactly one sandbox holds a slot and only the holder calls --heartbeat, so nothing
-            # else writes this ref and moving it is safe. --force-with-lease still refuses if the
-            # remote-tracking ref has moved under us, which is the only case worth refusing.
+            # else writes this ref and moving it is safe.
+            #
+            # AND THE LEASE HAS TO BE FETCHED FIRST, OR THE FORCE IS REFUSED TOO - MEASURED 14 DEC
+            # ON THIS SLOT. The two slots alternate, so by the time this sandbox beats, the OTHER
+            # sandbox's beacon commit is on the remote branch and is not in this clone. The plain
+            # push then answers `! [rejected] ... (fetch first)`, and `--force-with-lease` answers
+            # `! [rejected] ... (stale info)` - because a lease is only as good as the
+            # remote-tracking ref it is compared against, and that ref had never been fetched. Both
+            # pushes failed and the beacon printed "push failed" every beat of this run, which is
+            # the same shape as the 43 percent of claims the ledger calls abandoned: a run that is
+            # working, cannot prove it, and gets reaped.
+            #
+            # Reproduced and fixed on the same repo, same ref, same minute:
+            #   git push -q origin HEAD:refs/heads/beacon-fixer            -> (fetch first)
+            #   git push -q --force-with-lease origin HEAD:refs/heads/...   -> (stale info)
+            #   git fetch -q origin refs/heads/beacon-fixer:refs/remotes/origin/beacon-fixer
+            #   git push -q --force-with-lease origin HEAD:refs/heads/...   -> forced update, pushed
+            # So the fetch is not a nicety: it is the step that makes the lease knowable. It is
+            # still a lease - a ref that really moved under us between the fetch and the push is
+            # refused - and it is still best effort, so a failed fetch just falls through to the
+            # push that was going to fail anyway.
+            sh("git fetch -q origin %s:%s" % (_beacon_ref(name),
+                                              "refs/remotes/origin/beacon-%s" % name), timeout=90)
             rc, out = sh("git push -q --force-with-lease origin HEAD:%s" % _beacon_ref(name),
                          timeout=120)
         if rc != 0:

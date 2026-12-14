@@ -2218,7 +2218,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2232,9 +2232,15 @@
     "outcome": "reverted",
     "reason": "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure ST",
     "total": 1
+   },
+   {
+    "at": "2026-12-14 13:30",
+    "outcome": "reverted",
+    "reason": "AUTO LINE RULE CLEARS price-list-right-aligned-amounts IN GOOGLE, measured through Drive today (release p2w-auto-14dec, unique names). -Dp2w.lineRule=auto: price-list-right-aligned-amounts renders 1 G"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-14T08:00Z",
   "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -2505,7 +2511,7 @@
   "state": "open"
  },
  "page-count:401_trifold_brochure": {
-  "attempts": 3,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2536,25 +2542,46 @@
     "outcome": "reverted",
     "reason": "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip",
     "total": 2
+   },
+   {
+    "at": "2026-12-14 12:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "TRAILING ANCHOR PARAGRAPH REFUTED AS THE CAUSE OF 401's BLANK SECOND SHEET. Moved all 21 anchored shapes out of the trailing paragraph and into paragraph 1 on the HEAD docx, rebuilt the zip, rendered ",
+    "total": null
+   },
+   {
+    "at": "2026-12-14 13:08",
+    "outcome": "reverted",
+    "reason": "SHAPES CAUSE THE BLANK SHEET, NO SINGLE ANCHOR IS RESPONSIBLE. Valid shape-free control (26 w:drawing removed with lxml, XML parses) renders 1 Google page vs HEAD 2 - first valid measurement on this r"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T00:52Z",
-  "last_engine": "cb833d054",
+  "last_attempt": "2026-12-14T07:38Z",
+  "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 2,
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip all 26 wp:anchor drawings) 1 Google page. So 401's empty surplus sheet is a DRAWING/anchor defect, not a height defect and not the pinned row - it confirms the 13 Dec finding's hypothesis 1 and refutes its refuted hypothesis (the trailing anchor paragraph) in a narrower form: the offending anchors are among the 5 the earlier probe left in place. All 26 anchors sit at x 0-11.4pt, y 0-8.3pt, relativeFrom=page, none off-page, so the mark on sheet 2 is the trailing paragraph itself landing on sheet 2. Next step: merge a trailing text-less page-relative-anchor paragraph into the preceding paragraph, which removes one line box from the flow.",
+  "reason": "TRAILING ANCHOR PARAGRAPH REFUTED AS THE CAUSE OF 401's BLANK SECOND SHEET. Moved all 21 anchored shapes out of the trailing paragraph and into paragraph 1 on the HEAD docx, rebuilt the zip, rendered through Drive (gpage.py --tag p2w-mv-14dec --suffix mv14): STILL 2 PAGES, and page 2 is COMPLETELY EMPTY (0 chars, 0 images, only Google's white background). Page 1 then carries all 342 characters and all 21 images with text ending at 351.4 of 596.0 pt - 245 pt of slack - so the second sheet is neither a trailing-anchor effect nor a height overflow. This also REFUTES the 27x22pt=594pt arithmetic recorded in FINDINGS/GOOGLE-TURNS-EXACT-INTO-A-MULTIPLE-OF-THE-FONT-SO-27-LINE-BOXES-FILL-THE-SHEET-14DEC-fixer.md section 2, and that file now carries a correction section saying so. Remaining untested candidates: page-size rounding (pgSz 841.9x595.3 pt vs Google's own 842.2x595.5 pt page), zero margins, and the full-page panel box offY=0 ext=(3564000,7560000) EMU against a 7,569,200 EMU page (310 EMU inside). SHAPE-FREE CONTROL UNMEASURED: built and published as release p2w-ns-14dec, asset reachable HTTP 200, but GOOGLEDRIVE_UPLOAD_FROM_URL failed twice - that is the first test the next run should run.",
   "reasons": [
    "The carrier hypothesis is REFUTED through Drive, and the document is not a page-count defect at all. Three variants built from the HEAD .docx and each rendered in Google: (A) the 21 anchored runs moved onto the last text-bearing paragraph -> 3 pages, page 1 EMPTY; (B) the two full-sheet anchors shrunk from cy=7560000 to cy=7548000 EMU (595.3 -> 594.3 pt) -> 2 pages, page 2 empty; (C) the trailing carrier paragraph and all 21 of its anchors deleted (26 -> 5 anchors) -> 2 pages, page 2 STILL empty. LibreOffice answers 1 page on all three. Variant C is decisive: the carrier is not page 2. What 401 actually does in Google: source page 1 is 444 characters, the .docx carries 421, Google page 1 carries 342 and page 2 is empty - the whole contact block (CONTACT US, Meridian Industrial Parks Pvt Ltd, Survey 142/2 Chakan Pune 410501, leasing@meridian.example, +91 20 4123 8890) is present in the .docx and absent from the render, so it is DROPPED, not paginated. This document belongs with the content-loss class and its page-count row will never close. No engine change was made; the tree is byte-identical and gverify still reads 244 of 244 on 30b5fab92ee3657c. FINDINGS/401-IS-NOT-A-PAGE-COUNT-DEFECT-GOOGLE-DROPS-THE-CONTACT-BLOCK-12DEC-relay.md",
-   "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip all 26 wp:anchor drawings) 1 Google page. So 401's empty surplus sheet is a DRAWING/anchor defect, not a height defect and not the pinned row - it confirms the 13 Dec finding's hypothesis 1 and refutes its refuted hypothesis (the trailing anchor paragraph) in a narrower form: the offending anchors are among the 5 the earlier probe left in place. All 26 anchors sit at x 0-11.4pt, y 0-8.3pt, relativeFrom=page, none off-page, so the mark on sheet 2 is the trailing paragraph itself landing on sheet 2. Next step: merge a trailing text-less page-relative-anchor paragraph into the preceding paragraph, which removes one line box from the flow."
+   "byte-level probe, two arms, rendered through gpage.py unique names on engine a8562a56bb5e7cb3: arm A (remove the one <w:trHeight w:val=4932 hRule=exact/> row height) STILL 2 Google pages; arm B (strip all 26 wp:anchor drawings) 1 Google page. So 401's empty surplus sheet is a DRAWING/anchor defect, not a height defect and not the pinned row - it confirms the 13 Dec finding's hypothesis 1 and refutes its refuted hypothesis (the trailing anchor paragraph) in a narrower form: the offending anchors are among the 5 the earlier probe left in place. All 26 anchors sit at x 0-11.4pt, y 0-8.3pt, relativeFrom=page, none off-page, so the mark on sheet 2 is the trailing paragraph itself landing on sheet 2. Next step: merge a trailing text-less page-relative-anchor paragraph into the preceding paragraph, which removes one line box from the flow.",
+   "TRAILING ANCHOR PARAGRAPH REFUTED AS THE CAUSE OF 401's BLANK SECOND SHEET. Moved all 21 anchored shapes out of the trailing paragraph and into paragraph 1 on the HEAD docx, rebuilt the zip, rendered through Drive (gpage.py --tag p2w-mv-14dec --suffix mv14): STILL 2 PAGES, and page 2 is COMPLETELY EMPTY (0 chars, 0 images, only Google's white background). Page 1 then carries all 342 characters and all 21 images with text ending at 351.4 of 596.0 pt - 245 pt of slack - so the second sheet is neither a trailing-anchor effect nor a height overflow. This also REFUTES the 27x22pt=594pt arithmetic recorded in FINDINGS/GOOGLE-TURNS-EXACT-INTO-A-MULTIPLE-OF-THE-FONT-SO-27-LINE-BOXES-FILL-THE-SHEET-14DEC-fixer.md section 2, and that file now carries a correction section saying so. Remaining untested candidates: page-size rounding (pgSz 841.9x595.3 pt vs Google's own 842.2x595.5 pt page), zero margins, and the full-page panel box offY=0 ext=(3564000,7560000) EMU against a 7,569,200 EMU page (310 EMU inside). SHAPE-FREE CONTROL UNMEASURED: built and published as release p2w-ns-14dec, asset reachable HTTP 200, but GOOGLEDRIVE_UPLOAD_FROM_URL failed twice - that is the first test the next run should run."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:52_one_cm_margin_wide_body": {
   "attempts": 2,
@@ -3072,7 +3099,7 @@
   "state": "open"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3095,10 +3122,15 @@
     "at": "2026-12-13 06:20",
     "outcome": "reverted",
     "reason": "13 Dec fixer STAGE A: band gap 1898 against a 7448-twip debt (25.5%); partial payment leaves 5550 twips. Refuted without a build."
+   },
+   {
+    "at": "2026-12-14 13:28",
+    "outcome": "reverted",
+    "reason": "MODEL CENSUS ACROSS THE OPEN PAGE-COUNT ROWS (-Dp2w.debugFlow, engine ee5a5b45, no change to the tree). The engine's judged slack on page 1 against the sheet budget: price-list-right-aligned-amounts f"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T00:50Z",
+  "last_attempt": "2026-12-14T07:58Z",
   "last_engine": "5093a3f7c",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3113,7 +3145,7 @@
   "state": "open"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -3129,9 +3161,14 @@
     "at": "2026-12-13 13:38",
     "outcome": "reverted",
     "reason": "auto line box with the MEASURED devanagari em (1.555) instead of 1.15: LO share5 0.90->6.85, better than 87.53 but still a rise - reverted"
+   },
+   {
+    "at": "2026-12-14 13:37",
+    "outcome": "reverted",
+    "reason": "AUTO LINE RULE CLEARS 7 OF THE 15 GOOGLE REFUSALS AND REGRESSES NONE OF THE 13 CLEAN, measured through Drive on all 28 documents (release p2w-autosub-14dec, unique names, -Dp2w.lineRule=auto). CLEARED"
    }
   ],
-  "last_attempt": "2026-12-13T08:08Z",
+  "last_attempt": "2026-12-14T08:07Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {
