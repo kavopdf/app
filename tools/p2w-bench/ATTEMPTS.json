@@ -2978,7 +2978,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -3040,6 +3040,20 @@
     "outcome": "lead",
     "reason": "the writer's own band placement, measured against Google: it writes the band row at rowTop=169.80 pt and Google's masthead+headline ink ends at 288.0 pt, so a 576.60 pt row starts 118 pt lower than th",
     "total": null
+   },
+   {
+    "at": "2026-12-14 14:41",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "FLOORED BOX DECLARED EXACT - spacing() auto branch floor case wrote w:line in twips under lineRule=auto"
+    },
+    "completed": 15,
+    "moved": 1,
+    "outcome": "reverted",
+    "reason": "FLOORED BOX DECLARED EXACT (spacing(), auto branch: the floor case writes beforeTw+lineTw - twips - into w:line, which lineRule=auto reads as 240ths of a line; declared exact when floored, auto unchanged above the floor). Arm engine 3207f5861e337b23, 244 of 244 converted, 77 of 244 document.xml changed. LO on the 6 LO-refused: 6 -> 2 refusals (78_mixed 2->match 38/42, legal-indian-court-03 3->match and 42/42 every check, script-tamil-01 2->match 39/47, newspaper-2col 2->match 41/42; 041122 and Fillable still 10). Google through Drive on 6 of the 15 refused: newspaper-2col 2->1 CLEARED, Prakashan 19->13, four unchanged, none worse. NOT LANDED: gate refuses an engine change with both legs blind; full-corpus LO leg and 9 of 15 Google rows unmeasured. Google leg costs ~50 s a document at --jobs 5, so a 77-document leg is ~64 min. FINDINGS/14DEC-FLOORED-BOX-DECLARED-EXACT-CLOSES-4-LO-AND-1-GOOGLE-MEASURED-NOT-LANDED-relay.md",
+    "total": 15
    }
   ],
   "last": null,

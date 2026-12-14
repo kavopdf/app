@@ -4930,3 +4930,13 @@ recreated and no cron id changed.
 nothing, so no PROGRESS.md row was written and no past row was touched. The .txt column is unchanged
 across both rows with 7 attempts in the last 3 h beside it; those attempts are page-count work, which
 cannot move a .txt number.
+
+## 14 Dec 09:01Z - the :50 claim died without a beat; the relay released it
+
+`origin/main` showed `fixer_started` 08:25:27Z and `fixer_last_beat` 08:16:12Z - **the beat predates
+the claim by nine minutes**, so the run that took the slot had beaten zero times since taking it.
+`refs/heads/beacon-fixer`, the channel `round.py --heartbeat` pushes on and the channel the 12:52 run
+beat through every ~10 s during `corpus-slice`, was still at 08:16:12Z. No commit after
+`6b95b63 claim: fixer takes the slot`. Checked at 08:47 (33 min), 08:52, 08:56, and released at
+45.1 min, the tool's own `CLAIM_STALE_MIN["fixer"] = 45`. A claim with no beat after it is the one
+signal this pipeline cannot tell apart from the 43 % of claims that die without releasing.
