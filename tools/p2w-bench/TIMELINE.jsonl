@@ -19923,3 +19923,11 @@
 {"t": 1797271311.903379, "ist": "23:31:51", "ev": "beat", "d": "relay: landed the two-gate report fix; now making the Google render attributable to its bytes"}
 {"t": 1797271410.175455, "ist": "23:33:30", "ev": "beat", "d": "relay: two tooling fixes landed; attempting the page-count class"}
 {"t": 1797271439.4147127, "ist": "23:33:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797271476.0800078, "ist": "23:34:36", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797271480.0889702, "ist": "23:34:40", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797271482.568882, "ist": "23:34:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797271486.6420984, "ist": "23:34:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797271499.042618, "ist": "23:34:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797271503.0087862, "ist": "23:35:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797271511.1914046, "ist": "23:35:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797271515.1722007, "ist": "23:35:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
