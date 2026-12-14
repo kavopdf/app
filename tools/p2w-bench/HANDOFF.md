@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:08` attempt 53 on 00_page_count -> reverted
 - `18:14` agent deployed: 00_page_count / A - does the body-gap arm at DocxWriter 2496 change any refusal
 - `18:14` agent deployed: 00_page_count / B - why does LibreOffice refuse three documents Google measures clean
 - `19:16` attempt 5 on page-count:bus-timetable-station-left-times-right -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:42` agent deployed: page-count:newspaper-2col-fullwidth-headline / bandcharge - where the cell's first w:before is computed and what a general suppression would
 - `03:42` agent deployed: page-count / surplus - what the surplus sheet carries for every refused document
 - `03:43` attempt 55 on 00_page_count -> reverted
+- `04:40` attempt 56 on 00_page_count -> reverted (0/243 moved)
 
 ## Where the rest of the state lives
 

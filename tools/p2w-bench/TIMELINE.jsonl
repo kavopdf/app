@@ -20537,3 +20537,13 @@
 {"t": 1797289801.9604366, "ist": "04:40:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797289805.0460665, "ist": "04:40:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797289810.0029206, "ist": "04:40:10", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797289814.232905, "ist": "04:40:14", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797289814.2516887, "ist": "04:40:14", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797289814.274371, "ist": "04:40:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797289817.3588886, "ist": "04:40:17", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797289823.4816513, "ist": "04:40:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797289828.2907615, "ist": "04:40:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797289832.7968984, "ist": "04:40:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797289838.3494706, "ist": "04:40:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797289841.5482237, "ist": "04:40:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: two arms measured and both refuted; writing the finding and the report"}
+{"t": 1797289860.0319834, "ist": "04:41:00", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -27,6 +27,33 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **15 DEC (fixer) — THE AUTOSLACK/SHAVE FAMILY IS MEASURED AND CLOSED. DO NOT BUILD IT AGAIN.**
+>
+> `FINDINGS/THE-AUTOSLACK-ARM-FIRES-ON-ONE-DOCUMENT-AND-FIXING-ITS-SCOPE-COSTS-THREE-15DEC-fixer.md`.
+> Two arms, both built and both measured on all 244 this run.
+>
+> * The landed guard at `DocxWriter.java:2450` reads `googleExtraTwSeen > pageBudgetTw` - the page's
+>   Google EXCESS against the WHOLE SHEET - so it fires on **1 document of 244**
+>   (`newsletter-3col-header-footer`, extra 19944 of a 16836 budget). Not on 300 (extra 2751), not on
+>   330 (766), not on 59 (1458). Proven with `-Dp2w.debugFlow=1`, not reasoned.
+> * Correcting the scope to `writtenTw + googleExtraTwSeen > pageBudgetTw` and deriving the depth as
+>   the page's own debt changes **34 of 244** and, on a full-corpus measurement (`243/243`, engine
+>   `221dfa9e2e13f840`), makes **three documents worse**: newsletter 6.31 -> 90.37, 57_centred_title
+>   8.46 -> 91.92, 374_org_chart 5.47 -> 15.16 - while the two refusals it aimed at do not move
+>   (300 4.76 -> 4.76, 59 14.67 -> 14.67). Refused on the pixel leg. Patch kept, not landed.
+> * The ink-free form (`shaveTrailingGapThatCanPay`, a gap with nothing drawn after it) changes
+>   **1 of 244** and closes nothing: no refused page has an ink-free gap that can hold its debt.
+>   `300`'s biggest gap is `w:before="7754"` and it has a line after it.
+> * **The displacement IS the debt.** There is no third form of this shave.
+> * **AND THE KEEP RULE IS NOT THE OBSTACLE IT IS BELIEVED TO BE.** `DEBT-JUSTIFIED.json` exists to
+>   land a refusal-clearing commit that deepens a frozen pixel level, with the measurement written
+>   into the commit - and it has already been used for exactly that (the `041122-Account_Opening_Form`
+>   entry says so in its own words). A page-count arm can land with a deepening a run will defend.
+>   What cannot land is 6.31 -> 90.37.
+> * The next step is a MEASUREMENT, not a construct: for each of the 15, audit the model's own
+>   per-element charge against the Google export's measured last-ink y and find what accounts for the
+>   missing 766-2985 twips. Nothing that moves ink below the last mark can close these.
+>
 > **13 DEC (fixer) — THE NEXT ATTEMPT ON THIS CLASS IS NAMED. DO NOT SPEND A RUN REDISCOVERING IT.**
 >
 > Read `FINDINGS/THE-ABANDON-TEST-COMPARES-TWO-DIFFERENTLY-BIASED-SUMS-13DEC-fixer.md` first. In
