@@ -1,6 +1,6 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 273b5beb2 beacon: fixer beat at 01:09
-date:   2026-12-14T19:39Z
+commit: 89aec70cc beacon: fixer beat at 01:10
+date:   2026-12-14T19:41Z
 
   engine fingerprint : 2c57fa45c5b28abe
   scope of the change: docx, txt   (scope.py: both)
