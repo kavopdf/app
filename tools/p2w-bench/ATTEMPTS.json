@@ -2318,7 +2318,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:363_warranty_card": {
-  "attempts": 4,
+  "attempts": 5,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2393,28 +2393,43 @@
     "engine": "a8562a56bb5e7cb3",
     "outcome": "reverted",
     "reason": "atLeast arm with the page-first lead fixed on BOTH flow paths (DocxWriter.java:6497 captured before the reset - the change the 13 Dec finding asked for, never built until now) + the PdfToWord FACE_LINE_EM hunk the saved patch was missing. The 13 Dec criterion is MET: script-devanagari-heavy-08 first-line offset -6.70 -> -0.10 pt in LibreOffice, measured line by line against HEAD. Still REFUSED on the LO ink gate: gst-invoice-horizontal-rules-only 0.38 -> 30.40 (+30.02, the blocker), script-devanagari-heavy-08 1.69 -> 5.58, script-malayalam-06 5.29 -> 8.53, script-telugu-03 3.67 -> 4.56, script-bengali-02 2.84 -> 3.19; only script-kannada-05 improved (8.47 -> 5.97). Root cause measured: the lead 0.4 x naturalEm x size is the descent for Noto (6.70 pt at 11 pt) and 3x too big for Liberation Sans (true D ~1.30 pt at 8.5 pt). Two narrowing arms also refuted the same run: cells-out (5.58 -> 12.10) and fold-top-gap-off (5.58 -> 12.10). Combined patch saved at FINDINGS/patches/atleast-lead-on-both-flow-paths-AND-LATIN-DESCENT-UNSOLVED-14DEC-fixer.patch; write-up FINDINGS/ATLEAST-LEAD-FIRES-ON-BOTH-PATHS-THE-OFFSET-IS-GONE-AND-THE-LEAD-IS-NOT-ONE-CONSTANT-14DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-14 11:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 2,
+    "outcome": "reverted",
+    "reason": "guard-pinned 1.45 (PATCHES/auto-box-1.45-guard-pinned.patch): Google page count 15->13 (363 2->1, 59 3->2) BUT the 42-check Google leg was never measured for this arm on 13 Dec and now is: 73 of 244 d",
+    "total": 244
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T02:42Z",
-  "last_engine": "a8562a56bb5e7cb3",
+  "last_engine": "9414a54dd",
   "last_moved": 2,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3.",
+  "reason": "guard-pinned 1.45 (PATCHES/auto-box-1.45-guard-pinned.patch): Google page count 15->13 (363 2->1, 59 3->2) BUT the 42-check Google leg was never measured for this arm on 13 Dec and now is: 73 of 244 documents WORSE, 13 better, 143 same - 23_line_pitch/18_displacement/59_shape_anchor rise on 60 of them. Reverted.",
   "reasons": [
    "guard pinned at its own box (GUARD_BOX_EM 1.15) + AUTO_LINE_EM 1.45: Google refused 20->18 (363_warranty_card 2->1, 59_landscape 3->2), LibreOffice 7->6 (newspaper-2col 2->1), 0 worse on either renderer, full corpus both ways. NOT LANDED: regress refuses the unmeasured engine and 2 one-instance construct rises. Patch in PATCHES/auto-box-1.45-guard-pinned.patch, finding FINDINGS/GUARD-PINNED-1.45-CLEARS-2-GOOGLE-1-LO-13DEC-relay.md",
    "lineRule=auto + autoEm 1.45 + pinned guard: Google page count fixed on 363_warranty_card (2->1) and 59_landscape_mixed_portrait (3->2), but the LibreOffice table deepened 197 of 243 and regress.py --check REFUSED. autoflow deepens 187 - the flow box is the damage. See FINDINGS/AUTO-BOX-1.45-FIXES-2-GOOGLE-AND-BREAKS-197-LO-13DEC-relay.md",
-   "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3."
+   "atleast-reader-face-guard-13DEC patch rebuilt and put through the FULL-CORPUS ink gate for the first time: 19 documents worse in LibreOffice (script-devanagari-heavy-08 1.69 -> 47.62, script-kannada-05 8.47 -> 50.81, gst-invoice-horizontal-rules-only 0.38 -> 30.40). rank.py: do not commit. Root cause located: under atLeast the baseline sits the face's descent above the bottom of its advance, so every flow line is placed 6.7 pt high at 11 pt, one offset per page. The patch's own page-first lead never fires - ctx.newPage is cleared before spacing() reads it, and it fired on 0 of the 153 documents the arm touches. Reverted; tree back at a8562a56bb5e7cb3.",
+   "guard-pinned 1.45 (PATCHES/auto-box-1.45-guard-pinned.patch): Google page count 15->13 (363 2->1, 59 3->2) BUT the 42-check Google leg was never measured for this arm on 13 Dec and now is: 73 of 244 documents WORSE, 13 better, 143 same - 23_line_pitch/18_displacement/59_shape_anchor rise on 60 of them. Reverted."
   ],
   "reset_at": "2026-12-13T18:01Z",
-  "skipped_at": "13 Dec 07:43",
-  "state": "open"
+  "skipped_at": "14 Dec 11:42",
+  "state": "skipped",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:370_offer_letter": {
   "attempts": 2,

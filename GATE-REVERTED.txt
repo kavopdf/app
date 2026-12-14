@@ -1,14 +1,12 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: b5bffe8c1 beacon: fixer beat at 08:14
-date:   2026-12-14T02:44Z
+commit: efb47aed1 beacon: fixer beat at 11:18
+date:   2026-12-14T05:48Z
 
-  engine fingerprint : 93a22cd5e90c02d1
+  engine fingerprint : 4b7e456e0fe7c4fe
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on a8562a56bb5e7cb3, the tree is f1e0f379d84a07a7
+  ENGINE CHANGED (docx): table measured on ee5a5b45773ee07f, the tree is 0eab45bb26c720ff
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  ENGINE CHANGED (txt): table measured on d4a98ed8996f9fa1, the tree is 4f284b8ff029647e
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is f1e0f379d84a07a7 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 0eab45bb26c720ff - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
   google-leg : BLIND - no Google result carries the engine in the tree
                (244 rows on other engines or with no stamp; the newest is 0.2 h older than the newest .java)
@@ -26,7 +24,10 @@ date:   2026-12-14T02:44Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 2 movement(s), every one justified in this commit - allowed
 
-  google-safe : no construct Google ignores has spread
+  to a commit before fixing it, and re-stamp with --reason when the old number is
+  shown to be a measurement of another engine's output.
+  Prakashan_Print_Fidelity_Handbook: w:before-after-pagebreak 9 now, the mark has 8 for this document
+  newsletter-3col-header-footer: w:before-any 118 now, the mark has 117 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
