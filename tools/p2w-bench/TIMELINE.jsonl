@@ -19931,3 +19931,20 @@
 {"t": 1797271503.0087862, "ist": "23:35:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797271511.1914046, "ist": "23:35:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797271515.1722007, "ist": "23:35:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797271550.3684146, "ist": "23:35:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797271550.415931, "ist": "23:35:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271553.4840775, "ist": "23:35:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271558.3045528, "ist": "23:35:58", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797271558.3531122, "ist": "23:35:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271561.4679346, "ist": "23:36:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271568.9667597, "ist": "23:36:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271576.8392947, "ist": "23:36:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797271576.8890972, "ist": "23:36:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271580.0506668, "ist": "23:36:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271585.4461756, "ist": "23:36:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271594.1500895, "ist": "23:36:34", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797271594.1995249, "ist": "23:36:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271597.2970498, "ist": "23:36:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271600.349654, "ist": "23:36:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797271606.3271391, "ist": "23:36:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797271606.3736708, "ist": "23:36:46", "ev": "beat", "d": "pending.py: reading the pending gate"}

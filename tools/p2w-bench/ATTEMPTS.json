@@ -3683,6 +3683,38 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
+ "regression:newspaper-2col-fullwidth-headline": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-14 23:36",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally ",
+    "total": 244
+   }
+  ],
+  "last": null,
+  "last_engine": "9414a54dd",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
+  "outcomes": [
+   "lead"
+  ],
+  "reason": "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally on the tree engine this run - and it is one of only four refusals both renderers agree on. The article is one table row pinned w:trHeight=11667 hRule=exact = 583.35 pt where the source draws that block at 367.18 pt (+216.2 over-count), placed at y 272.4 where the source starts it at 343.4 (-71.0). Either error alone fits; together the row bottom lands 13.2 pt below the 842 pt sheet and all 52 lines break to page 2. Refutes the 13 Dec figure rowTop 169.80 for this document (not this build), and it is why no shave arm can pay here: the model's own row height is what overflows. Axis named and NOT attempted: 583.35/367.18 = 1.59, which is what counting both side-by-side columns instead of the tallest cell would give. Recorded here rather than under 00_page_count because that class is skipped at 55 attempts and this document has no page-count row of its own.",
+  "reasons": [
+   "FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally on the tree engine this run - and it is one of only four refusals both renderers agree on. The article is one table row pinned w:trHeight=11667 hRule=exact = 583.35 pt where the source draws that block at 367.18 pt (+216.2 over-count), placed at y 272.4 where the source starts it at 343.4 (-71.0). Either error alone fits; together the row bottom lands 13.2 pt below the 842 pt sheet and all 52 lines break to page 2. Refutes the 13 Dec figure rowTop 169.80 for this document (not this build), and it is why no shave arm can pay here: the model's own row height is what overflows. Axis named and NOT attempted: 583.35/367.18 = 1.59, which is what counting both side-by-side columns instead of the tallest cell would give. Recorded here rather than under 00_page_count because that class is skipped at 55 attempts and this document has no page-count row of its own."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "regression:price-list-2col-dense-right-aligned": {
   "attempts": 5,
   "history": [],
