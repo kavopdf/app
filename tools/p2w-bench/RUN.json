@@ -1,10 +1,14 @@
 {
- "agents": [],
+ "agents": [
+  "--help",
+  "Page-count findings synthesis",
+  "Audit of the atLeast per-line conclusion"
+ ],
  "attempts": 2,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "08:36",
+ "ended_ts": 1797217587.7228112,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
