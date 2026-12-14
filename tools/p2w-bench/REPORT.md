@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 02:51 → running IST · 50 min**
+**15 Dec 2026 · slot 02:51 → running IST · 51 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (64 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (179 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -36,7 +36,13 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 03:43 | **reverted** | 0/None | autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19-> |
 
 ## Why nothing moved, in this run's own words
 
@@ -98,12 +104,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:51 → running · 50 min |
+| Slot window | 02:51 → running · 51 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 32 |
 | Longest silence | **16.6 min** — from 03:15:08, after `relay: 244 uploaded to Drive, exporting and scoring the Google leg` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **48 min of 50 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **48 min of 51 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -111,14 +117,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###################` |
 | other - not attributed to a tool | **4 min** | `##` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
 - `relay: diagnosed the auto-line unit bug in flowTwOf - patching the row height to charge a line multiple as a l`
+- `00_page_count -> reverted`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

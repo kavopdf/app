@@ -377,10 +377,6 @@
  "notes": [
   {
    "at": "04:56",
-   "text": "agent deployed: page-count / A - spec for scoping a lineRule=atLeast emission to the pages the engine's own model"
-  },
-  {
-   "at": "04:56",
    "text": "agent deployed: page-count / B - independent structural census of that scope on the full corpus: does it leak, an"
   },
   {
@@ -614,6 +610,10 @@
   {
    "at": "03:42",
    "text": "agent deployed: page-count / surplus - what the surplus sheet carries for every refused document"
+  },
+  {
+   "at": "03:43",
+   "text": "attempt 55 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
