@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:58 → running IST · 13 min**
+**14 Dec 2026 · slot 06:58 → running IST · 18 min**
 
 ## Stage
 
@@ -17,23 +17,23 @@ source, so LibreOffice is not the renderer failing there. And the two sets are n
 (`78_mixed_english_devanagari_line`, `legal-indian-court-03`, `script-tamil-01`) and 12 in Google
 only. `pending.py` is Google-centric, so it never hands a run those 3.
 
-## Patch in hand
+## Patches in hand
 
-**One, and it landed: `b2a058416`** — `tools/p2w-bench/regress.py`, the gate that could not score a
-page-count refusal on either side. What it is, why it was a false negative and not a loosened guard,
-and the proof are in the section below, in this run's own words.
+**Two, both landed.**
 
-| leg | result |
-|---|---|
-| `refused_class_test.py` (new, committed) | **11** checks, PASS |
-| `regress.py --check` | **PASS**, line-for-line identical to HEAD before the change |
-| `gate_debt_test.py` | **13 of 13** |
-| `regress-txt-gate.sh` | **FAILS — and failed identically at HEAD with the change stashed** |
+| commit | what | proof |
+|---|---|---|
+| `b2a058416` | `regress.py`: a page-count refusal is scored on both sides | `refused_class_test.py` **11** checks PASS · `regress.py --check` PASS and line-for-line identical to HEAD · `gate_debt_test.py` **13 of 13** |
+| `119a41c29` | `skip.py`: a reset lifts the skip, it does not erase the attempt tally | reset on `00_page_count` prints **46 attempt(s) kept/3**, state open, history intact |
+
+A third change — the named `judgedSlackTw` / `cellUnpaidTw` engine arm — was **built, measured on all
+244 against a clean HEAD control on the same pod, and reverted**: 17 bodies changed, 0 of them a
+Google refusal.
 
 ## Rows closed
 
-**Zero.** The honest number, and I am not dressing it up: the change removes the wall in front of the
-class, it takes no document out of it. Google is still 16 refused.
+**Zero.** The honest number, and I am not dressing it up: both fixes remove walls, neither takes a
+document out of the class. Google is still 16 refused.
 
 
 
@@ -56,8 +56,8 @@ class, it takes no document out of it. Google is still 16 refused.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 23.9 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 24.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -76,56 +76,70 @@ class, it takes no document out of it. Google is still 16 refused.
 | 07:07 | **lead** | 0/None | GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had |
 | 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form |
 | 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillab |
+| 07:16 | **reverted** | 0/None | THE NAMED judgedSlackTw ARM - BUILT, MEASURED ON THE FULL CORPUS, REFUTED BEFORE ANY RENDER. Change: DocxWriter BODYGAP arm now sums cellUnpaidTw into the judged height (pageBudgetTw - (writtenTw + go |
 
 ## Why nothing moved, in this run's own words
 
-> **STAGE A is the only work, and the change this run could carry all the way to a verified commit
-> was the gate, not a document.** Google refused 16, LibreOffice refused 7 — both above zero — so
-> every row I was allowed to take was a `[page-count]` row, and that is all I took.
+> **STAGE A is the only work.** Google refused 16, LibreOffice refused 7 — both above zero — so every
+> row I was allowed to take was a `[page-count]` row, and that is all I took.
 >
-> The defect I fixed: `regress.py` scored a page-count refusal on **neither** side. Both
-> `google_failed_committed()` and `google_failed_now()` did `if status == page_count_refused:
-> continue`, so a refused document had no `g_before` entry — and the LibreOffice allowance is guarded
-> by `if _c is None or _d not in g_after or _d not in g_before: _kept.append(it)`, where
-> `_d not in g_before` is **always true** for a document refused at HEAD. So a document that stopped
-> being refused, the one transition Stage A exists to produce, could never have its LibreOffice
-> movement weighed against the Google improvement it had just made. Its LibreOffice regression was
-> unconditional.
+> **The gate defect I fixed (`b2a058416`).** `regress.py` scored a page-count refusal on **neither**
+> side. Both `google_failed_committed()` and `google_failed_now()` did `if status == page_count_refused:
+> continue`, so a refused document had no `g_before` entry — and the LibreOffice allowance is guarded by
+> `if _c is None or _d not in g_after or _d not in g_before: _kept.append(it)`, where `_d not in
+> g_before` is **always true** for a document refused at HEAD. A document that stopped being refused,
+> the one transition Stage A exists to produce, could never have its LibreOffice movement weighed
+> against the Google improvement it had just made. Its LibreOffice regression was unconditional.
 >
 > `FINDINGS/10DEC-THE-PAGE-COUNT-FIX-WORKS-IN-GOOGLE-AND-THE-GATE-CANNOT-LET-IT-LAND-fixer.md`
 > measured 7 of 8 documents going 2 pages to 1 in Google, losing no check, and could not be committed
 > for this reason alone. That run wrote the rule down and left it, calling it the owner's call.
-> `OWNERSHIP.md` says the owner is this cron, and that "a person has to decide" is not an outcome. So
-> I decided it on the evidence, and `refused_fails()` now counts a refused document as failing all 47
-> checks — the largest `total` the instrument offers, read from the store and not assumed.
+> `OWNERSHIP.md` says the owner is this cron and that "a person has to decide" is not an outcome, so I
+> decided it on the evidence. `refused_fails()` now counts a refused document as failing all 47 checks
+> — the largest `total` the instrument offers, read from the store, never assumed.
 >
 > It is a false negative fixed, not a guard loosened. Measured → refused is now caught **twice**,
 > because the sentinel also enters the Google-regression clause; refused → measured is the only thing
 > that became visible. `regress.py --check` prints the same verdict, line for line, as it did at HEAD
 > before the change, so the fix is inert until a transition happens.
 >
-> **Rows closed: zero.** That is the honest number and I am not dressing it up. The change removes the
-> wall in front of the class; it takes no document out of it. Google is still 16 refused.
+> **The engine arm was built and it refuted itself.** `FIXER-BRIEF` names "the body-gap one" as the next
+> attempt on this class: `DocxWriter`'s BODYGAP arm computes `judgedSlackTw = pageBudgetTw - (writtenTw
+> + googleExtraTwSeen)` and omits `cellUnpaidTw`, so it reads slack on a page that is over, and its
+> `judgedSlackTw >= 0` guard refuses every page that is genuinely over. I added the term and dropped the
+> guard, built clean (engine `4d490350586c8552`), and converted all 244. Then I reverted `app/`, rebuilt
+> (engine `a8562a56bb5e7cb3`) and converted all 244 again **on the same pod** as a clean HEAD control,
+> and diffed `word/document.xml` md5 across the corpus.
 >
-> Why no engine arm: there is no JDK in this image, so a build has to fetch one, and a full-corpus
-> convert plus a LibreOffice leg costs what was left of the slot. I will not commit an engine change
-> whose full-corpus `regress.py --check` I have not watched pass, so I did not start one.
+> **17 of 244 bodies changed, and 0 of the 17 is a Google page-count refusal.** The arm touches none of
+> the 16 refusals and moves bytes on 17 documents Google already measures as OK. It buys nothing and
+> risks 17 healthy documents, so it was reverted whole and `app/` is back on HEAD.
 >
-> Two arms are already measured and still unlanded; both are named in `PAGECOUNT-ARMS-LEDGER.md`,
-> which I built this run from the 767 findings so no later run has to rediscover them:
+> **The second fix, and it is the pipeline's own (`119a41c29`).** `skip.py --reset` set `ATTEMPTS.json`'s
+> `attempts` to 0 and dropped `why`. When it parked `00_page_count` and I reset it, 45 recorded attempts
+> read as 0. The tally is evidence — `attempt.py` parks a class at `MAX_ATTEMPTS`, and the brief's
+> "each attempt a different approach" rule is about that number — so a reset was quietly rewriting
+> history. A reset now lifts the skip and keeps the tally; it prints `46 attempt(s) kept/3`.
+>
+> **Rows closed: zero.** The honest number, and I am not dressing it up. Both fixes remove walls; neither
+> takes a document out of the class. Google is still 16 refused.
+>
+> Two arms are already measured and still unlanded; both are named in `PAGECOUNT-ARMS-LEDGER.md`, which
+> I built this run from the 767 findings so no later run has to rediscover them:
 >
 > 1. **The foot band as a real footer part, V5** — 20 of 52 refusals closed, 12 documents pass all 42
 >    checks, LibreOffice moves on only 2 of 85. Blocked **only** by `google-safe`, a certification gap,
->    not a measurement of harm. Its patch applies clean to HEAD. This is the largest lever in the repo.
+>    not a measurement of harm. Its patch applies clean to HEAD. The largest lever in the repo.
 > 2. **`-Dp2w.lineRule=auto -Dp2w.autoEm=1.18` scoped to single-sheet sources** — 10 cleared, 9
 >    unchanged, 3 worse, and the 3 worse are exactly the multi-sheet forms the same finding says to
 >    exclude. Six of today's sixteen are among the ten that cleared.
 >
-> And one defect I found and did **not** paper over: `regress-txt-gate.sh` fails on this tree, and it
-> fails identically at HEAD with my change stashed — 244 compared, 3 regressed, where the three rows
-> are population-count moves with the verdict `pass` on both sides. The metric's denominator shrank;
-> the text did not get worse. I did not re-record the baseline, because moving a goalpost to make a
-> gate green is the failure this pipeline exists to refuse. The next run owns it.
+> **A defect I found and did not paper over.** `regress-txt-gate.sh` fails on this tree, and it fails
+> identically at HEAD with my change stashed — 244 compared, 3 flagged, and every flagged reason carries
+> verdict `pass` → `pass`. The `source` population moved on an **unchanged** input PDF (18→17, 532→527,
+> 10→8), so the source-side line reader is not reproducible between runs. The gate is red at HEAD for a
+> reason that is not "a document got worse". I did not re-record the baseline: moving a goalpost to make
+> a gate green is the failure this pipeline exists to refuse.
 >
 > The clock: `round.py` inherited a dead record (`recovered a dead fixer claim: it started 06:22`) and
 > restamped the start, so the minute count above understates this slot. That is
@@ -140,13 +154,13 @@ class, it takes no document out of it. Google is still 16 refused.
 > | `gate_debt_test.py` | **13 of 13** |
 > | `regress-txt-gate.sh` | **FAILS — and failed identically at HEAD with the change stashed** |
 
-Accounts share 6% of their significant words - a different account (the cut is 50%).
+Accounts share 5% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **23.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **24.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -164,12 +178,12 @@ Accounts share 6% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 13 min |
+| Slot window | 06:58 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 50 |
 | Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 13 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **14 min of 18 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -177,9 +191,10 @@ Accounts share 6% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##############` |
-| record - attempt, handoff, class rows | **0 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| fix - diagnose and change the engine | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#########` |
+| record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
