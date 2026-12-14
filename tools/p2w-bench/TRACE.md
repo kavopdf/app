@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 13 Dec 16:44 | fixer | build-engine | engine built in 8s |
 | 13 Dec 16:49 | fixer | attempt | page-count:300_prescription_rx -> reverted |
 | 13 Dec 16:51 | fixer | build-engine | started |
 | 13 Dec 16:51 | fixer | build-engine | engine built in 7s |
@@ -406,3 +405,4 @@
 | 15 Dec 02:49 | fixer | build-engine | started |
 | 15 Dec 02:50 | fixer | build-engine | engine built in 7s |
 | 15 Dec 02:52 | fixer | attempt | page-count:59_landscape_mixed_portrait -> reverted (0/? moved) |
+| 15 Dec 02:59 | fixer | attempt | page-count:itr-computation-with-slab-table -> reverted (0/? moved) |
