@@ -72,7 +72,21 @@ async def _one(stem, suffix, base, folder, jobs, keep, fh):
     t0 = time.time()
     name = "%s__%s" % (stem, suffix)
     made = []
-    rec = {"stem": stem, "pages": None, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    rec = {"stem": stem, "pages": None, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "release_base": base, "suffix": suffix, "docx_sha256": None,
+           "docx_content_sha256": None}
+    # THE RECORD NAMED NO INPUT. A page count that cannot say which .docx produced it is what let
+    # 14 Dec report 12/12/13 and 14/14/19 for "the same" three documents with no way to tell whether
+    # the bytes or the renderer differed. The hash is the answer to that question, and it costs one
+    # GET of an asset the upload is already fetching.
+    try:
+        import gpage as _g
+        _data = _g.fetch_asset(base + stem + ".docx")
+        rec["docx_sha256"] = _g.sha256_bytes(_data)
+        rec["docx_bytes"] = len(_data) if _data else None
+        rec["docx_content_sha256"] = _g.content_sha256(_data)
+    except Exception:
+        pass
     try:
         up = await GOOGLEDRIVE_UPLOAD_FROM_URL(
             source_url=base + stem + ".docx", name=name,
@@ -98,6 +112,12 @@ async def _one(stem, suffix, base, folder, jobs, keep, fh):
         d = pymupdf.open(arts[0]["workspace_path"])
         rec["pages"] = d.page_count
         d.close()
+        try:
+            import gpage as _g
+            with open(arts[0]["workspace_path"], "rb") as _f:
+                rec["pdf_sha256"] = _g.sha256_bytes(_f.read())
+        except Exception:
+            pass
         return rec
     except Exception as ex:
         rec["why"] = type(ex).__name__ + ":" + str(ex)[:90]
