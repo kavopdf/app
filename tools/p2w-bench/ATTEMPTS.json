@@ -2954,6 +2954,35 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
+ "page-count:itr-computation-with-slab-table": {
+  "attempts": 1,
+  "first_seen": null,
+  "history": [
+   {
+    "at": "2026-12-14 19:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+    "total": null
+   }
+  ],
+  "last": null,
+  "last_engine": "9414a54dd",
+  "outcomes": [
+   "reverted"
+  ],
+  "reason": "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
+  "reasons": [
+   "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem."
+  ],
+  "requeues": 0,
+  "status": "OPEN"
+ },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 5,
   "first_seen": null,
