@@ -1292,3 +1292,4 @@
 {"_list": "agents", "_entry": {"id": "pageattempt-ledger-01", "class": "page-count", "angle": "attempt-ledger", "question": "what has already been tried on the page-count class and what was refuted, with the number", "expected": "08:19", "deployed": "08:30", "status": "running", "finding": "", "deployed_at": "2026-12-13T08:30"}}
 {"_list": "notes", "_entry": {"at": "10:39", "text": "agent deployed: explore / A - which of the 16 page-count refusals the mechanism map calls PIN and EXTRA, with "}}
 {"_list": "notes", "_entry": {"at": "10:39", "text": "agent deployed: general-purpose / B - a verified patch to round.py so a run's clock is its own claim and a dead claim "}}
+{"_list": "notes", "_entry": {"at": "12:32", "text": "attempt 5 on page-count:041122-Account_Opening_Form -> reverted (0/30 moved)"}}

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:32` agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, 
 - `06:38` attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
 - `07:07` attempt 43 on 00_page_count -> lead
 - `07:11` agent deployed: page-count / A - built the page-count arm ledger from all 767 findings: every measured arm, its n
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:10` agent deployed: general / B - rank the next page-count arms from the surplus-page tables
 - `16:10` agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill
 - `16:10` agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first
+- `18:08` attempt 53 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

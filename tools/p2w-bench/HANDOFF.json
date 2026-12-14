@@ -375,10 +375,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "12:32",
-   "text": "attempt 5 on page-count:041122-Account_Opening_Form -> reverted (0/30 moved)"
-  },
-  {
    "at": "12:38",
    "text": "attempt 3 on page-count:401_trifold_brochure -> reverted (0/2 moved)"
   },
@@ -613,6 +609,10 @@
   {
    "at": "16:10",
    "text": "agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first"
+  },
+  {
+   "at": "18:08",
+   "text": "attempt 53 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
