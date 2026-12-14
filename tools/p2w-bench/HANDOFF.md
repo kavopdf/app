@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageA-02 | page-count | A | reconstruct the reverted one-sheet auto arm's exact engine diff and th | 16:54 | 16:22 | landed | /scratch/input/round.py.patch |
-| pageA-03 | page-count | A | what exactly is the rewrite-abandon guard's condition and what makes i | 03:18 | the exact file, function and lines, and a replacement condition that separates the 2 winners from the 11 losers | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
 | pageB-01 | page-count | B | is the proposed guard patch sound - accumulator complete, arithmetic i | 03:18 | a verdict with file:line evidence and the single most dangerous thing about it | landed | FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md |
 | row--01 | row-height spec: trHeight is written before the cells; buffer one row |  |  | 06:08 |  | running |  |
 | pageA-04 | page-count | A | row-height spec: trHeight is written before the cells that decide it;  | 06:09 | 06:15 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | pageB-05 | page-count | B | independent structural census of that scope on the full corpus: does i | 04:56 | 04:05 | running |  |
 | 00_pA-01 | 00_page_count | A | is the eq-matrix shortfall in its table rows? measured from the emitte | 06:32 | 06:15 | running |  |
 | 00_pB-01 | 00_page_count | B | which term is the 425 twips devanagari is short? the cell paragraphs'  | 06:32 | 06:22 | running |  |
+| pageA-07 | page-count | A | built the page-count arm ledger from all 767 findings: every measured  | 07:11 | 07:10 | running |  |
+| pageB-06 | page-count | B | read the store for all 16 Google refusals: source/Google/LO page count | 07:11 | 07:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:53` agent deployed: 00_page_count / page-count band geometry: why four documents are refused on BOTH renderers - completed
-- `22:16` agent deployed: 00_page_count / verify the lineRule=atLeast patch with a reader-line-height guard - partial
-- `01:09` attempt 36 on 00_page_count -> reverted
-- `01:09` attempt 37 on 00_page_count -> reverted
 - `01:10` agent deployed: 00_page_count / LibreOffice refusal root causes - Which engine lever clears each of the 7 LibreOffice page-count refusals, and whi
 - `01:20` agent deployed: 00_page_count / Account form page surplus - Is the 1 pt font-size carry the cause of the 12-Google/10-LO page surplus on the
 - `03:14` attempt 1 on page-count:59_landscape_mixed_portrait -> reverted
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `06:32` agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, 
 - `06:38` attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
 - `07:07` attempt 43 on 00_page_count -> lead
+- `07:11` agent deployed: page-count / A - built the page-count arm ledger from all 767 findings: every measured arm, its n
+- `07:11` agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing
+- `07:11` attempt 44 on 00_page_count -> lead
+- `07:11` attempt 45 on 00_page_count -> lead
 
 ## Where the rest of the state lives
 

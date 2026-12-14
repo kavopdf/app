@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:58 → running IST · 11 min**
+**14 Dec 2026 · slot 06:58 → running IST · 13 min**
 
 ## Stage
 
@@ -12,13 +12,16 @@
 | **LibreOffice (secondary)** | **7** of 244 | **66** — 228 scored |
 
 Google first, always: 12 of the 16 Google refusals have a LibreOffice page count that matches the
-source, so LibreOffice is not the renderer failing there.
+source, so LibreOffice is not the renderer failing there. And the two sets are not the same set:
+4 documents are refused on both, 3 are refused in LibreOffice only
+(`78_mixed_english_devanagari_line`, `legal-indian-court-03`, `script-tamil-01`) and 12 in Google
+only. `pending.py` is Google-centric, so it never hands a run those 3.
 
 ## Patch in hand
 
 **One, and it landed: `b2a058416`** — `tools/p2w-bench/regress.py`, the gate that could not score a
 page-count refusal on either side. What it is, why it was a false negative and not a loosened guard,
-and the four legs of its proof are in the section below, in this run's own words.
+and the proof are in the section below, in this run's own words.
 
 | leg | result |
 |---|---|
@@ -26,6 +29,12 @@ and the four legs of its proof are in the section below, in this run's own words
 | `regress.py --check` | **PASS**, line-for-line identical to HEAD before the change |
 | `gate_debt_test.py` | **13 of 13** |
 | `regress-txt-gate.sh` | **FAILS — and failed identically at HEAD with the change stashed** |
+
+## Rows closed
+
+**Zero.** The honest number, and I am not dressing it up: the change removes the wall in front of the
+class, it takes no document out of it. Google is still 16 refused.
+
 
 
 ## Clean count
@@ -47,8 +56,8 @@ and the four legs of its proof are in the section below, in this run's own words
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - .txt age: measured 23.8 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 23.9 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -65,6 +74,8 @@ and the four legs of its proof are in the section below, in this run's own words
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 07:07 | **lead** | 0/None | GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had |
+| 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form |
+| 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillab |
 
 ## Why nothing moved, in this run's own words
 
@@ -122,34 +133,20 @@ and the four legs of its proof are in the section below, in this run's own words
 
 ### The run before this one said
 
-> The arm was the even-shave one, and its own corpus diff refuted it before a single render could
-> flatter it. `DocxWriter` already pays a page's Google overrun out of its gaps evenly, capped at 60 pt
-> (`EVEN_SHAVE_MAX_TW = 1200`), and it was gated on `carriesRtlText(pg)` - a property the two
-> `tail-spill` documents in the 13 Dec refusal map do not have. I removed the gate and kept the arm's
-> own three scopes.
->
-> Built, converted 244 of 244, and the content diff said: **26 of 244 `word/document.xml` changed, and
-> neither `300_prescription_rx` nor `newsletter-3col-header-footer` is among them.** The arm does not
-> fire on either document it was written for, because on both the page already overruns the writer's
-> own model and the squeeze owns it, so this arm never sees a `googleOverTw` on a page the model says
-> fits.
->
-> It did change six refusals, so I spent the renders: **`59_landscape_mixed_portrait` 3 -> 2 pages,
-> its source**; 041122 12, Fillable 12, Prakashan 13, 330 2, price-list-right 2, all unchanged. One
-> Google page, bought with twenty non-refused documents' bytes moved and not measured. That is
-> displacement bought for one page, which `OWNERSHIP.md` §5 forbids, so the change was reverted whole
-> and the corpus rebuilt on `a8562a56bb5e7cb3`.
->
-> The next arm is the same shave scoped to the LAST source page - an overrun with another page after
-> it costs nothing, and `59` cleared because its surplus was on its last page.
+> | leg | result |
+> |---|---|
+> | `refused_class_test.py` (new, committed) | **11** checks, PASS |
+> | `regress.py --check` | **PASS**, line-for-line identical to HEAD before the change |
+> | `gate_debt_test.py` | **13 of 13** |
+> | `regress-txt-gate.sh` | **FAILS — and failed identically at HEAD with the change stashed** |
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 6% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **23.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **23.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -158,18 +155,21 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-07` | built the page-count arm ledger from all 767 finding | 07:11 | - | - |
+| `pageB-06` | read the store for all 16 Google refusals: source/Go | 07:11 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 11 min |
+| Slot window | 06:58 → running · 13 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
+| Tool beats | 42 |
 | Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **6 min of 8 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **10 min of 13 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -178,7 +178,8 @@ Accounts share 12% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `################` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `##############` |
+| record - attempt, handoff, class rows | **0 min** | `##` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

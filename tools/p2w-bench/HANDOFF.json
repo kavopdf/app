@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "16:54",
-   "text": "agent deployed: page-count / B - refusal census: Google vs source vs LibreOffice pages for all 20+7 refused docum"
-  },
-  {
    "at": "17:23",
    "text": "attempt 3 on page-count:newspaper-2col-fullwidth-headline -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "07:11",
    "text": "attempt 44 on 00_page_count -> lead"
+  },
+  {
+   "at": "07:11",
+   "text": "attempt 45 on 00_page_count -> lead"
   }
  ],
  "plan": "",

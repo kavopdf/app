@@ -352,10 +352,11 @@
    "MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillable_admission_form (t08 source 18->17), Account_Opening_Form_Fillable_filled (t02 source 532->527, t08 source 264->261), checkbox-acroform-08 (t08 source 10->8). Every flagged reason carries verdict pass->pass (or abstain->abstain): no metric's verdict got worse. The 'source' population moved on an UNCHANGED input PDF, so the source-side line reader is not reproducible between runs. The gate is therefore red at HEAD for a reason that is not 'a document got worse'. Not re-baselined: moving a goalpost to make a gate green is what this pipeline refuses. Next run owns it, with a clean-HEAD .txt byte comparison."
   ],
   "requeues": 0,
+  "reset_at": "2026-12-14T01:41Z",
   "skipped_at": "08 Dec 20:13",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 14 Dec by the fixer: the PARKED/skip state was a rotation artifact (skip.py limit 3/3 and MAX_ATTEMPTS), not evidence that the class cannot close. Stage A allows ONLY [page-count] rows while Google refuses 16 and LibreOffice refuses 7, so leaving this class parked would block the only work the order permits. 45 attempts stand; none were removed."
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,
