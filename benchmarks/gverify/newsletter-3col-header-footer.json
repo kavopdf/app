@@ -1,538 +1,277 @@
 {
- "at": "2026-12-12T07:22:20",
- "engine": "a8562a56bb5e7cb3",
- "export": null,
  "name": "newsletter-3col-header-footer",
- "pages": 2,
- "render": "google",
- "restamp_at": "2026-12-13T00:48Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 30b5fab92ee3657c and a8562a56bb5e7cb3, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "30b5fab92ee3657c",
- "status": "page_count_refused",
- "superseded": {
-  "checks": {
-   "01_page_count": {
-    "ok": false,
-    "render": 2,
-    "source": 1
-   },
-   "04_chars_missing": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "05_chars_extra": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "08_image_count": {
-    "ok": true,
-    "render": 6,
-    "source": 0
-   },
-   "10_font_sizes": {
-    "ok": true,
-    "render": 9,
-    "source": 10
-   },
-   "13_text_colours": {
-    "ok": true,
-    "render": 5,
-    "source": 5
-   },
-   "14_filled_shapes": {
-    "ok": true,
-    "render": 1003120,
-    "source": 101728
-   },
-   "17_matched_runs": {
-    "ok": true,
-    "render": 121,
-    "source": 129
-   },
-   "18_displacement": {
-    "detail": {
-     "bad_pages": [
-      0
-     ],
-     "med_dx": -0.2,
-     "med_dy": -4.0,
-     "n_out": 78,
-     "out_runs": [
-      {
-       "abs_pt": 107.03,
-       "dy": 107.03,
-       "size": 6.4,
-       "text": "+3.5% vs plan"
-      },
-      {
-       "abs_pt": 107.03,
-       "dy": 107.03,
-       "size": 6.4,
-       "text": "\u221240 bps vs plan"
-      },
-      {
-       "abs_pt": 107.03,
-       "dy": 107.03,
-       "size": 6.4,
-       "text": "receivables led"
-      },
-      {
-       "abs_pt": 107.03,
-       "dy": 107.03,
-       "size": 6.4,
-       "text": "+12% YoY"
-      },
-      {
-       "abs_pt": 99.04,
-       "dy": 99.04,
-       "size": 13.0,
-       "text": "14.2%"
-      },
-      {
-       "abs_pt": 99.04,
-       "dy": 99.04,
-       "size": 13.0,
-       "text": "\u221211 days"
-      },
-      {
-       "abs_pt": 94.52,
-       "dy": 94.52,
-       "size": 6.8,
-       "text": "Revenue"
-      },
-      {
-       "abs_pt": 94.52,
-       "dy": 94.52,
-       "size": 6.8,
-       "text": "EBITDA margin"
-      },
-      {
-       "abs_pt": 94.52,
-       "dy": 94.52,
-       "size": 6.8,
-       "text": "Working capital"
-      },
-      {
-       "abs_pt": 94.52,
-       "dy": 94.52,
-       "size": 6.8,
-       "text": "Order book"
-      },
-      {
-       "abs_pt": 9.46,
-       "dy": -9.46,
-       "size": 8.6,
-       "text": "to accept."
-      },
-      {
-       "abs_pt": 9.33,
-       "dy": -9.33,
-       "size": 8.6,
-       "text": "utilisation and the mix of business we c"
-      },
-      {
-       "abs_pt": 9.19,
-       "dy": -9.19,
-       "size": 8.6,
-       "text": "unglamorous work on procurement, plant"
-      },
-      {
-       "abs_pt": 9.05,
-       "dy": -9.05,
-       "size": 8.6,
-       "text": "any single initiative but of four years "
-      },
-      {
-       "abs_pt": 8.91,
-       "dy": -8.91,
-       "size": 8.6,
-       "text": "company's history. This was not the resu"
-      },
-      {
-       "abs_pt": 8.77,
-       "dy": -8.77,
-       "size": 8.6,
-       "text": "points to 16.1 per cent, the highest in "
-      },
-      {
-       "abs_pt": 8.63,
-       "dy": -8.63,
-       "size": 8.6,
-       "text": "EBITDA margin expanded by 180 basis"
-      },
-      {
-       "abs_pt": 8.49,
-       "dy": -8.49,
-       "size": 8.6,
-       "text": "Revenue rose 9.4 per cent to 1,684 crore"
-      },
-      {
-       "abs_pt": 7.45,
-       "dy": -7.45,
-       "size": 8.6,
-       "text": "Headcount closed at 2,847, a net additio"
-      },
-      {
-       "abs_pt": 7.26,
-       "dy": -7.26,
-       "size": 8.6,
-       "text": "the reverse."
-      },
-      {
-       "abs_pt": 7.12,
-       "dy": -7.12,
-       "size": 8.6,
-       "text": "the beginning. I would rather report tha"
-      },
-      {
-       "abs_pt": 6.98,
-       "dy": -6.98,
-       "size": 8.6,
-       "text": "balance sheet is stronger at the end of "
-      },
-      {
-       "abs_pt": 6.88,
-       "dy": -6.88,
-       "size": 8.6,
-       "text": "days against a target of 45."
-      },
-      {
-       "abs_pt": 6.84,
-       "dy": -6.84,
-       "size": 8.6,
-       "text": "more profitably than we expected, and th"
-      },
-      {
-       "abs_pt": 6.74,
-       "dy": -6.74,
-       "size": 8.6,
-       "text": "market, with an average time to hire of "
-      },
-      {
-       "abs_pt": 6.7,
-       "dy": -6.7,
-       "size": 8.6,
-       "text": "slowly than we planned and considerably"
-      },
-      {
-       "abs_pt": 6.6,
-       "dy": -6.6,
-       "size": 8.6,
-       "text": "engineering function remains the tightes"
-      },
-      {
-       "abs_pt": 6.56,
-       "dy": -6.56,
-       "size": 8.6,
-       "text": "terms, a year of consolidation. We grew "
-      },
-      {
-       "abs_pt": 6.46,
-       "dy": -6.46,
-       "size": 8.6,
-       "text": "14.1 per cent in the same period last ye"
-      },
-      {
-       "abs_pt": 6.42,
-       "dy": -6.42,
-       "size": 8.6,
-       "text": "The year under review was, in the plaine"
-      },
-      {
-       "abs_pt": 6.32,
-       "dy": -6.32,
-       "size": 8.6,
-       "text": "per cent on an annualised basis, down fr"
-      },
-      {
-       "abs_pt": 6.18,
-       "dy": -6.18,
-       "size": 8.6,
-       "text": "112. Attrition in the first six months w"
-      },
-      {
-       "abs_pt": 6.09,
-       "dy": -6.09,
-       "size": 8.6,
-       "text": "volumes stay flat."
-      },
-      {
-       "abs_pt": 6.01,
-       "dy": -6.01,
-       "size": 8.6,
-       "text": "cleared and absorbed into production."
-      },
-      {
-       "abs_pt": 5.88,
-       "dy": -5.88,
-       "size": 8.6,
-       "text": "consignment currently held at the port i"
-      },
-      {
-       "abs_pt": 5.83,
-       "dy": -5.83,
-       "size": 8.6,
-       "text": "consecutive "
-      },
-      {
-       "abs_pt": 5.83,
-       "dy": -5.83,
-       "size": 8.6,
-       "text": "quarter. "
-      },
-      {
-       "abs_pt": 5.83,
-       "dy": -5.83,
-       "size": 8.6,
-       "text": "There "
-      },
-      {
-       "abs_pt": 5.83,
-       "dy": -5.83,
-       "size": 8.6,
-       "text": "were "
-      },
-      {
-       "abs_pt": 5.83,
-       "dy": -5.83,
-       "size": 8.6,
-       "text": "two"
-      }
-     ],
-     "pages": [
-      {
-       "budget": 7,
-       "every_run_out": false,
-       "n_out": 78,
-       "page": 1,
-       "runs": 121,
-       "worst_over_tolerance": 47.78,
-       "worst_pt": 107.03
-      }
-     ],
-     "runs_matched": 121,
-     "worst_dy": 107.0
-    },
-    "ok": false,
-    "render": 1,
-    "source": 0
-   },
-   "23_line_pitch": {
-    "ok": true,
-    "render": 11.9,
-    "source": 12.0
-   },
-   "25_invisible_text": {
-    "ok": false,
-    "render": 2,
-    "source": 0
-   },
-   "26_text_overlap": {
-    "detail": {
-     "anchored": 1,
-     "line_on_line": 4,
-     "wrap": 0
-    },
-    "ok": false,
-    "render": 4,
-    "source": 0
-   },
-   "27_text_off_page": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "28_clipped_at_edge": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "31_pages_lost_their_text": {
-    "ok": true,
-    "render": 0,
-    "source": 1
-   },
-   "32_stroke_lines": {
-    "ok": false,
-    "render": 3,
-    "source": 3
-   },
-   "34a_span_size_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "34b_span_colour_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "34c_span_weight_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "35_rotation": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "36_underline_rules": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "37_super_subscript": {
-    "ok": true,
-    "render": 0,
-    "source": [
-     0,
-     0
-    ]
-   },
-   "38_list_markers": {
-    "ok": true,
-    "render": 1,
-    "source": 1
-   },
-   "39_image_position": {
-    "ok": true,
-    "render": 6,
-    "source": 0
-   },
-   "40_link_targets": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "42_justification_edges": {
-    "ok": true,
-    "render": 3,
-    "source": 0
-   },
-   "43_within_10pt_x": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "44_header_footer": {
-    "ok": false,
-    "render": 6,
-    "source": 9
-   },
-   "45_char_accuracy": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "46_text_crossing_rule": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "47_margins": {
-    "ok": true,
-    "render": 0,
-    "source": 0.2
-   },
-   "48_image_area": {
-    "ok": true,
-    "render": 104572,
-    "source": 0
-   },
-   "49_page_size": {
-    "ok": true,
-    "render": 1,
-    "source": 1
-   },
-   "50_annotation_text": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "51_field_values": {
-    "detail": {
-     "empty": 0,
-     "state": "none",
-     "unreadable": 0,
-     "widgets": 0
-    },
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "52_outline": {
-    "detail": "source has no outline; render adds 1 entries (not scored)",
-    "ok": true,
-    "render": 1,
-    "source": 0
-   },
-   "53_embedded_faces": {
-    "ok": true,
-    "render": 3,
-    "source": 3
-   },
-   "54_image_dpi": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "55_orientation_mix": {
-    "ok": false,
-    "render": [
-     0,
-     2
-    ],
-    "source": [
-     0,
-     1
-    ]
-   },
-   "59_shape_anchor": {
-    "ok": false,
-    "render": 0,
-    "source": 9
-   },
-   "60_text_column_right_edge": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "61_blank_not_filled": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   }
-  },
-  "detail": {
-   "47_margins": {
-    "indent_bad": [],
-    "margin_bad": [],
-    "worst_median_pt": 0.2,
-    "worst_unregistered": 0
-   }
-  },
-  "document": "newsletter-3col-header-footer",
-  "engine": "30b5fab92ee3657c",
-  "failed": [
-   "01_page_count",
-   "18_displacement",
-   "25_invisible_text",
-   "26_text_overlap",
-   "32_stroke_lines",
-   "44_header_footer",
-   "55_orientation_mix",
-   "59_shape_anchor"
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-14T04:12:38",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "26_text_overlap"
+ ],
+ "displacement": {
+  "med_dy": -70.1,
+  "worst_dy": 75.9,
+  "med_dx": -0.2,
+  "bad_pages": [
+   0
   ],
-  "ok": false,
-  "passed": 34,
-  "render": "/scratch/work/head/grenders/newsletter-3col-header-footer.pdf",
-  "render_file": "/scratch/work/head/grenders/newsletter-3col-header-footer.pdf",
-  "source": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "source_file": "/scratch/work/p2w/corpus/newsletter-3col-header-footer.pdf",
-  "total": 42
+  "runs_matched": 125,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 125,
+    "n_out": 119,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 75.86,
+    "worst_over_tolerance": 31.22
+   }
+  ],
+  "n_out": 119,
+  "out_runs": [
+   {
+    "abs_pt": 75.86,
+    "dy": -75.86,
+    "size": 8.6,
+    "text": "to accept."
+   },
+   {
+    "abs_pt": 75.73,
+    "dy": -75.73,
+    "size": 8.6,
+    "text": "utilisation and the mix of business we c"
+   },
+   {
+    "abs_pt": 75.59,
+    "dy": -75.59,
+    "size": 8.6,
+    "text": "unglamorous work on procurement, plant"
+   },
+   {
+    "abs_pt": 75.45,
+    "dy": -75.45,
+    "size": 8.6,
+    "text": "any single initiative but of four years "
+   },
+   {
+    "abs_pt": 75.31,
+    "dy": -75.31,
+    "size": 8.6,
+    "text": "company's history. This was not the resu"
+   },
+   {
+    "abs_pt": 75.17,
+    "dy": -75.17,
+    "size": 8.6,
+    "text": "points to 16.1 per cent, the highest in "
+   },
+   {
+    "abs_pt": 75.03,
+    "dy": -75.03,
+    "size": 8.6,
+    "text": "EBITDA margin expanded by 180 basis"
+   },
+   {
+    "abs_pt": 74.89,
+    "dy": -74.89,
+    "size": 8.6,
+    "text": "Revenue rose 9.4 per cent to 1,684 crore"
+   },
+   {
+    "abs_pt": 73.85,
+    "dy": -73.85,
+    "size": 8.6,
+    "text": "Headcount closed at 2,847, a net additio"
+   },
+   {
+    "abs_pt": 73.66,
+    "dy": -73.66,
+    "size": 8.6,
+    "text": "the reverse."
+   },
+   {
+    "abs_pt": 73.52,
+    "dy": -73.52,
+    "size": 8.6,
+    "text": "the beginning. I would rather report tha"
+   },
+   {
+    "abs_pt": 73.38,
+    "dy": -73.38,
+    "size": 8.6,
+    "text": "balance sheet is stronger at the end of "
+   },
+   {
+    "abs_pt": 73.28,
+    "dy": -73.28,
+    "size": 8.6,
+    "text": "days against a target of 45."
+   },
+   {
+    "abs_pt": 73.24,
+    "dy": -73.24,
+    "size": 8.6,
+    "text": "more profitably than we expected, and th"
+   },
+   {
+    "abs_pt": 73.14,
+    "dy": -73.14,
+    "size": 8.6,
+    "text": "market, with an average time to hire of "
+   },
+   {
+    "abs_pt": 73.1,
+    "dy": -73.1,
+    "size": 8.6,
+    "text": "slowly than we planned and considerably"
+   },
+   {
+    "abs_pt": 73.0,
+    "dy": -73.0,
+    "size": 8.6,
+    "text": "engineering function remains the tightes"
+   },
+   {
+    "abs_pt": 72.96,
+    "dy": -72.96,
+    "size": 8.6,
+    "text": "terms, a year of consolidation. We grew "
+   },
+   {
+    "abs_pt": 72.86,
+    "dy": -72.86,
+    "size": 8.6,
+    "text": "14.1 per cent in the same period last ye"
+   },
+   {
+    "abs_pt": 72.82,
+    "dy": -72.82,
+    "size": 8.6,
+    "text": "The year under review was, in the plaine"
+   },
+   {
+    "abs_pt": 72.72,
+    "dy": -72.72,
+    "size": 8.6,
+    "text": "per cent on an annualised basis, down fr"
+   },
+   {
+    "abs_pt": 72.58,
+    "dy": -72.58,
+    "size": 8.6,
+    "text": "112. Attrition in the first six months w"
+   },
+   {
+    "abs_pt": 72.49,
+    "dy": -72.49,
+    "size": 8.6,
+    "text": "volumes stay flat."
+   },
+   {
+    "abs_pt": 72.41,
+    "dy": -72.41,
+    "size": 8.6,
+    "text": "cleared and absorbed into production."
+   },
+   {
+    "abs_pt": 72.28,
+    "dy": -72.28,
+    "size": 8.6,
+    "text": "consignment currently held at the port i"
+   },
+   {
+    "abs_pt": 72.23,
+    "dy": -72.23,
+    "size": 8.6,
+    "text": "consecutive "
+   },
+   {
+    "abs_pt": 72.23,
+    "dy": -72.23,
+    "size": 8.6,
+    "text": "quarter. "
+   },
+   {
+    "abs_pt": 72.23,
+    "dy": -72.23,
+    "size": 8.6,
+    "text": "There "
+   },
+   {
+    "abs_pt": 72.23,
+    "dy": -72.23,
+    "size": 8.6,
+    "text": "were "
+   },
+   {
+    "abs_pt": 72.23,
+    "dy": -72.23,
+    "size": 8.6,
+    "text": "two"
+   },
+   {
+    "abs_pt": 72.16,
+    "dy": -72.16,
+    "size": 8.6,
+    "text": "do not expect that to reverse until the "
+   },
+   {
+    "abs_pt": 72.12,
+    "dy": -72.12,
+    "size": 6.6,
+    "text": "THE QUARTER IN NUMBERS"
+   },
+   {
+    "abs_pt": 72.03,
+    "dy": -72.03,
+    "size": 8.6,
+    "text": "Inventory, however, rose by four days, a"
+   },
+   {
+    "abs_pt": 71.91,
+    "dy": -71.91,
+    "size": 8.6,
+    "text": "6.2 crore after the credit control revie"
+   },
+   {
+    "abs_pt": 71.78,
+    "dy": -71.78,
+    "size": 8.6,
+    "text": "profile above ninety days fell from 9.8 "
+   },
+   {
+    "abs_pt": 71.65,
+    "dy": -71.65,
+    "size": 8.6,
+    "text": "largely on the receivables side. The age"
+   },
+   {
+    "abs_pt": 71.53,
+    "dy": -71.53,
+    "size": 8.6,
+    "text": "Working capital improved by eleven days,"
+   },
+   {
+    "abs_pt": 71.4,
+    "dy": -71.4,
+    "size": 8.6,
+    "text": "second shift has not yet been staffed."
+   },
+   {
+    "abs_pt": 71.38,
+    "dy": -71.38,
+    "size": 8.6,
+    "text": "Safety performance improved for the four"
+   },
+   {
+    "abs_pt": 71.28,
+    "dy": -71.28,
+    "size": 8.6,
+    "text": "dependent on the Chennai hub, where the"
+   }
+  ]
  },
- "want": 1
+ "engine": "5ac247dca2dbd267",
+ "checks": "410325-1797218913"
 }

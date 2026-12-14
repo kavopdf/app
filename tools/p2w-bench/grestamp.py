@@ -126,14 +126,15 @@ def cmd_stamp(a):
         return 1
     unchanged = set(proof["unchanged"])
     changed = set(proof["changed"])
+    store = getattr(a, "store", "") or STORE
     try:
-        names = [f for f in os.listdir(STORE) if f.endswith(".json")]
+        names = [f for f in os.listdir(store) if f.endswith(".json")]
     except Exception as ex:
         print("cannot read the store: %s" % ex, file=sys.stderr)
         return 2
     done, skipped, refused = [], [], []
     for f in sorted(names):
-        p = os.path.join(STORE, f)
+        p = os.path.join(store, f)
         try:
             r = json.load(open(p, encoding="utf-8"))
         except Exception:
@@ -179,6 +180,15 @@ def main(argv):
     ap.add_argument("--from", dest="from_engine", default="")
     ap.add_argument("--stamp", action="store_true")
     ap.add_argument("--write", action="store_true")
+    # THE OTHER HALF OF THE STORE WENT BLIND THE SAME WAY AND THIS TOOL DID NOT KNOW IT EXISTED.
+    # gverify.py --report prints "google N of M, libreoffice K of L" and counts the LibreOffice
+    # half out of benchmarks/gverify-lo/, which --stamp never touched - so a run that restamped
+    # its 243 Google verdicts onto a new engine still read "libreoffice 0 of 244" and the report
+    # told it the two halves were not on one engine. The byte proof is about the .docx and is the
+    # same proof for both halves; only the directory differs.
+    ap.add_argument("--store", default="",
+                    help="store to stamp (default benchmarks/gverify; pass benchmarks/gverify-lo "
+                         "for the LibreOffice half)")
     a = ap.parse_args(argv)
     if a.prove:
         return cmd_prove(a)

@@ -2835,7 +2835,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:newsletter-3col-header-footer": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2889,9 +2889,15 @@
     "outcome": "reverted",
     "reason": "same chain as the previous attempt, recorded on this row because 300_prescription_rx is exhausted at 5 of 5. shaveLastGap guarded by a foot-band test (spacingTw(prefix) + gap >= 0.90 of the sheet): 0 ",
     "total": null
+   },
+   {
+    "at": "2026-12-14 09:42",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-14T04:12Z",
   "last_engine": "cb833d054+4a11d704f9",
   "outcomes": [
    "reverted",
@@ -2907,7 +2913,9 @@
    "same chain as the previous attempt, recorded on this row because 300_prescription_rx is exhausted at 5 of 5. shaveLastGap guarded by a foot-band test (spacingTw(prefix) + gap >= 0.90 of the sheet): 0 of 244 documents change, because the XML's own spacing sum is the same under-counting model this class is about and cannot see a table's real row height - so no paying gap ever reads as landing in the band, and the guard blocks the landed arm's four wins too. A position test computed from a sum that is wrong about position cannot work"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing"
  },
  "page-count:newspaper-2col-fullwidth-headline": {
   "attempts": 5,

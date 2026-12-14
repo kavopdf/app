@@ -1,34 +1,12 @@
 {
- "name": "351_omr_answer_sheet",
- "status": "ok",
- "rc": 1,
  "at": "2026-12-13T00:45:33",
- "passed": 39,
- "total": 42,
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "59_shape_anchor"
- ],
+ "checks": "410325-1797118205",
  "displacement": {
-  "med_dy": 32.5,
-  "worst_dy": 61.1,
-  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "runs_matched": 66,
-  "pages": [
-   {
-    "page": 1,
-    "runs": 66,
-    "n_out": 65,
-    "budget": 4,
-    "every_run_out": false,
-    "worst_pt": 61.14,
-    "worst_over_tolerance": 31.76
-   }
-  ],
+  "med_dx": -0.4,
+  "med_dy": 32.5,
   "n_out": 65,
   "out_runs": [
    {
@@ -271,8 +249,33 @@
     "size": 5.5,
     "text": "6"
    }
-  ]
+  ],
+  "pages": [
+   {
+    "budget": 4,
+    "every_run_out": false,
+    "n_out": 65,
+    "page": 1,
+    "runs": 66,
+    "worst_over_tolerance": 31.76,
+    "worst_pt": 61.14
+   }
+  ],
+  "runs_matched": 66,
+  "worst_dy": 61.1
  },
- "engine": "a8562a56bb5e7cb3",
- "checks": "410325-1797118205"
+ "engine": "5ac247dca2dbd267",
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "59_shape_anchor"
+ ],
+ "name": "351_omr_answer_sheet",
+ "passed": 39,
+ "rc": 1,
+ "restamp_at": "2026-12-14T04:12Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "a8562a56bb5e7cb3",
+ "status": "ok",
+ "total": 42
 }

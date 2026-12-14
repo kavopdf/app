@@ -1,528 +1,531 @@
 {
-  "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render": "/scratch/tmp/lo-one-75ar4jzf/eq-fraction-03.pdf",
-  "passed": 32,
-  "total": 42,
-  "failed": [
-    "17_matched_runs",
-    "18_displacement",
-    "23_line_pitch",
-    "34c_span_weight_match",
-    "36_underline_rules",
-    "37_super_subscript",
-    "42_justification_edges",
-    "43_within_10pt_x",
-    "47_margins",
-    "60_text_column_right_edge"
-  ],
-  "engine": "a8562a56bb5e7cb3",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 3,
-      "render": 2,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 0,
-      "render": 213,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 182,
-      "render": 103,
-      "ok": false
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": 18.0,
-        "worst_dy": 226.1,
-        "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 103,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 103,
-            "n_out": 67,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 226.11,
-            "worst_over_tolerance": 65.64
-          }
-        ],
-        "n_out": 67,
-        "out_runs": [
-          {
-            "abs_pt": 226.11,
-            "dy": 226.11,
-            "size": 10.9,
-            "text": "b"
-          },
-          {
-            "abs_pt": 183.8,
-            "dy": 183.8,
-            "size": 8.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 170.95,
-            "dy": 170.95,
-            "size": 10.9,
-            "text": "="
-          },
-          {
-            "abs_pt": 155.94,
-            "dy": 155.94,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 139.44,
-            "dy": 139.44,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 131.87,
-            "dy": 131.87,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 125.52,
-            "dy": 125.52,
-            "size": 10.9,
-            "text": " +"
-          },
-          {
-            "abs_pt": 123.07,
-            "dy": 123.07,
-            "size": 10.9,
-            "text": "d"
-          },
-          {
-            "abs_pt": 119.85,
-            "dy": 119.85,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 119.23,
-            "dy": 119.23,
-            "size": 8.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 113.33,
-            "dy": 113.33,
-            "size": 10.9,
-            "text": "c"
-          },
-          {
-            "abs_pt": 109.02,
-            "dy": 109.02,
-            "size": 10.9,
-            "text": " +"
-          },
-          {
-            "abs_pt": 103.36,
-            "dy": 103.36,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 98.44,
-            "dy": 98.44,
-            "size": 8.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 94.48,
-            "dy": 94.48,
-            "size": 10.9,
-            "text": "Q"
-          },
-          {
-            "abs_pt": 93.67,
-            "dy": 93.67,
-            "size": 10.9,
-            "text": "b"
-          },
-          {
-            "abs_pt": 93.02,
-            "dy": 93.02,
-            "size": 8.0,
-            "text": "0"
-          },
-          {
-            "abs_pt": 89.16,
-            "dy": 89.16,
-            "size": 10.9,
-            "text": "(5)"
-          },
-          {
-            "abs_pt": 87.52,
-            "dy": 87.52,
-            "size": 10.9,
-            "text": " +"
-          },
-          {
-            "abs_pt": 81.54,
-            "dy": 81.54,
-            "size": 10.9,
-            "text": "P"
-          },
-          {
-            "abs_pt": 77.82,
-            "dy": 77.82,
-            "size": 8.0,
-            "text": "2"
-          },
-          {
-            "abs_pt": 70.69,
-            "dy": 70.69,
-            "size": 10.9,
-            "text": "f"
-          },
-          {
-            "abs_pt": 69.67,
-            "dy": 69.67,
-            "size": 10.9,
-            "text": "bde"
-          },
-          {
-            "abs_pt": 68.79,
-            "dy": 68.79,
-            "size": 10.9,
-            "text": "1"
-          },
-          {
-            "abs_pt": 66.55,
-            "dy": 66.55,
-            "size": 10.9,
-            "text": "e"
-          },
-          {
-            "abs_pt": 62.85,
-            "dy": 62.85,
-            "size": 10.9,
-            "text": "(4)"
-          },
-          {
-            "abs_pt": 55.93,
-            "dy": 55.93,
-            "size": 10.9,
-            "text": "acf"
-          },
-          {
-            "abs_pt": 55.92,
-            "dy": 55.92,
-            "size": 8.0,
-            "text": "1"
-          },
-          {
-            "abs_pt": 52.89,
-            "dy": 52.89,
-            "size": 10.9,
-            "text": "\u00b7"
-          },
-          {
-            "abs_pt": 50.27,
-            "dy": 50.27,
-            "size": 10.9,
-            "text": "a"
-          },
-          {
-            "abs_pt": 48.37,
-            "dy": 48.37,
-            "size": 10.9,
-            "text": "ad"
-          },
-          {
-            "abs_pt": 47.41,
-            "dy": 47.41,
-            "size": 10.9,
-            "text": "b"
-          },
-          {
-            "abs_pt": 46.89,
-            "dy": 46.89,
-            "size": 10.9,
-            "text": "="
-          },
-          {
-            "abs_pt": 46.89,
-            "dy": 46.89,
-            "size": 10.9,
-            "text": "(3)"
-          },
-          {
-            "abs_pt": 46.83,
-            "dy": 46.83,
-            "size": 8.0,
-            "text": "3"
-          },
-          {
-            "abs_pt": 46.3,
-            "dy": 46.3,
-            "size": 10.9,
-            "text": "bc"
-          },
-          {
-            "abs_pt": 43.39,
-            "dy": 43.39,
-            "size": 10.9,
-            "text": "1 +"
-          },
-          {
-            "abs_pt": 40.7,
-            "dy": 40.7,
-            "size": 10.9,
-            "text": "1 +"
-          },
-          {
-            "abs_pt": 40.47,
-            "dy": 40.47,
-            "size": 10.9,
-            "text": "b"
-          },
-          {
-            "abs_pt": 39.68,
-            "dy": 39.68,
-            "size": 10.9,
-            "text": "1"
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 60.6,
-      "render": 79.6,
-      "ok": false
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 6,
-      "render": 4,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 14,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 64,
-      "ok": false
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 15,
-      "render": 5,
-      "ok": false
-    },
-    "37_super_subscript": {
-      "source": [
-        3,
-        0
-      ],
-      "render": 0,
-      "ok": false
-    },
-    "38_list_markers": {
-      "source": 2,
-      "render": 1,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 5,
-      "render": 3,
-      "ok": false
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 83,
-      "ok": false
-    },
-    "44_header_footer": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 4,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 0.2,
-      "render": 45,
-      "ok": false
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 1,
-      "ok": true,
-      "detail": "source has no outline; render adds 1 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 6,
-      "render": 6,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        1
-      ],
-      "render": [
-        0,
-        1
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 1,
-      "render": 0,
-      "ok": false
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    }
+ "checks": {
+  "01_page_count": {
+   "ok": true,
+   "render": 1,
+   "source": 1
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 0.2,
-      "worst_unregistered": 45,
-      "margin_bad": [],
-      "indent_bad": [
-        {
-          "page": 1,
-          "unregistered": 45,
-          "worst_pt": 45.1
-        }
-      ]
-    }
+  "04_chars_missing": {
+   "ok": true,
+   "render": 0,
+   "source": 0
   },
-  "document": "eq-fraction-03",
-  "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
-  "render_file": "/scratch/tmp/lo-one-75ar4jzf/eq-fraction-03.pdf"
+  "05_chars_extra": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "08_image_count": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "10_font_sizes": {
+   "ok": true,
+   "render": 2,
+   "source": 3
+  },
+  "13_text_colours": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "14_filled_shapes": {
+   "ok": true,
+   "render": 213,
+   "source": 0
+  },
+  "17_matched_runs": {
+   "ok": false,
+   "render": 103,
+   "source": 182
+  },
+  "18_displacement": {
+   "detail": {
+    "bad_pages": [
+     0
+    ],
+    "med_dx": 0.1,
+    "med_dy": 18.0,
+    "n_out": 67,
+    "out_runs": [
+     {
+      "abs_pt": 226.11,
+      "dy": 226.11,
+      "size": 10.9,
+      "text": "b"
+     },
+     {
+      "abs_pt": 183.8,
+      "dy": 183.8,
+      "size": 8.0,
+      "text": "3"
+     },
+     {
+      "abs_pt": 170.95,
+      "dy": 170.95,
+      "size": 10.9,
+      "text": "="
+     },
+     {
+      "abs_pt": 155.94,
+      "dy": 155.94,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 139.44,
+      "dy": 139.44,
+      "size": 8.0,
+      "text": "1"
+     },
+     {
+      "abs_pt": 131.87,
+      "dy": 131.87,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 125.52,
+      "dy": 125.52,
+      "size": 10.9,
+      "text": " +"
+     },
+     {
+      "abs_pt": 123.07,
+      "dy": 123.07,
+      "size": 10.9,
+      "text": "d"
+     },
+     {
+      "abs_pt": 119.85,
+      "dy": 119.85,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 119.23,
+      "dy": 119.23,
+      "size": 8.0,
+      "text": "3"
+     },
+     {
+      "abs_pt": 113.33,
+      "dy": 113.33,
+      "size": 10.9,
+      "text": "c"
+     },
+     {
+      "abs_pt": 109.02,
+      "dy": 109.02,
+      "size": 10.9,
+      "text": " +"
+     },
+     {
+      "abs_pt": 103.36,
+      "dy": 103.36,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 98.44,
+      "dy": 98.44,
+      "size": 8.0,
+      "text": "3"
+     },
+     {
+      "abs_pt": 94.48,
+      "dy": 94.48,
+      "size": 10.9,
+      "text": "Q"
+     },
+     {
+      "abs_pt": 93.67,
+      "dy": 93.67,
+      "size": 10.9,
+      "text": "b"
+     },
+     {
+      "abs_pt": 93.02,
+      "dy": 93.02,
+      "size": 8.0,
+      "text": "0"
+     },
+     {
+      "abs_pt": 89.16,
+      "dy": 89.16,
+      "size": 10.9,
+      "text": "(5)"
+     },
+     {
+      "abs_pt": 87.52,
+      "dy": 87.52,
+      "size": 10.9,
+      "text": " +"
+     },
+     {
+      "abs_pt": 81.54,
+      "dy": 81.54,
+      "size": 10.9,
+      "text": "P"
+     },
+     {
+      "abs_pt": 77.82,
+      "dy": 77.82,
+      "size": 8.0,
+      "text": "2"
+     },
+     {
+      "abs_pt": 70.69,
+      "dy": 70.69,
+      "size": 10.9,
+      "text": "f"
+     },
+     {
+      "abs_pt": 69.67,
+      "dy": 69.67,
+      "size": 10.9,
+      "text": "bde"
+     },
+     {
+      "abs_pt": 68.79,
+      "dy": 68.79,
+      "size": 10.9,
+      "text": "1"
+     },
+     {
+      "abs_pt": 66.55,
+      "dy": 66.55,
+      "size": 10.9,
+      "text": "e"
+     },
+     {
+      "abs_pt": 62.85,
+      "dy": 62.85,
+      "size": 10.9,
+      "text": "(4)"
+     },
+     {
+      "abs_pt": 55.93,
+      "dy": 55.93,
+      "size": 10.9,
+      "text": "acf"
+     },
+     {
+      "abs_pt": 55.92,
+      "dy": 55.92,
+      "size": 8.0,
+      "text": "1"
+     },
+     {
+      "abs_pt": 52.89,
+      "dy": 52.89,
+      "size": 10.9,
+      "text": "\u00b7"
+     },
+     {
+      "abs_pt": 50.27,
+      "dy": 50.27,
+      "size": 10.9,
+      "text": "a"
+     },
+     {
+      "abs_pt": 48.37,
+      "dy": 48.37,
+      "size": 10.9,
+      "text": "ad"
+     },
+     {
+      "abs_pt": 47.41,
+      "dy": 47.41,
+      "size": 10.9,
+      "text": "b"
+     },
+     {
+      "abs_pt": 46.89,
+      "dy": 46.89,
+      "size": 10.9,
+      "text": "="
+     },
+     {
+      "abs_pt": 46.89,
+      "dy": 46.89,
+      "size": 10.9,
+      "text": "(3)"
+     },
+     {
+      "abs_pt": 46.83,
+      "dy": 46.83,
+      "size": 8.0,
+      "text": "3"
+     },
+     {
+      "abs_pt": 46.3,
+      "dy": 46.3,
+      "size": 10.9,
+      "text": "bc"
+     },
+     {
+      "abs_pt": 43.39,
+      "dy": 43.39,
+      "size": 10.9,
+      "text": "1 +"
+     },
+     {
+      "abs_pt": 40.7,
+      "dy": 40.7,
+      "size": 10.9,
+      "text": "1 +"
+     },
+     {
+      "abs_pt": 40.47,
+      "dy": 40.47,
+      "size": 10.9,
+      "text": "b"
+     },
+     {
+      "abs_pt": 39.68,
+      "dy": 39.68,
+      "size": 10.9,
+      "text": "1"
+     }
+    ],
+    "pages": [
+     {
+      "budget": 6,
+      "every_run_out": false,
+      "n_out": 67,
+      "page": 1,
+      "runs": 103,
+      "worst_over_tolerance": 65.64,
+      "worst_pt": 226.11
+     }
+    ],
+    "runs_matched": 103,
+    "worst_dy": 226.1
+   },
+   "ok": false,
+   "render": 1,
+   "source": 0
+  },
+  "23_line_pitch": {
+   "ok": false,
+   "render": 79.6,
+   "source": 60.6
+  },
+  "25_invisible_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "26_text_overlap": {
+   "ok": true,
+   "render": 4,
+   "source": 6
+  },
+  "27_text_off_page": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "28_clipped_at_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "31_pages_lost_their_text": {
+   "ok": true,
+   "render": 0,
+   "source": 1
+  },
+  "32_stroke_lines": {
+   "ok": true,
+   "render": 0,
+   "source": 14
+  },
+  "34a_span_size_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34b_span_colour_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34c_span_weight_match": {
+   "ok": false,
+   "render": 64,
+   "source": 100
+  },
+  "35_rotation": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "36_underline_rules": {
+   "ok": false,
+   "render": 5,
+   "source": 15
+  },
+  "37_super_subscript": {
+   "ok": false,
+   "render": 0,
+   "source": [
+    3,
+    0
+   ]
+  },
+  "38_list_markers": {
+   "ok": true,
+   "render": 1,
+   "source": 2
+  },
+  "39_image_position": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "40_link_targets": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "42_justification_edges": {
+   "ok": false,
+   "render": 3,
+   "source": 5
+  },
+  "43_within_10pt_x": {
+   "ok": false,
+   "render": 83,
+   "source": 100
+  },
+  "44_header_footer": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "45_char_accuracy": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "46_text_crossing_rule": {
+   "ok": true,
+   "render": 0,
+   "source": 4
+  },
+  "47_margins": {
+   "ok": false,
+   "render": 45,
+   "source": 0.2
+  },
+  "48_image_area": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "49_page_size": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "50_annotation_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "51_field_values": {
+   "detail": {
+    "empty": 0,
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "52_outline": {
+   "detail": "source has no outline; render adds 1 entries (not scored)",
+   "ok": true,
+   "render": 1,
+   "source": 0
+  },
+  "53_embedded_faces": {
+   "ok": true,
+   "render": 6,
+   "source": 6
+  },
+  "54_image_dpi": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "55_orientation_mix": {
+   "ok": true,
+   "render": [
+    0,
+    1
+   ],
+   "source": [
+    0,
+    1
+   ]
+  },
+  "59_shape_anchor": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "60_text_column_right_edge": {
+   "ok": false,
+   "render": 0,
+   "source": 1
+  },
+  "61_blank_not_filled": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "indent_bad": [
+    {
+     "page": 1,
+     "unregistered": 45,
+     "worst_pt": 45.1
+    }
+   ],
+   "margin_bad": [],
+   "worst_median_pt": 0.2,
+   "worst_unregistered": 45
+  }
+ },
+ "document": "eq-fraction-03",
+ "engine": "5ac247dca2dbd267",
+ "failed": [
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "34c_span_weight_match",
+  "36_underline_rules",
+  "37_super_subscript",
+  "42_justification_edges",
+  "43_within_10pt_x",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
+ "ok": false,
+ "passed": 32,
+ "render": "/scratch/tmp/lo-one-75ar4jzf/eq-fraction-03.pdf",
+ "render_file": "/scratch/tmp/lo-one-75ar4jzf/eq-fraction-03.pdf",
+ "restamp_at": "2026-12-14T04:12Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "a8562a56bb5e7cb3",
+ "source": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
+ "source_file": "/scratch/work/p2w/corpus/eq-fraction-03.pdf",
+ "total": 42
 }

@@ -1,367 +1,370 @@
 {
-  "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render": "/scratch/tmp/lo-one-kstu70bt/very-long-single-column-table.pdf",
-  "passed": 45,
-  "total": 47,
-  "failed": [
-    "18_displacement",
-    "44_header_footer"
-  ],
-  "engine": "a8562a56bb5e7cb3",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 3,
-      "render": 3,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 5,
-      "render": 5,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 3,
-      "render": 3,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 0,
-      "render": 2072,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 513,
-      "render": 513,
-      "ok": true
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 3,
-      "ok": false,
-      "detail": {
-        "med_dy": 0.3,
-        "worst_dy": 173.1,
-        "med_dx": 0.6,
-        "bad_pages": [
-          0,
-          1,
-          2
-        ],
-        "runs_matched": 513,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 181,
-            "n_out": 3,
-            "budget": 10,
-            "every_run_out": false,
-            "worst_pt": 63.47,
-            "worst_over_tolerance": 28.33
-          },
-          {
-            "page": 2,
-            "runs": 181,
-            "n_out": 3,
-            "budget": 10,
-            "every_run_out": false,
-            "worst_pt": 63.47,
-            "worst_over_tolerance": 28.33
-          },
-          {
-            "page": 3,
-            "runs": 151,
-            "n_out": 2,
-            "budget": 8,
-            "every_run_out": false,
-            "worst_pt": 173.07,
-            "worst_over_tolerance": 77.26
-          }
-        ],
-        "n_out": 8,
-        "out_runs": [
-          {
-            "abs_pt": 173.07,
-            "dy": -173.07,
-            "size": 6.4,
-            "text": "Attendance register, September 2026  \u00b7  "
-          },
-          {
-            "abs_pt": 173.07,
-            "dy": -173.07,
-            "size": 6.4,
-            "text": "Page 3 of 3"
-          },
-          {
-            "abs_pt": 63.47,
-            "dy": -63.47,
-            "size": 6.4,
-            "text": "Attendance register, September 2026  \u00b7  "
-          },
-          {
-            "abs_pt": 63.47,
-            "dy": -63.47,
-            "size": 6.4,
-            "text": "Page 1 of 3"
-          },
-          {
-            "abs_pt": 63.47,
-            "dy": -63.47,
-            "size": 6.4,
-            "text": "Attendance register, September 2026  \u00b7  "
-          },
-          {
-            "abs_pt": 63.47,
-            "dy": -63.47,
-            "size": 6.4,
-            "text": "Page 2 of 3"
-          },
-          {
-            "abs_pt": 3.12,
-            "dy": -3.12,
-            "size": 6.8,
-            "text": "One row per employee per month. The tabl"
-          },
-          {
-            "abs_pt": 3.12,
-            "dy": -3.12,
-            "size": 6.8,
-            "text": "One row per employee per month. The tabl"
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 18.4,
-      "render": 18.4,
-      "ok": true
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 6,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "37_super_subscript": {
-      "source": [
-        0,
-        0
-      ],
-      "render": 0,
-      "ok": true
-    },
-    "38_list_markers": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "44_header_footer": {
-      "source": 15,
-      "render": 12,
-      "ok": false
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 0.6,
-      "render": 0,
-      "ok": true
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 3,
-      "render": 3,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 3,
-      "ok": true,
-      "detail": "source has no outline; render adds 3 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        3
-      ],
-      "render": [
-        0,
-        3
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 495,
-      "render": 495,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "62_table_columns": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    },
-    "63_table_rows": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    },
-    "64_table_span_across": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    },
-    "65_table_span_down": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    },
-    "66_table_cell_width": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    }
+ "checks": {
+  "01_page_count": {
+   "ok": true,
+   "render": 3,
+   "source": 3
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 0.6,
-      "worst_unregistered": 0,
-      "margin_bad": [],
-      "indent_bad": []
-    }
+  "04_chars_missing": {
+   "ok": true,
+   "render": 0,
+   "source": 0
   },
-  "document": "very-long-single-column-table",
-  "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-kstu70bt/very-long-single-column-table.pdf"
+  "05_chars_extra": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "08_image_count": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "10_font_sizes": {
+   "ok": true,
+   "render": 5,
+   "source": 5
+  },
+  "13_text_colours": {
+   "ok": true,
+   "render": 3,
+   "source": 3
+  },
+  "14_filled_shapes": {
+   "ok": true,
+   "render": 2072,
+   "source": 0
+  },
+  "17_matched_runs": {
+   "ok": true,
+   "render": 513,
+   "source": 513
+  },
+  "18_displacement": {
+   "detail": {
+    "bad_pages": [
+     0,
+     1,
+     2
+    ],
+    "med_dx": 0.6,
+    "med_dy": 0.3,
+    "n_out": 8,
+    "out_runs": [
+     {
+      "abs_pt": 173.07,
+      "dy": -173.07,
+      "size": 6.4,
+      "text": "Attendance register, September 2026  \u00b7  "
+     },
+     {
+      "abs_pt": 173.07,
+      "dy": -173.07,
+      "size": 6.4,
+      "text": "Page 3 of 3"
+     },
+     {
+      "abs_pt": 63.47,
+      "dy": -63.47,
+      "size": 6.4,
+      "text": "Attendance register, September 2026  \u00b7  "
+     },
+     {
+      "abs_pt": 63.47,
+      "dy": -63.47,
+      "size": 6.4,
+      "text": "Page 1 of 3"
+     },
+     {
+      "abs_pt": 63.47,
+      "dy": -63.47,
+      "size": 6.4,
+      "text": "Attendance register, September 2026  \u00b7  "
+     },
+     {
+      "abs_pt": 63.47,
+      "dy": -63.47,
+      "size": 6.4,
+      "text": "Page 2 of 3"
+     },
+     {
+      "abs_pt": 3.12,
+      "dy": -3.12,
+      "size": 6.8,
+      "text": "One row per employee per month. The tabl"
+     },
+     {
+      "abs_pt": 3.12,
+      "dy": -3.12,
+      "size": 6.8,
+      "text": "One row per employee per month. The tabl"
+     }
+    ],
+    "pages": [
+     {
+      "budget": 10,
+      "every_run_out": false,
+      "n_out": 3,
+      "page": 1,
+      "runs": 181,
+      "worst_over_tolerance": 28.33,
+      "worst_pt": 63.47
+     },
+     {
+      "budget": 10,
+      "every_run_out": false,
+      "n_out": 3,
+      "page": 2,
+      "runs": 181,
+      "worst_over_tolerance": 28.33,
+      "worst_pt": 63.47
+     },
+     {
+      "budget": 8,
+      "every_run_out": false,
+      "n_out": 2,
+      "page": 3,
+      "runs": 151,
+      "worst_over_tolerance": 77.26,
+      "worst_pt": 173.07
+     }
+    ],
+    "runs_matched": 513,
+    "worst_dy": 173.1
+   },
+   "ok": false,
+   "render": 3,
+   "source": 0
+  },
+  "23_line_pitch": {
+   "ok": true,
+   "render": 18.4,
+   "source": 18.4
+  },
+  "25_invisible_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "26_text_overlap": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "27_text_off_page": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "28_clipped_at_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "31_pages_lost_their_text": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  },
+  "32_stroke_lines": {
+   "ok": true,
+   "render": 0,
+   "source": 6
+  },
+  "34a_span_size_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34b_span_colour_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34c_span_weight_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "35_rotation": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "36_underline_rules": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "37_super_subscript": {
+   "ok": true,
+   "render": 0,
+   "source": [
+    0,
+    0
+   ]
+  },
+  "38_list_markers": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "39_image_position": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "40_link_targets": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "42_justification_edges": {
+   "ok": true,
+   "render": 3,
+   "source": 0
+  },
+  "43_within_10pt_x": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "44_header_footer": {
+   "ok": false,
+   "render": 12,
+   "source": 15
+  },
+  "45_char_accuracy": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "46_text_crossing_rule": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "47_margins": {
+   "ok": true,
+   "render": 0,
+   "source": 0.6
+  },
+  "48_image_area": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "49_page_size": {
+   "ok": true,
+   "render": 3,
+   "source": 3
+  },
+  "50_annotation_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "51_field_values": {
+   "detail": {
+    "empty": 0,
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "52_outline": {
+   "detail": "source has no outline; render adds 3 entries (not scored)",
+   "ok": true,
+   "render": 3,
+   "source": 0
+  },
+  "53_embedded_faces": {
+   "ok": true,
+   "render": 2,
+   "source": 2
+  },
+  "54_image_dpi": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "55_orientation_mix": {
+   "ok": true,
+   "render": [
+    0,
+    3
+   ],
+   "source": [
+    0,
+    3
+   ]
+  },
+  "59_shape_anchor": {
+   "ok": true,
+   "render": 495,
+   "source": 495
+  },
+  "60_text_column_right_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "61_blank_not_filled": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "62_table_columns": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  },
+  "63_table_rows": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  },
+  "64_table_span_across": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  },
+  "65_table_span_down": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  },
+  "66_table_cell_width": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "indent_bad": [],
+   "margin_bad": [],
+   "worst_median_pt": 0.6,
+   "worst_unregistered": 0
+  }
+ },
+ "document": "very-long-single-column-table",
+ "engine": "5ac247dca2dbd267",
+ "failed": [
+  "18_displacement",
+  "44_header_footer"
+ ],
+ "ok": false,
+ "passed": 45,
+ "render": "/scratch/tmp/lo-one-kstu70bt/very-long-single-column-table.pdf",
+ "render_file": "/scratch/tmp/lo-one-kstu70bt/very-long-single-column-table.pdf",
+ "restamp_at": "2026-12-14T04:12Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "a8562a56bb5e7cb3",
+ "source": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
+ "source_file": "/scratch/work/p2w/corpus/very-long-single-column-table.pdf",
+ "total": 47
 }

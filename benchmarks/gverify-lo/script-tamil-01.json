@@ -1,87 +1,52 @@
 {
- "source": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
- "render": "/scratch/tmp/lo-one-f5kafr1c/script-tamil-01.pdf",
- "passed": 36,
- "total": 47,
- "failed": [
-  "01_page_count",
-  "04_chars_missing",
-  "17_matched_runs",
-  "18_displacement",
-  "25_invisible_text",
-  "26_text_overlap",
-  "47_margins",
-  "53_embedded_faces",
-  "55_orientation_mix",
-  "59_shape_anchor",
-  "60_text_column_right_edge"
- ],
- "engine": "a8562a56bb5e7cb3",
- "ok": false,
  "checks": {
   "01_page_count": {
-   "source": 1,
+   "ok": false,
    "render": 2,
-   "ok": false
+   "source": 1
   },
   "04_chars_missing": {
-   "source": 0,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 0
   },
   "05_chars_extra": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "08_image_count": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "10_font_sizes": {
-   "source": 3,
+   "ok": true,
    "render": 2,
-   "ok": true
+   "source": 3
   },
   "13_text_colours": {
-   "source": 4,
+   "ok": true,
    "render": 4,
-   "ok": true
+   "source": 4
   },
   "14_filled_shapes": {
-   "source": 28446,
+   "ok": true,
    "render": 29740,
-   "ok": true
+   "source": 28446
   },
   "17_matched_runs": {
-   "source": 77,
+   "ok": false,
    "render": 49,
-   "ok": false
+   "source": 77
   },
   "18_displacement": {
-   "source": 0,
-   "render": 1,
-   "ok": false,
    "detail": {
-    "med_dy": 162.7,
-    "worst_dy": 654.6,
-    "med_dx": 0.1,
     "bad_pages": [
      0
     ],
-    "runs_matched": 49,
-    "pages": [
-     {
-      "page": 1,
-      "runs": 49,
-      "n_out": 47,
-      "budget": 3,
-      "every_run_out": false,
-      "worst_pt": 654.6,
-      "worst_over_tolerance": 170.03
-     }
-    ],
+    "med_dx": 0.1,
+    "med_dy": 162.7,
     "n_out": 47,
     "out_runs": [
      {
@@ -324,239 +289,277 @@
       "size": 11.0,
       "text": "\u0b95\u0bb3\u0bc1\u0bae\u0bcd"
      }
-    ]
-   }
+    ],
+    "pages": [
+     {
+      "budget": 3,
+      "every_run_out": false,
+      "n_out": 47,
+      "page": 1,
+      "runs": 49,
+      "worst_over_tolerance": 170.03,
+      "worst_pt": 654.6
+     }
+    ],
+    "runs_matched": 49,
+    "worst_dy": 654.6
+   },
+   "ok": false,
+   "render": 1,
+   "source": 0
   },
   "23_line_pitch": {
-   "source": 29.0,
+   "ok": true,
    "render": 28.5,
-   "ok": true
+   "source": 29.0
   },
   "25_invisible_text": {
-   "source": 0,
+   "ok": false,
    "render": 5,
-   "ok": false
+   "source": 0
   },
   "26_text_overlap": {
-   "source": 0,
-   "render": 3,
-   "ok": false,
    "detail": {
-    "wrap": 3,
+    "anchored": 0,
     "line_on_line": 0,
-    "anchored": 0
-   }
+    "wrap": 3
+   },
+   "ok": false,
+   "render": 3,
+   "source": 0
   },
   "27_text_off_page": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "28_clipped_at_edge": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "31_pages_lost_their_text": {
-   "source": 1,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 1
   },
   "32_stroke_lines": {
-   "source": 2,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 2
   },
   "34a_span_size_match": {
-   "source": 100,
+   "ok": true,
    "render": 98,
-   "ok": true
+   "source": 100
   },
   "34b_span_colour_match": {
-   "source": 100,
+   "ok": true,
    "render": 96,
-   "ok": true
+   "source": 100
   },
   "34c_span_weight_match": {
-   "source": 100,
+   "ok": true,
    "render": 100,
-   "ok": true
+   "source": 100
   },
   "35_rotation": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "36_underline_rules": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "37_super_subscript": {
+   "ok": true,
+   "render": 0,
    "source": [
     0,
     0
-   ],
-   "render": 0,
-   "ok": true
+   ]
   },
   "38_list_markers": {
-   "source": 1,
+   "ok": true,
    "render": 1,
-   "ok": true
+   "source": 1
   },
   "39_image_position": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "40_link_targets": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "42_justification_edges": {
-   "source": 0,
+   "ok": true,
    "render": 3,
-   "ok": true
+   "source": 0
   },
   "43_within_10pt_x": {
-   "source": 100,
+   "ok": true,
    "render": 94,
-   "ok": true
+   "source": 100
   },
   "44_header_footer": {
-   "source": 1,
+   "ok": true,
    "render": 1,
-   "ok": true
+   "source": 1
   },
   "45_char_accuracy": {
-   "source": 100,
+   "ok": true,
    "render": 100,
-   "ok": true
+   "source": 100
   },
   "46_text_crossing_rule": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "47_margins": {
-   "source": 0.8,
+   "ok": false,
    "render": 12,
-   "ok": false
+   "source": 0.8
   },
   "48_image_area": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "49_page_size": {
-   "source": 1,
+   "ok": true,
    "render": 1,
-   "ok": true
+   "source": 1
   },
   "50_annotation_text": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "51_field_values": {
-   "source": 0,
-   "render": 0,
-   "ok": true,
    "detail": {
-    "state": "none",
-    "widgets": 0,
     "empty": 0,
-    "unreadable": 0
-   }
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
   },
   "52_outline": {
-   "source": 0,
-   "render": 0,
+   "detail": "neither side carries an outline",
    "ok": true,
-   "detail": "neither side carries an outline"
+   "render": 0,
+   "source": 0
   },
   "53_embedded_faces": {
-   "source": 2,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 2
   },
   "54_image_dpi": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "55_orientation_mix": {
-   "source": [
-    0,
-    1
-   ],
+   "ok": false,
    "render": [
     0,
     2
    ],
-   "ok": false
+   "source": [
+    0,
+    1
+   ]
   },
   "59_shape_anchor": {
-   "source": 21,
+   "ok": false,
    "render": 12,
-   "ok": false
+   "source": 21
   },
   "60_text_column_right_edge": {
-   "source": 0,
+   "ok": false,
    "render": 1,
-   "ok": false
+   "source": 0
   },
   "61_blank_not_filled": {
-   "source": 0,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 0
   },
   "62_table_columns": {
-   "source": 1,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 1
   },
   "63_table_rows": {
-   "source": 1,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 1
   },
   "64_table_span_across": {
-   "source": 1,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 1
   },
   "65_table_span_down": {
-   "source": 1,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 1
   },
   "66_table_cell_width": {
-   "source": 1,
+   "ok": true,
    "render": 0,
-   "ok": true
+   "source": 1
   }
  },
  "detail": {
   "47_margins": {
-   "worst_median_pt": 0.8,
-   "worst_unregistered": 12,
-   "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
      "unregistered": 12,
      "worst_pt": 212.5
     }
-   ]
+   ],
+   "margin_bad": [],
+   "worst_median_pt": 0.8,
+   "worst_unregistered": 12
   }
  },
  "document": "script-tamil-01",
- "source_file": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
- "render_file": "/scratch/tmp/lo-one-f5kafr1c/script-tamil-01.pdf",
- "status": "page_count_refused",
+ "engine": "5ac247dca2dbd267",
+ "failed": [
+  "01_page_count",
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "25_invisible_text",
+  "26_text_overlap",
+  "47_margins",
+  "53_embedded_faces",
+  "55_orientation_mix",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "ok": false,
  "pages": 2,
+ "passed": 36,
+ "render": "/scratch/tmp/lo-one-f5kafr1c/script-tamil-01.pdf",
+ "render_file": "/scratch/tmp/lo-one-f5kafr1c/script-tamil-01.pdf",
+ "restamp_at": "2026-12-14T04:12Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "a8562a56bb5e7cb3",
+ "source": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
+ "source_file": "/scratch/work/p2w/corpus/script-tamil-01.pdf",
+ "status": "page_count_refused",
+ "total": 47,
  "want": 1
 }

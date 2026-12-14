@@ -1,454 +1,457 @@
 {
-  "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render": "/scratch/tmp/lo-one-s7jrbzj5/67_two_col_with_sidebar.pdf",
-  "passed": 40,
-  "total": 42,
-  "failed": [
-    "18_displacement",
-    "59_shape_anchor"
-  ],
-  "engine": "a8562a56bb5e7cb3",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 6,
-      "render": 6,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 3,
-      "render": 3,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 43345,
-      "render": 44037,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 47,
-      "render": 47,
-      "ok": true
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": -2.2,
-        "worst_dy": 24.7,
-        "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 47,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 47,
-            "n_out": 30,
-            "budget": 3,
-            "every_run_out": false,
-            "worst_pt": 24.69,
-            "worst_over_tolerance": 9.0
-          }
-        ],
-        "n_out": 30,
-        "out_runs": [
-          {
-            "abs_pt": 24.69,
-            "dy": -24.69,
-            "size": 8.0,
-            "text": "Dr. H. S. Prakash"
-          },
-          {
-            "abs_pt": 22.69,
-            "dy": -22.69,
-            "size": 7.2,
-            "text": "Coordinator"
-          },
-          {
-            "abs_pt": 22.39,
-            "dy": -22.39,
-            "size": 8.0,
-            "text": "Cormen, Leiserson, Rivest"
-          },
-          {
-            "abs_pt": 20.29,
-            "dy": -20.29,
-            "size": 7.2,
-            "text": "Reference"
-          },
-          {
-            "abs_pt": 19.99,
-            "dy": -19.99,
-            "size": 8.0,
-            "text": "Horowitz and Sahni"
-          },
-          {
-            "abs_pt": 17.99,
-            "dy": -17.99,
-            "size": 7.2,
-            "text": "Text"
-          },
-          {
-            "abs_pt": 17.69,
-            "dy": -17.69,
-            "size": 8.0,
-            "text": "40 in SEE, 40 aggregate"
-          },
-          {
-            "abs_pt": 15.59,
-            "dy": -15.59,
-            "size": 7.2,
-            "text": "Passing"
-          },
-          {
-            "abs_pt": 15.29,
-            "dy": -15.29,
-            "size": 8.0,
-            "text": "100"
-          },
-          {
-            "abs_pt": 13.91,
-            "dy": 13.91,
-            "size": 8.5,
-            "text": "Module 5"
-          },
-          {
-            "abs_pt": 13.29,
-            "dy": -13.29,
-            "size": 7.2,
-            "text": "SEE marks"
-          },
-          {
-            "abs_pt": 13.21,
-            "dy": 13.21,
-            "size": 8.5,
-            "text": "Assessment"
-          },
-          {
-            "abs_pt": 12.99,
-            "dy": -12.99,
-            "size": 8.0,
-            "text": "50"
-          },
-          {
-            "abs_pt": 12.86,
-            "dy": 12.86,
-            "size": 8.8,
-            "text": "Continuous internal evaluation carries f"
-          },
-          {
-            "abs_pt": 12.48,
-            "dy": 12.48,
-            "size": 8.8,
-            "text": "the best two, and a laboratory component"
-          },
-          {
-            "abs_pt": 12.11,
-            "dy": 12.11,
-            "size": 8.8,
-            "text": "hundred marks and is conducted by the un"
-          },
-          {
-            "abs_pt": 10.89,
-            "dy": -10.89,
-            "size": 7.2,
-            "text": "CIE marks"
-          },
-          {
-            "abs_pt": 10.59,
-            "dy": -10.59,
-            "size": 8.0,
-            "text": "4 theory + 2 lab"
-          },
-          {
-            "abs_pt": 10.41,
-            "dy": 10.41,
-            "size": 8.5,
-            "text": "Module 4"
-          },
-          {
-            "abs_pt": 9.63,
-            "dy": 9.63,
-            "size": 8.5,
-            "text": "Graphs: representations, traversal, span"
-          },
-          {
-            "abs_pt": 8.59,
-            "dy": -8.59,
-            "size": 7.2,
-            "text": "Hours a week"
-          },
-          {
-            "abs_pt": 8.29,
-            "dy": -8.29,
-            "size": 8.0,
-            "text": "III"
-          },
-          {
-            "abs_pt": 6.91,
-            "dy": 6.91,
-            "size": 8.5,
-            "text": "Module 3"
-          },
-          {
-            "abs_pt": 6.19,
-            "dy": -6.19,
-            "size": 7.2,
-            "text": "Semester"
-          },
-          {
-            "abs_pt": 6.13,
-            "dy": 6.13,
-            "size": 8.5,
-            "text": "Trees: binary trees, traversals, binary "
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
-            "size": 8.0,
-            "text": "4 (3:0:1)"
-          },
-          {
-            "abs_pt": 5.11,
-            "dy": 5.11,
-            "size": 8.5,
-            "text": "Module 2"
-          },
-          {
-            "abs_pt": 3.89,
-            "dy": -3.89,
-            "size": 7.2,
-            "text": "Credits"
-          },
-          {
-            "abs_pt": 3.59,
-            "dy": -3.59,
-            "size": 8.0,
-            "text": "CS403"
-          },
-          {
-            "abs_pt": 3.08,
-            "dy": 3.08,
-            "size": 8.5,
-            "text": "evaluation."
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 12.0,
-      "render": 11.7,
-      "ok": true
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 2,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "37_super_subscript": {
-      "source": [
-        0,
-        0
-      ],
-      "render": 0,
-      "ok": true
-    },
-    "38_list_markers": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "44_header_footer": {
-      "source": 4,
-      "render": 4,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 0.1,
-      "render": 0,
-      "ok": true
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 3,
-      "ok": true,
-      "detail": "source has no outline; render adds 3 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 2,
-      "render": 2,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        1
-      ],
-      "render": [
-        0,
-        1
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 21,
-      "render": 2,
-      "ok": false
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    }
+ "checks": {
+  "01_page_count": {
+   "ok": true,
+   "render": 1,
+   "source": 1
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
-      "margin_bad": [],
-      "indent_bad": []
-    }
+  "04_chars_missing": {
+   "ok": true,
+   "render": 0,
+   "source": 0
   },
-  "document": "67_two_col_with_sidebar",
-  "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
-  "render_file": "/scratch/tmp/lo-one-s7jrbzj5/67_two_col_with_sidebar.pdf"
+  "05_chars_extra": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "08_image_count": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "10_font_sizes": {
+   "ok": true,
+   "render": 6,
+   "source": 6
+  },
+  "13_text_colours": {
+   "ok": true,
+   "render": 3,
+   "source": 3
+  },
+  "14_filled_shapes": {
+   "ok": true,
+   "render": 44037,
+   "source": 43345
+  },
+  "17_matched_runs": {
+   "ok": true,
+   "render": 47,
+   "source": 47
+  },
+  "18_displacement": {
+   "detail": {
+    "bad_pages": [
+     0
+    ],
+    "med_dx": 0.1,
+    "med_dy": -2.2,
+    "n_out": 30,
+    "out_runs": [
+     {
+      "abs_pt": 24.69,
+      "dy": -24.69,
+      "size": 8.0,
+      "text": "Dr. H. S. Prakash"
+     },
+     {
+      "abs_pt": 22.69,
+      "dy": -22.69,
+      "size": 7.2,
+      "text": "Coordinator"
+     },
+     {
+      "abs_pt": 22.39,
+      "dy": -22.39,
+      "size": 8.0,
+      "text": "Cormen, Leiserson, Rivest"
+     },
+     {
+      "abs_pt": 20.29,
+      "dy": -20.29,
+      "size": 7.2,
+      "text": "Reference"
+     },
+     {
+      "abs_pt": 19.99,
+      "dy": -19.99,
+      "size": 8.0,
+      "text": "Horowitz and Sahni"
+     },
+     {
+      "abs_pt": 17.99,
+      "dy": -17.99,
+      "size": 7.2,
+      "text": "Text"
+     },
+     {
+      "abs_pt": 17.69,
+      "dy": -17.69,
+      "size": 8.0,
+      "text": "40 in SEE, 40 aggregate"
+     },
+     {
+      "abs_pt": 15.59,
+      "dy": -15.59,
+      "size": 7.2,
+      "text": "Passing"
+     },
+     {
+      "abs_pt": 15.29,
+      "dy": -15.29,
+      "size": 8.0,
+      "text": "100"
+     },
+     {
+      "abs_pt": 13.91,
+      "dy": 13.91,
+      "size": 8.5,
+      "text": "Module 5"
+     },
+     {
+      "abs_pt": 13.29,
+      "dy": -13.29,
+      "size": 7.2,
+      "text": "SEE marks"
+     },
+     {
+      "abs_pt": 13.21,
+      "dy": 13.21,
+      "size": 8.5,
+      "text": "Assessment"
+     },
+     {
+      "abs_pt": 12.99,
+      "dy": -12.99,
+      "size": 8.0,
+      "text": "50"
+     },
+     {
+      "abs_pt": 12.86,
+      "dy": 12.86,
+      "size": 8.8,
+      "text": "Continuous internal evaluation carries f"
+     },
+     {
+      "abs_pt": 12.48,
+      "dy": 12.48,
+      "size": 8.8,
+      "text": "the best two, and a laboratory component"
+     },
+     {
+      "abs_pt": 12.11,
+      "dy": 12.11,
+      "size": 8.8,
+      "text": "hundred marks and is conducted by the un"
+     },
+     {
+      "abs_pt": 10.89,
+      "dy": -10.89,
+      "size": 7.2,
+      "text": "CIE marks"
+     },
+     {
+      "abs_pt": 10.59,
+      "dy": -10.59,
+      "size": 8.0,
+      "text": "4 theory + 2 lab"
+     },
+     {
+      "abs_pt": 10.41,
+      "dy": 10.41,
+      "size": 8.5,
+      "text": "Module 4"
+     },
+     {
+      "abs_pt": 9.63,
+      "dy": 9.63,
+      "size": 8.5,
+      "text": "Graphs: representations, traversal, span"
+     },
+     {
+      "abs_pt": 8.59,
+      "dy": -8.59,
+      "size": 7.2,
+      "text": "Hours a week"
+     },
+     {
+      "abs_pt": 8.29,
+      "dy": -8.29,
+      "size": 8.0,
+      "text": "III"
+     },
+     {
+      "abs_pt": 6.91,
+      "dy": 6.91,
+      "size": 8.5,
+      "text": "Module 3"
+     },
+     {
+      "abs_pt": 6.19,
+      "dy": -6.19,
+      "size": 7.2,
+      "text": "Semester"
+     },
+     {
+      "abs_pt": 6.13,
+      "dy": 6.13,
+      "size": 8.5,
+      "text": "Trees: binary trees, traversals, binary "
+     },
+     {
+      "abs_pt": 5.89,
+      "dy": -5.89,
+      "size": 8.0,
+      "text": "4 (3:0:1)"
+     },
+     {
+      "abs_pt": 5.11,
+      "dy": 5.11,
+      "size": 8.5,
+      "text": "Module 2"
+     },
+     {
+      "abs_pt": 3.89,
+      "dy": -3.89,
+      "size": 7.2,
+      "text": "Credits"
+     },
+     {
+      "abs_pt": 3.59,
+      "dy": -3.59,
+      "size": 8.0,
+      "text": "CS403"
+     },
+     {
+      "abs_pt": 3.08,
+      "dy": 3.08,
+      "size": 8.5,
+      "text": "evaluation."
+     }
+    ],
+    "pages": [
+     {
+      "budget": 3,
+      "every_run_out": false,
+      "n_out": 30,
+      "page": 1,
+      "runs": 47,
+      "worst_over_tolerance": 9.0,
+      "worst_pt": 24.69
+     }
+    ],
+    "runs_matched": 47,
+    "worst_dy": 24.7
+   },
+   "ok": false,
+   "render": 1,
+   "source": 0
+  },
+  "23_line_pitch": {
+   "ok": true,
+   "render": 11.7,
+   "source": 12.0
+  },
+  "25_invisible_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "26_text_overlap": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "27_text_off_page": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "28_clipped_at_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "31_pages_lost_their_text": {
+   "ok": true,
+   "render": 0,
+   "source": 1
+  },
+  "32_stroke_lines": {
+   "ok": true,
+   "render": 0,
+   "source": 2
+  },
+  "34a_span_size_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34b_span_colour_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34c_span_weight_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "35_rotation": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "36_underline_rules": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "37_super_subscript": {
+   "ok": true,
+   "render": 0,
+   "source": [
+    0,
+    0
+   ]
+  },
+  "38_list_markers": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "39_image_position": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "40_link_targets": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "42_justification_edges": {
+   "ok": true,
+   "render": 3,
+   "source": 0
+  },
+  "43_within_10pt_x": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "44_header_footer": {
+   "ok": true,
+   "render": 4,
+   "source": 4
+  },
+  "45_char_accuracy": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "46_text_crossing_rule": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "47_margins": {
+   "ok": true,
+   "render": 0,
+   "source": 0.1
+  },
+  "48_image_area": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "49_page_size": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "50_annotation_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "51_field_values": {
+   "detail": {
+    "empty": 0,
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "52_outline": {
+   "detail": "source has no outline; render adds 3 entries (not scored)",
+   "ok": true,
+   "render": 3,
+   "source": 0
+  },
+  "53_embedded_faces": {
+   "ok": true,
+   "render": 2,
+   "source": 2
+  },
+  "54_image_dpi": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "55_orientation_mix": {
+   "ok": true,
+   "render": [
+    0,
+    1
+   ],
+   "source": [
+    0,
+    1
+   ]
+  },
+  "59_shape_anchor": {
+   "ok": false,
+   "render": 2,
+   "source": 21
+  },
+  "60_text_column_right_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "61_blank_not_filled": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "indent_bad": [],
+   "margin_bad": [],
+   "worst_median_pt": 0.1,
+   "worst_unregistered": 0
+  }
+ },
+ "document": "67_two_col_with_sidebar",
+ "engine": "5ac247dca2dbd267",
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor"
+ ],
+ "ok": false,
+ "passed": 40,
+ "render": "/scratch/tmp/lo-one-s7jrbzj5/67_two_col_with_sidebar.pdf",
+ "render_file": "/scratch/tmp/lo-one-s7jrbzj5/67_two_col_with_sidebar.pdf",
+ "restamp_at": "2026-12-14T04:12Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "a8562a56bb5e7cb3",
+ "source": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
+ "source_file": "/scratch/work/p2w/corpus/67_two_col_with_sidebar.pdf",
+ "total": 42
 }

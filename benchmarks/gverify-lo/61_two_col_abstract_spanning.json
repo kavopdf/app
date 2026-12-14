@@ -1,429 +1,432 @@
 {
-  "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-702r1_g_/61_two_col_abstract_spanning.pdf",
-  "passed": 41,
-  "total": 42,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "a8562a56bb5e7cb3",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 7,
-      "render": 7,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 3,
-      "render": 3,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 45428,
-      "render": 46230,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 39,
-      "render": 39,
-      "ok": true
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": -4.5,
-        "worst_dy": 8.9,
-        "med_dx": 0.1,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 39,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 39,
-            "n_out": 26,
-            "budget": 2,
-            "every_run_out": false,
-            "worst_pt": 8.86,
-            "worst_over_tolerance": 2.88
-          }
-        ],
-        "n_out": 26,
-        "out_runs": [
-          {
-            "abs_pt": 8.86,
-            "dy": -8.86,
-            "size": 8.8,
-            "text": "their mean return is not materially high"
-          },
-          {
-            "abs_pt": 8.54,
-            "dy": -8.54,
-            "size": 8.8,
-            "text": "yields enough to make commercial crops a"
-          },
-          {
-            "abs_pt": 8.12,
-            "dy": -8.12,
-            "size": 8.8,
-            "text": "household and argues that irrigation red"
-          },
-          {
-            "abs_pt": 7.8,
-            "dy": -7.8,
-            "size": 8.8,
-            "text": "sufficient condition. The second emphasi"
-          },
-          {
-            "abs_pt": 7.38,
-            "dy": -7.38,
-            "size": 8.8,
-            "text": "infrastructure, and treats irrigation as"
-          },
-          {
-            "abs_pt": 7.05,
-            "dy": -7.05,
-            "size": 8.8,
-            "text": "emphasises price signals and the availab"
-          },
-          {
-            "abs_pt": 7.05,
-            "dy": -7.05,
-            "size": 8.8,
-            "text": "design of irrigation subsidy in the dist"
-          },
-          {
-            "abs_pt": 6.63,
-            "dy": -6.63,
-            "size": 8.8,
-            "text": "Existing literature offers two explanati"
-          },
-          {
-            "abs_pt": 6.63,
-            "dy": -6.63,
-            "size": 8.8,
-            "text": "results, and section five concludes with"
-          },
-          {
-            "abs_pt": 6.31,
-            "dy": -6.31,
-            "size": 8.8,
-            "text": "presents the descriptive statistics, sec"
-          },
-          {
-            "abs_pt": 6.29,
-            "dy": -6.29,
-            "size": 8.8,
-            "text": "market for perishable produce, which is "
-          },
-          {
-            "abs_pt": 5.97,
-            "dy": -5.97,
-            "size": 8.8,
-            "text": "programme of 2009 and with the expansion"
-          },
-          {
-            "abs_pt": 5.89,
-            "dy": -5.89,
-            "size": 8.8,
-            "text": "The survey design is described in sectio"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 8.8,
-            "text": "with the extension of the canal network "
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 8.8,
-            "text": "more weight for small holdings."
-          },
-          {
-            "abs_pt": 5.22,
-            "dy": -5.22,
-            "size": 8.8,
-            "text": "from four per cent to nineteen per cent."
-          },
-          {
-            "abs_pt": 5.22,
-            "dy": -5.22,
-            "size": 8.8,
-            "text": "the following section suggest that the s"
-          },
-          {
-            "abs_pt": 4.8,
-            "dy": -4.8,
-            "size": 8.8,
-            "text": "2024, while the area under vegetables an"
-          },
-          {
-            "abs_pt": 4.8,
-            "dy": -4.8,
-            "size": 8.8,
-            "text": "distance to the nearest regulated market"
-          },
-          {
-            "abs_pt": 4.48,
-            "dy": -4.48,
-            "size": 8.8,
-            "text": "cropped area in 2001, accounted for only"
-          },
-          {
-            "abs_pt": 4.48,
-            "dy": -4.48,
-            "size": 8.8,
-            "text": "input use and the realised price, and we"
-          },
-          {
-            "abs_pt": 4.06,
-            "dy": -4.06,
-            "size": 8.8,
-            "text": "two decades. Ragi, which occupied sixty "
-          },
-          {
-            "abs_pt": 4.06,
-            "dy": -4.06,
-            "size": 8.8,
-            "text": "We observe the irrigation status of each"
-          },
-          {
-            "abs_pt": 3.74,
-            "dy": -3.74,
-            "size": 8.8,
-            "text": "The crop pattern of the taluk has change"
-          },
-          {
-            "abs_pt": 3.74,
-            "dy": -3.74,
-            "size": 8.8,
-            "text": "Our data allow us to separate these expl"
-          },
-          {
-            "abs_pt": 3.28,
-            "dy": -3.28,
-            "size": 8.8,
-            "text": "associated with a shift towards labour i"
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 10.8,
-      "render": 10.5,
-      "ok": true
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 3,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "37_super_subscript": {
-      "source": [
-        0,
-        0
-      ],
-      "render": 0,
-      "ok": true
-    },
-    "38_list_markers": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "44_header_footer": {
-      "source": 4,
-      "render": 4,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 0.1,
-      "render": 0,
-      "ok": true
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 5,
-      "ok": true,
-      "detail": "source has no outline; render adds 5 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        1
-      ],
-      "render": [
-        0,
-        1
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 6,
-      "render": 6,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    }
+ "checks": {
+  "01_page_count": {
+   "ok": true,
+   "render": 1,
+   "source": 1
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 0.1,
-      "worst_unregistered": 0,
-      "margin_bad": [],
-      "indent_bad": []
-    }
+  "04_chars_missing": {
+   "ok": true,
+   "render": 0,
+   "source": 0
   },
-  "document": "61_two_col_abstract_spanning",
-  "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-702r1_g_/61_two_col_abstract_spanning.pdf"
+  "05_chars_extra": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "08_image_count": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "10_font_sizes": {
+   "ok": true,
+   "render": 7,
+   "source": 7
+  },
+  "13_text_colours": {
+   "ok": true,
+   "render": 3,
+   "source": 3
+  },
+  "14_filled_shapes": {
+   "ok": true,
+   "render": 46230,
+   "source": 45428
+  },
+  "17_matched_runs": {
+   "ok": true,
+   "render": 39,
+   "source": 39
+  },
+  "18_displacement": {
+   "detail": {
+    "bad_pages": [
+     0
+    ],
+    "med_dx": 0.1,
+    "med_dy": -4.5,
+    "n_out": 26,
+    "out_runs": [
+     {
+      "abs_pt": 8.86,
+      "dy": -8.86,
+      "size": 8.8,
+      "text": "their mean return is not materially high"
+     },
+     {
+      "abs_pt": 8.54,
+      "dy": -8.54,
+      "size": 8.8,
+      "text": "yields enough to make commercial crops a"
+     },
+     {
+      "abs_pt": 8.12,
+      "dy": -8.12,
+      "size": 8.8,
+      "text": "household and argues that irrigation red"
+     },
+     {
+      "abs_pt": 7.8,
+      "dy": -7.8,
+      "size": 8.8,
+      "text": "sufficient condition. The second emphasi"
+     },
+     {
+      "abs_pt": 7.38,
+      "dy": -7.38,
+      "size": 8.8,
+      "text": "infrastructure, and treats irrigation as"
+     },
+     {
+      "abs_pt": 7.05,
+      "dy": -7.05,
+      "size": 8.8,
+      "text": "emphasises price signals and the availab"
+     },
+     {
+      "abs_pt": 7.05,
+      "dy": -7.05,
+      "size": 8.8,
+      "text": "design of irrigation subsidy in the dist"
+     },
+     {
+      "abs_pt": 6.63,
+      "dy": -6.63,
+      "size": 8.8,
+      "text": "Existing literature offers two explanati"
+     },
+     {
+      "abs_pt": 6.63,
+      "dy": -6.63,
+      "size": 8.8,
+      "text": "results, and section five concludes with"
+     },
+     {
+      "abs_pt": 6.31,
+      "dy": -6.31,
+      "size": 8.8,
+      "text": "presents the descriptive statistics, sec"
+     },
+     {
+      "abs_pt": 6.29,
+      "dy": -6.29,
+      "size": 8.8,
+      "text": "market for perishable produce, which is "
+     },
+     {
+      "abs_pt": 5.97,
+      "dy": -5.97,
+      "size": 8.8,
+      "text": "programme of 2009 and with the expansion"
+     },
+     {
+      "abs_pt": 5.89,
+      "dy": -5.89,
+      "size": 8.8,
+      "text": "The survey design is described in sectio"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 8.8,
+      "text": "with the extension of the canal network "
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 8.8,
+      "text": "more weight for small holdings."
+     },
+     {
+      "abs_pt": 5.22,
+      "dy": -5.22,
+      "size": 8.8,
+      "text": "from four per cent to nineteen per cent."
+     },
+     {
+      "abs_pt": 5.22,
+      "dy": -5.22,
+      "size": 8.8,
+      "text": "the following section suggest that the s"
+     },
+     {
+      "abs_pt": 4.8,
+      "dy": -4.8,
+      "size": 8.8,
+      "text": "2024, while the area under vegetables an"
+     },
+     {
+      "abs_pt": 4.8,
+      "dy": -4.8,
+      "size": 8.8,
+      "text": "distance to the nearest regulated market"
+     },
+     {
+      "abs_pt": 4.48,
+      "dy": -4.48,
+      "size": 8.8,
+      "text": "cropped area in 2001, accounted for only"
+     },
+     {
+      "abs_pt": 4.48,
+      "dy": -4.48,
+      "size": 8.8,
+      "text": "input use and the realised price, and we"
+     },
+     {
+      "abs_pt": 4.06,
+      "dy": -4.06,
+      "size": 8.8,
+      "text": "two decades. Ragi, which occupied sixty "
+     },
+     {
+      "abs_pt": 4.06,
+      "dy": -4.06,
+      "size": 8.8,
+      "text": "We observe the irrigation status of each"
+     },
+     {
+      "abs_pt": 3.74,
+      "dy": -3.74,
+      "size": 8.8,
+      "text": "The crop pattern of the taluk has change"
+     },
+     {
+      "abs_pt": 3.74,
+      "dy": -3.74,
+      "size": 8.8,
+      "text": "Our data allow us to separate these expl"
+     },
+     {
+      "abs_pt": 3.28,
+      "dy": -3.28,
+      "size": 8.8,
+      "text": "associated with a shift towards labour i"
+     }
+    ],
+    "pages": [
+     {
+      "budget": 2,
+      "every_run_out": false,
+      "n_out": 26,
+      "page": 1,
+      "runs": 39,
+      "worst_over_tolerance": 2.88,
+      "worst_pt": 8.86
+     }
+    ],
+    "runs_matched": 39,
+    "worst_dy": 8.9
+   },
+   "ok": false,
+   "render": 1,
+   "source": 0
+  },
+  "23_line_pitch": {
+   "ok": true,
+   "render": 10.5,
+   "source": 10.8
+  },
+  "25_invisible_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "26_text_overlap": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "27_text_off_page": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "28_clipped_at_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "31_pages_lost_their_text": {
+   "ok": true,
+   "render": 0,
+   "source": 1
+  },
+  "32_stroke_lines": {
+   "ok": true,
+   "render": 0,
+   "source": 3
+  },
+  "34a_span_size_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34b_span_colour_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "34c_span_weight_match": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "35_rotation": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "36_underline_rules": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "37_super_subscript": {
+   "ok": true,
+   "render": 0,
+   "source": [
+    0,
+    0
+   ]
+  },
+  "38_list_markers": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "39_image_position": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "40_link_targets": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "42_justification_edges": {
+   "ok": true,
+   "render": 3,
+   "source": 0
+  },
+  "43_within_10pt_x": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "44_header_footer": {
+   "ok": true,
+   "render": 4,
+   "source": 4
+  },
+  "45_char_accuracy": {
+   "ok": true,
+   "render": 100,
+   "source": 100
+  },
+  "46_text_crossing_rule": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "47_margins": {
+   "ok": true,
+   "render": 0,
+   "source": 0.1
+  },
+  "48_image_area": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "49_page_size": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "50_annotation_text": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "51_field_values": {
+   "detail": {
+    "empty": 0,
+    "state": "none",
+    "unreadable": 0,
+    "widgets": 0
+   },
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "52_outline": {
+   "detail": "source has no outline; render adds 5 entries (not scored)",
+   "ok": true,
+   "render": 5,
+   "source": 0
+  },
+  "53_embedded_faces": {
+   "ok": true,
+   "render": 1,
+   "source": 1
+  },
+  "54_image_dpi": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "55_orientation_mix": {
+   "ok": true,
+   "render": [
+    0,
+    1
+   ],
+   "source": [
+    0,
+    1
+   ]
+  },
+  "59_shape_anchor": {
+   "ok": true,
+   "render": 6,
+   "source": 6
+  },
+  "60_text_column_right_edge": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  },
+  "61_blank_not_filled": {
+   "ok": true,
+   "render": 0,
+   "source": 0
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "indent_bad": [],
+   "margin_bad": [],
+   "worst_median_pt": 0.1,
+   "worst_unregistered": 0
+  }
+ },
+ "document": "61_two_col_abstract_spanning",
+ "engine": "5ac247dca2dbd267",
+ "failed": [
+  "18_displacement"
+ ],
+ "ok": false,
+ "passed": 41,
+ "render": "/scratch/tmp/lo-one-702r1_g_/61_two_col_abstract_spanning.pdf",
+ "render_file": "/scratch/tmp/lo-one-702r1_g_/61_two_col_abstract_spanning.pdf",
+ "restamp_at": "2026-12-14T04:12Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between a8562a56bb5e7cb3 and 5ac247dca2dbd267, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "a8562a56bb5e7cb3",
+ "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
+ "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
+ "total": 42
 }
