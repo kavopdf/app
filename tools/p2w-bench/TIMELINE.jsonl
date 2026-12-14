@@ -20264,3 +20264,8 @@
 {"t": 1797278955.2430077, "ist": "01:39:15", "ev": "beat", "d": "corpus-slice: 26 of 26 converted"}
 {"t": 1797278963.7080247, "ist": "01:39:23", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1797278966.8264096, "ist": "01:39:26", "ev": "beat", "d": "corpus-slice: 49 of 49 converted"}
+{"t": 1797278998.6999521, "ist": "01:39:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797279001.8798227, "ist": "01:40:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797279004.9853647, "ist": "01:40:04", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797279008.1237688, "ist": "01:40:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797279123.2987823, "ist": "01:42:03", "ev": "beat", "d": "STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies"}
