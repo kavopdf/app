@@ -239,3 +239,38 @@ section 6 - 14 of the 15 Google refusals.
 
 Second candidate if the header leg fails: put the anchors in a paragraph inside the existing table
 (the table's cell already occupies the page, so no new line is added at the body level).
+
+## 9. The header leg was run and it fails - and it says why
+
+The 21 anchors were moved out of the trailing body paragraph into a new `word/header1.xml` (with the
+`w:headerReference`, the rels entry and the content-type override), and the now-empty trailing body
+paragraph was deleted. Body left as `[tbl, sectPr]`.
+
+    HEAD, anchors in the body    : 2 pages   p1 342 chars / 0 images   p2 0 chars / 21 images
+    anchors in the header        : 2 pages   p1 342 chars / 21 images  p2 0 chars / 21 images
+
+The images now appear on page 1 **and** on page 2, because a header repeats on every page - and the
+body still spills. A header is not free either: its content pushes the body down when it is taller
+than the top margin, and `401`'s top margin is 0.
+
+**What all nine arms together establish.** In HEAD the 21 images sit on **page 2**, not page 1 -
+Google did not place them at their `relativeFrom="page"` offsets at all, it flowed them. Agent B's
+finding of 11 Dec ("the Docs API has no page-relative positioning base, so
+`wp:positionV relativeFrom="page"` cannot be represented") is therefore confirmed **behaviourally**,
+not just from the API docs: a page-relative anchored object becomes inline content in Google, and
+inline content costs at least one line of body flow. `401` is landscape with all four margins at 0
+and its table laid to the sheet, so it has less than one line of slack and one anchor is enough.
+
+**The two constructs this leaves, and they are the next run's work:**
+
+1. **Do not draw a full-sheet background as an anchored rectangle.** A single-cell table with cell
+   shading (or a paragraph with a full-page border) is honoured by Word, LibreOffice and Google at
+   zero flow height. This is the construct that would clear the shape-heavy population in section 6.
+2. **Charge the anchor line exactly, in the layout model.** The number of lines Google adds is
+   countable and exact - one per paragraph that carries a `w:drawing` - where
+   `GOOGLE_UNDERCOUNT_TW` (1531) is a modelled constant that this repo has already measured to
+   over-estimate on healthy pages (13 Dec). A term of `lineHeightTw * anchorParagraphs` is exact
+   and would let the existing shave fire only on pages that genuinely overflow.
+
+Both are engine changes and both need the full-corpus regression, which is the correct next step
+and is not something this run had the slot to measure honestly.
