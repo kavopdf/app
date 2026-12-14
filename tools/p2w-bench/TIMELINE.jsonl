@@ -19711,3 +19711,8 @@
 {"t": 1797259747.3478673, "ist": "20:19:07", "ev": "beat", "d": "corpus-slice: 20 of 188 converted"}
 {"t": 1797259757.3405488, "ist": "20:19:17", "ev": "beat", "d": "corpus-slice: 30 of 188 converted"}
 {"t": 1797259768.3360891, "ist": "20:19:28", "ev": "beat", "d": "corpus-slice: 40 of 188 converted"}
+{"t": 1797261230.6954837, "ist": "20:43:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797261233.4270287, "ist": "20:43:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797261233.4705403, "ist": "20:43:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797261236.5842643, "ist": "20:43:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797261239.5899358, "ist": "20:43:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
