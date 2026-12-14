@@ -18039,3 +18039,6 @@
 {"t": 1797209574.4496193, "ist": "06:22:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797209580.7911997, "ist": "06:23:00", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797209585.5710638, "ist": "06:23:05", "ev": "beat", "d": "relay: claimed the dead slot, building the tree for a page-count attempt"}
+{"t": 1797210098.9996116, "ist": "06:31:38", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797210101.757327, "ist": "06:31:41", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797210101.803926, "ist": "06:31:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
