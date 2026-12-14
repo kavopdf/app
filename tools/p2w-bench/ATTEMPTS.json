@@ -232,6 +232,18 @@
     "total": 15
    },
    {
+    "at": "2026-12-14 18:08",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation San",
+    "total": null
+   },
+   {
     "at": "2026-12-14 18:11",
     "changed": {
      "files": [],
@@ -307,7 +319,7 @@
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOffice clamps a proportional spacing that small up to about half the line (7.5 pt measured at 11 pt); Google floors it, which is why the document reads correctly there. Writing the floored pitch under exact - and only when the pitch is under half the box, so the clamp is the thing being corrected - clears ALL THREE LibreOffice-only refusals (78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1): LO refused 6 -> 3, LO clean 66 -> 68, no new LO refusal, no document's LO page count rose. REFUTED on the pixel leg: full-corpus measurement of the arm AND of a HEAD control built on the same pod (both 243 of 243, deterministic - the HEAD control reproduces the committed table to the digit) gives 53 documents changed, 23 better and 15 WORSE in share@5, 46_chart_coloured_labels_body_text 7.30 -> 43.29, form16-part-b 3.74 -> 25.47, purchase-order 18.44 -> 36.76, legal-pleading-us-02 64.03 -> 5.34. regress.py --check refuses it: 17 documents DEEPEN the debt unjustified. The regressions are NOT a threshold problem: the documents that improve carry floored pitches of 11-13 twips and the ones that regress carry 40-92, but 46_chart (10 tw), 350_question_paper (9,17) and 343_air_waybill (8) regress on the SMALLEST pitches too, so no cut on the pitch separates them. LO's clamp is accidentally nearer the source on those three. Do not rebuild without an axis other than the pitch. Patch kept at PATCHES/14DEC-FLOOR-ARM-LINERULE-UNITS-3-LO-REFUSALS-CLEARED-15-PIXEL-REGRESSIONS.patch",
+  "reason": "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -360,7 +372,7 @@
    "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r is 1.10-1.29 em centred on 1.17, so GOOGLE_LINE_EM 1.18 is right for a cell and the cellGrowTw/cellGrowPinnedTw row-charge arms charge a debt that does not exist. No engine change: a measurement that kills a family of arms. See FINDINGS/GOOGLE-AND-LO-CHARGE-THE-SAME-CELL-ROW-HEIGHT-SO-THE-ROW-CHARGE-ARMS-CHARGE-NOTHING-14DEC-fixer.md",
    "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot.",
    "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
-   "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOffice clamps a proportional spacing that small up to about half the line (7.5 pt measured at 11 pt); Google floors it, which is why the document reads correctly there. Writing the floored pitch under exact - and only when the pitch is under half the box, so the clamp is the thing being corrected - clears ALL THREE LibreOffice-only refusals (78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1): LO refused 6 -> 3, LO clean 66 -> 68, no new LO refusal, no document's LO page count rose. REFUTED on the pixel leg: full-corpus measurement of the arm AND of a HEAD control built on the same pod (both 243 of 243, deterministic - the HEAD control reproduces the committed table to the digit) gives 53 documents changed, 23 better and 15 WORSE in share@5, 46_chart_coloured_labels_body_text 7.30 -> 43.29, form16-part-b 3.74 -> 25.47, purchase-order 18.44 -> 36.76, legal-pleading-us-02 64.03 -> 5.34. regress.py --check refuses it: 17 documents DEEPEN the debt unjustified. The regressions are NOT a threshold problem: the documents that improve carry floored pitches of 11-13 twips and the ones that regress carry 40-92, but 46_chart (10 tw), 350_question_paper (9,17) and 343_air_waybill (8) regress on the SMALLEST pitches too, so no cut on the pitch separates them. LO's clamp is accidentally nearer the source on those three. Do not rebuild without an axis other than the pitch. Patch kept at PATCHES/14DEC-FLOOR-ARM-LINERULE-UNITS-3-LO-REFUSALS-CLEARED-15-PIXEL-REGRESSIONS.patch"
+   "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all"
   ],
   "requeues": 0,
   "reset_at": "2026-12-14T01:50Z",
@@ -1176,6 +1188,14 @@
   "first_seen": null,
   "history": [
    {
+    "at": "07 Dec 01:19",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 2,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   },
+   {
     "at": "2026-12-07 01:14",
     "changed": {
      "files": [],
@@ -1185,14 +1205,6 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "MEASURED COST OF THE LANDED DRAWN-MARKS DOCX LEG, found by the 19:20 gverify run: this document went 0 -> 2 failing in Google (05_chars_extra, 13_text_colours) and 318_court_summons_form 8 -> 9 (05_ch",
-    "total": 244
-   },
-   {
-    "at": "07 Dec 01:19",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 2,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": 244
    },
    {
@@ -2412,15 +2424,15 @@
     "reason": "autoEm arm: built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. This document's judged sum moved 16465 -> 16406 - 59 twips "
    },
    {
-    "at": "2026-12-14 08:25",
-    "outcome": "reverted",
-    "reason": ""
-   },
-   {
     "at": "2026-12-14 08:12",
     "engine": "a8562a56bb5e7cb3",
     "outcome": "reverted",
     "reason": "atLeast arm with the page-first lead fixed on BOTH flow paths (DocxWriter.java:6497 captured before the reset - the change the 13 Dec finding asked for, never built until now) + the PdfToWord FACE_LINE_EM hunk the saved patch was missing. The 13 Dec criterion is MET: script-devanagari-heavy-08 first-line offset -6.70 -> -0.10 pt in LibreOffice, measured line by line against HEAD. Still REFUSED on the LO ink gate: gst-invoice-horizontal-rules-only 0.38 -> 30.40 (+30.02, the blocker), script-devanagari-heavy-08 1.69 -> 5.58, script-malayalam-06 5.29 -> 8.53, script-telugu-03 3.67 -> 4.56, script-bengali-02 2.84 -> 3.19; only script-kannada-05 improved (8.47 -> 5.97). Root cause measured: the lead 0.4 x naturalEm x size is the descent for Noto (6.70 pt at 11 pt) and 3x too big for Liberation Sans (true D ~1.30 pt at 8.5 pt). Two narrowing arms also refuted the same run: cells-out (5.58 -> 12.10) and fold-top-gap-off (5.58 -> 12.10). Combined patch saved at FINDINGS/patches/atleast-lead-on-both-flow-paths-AND-LATIN-DESCENT-UNSOLVED-14DEC-fixer.patch; write-up FINDINGS/ATLEAST-LEAD-FIRES-ON-BOTH-PATHS-THE-OFFSET-IS-GONE-AND-THE-LEAD-IS-NOT-ONE-CONSTANT-14DEC-fixer.md"
+   },
+   {
+    "at": "2026-12-14 08:25",
+    "outcome": "reverted",
+    "reason": ""
    },
    {
     "at": "2026-12-14 11:42",
@@ -2681,6 +2693,14 @@
   "first_seen": null,
   "history": [
    {
+    "at": "12 Dec 11:21",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
+   },
+   {
     "at": "2026-12-12 06:40",
     "changed": {
      "files": [],
@@ -2691,14 +2711,6 @@
     "outcome": "reverted",
     "reason": "w:rtl on RTL runs and RTL table cells: engine built, corpus converted (228), Google render unchanged - 2 pages and 88 text lines before and after, the source is 1. The reversal is paragraph-level, not",
     "total": null
-   },
-   {
-    "at": "12 Dec 11:21",
-    "moved": null,
-    "outcome": "lead",
-    "pending_moved": 1,
-    "reason": "measured on a dirty tree - not credited; commit and re-record",
-    "total": 244
    },
    {
     "at": "2026-12-12 11:23",

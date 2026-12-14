@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 16:20 |
+| started | 17:53 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -36,6 +36,8 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
+| explA-03 | explore | A | which of the 16 page-count refusals the mechanism map calls PIN and EX | 10:39 | 09:15 | landed | none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill |
+| geneB-01 | general-purpose | B | a verified patch to round.py so a run's clock is its own claim and a d | 10:39 | 09:15 | running |  |
 | lineA-01 | line-box | A | Google's real line advance per face - r is 1.555 on Devanagari, and Go | 13:38 | 13:50 | running |  |
 | plusA-01 | plus-three | A | byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 p | 13:38 | 14:05 | running |  |
 | pageA-05 | page-count:300_prescription_rx | A | byte-level census of all 16 Google-refused documents: what each body c | 16:50 | 16:31 | running |  |
@@ -58,14 +60,14 @@ unfinished work, not as a result.
 | pageper-line-drift-01 | page-count | per-line-drift | is the auto box's pitch drift one ratio per document or per line | 15:01 | per-line pitch table, source vs HEAD vs construct | running |  |
 | explA-01 | explore | A | audit hand-written numbers that disagree with the tool that owns them | 16:10 | 16:12 | running |  |
 | geneB-02 | general | B | rank the next page-count arms from the surplus-page tables | 16:10 | 16:33 | landed | caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first |
-| 00_pA-02 | 00_page_count | A | does the body-gap arm at DocxWriter 2496 change any refusal | 18:13 | 16:30 | running |  |
-| 00_pB-02 | 00_page_count | B | why does LibreOffice refuse three documents Google measures clean | 18:13 | 16:32 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `06:38` attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)
+- `07:07` attempt 43 on 00_page_count -> lead
 - `07:11` agent deployed: page-count / A - built the page-count arm ledger from all 767 findings: every measured arm, its n
 - `07:11` agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing
 - `07:11` attempt 44 on 00_page_count -> lead
@@ -88,9 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:10` agent deployed: general / B - rank the next page-count arms from the surplus-page tables
 - `16:10` agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill
 - `16:10` agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first
-- `18:11` attempt 53 on 00_page_count -> reverted
-- `18:13` agent deployed: 00_page_count / A - does the body-gap arm at DocxWriter 2496 change any refusal
-- `18:13` agent deployed: 00_page_count / B - why does LibreOffice refuse three documents Google measures clean
+- `18:08` attempt 53 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 
