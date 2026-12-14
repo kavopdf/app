@@ -1040,6 +1040,60 @@ def report():
     if _g_on != len(done) or _lo_on != _lo_all:
         print("    the two halves are NOT on one engine - a pass-rate that compares them is a"
               " comparison across engines, and the table cannot say which code produced which row")
+
+    # THE SECOND GATE'S REFUSAL COUNT WAS NEVER PRINTED, AND THE STAGE DECISION IS MADE ON IT.
+    #
+    # The line above prints `refused (page count)` over the GOOGLE store and nothing else, so a run
+    # reading this report sees "15 refused" and no LibreOffice number at all. The order in
+    # OWNERSHIP.md §4 turns on BOTH ("Google refusals zero AND LibreOffice refusals zero - while
+    # either is above zero the only row you may take is [page-count]"), so a report that prints one
+    # of the two cannot support the decision it is read for. Measured 14 Dec, this engine: google
+    # 15, libreoffice 6 - a run reading only the printed number concludes the second gate is clean
+    # and stops driving it. Commit b80003e0c fixed exactly this for pending.py and left it here.
+    #
+    # Counted over the LO records on the engine in the tree, for the same reason the Google count
+    # is: a refusal on an engine the tree does not contain is not a refusal the tree has.
+    _lo_refused = []
+    _lo_unmarked = []
+    try:
+        for _f in sorted(os.listdir(_lo_dir)):
+            if not _f.endswith(".json"):
+                continue
+            try:
+                _d = json.load(open(os.path.join(_lo_dir, _f), encoding="utf-8"))
+            except Exception:
+                continue
+            if (_d.get("engine") or "") != _fp:
+                continue
+            if _d.get("status") == "page_count_refused":
+                _lo_refused.append(_f[:-5])
+                continue
+            # A detector that is silently not firing is evidence too: a row whose two page
+            # numbers disagree and which is not marked refused is either a silenced detector or
+            # a stale record, and both are worth a line rather than a silent zero.
+            _w, _p = _d.get("want"), _d.get("pages")
+            if _w is not None and _p is not None and _w != _p:
+                _lo_unmarked.append(_f[:-5])
+    except Exception:
+        pass
+    print("  refused (page count), both gates: google %d of %d, libreoffice %d of %d"
+          % (len(refused), len(done), len(_lo_refused), _lo_all))
+    if refused or _lo_refused:
+        print("    STAGE A: both must read 0 before any other row may be taken. Google is primary;"
+              " a change that clears LO and adds Google is not a fix.")
+    else:
+        print("    refusals are zero on both renderers - the pending list is the work")
+    for _n in _lo_refused:
+        try:
+            _d = json.load(open(os.path.join(_lo_dir, _n + ".json"), encoding="utf-8"))
+            print("    LO refused: %-44s renders %s, source %s"
+                  % (_n, _d.get("pages"), _d.get("want")))
+        except Exception:
+            print("    LO refused: %s" % _n)
+    if _lo_unmarked:
+        print("    %d LO record(s) carry want != pages but are NOT marked refused - the detector"
+              " did not fire, and a zero read off that is not a pass: %s"
+              % (len(_lo_unmarked), ", ".join(_lo_unmarked[:8])))
     # A ZERO COMPUTED FROM A FIELD THAT IS NOT THERE IS NOT A MEASUREMENT.
     #
     # The 19:17 run printed "Page count matches: 0 of the 54 scored documents". Verified 08 Dec:
