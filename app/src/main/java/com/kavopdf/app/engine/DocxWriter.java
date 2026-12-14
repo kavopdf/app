@@ -2426,6 +2426,44 @@ public final class DocxWriter {
                 autoRewriteTw = autoTw;
             }
 
+            // THE REWRITE LANDS THE PAGE UNDER THE SHEET, AND GOOGLE STILL SPILLS IT.
+            //
+            // Measured 14 Dec on the 16 Google page-count refusals with -Dp2w.debugBudget=1, every
+            // one converted on this engine: the rewrite FIRES on seven of them and lands each page
+            // UNDER the sheet - 300_prescription_rx 16664 of 16836 (172 slack), 330_cad_drawing_sheet
+            // 11746 of 11904 (158), 363_warranty_card 16465 of 16836 (371), 59_landscape 16313 and
+            // 11310, newspaper-2col 16674 (162), newsletter-3col 16633 (203), price-list-right
+            // 16187 (649) - and Google answers every one of them with a second sheet.
+            //
+            // The rewrite's job is to make the writer's sum honest about a page Google lays taller
+            // than the exact model does. It succeeds at that and then stops at ZERO slack, and zero
+            // is not the boundary: GOOGLE_UNDERCOUNT_TW (1531) is, the same measured constant the
+            // arm below uses, taken on 76_devanagari_table where 931 twips of judged slack still
+            // became a second sheet. A page that lands inside that band is a page Google still
+            // spills, and it is the one page on which the rewrite has just re-laid every line box
+            // and so knows exactly what its own height is.
+            //
+            // SCOPE: only a page the rewrite itself wrote this pass (autoRewrote), and only the
+            // distance from that page's slack to the boundary. A page with 1531 or more of slack is
+            // never touched, and the walk-back in shaveGapThatCanPay refuses a partial payment, so
+            // a page whose gaps cannot hold the whole of it is left exactly as written.
+            if (autoRewrote && googleExtraTwSeen > pageBudgetTw
+                    && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
+                int autoSlackTw = pageBudgetTw - writtenTw;
+                int wantTw = GOOGLE_UNDERCOUNT_TW - autoSlackTw;
+                if (autoSlackTw >= 0 && wantTw > 0) {
+                    int gaveTw = shaveGapThatCanPay(pg, wantTw);
+                    if (gaveTw > 0) {
+                        writtenTw -= gaveTw;
+                        ctx.flowTw -= gaveTw;
+                        if (System.getProperty("p2w.debugFlow") != null) {
+                            System.err.println("AUTOSLACK slack=" + autoSlackTw + " want=" + wantTw
+                                    + " gave=" + gaveTw);
+                        }
+                    }
+                }
+            }
+
             // THE JUDGED HEIGHT UNDER-COUNTS GOOGLE, AND THE LAST BODY GAP PAYS THE DIFFERENCE.
             //
             // Measured 10 Dec on 76_devanagari_table: the page's own sum plus the Google excess it

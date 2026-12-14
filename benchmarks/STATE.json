@@ -1,10 +1,13 @@
 {
- "ran_at": "2026-12-13T09:56:06",
- "engine": "cb833d054",
+ "ran_at": "2026-12-14T03:58:45",
+ "engine": "cb833d054+163f473ab0",
  "layers": {
   "ground_truth": {
-   "status": "not-run",
-   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
+   "status": "pass",
+   "exit": 0,
+   "tail": [
+    "  warnings.warn("
+   ]
   },
   "measurement": {
    "status": "ok",
@@ -13,26 +16,45 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "not-run",
-   "reason": "not a .txt measurement; see regress.py txt_regressions"
+   "status": "available",
+   "exit": 0,
+   "note": "named semantic checks; advisory, not a size"
+  },
+  "census": {
+   "status": "ok",
+   "summary": [
+    "  images-mostly-missing    1",
+    "  rules-not-tables         10",
+    "  text-missing             19",
+    "  annotations-present      1",
+    "  none-identified          127",
+    "  warnings.warn("
+   ]
   }
  },
+ "signatures": [
+  "[03:59:09]   content-loss    19 docs  median share@1px  78.2%",
+  "[03:59:09]   displacement   107 docs  median share@1px  37.6%",
+  "[03:59:09]   clean           85 docs  median share@1px   9.4%"
+ ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
+  "improvements": [
+   {
+    "document": "newsletter-3col-header-footer",
+    "was": 90.37,
+    "now": 6.31,
+    "delta": -84.06
+   }
+  ],
   "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline",
- "published_by": "tools/p2w-bench/rank.py",
- "publish_notes": [
-  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine a8562a56bb5e7cb3 == tree a8562a56bb5e7cb3"
- ]
+ "verdict": "OK: no regressions against baseline"
 }
