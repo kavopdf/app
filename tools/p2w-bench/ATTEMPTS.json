@@ -356,11 +356,11 @@
    "THE auto LINE-RULE ARM, MEASURED FOR ITS BLAST RADIUS AND REFUTED AS A DEFAULT. P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18' on a clean HEAD build, 244 converted, diffed word/document.xml md5 against a clean HEAD control converted on the same pod. RESULT: 235 of 244 bodies changed and 219 of the 235 are documents Google does NOT refuse. It does touch all 16 refusals, so the 12 Dec measurement (10 cleared of 23) is not contradicted - but as a corpus default it rewrites the line boxes of 219 healthy documents, which is displacement bought for no page and OWNERSHIP forbids it. The arm can only land SCOPED to the pages the engine's own model says overflow (ctx.autoPage / googleLineExcessTw), the way 6fc88ecea scoped the auto line box. Recorded so no run rebuilds it as a default."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-14T01:47Z",
+  "reset_at": "2026-12-14T01:50Z",
   "skipped_at": "14 Dec 07:20",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-14T01:50Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,

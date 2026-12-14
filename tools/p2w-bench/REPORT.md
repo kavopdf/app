@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:58 → running IST · 18 min**
+**14 Dec 2026 · slot 06:58 → running IST · 22 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - .txt age: measured 24.0 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -46,6 +46,7 @@
 | 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form |
 | 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillab |
 | 07:16 | **reverted** | 0/None | THE NAMED judgedSlackTw ARM - BUILT, MEASURED ON THE FULL CORPUS, REFUTED BEFORE ANY RENDER. Change: DocxWriter BODYGAP arm now sums cellUnpaidTw into the judged height (pageBudgetTw - (writtenTw + go |
+| 07:20 | **reverted** | 0/None | THE auto LINE-RULE ARM, MEASURED FOR ITS BLAST RADIUS AND REFUTED AS A DEFAULT. P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18' on a clean HEAD build, 244 converted, diffed word/document.xml md5 aga |
 
 ## Why nothing moved, in this run's own words
 
@@ -84,6 +85,13 @@
 > the 16 refusals and moves bytes on 17 documents Google already measures as OK. It buys nothing and
 > risks 17 healthy documents, so it was reverted whole and `app/` is back on HEAD.
 >
+> **The auto line-rule arm was measured too, and refuted as a default.** `P2W_PROPS='-Dp2w.lineRule=auto
+> -Dp2w.autoEm=1.18'`, same method: **235 of 244** bodies changed and **219 of the 235** are documents
+> Google does not refuse. It does reach all 16 refusals, so the 12 Dec result is not contradicted — but as
+> a corpus default it rewrites the line boxes of 219 healthy documents, which is displacement bought for
+> no page. It can only land scoped to the pages the engine's own model says overflow, the way
+> `6fc88ecea` scoped the auto line box.
+>
 > **The second fix, and it is the pipeline's own (`119a41c29`).** `skip.py --reset` set `ATTEMPTS.json`'s
 > `attempts` to 0 and dropped `why`. When it parked `00_page_count` and I reset it, 45 recorded attempts
 > read as 0. The tally is evidence — `attempt.py` parks a class at `MAX_ATTEMPTS`, and the brief's
@@ -114,17 +122,6 @@
 > restamped the start, so the minute count above understates this slot. That is
 > `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open.
 
-### The run before this one said
-
-> | leg | result |
-> |---|---|
-> | `refused_class_test.py` (new, committed) | **11** checks, PASS |
-> | `regress.py --check` | **PASS**, line-for-line identical to HEAD before the change |
-> | `gate_debt_test.py` | **13 of 13** |
-> | `regress-txt-gate.sh` | **FAILS — and failed identically at HEAD with the change stashed** |
-
-Accounts share 5% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -147,12 +144,12 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 18 min |
+| Slot window | 06:58 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 50 |
+| Tool beats | 57 |
 | Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **14 min of 18 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **17 min of 22 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -160,9 +157,9 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
-| fix - diagnose and change the engine | **4 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
+| fix - diagnose and change the engine | **7 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `########` |
 | record - attempt, handoff, class rows | **1 min** | `##` |
 ## Best results this round
 

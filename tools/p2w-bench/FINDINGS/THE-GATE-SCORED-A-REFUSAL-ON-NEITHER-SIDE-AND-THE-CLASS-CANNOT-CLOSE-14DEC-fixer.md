@@ -133,3 +133,62 @@ Two live arms are already measured and still unlanded; both are named in
 says so and **fails safe** (`a rise is judged as a regression, as before`), so it is not a hole — but
 it means the unchanged-bytes excuse is unavailable until a run re-stamps it, and any arm this class
 needs will pay the table clauses in full.
+
+---
+
+## 8. Two arms built and measured this run, both refuted before a render
+
+Both were measured the same way: convert all 244 on the arm's engine, revert `app/`, rebuild the
+clean HEAD engine, convert all 244 again **on the same pod**, and diff `word/document.xml` md5 across
+the corpus. No Drive render is spent on an arm whose own corpus diff has already refuted it.
+
+### 8a. The named `judgedSlackTw` / `cellUnpaidTw` arm — 17 changed, **0** of them a refusal
+
+`FIXER-BRIEF` names this as "the next attempt on this class". The BODYGAP arm computed
+`judgedSlackTw = pageBudgetTw - (writtenTw + googleExtraTwSeen)`, omitting `cellUnpaidTw`, and guarded
+on `judgedSlackTw >= 0` — so it read slack on a page that was over, and refused every page that was
+genuinely over. The arm added the term and dropped the guard (engine `4d490350586c8552`).
+
+    documents compared : 244
+    document.xml CHANGED: 17
+    changed AND NOT already Google-refused: 17
+
+**It touches none of the 16 refusals.** It moves bytes on 17 documents Google already measures as OK.
+Reverted whole; `app/` is back on `a8562a56bb5e7cb3`. Do not rebuild it.
+
+### 8b. The auto line-rule arm — 235 changed, **219** of them not refused
+
+`P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18'` (engine `7912bdc004a19015`):
+
+    documents compared : 244
+    document.xml CHANGED: 235
+    changed AND NOT already Google-refused: 219
+    refusals touched: 16 of 16
+
+It does reach all 16 refusals, so the 12 Dec result (10 cleared of 23) is not contradicted — but as a
+**corpus default** it rewrites the line boxes of 219 healthy documents. That is displacement bought for
+no page, and `OWNERSHIP.md` §5 forbids it. It can only land **scoped to the pages the engine's own
+model says overflow** (`ctx.autoPage` / `googleLineExcessTw`), the way `6fc88ecea` scoped the auto line
+box. Recorded so no run rebuilds it as a default.
+
+## 9. A second tools defect, found by using the first fix
+
+`skip.py --reset` set `ATTEMPTS.json`'s `attempts` to 0 and dropped `why`. Resetting `00_page_count`
+after it was parked turned **45 recorded attempts into 0**. The tally is evidence — `attempt.py` parks
+a class at `MAX_ATTEMPTS`, and the brief's "each attempt a different approach" rule is about that
+number — so a reset was rewriting history by accident. Fixed in `119a41c29`: a reset now lifts the
+skip and keeps the tally (`00_page_count reset - state open, 47 attempt(s) kept/3`).
+
+## 10. The LibreOffice refusal set is not the Google refusal set
+
+Measured from `benchmarks/gverify-lo`:
+
+    Google refused: 16
+    LibreOffice refused: 7
+    refused on BOTH : 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled,
+                      newsletter-3col-header-footer, newspaper-2col-fullwidth-headline
+    LibreOffice ONLY: 78_mixed_english_devanagari_line, legal-indian-court-03, script-tamil-01
+    Google ONLY     : 12
+
+`pending.py` is Google-centric and never hands a run those three. Stage A needs **both** counts at
+zero, so the next run must take the three LO-only documents deliberately.
