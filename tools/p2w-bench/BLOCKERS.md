@@ -4702,3 +4702,55 @@ report commit. Neither exists.
 
 Reproduce: `git log -1 refs/remotes/origin/beacon-fixer` and
 `git show refs/remotes/origin/beacon-fixer:tools/p2w-bench/ROUND.json`.
+
+## 14 Dec 09:03 IST (watchdog, every 3 h) - the .txt feeder is not firing, and this run has no `cron` tool
+
+**Which world this run is in.** Checked the declared tool list before anything else: there is no `cron`
+operation in it, and one `tool_search` for one returned no cron service. So STEP 3 and STEP 4 A/B cannot
+run here. This is the third recorded pass in that world; the brief's own paragraph of 21 Nov 15:08
+describes it. A missing tool is not a decision waiting on a person.
+
+**What is stopped.** `health.py --stalled` names one stage: `txt`, stopped, 233 clean, 11 failing, age
+25.7 h against a 12 h threshold. Its feeder is the gverify cron (:20) - `gverify.py:838` is the only
+thing that calls `txt_gate.py`, and `pending.py:393` says no other cron regenerates the table.
+
+**Read the evidence rather than the age column.** The newest commit under `benchmarks/gverify/` is
+`9b8e38082`, 13 Dec 23:14:45Z, authored by the **fixer** ("store counts corrected by tool"); it touched
+result JSONs and measured nothing. The newest real gverify pass is `81d6a88ea`, 13 Dec 07:05:59Z. So
+gverify has run no measurement pass for about twenty hours, and that is the whole of the .txt stall -
+one non-firing feeder, not two faults. `health.py`'s `current: true` still holds: the table was committed
+after the engine, `verify_txt.py` and `restamp_txt.py` last changed, so the 11 is an old truthful
+measurement about an unchanged engine, not a stale number about a changed one. The instrument is not
+lying.
+
+**The exact calls this run would have made, in order, and could not.**
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")     # gverify :20
+    cron(action="pause",  cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+    cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+
+and, only if `runs` showed the newest run `running` with `ended_at` null and started over an hour ago,
+`cron(action="delete", ...)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`,
+with the new id written back into HEALTH-BRIEF's table and into this prompt. None of it was executed, so
+nothing was recreated and no id changed.
+
+**STEP 5 - the stall is now past 24 h, and this is the decision.** It is not the class being unwinnable:
+the eleven failing .txt documents are ordinary .txt checks with a working scorer. It is not the approach
+being wrong, and it is not the instrument lying. It is the feeder not firing, and the tool that could
+restart a feeder is not in this run's list. Decision: do not park the class, do not touch the approach,
+do not touch the instrument - record the missing tool with its exact calls, above, and report it. What
+would overturn this: a gverify commit newer than `81d6a88ea` that carries a measurement, which would
+prove the feeder is firing and make the stall something else.
+
+**Trend, third interval, and the 13 Dec decision's overturn test.** Today's row against 13 Dec: docx open
+158 -> 158, txt failing 11 -> 11, google 228 -> 228, google clean 13 -> 13. Nothing moved, beside the
+fixer's 10 attempt(s) in 3 h. The 13 Dec STEP 5 decision set one overturn condition - two more rows with
+Google clean at 13 while `gverify.py --report`'s refusal count falls. It reads 16 refused today and 16 at
+the 13 Dec pass; clean 13 either way. The test did not fire, so that decision stands and is not
+re-argued.
+
+**Slot and reopen.** `round.py --phase` reads `fix`, so `round.py --reopen` refused: the phase is fix,
+not done. No force-release: `status.py` reads WORKING, beacon one minute old, claim one minute old, and
+the brief's 03 Dec rule forbids releasing on age. No engine file was touched. No past row of PROGRESS.md
+was edited.
