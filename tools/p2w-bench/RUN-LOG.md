@@ -1,6 +1,3 @@
-| 12 Dec 03:35 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 12 Dec 03:57 | fixer | slot claimed - fixer running |
-| 12 Dec 04:07 | fixer | attempt page-count:341_shipping_manifest -> reverted |
 | 12 Dec 04:08 | fixer | attempt page-count:payslip-label-left-amount-right -> reverted |
 | 12 Dec 04:24 | fixer | attempt page-count:300_prescription_rx -> lead |
 | 12 Dec 04:25 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +196,5 @@
 | 15 Dec 03:43 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 15 Dec 04:20 | fixer | slot FORCED released - no reason given |
 | 15 Dec 04:20 | fixer | slot claimed - fixer running |
+| 15 Dec 04:46 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/15 moved) |
+| 15 Dec 04:47 | fixer | attempt 00_page_count -> reverted (0/15 moved) |

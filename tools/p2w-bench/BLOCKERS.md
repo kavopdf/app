@@ -5187,3 +5187,34 @@ check the manifest exists for it.
 | date | what I was doing | the obstacle | state |
 |---|---|---|---|
 | 2026-12-15 | measuring the page-count arm on the Google leg, all 244 | **Drive blocked for measurement**: the shared staging folder holds several builds per stem under the same name, and `refresh-google.py` resolved `name = '<stem>.docx'` -> `fs[0]`, so the leg returned a file from another build - 74 of 98 renders "refused" at 2 pages for a 1-page source, three of them byte-identical to HEAD. The reader is fixed (`b33d41169`: manifest id first, else newest match) and proved on three documents, but the folder still holds the old duplicates (never delete), so any name-based read stays ambiguous until the manifest exists for a stem. A run cannot afford three full-corpus legs to work around it: each is a release, an upload of 244 assets and 10-15 minutes, and the replacement path (`gpage.py --suffix <unique>`) has to be run per arm. | unresolved in part |
+
+## 16 Dec (relay) - a dead fixer claim released, and two page-count arms refuted on both renderers
+
+**The slot was dead and was released.** `round.py --phase` read `fix`; `ROUND.json` on origin held
+`fixer_started` 25.7 min old with `fixer_last_beat` **65.1 min** old - the beat predated the claim,
+so the run that took it never beat once. `CLAIM_STALE_MIN` for the fixer is 45. Released with
+`--force` and re-claimed. Nothing was taken from a live run.
+
+**Nothing landed on the engine, and that is the outcome, not a failure to finish.** Two arms were
+built, converted on all 244 and measured on both renderers:
+
+| arm | LO pixel leg | Google page count | verdict |
+|---|---|---|---|
+| cumulative spacer ledger made live (`Ctx.spacerSplitTw` read for the first time) | 19 of 244 bytes changed, **0 worse / 0 better** - share5 identical to 2dp on all 19 | 19 of 19 measured through Drive, **0 of 15 refusals cleared** | inert |
+| spacer split OFF (`SPACER_SPEND_FRAC=0`) | not scored - refused on the Google leg first | **041122 12->15, Fillable 12->16, Prakashan 13->20**, itr 2->2 | refuted, 3 documents much worse |
+
+The second is the one worth keeping: **the spacer split is load-bearing and no arm on the 15 Google
+refusals may reduce it.** Every shave arm on this class has been pushing in that direction. Engine
+reverted, corpus re-converted, `.stamp` back on `ee5a5b45773ee07f`, **0 of 244** `word/document.xml`
+and **0 of 244** `.txt` differing from a clean HEAD build, `regress.py --check` PASS.
+
+**The Google leg was affordable and was used.** `gpage.py` with a unique suffix, release assets on
+`kavopdf/app`, 19 documents in one `run_program` call and 4 in another. Both temporary releases were
+deleted immediately after the render, so no corpus asset is public now.
+
+**One sub-agent was deployed**, not two. Its brief was to separate measured arms from argued ones
+across both findings directories, and it returned `FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-
+VS-THE-15-google-refusals.md` - 52 arms, 44 tried, 8 untried, line numbers re-read in the tree. It
+ran inside the turn rather than in the background (an unattended run has nobody to answer later), so
+it consumed wall time rather than running beside the work; a second one was not deployed for that
+reason and the run says so rather than claiming two.

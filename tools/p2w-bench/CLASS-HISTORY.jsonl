@@ -642,3 +642,5 @@
 {"at": "2026-12-14 20:46", "attempt": 4, "class": "page-count:Prakashan_Print_Fidelity_Handbook", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-14 23:36", "attempt": 1, "class": "regression:newspaper-2col-fullwidth-headline", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-15 03:43", "attempt": 55, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-15 04:46", "attempt": 4, "class": "page-count:itr-computation-with-slab-table", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-15 04:47", "attempt": 56, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
