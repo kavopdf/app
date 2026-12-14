@@ -2218,7 +2218,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -2232,9 +2232,15 @@
     "outcome": "reverted",
     "reason": "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure ST",
     "total": 1
+   },
+   {
+    "at": "2026-12-14 13:30",
+    "outcome": "reverted",
+    "reason": "AUTO LINE RULE CLEARS price-list-right-aligned-amounts IN GOOGLE, measured through Drive today (release p2w-auto-14dec, unique names). -Dp2w.lineRule=auto: price-list-right-aligned-amounts renders 1 G"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-14T08:00Z",
   "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3093,7 +3099,7 @@
   "state": "open"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3116,10 +3122,15 @@
     "at": "2026-12-13 06:20",
     "outcome": "reverted",
     "reason": "13 Dec fixer STAGE A: band gap 1898 against a 7448-twip debt (25.5%); partial payment leaves 5550 twips. Refuted without a build."
+   },
+   {
+    "at": "2026-12-14 13:28",
+    "outcome": "reverted",
+    "reason": "MODEL CENSUS ACROSS THE OPEN PAGE-COUNT ROWS (-Dp2w.debugFlow, engine ee5a5b45, no change to the tree). The engine's judged slack on page 1 against the sheet budget: price-list-right-aligned-amounts f"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T00:50Z",
+  "last_attempt": "2026-12-14T07:58Z",
   "last_engine": "5093a3f7c",
   "last_moved": 0,
   "last_moved_from": "google",

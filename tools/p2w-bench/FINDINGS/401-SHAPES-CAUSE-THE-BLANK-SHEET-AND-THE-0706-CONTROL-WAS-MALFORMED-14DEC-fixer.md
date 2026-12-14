@@ -370,3 +370,43 @@ a body that has no room for the line Google will charge for them.
 than one line of slack on a page that carries anchored drawings, reserve that line - one line per
 paragraph that contains a `w:drawing`, not the modelled `GOOGLE_UNDERCOUNT_TW` constant. It is
 countable, it is exact, and on `401` it is 12.4 pt against 0.5 pt of slack.
+
+## 13. Two results from the end of the run that the next run should start from
+
+**(a) `-Dp2w.lineRule=auto` clears `price-list-right-aligned-amounts` in Google, measured today.**
+
+| build | Google pages | source |
+|---|---:|---:|
+| HEAD | 2 | 1 |
+| `-Dp2w.lineRule=auto` | **1** | 1 |
+
+That is a Google refusal gone, on a document whose LibreOffice leg already passes. The same build on
+`330_cad_drawing_sheet` stays at 2 pages and splits the text 378/83 - so the construct is not free and
+it moves content. The engine already carries it behind the flag; what is missing is a **scope**, and
+the 11 Dec finding already names the one that fits the evidence: the three regressions are the
+multi-sheet documents (a hard page break lands in the wrong place on `041122`), and a single-sheet
+document has no break to displace - which is exactly where the wins are. Not landed: a global flag
+regresses the multi-sheets and a per-document rule is forbidden, so it needs a general single-sheet
+scope plus a full-corpus Google re-measurement.
+
+**(b) The engine's height model is 41 % blind on `401`, and that is why five attempts on that row
+could not fire.** With `-Dp2w.debugFlow`:
+
+    FLOW page=1 flowTw=4932 written=6233 budgetTw=11904 overTw=-6972
+
+The engine believes `401`'s page 1 is **4932 twips (41 %)** full; Google fills **595.5 of 596.0 pt**.
+Every shave arm gates on that slack figure, so on this document no arm can ever fire - which is the
+mechanical reason this row has now been attempted five times without moving.
+
+The same probe on the other open rows shows the model tracking them, so `401`'s table is the outlier:
+
+| document | flowTw | budgetTw | model slack |
+|---|---:|---:|---:|
+| `price-list-right-aligned-amounts` | 16056 | 16836 | 780 twips (39 pt) |
+| `330_cad_drawing_sheet` | 11523 | 11904 | 381 twips (19 pt) |
+| `eq-matrix-05` | 17019 | 16836 | **-183 (over in the model)** |
+| `401_trifold_brochure` | 4932 | 11904 | 6972 twips |
+
+Three of the five sit inside 780 twips of the sheet while `GOOGLE_UNDERCOUNT_TW` is 1531 - the
+constant is twice the actual deficit on those pages, which is the other half of why the shave arms
+either over-fire on healthy pages or do not fire at all.
