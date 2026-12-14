@@ -17,3 +17,9 @@ blocked by a measurement rather than by an opinion.
 So the trade is real and measured, and the run refused to make it. The next arm is that same change
 narrowed to the paragraphs whose pitch can hold the box (`before + line >= AUTO_LINE_EM * size`) -
 the only case where LibreOffice is provably untouched.
+
+4. The narrowing this run proposed for arm 3 was tried in the same slot and refuted in the same slot:
+   the pitch test takes the blast radius from 122 documents to 121, and the model's own Google excess
+   does not separate the documents the arm helps from the documents it costs (electricity-bill 1279,
+   Google correct; bus-timetable 1299, refused). The only signal that separates them is a Google
+   render, which a writer cannot have.

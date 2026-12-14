@@ -86,3 +86,41 @@ and a run that tries it should score the corpus before spending Drive trips.
 * No claim is made about the other 113 documents whose `word/document.xml` the arm changes. 5 of 15
   refusals is measured; the LO cost is measured on the full corpus; the Google cost on the other 113
   is NOT, and that is the second reason it cannot land this run.
+
+## The narrowing this run proposed, tried and refuted in the same slot
+
+The finding above proposed: apply the cell box only when `before + line >= AUTO_LINE_EM * size`,
+the one case where the auto construct provably leaves LibreOffice's pitch alone. Implemented as
+`PATCHES/14DEC-AUTO-CELL-PITCH-NARROWED-121-OF-244-NO-SEPARATION.patch`, built, converted over 244.
+
+    documents whose word/document.xml changes:   122 without the test  ->  121 with it
+
+**One document.** The floor case is not where the damage lives, so the pitch test does not narrow it.
+
+The second candidate discriminator — how wrong the model is about the page — does not separate the
+two populations either. `-Dp2w.debugFlow=1`, one conversion each, on the HEAD engine:
+
+| document | exact | google | extra | budget | Google's verdict |
+|:--|--:|--:|--:|--:|:--|
+| `electricity-bill` | 16249 | 17528 | **1279** | 16836 | correct page count |
+| `mobile-bill` | 16219 | 17557 | **1338** | 16836 | correct page count |
+| `mutual-fund-statement` | 16249 | 18484 | 2235 | 16836 | correct page count |
+| `property-tax-receipt` | 16283 | 17922 | 1639 | 16836 | correct page count |
+| `64_newspaper_uneven_columns_ad_boxes` | 16120 | 16971 | 851 | 16836 | correct page count |
+| `bus-timetable-station-left-times-right` | 16159 | 17458 | **1299** | 16836 | **refused 1 -> 2** |
+| `price-list-2col-dense-right-aligned` | 16215 | 17148 | 933 | 16836 | **refused 1 -> 2** |
+
+`electricity-bill` at 1279 and `bus-timetable` at 1299 are the same page as far as the engine can
+tell, and one of them is refused by Google and the other is not. **No engine-side number in this
+file separates a page the cell box helps from a page it costs**, so the arm cannot be scoped by the
+writer: the only signal that does separate them is a Google render, and a writer cannot have one.
+
+That is the honest end of this arm. It is a trade of 5 refusals against 7+ documents, and the
+scoping that would make it a patch does not exist inside the engine. The one scope that does exist
+is the catastrophic-model-error scope the landed `c3cb849af` already uses
+(`googleExtraTwSeen > pageBudgetTw`), and it cleared exactly one document.
+
+The next run should not re-measure this arm. It should look at the two documents that print no
+`AUTOPAGE` line at all — `401_trifold_brochure` (judged 6233 tw of a 11904 tw sheet, Google calls
+the sheet full) and `script-devanagari-heavy-08` — because those are not the rewrite's problem and
+the rewrite cannot reach them.
