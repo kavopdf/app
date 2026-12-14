@@ -47,7 +47,52 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the one arm this run built clears every LibreOffice-only refusal in the corpus
+> and is still refused, on evidence, by the leg that decides.
+>
+> The floored line box at `DocxWriter.java:317` writes a twip count into `w:line` under
+> `lineRule="auto"`, where the field means 240ths of a line. LibreOffice clamps a proportional spacing
+> that small up to about half the line; Google floors it. That single unit error is the whole
+> LibreOffice-only refusal set, and writing the floored pitch under `exact` - scoped to pitches under
+> half the box, so Google is unaffected by construction - cleared all three of them: LibreOffice refused
+> 6 -> 3, clean 66 -> 68, no new refusal, no page count rising anywhere in the corpus.
+>
+> It was reverted because the same change moves ink on documents that are already measured, and the
+> measurement says 15 of them get worse. That is not a rounding argument: 46_chart_coloured_labels_body_text
+> goes 7.30 -> 43.29, form16-part-b 3.74 -> 25.47, purchase-order 18.44 -> 36.76. `regress.py --check`
+> refuses it with 17 documents deepening the debt and no justification in the commit, and no document
+> gets worse is the rule that outranks a refusal count.
+>
+> The reason it cannot simply be narrowed is the part worth carrying forward. The instinct is a tighter
+> cut on the pitch: keep the 11-13 twip floors that produce the big wins, drop the 40-92 twip ones that
+> produce the losses. That cut does not exist. `46_chart` regresses on a 10 twip pitch,
+> `350_question_paper` on 9 and 17, `343_air_waybill` on 8 - the same magnitudes that carry the largest
+> improvements (legal-indian-court-03 94.04 -> 0.17 on 13, legal-pleading-us-02 64.03 -> 5.34 on 13).
+> On those three documents LibreOffice's clamp happens to land nearer the source than the true pitch
+> does, and no predicate on the pitch separates them from the ones it is wrong on.
+>
+> So the next attempt on this class needs an axis other than the pitch: whether the fragment is a
+> same-baseline continuation of the paragraph above it, which the engine already knows from the PDF line
+> it came from, or a genuinely tightly-leaded line. That distinction is what the construct is really
+> about, and it is the one thing this run did not have time to measure.
+>
+> Two smaller things this run established, both measured rather than reasoned: the pixel measurement is
+> deterministic across builds of the same engine - a clean HEAD control built, converted and scored on
+> this pod reproduced every `share5` in the committed table, 0 rows differing - so "the table moved" can
+> now be attributed to a change on one pod in about 25 minutes; and `p2w.py --budget` does not cut a call
+> short before the 300 s wall, so a full-corpus pass has to be driven in ~170 s chunks or it loses the
+> last chunk to a kill.
+>
+> And one correction that costs nothing to record: `FIXER-BRIEF.md` named the body-gap arm at
+> `DocxWriter.java:2471` as the next attempt and called it unmeasured. It has been built and measured
+> twice, it is inert - `document.xml` byte-identical on the document it was written for - the line
+> number is 2496, and the findings file the brief cited does not exist in the repository. That block is
+> corrected in this run, so the next run does not spend a slot rediscovering it.
+
+### The run before this one said
+
+
+Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ### The run before this one said
 
