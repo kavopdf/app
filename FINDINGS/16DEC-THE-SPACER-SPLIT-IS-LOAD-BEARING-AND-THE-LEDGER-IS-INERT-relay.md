@@ -147,3 +147,30 @@ being spent — the mechanism above predicts the opposite on every page whose sl
 exhausted, and three of four documents confirmed it. Or a page whose overrun is smaller than the
 68–95 twips the ledger removes, which would make arm 1 live; none of the 19 changed documents has
 that shape.
+
+## ARM 3 — the hairline vertical anchor lift — REFUTED, and it corrects the audit's headline
+
+The per-page audit committed this run (`FINDINGS/16DEC-PER-PAGE-AUDIT-OF-THE-15-GOOGLE-REFUSALS-
+41-PAGES-MEASURED-agent.md`) reported that **exactly one page of the 41 is over the paper in a
+measurable renderer**: `401_trifold_brochure` page 1, LibreOffice ink 595.35 pt on a 595.30 pt
+sheet, over by 0.05 pt = 1 twip, with the model claiming 3,597 twips of slack because a
+page-positioned anchored box is charged nothing to the flow. That reads like the cheapest refusal in
+the corpus.
+
+The arm lifted an upright anchored box back onto the sheet when it overhangs the foot by at most
+2 pt — `offYpt -= (offYpt + hPt) - pageHeightPt` inside the existing horizontal clamp in
+`anchorShape`, scoped so a box that already fits is byte-identical.
+
+**It is inert: 0 of 244 `word/document.xml` changed, 0 of 244 `.txt`.** Instrumented with
+`-Dp2w.debugAnchorBottom=1`, the lowest anchored box bottom on that page is **545.40 pt** on a
+595.28 pt sheet. Nothing overhangs. The 595.35 pt reading is LibreOffice's own stroke on a band
+drawn to the page edge, not a box the document put outside the paper.
+
+**So the audit's headline is a rendering artefact, and this is the correction.** Its page table and
+its six named mechanisms stand — they are arithmetic off the model and the LibreOffice ink, and they
+reproduce. Its ranking does not: there is **no** page of the 15 refusals that is over the paper by a
+twip, and the "cheapest document to clear next" is therefore not `401`. A future run must not spend
+itself on a 1-twip overhang that does not exist.
+
+Reverted. Rebuilt, re-converted, 0 of 244 differing in either format, `regress.py --check` PASS,
+`.stamp` back on `ee5a5b45773ee07f`.

@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 55,
+  "attempts": 56,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-14 01:08",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "body-gap arm with cellUnpaidTw in judgedSlackTw (the FIXER-BRIEF 13 Dec named next attempt). On eq-matrix-05 the branch is reached (slack 3829, cellUnpaid 3904, over 75, want 1606) and shaveLastBodyGa",
-    "total": null
-   },
    {
     "at": "2026-12-14 01:09",
     "changed": {
@@ -242,13 +230,25 @@
     "outcome": "reverted",
     "reason": "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->",
     "total": null
+   },
+   {
+    "at": "2026-12-15 04:47",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan ",
+    "total": 15
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-12T18:30Z",
+  "last_attempt": "2026-12-14T23:11Z",
   "last_engine": "474c56497",
   "last_moved": 0,
-  "last_moved_from": "proxy",
+  "last_moved_from": "google",
   "last_total": 15,
   "outcomes": [
    "kept",
@@ -303,12 +303,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md",
+  "reason": "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan 13->20, itr 2->2. The spacer split is LOAD-BEARING and no arm on the 15 may reduce it; this refutes the shave direction for the whole class.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -362,11 +363,12 @@
    "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot.",
    "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
    "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all",
-   "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md"
+   "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md",
+   "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan 13->20, itr 2->2. The spacer split is LOAD-BEARING and no arm on the 15 may reduce it; this refutes the shave direction for the whole class."
   ],
   "requeues": 0,
   "reset_at": "2026-12-14T23:10Z",
-  "skipped_at": "14 Dec 07:22",
+  "skipped_at": "15 Dec 04:40",
   "state": "open",
   "status": "PARKED",
   "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
@@ -2064,7 +2066,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2164,10 +2166,15 @@
     "outcome": "reverted",
     "reason": "AUTOSLACK HONEST SCOPE - 2 REFUSALS CLEARED IN GOOGLE, 32 HEALTHY DOCUMENTS REWRITTEN, NOT LANDED. Defect found and measured: the kept autoSlack arm (c3cb849af) gates on 'googleExtraTwSeen > pageBudge",
     "total": null
+   },
+   {
+    "at": "2026-12-15 04:40",
+    "outcome": "reverted",
+    "reason": "autoslack scope corrected to (written+googleExtra)>budget with the depth derived as the page's own debt: built, 244 converted, 34 of 244 differ from HEAD, full-corpus pixel measured on 221dfa9e2e13f84"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-13T07:47Z",
+  "last_attempt": "2026-12-14T23:10Z",
   "last_engine": "9414a54dd",
   "outcomes": [
    "reverted",
@@ -2187,10 +2194,10 @@
    "shaveBandGap pays the first top-level gap after the last table that can HOLD the debt instead of the first one it meets (a Heading3's 168-twip gap defeated it on 300_prescription_rx). 2 of 244 change (300_prescription_rx, 301_lab_report_panel), LO share5 identical on both (4.76, 1.11), and the Drive sweep already read 2 pages at the 1535 twips this pays: 0 refusals cleared, so it is a byte change with no number behind it",
    "AUTOSLACK HONEST SCOPE - 2 REFUSALS CLEARED IN GOOGLE, 32 HEALTHY DOCUMENTS REWRITTEN, NOT LANDED. Defect found and measured: the kept autoSlack arm (c3cb849af) gates on 'googleExtraTwSeen > pageBudgetTw' but ctx.googleExtraTw is PER-PAGE (reset at :1473,:2017,:2234,:2387,:2594), so the clause demands a page where Google lays MORE EXTRA HEIGHT THAN THE WHOLE SHEET IS TALL. Measured with -Dp2w.debugBudget=1 over all 15 Google refusals: the largest per-page excess is 12863 twips against a 16836-twip sheet and NOT ONE of the 15 satisfies it - which is why the arm has closed exactly 1 document ever. Honest clause (written+extra>budget, as its siblings :2217/:2495 already use) + target=max(1531,extra) fires on 4 docs and CLEARS TWO, measured through Drive today (gpage.py, releases p2w-sf-14dec / p2w-se-14dec): 300_prescription_rx 2->1 = want, 59_landscape_mixed_portrait 3->2 = want; 330_cad_drawing_sheet and price-list-right-aligned-amounts stay 2 (their excess is under 1531 so target makes no difference). NOT LANDED: the same build rewrites word/document.xml on 36 documents, 32 of them not refused. No signal separates them - pre-shave slack 158/172/523/649 for the refused against 17..2587 for the healthy, and source ink-bottom gap 10.0/34.3/38.1/39.4 pt for the refused against 0.0..106.3 pt for the healthy with 19 healthy below 40 pt. Patch saved at PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch; app/ reverted clean, regress.py --check PASS on ee5a5b45773ee07f."
   ],
-  "reset_at": "2026-12-14T06:55Z",
+  "reset_at": "2026-12-14T23:10Z",
   "skipped_at": "14 Dec 12:25",
   "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:320_balance_sheet_statutory": {
   "attempts": 5,
@@ -2662,7 +2669,7 @@
   "state": "open"
  },
  "page-count:59_landscape_mixed_portrait": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -2724,9 +2731,15 @@
     "outcome": "reverted",
     "reason": "AUTOSLACK gate compared a height excess (2751) to a paper budget (16836) and could never open; gate fixed, arm fires, Google 3 pages -> 2 (source 2) = CLEARED, but the same arm rewrites 24 documents t",
     "total": null
+   },
+   {
+    "at": "2026-12-15 04:40",
+    "outcome": "reverted",
+    "reason": "two forms of the same shave, both measured. (a) corrected scope + derived debt: this page unchanged 14.67->14.67 on the full corpus. (b) trailing-only form (shave only a gap with no ink after it, so d"
    }
   ],
   "last": null,
+  "last_attempt": "2026-12-14T23:10Z",
   "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -2747,10 +2760,11 @@
    "AUTOSLACK gate compared a height excess (2751) to a paper budget (16836) and could never open; gate fixed, arm fires, Google 3 pages -> 2 (source 2) = CLEARED, but the same arm rewrites 24 documents that are not refused (28 of 244 bodies changed), so it is saved as PATCHES/14DEC-AUTOSLACK-... and not landed. FINDINGS/TWO-DEAD-GATES-IN-THE-PAGE-MODEL-ONE-CLEARS-A-REFUSAL-ONE-MOVES-NOTHING-14DEC-relay.md"
   ],
   "requeues": 0,
+  "reset_at": "2026-12-14T23:10Z",
   "skipped_at": "14 Dec 20:44",
   "state": "skipped",
   "status": "OPEN",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:76_devanagari_table": {
   "attempts": 1,

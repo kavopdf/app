@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 04:20 → running IST · 28 min**
+**15 Dec 2026 · slot 04:20 → 05:03 IST · 43 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (65 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (180 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (66 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (180 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -36,7 +36,7 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:itr-computation-with-slab-table` by hand instead |
 
 ## What was tried
 
@@ -46,6 +46,7 @@
 | 04:40 | **reverted** | None/None | two forms of the same shave, both measured. (a) corrected scope + derived debt: this page unchanged 14.67->14.67 on the full corpus. (b) trailing-only form (shave only a gap with no ink after it, so d |
 | 04:46 | **reverted** | 0/15 | spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2d |
 | 04:47 | **reverted** | 0/15 | spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan |
+| 05:03 | **reverted** | 0/15 | hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the aud |
 
 ## Why nothing moved, in this run's own words
 
@@ -53,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved: the shave cannot pay a debt it creates itself
 >
 > Both arms this run were the same idea — take height out of a page Google spills — and both were
@@ -123,7 +126,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.5 h ago** |
+| Measured | **3.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -135,17 +138,18 @@
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
 | `page-01` | page-count-arms-triage:A - separate the 52 page-coun | 04:48 | - | - |
+| `per--01` | per-page-audit-15:A - audit the 15 Google refusals p | 04:58 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 04:20 → running · 28 min |
+| Slot window | 04:20 → 05:03 · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 118 |
-| Longest silence | **6.2 min** — from 04:33:39, after `p2w.py: scoring Account_Opening_Form_Fillabl (8 in this pass)` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **10 min of 28 = 38%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 135 |
+| Longest silence | **9.8 min** — from 04:48:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **24 min of 43 = 57%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -153,10 +157,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
-| fix - diagnose and change the engine | **9 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `#########` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| fix - diagnose and change the engine | **13 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###########` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

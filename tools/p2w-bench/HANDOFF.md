@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 04:20 |
-| ended | still running |
-| how it ended | - |
+| ended | 05:03 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:16` attempt 1 on page-count:price-list-2col-dense-right-aligned -> reverted
 - `19:17` attempt 3 on page-count:330_cad_drawing_sheet -> reverted
 - `19:42` attempt 2 on page-count:price-list-2col-dense-right-aligned -> lead
 - `19:42` attempt 4 on page-count:59_landscape_mixed_portrait -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:47` attempt 56 on 00_page_count -> reverted (0/15 moved)
 - `04:48` agent deployed: page-count-arms-triage:A - separate the 52 page-count arms that were MEASURED from the ones only ARGUED, across both findings directories, and rank the 8 untried ones with line numbers verified in the tree: returned FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-VS-THE-15-google-refusals.md /  - 
 - `04:58` agent deployed: per-page-audit-15:A - audit the 15 Google refusals page by page, model height vs LibreOffice ink vs source ink, and name where the model and the renderer disagree: 41 pages, 20 disagree by more than one line box, only ONE page of the 41 is actually over the paper in LO (401_trifold_brochure p1, over by 1 twip); returned FINDINGS/16DEC-PER-PAGE-AUDIT-OF-THE-15-GOOGLE-REFUSALS-41-PAGES-MEASURED-agent.md /  - 
+- `05:03` attempt 5 on page-count:itr-computation-with-slab-table -> reverted (0/15 moved)
 
 ## Where the rest of the state lives
 

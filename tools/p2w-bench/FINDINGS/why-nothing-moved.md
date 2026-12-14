@@ -1,26 +1,34 @@
-# Why nothing moved: the shave cannot pay a debt it creates itself
+# Why nothing moved: every page-count arm on the map is now measured, and the one that looked cheapest did not exist
 
-Both arms this run were the same idea — take height out of a page Google spills — and both were
-measured on all 244, so the answer is not an opinion.
+Three arms, all built, all converted on 244, all measured, all reverted. The answer is not an
+opinion.
 
-**The debt is real and the model knows it.** `-Dp2w.debugFlow=1` on the tree says
-`300_prescription_rx exact=16002 google=18753 extra=2751 budget=16836`. The writer's own estimate
-already says Google will lay 1917 twips more than the sheet has. The arm that is supposed to pay
-that cannot, because its guard asks `googleExtraTwSeen > pageBudgetTw` — whether the excess alone
-beats the whole sheet — which is true on one document of 244 (`newsletter`, 19944 of 16836).
+**The model is not wrong about these pages by a little, and it is not wrong in a way a shave can
+pay.** `-Dp2w.debugBudget=1` on the six documents the per-page rewrite fires on says the rewrite
+already lands five of them UNDER the sheet — 172, 158, 371, 162 and 649 twips of slack — and Google
+answers every one with a second sheet. `GOOGLE_UNDERCOUNT_TW` is 1531, so the rewrite's target is
+short by more than the slack it leaves. The 14 Dec band arm already measured what happens if you
+shave the rest: one document of seven cleared, ink moved on the other six.
 
-**Fixing the guard works, and that is the problem.** With the scope corrected and the depth derived
-from the page's own debt, 34 documents change and the full-corpus measurement (243 scored on
-`221dfa9e2e13f840`) says: three documents worse — newsletter 6.31 → 90.37, 57_centred_title
-8.46 → 91.92, 374_org_chart 5.47 → 15.16 — and the two refusals it was aimed at unchanged at
-4.76 and 14.67. The shave moves the ink below the gap it empties, so the displacement IS the debt:
-4110 twips on `300` is 205 pt of a line that has to land somewhere.
+**Arm 1 was the one arm on the map that could not cost the pixel leg, and it moved nothing.** The
+cumulative spacer ledger keeps `before + line = spacerTw` to the twip, so LibreOffice lays the
+identical page — measured, `share5` identical to two decimals on all 19 changed documents. In Google
+it takes 68–95 twips out of each gap past the first, and no page boundary crosses. A construct that
+is free on one renderer and honest on the other still has to be bigger than the overrun to matter,
+and it is not.
 
-**The ink-free form has nothing to pay with.** Restricting the shave to a gap with nothing drawn
-after it is free by construction and changes exactly one document, because no refused page has such
-a gap large enough. On `300` the biggest gap is `w:before="7754"` and there is a line after it; the
-only ink-free gap on the page is the hairline spacer at the end, whose value is 0.
+**Arm 2 is why arm 1 was never going to work.** If reducing the split does nothing, ask whether the
+split is the lever at all. Setting it to 0 took `041122` 12→15, `Fillable` 12→16, `Prakashan` 13→20.
+The split is holding those pages together. Every shave arm on this class has been pushing against it,
+and that is now measured rather than suspected.
 
-So there is no third form of this shave. What closes these pages has to be a change to the height
-model that does not move a mark — which is why the next step is the per-page audit, not another
-construct.
+**Arm 3 was the audit's gift and it was a mirage.** One page of 41 over the paper by one twip is
+exactly the shape of a cheap win, so it was built. Instrumented, the lowest anchored box on that page
+sits 50 pt inside the sheet: the twip was LibreOffice's stroke on a band drawn to the page edge. Zero
+of 244 documents changed. The audit's page table and its six mechanisms stand; its ranking does not,
+and the file now says so at the top.
+
+What is left is the thing the last run named and nobody has done: a change to the height model that
+moves no mark. The audit's page table is the input to it — 20 of 41 pages disagree with LibreOffice's
+own ink by more than a line box, and six emitters are named with the arithmetic. That is the next
+attempt, and it is a different kind of attempt from the twelve shaves that came before it.

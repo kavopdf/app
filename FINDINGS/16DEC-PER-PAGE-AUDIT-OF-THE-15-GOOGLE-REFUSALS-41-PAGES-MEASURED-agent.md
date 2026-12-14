@@ -1,3 +1,14 @@
+# CORRECTION, 16 DEC, same run
+
+**The closing ranking in this file is wrong and the rest of it stands.** Its headline - that
+`401_trifold_brochure` p1 is over the paper by 1 twip, the only page of the 41 that is over -
+is a LibreOffice rendering artefact, not a document overhang. Measured with
+`-Dp2w.debugAnchorBottom=1`: the lowest anchored box bottom on that page is **545.40 pt** on a
+595.28 pt sheet. Nothing overhangs. The 595.35 pt ink is LO's stroke on a band drawn to the
+page edge. The page table and the six named mechanisms below reproduce and should be used; the
+`401`-is-cheapest conclusion should not. See
+`FINDINGS/16DEC-THE-SPACER-SPLIT-IS-LOAD-BEARING-AND-THE-LEDGER-IS-INERT-relay.md`, ARM 3.
+
 # PER-PAGE AUDIT OF THE 15 GOOGLE PAGE-COUNT REFUSALS — height model vs renderer, in twips
 
 Read-only audit. Nothing outside `FINDINGS/` was touched; nothing committed or pushed. **Engine** `81739de0e0a6b27d4833d6a71e67c9bc969b6806` (14 Dec 23:18), built with
