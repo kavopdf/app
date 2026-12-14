@@ -345,3 +345,28 @@ objects must be drawn by a construct that costs no line (section 10's shading pr
 valid, and is still untested), or the engine lays it 1 line short and the fix is in the table's
 height. Distinguishing those two is a measurement of the flow bottom on page 1, and it is the first
 thing the next run should do on this row.
+
+## 12. The measurement section 11 asked for: 401 has 0.5 pt of slack, and that is the whole defect
+
+Measured on the exported Google renders, page 1 of each arm - the maximum of every text block
+bottom, every drawing rect bottom and every image bbox bottom, against the 596.0 pt sheet:
+
+| arm | page 1 content bottom | slack | Google pages |
+|---|---:|---:|---:|
+| HEAD | 595.5 | **0.5 pt** | 2 |
+| shape-free (0 anchors) | 595.5 | 0.5 pt | **1** |
+| anchors in header | 595.9 | 0.1 pt | 2 |
+| anchors in the table cell | 830.7 | -234.7 pt | 2 |
+
+So the engine lays `401`'s table to **0.5 pt** of the sheet bottom. Google then charges a line for
+the anchored objects it flows inline, and 0.5 pt is not a line. With the objects gone the same
+0.5 pt is enough and the document is one page.
+
+That closes the question section 11 opened: it is not that the table is laid one line short - the
+table is laid to the sheet, correctly, and the defect is that the writer emits anchored objects into
+a body that has no room for the line Google will charge for them.
+
+**The engine change this names, and it is small and exact:** when the body's laid height leaves less
+than one line of slack on a page that carries anchored drawings, reserve that line - one line per
+paragraph that contains a `w:drawing`, not the modelled `GOOGLE_UNDERCOUNT_TW` constant. It is
+countable, it is exact, and on `401` it is 12.4 pt against 0.5 pt of slack.
