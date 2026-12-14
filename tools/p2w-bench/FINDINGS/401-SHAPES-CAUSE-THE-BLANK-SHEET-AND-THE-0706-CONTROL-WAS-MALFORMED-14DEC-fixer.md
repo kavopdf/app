@@ -207,3 +207,35 @@ own at the end of a full-sheet table. If it goes to 1 page, Google charges the e
 to keep the last page's objects under the remaining slack - which is computable in the writer.
 
 Either answer is one upload and it names a construct. Do this before any further arm on this row.
+
+## 8. Google charges a LINE for the paragraph that holds an anchor - not the object's size
+
+Both extents were shrunk to `1x1` EMU, which is 0.00008 pt - an object smaller than a printer dot:
+
+| build | Google pages |
+|---|---:|
+| HEAD, 26 anchors, real extents | 2 |
+| all 26 `wp:extent` = `1x1`, `effectExtent` = 0 | 2 |
+| all 26 `wp:extent` **and** `a:xfrm/a:ext` = `1x1` | 2 |
+| 1 anchor, real extent | 2 |
+| 0 anchors | **1** |
+
+So the charge is not the extent and not the geometry: **it is the presence of a `w:drawing` in the
+body at all**. Google gives the host paragraph a line whatever the object's size, and `401` is the
+document where one line does not fit.
+
+The host paragraph is already the minimum this engine can ask for -
+`<w:spacing before="0" after="0" line="1" lineRule="exact"/>` with `<w:sz w:val="2"/>` - and Google
+ignores `lineRule="exact"` outright, which this repo measured on 11 Dec. So there is no spacing
+value left to try inside the body paragraph.
+
+**The construct that has not been tried, and is the next arm: put the anchored drawings in the page
+HEADER.** A header is not body flow, Google renders it, and it costs no body line. The engine already
+writes header/footer parts for other classes. One arm on `401`: move the 21 anchors of the trailing
+paragraph into `word/header1.xml` (creating the part and the `w:headerReference` in `sectPr`), keep
+their page-relative offsets, render, count. If it clears, it is a general construct for every
+document whose shapes are page-relative backgrounds, and it applies to the shape-heavy population in
+section 6 - 14 of the 15 Google refusals.
+
+Second candidate if the header leg fails: put the anchors in a paragraph inside the existing table
+(the table's cell already occupies the page, so no new line is added at the body level).
