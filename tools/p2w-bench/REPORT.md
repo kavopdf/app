@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 12:52 → running IST · 55 min**
+**14 Dec 2026 · slot 12:52 → 13:49 IST · 56 min**
 
 
 ## Clean count
@@ -49,10 +49,53 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved
+>
+> Nothing landed, so nothing moved, and the honest reason is that I found the win and could not finish
+> paying for it - not that the win was not there.
+>
+> The run produced a measured result that is bigger than anything in this class for weeks:
+> **`-Dp2w.lineRule=auto` clears 7 of the 15 Google refusals and regresses none of the 13 documents that
+> pass every check**, measured through Drive on all 28 deciding documents, one upload at a time under
+> names nobody else has used. `363_warranty_card`, `59_landscape_mixed_portrait`,
+> `bus-timetable-station-left-times-right`, `eq-matrix-05`, `price-list-2col-dense-right-aligned`,
+> `price-list-right-aligned-amounts` and `script-devanagari-heavy-08` all go to their source page count.
+> The three documents that get worse are the three multi-sheet ones, 11 pages to 12 - exactly the three
+> the 11 Dec run found a month ago, which is what makes the boundary trustworthy rather than lucky.
+>
+> It is not landed because landing it honestly needs two things this slot had one of. The engine change
+> is small - a single-sheet scope on a construct the engine already carries - but the flag as it stands
+> is global and rewrites `word/document.xml` on **181 of 244** documents. I measured the 28 that decide
+> the page-count question. I did not measure the ~150 that are failing some other check, and a change
+> that rewrites those documents' line boxes cannot be called safe without it. An engine commit also
+> moves the fingerprint, which makes every one of the 244 verdicts stale (`OWNERSHIP.md` 4b), so
+> landing without that measurement would not be "a win waiting for a re-measure" - it would be a tree
+> on which no number is true.
+>
+> The other half of the run is why that win was findable at all, and it is worth more than the patch I
+> wrote:
+>
+> * The 11:56 run's shape-free control was **not a document**. Its `word/document.xml` had an unclosed
+>   `txbxContent` from a naive `<w:drawing>` strip, Google answered 400, and the run read that as
+>   `GOOGLEDRIVE_UPLOAD_FROM_URL` failing twice and stopped. Rebuilt properly it renders 1 page against
+>   HEAD's 2, so the shapes question is answered for the first time - and `gpage.py` now names a
+>   malformed arm instead of blaming Drive, which is the tool fix this run did land.
+> * Ten arms on `401` then showed the surplus sheet is not any single anchor, not the page-relative
+>   base, not the object's size, and not its population: a clean document took 30 extra anchors and did
+>   not move. What it is, measured on the exported renders, is **0.5 pt of slack** - page 1 ends at
+>   595.5 of 596.0 pt and Google charges a line for the objects it flows inline.
+> * And `-Dp2w.debugFlow` gave the mechanical reason five attempts on that row could never fire: the
+>   engine believes `401`'s page 1 is **4932 of 11904 twips - 41 % full**. Every shave arm gates on
+>   that number. It is not that the arms were wrong; it is that on this document they were blind.
+>
+> So: no document became clean this run, and that is the truth. The next run does not have to rediscover
+> any of it, and one scoped change plus one full-corpus measurement is what stands between it and seven
+> refusals gone.
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -182,6 +225,8 @@
 >
 > Accounts share 92% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
+Accounts share 21% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -201,12 +246,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 12:52 → running · 55 min |
+| Slot window | 12:52 → 13:49 · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 48 |
+| Tool beats | 55 |
 | Longest silence | **19.7 min** — from 13:08:18, after `findings written, committing` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **45 min of 53 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 8 |
+| Time with no tool call | **47 min of 56 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
