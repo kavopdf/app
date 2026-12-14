@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "13:38",
-   "text": "agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in"
-  },
-  {
    "at": "15:28",
    "text": "attempt 1 on page-count:newsletter-3col-header-footer -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "19:16",
    "text": "attempt 1 on page-count:price-list-2col-dense-right-aligned -> reverted"
+  },
+  {
+   "at": "19:17",
+   "text": "attempt 3 on page-count:330_cad_drawing_sheet -> reverted"
   }
  ],
  "plan": "",

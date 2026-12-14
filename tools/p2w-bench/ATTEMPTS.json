@@ -3159,7 +3159,7 @@
   "state": "open"
  },
  "page-count:price-list-2col-dense-right-aligned": {
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": null,
   "history": [
    {
@@ -3173,16 +3173,30 @@
     "outcome": "reverted",
     "reason": "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter th",
     "total": null
+   },
+   {
+    "at": "2026-12-14 19:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "lead",
+    "reason": "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed",
+    "total": null
    }
   ],
   "last": null,
   "last_engine": "9414a54dd",
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter this document's bytes. Reverted with the arm.",
+  "reason": "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...).",
   "reasons": [
-   "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter this document's bytes. Reverted with the arm."
+   "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter this document's bytes. Reverted with the arm.",
+   "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...)."
   ],
   "requeues": 0,
   "status": "OPEN"
