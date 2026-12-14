@@ -19920,3 +19920,4 @@
 {"t": 1797270528.4108841, "ist": "23:18:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797270531.4412723, "ist": "23:18:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797271063.783696, "ist": "23:27:43", "ev": "beat", "d": "relay: read refusal map, evaluating the per-face line-height axis"}
+{"t": 1797271311.903379, "ist": "23:31:51", "ev": "beat", "d": "relay: landed the two-gate report fix; now making the Google render attributable to its bytes"}
