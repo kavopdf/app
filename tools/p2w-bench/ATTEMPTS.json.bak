@@ -365,11 +365,11 @@
    "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md"
   ],
   "requeues": 0,
-  "reset_at": "2026-12-14T01:50Z",
+  "reset_at": "2026-12-14T23:10Z",
   "skipped_at": "14 Dec 07:22",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,

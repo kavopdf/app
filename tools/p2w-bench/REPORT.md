@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-15 02:51
+# Fixer report - 2026-12-15 03:54
 
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 02:51 → running IST · 51 min**
+**15 Dec 2026 · slot 03:54 → running IST · 48 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (64 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (179 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (65 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (180 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -42,9 +42,41 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:43 | **reverted** | 0/None | autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19-> |
+| 04:40 | **reverted** | 0/243 | autoslack SCOPE corrected to writtenTw+googleExtraTwSeen>pageBudgetTw and the depth derived as the page's own debt ((written+extra)-(budget-1531)) instead of the 1531 constant. Built, 244 converted, 3 |
+| 04:40 | **reverted** | None/None | autoslack scope corrected to (written+googleExtra)>budget with the depth derived as the page's own debt: built, 244 converted, 34 of 244 differ from HEAD, full-corpus pixel measured on 221dfa9e2e13f84 |
+| 04:40 | **reverted** | None/None | two forms of the same shave, both measured. (a) corrected scope + derived debt: this page unchanged 14.67->14.67 on the full corpus. (b) trailing-only form (shave only a gap with no ink after it, so d |
+| 04:41 | **reverted** | None/None | PROOF of the recorder fix: this attempt is recorded and the row stays OPEN because 15 Google + 6 LibreOffice refusals stand |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved: the shave cannot pay a debt it creates itself
+>
+> Both arms this run were the same idea — take height out of a page Google spills — and both were
+> measured on all 244, so the answer is not an opinion.
+>
+> **The debt is real and the model knows it.** `-Dp2w.debugFlow=1` on the tree says
+> `300_prescription_rx exact=16002 google=18753 extra=2751 budget=16836`. The writer's own estimate
+> already says Google will lay 1917 twips more than the sheet has. The arm that is supposed to pay
+> that cannot, because its guard asks `googleExtraTwSeen > pageBudgetTw` — whether the excess alone
+> beats the whole sheet — which is true on one document of 244 (`newsletter`, 19944 of 16836).
+>
+> **Fixing the guard works, and that is the problem.** With the scope corrected and the depth derived
+> from the page's own debt, 34 documents change and the full-corpus measurement (243 scored on
+> `221dfa9e2e13f840`) says: three documents worse — newsletter 6.31 → 90.37, 57_centred_title
+> 8.46 → 91.92, 374_org_chart 5.47 → 15.16 — and the two refusals it was aimed at unchanged at
+> 4.76 and 14.67. The shave moves the ink below the gap it empties, so the displacement IS the debt:
+> 4110 twips on `300` is 205 pt of a line that has to land somewhere.
+>
+> **The ink-free form has nothing to pay with.** Restricting the shave to a gap with nothing drawn
+> after it is free by construction and changes exactly one document, because no refused page has such
+> a gap large enough. On `300` the biggest gap is `w:before="7754"` and there is a line after it; the
+> only ink-free gap on the page is the hairline spacer at the end, whose value is 0.
+>
+> So there is no third form of this shave. What closes these pages has to be a change to the height
+> model that does not move a mark — which is why the next step is the per-page audit, not another
+> construct.
+
+### The run before this one said
 
 > # Why nothing moved: the row height was charging a line multiple as twips, and it closes no refusal
 >
@@ -82,11 +114,13 @@
 > through it (else the newest name match, never fs[0]), and the export through the resolved id renders
 > 1 page for each of the three.
 
+Accounts share 11% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.4 h ago** |
+| Measured | **3.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -95,21 +129,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pagebandcharge-01` | where the cell's first w:before is computed and what | 03:42 | - | - |
-| `pagesurplus-01` | what the surplus sheet carries for every refused doc | 03:42 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:51 → running · 51 min |
+| Slot window | 03:54 → running · 48 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **16.6 min** — from 03:15:08, after `relay: 244 uploaded to Drive, exporting and scoring the Google leg` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **48 min of 51 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 153 |
+| Longest silence | **8.8 min** — from 03:54:56, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **17 min of 47 = 37%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,15 +148,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###################` |
-| other - not attributed to a tool | **4 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| fix - diagnose and change the engine | **6 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **38 min** | `##################` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
-- `relay: diagnosed the auto-line unit bug in flowTwOf - patching the row height to charge a line multiple as a l`
-- `00_page_count -> reverted`
+- `fixer: dead claim cleared by a new claim - ran 23 min, last heartbeat`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 201 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

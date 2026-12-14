@@ -44,6 +44,14 @@ LIMITS = {
     # more evidence, it is a longer queue - and the queue is what stops the next document being fixed.
     'regression': 5,
     'page-count': 5,
+    # THE CLASS-LEVEL RECORD FOR THE SAME WORK. `attempt.py` writes ATTEMPTS.json keyed by the
+    # problem name from DEFECT-CLASSES.md, and a run that records its Stage A arm there writes
+    # `00_page_count` - a key with no colon, so `limit_for` fell through to MAX_ATTEMPTS (3) and the
+    # row was parked at 3 while pending.py's own page-count rows still get 5. Measured 15 Dec: the
+    # ledger said `SKIPPED: 00_page_count after 56 attempts of 3` while 15 Google + 6 LibreOffice
+    # refusals stood, which is the exact contradiction OWNERSHIP 4.1 forbids - while a refusal stands,
+    # a page-count row is the only work there is.
+    '00_page_count': 5,
     # A BIG FINDINGS GROUP HAS ALREADY FAILED SEVERAL ANGLES BEFORE IT REACHED THIS LIST.
     # User, 07 Dec: "jo kaam bada ho usko 3 attempt mat dena unko 5 attempt dena". Three attempts on a
     # group of twenty or more findings is the same three attempts that already failed - it earns five.
@@ -206,7 +214,8 @@ def cmd_attempt(d, key, reason=''):
                 # pending.py on 14 Dec for the 3 documents LibreOffice refuses while Google
                 # renders them correctly. A row that the recorder refuses is a row no run can
                 # work, which is the fault this branch was written to stop.
-                if key.split(":", 1)[0] in ("page-count", "page-count-lo") and count_refusals():
+                if (key.split(":", 1)[0] in ("page-count", "page-count-lo", "00_page_count")
+                        and count_refusals()):
                     _g, _l, _d = count_refusals_by_store()
                     print("  admitted: %r is a page-count row and %d Google + %d LibreOffice = "
                           "%d document(s) are refused - HARD RULE 0 orders it."
@@ -250,12 +259,25 @@ def cmd_attempt(d, key, reason=''):
         'reason': (reason or '')[:200],
     })
     _lim = limit_for(key)
-    if e['attempts'] >= _lim:
+    # A PAGE-COUNT ROW IS NEVER PARKED WHILE A REFUSAL STANDS.
+    #
+    # OWNERSHIP 4.1 makes `[page-count]` the only row a run may take while either refusal count is
+    # above zero. A skip rule that parks that row leaves the run with no legal work at all, and the
+    # pipeline stops without anything being broken. The attempt limit still bounds how many angles a
+    # run records - it just cannot close a queue item the hard rule has made mandatory. Measured
+    # 15 Dec: two measured arms were recorded and the row went SKIPPED both times with 15 Google and
+    # 6 LibreOffice refusals standing.
+    _kind = key.split(':', 1)[0] if ':' in key else key
+    _mandatory = (_kind in ('page-count', 'page-count-lo', '00_page_count')
+                  and count_refusals())
+    if e['attempts'] >= _lim and not _mandatory:
         e['state'] = 'skipped'
         e.setdefault('why', 'reached %d attempts without closing' % _lim)
         print("  %s: attempt %d/%d - NOW SKIPPED. Move to the next row." % (key, e['attempts'], _lim))
     else:
-        print("  %s: attempt %d/%d" % (key, e['attempts'], _lim))
+        e['state'] = 'open'
+        print("  %s: attempt %d/%d%s" % (key, e['attempts'], _lim,
+              " - held open: a page-count row is the only work while a refusal stands" if _mandatory else ""))
     save(d)
     return 0
 

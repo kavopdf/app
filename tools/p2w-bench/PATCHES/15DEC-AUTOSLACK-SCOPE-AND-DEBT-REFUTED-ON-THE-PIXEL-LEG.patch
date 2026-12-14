@@ -1,0 +1,133 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..3a4094821 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -1307,6 +1307,71 @@ public final class DocxWriter {
+         return 0;
+     }
+ 
++    /**
++     * Give up {@code wantTw} of the nearest gap that has NOTHING BUT WHITESPACE AFTER IT.
++     *
++     * <p>WHY THIS EXISTS, MEASURED 15 DEC. {@link #shaveGapThatCanPay} takes the nearest gap that
++     * can hold the whole debt, and "near the end" is not "after the ink": on
++     * {@code newsletter-3col-header-footer}, {@code 57_centred_title_page_left_body_pages} and
++     * {@code 374_org_chart} the gap it took sat ABOVE the page's content, so removing 3-4k twips
++     * moved every line below it up and the documents' share@5 went 6.31 -> 90.37, 8.46 -> 91.92 and
++     * 5.47 -> 15.16 on the full corpus. The arm that used it was refused on that measurement.
++     *
++     * <p>A gap with no ink after it cannot displace ink. That is not a heuristic, it is the
++     * definition: the renderer lays every mark before the gap exactly where it laid it, and there is
++     * no mark after the gap to move. So this function is the same walk-back with one extra
++     * condition, and it is the condition that makes the shave free.
++     *
++     * <p>INK IS WHAT A RENDERER DRAWS: a {@code w:t} with a non-whitespace character, a drawing, a
++     * picture, an embedded object, or a table (a table's borders and shading are marks even when
++     * every cell is empty). Everything else after the gap - empty paragraphs, spacing, run
++     * properties - is not.
++     *
++     * <p>REFUSES A PARTIAL PAYMENT, exactly like {@link #shaveGapThatCanPay}.
++     *
++     * @return the twips actually given up, or 0 if no ink-free gap could pay.
++     */
++    private static int shaveTrailingGapThatCanPay(StringBuilder pg, int wantTw) {
++        if (wantTw <= 0) return 0;
++        java.util.regex.Matcher m = java.util.regex.Pattern
++                .compile("w:before=\"(\\d+)\"").matcher(pg);
++        java.util.List<int[]> hits = new java.util.ArrayList<>();
++        while (m.find()) hits.add(new int[]{m.start(1), Integer.parseInt(m.group(1))});
++        for (int i = hits.size() - 1; i >= 0; i--) {
++            int at = hits.get(i)[0];
++            int val = hits.get(i)[1];
++            if (val < wantTw) continue;
++            if (val < FOOTER_SHAVE_MIN_TW) continue;
++            if (tableDepthAt(pg, at) > 0) continue;
++            if (carriesInkAfter(pg, at)) continue;
++            pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
++            return wantTw;
++        }
++        return 0;
++    }
++
++    /**
++     * Does anything a renderer draws appear at or after {@code from} in this page's XML?
++     *
++     * <p>See {@link #shaveTrailingGapThatCanPay} for why the question is asked. Text is read from
++     * the {@code w:t} elements only: {@code w:instrText}, {@code w:delText} and the rest are not
++     * drawn, and a {@code w:t} holding only spaces draws nothing.
++     */
++    private static boolean carriesInkAfter(CharSequence pg, int from) {
++        String tail = pg.subSequence(Math.max(0, from), pg.length()).toString();
++        if (tail.contains("<w:drawing") || tail.contains("<w:pict")
++                || tail.contains("<w:object") || tail.contains("<w:tbl")) {
++            return true;
++        }
++        java.util.regex.Matcher t = java.util.regex.Pattern
++                .compile("<w:t(?:\\s[^>]*)?>(.*?)</w:t>", java.util.regex.Pattern.DOTALL)
++                .matcher(tail);
++        while (t.find()) {
++            if (!t.group(1).trim().isEmpty()) return true;
++        }
++        return false;
++    }
++
+     /**
+      * How much more Google lays than the writer's judged height, in twips, at the fit boundary.
+      *
+@@ -2447,12 +2512,53 @@ public final class DocxWriter {
+             // distance from that page's slack to the boundary. A page with 1531 or more of slack is
+             // never touched, and the walk-back in shaveGapThatCanPay refuses a partial payment, so
+             // a page whose gaps cannot hold the whole of it is left exactly as written.
+-            if (autoRewrote && googleExtraTwSeen > pageBudgetTw
++            //
++            // THE SCOPE WAS COMPARING THE WRONG TWO NUMBERS, AND THAT IS WHY THE ARM LANDED ON
++            // 10 DEC FIRES ON ALMOST NOTHING.
++            //
++            // `googleExtraTwSeen > pageBudgetTw` asks whether the page's GOOGLE EXCESS ALONE is
++            // larger than the whole sheet. On the pages this arm was written for it never is: the
++            // 14 Dec table has 300_prescription_rx at extra 2751 of a 16836 budget, 363 at 2985,
++            // 330 at 766, 59 at 1458, price-list-right at 1077. Not one excess is over 16836, so
++            // the arm that was built to shave those pages could not reach them - and the 14 Dec
++            // probe only found them by dropping the scope altogether (`autoSlackAll=1`), which is
++            // why its blast radius was 50 documents instead of the pages in question.
++            //
++            // The question the arm means to ask is whether the PAGE, as Google will lay it, runs
++            // off the sheet: `writtenTw + googleExtraTwSeen > pageBudgetTw`. Measured 15 Dec:
++            // depth-only (`autoSlackTw=4000`, scope untouched) changes 1 of 244 documents; the
++            // corrected scope is what decides whether the arm exists at all.
++            //
++            // THE DEPTH IS THE DEBT, NOT A CONSTANT. The page owes its own judged Google height
++            // minus the sheet, and it must still keep GOOGLE_UNDERCOUNT_TW of slack, because a
++            // page that lands ON the boundary is a page Google still spills (measured 10 Dec on
++            // 76_devanagari_table: 931 twips of judged slack still became a second sheet). So the
++            // target is `budget - GOOGLE_UNDERCOUNT_TW` and the debt is the distance to it. On
++            // 300_prescription_rx that is (16664 + 2751) - 15305 = 4110 twips, and the 14 Dec
++            // probe measured the boundary between 1359 (refused) and 3828 (cleared) - the derived
++            // number sits inside the interval the two Drive round trips bracket.
++            //
++            // `-Dp2w.autoSlackTw=N` keeps the fixed-slack form the probe used, so the probe is
++            // reproducible byte for byte; `-Dp2w.autoSlackAll=1` keeps its dropped scope.
++            if ((autoRewrote || "1".equals(System.getProperty("p2w.autoSlackAll", "0")))
++                    && googleExtraTwSeen > 0
++                    && writtenTw + googleExtraTwSeen > pageBudgetTw
+                     && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
+                 int autoSlackTw = pageBudgetTw - writtenTw;
+-                int wantTw = GOOGLE_UNDERCOUNT_TW - autoSlackTw;
++                int fixedSlackTw = Integer.parseInt(System.getProperty("p2w.autoSlackTw", "-1"));
++                int wantTw = fixedSlackTw >= 0
++                        ? fixedSlackTw - autoSlackTw
++                        : (writtenTw + googleExtraTwSeen) - (pageBudgetTw - GOOGLE_UNDERCOUNT_TW);
+                 if (autoSlackTw >= 0 && wantTw > 0) {
+-                    int gaveTw = shaveGapThatCanPay(pg, wantTw);
++                    // THE GAP MUST BE AFTER THE LAST MARK ON THE PAGE, NOT MERELY NEAR THE END.
++                    // Measured 15 Dec: the nearest-gap form (shaveGapThatCanPay) moved ink on
++                    // newsletter-3col-header-footer (6.31 -> 90.37 share@5), 57_centred_title
++                    // (8.46 -> 91.92) and 374_org_chart (5.47 -> 15.16) - three documents made
++                    // worse by an arm that closes refusals. `-Dp2w.autoSlackAny=1` keeps the old
++                    // form so the refuted arm stays reproducible.
++                    int gaveTw = "1".equals(System.getProperty("p2w.autoSlackAny", "0"))
++                            ? shaveGapThatCanPay(pg, wantTw)
++                            : shaveTrailingGapThatCanPay(pg, wantTw);
+                     if (gaveTw > 0) {
+                         // READ THE HEIGHT BACK OFF THE BYTES, DO NOT SUBTRACT WHAT WAS ASKED FOR.
+                         //
