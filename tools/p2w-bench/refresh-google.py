@@ -49,6 +49,65 @@ def engine_now():
         return ""
 
 
+MANIFEST = "/scratch/work/p2w/drive-manifest.json"
+
+
+def manifest_id(n, folder):
+    """The id gh-to-drive.py created for this stem, or None.
+
+    THE READER WAS LOOKING FOR A NAME THE WRITER NEVER WROTE. gh-to-drive.py uploads a Google Doc
+    called `<stem>`; this file asked Drive for `name = '<stem>.docx'` and scored whatever an older
+    run had left under that name, then stamped it with the engine in the tree. Measured 15 Dec: of
+    98 renders exported this way, 74 came back refused at 2 pages for a 1-page source, and three of
+    them (313_power_of_attorney, 36_embedded_subset_font, 373_leave_application_form) were
+    byte-identical to HEAD and render 1 page through gpage.py. A stale file scored as current is a
+    number that describes a document nobody built.
+    """
+    try:
+        d = json.load(open(MANIFEST, encoding="utf-8"))
+    except Exception:
+        return None
+    if (d.get("folder") or "") != folder:
+        return None
+    return (d.get("files") or {}).get(n)
+
+
+async def resolve(n, folder):
+    """The Drive file for this stem: the manifest id, else the NEWEST name match, else None."""
+    from sarvam_tools import GOOGLEDRIVE_FIND_FILE, GOOGLEDRIVE_GET_FILE_METADATA
+    mid = manifest_id(n, folder)
+    if mid:
+        try:
+            m = await GOOGLEDRIVE_GET_FILE_METADATA(fileId=mid, fields="id,name,createdTime,trashed")
+            if m and not m.get("trashed"):
+                return {"id": mid, "name": m.get("name"), "createdTime": m.get("createdTime"),
+                        "via": "manifest"}
+        except Exception:
+            pass
+    # NO MANIFEST ENTRY: TAKE THE NEWEST MATCH, NEVER fs[0]. Drive does not order by relevance for
+    # a name query and the folder accumulates a copy per run, so fs[0] is an arbitrary build.
+    try:
+        r = await GOOGLEDRIVE_FIND_FILE(
+            query="name = '%s' and '%s' in parents and trashed = false" % (n, folder),
+            fields="files(id,name,createdTime)", pageSize=50, orderBy="createdTime desc")
+    except Exception:
+        return None
+    fs = (r or {}).get("files") or []
+    if not fs:
+        try:
+            r = await GOOGLEDRIVE_FIND_FILE(
+                query="name = '%s.docx' and '%s' in parents and trashed = false" % (n, folder),
+                fields="files(id,name,createdTime)", pageSize=50, orderBy="createdTime desc")
+            fs = (r or {}).get("files") or []
+        except Exception:
+            fs = []
+    if not fs:
+        return None
+    fs = sorted(fs, key=lambda f: f.get("createdTime") or "", reverse=True)
+    return {"id": fs[0]["id"], "name": fs[0].get("name"),
+            "createdTime": fs[0].get("createdTime"), "via": "newest-name-match"}
+
+
 async def refresh(folder, slice_n, jobs):
     from sarvam_tools import (GOOGLEDRIVE_FIND_FILE, GOOGLEDRIVE_COPY_FILE_ADVANCED,
                               GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE)
@@ -77,18 +136,12 @@ async def refresh(folder, slice_n, jobs):
 
     async def one(n):
         async with sem:
-            try:
-                r = await GOOGLEDRIVE_FIND_FILE(
-                    query="name = '%s.docx' and '%s' in parents" % (n, folder),
-                    fields="files(id,name)")
-            except Exception as e:
-                return n, "find:" + type(e).__name__
-        fs = (r or {}).get("files") or []
-        if not fs:
+            f = await resolve(n, folder)
+        if not f:
             return n, "not-in-drive"
         async with sem:
             try:
-                c = await GOOGLEDRIVE_COPY_FILE_ADVANCED(fileId=fs[0]["id"], name=n, mimeType=DOC_MIME)
+                c = await GOOGLEDRIVE_COPY_FILE_ADVANCED(fileId=f["id"], name=n, mimeType=DOC_MIME)
             except Exception as e:
                 return n, "convert:" + type(e).__name__
         did = (c or {}).get("id")

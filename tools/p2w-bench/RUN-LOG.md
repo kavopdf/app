@@ -1,3 +1,5 @@
+| 12 Dec 01:58 | fixer | slot claimed - fixer running |
+| 12 Dec 02:21 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 02:58 | fixer | slot claimed - fixer running |
 | 12 Dec 03:35 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 03:57 | fixer | slot claimed - fixer running |
@@ -195,7 +197,4 @@
 | 14 Dec 23:36 | fixer | attempt regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved) |
 | 14 Dec 23:37 | fixer | slot FORCED released - no reason given |
 | 15 Dec 00:55 | fixer | slot claimed - fixer running |
-| 15 Dec 01:57 | fixer | slot claimed - fixer running |
-| 15 Dec 02:52 | fixer | attempt page-count:59_landscape_mixed_portrait -> reverted (0/? moved) |
-| 15 Dec 02:59 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/? moved) |
-| 15 Dec 03:00 | fixer | slot FORCED released - no reason given |
+| 15 Dec 02:51 | fixer | slot claimed - fixer running |

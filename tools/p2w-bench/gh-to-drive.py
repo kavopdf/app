@@ -56,23 +56,60 @@ async def push(names, repo, tag, folder, jobs):
     async def one(n):
         async with sem:
             try:
-                await GOOGLEDRIVE_UPLOAD_FROM_URL(
+                r = await GOOGLEDRIVE_UPLOAD_FROM_URL(
                     source_url=base + n + ".docx",
                     name=n,
                     mime_type="application/vnd.google-apps.document",
                     parent_folder_id=folder)
-                return n, "ok"
+                return n, "ok", (r or {}).get("id")
             except Exception as e:
-                return n, type(e).__name__
+                return n, type(e).__name__, None
 
     res = await asyncio.gather(*[one(n) for n in names])
-    ok = [n for n, s in res if s == "ok"]
+    ok = [n for n, s, _i in res if s == "ok"]
     bad = {}
-    for n, s in res:
+    for n, s, _i in res:
         if s != "ok":
             bad[s] = bad.get(s, 0) + 1
     print("uploaded %d of %d | %s" % (len(ok), len(names), bad or "no failures"))
+    write_manifest({n: i for n, s, i in res if s == "ok" and i}, tag, folder)
     return len(ok)
+
+
+# THE READER MUST BE TOLD WHICH FILE THE WRITER CREATED, NOT ASKED TO GUESS BY NAME.
+#
+# This tool uploads a converted Google Doc named `<stem>` (no extension) and refresh-google.py
+# looked it up with `name = '<stem>.docx'`, a name this tool has never written. So the reader
+# scored whatever an EARLIER run had left under the .docx name - a different build - and stamped
+# the result with the engine hash of the tree. Measured 15 Dec: 244 documents uploaded, 98 renders
+# exported, 74 of them refused at 2 pages for a 1-page source, while the same .docx uploaded by
+# gpage.py under a unique name rendered 1 page. Three of those were byte-identical to HEAD and
+# still "refused" (313_power_of_attorney, 36_embedded_subset_font, 373_leave_application_form),
+# which is what a stale file looks like: the number described a document nobody had just built.
+#
+# The manifest is the fix: the id this call created, for this tag, at this time. refresh-google.py
+# resolves through it and refuses a file older than it.
+MANIFEST = "/scratch/work/p2w/drive-manifest.json"
+
+
+def write_manifest(files, tag, folder):
+    if not files:
+        return
+    import time as _t
+    old = {}
+    try:
+        old = json.load(open(MANIFEST, encoding="utf-8")).get("files") or {}
+    except Exception:
+        pass
+    old.update(files)
+    rec = {"tag": tag, "folder": folder, "at": _t.time(),
+           "at_iso": _t.strftime("%Y-%m-%dT%H:%M:%S"), "files": old}
+    os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
+    tmp = MANIFEST + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(rec, f, indent=1, sort_keys=True)
+    os.replace(tmp, MANIFEST)
+    print("   manifest: %d file id(s) recorded" % len(old))
 
 
 def main(argv):

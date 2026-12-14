@@ -1,19 +1,17 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: ef9409b43 beacon: fixer beat at 02:46
-date:   2026-12-14T21:16Z
+commit: 2ea83f320 beacon: fixer beat at 03:15
+date:   2026-12-14T21:45Z
 
-  engine fingerprint : 30c0d35d132212b3
+  engine fingerprint : f173c57441e3d808
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on ee5a5b45773ee07f, the tree is 0ba2d64ef8639cbd
+  ENGINE CHANGED (docx): table measured on ee5a5b45773ee07f, the tree is 441567c86ee1ec67
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 0ba2d64ef8639cbd - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 441567c86ee1ec67 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
   google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.2 h older than the newest .java)
+               (244 rows on other engines or with no stamp; the newest is 1.0 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
   docx: no document got worse, and no new one joined the debt
   docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -24,10 +22,10 @@ date:   2026-12-14T21:16Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 2 movement(s), every one justified in this commit - allowed
 
-  22_invoice_four_columns_txtpos: w:before-any 70 now, the mark has 69 for this document
-  41_coloured_headings_white_bg: w:before-any 38 now, the mark has 37 for this document
-  71_invoice_space_aligned_no_rules: w:before-any 68 now, the mark has 67 for this document
-  72_bank_statement_no_rules_right_amounts: w:before-any 99 now, the mark has 98 for this document
+  to a commit before fixing it, and re-stamp with --reason when the old number is
+  shown to be a measurement of another engine's output.
+  Prakashan_Print_Fidelity_Handbook: w:before-after-pagebreak 9 now, the mark has 8 for this document
+  newsletter-3col-header-footer: w:before-any 118 now, the mark has 117 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
