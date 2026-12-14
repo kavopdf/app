@@ -18565,3 +18565,8 @@
 {"t": 1797232070.9919071, "ist": "12:37:50", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797232071.0916934, "ist": "12:37:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797232074.952491, "ist": "12:37:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797232974.3738492, "ist": "12:52:54", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797232974.3819554, "ist": "12:52:54", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 28 min, last heartbeat"}
+{"t": 1797232974.4133663, "ist": "12:52:54", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797232974.4419074, "ist": "12:52:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797233029.583794, "ist": "12:53:49", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}

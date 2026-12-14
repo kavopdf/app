@@ -615,9 +615,9 @@
  ],
  "plan": "",
  "run": {
-  "started": "10:59",
-  "ended": "11:48",
-  "ended_how": "forced"
+  "started": "12:52",
+  "ended": null,
+  "ended_how": null
  },
  "needs_human": [
   {
