@@ -171,3 +171,39 @@ document's anchors; if the count is high, the arm to test is the shape one, not 
 
 That is a correlation measured on 28 documents, not a mechanism. The bisect in section 4 is what
 turns it into a mechanism, and it is three uploads.
+
+## 7. It is not cumulative - ONE anchored drawing is enough
+
+The count-bisect in section 4 was run before this run ended. Arms keep the first N anchors in
+document order and drop the rest; each published as its own release asset, each uploaded under a
+name nobody else has used:
+
+| anchors kept | Google pages | images on page 1 / page 2 |
+|---|---:|---|
+| 26 (HEAD) | 2 | 0 / 21 |
+| 13 | 2 | 0 / 8 |
+| 5 | 2 | 0 / 0 |
+| **1** | **2** | 0 / 0 |
+| **0** (section 2) | **1** | 0 / - |
+
+So the cost is not a sum over the population: **a single anchored drawing is enough to add the
+sheet**, and the drawing that is kept does not even appear as an image on either page (it is a
+`custGeom` vector, not a raster). Dropping one anchor (arm B) does not help because 25 remain, and
+dropping the three tall ones (arm D) does not help because 23 remain - both are consistent with
+"any one is enough".
+
+**This sharpens the mechanism and the next test.** The question is no longer "how many", it is
+"what does Google charge for one `wp:anchor` with `behindDoc="1"`, `wrapNone`, and
+`relativeFrom="page"`". The engine emits **2 drawings in every document, including all 13 that
+render correctly**, so an anchor by itself is not the defect - the difference must be the page it
+lands on. `401` is landscape `16838x11906` with **all four margins at 0**, and its table is laid to
+the sheet, so there is nothing left for even a 2.67 pt object (the smallest anchor here,
+`33867` EMU) to occupy.
+
+**The test that settles it, in one arm:** take the HEAD docx, replace the single kept anchor's
+`wp:extent` with `1x1` EMU (an object 0.00008 pt tall) and render. If it is still 2 pages, Google
+charges a *line*, not the extent, and the fix is to stop emitting an anchor in a paragraph of its
+own at the end of a full-sheet table. If it goes to 1 page, Google charges the extent and the fix is
+to keep the last page's objects under the remaining slack - which is computable in the writer.
+
+Either answer is one upload and it names a construct. Do this before any further arm on this row.
