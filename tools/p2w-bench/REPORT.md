@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-14 06:58
+# Fixer report - 2026-12-14 07:58
 
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 06:58 → running IST · 24 min**
+**14 Dec 2026 · slot 07:58 → running IST · 31 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 24.1 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (44 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - .txt age: measured 25.2 h ago vs nothing re-measures it on a schedule; restamped rows: 239 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (45 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-118.41%** — mean 6.71 → 14.66 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newsletter-3col-header-footer, newspaper-2col-fullwidth-headline |
@@ -36,20 +36,60 @@
 | Not scored - page count did not match | **16** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:07 | **lead** | 0/None | GATE FIX, NOT A DOCUMENT FIX - moved 0 by design. regress.py scored a page_count_refused document on NEITHER side of its comparison, so refused->measured (the transition Stage A exists to produce) had |
-| 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Measured the LibreOffice refusal set from benchmarks/gverify-lo: 7 refused, and it is NOT the Google set. 4 are refused on BOTH (041122-Account_Opening_Form, Account_Opening_Form |
-| 07:11 | **lead** | 0/None | MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillab |
-| 07:16 | **reverted** | 0/None | THE NAMED judgedSlackTw ARM - BUILT, MEASURED ON THE FULL CORPUS, REFUTED BEFORE ANY RENDER. Change: DocxWriter BODYGAP arm now sums cellUnpaidTw into the judged height (pageBudgetTw - (writtenTw + go |
-| 07:20 | **reverted** | 0/None | THE auto LINE-RULE ARM, MEASURED FOR ITS BLAST RADIUS AND REFUTED AS A DEFAULT. P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18' on a clean HEAD build, 244 converted, diffed word/document.xml md5 aga |
-| 07:22 | **reverted** | 0/None | TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only |
+| 08:12 | **reverted** | None/None | atLeast arm with the page-first lead fixed on BOTH flow paths (DocxWriter.java:6497 captured before the reset - the change the 13 Dec finding asked for, never built until now) + the PdfToWord FACE_LINE_EM hunk the saved patch was missing. The 13 Dec criterion is MET: script-devanagari-heavy-08 first |
+| 08:25 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved, in this run's own words
+>
+> Nothing moved because the one change I made does exactly what it was asked to do and still is not
+> good enough, and I can say that with a number instead of an opinion.
+>
+> The row was `page-count:363_warranty_card`. The only unmeasured lead in the repository was the one the
+> 13 Dec finding named and left: a page-first signal that is true on **both** flow paths, because
+> `DocxWriter.java:6497` cleared `ctx.newPage` before the `spacing(...)` call 30 lines below that reads
+> it. I built it. It works — the 6.7 pt per-page baseline offset the arm was refused for is gone
+> (`-6.70` → `-0.10` on `script-devanagari-heavy-08`, measured line by line in LibreOffice), and
+> reverting only those two lines puts it straight back, so the fix is the load-bearing line.
+>
+> It did not land because the arm still costs LibreOffice ink on six documents, and
+> `gst-invoice-horizontal-rules-only` costs the most: **0.38 → 30.40** on `share5`. A document HEAD
+> renders almost perfectly, with 30 % of its ink displaced. `regress.py --check` refuses that and it is
+> right to.
+>
+> The diagnosis is a number, not a guess. Rebuilding with `-Dp2w.atleastDescent=0` and diffing every
+> line again reads the descent the reader applies straight off the shift: **6.70 pt at 11 pt for Noto
+> Serif Devanagari** (0.609 em) against **≈1.30 pt at 8.5 pt for Liberation Sans** (0.153 em). The lead
+> is `0.4 × naturalEm × size`, which is 0.392 of the natural box for the Indic face and 0.131 for the
+> Latin one. **The descent share is not a constant of the construct**, so one constant cannot serve
+> both, and the Indic face is the one the 13 Dec finding measured.
+>
+> So the next attempt is not another arm. It is four documents and eight LibreOffice renders: read `D`
+> off the first line's shift per face family at two sizes, and replace `ATLEAST_DESCENT_EM` with a
+> per-family table the way `naturalEm` already is. That is cheap and it is written down in
+> `FINDINGS/ATLEAST-LEAD-FIRES-ON-BOTH-PATHS-THE-OFFSET-IS-GONE-AND-THE-LEAD-IS-NOT-ONE-CONSTANT-14DEC-fixer.md`.
+>
+> Two other things this run proved and did not have to:
+>
+> - The saved 13 Dec patch **does not build alone** — it calls `PdfToWord.FACE_LINE_EM`, which a
+>   different patch adds. A patch that cannot build is a patch the next run cannot use; the combined
+>   one is saved.
+> - The `.txt` gate **fails on pristine HEAD**, with three denominator-drift rows. I stashed the tree
+>   and ran it again on a clean `a8562a56b` to prove it rather than reason about it. It is stale against
+>   the tree's txt engine. I did not touch it, because silencing it is the one thing I must not do.
+>
+> I did not take a second attempt on a different mechanism, because every remaining one in this class
+> has been refuted with a number already, and a run that spends its slot re-deriving a refutation has
+> moved nothing twice.
+
+### The run before this one said
 
 > **STAGE A is the only work.** Google refused 16, LibreOffice refused 7 — both above zero — so every
 > row I was allowed to take was a `[page-count]` row, and that is all I took.
@@ -106,15 +146,15 @@
 > I built this run from the 767 findings so no later run has to rediscover them:
 >
 > 1. **The foot band as a real footer part, V5 — already landed, not pending.** The ledger called this
->    "the largest lever, blocked only by `google-safe`, applies clean to HEAD". Both halves are wrong.
->    `git apply --check` fails at `DocxWriter.java:1085` and `--3way` leaves 4 conflicts, because the
->    patch's own added method — `private static String footPart(String xml, int pageHeightTw, Ctx ctx)` —
->    is **already at HEAD :2697**, together with `w:footerReference` :2793 and `hasFlowText()` :2867,
->    which the patch does not have and which is the better guard. The refusal count corroborates it:
->    **52 on 10 Dec, 16 today.** That fall is this arm working. Do not spend a slot rebasing it.
+> "the largest lever, blocked only by `google-safe`, applies clean to HEAD". Both halves are wrong.
+> `git apply --check` fails at `DocxWriter.java:1085` and `--3way` leaves 4 conflicts, because the
+> patch's own added method — `private static String footPart(String xml, int pageHeightTw, Ctx ctx)` —
+> is **already at HEAD :2697**, together with `w:footerReference` :2793 and `hasFlowText()` :2867,
+> which the patch does not have and which is the better guard. The refusal count corroborates it:
+> **52 on 10 Dec, 16 today.** That fall is this arm working. Do not spend a slot rebasing it.
 > 2. **`-Dp2w.lineRule=auto -Dp2w.autoEm=1.18` scoped to single-sheet sources** — 10 cleared, 9
->    unchanged, 3 worse, and the 3 worse are exactly the multi-sheet forms the same finding says to
->    exclude. Six of today's sixteen are among the ten that cleared.
+> unchanged, 3 worse, and the 3 worse are exactly the multi-sheet forms the same finding says to
+> exclude. Six of today's sixteen are among the ten that cleared.
 >
 > **A defect I found and did not paper over.** `regress-txt-gate.sh` fails on this tree, and it fails
 > identically at HEAD with my change stashed — 244 compared, 3 flagged, and every flagged reason carries
@@ -127,11 +167,13 @@
 > restamped the start, so the minute count above understates this slot. That is
 > `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`, still open.
 
+Accounts share 15% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **24.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **25.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -140,21 +182,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-07` | built the page-count arm ledger from all 767 finding | 07:11 | - | - |
-| `pageB-06` | read the store for all 16 Google refusals: source/Go | 07:11 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:58 → running · 24 min |
+| Slot window | 07:58 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 66 |
-| Longest silence | **6.3 min** — from 06:59:33, after `pending.py: reading the pending gate` |
+| Tool beats | 48 |
+| Longest silence | **8.6 min** — from 08:20:00, after `corpus-slice: 20 of 201 converted` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **17 min of 24 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **23 min of 29 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -162,10 +201,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
-| fix - diagnose and change the engine | **7 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#######` |
-| record - attempt, handoff, class rows | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **28 min** | `####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
