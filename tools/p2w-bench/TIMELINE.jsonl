@@ -19471,3 +19471,11 @@
 {"t": 1797255997.5932014, "ist": "19:16:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797256000.7043629, "ist": "19:16:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797256003.7014186, "ist": "19:16:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797256012.462549, "ist": "19:16:52", "ev": "attempt", "d": "page-count:price-list-2col-dense-right-aligned -> reverted"}
+{"t": 1797256012.4884498, "ist": "19:16:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797256012.5086644, "ist": "19:16:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797256015.5786846, "ist": "19:16:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797256015.6187344, "ist": "19:16:55", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797256015.6465745, "ist": "19:16:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797256018.6473508, "ist": "19:16:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797256021.679473, "ist": "19:17:01", "ev": "beat", "d": "pending.py: reading the pending gate"}

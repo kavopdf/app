@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "13:38",
-   "text": "agent deployed: line-box / A - Google's real line advance per face - r is 1.555 on Devanagari, and Google disca"
-  },
-  {
-   "at": "13:38",
    "text": "agent deployed: plus-three / A - byte bisection of the 9/10-page forms - the group is +1 in LO, a 196 pt table in"
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "19:16",
    "text": "attempt 5 on page-count:bus-timetable-station-left-times-right -> reverted"
+  },
+  {
+   "at": "19:16",
+   "text": "attempt 1 on page-count:price-list-2col-dense-right-aligned -> reverted"
   }
  ],
  "plan": "",
