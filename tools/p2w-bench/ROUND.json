@@ -3,7 +3,22 @@
   "baseline_started": 0,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "13:21",
+        "claim": 1797232972.5592225,
+        "result": "Real line 2496, cellUnpaidTw is the right missing term, but the arm clears ZERO of the 15 - shaveLastBodyGap targets the second-to-last w:before, which on eq-matrix-05 is 0 inside a text box; only price-list-right-aligned-amounts has a 1898-twip target gap",
+        "role": "general-purpose",
+        "title": "Body-gap arm patch"
+      },
+      {
+        "at": "13:21",
+        "claim": 1797232972.5592225,
+        "result": "Produced PATCHES/14DEC-ANCHOR-LINE-TERM-EXACT-NOT-MODELLED-GATED-OFF.patch: one exact line per w:drawing paragraph, computed from emitted bytes, behind -Dp2w.anchorLine=1, at judgedSlackTw (~2572) and the anchor judgement (~2618); verified inert - byte-identical document.xml on 244 of 244 with the flag off",
+        "role": "general-purpose",
+        "title": "Anchor-line budget term"
+      }
+    ],
     "agents_for_claim": 1797232972.5592225
   },
   "fixer_doing": "findings written, committing",
