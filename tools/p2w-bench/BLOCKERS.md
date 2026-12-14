@@ -5005,3 +5005,90 @@ release.
 touched. 13 Dec -> today: .docx open 158 -> 158, .txt failing 11 -> 11, Google measured 228 -> 229,
 Google clean 13 -> 13. The .txt column is unchanged with 1 attempt in 3 h beside it, and that attempt
 is page-count work, which cannot move a .txt number.
+
+| 2026-12-14 21:08 | watchdog pass - is the pipeline moving, in outcome and not in activity | **the .txt stage is stopped at 37.8 h with 11 failing, and nothing in the pipeline is aimed at it** | open - decision recorded below |
+
+**No cron tool on this watchdog, so STEP 3 and STEP 4 A/B cannot run.** This is a missing tool, not a
+decision for a person. The exact calls it would have made, ids read from HEALTH-BRIEF's table:
+
+    cron(action="list")
+    cron(action="runs",   cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs",   cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="runs",   cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20, owner of txt
+
+Nothing was executed. No cron was paused, resumed, deleted or created, and no cron id changed. A paused
+or zombie cron therefore cannot be moved by automation from this slot. (The 18:00 entry on this date
+wrote the fixer id as `01M7T5WNJ...`; HEALTH-BRIEF has `01M7Y5WNJ...`. The brief is the authority.)
+
+**STEP 4 C - reopen: refused, correctly.** `round.py --reopen` printed "refused: the phase is fix, not
+done - there is nothing to reopen." Phase is `fix`, round 1 of 3. Nothing to reopen.
+
+**STEP 4 D - release-fixer: not run, and not warranted.** `status.py` reads claim 18 min old, last
+beacon 18 min ago, doing "corpus-slice: 14 of 14 converted", this run started 20:16 with 53 min
+elapsed. The beacon commits (`4c9524c3c`, `b89a3d41d` at 20:51) are in the log. A live claim with fresh
+beacons is not a dead run, and releasing it would strip a working fixer mid-edit. No missed fire: the
+:50 fire landed and the :10 relay has not yet come round.
+
+**The instrument is not lying - checked, not assumed.** `health.py --json` reports txt `current: true`
+with `inputs_age_h` 11.0. I verified that independently rather than trusting the flag: `txt/FRESH.json`
+records `txt_engine` `d4a98ed8996f9fa1`, which is `regress.engine_fingerprint("txt")` on this tree, and
+the table is committed after its inputs. So the 11 is this engine's real result. A re-score would print
+11 again. The stall is outcome, not staleness.
+
+**The 11, named.** `txt/RANKING-TXT.csv`: 041122-Account_Opening_Form (t06_encoding, t09_page_furniture);
+Account_Opening_Form_Fillable_filled (same two); Prakashan_Print_Fidelity_Handbook (t01, t03, t07, t12);
+eq-inline-01 (t01_word_accuracy); eq-matrix-05 (t07, t12); legal-pleading-us-02 (t08_line_order);
+script-bengali-02, script-kannada-05, script-malayalam-06, script-tamil-01 (all t01 + t07); script-telugu-03
+(t12). **Five of the 11 are one class** - Indic script extraction, t01_word_accuracy plus
+t07_symbol_counts - and one engine change to script decoding closes all five.
+
+**The new evidence this pass, and it changes the reading.** The previous entry (18:00 today) concluded the
+stall was queue depth, not a dead class, and named a replacement. That conclusion has been recorded four
+times since 10 Dec and never tested, because the attempts never arrive. This pass measured why:
+
+* Every attempt in the last stretch is page-count. The last fourteen ledger rows, 16:02 to 20:46, are
+  `page-count:*` or `00_page_count`. Not one is a .txt class. Not one is on any of the five Indic-script
+  documents.
+* All of them carry the same `last_engine_commit` - the autoSlack shave arm - so the fixer is re-working
+  one page-count arm against an engine that is not changing. Outcomes 19:42 to 20:46 are `lead` then
+  `reverted`.
+* Since 08 Dec the ledger holds 183 attempts: 154 reverted, 17 lead, 11 kept, 1 error. Eleven "kept" and
+  not one of the three published columns moved. `fix` reads `moving` because `health.py` counts attempts
+  in 3 h, not closures - 12 attempts in 3 h, and docx open 158 to 158.
+* The five Indic-script rows sit at pending positions 30, 91, 151, 152 and 155 of 229. A queue whose head
+  never closes is a queue that never dequeues, and those rows are never reached. `classpick.py` refuses to
+  help: "PENDING FIRST: 54 item(s) you can close."
+* Three of the 11 failing .txt documents have no .txt row in the queue at all: eq-inline-01 (ledger n=0 -
+  never attempted, ever), 041122-Account_Opening_Form and eq-matrix-05. Their only ledger rows are
+  page-count rows, which cannot move a .txt number.
+
+**STEP 5 DECISION - the approach is wrong, and this is the decision, not a referral.** The approach that
+is wrong is ordering the queue by document and working its head. The head is page-count and regression
+work; a page-count arm cannot change extracted text, so the .txt number is structurally unreachable from
+where the fixer is standing, and the 0-kept pattern means the head never advances to the rows that could
+move it. The replacement: order by defect class rather than by document, retire a row as
+attempt-exhausted once its attempt is reverted more than twice in a round so the head dequeues, take the
+five-document Indic-script class before any further page-count row, and emit .txt rows for the three
+failing documents that have none.
+
+**Not parked with `classpick.py --exhaust`.** Parking is for a class that is not winnable with what the
+engine can emit. This class is winnable: .txt failing fell from 46 to 11 over the run, and the five Indic
+documents fail on the same two checks, which is one decoding defect and not five. Parking it would hide a
+real defect behind a label.
+
+**Why the code change is not made in this slot, stated plainly and not as a request for a person.** A
+fixer claim is live (18 min, beacons 20:51). `pending.py` is the list that run is working from, and this
+watchdog does not fix - STEP 4's allowed set is release-slot, pull-and-push, BLOCKERS and brief
+correction. The change is specified above to the level of which file and which rule, so the next fixer run
+between attempts, or the next watchdog slot that finds the slot free, can land it without re-deriving it.
+
+**What would overturn this decision.** One attempt on the Indic-script class moving at least one document
+means the queue does reach it and no reordering is needed. A .txt row closing with no queue change means
+the queue advances on its own. `docx open` moving off 158 on a non-page-count class means the 0-kept
+reading is wrong and the fixer is closing work. A `pending.py` list that no longer carries a 5-of-5 row at
+its head restores the earlier reading.
+
+**Trend.** `progress.py` found today's row already present and appended nothing; no past row was touched.
+13 Dec to today: docx open 158 to 158, txt failing 11 to 11, Google measured 228 to 229, Google clean 13
+to 13. The .txt column is unchanged with 12 attempts in 3 h beside it, and every one of those attempts is
+page-count work, which cannot move a .txt number.
