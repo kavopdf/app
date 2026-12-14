@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-14 23:18
+# Fixer report - 2026-12-15 00:55
 
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 23:18 → 23:37 IST · 19 min**
+**15 Dec 2026 · slot 00:55 → running IST · 47 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - kept change: 2 code commit(s) in this window, first: p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 13.8 h ago vs nothing re-measures it on a schedule; restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (177 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -36,23 +36,56 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `regression:newspaper-2col-fullwidth-headline` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:36 | **lead** | 0/244 | FORCED, and here is why. MEASURED TO A 13 pt MARGIN (relay 15 Dec, no engine change landed). This document is refused on BOTH gates - google 2 pages for 1, and libreoffice 2 for 1 re-rendered locally |
+| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
+| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
+| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved: the arm everyone wanted to land is a Google trade, and Google is primary
+>
+> The repository had one arm sitting unlanded with a measurement behind it:
+> `FINDINGS/14DEC-FLOORED-BOX-DECLARED-EXACT-CLOSES-4-LO-AND-1-GOOGLE-MEASURED-NOT-LANDED-relay.md`.
+> It closes 4 LibreOffice refusals and 1 Google refusal, it reproduces on a clean build, and the only
+> thing it lacked was the full-corpus Google leg — quoted at ~3.4 hours, longer than any slot this
+> pipeline has had. Six runs in a row ended "measured, not landed" on that cost.
+>
+> So this run paid the cost instead of assuming it. Two things made the leg affordable:
+>
+> * the four Drive calls are latency, not work, and `--jobs 12` turns ~50 s a document into ~3.2 s;
+> * a **page count** needs only the upload, the convert and the export. The 42-check instrument is
+>   not needed to count pages, and counting pages is the whole refusal question.
+>
+> 244 of 244 documents measured. Google refusals **15 → 31**. Seventeen documents that are clean
+> today become refused. LibreOffice refusals 6 → 2, exactly as recorded.
+>
+> That is the trade `OWNERSHIP.md` §4 forbids, and the reason the 14 Dec sample could not see it is
+> the point worth keeping: the sample was drawn from the **15 documents that were already refused**,
+> and every one of the 17 new refusals is a document that was **clean** — outside the population that
+> sample looked at. A refusal-count arm has to be measured on the documents that are clean today,
+> because that is the population that can be lost.
+>
+> Reverted. Nothing landed. The measurement is committed in
+> `FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL-244-fixer.md`.
+>
+> What it leaves for the next run: the floored box is not a LibreOffice-only lever. Under
+> `lineRule="auto"` Google honours a short `w:line` and lays the paragraph short; under `exact` it
+> ignores the declaration entirely and lays a full line. The two renderers cannot both be given a
+> 0.65 pt paragraph, so the three LibreOffice-only refusals (`78_mixed_english_devanagari_line`,
+> `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct without paying 17
+> Google refusals for them. Any future arm on those three has to leave `w:lineRule` alone.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **13.8 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **23 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -67,12 +100,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:18 → 23:37 · 19 min |
+| Slot window | 00:55 → running · 47 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 79 |
-| Longest silence | **8.9 min** — from 23:18:51, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 19 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 80 |
+| Longest silence | **17.2 min** — from 01:11:26, after `corpus-slice: 2 of 2 converted` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **33 min of 46 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,16 +113,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
+| build - compiling the engine | **19 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `#########` |
+| other - not attributed to a tool | **2 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `fixer released (forced)`
-- `fixer: dead claim cleared by a force release - ran 13 min`
-- `relay: read refusal map, evaluating the per-face line-height axis`
+- `STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD`
+- `STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
