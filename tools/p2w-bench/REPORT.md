@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-14 16:20
+# Fixer report - 2026-12-14 17:53
 
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 16:20 → running IST · 1h 53m**
+**14 Dec 2026 · slot 17:53 → running IST · 22 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (55 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -42,11 +42,15 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
+| 18:08 | **reverted** | 0/None | atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation San |
 | 18:11 | **reverted** | 3/0 | floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOff |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
+
 
 ## The txt
 
@@ -63,19 +67,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `00_pA-02` | does the body-gap arm at DocxWriter 2496 change any  | 18:13 | - | - |
-| `00_pB-02` | why does LibreOffice refuse three documents Google m | 18:13 | - | - |
+| `00_pA-02` | does the body-gap arm at DocxWriter 2496 change any  | 18:14 | - | - |
+| `00_pB-02` | why does LibreOffice refuse three documents Google m | 18:14 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:20 → running · 1h 53m |
+| Slot window | 17:53 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 278 |
-| Longest silence | **24.1 min** — from 16:20:43, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 10 |
-| Time with no tool call | **58 min of 112 = 51%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 74 |
+| Longest silence | **3.3 min** — from 18:01:23, after `p2w.py: scoring Prakashan_Print_Fidelity_Han (2 in this pass)` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **8 min of 21 = 41%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -83,18 +87,11 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `####` |
 | build - compiling the engine | **0 min** | `#` |
-| fix - diagnose and change the engine | **6 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 42m** | `####################` |
+| fix - diagnose and change the engine | **5 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `###########` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `Stage A: floor-arm lineRule units bug, measuring before/after`
-- `Stage A: re-measuring docx table on arm engine (gate requires it)`
-- `Stage A: measuring HEAD control table on the same pod`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

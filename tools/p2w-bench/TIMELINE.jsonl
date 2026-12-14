@@ -19420,3 +19420,8 @@
 {"t": 1797252278.8003767, "ist": "18:14:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797252278.8263304, "ist": "18:14:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797252272.592513, "ist": "18:14:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: stage A: attempt 53 closed; writing the corrected finding"}
+{"t": 1797252315.4738562, "ist": "18:15:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797252348.2103915, "ist": "18:15:48", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797252352.084646, "ist": "18:15:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797252359.8101072, "ist": "18:15:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797252363.6418374, "ist": "18:16:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
