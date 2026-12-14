@@ -623,3 +623,4 @@
 {"at": "2026-12-14 11:42", "attempt": 5, "class": "page-count:363_warranty_card", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-14 11:45", "attempt": 50, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-14 11:46", "attempt": 51, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-14 12:25", "attempt": 6, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}

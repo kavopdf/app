@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 50,
+  "attempts": 51,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-13 06:19",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": 0,
-    "moved": 4,
-    "outcome": "kept",
-    "reason": "band-gap shave scoped to position (first paragraph after the page's last </w:tbl>) and to real growth (cellGrowPinnedTw*4 >= cellGrowTw), additive fallback to shaveLastGap. Drive gpage.py on a8562a56b",
-    "total": 20
-   },
    {
     "at": "2026-12-13 10:11",
     "changed": {
@@ -242,6 +230,18 @@
     "outcome": "reverted",
     "reason": "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r ",
     "total": 244
+   },
+   {
+    "at": "2026-12-14 11:46",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at eve",
+    "total": 244
    }
   ],
   "last": null,
@@ -299,12 +299,13 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r is 1.10-1.29 em centred on 1.17, so GOOGLE_LINE_EM 1.18 is right for a cell and the cellGrowTw/cellGrowPinnedTw row-charge arms charge a debt that does not exist. No engine change: a measurement that kills a family of arms. See FINDINGS/GOOGLE-AND-LO-CHARGE-THE-SAME-CELL-ROW-HEIGHT-SO-THE-ROW-CHARGE-ARMS-CHARGE-NOTHING-14DEC-fixer.md",
+  "reason": "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -354,7 +355,8 @@
    "THE auto LINE-RULE ARM, MEASURED FOR ITS BLAST RADIUS AND REFUTED AS A DEFAULT. P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18' on a clean HEAD build, 244 converted, diffed word/document.xml md5 against a clean HEAD control converted on the same pod. RESULT: 235 of 244 bodies changed and 219 of the 235 are documents Google does NOT refuse. It does touch all 16 refusals, so the 12 Dec measurement (10 cleared of 23) is not contradicted - but as a corpus default it rewrites the line boxes of 219 healthy documents, which is displacement bought for no page and OWNERSHIP forbids it. The arm can only land SCOPED to the pages the engine's own model says overflow (ctx.autoPage / googleLineExcessTw), the way 6fc88ecea scoped the auto line box. Recorded so no run rebuilds it as a default.",
    "TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only by google-safe'. It does NOT apply: git apply --check fails at DocxWriter.java:1085, and --3way leaves 4 conflicts (lines 2706, 2719, 2735 - three one-line hasText vs hasFlowText, and a 39-line block at 2862). HEAD already carries the mechanism: footPart() at :2697 and w:footerReference at :2793, landed 11 Dec with hasFlowText() (:2867) which excludes anchored text boxes from flow text and cites the 33-refusal measurement. So the patch predates HEAD's own better implementation of the same feature and needs rebasing onto it, not applying. NOT resolved blind: an engine merge is 244 documents. Reverted clean, engine back on a8562a56bb5e7cb3, regress.py --check PASS.",
    "autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Google 2->1 and LibreOffice 2->1, share@5 90.37->6.31, invent5 49.91->4.83, text_recall 97.36->100. Google refused 16->15, LO 7->6. A BROADER version of the same shave was measured first and refused: 29 of 244 changed, 7 pushed through Drive, 1 cleared, and 300_prescription_rx 0.35->4.76 plus 59_landscape 0.01->14.67 displaced for no page.",
-   "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r is 1.10-1.29 em centred on 1.17, so GOOGLE_LINE_EM 1.18 is right for a cell and the cellGrowTw/cellGrowPinnedTw row-charge arms charge a debt that does not exist. No engine change: a measurement that kills a family of arms. See FINDINGS/GOOGLE-AND-LO-CHARGE-THE-SAME-CELL-ROW-HEIGHT-SO-THE-ROW-CHARGE-ARMS-CHARGE-NOTHING-14DEC-fixer.md"
+   "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r is 1.10-1.29 em centred on 1.17, so GOOGLE_LINE_EM 1.18 is right for a cell and the cellGrowTw/cellGrowPinnedTw row-charge arms charge a debt that does not exist. No engine change: a measurement that kills a family of arms. See FINDINGS/GOOGLE-AND-LO-CHARGE-THE-SAME-CELL-ROW-HEIGHT-SO-THE-ROW-CHARGE-ARMS-CHARGE-NOTHING-14DEC-fixer.md",
+   "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot."
   ],
   "requeues": 0,
   "reset_at": "2026-12-14T01:50Z",
@@ -2124,10 +2126,10 @@
    "band gap pays the model's Google overrun (googleTw-budget): 300_prescription_rx 2->1 page in Google (sweep: clears at exactly 1917 tw, the model's own overrun), but 4 other changed documents get worse on LO same-pod (04_stamp 3.28->4.83, 56_table 12.08->14.12, gst-invoice 13.19->19.17, 42_table 0.00->0.56 clean lost) for that one refusal. The predictor over-counts on pages Google already renders correctly and no structural scope separates them. See FINDINGS/THE-OVERRUN-IS-EXACT-ON-ONE-PAGE-AND-COSTS-FOUR-ON-THE-REST-13DEC-relay.md",
    "shaveBandGap pays the first top-level gap after the last table that can HOLD the debt instead of the first one it meets (a Heading3's 168-twip gap defeated it on 300_prescription_rx). 2 of 244 change (300_prescription_rx, 301_lab_report_panel), LO share5 identical on both (4.76, 1.11), and the Drive sweep already read 2 pages at the 1535 twips this pays: 0 refusals cleared, so it is a byte change with no number behind it"
   ],
-  "reset_at": "2026-12-13T05:37Z",
+  "reset_at": "2026-12-14T06:55Z",
   "skipped_at": "13 Dec 16:57",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "why": "re-opened 2026-12-14T06:55Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:320_balance_sheet_statutory": {
   "attempts": 5,

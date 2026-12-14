@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:56` agent deployed: page-count / A - spec for scoping a lineRule=atLeast emission to the pages the engine's own model
 - `04:56` agent deployed: page-count / B - independent structural census of that scope on the full corpus: does it leak, an
 - `04:56` agent landed: page-count / A -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
 - `04:56` agent landed: page-count / B -> FINDINGS/THE-HEAD-CONTROL-ON-ALL-16-REFUSALS-AND-THE-THREE-FORMS-RENDER-DIFFERENTLY-TODAY-14DEC-fixer.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:42` attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)
 - `11:46` attempt 50 on 00_page_count -> reverted (0/244 moved)
 - `11:46` attempt 51 on 00_page_count -> reverted (0/244 moved)
+- `12:25` attempt 6 on page-count:300_prescription_rx -> reverted
 
 ## Where the rest of the state lives
 

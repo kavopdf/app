@@ -1,4 +1,3 @@
-| 11 Dec 09:19 | baseline | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 09:17 | fixer | slot claimed - fixer running |
 | 11 Dec 10:53 | fixer | slot claimed - fixer running |
 | 11 Dec 12:08 | baseline | slot claimed - baseline running |
@@ -198,3 +197,4 @@
 | 14 Dec 11:46 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 14 Dec 11:46 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 14 Dec 11:48 | fixer | slot FORCED released - see INCIDENTS.md for why |
+| 14 Dec 12:25 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |

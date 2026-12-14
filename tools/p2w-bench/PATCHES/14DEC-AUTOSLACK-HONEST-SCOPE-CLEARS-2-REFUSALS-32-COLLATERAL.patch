@@ -1,0 +1,43 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..e6c0511e5 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -2447,10 +2447,36 @@ public final class DocxWriter {
+             // distance from that page's slack to the boundary. A page with 1531 or more of slack is
+             // never touched, and the walk-back in shaveGapThatCanPay refuses a partial payment, so
+             // a page whose gaps cannot hold the whole of it is left exactly as written.
+-            if (autoRewrote && googleExtraTwSeen > pageBudgetTw
++            //
++            // THE SCOPE CLAUSE CONTRADICTED THIS BLOCK'S OWN COMMENT. `googleExtraTw` is a
++            // PER-PAGE quantity - `ctx.googleExtraTw = 0` is written at the head of every page
++            // (:1473, :2017, :2234, :2387, :2594) - so `googleExtraTwSeen > pageBudgetTw` asks for
++            // a page on which Google lays more extra height than the WHOLE SHEET is tall. Measured
++            // 14 Dec with -Dp2w.debugBudget=1 over the 15 Google page-count refusals: the largest
++            // per-page excess anywhere in that set is 12863 twips against a 16836-twip sheet, and
++            // NOT ONE of the 15 satisfies the clause. That is why this arm has closed exactly one
++            // document (`newsletter-3col-header-footer`, the single page in the corpus whose excess
++            // did exceed a sheet) while every page the comment describes - auto-rewritten, and
++            // landing inside the 1531 band - is skipped.
++            //
++            // The honest test is the one the sibling arms already use (:2217, :2495): the page is
++            // OVER once Google's own measured excess is added to what was written. Selected by
++            // property so both legs are measured on ONE build and differ in this clause alone.
++            boolean autoSlackHonest = "honest".equals(System.getProperty("p2w.autoSlackScope", "budget"));
++            boolean autoSlackOver = autoSlackHonest
++                    ? (writtenTw + googleExtraTwSeen > pageBudgetTw)
++                    : (googleExtraTwSeen > pageBudgetTw);
++            if (autoRewrote && autoSlackOver
+                     && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
+                 int autoSlackTw = pageBudgetTw - writtenTw;
+-                int wantTw = GOOGLE_UNDERCOUNT_TW - autoSlackTw;
++                // WHAT THE PAGE MUST CLEAR IS THE EXCESS GOOGLE ACTUALLY ADDS, NOT A CONSTANT.
++                // 1531 is a floor measured on one document; a page whose own excess is larger is
++                // shaved to a slack it still spills through. Default keeps the constant.
++                int targetTw = GOOGLE_UNDERCOUNT_TW;
++                if ("extra".equals(System.getProperty("p2w.autoSlackTarget", "floor"))) {
++                    targetTw = Math.max(GOOGLE_UNDERCOUNT_TW, googleExtraTwSeen);
++                }
++                int wantTw = targetTw - autoSlackTw;
+                 if (autoSlackTw >= 0 && wantTw > 0) {
+                     int gaveTw = shaveGapThatCanPay(pg, wantTw);
+                     if (gaveTw > 0) {
