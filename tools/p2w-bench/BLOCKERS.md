@@ -4941,3 +4941,67 @@ beat through every ~10 s during `corpus-slice`, was still at 08:16:12Z. No commi
 `6b95b63 claim: fixer takes the slot`. Checked at 08:47 (33 min), 08:52, 08:56, and released at
 45.1 min, the tool's own `CLAIM_STALE_MIN["fixer"] = 45`. A claim with no beat after it is the one
 signal this pipeline cannot tell apart from the 43 % of claims that die without releasing.
+
+## 14 Dec 18:06 IST - txt stalled 34.8 h; the 09:01Z decision stands and is still unimplemented
+
+**Tool list, checked first.** This run's declared tool list carries no `cron` operation, so STEP 3 and
+STEP 4 A/B cannot run. **This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation.** The exact calls it would have made, ids read from HEALTH-BRIEF's table and not from memory:
+
+    cron(action="list")
+    cron(action="runs",   cron_id="01M7T5WNJ9E0N78KRHX2TRJGQ6")   # fixer :50
+    cron(action="runs",   cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # fixer relay :10
+    cron(action="pause",  cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")   # gverify :20, owner of txt
+    cron(action="resume", cron_id="01M7T6STKQJ2KPZAYFMCZVCG85")
+
+and only if `runs` showed a newest run `running` with `ended_at` null started over an hour ago,
+`cron(action="delete", ...)` then `cron(action="create", name=<same>, schedule=<same>, prompt=<same>)`,
+with the new id written back into HEALTH-BRIEF's table and the watchdog prompt. None of it was
+executed. Nothing was recreated and no cron id changed.
+
+**Slot: held, and correctly left alone.** `round.py` ROUND.json shows `fixer_started` 2026-12-14
+17:53:50 IST, commit `7bbbf9a48 claim: fixer takes the slot` at 12:23Z. `status.py` verdict `SILENT`,
+claim 13 min old, last beacon 13 min old, 1 attempt - 0 kept. Not released, and this is the rule from
+HEALTH-BRIEF, not a judgement: the :50 fire landed and the :10 relay fire has not yet come, so there is
+no **missed fire**. Claim age from a clone is not evidence a run died - `fixer_last_beat` 15:22:20 IST
+here is 2.7 h older than the claim it belongs to, which is the same beacon blind spot measured 03 Dec.
+Releasing on age strips a live run's claim while it edits the engine.
+
+**txt: stopped 34.8 h, 11 failing, and it is not the instrument lying.** `health.py --json` reports
+`current: true` with `inputs_age_h` 8.0, so the committed .txt table postdates the engine it scores -
+the 11 is the current engine's real result, not an old one. The table has not been rewritten in 34.8 h
+because re-scoring it produces the same 11. The stall is outcome, not staleness.
+
+**STEP 5: the decision recorded at 14 Dec 09:01Z stands, unchanged, and is still not implemented.**
+That entry named the approach that is wrong - attempt retirement - and the replacement: when a
+document's attempt is reverted more than twice in one round, `pending.py` must retire that row as
+attempt-exhausted and hand the fixer the next one, plus emitting rows for the three failing .txt
+documents that are not in the queue at all. Nothing since has overturned it:
+
+* `pending.py` prints PENDING (234), of these 217 closeable by a patch, 16 blocked on a Google
+  measurement, 25 with no verdict, and 14 rows SKIPPED by the existing skip rule.
+* `classpick.py` refuses to pick a class at all: "PENDING FIRST: 54 item(s) you can close." So the
+  picker is not starved and the class is not unwinnable - the queue is long and its head is
+  regression/page-count work, which cannot move a .txt number.
+* `eq-display-02` is still listed at "attempts: 5 of 5" as item 2, which is the retirement gap itself.
+
+**Why it was not implemented this run, and what would let it be.** A fixer claim is live (13 min,
+verdict SILENT). `pending.py` is the list that run is working from; pushing an edit to it mid-run can
+hand a live run a row list that changes under it - the same hazard the 13 Dec run recorded. It is also
+not in STEP 4's allowed list, which is release-slot, pull-and-push, BLOCKERS and brief correction; the
+watchdog does not edit pipeline code. The change is specified above precisely enough that a fixer run
+between attempts, or the next watchdog slot that finds the slot free and quiet, can make it without
+re-deriving it.
+
+**What would overturn this.** A .txt row closing with no queue change, or `docx open` moving off 158 on
+a non-page-count class, means the queue does advance on its own and no retirement rule is needed. A
+`pending.py` list that no longer carries `eq-display-02` at 5 of 5 restores the earlier reading.
+
+**Reopen and release.** `round.py --reopen` refuses - the phase is `fix`, not done. `round.py
+--release-fixer` not run: the slot is held by a claim with no missed fire, so there is nothing to
+release.
+
+**Trend.** `progress.py` reported today already has a row and appended nothing; no past row was
+touched. 13 Dec -> today: .docx open 158 -> 158, .txt failing 11 -> 11, Google measured 228 -> 229,
+Google clean 13 -> 13. The .txt column is unchanged with 1 attempt in 3 h beside it, and that attempt
+is page-count work, which cannot move a .txt number.
