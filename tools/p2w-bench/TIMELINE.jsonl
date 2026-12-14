@@ -18416,3 +18416,8 @@
 {"t": 1797229017.6127143, "ist": "11:46:57", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797229035.1846955, "ist": "11:47:15", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797229039.0228107, "ist": "11:47:19", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797229051.8795733, "ist": "11:47:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229055.1132863, "ist": "11:47:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229062.6749291, "ist": "11:47:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797229091.9663293, "ist": "11:48:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797229095.8146708, "ist": "11:48:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
