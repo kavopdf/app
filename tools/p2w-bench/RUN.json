@@ -1,17 +1,11 @@
 {
- "agents": [
-  "--help",
-  "Page-count findings synthesis",
-  "Audit of the atLeast per-line conclusion"
- ],
- "attempts": 2,
- "class": "",
- "docs_improved": 0,
- "ended": "08:36",
- "ended_ts": 1797217587.7228112,
+ "started_ts": 1797219065.1032124,
+ "started": "09:01",
+ "window_for_claim": 1797219065.1032124,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "07:58",
- "started_ts": 1797215330.218243
+ "agents": [],
+ "docs_improved": 0
 }

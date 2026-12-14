@@ -18263,3 +18263,4 @@
 {"t": 1797217584.7081382, "ist": "08:36:24", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797217584.7367706, "ist": "08:36:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797217584.7566135, "ist": "08:36:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797221219.2085848, "ist": "09:36:59", "ev": "beat", "d": "corpus-slice: 10 of 133 converted"}
