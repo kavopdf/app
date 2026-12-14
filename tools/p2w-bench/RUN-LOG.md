@@ -1,4 +1,3 @@
-| 11 Dec 06:39 | fixer | attempt 00_page_count -> reverted (1/244 moved) |
 | 11 Dec 07:07 | baseline | slot claimed - baseline running |
 | 11 Dec 06:57 | fixer | slot claimed - fixer running |
 | 11 Dec 07:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +197,4 @@
 | 14 Dec 07:20 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 14 Dec 07:22 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 14 Dec 07:58 | fixer | slot claimed - fixer running |
+| 14 Dec 09:45 | fixer | attempt 00_page_count -> kept (1/244 moved) |
