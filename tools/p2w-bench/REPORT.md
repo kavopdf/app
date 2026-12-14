@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-15 00:55
+# Fixer report - 2026-12-15 02:51
 
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 00:55 → running IST · 52 min**
+**15 Dec 2026 · slot 02:51 → running IST · 41 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (177 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (64 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (178 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -38,15 +38,45 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved: the row height was charging a line multiple as twips, and it closes no refusal
+>
+> `columnPage()` sets a column row's height to `flowTwOf(cell)`, and `flowTwOf` adds every `w:line` as
+> **twips**. Under `lineRule="exact"` that is right; under `lineRule="auto"` a `w:line` of 240 means
+> **one line**, and `spacing()` already solves `before` against that box. So every auto paragraph is
+> declared 33 tw too tall at a 9 pt face.
+>
+> Measured on the source, not reasoned about: `newspaper-2col-fullwidth-headline` draws 9 pt lines at a
+> 13.40 pt pitch (tops 364.23, 376.63, 389.03 ...), the cell writes 27 of them at
+> `before="41" w:line="240" w:lineRule="auto"` = 14.05 pt, and the row comes out 11667 tw = 583.35 pt
+> for a band the page drew 353.60 pt. The correction removes exactly the predicted 27 x 33 = 891 tw:
+> 11667 -> 10776.
+>
+> On all 244, both renderers: LibreOffice refusals 6 -> 6 (no clear, no new). Google through gpage.py
+> with a unique name per arm: newspaper 2 -> 2, 363_warranty_card 2 -> 2,
+> Prakashan_Print_Fidelity_Handbook 19 -> 13 pages (source 10, still refused). Diffing every
+> `w:trHeight` between a HEAD build and the arm build on the 18 documents refused on at least one
+> renderer showed the arm touches only three of them; the other fifteen are byte-identical in their row
+> heights, so no arm of this shape can close them. Zero refusals cleared on either renderer, so it was
+> reverted rather than handed to the pixel leg.
+>
+> The rows that matter are `w:cantSplit` and taller than the band they describe: the newspaper's row is
+> 538.80 pt after the correction against a 353.60 pt band, and the page has 22 pt of slack. The next arm
+> on that document has to stop the row being taller than its band, and the last two attempts at that
+> (clamp, and the floored box) each cost Google documents.
+>
+> The more valuable result is the instrument. `gh-to-drive.py` uploads a Doc named `<stem>`;
+> `refresh-google.py` resolved each stem with `name = '<stem>.docx'` and took `fs[0]` - a name the
+> writer has never written. So the Google leg scored whatever an older run had left under that name and
+> stamped it with the engine in the tree: 244 uploaded, 98 exported, **74 of those 98 "refused" at 2
+> pages for a 1-page source**, and three of them were byte-identical to HEAD and render 1 page through
+> gpage.py. That number would have made this run revert a good patch or land a bad one. Fixed and
+> proved: gh-to-drive records every id it creates in drive-manifest.json, refresh-google resolves
+> through it (else the newest name match, never fs[0]), and the export through the resolved id renders
+> 1 page for each of the three.
+
+### The run before this one said
 
 > # Why nothing moved: the arm everyone wanted to land is a Google trade, and Google is primary
 >
@@ -60,7 +90,7 @@
 >
 > * the four Drive calls are latency, not work, and `--jobs 12` turns ~50 s a document into ~3.2 s;
 > * a **page count** needs only the upload, the convert and the export. The 42-check instrument is
->   not needed to count pages, and counting pages is the whole refusal question.
+> not needed to count pages, and counting pages is the whole refusal question.
 >
 > 244 of 244 documents measured. Google refusals **15 → 31**. Seventeen documents that are clean
 > today become refused. LibreOffice refusals 6 → 2, exactly as recorded.
@@ -81,11 +111,13 @@
 > `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct without paying 17
 > Google refusals for them. Any future arm on those three has to leave `w:lineRule` alone.
 
+Accounts share 14% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **27 min ago** |
+| Measured | **2.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -94,21 +126,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-05` | which arms are proven inert on the 15 Google page-co | 01:44 | - | - |
-| `nextA-01` | ranked arms on the 15 Google refusals + the pixel le | 01:47 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 52 min |
+| Slot window | 02:51 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 86 |
-| Longest silence | **17.2 min** — from 01:11:26, after `corpus-slice: 2 of 2 converted` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **38 min of 51 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 9 |
+| Longest silence | **16.6 min** — from 03:15:08, after `relay: 244 uploaded to Drive, exporting and scoring the Google leg` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **39 min of 39 = 100%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -116,15 +145,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#####` |
-| build - compiling the engine | **19 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `########` |
-| other - not attributed to a tool | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
+| other - not attributed to a tool | **4 min** | `##` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD`
-- `STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies`
+- `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
+- `relay: diagnosed the auto-line unit bug in flowTwOf - patching the row height to charge a line multiple as a l`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

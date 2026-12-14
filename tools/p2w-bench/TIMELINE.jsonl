@@ -20324,3 +20324,12 @@
 {"t": 1797283636.1691682, "ist": "02:57:16", "ev": "beat", "d": "relay: diagnosed the auto-line unit bug in flowTwOf - patching the row height to charge a line multiple as a line"}
 {"t": 1797283905.7777061, "ist": "03:01:45", "ev": "beat", "d": "relay: patched row-height unit, corpus converted on 441567c86, re-measuring LO on all 244"}
 {"t": 1797284708.7355058, "ist": "03:15:08", "ev": "beat", "d": "relay: 244 uploaded to Drive, exporting and scoring the Google leg"}
+{"t": 1797285706.7553895, "ist": "03:31:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797285720.2699037, "ist": "03:32:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285724.2433982, "ist": "03:32:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797285745.0754652, "ist": "03:32:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285749.0531733, "ist": "03:32:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797285761.6720016, "ist": "03:32:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285765.7001781, "ist": "03:32:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797285767.8011522, "ist": "03:32:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797285771.7914052, "ist": "03:32:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

@@ -1,26 +1,56 @@
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 00:55 → running IST · 52 min**
+**15 Dec 2026 · slot 02:51 → running IST · 40 min**
 
+_That window is `report.py`'s own, read off `RUN.json`. `RUN.json` restamped this run's start when
+the dead claim was recovered, so the window is shorter than the slot was held - the defect already
+filed as `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`. The slot was claimed
+at 21:21:45Z and released at the end of this message; the beacon commits in this repository carry
+the real beats._
 
-**Stage A.** Google refused **15 of 244**, LibreOffice refused **6 of 244**. Both must read 0 before any other row may be taken, so `[page-count]` was the only work and this run took it.
+**Stage A.** Google refused **15 of 244**, LibreOffice refused **6 of 244**. Both must read 0 before any
+other row may be taken, so `[page-count]` was the only work. Google is primary; the LibreOffice number
+is the second gate and is quoted second, never alone.
 
-I took the arm this repository had carried unlanded for six runs — the floored box declared `exact` — because it was the one with a measurement behind it (LibreOffice 6 → 2, one Google refusal closed) and the only thing it lacked was the full-corpus Google leg. I built it, reproduced the LibreOffice result to the page, then measured Google on **all 244 documents**. Google refusals went **15 → 31**: seventeen documents that are clean today became refused, bought with four LibreOffice ones. Reverted, measured, committed as a finding. Nothing landed, and that is the correct outcome — Google is primary.
+**The slot was dead, and I waited for it rather than stealing it.** The :50 run claimed at 20:27Z,
+pushed one beacon at 20:35:55Z and then nothing - no commit, no beat, for 45 minutes. `--claim-fixer`
+refused me four times while the claim's own stamp held the window open; I polled the beacon until the
+tool itself declared the claim stale, then claimed at 21:21:45Z. `round.py` recovered and archived the
+dead claim. Nothing was taken from a live run.
 
-**The arm, and why it fails.** `DocxWriter.spacing()` floors a paragraph whose pitch is under one line box and wrote the floored value under `lineRule="auto"`, where `w:line` is 240ths of a line, not twips. Declaring the floored box `exact` reads the same number in the unit it was solved in, and LibreOffice lays the pitch the page drew: **refusals 6 → 2**, four documents cleared, reproducing the 14 Dec measurement exactly. In Google it is the opposite: under `auto` Google honours a short `w:line` and lays the paragraph short; under `exact` it ignores the declaration and lays a full line of its own. The floored paragraph gets taller in Google by exactly the amount it gets shorter in LibreOffice, and it compounds down the page. The 14 Dec finding's sentence *"Google ignores `exact` and lays its own line height either way"* is false.
+**The arm, and why it fails.** `columnPage()` sets a column row's height to `flowTwOf(cell)`, and
+`flowTwOf` adds every `w:line` as twips. Under `lineRule="exact"` that is right; under
+`lineRule="auto"` a `w:line` = 240 means one line, and `spacing()` already solves `before` against
+that box. Measured on the source: `newspaper-2col-fullwidth-headline` draws 9 pt lines at a 13.40 pt
+pitch, the cell writes 27 of them at 14.05 pt, and the row comes out 11667 tw = 583.35 pt for a band
+the page drew 353.60 pt. The correction removes exactly the predicted 891 tw: **11667 -> 10776**.
 
-**Why the sample could not see it.** The 14 Dec run measured six of the fifteen documents that were **already refused**, and every one of the seventeen new refusals is a document that was **clean** — outside the population that sample looked at. A refusal-count arm must be measured on the documents that are clean today, because that is the population it can lose.
+Measured on all 244: **LibreOffice refusals 6 -> 6**; Google through `gpage.py` with a unique name per
+arm - `newspaper` **2 -> 2**, `363_warranty_card` **2 -> 2**, `Prakashan_Print_Fidelity_Handbook`
+**19 -> 13 pages** (source 10, still refused). Every `w:trHeight` diffed between a HEAD build and the
+arm build on the 18 documents refused on at least one renderer: the arm touches **three** of them, the
+other fifteen are byte-identical, so no arm of this shape can close them. Zero refusals cleared,
+reverted.
 
-**What this run fixed in the instrument.** The full-corpus Google page-count leg was quoted at ~3.4 hours and was the mechanical reason six runs ended "measured, not landed". Counting pages needs only the upload, the convert and the export, and the four Drive calls are latency rather than work: at `--jobs 12` this run measured **244 of 244 in four calls of ≤285 s**, about 13 minutes. The leg is affordable; what was missing was chunking it.
+**What this run fixed.** `gh-to-drive.py` uploads a Doc named `<stem>`; `refresh-google.py` resolved
+each stem with `name = '<stem>.docx'` and took `fs[0]` - a name the writer never writes. The Google leg
+scored whatever an older run had left under that name and stamped it with the engine in the tree.
+Measured: 244 uploaded, 98 exported, **74 of those 98 "refused" at 2 pages for a 1-page source**, and
+`313_power_of_attorney`, `36_embedded_subset_font`, `373_leave_application_form` were byte-identical to
+HEAD and render **1 page** through `gpage.py`. `gh-to-drive.py` now records every id it creates in
+`drive-manifest.json`; `refresh-google.py` resolves through that id, else the newest name match, never
+`fs[0]`. Proved end to end: `via=manifest` for all three, **1 page each** through the resolved id.
 
+**Committed:** `b33d41169` (instrument fix + finding), `39a3f4ab7` (cross-reference to the surplus-sheet
+census, which names the same newspaper mechanism from the other side), and one restore commit: my first
+push had deleted three findings the 03:10 run pushed while my clone was behind - restored byte-identical
+from `41eec6087` in the same minute, and the restore commit says so. `regress.py --check` PASS on the
+full corpus, `google_safe --corpus --check` PASS, engine reverted to `ee5a5b45773ee07f`, corpus
+re-converted on it, `git status` clean.
 
-**Two research agents ran.** The first mapped every measured arm already tried on the 15 refusals; the second ranked what is left and produced `FINDINGS/NEXT-ARMS-ON-THE-15-RANKED-AND-THE-WALL-IS-NOW-THE-PIXEL-LEG-15DEC-fixer.md`. The headline of that work is that the wall has moved: the Google leg is now ~13 minutes, and the long pole is `score-slice.py` at ~43 minutes, because `regress.py --check` will not accept an engine change until `RANKING.csv` carries a measurement from the tree's own engine — and this pod has one CPU.
-
-**The next arm, named with its evidence.** `autoSlack` clears `300_prescription_rx` (2 → 1) and `59_landscape_mixed_portrait` (3 → 2) with ink identical on both, but the gate at `DocxWriter.java:2451` compares a few hundred twips against an 8,000–17,000 twip budget, so the arm has never run at HEAD, and the two properties the 4000 probe used (`p2w.autoSlackAll`, `p2w.autoSlackTw`) do not exist in the tree. That is two Google refusals sitting behind a dead comparison and a missing switch.
-
-**What remains.** Stage A is still the whole job. The three LibreOffice-only refusals (`78_mixed_english_devanagari_line`, `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct at all: a 0.65 pt paragraph is representable under `exact`, which Google ignores, or under `auto`, which LibreOffice floors at glyph height — not both. Any future arm on those three has to leave `w:lineRule` alone.
-
-**Committed:** `662c8de6f` — the finding and three attempt records on `page-count-lo:78_mixed_english_devanagari_line` (2 of 3), `page-count-lo:legal-indian-court-03` (1 of 3) and `page-count-lo:script-tamil-01` (1 of 3). Engine reverted, corpus re-converted on `ee5a5b45773ee07f`, `regress.py --check` PASS on the full corpus, `git status` clean. Rows closed: **0**. Patches in hand: **1 built and measured, 0 landed.**
+**The txt gate fails and it is not this run's.** `regress-txt-gate.sh` refuses on population changes
+(`t08` 264 -> 261 on two documents). Proved pre-existing: with every one of my changes stashed it fails
+identically on the same rows. Recorded in `BLOCKERS.md`.
 
 ## Clean count
 
@@ -41,8 +71,8 @@ I took the arm this repository had carried unlanded for six runs — the floored
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (62 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (177 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 244 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (64 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (178 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -54,15 +84,45 @@ I took the arm this repository had carried unlanded for six runs — the floored
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-| 01:40 | **reverted** | None/None | floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL |
-
 ## Why nothing moved, in this run's own words
+
+> # Why nothing moved: the row height was charging a line multiple as twips, and it closes no refusal
+>
+> `columnPage()` sets a column row's height to `flowTwOf(cell)`, and `flowTwOf` adds every `w:line` as
+> **twips**. Under `lineRule="exact"` that is right; under `lineRule="auto"` a `w:line` of 240 means
+> **one line**, and `spacing()` already solves `before` against that box. So every auto paragraph is
+> declared 33 tw too tall at a 9 pt face.
+>
+> Measured on the source, not reasoned about: `newspaper-2col-fullwidth-headline` draws 9 pt lines at a
+> 13.40 pt pitch (tops 364.23, 376.63, 389.03 ...), the cell writes 27 of them at
+> `before="41" w:line="240" w:lineRule="auto"` = 14.05 pt, and the row comes out 11667 tw = 583.35 pt
+> for a band the page drew 353.60 pt. The correction removes exactly the predicted 27 x 33 = 891 tw:
+> 11667 -> 10776.
+>
+> On all 244, both renderers: LibreOffice refusals 6 -> 6 (no clear, no new). Google through gpage.py
+> with a unique name per arm: newspaper 2 -> 2, 363_warranty_card 2 -> 2,
+> Prakashan_Print_Fidelity_Handbook 19 -> 13 pages (source 10, still refused). Diffing every
+> `w:trHeight` between a HEAD build and the arm build on the 18 documents refused on at least one
+> renderer showed the arm touches only three of them; the other fifteen are byte-identical in their row
+> heights, so no arm of this shape can close them. Zero refusals cleared on either renderer, so it was
+> reverted rather than handed to the pixel leg.
+>
+> The rows that matter are `w:cantSplit` and taller than the band they describe: the newspaper's row is
+> 538.80 pt after the correction against a 353.60 pt band, and the page has 22 pt of slack. The next arm
+> on that document has to stop the row being taller than its band, and the last two attempts at that
+> (clamp, and the floored box) each cost Google documents.
+>
+> The more valuable result is the instrument. `gh-to-drive.py` uploads a Doc named `<stem>`;
+> `refresh-google.py` resolved each stem with `name = '<stem>.docx'` and took `fs[0]` - a name the
+> writer has never written. So the Google leg scored whatever an older run had left under that name and
+> stamped it with the engine in the tree: 244 uploaded, 98 exported, **74 of those 98 "refused" at 2
+> pages for a 1-page source**, and three of them were byte-identical to HEAD and render 1 page through
+> gpage.py. That number would have made this run revert a good patch or land a bad one. Fixed and
+> proved: gh-to-drive records every id it creates in drive-manifest.json, refresh-google resolves
+> through it (else the newest name match, never fs[0]), and the export through the resolved id renders
+> 1 page for each of the three.
+
+### The run before this one said
 
 > # Why nothing moved: the arm everyone wanted to land is a Google trade, and Google is primary
 >
@@ -76,7 +136,7 @@ I took the arm this repository had carried unlanded for six runs — the floored
 >
 > * the four Drive calls are latency, not work, and `--jobs 12` turns ~50 s a document into ~3.2 s;
 > * a **page count** needs only the upload, the convert and the export. The 42-check instrument is
->   not needed to count pages, and counting pages is the whole refusal question.
+> not needed to count pages, and counting pages is the whole refusal question.
 >
 > 244 of 244 documents measured. Google refusals **15 → 31**. Seventeen documents that are clean
 > today become refused. LibreOffice refusals 6 → 2, exactly as recorded.
@@ -97,11 +157,13 @@ I took the arm this repository had carried unlanded for six runs — the floored
 > `legal-indian-court-03`, `script-tamil-01`) cannot be closed by this construct without paying 17
 > Google refusals for them. Any future arm on those three has to leave `w:lineRule` alone.
 
+Accounts share 14% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **27 min ago** |
+| Measured | **2.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -110,21 +172,18 @@ I took the arm this repository had carried unlanded for six runs — the floored
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-05` | which arms are proven inert on the 15 Google page-co | 01:44 | - | - |
-| `nextA-01` | ranked arms on the 15 Google refusals + the pixel le | 01:47 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → running · 52 min |
+| Slot window | 02:51 → running · 40 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 86 |
-| Longest silence | **17.2 min** — from 01:11:26, after `corpus-slice: 2 of 2 converted` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **38 min of 51 = 75%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 9 |
+| Longest silence | **16.6 min** — from 03:15:08, after `relay: 244 uploaded to Drive, exporting and scoring the Google leg` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **39 min of 39 = 100%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -132,15 +191,13 @@ I took the arm this repository had carried unlanded for six runs — the floored
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **10 min** | `#####` |
-| build - compiling the engine | **19 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **18 min** | `########` |
-| other - not attributed to a tool | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `####################` |
+| other - not attributed to a tool | **4 min** | `##` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD`
-- `STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies`
+- `fixer: dead claim cleared by a new claim - ran 46 min, last heartbeat`
+- `relay: diagnosed the auto-line unit bug in flowTwOf - patching the row height to charge a line multiple as a l`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -159,3 +216,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
