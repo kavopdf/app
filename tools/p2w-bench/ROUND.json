@@ -6,11 +6,9 @@
     "agents": [],
     "agents_for_claim": 1797276338.013344
   },
-  "fixer_doing": "STAGE A: arm refuted on all 244 (Google 15->31), finding committed; cleaning up Drive copies",
-  "fixer_doing_since": 1797279123.2988384,
   "fixer_engine_at_claim": "474c56497",
   "fixer_last_beat": 1797279123.298839,
-  "fixer_started": 1797276338.013344,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
