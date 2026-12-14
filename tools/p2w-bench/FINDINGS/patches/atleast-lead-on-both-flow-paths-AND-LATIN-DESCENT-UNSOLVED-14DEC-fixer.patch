@@ -1,5 +1,5 @@
 diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
-index 193ea1010..c1a3b94e3 100644
+index 193ea1010..d86f0e5ff 100644
 --- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
 +++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
 @@ -251,22 +251,163 @@ public final class DocxWriter {
@@ -204,11 +204,48 @@ index 193ea1010..c1a3b94e3 100644
                  .append("<w:snapToGrid w:val=\"0\"/>")
 -                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, ctx.newPage))
 +                .append(spacing(beforeTw, lineTw, size, autoFlowLines() || ctx.autoPage, firstOnPage,
-+                        cols.isEmpty() ? "" : cols.get(0).runs.get(0).font))
++                        tallestFace(cols.isEmpty() ? null : cols.get(0).runs)))
                  // A row is laid out by its tab stops, so it must not also be centred or pushed
                  // right: justification would move the first field off the indent the stops are
                  // measured from.
-@@ -6358,6 +6509,11 @@ public final class DocxWriter {
+@@ -5766,6 +5917,36 @@ public final class DocxWriter {
+      * difference is what a page's own model never sees, and it is why a page the ledger calls
+      * "36 pt of room" overruns by 434 pt on forty lines.
+      */
++
++    /**
++     * THE TALLEST FACE ON THE LINE, not the first one - the line box is set by the tallest.
++     *
++     * <p>Measured 14 Dec by an audit of this patch against the repo's own numbers: passing
++     * {@code runs.get(0).font} to {@link #naturalEm} makes the guard read the FIRST run's family.
++     * On script-devanagari-heavy-08 the writer emits NotoSans plus NotoSerifDevanagari, and the
++     * first run of most paragraphs is the LATIN one - so the guard computed the pitch floor as
++     * 1.164-1.277 em (12.80-14.05 pt at 11 pt) where the reader lays 1.555 em (17.11 pt). Every
++     * drawn pitch between 12.8 and 17.1 pt was therefore declared absolutely and the reader grew
++     * it, per line, which is exactly the ink the arm lost.
++     *
++     * <p>A line box is the max over its runs, so the guard must be the max over its runs: taking
++     * the first is a floor that is too low, and a floor that is too low is not a guard.
++     */
++    private static String tallestFace(java.util.List<PdfToWord.Run> runs) {
++        if (runs == null || runs.isEmpty()) return "";
++        String best = "";
++        float bestEm = -1f;
++        for (PdfToWord.Run r : runs) {
++            if (r == null || r.font == null || r.font.isEmpty()) continue;
++            float em = naturalEm(r.font);
++            if (em > bestEm) {
++                bestEm = em;
++                best = r.font;
++            }
++        }
++        return best;
++    }
++
+     private static int googleLineExcessTw(float size) {
+         float real = Math.max(4f, size * GOOGLE_LINE_EM);
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+@@ -6358,6 +6539,11 @@ public final class DocxWriter {
          }
          // The box the pitch solver compares next time is the page's own, not the squeezed one.
          recordBaseline(ctx, b.y, linePt, b.size);
@@ -220,17 +257,17 @@ index 193ea1010..c1a3b94e3 100644
          ctx.newPage = false;
          // Re-sync to what was written, so the next paragraph is measured from the reader's
          // position rather than from the PDF's (D-26) - and to the position this paragraph was
-@@ -6391,7 +6547,8 @@ public final class DocxWriter {
+@@ -6391,7 +6577,8 @@ public final class DocxWriter {
          }
          if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
          sb.append("<w:snapToGrid w:val=\"0\"/>")
 -                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
 +                .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, firstOnPage,
-+                        b.runs.isEmpty() ? "" : b.runs.get(0).font))
++                        tallestFace(b.runs)))
                  .append("<w:ind w:left=\"").append(pIndentTw)
                  .append("\" w:right=\"").append(rightTw).append("\" w:firstLine=\"0\"/>");
          if (p.align == 1 && !placeByIndent) sb.append("<w:jc w:val=\"center\"/>");
-@@ -9416,7 +9573,8 @@ public final class DocxWriter {
+@@ -9416,7 +9603,8 @@ public final class DocxWriter {
                  inner.append("</w:tcPr>")
                          .append("<w:p><w:pPr><w:pStyle w:val=\"TableText\"/>")
                          .append("<w:snapToGrid w:val=\"0\"/>")
@@ -240,7 +277,7 @@ index 193ea1010..c1a3b94e3 100644
                  if (insetTw > 0) inner.append("<w:ind w:left=\"").append(insetTw).append("\"/>");
                  inner.append("</w:pPr>");
                  if (!cell.isEmpty()) {
-@@ -9716,12 +9874,18 @@ public final class DocxWriter {
+@@ -9716,12 +9904,18 @@ public final class DocxWriter {
       * with one {@code w:rPr}, so a column holding a 15 pt bold headline over 8.4 pt italic body
       * text could carry exactly one of them.
       */

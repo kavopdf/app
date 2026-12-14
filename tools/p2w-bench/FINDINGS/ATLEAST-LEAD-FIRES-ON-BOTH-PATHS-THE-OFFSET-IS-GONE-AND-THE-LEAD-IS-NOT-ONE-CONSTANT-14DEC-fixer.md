@@ -184,33 +184,52 @@ Reverting the two lines restores the 13 Dec offset exactly. The fix is load-bear
 mechanism in §5 of the 13 Dec finding was right. The engine was then restored to
 `a8562a56bb5e7cb3`, rebuilt, and `corpus-convert.py --ensure` confirms the corpus is warm on it.
 
-## 11. The lead table alone will NOT make this arm land — read this before spending a slot on it
+## 11. CORRECTED — §11's first version was wrong, and the audit that broke it is recorded here
 
-§7 names the per-family descent table as the next attempt. **It is necessary and it is not
-sufficient**, and the measurements already in this write-up say so:
+The first version of this section said the residual is per-line growth from
+`max(the face's natural box, w:line)` and that the construct was therefore finished for this class.
+**That was reasoning, not measurement, and it does not survive the numbers.** It has been replaced,
+not deleted, because a claim this repo has to be able to read back is a claim with its correction
+beside it.
+
+**What broke it.** The y-deltas in §3 and §10 are at most **0.5 pt**. The ink instrument counts a
+pixel as displaced at **2.40 pt**. A shift of 0.5 pt cannot move one pixel, so the geometry this
+write-up measured cannot be the cause of `share5` 1.69 -> 5.58. The two numbers describe different
+things and I had put one on the other. On three of the four Indic documents there is **no line-level
+measurement in the repository at all** — only the two documents in §3/§10 were diffed line by line.
+
+**The specific mechanism the audit proposed, and the measurement that refutes it.** `naturalEm(face)`
+was being called with `runs.get(0).font` — the FIRST run's face — so on a paragraph that mixes a Latin
+run with a Noto Indic run the guard read 1.164–1.277 em where the reader lays 1.555, which would let
+every drawn pitch between 12.8 and 17.1 pt be declared absolutely and grown per line. That is a real
+defect: a line box is the max over its runs, so its floor must be the max over its runs, not the first.
+It is fixed in the saved patch (`tallestFace(runs)`, both flow paths). **Measured, it changes nothing:**
 
 ```
-document                            lead was already right?   HEAD -> arm
-script-devanagari-heavy-08          YES  (-0.10 pt offset)     1.69 -> 5.58   worse +3.89
-script-telugu-03                    YES (Indic, 0.4 em)        3.67 -> 4.56   worse +0.89
-script-bengali-02                   YES (Indic, 0.4 em)        2.84 -> 3.19   worse +0.35
-script-malayalam-06                 YES (Indic, 0.4 em)        5.29 -> 8.53   worse +3.24
-gst-invoice-horizontal-rules-only   NO  (3x too big)           0.38 -> 30.40  worse +30.02
+document                          first-run guard   tallest-face guard   HEAD
+script-devanagari-heavy-08             12.10              12.10            1.69
+script-kannada-05                       5.97               5.97            8.47
+script-telugu-03                        4.56               4.56            3.67
+script-bengali-02                       3.19               3.19            2.84
+script-malayalam-06                     8.53               8.53            5.29
+gst-invoice-horizontal-rules-only      30.40              30.40            0.38
 ```
 
-Four of the five are Indic faces where the lead is **already correct to a tenth of a point** and the
-document still loses ink. Fixing the constant removes `gst-invoice`'s 30.02 and leaves `+3.89`, `+0.89`,
-`+0.35` and `+3.24` standing — still a refusal, because one document worse is a refusal.
+Identical to the digit. So the guard was not the load-bearing term either, and **the residual is
+still unexplained by any measurement in this run.**
 
-So the residual is not the lead. It is the construct: `lineRule="atLeast"` lays
-`max(face's natural box, w:line)`, and on these pages some lines are declared at a pitch slightly
-below the face's natural box, so the reader grows them. The lead cannot pay that because the lead is a
-per-page offset and this is a per-line growth.
+**What is measured and does stand:**
 
-**The order is therefore: fix the lead table FIRST (it is four documents and eight renders), then
-measure whether what is left is per-line growth — and if it is, this construct is finished for this
-class, because the per-line growth is the same trade `autoEm=1.45` lost on (R3, 197 of 243 LibreOffice
-documents deepened).**
+- `atLeastCells()` **must be true**: with cells in the construct `script-devanagari-heavy-08` reads
+  5.58; with cells out it reads 12.10. §6 is right.
+- The lead is right for Noto and three times too big for Liberation Sans (§5, two builds, every line
+  diffed). The per-family table is still worth doing: it is what removes
+  `gst-invoice-horizontal-rules-only` 0.38 -> 30.40, the single largest regression.
+- `gst-invoice-horizontal-rules-only` is 30.40 with the first-run guard, with the tallest-face guard,
+  with cells in and with cells out. Four builds, one number. **That document is the one to solve and
+  nothing tried in this run touches it.**
 
-That is a diagnosis, not a refusal to try: the lead table is cheap, it removes the largest single
-regression, and it is the only way to see the residual cleanly.
+**The next attempt is not another arm and not another constant.** It is one line-level diff per
+document, on the four Indic faces plus `gst-invoice-horizontal-rules-only`, of the arm against HEAD —
+the same instrument §3 used, run on the five documents nobody has run it on. Every claim about *why*
+the ink moves has so far been made without that diff, and two of them have now been refuted by it.
