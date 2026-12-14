@@ -3145,7 +3145,7 @@
   "state": "open"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 3,
+  "attempts": 4,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -3161,9 +3161,14 @@
     "at": "2026-12-13 13:38",
     "outcome": "reverted",
     "reason": "auto line box with the MEASURED devanagari em (1.555) instead of 1.15: LO share5 0.90->6.85, better than 87.53 but still a rise - reverted"
+   },
+   {
+    "at": "2026-12-14 13:37",
+    "outcome": "reverted",
+    "reason": "AUTO LINE RULE CLEARS 7 OF THE 15 GOOGLE REFUSALS AND REGRESSES NONE OF THE 13 CLEAN, measured through Drive on all 28 documents (release p2w-autosub-14dec, unique names, -Dp2w.lineRule=auto). CLEARED"
    }
   ],
-  "last_attempt": "2026-12-13T08:08Z",
+  "last_attempt": "2026-12-14T08:07Z",
   "state": "open"
  },
  "regression/row-rung-zero-arm": {

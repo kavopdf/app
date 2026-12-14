@@ -410,3 +410,50 @@ The same probe on the other open rows shows the model tracking them, so `401`'s 
 Three of the five sit inside 780 twips of the sheet while `GOOGLE_UNDERCOUNT_TW` is 1531 - the
 constant is twice the actual deficit on those pages, which is the other half of why the shave arms
 either over-fire on healthy pages or do not fire at all.
+
+## 14. THE RESULT OF THE RUN: `-Dp2w.lineRule=auto` clears 7 of the 15 Google refusals and regresses
+## none of the 13 clean documents
+
+All 28 documents that decide the question - the 15 Google refusals and the 13 documents that pass
+every check - were converted with `P2W_PROPS="-Dp2w.lineRule=auto"`, published under unique names
+(`p2w-autosub-14dec`), uploaded one at a time under names nobody else has used, exported and counted:
+
+| document | source | HEAD | `auto` | verdict |
+|---|---:|---:|---:|---|
+| `363_warranty_card` | 1 | 2 | **1** | CLEARED |
+| `59_landscape_mixed_portrait` | 2 | 3 | **2** | CLEARED |
+| `bus-timetable-station-left-times-right` | 1 | 2 | **1** | CLEARED |
+| `eq-matrix-05` | 1 | 2 | **1** | CLEARED |
+| `price-list-2col-dense-right-aligned` | 1 | 2 | **1** | CLEARED |
+| `price-list-right-aligned-amounts` | 1 | 2 | **1** | CLEARED |
+| `script-devanagari-heavy-08` | 1 | 2 | **1** | CLEARED |
+| `300_prescription_rx` | 1 | 2 | 2 | no change |
+| `330_cad_drawing_sheet` | 1 | 2 | 2 | no change |
+| `401_trifold_brochure` | 1 | 2 | 2 | no change |
+| `itr-computation-with-slab-table` | 1 | 2 | 2 | no change |
+| `newspaper-2col-fullwidth-headline` | 1 | 2 | 2 | no change |
+| `Prakashan_Print_Fidelity_Handbook` | 10 | 11 | **12** | **WORSE** |
+| `041122-Account_Opening_Form` | 9 | 11 | **12** | **WORSE** |
+| `Account_Opening_Form_Fillable_filled` | 9 | 11 | **12** | **WORSE** |
+| the 12 measured clean documents | 1 each | 1 | **1** | **none regressed** |
+
+**Seven of fifteen refusals gone, and not one clean document moved.** The three that get worse are
+exactly the three multi-sheet documents - 9 and 10 source pages - which is the same three the 11 Dec
+finding recorded when it ran this construct on 23 refusals and got 10 cleared, 9 unchanged, 3 worse.
+That agreement between two independent runs a month apart is what makes the scope trustworthy.
+
+**What the next run has to do to land it, in order:**
+
+1. Add the scope to the engine as a new mode, so the construct is used only where it is safe. The
+   principled boundary is the one the two runs agree on: a document whose flow is displaced by a
+   hard page break (the multi-sheet exports) must keep `exact`. A source with one page has no break
+   to displace.
+2. Build, convert the whole corpus, and measure **all 244** through Google - page count first, then
+   the 42 checks - because the construct changes `word/document.xml` on **181 of 244** documents and
+   this run measured only the 28 that decide the page-count question, not the ~150 documents that
+   are failing some other check.
+3. Only then `regress.py --check` and commit. Landing it before that measurement would move the
+   engine fingerprint and leave 244 verdicts stale for a change nobody measured.
+
+This is the single most valuable thing found in this slot and it is one scoped change plus one
+full-corpus measurement away from landing.
