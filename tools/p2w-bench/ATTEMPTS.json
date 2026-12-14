@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 52,
+  "attempts": 53,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-13 10:38",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": 0,
-    "moved": 4,
-    "outcome": "reverted",
-    "reason": "auto cell box with CELL_LINE_EM=1.15 (the probe-cellbox measured line height) instead of 1.18em: rank.py dry-run REGRESSION 9 documents worse (was 14 at 1.18em), worst mutual-fund-statement 19.50->32.",
-    "total": 16
-   },
    {
     "at": "2026-12-13 15:26",
     "changed": {
@@ -242,6 +230,18 @@
     "outcome": "reverted",
     "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse, 17 of those refused that were not, 1 cleared; LO 6->2 from the 09:4",
     "total": 15
+   },
+   {
+    "at": "2026-12-14 18:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
+    },
+    "completed": 0,
+    "moved": 3,
+    "outcome": "reverted",
+    "reason": "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOff",
+    "total": 0
    }
   ],
   "last": null,
@@ -301,12 +301,13 @@
    "kept",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
+  "reason": "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOffice clamps a proportional spacing that small up to about half the line (7.5 pt measured at 11 pt); Google floors it, which is why the document reads correctly there. Writing the floored pitch under exact - and only when the pitch is under half the box, so the clamp is the thing being corrected - clears ALL THREE LibreOffice-only refusals (78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1): LO refused 6 -> 3, LO clean 66 -> 68, no new LO refusal, no document's LO page count rose. REFUTED on the pixel leg: full-corpus measurement of the arm AND of a HEAD control built on the same pod (both 243 of 243, deterministic - the HEAD control reproduces the committed table to the digit) gives 53 documents changed, 23 better and 15 WORSE in share@5, 46_chart_coloured_labels_body_text 7.30 -> 43.29, form16-part-b 3.74 -> 25.47, purchase-order 18.44 -> 36.76, legal-pleading-us-02 64.03 -> 5.34. regress.py --check refuses it: 17 documents DEEPEN the debt unjustified. The regressions are NOT a threshold problem: the documents that improve carry floored pitches of 11-13 twips and the ones that regress carry 40-92, but 46_chart (10 tw), 350_question_paper (9,17) and 343_air_waybill (8) regress on the SMALLEST pitches too, so no cut on the pitch separates them. LO's clamp is accidentally nearer the source on those three. Do not rebuild without an axis other than the pitch. Patch kept at PATCHES/14DEC-FLOOR-ARM-LINERULE-UNITS-3-LO-REFUSALS-CLEARED-15-PIXEL-REGRESSIONS.patch",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -358,7 +359,8 @@
    "autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Google 2->1 and LibreOffice 2->1, share@5 90.37->6.31, invent5 49.91->4.83, text_recall 97.36->100. Google refused 16->15, LO 7->6. A BROADER version of the same shave was measured first and refused: 29 of 244 changed, 7 pushed through Drive, 1 cleared, and 300_prescription_rx 0.35->4.76 plus 59_landscape 0.01->14.67 displaced for no page.",
    "cell-box probe, both renderers, 25 rows x 5 faces x 5 sizes: Google and LibreOffice charge the SAME row height inside a cell (every disagreement exactly the probe's 1 pt quantisation), and Google's r is 1.10-1.29 em centred on 1.17, so GOOGLE_LINE_EM 1.18 is right for a cell and the cellGrowTw/cellGrowPinnedTw row-charge arms charge a debt that does not exist. No engine change: a measurement that kills a family of arms. See FINDINGS/GOOGLE-AND-LO-CHARGE-THE-SAME-CELL-ROW-HEIGHT-SO-THE-ROW-CHARGE-ARMS-CHARGE-NOTHING-14DEC-fixer.md",
    "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at every one of the six heights, its own natural line for 10 pt Times New Roman. The engine charges a w:line=9 exact box 0.45 pt, so it under-counts each such row by 11.8 pt. That is the row mechanism and it is now sized. No engine change this slot.",
-   "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch"
+   "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
+   "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOffice clamps a proportional spacing that small up to about half the line (7.5 pt measured at 11 pt); Google floors it, which is why the document reads correctly there. Writing the floored pitch under exact - and only when the pitch is under half the box, so the clamp is the thing being corrected - clears ALL THREE LibreOffice-only refusals (78_mixed_english_devanagari_line 2->1, legal-indian-court-03 3->2, script-tamil-01 2->1): LO refused 6 -> 3, LO clean 66 -> 68, no new LO refusal, no document's LO page count rose. REFUTED on the pixel leg: full-corpus measurement of the arm AND of a HEAD control built on the same pod (both 243 of 243, deterministic - the HEAD control reproduces the committed table to the digit) gives 53 documents changed, 23 better and 15 WORSE in share@5, 46_chart_coloured_labels_body_text 7.30 -> 43.29, form16-part-b 3.74 -> 25.47, purchase-order 18.44 -> 36.76, legal-pleading-us-02 64.03 -> 5.34. regress.py --check refuses it: 17 documents DEEPEN the debt unjustified. The regressions are NOT a threshold problem: the documents that improve carry floored pitches of 11-13 twips and the ones that regress carry 40-92, but 46_chart (10 tw), 350_question_paper (9,17) and 343_air_waybill (8) regress on the SMALLEST pitches too, so no cut on the pitch separates them. LO's clamp is accidentally nearer the source on those three. Do not rebuild without an axis other than the pitch. Patch kept at PATCHES/14DEC-FLOOR-ARM-LINERULE-UNITS-3-LO-REFUSALS-CLEARED-15-PIXEL-REGRESSIONS.patch"
   ],
   "requeues": 0,
   "reset_at": "2026-12-14T01:50Z",
