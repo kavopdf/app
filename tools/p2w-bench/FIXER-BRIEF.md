@@ -37,12 +37,30 @@ document towards 99% is wasted time however tidy it looks.
 > 244, arm changes 1 of 244) and **refused on its own LibreOffice leg** (`share@5` 23.87 -> 30.52):
 > do not rebuild it.
 >
-> **The arm to build next is the body-gap one.** `DocxWriter.java:2471` computes
-> `judgedSlackTw = pageBudgetTw - (writtenTw + googleExtraTwSeen)` and omits `cellUnpaidTw`, so on
-> `eq-matrix-05` it reads 3829 twips of slack on a page that is 75 twips OVER, wants
-> `GOOGLE_UNDERCOUNT_TW (1531) - 3829 = -2298`, and never fires. Include the term, let the slack go
-> negative, and let `shaveLastBodyGap` pay the overrun out of one gap instead of re-laying every
-> line box. Smaller blast radius than the arm that was refused, and unmeasured.
+> **~~The arm to build next is the body-gap one.~~ CORRECTED 14 DEC — IT HAS ALREADY BEEN BUILT AND
+> MEASURED TWICE, AND IT IS INERT. DO NOT BUILD IT A THIRD TIME.** The paragraph that stood here
+> named the `judgedSlackTw` / `cellUnpaidTw` arm at `DocxWriter.java:2471` as next and called it
+> unmeasured. Both halves of that were wrong on 14 Dec:
+>
+> * The line number is **2496**, not 2471 (the condition at 2414 is the abandon test; 2416 is
+>   `pg.append(exactXmlBefore)`).
+> * It is measured. `FINDINGS/…THE-CLASS-CANNOT-CLOSE-14DEC-fixer.md` §8a: 244 compared, 17 changed,
+>   **0 of them a refusal**, reverted whole. A second, guarded build (add the term, admit a negative
+>   slack only when the cell term is what takes the page over, plus an additive fallback so a page
+>   that pays today keeps paying) was measured 14 Dec: `eq-matrix-05` reaches the branch with
+>   `slack=-75 cellUnpaid=3904 want=1606` and `document.xml` is **byte-identical**; 244 compared,
+>   241 identical, 3 changed, **0 of 16 Google refusals touched**. Its 92 top-level gaps max out at
+>   1469 twips and all 112 in-table gaps are first-in-cell, so the payer has nothing to pay with.
+> * The findings file this block cited, `THE-ABANDON-TEST-COMPARES-TWO-DIFFERENTLY-BIASED-SUMS-13DEC-
+>   fixer.md`, **does not exist in the repository**. The arithmetic it quoted is right; the file is not.
+>
+> **What 14 Dec did name, measured on all 244:** `FINDINGS/THE-FLOORED-LINE-IS-WRITTEN-IN-THE-WRONG-
+> UNIT-CLEARS-ALL-THREE-LO-ONLY-REFUSALS-AND-COSTS-15-DOCUMENTS-14DEC-relay.md` — the floored line at
+> `DocxWriter.java:317` writes a twip count under `lineRule="auto"`, which means 240ths of a line.
+> Correcting the unit clears **all three LibreOffice-only refusals** (LO 6 -> 3, clean 66 -> 68, no
+> new refusal, no page count rose) and costs **15 documents on the pixel leg**, so it was refused and
+> reverted. Its section 5 lists the axes that were ruled out and the ones still open. Read it before
+> arming on this class — the pitch is not the axis.
 >
 > **And `/scratch/work/p2w/out` IS NOT A HEAD BASELINE** — it differs from a clean HEAD build on 47
 > of 244 bodies. Build HEAD in a clean clone and diff against that, or you are measuring two engines.

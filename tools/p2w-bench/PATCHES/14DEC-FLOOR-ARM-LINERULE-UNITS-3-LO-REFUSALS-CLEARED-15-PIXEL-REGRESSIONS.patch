@@ -1,0 +1,50 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index b76b0652c..ef2c23fa1 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -308,14 +308,44 @@ public final class DocxWriter {
+         // under exact and 240 tw here, 25 x 228 tw = 285 pt, which is the whole 290.65 pt by which
+         // rowTw (779.70) overshot the page's own 478.88 pt band and pushed the flow past the sheet.
+         // So when the floor fires, the line shrinks to the pitch the page actually drew.
++        //
++        // AND THE FLOORED LINE IS WRITTEN IN THE UNIT IT WAS COMPUTED IN.
++        //
++        // `w:line` is TWIPS under lineRule="exact" and 240THS OF A LINE under lineRule="auto". The
++        // floor above computes `beforeTw + lineTw`, a twip count, and then wrote it under "auto" -
++        // so a 13 twip continuation pitch asked for 13/240 of a line instead of 0.65 pt. Google
++        // floors 13/240 of its own line height (~0.8 pt at 11 pt), which is why the document reads
++        // correctly there; LibreOffice does not, and clamps a proportional spacing that small up to
++        // about half the line - 7.5 pt measured at 11 pt. Measured 14 Dec on the tree engine: the
++        // three documents this corpus still refuses in LibreOffice and NOT in Google are exactly the
++        // three whose floor paragraphs are all in this unit -
++        //   78_mixed_english_devanagari_line  10 floored paragraphs  LO 2 pages / source 1
++        //   legal-indian-court-03             24 floored paragraphs  LO 3 pages / source 2
++        //   script-tamil-01                   25 floored paragraphs  LO 2 pages / source 1
++        // - and each is refused by 0.5 to 0.6 of a line per floored paragraph, which is the clamp.
++        //
++        // Writing the floored pitch under "exact" puts the twip count in the field that means twips.
++        // Google is unaffected BY CONSTRUCTION: it does not implement "exact" and reads `w:line` as
++        // 240ths of a line whatever the rule says, so the number it charges is the same number it
++        // charges today. LibreOffice and Word honour it to the twip, so the paragraph is charged the
++        // pitch the page drew.
++        //
++        // SCOPED TO THE PITCH THE CLAMP IS WRONG ON. LibreOffice's floor is about half a line, so a
++        // pitch at or above half the box is one the clamp already charges NO MORE than the truth -
++        // writing it as exact would LOOSEN the page there, and looser is the one direction that
++        // costs a page. Only a pitch under half the box is one the clamp overcharges, so only that
++        // one changes. Every paragraph outside the floor keeps the construct it has today.
+         int lineOut = 240;
++        boolean flooredUnderHalfBox = false;
+         if (b < 0) {
+             lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);
++            flooredUnderHalfBox = (2L * lineOut) < boxTw;
+             b = 0;
+             autoFloorHits++;
+         }
+         return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
+-                + b + "\" w:after=\"0\" w:line=\"" + lineOut + "\" w:lineRule=\"auto\"/>";
++                + b + "\" w:after=\"0\" w:line=\"" + lineOut + "\" w:lineRule=\""
++                + (flooredUnderHalfBox ? "exact" : "auto") + "\"/>";
+     }
+ 
+     /** How many paragraphs the auto construct could not place without a floor. */

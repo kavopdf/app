@@ -1,4 +1,3 @@
-| 11 Dec 13:52 | fixer | attempt 360_restaurant_menu -> lead (1/244 moved) |
 | 11 Dec 14:02 | fixer | slot claimed - fixer running |
 | 11 Dec 14:41 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 14:55 | fixer | attempt 00_page_count -> kept (1/244 moved) |
@@ -198,3 +197,4 @@
 | 14 Dec 16:02 | fixer | attempt 00_page_count -> reverted (0/15 moved) |
 | 14 Dec 16:11 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 14 Dec 16:20 | fixer | slot claimed - fixer running |
+| 14 Dec 18:11 | fixer | attempt 00_page_count -> reverted (3/? moved) |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 15:20 → 16:11 IST · 50 min**
+**14 Dec 2026 · slot 16:20 → running IST · 1h 53m**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (53 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (167 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 7.7 h ago vs nothing re-measures it on a schedule; restamped rows: 240 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (55 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
@@ -39,125 +39,17 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:02 | **reverted** | 0/15 | floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse, 17 of those refused that were not, 1 cleared; LO 6->2 from the 09:4 |
+| 18:11 | **reverted** | 3/0 | floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOff |
 
-## Stage
+## Why nothing moved, in this run's own words
 
-**Stage A**, and both counts are still above zero, so `[page-count]` was the only row this run could
-take. Read live at 09:50Z, from the tools:
-
-| | |
-|---|---:|
-| **Google refused** (page count, `pagecount.py`) | **15** of 244 |
-| **LibreOffice refused** (page count, `pagecount.py`) | **6** of 244 |
-| **Google clean** — pass every check offered (`gverify.py --report`) | **13** of 244 |
-| **LibreOffice clean** — pass every check offered (`gverify.py --matrix`) | **66** documents, from the 229 that carry a Google pair |
-| Pending rows (`pending.py`) | **232** |
-
-Google is the primary number. 13 clean in Google against 66 in LibreOffice is the same split the
-corpus has shown all week: the secondary renderer hides what the phone shows.
-
-## Patches in hand, and which landed
-
-**One arm built, measured on both renderers, and NOT landed — refuted by measurement.** The 09:43Z
-run ended with "**Land this arm**" for the floored-box-declared-`exact` patch, on six documents.
-This run rebuilt it from scratch (engine `a865d75bedf3c122`, 244 of 244 converted in 1.6 min, **77 of
-244 `word/document.xml` changed**) and measured **all 84 documents the construct can touch** — the
-union of the 17 page-count rows and the 77 changed — in Google, against a **clean-HEAD control build
-of the same corpus**.
-
-**19 documents get worse in Google. 17 of them were refused after the arm and were not before.**
-
-| document | source | HEAD | arm |
-|---|---:|---:|---:|
-| `12_stamp_across_page_break` | 2 | 2 | **4** |
-| `78_mixed_english_devanagari_line` | 1 | 1 | **2** |
-| `legal-indian-court-03` | 2 | 2 | **3** |
-| `script-tamil-01` | 1 | 1 | **2** |
-| `350_question_paper`, `353_admit_card`, `382_architecture_diagram`, `eq-fraction-03`, `eq-mixed-06`, `gst-invoice-3line-items`, `newsletter-3col-header-footer`, `payslip-label-left-amount-right`, `table-of-contents-dot-leaders`, `text-held-twice-shadow-text`, `bank-statement-horizontal-rules-only` | 1 | 1 | **2** |
-| `legal-pleading-us-01`, `legal-pleading-us-02` | 2 | 2 | **3** |
-| `041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled` | 9 | 12 | **13** |
-| `newspaper-2col-fullwidth-headline` | 1 | 2 | **1** — the only one cleared |
-
-It buys **four LibreOffice refusals** (6 → 2 on the decisive set, the 09:43Z run's measurement) with
-**seventeen Google ones**, and Google is primary. That is the trade the brief forbids in both
-directions, so the patch is kept and not landed:
-`PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch`.
-
-The two documents that break are exactly the two the recommendation never measured: `78_mixed` and
-`legal-indian-court-03` had **no Google page count in the store at all**, so on six documents the arm
-looked like "1 cleared, nothing worse".
-
-**Landed instead (4 things):**
-
-1. **`tools/p2w-bench/gpage-all.py`** — the whole-corpus Google page-count leg. Unique upload name per
-   document, the Drive copy deleted after export, a JSONL flushed as each document lands, and a
-   wall-clock budget checked *between* documents instead of being killed mid-flight.
-2. **`benchmarks/GOOGLE-PAGES.json`** — a Google page count for **all 244** documents, engine-stamped
-   `ee5a5b45773ee07f`, 0 unmeasured. The store records a page count only for a *refused* document, so
-   before this table there was no baseline for the 229 clean ones — which is how a seventeen-document
-   regression stayed invisible.
-3. **Three store rows corrected**, by the tool that owns them (`gverify.collect`): `041122` **14 → 12**
-   pages, `Prakashan` **19 → 13**, `Account_Opening_Form_Fillable_filled` **14 → 12**. All three
-   claimed engine `ee5a5b45773ee07f` and all three were wrong; re-measured three times each,
-   deterministic, and the 244-document baseline agrees. The refusals stand, but each surplus is 3
-   pages, not 5 and 9.
-4. **The handoff's refusal counts** — a hand-written "Google refused 16, LibreOffice refused 7" that
-   no tool produces; the tool says **15** and **6**, and the 244-document baseline independently says
-   15.
-
-## The measurement wall is gone
-
-Six runs in a row ended "measured, not landed" because the Google leg was quoted at ~50 s a document
-— 3.4 hours for the corpus, longer than any slot. Measured this run, per step: upload-from-URL 5.5 s,
-copy-to-Doc 3.8 s, export PDF 3.6 s, two deletes 2.7 s — **16.6 s wall for three documents**.
-
-On the whole corpus, at concurrency 12:
-
-    103 documents in 300 s (the call ceiling killed the call; all 103 were kept)
-    101 in 255 s        40 in 92 s        = 244 of 244, 0 unmeasured, ~11 minutes
-
-and 67 changed documents in one 169 s call. Any engine change can now have its full-corpus Google
-leg inside one slot, which is what `OWNERSHIP.md` 4b has demanded and no run could afford.
-
-## Rows closed
-
-**0 documents became clean this run.** Google stays at 15 refused / 13 clean, LibreOffice at 6
-refused; the LibreOffice leg reads 66 documents clean from the 229 that carry a Google pair. The arm would have closed 1 in Google and 4 in LibreOffice and
-opened 17, so nothing was landed.
-
-**1 attempt recorded**: `00_page_count`, attempt 52, outcome **reverted**, 0 of 15 moved — the
-measurement above, with its patch and its reason. The ledger had the class skipped ("its attempts are
-spent"); the attempt is recorded with `--force` because a measurement is not a re-opening of the class.
-
-## What remains
-
-Google 15 refused, LibreOffice 6 refused — Stage A, `[page-count]` only, 232 pending rows behind it.
-The next arm on this class cannot be another spacing constant: the floor value is **13 tw** on
-`78_mixed`, `legal-indian-court-03` and `script-tamil-01` alike, so the value does not discriminate,
-and the construct is mechanically correct — what it lacks is knowledge of whether the *page* has the
-room, which is `ctx.autoPage` / `googleLineExcessTw` territory.
-
-Two documents are now known to be 3 pages over, not 5 and 9 (`041122` 12 against 9, `Prakashan` 13
-against 10), and `pagecount.py` prints what each surplus page carries.
-
-## The gate
-
-`regress.py --check`: **PASS** — no document worse in both formats, google-safe clean, the debt
-ratchet's two movements justified. The `.txt` gate **fails**, and it is not this run's: the same three
-documents (`601_fillable_admission_form`, `Account_Opening_Form_Fillable_filled`,
-`checkbox-acroform-08`), the same cells, and the same `pass → pass` verdicts the 2026-12-11 21:14
-blocker row proved were caused by no diff. `git diff HEAD -- app/` is empty, so the engine in the tree
-is HEAD and nothing this run committed is an input to that gate. Cause: its baseline is 07 Dec's while
-the engine moved five times since. Not re-recorded — re-baselining without a byte proof that the
-`.txt` is unchanged since the baseline's own build is the move the pipeline exists to forbid. Recorded
-in `BLOCKERS.md`, not silenced.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.6 h ago** |
+| Measured | **7.7 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -168,19 +60,19 @@ in `BLOCKERS.md`, not silenced.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `explA-01` | audit hand-written numbers that disagree with the to | 16:10 | - | - |
-| `geneB-02` | rank the next page-count arms from the surplus-page  | 16:10 | - | not recorded |
+| `00_pA-02` | does the body-gap arm at DocxWriter 2496 change any  | 18:13 | - | - |
+| `00_pB-02` | why does LibreOffice refuse three documents Google m | 18:13 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 15:20 → 16:11 · 50 min |
+| Slot window | 16:20 → running · 1h 53m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
-| Longest silence | **37.7 min** — from 15:22:20, after `relay: stage A, rebuilding the floored-box-exact arm per the 14 Dec ro` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **47 min of 50 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 278 |
+| Longest silence | **24.1 min** — from 16:20:43, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 10 |
+| Time with no tool call | **58 min of 112 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -188,30 +80,72 @@ in `BLOCKERS.md`, not silenced.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **37 min** | `###################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| build - compiling the engine | **0 min** | `#` |
+| fix - diagnose and change the engine | **6 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 42m** | `####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `Stage A: floor-arm lineRule units bug, measuring before/after`
+- `Stage A: re-measuring docx table on arm engine (gate requires it)`
+- `Stage A: measuring HEAD control table on the same pod`
+## Best results this round
+
+| Document | Before | After | Change | Google, every applicable check |
+|:--|--:|--:|--:|:--|
+| `415_inline_images` | 89.04 | 0.00 | -89.04 | 41/42, failing 18_displacement |
+| `checkbox-acroform-08` | 59.75 | 0.32 | -59.43 | 40/42, failing 18_displacement, 51_field_values |
+| `600_reviewed_invoice_with_annotations` | 63.08 | 8.22 | -54.86 | 40/44, failing 18_displacement, 23_line_pitch |
+| `601_fillable_admission_form` | 52.39 | 0.00 | -52.39 | 39/42, failing 18_displacement, 23_line_pitch |
+| `one-page-rotated-180-degrees` | 81.64 | 43.32 | -38.32 | 42/47, failing 18_displacement, 43_within_10pt_x |
+
 ## Next run
 
-STAGE A is still the only work: **Google refused 15, LibreOffice refused 6** (`pagecount.py`), so
-`[page-count]` rows only and no new class. Take `page-count:041122-Account_Opening_Form` or
-`300_prescription_rx`: `041122` is now known to be **12 pages against 9**, not 14, and `pagecount.py`
-prints what each surplus page carries (p10 143 words, p11 125 words + 142 drawings + 665 images, p12
-0 words + 1 drawing).
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 234 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
 
-COMPARE EVERY ARM AGAINST `benchmarks/GOOGLE-PAGES.json`, not against the store's refused rows: the
-store holds no page count for a clean document, and that is exactly how a 17-document Google
-regression stayed invisible on the last two runs. Refresh it with `gpage-all.py` after every engine
-build - **244 documents in about 11 minutes**, resumable, 2.5-2.9 s a document at concurrency 12.
+> **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
-DO NOT RE-DERIVE THE FLOORED-BOX MECHANISM. It is measured and correct (twips vs 240ths of a line);
-its scope is the defect. The floor value is 13 tw on the winners and the losers alike, so no constant
-discriminates - what the arm lacks is knowledge of whether the *page* has the room, which is
-`ctx.autoPage` / `googleLineExcessTw` territory. Read
-`FINDINGS/14DEC-THE-FLOORED-EXACT-ARM-ADDS-17-GOOGLE-REFUSALS-MEASURED-ON-ALL-84-RELATED-relay.md`
-and the patch is at `PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch`.
+---
+*Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-THE `.txt` GATE FAILS ON AN UNCHANGED ENGINE and it is not any run's diff: same three documents, same
-cells, same `pass -> pass` verdicts the 2026-12-11 21:14 blocker row proved. Its baseline is 07 Dec's.
-Do not re-record it without a `.txt` byte proof against that baseline's own build.
+## Stage A, and the one arm this run built
+
+**Stage A. Google refused 15, LibreOffice refused 6 - both above zero, so Stage A is the only work
+and the only row kind taken was `[page-count]`.** Neither number moved this run: Google 15 -> 15,
+LibreOffice 6 -> 6.
+
+The slot was free when this run arrived (`fixer_started` 0 on origin, last beat 58 minutes old); it
+claimed at 16:20 and no other run had to be released.
+
+One engine arm, built and measured on all 244, refuted by the gate, **not landed**. `DocxWriter.java:317`
+writes the floored line box as `w:line="<twips>" w:lineRule="auto"`, and under `auto` that field means
+240ths of a line - so a 13 twip continuation pitch asks for 13/240 of a line. Google floors that and
+reads correctly; LibreOffice clamps it up to about half the line (7.50 pt measured at 11 pt at an 11 pt
+face). That is the entire LibreOffice-only refusal set.
+
+Writing the floored pitch under `exact`, scoped to pitches under half the box so Google is unaffected by
+construction, cleared **all three** LibreOffice-only refusals - 78_mixed_english_devanagari_line 2 -> 1,
+legal-indian-court-03 3 -> 2, script-tamil-01 2 -> 1 - taking LibreOffice refused 6 -> 3 and clean 66 -> 68
+with no new refusal and no page count rising anywhere. The pixel leg killed it: 53 documents changed, 23
+better and **15 worse** (46_chart_coloured_labels_body_text 7.30 -> 43.29, form16-part-b 3.74 -> 25.47,
+purchase-order 18.44 -> 36.76), and `regress.py --check` REFUSED it with 17 documents deepening the debt
+unjustified. Reverted whole; the tree is back on `ee5a5b45773ee07f`, reconverted, and the gate prints
+PASS. Patch kept at `PATCHES/14DEC-FLOOR-ARM-LINERULE-UNITS-3-LO-REFUSALS-CLEARED-15-PIXEL-REGRESSIONS.patch`.
+
+It is not a threshold problem and the finding says so with the numbers: the wins carry 11-13 twip pitches
+and the losses carry 40-92, but 46_chart regresses on 10, 350_question_paper on 9 and 17, and
+343_air_waybill on 8 - any cut that keeps legal-indian-court-03 keeps 46_chart. The axis still open is the
+fragment's relationship to the paragraph above it, which the engine already holds from the PDF line.
+
+Two instrument facts established by measurement this run: the pixel measurement is deterministic across
+builds of the same engine (a clean HEAD control built, converted and scored on this pod reproduced every
+`share5` in the committed table, 0 rows differing), so a "the table moved" claim can now be attributed on
+one pod; and `p2w.py --budget` does not cut a call short before the 300 s wall, so it has to be driven in
+~170 s chunks.
+
+The stale instruction in `FIXER-BRIEF.md` that named the body-gap arm as "next and unmeasured" is
+corrected in this run: it has been built and measured twice and is inert, its line number was wrong by
+25, and the findings file that block cited does not exist in the repository.
