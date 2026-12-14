@@ -1,7 +1,56 @@
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 02:51 → running IST · 41 min**
+**15 Dec 2026 · slot 02:51 → running IST · 42 min**
 
+_That window is `report.py`'s own, read off `RUN.json`. `RUN.json` restamped this run's start when
+the dead claim was recovered, so the window is shorter than the slot was held - the defect already
+filed as `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`. The slot was claimed
+at 21:21:45Z and released at the end of this message; the beacon commits in this repository carry
+the real beats._
+
+**Stage A.** Google refused **15 of 244**, LibreOffice refused **6 of 244**. Both must read 0 before any
+other row may be taken, so `[page-count]` was the only work. Google is primary; the LibreOffice number
+is the second gate and is quoted second, never alone.
+
+**The slot was dead, and I waited for it rather than stealing it.** The :50 run claimed at 20:27Z,
+pushed one beacon at 20:35:55Z and then nothing - no commit, no beat, for 45 minutes. `--claim-fixer`
+refused me four times while the claim's own stamp held the window open; I polled the beacon until the
+tool itself declared the claim stale, then claimed at 21:21:45Z. `round.py` recovered and archived the
+dead claim. Nothing was taken from a live run.
+
+**The arm, and why it fails.** `columnPage()` sets a column row's height to `flowTwOf(cell)`, and
+`flowTwOf` adds every `w:line` as twips. Under `lineRule="exact"` that is right; under
+`lineRule="auto"` a `w:line` = 240 means one line, and `spacing()` already solves `before` against
+that box. Measured on the source: `newspaper-2col-fullwidth-headline` draws 9 pt lines at a 13.40 pt
+pitch, the cell writes 27 of them at 14.05 pt, and the row comes out 11667 tw = 583.35 pt for a band
+the page drew 353.60 pt. The correction removes exactly the predicted 891 tw: **11667 -> 10776**.
+
+Measured on all 244: **LibreOffice refusals 6 -> 6**; Google through `gpage.py` with a unique name per
+arm - `newspaper` **2 -> 2**, `363_warranty_card` **2 -> 2**, `Prakashan_Print_Fidelity_Handbook`
+**19 -> 13 pages** (source 10, still refused). Every `w:trHeight` diffed between a HEAD build and the
+arm build on the 18 documents refused on at least one renderer: the arm touches **three** of them, the
+other fifteen are byte-identical, so no arm of this shape can close them. Zero refusals cleared,
+reverted.
+
+**What this run fixed.** `gh-to-drive.py` uploads a Doc named `<stem>`; `refresh-google.py` resolved
+each stem with `name = '<stem>.docx'` and took `fs[0]` - a name the writer never writes. The Google leg
+scored whatever an older run had left under that name and stamped it with the engine in the tree.
+Measured: 244 uploaded, 98 exported, **74 of those 98 "refused" at 2 pages for a 1-page source**, and
+`313_power_of_attorney`, `36_embedded_subset_font`, `373_leave_application_form` were byte-identical to
+HEAD and render **1 page** through `gpage.py`. `gh-to-drive.py` now records every id it creates in
+`drive-manifest.json`; `refresh-google.py` resolves through that id, else the newest name match, never
+`fs[0]`. Proved end to end: `via=manifest` for all three, **1 page each** through the resolved id.
+
+**Committed:** `b33d41169` (instrument fix + finding), `39a3f4ab7` (cross-reference to the surplus-sheet
+census, which names the same newspaper mechanism from the other side), and one restore commit: my first
+push had deleted three findings the 03:10 run pushed while my clone was behind - restored byte-identical
+from `41eec6087` in the same minute, and the restore commit says so. `regress.py --check` PASS on the
+full corpus, `google_safe --corpus --check` PASS, engine reverted to `ee5a5b45773ee07f`, corpus
+re-converted on it, `git status` clean.
+
+**The txt gate fails and it is not this run's.** `regress-txt-gate.sh` refuses on population changes
+(`t08` 264 -> 261 on two documents). Proved pre-existing: with every one of my changes stashed it fails
+identically on the same rows. Recorded in `BLOCKERS.md`.
 
 ## Clean count
 
@@ -92,7 +141,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:51 → running · 41 min |
+| Slot window | 02:51 → running · 42 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 10 |
 | Longest silence | **16.6 min** — from 03:15:08, after `relay: 244 uploaded to Drive, exporting and scoring the Google leg` |
