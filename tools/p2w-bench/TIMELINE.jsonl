@@ -20205,3 +20205,4 @@
 {"t": 1797276637.826371, "ist": "01:00:37", "ev": "beat", "d": "STAGE A: built LO page-count harness, confirming the 6 LO refusals at HEAD"}
 {"t": 1797276734.8959143, "ist": "01:02:14", "ev": "beat", "d": "STAGE A: testing a cheaper Google page-count instrument (local upload, no GitHub release)"}
 {"t": 1797276809.4656537, "ist": "01:03:29", "ev": "beat", "d": "corpus-slice: 10 of 244 converted"}
+{"t": 1797276819.47219, "ist": "01:03:39", "ev": "beat", "d": "corpus-slice: 20 of 244 converted"}
