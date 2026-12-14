@@ -19463,3 +19463,11 @@
 {"t": 1797255975.956417, "ist": "19:16:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797255979.1044574, "ist": "19:16:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797255982.149872, "ist": "19:16:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255990.7834423, "ist": "19:16:30", "ev": "attempt", "d": "page-count:bus-timetable-station-left-times-right -> reverted"}
+{"t": 1797255990.8081505, "ist": "19:16:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797255990.8282375, "ist": "19:16:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255993.8953643, "ist": "19:16:33", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797255997.5460122, "ist": "19:16:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797255997.5932014, "ist": "19:16:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797256000.7043629, "ist": "19:16:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797256003.7014186, "ist": "19:16:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
