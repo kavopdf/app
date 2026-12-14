@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-14 09:01
+# Fixer report - 2026-12-14 10:59
 
 ```
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 09:01 → running IST · 51 min**
+**14 Dec 2026 · slot 10:59 → running IST · 44 min**
 
-> **newsletter-3col-header-footer** improved — 90.37 → 6.31. Corpus ratchet clean across 244 documents.
 
 ## Clean count
 
@@ -26,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 26.5 h ago vs nothing re-measures it on a schedule; restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (46 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (48 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (163 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -37,14 +36,13 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:363_warranty_card` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:42 | **reverted** | None/None |  |
-| 09:44 | **kept** | 1/244 | autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Goo |
+| 11:42 | **reverted** | 2/244 | guard-pinned 1.45 (PATCHES/auto-box-1.45-guard-pinned.patch): Google page count 15->13 (363 2->1, 59 3->2) BUT the 42-check Google leg was never measured for this arm on 13 Dec and now is: 73 of 244 d |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved, in this run's own words
@@ -230,7 +230,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **1.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -245,12 +245,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:01 → running · 51 min |
+| Slot window | 10:59 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **3.8 min** — from 09:38:05, after `corpus-slice: 10 of 49 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **3 min of 8 = 47%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 25 |
+| Longest silence | **23.8 min** — from 11:18:35, after `rendering 244 docx through Drive on the guard-pinned build (chunk 1 of` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **42 min of 44 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -258,14 +258,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#####` |
-| build - compiling the engine | **5 min** | `###############` |
-| other - not attributed to a tool | **0 min** | `##` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `landed the autoSlack arm: Google 16->15, LO 7->6; committing stores and finding`
-- `00_page_count -> kept`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| fix - diagnose and change the engine | **23 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `########` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

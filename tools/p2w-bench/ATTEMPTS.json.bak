@@ -1,22 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 48,
+  "attempts": 49,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-12 23:55",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "relay 12 Dec: the body-gap arm double-counted the Google excess on a rewritten page, so it could never fire; fixed, it fires, and at 2400 tw it clears 2 of the 20 Google refusals - but it changes 72 of 244 docx. Reverted; tree back to 30b5fab92ee3657c."
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "JUDGED SLACK DOUBLE-COUNT. The BODYGAP arm read pageBudgetTw - (writtenTw + googleExtraTwSeen) AFTER the rewrite had already put Google's excess into writtenTw, so on every rewritten page the slack came out deeply negative and the arm returned. Measured with -Dp2w.debugFlow=1: 300_prescription_rx AUTOPAGE auto=16664 extra=2751 budget=16836 -> true slack 172, read -2579. Fixing the arithmetic and paying from shaveGapThatCanPay (last footer-scale gap outside a table, all-or-nothing) makes the arm fire on 7 pages of the 17 +1-page refusals. At GOOGLE_UNDERCOUNT_TW (1531) it fires and buys NO page: Drive renders n300 2 pages (page 1 ink 768.5 of 841.9, the two-line disclaimer still on sheet 2), n341 2 pages (469.2 of 595.2, its 122 pt trailing pin 8 pt too tall), n330 2 pages (593.9 of 595.2), nprice 2 pages (831.6). At 2400 it CLEARS two: 300_prescription_rx 2 -> 1 (ink 820.8) and 341_shipping_manifest 2 -> 1 (ink 564.9 of 595.2), nprice stays 2. But 2400 is exactly the fitreserve value the 12 Dec sweep measured and the gate refused, and the corpus diff says so: 72 of 244 word/document.xml change, because the same shave lands on pages of documents that are not refused. Displacement bought for two pages across 72 documents is the trade OWNERSHIP 5 forbids, so the change was reverted whole and the tree rebuilt to HEAD. The finding is that the size is not the lever: any reserve that clears a page moves the page's trailing block, and the trailing block is what Google pushes to the next sheet. The next arm must move WHERE that block is written, not how much gap is above it.",
-    "total": 0
-   },
    {
     "at": "2026-12-13 06:05",
     "changed": {
@@ -244,14 +230,26 @@
     "outcome": "reverted",
     "reason": "TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only",
     "total": null
+   },
+   {
+    "at": "2026-12-14 09:44",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the auto-rewritten page pays the last of its slack out of ONE body gap"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Goo",
+    "total": 244
    }
   ],
   "last": null,
   "last_attempt": "2026-12-12T18:30Z",
-  "last_engine": "cb833d054",
-  "last_moved": 0,
-  "last_moved_from": "google",
-  "last_total": 16,
+  "last_engine": "c3cb849af",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
+  "last_total": 244,
   "outcomes": [
    "kept",
    "error",
@@ -299,12 +297,13 @@
    "lead",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only by google-safe'. It does NOT apply: git apply --check fails at DocxWriter.java:1085, and --3way leaves 4 conflicts (lines 2706, 2719, 2735 - three one-line hasText vs hasFlowText, and a 39-line block at 2862). HEAD already carries the mechanism: footPart() at :2697 and w:footerReference at :2793, landed 11 Dec with hasFlowText() (:2867) which excludes anchored text boxes from flow text and cites the 33-refusal measurement. So the patch predates HEAD's own better implementation of the same feature and needs rebasing onto it, not applying. NOT resolved blind: an engine merge is 244 documents. Reverted clean, engine back on a8562a56bb5e7cb3, regress.py --check PASS.",
+  "reason": "autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Google 2->1 and LibreOffice 2->1, share@5 90.37->6.31, invent5 49.91->4.83, text_recall 97.36->100. Google refused 16->15, LO 7->6. A BROADER version of the same shave was measured first and refused: 29 of 244 changed, 7 pushed through Drive, 1 cleared, and 300_prescription_rx 0.35->4.76 plus 59_landscape 0.01->14.67 displaced for no page.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -352,7 +351,8 @@
    "MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillable_admission_form (t08 source 18->17), Account_Opening_Form_Fillable_filled (t02 source 532->527, t08 source 264->261), checkbox-acroform-08 (t08 source 10->8). Every flagged reason carries verdict pass->pass (or abstain->abstain): no metric's verdict got worse. The 'source' population moved on an UNCHANGED input PDF, so the source-side line reader is not reproducible between runs. The gate is therefore red at HEAD for a reason that is not 'a document got worse'. Not re-baselined: moving a goalpost to make a gate green is what this pipeline refuses. Next run owns it, with a clean-HEAD .txt byte comparison.",
    "THE NAMED judgedSlackTw ARM - BUILT, MEASURED ON THE FULL CORPUS, REFUTED BEFORE ANY RENDER. Change: DocxWriter BODYGAP arm now sums cellUnpaidTw into the judged height (pageBudgetTw - (writtenTw + googleExtraTwSeen + cellUnpaidTw)) and drops the judgedSlackTw>=0 guard, so a page that is genuinely OVER pays its overrun out of one gap - exactly what FIXER-BRIEF named as 'the next attempt'. Built clean (engine 4d490350586c8552), converted 244/244, then reverted app/, rebuilt (engine a8562a56bb5e7cb3) and converted 244/244 as a clean HEAD control on the same pod, and diffed word/document.xml md5 across all 244. RESULT: 17 of 244 bodies changed, and 0 of the 17 is a Google page-count refusal - the arm touches NONE of the 16 refusals and moves bytes on 17 documents Google already measures as OK. It buys nothing and risks 17 healthy documents, which OWNERSHIP forbids. Reverted whole, app/ is back on HEAD.",
    "THE auto LINE-RULE ARM, MEASURED FOR ITS BLAST RADIUS AND REFUTED AS A DEFAULT. P2W_PROPS='-Dp2w.lineRule=auto -Dp2w.autoEm=1.18' on a clean HEAD build, 244 converted, diffed word/document.xml md5 against a clean HEAD control converted on the same pod. RESULT: 235 of 244 bodies changed and 219 of the 235 are documents Google does NOT refuse. It does touch all 16 refusals, so the 12 Dec measurement (10 cleared of 23) is not contradicted - but as a corpus default it rewrites the line boxes of 219 healthy documents, which is displacement bought for no page and OWNERSHIP forbids it. The arm can only land SCOPED to the pages the engine's own model says overflow (ctx.autoPage / googleLineExcessTw), the way 6fc88ecea scoped the auto line box. Recorded so no run rebuilds it as a default.",
-   "TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only by google-safe'. It does NOT apply: git apply --check fails at DocxWriter.java:1085, and --3way leaves 4 conflicts (lines 2706, 2719, 2735 - three one-line hasText vs hasFlowText, and a 39-line block at 2862). HEAD already carries the mechanism: footPart() at :2697 and w:footerReference at :2793, landed 11 Dec with hasFlowText() (:2867) which excludes anchored text boxes from flow text and cites the 33-refusal measurement. So the patch predates HEAD's own better implementation of the same feature and needs rebasing onto it, not applying. NOT resolved blind: an engine merge is 244 documents. Reverted clean, engine back on a8562a56bb5e7cb3, regress.py --check PASS."
+   "TESTED THE LEDGER'S 'LARGEST LEVER' AND FOUND IT STALE. PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch (299 lines, 223 added) was recorded as 'applies clean to HEAD, blocked only by google-safe'. It does NOT apply: git apply --check fails at DocxWriter.java:1085, and --3way leaves 4 conflicts (lines 2706, 2719, 2735 - three one-line hasText vs hasFlowText, and a 39-line block at 2862). HEAD already carries the mechanism: footPart() at :2697 and w:footerReference at :2793, landed 11 Dec with hasFlowText() (:2867) which excludes anchored text boxes from flow text and cites the 33-refusal measurement. So the patch predates HEAD's own better implementation of the same feature and needs rebasing onto it, not applying. NOT resolved blind: an engine merge is 244 documents. Reverted clean, engine back on a8562a56bb5e7cb3, regress.py --check PASS.",
+   "autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Google 2->1 and LibreOffice 2->1, share@5 90.37->6.31, invent5 49.91->4.83, text_recall 97.36->100. Google refused 16->15, LO 7->6. A BROADER version of the same shave was measured first and refused: 29 of 244 changed, 7 pushed through Drive, 1 cleared, and 300_prescription_rx 0.35->4.76 plus 59_landscape 0.01->14.67 displaced for no page."
   ],
   "requeues": 0,
   "reset_at": "2026-12-14T01:50Z",

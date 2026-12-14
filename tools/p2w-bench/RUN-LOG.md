@@ -1,4 +1,3 @@
-| 11 Dec 07:32 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 07:54 | fixer | slot claimed - fixer running |
 | 11 Dec 09:05 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 11 Dec 09:08 | baseline | slot claimed - baseline running |
@@ -198,3 +197,4 @@
 | 14 Dec 09:45 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 14 Dec 10:47 | classifier | slot claimed - classifier running |
 | 14 Dec 10:59 | fixer | slot claimed - fixer running |
+| 14 Dec 11:42 | fixer | attempt page-count:363_warranty_card -> reverted (2/244 moved) |

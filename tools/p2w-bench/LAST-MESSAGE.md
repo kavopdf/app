@@ -1,8 +1,52 @@
 # P2W Fixer - Run Report
 
-**14 Dec 2026 · slot 09:01 → running IST · 51 min**
+**14 Dec 2026 · slot 10:59 → running IST · 44 min**
 
-> **newsletter-3col-header-footer** improved — 90.37 → 6.31. Corpus ratchet clean across 244 documents.
+## Stage
+
+**Stage A.** Both refusal counts are still above zero, so page-count is the only row this run could take:
+**Google refused 15**, **LibreOffice refused 6**. No new class was started.
+
+| | |
+|---|---:|
+| **Documents clean in Google** | **13** of 244 |
+| Documents clean in LibreOffice | **66** clean, of the 229 pairs measured |
+| Google refused (page count) | **15** |
+| LibreOffice refused (page count) | **6** |
+| Pending rows | **235** (was 236) |
+
+## What I did
+
+I took the arm the 13 Dec hand-off told the next run to land, and that this run's predecessor left
+unmeasured: `PATCHES/auto-box-1.45-guard-pinned.patch` (raise `AUTO_LINE_EM` 1.15 → 1.45, pin the
+rewrite-abandon guard's discriminator at its own `GUARD_BOX_EM` 1.15).
+
+It was carried in `BLOCKERS.md` as "clears 2 Google and 1 LibreOffice refusal with nothing worse".
+That number was measured on **Google page count** and **LibreOffice share@5**. It was never measured
+on the 42-check Google leg. I measured that leg.
+
+**The arm is refuted.**
+
+* Applied clean, built, **185 of 244** `word/document.xml` changed - the same 185 the 13 Dec relay
+  recorded, so the arm reproduces.
+* Google page count, all 244 rendered through Drive: **refused 15 → 13**
+  (`363_warranty_card` 2→1, `59_landscape_mixed_portrait` 3→2). **0 documents** moved from correct
+  to refused. Three others got closer but stay refused: `041122` 14→12, `Fillable` 14→12,
+  `Prakashan` 19→13.
+* The 42-check Google leg, `gvbatch.py` over the same 244 exports diffed against the committed HEAD
+  store: **73 documents worse, 13 better, 143 same** of the 229 comparable, driven by
+  `23_line_pitch`, `18_displacement`, `59_shape_anchor`. **Clean count 13 → 0.**
+* Control: four HEAD `document.xml` re-exported through Drive in this pod reproduced the committed
+  store's `failed` lists **exactly on 3 of 3**. The rises are the arm, not the instrument.
+
+Engine reverted, corpus reconverted, `benchmarks/gverify/` restored to HEAD. `gverify.py --report`
+reads 13 clean / 15 refused, both legs on `ee5a5b45773ee07f`. **Nothing landed** - and that is the
+correct outcome, because landing it would have made 73 documents worse.
+
+I also corrected the two stale instructions that told the next run to land this patch
+(`BLOCKERS.md`, the 13 Dec decision block), so no later run spends a slot on it.
+
+
 
 ## Clean count
 
@@ -23,8 +67,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 26.5 h ago vs nothing re-measures it on a schedule; restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (46 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **1** — 2 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - restamped rows: 243 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (48 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (163 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-113.25%** — mean 6.71 → 14.32 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, newspaper-2col-fullwidth-headline, script-tamil-01 |
@@ -34,14 +78,13 @@
 | Not scored - page count did not match | **15** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:363_warranty_card` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:42 | **reverted** | None/None |  |
-| 09:44 | **kept** | 1/244 | autoSlack arm (c3cb849af): the auto-rewritten page shaves the last of its slack to GOOGLE_UNDERCOUNT_TW out of ONE body gap, scoped to googleExtraTwSeen>pageBudgetTw. newsletter-3col-header-footer Goo |
+| 11:42 | **reverted** | 2/244 | guard-pinned 1.45 (PATCHES/auto-box-1.45-guard-pinned.patch): Google page count 15->13 (363 2->1, 59 3->2) BUT the 42-check Google leg was never measured for this arm on 13 Dec and now is: 73 of 244 d |
 
 ## Why nothing moved, in this run's own words
 
@@ -49,6 +92,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved, in this run's own words
@@ -227,7 +272,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26.5 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **1.2 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -242,12 +287,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:01 → running · 51 min |
+| Slot window | 10:59 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **3.8 min** — from 09:38:05, after `corpus-slice: 10 of 49 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **3 min of 8 = 47%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 25 |
+| Longest silence | **23.8 min** — from 11:18:35, after `rendering 244 docx through Drive on the guard-pinned build (chunk 1 of` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **42 min of 44 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -255,14 +300,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#####` |
-| build - compiling the engine | **5 min** | `###############` |
-| other - not attributed to a tool | **0 min** | `##` |
-
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
-
-- `landed the autoSlack arm: Google 16->15, LO 7->6; committing stores and finding`
-- `00_page_count -> kept`
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| fix - diagnose and change the engine | **23 min** | `############` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `########` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -282,85 +323,30 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+## Attempts
 
----
+One attempt, on one row: **`page-count:363_warranty_card`**, outcome **reverted**, 2 of 244 moved
+(its Google page count and `59_landscape`'s), 0 completed. That row now reaches **5 of 5** attempts
+and is **SKIPPED** by the rule. `pending.py` went 236 → **235**.
 
-## The stage, and the two numbers that decide it
+**Rows closed: 1** (by a proven attempt, not by a fix).
 
-**STAGE A.** Both refusal counts are above zero, so `[page-count]` is the only row kind in scope.
-Read from `pagecount.py` on the engine in the tree (`5ac247dca2dbd267`):
+## Patches in hand
 
-| | at the start of this run | at the end |
-|---|---:|---:|
-| **Google refused** (primary) | 16 | **15** |
-| **LibreOffice refused** (secondary) | 7 | **6** |
+| patch | state |
+|---|---|
+| `PATCHES/auto-box-1.45-guard-pinned.patch` | **REFUTED this run** - 73 worse for 2 page counts. Do not land. |
+| `PATCHES/13DEC-SCOPED-AUTO-CELL-BOX-CLEARS-4-GOOGLE-COSTS-14-LO.patch` | unlanded, 4 Google cleared / 14 LO cost |
+| `PATCHES/10DEC-FOOTER-PART-V5-20-REFUSALS-MEASURED-GATE-BLOCKED.patch` | unlanded, written against `dfddf5798`, never built on this tree |
 
-`pagecount.py` now prints: *Google refused 15, LibreOffice refused 6, refused by both 3,
-Google-only 12.*
-
-## Clean count, both renderers, Google first
-
-| | |
-|---|---:|
-| **Clean in Google** (`gverify.py --report`) | **13** of 244 |
-| **Clean in LibreOffice** (`gverify.py --matrix`) | **66** documents pass every check offered, out of the 229 scored pairs |
-| Verified on the engine in the tree | google 244 of 244, libreoffice 244 of 244 |
-
-## The patch, and that it landed
-
-`c3cb849af` — *page-count: the auto-rewritten page pays the last of its slack out of ONE body gap.*
-Pushed. `regress.py --check --only docx` → **PASS**; `google-leg : all 244 results carry the engine
-in the tree`. `benchmarks/gate.py` re-measured the corpus on this engine → *"OK: no regressions
-against baseline"*.
-
-`babd4d8de` — the 487 verdicts carried onto the new engine on the byte proof
-(`grestamp.py --prove`: unchanged 243, changed 1, missing 0), plus the LibreOffice half
-`grestamp.py` did not know existed.
-
-## The row that closed
-
-`page-count:newsletter-3col-header-footer` — **closed, kept.** Google 2 → 1, LibreOffice 2 → 1,
-share@5 90.37 → 6.31, invent5 49.91 → 4.83, text_recall 97.36 → 100.
-
-## The attempts, and what each one measured
-
-| # | on which row | what it measured | outcome |
-|--:|---|---|---|
-| 1 | `page-count:eq-matrix-05` | the 13 Dec body-gap lead: the document's largest `w:before` is **1469** twips and the arm needs **1606** | **dead** — a measured zero, not the next attempt |
-| 2 | `page-count:*`, broad | shave every auto-rewritten page from its slack to `GOOGLE_UNDERCOUNT_TW` out of one body gap. 29 of 244 `document.xml` changed, 7 pushed through Drive | **refused** — cleared 1 of 7; on the other six it only moved ink (`300_prescription_rx` share@5 0.35 → 4.76, `59_landscape` 0.01 → 14.67), both still refused |
-| 3 | `page-count:newsletter-3col-header-footer`, narrow | same shave, scoped to `googleExtraTwSeen > pageBudgetTw` — the page the exact model is catastrophically wrong about. 1 of 244 changed | **kept** |
-
-## The probe that changes what the next run does
-
-A probe, run after the arm landed and NOT landed: two inert engine properties asked how much slack
-the six pages the rewrite lands at 158–649 twips would actually need. At a 4000-twip target, two
-more documents **cleared through Drive** — `300_prescription_rx` 2 → 1 pages (source 1) and
-`59_landscape_mixed_portrait` 3 → 2 (source 2), both refused at 1531. The cost, on the LibreOffice
-leg, is **none**: share@5 4.76 and 14.67 on both documents at both depths, identical to three
-significant figures, because the gap shaved sits below the last content line.
-
-It is not landed because the same probe over the full corpus changes **50 of 244** documents and
-48 of those are not Google-refused. `GOOGLE_UNDERCOUNT_TW = 1531` is not one boundary — that is now
-a measured fact, not a hypothesis, and the scope for a deeper shave has to come from the refusal
-list rather than from a threshold.
+**Nothing landed this run.** No engine commit, so no document changed.
 
 ## What remains
 
-**Google 15, LibreOffice 6.** Six of the remaining Google refusals land at 15305–16700 twips after a
-full shave and Google still spills: `newsletter-3col-header-footer` cleared at 15305 and
-`300_prescription_rx` did not at the same height. `GOOGLE_UNDERCOUNT_TW` is not one constant across
-documents — that is the next thing to measure, not a threshold to widen. `bus-timetable` sits at
-13935 of 16836 and still spills, so that one is not height at all.
+13 Google refusals and 6 LibreOffice refusals, then 235 pending rows, then Stage C. Ten of the 13
+Google refusals have between 13 and 442 pt of text on their surplus sheet - they are over by a row,
+not by a line box. The next arm to measure is the row-height construct, and the three probes for it
+(`probe-rowpitch.py`, `probe-trheight.py`, `probe-cellbox.py --google`) all exist in the tree with
+no number in the repo. That is the cheapest unmeasured thing left in this class.
 
-`regress-txt-gate.sh` still fails on 3 documents. Every `.txt` this run produced is byte-identical
-to the HEAD build's — 0 of 244 differ — and `RANKING-TXT.csv` is unmodified from HEAD, so the gate
-reads the same inputs it read on HEAD. It failed before this run and it is still open.
 
-## How the run was spent
-
-60 minutes. The JDK was gone on a fresh pod and was restored from Adoptium. Then: read the code,
-measured all 16 refusals with `-Dp2w.debugBudget=1`, built the broad arm, measured it on the full
-corpus and through Drive, refused it on its own evidence, built the narrow one, measured it on the
-full corpus and on both renderers twice, landed it, re-measured the corpus for the table, and
-carried 487 verdicts onto the new engine on a byte proof.
