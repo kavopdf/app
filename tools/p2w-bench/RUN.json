@@ -1,16 +1,13 @@
 {
- "agents": [
-  "relay15-refusal-map",
-  "relay15-pagecount-contradiction"
- ],
- "attempts": 1,
- "class": "regression:newspaper-2col-fullwidth-headline",
- "docs_improved": 0,
- "ended": "23:37",
- "ended_ts": 1797271658.7270334,
+ "started_ts": 1797276338.013344,
+ "started": "00:55",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "23:18",
- "started_ts": 1797270507.485296
+ "needs_human": 0
 }
