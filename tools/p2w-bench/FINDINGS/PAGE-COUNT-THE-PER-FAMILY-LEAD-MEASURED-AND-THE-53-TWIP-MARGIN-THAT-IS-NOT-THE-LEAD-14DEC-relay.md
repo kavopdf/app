@@ -90,38 +90,58 @@ measured, not reasoned: setting `:6601` back to `false` and changing nothing els
 `script-kannada` 5.97 -> 50.81. The capture is what buys the Indic families and it is what costs
 `316_contract`.
 
-## 5. The narrowing that was built, and the defect it exposed
+## 5. The narrowing that was built, and the CORRECTION to the first version of this section
 
 `FINDINGS/patches/atleast-lead-per-family-AND-AUTO-PATH-RESTORED-14DEC-relay.patch` (400 lines,
-applies to `ee5a5b457`, builds in 7 s) does two things:
+applies to `ee5a5b457`, builds in 7 s) does two things: `spacing()` gains `pageFirstAuto` so the lead
+takes the captured value and the **auto correction** keeps the value that path had before 13 Dec
+(`:6601` stays `ctx.newPage`); and `atleastLeadEm(face)` returns 0 for Liberation Sans / Arial /
+Helvetica / DejaVu and `ATLEAST_DESCENT_EM` otherwise.
 
-1. `spacing()` gains `pageFirstAuto`, so the **lead** takes the captured value and the **auto
-   correction** keeps the value that path had before 13 Dec. `:6601` stays `ctx.newPage`.
-2. `atleastLeadEm(face)` returns 0 for Liberation Sans / Arial / Helvetica / DejaVu and
-   `ATLEAST_DESCENT_EM` otherwise — the table in §3.
+`FINDINGS/patches/atleast-lead-per-family-ONLY-14DEC-relay.patch` (356 lines) is the family table
+alone, with the auto path untouched. Both were built and measured. Seven and four documents:
 
-Measured, seven documents, same pod:
+| document | HEAD | arm as published | family table only | table + auto restore |
+|:--|--:|--:|--:|--:|
+| `gst-invoice-horizontal-rules-only` | 0.38 | 30.40 | **0.53** | **0.53** |
+| `316_contract_with_schedules` | 2.60 | 14.97 | 14.97 | **2.60** |
+| `script-devanagari-heavy-08` | 1.69 | **12.10** | **12.10** | 47.04 |
+| `script-kannada-05` | 8.47 | **5.97** | **5.97** | 50.81 |
 
-| document | HEAD | arm as published | narrowed |
-|:--|--:|--:|--:|
-| `gst-invoice-horizontal-rules-only` | 0.38 | 30.40 | **0.53** |
-| `316_contract_with_schedules` | 2.60 | 14.97 | **2.60** |
-| `script-devanagari-heavy-08` | 1.69 | 12.10 | 47.04 |
-| `script-kannada-05` | 8.47 | 5.97 | 50.81 |
-| `mutual-fund-statement` | — | — | 0.23 |
+**The family table is right and it is worth 29.87 points on `gst-invoice`** — 30.40 -> 0.53, the
+07:55 run's named blocker, removed by two lines. The auto-path restore is right for
+`316_contract` — 14.97 -> 2.60, exactly HEAD — and it destroys both Indic documents.
 
-**The auto-path restore works exactly as predicted** — `316_contract` returns to HEAD to the digit.
-**The family table does not**, and the reason is a defect worth more than the patch:
+**So the two effects are one flag, and no combination of them passes.** The lead constant cannot
+separate them because the quantity that matters for the Indic pair is not the lead at all: it is
+the auto path's first-line correction, `(1 - LINE_BASE) * (boxTw - lineTw)` at
+`DocxWriter.java:443`, which the same 13 Dec capture switched on. `316_contract` and
+`script-devanagari-heavy-08` disagree about it and neither agrees with `gst-invoice`.
 
-`atleastLeadEm` keys on `naturalEm(face)`, and `face` here is `tallestFace(b.runs)` — the **PDF's**
-font name, not the family the docx names. On `script-devanagari-heavy-08` the PDF side resolves to a
-face whose name matches the Latin branch, so the table returns **0** for an Indic document:
-`w:rFonts w:ascii="NotoSerifDevanagari"` in 41 runs, and every one of its 11 `lineRule="atLeast"`
-paragraphs written with `w:before="0"`. That is the whole of 12.10 -> 47.04.
+### Correction to what this section said first, and the measurement that broke it
 
-**The table must key on the family the READER lays, which is the docx `w:rFonts`, not the PDF's
-font name.** That is the next run's first line, and it is a one-line change to `atleastLeadEm`'s
-argument.
+The first version said the family table "mis-keyed on the PDF font name, not the docx `rFonts`", and
+that this was why the narrowed build read 47.04 on devanagari. **That was wrong.** A debug print in
+the atLeast branch settles it:
+
+    LEADDBG face=BAAAAA+NotoSerifDevanagari-Regular  natEm=1.555  size=11.0  pageFirst=false  pitch=836
+    LEADDBG face=BAAAAA+NotoSerifDevanagari-Regular  natEm=1.555  size=11.0  pageFirst=true   pitch=1343
+
+The PDF face is `NotoSerifDevanagari`, `naturalEm` resolves it to **1.555**, and `atleastLeadEm`
+returns 0.4 for it — the table was never the problem. **10 of the document's 11 atLeast paragraphs
+are `pageFirst=false` and only one is true**, and that one's lead does not appear as `w:before` at
+all: `foldTopGapIntoMargin` folds it into `w:pgMar w:top` and zeroes the attribute, which is why the
+first reading of that docx showed `w:before="0"` on all 11 and looked like a dead lead. It was not.
+
+## 5b. The one unmeasured combination, named precisely
+
+The flag that decides the Indic pair is the auto correction, and it is worth +12.37 on `316_contract`
+against -35 on the Indic pair. **A scope for that correction — not a lead constant — is the next
+attempt**, and the discriminator is measurable without a corpus build: the correction exists to put
+the first line of a page on its own y, so it should fire where the page's first line is NOT written
+by the atLeast branch (where the lead already carries it) and nowhere else. Count how many of the 244
+`document.xml` change under that scope; the published arm changes most of them, a page-and-path
+scoped correction should change roughly the pages the model rewrites.
 
 ## 6. What this means for the class
 
@@ -146,8 +166,8 @@ argument.
     Google refusals, start and end   15   (unchanged)
     LibreOffice refusals             6    (unchanged)
     Google clean / LO clean          13 of 244 / 66 of 229
-    conversions                      21 (4 HEAD control, 17 arm)
-    builds                           5 (HEAD, arm, arm-4x, narrowed, HEAD again)
+    conversions                      37 (4 HEAD control, 33 arm variants)
+    builds                           8 (arm, HEAD, arm, fix-off, fix-on, narrowed, fix-off, table-only)
     full-corpus build                not run - nothing was landable to gate
     regress.py --check on the tree   not run - the tree is HEAD, byte-identical
-    committed                        this write-up, two patches, one ATTEMPTS.json row
+    committed                        this write-up, three patches, one ATTEMPTS.json row
