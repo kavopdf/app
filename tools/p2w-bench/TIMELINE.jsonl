@@ -19095,3 +19095,5 @@
 {"t": 1797251056.009976, "ist": "17:54:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797251061.0128715, "ist": "17:54:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797251696.6489446, "ist": "18:04:56", "ev": "beat", "d": "stage A: reading the newest atLeast 14DEC findings before choosing an arm"}
+{"t": 1797251901.6620371, "ist": "18:08:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797251906.838425, "ist": "18:08:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
