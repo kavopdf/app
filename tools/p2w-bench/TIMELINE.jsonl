@@ -19450,3 +19450,7 @@
 {"t": 1797255323.6725101, "ist": "19:05:23", "ev": "beat", "d": "corpus-slice: 10 of 94 converted"}
 {"t": 1797255333.8279972, "ist": "19:05:33", "ev": "beat", "d": "corpus-slice: 20 of 94 converted"}
 {"t": 1797255343.8497362, "ist": "19:05:43", "ev": "beat", "d": "corpus-slice: 30 of 94 converted"}
+{"t": 1797255345.8715937, "ist": "19:05:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255349.1654456, "ist": "19:05:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255355.1146908, "ist": "19:05:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797255366.870978, "ist": "19:06:06", "ev": "beat", "d": "Stage A: reading AUTO_LINE_EM mechanism in writer"}
