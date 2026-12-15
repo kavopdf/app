@@ -198,3 +198,4 @@
 | 15 Dec 05:03 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted (0/15 moved) |
 | 15 Dec 05:03 | fixer | slot FORCED released - no reason given |
 | 15 Dec 06:02 | fixer | slot FORCED released - watchdog: dead claim. fixer_started 2026-12-14T23:45:33Z, fixer_last_beat 2026-12-14T22:50:46Z - the beat predates the claim by 54.8 min, so the run that took the slot never beat once. 46.5 min since  |
+| 15 Dec 06:47 | classifier | slot claimed - classifier running |
