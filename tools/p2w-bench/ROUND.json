@@ -1,5 +1,7 @@
 {
-  "baseline_last_beat": 1797004032.4233382,
+  "baseline_doing": "corpus-slice: 10 of 16 converted",
+  "baseline_doing_since": 1797350125.5773973,
+  "baseline_last_beat": 1797350125.577398,
   "baseline_started": 1797348819.2826312,
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
