@@ -3,7 +3,6 @@
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 15 Dec 14:17 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
 | 15 Dec 13:00 | fixer | slot claimed - fixer running |
 | 15 Dec 15:14 | fixer | slot claimed - fixer running |
+| 15 Dec 15:33 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |

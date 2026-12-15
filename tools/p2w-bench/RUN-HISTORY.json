@@ -713,5 +713,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 18.2
+ },
+ {
+  "agents": [
+   "00_ppixel-leg-01",
+   "gategoogle-first-01"
+  ],
+  "attempts": 2,
+  "class": "page-count:330_cad_drawing_sheet",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797322266.5119436,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "13:23",
+  "started_ts": 1797321198.079508,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 17.8
  }
 ]
