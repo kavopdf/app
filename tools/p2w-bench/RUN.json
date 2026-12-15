@@ -2,12 +2,18 @@
  "agents": [
   "00_pA-03"
  ],
- "attempts": 3,
- "class": "",
- "docs_improved": 0,
+ "attempts": 4,
+ "class": "00_page_count",
+ "counted": [
+  [
+   "00_page_count",
+   1
+  ]
+ ],
+ "docs_improved": 1,
  "ended": null,
  "ended_ts": null,
- "kept": 0,
+ "kept": 1,
  "needs_human": 0,
  "obstacles_cleared": 0,
  "started": "20:20",
