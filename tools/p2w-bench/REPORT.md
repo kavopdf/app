@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:54 → running IST · 35 min**
+**16 Dec 2026 · slot 00:54 → 01:30 IST · 35 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries Overflow structu, Face table and g - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -54,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -102,7 +104,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.7 h ago** |
+| Measured | **3.8 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -117,12 +119,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:54 → running · 35 min |
+| Slot window | 00:54 → 01:30 · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 69 |
+| Tool beats | 74 |
 | Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 34 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **27 min of 35 = 76%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,9 +132,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | build - compiling the engine | **5 min** | `####` |
-| fix - diagnose and change the engine | **13 min** | `#########` |
+| fix - diagnose and change the engine | **13 min** | `########` |
 | measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
