@@ -1,4 +1,4 @@
-# Fixer run — 15 Dec 2026 · slot 09:59 -> running IST · 48 min
+# Fixer run — 15 Dec 2026 · slot 09:59 -> 10:48 IST · 49 min
 
 ## Stage A, and the two numbers that decide it
 
@@ -71,13 +71,13 @@ commands that finish it.
 
 ## Rows closed
 
-**None.** `00_page_count` is held open at attempt 61/5 — a page-count row stays open while a refusal
+**None.** `00_page_count` is held open at attempt 62/5 — a page-count row stays open while a refusal
 stands. Nothing became clean in the tree; the run's work is a measured 13 → 7 that is one measurement
 away from landing.
 
 ## Attempts
 
-One row, `00_page_count`, two measured arms:
+One row, `00_page_count`, three measured arms:
 
 1. `-Dp2w.lineRule=auto -Dp2w.autoEm=1.18`, the construct as it stood: **LO clears 0, worsens 2**
    (`300` 1 → 2, `Prakashan` 10 → 11). Refuted on the LO leg before any Drive call.
@@ -149,19 +149,20 @@ changed this run.
 
 | | |
 |:--|:--|
-| Tool beats | 35 |
+| Slot window | 09:59 → 10:48 · 49 min |
+| Tool beats | 40 |
 | Longest silence | **23.3 min** — from 10:14:02, after `measured auto arm on LO: clears 0, worsens 2; building the exact-advan` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **41 min of 48 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **41 min of 49 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 | setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | build - compiling the engine | **6 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#################` |
 
-The 91% is the run's own worst number and it is not excused here: most of it went on reading 56
+The 85% is the run's own worst number and it is not excused here: most of it went on reading 56
 closed arms and 900+ findings before touching the engine, which is what stopped a sixth re-discovery
-of a construct that is already refuted. It is still 35 minutes that made no measurement.
+of a construct that is already refuted. It is still 41 minutes that made no measurement.
 
 ## How long the run took
 
-**48 minutes** (`report.py`; claimed 04:29 UTC).
+**49 minutes** (`report.py`; claimed 04:29 UTC).

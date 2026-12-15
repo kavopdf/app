@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 09:59 → running IST · 48 min**
+**15 Dec 2026 · slot 09:59 → 10:48 IST · 49 min**
 
 
 ## Clean count
@@ -89,12 +89,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 48 min |
+| Slot window | 09:59 → 10:48 · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
+| Tool beats | 40 |
 | Longest silence | **23.3 min** — from 10:14:02, after `measured auto arm on LO: clears 0, worsens 2; building the exact-advan` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **41 min of 48 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **41 min of 49 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
