@@ -22601,3 +22601,4 @@
 {"t": 1797372085.0164418, "ist": "03:31:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797372086.5354202, "ist": "03:31:26", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797372104.4958804, "ist": "03:31:44", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797372127.8290548, "ist": "03:32:07", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
