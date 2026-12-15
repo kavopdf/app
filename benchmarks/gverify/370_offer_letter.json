@@ -2,7 +2,7 @@
  "name": "370_offer_letter",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T14:11:11",
+ "at": "2026-12-15T16:09:19",
  "passed": 46,
  "total": 47,
  "failed": [
@@ -150,12 +150,6 @@
     "text": "check. Please confirm acceptance by sign"
    },
    {
-    "abs_pt": 12.35,
-    "dy": 12.35,
-    "size": 8.5,
-    "text": "annum)"
-   },
-   {
     "abs_pt": 12.2,
     "dy": 12.2,
     "size": 8.5,
@@ -174,6 +168,12 @@
     "text": "Component"
    },
    {
+    "abs_pt": 10.2,
+    "dy": 10.2,
+    "size": 8.5,
+    "text": "annum)"
+   },
+   {
     "abs_pt": 4.46,
     "dy": 4.46,
     "size": 10.5,
@@ -187,6 +187,6 @@
    }
   ]
  },
- "engine": "cfc62ded2403cb34",
- "checks": "410325-1797343201"
+ "engine": "7cef7b3b4a2da27c",
+ "checks": "410325-1797350139"
 }

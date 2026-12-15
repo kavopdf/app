@@ -2,7 +2,7 @@
  "name": "373_leave_application_form",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T14:11:13",
+ "at": "2026-12-15T16:09:21",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 23.2,
+  "med_dy": 22.2,
   "worst_dy": 33.2,
   "med_dx": 0.4,
   "bad_pages": [
@@ -67,30 +67,6 @@
     "text": "Reason"
    },
    {
-    "abs_pt": 27.44,
-    "dy": 27.44,
-    "size": 8.0,
-    "text": "Earned"
-   },
-   {
-    "abs_pt": 27.44,
-    "dy": 27.44,
-    "size": 8.0,
-    "text": "22-04-2024"
-   },
-   {
-    "abs_pt": 27.44,
-    "dy": 27.44,
-    "size": 8.0,
-    "text": "26-04-2024"
-   },
-   {
-    "abs_pt": 27.44,
-    "dy": 27.44,
-    "size": 8.0,
-    "text": "5"
-   },
-   {
     "abs_pt": 27.36,
     "dy": 27.36,
     "size": 7.5,
@@ -127,16 +103,28 @@
     "text": "Days"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 25.59,
+    "dy": 25.59,
     "size": 8.0,
-    "text": "12-04-2021"
+    "text": "Earned"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 25.59,
+    "dy": 25.59,
     "size": 8.0,
-    "text": "R. Iyer"
+    "text": "22-04-2024"
+   },
+   {
+    "abs_pt": 25.59,
+    "dy": 25.59,
+    "size": 8.0,
+    "text": "26-04-2024"
+   },
+   {
+    "abs_pt": 25.59,
+    "dy": 25.59,
+    "size": 8.0,
+    "text": "5"
    },
    {
     "abs_pt": 18.89,
@@ -157,18 +145,6 @@
     "text": "LEAVE DETAILS"
    },
    {
-    "abs_pt": 18.04,
-    "dy": 18.04,
-    "size": 8.0,
-    "text": "Operations Analytics"
-   },
-   {
-    "abs_pt": 18.04,
-    "dy": 18.04,
-    "size": 8.0,
-    "text": "Senior Data Engineer"
-   },
-   {
     "abs_pt": 17.89,
     "dy": 17.89,
     "size": 6.0,
@@ -181,16 +157,16 @@
     "text": "Designation"
    },
    {
-    "abs_pt": 17.04,
-    "dy": 17.04,
+    "abs_pt": 17.19,
+    "dy": 17.19,
     "size": 8.0,
-    "text": "ANANYA RAO"
+    "text": "12-04-2021"
    },
    {
-    "abs_pt": 17.04,
-    "dy": 17.04,
+    "abs_pt": 17.19,
+    "dy": 17.19,
     "size": 8.0,
-    "text": "EMP-2291"
+    "text": "R. Iyer"
    },
    {
     "abs_pt": 16.89,
@@ -203,9 +179,33 @@
     "dy": 16.89,
     "size": 6.0,
     "text": "Employee code"
+   },
+   {
+    "abs_pt": 16.19,
+    "dy": 16.19,
+    "size": 8.0,
+    "text": "Operations Analytics"
+   },
+   {
+    "abs_pt": 16.19,
+    "dy": 16.19,
+    "size": 8.0,
+    "text": "Senior Data Engineer"
+   },
+   {
+    "abs_pt": 15.19,
+    "dy": 15.19,
+    "size": 8.0,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 15.19,
+    "dy": 15.19,
+    "size": 8.0,
+    "text": "EMP-2291"
    }
   ]
  },
- "engine": "cfc62ded2403cb34",
- "checks": "410325-1797343201"
+ "engine": "7cef7b3b4a2da27c",
+ "checks": "410325-1797350139"
 }
