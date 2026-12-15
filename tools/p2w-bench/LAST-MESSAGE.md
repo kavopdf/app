@@ -97,7 +97,9 @@ no construct Google ignores has spread, debt ratchet unchanged); `regress-txt-ga
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:57 | **reverted** | 0/3 | relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as |
+| 17:42 | **reverted** | 0/244 | LO-faithful page test, form 1 (flat 400-twip reserve). Built, 244 converted, 243/243 pixel measured. Cleared 3 refusals but `regress.py --check` REFUSED: two documents deepened for no page-count gain — `admission-form-labels-left-boxes-right` 20.96 → 27.59 (191 tw of deficit against 209 tw of slack: the page was never over the paper) and `legal-pleading-us-01` 44.10 → 49.40 (57 tw over, 457 tw shaved). Proved: a reserve larger than the debt it protects is a shave of white space, not a reserve |
+| 18:06 | **reverted** | 2/244 | LO-faithful page test, form 2 (reserve capped at the debt). Cleared `script-tamil-01` 2→1 and `legal-indian-court-03` 3→2, but `google_safe` REFUSED: `bank-statement-horizontal-rules-only` w:before-any 56 → 57, a page-top gap Google drops, because the pagination moved. Two documents still shaved 76–77 pt for nothing — both already at their source page count. Proved: the over-charge is the **unmeasured face**, not the reserve |
+| 18:34 | **kept** | 2/244 | LO-faithful page test, form 3 (measured faces only). LibreOffice refused **5 → 3**; `word/document.xml` differs on **2 of 244**; both gates PASS. Landed as `ac47574e2` |
 
 ## Why nothing moved, in this run's own words
 
@@ -127,8 +129,14 @@ Two LibreOffice refusals moved. Three things did **not**, each with a measured r
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `00_ppixel-leg-01` | is the LO share@5 veto a real loss or a proxy artefa | 14:13 | - | - |
-| `gategoogle-first-01` | write the google-first gate spec and its falsificati | 14:13 | - | - |
+| `00_page_count` #1 | why six single-page PDFs convert to two pages, and the narrow rule that would keep them on one | 17:05 | yes | 15 min |
+| `00_page_count` #2 | why three documents are refused in LibreOffice but render correctly in Google | 17:05 | yes | 16 min |
+
+The second one is what this run landed: it found that the three are pages the writer re-lays in the
+auto construct, that `spacingTw()` reads `w:line` as twips whatever the rule says, and that `w:before`
+is the one token every reader charges 1:1 — so a shave moves points out of the page instead of moving
+them between readers. The first one's Group B (charge a table row at its laid height) is still unbuilt
+and is the next arm after the mixed-script line height.
 
 ## Timing
 
