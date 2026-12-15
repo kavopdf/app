@@ -2,7 +2,7 @@
  "name": "65_two_col_full_width_figure_caption",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T14:55:06",
+ "at": "2026-12-15T16:14:40",
  "passed": 33,
  "total": 42,
  "failed": [
@@ -171,6 +171,6 @@
    }
   ]
  },
- "engine": "cfc62ded2403cb34",
- "checks": "410325-1797346253"
+ "engine": "7cef7b3b4a2da27c",
+ "checks": "410325-1797350139"
 }

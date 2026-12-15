@@ -2,7 +2,7 @@
  "name": "64_newspaper_uneven_columns_ad_boxes",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T14:55:04",
+ "at": "2026-12-15T16:14:40",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -21,14 +21,14 @@
    {
     "page": 1,
     "runs": 77,
-    "n_out": 76,
+    "n_out": 75,
     "budget": 4,
     "every_run_out": false,
     "worst_pt": 7.14,
     "worst_over_tolerance": 2.83
    }
   ],
-  "n_out": 76,
+  "n_out": 75,
   "out_runs": [
    {
     "abs_pt": 7.14,
@@ -205,12 +205,6 @@
     "text": "Officials said the work would be taken u"
    },
    {
-    "abs_pt": 4.77,
-    "dy": 4.77,
-    "size": 9.0,
-    "text": "Two year delay ends\u037e 412 households to g"
-   },
-   {
     "abs_pt": 4.69,
     "dy": 4.69,
     "size": 8.4,
@@ -269,9 +263,15 @@
     "dy": 4.62,
     "size": 8.4,
     "text": "Residents have been asked to pay a"
+   },
+   {
+    "abs_pt": 4.6,
+    "dy": 4.6,
+    "size": 8.4,
+    "text": "overhead tank near the government school"
    }
   ]
  },
- "engine": "cfc62ded2403cb34",
- "checks": "410325-1797346253"
+ "engine": "7cef7b3b4a2da27c",
+ "checks": "410325-1797350139"
 }

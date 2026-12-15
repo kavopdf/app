@@ -2,7 +2,7 @@
  "name": "77_arabic_rtl_document",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T14:55:32",
+ "at": "2026-12-15T16:14:47",
  "passed": 40,
  "total": 47,
  "failed": [
@@ -15,8 +15,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 43.9,
-  "worst_dy": 60.6,
+  "med_dy": 38.3,
+  "worst_dy": 43.8,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -29,75 +29,75 @@
     "n_out": 17,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 60.62,
-    "worst_over_tolerance": 17.32
+    "worst_pt": 43.82,
+    "worst_over_tolerance": 12.52
    }
   ],
   "n_out": 17,
   "out_runs": [
    {
-    "abs_pt": 60.62,
-    "dy": 60.62,
+    "abs_pt": 43.82,
+    "dy": 43.82,
     "size": 10.0,
     "text": "4"
    },
    {
-    "abs_pt": 60.62,
-    "dy": 60.62,
+    "abs_pt": 43.82,
+    "dy": 43.82,
     "size": 10.0,
     "text": "1880000"
    },
    {
-    "abs_pt": 51.46,
-    "dy": 51.46,
+    "abs_pt": 40.26,
+    "dy": 40.26,
     "size": 10.0,
     "text": "3"
    },
    {
-    "abs_pt": 51.46,
-    "dy": 51.46,
+    "abs_pt": 40.26,
+    "dy": 40.26,
     "size": 10.0,
     "text": "1"
    },
    {
-    "abs_pt": 51.46,
-    "dy": 51.46,
+    "abs_pt": 40.26,
+    "dy": 40.26,
     "size": 10.0,
     "text": "64000"
    },
    {
-    "abs_pt": 51.46,
-    "dy": 51.46,
+    "abs_pt": 40.26,
+    "dy": 40.26,
     "size": 10.0,
     "text": "64000"
    },
    {
-    "abs_pt": 50.94,
-    "dy": 50.94,
+    "abs_pt": 39.74,
+    "dy": 39.74,
     "size": 11.0,
     "text": "15"
    },
    {
-    "abs_pt": 43.89,
-    "dy": 43.89,
+    "abs_pt": 38.29,
+    "dy": 38.29,
     "size": 10.0,
     "text": "2"
    },
    {
-    "abs_pt": 43.89,
-    "dy": 43.89,
+    "abs_pt": 38.29,
+    "dy": 38.29,
     "size": 10.0,
     "text": "20"
    },
    {
-    "abs_pt": 43.89,
-    "dy": 43.89,
+    "abs_pt": 38.29,
+    "dy": 38.29,
     "size": 10.0,
     "text": "21800"
    },
    {
-    "abs_pt": 43.89,
-    "dy": 43.89,
+    "abs_pt": 38.29,
+    "dy": 38.29,
     "size": 10.0,
     "text": "436000"
    },
@@ -139,6 +139,6 @@
    }
   ]
  },
- "engine": "cfc62ded2403cb34",
- "checks": "410325-1797346253"
+ "engine": "7cef7b3b4a2da27c",
+ "checks": "410325-1797350139"
 }
