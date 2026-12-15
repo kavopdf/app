@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797327803.9552622
   },
-  "fixer_doing": "p2w.py: scoring 317_rti_response (8 in this pass)",
-  "fixer_doing_since": 1797328855.453431,
   "fixer_engine_at_claim": "21aa6c2e2",
   "fixer_last_beat": 1797328855.4534314,
-  "fixer_started": 1797329001.5596552,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
