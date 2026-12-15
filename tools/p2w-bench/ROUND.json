@@ -9,11 +9,9 @@
     "agents": [],
     "agents_for_claim": 1797366268.3455179
   },
-  "fixer_doing": "guard narrowed to single-page docs: blast radius 20 of 244, measuring share5 on all 20",
-  "fixer_doing_since": 1797367134.865219,
   "fixer_engine_at_claim": "88337c44c",
   "fixer_last_beat": 1797367134.8652196,
-  "fixer_started": 1797368321.6762314,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
