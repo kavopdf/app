@@ -1,12 +1,35 @@
 {
- "at": "2026-12-13T00:45:29",
- "checks": "410325-1797118205",
+ "name": "360_restaurant_menu",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T06:00:52",
+ "passed": 38,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch",
+  "43_within_10pt_x",
+  "47_margins"
+ ],
  "displacement": {
+  "med_dy": 52.6,
+  "worst_dy": 117.7,
+  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.7,
-  "med_dy": 52.6,
+  "runs_matched": 66,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 66,
+    "n_out": 61,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 117.72,
+    "worst_over_tolerance": 39.57
+   }
+  ],
   "n_out": 61,
   "out_runs": [
    {
@@ -249,34 +272,8 @@
     "size": 8.5,
     "text": "420"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 61,
-    "page": 1,
-    "runs": 66,
-    "worst_over_tolerance": 39.57,
-    "worst_pt": 117.72
-   }
-  ],
-  "runs_matched": 66,
-  "worst_dy": 117.7
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins"
- ],
- "name": "360_restaurant_menu",
- "passed": 38,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 42
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }
