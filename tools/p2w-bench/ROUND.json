@@ -6,10 +6,10 @@
     "agents": [],
     "agents_for_claim": 1797301437.5097625
   },
-  "fixer_doing": "corpus-slice: 3 of 3 converted",
-  "fixer_doing_since": 1797302511.591953,
+  "fixer_doing": "restamped 238 Google + 238 LO verdicts onto the tree engine; committed 1d987c3ea",
+  "fixer_doing_since": 1797302531.9032667,
   "fixer_engine_at_claim": "f09111520",
-  "fixer_last_beat": 1797302511.5919538,
+  "fixer_last_beat": 1797302531.9032671,
   "fixer_started": 1797301437.5097625,
   "history": [
     {
