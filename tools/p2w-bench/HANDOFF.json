@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "20:07",
-   "text": "agent deployed: page-count / model-undercharge - why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 tw sheet wh"
-  },
-  {
-   "at": "20:07",
    "text": "agent deployed: page-count / harness-fidelity - what makes ConvertOne and corpus-convert.py produce different document.xml on 6 "
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "03:43",
    "text": "agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice "
+  },
+  {
+   "at": "04:26",
+   "text": "attempt 15 on page-count:300_prescription_rx -> reverted"
   }
  ],
  "plan": "",

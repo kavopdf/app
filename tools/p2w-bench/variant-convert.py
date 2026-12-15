@@ -7,6 +7,10 @@ CP = "out:libs/aar/classes.jar:libs/aar/assets:libs/bcprov.jar:libs/bcpkix.jar:l
 PDF_DIR = "/scratch/work/p2w/corpus"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/scratch/work/variant/out"
 JAVA = "/scratch/work/.p2w-jdk/jdk/bin/java"
+# THE FLAG IS PART OF THE ARM. An arm that cannot carry its own -D flags is not an arm: the
+# engine reads every construct off System.getProperty, so the props ARE the change and the
+# compiled classes are identical between HEAD and the arm. Added 16 Dec by the fixer run.
+PROPS = [t for t in os.environ.get("P2W_PROPS", "").split() if t.startswith("-D")]
 
 os.makedirs(OUT, exist_ok=True)
 pdfs = sorted(f for f in os.listdir(PDF_DIR) if f.endswith(".pdf"))
@@ -28,7 +32,7 @@ def run_shard(k):
     for f in files:
         os.symlink(os.path.join(PDF_DIR, f), os.path.join(shard, f))
     try:
-        r = subprocess.run([JAVA, "-cp", CP, "ConvertAll", shard, OUT],
+        r = subprocess.run([JAVA] + PROPS + ["-cp", CP, "ConvertAll", shard, OUT],
                            cwd=WORK, capture_output=True, text=True, timeout=270)
         return (k, r.returncode, (r.stdout or "")[-200:] + (r.stderr or "")[-300:])
     except subprocess.TimeoutExpired:
@@ -37,6 +41,20 @@ def run_shard(k):
 with ThreadPoolExecutor(max_workers=N) as ex:
     for res in ex.map(run_shard, range(N)):
         print("shard", res[0], "rc", res[1], res[2][:120].replace("\n", " "), flush=True)
+
+# THE PRODUCT IS NOT THE BINARY'S RAW OUTPUT. corpus-convert.py folds the anchorShape() carrier
+# paragraphs with _merge_carriers() before it keys a file, and this tool did not - so an arm built
+# here differs from the corpus the gate scores on 44 of 244 documents, and a page count measured on
+# it is not the product's page count. Measured 16 Dec: 041122-Account_Opening_Form is 12 Google
+# pages as the pipeline ships it and 14 as raw ConvertAll writes it. Run the same pass.
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("_cc", os.path.join(ROOT, "tools/p2w-bench/corpus-convert.py"))
+_cc = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cc)
+_folded = 0
+for _f in sorted(os.listdir(OUT)):
+    if _f.endswith(".docx"):
+        _folded += _cc._merge_carriers(os.path.join(OUT, _f)) or 0
+print("carriers folded:", _folded, flush=True)
 
 have = len([f for f in os.listdir(OUT) if f.endswith(".docx")])
 print("converted", have, "of", len(pdfs), flush=True)

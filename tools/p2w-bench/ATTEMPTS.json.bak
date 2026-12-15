@@ -2123,7 +2123,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 12,
+  "attempts": 14,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2288,10 +2288,29 @@
     "outcome": "lead",
     "reason": "six byte-level arms on the emitted .docx, each a change built, rendered through Drive and compared against the HEAD control: (1) w:noWrap on all 40 cells -> 2 pages, byte-identical render, Google igno",
     "total": null
+   },
+   {
+    "at": "2026-12-16 03:16",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "row-height hRule=exact on the ordinary table path (the trPr written after the cells are built), four builds. BLANKET: CLIPS content in LibreOffice on 4 of the 9 Google refusals - eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404 - while every page count stays the same. NARROWED (no <w:drawing>/<w:pict>, no w:ind, the page's own cellRTw present and insetTw+textR<=spanTw, rowHeightTw>=rowContentTw): zero characters lost and identical LibreOffice page counts on all 9, all 9 docx changed. GOOGLE, one upload per document through Drive: 041122 12->14, Fillable 12->14, Prakashan 12->19 - WORSE - and the other six still 2. Google refused 9 before and 9 after. A cantSplit row that cannot fit its content in the exact height is PUSHED to the next page by Google instead of clipped. Engine reverted; regress.py --check PASS on the full corpus.",
+    "total": null
+   },
+   {
+    "at": "2026-12-16 04:26",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T23:10Z",
+  "last_attempt": "2026-12-15T22:56Z",
   "last_engine": "88337c44c",
   "outcomes": [
    "reverted",
@@ -2304,9 +2323,10 @@
    "lead",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "six byte-level arms on the emitted .docx, each a change built, rendered through Drive and compared against the HEAD control: (1) w:noWrap on all 40 cells -> 2 pages, byte-identical render, Google ignores noWrap; (2) UHID column 1616->1900 tw -> 2 pages, every line up 10.3 pt, the cell wraps in Google only; (3) w:lineRule auto->exact on the Rx paragraph (w:line=477, a 26 pt run) -> 2 pages, -30.8 pt; (4) all three together -> 1 PAGE, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source, signature 694.3 against the source 699.8 (-5.5) where HEAD put it at 778.9 (+79.1). (5)+(6) two paragraphs holding a single space emit an ~11 pt line in Google and none in LibreOffice, 22 pt of Google-only height. NOT landed: this is proof on the byte, not an engine change; the three writer sites and the full-corpus re-measure are the next run's work. FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c",
+  "reason": "row-height hRule=exact on the ordinary table path, four builds: blanket CLIPS content in LibreOffice on 4 of 9 (eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404); narrowed to no-picture + no-w:ind + page-measured text fits its column + rowHeightTw>=rowContentTw gives zero content loss and identical LibreOffice page counts on all 9, but Google Docs PUSHES a cantSplit row it cannot fit to the next page instead of clipping it - measured through Drive: 041122 12->14, Fillable 12->14, Prakashan 12->19, and none of the nine cleared. Google refused 9 before and 9 after.",
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
@@ -2319,12 +2339,13 @@
    "GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE and every block back on its source y (699.9/711.4/787.9 vs 699.8/711.0/787.0); all 43 wp:anchor drawings stripped -> still 2 pages, signature 775.2 (anchors cost 3.7pt, REFUTED as the cause); trHeight hRule atLeast->exact on both tables -> byte-identical render (778.9, 2 pages), Google ignores hRule, REFUTED. The dose that clears the page is the drift, not a shave.",
    "autoslack guard opened (googleExtraTwSeen > pageBudgetTw -> >0 && result.pages.size()==1). MEASURED through Drive, 9 Google renders: 300_prescription_rx 2->1 and price-list-right-aligned-amounts 2->1 (both CLEARED, and 300's signature moved from y778.9 to y711.0 against the source's 699.8 - a 6x improvement); 041122 12->14, Account_Opening_Form_Fillable 12->14, Prakashan 12->19 (WORSE). Full corpus: the arm changes 20 of 244 docx; 8 of those rise on the LibreOffice share@5 leg (302_radiology 0.00->6.08, 330_cad 7.08->10.83, 374_org_chart 5.47->15.16, gst-invoice 13.32->17.01, 371_experience 0.00->2.56, 352_certificate 6.32->8.21, 342_packing 0.27->0.58, 375_attendance 2.03->2.40). REFUSED by regress.py - a trade, not a fix. The discriminator does not exist in the model: slack/extra/want all overlap between the 2 that clear and the 8 that worsen. Reverted; tree back on 7cef7b3b, gate PASS. FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md",
    "auto-floor units arm: spacing() floored a paragraph's w:line to beforeTw+lineTw but emitted it with lineRule=auto, where the value is a 240ths-of-a-line MULTIPLE, not twips. Fixed to 240*(before+line)/boxTw. MEASURED: 300_prescription_rx emits w:line=191 auto instead of 477 auto; Google still 2 pages (last-page ink bottom 41.8 -> 32.3, so the arm is real but worth ~31 of the 79 pt this page needs). Blast radius 77 of 244 docx. Full share5 on all 77: 36 BETTER (312_affidavit 64.13->1.99, delivery-challan 43.86->24.57, purchase-order 18.44->1.91, marksheet 24.33->8.89, 53_single_space 13.10->0.00), 14 WORSE (46_chart_coloured_labels_body_text 7.30->57.66, 350_question_paper 58.96->66.46, 55_sidebar_box 27.54->34.13, 70_magazine_drop_cap 32.69->37.00, journal-2col 45.94->48.13, 382_architecture 9.88->11.82, 374_org_chart 5.47->7.37, 332_bom 10.67->12.08, report-2col 42.37->43.39, price-list-2col 2.66->3.32, 353_admit_card 1.22->1.82, Prakashan 68.53->68.99, eq-mixed-06 70.67->70.86, price-list-right 2.08->2.18). 0 page-count changes in LibreOffice. REFUSED by regress.py - a trade. The units bug is REAL and worth narrowing (the floor's true answer when pitch < one box is the font's own line height, 240 auto, not a tiny multiple), but the naive correction collapses lines where the ratio is extreme. Reverted; tree back on 7cef7b3b, gate PASS. See FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c.",
-   "six byte-level arms on the emitted .docx, each a change built, rendered through Drive and compared against the HEAD control: (1) w:noWrap on all 40 cells -> 2 pages, byte-identical render, Google ignores noWrap; (2) UHID column 1616->1900 tw -> 2 pages, every line up 10.3 pt, the cell wraps in Google only; (3) w:lineRule auto->exact on the Rx paragraph (w:line=477, a 26 pt run) -> 2 pages, -30.8 pt; (4) all three together -> 1 PAGE, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source, signature 694.3 against the source 699.8 (-5.5) where HEAD put it at 778.9 (+79.1). (5)+(6) two paragraphs holding a single space emit an ~11 pt line in Google and none in LibreOffice, 22 pt of Google-only height. NOT landed: this is proof on the byte, not an engine change; the three writer sites and the full-corpus re-measure are the next run's work. FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c"
+   "six byte-level arms on the emitted .docx, each a change built, rendered through Drive and compared against the HEAD control: (1) w:noWrap on all 40 cells -> 2 pages, byte-identical render, Google ignores noWrap; (2) UHID column 1616->1900 tw -> 2 pages, every line up 10.3 pt, the cell wraps in Google only; (3) w:lineRule auto->exact on the Rx paragraph (w:line=477, a 26 pt run) -> 2 pages, -30.8 pt; (4) all three together -> 1 PAGE, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source, signature 694.3 against the source 699.8 (-5.5) where HEAD put it at 778.9 (+79.1). (5)+(6) two paragraphs holding a single space emit an ~11 pt line in Google and none in LibreOffice, 22 pt of Google-only height. NOT landed: this is proof on the byte, not an engine change; the three writer sites and the full-corpus re-measure are the next run's work. FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c",
+   "row-height hRule=exact on the ordinary table path, four builds: blanket CLIPS content in LibreOffice on 4 of 9 (eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404); narrowed to no-picture + no-w:ind + page-measured text fits its column + rowHeightTw>=rowContentTw gives zero content loss and identical LibreOffice page counts on all 9, but Google Docs PUSHES a cantSplit row it cannot fit to the next page instead of clipping it - measured through Drive: 041122 12->14, Fillable 12->14, Prakashan 12->19, and none of the nine cleared. Google refused 9 before and 9 after."
   ],
-  "reset_at": "2026-12-14T23:10Z",
+  "reset_at": "2026-12-15T22:56Z",
   "skipped_at": "14 Dec 12:25",
-  "state": "skipped",
-  "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "why": "re-opened 2026-12-15T22:56Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:320_balance_sheet_statutory": {
   "attempts": 5,

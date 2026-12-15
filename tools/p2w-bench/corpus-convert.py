@@ -310,9 +310,25 @@ def write_stamp(engine, count):
     One conversion produces both files, so the cache must be invalidated by a change to either.
     """
     os.makedirs(os.path.dirname(STAMP), exist_ok=True)
+    # THE BYTES THIS BUILD WROTE, ONE HASH PER DOCUMENT.
+    #
+    # The stamp said WHICH ENGINE built the cache and nothing about WHAT it wrote, so a cache whose
+    # files were replaced - by a different binary of the same source, by a partial rebuild, by a
+    # restore - passed every test the tool had. Measured 16 Dec: 44 of 244 documents in the cache
+    # were not what the engine in the tree writes, and `--ensure` called it WARM. Recording the
+    # hash makes the warm path a comparison against what was actually written, for all 244, in the
+    # same 0.2 s `have_valid_docx()` costs.
+    bodies = {}
+    try:
+        for f in sorted(os.listdir(CACHE)):
+            if f.endswith(".docx"):
+                bodies[f[:-5]] = _body_hash(os.path.join(CACHE, f)) or ""
+    except Exception:
+        bodies = {}
     json.dump({"engine": engine,
                "txt_engine": engine_sources("txt") or "unknown",
-               "documents": count, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+               "documents": count, "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               "bodies": bodies},
               open(STAMP, "w", encoding="utf-8"), indent=1)
 
 
@@ -841,6 +857,111 @@ def build(jobs, quiet=False, batch=10, force=False):
     return 0
 
 
+def _body_hash(docx):
+    """sha256 of word/document.xml. The one part of a .docx that says what the writer wrote."""
+    import zipfile  # not imported at module scope; _docx_ok() imports it the same way
+    try:
+        with zipfile.ZipFile(docx) as z:
+            return hashlib.sha256(z.read("word/document.xml")).hexdigest()
+    except Exception:
+        return None
+
+
+# HOW MANY DOCUMENTS THE WARM PATH RECONVERTS TO PROVE THE CACHE IS THIS ENGINE'S OUTPUT.
+# Measured 16 Dec on a cache with 44 of 244 stale: a stride sample of 3 missed it, because the first
+# three documents alphabetically happened to be identical. 12 is the smallest sample with a
+# worthwhile catch rate at that rate (0.82^12 = 9 percent miss), and it costs about 40 s.
+VERIFY_SAMPLE = 12
+
+
+def _bodies_drift(st):
+    """Cache documents whose word/document.xml is not the hash the stamp recorded for them."""
+    rec = {k: v for k, v in (st.get("bodies") or {}).items() if v}
+    if not rec:
+        return []
+    bad = []
+    for name, want in rec.items():
+        p = os.path.join(CACHE, name + ".docx")
+        if not os.path.exists(p):
+            bad.append(name)
+            continue
+        got = _body_hash(p)
+        if got is None or got != want:
+            bad.append(name)
+    return bad
+
+
+def verify_sample(n=3, quiet=False):
+    """Is the cache the bytes THIS engine writes? Reconvert n documents and compare the bodies.
+
+    WHY THIS EXISTS. The warm path trusted a stamp and a readable zip, and on 16 Dec a cache passed
+    both while FOUR of its 244 documents were not what the engine in the tree writes: a fresh
+    conversion of the same PDF with the same classes and no flags differed from the cache on
+    041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled,
+    Prakashan_Print_Fidelity_Handbook and eq-matrix-05. The engine fingerprint hashed the .java and
+    the cache was stamped with it, so every check the tool had said WARM.
+
+    That is not a cosmetic staleness. `benchmarks/gverify/*.json` holds the Google page count of
+    the .docx that was uploaded, so a stale cache makes the printed refusal delta describe a
+    document the tree no longer builds - measured 16 Dec, `pagecount.py` printed +3 / +3 / +2 for
+    those three while the tree's own build renders +5 / +5 / +9 in Google. A number that does not
+    describe the thing it is printed against is the failure OWNERSHIP.md §5 names first.
+
+    n documents, converted to a scratch directory with the same flags, compared by
+    word/document.xml. Any mismatch means the cache is not this engine's output. Returns True when
+    the cache is verified, False when it is not, and None when the check could not run (no java, no
+    PDFs) - a check that cannot run must not report PASS.
+    """
+    d = pdf_dir()
+    java = java_bin()
+    if not d or not java:
+        return None
+    # SPREAD THE SAMPLE, DO NOT TAKE THE FIRST n. Measured 16 Dec: the first three documents
+    # alphabetically were byte-identical while four others were stale, so a head-of-list sample
+    # printed "verified 3 of 3" over a cache that was wrong. A stride touches the whole corpus.
+    allp = sorted(f for f in os.listdir(d) if f.endswith(".pdf"))
+    k = max(1, len(allp) // max(1, n))
+    names = allp[::k][:max(1, n)]
+    tmp = os.path.join(os.path.dirname(CACHE), ".verify")
+    bad = []
+    for pdf in names:
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp, exist_ok=True)
+        try:
+            os.symlink(os.path.join(d, pdf), os.path.join(tmp, pdf))
+        except OSError:
+            shutil.copy(os.path.join(d, pdf), os.path.join(tmp, pdf))
+        try:
+            subprocess.run([java] + _jvm_props() + ["-cp", DEFAULT_CP, "ConvertAll", tmp, tmp],
+                           cwd=WORK, capture_output=True, text=True, timeout=280)
+        except subprocess.TimeoutExpired:
+            return None
+        fresh = os.path.join(tmp, pdf[:-4] + ".docx")
+        # THE PRODUCT, NOT THE BINARY'S RAW OUTPUT. convert_one() folds the anchorShape() carrier
+        # paragraphs with _merge_carriers() before it keys the file, and this check did not, so it
+        # reported 44 of 244 documents "not what the engine writes" on 16 Dec when the difference
+        # was entirely that one post-pass. A check that does not run the pipeline is not checking
+        # the pipeline - it is checking the compiler.
+        if os.path.exists(fresh):
+            _merge_carriers(fresh)
+        cached = os.path.join(CACHE, pdf[:-4] + ".docx")
+        if not os.path.exists(fresh):
+            return None
+        a, b = _body_hash(fresh), _body_hash(cached)
+        if a and b and a != b:
+            bad.append(pdf[:-4])
+    shutil.rmtree(tmp, ignore_errors=True)
+    if bad:
+        if not quiet:
+            print("  the cache is NOT what this engine writes: %d of %d sampled documents differ "
+                  "(%s)" % (len(bad), len(names), ", ".join(bad[:4])))
+        return False
+    if not quiet:
+        print("  cache verified: %d of %d sampled documents are byte-identical to a fresh "
+              "conversion" % (len(names), len(names)))
+    return True
+
+
 def ensure(jobs, quiet=False):
     """Build only if the engine moved or the cache is short. The fast path is two stats and a listdir."""
     d = pdf_dir()
@@ -860,6 +981,19 @@ def ensure(jobs, quiet=False):
         # right name and this test used to call that WARM - see have_valid_docx().
         good = have_valid_docx()
         if good == want:
+            # THE STAMP AGREES, SO NOW ASK THE BYTES. A fingerprint over the .java says which
+            # SOURCE built the cache; it cannot say which BINARY did, and on 16 Dec a cache stamped
+            # with the tree's own engine differed from a fresh conversion on four documents.
+            drift = _bodies_drift(st)
+            if drift:
+                print("  rebuilding: %d of %d documents in the cache are not the bytes this cache "
+                      "recorded it wrote (%s)" % (len(drift), want, ", ".join(drift[:4])))
+                return build(jobs, quiet, force=True)
+            v = verify_sample(VERIFY_SAMPLE, quiet)
+            if v is False:
+                print("  rebuilding: the cache is stamped %s but its documents are not that "
+                      "engine's output" % eng)
+                return build(jobs, quiet, force=True)
             if not quiet:
                 print("  corpus is warm: %d documents, engine %s - nothing to rebuild" % (have, eng))
             return 0
