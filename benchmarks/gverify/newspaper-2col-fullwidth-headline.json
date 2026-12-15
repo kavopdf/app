@@ -1,329 +1,278 @@
 {
- "at": "2026-12-12T07:22:20",
- "engine": "1f222952ba07cfbe",
- "export": null,
  "name": "newspaper-2col-fullwidth-headline",
- "pages": 2,
- "render": "google",
- "restamp_at": "2026-12-15T00:13Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between d7195d02345f1a1a and 1f222952ba07cfbe, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "d7195d02345f1a1a",
- "status": "page_count_refused",
- "superseded": {
-  "checks": {
-   "01_page_count": {
-    "ok": false,
-    "render": 2,
-    "source": 1
-   },
-   "04_chars_missing": {
-    "ok": false,
-    "render": 86,
-    "source": 0
-   },
-   "05_chars_extra": {
-    "ok": false,
-    "render": 4,
-    "source": 0
-   },
-   "08_image_count": {
-    "ok": true,
-    "render": 6,
-    "source": 1
-   },
-   "10_font_sizes": {
-    "ok": true,
-    "render": 6,
-    "source": 6
-   },
-   "13_text_colours": {
-    "ok": true,
-    "render": 4,
-    "source": 4
-   },
-   "14_filled_shapes": {
-    "ok": true,
-    "render": 1003120,
-    "source": 0
-   },
-   "17_matched_runs": {
-    "ok": false,
-    "render": 10,
-    "source": 62
-   },
-   "18_displacement": {
-    "detail": {
-     "bad_pages": [
-      0
-     ],
-     "med_dx": -0.3,
-     "med_dy": 31.2,
-     "n_out": 6,
-     "out_runs": [
-      {
-       "abs_pt": 106.85,
-       "dy": 106.85,
-       "size": 7.4,
-       "text": "By ANANYA IYER and ROHIT DESHPANDE   \u00b7  "
-      },
-      {
-       "abs_pt": 106.78,
-       "dy": 106.78,
-       "size": 9.6,
-       "text": "Final alignment approved after seven yea"
-      },
-      {
-       "abs_pt": 81.94,
-       "dy": 81.94,
-       "size": 23.0,
-       "text": "hurdle, work to begin before monsoon"
-      },
-      {
-       "abs_pt": 55.34,
-       "dy": 55.34,
-       "size": 23.0,
-       "text": "Metro eastern corridor clears its last"
-      },
-      {
-       "abs_pt": 54.39,
-       "dy": 54.39,
-       "size": 7.4,
-       "text": "CIVIC INFRASTRUCTURE"
-      },
-      {
-       "abs_pt": 7.93,
-       "dy": 7.93,
-       "size": 31.0,
-       "text": "THE MORNING LEDGER"
-      }
-     ],
-     "pages": [
-      {
-       "budget": 2,
-       "every_run_out": false,
-       "n_out": 6,
-       "page": 1,
-       "runs": 10,
-       "worst_over_tolerance": 41.25,
-       "worst_pt": 106.85
-      }
-     ],
-     "runs_matched": 10,
-     "worst_dy": 106.8
-    },
-    "ok": false,
-    "render": 1,
-    "source": 0
-   },
-   "23_line_pitch": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "25_invisible_text": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "26_text_overlap": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "27_text_off_page": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "28_clipped_at_edge": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "31_pages_lost_their_text": {
-    "ok": true,
-    "render": 0,
-    "source": 1
-   },
-   "32_stroke_lines": {
-    "ok": false,
-    "render": 4,
-    "source": 4
-   },
-   "34a_span_size_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "34b_span_colour_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "34c_span_weight_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "35_rotation": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "36_underline_rules": {
-    "ok": true,
-    "render": 2,
-    "source": 0
-   },
-   "37_super_subscript": {
-    "ok": true,
-    "render": 0,
-    "source": [
-     0,
-     0
-    ]
-   },
-   "38_list_markers": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "39_image_position": {
-    "ok": false,
-    "render": 0,
-    "source": 1
-   },
-   "40_link_targets": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "42_justification_edges": {
-    "ok": true,
-    "render": 3,
-    "source": 0
-   },
-   "43_within_10pt_x": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "44_header_footer": {
-    "ok": true,
-    "render": 5,
-    "source": 5
-   },
-   "45_char_accuracy": {
-    "ok": true,
-    "render": 97,
-    "source": 100
-   },
-   "46_text_crossing_rule": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "47_margins": {
-    "ok": true,
-    "render": 0,
-    "source": 0.1
-   },
-   "48_image_area": {
-    "ok": true,
-    "render": 90965,
-    "source": 84820
-   },
-   "49_page_size": {
-    "ok": true,
-    "render": 1,
-    "source": 1
-   },
-   "50_annotation_text": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "51_field_values": {
-    "detail": {
-     "empty": 0,
-     "state": "none",
-     "unreadable": 0,
-     "widgets": 0
-    },
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "52_outline": {
-    "detail": "source has no outline; render adds 3 entries (not scored)",
-    "ok": true,
-    "render": 3,
-    "source": 0
-   },
-   "53_embedded_faces": {
-    "ok": true,
-    "render": 2,
-    "source": 2
-   },
-   "54_image_dpi": {
-    "ok": true,
-    "render": 195,
-    "source": 195
-   },
-   "55_orientation_mix": {
-    "ok": false,
-    "render": [
-     0,
-     2
-    ],
-    "source": [
-     0,
-     1
-    ]
-   },
-   "59_shape_anchor": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "60_text_column_right_edge": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "61_blank_not_filled": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   }
-  },
-  "detail": {
-   "47_margins": {
-    "indent_bad": [],
-    "margin_bad": [],
-    "worst_median_pt": 0.1,
-    "worst_unregistered": 0
-   }
-  },
-  "document": "newspaper-2col-fullwidth-headline",
-  "engine": "30b5fab92ee3657c",
-  "failed": [
-   "01_page_count",
-   "04_chars_missing",
-   "05_chars_extra",
-   "17_matched_runs",
-   "18_displacement",
-   "32_stroke_lines",
-   "39_image_position",
-   "55_orientation_mix"
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T02:49:54",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "45_char_accuracy"
+ ],
+ "displacement": {
+  "med_dy": -44.6,
+  "worst_dy": 106.8,
+  "med_dx": -0.3,
+  "bad_pages": [
+   0
   ],
-  "ok": false,
-  "passed": 34,
-  "render": "/scratch/work/head/grenders/newspaper-2col-fullwidth-headline.pdf",
-  "render_file": "/scratch/work/head/grenders/newspaper-2col-fullwidth-headline.pdf",
-  "source": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "source_file": "/scratch/work/p2w/corpus/newspaper-2col-fullwidth-headline.pdf",
-  "total": 42
+  "runs_matched": 61,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 61,
+    "n_out": 57,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 106.85,
+    "worst_over_tolerance": 41.25
+   }
+  ],
+  "n_out": 57,
+  "out_runs": [
+   {
+    "abs_pt": 106.85,
+    "dy": 106.85,
+    "size": 7.4,
+    "text": "By ANANYA IYER and ROHIT DESHPANDE   \u00b7  "
+   },
+   {
+    "abs_pt": 106.78,
+    "dy": 106.78,
+    "size": 9.6,
+    "text": "Final alignment approved after seven yea"
+   },
+   {
+    "abs_pt": 81.94,
+    "dy": 81.94,
+    "size": 23.0,
+    "text": "hurdle, work to begin before monsoon"
+   },
+   {
+    "abs_pt": 55.34,
+    "dy": 55.34,
+    "size": 23.0,
+    "text": "Metro eastern corridor clears its last"
+   },
+   {
+    "abs_pt": 54.39,
+    "dy": 54.39,
+    "size": 7.4,
+    "text": "CIVIC INFRASTRUCTURE"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "deployed on the western line, which shou"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "an estimated 340 crore. The revised proj"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "8,760 crore."
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "Funding will come from a mix of state bu"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "to the transit oriented development plan"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "commercial floor space has been sanction"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "month, with a completion window of 42 mo"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "willing to answer on record."
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "A separate proposal to extend the corrid"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "kilometres towards the ring road has bee"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "ridership study. Officials said the exte"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "would be notified in the interim."
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "underground section will use a tunnel bo"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "first year of operation is the question "
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "from the National Bank for Infrastructur"
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "expects to float the first civil tender "
+   },
+   {
+    "abs_pt": 44.62,
+    "dy": -44.62,
+    "size": 9.0,
+    "text": "only after the base corridor has run for"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "it passes beneath the heritage precinct."
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "central interchange. Whether that number"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "be a service road, but nobody has shown "
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "and objections will be accepted until th"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "by land acquisition disputes at two inte"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "Residents of the affected wards have bro"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "clearance, though traders along the mark"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "construction window will hit footfall. \u201c"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "shopkeeper near the old bus depot. The c"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "rehabilitation package for 214 stalls, o"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "surveyed."
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "The corridor is being built on an elevat"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "kilometres and underground for the remai"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "The corporation has also been asked to s"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "management plan for the construction per"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "on the market road and the temporary rel"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "A public consultation is scheduled for t"
+   },
+   {
+    "abs_pt": 44.61,
+    "dy": -44.61,
+    "size": 9.0,
+    "text": "cannot begin until the plan is notified."
+   }
+  ]
  },
- "want": 1
+ "engine": "877bcc93804498a0",
+ "checks": "410325-1797301433"
 }
