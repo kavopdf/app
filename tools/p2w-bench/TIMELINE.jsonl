@@ -22809,3 +22809,4 @@
 {"t": 1797377596.747095, "ist": "05:03:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797377600.0635846, "ist": "05:03:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797377604.439516, "ist": "05:03:24", "ev": "beat", "d": "stage A: google 9 refused, finding the 9 page-count docs"}
+{"t": 1797377642.8378212, "ist": "05:04:02", "ev": "beat", "d": "corpus-slice: 10 of 71 converted"}
