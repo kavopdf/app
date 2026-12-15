@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-15T09:15:24",
- "engine": "140c368bd+e294214595",
+ "ran_at": "2026-12-15T13:13:48",
+ "engine": "21aa6c2e2+14b559bb03",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -23,37 +23,20 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [],
+  "improvements": [
+   {
+    "document": "legal-indian-court-03",
+    "was": 94.04,
+    "now": 71.5,
+    "delta": -22.54
+   }
+  ],
   "within_noise": [
    {
-    "document": "marksheet-subject-left-marks-right",
-    "was": 30.59,
-    "now": 24.33,
-    "delta": -6.26
-   },
-   {
-    "document": "302_radiology_report",
-    "was": 1.75,
-    "now": 0.0,
-    "delta": -1.75
-   },
-   {
-    "document": "362_price_list_dense",
-    "was": 0.97,
-    "now": 0.07,
-    "delta": -0.9
-   },
-   {
-    "document": "itr-computation-with-slab-table",
-    "was": 80.81,
-    "now": 80.12,
-    "delta": -0.69
-   },
-   {
-    "document": "payslip-label-left-amount-right",
-    "was": 8.74,
-    "now": 9.27,
-    "delta": 0.53
+    "document": "script-tamil-01",
+    "was": 75.64,
+    "now": 71.03,
+    "delta": -4.61
    }
   ],
   "noise_floor": 6.8,
@@ -64,6 +47,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine 574f5e4b1eddaf85 == tree 574f5e4b1eddaf85"
+  "corpus stamp engine cfc62ded2403cb34 == tree cfc62ded2403cb34"
  ]
 }

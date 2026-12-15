@@ -1,15 +1,15 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 9606a07fb beacon: fixer beat at 15:30
-date:   2026-12-15T10:00Z
+commit: 99c246e1b beacon: fixer beat at 18:42
+date:   2026-12-15T13:12Z
 
-  engine fingerprint : 66afea8f7e110421
+  engine fingerprint : a3a6379ab6cc8721
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 574f5e4b1eddaf85, the tree is 7a5437217998f166
+  ENGINE CHANGED (docx): table measured on 574f5e4b1eddaf85, the tree is cfc62ded2403cb34
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 1f222952ba07cfbe, the tree is 7a5437217998f166 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 1f222952ba07cfbe, the tree is cfc62ded2403cb34 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
   google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.1 h older than the newest .java)
+               (244 rows on other engines or with no stamp; the newest is 1.5 h older than the newest .java)
                A PASS here covers the LibreOffice leg only. Collect the Google
                results into benchmarks/gverify/ and re-run before believing it.
   lo-leg     : BLIND - no LibreOffice result carries the engine in the tree

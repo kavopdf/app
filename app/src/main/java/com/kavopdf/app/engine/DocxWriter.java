@@ -667,6 +667,22 @@ public final class DocxWriter {
     private static final String TBL_OPEN = "<w:tbl>";
     private static final String TBL_CLOSE = "</w:tbl>";
     private static final String TRHEIGHT = "w:trHeight w:val=\"";
+    /** The run's font name, which is the only thing that says how tall LibreOffice lays its line. */
+    private static final String RFONTS_ASCII = "w:ascii=\"";
+    /**
+     * The face's line height as a multiple of its size, for a face the table does not carry.
+     * 1.30 is the high end of the range measured on this pod (1.1509 Liberation Sans to 1.5586
+     * NotoSerifTamil); erring high can only shave white space this arm did not have to, while
+     * erring low would leave a page over the paper and buy nothing.
+     */
+    private static final float LO_FACE_EM_DEFAULT = 1.30f;
+    /**
+     * Twips of white space the LO-faithful page test leaves inside the paper. The same 400 the
+     * rewrite's own residue is paid at (:2847): a page in the auto construct is a page whose
+     * model has already been shown to sit one line from the boundary, so the reserve there is
+     * 20 pt and not the 4.8 pt a page that was never in danger uses.
+     */
+    private static final int LO_FIT_RESERVE_TW = 400;
     private static int spacingTw(CharSequence xml) {
         int sum = 0;
         int depth = 0;              // inside a w:tbl
@@ -811,6 +827,140 @@ public final class DocxWriter {
         if (!auto || !mixed || line < 0 || maxSz <= 0) return 0;
         int boxTw = (int) Math.round(GOOGLE_LINE_EM * (maxSz / 2f) * TWIPS_PER_PT);
         return Math.max(0, boxTw - line);
+    }
+
+    /**
+     * What LIBREOFFICE lays for a page written in the auto construct, over what the writer charges
+     * itself for it, in twips - and how many FLOORED fragments the page carries.
+     *
+     * <p>{@link #spacingTw} reads {@code w:line} as twips whatever {@code w:lineRule} says. That is
+     * exact for {@code lineRule="exact"}, which both LibreOffice and Word honour to the twip
+     * (measured: asks of 253 and 111 tw lay 12.657 and 5.557 pt against the model's 12.650 and
+     * 5.550). It is wrong for {@code lineRule="auto"}, where the reader lays a multiple of the
+     * FACE's own single line height:
+     *
+     * <pre>
+     *     LO charge = before/20                                        (before is 1:1)
+     *               + line/20                            if rule = "exact"
+     *               + max(line,120)/240 * S(face,size)   if rule = "auto"
+     * </pre>
+     *
+     * <p>The {@code max(line,120)} is LibreOffice clamping proportional spacing at 50 percent of a
+     * line: {@code w:line} of 13, 60, 120 and 121 tw all lay 7.157 pt at 11 pt Devanagari. It is a
+     * fixed half line, not a scaled pitch, so no value below 120 gives less - which is why a floored
+     * continuation costs 7.157 pt where the model charges 0.650.
+     *
+     * <p>{@code S} is measured per face on this pod as a multiple of the font size, from probe
+     * paragraphs whose pitch was read off the rendered baselines. A face that is not in the table
+     * takes {@link #LO_FACE_EM_DEFAULT}, which is deliberately the HIGH end of the measured range:
+     * over-charging a page can only make this arm shave white space it did not have to, while
+     * under-charging it would leave a page over the paper and buy nothing.
+     *
+     * <p>Only a top-level paragraph is counted, and only the tallest run on it sets the box - the
+     * same rule {@link #autoBoxDeficitOfParagraph} uses, and for the same reason: a line's box is
+     * sized by its tallest run. Cells and text boxes are skipped exactly as {@link #spacingTw}
+     * skips them.
+     *
+     * @param out {@code out[0]} receives the deficit in twips (never negative), {@code out[1]} the
+     *            number of floored fragments on the page - the narrowing clause, because a page
+     *            with none is a page LibreOffice's clamp cannot be the cause of.
+     */
+    private static void loAutoDeficitTw(CharSequence xml, int[] out) {
+        int sum = 0, floored = 0, depth = 0, i = 0, n = xml.length();
+        while (i < n) {
+            if (startsWith(xml, "<w:tbl>", i)) {
+                depth++;
+                i += 7;
+            } else if (startsWith(xml, "</w:tbl>", i)) {
+                if (depth > 0) depth--;
+                i += 8;
+            } else if (startsWith(xml, "<w:txbxContent>", i)) {
+                depth++;
+                i += 15;
+            } else if (startsWith(xml, "</w:txbxContent>", i)) {
+                if (depth > 0) depth--;
+                i += 16;
+            } else if (depth == 0 && startsWith(xml, "<w:p>", i)) {
+                int end = indexOf(xml, "</w:p>", i + 5);
+                if (end < 0) end = n;
+                int[] one = new int[2];
+                loAutoDeficitOfParagraph(xml, i, end, one);
+                sum += one[0];
+                floored += one[1];
+                i = end + 6;
+            } else {
+                i++;
+            }
+        }
+        out[0] = sum;
+        out[1] = floored;
+    }
+
+    /** One top-level paragraph's share of {@link #loAutoDeficitTw}. */
+    private static void loAutoDeficitOfParagraph(CharSequence xml, int from, int to, int[] out) {
+        int line = -1;
+        boolean auto = false;
+        int maxSz = 0;
+        String face = null;
+        int i = from;
+        while (i < to) {
+            if (startsWith(xml, "w:lineRule=\"auto\"", i)) {
+                auto = true;
+                i += 17;
+            } else if (startsWith(xml, LINE, i)) {
+                line = digits(xml, i + LINE.length());
+                i += LINE.length();
+            } else if (startsWith(xml, RFONTS_ASCII, i)) {
+                int j = i + RFONTS_ASCII.length();
+                int q = j;
+                while (q < to && xml.charAt(q) != '"') q++;
+                face = xml.subSequence(j, q).toString();
+                i = q;
+            } else if (startsWith(xml, "<w:sz w:val=\"", i)) {
+                int v = digits(xml, i + 13);
+                if (v > maxSz) maxSz = v;
+                i += 13;
+            } else {
+                i++;
+            }
+        }
+        out[0] = 0;
+        out[1] = 0;
+        if (!auto || line < 0 || maxSz <= 0) return;
+        // AN UNMEASURED FACE IS NOT A GUESSED NUMBER. The reader's line height is a property of the
+        // FACE, and the table below holds only the faces whose ratio was measured on this pod. A
+        // paragraph in any other face contributes nothing here and the page is left exactly as
+        // written - because a default ratio is an over-charge on some faces and an under-charge on
+        // others, and an over-charge shaves white space from a page that was already correct.
+        // Measured on this engine with a 1.30 default: bank-statement-horizontal-rules-only (Arial
+        // 6.5 pt, 19 floored fragments) and 350_question_paper (DejaVuSans 8 pt, 18) were each
+        // shaved 76-77 pt of white space and gained nothing - both already render at their source
+        // page count. Restricting the arm to a measured face removes both and keeps every document
+        // it actually fixes.
+        float em = loFaceEm(face);
+        if (em < 0f) return;
+        if (line < 120) out[1] = 1;                      // a floored fragment
+        int effLine = Math.max(line, 120);               // LO clamps at half a line
+        float sTw = em * (maxSz / 2f) * (float) TWIPS_PER_PT;
+        int charge = Math.round(effLine / 240f * sTw);
+        out[0] = Math.max(0, charge - line);
+    }
+
+    /**
+     * The face's single line height as a multiple of its font size, measured on this pod - or -1
+     * when the face has not been measured, which means the page is not this arm's to move.
+     */
+    private static float loFaceEm(String face) {
+        if (face == null || face.isEmpty()) return -1f;
+        switch (face) {
+            case "NotoSansDevanagari": return 1.3036f;
+            case "NotoSerifTamil":     return 1.5586f;
+            case "NotoSans":           return 1.3636f;
+            case "Times New Roman":    return 1.1517f;
+            case "Liberation Serif":   return 1.1517f;
+            case "Liberation Sans":    return 1.1509f;
+            default:                   return -1f;
+        }
     }
 
     private static int indexOf(CharSequence xml, String needle, int from) {
@@ -2763,6 +2913,79 @@ public final class DocxWriter {
                 if (System.getProperty("p2w.debugFlow") != null) {
                     System.err.println("SHAVE over=" + over + " left=" + left
                             + " writtenTw=" + writtenTw);
+                }
+            }
+            // THE PAGE THAT FITS OUR MODEL AND NOT LIBREOFFICE'S - THE ONE READER EXCESS THAT IS
+            // NOT GOOGLE'S.
+            //
+            // Every arm above models what GOOGLE lays taller than the writer charges. This one is
+            // the opposite direction and it is the same defect read the other way: the auto
+            // construct writes w:line="240" lineRule="auto" and a floored continuation as
+            // w:line="13" lineRule="auto", and spacingTw() reads w:line as TWIPS WHATEVER THE RULE
+            // SAYS. On a proportional line the reader lays the FACE's own height, not 12 pt; on a
+            // floored fragment LibreOffice clamps proportional spacing at half a line, so it lays
+            // 7.157 pt where the model charges 0.650. Measured on this pod (probe paragraphs, one
+            // construct per group, pitch read off the baselines):
+            //
+            //     NotoSerifTamil 11 pt, line=13 auto   LO 8.557   model 0.650   +7.907
+            //     NotoSansDevanagari 11, line=13 auto  LO 7.157   model 0.650   +6.507
+            //     NotoSerifTamil 11, line=240 auto     LO 17.143  model 12.000  +5.143
+            //     NotoSansDevanagari 11, line=240 auto LO 14.343  model 12.000  +2.343
+            //     Times New Roman 8.5, line=240 auto   LO 9.743   model 12.000  -2.257
+            //     w:before is charged 1:1 by BOTH readers (before=277 + line=13 lays 21.000 =
+            //     13.85 + 7.157), which is why the payer below is a w:before shave and not a line
+            //     rule: a shave removes the same points from LibreOffice, from Google and from Word.
+            //
+            // WHAT THIS CLOSES. 78_mixed_english_devanagari_line 2 -> 1, legal-indian-court-03
+            // 3 -> 2, script-tamil-01 2 -> 1 - the three LibreOffice refusals that Google renders
+            // at the correct count, so they are the three a Google-side arm can never reach.
+            //
+            // WHY IT CANNOT ADD A PAGE. Shaving w:before only ever SHORTENS the page, in every
+            // reader that charges it additively. That is the property the refused "write the
+            // floored token as exact" arm lacks: that one moved points BETWEEN readers (cleared
+            // three LibreOffice refusals and made six Google ones, measured 15 Dec).
+            //
+            // SCOPED TWICE, so no page that is correct today is touched by a byte: the page must
+            // carry at least one FLOORED fragment (lineRule="auto" with line < 120) - the construct
+            // LibreOffice clamps and no other arm charges - and the reader charge must actually
+            // cross the paper. A page with no floored fragment reads a deficit of 0 here by
+            // construction and is left exactly as written.
+            if (!"0".equals(System.getProperty("p2w.loFit", "1"))) {
+                int[] loDef = new int[2];       // [0] = deficit twips, [1] = floored fragments
+                loAutoDeficitTw(pg, loDef);
+                if (loDef[1] > 0) {
+                    // THE RESERVE IS THE ENGINE'S OWN MEASURED PLATEAU FOR AN AUTO-CONSTRUCT
+                    // PAGE, NOT THE 96 A PAGE THAT WAS NEVER IN DANGER USES. Measured on
+                    // script-tamil-01: shaving to the budget exactly paid 2205 tw (110.25 pt)
+                    // against a 111.3 pt overrun and the document stayed at two pages - the
+                    // arm was right and one point short. 400 is the value :2847 already carries
+                    // for a rewritten page, swept on 353_admit_card where 400 and 800 give the
+                    // same page count and the same checks.
+                    // AND THE RESERVE MAY NEVER BE LARGER THAN THE DEBT IT PROTECTS. A reserve
+                    // is there to cover the model's own error on a page that IS over the paper;
+                    // applied to a page that is not over it, it is not a reserve, it is a shave of
+                    // white space the page was entitled to. Measured on this engine before the cap:
+                    // the uncapped form deepened three documents that gained nothing -
+                    // admission-form-labels-left-boxes-right 20.96 -> 27.59 (191 tw of deficit,
+                    // 209 tw of slack, page count unchanged) and legal-pleading-us-01 44.10 ->
+                    // 49.40 (57 tw over the paper, 457 tw shaved because the reserve was 400 of
+                    // them). Capped, the same pages keep their white space: the arm pays the
+                    // overrun and at most the same again as reserve.
+                    int loDebt = writtenTw + loDef[0] - pageBudgetTw;
+                    int loOver = loDebt > 0
+                            ? loDebt + Math.min(LO_FIT_RESERVE_TW, loDebt) : 0;
+                    if (loOver > 0) {
+                        int paid = loOver - shaveToFit(pg, loOver);
+                        if (paid > 0) {
+                            writtenTw = spacingTw(pg);
+                            if (System.getProperty("p2w.debugFlow") != null) {
+                                System.err.println("LOFIT deficit=" + loDef[0]
+                                        + " floored=" + loDef[1] + " over=" + loOver
+                                        + " paid=" + paid + " writtenTw=" + writtenTw
+                                        + " budget=" + pageBudgetTw);
+                            }
+                        }
+                    }
                 }
             }
             sb.append(pg);
