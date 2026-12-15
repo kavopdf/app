@@ -7,8 +7,8 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Which engine each half was measured on
 
-    measured on        : 574f5e4b1eddaf85
-    tree now           : 574f5e4b1eddaf85
+    measured on        : cfc62ded2403cb34
+    tree now           : cfc62ded2403cb34
     Google on the tree engine      : 235 of 235 pairs
     LibreOffice on the tree engine : 235 of 235 pairs
 
@@ -18,15 +18,15 @@ Same source PDF, same instrument. Only the renderer differs.
 |---|---:|---:|---|
 | `18_displacement` | 131 | 209 | **Google** |
 | `04_chars_missing` | 6 | 55 | **Google** |
-| `23_line_pitch` | 15 | 60 | **Google** |
+| `23_line_pitch` | 14 | 60 | **Google** |
 | `45_char_accuracy` | 1 | 40 | **Google** |
-| `17_matched_runs` | 12 | 46 | **Google** |
+| `17_matched_runs` | 11 | 46 | **Google** |
 | `13_text_colours` | 9 | 41 | **Google** |
-| `59_shape_anchor` | 48 | 73 | **Google** |
+| `59_shape_anchor` | 47 | 73 | **Google** |
 | `60_text_column_right_edge` | 25 | 50 | **Google** |
 | `44_header_footer` | 9 | 27 | **Google** |
 | `25_invisible_text` | 4 | 13 | **Google** |
-| `47_margins` | 29 | 37 | **Google** |
+| `47_margins` | 29 | 36 | **Google** |
 | `10_font_sizes` | 1 | 7 | **Google** |
 | `43_within_10pt_x` | 17 | 22 | **Google** |
 | `05_chars_extra` | 14 | 16 | **Google** |
@@ -50,12 +50,11 @@ Same source PDF, same instrument. Only the renderer differs.
 | `64_table_span_across` | 1 | 1 | same |
 | `65_table_span_down` | 1 | 1 | same |
 | `36_underline_rules` | 4 | 3 | LibreOffice |
-| `32_stroke_lines` | 1 | 0 | LibreOffice |
-| `27_text_off_page` | 3 | 1 | LibreOffice |
+| `27_text_off_page` | 2 | 1 | LibreOffice |
+| `01_page_count` | 1 | 0 | LibreOffice |
+| `55_orientation_mix` | 1 | 0 | LibreOffice |
 | `42_justification_edges` | 3 | 1 | LibreOffice |
 | `34a_span_size_match` | 2 | 0 | LibreOffice |
-| `01_page_count` | 3 | 0 | LibreOffice |
-| `55_orientation_mix` | 3 | 0 | LibreOffice |
 | `14_filled_shapes` | 4 | 0 | LibreOffice |
 
 ## Constructs LibreOffice honours and Google does not
@@ -67,8 +66,7 @@ Same source PDF, same instrument. Only the renderer differs.
 ## Constructs Google honours and LibreOffice does not
 
 * `14_filled_shapes` - 4 documents
-* `01_page_count` - 3 documents
-* `55_orientation_mix` - 3 documents
 * `34a_span_size_match` - 2 documents
-* `32_stroke_lines` - 1 documents
+* `01_page_count` - 1 documents
+* `55_orientation_mix` - 1 documents
 
