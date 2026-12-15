@@ -1,29 +1,26 @@
 {
- "at": "2026-12-15T09:20:36",
- "checks": "410325-1797319651",
- "engine": "574f5e4b1eddaf85",
- "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
+ "name": "Prakashan_Print_Fidelity_Handbook",
+ "status": "page_count_refused",
+ "pages": 12,
+ "want": 10,
+ "at": "2026-12-15T14:57:08",
  "extra_pages": [
   {
+   "page": 11,
+   "words": 170,
    "chars": 852,
    "drawings": 27,
-   "images": 19,
-   "page": 11,
-   "words": 170
+   "images": 19
   },
   {
+   "page": 12,
+   "words": 0,
    "chars": 0,
    "drawings": 1,
-   "images": 22,
-   "page": 12,
-   "words": 0
+   "images": 22
   }
  ],
- "name": "Prakashan_Print_Fidelity_Handbook",
- "pages": 19,
- "pages_measured_at": "2026-12-15",
- "pages_measured_by": "gpage.py --tag p2w-relay15dec-a3 --suffix a3z --stems 041122-Account_Opening_Form,Account_Opening_Form_Fillable_filled,Prakashan_Print_Fidelity_Handbook --json (rendered 3x: suffixes a3x, a3y, a3z, all 14/14/19; engine 574f5e4b1eddaf85)",
- "pages_previous": 12,
- "status": "page_count_refused",
- "want": 10
+ "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
+ "engine": "cfc62ded2403cb34",
+ "checks": "410325-1797346253"
 }
