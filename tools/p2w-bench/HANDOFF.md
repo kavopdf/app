@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pagesurplus-01 | page-count | surplus | what the surplus sheet carries for every refused document | 03:42 | 04:47 | running |  |
-| page-01 | page-count-arms-triage:A - separate the 52 page-count arms that were MEASURED from the ones only ARGUED, across both findings directories, and rank the 8 untried ones with line numbers verified in the tree: returned FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-VS-THE-15-google-refusals.md |  |  | 04:48 |  | running |  |
 | per--01 | per-page-audit-15:A - audit the 15 Google refusals page by page, model height vs LibreOffice ink vs source ink, and name where the model and the renderer disagree: 41 pages, 20 disagree by more than one line box, only ONE page of the 41 is actually over the paper in LO (401_trifold_brochure p1, over by 1 twip); returned FINDINGS/16DEC-PER-PAGE-AUDIT-OF-THE-15-GOOGLE-REFUSALS-41-PAGES-MEASURED-agent.md |  |  | 04:58 |  | running |  |
 | measA-01 | measure | A | the 15 Google page-count refusals: engine's judged height vs Google's  | 06:52 | 06:20 | running |  |
 | measB-01 | measure | B | the 6 LibreOffice refusals: which construct places each surplus page,  | 06:52 | 06:30 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | pagedo-not-rebuild register-01 | page-count | do-not-rebuild register | register of 20 page-count arms already built and refused with their Li | 03:43 | 03:30 | running |  |
 | pageA-03 | page-count | A | where Google's own export gains the height on 300_prescription_rx and  | 04:42 | 04:32 | running |  |
 | pageA-04 | page-count | A | same accounting for price-list-right-aligned-amounts, 330_cad_drawing_ | 04:42 | 04:44 | running |  |
+| pageA-05 | page-count | A | measure the 8 top-margin probe assets in release probe-top-16dec-relay | 05:24 | 06:00 | running |  |
+| pageA-06 | page-count | A | adversarial verification of 621168d65 - refuted 2 of 3 claims: only 7  | 05:24 | 06:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:43` attempt 6 on page-count:price-list-right-aligned-amounts -> lead
-- `00:43` attempt 7 on page-count:script-devanagari-heavy-08 -> lead
 - `00:45` agent deployed: 00_page_count / A - what is the last flow block on each surplus page of the six single-sheet Google 
 - `00:45` agent deployed: 00_page_count / B - forecast on all 244 which w:before gaps cross the sheet bottom and what the clam
 - `00:45` agent landed: 00_page_count / A -> FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `04:40` attempt 7 on page-count:330_cad_drawing_sheet -> reverted
 - `04:42` agent deployed: page-count / A - where Google's own export gains the height on 300_prescription_rx and script-dev
 - `04:42` agent deployed: page-count / A - same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr
+- `05:24` agent deployed: page-count / A - measure the 8 top-margin probe assets in release probe-top-16dec-relay through g
+- `05:24` agent deployed: page-count / A - adversarial verification of 621168d65 - refuted 2 of 3 claims: only 7 of 9 carry
 
 ## Where the rest of the state lives
 

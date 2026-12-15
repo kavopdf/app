@@ -1,6 +1,7 @@
 # THE GOOGLE-DEBT GAP CLAMP: BUILT, MEASURED, AND IT CANNOT REACH A PAGE THE PAGE TEST REWRITES
 
-**16 Dec 2026, fixer slot. Stage A. Google refused 9, LibreOffice refused 0, both read live off
+**16 Dec 2026, fixer slot. Stage A. **READ §7 FIRST: an adversarial check in the same run refutes two
+claims in §3 - see the CORRECTION at the end.** Google refused 9, LibreOffice refused 0, both read live off
 `gverify.py --report` on engine `7cef7b3b4a2da27c`, 244 of 244 measured on the engine in the tree.**
 
 This run built the arm
@@ -138,3 +139,44 @@ the writer can write the smaller margin without moving ink, which is why it was 
 * Google refused **9 of 244**, LibreOffice refused **0 of 244** - unchanged, and Stage A is still the
   only stage.
 * Attempt recorded on `page-count:300_prescription_rx` as `reverted`, `moved: 0`.
+
+---
+
+## 7. CORRECTION, same run: an adversarial check proved two of the claims above wrong
+
+`FINDINGS/VERIFIER-GAP-CLAMP-CLAIM-16DEC.md` re-implemented the arm in its own copy, rebuilt the
+engine, converted all 244 and read the code at every site. It **refutes two of the claims in §3** and
+found the route this finding said did not exist. Read that file before acting on §3. The corrections:
+
+1. **7 of the 9 carry the auto construct, not 8.** `eq-matrix-05` prints
+   `AUTOPAGE ABANDONED - the rewrite paid nothing` and `DocxWriter.java:2631-2639` throws the rewrite
+   away and restores the measuring pass (`:2441`); the emitted `word/document.xml` has
+   `auto=0, exact=204`. The `auto written 8324` in my §3 table is a number that is in no file.
+2. **`script-devanagari-heavy-08` DOES carry a measured excess - 2717 tw.** My "extra never printed"
+   was an instrument error: the `AUTOPAGE` print at `:2610` sits *inside* the rewrite branch, so a
+   page that is not rewritten never prints its excess. `-Dp2w.debugBudget=1` shows
+   `BUDGET written=12791 flow=12896 extra=2717 ... budget=16836`. The page is not rewritten because
+   12791+2717 = 15508 < 16836, not because it has no excess.
+3. **The generalisation in §3 is FALSE, and this is the one that matters.** `googleExtraTwSeen`
+   (`:2357`) is the same excess snapshotted BEFORE the rewrite and never cleared, and it is already
+   spent on the WRITTEN rewritten page by three arms: `AUTOSLACK` (`:2665`, gated on `autoRewrote`),
+   `BODYGAP` (`:2710`) and `EVENSHAVE` (`:2751`). `EVENSHAVE` fired on a refused, rewritten page in
+   that run: `Prakashan_Print_Fidelity_Handbook ... AUTOPAGE extra=1860 auto=15976` then
+   `EVENSHAVE over=1000 paid=995 written=14981` - 995 twips taken out of the page the rewrite had just
+   written, driven by that excess. **So the engine route exists; it has to be a post-rewrite byte
+   shave, not a `fitPage` clamp.** The next run should build it there.
+4. **And the clamp misses 4 of the 9 for a different reason than §3 gives**: its own guard
+   `flowTw + googleExtraTw + beforeTw + lineTw <= budgetTw` returns early on any page that is under
+   budget mid-line, so `eq-matrix-05` (13007 of 16836) and `script-devanagari-heavy-08` (15508) never
+   reach it at all - `CLAMPFIRE=0`. Measured corpus-wide: 648 clamp fires, every one
+   `measuring=true auto=false`, 174 of them on the 9.
+5. **The 8 bodies the arm changed are the arm's, not shard noise.** The verifier reproduced the same
+   8 of 244 (e.g. `balance-sheet-and-profit-loss`, `CLAMPFIRE ... extra=1108 ... measuring=true`, no
+   `AUTOPAGE` line). §4's sharding observation is a separate, real defect - two builds of the same
+   engine at the same sharding are identical (0 of 244) while `pod-prep.sh`'s build differs from
+   `corpus-convert.py`'s on 8 documents - but it is not what those 8 were.
+
+**What survives unchanged:** Google refused 9 of 244 and LibreOffice 0 of 244 on engine
+`7cef7b3b4a2da27c`; the arm cleared 0 of 9 and was reverted; the top-margin bisection in §5 stands.
+**What does not survive:** the claim that a clamp fed by the excess cannot reach a rewritten page. It
+can, through `EVENSHAVE`'s door, and that is where the next run should put it.
