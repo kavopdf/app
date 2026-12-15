@@ -1354,3 +1354,8 @@
 {"_list": "notes", "_entry": {"at": "07:11", "text": "agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing"}}
 {"_list": "notes", "_entry": {"at": "07:11", "text": "attempt 44 on 00_page_count -> lead"}}
 {"_list": "notes", "_entry": {"at": "07:11", "text": "attempt 45 on 00_page_count -> lead"}}
+{"_list": "notes", "_entry": {"at": "07:16", "text": "attempt 46 on 00_page_count -> reverted"}}
+{"_list": "agents", "_entry": {"id": "pageisolate-ink-01", "class": "page-count", "angle": "isolate-ink", "question": "which component of the one-sheet arm causes the eq-matrix-05 regression - construct, floor or guard", "expected": "attribution with numbers from five variants", "deployed": "15:01", "status": "running", "finding": "", "deployed_at": "2026-12-14T15:01"}}
+{"_list": "notes", "_entry": {"at": "07:20", "text": "attempt 47 on 00_page_count -> reverted"}}
+{"_list": "agents", "_entry": {"id": "pageper-line-drift-01", "class": "page-count", "angle": "per-line-drift", "question": "is the auto box's pitch drift one ratio per document or per line", "expected": "per-line pitch table, source vs HEAD vs construct", "deployed": "15:01", "status": "running", "finding": "", "deployed_at": "2026-12-14T15:01"}}
+{"_list": "notes", "_entry": {"at": "07:22", "text": "attempt 48 on 00_page_count -> reverted"}}

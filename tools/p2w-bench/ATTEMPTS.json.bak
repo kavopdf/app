@@ -3404,7 +3404,7 @@
   "state": "open"
  },
  "page-count:price-list-2col-dense-right-aligned": {
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": null,
   "history": [
    {
@@ -3430,18 +3430,32 @@
     "outcome": "lead",
     "reason": "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed",
     "total": null
+   },
+   {
+    "at": "2026-12-15 13:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the auto construct at the reader's own advance, scoped to one-sheet sources"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "scoped auto construct (autoBox=advance autoFirst=0 autoScope=single), built and measured in Google on 7 controlled pairs: 363 2->1 cleared, six unchanged (itr page-2 ink 110->131), Google 13->12, LO identical on 13, but 181 of 244 documents rewritten for that one refusal.",
+    "total": null
    }
   ],
   "last": null,
-  "last_engine": "9414a54dd",
+  "last_engine": "140c368bd",
   "outcomes": [
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...).",
+  "reason": "scoped auto construct (autoBox=advance, autoFirst=0, autoScope=single) built and measured in Google on all 7 one-sheet refusals it changes: 363_warranty_card 2->1 CLEARED, the other six unchanged (300, 330, bus-timetable, itr, price-list-2col, price-list-right), Google refusals 13->12. Refuted as a trade: 181 of 244 document.xml files change for that one refusal, and itr's page 2 gains ink (110.1 -> 131.1 pt). LO page counts identical on all 13.",
   "reasons": [
    "anchor-line term (-Dp2w.anchorLine=1): ANCHORLINE=307 tw against exact=16215/google=17148/budget=16836 - the page owes 933 tw in Google and 307 tw of it is the anchor line; the change did not alter this document's bytes. Reverted with the arm.",
-   "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...)."
+   "cell box on a rewritten page (PATCHES/14DEC-AUTO-CELL-ON-REWRITE-...): Google refused 1->2 becomes 40/42 with 01_page_count PASS, measured through Drive on the arm's bytes. Lead: the arm is not landed because it costs the LO leg (see FINDINGS/AUTO-CELL-BOX-...).",
+   "scoped auto construct (autoBox=advance, autoFirst=0, autoScope=single) built and measured in Google on all 7 one-sheet refusals it changes: 363_warranty_card 2->1 CLEARED, the other six unchanged (300, 330, bus-timetable, itr, price-list-2col, price-list-right), Google refusals 13->12. Refuted as a trade: 181 of 244 document.xml files change for that one refusal, and itr's page 2 gains ink (110.1 -> 131.1 pt). LO page counts identical on all 13."
   ],
   "requeues": 0,
   "status": "OPEN"

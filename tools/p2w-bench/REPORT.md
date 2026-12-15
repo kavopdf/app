@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 13:23 → running IST · 22 min**
+**15 Dec 2026 · slot 13:23 → running IST · 54 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (189 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 228 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 231 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (189 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries 00_ppixel-leg-01, gategoogle-first - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first; charter: FIXER-BRIEF says: today       13 clean of 228 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 231 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-109.63%** — mean 6.71 → 14.07 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -36,13 +36,14 @@
 | Not scored - page count did not match | **13** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:price-list-2col-dense-right-aligned` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:330_cad_drawing_sheet` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:43 | **reverted** | 0/None | scoped auto construct (autoBox=advance autoFirst=0 autoScope=single), built and measured in Google on 7 controlled pairs: 363 2->1 cleared, six unchanged (itr page-2 ink 110->131), Google 13->12, LO identical on 13, but 181 of 244 documents rewritten for that one refusal. |
+| 14:17 | **reverted** | 0/None | -Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2 |
 
 ## Why nothing moved, in this run's own words
 
@@ -100,101 +101,26 @@
 > on `Account_Opening_Form_Fillable_filled` [t02] 532 -> 527 and [t08] 264 -> 261 and
 > `checkbox-acroform-08` [t08] 10 -> 8. Reproduced with this run's change stashed, so it is not mine, and
 > it is not repaired here.
-
-### The run before this one said
-
-> Three arms were measured on `00_page_count` this run and all three were refuted on the leg that
-> decides them. None of them was a guess; each was aimed at a mechanism the code or a previous
-> measurement names, and each was measured before and after on the full set it could affect.
 >
-> ARM 1 - `-Dp2w.fitreserve=300`. The engine squeezes a page when its flow exceeds
-> `pageBudgetTw - fitReserveTw`, the default reserve is 96 twips (4.8 pt), and the code's own note
-> calls 300 "the first value that holds" on bank-statement-5-pages. Measured on the 5 LO refusals:
-> `word/document.xml` changed on 5 of 5, LO page count identical on 5 of 5 (041122 10, Fillable 10,
-> 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3). It moves every document's bytes and no
-> document's page count - a regression risk with no payoff.
+> **A second arm, in Google, for the first time.** `-Dp2w.fitreserve=300` is the reserve the writer
+> squeezes a page against; the 14 Dec run measured it on the five LibreOffice refusals only, where it
+> moved five of five documents' bytes and no page count. Put in front of the renderer that decides the
+> class, it changes four of the thirteen (the other nine are byte-identical) and clears none:
+> `041122-Account_Opening_Form` 12 -> 12, `Account_Opening_Form_Fillable_filled` 12 -> 12,
+> `300_prescription_rx` 2 -> 2, `330_cad_drawing_sheet` 2 -> 2. The reason is in the code: the shave the
+> reserve governs refuses every gap below `FOOTER_SHAVE_MIN_TW = 1500`, so on a page that owes two or six
+> hundred twips a larger reserve has nothing it is allowed to take.
 >
-> ARM 2 - `-Dp2w.pitchinline=1`. The engine writes the pitch as `before` plus a hairline `w:line`;
-> this construct puts the whole pitch into `w:line` and leaves `before` at zero. Measured: LO page
-> count identical on 5 of 5. A reader that honours `lineRule="exact"` lays the same pitch wherever
-> the number sits, so this construct cannot reach an overrun at all.
->
-> ARM 3 - `-Dp2w.lineRule=auto -Dp2w.autoEm=2.15`, and this is the one worth carrying forward.
-> Measured on the FULL corpus, all 244 converted and all 244 rendered in LibreOffice: it clears 3 of
-> the 5 LO refusals - 78_mixed 2 -> 1, script-tamil-01 2 -> 1, legal-indian-court-03 3 -> 2 - and it
-> adds 3 new ones: 405_sheet_music_lyrics, 64_newspaper_uneven_columns_ad_boxes and
-> Prakashan_Print_Fidelity_Handbook, the last being the 10 -> 11 the 15 Dec note predicted. Five
-> refused before, five after, three swapped each way. Net zero with three documents worse is not a
-> fix and the no-document-gets-worse rule forbids landing it. The three clears are real, and the next
-> run's job is to scope the construct so it reaches those three without breaking the other three.
->
-> WHY THE LO REFUSALS ARE NOT ONE MECHANISM, measured on the rendered page. On
-> 78_mixed_english_devanagari_line the last block on sheet 1 has ink from y=804.3 to y=815.3 pt on an
-> 841.9 pt sheet - about 27 pt below the text bottom - and the final line is on sheet 2 at y=55.2. The
-> engine's own charge for that page is `flowTw=14659 budgetTw=16836 overTw=-2177`: it believes the
-> page fits by 108 pt, so the undercharge is in the model, not in the shave. The other two clears
-> (script-tamil-01, legal-indian-court-03) spill table rows and a restarted letterhead, so they are a
-> split table and not a spilled line, and they answered to a different construct - which is exactly
-> what arm 3 shows by moving them and not the two account forms.
->
-> WHAT THE FOOTER QUESTION TURNED OUT TO BE, measured by the second agent. The spilled line IS an
-> ordinary flow paragraph, not a footer part: there is no `word/footer*.xml` in the package and zero
-> `w:footerReference` in `word/document.xml`. It is the last top-level `<w:p>` emitted by
-> `DocxWriter.flowFromBox()` (`DocxWriter.java:6557`, spacing at `6587`) with `w:before="277"`.
-> `footPart()` would have moved it into a real `w:ftr` part, and it declined at `DocxWriter.java:2854`
-> - `if (before < (int)(0.04 * pageHeightTw)) return xml;` - 277 tw against a floor of 673 tw. The
-> code's own foot-band test (`inFootBand`, 0.90 of the sheet, `:617-621`) says this line IS in the
-> foot band (it sits at 0.955-0.968 of the sheet); only the `w:before` proxy disagrees. And the fix
-> that follows from that is NOT sufficient: putting the line into a real footer part still renders 2
-> pages, because the body's last line is then pushed over instead. What does give 1 page, measured:
-> zeroing the footer paragraph's own 277-tw gap, or writing its floored `w:line="13" lineRule="auto"`
-> as `exact`. So the next arm is the floored-line construct, not the footer-part transform.
->
->
-> The one attempt this run was refuted on the LO leg before it reached Google, and the diagnosis below
-> is the part worth keeping.
->
-> WHAT WAS TRIED. `-Dp2w.fitreserve=300` on the 5 LibreOffice page-count refusals. The guard is the
-> engine's own squeeze: it shaves gaps when a page's flow exceeds `pageBudgetTw - fitReserveTw`, and
-> the code's own note says 96 twips (4.8 pt) is the default while 300 (15 pt) is "the first value
-> that holds" on bank-statement-5-pages. So the hypothesis was: the LO refusals are the same
-> undercharge, and a bigger reserve buys the missing line.
->
-> MEASURED, both legs of the one leg that decides it. `word/document.xml` changed on 5 of 5 documents
-> (the reserve did fire) and the LibreOffice page count was identical on 5 of 5:
-> 041122-Account_Opening_Form 10, Account_Opening_Form_Fillable_filled 10,
-> 78_mixed_english_devanagari_line 2, script-tamil-01 2, legal-indian-court-03 3. A change that moves
-> every document's bytes and no document's page count is a regression risk with no payoff, so it was
-> not kept. It is refuted as a page-count fix, not as a mechanism: the reserve fires, it just cannot
-> reach the overflow.
->
-> WHY IT COULD NOT REACH IT, from the rendered page. On 78_mixed_english_devanagari_line the last
-> block on sheet 1 has ink from y=804.3 to y=815.3 pt on an 841.9 pt sheet - about 27 pt BELOW the
-> bottom of the text area - and the final line ("कर्नाटक राज्य अनुवाद विभाग, बेंगलुरु ५६० ००९") is on
-> sheet 2 at y=55.2. The flow is not one line over the paper; the engine placed a line past the
-> bottom margin and LibreOffice answered with a page break. `shaveToFit()` cannot repair that: it
-> takes the page's LARGEST `w:before`, which on this page is the top margin, so it would translate
-> every line upward rather than remove the overrun - the same trap the 10 Dec very-long-single-
-> column-table note records.
->
-> WHAT THE NEXT RUN SHOULD TRY, in order: (1) the same measurement on the other four refusals, to see
-> whether they share the "line placed below the text bottom" shape or are genuine content overflow -
-> script-tamil-01's sheet 2 carries table rows and a note, legal-indian-court-03's sheet 2 carries a
-> paragraph and sheet 3 restarts the letterhead, so those two look like a split table, not a spilled
-> line, and they need a different arm; (2) for 78_mixed, whether the spilled line is the footer
-> paragraph and whether it is written into the flow at an absolute gap instead of into the section's
-> footer, which is the general rule that would fix it - a footer belongs inside the bottom margin,
-> never in the flow.
->
-> Accounts share 32% of their significant words - a different account (the cut is 50%).
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+> **And one arm converted but deliberately not rendered.** `-Dp2w.pitchinline=1` changes all thirteen
+> document-wide, and the ledger already prices it at 101 of 243 documents lost on the LibreOffice pixel
+> leg. Thirteen Drive round trips to confirm a cost that already forbids landing it is not measurement,
+> it is ceremony; the finding says so, so the next run does not read its absence as an untested arm.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.1 h ago** |
+| Measured | **2.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -203,18 +129,21 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_ppixel-leg-01` | is the LO share@5 veto a real loss or a proxy artefa | 14:13 | - | - |
+| `gategoogle-first-01` | write the google-first gate spec and its falsificati | 14:13 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:23 → running · 22 min |
+| Slot window | 13:23 → running · 54 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
-| Longest silence | **16.2 min** — from 13:24:51, after `heartbeat from a run that does not hold fixer: gverify classify stage:` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 21 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 69 |
+| Longest silence | **28.7 min** — from 13:44:57, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **50 min of 54 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -222,9 +151,9 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| fix - diagnose and change the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `################` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| fix - diagnose and change the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **43 min** | `##################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
