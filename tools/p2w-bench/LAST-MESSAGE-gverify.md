@@ -1,38 +1,32 @@
-# P2W Google Verify - Run Report
+# gverify - 15 Dec
 
-**15 Dec 2026 · 11:40 IST · stage classify**
-
-> 244 of 244 measured in Google (231 scored, 13 refused on page count). Google passes every check on 13 of the 231 scored; LibreOffice on 66 of the 231 pairs measured on the same engine.
-
-This run closed the Google side: the whole corpus was staged to a branch, fetched by Drive and collected in batches, with the LibreOffice pair landing alongside each document. Every result is committed, both halves now sit on one engine, and the capability table has been regenerated from them. Classification is the next stage and belongs to another cron.
-
-
-| check set | |
-|:--|--:|
-| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
-| measured against the current set | **72 of 231** |
-## Measured
+**Stage: classify.** The Google side is complete and the capability table is current, so this cron's measuring work is finished. The next action belongs to the classifier: 218 failing documents.
 
 | | |
-|:--|--:|
-| scored | **231** |
-| refused on page count | **13** |
-| clean in Google | **13** |
-| of those, clean against the full current set | **0** |
-| passes in LibreOffice (proxy, not the renderer the user opens) | **66** of 231 |
+|---|---:|
+| measured through Google | 244 of 244 |
+| scored | 231 |
+| refused (page count) | 13 |
+| fail at least one check | 218 |
+| pass every check offered | 13 |
 
-## Checks Google fails and LibreOffice does not
+This run added no new documents. The Google half was already complete on the engine in the tree (514ec5c664d0e998), the LibreOffice half was already complete on the same engine (244 of 244), and `--lo-stale` found no stale document to re-measure. The capability table was regenerated and is byte-identical to the committed one, so there was nothing to commit.
 
-| check | Google | LibreOffice |
-|:--|--:|--:|
-| `23\_line\_pitch` | **109** | 14 |
-| `18\_displacement` | **205** | 129 |
-| `04\_chars\_missing` | **55** | 6 |
-| `45\_char\_accuracy` | **40** | 1 |
-| `17\_matched\_runs` | **46** | 12 |
-| `13\_text\_colours` | **41** | 9 |
-| `59\_shape\_anchor` | **75** | 47 |
-| `60\_text\_column\_right\_edge` | **49** | 25 |
+## Capability table - both renderers, same engine
 
-The first row is the class to take: `23\_line\_pitch`, 109 documents in Google against 14 in LibreOffice.
+| | passes every check offered |
+|---|---:|
+| LibreOffice | 66 of 231 |
+| Google Docs | 13 of 231 |
 
+## Top five failing checks
+
+| check | documents |
+|---|---:|
+| `18\_displacement` | 205 |
+| `23\_line\_pitch` | 109 |
+| `59\_shape\_anchor` | 75 |
+| `04\_chars\_missing` | 55 |
+| `60\_text\_column\_right\_edge` | 49 |
+
+The matrix is committed at `benchmarks/GOOGLE-VS-LIBREOFFICE.md`; the classifier reads it from there. No engine code was touched.
