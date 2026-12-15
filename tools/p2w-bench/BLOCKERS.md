@@ -5436,3 +5436,26 @@ released - no reason given` entries today (04:20, 05:03, 06:02, 10:48, 11:56, 13
 03 Dec entry exists precisely because a force-release on claim age once stripped a live run's claim. A
 release with no reason written is a release the next pass cannot audit. Not acted on - there is no slot
 to release now - but it belongs in this file.
+
+## 15 Dec 16:30 IST — gverify: the store row the last watchdog asked for now exists
+
+The watchdog pass above said what would overturn its reading: "a store row stamped `574f5e4b1eddaf85`
+appearing in `benchmarks/gverify`". It is there. `gverify.py --report` prints `on the engine in the tree
+(574f5e4b1eddaf85): google 244 of 244, libreoffice 244 of 244`, and `gverify.py --matrix` prints
+`Google on the tree engine : 235 of 235 pairs` / `LibreOffice on the tree engine : 235 of 235 pairs`.
+`--lo-stale 40` then re-measured `0 of 0 stale`. So the measurement claim is checkable now; the 13 -> 9
+question it referred to is the classifier's and the fixer's to read, not this cron's.
+
+**A settled claim the matrix contradicts, recorded rather than re-argued.** The brief's "what is already
+known" says a rule is emitted as a floating `<w:drawing>` that Google drops, and names `32_stroke_lines`
+as the construct to start from. On this engine that is no longer where the loss is: the matrix prints
+`32_stroke_lines` LibreOffice 1, Google 0 — Google fails it on fewer documents than LibreOffice does, and
+`14_filled_shapes` (LO 4, Google 0), `01_page_count` (LO 3, Google 0), `55_orientation_mix` (LO 3,
+Google 0) and `34a_span_size_match` (LO 2, Google 0) are in the same direction. The Google-side loss is
+concentrated in `18_displacement` (LO 131, Google 209), `59_shape_anchor` (LO 48, Google 73),
+`23_line_pitch` (LO 15, Google 60), `04_chars_missing` (LO 6, Google 55), `45_char_accuracy` (LO 1,
+Google 40) and `17_matched_runs` (LO 12, Google 46). `05_chars_extra` has moved the same way as
+`32_stroke_lines`: LO 14, Google 16.
+
+What would overturn this: a matrix whose Google column on `32_stroke_lines` rises again with the engine
+in the tree. The numbers above are copied from `gverify.py --matrix` on 574f5e4b1eddaf85, not derived.

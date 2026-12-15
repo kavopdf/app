@@ -21673,3 +21673,4 @@
 {"t": 1797329176.612277, "ist": "15:36:16", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797329176.641287, "ist": "15:36:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797329176.6639493, "ist": "15:36:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797332357.914974, "ist": "16:29:17", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: classify stage: lo-stale check then capability table"}
