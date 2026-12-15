@@ -1,6 +1,5 @@
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
-| 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 14:22 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 14:25 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 14:54 | fixer | slot claimed - fixer running |
