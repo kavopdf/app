@@ -1,4 +1,3 @@
-| 12 Dec 16:52 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/244 moved) |
 | 12 Dec 16:55 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 17:15 | fixer | slot claimed - fixer running |
 | 12 Dec 17:23 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
@@ -198,3 +197,4 @@
 | 16 Dec 03:43 | fixer | slot FORCED released - no reason given |
 | 16 Dec 03:53 | fixer | slot claimed - fixer running |
 | 16 Dec 04:26 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
+| 16 Dec 04:38 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |

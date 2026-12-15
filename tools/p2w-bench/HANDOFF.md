@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:37` attempt 75 on 00_page_count -> kept (1/3 moved)
 - `21:37` attempt 76 on 00_page_count -> kept (2/3 moved)
 - `00:42` attempt 8 on page-count:300_prescription_rx -> lead
 - `00:43` attempt 6 on page-count:price-list-right-aligned-amounts -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:43` agent deployed: page-count / Google-only growth audit - per-element growth of the nine Google-only refusals, LibreOffice as control - la
 - `03:43` agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice 
 - `04:26` attempt 15 on page-count:300_prescription_rx -> reverted
+- `04:38` attempt 8 on page-count:price-list-right-aligned-amounts -> lead
 
 ## Where the rest of the state lives
 

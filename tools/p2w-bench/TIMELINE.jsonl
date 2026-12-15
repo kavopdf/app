@@ -22757,3 +22757,7 @@
 {"t": 1797376090.4323146, "ist": "04:38:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797376093.7396212, "ist": "04:38:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797376096.9684272, "ist": "04:38:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797376104.6489527, "ist": "04:38:24", "ev": "attempt", "d": "page-count:price-list-right-aligned-amounts -> lead"}
+{"t": 1797376104.66865, "ist": "04:38:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797376104.6884887, "ist": "04:38:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797376107.9764178, "ist": "04:38:27", "ev": "beat", "d": "classrow.py: refreshing the class file"}

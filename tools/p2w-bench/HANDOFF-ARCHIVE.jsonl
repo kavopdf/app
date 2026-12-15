@@ -1395,3 +1395,4 @@
 {"_list": "notes", "_entry": {"at": "19:43", "text": "attempt 3 on page-count:Prakashan_Print_Fidelity_Handbook -> lead"}}
 {"_list": "agents", "_entry": {"id": "pageA-05", "class": "page-count-attempt-history", "angle": "A", "question": "which arms are proven inert on the 15 Google page-count refusals and which remain untried", "expected": "01:05", "deployed": "01:44", "status": "running", "finding": "", "deployed_at": "2026-12-15T01:44"}}
 {"_list": "notes", "_entry": {"at": "20:07", "text": "agent deployed: page-count / model-undercharge - why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 tw sheet wh"}}
+{"_list": "notes", "_entry": {"at": "20:07", "text": "agent deployed: page-count / harness-fidelity - what makes ConvertOne and corpus-convert.py produce different document.xml on 6 "}}

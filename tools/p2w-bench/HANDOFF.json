@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "20:07",
-   "text": "agent deployed: page-count / harness-fidelity - what makes ConvertOne and corpus-convert.py produce different document.xml on 6 "
-  },
-  {
-   "at": "20:07",
    "text": "agent landed: page-count / model-undercharge -> FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md"
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "04:26",
    "text": "attempt 15 on page-count:300_prescription_rx -> reverted"
+  },
+  {
+   "at": "04:38",
+   "text": "attempt 8 on page-count:price-list-right-aligned-amounts -> lead"
   }
  ],
  "plan": "",
