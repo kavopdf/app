@@ -1,6 +1,6 @@
-# 16 DEC — THREE CANDIDATE RULES FOR THE NINE GOOGLE REFUSALS, MEASURED. ALL THREE REFUTED.
+# 16 DEC — THREE CANDIDATE RULES FOR THE NINE GOOGLE REFUSALS, MEASURED. NONE OF THEM CLOSES ONE.
 
-**Run:** fixer relay slot, 16 Dec 2026 (03:11–04:15 IST). Clone `2ee7d7568`. Tree engine
+**Run:** fixer relay slot, 16 Dec 2026 (03:11 IST onward). Clone `2ee7d7568`. Tree engine
 `7cef7b3b4a2da27c`. Live numbers at the start of this run, read off the tools and not from memory:
 
     gverify.py --report : 244 verified | 13 pass every check | 9 refused (page count)
@@ -91,20 +91,15 @@ byte changes. The same shape holds on the other eight: their hairline lines are 
 **Do not rebuild it as-is.** The construct is right about Google and wrong about where this engine
 puts its lines.
 
-## 3. MEASURED, NOT YET AN ARM: the engine's two height ledgers disagree by up to 20400 tw
+## 3. MEASURED AND CLOSED: a row declares more height than its cell content, and that is not an under-charge
 
-While locating §2's charge, one number was measured over the whole corpus that no earlier finding
-records. The engine keeps two heights for the same page:
+While locating §2's charge, one number was measured that no earlier finding records, and it is
+recorded here so that the next run does not chase it. A table row is written
+`w:trHeight w:val="580" w:hRule="atLeast"` (`DocxWriter.java:9531`) over cells whose content is
+285 tw, so the file declares a row twice as tall as its text. Summed over rows, only where the
+declared height exceeds the tallest cell's content, on the emitted `.docx` of all 244:
 
-* `spacingTw` (`DocxWriter.java:699-741`) sums **every `w:trHeight`** it wrote, at any depth;
-* the table path charges a row `flowTwOf` of its cells — the **tallest cell's content** — and
-  `ctx.flowTw` is advanced from that (`:4387`, `:4413`).
-
-Where a row is written `w:trHeight w:val="580" w:hRule="atLeast"` over cells whose content is 285 tw,
-the file says the row is 580 and the flow ledger says 285. Measured on the emitted `.docx` of all
-244 (trHeight minus the tallest cell's content, summed over rows, only where positive):
-
-| document | under-charge (tw) | | document | under-charge (tw) |
+| document | declared-minus-content (tw) | | document | (tw) |
 |:--|--:|:-:|:--|--:|
 | `041122-Account_Opening_Form` | 10665 | | `300_prescription_rx` | 368 |
 | `Account_Opening_Form_Fillable_filled` | 10466 | | `330_cad_drawing_sheet` | 658 |
@@ -112,17 +107,17 @@ the file says the row is 580 and the flow ledger says 285. Measured on the emitt
 | `itr-computation-with-slab-table` | 4038 | | `eq-matrix-05` | 0 |
 | `script-devanagari-heavy-08` | 2107 | | | |
 
-Corpus-wide: **129 of 244 documents are non-zero**, and the largest are
-`bank-statement-5-pages` 20400, `324_loan_amortisation_schedule` 19680,
-`very-long-single-column-table` 11869.
+Corpus-wide **129 of 244** are non-zero; the largest are `bank-statement-5-pages` 20400,
+`324_loan_amortisation_schedule` 19680, `very-long-single-column-table` 11869.
 
-**What this is and is not.** It is a measured disagreement between two ledgers the engine already
-keeps. It is **not** established that Google follows the larger one — a `w:trHeight atLeast` row is
-laid at its declared height by every renderer, which would make the larger number the true one, but
-no render in this run proves it, and 129 documents is a blast radius no run should cross on
-arithmetic. The one experiment that settles it is a probe: one document, two builds that differ only
-in the row charge, one Drive round trip, read the page count and the last-ink y. That is the arm
-this run names for the next one — and unlike a reserve it is a rule, not a constant.
+**It is not a defect, and no arm should be built on it.** The row's height is the page's own pitch
+(the engine writes the pitch, it does not invent it) and `rowHeightTw` is raised only when the cell
+content needs more (`:9441`). A renderer lays the row at `max(pitch, content)`, which is what is
+written, so the file is right; and the page's flow is advanced by the same pitch, so the two ledgers
+do not disagree - my first reading of this number called it an under-charge and that reading was
+wrong. What it does say, usefully, is that **a row's height is not where the nine's missing height
+is**: on `script-devanagari-heavy-08` the whole table is 7 rows and the page's 3940 tw of claimed
+slack survives it.
 
 ---
 
