@@ -21014,3 +21014,4 @@
 {"t": 1797307387.1338606, "ist": "09:33:07", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1797307420.8570051, "ist": "09:33:40", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797307421.9839592, "ist": "09:33:41", "ev": "beat", "d": "gverify classify: regenerating DEFECT-CLASSES-GOOGLE.md"}
+{"t": 1797307448.8791585, "ist": "09:34:08", "ev": "release", "d": "classifier released"}
