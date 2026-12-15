@@ -7,8 +7,8 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Which engine each half was measured on
 
-    measured on        : cfc62ded2403cb34
-    tree now           : cfc62ded2403cb34
+    measured on        : 7cef7b3b4a2da27c
+    tree now           : 7cef7b3b4a2da27c
     Google on the tree engine      : 235 of 235 pairs
     LibreOffice on the tree engine : 235 of 235 pairs
 
@@ -51,8 +51,6 @@ Same source PDF, same instrument. Only the renderer differs.
 | `65_table_span_down` | 1 | 1 | same |
 | `36_underline_rules` | 4 | 3 | LibreOffice |
 | `27_text_off_page` | 2 | 1 | LibreOffice |
-| `01_page_count` | 1 | 0 | LibreOffice |
-| `55_orientation_mix` | 1 | 0 | LibreOffice |
 | `42_justification_edges` | 3 | 1 | LibreOffice |
 | `34a_span_size_match` | 2 | 0 | LibreOffice |
 | `14_filled_shapes` | 4 | 0 | LibreOffice |
@@ -67,6 +65,4 @@ Same source PDF, same instrument. Only the renderer differs.
 
 * `14_filled_shapes` - 4 documents
 * `34a_span_size_match` - 2 documents
-* `01_page_count` - 1 documents
-* `55_orientation_mix` - 1 documents
 
