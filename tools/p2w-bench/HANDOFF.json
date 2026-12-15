@@ -376,10 +376,6 @@
  "notes": [
   {
    "at": "07:11",
-   "text": "agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing"
-  },
-  {
-   "at": "07:11",
    "text": "attempt 44 on 00_page_count -> lead"
   },
   {
@@ -613,6 +609,10 @@
   {
    "at": "12:12",
    "text": "agent deployed: 00_page_count / B - is the spilled line on 78_mixed a flow footer or a footer part"
+  },
+  {
+   "at": "12:21",
+   "text": "attempt 64 on 00_page_count -> reverted (0/5 moved)"
   }
  ],
  "plan": "",
