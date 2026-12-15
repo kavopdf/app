@@ -6,7 +6,22 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "04:37",
+        "claim": 1797373409.5382056,
+        "result": "",
+        "role": "",
+        "title": "general-purpose:nine-refusals-audit"
+      },
+      {
+        "at": "04:37",
+        "claim": 1797373409.5382056,
+        "result": "",
+        "role": "",
+        "title": "general-purpose:absolute-gap-arm-spec"
+      }
+    ],
     "agents_for_claim": 1797373409.5382056
   },
   "fixer_engine_at_claim": "88337c44c",

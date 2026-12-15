@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "general-purpose:nine-refusals-audit",
+  "general-purpose:absolute-gap-arm-spec"
+ ],
  "attempts": 3,
  "class": "page-count:300_prescription_rx",
  "docs_improved": 0,
