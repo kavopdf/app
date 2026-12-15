@@ -20784,3 +20784,4 @@
 {"t": 1797297455.269253, "ist": "06:47:35", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1797297468.0757017, "ist": "06:47:48", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797297501.6788232, "ist": "06:48:21", "ev": "release", "d": "classifier released"}
+{"t": 1797297655.2996595, "ist": "06:50:55", "ev": "beat", "d": "verifying the beacon cannot carry staged work"}
