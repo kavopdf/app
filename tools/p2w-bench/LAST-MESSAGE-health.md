@@ -1,33 +1,54 @@
 # P2W Watchdog - Run Report
 
-**15 Dec 2026 · 15:05 IST**
+**15 Dec 2026 · 18:06 IST**
 
-> Nothing is stopped.
+> **1 stage(s) stopped: fix**
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | moving | 0 of 244 | 3.4 h |
-| matrix | done | 244 of 244 (0 on the engine in the tree) | 4.5 h |
-| classify | waiting |  | 4.4 h |
-| fix | moving | 4 attempt(s) in 3 h | 0.8 h |
-| txt | moving | 233 clean, 11 failing | 3.4 h |
+| measure-google | done | 244 of 244 | 1.3 h |
+| matrix | done | 244 of 244 | 2.9 h |
+| classify | superseded |  | 1.2 h |
+| fix | **stopped** | 5 attempt(s) in 3 h | 1.1 h |
+| txt | moving | 233 clean, 11 failing | 1.6 h |
 
 ## Trend
 
 | | 2026-12-14 | 2026-12-15 | |
 |:--|--:|--:|:--|
 | Google clean | 13 | **13** | no change |
-| Google measured | 229 | **231** | +2 |
+| Google measured | 229 | **235** | +6 |
 | .docx open | 158 | **157** | -1 |
 | .txt failing | 11 | **11** | no change |
 
-## What this pass did
+## The answer: the .docx side is not moving
 
-Nothing was stopped, so no slot was released and no cron was touched. I amended today's trend row through progress.py --amend instead of editing it by hand, because the stored row disagreed with the live table, and I wrote the pass up in BLOCKERS.md.
+`fix` is stopped because a run claimed the slot and never spoke again. health.py's own line reads: a run
+still marked running that has not beaconed past the window at which round.py frees a fixer claim.
 
-The finding worth reading is not in the stage table. The engine in the tree changed less than a quarter of an hour ago, and not one Google verdict in the store belongs to it, so by OWNERSHIP 4b re-measuring the corpus is now the only work and no figure about the corpus is true until gverify catches up. That commit carries no committed measurement and no ATTEMPTS record, and the engine hashes in its own message are the wrong way round: the repository goes from the old fingerprint to the one the message calls its starting point. I did not write the missing record, because the only numbers available for it are the ones its own message gets wrong.
+I did not force-release that claim. It is already past the window round.py frees at, so no later run is
+blocked by it, and releasing it would erase the only record that a run took the slot and then went
+silent - the erasure that once made this report call a stall on a slot that was free.
 
-This watchdog has no cron tool, so a paused or zombie cron still cannot be moved by automation. The exact calls it would have made are written into BLOCKERS.md. No cron was paused, resumed, deleted or recreated, and no cron id changed.
+**No cron tool.** This watchdog has none, so a paused or zombie cron cannot be moved by automation, and
+the brief's cron steps - pause and resume, delete and recreate - did not run. The calls I would have
+made, with the ids read from the brief's table, are written out in BLOCKERS.md. Deleting the fixer cron
+was not one of them on this evidence anyway: the relay cron exists for exactly this failure and was due
+minutes after this pass.
+
+## The trend
+
+The row was amended before commit, because it had been written with a Google count below the live
+table's 235. Against yesterday: .docx open 158 -> 157, .txt failing 11 -> 11, no change. That second
+figure has printed the same on every row since the sixth of December, while the fixer's slots went to
+page count.
+
+Two records disagree and I have not reconciled them. Today's finding says nothing was kept in
+twenty-four hours; ATTEMPTS.json holds a kept attempt this afternoon that moved four documents, and
+.docx open did fall by one. Settling it needs the timeline re-read, not a guess, so neither file was
+edited.
+
+STEP 5 of the brief does not apply this pass, on evidence: no class is at the exhausted bar. The txt
+class carries two attempts, one kept; the page-count class kept one today.
