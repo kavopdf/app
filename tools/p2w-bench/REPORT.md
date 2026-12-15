@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-15 11:56
+# Fixer report - 2026-12-15 13:23
 
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 11:56 → 12:21 IST · 25 min**
+**15 Dec 2026 · slot 13:23 → running IST · 22 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (187 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 228 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 231 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (189 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 228 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 231 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-109.63%** — mean 6.71 → 14.07 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -36,17 +36,72 @@
 | Not scored - page count did not match | **13** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:price-list-2col-dense-right-aligned` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:01 | **reverted** | 0/5 | fitreserve=300 (15 pt) on the 5 LO page-count refusals: word/document.xml changed 5 of 5, LO page count identical 5 of 5 (041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3 |
-| 12:21 | **reverted** | 0/5 | pitchinline=1 (the whole pitch into w:line, before=0) on the 5 LO page-count refusals: LO page count identical 5 of 5 - 041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3. |
-| 12:21 | **reverted** | 0/5 | lineRule=auto + autoEm=2.15 on the FULL corpus, LO leg only: clears 3 of the 5 LO refusals (78_mixed 2->1, script-tamil-01 2->1, legal-indian-court-03 3->2) and ADDS 3 new ones - 405_sheet_music_lyric |
+| 13:43 | **reverted** | 0/None | scoped auto construct (autoBox=advance autoFirst=0 autoScope=single), built and measured in Google on 7 controlled pairs: 363 2->1 cleared, six unchanged (itr page-2 ink 110->131), Google 13->12, LO identical on 13, but 181 of 244 documents rewritten for that one refusal. |
 
 ## Why nothing moved, in this run's own words
+
+> **Stage A, and the two numbers that decide it.** Google refused 13 and LibreOffice refused 5, both
+> read from `gverify.py --report` at the end of this run, both unchanged. Google is primary and the
+> LibreOffice number is quoted beside it, never alone. `gverify.py --matrix` reads LibreOffice 66 of 231
+> passing every check against Google 13 of 231, both legs measured on the engine in the tree.
+>
+> **The slot was the first defect, and it was mine to fix.** `--claim-fixer` answered *busy, last
+> activity 22 min ago*. Nothing was busy: the claim was 22 minutes old, the last beat 82 minutes old, the
+> `beacon-fixer` ref 82 minutes old, and no commit had followed the claim. `claim()` took the newest of
+> {started, last_beat, doing_since} and the claim stamp is written by the claim, so a run that claimed
+> and died before its first heartbeat certified its own liveness for the whole 45-minute window. I
+> force-released it, recorded the reason in `BLOCKERS.md`, and landed `CLAIM_NO_BEAT_GRACE_MIN = 15` in
+> `round.py`: when nothing has beaten at or after the claim, the age is measured from the last real beat.
+> `test_claim_needs_a_beat.py` carries six cases; the first fails on the code as it stood and passes
+> here. `regress.py --check` PASS. Commit `bf6890ead`, pushed.
+>
+> **The arm.** The 15 Dec finding left the scoped auto construct (`autoBox=advance`, `autoFirst=0`,
+> `autoScope=single`) gated and OFF, measured at six of the thirteen Google refusals cleared on engine
+> `877bcc93`. I rebuilt it on this engine, converted all 244 with it, and put seven controlled pairs in
+> front of Google Docs through Drive - head and arm both built and rendered by this run, so the pair
+> describes one harness. It clears **one**: `363_warranty_card` 2 -> 1. `300_prescription_rx`,
+> `330_cad_drawing_sheet`, `bus-timetable-station-left-times-right`,
+> `price-list-2col-dense-right-aligned` and `price-list-right-aligned-amounts` are unchanged, and
+> `itr-computation-with-slab-table` is unchanged and worse - its second sheet gains ink, 110.1 to 131.1
+> pt. LibreOffice page counts are identical on all thirteen, so that leg does not move. What refuses it
+> is the price: `sha256(word/document.xml)` over all 244 shows **181 documents rewritten** for that one
+> refusal. Recorded as an attempt on `page-count:price-list-2col-dense-right-aligned`, outcome reverted.
+>
+> That is the whole value of re-measuring an arm on the engine it will land on: "six cleared" was true
+> of `877bcc93`, and two engine moves later it is worth one.
+>
+> **What the wall actually is.** Seven arms in
+> `FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-VS-THE-15-google-refusals.md` (c) cleared Google
+> refusals with no page-count regression anywhere and were refused on the LibreOffice `share@5` table
+> alone - pitch-in-line lost 101 of 243 documents, `autoEm` 1.45 with the pinned guard deepened 197 of
+> 243, the wrap charge cost one document 2.05 -> 22.62, the excess-scoped even shave took a clean
+> document from 1.01 to 58.69. OWNERSHIP.md 4 says Google is primary and LibreOffice secondary, and
+> `ratchet_google.py` already exists as a Google-side ratchet, but `regress.py --check` still vetoes on
+> the secondary renderer's proxy. I did not change that this run: the arms it would admit have Google
+> page counts measured and their Google 42-check leg never measured, and landing an unmeasured rule
+> change is the blindness the six non-negotiables forbid. The decision, the evidence and what would
+> overturn it are in `BLOCKERS.md` - a Google-first gate that refuses a worse Google check set and any
+> new refusal on either renderer, and reports the LibreOffice pixel movement instead of vetoing on it.
+>
+> **One more measurement, for the next run.** A raw `ConvertAll` build is not the corpus build:
+> `corpus-convert.py` calls `_merge_carriers()` after it on every path, and the merge folds 179 carriers
+> on `041122-Account_Opening_Form`, 181 on `Account_Opening_Form_Fillable_filled`, 368 on
+> `Prakashan_Print_Fidelity_Handbook` and 32 on `eq-matrix-05`, and nothing on the other 240. Comparing
+> raw builds against `/scratch/work/p2w/out` therefore reports four phantom changes. Both legs above were
+> merged where the pipeline merges before any hash was compared.
+>
+> **The .txt gate is red on main and was red before this run.** `regress-txt-gate.sh` reports GATE FAILED
+> on `Account_Opening_Form_Fillable_filled` [t02] 532 -> 527 and [t08] 264 -> 261 and
+> `checkbox-acroform-08` [t08] 10 -> 8. Reproduced with this run's change stashed, so it is not mine, and
+> it is not repaired here.
+
+### The run before this one said
 
 > Three arms were measured on `00_page_count` this run and all three were refuted on the leg that
 > decides them. None of them was a guess; each was aimed at a mechanism the code or a previous
@@ -94,9 +149,8 @@
 > pages, because the body's last line is then pushed over instead. What does give 1 page, measured:
 > zeroing the footer paragraph's own 277-tw gap, or writing its floored `w:line="13" lineRule="auto"`
 > as `exact`. So the next arm is the floored-line construct, not the footer-part transform.
-
-### The run before this one said
-
+>
+>
 > The one attempt this run was refuted on the LO leg before it reached Google, and the diagnosis below
 > is the part worth keeping.
 >
@@ -131,14 +185,16 @@
 > paragraph and whether it is written into the flow at an absolute gap instead of into the section's
 > footer, which is the general rule that would fix it - a footer belongs inside the bottom margin,
 > never in the flow.
+>
+> Accounts share 32% of their significant words - a different account (the cut is 50%).
 
-Accounts share 32% of their significant words - a different account (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **43 min ago** |
+| Measured | **2.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -147,21 +203,18 @@ Accounts share 32% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-01` | which function in gverify.py must beat, and does a b | 12:12 | - | - |
-| `00_pB-01` | is the spilled line on 78_mixed a flow footer or a f | 12:12 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → 12:21 · 25 min |
+| Slot window | 13:23 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 81 |
-| Longest silence | **11.3 min** — from 12:01:30, after `classrow.py: refreshing the class file` |
+| Tool beats | 51 |
+| Longest silence | **16.2 min** — from 13:24:51, after `heartbeat from a run that does not hold fixer: gverify classify stage:` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **15 min of 25 = 62%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **18 min of 21 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -169,10 +222,10 @@ Accounts share 32% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#########` |
-| build - compiling the engine | **3 min** | `#####` |
-| fix - diagnose and change the engine | **4 min** | `######` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| fix - diagnose and change the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -185,7 +238,7 @@ Accounts share 32% of their significant words - a different account (the cut is 
 
 ## Next run
 
-READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 230 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
+READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 228 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
 
 > **1 item(s) parked** — each carries what was tried and what would re-open it; see the top of `HANDOFF.md`.
 
