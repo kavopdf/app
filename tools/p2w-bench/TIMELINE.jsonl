@@ -22576,3 +22576,16 @@
 {"t": 1797370608.8559346, "ist": "03:06:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797370608.888535, "ist": "03:06:48", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797370612.3990707, "ist": "03:06:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797370948.8846722, "ist": "03:12:28", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: relay: cloned, checking the slot"}
+{"t": 1797370956.5427227, "ist": "03:12:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797370959.7919595, "ist": "03:12:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797370962.9513023, "ist": "03:12:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797371082.2685258, "ist": "03:14:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797371085.8250132, "ist": "03:14:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797371091.0034416, "ist": "03:14:51", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797371091.0291574, "ist": "03:14:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797371091.0495954, "ist": "03:14:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797371097.7742667, "ist": "03:14:57", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797371097.812755, "ist": "03:14:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797371097.835849, "ist": "03:14:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797371509.232798, "ist": "03:21:49", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
