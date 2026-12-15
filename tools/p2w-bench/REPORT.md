@@ -25,7 +25,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **4 disagreement(s)** - kept change: 1 code commit(s) in this window, first: page-count: the LO-faithful page test - LibreOff vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gate snapshot: taken 2026-12-07 17:06 (194 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries 00_ppixel-leg-01, gategoogle-first - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.40%** — mean 6.71 → 13.92 |
 | Regressions | **134** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,6 +43,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 16:57 | **reverted** | 0/3 | relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as |
+| 17:42 | **reverted** | 0/5 | LO-faithful page test, FIRST form: the reserve was a flat 400 tw on every page that fired. Built, 244 converted, full-corpus pixel measured (243/243) and gated. regress.py --check REFUSED with three deepenings, and two of them gained NO page count: admission-form-labels-left-boxes-right 20.96 -> 27. |
+| 18:06 | **reverted** | 2/5 | LO-faithful page test, SECOND form: reserve capped at min(400, debt). Built, 244 converted, 243/243 pixel measured. Cleared the same two refusals, but regress.py --check REFUSED on google_safe: bank-statement-horizontal-rules-only w:before-any 56 -> 57 (a page-top w:before, which Google drops, appea |
 
 ## Why nothing moved, in this run's own words
 
@@ -50,33 +52,16 @@
 
 ### The run before this one said
 
-> The refusals are 9 Google and 5 LibreOffice, so this run was Stage A and every row it could
-> take was `[page-count]`. **All nine Google page-count rows are SKIPPED at 5/5 in
-> `ATTEMPTS.json`** - the skip rule has exhausted them - so the only page-count rows with an
-> attempt left were the three LibreOffice-only ones, and none of those can move the Google
-> number that decides the stage.
+> Two LibreOffice refusals moved. Three things did **not**, each with a measured reason:
 >
-> **What did move is the record.** The store said `041122` 12 pages, `Fillable` 12,
-> `Prakashan` 12. On the engine in the tree, `574f5e4b1eddaf85`, those documents' own bytes
-> render **14, 14 and 19** through Google - measured three times under three unique suffixes
-> (`gpage.py` a3x, a3y, a3z) with per-document `docx_content_sha256` provenance. So the three
-> refusals are not 3 pages over, they are **5, 5 and 9** over, and every arm chosen against
-> "12 vs 9" was chosen against a number that was not true. That is committed
-> (`69ec5770d`), with `pagecount-fix.py` also repaired - it stamped every correction
-> `2026-12-13`, the day the tool was written, so the record that exists to say *when* a number
-> was verified said the wrong day.
->
-> **The one engine arm this run built and measured was already refuted, and it is worth
-> saying which way.** The one-sheet auto line construct
-> (`p2w.lineRule=auto` + `autoScope=single` + `autoBox=advance`) as the default clears
-> **three** of the six one-sheet Google refusals - `300_prescription_rx` 2->1,
-> `price-list-right-aligned-amounts` 2->1, `script-devanagari-heavy-08` 2->1 - taking Google
-> from 9 refusals to 6. It also rewrites **210 of 244** `word/document.xml`, and it is the arm
-> the 12 Dec full-corpus run measured at **15 documents worse** (`script-devanagari-heavy-08`
-> share@5 1.69 -> 93.21). The two results are the same result: the page count on the three
-> script documents is cleared by squeezing Devanagari lines to a hairline, which is the
-> document broken, not the page count fixed. Reverted; **0 of 244** `word/document.xml` differ
-> from HEAD.
+> 1. **`78_mixed_english_devanagari_line`** — the model believes the page has 130 tw of slack;
+> LibreOffice lays it 4.0 pt past the paper. The model is ~6.6 pt low on this document's mixed
+> Latin/Devanagari lines, so no page test can see the overflow. Fix the line height, not the shave.
+> 2. **The two `Account_Opening_Form` documents** — 9→10 in LibreOffice, 14 in Google. The deficit is
+> far larger than any gap the page holds, which is why the even-shave arm refuses them by design
+> ("a partial shave there is displacement bought for no page").
+> 3. **The Google leg** — not measured here. Every Google number here is the previous
+> engine's; the next run must collect `benchmarks/gverify/` before quoting it.
 
 ## The txt
 
