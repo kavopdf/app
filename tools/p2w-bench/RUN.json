@@ -3,14 +3,14 @@
   "00_ppixel-leg-01",
   "gategoogle-first-01"
  ],
- "attempts": 3,
+ "attempts": 1,
  "class": "page-count:330_cad_drawing_sheet",
  "docs_improved": 0,
- "ended": "15:14",
- "ended_ts": 1797327866.8755894,
+ "ended": null,
+ "ended_ts": null,
+ "started": "15:13",
+ "started_ts": 1797327803.9552622,
  "kept": 0,
- "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "13:23",
- "started_ts": 1797321198.079508
+ "needs_human": 0
 }

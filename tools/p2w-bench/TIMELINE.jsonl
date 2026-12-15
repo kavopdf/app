@@ -21605,3 +21605,8 @@
 {"t": 1797328890.6349964, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797328890.7314737, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797328890.7919953, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797327840.8020415, "ist": "15:14:00", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797327840.8066504, "ist": "15:14:00", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 18 min, last heartbeat"}
+{"t": 1797327840.8277876, "ist": "15:14:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797327840.8480918, "ist": "15:14:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327850.4224923, "ist": "15:14:10", "ev": "beat", "d": "relay: reading live numbers (gverify, matrix, pending, classpick)"}
