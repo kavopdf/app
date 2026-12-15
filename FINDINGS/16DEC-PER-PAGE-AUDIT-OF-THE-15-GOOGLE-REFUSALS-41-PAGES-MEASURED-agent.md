@@ -9,6 +9,19 @@ page edge. The page table and the six named mechanisms below reproduce and shoul
 `401`-is-cheapest conclusion should not. See
 `FINDINGS/16DEC-THE-SPACER-SPLIT-IS-LOAD-BEARING-AND-THE-LEDGER-IS-INERT-relay.md`, ARM 3.
 
+# CORRECTION, 15 DEC — GOOGLE'S INK IS MEASURABLE FROM THIS POD, AND THIS FILE'S CENTRAL CAVEAT IS WRONG
+
+This file's "UNVERIFIED, and it matters" section says "**Google's own ink is not measurable from
+this pod**", and every page-count arm since 10 Dec has been chosen from a model compared against
+LibreOffice because of it. `gpage.py` exports the Google-rendered PDF and leaves it on disk at
+`/scratch/work/gpage-<suffix>-<stem>.pdf`; that file is Google's layout - page count, per-page ink,
+line positions. Measured for all 13 refusals on engine `877bcc93804498a0`:
+`FINDINGS/15DEC-GOOGLES-OWN-INK-MEASURED-ALL-13-REFUSALS-15DEC-relay.md`, and the instrument is
+`tools/p2w-bench/gink.py`. The page table and the six mechanisms below stand as arithmetic off the
+model and the LibreOffice ink; the caveat that made them unverifiable does not.
+
+---
+
 # PER-PAGE AUDIT OF THE 15 GOOGLE PAGE-COUNT REFUSALS — height model vs renderer, in twips
 
 Read-only audit. Nothing outside `FINDINGS/` was touched; nothing committed or pushed. **Engine** `81739de0e0a6b27d4833d6a71e67c9bc969b6806` (14 Dec 23:18), built with

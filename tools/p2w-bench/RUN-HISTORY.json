@@ -697,5 +697,21 @@
   "ended_source": "last heartbeat",
   "ended_how": "killed - slot cleared by a force release",
   "duration_min": 0.2
+ },
+ {
+  "started_ts": 1797301437.5097625,
+  "started": "07:53",
+  "ended_ts": 1797302531.9032671,
+  "ended": "(never)",
+  "class": "",
+  "attempts": 0,
+  "kept": 0,
+  "docs_improved": 0,
+  "agents": [],
+  "obstacles_cleared": 0,
+  "needs_human": 0,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 18.2
  }
 ]
