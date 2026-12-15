@@ -1367,3 +1367,8 @@
 {"_list": "notes", "_entry": {"at": "12:34", "text": "agent deployed: page-count / A - external research: how Google Docs represents w:lineRule=exact, and its floor be"}}
 {"_list": "notes", "_entry": {"at": "12:34", "text": "agent deployed: page-count / B - external research: why a trailing anchor-only paragraph with 21 floating shapes "}}
 {"_list": "notes", "_entry": {"at": "12:37", "text": "attempt 4 on page-count:401_trifold_brochure -> reverted"}}
+{"_list": "notes", "_entry": {"at": "15:01", "text": "agent deployed: page-count / isolate-ink - which component of the one-sheet arm causes the eq-matrix-05 regression - constr"}}
+{"_list": "agents", "_entry": {"id": "geneB-02", "class": "general", "angle": "B", "question": "rank the next page-count arms from the surplus-page tables", "expected": "16:33", "deployed": "16:10", "status": "landed", "finding": "caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first", "deployed_at": "2026-12-14T16:10", "landed_at": "2026-12-14T16:10"}}
+{"_list": "notes", "_entry": {"at": "15:01", "text": "agent deployed: page-count / per-line-drift - is the auto box's pitch drift one ratio per document or per line"}}
+{"_list": "agents", "_entry": {"id": "00_pA-02", "class": "00_page_count", "angle": "A", "question": "does the body-gap arm at DocxWriter 2496 change any refusal", "expected": "16:30", "deployed": "18:14", "status": "running", "finding": "", "deployed_at": "2026-12-14T18:14"}}
+{"_list": "notes", "_entry": {"at": "16:02", "text": "attempt 52 on 00_page_count -> reverted (0/15 moved)"}}

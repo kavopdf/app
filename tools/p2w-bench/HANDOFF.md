@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| geneB-02 | general | B | rank the next page-count arms from the surplus-page tables | 16:10 | 16:33 | landed | caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first |
-| 00_pA-02 | 00_page_count | A | does the body-gap arm at DocxWriter 2496 change any refusal | 18:14 | 16:30 | running |  |
 | 00_pB-02 | 00_page_count | B | why does LibreOffice refuse three documents Google measures clean | 18:14 | 16:32 | running |  |
 | pagemodel-undercharge-01 | page-count | model-undercharge | why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 t | 20:07 | file:line mechanism and one general arm | landed | FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md |
 | pageharness-fidelity-01 | page-count | harness-fidelity | what makes ConvertOne and corpus-convert.py produce different document | 20:07 | the state or step responsible, and whether it can move a measurement | landed | FINDINGS/CONVERTALL-STATE-LEAK-6-DOCUMENTS-14DEC-agent.md |
@@ -55,20 +53,19 @@ unfinished work, not as a result.
 | pageB-02 | page-count | B | blast radius of the cell line-box charge across all 244 converted docx | 09:43 | 04:20 | running |  |
 | genedone-01 | general-purpose | done | ranked 210 one-sheet documents by Google page risk under the line-heig | 10:46 | 10:44 | running |  |
 | expldone-01 | explore | done | wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped | 10:46 | 10:49 | running |  |
-| 00_pA-01 | 00_page_count | A | which function in gverify.py must beat, and does a beat land on an own | 12:12 | 12:31 | running |  |
+| 00_pA-01 | 00_page_count | A | which function in gverify.py must beat, and does a beat land on an own | 12:12 | 12:31 | landed | FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md |
 | 00_pB-01 | 00_page_count | B | is the spilled line on 78_mixed a flow footer or a footer part | 12:12 | 12:35 | running |  |
 | 00_ppixel-leg-01 | 00_page_count | pixel-leg | is the LO share@5 veto a real loss or a proxy artefact | 14:13 | PROXY ARTEFACT or REAL LOSS with the measurement | running |  |
 | gategoogle-first-01 | gate | google-first | write the google-first gate spec and its falsification tests | 14:13 | spec with file:line sites and 29 test cases | running |  |
 | 00_pA-03 | 00_page_count | A | why the two Account Opening Forms render one page too many in LibreOff | 20:56 | 20:25 | running |  |
+| 00_pA-04 | 00_page_count | A | what is the last flow block on each surplus page of the six single-she | 00:45 | 02:00 | running |  |
+| 00_pB-03 | 00_page_count | B | forecast on all 244 which w:before gaps cross the sheet bottom and wha | 00:45 | 01:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:58` agent deployed: per-page-audit-15:A - audit the 15 Google refusals page by page, model height vs LibreOffice ink vs source ink, and name where the model and the renderer disagree: 41 pages, 20 disagree by more than one line box, only ONE page of the 41 is actually over the paper in LO (401_trifold_brochure p1, over by 1 twip); returned FINDINGS/16DEC-PER-PAGE-AUDIT-OF-THE-15-GOOGLE-REFUSALS-41-PAGES-MEASURED-agent.md /  - 
-- `05:03` attempt 5 on page-count:itr-computation-with-slab-table -> reverted (0/15 moved)
-- `06:52` agent deployed: measure / A - the 15 Google page-count refusals: engine's judged height vs Google's measured l
 - `06:52` agent deployed: measure / B - the 6 LibreOffice refusals: which construct places each surplus page, plus the n
 - `09:43` agent deployed: attribution: per-line height attribution of 363_warranty_card and eq-matrix-05 against Google's own render /  - 
 - `09:43` agent deployed: page-count / B - blast radius of the cell line-box charge across all 244 converted docx
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:42` attempt 8 on page-count:300_prescription_rx -> lead
 - `00:43` attempt 6 on page-count:price-list-right-aligned-amounts -> lead
 - `00:43` attempt 7 on page-count:script-devanagari-heavy-08 -> lead
+- `00:45` agent deployed: 00_page_count / A - what is the last flow block on each surplus page of the six single-sheet Google 
+- `00:45` agent deployed: 00_page_count / B - forecast on all 244 which w:before gaps cross the sheet bottom and what the clam
+- `00:45` agent landed: 00_page_count / A -> FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md
 
 ## Where the rest of the state lives
 

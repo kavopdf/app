@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 4,
+ "agents": [
+  "00_pA-04",
+  "00_pB-03"
+ ],
+ "attempts": 3,
  "class": "page-count:script-devanagari-heavy-08",
  "docs_improved": 0,
  "ended": null,
