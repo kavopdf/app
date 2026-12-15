@@ -157,3 +157,43 @@ Not measured:
 
 Nothing was deleted, no detector was silenced, and no number here was reasoned out — each comes from a
 command whose output is quoted in this file.
+
+## 6. Re-verified on the engine that is actually in the tree
+
+The engine moved under this run: HEAD was `d7195d02345f1a1a` when the arm was built and
+`1f222952ba07cfbe` by the time the work was committed (another run landed a change while this one was
+measuring). A number is only true for the engine it was measured on, so the whole A/B was re-run on the
+engine in the tree, and the result is identical.
+
+The rewrite is a post-pass on the finished body, so it can be applied to the engine's own emitted
+`word/document.xml` without rebuilding — that is exactly what `narrowFloorUnit` does:
+
+    selection set recomputed from the 244 emitted bodies of 1f222952ba07cfbe : 6 documents
+      78_mixed_english_devanagari_line        1370 tw, 10 tokens
+      bank-statement-horizontal-rules-only    1539 tw, 19 tokens
+      legal-indian-court-03                   3456 tw, 24 tokens
+      legal-pleading-us-02                    2869 tw, 19 tokens
+      script-tamil-01                         3418 tw, 25 tokens
+      table-of-contents-dot-leaders           3696 tw, 31 tokens
+
+    LibreOffice, soffice, both arms on 1f222952ba07cfbe:
+      78_mixed_english_devanagari_line      source 1   off 2   on 1   CLEARED
+      legal-indian-court-03                 source 2   off 3   on 2   CLEARED
+      script-tamil-01                       source 1   off 2   on 1   CLEARED
+      legal-pleading-us-02                  source 2   off 2   on 2   same
+      bank-statement-horizontal-rules-only  source 1   off 1   on 1   same
+      table-of-contents-dot-leaders         source 1   off 1   on 1   same
+
+    Google, gpage.py, two suffixed arms, 6 distinct docx sha256 per arm, on 1f222952ba07cfbe:
+      table-of-contents-dot-leaders         source 1   off 1   on 2   NEW REFUSAL
+      legal-indian-court-03                 source 2   off 2   on 3   NEW REFUSAL
+      script-tamil-01                       source 1   off 1   on 2   NEW REFUSAL
+      legal-pleading-us-02                  source 2   off 2   on 3   NEW REFUSAL
+      bank-statement-horizontal-rules-only  source 1   off 1   on 2   NEW REFUSAL
+      78_mixed_english_devanagari_line      source 1   off 1   on 2   NEW REFUSAL
+
+Same six documents, same three LibreOffice clears, same six Google refusals. The verdict does not
+depend on which of the two engines it is measured on, and the structural reason in §4 is a property of
+the two renderers, not of the engine.
+
+    tags p2w-nf2-off-15dec-0655  and  p2w-nf2-on-15dec-0655

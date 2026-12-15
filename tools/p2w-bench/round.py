@@ -582,8 +582,21 @@ def _push_beacon(name):
             return "state unchanged, nothing to push"
         # --no-verify: this is a state-only commit and the commit gate would demand a BASELINE row
         # for an engine that did not move. The gate exists to guard the engine, not the clock.
-        rc, out = sh("git commit --no-verify -q -m 'beacon: %s beat at %s'"
-                     % (name, ist("%H:%M")), timeout=60)
+        #
+        # AND THE PATHSPEC IS NOT OPTIONAL, BECAUSE A BEACON IS NOT ALLOWED TO CARRY A RUN'S WORK.
+        #
+        # `git add -- <paths>` above stages the state files, but the plain `git commit` that followed
+        # committed THE WHOLE INDEX - so anything the run already had staged went in with the beacon,
+        # under a "beacon: fixer beat at HH:MM" message and past the gate on --no-verify. Measured
+        # 15 Dec on this slot: a run's staged findings, three CSVs and an ATTEMPTS.json entry landed
+        # inside beacon commit 993c865f0, a commit whose message says nothing about them and whose
+        # --no-verify skipped regress.py. The work was not lost, but the history said a clock ticked
+        # and nothing in the log says what actually changed.
+        #
+        # Naming the paths makes the commit contain exactly them and leaves everything else the run
+        # has staged exactly where it is, waiting for the run's own gated commit.
+        rc, out = sh("git commit --no-verify -q -m 'beacon: %s beat at %s' -- %s"
+                     % (name, ist("%H:%M"), " ".join(paths)), timeout=60)
         if rc != 0:
             return "beacon commit failed: %s" % (out or "").strip().splitlines()[-1:]
         rc, out = sh("git push -q origin HEAD:%s" % _beacon_ref(name), timeout=120)
