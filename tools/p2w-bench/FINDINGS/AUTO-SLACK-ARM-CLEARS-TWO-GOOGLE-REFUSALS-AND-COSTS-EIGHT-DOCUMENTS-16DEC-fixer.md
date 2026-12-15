@@ -264,6 +264,56 @@ better than this hand-built arm, not worse.
 next run's work; it needs the writer site for each and the full-corpus re-measure, which this run
 did not have left after the six renders and the twenty-document share@5 pass.
 
+### 4d. The engine site for §4b.1 was found, built and measured - and it is a trade
+
+The 30.8 pt is one line in `DocxWriter.spacing()`, the auto-construct floor:
+
+```java
+int lineOut = 240;
+if (b < 0) {
+    lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);   // twips, emitted with lineRule="auto"
+    b = 0;
+```
+
+`w:lineRule="auto"` takes a 240ths-of-a-line MULTIPLE, not a length, so `477` asked for 1.99 lines
+of a 26 pt face. That is the units bug, and the file already suspects it at `:844` ("spacingTw reads
+`w:line` as twips whatever `w:lineRule` says ... It is wrong for `lineRule="auto"`").
+
+Corrected to `240 * (beforeTw + lineTw) / boxTw`, built, and measured:
+
+* `300_prescription_rx` now emits `w:line="191" auto` instead of `477 auto` - **the bug is real**.
+  Google still renders 2 pages, but the last page's ink bottom falls 41.8 -> 32.3 pt, consistent
+  with this being ~31 of the 79 pt this page needs.
+* blast radius **77 of 244** `.docx`, and the full share@5 pass over all 77 gives **36 better and 14
+  worse**:
+
+| better | | worse | |
+|---|---:|---|---:|
+| 312_affidavit_stamp_paper | 64.13 -> 1.99 | 46_chart_coloured_labels_body_text | 7.30 -> **57.66** |
+| delivery-challan | 43.86 -> 24.57 | 350_question_paper | 58.96 -> 66.46 |
+| purchase-order | 18.44 -> 1.91 | 55_sidebar_box_beside_body | 27.54 -> 34.13 |
+| marksheet-subject-left-marks-right | 24.33 -> 8.89 | 70_magazine_drop_cap_photo_caption | 32.69 -> 37.00 |
+| 53_single_space_body_15_headings | 13.10 -> 0.00 | journal-2col-with-footnotes | 45.94 -> 48.13 |
+
+`regress.py` refuses it. **The units bug is real and worth fixing, but the naive correction
+collapses the line where `pitch / box` is extreme** - and the floor's honest answer in that case is
+the font's own line height (`240 auto`), not a tiny multiple, because a line box smaller than the
+face overlaps the line below it. That narrowing is the next run's first arm, and it has 36 measured
+improvements waiting on it.
+
+### 4e. Three arms built, three refused - the pattern
+
+| arm | what it changed | Google | LibreOffice | verdict |
+|---|---|---|---|---|
+| autoslack guard `> 0` | shaved a gap | 2 cleared, 3 worse | 8 worse | refused |
+| autoslack guard, single-page | shaved a gap | 2 cleared | 8 worse | refused |
+| auto-floor units | line box units | 0 cleared (~31 pt better) | 36 better, 14 worse | refused |
+| three byte-level fixes together | table/spacing, no shave | **1 cleared** | not measured | proven on the byte |
+
+Every arm that MOVES a page pays on the LibreOffice leg. The one that does not move a page - the
+three construct fixes in §4b/§4c - is the only shape that clears a Google refusal without a cost,
+and it is the shape this repo has not tried.
+
 ## 5. What was NOT done, stated plainly
 
 * No patch landed. The engine is back on `7cef7b3b4a2da27c`; `regress.py --check` passes:
@@ -272,6 +322,8 @@ did not have left after the six renders and the twenty-document share@5 pass.
   measures each one's worth in points; the writer change, the build, the full-corpus re-measure and
   the full regression are the next run's first three arms. That is an argument supported by six
   renders, not a landed fix, and this run does not call it one.
+* Two engine arms and six byte-level arms were built and measured; all three engine arms were
+  REFUSED by `regress.py` and reverted. Nothing was landed except this finding and its ledger rows.
 * Google refused count is still **9**, LibreOffice **0**. This run lowered nothing.
 
 ## 6. What would prove this wrong

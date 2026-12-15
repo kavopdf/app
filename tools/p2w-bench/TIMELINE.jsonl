@@ -22534,3 +22534,7 @@
 {"t": 1797368178.292404, "ist": "02:26:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797368181.6232188, "ist": "02:26:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797368184.861123, "ist": "02:26:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797368194.192458, "ist": "02:26:34", "ev": "attempt", "d": "page-count:300_prescription_rx -> reverted"}
+{"t": 1797368194.2169504, "ist": "02:26:34", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797368194.2370894, "ist": "02:26:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797368197.5777445, "ist": "02:26:37", "ev": "beat", "d": "classrow.py: refreshing the class file"}
