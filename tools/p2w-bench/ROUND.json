@@ -9,10 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797358752.3405643
   },
-  "fixer_doing": "Stage A: reading the pitch-in-line coupling before building the scoped arm",
-  "fixer_doing_since": 1797358759.6537213,
+  "fixer_doing": "corpus-slice: 10 of 228 converted",
+  "fixer_doing_since": 1797358811.1708627,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797358759.6537216,
+  "fixer_last_beat": 1797358811.1708634,
   "fixer_started": 1797358752.3405643,
   "history": [
     {
