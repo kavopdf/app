@@ -1,4 +1,4 @@
-# Fixer run — 15 Dec 2026 · slot 09:59 -> running IST · 46 min
+# Fixer run — 15 Dec 2026 · slot 09:59 -> running IST · 48 min
 
 ## Stage A, and the two numbers that decide it
 
@@ -83,6 +83,11 @@ One row, `00_page_count`, two measured arms:
    (`300` 1 → 2, `Prakashan` 10 → 11). Refuted on the LO leg before any Drive call.
 2. The advance-box form, scoped: **6 of 13 Google refusals cleared, 0 worse, LO unchanged.** Kept,
    gated, committed.
+3. An attempt to break my own arm: `78_mixed_english_devanagari_line` and `32_serif_nondefault_body`
+   at HEAD and under the arm, both legs built from source. **It partly succeeded** — the Devanagari
+   page is 13.6 pt *taller* under the arm (781.6 → 795.2 pt), so the construct is not uniformly
+   shorter and the six clears are the table branch, not the flow branch. Nothing became refused, and
+   the scope still holds, but the default landing now requires the 210-document render, not a proof.
 
 ## Verification taken
 
@@ -95,8 +100,9 @@ One row, `00_page_count`, two measured arms:
 
 1. Convert with the three flags, `score-slice.py` to DONE, `rank.py`, `regress.py --stamp`, then make
    them the default — that is the commit that takes Google to 7.
-2. Render the ~170 one-sheet documents that are not currently refused: the only remaining evidence
-   gap on this construct.
+2. Render the **210** one-sheet documents that are not currently refused (`15DEC-one-sheet-page-risk.csv`
+   ranks them). This is now mandatory, not precautionary: the Devanagari measurement above shows the
+   construct can lengthen a page, and 78_mixed_english_devanagari_line moved 13.6 pt toward the edge.
 3. The multi-sheet family (9, 9, 10 sheets) needs its own arm; the auto construct is measured
    non-monotonic there and must not be applied to it.
 
@@ -104,17 +110,17 @@ One row, `00_page_count`, two measured arms:
 
 Both were filed this run and neither is settled, so neither is claimed as a result:
 
-1. **The sign of the change on a flow-only page is not measured.** The risk model I ranked with
-   assumes Google lays `natural line height` for a flow line, so the construct's delta is
-   `natural - 12 pt` and a line whose face lays more than 12 pt gets *longer*. The engine's own
-   javadoc reads Google as laying `w:line`-proportional height in both constructs, i.e. a flat
-   `-12 pt` per line at every size — under which **no one-sheet document can gain a page** and the
-   risk list is empty. Every document this arm actually cleared is a *table* document, where the
-   cell branch (Google provably ignores `w:line` inside a cell) does the work, so the six clears are
-   consistent with both readings. One render settles it: `78_mixed_english_devanagari_line` or
-   `32_serif_nondefault_body` at HEAD and under the arm, comparing last-ink y. Filed as
-   `tools/p2w-bench/15DEC-one-sheet-page-risk.csv` (210 rows) with the ranking and its caveat.
-
+1. **ANSWERED this run, and it partly refutes the arm's own safety argument.** The arm was argued
+   to make Google's laid line shorter on every document, which is what makes it safe on a one-sheet
+   source. That is **false for a script face**. Measured, HEAD control built from `out_head`, one
+   `gpage-local.py` call per build: `78_mixed_english_devanagari_line` last-ink **781.6 pt at HEAD,
+   795.2 pt under the arm — the page gets 13.6 pt TALLER**. `32_serif_nondefault_body` 806.4 →
+   806.4, unchanged. The mechanism is the one the risk ranking named: Google lays the face's natural
+   line height, and Noto Serif Devanagari is measured at 1.555 em against the 12 pt the construct
+   assumes, so a Devanagari line gains instead of losing. Both documents stay 1 page, so neither is
+   a refusal — but "shorter content cannot add a page" is not a proof this arm can rest on, and the
+   six clears are all table documents, where the cell branch (Google provably ignores `w:line` in a
+   cell) does the work rather than the flow branch.
 2. **The HEAD Google page counts for the three multi-sheet documents are disputed.** The store
    (`benchmarks/gverify/*.json`) records 12 / 12 / 13 and that is what the table above quotes and
    what `gverify.py --report` prints. A second reading of the same bytes taken this run puts them at
@@ -143,12 +149,12 @@ changed this run.
 
 | | |
 |:--|:--|
-| Tool beats | 30 |
+| Tool beats | 35 |
 | Longest silence | **23.3 min** — from 10:14:02, after `measured auto arm on LO: clears 0, worsens 2; building the exact-advan` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **35 min of 40 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **41 min of 48 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
 | build - compiling the engine | **6 min** | `###` |
 | measure or build - a conversion, screen or compile writes no beacon | **30 min** | `#################` |
 
@@ -158,4 +164,4 @@ of a construct that is already refuted. It is still 35 minutes that made no meas
 
 ## How long the run took
 
-**46 minutes** (`report.py`; claimed 04:29 UTC).
+**48 minutes** (`report.py`; claimed 04:29 UTC).

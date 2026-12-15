@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  "genedone-01",
+  "expldone-01"
+ ],
+ "attempts": 2,
  "class": "",
  "docs_improved": 0,
  "ended": null,

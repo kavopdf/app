@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 61,
+  "attempts": 62,
   "first_seen": null,
   "history": [
    {
@@ -296,10 +296,15 @@
     "outcome": "kept",
     "reason": "AUTO CONSTRUCT AT THE READER'S OWN ADVANCE, SCOPED TO ONE-SHEET SOURCES. Google ignores lineRule=exact and lays before + its own line box, so every flow line and every table row is one box taller in G KEPT AS 140c368bd: the construct is committed gated and OFF, so the tree writes what it wrote at 877bcc93804498a0 and no document can move; the measured Google 13 -> 7 lands the moment the three flags become the default, which needs the pixel leg this run did not take.",
     "total": null
+   },
+   {
+    "at": "2026-12-15 10:47",
+    "outcome": "reverted",
+    "reason": "TRYING TO PROVE THE KEPT ARM WRONG, AND PARTLY SUCCEEDING. The kept construct was argued to make Google's laid line SHORTER on every document, which is what makes it safe to scope to one-sheet sources"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-15T05:07Z",
+  "last_attempt": "2026-12-15T05:17Z",
   "last_engine": "bd8c9754b",
   "last_moved": 0,
   "last_moved_from": "google",
