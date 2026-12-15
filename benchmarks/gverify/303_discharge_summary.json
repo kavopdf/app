@@ -1,12 +1,33 @@
 {
- "at": "2026-12-12T06:04:43",
- "checks": "410325-1797055151",
+ "name": "303_discharge_summary",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T05:57:42",
+ "passed": 45,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "23_line_pitch"
+ ],
  "displacement": {
+  "med_dy": 27.6,
+  "worst_dy": 54.5,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.4,
-  "med_dy": 27.6,
+  "runs_matched": 45,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 45,
+    "n_out": 43,
+    "budget": 3,
+    "every_run_out": false,
+    "worst_pt": 54.49,
+    "worst_over_tolerance": 22.24
+   }
+  ],
   "n_out": 43,
   "out_runs": [
    {
@@ -249,32 +270,8 @@
     "size": 9.5,
     "text": "ANANYA RAO, 34/F"
    }
-  ],
-  "pages": [
-   {
-    "budget": 3,
-    "every_run_out": false,
-    "n_out": 43,
-    "page": 1,
-    "runs": 45,
-    "worst_over_tolerance": 22.24,
-    "worst_pt": 54.49
-   }
-  ],
-  "runs_matched": 45,
-  "worst_dy": 54.5
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "18_displacement",
-  "23_line_pitch"
- ],
- "name": "303_discharge_summary",
- "passed": 45,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 47
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }

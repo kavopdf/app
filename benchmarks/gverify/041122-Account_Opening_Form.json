@@ -1,36 +1,33 @@
 {
- "at": "2026-12-14T10:29:43",
- "checks": "410325-1797241689",
- "engine": "877bcc93804498a0",
- "export": "041122-Account_Opening_Form.refused.pdf",
+ "name": "041122-Account_Opening_Form",
+ "status": "page_count_refused",
+ "pages": 12,
+ "want": 9,
+ "at": "2026-12-15T05:57:24",
  "extra_pages": [
   {
+   "page": 10,
+   "words": 143,
    "chars": 624,
    "drawings": 5,
-   "images": 0,
-   "page": 10,
-   "words": 143
+   "images": 0
   },
   {
+   "page": 11,
+   "words": 125,
    "chars": 259,
    "drawings": 142,
-   "images": 665,
-   "page": 11,
-   "words": 125
+   "images": 665
   },
   {
+   "page": 12,
+   "words": 0,
    "chars": 0,
    "drawings": 1,
-   "images": 15,
-   "page": 12,
-   "words": 0
+   "images": 15
   }
  ],
- "name": "041122-Account_Opening_Form",
- "pages": 12,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "page_count_refused",
- "want": 9
+ "export": "041122-Account_Opening_Form.refused.pdf",
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }

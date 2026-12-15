@@ -1,12 +1,37 @@
 {
- "at": "2026-12-12T06:03:31",
- "checks": "410325-1797055151",
+ "name": "06_rect_paid_stamp_red_transparent",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T05:56:14",
+ "passed": 36,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "59_shape_anchor"
+ ],
  "displacement": {
+  "med_dy": 45.0,
+  "worst_dy": 226.9,
+  "med_dx": -0.4,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.4,
-  "med_dy": 45.0,
+  "runs_matched": 108,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 108,
+    "n_out": 100,
+    "budget": 6,
+    "every_run_out": false,
+    "worst_pt": 226.9,
+    "worst_over_tolerance": 81.04
+   }
+  ],
   "n_out": 100,
   "out_runs": [
    {
@@ -249,36 +274,8 @@
     "size": 8.0,
     "text": "06/27"
    }
-  ],
-  "pages": [
-   {
-    "budget": 6,
-    "every_run_out": false,
-    "n_out": 100,
-    "page": 1,
-    "runs": 108,
-    "worst_over_tolerance": 81.04,
-    "worst_pt": 226.9
-   }
-  ],
-  "runs_matched": 108,
-  "worst_dy": 226.9
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "23_line_pitch",
-  "35_rotation",
-  "59_shape_anchor"
- ],
- "name": "06_rect_paid_stamp_red_transparent",
- "passed": 36,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 42
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }

@@ -1,12 +1,37 @@
 {
- "at": "2026-12-12T06:03:23",
- "checks": "410325-1797055151",
+ "name": "02_stamp_rotated_15deg_upleft",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T05:56:08",
+ "passed": 36,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "13_text_colours",
+  "18_displacement",
+  "23_line_pitch",
+  "35_rotation",
+  "59_shape_anchor"
+ ],
  "displacement": {
+  "med_dy": 79.9,
+  "worst_dy": 280.6,
+  "med_dx": -0.9,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.9,
-  "med_dy": 79.9,
+  "runs_matched": 86,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 86,
+    "n_out": 74,
+    "budget": 5,
+    "every_run_out": false,
+    "worst_pt": 280.59,
+    "worst_over_tolerance": 94.32
+   }
+  ],
   "n_out": 74,
   "out_runs": [
    {
@@ -249,36 +274,8 @@
     "size": 8.5,
     "text": "PVC Conduit 25 mm ISI, 3 m length"
    }
-  ],
-  "pages": [
-   {
-    "budget": 5,
-    "every_run_out": false,
-    "n_out": 74,
-    "page": 1,
-    "runs": 86,
-    "worst_over_tolerance": 94.32,
-    "worst_pt": 280.59
-   }
-  ],
-  "runs_matched": 86,
-  "worst_dy": 280.6
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "04_chars_missing",
-  "13_text_colours",
-  "18_displacement",
-  "23_line_pitch",
-  "35_rotation",
-  "59_shape_anchor"
- ],
- "name": "02_stamp_rotated_15deg_upleft",
- "passed": 36,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 42
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }
