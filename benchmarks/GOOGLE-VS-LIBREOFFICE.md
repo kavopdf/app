@@ -1,41 +1,41 @@
-# Google Docs vs LibreOffice - the 42 checks, 231 documents
+# Google Docs vs LibreOffice - the 42 checks, 235 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 66 of 231 pass every check offered
-    Google Docs : 13 of 231 pass every check offered
+    LibreOffice : 68 of 235 pass every check offered
+    Google Docs : 13 of 235 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 514ec5c664d0e998
-    tree now           : 514ec5c664d0e998
-    Google on the tree engine      : 231 of 231 pairs
-    LibreOffice on the tree engine : 231 of 231 pairs
+    measured on        : 574f5e4b1eddaf85
+    tree now           : 574f5e4b1eddaf85
+    Google on the tree engine      : 235 of 235 pairs
+    LibreOffice on the tree engine : 235 of 235 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `23_line_pitch` | 14 | 109 | **Google** |
-| `18_displacement` | 129 | 205 | **Google** |
+| `18_displacement` | 131 | 209 | **Google** |
 | `04_chars_missing` | 6 | 55 | **Google** |
+| `23_line_pitch` | 15 | 60 | **Google** |
 | `45_char_accuracy` | 1 | 40 | **Google** |
 | `17_matched_runs` | 12 | 46 | **Google** |
 | `13_text_colours` | 9 | 41 | **Google** |
-| `59_shape_anchor` | 47 | 75 | **Google** |
-| `60_text_column_right_edge` | 25 | 49 | **Google** |
+| `59_shape_anchor` | 48 | 73 | **Google** |
+| `60_text_column_right_edge` | 25 | 50 | **Google** |
 | `44_header_footer` | 9 | 27 | **Google** |
-| `25_invisible_text` | 4 | 16 | **Google** |
-| `47_margins` | 29 | 38 | **Google** |
-| `43_within_10pt_x` | 17 | 23 | **Google** |
+| `25_invisible_text` | 4 | 13 | **Google** |
+| `47_margins` | 29 | 37 | **Google** |
 | `10_font_sizes` | 1 | 7 | **Google** |
+| `43_within_10pt_x` | 17 | 22 | **Google** |
 | `05_chars_extra` | 14 | 16 | **Google** |
-| `34c_span_weight_match` | 5 | 7 | **Google** |
 | `38_list_markers` | 1 | 3 | **Google** |
-| `34b_span_colour_match` | 0 | 2 | **Google** |
 | `51_field_values` | 0 | 2 | **Google** |
+| `34c_span_weight_match` | 5 | 6 | **Google** |
+| `46_text_crossing_rule` | 1 | 2 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
-| `46_text_crossing_rule` | 0 | 1 | **Google** |
+| `34b_span_colour_match` | 0 | 1 | **Google** |
 | `26_text_overlap` | 12 | 12 | same |
 | `35_rotation` | 12 | 12 | same |
 | `28_clipped_at_edge` | 8 | 8 | same |
@@ -60,10 +60,9 @@ Same source PDF, same instrument. Only the renderer differs.
 
 ## Constructs LibreOffice honours and Google does not
 
-* `34b_span_colour_match` - 2 documents
 * `51_field_values` - 2 documents
 * `31_pages_lost_their_text` - 1 documents
-* `46_text_crossing_rule` - 1 documents
+* `34b_span_colour_match` - 1 documents
 
 ## Constructs Google honours and LibreOffice does not
 
