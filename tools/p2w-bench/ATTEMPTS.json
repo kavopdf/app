@@ -3112,7 +3112,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3145,11 +3145,16 @@
     "outcome": "reverted",
     "reason": "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
     "total": 244
+   },
+   {
+    "at": "2026-12-15 22:44",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "kept": false,
   "last": null,
-  "last_attempt": "2026-12-13T08:08Z",
+  "last_attempt": "2026-12-15T17:14Z",
   "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3161,9 +3166,10 @@
   "reasons": [
    "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed"
   ],
+  "reset_at": "2026-12-15T17:14Z",
   "skipped_at": "13 Dec 19:35",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "why": "re-opened 2026-12-15T17:14Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
   "attempts": 5,

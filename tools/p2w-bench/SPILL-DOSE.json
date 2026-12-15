@@ -1,0 +1,103 @@
+{
+  "_what": "THE MEASURED DOSE THAT CLEARS A GOOGLE PAGE-COUNT REFUSAL, by shaving w:before. Every number here is a Google render taken in this run by tools/p2w-bench/gpage-local.py with a unique tag per arm, on engine 7cef7b3b4a2da27c. See FINDINGS/15DEC-W-BEFORE-SHAVE-CLEARS-6-OF-9-GOOGLE-REFUSALS-WITH-THE-DOSE-TABLE-fixer.md",
+  "_dose_definition": "total points removed from w:before, taken proportionally across every w:before in word/document.xml",
+  "_engine": "7cef7b3b4a2da27c",
+  "_measured_at": "2026-12-15",
+  "_how_to_use": "The predicate is the Google render, which only benchmarks/gverify/ has. Read the records with status=page_count_refused, apply the dose below to that document's .docx, then re-measure with gverify. Do NOT apply a dose to a document that is not refused: 45 of the 244 documents that are NOT refused sit within 500 tw of their page budget, so there is no model-side threshold that separates them (measured, see the finding).",
+  "documents": {
+    "price-list-right-aligned-amounts": {
+      "source_pages": 1,
+      "head_pages": 2,
+      "doses_measured": {
+        "20": 1,
+        "60": 1
+      },
+      "clears_at": 20,
+      "note": "cleared at the smallest dose tried; the exact minimum is below 20 and was not found"
+    },
+    "script-devanagari-heavy-08": {
+      "source_pages": 1,
+      "head_pages": 2,
+      "doses_measured": {
+        "20": 1,
+        "60": 1
+      },
+      "clears_at": 20,
+      "note": "cleared at the smallest dose tried; the exact minimum is below 20 and was not found"
+    },
+    "300_prescription_rx": {
+      "source_pages": 1,
+      "head_pages": 2,
+      "doses_measured": {
+        "60": 2,
+        "120": 1
+      },
+      "clears_at": 120,
+      "note": "at 60 the second sheet carries NO text block at all - a counter, not a sheet. At 120 it is one page."
+    },
+    "330_cad_drawing_sheet": {
+      "source_pages": 1,
+      "head_pages": 2,
+      "doses_measured": {
+        "60": 2,
+        "120": 1
+      },
+      "clears_at": 120
+    },
+    "itr-computation-with-slab-table": {
+      "source_pages": 1,
+      "head_pages": 2,
+      "doses_measured": {
+        "60": 2,
+        "120": 2,
+        "240": 1
+      },
+      "clears_at": 240
+    },
+    "eq-matrix-05": {
+      "source_pages": 1,
+      "head_pages": 2,
+      "doses_measured": {
+        "30": 2,
+        "60": 2,
+        "150": 2,
+        "240": 1
+      },
+      "clears_at": 240,
+      "note": "the 30/60/150 arms are the dose ladder on the mechanism probe; stripping all 36 wp:anchor drawings also gives 2, so the anchored text boxes are not this document's charge"
+    },
+    "041122-Account_Opening_Form": {
+      "source_pages": 9,
+      "head_pages": 12,
+      "doses_measured": {
+        "240": 11,
+        "480": 11
+      },
+      "clears_at": null,
+      "plateau_pages": 11,
+      "note": "one surplus sheet paid, one left; 480 buys nothing over 240"
+    },
+    "Account_Opening_Form_Fillable_filled": {
+      "source_pages": 9,
+      "head_pages": 12,
+      "doses_measured": {
+        "240": 11,
+        "480": 11
+      },
+      "clears_at": null,
+      "plateau_pages": 11,
+      "note": "one surplus sheet paid, one left; 480 buys nothing over 240"
+    },
+    "Prakashan_Print_Fidelity_Handbook": {
+      "source_pages": 10,
+      "head_pages": 12,
+      "doses_measured": {
+        "240": 11,
+        "480": 11
+      },
+      "clears_at": null,
+      "plateau_pages": 11,
+      "note": "one surplus sheet paid, one left; 480 buys nothing over 240"
+    }
+  }
+}
