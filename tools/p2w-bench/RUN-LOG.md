@@ -4,7 +4,6 @@
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 07:50 | classifier | slot claimed - classifier running |
 | 12 Dec 08:56 | fixer | slot claimed - fixer running |
 | 12 Dec 10:23 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 15 Dec 21:37 | fixer | attempt 00_page_count -> kept (2/3 moved) |
 | 15 Dec 22:22 | fixer | slot claimed - fixer running |
 | 15 Dec 22:49 | classifier | slot claimed - classifier running |
+| 15 Dec 23:49 | fixer | slot claimed - fixer running |
