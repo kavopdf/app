@@ -33,6 +33,7 @@ Phase fix, round 1 of 3, most of the corpus scored and a long list of open class
 - Released a dead fixer claim that was holding the slot, with the reason recorded in BLOCKERS.md.
 - Rebuilt the stale documents table that health.py kept reporting. docs-rank.py rebuilt it and health.py now reads it as up to date.
 - Committed the new progress row.
+- A fixer re-claimed the slot while this run was pushing, so the stage is held by a live run, not idle.
 
 ## The decision on a stall older than a day
 
