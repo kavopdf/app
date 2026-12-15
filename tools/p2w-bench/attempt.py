@@ -628,11 +628,34 @@ def add(args):
                         _allowed.add(_c)
             except Exception:
                 pass
-            if name in _skipped:
+            # HARD RULE 0 OUTRANKS THE ATTEMPT-COUNT SKIP, AND UNTIL THIS LINE IT DID NOT.
+            #
+            # OWNERSHIP.md 4.1: while Google refusals or LibreOffice refusals are above zero, the ONLY
+            # row a run may take is [page-count]. skip.py already knows this - its own `_mandatory`
+            # test holds a page-count row open while a refusal stands, and its comment records the
+            # measurement (15 Dec: two measured arms recorded, the row SKIPPED both times with 15
+            # Google and 6 LibreOffice refusals standing). THIS file did not, and this file is the
+            # recorder a run actually calls. So the row the hard rule orders was the row the ledger
+            # refused, and every Stage A run on 13-15 Dec wrote its measurement into a FINDINGS file
+            # instead of the ledger - BLOCKERS.md, 15 Dec: "Stage A's only legal row cannot be
+            # recorded - attempt.py refuses 00_page_count as SKIPPED before its own page-count
+            # admission branch". A rule that cannot be followed is the defect (OWNERSHIP.md 6).
+            #
+            # The exemption is narrow on purpose: it lifts the ATTEMPT-COUNT gate only, only for the
+            # page-count kind, and only while a refusal stands. Every other admission test still
+            # applies, and the moment both counts read zero this branch behaves exactly as before.
+            _kind_name = name.split(":", 1)[0] if ":" in name else name
+            _mandatory_pc = (_kind_name in ("page-count", "page-count-lo", "00_page_count")
+                             and _count_refusals() > 0)
+            if name in _skipped and not _mandatory_pc:
                 print("refused: PENDING FIRST - %r is SKIPPED (%d row(s) still in the queue)." % (name, _n))
                 print("         Its attempts are spent. Take the queue's first row instead;")
                 print("         skip.py --reset puts this one back if it deserves another look.")
                 return 3
+            if name in _skipped and _mandatory_pc:
+                print("note: %r is SKIPPED by its attempt count, but %s are still refused and"
+                      " HARD RULE 0 orders page-count rows - admitted (OWNERSHIP.md 4.1)."
+                      % (name, _refusal_text()))
             if name not in _allowed:
                 print("refused: PENDING FIRST - %d row(s) in the queue and %r is not one of them." % (_n, name))
                 print("         The queue decides the order; take its first row. An attempt recorded")
@@ -773,7 +796,14 @@ def add(args):
     _limit_for, _ = _skip_limits()
     if _limit_for is not None:
         _lim = _limit_for(name)
-        if row["attempts"] >= _lim and row.get("state") != "skipped":
+        # AND A PAGE-COUNT ROW IS NOT MARKED SKIPPED WHILE A REFUSAL STANDS - the same rule skip.py
+        # applies, for the same reason: parking the row the hard rule orders leaves a run with no
+        # legal work at all. The limit still bounds how many angles get recorded; it cannot close a
+        # queue item OWNERSHIP.md 4.1 has made mandatory.
+        _kind_name2 = name.split(":", 1)[0] if ":" in name else name
+        _mandatory_mark = (_kind_name2 in ("page-count", "page-count-lo", "00_page_count")
+                           and _count_refusals() > 0)
+        if row["attempts"] >= _lim and row.get("state") != "skipped" and not _mandatory_mark:
             row["state"] = "skipped"
             row["skipped_at"] = ist()
             row["why"] = "reached %d attempts without closing (skip.py limit)" % _lim

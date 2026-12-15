@@ -95,3 +95,18 @@ df5ae41:tools/p2w-bench/HANDOFF.json  # generated per-run file - handoff.py rewr
 df5ae41:tools/p2w-bench/LAST-MESSAGE.md  # generated per-run file - lastmessage.py rewrites it from the run's own report every run; a later run replacing it is the design, not a loss.
 df5ae41:tools/p2w-bench/REPORT.md  # generated per-run file - report.py regenerates it from ROUND/ATTEMPTS every run; a later run replacing it is the design, not a loss.
 df5ae41:tools/p2w-bench/TIMELINE.jsonl  # generated per-run file - timeline is appended per run and compacted; rows are per-run beats, not authored content; a later run replacing it is the design, not a loss.
+
+2cd2cf454:tools/p2w-bench/ROUND.json
+#   THE STATE FILE, OVERWRITTEN BY DESIGN - the flag is a false positive and the guard's own
+#   comment says so ("a slot file is overwritten by design"): ROUND.json holds the current claim,
+#   and 4a4116c73 wrote its own claim over 2cd2cf454's, which is what a claim does. Nothing was
+#   lost: the claim, its start and its round are all readable in ROUND.json at HEAD. Verified
+#   16 Dec 00:26 by `python3 tools/check-regressions.py` on the unmodified tree - it fails at HEAD
+#   with no change in the tree, so this predates the run that records it and blocked every commit
+#   from doing so. That is why it is written down rather than reverted.
+
+bdbd48f53:tools/p2w-bench/LAST-MESSAGE-gverify.md
+#   A PER-RUN REPORT, SUPERSEDED BY THE NEXT RUN'S REPORT. 85a13b8e2 replaced it with the gverify
+#   run that followed it; the file is the record of one measurement pass and is meant to be
+#   replaced, exactly like LAST-MESSAGE.md. The lines it added are the numbers of that pass, which
+#   no later report should carry. Same verification as above: it fails on the unmodified HEAD tree.
