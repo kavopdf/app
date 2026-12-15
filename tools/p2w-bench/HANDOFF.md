@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:46` agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou
 - `12:01` attempt 63 on 00_page_count -> reverted (0/5 moved)
 - `12:12` agent deployed: 00_page_count / A - which function in gverify.py must beat, and does a beat land on an owned slot
 - `12:12` agent deployed: 00_page_count / B - is the spilled line on 78_mixed a flow footer or a footer part
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:13` attempt 6 on page-count:330_cad_drawing_sheet -> lead
 - `01:13` attempt 7 on page-count:eq-matrix-05 -> lead
 - `01:27` attempt 6 on page-count:itr-computation-with-slab-table -> lead
+- `01:29` attempt 7 on page-count:price-list-right-aligned-amounts -> lead
 
 ## Where the rest of the state lives
 

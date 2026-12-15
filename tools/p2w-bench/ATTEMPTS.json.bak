@@ -3228,7 +3228,7 @@
   "why": "re-opened 2026-12-15T17:14Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -3276,24 +3276,38 @@
     "outcome": "reverted",
     "reason": "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the aud",
     "total": 15
+   },
+   {
+    "at": "2026-12-16 01:27",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Built and measured this run, then REFUSED by the gate and reverted: loFaceEm gained the five faces probe-face-em.py measured (DejaVuSans/Serif 1.1650, Arial 1.1500, Courier New 1.1300, NotoSerif 1.365",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T17:00Z",
-  "last_engine": "474c56497",
+  "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 15,
   "outcomes": [
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the audit found over the paper (LO 595.35 on a 595.30 sheet). MEASURED INERT: 0 of 244 document.xml changed, because the lowest anchored box bottom on that page is 545.40 pt - the 595.35 pt reading is LibreOffice's stroke on a page-edge band, not a document overhang. The audit's headline is a rendering artefact and is now corrected.",
+  "reason": "Built and measured this run, then REFUSED by the gate and reverted: loFaceEm gained the five faces probe-face-em.py measured (DejaVuSans/Serif 1.1650, Arial 1.1500, Courier New 1.1300, NotoSerif 1.3650), engine rebuilt, 244 converted, corpus compared. 8 of the 9 refused documents came out byte-identical in document.xml - gate 1 (w:line<120) excludes them first, so a face is a prerequisite and not the fix. regress.py --check REFUSED: 'lo-leg: BLIND - no LibreOffice result carries the engine in the tree' and 'bank-statement-horizontal-rules-only: w:before-any 57 now, the mark has 56'. The same two documents were already measured on 15 Dec with a guessed 1.30 face and shaved 76.75 and 72.05 pt with NO page-count gain, so the face addition is refuted, not merely unproven.",
   "reasons": [
    "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
    "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2dp); Google page count 0 of 15 refusals cleared, itr still 2 for 1. The construct keeps before+line=spacerTw so it cannot move LO; it removes 68-95 twips per gap and no page boundary crosses.",
-   "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the audit found over the paper (LO 595.35 on a 595.30 sheet). MEASURED INERT: 0 of 244 document.xml changed, because the lowest anchored box bottom on that page is 545.40 pt - the 595.35 pt reading is LibreOffice's stroke on a page-edge band, not a document overhang. The audit's headline is a rendering artefact and is now corrected."
+   "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the audit found over the paper (LO 595.35 on a 595.30 sheet). MEASURED INERT: 0 of 244 document.xml changed, because the lowest anchored box bottom on that page is 545.40 pt - the 595.35 pt reading is LibreOffice's stroke on a page-edge band, not a document overhang. The audit's headline is a rendering artefact and is now corrected.",
+   "Built and measured this run, then REFUSED by the gate and reverted: loFaceEm gained the five faces probe-face-em.py measured (DejaVuSans/Serif 1.1650, Arial 1.1500, Courier New 1.1300, NotoSerif 1.3650), engine rebuilt, 244 converted, corpus compared. 8 of the 9 refused documents came out byte-identical in document.xml - gate 1 (w:line<120) excludes them first, so a face is a prerequisite and not the fix. regress.py --check REFUSED: 'lo-leg: BLIND - no LibreOffice result carries the engine in the tree' and 'bank-statement-horizontal-rules-only: w:before-any 57 now, the mark has 56'. The same two documents were already measured on 15 Dec with a guessed 1.30 face and shaved 76.75 and 72.05 pt with NO page-count gain, so the face addition is refuted, not merely unproven."
   ],
   "requeues": 0,
   "skipped_at": "15 Dec 05:03",

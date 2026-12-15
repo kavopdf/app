@@ -206,3 +206,55 @@ documents is recorded as **~6 min** in
 and as "about 20 minutes" in this repository's own report text; the two figures disagree and the
 6-minute one names the tool and the flag. Either way it is affordable, and paying it is what this run
 did not do.
+
+---
+
+## 10. The gate lift, measured without building it — it pays half the debt and clears nothing
+
+The gate lift needs no engine build to be measured, because its whole effect on a page is one number:
+the dose `loAutoDeficitTw` would report. Computed from `300_prescription_rx`'s own XML with the faces
+this run measured:
+
+| paragraph | `w:line` | `w:sz` | face | charge `max(line,120)/240 × em × size` | excess over `w:line` |
+|---|---:|---:|---|---:|---:|
+| 0 (hospital bar) | 240 auto | 26 | DejaVuSans | 303 | **63** |
+| 20 (`Rx`) | 477 auto | 52 | DejaVuSerif | 1204 | **727** |
+| the other 11 auto paragraphs | 240 auto | 13–18 | DejaVuSans | 151–210 | 0 |
+| **total the gate lift would pay** | | | | | **790 tw = 39.5 pt** |
+
+That dose was applied to the page's largest gap (`w:before` 7754 → 6964) and rendered by Google Docs:
+
+| arm | change | Google pages | `Dr. Meera Krishnan` y |
+|---|---|---:|---:|
+| control | none | 2 | 778.9 |
+| **`gatelift790`** | `w:before` 7754 → 6964 (the gate lift's exact dose) | **2** | **739.4** |
+| `s1580` | `w:before` 7754 → 6174 (the measured drift) | **1** | **699.9** |
+
+**The gate lift moves the page 39.5 pt up and leaves it at two pages.** Predicted 739.4, measured
+739.4. It is a displacement with no gain: the arm can account for 790 of the 1580 tw the page is
+actually over, so it pays half a debt and calls the page fitted. With every face measured, with the
+gate lifted, `300_prescription_rx` would still be refused — and it would be refused with its
+signature 39.5 pt off its source position instead of on it.
+
+The third term the model would need is **not there either**: charging each table row for the height
+its cell content is laid at (`max over cells of Σ before + laid line`, against `w:trHeight`) returns
+**0 tw on this page** — every row's content is declared at or under its `trHeight` — while Google
+visibly grows the table (its first row starts 11.6 pt below the source's, its second row 19.9 pt).
+So the drift is a renderer property that no term available on the XML side predicts, and the honest
+statement is: **the only payer measured to clear these pages is the page's own largest gap, dosed at
+the drift, and the drift has to be measured per document rather than derived.**
+
+One number worth the next run's attention, offered as a coincidence and not a claim: the measured
+drift on this page is **exactly 2.0 ×** the arm's computed excess (1580 / 790). If that holds on the
+other refused documents it is a rule; one document is not evidence of a ratio.
+
+## 11. What the next run should do, in order
+
+1. `gverify.py --lo-stale` over 244 (recorded as ~6 min, `FINDINGS/11DEC-...-relay.md`) so the LO leg
+   is not blind, then land the measured faces — they are a prerequisite for any arm here.
+2. Measure the drift on the remaining eight refused documents the way this run measured it on
+   `300_prescription_rx`: bisect the largest gap until Google answers with the source page count, and
+   read the shift of the last block. That is two to three Drive renders each, ~25 in total.
+3. Only then decide whether the drift is a per-document measured dose (which the pipeline cannot run
+   at corpus scale inside a slot) or whether the 2.0 ratio holds. **Do not build the gate lift on its
+   own: this run measured what it does, and it does nothing.**

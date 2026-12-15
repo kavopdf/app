@@ -375,10 +375,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "18:08",
-   "text": "attempt 53 on 00_page_count -> reverted"
-  },
-  {
    "at": "18:14",
    "text": "agent deployed: 00_page_count / A - does the body-gap arm at DocxWriter 2496 change any refusal"
   },
@@ -613,6 +609,10 @@
   {
    "at": "01:27",
    "text": "attempt 6 on page-count:itr-computation-with-slab-table -> lead"
+  },
+  {
+   "at": "01:29",
+   "text": "attempt 7 on page-count:price-list-right-aligned-amounts -> lead"
   }
  ],
  "plan": "",

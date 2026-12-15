@@ -664,3 +664,4 @@
 {"at": "2026-12-16 01:13", "attempt": 6, "class": "page-count:330_cad_drawing_sheet", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-16 01:13", "attempt": 7, "class": "page-count:eq-matrix-05", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-16 01:27", "attempt": 6, "class": "page-count:itr-computation-with-slab-table", "outcome": "lead", "requeues": 0, "round": 1, "status": "OPEN"}
+{"at": "2026-12-16 01:28", "attempt": 7, "class": "page-count:price-list-right-aligned-amounts", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
