@@ -5218,3 +5218,67 @@ VS-THE-15-google-refusals.md` - 52 arms, 44 tried, 8 untried, line numbers re-re
 ran inside the turn rather than in the background (an unattended run has nobody to answer later), so
 it consumed wall time rather than running beside the work; a second one was not deployed for that
 reason and the run says so rather than claiming two.
+
+## 15 Dec (watchdog) - fix reads stopped on a beacon the run stopped writing, and the approach the trend indicts
+
+**The picture.** `health.py` prints five rows: measure-google done at 0.7 h, matrix done at 0.7 h,
+classify moving at 2.3 h, **fix stopped** - 5 attempt(s) in 3 h, age 1.5 h - and txt moving, 233 clean
+and 11 failing at 0.7 h. `health.py --stalled` exits 1 on that one row. Its own why-string: a run is
+still marked running but has not beaconed for 53 min, and `round.py` frees a fixer claim 45 min after
+the run last did anything.
+
+**What the evidence says, and it is not the same thing.** `status.py` reads LIKELY DEAD, claim 52 min,
+last beacon 52 min, 0 attempts in 70 min, 0.0 attempts/hour. But origin/main carries that run's own
+commits inside the same window: measure at 02:50Z, the .txt restamp at 02:53Z, `release: baseline frees
+the slot` at 02:54Z, the matrix at 02:56Z. So the run was writing to the repository 27 min before this
+pass while its beacon had already stopped at 02:50:45Z. `health.py` reads the committed beat in
+ROUND.json and cannot see that; `round.py --claim-fixer` reads the beacon ref and called the slot busy
+at 43 min when ROUND.json said 52. **The instrument is not lying about the work - 0 attempts in 70 min
+is a stopped fixer - but its why-string names a silence that the commit log contradicts.**
+
+**Decision: no `round.py --release-fixer --force`.** The beacon sat at 43 min against a 45 min window
+when this pass read it, and the run holding the slot pushed commits inside that window. This ledger
+already records releasing a still-working run as its most expensive move (row 2026-12-07, and 12 Dec
+where a live run's 05:55 claim was called dead with zero beats while it was beating every 12 minutes).
+The window reaps a genuinely dead claim by itself and the :10 relay claims the slot; the :50 fixer may
+well not fire at all, because the platform will not start a cron while its own run is marked running -
+which is exactly the failure the two-fixer pair exists for, and why neither of them may be deleted.
+Nothing was claimed by this pass either: claiming a slot a live run holds, or holding one this pass
+would not use, is worse than leaving it.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3
+and STEP 4 A/B could not run. The exact calls, with the ids read from HEALTH-BRIEF's table and not from
+memory: `cron(action="list")`, then for the stopped stage `cron(action="runs",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to see whether the old run is still listed `running`; if it is a
+zombie, `cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create",
+name=<same>, schedule=<same>, prompt=<same>)`, and the new id written back into HEALTH-BRIEF's table and
+into the watchdog prompt; if `next_fire_at` is merely stale, `cron(action="pause", ...)` then
+`cron(action="resume", ...)` on the same id, once. `tool_search` over the connected tools again returns
+no scheduler. This is a missing tool, not a decision waiting on a person.
+
+**STEP 5 - the stall, decided on the evidence.** The trend has not moved where it counts: `docx open`
+158 on the 13, 14 and 15 Dec rows, `txt failing` 11 on all six rows since 10 Dec. Since the 13 Dec row
+the ledger records 95 attempts - 82 reverted, 11 lead, 2 kept - and neither published column moved;
+Google measured moved 229 to 231 and Google clean stayed 13. `classpick.py` will not even name a class
+this pass: "PENDING FIRST: 54 item(s) you can close", so the fixer's own gate is behind a queue rather
+than out of ideas.
+
+The approach that is wrong is the one the last three days were spent on: page-count shave arms against
+the Google refusals. `FINDINGS/SPACINGTW-DISAGREES-WITH-ITS-OWN-BYTES-16DEC-agent.md` measures the
+cause on four documents element by element with 0 twips unaccounted, and it is not a mismeasured
+spacing: the height is printed by `spacingTw()` and the writer then mutates the page - the auto
+rewrite, the `FOOTERGAP` shave, `foldTopGapIntoMargin()` and `footPart()` - and nothing re-measures the
+string that is actually written. Every shave arm pushes against a number that is already stale by the
+time it is used, which is why the ledger is 82 reverted against 2 kept. The replacement is not another
+shave: re-measure the written string after those four mutations so the printed height equals the bytes,
+then let the existing page-count lever act on a truthful number. That is an engine change and belongs
+to a fixer slot, not to this one; it is written here so the next run does not re-derive it.
+
+What would overturn this: an arm that moves `docx open` or `google clean` by at least 1 without costing
+a LibreOffice page, or a measurement showing the printed height already matches the written bytes on a
+document that still refuses - which would put the cause back in the spacing arithmetic and make the
+shave family live again.
+
+**Files.** `progress.py` appended the 15 Dec row and no past row was touched. `round.py --phase` reads
+`fix`, so `round.py --reopen` is not applicable and was not run. No file under
+`app/src/main/java/com/kavopdf/app/engine/` was touched, and no brief was edited.
