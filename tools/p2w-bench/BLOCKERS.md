@@ -5514,3 +5514,67 @@ kept an attempt at 14:30 today. The stall that is older than a day is not a clas
 standing still at 11 for ten rows while the rotation stays on `t07_symbol_counts` since 6 Dec and the
 fixer's slots go to the .docx — that is a rotation question with a number attached, and the next pass
 that sees an eleventh flat row has the evidence to park the class or change the rotation.
+
+## 15 Dec 21:01 IST (15:31Z) — watchdog: moving, the slot is live, and the number that matters is measured on an engine that no longer exists
+
+**Is it moving? Yes.** health.py: measure-google moving 0 of 244 at 0.1 h; matrix done 244 of 244 at
+2.1 h with 0 of 244 LibreOffice results on the tree engine; classify waiting at 0.2 h, which is what it
+reads while the Google half is incomplete; fix moving, 2 attempt(s) in 3 h at 0.0 h; txt moving 233
+clean, 11 failing at 1.3 h. round.py --phase: round 1 of 3, phase fix, 243 of 244 scored, 144 open
+classes. Nothing stopped, so STEP 3's zombie test and STEP 4 A/B had nothing to act on even with a
+cron tool.
+
+**The slot is not dead and I did not release it.** status.py says SILENT — claim 42 min old, no beacon
+for 42 min. But ATTEMPTS.json holds a `00_page_count` attempt at 21:00 IST, one minute before this
+pass, outcome `kept`, moved 1, and the tip commit is that keep (c980778f7). A run that recorded an
+attempt a minute ago is working inside a step it did not announce; round.py's own stale window had not
+expired. Force-releasing would have erased a live claim and discarded the only attempt that moved a
+document today. What would overturn this: a pass that finds the claim past round.py's window with no
+attempt recorded since the beacon stopped.
+
+**The trend.** docx open 158 -> 157; txt failing 11 -> 11, the tenth flat row; google 229 -> 235;
+google clean 13 -> 13, the seventh flat row. Beside it the fixer's count: 2 attempts in 3 h,
+`00_page_count` at 74 attempts lifetime, 20 entries in the history it still holds, one kept today.
+
+**STEP 5, decided: the approach is wrong in one respect, and this is what replaces it.** google clean
+has printed 13 for seven rows — six days — while google measured climbed from 221 to 235. That is not
+an unwinnable class and not a lying instrument: docx open fell by one today and the store really does
+hold 235 files. It is ordering. The Google store was complete on engine cfc62ded2403cb34 at 15:23Z
+(b6cce2bb1, "9 refused of 146"); seven minutes later aa50d6120 moved the engine and the engine-aware
+count fell to 0 of 244. Every result in the store is now one engine old, and progress.py counts files,
+not engine-stamped results, so it keeps printing them — correctly, and about an engine that no longer
+exists. The engine moved 5 times on 14 Dec and 6 times today; the full Google pass that finished at
+15:03Z took the corpus from 140 to 244 between 14:14Z and 15:03Z. A keep therefore lands faster than
+the Google evidence that would confirm it.
+
+The replacement: a construct's keep gets checked through Google on the documents it touched before the
+next engine commit lands — the Google twin of `gverify.py --lo-stale`, a document list in and a verdict
+out, not a 244-document pass. I did not write it this pass; this cron does not measure or fix. What
+would overturn the decision: a pass that finds the store complete on the tree engine with google clean
+still 13 — then the ordering is fine and the class is the problem.
+
+**txt failing is flat by order, not by neglect, and is not parked.** Ten rows at 11. The order of
+10 Dec (OWNERSHIP.md §4) confines the fixer to `00_page_count` while either refusal count is above
+zero, and Google stands at 9 refused with LibreOffice at 3, so no txt row is legal. Parking it with
+`classpick.py --exhaust` would park a class the order forbids working and would hide the row instead of
+moving it. What would overturn this: refusals at zero with txt still at 11 — then the next pass parks
+it or changes the rotation on that evidence.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation, and STEP 3 and STEP 4 A/B cannot run. Nothing was recreated, no cron id changed, the table
+in HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls I would have made, in order,
+against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # :10 relay - the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I would not have deleted either fixer on this evidence: the slot is live, both crons are one owner
+through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure
+back.
