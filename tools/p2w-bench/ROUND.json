@@ -9,8 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797366268.3455179
   },
+  "fixer_doing": "two agents returned: budgetTw claim refuted, GOOGLE_UNDERCOUNT_TW=1531 vs measured drift 1580; reading the guard",
+  "fixer_doing_since": 1797366628.7078753,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797363769.1713037,
+  "fixer_last_beat": 1797366628.7078757,
   "fixer_started": 1797366268.3455179,
   "history": [
     {
