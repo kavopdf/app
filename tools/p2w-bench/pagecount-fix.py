@@ -33,6 +33,8 @@ USAGE
 
     --render      a {stem: pages} JSON, as gpage.py --json writes it
     --instrument  the exact command that produced it; stored in the record
+    --measured-at YYYY-MM-DD
+                  the day the render was taken; default today
     --dry-run     print what would change, write nothing
 
 Exit 0 wrote (or would write) at least one correction | 1 nothing to do | 2 refused
@@ -41,6 +43,7 @@ import argparse
 import json
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -52,6 +55,8 @@ def main(argv):
     ap.add_argument("--render", required=True)
     ap.add_argument("--instrument", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--measured-at", default=None,
+                    help="YYYY-MM-DD the render was actually taken (default: today)")
     a = ap.parse_args(argv)
 
     try:
@@ -94,7 +99,18 @@ def main(argv):
             rec["pages"] = pages
             rec["pages_previous"] = old
             rec["pages_measured_by"] = a.instrument
-            rec["pages_measured_at"] = "2026-12-13"
+            # THE DATE IS THE DAY THE RENDER WAS TAKEN, NOT THE DAY THIS TOOL WAS WRITTEN.
+            #
+            # This was the literal "2026-12-13" - the date of the run that wrote the tool - so a
+            # correction made on any later day carried a false measurement date, and the record
+            # that exists to say when a number was verified said the wrong day. Measured 15 Dec:
+            # the store's three Account/Prakashan rows were re-measured twice on the tree engine
+            # 574f5e4b1eddaf85 and would have been stamped 13 Dec.
+            #
+            # --measured-at lets the caller name the render's own date (the run may be correcting a
+            # render it took earlier in the same slot); the default is today, because a correction
+            # written now was measured now unless the caller says otherwise.
+            rec["pages_measured_at"] = a.measured_at or time.strftime("%Y-%m-%d")
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(rec, f, indent=1, sort_keys=True)
         changed += 1
