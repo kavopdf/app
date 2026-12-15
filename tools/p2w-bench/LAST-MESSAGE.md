@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 23:49 → running IST · 14 min**
+**16 Dec 2026 · slot 23:49 → 00:05 IST · 15 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (199 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (199 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries page-count diagn, pitch-in-line Li - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -44,6 +44,8 @@
 
 ### The run before this one said
 
+>
+>
 > A `w:before` shave is the only payer measured to move the Google page count on this class, and it
 > costs the ink.
 >
@@ -97,12 +99,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:49 → running · 14 min |
+| Slot window | 23:49 → 00:05 · 15 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
+| Tool beats | 36 |
 | Longest silence | **10.0 min** — from 23:50:56, after `corpus-slice: 20 of 182 converted` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **10 min of 13 = 72%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 15 = 63%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -110,9 +112,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| build - compiling the engine | **2 min** | `####` |
-| fix - diagnose and change the engine | **10 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `####` |
+| build - compiling the engine | **2 min** | `###` |
+| fix - diagnose and change the engine | **10 min** | `##############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -186,8 +188,11 @@ One patch was built, measured and **reverted**. One finding and one measurement 
   land, and it did not reduce a refusal, so no refusal count moved this run.
 * `attempt.py` refused to write the ledger row (`PENDING FIRST - '00_page_count' is SKIPPED, 54 rows
   still in the queue`), while `classpick.py` says `00_page_count` is the only legal class in Stage A.
-  The two tools disagree about whether the stage's own row is takeable; the finding is the record
-  this run could commit, and the disagreement is written down here rather than worked around.
+  The two tools disagree about whether the stage's own row is takeable, and the per-document key
+  (`page-count:script-devanagari-heavy-08`) is refused as "not a class" because `pending.py` does not
+  list page-count rows at all. The attempt is therefore recorded in the finding and in `BLOCKERS.md`
+  as an unresolved blocker, with the one-line fix named, and the slot was released with `--force`
+  (0 attempts in the ledger, 53 frozen items past).
 
 ## What remains
 
