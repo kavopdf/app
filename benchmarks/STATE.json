@@ -1,6 +1,6 @@
 {
- "ran_at": "2026-12-15T13:13:48",
- "engine": "21aa6c2e2+14b559bb03",
+ "ran_at": "2026-12-15T15:29:32",
+ "engine": "ac47574+e999ee1c88",
  "layers": {
   "ground_truth": {
    "status": "not-run",
@@ -23,20 +23,13 @@
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [
-   {
-    "document": "legal-indian-court-03",
-    "was": 94.04,
-    "now": 71.5,
-    "delta": -22.54
-   }
-  ],
+  "improvements": [],
   "within_noise": [
    {
-    "document": "script-tamil-01",
-    "was": 75.64,
-    "now": 71.03,
-    "delta": -4.61
+    "document": "78_mixed_english_devanagari_line",
+    "was": 68.11,
+    "now": 67.24,
+    "delta": -0.87
    }
   ],
   "noise_floor": 6.8,
@@ -47,6 +40,6 @@
  "published_by": "tools/p2w-bench/rank.py",
  "publish_notes": [
   "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
-  "corpus stamp engine cfc62ded2403cb34 == tree cfc62ded2403cb34"
+  "corpus stamp engine da987b7799d73462 == tree da987b7799d73462"
  ]
 }

@@ -12,10 +12,10 @@ that cannot work.
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
-| rules-not-tables | 10 | 214.8% | boq-horizontal-rules-only 49.7%@5 p1 |
+| rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 19 | 168.7% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 126 | 2898.1% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
+| none-identified | 126 | 2906.1% | Account_Opening_Form_Fillable_fill 98.7%@5 p9 |
 
 ## Where the ink went, in points
 
@@ -34,14 +34,14 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
 | Prakashan_Print_Fidelity_Handbook | 68.53 | 51.3 | -58.8 | 0.0 | 19.0% |
-| 78_mixed_english_devanagari_line | 68.11 | 0.0 | 89.8 | 6.0 | 20.0% |
+| 78_mixed_english_devanagari_line | 68.11 | 0.0 | 79.2 | 4.0 | 17.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
 | table-of-contents-dot-leaders | 63.93 | 3.4 | 0.0 | 0.0 | 12.0% |
 | 12_stamp_across_page_break | 62.76 | 0.0 | 1.5 | 53.0 | 0.0% |
 | eq-display-02 | 59.82 | -0.5 | 1.4 | 1.0 | 15.0% |
+| 350_question_paper | 58.96 | 0.0 | -10.6 | 2.0 | 9.0% |
 | eq-integral-04 | 58.77 | 4.8 | -1.4 | 1.0 | 16.0% |
-| 350_question_paper | 57.88 | 0.0 | -10.6 | 2.0 | 9.0% |
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |
 | eq-fraction-03 | 57.1 | 1.4 | 0.0 | 1.0 | 23.0% |
 | text-held-twice-shadow-text | 56.12 | 0.0 | -2.4 | 4.0 | 43.0% |
@@ -50,11 +50,11 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 34_monospace_document | 51.54 | 0.0 | -7.2 | 6.0 | 12.0% |
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
+| bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
 | academic-paper-ieee-2col-abstract | 47.63 | 0.0 | -3.0 | 2.0 | 4.0% |
 | journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
-| bank-statement-horizontal-rules-on | 45.66 | 0.0 | 0.0 | 0.0 | 0.0% |
+| legal-pleading-us-01 | 44.1 | 0.0 | 22.4 | 35.0 | 7.0% |
 | delivery-challan | 43.86 | 0.0 | -3.8 | 0.0 | 0.0% |
-| one-page-rotated-180-degrees | 43.32 | 0.0 | 0.2 | 2.0 | 23.0% |
 
 
 ## images-mostly-missing (1 documents)
@@ -68,7 +68,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
 | boq-horizontal-rules-only | 49.69 | 1 | 0 | 0 | 2289 | 2326 | 33 | 0 |
-| bank-statement-horizontal-rules-on | 45.66 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
+| bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
 | checkbox-ticked-06 | 34.88 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
 | 394_map_with_legend | 25.06 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
 | admission-form-labels-left-boxes-r | 20.96 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
@@ -126,8 +126,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | table-of-contents-dot-leaders | 63.93 | 1 | 0 | 0 | 3358 | 3215 | 2 | 0 |
 | 12_stamp_across_page_break | 62.76 | 2 | 0 | 0 | 2861 | 2856 | 10 | 0 |
 | eq-display-02 | 59.82 | 1 | 0 | 0 | 809 | 802 | 6 | 12 |
+| 350_question_paper | 58.96 | 1 | 0 | 0 | 3090 | 3054 | 1 | 0 |
 | eq-integral-04 | 58.77 | 1 | 0 | 0 | 688 | 667 | 7 | 0 |
-| 350_question_paper | 57.88 | 1 | 0 | 0 | 3090 | 3054 | 1 | 0 |
 | 39_small_caps_letter_spacing | 57.37 | 1 | 0 | 0 | 1281 | 1183 | 2 | 2 |
 | eq-fraction-03 | 57.1 | 1 | 0 | 0 | 824 | 787 | 25 | 9 |
 | text-held-twice-shadow-text | 56.12 | 1 | 0 | 0 | 2165 | 2122 | 16 | 28 |
@@ -136,5 +136,5 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 34_monospace_document | 51.54 | 1 | 0 | 0 | 1657 | 1555 | 2 | 0 |
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
-| delivery-challan | 43.86 | 1 | 0 | 0 | 1432 | 1256 | 26 | 56 |
+| legal-pleading-us-01 | 44.1 | 1 | 0 | 0 | 3303 | 3281 | 8 | 4 |
 | ... 101 more | | | | | | | | |

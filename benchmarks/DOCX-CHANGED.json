@@ -2,9 +2,9 @@
  "changed": 1,
  "of": 244,
  "todo": [
-  "401_trifold_brochure"
+  "78_mixed_english_devanagari_line"
  ],
- "engine": "1f222952ba07cfbe",
- "at": "2026-12-15T00:14Z",
- "why": "the cell-anchor arm: an anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. 243 of 244 .docx proven byte-identical to HEAD's by every zip entry (tools/p2w-bench/RESTAMP-PROOF.json)."
+ "engine": "da987b7799d73462",
+ "at": "2026-12-15T15:30Z",
+ "why": "the LO floored-pair error bar: loAutoDeficitTw charges each auto paragraph on its own, which is exact in isolation but 47 tw light per FLOORED PAIR (a floored fragment followed by a proportional line). The residual is now charged to the decision, but only where the estimate calls the page FIT - the one place 163 tw of claimed slack can hide a 77 tw overrun. Proven byte-identical to HEAD on 243 of 244 .docx (word/document.xml sha256 of every document in /scratch/work/p2w/out against the HEAD build); the one that moved is the one it fixes."
 }

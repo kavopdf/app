@@ -683,6 +683,14 @@ public final class DocxWriter {
      * 20 pt and not the 4.8 pt a page that was never in danger uses.
      */
     private static final int LO_FIT_RESERVE_TW = 400;
+
+    /**
+     * The residual a FLOORED PAIR leaves in {@link #loAutoDeficitTw}: a floored fragment followed
+     * by a proportional line costs the reader 2.34 pt (47 tw) more than charging the two
+     * paragraphs one at a time predicts. Measured on this pod, probe paragraphs, NotoSansDevanagari
+     * 11 pt, pitch read off the rendered baselines - see the call site in the page loop.
+     */
+    private static final int LO_FLOORED_PAIR_TW = 47;
     private static int spacingTw(CharSequence xml) {
         int sum = 0;
         int depth = 0;              // inside a w:tbl
@@ -2971,7 +2979,42 @@ public final class DocxWriter {
                     // 49.40 (57 tw over the paper, 457 tw shaved because the reserve was 400 of
                     // them). Capped, the same pages keep their white space: the arm pays the
                     // overrun and at most the same again as reserve.
+                    // THE ESTIMATE HAS AN ERROR BAR, AND A DEBT INSIDE IT IS NOT A PAGE THAT FITS.
+                    //
+                    // loDef[0] charges each auto paragraph on its own, which is exact for one
+                    // construct in isolation but is not additive across a FLOORED PAIR (a
+                    // floored fragment followed by a proportional line). Measured on this pod,
+                    // probe paragraphs, NotoSansDevanagari 11 pt: the pair lays 28.66 pt where
+                    // the per-paragraph charge predicts 26.32 - the estimate is 2.34 pt (47 tw)
+                    // light per pair, and that residual is invisible to every other term here.
+                    //
+                    // 78_mixed_english_devanagari_line carries five such pairs. writtenTw 14386
+                    // + loDef 2287 = 16673 against a 16836 budget reads as 163 tw of slack, but
+                    // the page LibreOffice lays is 16915 tw (the smallest w:pgSz w:h at which
+                    // this .docx renders one page, found by bisection) - 77 tw over the sheet -
+                    // and it renders 2 pages for the source's 1. The slack was inside the
+                    // estimate's own error bar, so the error bar is what this test subtracts.
+                    // It is not the flat LO_FIT_RESERVE_TW: the reserve is the payer's cushion on
+                    // a page that IS over the paper, and using it as a decision threshold would
+                    // shave 540 tw here where 144 tw is enough, and would shave every page that
+                    // sits within 400 tw of the budget without needing a point.
+                    //
+                    // Nothing else about the arm moves: it is still scoped to a page carrying a
+                    // floored fragment and a measured face, and it still pays by shaving w:before,
+                    // which every reader charges 1:1, so it can only shorten a page.
                     int loDebt = writtenTw + loDef[0] - pageBudgetTw;
+                    // THE ERROR BAR IS ONLY SPENT WHERE IT DECIDES SOMETHING.
+                    //
+                    // A page the estimate already puts over the paper is paid for by the existing
+                    // test, and adding the pair residual there would only shave white space the
+                    // page does not need to give up - measured on table-of-contents-dot-leaders
+                    // (31 floored fragments, estimate 3018 tw over, renders at its source page
+                    // count): the extra 705 tw spilled past the foot line's own gap and pushed
+                    // that paragraph below the 0.04-of-the-sheet foot-band test, so footPart()
+                    // stopped moving it into the section footer and the footer became body text.
+                    // The residual is therefore charged only to a page the estimate calls FIT -
+                    // the one place where 163 tw of claimed slack can hide a 77 tw overrun.
+                    if (loDebt <= 0) loDebt += LO_FLOORED_PAIR_TW * (loDef[1] / 2);
                     int loOver = loDebt > 0
                             ? loDebt + Math.min(LO_FIT_RESERVE_TW, loDebt) : 0;
                     if (loOver > 0) {
