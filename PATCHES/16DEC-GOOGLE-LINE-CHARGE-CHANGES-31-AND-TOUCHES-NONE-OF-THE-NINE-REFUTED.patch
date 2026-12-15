@@ -1,0 +1,101 @@
+# REFUTED 16 DEC - THE GOOGLE 1.18 EM LINE CHARGE IS REAL AND IT DOES NOT TOUCH THESE DOCUMENTS
+#
+# Built, converted over the whole corpus, measured before and after. NOT LANDED.
+#
+# The arm charges the page's fit ledger `max(w:line, 1.18 em)` per flow line instead of the
+# declared w:line, and emits the same bytes - it changes the model's idea of the page, never a
+# glyph. Engine with the arm: 5d424df4ffed0d22 (P2W_PROPS=-Dp2w.gem=1.18). Control: the tree
+# engine 7cef7b3b4a2da27c.
+#
+# MEASURED (244 of 244 converted, word/document.xml sha256, arm vs control):
+#   bodies changed          : 31 of 244
+#   of the nine refusals    : 0 of 9   (300_prescription_rx, 330_cad_drawing_sheet, eq-matrix-05,
+#                                       itr-computation-with-slab-table,
+#                                       price-list-right-aligned-amounts,
+#                                       script-devanagari-heavy-08, 041122-Account_Opening_Form,
+#                                       Account_Opening_Form_Fillable_filled,
+#                                       Prakashan_Print_Fidelity_Handbook)
+#
+# WHY IT FAILED, in the engine's own numbers (-Dp2w.debugFlow=1, one conversion of the six):
+#   script-devanagari-heavy-08  flowTw 12896  budget 16836  ->  3940 tw of slack
+#   32 of its paragraphs carry w:line="13" exact, and 21 of them are inside ONE table cell set
+#   (7 rows x 3 cells, w:trHeight 580 atLeast) whose height is charged by the table path, not by
+#   fitPage. Charging the 11 body lines at 1.18 em adds ~2585 tw and still leaves the page under
+#   the budget, so no gap is clamped and no byte changes. The under-count on these documents is
+#   in the ROW charge and in the cell line boxes, which this arm cannot reach.
+#
+# WHAT THE NEXT RUN SHOULD READ INSTEAD: FINDINGS/16DEC-THREE-CANDIDATE-RULES-MEASURED-AND-
+# REFUTED-agent.md - it also records that the "budget the band, not the sheet" half of the
+# 16 Dec six-mechanisms recommendation is FALSE: the engine writes w:pgMar top/bottom = 0, so the
+# sheet IS the band and there is nothing to deduct.
+--- app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-15 22:00:49.415008880 +0000
++++ /tmp/DW.arm	2026-12-15 22:00:53.043008717 +0000
+@@ -1572,6 +1572,35 @@
+         return squeeze == 1f ? tw : (int) Math.max(0L, Math.round(tw * squeeze));
+     }
+ 
++    /**
++     * The height Google lays a flow line at, as a multiple of the run's size.
++     *
++     * <p>Google Docs does not honour a line box smaller than its own line: it lays every flow line
++     * at 1.18 em and charges {@code w:before} on top of it, 1:1. Measured 11 Dec on the pod, probe
++     * paragraphs at 11 pt (FINDINGS/THE-LINE-BOX-IS-1-18EM-IN-GOOGLE-11DEC-relay.md): a paragraph
++     * written {@code w:line="13" w:lineRule="exact"} lays 0.65 pt in LibreOffice and 12.98 pt in
++     * Google, and {@code w:line="240" w:lineRule="auto"} lays 15.00 pt in both.
++     *
++     * <p>The return value is what the page's ledger is charged; the attribute the writer emits is
++     * still the caller's {@code lineTw}. This arm changes the model's idea of the page, never the
++     * bytes.
++     */
++    private static float GOOGLE_LINE_EM() {
++        String v = System.getProperty("p2w.gem", "0");
++        try {
++            return Float.parseFloat(v);
++        } catch (NumberFormatException e) {
++            return 0f;
++        }
++    }
++
++    private static int googleLineChargeTw(int lineTw, float size) {
++        float em = GOOGLE_LINE_EM();
++        if (em <= 0f) return lineTw;
++        int g = (int) Math.max(1L, Math.round(em * Math.max(4f, size) * TWIPS_PER_PT));
++        return g > lineTw ? g : lineTw;
++    }
++
+     private static int[] fitPage(Ctx ctx, int beforeTw, int lineTw, float size) {
+         if (ctx.inColumn) {
+             // A cell's flow is bounded by its ROW's height, which is written as the table's
+@@ -1617,16 +1646,18 @@
+             ctx.flowTw += beforeTw + lineTw;
+             return new int[]{beforeTw, lineTw};
+         }
++        // THE LEDGER IS CHARGED WHAT THE RENDERER LAYS, THE FILE IS WRITTEN WHAT THE MODEL EMITS.
++        int lineCh = googleLineChargeTw(lineTw, size);
+         int room = ctx.budgetTw - ctx.flowTw;
+-        if (beforeTw + lineTw <= room) {
+-            ctx.flowTw += beforeTw + lineTw;
++        if (beforeTw + lineCh <= room) {
++            ctx.flowTw += beforeTw + lineCh;
+             return new int[]{beforeTw, lineTw};
+         }
+         // 1. the gap goes first.
+-        int gap = Math.max(0, Math.min(beforeTw, room - lineTw));
++        int gap = Math.max(0, Math.min(beforeTw, room - lineCh));
+         room = ctx.budgetTw - ctx.flowTw - gap;
+-        if (lineTw <= room) {
+-            ctx.flowTw += gap + lineTw;
++        if (lineCh <= room) {
++            ctx.flowTw += gap + lineCh;
+             return new int[]{gap, lineTw};
+         }
+         // 2. the box is shortened to what is left, down to the ascent but no further.
+@@ -1641,7 +1672,7 @@
+         // exactly as it did before this guard existed - the guard is not allowed to trade a
+         // reader-visible page for a bookkeeping one.
+         if (BREAK_WHEN_UNFITTABLE && ctx.flowTw > 0) return null;
+-        ctx.flowTw += lineTw;
++        ctx.flowTw += lineCh;
+         return new int[]{0, lineTw};
+     }
+ 

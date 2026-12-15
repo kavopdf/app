@@ -170,7 +170,13 @@ progress:
 
 Each line number was read in this clone. "Why not tried" cites the file that names it and stops.
 
-**U1 — Stop charging a placed picture's band twice (newspaper-2col-fullwidth-headline).**
+**U1 — LANDED 15 DEC, DO NOT REBUILD. Stop charging a placed picture's band twice
+(newspaper-2col-fullwidth-headline).**
+> CORRECTED 16 DEC by the relay run: this entry was still listed as untried. It is in the tree -
+> `PICBAND_MIN_FRAC = 0.75f` at `DocxWriter.java:4665`, read at `:6701` - and `FIXER-BRIEF.md`'s
+> 15 Dec block records it as landed in `f09111520` with Google 2 -> 1 and LibreOffice 2 -> 1 on
+> `newspaper-2col-fullwidth-headline`, 1 body changed of 244, `regress.py --check` PASS. The site
+> line numbers below are the 16 Dec pre-landing ones and are stale.
 Site: `DocxWriter.java:3935` (`cellTw[c] = flowTwOf(cellXml[c]) + ctx.wrapDebtTotalTw`),
 `flowTwOf` `:4019`, the table-edge gap branch `:6255-6272`, `ctx.afterTablePt` set at `:3895`.
 Mechanism: the band row's height is the sum of every `w:before` in the cell; the cell's first
@@ -214,7 +220,11 @@ not a closer. Cheapest refutation: count the shapes per drawn path in the `.docx
 Google's measured per-anchor line cost; if 2,653 → ~20 shapes cannot remove 3 sheets arithmetically,
 stop.
 
-**U4 — Make the spacer split's cumulative ledger real.**
+**U4 — REFUTED BY MEASUREMENT 16 DEC, DO NOT REBUILD. Make the spacer split's cumulative ledger
+real.**
+> `FINDINGS/16DEC-THE-SPACER-SPLIT-IS-LOAD-BEARING-AND-THE-LEDGER-IS-INERT-relay.md`: built on
+> engine `1b3e487536ad2f49`, **19 of 244** bodies changed, **0 of 15 refusals cleared**, share@5
+> identical on all 19. The ledger is inert; the split itself is load-bearing.
 Site: `ctx.spacerSplitTw` declared `:1680`, reset `:3049`, **read only at `:8237`** — and `:8237`
 computes `roomTw`, which is never read; `slackTw` `:8234` and `rowExcessTw` `:8233` are dead with it.
 Mechanism: the field's own javadoc (`:1676-1679`) promises "a page with two tables spends its slack
@@ -262,7 +272,11 @@ wrong quantity until it is found. Cheapest refutation: read the Google-rendered 
 baselines (the export `gpage.py` already leaves on disk) against the `.docx`'s declared boxes —
 no build, no upload.
 
-**U8 — The `BREAK_WHEN_UNFITTABLE` dead chain: `fitPage`'s unfittable repair never runs.**
+**U8 — REFUTED ON THE BYTE DIFF 16 DEC, DO NOT REBUILD. The `BREAK_WHEN_UNFITTABLE` dead chain:
+`fitPage`'s unfittable repair never runs.**
+> `FINDINGS/THE-CELL-IS-THE-CHARGE-AN-ANCHOR-IN-A-TABLE-CELL-COSTS-GOOGLE-A-SHEET-16DEC-relay.md`
+> §4: flipped true, 244 documents converted, **0 of 244 `document.xml` changed**, `UNFIT-HIT`
+> printed zero times. The chain is not merely off, it is unreachable on this corpus.
 Site: `BREAK_WHEN_UNFITTABLE = false` `:515`; `if (BREAK_WHEN_UNFITTABLE && ctx.flowTw > 0) return
 null;` `:1448`; the three `fit == null` repair blocks at `:5368-5383` and `:6352-6367`; `breakPage`
 `:1466`, whose only two call sites are inside them, so `ctx.brokePage` can never be incremented.
