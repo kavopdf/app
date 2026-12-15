@@ -20746,3 +20746,7 @@
 {"t": 1797296392.064757, "ist": "06:29:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797296392.166223, "ist": "06:29:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797296392.2300942, "ist": "06:29:52", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797297394.098257, "ist": "06:46:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797297397.4136107, "ist": "06:46:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797297400.647751, "ist": "06:46:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797297453.6491652, "ist": "06:47:33", "ev": "beat", "d": "corpus-slice: 10 of 124 converted"}

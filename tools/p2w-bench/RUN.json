@@ -1,16 +1,11 @@
 {
- "agents": [
-  "page-01",
-  "per--01"
- ],
- "attempts": 5,
- "class": "page-count:itr-computation-with-slab-table",
- "docs_improved": 0,
- "ended": "05:03",
- "ended_ts": 1797291237.1895103,
+ "started_ts": 1797294720.9385457,
+ "started": "06:02",
+ "window_for_claim": 1797294720.9385457,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 4,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "04:20",
- "started_ts": 1797288634.464166
+ "agents": [],
+ "docs_improved": 0
 }
