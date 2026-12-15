@@ -1101,3 +1101,29 @@ in its own header it must never be edited by hand; a second writer on a 60-secon
 against the current 244. Re-open if: the classifier has not regenerated within two more hourly slots
 while `benchmarks/gverify/` keeps moving, in which case the class table is a build product nobody is
 building and the fixer cron is choosing from numbers from an engine it no longer runs.
+
+## 15 Dec relay — the release gate wants three attempts; this run made one, and the reason is a wall, not idleness
+
+`round.py --release-fixer` refused: "this run has recorded 1 attempt(s); the release gate wants 3."
+
+The one attempt was `page-count:330_cad_drawing_sheet`, and it was expensive by design: 15 Google
+exports through Drive (`gpage-local.py`, unique tag per arm), a sweep to establish the charge law,
+an engine build, a 244-document conversion, and a killed `gate.py --budget 275`. It took 75 minutes
+and it closed nothing.
+
+Why not two more: **the page-count class has almost no attempt budget left.** Of the 9 Google
+refusals, 5 are at 5 of 5 (`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`,
+`Prakashan_Print_Fidelity_Handbook`, `eq-matrix-05`, `script-devanagari-heavy-08`) and `330` went
+from 4 of 5 to 5 of 5 in this run. The only rows with an attempt left are `legal-indian-court-03`
+and `script-tamil-01` (2 of 3 each), both LibreOffice-only, and both blocked behind the same
+`gate.py` wall any engine change now hits: a change that is measured cannot be landed, and a change
+that cannot be landed cannot close a row.
+
+The structural block, in one line: **`benchmarks/gate.py --budget 275` does not finish inside a
+290 s call, so an engine change can be measured on 5 documents through Google but the LO table
+cannot be re-measured, and `regress.py --check` therefore refuses every engine change.** That is
+what turned a measured, general, Google-improving arm into a revert this run.
+
+Released with `--force` and this reason. The next run should either start with a measurement budget
+(a `gate.py` run split across calls, which p2w.py does support - it leaves progress) or take a
+non-engine row.
