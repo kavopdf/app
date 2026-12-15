@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render": "/scratch/tmp/lo-one-hfe0ypcv/62_two_col_newsletter_pull_quote.pdf",
+  "render": "/scratch/tmp/lo-one-0w7733lf/62_two_col_newsletter_pull_quote.pdf",
   "passed": 42,
   "total": 42,
   "failed": [],
-  "engine": "cfc62ded2403cb34",
+  "engine": "7cef7b3b4a2da27c",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -261,5 +261,5 @@
   },
   "document": "62_two_col_newsletter_pull_quote",
   "source_file": "/scratch/work/p2w/corpus/62_two_col_newsletter_pull_quote.pdf",
-  "render_file": "/scratch/tmp/lo-one-hfe0ypcv/62_two_col_newsletter_pull_quote.pdf"
+  "render_file": "/scratch/tmp/lo-one-0w7733lf/62_two_col_newsletter_pull_quote.pdf"
 }

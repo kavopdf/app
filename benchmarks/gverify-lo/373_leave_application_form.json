@@ -1,10 +1,10 @@
 {
   "source": "/scratch/work/p2w/corpus/373_leave_application_form.pdf",
-  "render": "/scratch/tmp/lo-one-hyl94_3g/373_leave_application_form.pdf",
+  "render": "/scratch/tmp/lo-one-_jv1pcsq/373_leave_application_form.pdf",
   "passed": 47,
   "total": 47,
   "failed": [],
-  "engine": "cfc62ded2403cb34",
+  "engine": "7cef7b3b4a2da27c",
   "ok": true,
   "checks": {
     "01_page_count": {
@@ -52,7 +52,7 @@
       "render": 0,
       "ok": true,
       "detail": {
-        "med_dy": 0.6,
+        "med_dy": -0.8,
         "worst_dy": 2.3,
         "med_dx": 0.4,
         "bad_pages": [],
@@ -64,7 +64,7 @@
     },
     "23_line_pitch": {
       "source": 12.5,
-      "render": 12.5,
+      "render": 12.1,
       "ok": true
     },
     "25_invisible_text": {
@@ -279,5 +279,5 @@
   },
   "document": "373_leave_application_form",
   "source_file": "/scratch/work/p2w/corpus/373_leave_application_form.pdf",
-  "render_file": "/scratch/tmp/lo-one-hyl94_3g/373_leave_application_form.pdf"
+  "render_file": "/scratch/tmp/lo-one-_jv1pcsq/373_leave_application_form.pdf"
 }

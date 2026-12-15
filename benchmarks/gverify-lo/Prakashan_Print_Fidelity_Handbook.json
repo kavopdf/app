@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render": "/scratch/tmp/lo-one-676fku3p/Prakashan_Print_Fidelity_Handbook.pdf",
+  "render": "/scratch/tmp/lo-one-mc1i7py4/Prakashan_Print_Fidelity_Handbook.pdf",
   "passed": 29,
   "total": 47,
   "failed": [
@@ -23,7 +23,7 @@
     "59_shape_anchor",
     "60_text_column_right_edge"
   ],
-  "engine": "cfc62ded2403cb34",
+  "engine": "7cef7b3b4a2da27c",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -71,7 +71,7 @@
       "render": 9,
       "ok": false,
       "detail": {
-        "med_dy": 0.0,
+        "med_dy": -0.0,
         "worst_dy": 430.3,
         "med_dx": 0.1,
         "bad_pages": [
@@ -99,7 +99,7 @@
           {
             "page": 2,
             "runs": 123,
-            "n_out": 5,
+            "n_out": 1,
             "budget": 7,
             "every_run_out": false,
             "worst_pt": 58.91,
@@ -144,11 +144,11 @@
           {
             "page": 8,
             "runs": 115,
-            "n_out": 97,
+            "n_out": 115,
             "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 54.0,
-            "worst_over_tolerance": 22.04
+            "every_run_out": true,
+            "worst_pt": 89.3,
+            "worst_over_tolerance": 36.45
           },
           {
             "page": 9,
@@ -169,7 +169,7 @@
             "worst_over_tolerance": 49.08
           }
         ],
-        "n_out": 522,
+        "n_out": 536,
         "out_runs": [
           {
             "abs_pt": 430.29,
@@ -426,12 +426,12 @@
     },
     "26_text_overlap": {
       "source": 35,
-      "render": 105,
+      "render": 107,
       "ok": false,
       "detail": {
-        "wrap": 8,
+        "wrap": 5,
         "line_on_line": 80,
-        "anchored": 17
+        "anchored": 22
       }
     },
     "27_text_off_page": {
@@ -476,7 +476,7 @@
     },
     "36_underline_rules": {
       "source": 0,
-      "render": 13,
+      "render": 9,
       "ok": true
     },
     "37_super_subscript": {
@@ -514,7 +514,7 @@
     },
     "44_header_footer": {
       "source": 35,
-      "render": 33,
+      "render": 31,
       "ok": false
     },
     "45_char_accuracy": {
@@ -587,7 +587,7 @@
     },
     "59_shape_anchor": {
       "source": 756,
-      "render": 260,
+      "render": 256,
       "ok": false
     },
     "60_text_column_right_edge": {
@@ -672,5 +672,5 @@
   },
   "document": "Prakashan_Print_Fidelity_Handbook",
   "source_file": "/scratch/work/p2w/corpus/Prakashan_Print_Fidelity_Handbook.pdf",
-  "render_file": "/scratch/tmp/lo-one-676fku3p/Prakashan_Print_Fidelity_Handbook.pdf"
+  "render_file": "/scratch/tmp/lo-one-mc1i7py4/Prakashan_Print_Fidelity_Handbook.pdf"
 }

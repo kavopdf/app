@@ -22123,3 +22123,7 @@
 {"t": 1797350256.5950954, "ist": "21:27:36", "ev": "beat", "d": "corpus-slice: 3 of 3 converted"}
 {"t": 1797350373.2717881, "ist": "21:29:33", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: staging 60 docx for Google measurement (engine 7cef7b3b)"}
 {"t": 1797350305.547519, "ist": "21:28:25", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797350310.7727365, "ist": "21:28:30", "ev": "attempt", "d": "00_page_count -> kept"}
+{"t": 1797350310.8001852, "ist": "21:28:30", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797350310.8229132, "ist": "21:28:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797350313.5641615, "ist": "21:28:33", "ev": "beat", "d": "classrow.py: refreshing the class file"}

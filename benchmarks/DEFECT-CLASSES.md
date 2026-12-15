@@ -12,10 +12,10 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 20 | 2 |
-| content-loss | content-missing-nothing-in-its-place | 3 | 0 |
+| content-loss | content-missing-partly-replaced | 19 | 2 |
+| content-loss | content-missing-nothing-in-its-place | 5 | 0 |
 | mixed | content-partly-lost-and-displaced | 12 | 2 |
-| mixed | content-partly-lost | 2 | 0 |
+| mixed | content-partly-lost | 1 | 0 |
 | displacement | content-present-wholly-displaced | 42 | 20 |
 | displacement | content-present-partly-displaced | 16 | 16 |
 | clean | single-element-far-out | 2 | 0 |
@@ -40,13 +40,13 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 3 | `392_statistical_console_output` | content-missing-nothing-in-its-place | 1.61 | 4.32 | 1 | OPEN | - |
 | 4 | `312_affidavit_stamp_paper` | content-partly-lost-and-displaced | 64.13 | 49.92 | 1 | OPEN | - |
 | 5 | `391_survey_questionnaire_grid` | content-missing-partly-replaced | 17.98 | 11.04 | 1 | OPEN | ink absent, position clean |
-| 6 | `041122-Account_Opening_Form` | content-missing-partly-replaced | 98.65 | 937.92 | 9 | OPEN | - |
-| 7 | `Account_Opening_Form_Fillable_filled` | content-missing-partly-replaced | 98.65 | 937.92 | 7 | OPEN | - |
+| 6 | `041122-Account_Opening_Form` | content-missing-nothing-in-its-place | 99.02 | 929.76 | 9 | OPEN | - |
+| 7 | `Account_Opening_Form_Fillable_filled` | content-missing-nothing-in-its-place | 99.02 | 929.76 | 7 | OPEN | - |
 | 8 | `one-page-rotated-180-degrees` | content-present-partly-displaced | 43.32 | 60.48 | 2 | OPEN | - |
 | 9 | `601_fillable_admission_form` | content-missing-partly-replaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 10 | `360_restaurant_menu` | content-partly-lost-and-displaced | 52.24 | 46.08 | 1 | OPEN | - |
 | 11 | `text-held-twice-shadow-text` | content-missing-partly-replaced | 56.12 | 92.64 | 1 | OPEN | - |
-| 12 | `77_arabic_rtl_document` | content-missing-partly-replaced | 73.70 | 42.72 | 1 | OPEN | - |
+| 12 | `77_arabic_rtl_document` | content-missing-partly-replaced | 73.12 | 42.72 | 1 | OPEN | - |
 | 13 | `79_inr_indian_digit_grouping_table` | content-missing-nothing-in-its-place | 2.12 | 9.12 | 1 | OPEN | - |
 | 14 | `406_passport_mrz_page` | content-missing-partly-replaced | 8.30 | 17.76 | 1 | OPEN | - |
 | 15 | `journal-2col-with-footnotes` | content-present-wholly-displaced | 45.94 | 82.08 | 1 | OPEN | - |
@@ -63,7 +63,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 26 | `07_stamp_over_table` | content-missing-partly-replaced | 4.05 | 66.24 | 1 | OPEN | - |
 | 27 | `31_times_body_arial_headings` | content-present-wholly-displaced | 4.28 | 15.84 | 1 | OPEN | - |
 | 28 | `40_devanagari_shaping_font` | content-present-wholly-displaced | 55.64 | 23.04 | 1 | OPEN | - |
-| 29 | `76_devanagari_table` | content-partly-lost | 12.47 | 31.20 | 1 | OPEN | - |
+| 29 | `76_devanagari_table` | content-missing-partly-replaced | 12.25 | 32.16 | 1 | OPEN | - |
 | 30 | `magazine-2col-pullquote-spanning` | content-partly-lost | 2.58 | 17.76 | 1 | OPEN | - |
 | 31 | `61_two_col_abstract_spanning` | content-present-wholly-displaced | 22.18 | 15.36 | 1 | OPEN | - |
 | 32 | `table-with-no-header-row` | content-present-wholly-displaced | 0.72 | 11.52 | 1 | FIXED | no defect |
@@ -137,7 +137,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 100 | `315_gazette_notification` | content-present-partly-displaced | 4.23 | 8.64 | 1 | OPEN | - |
 | 101 | `30_mixed_font_sizes_one_baseline_txtpos` | content-present-partly-displaced | 7.13 | 4.80 | 1 | FIXED | no defect |
 | 102 | `65_two_col_full_width_figure_caption` | content-present-partly-displaced | 1.75 | 8.64 | 1 | OPEN | - |
-| 103 | `78_mixed_english_devanagari_line` | content-missing-partly-replaced | 68.11 | 79.20 | 1 | OPEN | - |
+| 103 | `78_mixed_english_devanagari_line` | content-missing-partly-replaced | 67.24 | 78.24 | 1 | OPEN | - |
 | 104 | `27_two_column_left_short_txtpos` | content-present-wholly-displaced | 12.55 | 8.64 | 1 | OPEN | - |
 | 105 | `balance-sheet-two-columns-of-figures` | content-present-partly-displaced | 2.10 | 6.24 | 1 | OPEN | - |
 | 106 | `52_one_cm_margin_wide_body` | content-present-partly-displaced | 0.01 | 2.88 | 1 | FIXED | no defect |
@@ -262,7 +262,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 225 | `hand-note-plain-02` | single-element-far-out | 7.14 | 36.48 | - | OPEN | - |
 | 226 | `hand-note-ruled-01` | content-present-partly-displaced | 13.88 | 19.20 | - | OPEN | - |
 | 227 | `hand-note-stamp-04` | content-present-partly-displaced | 1.91 | 14.88 | - | OPEN | - |
-| 228 | `legal-indian-court-03` | none | 94.04 | 751.68 | - | FIXED | no defect |
+| 228 | `legal-indian-court-03` | none | 71.50 | 32.64 | - | FIXED | no defect |
 | 229 | `legal-lineno-table-04` | none | 0.00 | 2.40 | - | FIXED | no defect |
 | 230 | `legal-pleading-us-01` | none | 44.10 | 52.32 | - | FIXED | no defect |
 | 231 | `legal-pleading-us-02` | none | 64.03 | 55.20 | - | FIXED | no defect |
@@ -276,6 +276,6 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 239 | `script-kannada-05` | content-partly-lost-and-displaced | 8.47 | 39.84 | - | OPEN | - |
 | 240 | `script-malayalam-06` | content-present-wholly-displaced | 5.29 | 27.36 | - | OPEN | - |
 | 241 | `script-mixed-indian-07` | content-partly-lost-and-displaced | 6.39 | 38.40 | - | OPEN | - |
-| 242 | `script-tamil-01` | content-missing-partly-replaced | 75.64 | 45.12 | - | OPEN | - |
+| 242 | `script-tamil-01` | content-missing-partly-replaced | 71.03 | 53.28 | - | OPEN | - |
 | 243 | `script-telugu-03` | content-present-wholly-displaced | 3.67 | 27.84 | - | OPEN | - |
 
