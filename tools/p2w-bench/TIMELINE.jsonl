@@ -21610,3 +21610,21 @@
 {"t": 1797327840.8277876, "ist": "15:14:00", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797327840.8480918, "ist": "15:14:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797327850.4224923, "ist": "15:14:10", "ev": "beat", "d": "relay: reading live numbers (gverify, matrix, pending, classpick)"}
+{"t": 1797327864.014348, "ist": "15:14:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327867.375257, "ist": "15:14:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327870.6323302, "ist": "15:14:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327873.8559935, "ist": "15:14:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327877.1202524, "ist": "15:14:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327882.0581353, "ist": "15:14:42", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327885.612141, "ist": "15:14:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327900.1637394, "ist": "15:15:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327905.8731334, "ist": "15:15:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327909.5490472, "ist": "15:15:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327913.0522602, "ist": "15:15:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327916.5798519, "ist": "15:15:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327920.0335696, "ist": "15:15:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327923.3946185, "ist": "15:15:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327926.8508697, "ist": "15:15:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327930.227337, "ist": "15:15:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797327948.0510874, "ist": "15:15:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797328302.453544, "ist": "15:21:42", "ev": "beat", "d": "relay: page-count 330 measured - Google charges a tall fixed line ~2.3x, space-before exactly; now reading the writer's spacer"}

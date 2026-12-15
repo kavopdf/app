@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797327803.9552622
   },
-  "fixer_doing": "relay: reading live numbers (gverify, matrix, pending, classpick)",
-  "fixer_doing_since": 1797327850.4225533,
+  "fixer_doing": "relay: page-count 330 measured - Google charges a tall fixed line ~2.3x, space-before exactly; now reading the writer's spacer",
+  "fixer_doing_since": 1797328302.4538202,
   "fixer_engine_at_claim": "21aa6c2e2",
-  "fixer_last_beat": 1797327850.4225538,
+  "fixer_last_beat": 1797328302.4538207,
   "fixer_started": 1797327803.9552622,
   "history": [
     {
