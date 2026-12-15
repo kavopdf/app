@@ -1959,6 +1959,18 @@
   "last_attempt": "2026-12-15T01:16Z",
   "state": "open"
  },
+ "page-count-lo:newspaper-2col-fullwidth-headline": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-15 07:38",
+    "outcome": "reverted",
+    "reason": "LANDED f09111520: a placed picture's band is no longer charged twice in a column cell. Row 11667->8379 tw; LO 2->1 page; Google 2->1 page (gpage.py, docx sha256 recorded); 1 body changed of 244; regre"
+   }
+  ],
+  "last_attempt": "2026-12-15T02:08Z",
+  "state": "open"
+ },
  "page-count-lo:script-tamil-01": {
   "attempts": 2,
   "history": [

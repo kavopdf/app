@@ -27,6 +27,32 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **15 DEC (fixer, second run) — LANDED: A PLACED PICTURE'S BAND IS NO LONGER CHARGED TWICE IN A COLUMN
+> CELL. `newspaper-2col-fullwidth-headline` IS 1 PAGE IN GOOGLE AND 1 IN LIBREOFFICE.** (`f09111520`)
+>
+> It was the only document refused by BOTH gates. Its layout-table row came out 11667 tw (583.35 pt)
+> for a band the page drew at 353.60 pt, because the cell's first `w:before` was measured from the
+> row's top edge - which is the FLOW's position - and the page's photo is drawn `relativeFrom="page"`
+> with `wrapNone`, so it occupies no flow height and the flow walks straight past it. The gap
+> contained the photo's whole band and the cell spent it as spacing: the paper was paid for twice.
+>
+> The repair measures that gap from the band's bottom instead. No `w:trHeight` is edited (the 13 Dec
+> clamp edited it and was refused for breaking `flowTwOf`), and nothing new is emitted - the same
+> `w:spacing` element carries a smaller integer. Measured: row 11667 -> 8379 tw, LibreOffice 2 -> 1,
+> Google 2 -> 1, **1 body changed of 244**, `regress.py --check` PASS on the full corpus,
+> `google-safe` PASS, `gate.py`: no regressions against baseline, 243 of 243 scored.
+>
+> **IT NEEDS THE FRACTION GUARD AND THE GUARD IS FITTED, NOT PROVEN.** Without it the same condition
+> also fires on `Prakashan_Print_Fidelity_Handbook` and `361_product_catalogue_grid`, and on Prakashan
+> it turns a gap into a `w:before-after-pagebreak` - a construct Google ignores - so `google_safe`
+> refused the commit (8 -> 9). Measured band/gap with `-Dp2w.debugRow`: newspaper 0.819,
+> Prakashan 0.630, 361 0.582; the cut is `PICBAND_MIN_FRAC = 0.75`. **A run that finds a fourth
+> document where the band is most of the gap but the rest is real paper should measure it and move
+> that constant on the evidence - not widen it blind.**
+>
+> Spec: `FINDINGS/NEWSPAPER-BAND-CHARGE-SPEC-15DEC-agent.md` (arm U1 of
+> `FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-VS-THE-15-google-refusals.md`).
+>
 > **15 DEC (fixer, second run) — THE FLOORED-LINE UNIT ARM IS CLOSED ON THE GOOGLE LEG. DO NOT BUILD ANY
 > `w:lineRule` VARIANT OF THIS CLASS AGAIN.**
 >
