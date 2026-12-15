@@ -1,38 +1,44 @@
-# gverify - stage `classify`
+# Gverify - measurement finished, table current, stage classify
 
-`stage.py` reads **classify**. Corpus 244, measured 244 through Google (231 scored, 13 refused), 218
-documents failing at least one check. The LibreOffice half is already full - 244 of 244 on
-`514ec5c664d0e998` - so no `--lo` work was owed and I did not run any.
+The Google side is complete on the engine in the tree, and the capability table already matches it.
+This slot had no measuring left to do.
 
-## What this run did
+## Where the corpus stands
 
-Regenerated the capability table I own, `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, from `gverify.py
---matrix`. It came out byte-identical to the committed copy: LibreOffice passes 66 of 231, Google
-passes 13 of 231, and both halves are on the engine in the tree. The table is current, so there was
-nothing in it to correct.
+| | |
+|---|---:|
+| Corpus | 244 |
+| Measured through Google | 244 |
+| Scored | 231 |
+| Refused, page count did not match | 13 |
+| Pass every check offered | 13 |
+| Fail at least one check | 218 |
 
-## The capability table, top of the gap
+Both halves carry engine `514ec5c664d0e998`: Google 244 of 244, LibreOffice 244 of 244. `--lo-stale`
+found 0 stale results, so there is no LibreOffice backlog behind the Google column.
 
-| check | LibreOffice fails | Google fails |
+## Capability table - `benchmarks/GOOGLE-VS-LIBREOFFICE.md`
+
+Regenerated from `gverify.py --matrix` and byte-identical to the committed copy, so this run committed
+nothing: the table is not stale, it was already rebuilt after the last Google result landed.
+
+| | |
+|---|---:|
+| LibreOffice passes every check | 66 of 231 |
+| Google passes every check | 13 of 231 |
+
+Top failing checks, documents each:
+
+| check | Google | LibreOffice |
 |---|---:|---:|
-| `18_displacement` | 129 | 205 |
-| `23_line_pitch` | 14 | 109 |
-| `59_shape_anchor` | 47 | 75 |
-| `04_chars_missing` | 6 | 55 |
-| `60_text_column_right_edge` | 25 | 49 |
-| `17_matched_runs` | 12 | 46 |
-| `13_text_colours` | 9 | 41 |
-| `45_char_accuracy` | 1 | 40 |
-| `47_margins` | 29 | 38 |
-| `44_header_footer` | 9 | 27 |
+| `18_displacement` | 205 | 129 |
+| `23_line_pitch` | 109 | 14 |
+| `59_shape_anchor` | 75 | 47 |
+| `04_chars_missing` | 55 | 6 |
+| `60_text_column_right_edge` | 49 | 25 |
 
-## Why the stage is still classify
+## What is next
 
-The gate is `benchmarks/DEFECT-CLASSES-GOOGLE.md`, and it is older than the results it summarises -
-newest commit under `benchmarks/gverify/` is 06:10:01 UTC, the class table is 05:13:43 UTC. It is also
-stale in its own text: its header says 0 of the 231 Google results were measured on the engine in the
-tree, while `--report` prints google 244 of 244 and libreoffice 244 of 244 on `514ec5c664d0e998`.
-
-That file is `classify_google.py`'s build product and the classifier cron's to write, and its own
-header forbids editing it by hand, so I did not regenerate it. Recorded in `BLOCKERS.md` with the
-evidence and what would overturn it. Nothing for the fixer to take from this run.
+`stage.py` reads `classify` for one reason: `benchmarks/DEFECT-CLASSES-GOOGLE.md` was last committed
+before the last Google result, so the class table owes a row for each of the 218 failing documents.
+That is the classifier cron's work. No engine change, nothing deleted, no document re-measured.
