@@ -122,3 +122,48 @@ forbids. It is written down here so the next run does not pay for this diagnosis
 * `/scratch/work/lo1/300_prescription_rx.pdf` — LibreOffice, 1 page, drift +35.1 pt
 * `/scratch/input/overflow-analysis.md` — per-element model audit of all nine (sub-agent, 1857
   top-level elements)
+
+---
+
+## 7. The faces, measured — and the engine change that was built, measured, and REVERTED
+
+`tools/p2w-bench/probe-face-em.py` (written this run) builds two adjacent paragraphs per face at
+`w:sz` 40 with `w:line="240" w:lineRule="auto"` and reads the pitch off the rendered words. It
+reproduces the four entries of `loFaceEm()` it did not write, which is the only reason to trust the
+entries it did:
+
+| face | probe | `loFaceEm()` had |
+|---|---:|---:|
+| Liberation Sans | 1.1500 | 1.1509 |
+| Liberation Serif | 1.1500 | 1.1517 |
+| Times New Roman | 1.1500 | 1.1517 |
+| Noto Sans | 1.3650 | 1.3636 |
+| DejaVu Sans | 1.1650 | **absent** |
+| DejaVu Serif | 1.1650 | **absent** |
+| Arial (→ Liberation Sans) | 1.1500 | **absent** |
+| Courier New (→ Liberation Mono) | 1.1300 | **absent** |
+| Noto Serif | 1.3650 | **absent** |
+| Noto Serif Devanagari | not measurable — the probe's marker did not render | 1.3036 (as `NotoSansDevanagari`) |
+
+Effra and the CM10/F34/F36 faces are **not** measured and must not be added: they are not installed
+on this pod, so their pitch is not a number this pod can produce.
+
+The eight measured entries were added to `loFaceEm()`, the engine rebuilt, all 244 documents
+converted, and the full corpus compared against the previous build. **Eight of the nine refused
+documents came out byte-identical in `word/document.xml`** — the arm still could not fire on them,
+because gate 1 (`w:line < 120`) excludes them and a face alone does not open that gate. One document
+moved: `Prakashan_Print_Fidelity_Handbook`, one gap `w:before` 1348 → 327, a 1021 tw (51 pt) shave on
+a page that already loses a surplus sheet and plateaus.
+
+**`regress.py --check` REFUSED the change:**
+
+    lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
+    bank-statement-horizontal-rules-only: w:before-any 57 now, the mark has 56 for this document
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+The gate is right on both counts. The change moved a document that is not refused today, and the
+LibreOffice leg has no result on the new engine — so nothing this run could say would prove that
+document did not get worse. The engine was reverted, rebuilt, the corpus re-converted onto
+`7cef7b3b4a2da27c`, and the tree committed with no engine change at all. **The measurement is the
+deliverable; the engine change is the next run's, and it needs the LO leg re-measured (244 documents,
+about 20 minutes) before it can land.**
