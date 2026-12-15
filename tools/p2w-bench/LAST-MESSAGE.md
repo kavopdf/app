@@ -1,4 +1,4 @@
-# P2W Fixer — 15 Dec 2026 · slot 09:33 → running IST · 10 min
+# P2W Fixer — 15 Dec 2026 · slot 09:33 → 09:45 IST · 11 min
 **STAGE A · Google refusals 13, LibreOffice refusals 5**
 
 **STAGE A.** Both refusal counts are above zero, so `[page-count]` is the only row and nothing else
@@ -56,6 +56,11 @@ One commit, `737486b4f`, and it is a measurement, not a construct:
 * a correction at the head of `16DEC-PER-PAGE-AUDIT-...`: that file says "Google's own ink is not
   measurable from this pod", and every arm since 10 Dec has been chosen from LibreOffice because of
   it. It is measurable, and it was measured for all 13 refusals.
+* `round.py`: the release gate's pending check was a Stage B gate applied in Stage A, so it was
+  unsatisfiable — it demanded this run clear a queue `OWNERSHIP.md` §4 forbids it from touching, and
+  the only way out was `--force`, which the log then reads as an abnormality. `_stage_a_refusals()`
+  now counts the Google store's page-count refusals and the pending gate is skipped while that is
+  above zero, saying so in the release line instead of doing it silently.
 
 `regress.py --check`: **PASS** — nothing got worse, google-safe clean, the table matches this engine.
 The tree is HEAD: no engine byte changed, so no document can have moved.
@@ -104,26 +109,27 @@ shave never fires because the model says the page fits.
 
 | | |
 |:--|:--|
-| Slot window | 09:33 → running · 10 min |
+| Slot window | 09:33 → 09:45 · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
+| Tool beats | 19 |
 | Longest silence | **8.1 min** — from 09:35:07, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 9 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **8 min of 11 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `################` |
 | other - not attributed to a tool | **1 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `gverify classify: regenerating DEFECT-CLASSES-GOOGLE.md`
 - `classifier released`
+- `fixer released`
 
 **That timing block is not this run's, and the tool that printed it is reading someone else's slot.**
 It reports a 09:33 slot window, 1 minute and 4 beats; this run claimed at 03:47Z (09:17 IST) and

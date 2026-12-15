@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 09:33 → running IST · 10 min**
+**15 Dec 2026 · slot 09:33 → 09:45 IST · 11 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - restamped rows: 238 rows carry restamp_at vs those verdicts are inherited, not measured on the engine in the tree; oldest Google stamp: 2026-12-12T05:53:45 (70 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (185 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-109.63%** — mean 6.71 → 14.07 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -37,6 +37,14 @@
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
+
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 09:36 | **measured** | 0/None | MEASURED GOOGLE'S OWN RENDER for all 13 refusals on the tree engine 877bcc93804498a0, twice for three of them. gpage.py exports the Google PDF and keeps it, so 'Google's ink is not measurable from this pod' (16DEC per-page audit) is false. Result: every one of the 13 spends more height in Google tha |
+| 09:44 | **measured** | 0/None | ATTEMPT 2 of 3 - per-line attribution of 363_warranty_card and eq-matrix-05 against Google's own render (sub-agent, read-only, 442-line finding). 363: the extra height is located - TABLE 1's six rows each declare a 0.5 pt w:lineRule="exact" line that Google re-expands to ~9.5 pt, +52.33 pt accumulat |
+| 09:45 | **measured** | 0/None | ATTEMPT 3 of 3 - the store's page counts re-measured. benchmarks/gverify holds 12 / 12 / 13 for 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled and Prakashan_Print_Fidelity_Handbook, all stamped engine 877bcc93804498a0 by restamp. Rendered twice today through gpage.py under two suf |
 
 ## Why nothing moved, in this run's own words
 
@@ -64,12 +72,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:33 → running · 10 min |
+| Slot window | 09:33 → 09:45 · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 10 |
+| Tool beats | 19 |
 | Longest silence | **8.1 min** — from 09:35:07, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **8 min of 9 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **8 min of 11 = 70%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -77,14 +85,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `################` |
 | other - not attributed to a tool | **1 min** | `###` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `gverify classify: regenerating DEFECT-CLASSES-GOOGLE.md`
 - `classifier released`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
