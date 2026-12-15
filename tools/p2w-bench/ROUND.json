@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797321198.079508
   },
-  "fixer_doing": "relay: refuted the auto-construct arm in Google, landing the claim-needs-a-beat fix",
-  "fixer_doing_since": 1797322266.5119433,
   "fixer_engine_at_claim": "140c368bd",
   "fixer_last_beat": 1797322266.5119436,
-  "fixer_started": 1797324453.5278804,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
