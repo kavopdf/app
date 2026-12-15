@@ -1,8 +1,22 @@
 {
  "00_page_count": {
-  "attempts": 69,
+  "attempts": 70,
   "first_seen": null,
   "history": [
+   {
+    "at": "2026-12-15 13:20",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "page-count: the LO-faithful page test - LibreOffice refusals 5 -> 3"
+    },
+    "completed": 244,
+    "moved": 2,
+    "outcome": "kept",
+    "total": 5,
+    "reason": "LO-faithful page test (charge the page at LibreOffice's own line height for lineRule=auto and pay the excess out of w:before). LibreOffice refused 5 -> 3 of 244: script-tamil-01 2->1, legal-indian-court-03 3->2. Google refused 9 -> 9 (the shave only shortens a page; the Google leg was not re-measured on this engine, so that number is carried, not claimed). word/document.xml differs on 2 of 244 against a TRUE HEAD rebuild. Scoped three times, each narrowing measured: (1) page must carry a floored fragment, lineRule=auto with line<120; (2) the reader charge must cross the paper and the 400-twip reserve is capped at the debt (uncapped it deepened admission-form-labels-left-boxes-right 20.96->27.59 and legal-pleading-us-01 44.10->49.40 for no page-count gain); (3) only a MEASURED face - with a 1.30 default, Arial 6.5 and DejaVuSans 8 pages were shaved 76-77 pt and gained nothing. regress.py --check PASS, regress-txt-gate PASS."
+   },
    {
     "at": "2026-12-14 11:46",
     "changed": {
