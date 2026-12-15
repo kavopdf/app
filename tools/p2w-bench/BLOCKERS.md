@@ -5459,3 +5459,58 @@ Google 40) and `17_matched_runs` (LO 12, Google 46). `05_chars_extra` has moved 
 
 What would overturn this: a matrix whose Google column on `32_stroke_lines` rises again with the engine
 in the tree. The numbers above are copied from `gverify.py --matrix` on 574f5e4b1eddaf85, not derived.
+
+## 15 Dec 18:06 IST (12:36Z) — watchdog: the fix slot was claimed at 17:00 and never spoke again
+
+    measure-google   done     244 of 244   1.2 h
+    matrix           done     244 of 244   2.8 h
+    classify         superseded            1.2 h
+    fix              stopped  5 attempt(s) in 3 h   1.1 h
+    txt              moving   233 clean, 11 failing   1.6 h
+
+**What is stopped, and since when.** `fixer_started` was written at 11:30:28Z (17:00:28 IST). No beat,
+no attempt, no release has been written since; the newest beat on the slot is 10:00:55Z, 153 min old.
+`status.py` reads LIKELY DEAD — "the run has not refreshed its claim for 64 min, past the 45-min stale
+window". So a run took the slot and produced nothing, and the newest thing in `TIMELINE.jsonl` before
+that is the 17:00:24Z corpus-slice beat of a run that says it does not hold the slot.
+
+**What I decided about it.** I did not force-release. The claim is already past the window round.py
+itself frees at, so no later run is blocked by it, and releasing it would erase the only record that a
+run claimed and then went silent — the same erasure that made 3 Dec report a phantom stall. What would
+overturn this: a later run that `round.py --claim-fixer` refuses on this claim.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation, and STEP 3 and STEP 4 A/B cannot run. The call I would have made, in order:
+
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # the :50 fixer
+    # if its newest run is running with ended_at null and started over an hour ago, the slot being
+    # free, that run is a zombie and pause/resume does not clear it:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # otherwise, for a stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I did not delete the :50 fixer on this evidence anyway: the :10 relay
+(01M7Y6DSBB2KBYAREFVMHYAB4D) is the mechanism for exactly this failure and it fires at 18:10 IST, four
+minutes after this pass. Its claim would be refused only if the stale window had not passed, and it has.
+
+**The trend.** Today's row against yesterday's: `docx open 158 -> 157`, `txt failing 11 -> 11`,
+`google 229 -> 235`, `google clean 13 -> 13`. The row was amended before commit because it had been
+written as `google 231` while the live table read `235`. `txt failing` has printed 11 on every row since
+6 Dec — ten rows — and `docx open` has been 157 or 158 since 11 Dec. Beside that, the fixer's count:
+5 attempt(s) in 3 h, and `00_page_count` carries 69 attempts lifetime, 13 reverted and 3 kept in the
+twenty entries its history still holds.
+
+**Two records that disagree, recorded and not reconciled.** The finding committed at 11:35Z today says
+"kept 0" in twenty-four hours. `ATTEMPTS.json` holds a `00_page_count` attempt at 14:30 today with
+outcome `kept` and `moved 4`, and `docx open` did fall by one today. One of the two is wrong. I have not
+edited either: the ledger is the record of attempts and the finding is a measurement of the timeline,
+and deciding between them needs the timeline re-read, not a guess.
+
+**STEP 5 does not apply this pass, and the reason is evidence, not deference.** No class is at the
+exhausted bar: `t07_symbol_counts` has 2 attempts, one of them kept and moving 9, and `00_page_count`
+kept an attempt at 14:30 today. The stall that is older than a day is not a class, it is `txt failing`
+standing still at 11 for ten rows while the rotation stays on `t07_symbol_counts` since 6 Dec and the
+fixer's slots go to the .docx — that is a rotation question with a number attached, and the next pass
+that sees an eleventh flat row has the evidence to park the class or change the rotation.
