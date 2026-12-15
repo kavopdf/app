@@ -2,13 +2,13 @@
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 68 of 231 pass every check offered
+    LibreOffice : 66 of 231 pass every check offered
     Google Docs : 13 of 231 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 877bcc93804498a0
-    tree now           : 877bcc93804498a0
+    measured on        : 514ec5c664d0e998
+    tree now           : 514ec5c664d0e998
     Google on the tree engine      : 231 of 231 pairs
     LibreOffice on the tree engine : 231 of 231 pairs
 
@@ -16,8 +16,8 @@ Same source PDF, same instrument. Only the renderer differs.
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `23_line_pitch` | 12 | 109 | **Google** |
-| `18_displacement` | 126 | 205 | **Google** |
+| `23_line_pitch` | 14 | 109 | **Google** |
+| `18_displacement` | 129 | 205 | **Google** |
 | `04_chars_missing` | 6 | 55 | **Google** |
 | `45_char_accuracy` | 1 | 40 | **Google** |
 | `17_matched_runs` | 12 | 46 | **Google** |
@@ -26,7 +26,7 @@ Same source PDF, same instrument. Only the renderer differs.
 | `60_text_column_right_edge` | 25 | 49 | **Google** |
 | `44_header_footer` | 9 | 27 | **Google** |
 | `25_invisible_text` | 4 | 16 | **Google** |
-| `47_margins` | 28 | 38 | **Google** |
+| `47_margins` | 29 | 38 | **Google** |
 | `43_within_10pt_x` | 17 | 23 | **Google** |
 | `10_font_sizes` | 1 | 7 | **Google** |
 | `05_chars_extra` | 14 | 16 | **Google** |
