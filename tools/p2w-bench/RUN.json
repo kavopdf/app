@@ -1,14 +1,14 @@
 {
- "started_ts": 1797294720.9385457,
- "started": "06:02",
- "window_for_claim": 1797294720.9385457,
- "ended_ts": null,
- "ended": null,
- "attempts": 4,
- "kept": 0,
  "agents": [
   "measA-01",
   "measB-01"
  ],
- "docs_improved": 0
+ "attempts": 5,
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
+ "started": "06:02",
+ "started_ts": 1797294720.9385457,
+ "window_for_claim": 1797294720.9385457
 }

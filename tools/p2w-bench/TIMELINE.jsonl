@@ -20926,3 +20926,5 @@
 {"t": 1797299959.7416205, "ist": "07:29:19", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (2 in this pass)"}
 {"t": 1797300474.422529, "ist": "07:37:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797300477.7591977, "ist": "07:37:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797300500.7826772, "ist": "07:38:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797300504.7594476, "ist": "07:38:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

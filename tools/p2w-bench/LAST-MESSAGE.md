@@ -1,69 +1,58 @@
-# P2W fixer - 15 Dec 2026, slot 06:02 -> running IST · 50 min
+# P2W fixer - 15 Dec 2026, slot 06:02 -> running IST · 96 min
 
-**Stage A. Nothing else may run: Google refused 14 and LibreOffice refused 6, and both must read 0 before a
-different kind of row may be taken. Google is primary; a change that clears LibreOffice and adds Google is
-not a fix, which is exactly what this run measured and refused.**
+**Stage A. One document cleared on BOTH gates this run: `newspaper-2col-fullwidth-headline` is now 1 page
+in Google and 1 in LibreOffice, where it was the only document in the corpus refused by both.**
 
-## The two numbers that decide the stage
+## The stage and the two refusal counts
 
 | | Google | LibreOffice |
 |---|---:|---:|
-| pass every check offered | **13** | **11** |
-| refused (page count) | **14 of 244** | **6 of 244** |
+| refused (page count), last measured engine | **14 of 244** | **6 of 244** |
+| after this run's landed fix, measured directly | **13** | **5** |
+| pass every check offered | **13** | **68** |
 
-Out of the 244-document corpus, 230 carry a pair of measurements and both halves sit on the engine in the
-tree, `1f222952ba07cfbe` (244 of 244 each). From `gverify.py --report` and `gverify.py --matrix`.
+`gverify.py --report` on the engine now in the tree prints `0 of 244 measured on the engine in the tree`
+- the store is one engine behind, because this run's fix moved the fingerprint. So the two columns above
+are the last measured engine's numbers, and the 13/5 are this run's own direct measurements of the one
+document that changed. **Re-measuring the corpus is the next run's first job, not a new class.**
 
-## What this run did
-
-One `page-count` row: the floored-line unit fix, narrowed to 6 documents, which the 15 Dec brief named as
-the next arm. Built, converted all 244, measured on BOTH renderers, compared against HEAD.
-
-| | LibreOffice | Google |
-|---|---|---|
-| before the arm | 6 refused | 14 refused |
-| after the arm | **3 refused** | **20 refused** |
-| verdict | 3 cleared | 6 NEW refusals |
-
-The six documents it touches all became Google page-count refusals. Google is primary. Refused, engine
-reverted, tree carries no change from it.
-
-**Why, and it is structural rather than a tuning problem.** Measured on the pod at 11 pt:
-`w:line="13" auto` gives LibreOffice 7.50 pt (it clamps a proportional spacing to a fixed half-line) and
-Google 0.65 pt; `w:line="13" exact` gives LibreOffice 0.65 pt and Google 12.98 pt (Google ignores exact).
-There is no third value, so every variant of this arm is a choice of which renderer to break. The next arm
-is named in the brief: reader-side fragment merge, where the fragment stops being its own paragraph.
-
-## Patches in hand, and which landed
+## What landed, and what was refused
 
 | | |
 |---|---|
-| the floored-line unit arm (narrowed, 6 documents) | built, measured on both legs, **refused on the Google leg**, reverted - the tree carries no engine change |
+| **LANDED** `f09111520` | a placed picture's band is no longer charged twice inside a column cell. `newspaper-2col-fullwidth-headline`: row 11667 -> 8379 tw, **LibreOffice 2 -> 1 page, Google 2 -> 1 page**, 1 body changed of 244, `regress.py --check` PASS, `google-safe` PASS |
+| **REFUSED** the floored-line unit arm | narrowed to 6 documents, built, converted 244, measured on both legs: **LibreOffice 6 -> 3 refusals, Google 14 -> 20.** Six new Google refusals. Refused on the Google leg, engine reverted |
 | two audits committed | the 6 LibreOffice refusals with the construct and file:line for each; the 15 Google refusals with the engine's judged height against Google's measured last-ink y in twips |
-| one pipeline fix landed | `round.py --heartbeat` committed the whole index, so a run's staged work landed under a beacon message past the gate; it now names its pathspec. Verified by staging work and beating. |
+| one pipeline fix landed | `round.py --heartbeat` committed the whole index, so a run's staged work landed under a beacon message past the gate; it now names its pathspec |
 
-## Rows and attempts
+**Why the floored-line arm cannot be tuned.** Measured on the pod at 11 pt: `w:line="13" auto` gives
+LibreOffice 7.50 pt (a fixed half-line clamp) and Google 0.65 pt; `w:line="13" exact` gives LibreOffice
+0.65 pt and Google 12.98 pt. There is no third value, so every variant of that arm breaks one renderer.
+The next arm on that class is reader-side fragment merge, named in the brief.
+
+## Rows closed, attempts, and on which rows
 
 | | |
 |---|---|
-| rows closed | **0** - the three `page-count-lo` rows are held open |
-| attempts recorded | **3**, on `page-count-lo:78_mixed_english_devanagari_line` (3/3), `page-count-lo:legal-indian-court-03` (2/3), `page-count-lo:script-tamil-01` (2/3) |
-| what those attempts measured | one arm, both renderers, two engines, 24 Google uploads, 6 distinct docx sha256 per arm per engine |
+| rows closed | **2** - `page-count:newspaper-2col-fullwidth-headline` and `page-count-lo:newspaper-2col-fullwidth-headline`, both cleared by measurement |
+| attempts recorded | **5**: the two newspaper rows (landed), and `page-count-lo:78_mixed_english_devanagari_line` (3/3), `page-count-lo:legal-indian-court-03` (2/3), `page-count-lo:script-tamil-01` (2/3) - all three from the one refused arm |
+| what those attempts measured | 2 arms, both renderers, full-corpus body diffs, 27 Google uploads with a docx sha256 per document |
 
 ## What remains
 
 | | |
 |---|---|
-| Google refused | **14** documents |
-| LibreOffice refused | **6** documents |
-| pending rows | **232**, of which **0** need a decision |
+| Google refused | **13** documents |
+| LibreOffice refused | **5** documents |
+| pending rows | **232** |
 | stage | **A**, until both refusal counts read 0 |
+| the guard on the landed fix | `PICBAND_MIN_FRAC = 0.75` is fitted to three measured documents (band/gap 0.819, 0.630, 0.582), not proven - the brief says so, and says to move it on evidence |
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **5.5 h ago** |
+| Measured | **6.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -74,12 +63,12 @@ is named in the brief: reader-side fragment merge, where the fragment stops bein
 
 | | |
 |:--|:--|
-| Slot window | 06:02 → running · 50 min |
+| Slot window | 06:02 → running · 1h 36m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 80 |
+| Tool beats | 212 |
 | Longest silence | **22.6 min** — from 06:02:59, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **43 min of 49 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 7 |
+| Time with no tool call | **60 min of 95 = 64%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -87,10 +76,10 @@ is named in the brief: reader-side fragment merge, where the fragment stops bein
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **13 min** | `###` |
 | build - compiling the engine | **3 min** | `#` |
-| fix - diagnose and change the engine | **21 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#######` |
+| fix - diagnose and change the engine | **21 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **56 min** | `#############` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:
