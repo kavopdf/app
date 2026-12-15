@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `06:52` agent deployed: measure / B - the 6 LibreOffice refusals: which construct places each surplus page, plus the n
-- `09:43` agent deployed: attribution: per-line height attribution of 363_warranty_card and eq-matrix-05 against Google's own render /  - 
-- `09:43` agent deployed: page-count / B - blast radius of the cell line-box charge across all 244 converted docx
 - `10:46` agent deployed: general-purpose / done - ranked 210 one-sheet documents by Google page risk under the line-height constru
 - `10:46` agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou
 - `12:01` attempt 63 on 00_page_count -> reverted (0/5 moved)
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `00:45` agent deployed: 00_page_count / A - what is the last flow block on each surplus page of the six single-sheet Google 
 - `00:45` agent deployed: 00_page_count / B - forecast on all 244 which w:before gaps cross the sheet bottom and what the clam
 - `00:45` agent landed: 00_page_count / A -> FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md
+- `01:12` attempt 9 on page-count:300_prescription_rx -> lead
+- `01:13` attempt 6 on page-count:330_cad_drawing_sheet -> lead
+- `01:13` attempt 7 on page-count:eq-matrix-05 -> lead
 
 ## Where the rest of the state lives
 

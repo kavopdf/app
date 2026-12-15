@@ -22431,3 +22431,8 @@
 {"t": 1797363797.9344478, "ist": "01:13:17", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797363797.9747124, "ist": "01:13:17", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797363798.0039427, "ist": "01:13:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797363807.179139, "ist": "01:13:27", "ev": "attempt", "d": "page-count:eq-matrix-05 -> lead"}
+{"t": 1797363807.2009976, "ist": "01:13:27", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797363807.2211902, "ist": "01:13:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797363810.5003958, "ist": "01:13:30", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797363821.2212005, "ist": "01:13:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: measured 5 Google arms on 300_prescription_rx, writing the finding"}

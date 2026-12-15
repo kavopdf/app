@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 75,
+  "attempts": 76,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-14 18:11",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
-    },
-    "completed": 0,
-    "moved": 3,
-    "outcome": "reverted",
-    "reason": "floor-arm lineRule units: a floored same-baseline fragment is written w:line=<twips> under lineRule=auto, where the field means 240ths of a line, so a 13 twip pitch asks for 13/240 of a line. LibreOff",
-    "total": 0
-   },
    {
     "at": "2026-12-15 03:43",
     "changed": {
@@ -251,12 +239,24 @@
     "outcome": "kept",
     "reason": "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24",
     "total": 3
+   },
+   {
+    "at": "2026-12-15 21:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": null,
+    "moved": 2,
+    "outcome": "kept",
+    "reason": "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. ",
+    "total": 3
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
   "last_attempt": "2026-12-15 21:10",
   "last_engine": "88337c4",
-  "last_moved": 1,
+  "last_moved": 2,
   "last_moved_from": "proxy",
   "last_total": 3,
   "outcomes": [
@@ -323,12 +323,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "kept",
    "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24. Blast radius 1 of 244.",
+  "reason": "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -392,7 +393,8 @@
    "FLOORED-LINE CHARGE, SCOPED TO THE BAND. A top-level paragraph with w:lineRule=exact and w:line below GOOGLE_LINE_EM*size is charged the deficit, but ONLY where the charge takes the page from outside Google's measured 1531-tw band to inside it, paid by shaveEvenly. Built, converted all 244, diffed sha256(word/document.xml) against the HEAD build. MEASURED: fires on script-devanagari-heavy-08 (debt 2739 tw, slack 1306, want 225, paid 216); changes 54 of 244 documents - the band scope selects 22% of the corpus; eq-matrix-05 not reached (debt 5109 against 8389 tw of slack). Recovers at most 2955 tw of the ~5580 tw Google overflows that document by, so it cannot clear the refusal. Reverted; 0 documents moved.",
    "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as DEFAULT (p2w.lineRule=auto + autoScope=single + autoBox=advance): Google page-count refusals 9 -> 6, clears 300_prescription_rx 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1; 330_cad_drawing_sheet, eq-matrix-05, itr-computation-with-slab-table unchanged at 2. Touches 210 of 244 document.xml. Not landed: it is the arm the 12 Dec full-corpus run refuted at 15 documents worse (script-devanagari-heavy-08 share5 1.69 -> 93.21), and the Google page it clears on the three script documents is cleared by squeezing Devanagari lines to a hairline - the document broken, not the page count fixed. Reverted; 0 of 244 document.xml differ from HEAD.",
    "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LibreOffice 2->1 (source 1), share5 68.11->67.24, page-count delta 27.61->0.00. Blast radius 1 of 244 by word/document.xml; full corpus re-measured, regress PASS, txt gate PASS.",
-   "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24. Blast radius 1 of 244."
+   "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24. Blast radius 1 of 244.",
+   "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
@@ -2121,7 +2123,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 7,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2226,20 +2228,46 @@
     "at": "2026-12-15 04:40",
     "outcome": "reverted",
     "reason": "autoslack scope corrected to (written+googleExtra)>budget with the depth derived as the page's own debt: built, 244 converted, 34 of 244 differ from HEAD, full-corpus pixel measured on 221dfa9e2e13f84"
+   },
+   {
+    "at": "2026-12-16 00:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price",
+    "total": null
+   },
+   {
+    "at": "2026-12-16 01:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE a",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T23:10Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "88337c44c",
   "outcomes": [
    "reverted",
    "reverted",
    "lead",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead",
+   "lead"
   ],
-  "reason": "AUTOSLACK HONEST SCOPE - 2 REFUSALS CLEARED IN GOOGLE, 32 HEALTHY DOCUMENTS REWRITTEN, NOT LANDED. Defect found and measured: the kept autoSlack arm (c3cb849af) gates on 'googleExtraTwSeen > pageBudgetTw' but ctx.googleExtraTw is PER-PAGE (reset at :1473,:2017,:2234,:2387,:2594), so the clause demands a page where Google lays MORE EXTRA HEIGHT THAN THE WHOLE SHEET IS TALL. Measured with -Dp2w.debugBudget=1 over all 15 Google refusals: the largest per-page excess is 12863 twips against a 16836-twip sheet and NOT ONE of the 15 satisfies it - which is why the arm has closed exactly 1 document ever. Honest clause (written+extra>budget, as its siblings :2217/:2495 already use) + target=max(1531,extra) fires on 4 docs and CLEARS TWO, measured through Drive today (gpage.py, releases p2w-sf-14dec / p2w-se-14dec): 300_prescription_rx 2->1 = want, 59_landscape_mixed_portrait 3->2 = want; 330_cad_drawing_sheet and price-list-right-aligned-amounts stay 2 (their excess is under 1531 so target makes no difference). NOT LANDED: the same build rewrites word/document.xml on 36 documents, 32 of them not refused. No signal separates them - pre-shave slack 158/172/523/649 for the refused against 17..2587 for the healthy, and source ink-bottom gap 10.0/34.3/38.1/39.4 pt for the refused against 0.0..106.3 pt for the healthy with 19 healthy below 40 pt. Patch saved at PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch; app/ reverted clean, regress.py --check PASS on ee5a5b45773ee07f.",
+  "reason": "GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE and every block back on its source y (699.9/711.4/787.9 vs 699.8/711.0/787.0); all 43 wp:anchor drawings stripped -> still 2 pages, signature 775.2 (anchors cost 3.7pt, REFUTED as the cause); trHeight hRule atLeast->exact on both tables -> byte-identical render (778.9, 2 pages), Google ignores hRule, REFUTED. The dose that clears the page is the drift, not a shave.",
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
@@ -2247,7 +2275,9 @@
    "CORRECTION, same run, measured on a real Google export (probe-docx.sh, floor build): 300_prescription_rx page 1 ends at 836.4pt with the two-line disclaimer on sheet 2, so the page is over by ~24pt (480 twips) and PINPAY shaved 4110 - 8.6x the debt, not 16x. Google's growth on the page is 82.3pt (body ends 428.2 in Google vs 345.9 in LibreOffice, 310.9 in the source) against the model's 137.6pt charge: 1.7x too big here and ~100x too big on 54_two_column. The charge is not one number.",
    "band gap pays the model's Google overrun (googleTw-budget): 300_prescription_rx 2->1 page in Google (sweep: clears at exactly 1917 tw, the model's own overrun), but 4 other changed documents get worse on LO same-pod (04_stamp 3.28->4.83, 56_table 12.08->14.12, gst-invoice 13.19->19.17, 42_table 0.00->0.56 clean lost) for that one refusal. The predictor over-counts on pages Google already renders correctly and no structural scope separates them. See FINDINGS/THE-OVERRUN-IS-EXACT-ON-ONE-PAGE-AND-COSTS-FOUR-ON-THE-REST-13DEC-relay.md",
    "shaveBandGap pays the first top-level gap after the last table that can HOLD the debt instead of the first one it meets (a Heading3's 168-twip gap defeated it on 300_prescription_rx). 2 of 244 change (300_prescription_rx, 301_lab_report_panel), LO share5 identical on both (4.76, 1.11), and the Drive sweep already read 2 pages at the 1535 twips this pays: 0 refusals cleared, so it is a byte change with no number behind it",
-   "AUTOSLACK HONEST SCOPE - 2 REFUSALS CLEARED IN GOOGLE, 32 HEALTHY DOCUMENTS REWRITTEN, NOT LANDED. Defect found and measured: the kept autoSlack arm (c3cb849af) gates on 'googleExtraTwSeen > pageBudgetTw' but ctx.googleExtraTw is PER-PAGE (reset at :1473,:2017,:2234,:2387,:2594), so the clause demands a page where Google lays MORE EXTRA HEIGHT THAN THE WHOLE SHEET IS TALL. Measured with -Dp2w.debugBudget=1 over all 15 Google refusals: the largest per-page excess is 12863 twips against a 16836-twip sheet and NOT ONE of the 15 satisfies it - which is why the arm has closed exactly 1 document ever. Honest clause (written+extra>budget, as its siblings :2217/:2495 already use) + target=max(1531,extra) fires on 4 docs and CLEARS TWO, measured through Drive today (gpage.py, releases p2w-sf-14dec / p2w-se-14dec): 300_prescription_rx 2->1 = want, 59_landscape_mixed_portrait 3->2 = want; 330_cad_drawing_sheet and price-list-right-aligned-amounts stay 2 (their excess is under 1531 so target makes no difference). NOT LANDED: the same build rewrites word/document.xml on 36 documents, 32 of them not refused. No signal separates them - pre-shave slack 158/172/523/649 for the refused against 17..2587 for the healthy, and source ink-bottom gap 10.0/34.3/38.1/39.4 pt for the refused against 0.0..106.3 pt for the healthy with 19 healthy below 40 pt. Patch saved at PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch; app/ reverted clean, regress.py --check PASS on ee5a5b45773ee07f."
+   "AUTOSLACK HONEST SCOPE - 2 REFUSALS CLEARED IN GOOGLE, 32 HEALTHY DOCUMENTS REWRITTEN, NOT LANDED. Defect found and measured: the kept autoSlack arm (c3cb849af) gates on 'googleExtraTwSeen > pageBudgetTw' but ctx.googleExtraTw is PER-PAGE (reset at :1473,:2017,:2234,:2387,:2594), so the clause demands a page where Google lays MORE EXTRA HEIGHT THAN THE WHOLE SHEET IS TALL. Measured with -Dp2w.debugBudget=1 over all 15 Google refusals: the largest per-page excess is 12863 twips against a 16836-twip sheet and NOT ONE of the 15 satisfies it - which is why the arm has closed exactly 1 document ever. Honest clause (written+extra>budget, as its siblings :2217/:2495 already use) + target=max(1531,extra) fires on 4 docs and CLEARS TWO, measured through Drive today (gpage.py, releases p2w-sf-14dec / p2w-se-14dec): 300_prescription_rx 2->1 = want, 59_landscape_mixed_portrait 3->2 = want; 330_cad_drawing_sheet and price-list-right-aligned-amounts stay 2 (their excess is under 1531 so target makes no difference). NOT LANDED: the same build rewrites word/document.xml on 36 documents, 32 of them not refused. No signal separates them - pre-shave slack 158/172/523/649 for the refused against 17..2587 for the healthy, and source ink-bottom gap 10.0/34.3/38.1/39.4 pt for the refused against 0.0..106.3 pt for the healthy with 19 healthy below 40 pt. Patch saved at PATCHES/14DEC-AUTOSLACK-HONEST-SCOPE-CLEARS-2-REFUSALS-32-COLLATERAL.patch; app/ reverted clean, regress.py --check PASS on ee5a5b45773ee07f.",
+   "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358.",
+   "GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE and every block back on its source y (699.9/711.4/787.9 vs 699.8/711.0/787.0); all 43 wp:anchor drawings stripped -> still 2 pages, signature 775.2 (anchors cost 3.7pt, REFUTED as the cause); trHeight hRule atLeast->exact on both tables -> byte-identical render (778.9, 2 pages), Google ignores hRule, REFUTED. The dose that clears the page is the drift, not a shave."
   ],
   "reset_at": "2026-12-14T23:10Z",
   "skipped_at": "14 Dec 12:25",
@@ -2327,7 +2357,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 5,
+  "attempts": 6,
   "first_seen": null,
   "history": [
    {
@@ -2382,11 +2412,23 @@
     "outcome": "reverted",
     "reason": "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw ask",
     "total": null
+   },
+   {
+    "at": "2026-12-16 01:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-c",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T08:00Z",
-  "last_engine": "21aa6c2e2",
+  "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 1,
@@ -2394,14 +2436,16 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw asked, 96.25 pt laid, LO lays 43.25). The spacer split (70% before / 30% line) therefore over-draws Google by 1.29x the line part and the title block falls 69.9 pt lower than LO's. Built spendTw=wantTw: Google gap 224.3 -> 171.2 pt (-53.1), LO byte-identical, Google-neutral on 360_restaurant_menu/68_journal_wide/374_org_chart/403_crossword (same passed/total, same failing checks, same page count). Still 2 pages - about 22 pt short: the 8 title-block rows are 14.6 pt in LO and 18.4 pt in Google, a second divergence of the same 2.1-2.3x law applied to the cell box. Reverted because the gate refuses an engine change whose LO table is unmeasured and gate.py --budget 275 is killed at 290 s. See FINDINGS/PAGE-COUNT-GOOGLE-CHARGES-A-FIXED-LINE-2-29X-NOT-21-6-PERCENT-15DEC-relay.md",
+  "reason": "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-correction arm (loAutoDeficitTw, gated on floored<120 AND a measured face) cannot fire on it. DejaVuSans is absent from the 6-face table.",
   "reasons": [
    "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
    "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715).",
    "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count.",
-   "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw asked, 96.25 pt laid, LO lays 43.25). The spacer split (70% before / 30% line) therefore over-draws Google by 1.29x the line part and the title block falls 69.9 pt lower than LO's. Built spendTw=wantTw: Google gap 224.3 -> 171.2 pt (-53.1), LO byte-identical, Google-neutral on 360_restaurant_menu/68_journal_wide/374_org_chart/403_crossword (same passed/total, same failing checks, same page count). Still 2 pages - about 22 pt short: the 8 title-block rows are 14.6 pt in LO and 18.4 pt in Google, a second divergence of the same 2.1-2.3x law applied to the cell box. Reverted because the gate refuses an engine change whose LO table is unmeasured and gate.py --budget 275 is killed at 290 s. See FINDINGS/PAGE-COUNT-GOOGLE-CHARGES-A-FIXED-LINE-2-29X-NOT-21-6-PERCENT-15DEC-relay.md"
+   "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw asked, 96.25 pt laid, LO lays 43.25). The spacer split (70% before / 30% line) therefore over-draws Google by 1.29x the line part and the title block falls 69.9 pt lower than LO's. Built spendTw=wantTw: Google gap 224.3 -> 171.2 pt (-53.1), LO byte-identical, Google-neutral on 360_restaurant_menu/68_journal_wide/374_org_chart/403_crossword (same passed/total, same failing checks, same page count). Still 2 pages - about 22 pt short: the 8 title-block rows are 14.6 pt in LO and 18.4 pt in Google, a second divergence of the same 2.1-2.3x law applied to the cell box. Reverted because the gate refuses an engine change whose LO table is unmeasured and gate.py --budget 275 is killed at 290 s. See FINDINGS/PAGE-COUNT-GOOGLE-CHARGES-A-FIXED-LINE-2-29X-NOT-21-6-PERCENT-15DEC-relay.md",
+   "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-correction arm (loAutoDeficitTw, gated on floored<120 AND a measured face) cannot fire on it. DejaVuSans is absent from the 6-face table."
   ],
   "requeues": 0,
   "skipped_at": "15 Dec 15:33",
@@ -3110,7 +3154,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3143,11 +3187,16 @@
     "outcome": "reverted",
     "reason": "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
     "total": 244
+   },
+   {
+    "at": "2026-12-15 22:44",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "kept": false,
   "last": null,
-  "last_attempt": "2026-12-13T08:08Z",
+  "last_attempt": "2026-12-15T17:14Z",
   "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3159,9 +3208,10 @@
   "reasons": [
    "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed"
   ],
+  "reset_at": "2026-12-15T17:14Z",
   "skipped_at": "13 Dec 19:35",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "why": "re-opened 2026-12-15T17:14Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
   "attempts": 5,
@@ -3513,7 +3563,7 @@
   "status": "OPEN"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3553,29 +3603,43 @@
     "outcome": "lead",
     "reason": "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
     "total": null
+   },
+   {
+    "at": "2026-12-16 00:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T07:58Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 244,
   "outcomes": [
    "reverted",
+   "lead",
    "lead"
   ],
-  "reason": "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
+  "reason": "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358.",
   "reasons": [
    "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
-   "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes."
+   "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
+   "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358."
   ],
   "skipped_at": "14 Dec 19:42",
   "state": "skipped",
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -3617,20 +3681,34 @@
     "outcome": "reverted",
     "reason": "FLOORED-LINE CHARGE, SCOPED TO GOOGLE'S BAND. A top-level paragraph whose w:lineRule is exact and whose w:line is below GOOGLE_LINE_EM*size is charged the deficit (the law autoBoxDeficitTw already applies to a mixed-size auto line), but ONLY where the charge takes the page from outside Google's measured 1531-tw band to inside it, paid by shaveEvenly. Built (8 s), converted all 244 (38 s), diffed sha256(word/document.xml) against the HEAD build; the build is deterministic (two runs, 0 of 244 differ). MEASURED: fires on this document - debt 2739 tw, slack after the charge 1306, want 225, paid 216 - and changes 54 of 244 documents. Two reasons it is not a fix: (1) the band scope selects 22% of the corpus because most documents sit within 1531 tw of their budget, so the blast radius is not a handful; (2) it recovers at most 2739+216 = 2955 tw of the ~5580 tw Google overflows this document by, so the page cannot come back to one sheet. eq-matrix-05 is not reached at all (debt 5109 against 8389 tw of slack). No Drive round trip was spent: the arithmetic refutes it before a page count. Reverted; 0 documents moved.",
     "total": 244
+   },
+   {
+    "at": "2026-12-16 00:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T08:07Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 243,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every flow paragraph of a single-sheet source is written w:line=240 lineRule=auto with the remainder of the pitch in w:before. Built, 244/244 converted, 243/243 scored, compared against the committed clean-HEAD table (which reproduces byte-identically, so it is the control): 41 documents WORSE, 56 better, 146 unchanged. Worst: script-devanagari-heavy-08 1.69->93.31 (+91.62), script-bengali-02 2.84->88.91, newsletter-3col-header-footer 6.31->89.77, script-mixed-indian-07 6.39->79.31, script-kannada-05 8.47->75.49, script-telugu-03 3.67->65.27, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.28, 46_chart_coloured_labels 7.30->44.19, gst-invoice-horizontal-rules-only 0.38->30.84. The 12 Dec claim that flow-only auto costs LibreOffice nothing was measured on 23 documents and does not hold on 244. Mechanism: LibreOffice lays before+line-(AUTO_LINE_EM*size) + its own face line height, so the drift is (r_LO-1.15)*size per line and r_LO is a property of the substitute face - large for complex scripts, which is why the Indic families carry the worst numbers. Google leg NOT measured on this arm; the arm was withdrawn before the Drive round trips because the LibreOffice leg refuses it.",
+  "reason": "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358.",
   "reasons": [
-   "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every flow paragraph of a single-sheet source is written w:line=240 lineRule=auto with the remainder of the pitch in w:before. Built, 244/244 converted, 243/243 scored, compared against the committed clean-HEAD table (which reproduces byte-identically, so it is the control): 41 documents WORSE, 56 better, 146 unchanged. Worst: script-devanagari-heavy-08 1.69->93.31 (+91.62), script-bengali-02 2.84->88.91, newsletter-3col-header-footer 6.31->89.77, script-mixed-indian-07 6.39->79.31, script-kannada-05 8.47->75.49, script-telugu-03 3.67->65.27, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.28, 46_chart_coloured_labels 7.30->44.19, gst-invoice-horizontal-rules-only 0.38->30.84. The 12 Dec claim that flow-only auto costs LibreOffice nothing was measured on 23 documents and does not hold on 244. Mechanism: LibreOffice lays before+line-(AUTO_LINE_EM*size) + its own face line height, so the drift is (r_LO-1.15)*size per line and r_LO is a property of the substitute face - large for complex scripts, which is why the Indic families carry the worst numbers. Google leg NOT measured on this arm; the arm was withdrawn before the Drive round trips because the LibreOffice leg refuses it."
+   "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every flow paragraph of a single-sheet source is written w:line=240 lineRule=auto with the remainder of the pitch in w:before. Built, 244/244 converted, 243/243 scored, compared against the committed clean-HEAD table (which reproduces byte-identically, so it is the control): 41 documents WORSE, 56 better, 146 unchanged. Worst: script-devanagari-heavy-08 1.69->93.31 (+91.62), script-bengali-02 2.84->88.91, newsletter-3col-header-footer 6.31->89.77, script-mixed-indian-07 6.39->79.31, script-kannada-05 8.47->75.49, script-telugu-03 3.67->65.27, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.28, 46_chart_coloured_labels 7.30->44.19, gst-invoice-horizontal-rules-only 0.38->30.84. The 12 Dec claim that flow-only auto costs LibreOffice nothing was measured on 23 documents and does not hold on 244. Mechanism: LibreOffice lays before+line-(AUTO_LINE_EM*size) + its own face line height, so the drift is (r_LO-1.15)*size per line and r_LO is a property of the substitute face - large for complex scripts, which is why the Indic families carry the worst numbers. Google leg NOT measured on this arm; the arm was withdrawn before the Drive round trips because the LibreOffice leg refuses it.",
+   "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358."
   ],
   "skipped_at": "14 Dec 14:45",
   "state": "skipped",

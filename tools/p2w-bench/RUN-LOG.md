@@ -1,7 +1,3 @@
-| 12 Dec 07:50 | classifier | slot claimed - classifier running |
-| 12 Dec 08:56 | fixer | slot claimed - fixer running |
-| 12 Dec 10:23 | fixer | slot claimed - fixer running |
-| 12 Dec 11:23 | fixer | attempt page-count:77_arabic_rtl_document -> kept (1/244 moved) |
 | 12 Dec 12:19 | fixer | attempt page-count:320_balance_sheet_statutory -> lead (1/? moved) |
 | 12 Dec 13:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 13:20 | fixer | slot claimed - fixer running |
@@ -199,3 +195,6 @@
 | 16 Dec 00:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
 | 16 Dec 00:43 | fixer | attempt page-count:script-devanagari-heavy-08 -> lead (0/? moved) |
 | 16 Dec 00:54 | fixer | slot claimed - fixer running |
+| 16 Dec 01:12 | fixer | attempt page-count:300_prescription_rx -> lead (0/? moved) |
+| 16 Dec 01:13 | fixer | attempt page-count:330_cad_drawing_sheet -> lead (0/? moved) |
+| 16 Dec 01:13 | fixer | attempt page-count:eq-matrix-05 -> lead (0/? moved) |

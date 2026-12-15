@@ -376,10 +376,6 @@
  "notes": [
   {
    "at": "16:10",
-   "text": "agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill"
-  },
-  {
-   "at": "16:10",
    "text": "agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first"
   },
   {
@@ -613,6 +609,10 @@
   {
    "at": "01:13",
    "text": "attempt 6 on page-count:330_cad_drawing_sheet -> lead"
+  },
+  {
+   "at": "01:13",
+   "text": "attempt 7 on page-count:eq-matrix-05 -> lead"
   }
  ],
  "plan": "",

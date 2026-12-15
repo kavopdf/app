@@ -776,5 +776,24 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 23.5
+ },
+ {
+  "agents": [
+   "00_pA-04",
+   "00_pB-03"
+  ],
+  "attempts": 3,
+  "class": "page-count:script-devanagari-heavy-08",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797361558.3876247,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "00:21",
+  "started_ts": 1797360695.2934837,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 14.4
  }
 ]
