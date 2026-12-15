@@ -22805,3 +22805,7 @@
 {"t": 1797377383.9287663, "ist": "04:59:43", "ev": "beat", "d": "corpus-slice: 20 of 181 converted"}
 {"t": 1797377394.2274354, "ist": "04:59:54", "ev": "beat", "d": "corpus-slice: 30 of 181 converted"}
 {"t": 1797377404.5987446, "ist": "05:00:04", "ev": "beat", "d": "corpus-slice: 40 of 181 converted"}
+{"t": 1797377593.3067307, "ist": "05:03:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797377596.747095, "ist": "05:03:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797377600.0635846, "ist": "05:03:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797377604.439516, "ist": "05:03:24", "ev": "beat", "d": "stage A: google 9 refused, finding the 9 page-count docs"}
