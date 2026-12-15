@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "pageA-03",
+  "pageA-04"
+ ],
  "attempts": 4,
  "class": "page-count:330_cad_drawing_sheet",
  "docs_improved": 0,
