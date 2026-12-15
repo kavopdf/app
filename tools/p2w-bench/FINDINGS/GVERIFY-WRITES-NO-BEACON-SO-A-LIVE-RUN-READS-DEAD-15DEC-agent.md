@@ -1,3 +1,12 @@
+> **CORRECTED 15 Dec, 11:56 IST - the central claim below is wrong and is kept here as the record.**
+> The run that looked silent was not silent: `TIMELINE.jsonl` shows it beating at 11:29:29, 11:33:06
+> and 11:36:29 IST, and `round.py` refused all three with "heartbeat from a run that does not hold
+> fixer" because its sandbox-local claim marker was gone. The beacon froze at 11:09 and the relay
+> reaped it at 45.9 minutes. The real finding, with the evidence table, is
+> `FINDINGS/A-RESTART-DISOWNS-THE-RUNS-OWN-CLAIM-AND-EVERY-BEAT-AFTER-IT-IS-DISCARDED-15DEC-agent.md`.
+> The recommendation below - a beat per batch in `gverify.py` - is still worth doing, and it would
+> NOT have saved this run.
+
 # `gverify.py` writes no beacon, so a run measuring Google reads dead for forty minutes
 
 15 Dec 2026, relay run (claimed 11:56 IST). Written because this run reaped a live slot on the rule.
