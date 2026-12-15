@@ -21132,3 +21132,8 @@
 {"t": 1797315976.7837112, "ist": "11:56:16", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797315976.8108582, "ist": "11:56:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797315976.8335497, "ist": "11:56:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797315991.0609024, "ist": "11:56:31", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797315991.0997512, "ist": "11:56:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797315991.121312, "ist": "11:56:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797315997.9302037, "ist": "11:56:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797315997.9715192, "ist": "11:56:37", "ev": "beat", "d": "relay: claimed a dead slot, reading the live numbers"}

@@ -1,16 +1,13 @@
 {
- "agents": [
-  "genedone-01",
-  "expldone-01"
- ],
- "attempts": 2,
+ "started_ts": 1797315989.4345505,
+ "started": "11:56",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
- "docs_improved": 0,
- "ended": "10:48",
- "ended_ts": 1797311905.1871176,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "09:59",
- "started_ts": 1797308958.7677422
+ "needs_human": 0
 }
