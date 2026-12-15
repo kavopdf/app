@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 76,
+  "attempts": 77,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 03:43",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->",
-    "total": null
-   },
    {
     "at": "2026-12-15 04:47",
     "changed": {
@@ -251,14 +239,26 @@
     "outcome": "kept",
     "reason": "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. ",
     "total": 3
+   },
+   {
+    "at": "2026-12-16 03:31",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "the Google 1.18em flow-line charge (model-only, -Dp2w.gem=1.18): charged max(w:line, 1.18em) to the fit ledger, emitted the same bytes. Full corpus both legs: 31 of 244 bodies changed, 0 of the 9 refu",
+    "total": 244
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
   "last_attempt": "2026-12-15 21:10",
-  "last_engine": "88337c4",
-  "last_moved": 2,
-  "last_moved_from": "proxy",
-  "last_total": 3,
+  "last_engine": "88337c44c",
+  "last_moved": 0,
+  "last_moved_from": "google",
+  "last_total": 244,
   "outcomes": [
    "kept",
    "error",
@@ -324,12 +324,13 @@
    "reverted",
    "reverted",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
+  "reason": "the Google 1.18em flow-line charge (model-only, -Dp2w.gem=1.18): charged max(w:line, 1.18em) to the fit ledger, emitted the same bytes. Full corpus both legs: 31 of 244 bodies changed, 0 of the 9 refusals touched. Refused because the nine's hairline w:line=13 paragraphs are mostly inside tables (script-devanagari-heavy-08: 21 in a table, 11 in the body; flowTw 12896, budget 16836, 3940 slack) and a cell's line is charged by the table path, not by fitPage - so no gap is clamped and no byte moves. Patch kept: PATCHES/16DEC-GOOGLE-LINE-CHARGE-CHANGES-31-AND-TOUCHES-NONE-OF-THE-NINE-REFUTED.patch. Also refuted before building: the 'budget the band' half of the 16DEC recommendation - w:pgMar is all zero (DocxWriter.java:4534-4536), the sheet IS the band. STAGE A is page-count by HARD RULE 0 and this is its row.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -394,7 +395,8 @@
    "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as DEFAULT (p2w.lineRule=auto + autoScope=single + autoBox=advance): Google page-count refusals 9 -> 6, clears 300_prescription_rx 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1; 330_cad_drawing_sheet, eq-matrix-05, itr-computation-with-slab-table unchanged at 2. Touches 210 of 244 document.xml. Not landed: it is the arm the 12 Dec full-corpus run refuted at 15 documents worse (script-devanagari-heavy-08 share5 1.69 -> 93.21), and the Google page it clears on the three script documents is cleared by squeezing Devanagari lines to a hairline - the document broken, not the page count fixed. Reverted; 0 of 244 document.xml differ from HEAD.",
    "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LibreOffice 2->1 (source 1), share5 68.11->67.24, page-count delta 27.61->0.00. Blast radius 1 of 244 by word/document.xml; full corpus re-measured, regress PASS, txt gate PASS.",
    "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24. Blast radius 1 of 244.",
-   "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive."
+   "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
+   "the Google 1.18em flow-line charge (model-only, -Dp2w.gem=1.18): charged max(w:line, 1.18em) to the fit ledger, emitted the same bytes. Full corpus both legs: 31 of 244 bodies changed, 0 of the 9 refusals touched. Refused because the nine's hairline w:line=13 paragraphs are mostly inside tables (script-devanagari-heavy-08: 21 in a table, 11 in the body; flowTw 12896, budget 16836, 3940 slack) and a cell's line is charged by the table path, not by fitPage - so no gap is clamped and no byte moves. Patch kept: PATCHES/16DEC-GOOGLE-LINE-CHARGE-CHANGES-31-AND-TOUCHES-NONE-OF-THE-NINE-REFUTED.patch. Also refuted before building: the 'budget the band' half of the 16DEC recommendation - w:pgMar is all zero (DocxWriter.java:4534-4536), the sheet IS the band. STAGE A is page-count by HARD RULE 0 and this is its row."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
