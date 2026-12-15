@@ -176,33 +176,102 @@ Read the pitch column: 192.4 -> 209.4 is 17.0 pt in the source and 267.8 -> 285.
 Google. **The line pitch is right.** The whole +79 pt is introduced ONCE, between the top of the
 page and the medicine table header, and from there the page is a rigid translation of the source.
 
-Inside that band:
+### 4a. What it is NOT - two arms built on the byte and rendered through Drive
 
-* the patient-details table is a `tblLayout=fixed` 4-column table, columns 3280 / 1600 / 1800 / 1616
-  tw = 164 / 80 / 90 / 81 pt. The source drew `NAME ANANYA RAO`, `AGE / SEX 34 / F DATE
-  18-03-2024 UHID ...`, `ADDRESS ...`, `WEIGHT 62 kg Rx` as four single lines. Google lays the
-  value row in **two** lines (block 102.3-134.1 = 31.8 pt for one source line of 17.3 pt).
-* the gap from the patient block to the medicine table header is 17.2 pt in the source and 61.0 pt
-  in Google.
-* `w:noWrap` appears **0** times in the document. Nothing stops a cell wrapping.
+I wrote this section's first draft as "the patient table's value row wraps, so widen the column or
+set `w:noWrap`". Then I measured both, and **both were disproved**:
 
-LibreOffice does the same thing more mildly - it puts the signature at 734.9, +35.1 pt - which is
-why LO renders this page at the right count and Google does not, and why LO's share@5 cannot see
-this defect (its own render is already 35 pt out, so a 68 pt shave looks like no change).
+| arm (byte-level edit of the HEAD docx, no engine change) | Google pages | medicine header y |
+|---|---:|---:|
+| HEAD | 2 | 249.8 |
+| `w:noWrap` on all 40 cells | 2 | 249.8 (identical render) |
+| UHID column 1616 -> 1900 tw | 2 | 239.5 (-10.3) |
 
-**So the page-count class on the single-sheet documents is a CELL-WRAPPING class, not a pitch class
-and not a shave class.** The fix has to make the cell lay the line the source drew: widen the column
-to the drawn text width, or set `w:noWrap` where the source drew one line, or shrink the cell font
-to the drawn width. Any of those changes the bytes the same way in both renderers, so it does not
-have the trade this arm has.
+`w:noWrap` does nothing at all in Google Docs. Widening the column **does** stop the wrap - the
+UHID value goes from two lines (`MRN-2024-00887` at 112.7, then `1` at 123.1) to one - and it buys
+**10.3 pt of 79**. So the wrap is real and it is 13 % of the defect, not the defect.
+
+### 4b. The line-level comparison that finds the rest
+
+Same region, three renders, y in points:
+
+| line | source | LibreOffice | Google |
+|---|---:|---:|---:|
+| SHRIRAM MULTISPECIALITY HOSPITAL | 18.1 | 14.9 | 15.7 |
+| 14 Residency Road ... (2nd header line) | 33.3 | 31.6 | 34.3 |
+| NAME / AGE-SEX / DATE / UHID | 90.7 | 92.1 | 102.3 |
+| ANANYA RAO / 34 F / 18-03-2024 / MRN | 99.5 | 102.0 | 112.7 **+ wrapped `1` at 123.1** |
+| ADDRESS / WEIGHT | 113.4 | 113.1 | 133.3 |
+| Flat 402, Palm Meadows ... | 121.3 | 120.6 | 149.2 |
+| Rx | 132.2 | 131.5 | 159.7 |
+| (a paragraph holding one space) | - | - | **90.6** |
+| (a paragraph holding one space) | - | - | **233.3** |
+| # Medicine Strength Dosage Duration | 175.4 | 211.6 | 249.8 |
+
+Three separate defects, and the biggest one is not the wrap:
+
+1. **The gap between the patient table and the medicine table is 37 pt too large in BOTH
+   renderers.** `Rx` at 131.5 (LO) / 159.7 (Google) to the medicine header at 211.6 / 249.8 is
+   **80.1 / 90.1 pt against the source's 43.2**. LibreOffice is already 36.9 pt over here. That
+   single gap is 47 % of Google's 79 pt, and it is present in LO too - which is why LO's own
+   signature lands at +35.1 and its share@5 is blind to the rest.
+2. **Two paragraphs whose only content is a space emit a full line in Google and none in
+   LibreOffice** - at y 90.6 and y 233.3, about 11 pt each, 22 pt of Google-only height that the
+   source has no line for.
+3. **The UHID cell wraps in Google only** (LO lays it on one line), worth 10.4 pt. Column width
+   1616 tw = 80.8 pt; the source drew `MRN-2024-008871` **79.8 pt** wide. One point of slack, and
+   `tblCellMar` is already all zero, so any font-metric difference wraps it.
+
+37 + 22 + 10 = 69 of the 79 pt. All three are general defects, none is a pitch problem, and none
+of them needs a gap shave - so none of them carries the trade that killed the arm in §2.
+
+**The next run's first three arms, in that order, are those three.**
+
+### 4c. The three, applied together on the byte, clear the refusal - measured
+
+Each defect was then applied to the HEAD `.docx` by hand and rendered through Drive. No engine
+change, one render per arm, all six on the same day:
+
+| arm (byte-level edit of the HEAD docx) | Google pages | medicine header y | signature y |
+|---|---:|---:|---:|
+| HEAD (control) | **2** | 249.8 | 778.9 (source 699.8) |
+| `w:noWrap` on all 40 cells | 2 | 249.8 | 778.9 |
+| UHID column 1616 -> 1900 tw (§4b.3) | 2 | 239.5 (-10.3) | 768.6 (-10.3) |
+| `w:lineRule` `auto` -> `exact` on the `Rx` paragraph (§4b.1) | 2 | 219.0 (-30.8) | 748.1 (-30.8) |
+| **all three together** | **1** | 165.2 | 694.3 |
+
+And the combined arm read back line by line against the source PDF - 54 text lines, every one
+placed, `lastpage_ink_bottom` 812.6 pt on an 841.9 pt sheet:
+
+| line | source y | arm y | delta |
+|---|---:|---:|---:|
+| SHRIRAM MULTISPECIALITY HOSPITAL | 18.1 | 15.7 | -2.4 |
+| Reg. No. KMC/44821/2009 \| Consulting P | 67.7 | 69.5 | +1.8 |
+| Rx | 132.2 | 130.7 | -1.5 |
+| # / Medicine / Strength / Dosage / Duration | 175.4 | 165.2 | -10.2 |
+| 1 Tab. Augmentin 625 | 192.4 | 183.2 | -9.2 |
+| Advice: | 266.5 | 259.2 | -7.3 |
+| Dr. Meera Krishnan (signature) | 699.8 | 694.3 | **-5.5** |
+| Not valid for medico-legal purposes | 787.0 | 782.3 | -4.7 |
+
+Against HEAD's +79.1 pt on the signature, the combined arm is **-5.5 pt**. The residual few points
+are my crude byte edit, not the defect: removing an empty paragraph threw away the `w:before` it
+carried, and widening the column moved the two name cells, so a proper writer change should do
+better than this hand-built arm, not worse.
+
+**So the page-count refusal on this document is three located writer defects, worth 30.8 + 22 +
+10.4 = 63 of the 79 pt, and none of them is a gap shave.** The engine change that fixes them is the
+next run's work; it needs the writer site for each and the full-corpus re-measure, which this run
+did not have left after the six renders and the twenty-document share@5 pass.
 
 ## 5. What was NOT done, stated plainly
 
 * No patch landed. The engine is back on `7cef7b3b4a2da27c`; `regress.py --check` passes:
   `PASS - nothing got worse in the .docx only, and the table matches this engine.`
-* The cell-wrapping fix in §4 was NOT attempted. It needs the column-width or no-wrap construct in
-  the table writer, a build, a full-corpus re-measure and the full regression - and the arm above
-  had already spent the run's measurement budget. It is the next run's first arm.
+* The three fixes in §4b were NOT implemented in the engine. §4c proves them on the byte and
+  measures each one's worth in points; the writer change, the build, the full-corpus re-measure and
+  the full regression are the next run's first three arms. That is an argument supported by six
+  renders, not a landed fix, and this run does not call it one.
 * Google refused count is still **9**, LibreOffice **0**. This run lowered nothing.
 
 ## 6. What would prove this wrong
@@ -211,5 +280,10 @@ have the trade this arm has.
    improve while its LO share@5 rises - that would make it a trade worth arguing, not a defect.
 2. A quantity in `DocxWriter` that separates slack 172/649 from slack 158/290/570/599/1016/1108/1121/
    1136 that this run did not look at.
-3. A `300_prescription_rx` Google render in which the patient-details value row lays ONE line -
-   that would falsify §4 and put the drift back on pitch.
+3. A `300_prescription_rx` render in which the gap from `Rx` to the medicine header is 43 pt (the
+   source's) - that would falsify §4b.1 and move the weight back onto the wrap.
+4. A run that implements all three of §4b and finds the page still refused - that would mean there
+   is a fourth cause this run did not find, and the 63-of-79 accounting is wrong.
+5. Any document in the corpus whose Google page count gets WORSE when these three are fixed - that
+   would mean at least one of them is not general, and it would need the same narrowing the shave
+   arm needed.

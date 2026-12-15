@@ -22528,3 +22528,4 @@
 {"t": 1797367432.684009, "ist": "02:13:52", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797367432.7043417, "ist": "02:13:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797367435.976616, "ist": "02:13:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797367614.4791667, "ist": "02:16:54", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: finding extended: 3 located writer defects take 300_prescription_rx from 2 Google pages to 1, signature -5.5pt vs +79.1; committing"}
