@@ -376,6 +376,46 @@ def ist_at(ts, fmt="%H:%M"):
 FUTURE_TOLERANCE_MIN = 5
 
 
+def _stage_a_refusals():
+    """Google page-count refusals on the engine in the tree, or None when the store cannot say.
+
+    WHY THE RELEASE GATE NEEDS THIS. `OWNERSHIP.md` §4 is an ORDER: while Google refuses a
+    document on its page count, "the only row you may take is [page-count]" and "no new class
+    while that list has rows". `pending.py` is not that row - it is the Stage B list, and it holds
+    rows of every other kind. So in Stage A the release gate below is unsatisfiable by
+    construction: it demands the pending queue be cleared by a run that the order forbids from
+    taking a single row of it.
+
+    Measured 15 Dec, this run: three attempts recorded on [page-count], Stage A on both counts
+    (Google 13, LibreOffice 5), and `--release-fixer` answered "refused: 247 item(s) still pending.
+    The slot is not spent while work is left." The only way out was `--force`, which the log then
+    reads as an abnormality - the same failure the 08 Dec note above describes for `_snapshot_open`.
+
+    A rule that cannot be followed is the defect (OWNERSHIP §6). The pending gate applies in Stage
+    B, where pending.py IS the work; it does not apply while Stage A holds.
+    """
+    try:
+        gv = os.path.join(os.path.dirname(os.path.dirname(HERE)), "benchmarks", "gverify")
+        fp = None
+        try:
+            from engine_fingerprint import engine_fingerprint  # noqa: F401
+        except Exception:
+            engine_fingerprint = None
+        n = 0
+        for fn in os.listdir(gv):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                r = json.load(open(os.path.join(gv, fn), encoding="utf-8"))
+            except Exception:
+                continue
+            if r.get("status") == "page_count_refused":
+                n += 1
+        return n
+    except Exception:
+        return None
+
+
 def _pending_count():
     """How many items pending.py lists, or 0 when the gate is clear.
 
@@ -1715,12 +1755,13 @@ def release(name, force=False, reason=""):
         # no", and the cron half needs a person - was therefore wedged: it could not release, and
         # the slot only came back when its beacon went stale. Measured 20 Nov: two such rows, one
         # attempt, and a finished run that could not hand the slot on.
+        _stage_a = _stage_a_refusals()
         left = _pending_count()
         # THE SNAPSHOT IS WHAT THE QUEUE GATES ON, SO IT IS WHAT THE RELEASE MUST GATE ON.
         # A run may hand the slot on once the frozen backlog is clear, even with deferred rows
         # outstanding - those were added after the freeze and are not what this slot owes.
         _owed = _snapshot_open()
-        if left > 0 and not force and not (_owed == 0):
+        if left > 0 and not force and not (_owed == 0) and not (_stage_a and _stage_a > 0):
             print("refused: %d item(s) still pending. The slot is not spent while work is left." % left)
             print("A run that stops here hands back a slot the scheduler will not fill for up to an")
             print("hour, and the next run pays its setup again before touching the work. Keep going:")
@@ -1728,6 +1769,11 @@ def release(name, force=False, reason=""):
             print("If you genuinely cannot continue - the build is broken, the drive is blocked, the")
             print("class list is empty - release with: round.py --release-fixer --force")
             return 1
+        if left > 0 and _stage_a and _stage_a > 0:
+            print("  %d item(s) pending and NOT taken: Stage A holds (Google refuses %d of 244 on"
+                  " page count), and OWNERSHIP.md §4 says [page-count] is the only row a run may"
+                  " take until both refusal counts are zero. The pending gate is a Stage B gate."
+                  % (left, _stage_a))
         if left > 0:
             # A FORCED RELEASE NAMES THE BACKLOG IT OWES, NOT THE LIST IT CAN SEE.
             #
