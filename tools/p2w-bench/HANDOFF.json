@@ -376,10 +376,6 @@
  "notes": [
   {
    "at": "16:10",
-   "text": "agent deployed: explore / A - audit hand-written numbers that disagree with the tool that owns them"
-  },
-  {
-   "at": "16:10",
    "text": "agent deployed: general / B - rank the next page-count arms from the surplus-page tables"
   },
   {
@@ -613,6 +609,10 @@
   {
    "at": "00:45",
    "text": "agent landed: 00_page_count / A -> FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md"
+  },
+  {
+   "at": "01:12",
+   "text": "attempt 9 on page-count:300_prescription_rx -> lead"
   }
  ],
  "plan": "",

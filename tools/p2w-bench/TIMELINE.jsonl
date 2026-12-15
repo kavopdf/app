@@ -22419,3 +22419,9 @@
 {"t": 1797363754.886939, "ist": "01:12:34", "ev": "beat", "d": "corpus-slice: 70 of 82 converted"}
 {"t": 1797363763.2439096, "ist": "01:12:43", "ev": "beat", "d": "corpus-slice: 80 of 82 converted"}
 {"t": 1797363769.171256, "ist": "01:12:49", "ev": "beat", "d": "corpus-slice: 82 of 82 converted"}
+{"t": 1797363779.5933409, "ist": "01:12:59", "ev": "attempt", "d": "page-count:300_prescription_rx -> lead"}
+{"t": 1797363779.6177456, "ist": "01:12:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797363779.638068, "ist": "01:12:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797363782.957333, "ist": "01:13:02", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797363785.065638, "ist": "01:13:05", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797363785.1096337, "ist": "01:13:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
