@@ -22451,3 +22451,7 @@
 {"t": 1797364522.737675, "ist": "01:25:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797364668.4436173, "ist": "01:27:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797364668.49376, "ist": "01:27:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797364678.2274792, "ist": "01:27:58", "ev": "attempt", "d": "page-count:itr-computation-with-slab-table -> lead"}
+{"t": 1797364678.2522643, "ist": "01:27:58", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797364678.2723808, "ist": "01:27:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797364681.5741265, "ist": "01:28:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}

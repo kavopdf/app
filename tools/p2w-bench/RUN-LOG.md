@@ -1,4 +1,3 @@
-| 12 Dec 12:19 | fixer | attempt page-count:320_balance_sheet_statutory -> lead (1/? moved) |
 | 12 Dec 13:01 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 13:20 | fixer | slot claimed - fixer running |
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 16 Dec 01:12 | fixer | attempt page-count:300_prescription_rx -> lead (0/? moved) |
 | 16 Dec 01:13 | fixer | attempt page-count:330_cad_drawing_sheet -> lead (0/? moved) |
 | 16 Dec 01:13 | fixer | attempt page-count:eq-matrix-05 -> lead (0/? moved) |
+| 16 Dec 01:27 | fixer | attempt page-count:itr-computation-with-slab-table -> lead (0/? moved) |

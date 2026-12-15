@@ -3154,7 +3154,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3192,21 +3192,35 @@
     "at": "2026-12-15 22:44",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-16 01:13",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow i",
+    "total": null
    }
   ],
   "kept": false,
   "last": null,
   "last_attempt": "2026-12-15T17:14Z",
-  "last_engine": "cb833d054",
+  "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
   "outcomes": [
-   "reverted"
+   "reverted",
+   "lead"
   ],
-  "reason": "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
+  "reason": "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow is a different mechanism from 300_prescription_rx's, measured by the sub-agent as +14657 tw of Google-model growth against 6988 tw of slack.",
   "reasons": [
-   "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed"
+   "abandon test compares two differently-biased raw sums; scoped judged-height arm kept the rewrite on 1 of 244 (eq-matrix-05) but LO share5 23.87->30.52, so not landed",
+   "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow is a different mechanism from 300_prescription_rx's, measured by the sub-agent as +14657 tw of Google-model growth against 6988 tw of slack."
   ],
   "reset_at": "2026-12-15T17:14Z",
   "skipped_at": "13 Dec 19:35",

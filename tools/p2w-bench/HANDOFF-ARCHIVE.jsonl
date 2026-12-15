@@ -1375,3 +1375,4 @@
 {"_list": "notes", "_entry": {"at": "16:10", "text": "agent deployed: explore / A - audit hand-written numbers that disagree with the tool that owns them"}}
 {"_list": "notes", "_entry": {"at": "16:10", "text": "agent deployed: general / B - rank the next page-count arms from the surplus-page tables"}}
 {"_list": "notes", "_entry": {"at": "16:10", "text": "agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill"}}
+{"_list": "notes", "_entry": {"at": "16:10", "text": "agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first"}}

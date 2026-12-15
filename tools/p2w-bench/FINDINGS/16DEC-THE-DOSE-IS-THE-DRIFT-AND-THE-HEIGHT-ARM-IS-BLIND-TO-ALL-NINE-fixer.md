@@ -167,3 +167,42 @@ document did not get worse. The engine was reverted, rebuilt, the corpus re-conv
 `7cef7b3b4a2da27c`, and the tree committed with no engine change at all. **The measurement is the
 deliverable; the engine change is the next run's, and it needs the LO leg re-measured (244 documents,
 about 20 minutes) before it can land.**
+
+---
+
+## 8. The face addition was ALREADY refuted on 15 Dec — and this run reproduced it without knowing
+
+`FINDINGS/00_page_count-LO-FAITHFUL-PAGE-TEST-CLOSES-TWO-OF-THE-THREE-LO-ONLY-REFUSALS-15DEC-fixer.md`
+§4.3 records that an unmeasured face given a 1.30 default shaved
+`bank-statement-horizontal-rules-only` 76.75 pt (Arial 6.5, 19 floored fragments) and
+`350_question_paper` 72.05 pt (DejaVuSans 8.0, 18 floored fragments), **with their page counts
+unchanged**, and that the arm was changed to return −1 for an unmeasured face *because of that
+measurement*.
+
+Those are the same two faces this run measured and added (Arial 1.1500, DejaVuSans 1.1650), and the
+gate refused the change on the same document: `bank-statement-horizontal-rules-only: w:before-any 57
+now, the mark has 56`. So the face addition is not merely unproven — **it is refuted**: the shave it
+produces on that document buys no page, and the 15 Dec run already paid for finding that out. A
+measured ratio instead of a guessed 1.30 changes the size of the shave, not the fact that it buys
+nothing there.
+
+What this run adds is narrower and still true: **the face table is not the binding gate.** Eight of
+the nine refused documents came out byte-identical with the faces added, because gate 1
+(`w:line < 120`) excluded them first. The faces are a prerequisite, not the fix.
+
+## 9. The one thing that has never been tried
+
+Lifting `out[1] > 0` in `loAutoDeficitTw` — charging every `lineRule="auto"` line whose charge exceeds
+its `w:line`, instead of only floored fragments — **has no attempt anywhere in this repository.**
+Searched by a sub-agent this run across `FINDINGS/` (767 files), `HYPOTHESES.md`, `ATTEMPTS.json` and
+`PROGRESS.md`; a repo-wide grep for `loDef`, `out[1]` and `line < 120` reaches only the engine and the
+15 Dec finding that introduced the gate. The two neighbours that were tried (14 Dec: document-wide
+floored rewrite, Google 15 documents worse on share@5; 15 Dec: the 6-document narrowing, Google
+refusals 15 → 21) were both reverted, and neither lifted the gate.
+
+The LibreOffice leg that blocked this run's change is cheap: `gverify.py --lo-stale` over 244
+documents is recorded as **~6 min** in
+`FINDINGS/11DEC-THE-FLOORED-AUTO-BOX-IS-WRITTEN-IN-THE-WRONG-UNIT-3-LO-REFUSALS-MEASURED-NOT-LANDED-relay.md`
+and as "about 20 minutes" in this repository's own report text; the two figures disagree and the
+6-minute one names the tool and the flag. Either way it is affordable, and paying it is what this run
+did not do.

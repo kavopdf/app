@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:46` agent deployed: general-purpose / done - ranked 210 one-sheet documents by Google page risk under the line-height constru
 - `10:46` agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou
 - `12:01` attempt 63 on 00_page_count -> reverted (0/5 moved)
 - `12:12` agent deployed: 00_page_count / A - which function in gverify.py must beat, and does a beat land on an owned slot
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:12` attempt 9 on page-count:300_prescription_rx -> lead
 - `01:13` attempt 6 on page-count:330_cad_drawing_sheet -> lead
 - `01:13` attempt 7 on page-count:eq-matrix-05 -> lead
+- `01:27` attempt 6 on page-count:itr-computation-with-slab-table -> lead
 
 ## Where the rest of the state lives
 
