@@ -6,10 +6,6 @@
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 07:50 | classifier | slot claimed - classifier running |
 | 12 Dec 08:56 | fixer | slot claimed - fixer running |
 | 12 Dec 10:23 | fixer | slot claimed - fixer running |
@@ -200,3 +196,5 @@
 | 15 Dec 20:21 | fixer | slot claimed - fixer running |
 | 15 Dec 20:02 | fixer | slot claimed - fixer running |
 | 15 Dec 21:28 | fixer | attempt 00_page_count -> kept (2/3 moved) |
+| 15 Dec 21:37 | fixer | attempt 00_page_count -> kept (1/3 moved) |
+| 15 Dec 21:37 | fixer | attempt 00_page_count -> kept (2/3 moved) |
