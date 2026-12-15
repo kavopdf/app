@@ -1079,3 +1079,25 @@ Two engine attempts were not made because two engine attempts that are not built
 the failure `OWNERSHIP.md` §5 names ("do not report an improvement you did not commit"), and the
 page-count class has 35 recorded attempts and eight refuted shave arms. A third attempt invented to
 satisfy a counter is worse than a release that says why it could not.
+
+## 15 Dec 13:21 IST gverify - stage is `classify` and the table it gates on is the classifier's, not mine
+
+`stage.py` reads `classify` for one reason: `benchmarks/DEFECT-CLASSES-GOOGLE.md` was committed
+05:13:43 UTC and the newest commit under `benchmarks/gverify/` is 06:10:01 UTC, so the class table is
+older than the results it summarises. The capability table I own,
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md`, was regenerated in this run and is **byte-identical** to the
+committed copy - `gverify.py --matrix` prints the same 231-document table it printed at 06:10:11 UTC,
+which is eleven seconds after the newest result, so that half is current.
+
+The class table is stale in its own text, not just its timestamp. Its header says HEAD is
+`514ec5c664d0e998` and **0 of the 231 Google results were measured on it**, 231 coming from
+`877bcc93804498a0`. `gverify.py --report` now prints google 244 of 244 and libreoffice 244 of 244 on
+`514ec5c664d0e998`. So it was built against a result set that has since been fully replaced, and its
+counts (231 documents, 13 of 244 passing) no longer describe the store.
+
+I did not regenerate it. `classify_google.py` is the classifier cron's build product and the file says
+in its own header it must never be edited by hand; a second writer on a 60-second slot is the collision
+`COORDINATION.md` exists to prevent. What moves this stage is that cron running `classify_google.py`
+against the current 244. Re-open if: the classifier has not regenerated within two more hourly slots
+while `benchmarks/gverify/` keeps moving, in which case the class table is a build product nobody is
+building and the fixer cron is choosing from numbers from an engine it no longer runs.
