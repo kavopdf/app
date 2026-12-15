@@ -1,4 +1,3 @@
-| 12 Dec 05:34 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 06:08 | baseline | slot claimed - baseline running |
 | 12 Dec 06:33 | fixer | slot claimed - fixer running |
 | 12 Dec 06:33 | fixer | slot claimed - fixer running |
@@ -199,3 +198,4 @@
 | 15 Dec 06:02 | fixer | slot FORCED released - watchdog: dead claim. fixer_started 2026-12-14T23:45:33Z, fixer_last_beat 2026-12-14T22:50:46Z - the beat predates the claim by 54.8 min, so the run that took the slot never beat once. 46.5 min since  |
 | 15 Dec 06:47 | classifier | slot claimed - classifier running |
 | 15 Dec 07:54 | fixer | slot claimed - fixer running |
+| 15 Dec 09:33 | classifier | slot claimed - classifier running |

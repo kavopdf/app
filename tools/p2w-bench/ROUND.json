@@ -1,6 +1,9 @@
 {
   "baseline_last_beat": 1797004032.4233382,
   "baseline_started": 0,
+  "classifier_doing": "gverify classify: regenerating DEFECT-CLASSES-GOOGLE.md",
+  "classifier_doing_since": 1797307421.9840124,
+  "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 1797307414.0938132,
   "fixer": {
     "agents": [],
