@@ -21126,3 +21126,9 @@
 {"t": 1797315029.245889, "ist": "11:40:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797315029.3444042, "ist": "11:40:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797315029.4045193, "ist": "11:40:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797313831.396541, "ist": "11:20:31", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: relay: cloned, checking the slot"}
+{"t": 1797315968.4398785, "ist": "11:56:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797315972.9873273, "ist": "11:56:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797315976.7837112, "ist": "11:56:16", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797315976.8108582, "ist": "11:56:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797315976.8335497, "ist": "11:56:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
