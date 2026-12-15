@@ -6,27 +6,12 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "01:29",
-        "claim": 1797362667.559371,
-        "result": "Modelled 1857 top-level elements across the nine .docx. Confirmed budgetTw = pgSz h - 2 ignores pgMar top (90 tw deficit on 300_prescription_rx before Google adds anything) and reproduced the engine's own 16664 tw to within 212 tw. Found the declared line boxes are honest relative to natural height on most cells but under-declared on the two sz-15 cells of 300's table 1 (line=90 exact, natural 175). Concluded the class construct is a line box declared smaller than the run's line height, and named itr-computation-with-slab-table as the one document it cannot explain.",
-        "role": "general-purpose",
-        "title": "Overflow structure analysis: per-element height model of all nine refused documents"
-      },
-      {
-        "at": "01:29",
-        "claim": 1797362667.559371,
-        "result": "No attempt anywhere in the repo has ever lifted the out[1]>0 floored-fragment gate - grep for loDef/out[1]/line<120 reaches only the engine and the 15 Dec finding that introduced it. Found the 15 Dec measurement that already refuted adding faces: an unmeasured face on a 1.30 default shaved bank-statement-horizontal-rules-only 76.75 pt and 350_question_paper 72.05 pt with no page-count gain, which is why the arm returns -1 for an unmeasured face. Found the LO leg's cost: gverify.py --lo-stale over 244 recorded as ~6 min in FINDINGS/11DEC-THE-FLOORED-AUTO-BOX-IS-WRITTEN-IN-THE-WRONG-UNIT-3-LO-REFUSALS-MEASURED-NOT-LANDED-relay.md, against about 20 minutes in the report text.",
-        "role": "Explore",
-        "title": "Face table and gate-lift history across FINDINGS, HYPOTHESES, ATTEMPTS"
-      }
-    ],
-    "agents_for_claim": 1797362667.559371
+    "agents": [],
+    "agents_for_claim": 1797366268.3455179
   },
   "fixer_engine_at_claim": "88337c44c",
   "fixer_last_beat": 1797363769.1713037,
-  "fixer_started": 0,
+  "fixer_started": 1797366268.3455179,
   "history": [
     {
       "at": "2026-12-04 22:08",
