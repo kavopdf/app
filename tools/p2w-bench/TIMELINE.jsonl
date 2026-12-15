@@ -21076,3 +21076,14 @@
 {"t": 1797309842.062949, "ist": "10:14:02", "ev": "beat", "d": "measured auto arm on LO: clears 0, worsens 2; building the exact-advance variant"}
 {"t": 1797311239.034727, "ist": "10:37:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797311246.8451586, "ist": "10:37:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797311267.9722977, "ist": "10:37:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797311294.0983102, "ist": "10:38:14", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797311298.3146176, "ist": "10:38:18", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797311321.2420683, "ist": "10:38:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797311325.4581423, "ist": "10:38:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797311332.8312678, "ist": "10:38:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797311336.8985443, "ist": "10:38:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797311340.0423899, "ist": "10:39:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797311344.1710029, "ist": "10:39:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797311346.2011137, "ist": "10:39:06", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797311350.3218884, "ist": "10:39:10", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

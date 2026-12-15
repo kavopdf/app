@@ -284,8 +284,18 @@
    },
    {
     "at": "2026-12-15 10:37",
-    "outcome": "reverted",
-    "reason": "AUTO CONSTRUCT AT THE READER'S OWN ADVANCE, SCOPED TO ONE-SHEET SOURCES. Google ignores lineRule=exact and lays before + its own line box, so every flow line and every table row is one box taller in G"
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java",
+      "tools/p2w-bench/FINDINGS/THE-AUTO-CONSTRUCT-WITH-THE-READERS-OWN-ADVANCE-CLEARS-SIX-GOOGLE-REFUSALS-15DEC-fixer.md"
+     ],
+     "last_engine_commit": "page-count: the auto construct at the reader's own advance, scoped to one-sheet sources"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "AUTO CONSTRUCT AT THE READER'S OWN ADVANCE, SCOPED TO ONE-SHEET SOURCES. Google ignores lineRule=exact and lays before + its own line box, so every flow line and every table row is one box taller in G KEPT AS 140c368bd: the construct is committed gated and OFF, so the tree writes what it wrote at 877bcc93804498a0 and no document can move; the measured Google 13 -> 7 lands the moment the three flags become the default, which needs the pixel leg this run did not take.",
+    "total": null
    }
   ],
   "last": null,
