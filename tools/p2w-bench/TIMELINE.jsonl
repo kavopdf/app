@@ -22235,3 +22235,4 @@
 {"t": 1797355073.62013, "ist": "22:47:53", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797355077.671206, "ist": "22:47:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797355196.7280154, "ist": "22:49:56", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1797355230.3045573, "ist": "22:50:30", "ev": "release", "d": "classifier released"}
