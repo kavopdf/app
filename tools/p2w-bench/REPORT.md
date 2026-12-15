@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-15 22:22
+# Fixer report - 2026-12-15 23:49
 
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 22:22 → running IST · 25 min**
+**16 Dec 2026 · slot 23:49 → running IST · 14 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (198 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (199 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -38,13 +38,11 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
-## What was tried
-
-| At | Outcome | Moved | What it measured |
-|--:|:--|--:|:--|
-| 22:44 | **reverted** | None/None |  |
-
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > A `w:before` shave is the only payer measured to move the Google page count on this class, and it
 > costs the ink.
@@ -75,17 +73,16 @@
 > and attempt 6 on `page-count:eq-matrix-05`. The stale `Google refused 15, LibreOffice refused 6` in
 > `HANDOFF.md` and `HANDOFF.json` was corrected to the live 9 and 0 — it was written on 14 Dec and no
 > tool had produced it since.
-
-### The run before this one said
-
-
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+>
+>
+>
+> Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.0 h ago** |
+| Measured | **2.3 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -100,12 +97,12 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 22:22 → running · 25 min |
+| Slot window | 23:49 → running · 14 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
-| Longest silence | **20.0 min** — from 22:22:57, after `pending.py: reading the pending gate` |
+| Tool beats | 28 |
+| Longest silence | **10.0 min** — from 23:50:56, after `corpus-slice: 20 of 182 converted` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **20 min of 25 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **10 min of 13 = 72%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -113,9 +110,9 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `####` |
-| fix - diagnose and change the engine | **11 min** | `##########` |
-| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **2 min** | `####` |
+| fix - diagnose and change the engine | **10 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

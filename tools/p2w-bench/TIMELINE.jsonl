@@ -22267,3 +22267,7 @@
 {"t": 1797359576.138543, "ist": "00:02:56", "ev": "beat", "d": "corpus-slice: 80 of 93 converted"}
 {"t": 1797359582.266102, "ist": "00:03:02", "ev": "beat", "d": "corpus-slice: 90 of 93 converted"}
 {"t": 1797359588.1607766, "ist": "00:03:08", "ev": "beat", "d": "corpus-slice: 93 of 93 converted"}
+{"t": 1797359622.9341989, "ist": "00:03:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797359627.079104, "ist": "00:03:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797359630.5357072, "ist": "00:03:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797359634.6905177, "ist": "00:03:54", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
