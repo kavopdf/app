@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries Overflow structu, Face table and g - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days; subagents: 4 deployed vs no FINDINGS filename carries Overflow structu, Face table and g - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
 | Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -54,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -113,7 +115,10 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-01` | per-element height model of all nine refused documen | 01:31 | - | - |
+| `pageB-01` | face table and gate-lift history across FINDINGS | 01:31 | - | - |
 
 ## Timing
 

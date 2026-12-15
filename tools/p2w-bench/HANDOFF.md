@@ -36,10 +36,8 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-02 | 00_page_count | B | why does LibreOffice refuse three documents Google measures clean | 18:14 | 16:32 | running |  |
-| pagemodel-undercharge-01 | page-count | model-undercharge | why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 t | 20:07 | file:line mechanism and one general arm | landed | FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md |
 | pageharness-fidelity-01 | page-count | harness-fidelity | what makes ConvertOne and corpus-convert.py produce different document | 20:07 | the state or step responsible, and whether it can move a measurement | landed | FINDINGS/CONVERTALL-STATE-LEAK-6-DOCUMENTS-14DEC-agent.md |
-| pageA-03 | page-count | A | spec the cellWrapLines row-height patch, with risks and call sites | 22:33 | 22:00 | running |  |
+| pageA-03 | page-count | A | spec the cellWrapLines row-height patch, with risks and call sites | 22:33 | 22:00 | landed | FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md |
 | pageA-04 | page-count | A | per-face line height: LO lays 1.15-1.56 em by face, AFM says 0.79-0.93 | 22:37 | 22:55 | running |  |
 | pageA-05 | page-count-attempt-history | A | which arms are proven inert on the 15 Google page-count refusals and w | 01:44 | 01:05 | running |  |
 | nextA-01 | next-page-count-arms | A | ranked arms on the 15 Google refusals + the pixel leg is now the wall | 01:47 | 01:52 | running |  |
@@ -50,7 +48,7 @@ unfinished work, not as a result.
 | measA-01 | measure | A | the 15 Google page-count refusals: engine's judged height vs Google's  | 06:52 | 06:20 | running |  |
 | measB-01 | measure | B | the 6 LibreOffice refusals: which construct places each surplus page,  | 06:52 | 06:30 | running |  |
 | attr-01 | attribution: per-line height attribution of 363_warranty_card and eq-matrix-05 against Google's own render |  |  | 09:43 |  | running |  |
-| pageB-02 | page-count | B | blast radius of the cell line-box charge across all 244 converted docx | 09:43 | 04:20 | running |  |
+| pageB-02 | page-count | B | blast radius of the cell line-box charge across all 244 converted docx | 09:43 | 04:20 | landed | FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md |
 | genedone-01 | general-purpose | done | ranked 210 one-sheet documents by Google page risk under the line-heig | 10:46 | 10:44 | running |  |
 | expldone-01 | explore | done | wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped | 10:46 | 10:49 | running |  |
 | 00_pA-01 | 00_page_count | A | which function in gverify.py must beat, and does a beat land on an own | 12:12 | 12:31 | landed | FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | 00_pA-03 | 00_page_count | A | why the two Account Opening Forms render one page too many in LibreOff | 20:56 | 20:25 | running |  |
 | 00_pA-04 | 00_page_count | A | what is the last flow block on each surplus page of the six single-she | 00:45 | 02:00 | running |  |
 | 00_pB-03 | 00_page_count | B | forecast on all 244 which w:before gaps cross the sheet bottom and wha | 00:45 | 01:10 | running |  |
+| pageA-01 | page-count | A | per-element height model of all nine refused documents | 01:31 | 01:05 | running |  |
+| pageB-01 | page-count | B | face table and gate-lift history across FINDINGS | 01:31 | 01:12 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:01` attempt 63 on 00_page_count -> reverted (0/5 moved)
-- `12:12` agent deployed: 00_page_count / A - which function in gverify.py must beat, and does a beat land on an owned slot
-- `12:12` agent deployed: 00_page_count / B - is the spilled line on 78_mixed a flow footer or a footer part
-- `12:21` attempt 64 on 00_page_count -> reverted (0/5 moved)
 - `12:21` attempt 65 on 00_page_count -> reverted (0/5 moved)
 - `13:43` attempt 3 on page-count:price-list-2col-dense-right-aligned -> reverted
 - `14:13` agent deployed: 00_page_count / pixel-leg - is the LO share@5 veto a real loss or a proxy artefact
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:13` attempt 7 on page-count:eq-matrix-05 -> lead
 - `01:27` attempt 6 on page-count:itr-computation-with-slab-table -> lead
 - `01:29` attempt 7 on page-count:price-list-right-aligned-amounts -> lead
+- `01:31` agent deployed: page-count / A - per-element height model of all nine refused documents
+- `01:31` agent deployed: page-count / B - face table and gate-lift history across FINDINGS
+- `01:31` agent landed: page-count / A -> FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md
+- `01:31` agent landed: page-count / B -> FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md
 
 ## Where the rest of the state lives
 

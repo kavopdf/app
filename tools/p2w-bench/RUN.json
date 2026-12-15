@@ -1,7 +1,9 @@
 {
  "agents": [
   "Overflow structure analysis: per-element height model of all",
-  "Face table and gate-lift history across FINDINGS, HYPOTHESES"
+  "Face table and gate-lift history across FINDINGS, HYPOTHESES",
+  "pageA-01",
+  "pageB-01"
  ],
  "attempts": 5,
  "class": "page-count:price-list-right-aligned-amounts",

@@ -1377,3 +1377,9 @@
 {"_list": "notes", "_entry": {"at": "16:10", "text": "agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill"}}
 {"_list": "notes", "_entry": {"at": "16:10", "text": "agent landed: general / B -> caught that Account_Opening_Form_Fillable_filled's store row (14) disagreed with the 244-row baseline (12); corrected, and ranked the fit-budget arm first"}}
 {"_list": "notes", "_entry": {"at": "18:08", "text": "attempt 53 on 00_page_count -> reverted"}}
+{"_list": "notes", "_entry": {"at": "18:14", "text": "agent deployed: 00_page_count / A - does the body-gap arm at DocxWriter 2496 change any refusal"}}
+{"_list": "agents", "_entry": {"id": "00_pB-02", "class": "00_page_count", "angle": "B", "question": "why does LibreOffice refuse three documents Google measures clean", "expected": "16:32", "deployed": "18:14", "status": "running", "finding": "", "deployed_at": "2026-12-14T18:14"}}
+{"_list": "notes", "_entry": {"at": "18:14", "text": "agent deployed: 00_page_count / B - why does LibreOffice refuse three documents Google measures clean"}}
+{"_list": "agents", "_entry": {"id": "pagemodel-undercharge-01", "class": "page-count", "angle": "model-undercharge", "question": "why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 tw sheet while Google calls the sheet full?", "expected": "file:line mechanism and one general arm", "deployed": "20:07", "status": "landed", "finding": "FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md", "deployed_at": "2026-12-14T20:07", "landed_at": "2026-12-14T20:07"}}
+{"_list": "notes", "_entry": {"at": "19:16", "text": "attempt 5 on page-count:bus-timetable-station-left-times-right -> reverted"}}
+{"_list": "notes", "_entry": {"at": "19:16", "text": "attempt 1 on page-count:price-list-2col-dense-right-aligned -> reverted"}}
