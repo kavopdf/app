@@ -1,12 +1,34 @@
 {
- "at": "2026-12-12T06:17:26",
- "checks": "410325-1797055151",
+ "name": "table-of-contents-dot-leaders",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T06:09:35",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "47_margins",
+  "60_text_column_right_edge"
+ ],
  "displacement": {
+  "med_dy": 1.2,
+  "worst_dy": 5.8,
+  "med_dx": -0.7,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.7,
-  "med_dy": 1.2,
+  "runs_matched": 76,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 76,
+    "n_out": 17,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 5.78,
+    "worst_over_tolerance": 1.59
+   }
+  ],
   "n_out": 17,
   "out_runs": [
    {
@@ -111,33 +133,8 @@
     "size": 7.6,
     "text": "03"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 17,
-    "page": 1,
-    "runs": 76,
-    "worst_over_tolerance": 1.59,
-    "worst_pt": 5.78
-   }
-  ],
-  "runs_matched": 76,
-  "worst_dy": 5.8
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "18_displacement",
-  "47_margins",
-  "60_text_column_right_edge"
- ],
- "name": "table-of-contents-dot-leaders",
- "passed": 39,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 42
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }

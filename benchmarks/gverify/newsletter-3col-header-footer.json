@@ -1,12 +1,33 @@
 {
- "at": "2026-12-14T04:38:41",
- "checks": "410325-1797218913",
+ "name": "newsletter-3col-header-footer",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T06:08:24",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "26_text_overlap"
+ ],
  "displacement": {
+  "med_dy": -70.1,
+  "worst_dy": 75.9,
+  "med_dx": -0.2,
   "bad_pages": [
    0
   ],
-  "med_dx": -0.2,
-  "med_dy": -70.1,
+  "runs_matched": 125,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 125,
+    "n_out": 119,
+    "budget": 7,
+    "every_run_out": false,
+    "worst_pt": 75.86,
+    "worst_over_tolerance": 31.22
+   }
+  ],
   "n_out": 119,
   "out_runs": [
    {
@@ -249,32 +270,8 @@
     "size": 8.6,
     "text": "dependent on the Chennai hub, where the"
    }
-  ],
-  "pages": [
-   {
-    "budget": 7,
-    "every_run_out": false,
-    "n_out": 119,
-    "page": 1,
-    "runs": 125,
-    "worst_over_tolerance": 31.22,
-    "worst_pt": 75.86
-   }
-  ],
-  "runs_matched": 125,
-  "worst_dy": 75.9
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "18_displacement",
-  "26_text_overlap"
- ],
- "name": "newsletter-3col-header-footer",
- "passed": 40,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 42
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }

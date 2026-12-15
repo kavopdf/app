@@ -1,13 +1,46 @@
 {
- "at": "2026-12-12T06:15:52",
- "checks": "410325-1797055151",
+ "name": "one-page-rotated-180-degrees",
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T06:08:27",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "43_within_10pt_x",
+  "60_text_column_right_edge",
+  "62_table_columns",
+  "63_table_rows"
+ ],
  "displacement": {
+  "med_dy": 4.5,
+  "worst_dy": 90.1,
+  "med_dx": -0.5,
   "bad_pages": [
    0,
    1
   ],
-  "med_dx": -0.5,
-  "med_dy": 4.5,
+  "runs_matched": 122,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 61,
+    "n_out": 58,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 81.37,
+    "worst_over_tolerance": 36.33
+   },
+   {
+    "page": 2,
+    "runs": 61,
+    "n_out": 54,
+    "budget": 4,
+    "every_run_out": false,
+    "worst_pt": 90.13,
+    "worst_over_tolerance": 34.8
+   }
+  ],
   "n_out": 112,
   "out_runs": [
    {
@@ -250,44 +283,8 @@
     "size": 7.4,
     "text": "Two expired"
    }
-  ],
-  "pages": [
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 58,
-    "page": 1,
-    "runs": 61,
-    "worst_over_tolerance": 36.33,
-    "worst_pt": 81.37
-   },
-   {
-    "budget": 4,
-    "every_run_out": false,
-    "n_out": 54,
-    "page": 2,
-    "runs": 61,
-    "worst_over_tolerance": 34.8,
-    "worst_pt": 90.13
-   }
-  ],
-  "runs_matched": 122,
-  "worst_dy": 90.1
+  ]
  },
- "engine": "877bcc93804498a0",
- "failed": [
-  "18_displacement",
-  "43_within_10pt_x",
-  "60_text_column_right_edge",
-  "62_table_columns",
-  "63_table_rows"
- ],
- "name": "one-page-rotated-180-degrees",
- "passed": 42,
- "rc": 1,
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "status": "ok",
- "total": 47
+ "engine": "514ec5c664d0e998",
+ "checks": "410325-1797313895"
 }
