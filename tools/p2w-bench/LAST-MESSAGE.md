@@ -1,4 +1,4 @@
-# P2W Fixer — 15 Dec 2026 · slot 09:33 → running IST · 2 min
+# P2W Fixer — 15 Dec 2026 · slot 09:33 → running IST · 10 min
 **STAGE A · Google refusals 13, LibreOffice refusals 5**
 
 **STAGE A.** Both refusal counts are above zero, so `[page-count]` is the only row and nothing else
@@ -36,7 +36,7 @@ Google refusals, so that arm stays closed: Google is primary.
 
 | | |
 |:--|:--|
-| Measured | **1.2 h ago** |
+| Measured | **1.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -60,53 +60,65 @@ One commit, `737486b4f`, and it is a measurement, not a construct:
 `regress.py --check`: **PASS** — nothing got worse, google-safe clean, the table matches this engine.
 The tree is HEAD: no engine byte changed, so no document can have moved.
 
-## Rows closed: 0. Attempts: 1, on `[page-count]`
+## Rows closed: 0. Attempts: 3, all on `[page-count]`, all measurements
 
-The attempt is the one the class map names as next (`16DEC-PAGE-COUNT-ARMS-...`: "the next step is a
-MEASUREMENT, not a construct"): Google's own render, all 13 refusals, twice for three of them, 13 of
-13 measured with a provenance hash per document. It clears no refusal, and it says why:
+**1 — Google's own render, all 13 refusals** (the step the class map names as next:
+`16DEC-PAGE-COUNT-ARMS-...` says "the next step is a MEASUREMENT, not a construct"). Twice for three
+of them, 13 of 13 measured with a provenance hash per document. It clears no refusal and it says why:
+**all 13 spend more height in Google than the model charges, by more than the model's own room** —
+`300_prescription_rx` model 820.0 pt on an 842 pt sheet (+22.0 room) with Google ink at 836.4 and
+spilling; `itr` 802.5 / +39.5; `price-list-right` 760.0 / +82.0; `script-devanagari` 573.0 / +268.9.
 
-* **All 13 spend more height in Google than the model charges, by more than the model's own room.**
-  `300_prescription_rx` model 820.0 pt on an 842 pt sheet (+22.0 room) with Google ink at 836.4 and
-  spilling; `itr` 802.5 / +39.5; `price-list-right` 760.0 / +82.0; `script-devanagari` 573.0 /
-  +268.9; `eq-matrix-05` 339.9 / +502.1.
-* **Two mechanisms.** Seven documents are simply over-full and spill the last chunk. Two —
-  `363_warranty_card` page 1 ink **439.8** against a source that draws to 785.5, and `eq-matrix-05`
-  page 1 **484.0** with 88 of its 173 words on page 2 — break at half height, and every row of both
-  carries `w:cantSplit`. Removing `cantSplit` cannot close either: Google spends 882 pt on 363's 161
-  words against the source's 785.5, so it is 2 pages at any break position.
-* **The store is wrong about three of the thirteen.** `benchmarks/gverify` holds 12 / 12 / 13 for
-  `041122`, `Fillable`, `Prakashan`; measured today, twice, on the tree's own bytes: **14 / 14 /
-  19**. Eight of the 13 compare byte-identical by content hash to the corpus cache, so the build is
-  the tree's. This settles the "12/12/13 vs 14/14/19 — UNVERIFIED" contradiction in the arms map in
-  favour of 14/14/19. The refusal count is unaffected: all three are refused either way.
+**2 — Per-line attribution of the two documents that break at half height** (read-only sub-agent,
+442-line finding). `363_warranty_card` is located: TABLE 1's six rows each declare a **0.5 pt**
+`w:lineRule="exact"` line that Google re-expands to ~9.5 pt, **+52.33 pt** accumulated, and TABLE 2
+row 1 (`w:trHeight 8076 exact` = 403.80 pt, of which 375.25 pt is one empty `w:before="7505"`) then
+misses the sheet by **9.09 pt (7–9, ±2)**. Remove either and it is one page — it misses by 1.1 % of
+the sheet. `eq-matrix-05` cannot be shaved at all: 35 floating text boxes and 55 paragraphs at
+0.05–0.65 pt exact are re-expanded to 13.42 pt each, 37 phantom blank lines are 496.5 pt, and page
+1's last glyph is at **841.20 of 841.89** — 0.69 pt to recover against a 414 pt deficit.
+**This also corrects my own number**: the 484.0 I printed for `eq-matrix-05` page 1 is an embedded
+image's bottom, not the ink extent; its glyphs reach 840.92. `gink.py` counts images by design and
+the finding says so.
+
+**3 — The store's page counts re-measured.** `benchmarks/gverify` holds **12 / 12 / 13** for
+`041122`, `Fillable`, `Prakashan`; measured today, twice, on the tree's own bytes: **14 / 14 / 19**.
+Eight of the 13 compare byte-identical by content hash to the corpus cache, so the build is the
+tree's. This settles the "12/12/13 vs 14/14/19 — UNVERIFIED" contradiction in the arms map in favour
+of 14/14/19. The refusal count is unaffected: all three are refused either way.
 
 ## What remains, and the arm the numbers name
 
 13 Google refusals, 5 LibreOffice refusals, pending 246 of which 222 closeable by a patch. The next
-arm on `[page-count]` is located, not guessed: on `300`'s own Google export the four medicine rows
-lay at **21.5 pt** pitch where `w:trHeight` declares 340 tw = **17 pt**, and the cell's first
-paragraph carries `w:before="221"` — the row is laid at `before + natural line box`, while
-`flowTwOf` charges the cell's line at its declared `w:line="11"` (0.55 pt). Four rows × 4.5 pt is
-18 pt of the 23 pt `300` needs, and the existing shave never fires because the model says the page
-fits. `laidTw()` already models this for `w:trHeight`; the cell's own line box has no such model.
+arm on `[page-count]` is located, not guessed, and two independent measurements agree on it. On
+`300`'s own Google export the four medicine rows lay at **21.5 pt** pitch where `w:trHeight`
+declares 340 tw = **17 pt**, and the cell's first paragraph carries `w:before="221"` — the row is
+laid at `before + natural line box`, while `flowTwOf` charges the cell's line at its declared
+`w:line="11"` (0.55 pt). Four rows × 4.5 pt is 18 pt of the 23 pt `300` needs. The attribution on
+`363_warranty_card` finds the same construct from the other end: six rows at a **0.5 pt** exact line
+that Google lays at ~9.5 pt, +52.33 pt, and the document misses by 9 pt. `laidTw()` already models
+this for `w:trHeight`; the cell's own line box has no such model. In both documents the existing
+shave never fires because the model says the page fits.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:33 → running · 1 min |
+| Slot window | 09:33 → running · 10 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 4 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 1 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 10 |
+| Longest silence | **8.1 min** — from 09:35:07, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **8 min of 9 = 83%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| other - not attributed to a tool | **1 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `#################` |
+| other - not attributed to a tool | **1 min** | `###` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 

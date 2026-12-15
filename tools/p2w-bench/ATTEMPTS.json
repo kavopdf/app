@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 58,
+  "attempts": 60,
   "first_seen": null,
   "history": [
    {
@@ -253,6 +253,34 @@
     "outcome": "measured",
     "total": null,
     "reason": "MEASURED GOOGLE'S OWN RENDER for all 13 refusals on the tree engine 877bcc93804498a0, twice for three of them. gpage.py exports the Google PDF and keeps it, so 'Google's ink is not measurable from this pod' (16DEC per-page audit) is false. Result: every one of the 13 spends more height in Google than the model charges, by more than the model's own room (gink.py). Two mechanisms, both with numbers: (a) the page is over-full and a chunk spills (300 +34 pt, itr +1, price-list-right +28, price-list-2col +16, bus-timetable +12, 330 +3); (b) the page breaks at half height while Google lays the content 2x taller (363 p1 ink 439.8 vs source 785.5; eq-matrix-05 p1 484.0 vs source 496.8 with 88 of 173 words on page 2). Also: the store's page counts for 041122 / Fillable / Prakashan (12/12/13) do not reproduce - 14/14/19, measured twice today with provenance hashes on the tree's own bytes. No construct landed; the next arm is named in the finding."
+   },
+   {
+    "at": "2026-12-15 04:13",
+    "changed": {
+     "files": [
+      "FINDINGS/15DEC-PER-LINE-ATTRIBUTION-363-AND-EQ-MATRIX-AGAINST-GOOGLES-OWN-RENDER-15DEC-agent.md"
+     ],
+     "last_engine_commit": "no engine change - the measurement is the attempt"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "total": null,
+    "reason": "ATTEMPT 2 of 3 - per-line attribution of 363_warranty_card and eq-matrix-05 against Google's own render (sub-agent, read-only, 442-line finding). 363: the extra height is located - TABLE 1's six rows each declare a 0.5 pt w:lineRule=\"exact\" line that Google re-expands to ~9.5 pt, +52.33 pt accumulated, and TABLE 2 row 1 (w:trHeight 8076 exact = 403.80 pt, of which 375.25 pt is a single empty w:before=7505) then fails to fit by 9.09 pt (7-9 pt, +/-2) because of that inflation. Remove either and the document is one page. eq-matrix-05: 35 floating text boxes plus 55 paragraphs at 0.05-0.65 pt exact are re-expanded by Google to 13.42 pt each; 37 phantom 13.42 pt blank lines = 496.5 pt, 42% of what Google needs; shortfall 414.11 pt and page 1's last glyph is at 841.20 of 841.89, so there is 0.69 pt to recover against a 414 pt deficit - this one cannot be shaved, it needs the line box charged."
+   },
+   {
+    "at": "2026-12-15 04:13",
+    "changed": {
+     "files": [
+      "FINDINGS/15DEC-GOOGLES-OWN-INK-MEASURED-ALL-13-REFUSALS-15DEC-relay.md"
+     ],
+     "last_engine_commit": "no engine change - the measurement is the attempt"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "total": null,
+    "reason": "ATTEMPT 3 of 3 - the store's page counts re-measured. benchmarks/gverify holds 12 / 12 / 13 for 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled and Prakashan_Print_Fidelity_Handbook, all stamped engine 877bcc93804498a0 by restamp. Rendered twice today through gpage.py under two suffixes with a provenance hash per document: 14 / 14 / 19 both times. Eight of the 13 refusals compare byte-identical by content hash to the corpus cache, so the build is the tree's. The store's three numbers are the known-bad staging-folder measurement, not a second opinion; the refusal COUNT is unaffected (all three are refused either way). Settles the '12/12/13 vs 14/14/19 - UNVERIFIED' contradiction in 16DEC-PAGE-COUNT-ARMS in favour of 14/14/19."
    }
   ],
   "last": null,
