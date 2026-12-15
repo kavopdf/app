@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `19:43` attempt 3 on page-count:Prakashan_Print_Fidelity_Handbook -> lead
 - `20:07` agent deployed: page-count / model-undercharge - why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 tw sheet wh
 - `20:07` agent deployed: page-count / harness-fidelity - what makes ConvertOne and corpus-convert.py produce different document.xml on 6 
 - `20:07` agent landed: page-count / model-undercharge -> FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `09:43` agent deployed: page-count / B - blast radius of the cell line-box charge across all 244 converted docx
 - `10:46` agent deployed: general-purpose / done - ranked 210 one-sheet documents by Google page risk under the line-height constru
 - `10:46` agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou
+- `12:01` attempt 63 on 00_page_count -> reverted (0/5 moved)
 
 ## Where the rest of the state lives
 

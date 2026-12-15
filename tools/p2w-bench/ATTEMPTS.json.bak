@@ -1,32 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 56,
+  "attempts": 62,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-14 01:09",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "floor-unit arm: w:lineRule=exact when the floored advance is under one line (lineOut<240). 68 of 244 document.xml changed. Full-corpus LO leg: refusals 7->4 (78_mixed 2->1, legal-indian-court-03 3->2,",
-    "total": null
-   },
-   {
-    "at": "2026-12-14 04:57",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "autoEm arm (this slot's second measurement): built the tree engine, converted all 16 refusals, ran -Dp2w.autoEm=1.18 (the measured Google line box) against the default 1.15. 300_prescription_rx judged",
-    "total": null
-   },
    {
     "at": "2026-12-14 04:57",
     "changed": {
@@ -250,11 +226,86 @@
     "pending_moved": 1,
     "reason": "measured on a dirty tree - not credited; commit and re-record",
     "total": null
+   },
+   {
+    "at": "2026-12-15 06:24",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: an anchored drawing inside a table cell costs Google a whole sheet - hoist it to t"
+    },
+    "completed": 1,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "LANDED (bd8c9754b, engine 1f222952ba07cfbe). An anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. Go",
+    "total": null
+   },
+   {
+    "at": "2026-12-15 09:36",
+    "changed": {
+     "files": [
+      "tools/p2w-bench/gink.py",
+      "FINDINGS/15DEC-GOOGLES-OWN-INK-MEASURED-ALL-13-REFUSALS-15DEC-relay.md"
+     ],
+     "last_engine_commit": "no engine change - the measurement is the attempt"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "reason": "MEASURED GOOGLE'S OWN RENDER for all 13 refusals on the tree engine 877bcc93804498a0, twice for three of them. gpage.py exports the Google PDF and keeps it, so 'Google's ink is not measurable from this pod' (16DEC per-page audit) is false. Result: every one of the 13 spends more height in Google than the model charges, by more than the model's own room (gink.py). Two mechanisms, both with numbers: (a) the page is over-full and a chunk spills (300 +34 pt, itr +1, price-list-right +28, price-list-2col +16, bus-timetable +12, 330 +3); (b) the page breaks at half height while Google lays the content 2x taller (363 p1 ink 439.8 vs source 785.5; eq-matrix-05 p1 484.0 vs source 496.8 with 88 of 173 words on page 2). Also: the store's page counts for 041122 / Fillable / Prakashan (12/12/13) do not reproduce - 14/14/19, measured twice today with provenance hashes on the tree's own bytes. No construct landed; the next arm is named in the finding.",
+    "total": null
+   },
+   {
+    "at": "2026-12-15 09:44",
+    "changed": {
+     "files": [
+      "FINDINGS/15DEC-PER-LINE-ATTRIBUTION-363-AND-EQ-MATRIX-AGAINST-GOOGLES-OWN-RENDER-15DEC-agent.md"
+     ],
+     "last_engine_commit": "no engine change - the measurement is the attempt"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "reason": "ATTEMPT 2 of 3 - per-line attribution of 363_warranty_card and eq-matrix-05 against Google's own render (sub-agent, read-only, 442-line finding). 363: the extra height is located - TABLE 1's six rows each declare a 0.5 pt w:lineRule=\"exact\" line that Google re-expands to ~9.5 pt, +52.33 pt accumulated, and TABLE 2 row 1 (w:trHeight 8076 exact = 403.80 pt, of which 375.25 pt is a single empty w:before=7505) then fails to fit by 9.09 pt (7-9 pt, +/-2) because of that inflation. Remove either and the document is one page. eq-matrix-05: 35 floating text boxes plus 55 paragraphs at 0.05-0.65 pt exact are re-expanded by Google to 13.42 pt each; 37 phantom 13.42 pt blank lines = 496.5 pt, 42% of what Google needs; shortfall 414.11 pt and page 1's last glyph is at 841.20 of 841.89, so there is 0.69 pt to recover against a 414 pt deficit - this one cannot be shaved, it needs the line box charged.",
+    "total": null
+   },
+   {
+    "at": "2026-12-15 09:45",
+    "changed": {
+     "files": [
+      "FINDINGS/15DEC-GOOGLES-OWN-INK-MEASURED-ALL-13-REFUSALS-15DEC-relay.md"
+     ],
+     "last_engine_commit": "no engine change - the measurement is the attempt"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "measured",
+    "reason": "ATTEMPT 3 of 3 - the store's page counts re-measured. benchmarks/gverify holds 12 / 12 / 13 for 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled and Prakashan_Print_Fidelity_Handbook, all stamped engine 877bcc93804498a0 by restamp. Rendered twice today through gpage.py under two suffixes with a provenance hash per document: 14 / 14 / 19 both times. Eight of the 13 refusals compare byte-identical by content hash to the corpus cache, so the build is the tree's. The store's three numbers are the known-bad staging-folder measurement, not a second opinion; the refusal COUNT is unaffected (all three are refused either way). Settles the '12/12/13 vs 14/14/19 - UNVERIFIED' contradiction in 16DEC-PAGE-COUNT-ARMS in favour of 14/14/19.",
+    "total": null
+   },
+   {
+    "at": "2026-12-15 10:37",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java",
+      "tools/p2w-bench/FINDINGS/THE-AUTO-CONSTRUCT-WITH-THE-READERS-OWN-ADVANCE-CLEARS-SIX-GOOGLE-REFUSALS-15DEC-fixer.md"
+     ],
+     "last_engine_commit": "page-count: the auto construct at the reader's own advance, scoped to one-sheet sources"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "kept",
+    "reason": "AUTO CONSTRUCT AT THE READER'S OWN ADVANCE, SCOPED TO ONE-SHEET SOURCES. Google ignores lineRule=exact and lays before + its own line box, so every flow line and every table row is one box taller in G KEPT AS 140c368bd: the construct is committed gated and OFF, so the tree writes what it wrote at 877bcc93804498a0 and no document can move; the measured Google 13 -> 7 lands the moment the three flags become the default, which needs the pixel leg this run did not take.",
+    "total": null
+   },
+   {
+    "at": "2026-12-15 10:47",
+    "outcome": "reverted",
+    "reason": "TRYING TO PROVE THE KEPT ARM WRONG, AND PARTLY SUCCEEDING. The kept construct was argued to make Google's laid line SHORTER on every document, which is what makes it safe to scope to one-sheet sources"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T23:11Z",
-  "last_engine": "474c56497",
+  "last_attempt": "2026-12-15T05:17Z",
+  "last_engine": "bd8c9754b",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 15,
@@ -312,12 +363,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan 13->20, itr 2->2. The spacer split is LOAD-BEARING and no arm on the 15 may reduce it; this refutes the shave direction for the whole class.",
+  "reason": "LANDED (dd2b9b85f, engine 1f222952ba07cfbe). An anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. Google refused 15 -> 14: 401_trifold_brochure renders 1 page in Google (was 2) and 1 in LibreOffice; Google 32/42 -> 35/42; LO share@5 0.06 -> 0.03. 1 of 244 .docx changed, 243 proven byte-identical. Eleven Drive round trips on the HEAD docx: v0 2, v1 1, v2 2, v3 2, v4 2, v5 1, v6 2, v7 2, v8 2, v9 2, v10 1 - the cell is the charge, not the count and not the height.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -372,14 +424,15 @@
    "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse (17 clean->refused), 1 cleared; LO 6->2 from the 09:43Z run. Refuted on the primary renderer. Patch: PATCHES/14DEC-FLOORED-BOX-EXACT-ADDS-17-GOOGLE-REFUSALS.patch",
    "atLeast+lead arm measured across 5 lead constants on 4 family representatives: the per-family lead the 07:55 finding asked for is real but no constant passes the ink gate - gst-invoice (Liberation Sans) is best at lead 0 (0.53 vs HEAD 0.38) and destroyed by 0.4 (30.40); script-kannada best 5.97 at 0.4 and 50.81 at 0; script-devanagari 12.10 at its correct lead 6.84pt vs HEAD 1.69; 316_contract 14.97 at every lead 0/0.2/0.7 so its damage is not the lead at all",
    "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md",
-   "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan 13->20, itr 2->2. The spacer split is LOAD-BEARING and no arm on the 15 may reduce it; this refutes the shave direction for the whole class."
+   "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan 13->20, itr 2->2. The spacer split is LOAD-BEARING and no arm on the 15 may reduce it; this refutes the shave direction for the whole class.",
+   "LANDED (bd8c9754b, engine 1f222952ba07cfbe). An anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. Google refused 15 -> 14: 401_trifold_brochure renders 1 page in Google (was 2) and 1 in LibreOffice; Google 32/42 -> 35/42; LO share@5 0.06 -> 0.03. 1 of 244 .docx changed, 243 proven byte-identical. Eleven Drive round trips on the HEAD docx: v0 2, v1 1, v2 2, v3 2, v4 2, v5 1, v6 2, v7 2, v8 2, v9 2, v10 1 - the cell is the charge, not the count and not the height."
   ],
   "requeues": 0,
-  "reset_at": "2026-12-14T23:10Z",
-  "skipped_at": "15 Dec 04:40",
+  "reset_at": "2026-12-15T05:07Z",
+  "skipped_at": "15 Dec 06:24",
   "state": "open",
   "status": "PARKED",
-  "why": "re-opened 2026-12-14T23:10Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 3 attempts without closing (skip.py limit)"
+  "why": "re-opened 2026-12-15T05:07Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,
@@ -1931,7 +1984,7 @@
   "state": "open"
  },
  "page-count-lo:78_mixed_english_devanagari_line": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-14 22:39",
@@ -1942,33 +1995,60 @@
     "at": "2026-12-15 01:40",
     "outcome": "reverted",
     "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   },
+   {
+    "at": "2026-12-15 06:46",
+    "outcome": "reverted",
+    "reason": "narrowed floored-line unit arm (surplus>=1370tw, one pitch) rewritten to lineRule=exact on the 6-doc selection set; BUILT and converted 244, measured both legs. LO 6->3 refusals, this doc CLEARED. GOO"
    }
   ],
-  "last_attempt": "2026-12-14T20:10Z",
+  "last_attempt": "2026-12-15T01:16Z",
   "state": "open"
  },
  "page-count-lo:legal-indian-court-03": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-15 01:40",
     "outcome": "reverted",
     "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   },
+   {
+    "at": "2026-12-15 06:46",
+    "outcome": "reverted",
+    "reason": "narrowed floored-line unit arm (surplus>=1370tw, one pitch) rewritten to lineRule=exact on the 6-doc selection set; BUILT and converted 244, measured both legs. LO 6->3 refusals, this doc CLEARED. GOO"
    }
   ],
-  "last_attempt": "2026-12-14T20:10Z",
+  "last_attempt": "2026-12-15T01:16Z",
+  "state": "open"
+ },
+ "page-count-lo:newspaper-2col-fullwidth-headline": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-15 07:38",
+    "outcome": "reverted",
+    "reason": "LANDED f09111520: a placed picture's band is no longer charged twice in a column cell. Row 11667->8379 tw; LO 2->1 page; Google 2->1 page (gpage.py, docx sha256 recorded); 1 body changed of 244; regre"
+   }
+  ],
+  "last_attempt": "2026-12-15T02:08Z",
   "state": "open"
  },
  "page-count-lo:script-tamil-01": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-15 01:40",
     "outcome": "reverted",
     "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   },
+   {
+    "at": "2026-12-15 06:46",
+    "outcome": "reverted",
+    "reason": "narrowed floored-line unit arm (surplus>=1370tw, one pitch) rewritten to lineRule=exact on the 6-doc selection set; BUILT and converted 244, measured both legs. LO 6->3 refusals, this doc CLEARED. GOO"
    }
   ],
-  "last_attempt": "2026-12-14T20:10Z",
+  "last_attempt": "2026-12-15T01:16Z",
   "state": "open"
  },
  "page-count:01_stamp_rotated_15deg_upright": {

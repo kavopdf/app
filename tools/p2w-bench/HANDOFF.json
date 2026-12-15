@@ -375,10 +375,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "06:38",
-   "text": "attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)"
-  },
-  {
    "at": "07:07",
    "text": "attempt 43 on 00_page_count -> lead"
   },
@@ -613,6 +609,10 @@
   {
    "at": "10:46",
    "text": "agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou"
+  },
+  {
+   "at": "12:01",
+   "text": "attempt 63 on 00_page_count -> reverted (0/5 moved)"
   }
  ],
  "plan": "",
