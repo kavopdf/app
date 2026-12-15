@@ -1,4 +1,3 @@
-| 12 Dec 06:08 | baseline | slot claimed - baseline running |
 | 12 Dec 06:33 | fixer | slot claimed - fixer running |
 | 12 Dec 06:33 | fixer | slot claimed - fixer running |
 | 12 Dec 06:40 | fixer | attempt page-count:77_arabic_rtl_document -> reverted |
@@ -199,3 +198,4 @@
 | 15 Dec 06:47 | classifier | slot claimed - classifier running |
 | 15 Dec 07:54 | fixer | slot claimed - fixer running |
 | 15 Dec 09:33 | classifier | slot claimed - classifier running |
+| 15 Dec 09:59 | fixer | slot claimed - fixer running |
