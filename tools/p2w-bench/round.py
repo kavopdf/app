@@ -255,6 +255,29 @@ def _handoff(*args):
 # whose gap since the last beat is close to the limit - and not before.
 CLAIM_STALE_MIN = {"fixer": 45, "baseline": 45, "classifier": 20}
 
+# A CLAIM THAT NEVER BEAT IS NOT ACTIVITY, AND IT USED TO HOLD THE SLOT FOR THE FULL WINDOW.
+#
+# Measured 15 Dec 2026, and this run was the victim of it. A run claimed the fixer slot at
+# 07:29:56Z. `fixer_last_beat` stayed at 06:30:09Z, the beacon ref `refs/heads/beacon-fixer`
+# stayed at 06:30:09Z, TIMELINE.jsonl's last line was 06:56:09Z, and origin/main carried no
+# commit after the claim. Twenty-three minutes later the relay ran `--claim-fixer` and was told
+# "fixer busy - last activity 22 min ago", because `claim()` took the newest of
+# {claim, last_beat, doing_since} and the CLAIM STAMP is written by the claim itself. So the
+# claim certified its own liveness: a run that claimed and died before its first heartbeat kept
+# the whole slot for CLAIM_STALE_MIN, and nothing could be done about it but a forced release.
+#
+# This is the same shape as FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC
+# (77 claims, 63 releases, 38 attempts): the claims that produce nothing are exactly the ones that
+# never beat, and they are also the ones this reader called alive.
+#
+# The grace is for the run's own start-up, which is real work with no beat in it: a run clones,
+# beats once (with no claim held yet), pulls, runs install-gate.sh (measured here at 2.5 min on a
+# cold pod), then claims. After the claim it reads briefs before its next beat. Fifteen minutes is
+# three times the measured start-up and longer than the 12-minute beat interval runs have used.
+# Past it, a slot with no beat since its claim is a slot nobody is working, and the age is measured
+# from the last real beat so the normal stale path reaps it.
+CLAIM_NO_BEAT_GRACE_MIN = 15
+
 
 def load():
     if os.path.exists(STATE):
@@ -867,6 +890,17 @@ def claim(name):
         newest = s.get(key) or 0
         for other in ("%s_last_beat" % name, "%s_doing_since" % name):
             newest = max(newest, s.get(other) or 0)
+        # THE CLAIM STAMP IS NOT EVIDENCE THAT ANYBODY IS HOME - see CLAIM_NO_BEAT_GRACE_MIN.
+        #
+        # If nothing has beaten at or after the claim, and the claim is past the start-up grace,
+        # then the newest stamp in the record is the claim writing itself, and an age taken from it
+        # says "a run started 22 minutes ago" while saying nothing about whether it still exists.
+        # Measure from the last real beat instead, which is what the next line already does.
+        _claim_ts = float(s.get(key) or 0)
+        _beats = [float(s.get(o) or 0) for o in ("%s_last_beat" % name, "%s_doing_since" % name)]
+        if (_claim_ts and max(_beats) < _claim_ts
+                and (time.time() - _claim_ts) / 60.0 > CLAIM_NO_BEAT_GRACE_MIN):
+            newest = max(_beats)
         try:
             # READ THE LAST LINE'S STAMP, NOT THE FILE'S MTIME.
             # The fixer's prompt makes every run execute `git checkout -- tools/p2w-bench/` before it

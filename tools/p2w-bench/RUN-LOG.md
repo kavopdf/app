@@ -7,7 +7,6 @@
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 15 Dec 12:21 | fixer | attempt 00_page_count -> reverted (0/5 moved) |
 | 15 Dec 13:23 | fixer | slot FORCED released - no reason given |
 | 15 Dec 13:23 | fixer | slot claimed - fixer running |
+| 15 Dec 13:43 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |

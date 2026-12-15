@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:53` cellWrapLines (:5766) is a measured wrap estimator for cell lines that NO code calls (grep -rn: declaration only, introduced 7c1cd3c65 and never wired), while :9591/:9595 charge a cell one line per EXPLICIT break - a wrapped cell is charged 1 line and laid as 2-3, so rowContentTw/rowGrowTw/cellGrowPinnedTw all under-count and the page is judged shorter than Google draws it. 9 of the 15 Google refusals are table-dense. The arm: lift the greedy count to take (text, size, availTw) instead of a Box (the function reads only b.text/rotated/right/x/size, and the branch at :9449-9599 has no Box in scope) and charge it at :9591/:9595. Read FINDINGS/TWO-DEAD-GATES-IN-THE-PAGE-MODEL-ONE-CLEARS-A-REFUSAL-ONE-MOVES-NOTHING-14DEC-relay.md section 6 first.
 - `22:33` agent deployed: page-count / A - spec the cellWrapLines row-height patch, with risks and call sites
 - `22:37` agent deployed: page-count / A - per-face line height: LO lays 1.15-1.56 em by face, AFM says 0.79-0.93, Google m
 - `23:36` attempt 1 on regression:newspaper-2col-fullwidth-headline -> lead (0/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:12` agent deployed: 00_page_count / B - is the spilled line on 78_mixed a flow footer or a footer part
 - `12:21` attempt 64 on 00_page_count -> reverted (0/5 moved)
 - `12:21` attempt 65 on 00_page_count -> reverted (0/5 moved)
+- `13:43` attempt 3 on page-count:price-list-2col-dense-right-aligned -> reverted
 
 ## Where the rest of the state lives
 
