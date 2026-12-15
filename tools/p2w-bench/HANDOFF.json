@@ -375,10 +375,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "12:37",
-   "text": "attempt 4 on page-count:401_trifold_brochure -> reverted"
-  },
-  {
    "at": "15:01",
    "text": "agent deployed: page-count / isolate-ink - which component of the one-sheet arm causes the eq-matrix-05 regression - constr"
   },
@@ -613,6 +609,10 @@
   {
    "at": "00:43",
    "text": "attempt 6 on page-count:price-list-right-aligned-amounts -> lead"
+  },
+  {
+   "at": "00:43",
+   "text": "attempt 7 on page-count:script-devanagari-heavy-08 -> lead"
   }
  ],
  "plan": "",

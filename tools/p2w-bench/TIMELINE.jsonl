@@ -22360,3 +22360,7 @@
 {"t": 1797361999.8889117, "ist": "00:43:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797362003.2468297, "ist": "00:43:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797362006.5388222, "ist": "00:43:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797362015.7777877, "ist": "00:43:35", "ev": "attempt", "d": "page-count:script-devanagari-heavy-08 -> lead"}
+{"t": 1797362015.804326, "ist": "00:43:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797362015.8251169, "ist": "00:43:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797362019.2266095, "ist": "00:43:39", "ev": "beat", "d": "classrow.py: refreshing the class file"}

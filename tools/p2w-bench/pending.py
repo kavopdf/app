@@ -197,10 +197,28 @@ def _apply_skip(items):
     _sk = _skipped_ids()
     if not _sk:
         return items, 0
+    # A REFUSAL IS NOT A PASS, AND IT IS NOT A SKIP EITHER.
+    #
+    # OWNERSHIP.md 4.1: while Google or LibreOffice refuses a document, the only row a run may take
+    # is [page-count]. skip.py holds such a row open for that reason. This filter did not, so the
+    # rows attempt.py had marked `skipped` BEFORE that rule existed stayed hidden: measured 16 Dec,
+    # 9 Google page-count refusals in benchmarks/gverify and ONE page-count row in this queue. The
+    # other eight were counted under "SKIPPED by the skip rule and not counted above" - work the
+    # hard rule orders, removed from the list by a state written under a rule that no longer applies.
+    # Nothing else changes: a page-count row still carries skip.py's own attempt limit, and the
+    # moment both refusal counts read zero this exemption does nothing at all.
+    _refusals = 0
+    try:
+        _refusals = len(_page_count_refused()) + len(_lo_page_count_refused())
+    except Exception:
+        _refusals = 0
     _keep, _gone = [], 0
     for _i in items:
         _id = "%s:%s" % (_i.get("kind"), _i.get("who"))
         if _id in _sk:
+            if _refusals and str(_i.get("kind")) in ("page-count", "page-count-lo"):
+                _keep.append(_i)
+                continue
             _gone += 1
             continue
         # THE CHECKS THIS ROW FAILS, READ FROM ITS OWN `what`. A regression row carries them as

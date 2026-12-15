@@ -1,7 +1,3 @@
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 07:50 | classifier | slot claimed - classifier running |
 | 12 Dec 08:56 | fixer | slot claimed - fixer running |
 | 12 Dec 10:23 | fixer | slot claimed - fixer running |
@@ -199,3 +195,6 @@
 | 15 Dec 23:49 | fixer | slot claimed - fixer running |
 | 16 Dec 00:05 | fixer | slot FORCED released - Stage A attempt built, compiled and measured on 50 documents and reverted; attempt.py refused every legal name for a page-count row (00_page_count is SKIPPED, page-count:<doc> is not a class), recorde |
 | 16 Dec 00:21 | fixer | slot claimed - fixer running |
+| 16 Dec 00:42 | fixer | attempt page-count:300_prescription_rx -> lead (0/? moved) |
+| 16 Dec 00:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
+| 16 Dec 00:43 | fixer | attempt page-count:script-devanagari-heavy-08 -> lead (0/? moved) |
