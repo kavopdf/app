@@ -20785,3 +20785,12 @@
 {"t": 1797297468.0757017, "ist": "06:47:48", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797297501.6788232, "ist": "06:48:21", "ev": "release", "d": "classifier released"}
 {"t": 1797297655.2996595, "ist": "06:50:55", "ev": "beat", "d": "verifying the beacon cannot carry staged work"}
+{"t": 1797297676.9561794, "ist": "06:51:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797297720.409924, "ist": "06:52:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797297724.4487896, "ist": "06:52:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797297727.4912758, "ist": "06:52:07", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797297731.5359511, "ist": "06:52:11", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797297746.5395713, "ist": "06:52:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797297750.4999316, "ist": "06:52:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797297752.8698885, "ist": "06:52:32", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797297756.9066286, "ist": "06:52:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
