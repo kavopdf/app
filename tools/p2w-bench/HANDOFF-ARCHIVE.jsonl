@@ -1390,3 +1390,7 @@
 {"_list": "notes", "_entry": {"at": "19:43", "text": "attempt 5 on page-count:price-list-right-aligned-amounts -> lead"}}
 {"_list": "agents", "_entry": {"id": "pageA-03", "class": "page-count", "angle": "A", "question": "spec the cellWrapLines row-height patch, with risks and call sites", "expected": "22:00", "deployed": "22:33", "status": "landed", "finding": "FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md", "deployed_at": "2026-12-14T22:33", "landed_at": "2026-12-16T01:31"}}
 {"_list": "notes", "_entry": {"at": "19:43", "text": "attempt 1 on page-count:itr-computation-with-slab-table -> reverted"}}
+{"_list": "notes", "_entry": {"at": "19:43", "text": "attempt 4 on page-count:Account_Opening_Form_Fillable_filled -> lead"}}
+{"_list": "agents", "_entry": {"id": "pageA-04", "class": "page-count", "angle": "A", "question": "per-face line height: LO lays 1.15-1.56 em by face, AFM says 0.79-0.93, Google matches neither - 1.15 is 2.2 pt/line wrong on Effra/Noto", "expected": "22:55", "deployed": "22:37", "status": "running", "finding": "", "deployed_at": "2026-12-14T22:37"}}
+{"_list": "notes", "_entry": {"at": "19:43", "text": "attempt 3 on page-count:Prakashan_Print_Fidelity_Handbook -> lead"}}
+{"_list": "agents", "_entry": {"id": "pageA-05", "class": "page-count-attempt-history", "angle": "A", "question": "which arms are proven inert on the 15 Google page-count refusals and which remain untried", "expected": "01:05", "deployed": "01:44", "status": "running", "finding": "", "deployed_at": "2026-12-15T01:44"}}

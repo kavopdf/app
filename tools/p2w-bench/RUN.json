@@ -1,16 +1,28 @@
 {
  "agents": [
-  "Six single-sheet refusals",
-  "Multi-sheet refusals"
+  {
+   "angle": "Google-only growth audit",
+   "id": "38K7XJGHBR9WHRX7RHW55MRYPY",
+   "landed": "FINDINGS/GOOGLE-ONLY-GROWTH-AUDIT-16DEC-agent.md + FINDINGS/16DEC-GROWTH-AUDIT/*.json",
+   "status": "partial"
+  },
+  {
+   "angle": "do-not-rebuild register of refused page-count arms",
+   "id": "3088ZHPFEE91JV87RK4BWW1FD1",
+   "landed": "FINDINGS/DO-NOT-REBUILD-REGISTER-16DEC-agent.md",
+   "status": "completed"
+  },
+  "pageGoogle-only growth audit-01",
+  "pagedo-not-rebuild register-01"
  ],
  "attempts": 1,
  "class": "",
  "docs_improved": 0,
- "ended": "03:41",
- "ended_ts": 1797372697.3270707,
+ "ended": "03:43",
+ "ended_ts": 1797372790.20013,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "03:14",
- "started_ts": 1797371095.95008
+ "started": "02:51",
+ "started_ts": 1797369663.1397479
 }

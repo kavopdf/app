@@ -2123,7 +2123,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 14,
+  "attempts": 13,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2290,20 +2290,6 @@
     "total": null
    },
    {
-    "at": "2026-12-16 03:20",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "row-height hRule=exact on the ordinary table path (DocxWriter, the trPr written after the cells are built), four builds. BLANKET: CLIPS content in LibreOffice on 4 of the 9 Google refusals - eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404. NARROWED (no <w:drawing>/<w:pict> in the row, no w:ind, the page's own cellRTw present and textR+inset <= spanTw, rowHeightTw >= rowContentTw): zero content loss and identical LibreOffice page counts on all 9, and all 9 docx changed. GOOGLE, rendered through Drive one document per upload: 041122 12->14, Fillable 12->14, Prakashan 12->19 - WORSE - and 300, 330, eq-matrix, itr, price-list-right, script-devanagari all still 2. Google refused 9 before, 9 after. A cantSplit row that cannot fit its content in the exact height is PUSHED TO THE NEXT PAGE by Google instead of clipped, which is why the cap adds pages. Engine reverted; regress.py --check PASS on the full corpus.",
-    "total": null
-   },
-   {
     "at": "2026-12-16 03:16",
     "changed": {
      "files": [
@@ -2333,7 +2319,6 @@
    "reverted",
    "reverted",
    "lead",
-   "reverted",
    "reverted"
   ],
   "reason": "row-height hRule=exact on the ordinary table path, four builds: blanket CLIPS content in LibreOffice on 4 of 9 (eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404); narrowed to no-picture + no-w:ind + page-measured text fits its column + rowHeightTw>=rowContentTw gives zero content loss and identical LibreOffice page counts on all 9, but Google Docs PUSHES a cantSplit row it cannot fit to the next page instead of clipping it - measured through Drive: 041122 12->14, Fillable 12->14, Prakashan 12->19, and none of the nine cleared. Google refused 9 before and 9 after.",
