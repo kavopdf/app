@@ -48,7 +48,7 @@ engine, up from 0 of 244 when this run started. That was not my work - see the s
 | | |
 |:--|:--|
 | **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (187 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 228 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 231 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-109.63%** — mean 6.71 → 14.07 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -90,9 +90,12 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
    deleted, claim live, beat must land" and "marker deleted, claim stale, beat must not land") and
    the re-establish path. A beat per batch in `gverify.py` is still worth adding, and would not have
    saved this run.
-2. The 5 LibreOffice refusals, as diagnosed below: `78_mixed` is a line placed below the text
-   bottom (is the spilled line the footer, and is it written into the flow instead of the section
-   footer?); the other four spill table rows and a restarted letterhead, and need their own arm.
+2. The 5 LibreOffice refusals, as diagnosed below. `78_mixed` is a flow paragraph placed below the
+   text bottom with `w:before="277"`; zeroing that gap gives 1 page, and so does writing its floored
+   `w:line="13" lineRule="auto"` as `exact` - the floored-line construct is the next arm, not the
+   footer-part transform (`footPart()` declines at `DocxWriter.java:2854` on a 4 %-of-sheet proxy,
+   and a real footer part still renders 2 pages). `script-tamil-01` and `legal-indian-court-03` are
+   a split table and answered to arm 3; the two account forms answered to nothing yet.
 3. The previous run's scoped advance-box arm (`140c368bd`, kept, gated and off) still measures
    Google 13 -> 7 with 0 worse and LO unchanged. Landing it as default needs the 210-document
    one-sheet render - a 40-minute measurement that item 1 makes survivable.
@@ -107,6 +110,55 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
 | 12:21 | **reverted** | 0/5 | lineRule=auto + autoEm=2.15 on the FULL corpus, LO leg only: clears 3 of the 5 LO refusals (78_mixed 2->1, script-tamil-01 2->1, legal-indian-court-03 3->2) and ADDS 3 new ones - 405_sheet_music_lyric |
 
 ## Why nothing moved, in this run's own words
+
+> Three arms were measured on `00_page_count` this run and all three were refuted on the leg that
+> decides them. None of them was a guess; each was aimed at a mechanism the code or a previous
+> measurement names, and each was measured before and after on the full set it could affect.
+>
+> ARM 1 - `-Dp2w.fitreserve=300`. The engine squeezes a page when its flow exceeds
+> `pageBudgetTw - fitReserveTw`, the default reserve is 96 twips (4.8 pt), and the code's own note
+> calls 300 "the first value that holds" on bank-statement-5-pages. Measured on the 5 LO refusals:
+> `word/document.xml` changed on 5 of 5, LO page count identical on 5 of 5 (041122 10, Fillable 10,
+> 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3). It moves every document's bytes and no
+> document's page count - a regression risk with no payoff.
+>
+> ARM 2 - `-Dp2w.pitchinline=1`. The engine writes the pitch as `before` plus a hairline `w:line`;
+> this construct puts the whole pitch into `w:line` and leaves `before` at zero. Measured: LO page
+> count identical on 5 of 5. A reader that honours `lineRule="exact"` lays the same pitch wherever
+> the number sits, so this construct cannot reach an overrun at all.
+>
+> ARM 3 - `-Dp2w.lineRule=auto -Dp2w.autoEm=2.15`, and this is the one worth carrying forward.
+> Measured on the FULL corpus, all 244 converted and all 244 rendered in LibreOffice: it clears 3 of
+> the 5 LO refusals - 78_mixed 2 -> 1, script-tamil-01 2 -> 1, legal-indian-court-03 3 -> 2 - and it
+> adds 3 new ones: 405_sheet_music_lyrics, 64_newspaper_uneven_columns_ad_boxes and
+> Prakashan_Print_Fidelity_Handbook, the last being the 10 -> 11 the 15 Dec note predicted. Five
+> refused before, five after, three swapped each way. Net zero with three documents worse is not a
+> fix and the no-document-gets-worse rule forbids landing it. The three clears are real, and the next
+> run's job is to scope the construct so it reaches those three without breaking the other three.
+>
+> WHY THE LO REFUSALS ARE NOT ONE MECHANISM, measured on the rendered page. On
+> 78_mixed_english_devanagari_line the last block on sheet 1 has ink from y=804.3 to y=815.3 pt on an
+> 841.9 pt sheet - about 27 pt below the text bottom - and the final line is on sheet 2 at y=55.2. The
+> engine's own charge for that page is `flowTw=14659 budgetTw=16836 overTw=-2177`: it believes the
+> page fits by 108 pt, so the undercharge is in the model, not in the shave. The other two clears
+> (script-tamil-01, legal-indian-court-03) spill table rows and a restarted letterhead, so they are a
+> split table and not a spilled line, and they answered to a different construct - which is exactly
+> what arm 3 shows by moving them and not the two account forms.
+>
+> WHAT THE FOOTER QUESTION TURNED OUT TO BE, measured by the second agent. The spilled line IS an
+> ordinary flow paragraph, not a footer part: there is no `word/footer*.xml` in the package and zero
+> `w:footerReference` in `word/document.xml`. It is the last top-level `<w:p>` emitted by
+> `DocxWriter.flowFromBox()` (`DocxWriter.java:6557`, spacing at `6587`) with `w:before="277"`.
+> `footPart()` would have moved it into a real `w:ftr` part, and it declined at `DocxWriter.java:2854`
+> - `if (before < (int)(0.04 * pageHeightTw)) return xml;` - 277 tw against a floor of 673 tw. The
+> code's own foot-band test (`inFootBand`, 0.90 of the sheet, `:617-621`) says this line IS in the
+> foot band (it sits at 0.955-0.968 of the sheet); only the `w:before` proxy disagrees. And the fix
+> that follows from that is NOT sufficient: putting the line into a real footer part still renders 2
+> pages, because the body's last line is then pushed over instead. What does give 1 page, measured:
+> zeroing the footer paragraph's own 277-tw gap, or writing its floored `w:line="13" lineRule="auto"`
+> as `exact`. So the next arm is the floored-line construct, not the footer-part transform.
+
+### The run before this one said
 
 > The one attempt this run was refuted on the LO leg before it reached Google, and the diagnosis below
 > is the part worth keeping.
@@ -143,11 +195,13 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
 > footer, which is the general rule that would fix it - a footer belongs inside the bottom margin,
 > never in the flow.
 
+Accounts share 32% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **42 min ago** |
+| Measured | **43 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
