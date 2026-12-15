@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "Six single-sheet refusals",
+  "Multi-sheet refusals"
+ ],
  "attempts": 1,
  "class": "",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "03:41",
+ "ended_ts": 1797372697.3270707,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

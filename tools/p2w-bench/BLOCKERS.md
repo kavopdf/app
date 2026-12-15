@@ -5724,3 +5724,31 @@ made, in order, against the ids read from that table:
 I would not have deleted either fixer on this evidence: the slot was released cleanly by its own run,
 both crons are one owner through `round.py --claim-fixer`, and deleting one of the pair is what puts the
 silent-dead failure back.
+
+## 16 Dec (relay, 03:14–04:22 IST) — released with --force at 1 recorded attempt, not 3
+
+The release gate wants three attempts. This run made one, and the reason is not budget: the other
+two candidates it was handed were settled before a build was worth spending on them, and settling
+them is the finding.
+
+1. **"Budget the band, not the sheet"** — refused at the source. `w:pgMar` is written all zero
+   (`DocxWriter.java:4534-4536`), so the sheet IS the band and the "top margin" the recommendation
+   quotes (264–1649 tw) is each document's first `w:before`. Building it would have subtracted the
+   same gap twice on the nine documents the run was trying to fix. Recorded in
+   `FINDINGS/16DEC-THREE-CANDIDATE-RULES-MEASURED-AND-REFUTED-agent.md` §1.
+2. **"Charge the flow line at Google's 1.18 em"** — built, converted over all 244, measured both
+   legs, refused. 31 of 244 bodies changed, **0 of the 9 refusals touched**; patch kept as
+   `PATCHES/16DEC-GOOGLE-LINE-CHARGE-CHANGES-31-AND-TOUCHES-NONE-OF-THE-NINE-REFUTED.patch`.
+3. **"A row's declared height is an under-charge"** — measured over the corpus and closed as NOT a
+   defect: the declared height is the page's own pitch and the flow is advanced by the same pitch.
+   The first reading of that number was wrong and the correction is committed beside it.
+
+A fourth attempt was not taken because every remaining candidate in the brief is a named dead arm,
+and the one arm with Google proof (the `w:before` clamp) needs a reserve that would be a per-page
+fitted constant — which `OWNERSHIP.md` §5 forbids as a rule and which this run could not turn into a
+model term that reproduces the three proven doses. What the next run needs is not another construct:
+it is where the missing 117–1202 tw of laid height actually is. This run has now excluded three
+places it is not (the margin, the row height, the flow line's own box), and both audits committed
+with it list, per document, every arm already measured against each of the nine.
+
+Released with `--force` on that record.

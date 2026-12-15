@@ -198,3 +198,4 @@
 | 16 Dec 02:28 | fixer | attempt page-count:300_prescription_rx -> lead (1/? moved) |
 | 16 Dec 03:14 | fixer | slot FORCED released - no reason given |
 | 16 Dec 03:15 | fixer | slot claimed - fixer running |
+| 16 Dec 03:41 | fixer | slot FORCED released - no reason given |
