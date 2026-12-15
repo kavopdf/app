@@ -1,16 +1,13 @@
 {
- "started_ts": 1797358752.3405643,
- "started": "23:49",
- "ended_ts": 1797359708.2927284,
- "ended": "00:05",
+ "started_ts": 1797360695.2934837,
+ "started": "00:21",
+ "ended_ts": null,
+ "ended": null,
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [
-  "page-count diagnosis on three Google refusals",
-  "pitch-in-line LibreOffice cost, 50 documents"
- ],
+ "agents": [],
  "obstacles_cleared": 0,
  "needs_human": 0
 }
