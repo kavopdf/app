@@ -1,10 +1,12 @@
 {
- "at": "2026-12-14T23:32Z",
- "changed": [],
- "from_engine": "ee5a5b45773ee07f",
+ "at": "2026-12-15T00:13Z",
+ "changed": [
+  "401_trifold_brochure"
+ ],
+ "from_engine": "d7195d02345f1a1a",
  "missing": [],
  "proof": "every zip entry of the .docx, by content, identical between the two builds",
- "to_engine": "d7195d02345f1a1a",
+ "to_engine": "1f222952ba07cfbe",
  "unchanged": [
   "01_stamp_rotated_15deg_upright",
   "02_stamp_rotated_15deg_upleft",
@@ -106,7 +108,6 @@
   "394_map_with_legend",
   "39_small_caps_letter_spacing",
   "400_comic_page_speech_bubbles",
-  "401_trifold_brochure",
   "402_calendar_month_grid",
   "403_crossword_puzzle",
   "404_sudoku_grid",

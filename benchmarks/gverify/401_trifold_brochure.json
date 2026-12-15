@@ -1,402 +1,150 @@
 {
- "at": "2026-12-12T07:22:20",
- "engine": "d7195d02345f1a1a",
- "export": null,
  "name": "401_trifold_brochure",
- "pages": 2,
- "render": "google",
- "restamp_at": "2026-12-14T23:32Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between ee5a5b45773ee07f and d7195d02345f1a1a, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "ee5a5b45773ee07f",
- "status": "page_count_refused",
- "superseded": {
-  "checks": {
-   "01_page_count": {
-    "ok": false,
-    "render": 2,
-    "source": 1
-   },
-   "04_chars_missing": {
-    "ok": false,
-    "render": 104,
-    "source": 0
-   },
-   "05_chars_extra": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "08_image_count": {
-    "ok": true,
-    "render": 21,
-    "source": 0
-   },
-   "10_font_sizes": {
-    "ok": true,
-    "render": 7,
-    "source": 7
-   },
-   "13_text_colours": {
-    "ok": true,
-    "render": 2,
-    "source": 2
-   },
-   "14_filled_shapes": {
-    "ok": true,
-    "render": 1003120,
-    "source": 169612
-   },
-   "17_matched_runs": {
-    "ok": false,
-    "render": 18,
-    "source": 24
-   },
-   "18_displacement": {
-    "detail": {
-     "bad_pages": [
-      0
-     ],
-     "med_dx": 0.1,
-     "med_dy": 71.6,
-     "n_out": 18,
-     "out_runs": [
-      {
-       "abs_pt": 108.49,
-       "dy": 108.49,
-       "size": 7.5,
-       "text": "Sprinklers"
-      },
-      {
-       "abs_pt": 108.49,
-       "dy": 108.49,
-       "size": 7.5,
-       "text": "ESFR, throughout"
-      },
-      {
-       "abs_pt": 102.38,
-       "dy": 102.38,
-       "size": 7.5,
-       "text": "Power"
-      },
-      {
-       "abs_pt": 102.38,
-       "dy": 102.38,
-       "size": 7.5,
-       "text": "1.2 MVA"
-      },
-      {
-       "abs_pt": 96.26,
-       "dy": 96.26,
-       "size": 7.5,
-       "text": "Docks"
-      },
-      {
-       "abs_pt": 96.26,
-       "dy": 96.26,
-       "size": 7.5,
-       "text": "8 + 2 ramps"
-      },
-      {
-       "abs_pt": 81.03,
-       "dy": 81.03,
-       "size": 7.5,
-       "text": "Floor load"
-      },
-      {
-       "abs_pt": 74.92,
-       "dy": 74.92,
-       "size": 7.5,
-       "text": "Clear height"
-      },
-      {
-       "abs_pt": 74.92,
-       "dy": 74.92,
-       "size": 7.5,
-       "text": "12 m"
-      },
-      {
-       "abs_pt": 68.23,
-       "dy": 68.23,
-       "size": 9.0,
-       "text": "ready to occupy."
-      },
-      {
-       "abs_pt": 63.35,
-       "dy": 63.35,
-       "size": 8.0,
-       "text": "SPECIFICATIONS"
-      },
-      {
-       "abs_pt": 57.89,
-       "dy": 57.89,
-       "size": 9.0,
-       "text": "Grade A space,"
-      },
-      {
-       "abs_pt": 53.81,
-       "dy": 53.81,
-       "size": 8.5,
-       "text": "8 docks and a 3.5 T floor load."
-      },
-      {
-       "abs_pt": 47.4,
-       "dy": 47.4,
-       "size": 10.0,
-       "text": "WAREHOUSE SOLUTIONS"
-      },
-      {
-       "abs_pt": 44.21,
-       "dy": 44.21,
-       "size": 8.5,
-       "text": "1.8 lakh sq ft of Grade A space with 12 "
-      },
-      {
-       "abs_pt": 34.61,
-       "dy": 34.61,
-       "size": 8.5,
-       "text": "Located 40 km from Pune on NH-60, the pa"
-      },
-      {
-       "abs_pt": 33.79,
-       "dy": 33.79,
-       "size": 20.0,
-       "text": "MERIDIAN"
-      },
-      {
-       "abs_pt": 24.75,
-       "dy": 24.75,
-       "size": 11.0,
-       "text": "WHY CHAKAN"
-      }
-     ],
-     "pages": [
-      {
-       "budget": 2,
-       "every_run_out": true,
-       "n_out": 18,
-       "page": 1,
-       "runs": 18,
-       "worst_over_tolerance": 41.33,
-       "worst_pt": 108.49
-      }
-     ],
-     "runs_matched": 18,
-     "worst_dy": 108.5
-    },
-    "ok": false,
-    "render": 1,
-    "source": 0
-   },
-   "23_line_pitch": {
-    "ok": false,
-    "render": 26.3,
-    "source": 13.5
-   },
-   "25_invisible_text": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "26_text_overlap": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "27_text_off_page": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "28_clipped_at_edge": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "31_pages_lost_their_text": {
-    "ok": true,
-    "render": 0,
-    "source": 1
-   },
-   "32_stroke_lines": {
-    "ok": false,
-    "render": 2,
-    "source": 2
-   },
-   "34a_span_size_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "34b_span_colour_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "34c_span_weight_match": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "35_rotation": {
-    "ok": true,
-    "render": 5,
-    "source": 5
-   },
-   "36_underline_rules": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "37_super_subscript": {
-    "ok": true,
-    "render": 0,
-    "source": [
-     0,
-     0
-    ]
-   },
-   "38_list_markers": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "39_image_position": {
-    "ok": true,
-    "render": 21,
-    "source": 0
-   },
-   "40_link_targets": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "42_justification_edges": {
-    "ok": true,
-    "render": 3,
-    "source": 1
-   },
-   "43_within_10pt_x": {
-    "ok": true,
-    "render": 100,
-    "source": 100
-   },
-   "44_header_footer": {
-    "ok": true,
-    "render": 1,
-    "source": 1
-   },
-   "45_char_accuracy": {
-    "ok": false,
-    "render": 72,
-    "source": 100
-   },
-   "46_text_crossing_rule": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "47_margins": {
-    "ok": true,
-    "render": 0,
-    "source": 0.1
-   },
-   "48_image_area": {
-    "ok": true,
-    "render": 176131,
-    "source": 0
-   },
-   "49_page_size": {
-    "ok": true,
-    "render": 1,
-    "source": 1
-   },
-   "50_annotation_text": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "51_field_values": {
-    "detail": {
-     "empty": 0,
-     "state": "none",
-     "unreadable": 0,
-     "widgets": 0
-    },
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "52_outline": {
-    "detail": "source has no outline; render adds 4 entries (not scored)",
-    "ok": true,
-    "render": 4,
-    "source": 0
-   },
-   "53_embedded_faces": {
-    "ok": true,
-    "render": 2,
-    "source": 2
-   },
-   "54_image_dpi": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   },
-   "55_orientation_mix": {
-    "ok": false,
-    "render": [
-     2,
-     0
-    ],
-    "source": [
-     1,
-     0
-    ]
-   },
-   "59_shape_anchor": {
-    "ok": true,
-    "render": 0,
-    "source": 4
-   },
-   "60_text_column_right_edge": {
-    "ok": false,
-    "render": 1,
-    "source": 0
-   },
-   "61_blank_not_filled": {
-    "ok": true,
-    "render": 0,
-    "source": 0
-   }
-  },
-  "detail": {
-   "47_margins": {
-    "indent_bad": [],
-    "margin_bad": [],
-    "worst_median_pt": 0.1,
-    "worst_unregistered": 0
-   }
-  },
-  "document": "401_trifold_brochure",
-  "engine": "30b5fab92ee3657c",
-  "failed": [
-   "01_page_count",
-   "04_chars_missing",
-   "17_matched_runs",
-   "18_displacement",
-   "23_line_pitch",
-   "32_stroke_lines",
-   "45_char_accuracy",
-   "55_orientation_mix",
-   "60_text_column_right_edge"
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T00:11:51",
+ "passed": 35,
+ "total": 42,
+ "failed": [
+  "04_chars_missing",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "45_char_accuracy",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
+ ],
+ "displacement": {
+  "med_dy": 71.6,
+  "worst_dy": 108.5,
+  "med_dx": 0.1,
+  "bad_pages": [
+   0
   ],
-  "ok": false,
-  "passed": 33,
-  "render": "/scratch/work/head/grenders/401_trifold_brochure.pdf",
-  "render_file": "/scratch/work/head/grenders/401_trifold_brochure.pdf",
-  "source": "/scratch/work/p2w/corpus/401_trifold_brochure.pdf",
-  "source_file": "/scratch/work/p2w/corpus/401_trifold_brochure.pdf",
-  "total": 42
+  "runs_matched": 18,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 18,
+    "n_out": 18,
+    "budget": 2,
+    "every_run_out": true,
+    "worst_pt": 108.49,
+    "worst_over_tolerance": 41.33
+   }
+  ],
+  "n_out": 18,
+  "out_runs": [
+   {
+    "abs_pt": 108.49,
+    "dy": 108.49,
+    "size": 7.5,
+    "text": "Sprinklers"
+   },
+   {
+    "abs_pt": 108.49,
+    "dy": 108.49,
+    "size": 7.5,
+    "text": "ESFR, throughout"
+   },
+   {
+    "abs_pt": 102.38,
+    "dy": 102.38,
+    "size": 7.5,
+    "text": "Power"
+   },
+   {
+    "abs_pt": 102.38,
+    "dy": 102.38,
+    "size": 7.5,
+    "text": "1.2 MVA"
+   },
+   {
+    "abs_pt": 96.26,
+    "dy": 96.26,
+    "size": 7.5,
+    "text": "Docks"
+   },
+   {
+    "abs_pt": 96.26,
+    "dy": 96.26,
+    "size": 7.5,
+    "text": "8 + 2 ramps"
+   },
+   {
+    "abs_pt": 81.03,
+    "dy": 81.03,
+    "size": 7.5,
+    "text": "Floor load"
+   },
+   {
+    "abs_pt": 74.92,
+    "dy": 74.92,
+    "size": 7.5,
+    "text": "Clear height"
+   },
+   {
+    "abs_pt": 74.92,
+    "dy": 74.92,
+    "size": 7.5,
+    "text": "12 m"
+   },
+   {
+    "abs_pt": 68.23,
+    "dy": 68.23,
+    "size": 9.0,
+    "text": "ready to occupy."
+   },
+   {
+    "abs_pt": 63.35,
+    "dy": 63.35,
+    "size": 8.0,
+    "text": "SPECIFICATIONS"
+   },
+   {
+    "abs_pt": 57.89,
+    "dy": 57.89,
+    "size": 9.0,
+    "text": "Grade A space,"
+   },
+   {
+    "abs_pt": 53.81,
+    "dy": 53.81,
+    "size": 8.5,
+    "text": "8 docks and a 3.5 T floor load."
+   },
+   {
+    "abs_pt": 47.4,
+    "dy": 47.4,
+    "size": 10.0,
+    "text": "WAREHOUSE SOLUTIONS"
+   },
+   {
+    "abs_pt": 44.21,
+    "dy": 44.21,
+    "size": 8.5,
+    "text": "1.8 lakh sq ft of Grade A space with 12 "
+   },
+   {
+    "abs_pt": 34.61,
+    "dy": 34.61,
+    "size": 8.5,
+    "text": "Located 40 km from Pune on NH-60, the pa"
+   },
+   {
+    "abs_pt": 33.79,
+    "dy": 33.79,
+    "size": 20.0,
+    "text": "MERIDIAN"
+   },
+   {
+    "abs_pt": 24.75,
+    "dy": 24.75,
+    "size": 11.0,
+    "text": "WHY CHAKAN"
+   }
+  ]
  },
- "want": 1
+ "engine": "1f222952ba07cfbe",
+ "checks": "410325-1797291781"
 }

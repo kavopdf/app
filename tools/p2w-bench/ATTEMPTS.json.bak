@@ -242,6 +242,14 @@
     "outcome": "reverted",
     "reason": "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan ",
     "total": 15
+   },
+   {
+    "at": "15 Dec 06:23",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": null
    }
   ],
   "last": null,
@@ -3078,7 +3086,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -3114,6 +3122,18 @@
     "outcome": "reverted",
     "reason": "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2d",
     "total": 15
+   },
+   {
+    "at": "2026-12-15 05:03",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the aud",
+    "total": 15
    }
   ],
   "last": null,
@@ -3124,15 +3144,20 @@
   "last_total": 15,
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2dp); Google page count 0 of 15 refusals cleared, itr still 2 for 1. The construct keeps before+line=spacerTw so it cannot move LO; it removes 68-95 twips per gap and no page boundary crosses.",
+  "reason": "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the audit found over the paper (LO 595.35 on a 595.30 sheet). MEASURED INERT: 0 of 244 document.xml changed, because the lowest anchored box bottom on that page is 545.40 pt - the 595.35 pt reading is LibreOffice's stroke on a page-edge band, not a document overhang. The audit's headline is a rendering artefact and is now corrected.",
   "reasons": [
    "cell box on a rewritten page: still 2 pages for 1 (40/47) through Drive. Page carries 2 drawings and 4 tables; the rewrite is not the page's problem.",
-   "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2dp); Google page count 0 of 15 refusals cleared, itr still 2 for 1. The construct keeps before+line=spacerTw so it cannot move LO; it removes 68-95 twips per gap and no page boundary crosses."
+   "spacer-split cumulative ledger made live (Ctx.spacerSplitTw read for the first time): 19 of 244 document.xml changed, 0 .txt; LibreOffice pixel leg 0 worse / 0 better on all 19 (share5 identical to 2dp); Google page count 0 of 15 refusals cleared, itr still 2 for 1. The construct keeps before+line=spacerTw so it cannot move LO; it removes 68-95 twips per gap and no page boundary crosses.",
+   "hairline vertical anchor lift: lift an upright page-positioned anchored box back onto the sheet when it overhangs the foot by at most 2 pt. Aimed at 401_trifold_brochure p1, the one page of 41 the audit found over the paper (LO 595.35 on a 595.30 sheet). MEASURED INERT: 0 of 244 document.xml changed, because the lowest anchored box bottom on that page is 545.40 pt - the 595.35 pt reading is LibreOffice's stroke on a page-edge band, not a document overhang. The audit's headline is a rendering artefact and is now corrected."
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "15 Dec 05:03",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 5,

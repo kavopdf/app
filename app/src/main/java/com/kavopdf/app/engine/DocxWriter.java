@@ -7745,6 +7745,17 @@ public final class DocxWriter {
         double cos = Math.cos(th), sin = Math.sin(th);
         double dx = lx - wPt / 2.0, dy = ly - hPt / 2.0;
         float offXpt = (float) (pageX - wPt / 2.0 - (cos * dx - sin * dy));
+        // A BOX HOISTED OUT OF A CELL MUST CARRY THE CELL'S LEFT EDGE WITH IT.
+        //
+        // The cell writes its paragraphs with w:ind left = the cell's own left edge (see
+        // indentTw), and LibreOffice places a page-anchored box from the paragraph's TEXT area,
+        // so inside a cell it lands at posOffset + cellLeftPt. Written into the page's carrier
+        // paragraph that indent is zero and the box falls left by the cell's edge - measured on
+        // 401_trifold_brochure: 17 words of its contact block moved exactly 20.0 pt left, and the
+        // document's LibreOffice share@5 went 0.03 -> 0.12. The box's own page coordinate is
+        // what the file should say, so the edge goes into the offset rather than into an indent
+        // the carrier paragraph cannot carry for more than one column.
+        if (ctx.inColumn) offXpt += ctx.cellLeftPt;
         float offYpt = (float) (pageY - hPt / 2.0 - (sin * dx + cos * dy));
         // THE BOX HAS TO LAND ON THE PAPER, AND NOTHING ELSE IN THIS WRITER ASKS.
         //
@@ -7782,7 +7793,24 @@ public final class DocxWriter {
         long offY = Math.round(offYpt * EMU_PER_PT);
         int relHeight = 251658240 + (id & 0xFFFF);
 
-        sb.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
+        // A SHAPE WRITTEN INSIDE A TABLE CELL COSTS GOOGLE A WHOLE SHEET.
+        //
+        // Measured 15 Dec 2026 on 401_trifold_brochure, one Drive round trip per variant, same
+        // engine, same source: HEAD 2 pages; all 26 anchored drawings stripped 1; the 21 in the
+        // body's own carrier paragraph stripped 2 (unchanged); the 5 in the table's cells
+        // stripped 1; ONE of those 5 kept 2. So the charge is the cell, not the count and not the
+        // height: relativeFrom="paragraph" 2, relativeFrom="column" 2, layoutInCell="0" 2,
+        // behindDoc="0" 2. Moving the same five runs, at the same page coordinates, into the
+        // page's body-level carrier paragraph: 1. The box's position never consults its
+        // container (wp:positionH/V relativeFrom="page" with wp:wrapNone), so the container buys
+        // nothing and Google bills the row the box sits in for the box's whole page offset.
+        //
+        // ctx.inColumn is true exactly while a column-page cell is being written (see
+        // columnPage), and pageBody flushes ctx.shapeCarrier at body level on that path, so a box
+        // written here goes to the page's carrier instead of into the cell. It is the same rule
+        // shape()/shapeRun() already follows for every other shape in a cell.
+        StringBuilder out = ctx.inColumn ? new StringBuilder(4096) : sb;
+        out.append("<w:p><w:pPr><w:snapToGrid w:val=\"0\"/>")
                 .append("<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\"0\" w:after=\"0\" w:line=\"1\" w:lineRule=\"exact\"/>")
                 .append("<w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr></w:pPr>")
                 .append("<w:r><w:drawing>")
@@ -7813,14 +7841,14 @@ public final class DocxWriter {
                 .append("<wps:spPr><a:xfrm");
         if (rotDeg != 0f) {
             long rot = Math.round(((rotDeg % 360f) + 360f) % 360f * 60000f);
-            sb.append(" rot=\"").append(rot).append("\"");
+            out.append(" rot=\"").append(rot).append("\"");
         }
-        sb.append("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"").append(cx)
+        out.append("><a:off x=\"0\" y=\"0\"/><a:ext cx=\"").append(cx)
                 .append("\" cy=\"").append(cy).append("\"/></a:xfrm>")
                 .append(geomXml)
                 .append("<a:noFill/>")
                 .append(lnXml);
-        sb.append("</wps:spPr>")
+        out.append("</wps:spPr>")
                 .append("<wps:txbx><w:txbxContent>").append(inner).append("</w:txbxContent></wps:txbx>")
                 // wrap="none": the box must not re-wrap the line it holds, or a long line
                 // would break at the box width and the second half would land under the first.
@@ -7832,6 +7860,24 @@ public final class DocxWriter {
                 .append(" anchor=\"t\" anchorCtr=\"0\"><a:noAutofit/></wps:bodyPr>")
                 .append("</wps:wsp></a:graphicData></a:graphic>")
                 .append("</wp:anchor></w:drawing></w:r></w:p>");
+        if (out != sb) {
+            int runAt = out.indexOf("<w:r>");
+            int runEnd = out.lastIndexOf("</w:r>");
+            int pprEnd = out.indexOf("</w:pPr>");
+            if (runAt >= 0 && runEnd > runAt && pprEnd > 0) {
+                // THE CELL KEEPS THE PARAGRAPH IT ALWAYS HAD, EMPTY.
+                //
+                // The paragraph is a one-twip line box and the cell's height is measured from
+                // what it writes (see cellTw in columnPage), so removing it would shrink the row
+                // and move the page's ink - measured: dropping it moved this document's
+                // LibreOffice share@5 from 0.03 to 0.12. Only the RUN moves, so the cell's own
+                // measured height is unchanged and the box keeps its absolute position.
+                ctx.shapeCarrier.append(out, runAt, runEnd + 6);
+                sb.append(out, 0, pprEnd + "</w:pPr>".length()).append("</w:p>");
+            } else {
+                sb.append(out);
+            }
+        }
         ctx.anchorCount++;
     }
 

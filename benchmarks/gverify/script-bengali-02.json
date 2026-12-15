@@ -126,7 +126,7 @@
   "runs_matched": 18,
   "worst_dy": 247.0
  },
- "engine": "d7195d02345f1a1a",
+ "engine": "1f222952ba07cfbe",
  "failed": [
   "05_chars_extra",
   "17_matched_runs",
@@ -138,9 +138,9 @@
  "name": "script-bengali-02",
  "passed": 36,
  "rc": 1,
- "restamp_at": "2026-12-14T23:32Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between ee5a5b45773ee07f and d7195d02345f1a1a, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "ee5a5b45773ee07f",
+ "restamp_at": "2026-12-15T00:13Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between d7195d02345f1a1a and 1f222952ba07cfbe, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "d7195d02345f1a1a",
  "status": "ok",
  "total": 42
 }

@@ -1,19 +1,13 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: cd4405963 beacon: fixer beat at 04:33
-date:   2026-12-14T23:03Z
+commit: f09190141 beacon: fixer beat at 06:21
+date:   2026-12-15T00:52Z
 
-  engine fingerprint : 87df1514e13aa84d
+  engine fingerprint : aa3ae6daadcc4ed7
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on ee5a5b45773ee07f, the tree is 221dfa9e2e13f840
+  ENGINE CHANGED (docx): table measured on d7195d02345f1a1a, the tree is 1f222952ba07cfbe
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 30b5fab92ee3657c, the tree is 221dfa9e2e13f840 - a list from another build names a different set of documents)
-               a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.1 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  docx bytes : 242 of 243 .docx unchanged in this build (engine 1f222952ba07cfbe, 1 of 244 moved)
+  google-leg : all 244 results carry the engine in the tree
   docx: no document got worse, and no new one joined the debt
   docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -24,12 +18,7 @@ date:   2026-12-14T23:03Z
   debt: JUSTIFIED  59_landscape_mixed_portrait        0.01 -> 14.67   DEEPENED   (page-count class: Google renders 3 pages for 2 - judged ther)
   debt ratchet: 2 movement(s), every one justified in this commit - allowed
 
-  11_stamp_with_signature_image: w:before-any 23 now, the mark has 22 for this document
-  29_dot_leaders_txtpos: w:before-any 30 now, the mark has 29 for this document
-  39_small_caps_letter_spacing: w:before-any 24 now, the mark has 23 for this document
-  44_coloured_underlined_hyperlinks: w:before-any 19 now, the mark has 18 for this document
-  45_coloured_callout_box: w:before-any 18 now, the mark has 17 for this document
-  68_journal_wide_table_spanning: w:before-any 66 now, the mark has 65 for this document
+  google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 

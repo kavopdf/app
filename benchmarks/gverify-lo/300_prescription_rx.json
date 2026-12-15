@@ -500,7 +500,7 @@
   }
  },
  "document": "300_prescription_rx",
- "engine": "d7195d02345f1a1a",
+ "engine": "1f222952ba07cfbe",
  "failed": [
   "18_displacement",
   "59_shape_anchor"
@@ -509,9 +509,9 @@
  "passed": 45,
  "render": "/scratch/tmp/lo-one-pe8c2ox4/300_prescription_rx.pdf",
  "render_file": "/scratch/tmp/lo-one-pe8c2ox4/300_prescription_rx.pdf",
- "restamp_at": "2026-12-14T23:32Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between ee5a5b45773ee07f and d7195d02345f1a1a, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "ee5a5b45773ee07f",
+ "restamp_at": "2026-12-15T00:13Z",
+ "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between d7195d02345f1a1a and 1f222952ba07cfbe, so the render this verdict was taken on is the render the tree makes",
+ "restamped_from": "d7195d02345f1a1a",
  "source": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
  "source_file": "/scratch/work/p2w/corpus/300_prescription_rx.pdf",
  "total": 47

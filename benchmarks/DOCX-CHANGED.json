@@ -1,10 +1,10 @@
 {
- "changed": 2,
+ "changed": 1,
  "of": 244,
  "todo": [
-  "77_arabic_rtl_document",
-  "Prakashan_Print_Fidelity_Handbook"
+  "401_trifold_brochure"
  ],
- "engine": "30b5fab92ee3657c",
- "at": "2026-12-12T05:50:50"
+ "engine": "1f222952ba07cfbe",
+ "at": "2026-12-15T00:14Z",
+ "why": "the cell-anchor arm: an anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. 243 of 244 .docx proven byte-identical to HEAD's by every zip entry (tools/p2w-bench/RESTAMP-PROOF.json)."
 }

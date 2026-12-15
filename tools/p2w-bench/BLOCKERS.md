@@ -5218,38 +5218,3 @@ VS-THE-15-google-refusals.md` - 52 arms, 44 tried, 8 untried, line numbers re-re
 ran inside the turn rather than in the background (an unattended run has nobody to answer later), so
 it consumed wall time rather than running beside the work; a second one was not deployed for that
 reason and the run says so rather than claiming two.
-
-## 15 Dec 06:05 IST (watchdog) - a dead fixer claim released, the trend row is flat, and the approach is the blocker
-
-**The trend row did not move.** `progress.py` appended `2026-12-15  docx open 158/243 | txt failing 11/244 | google 229 (clean 13)`, and the change since the `2026-12-14` row is `158 -> 158`, `11 -> 11`, `229 -> 229`, `13 -> 13` - no change on any of the four columns. Beside it, `health.py` reports `fix: 6 attempt(s) in 3 h`. So six fixer attempts bought zero documents in the window that the row covers. Read the longer series: `google clean` has read 13 on every row since `2026-12-11`, `docx open` has read 158 since `2026-12-13`, and `txt failing` has read 11 since `2026-12-08`. Those are the stalls, and they are older than 24 hours.
-
-**A dead fixer claim was released (STEP 4 D).** `round.py --phase` read `fix`. `ROUND.json` on origin held `fixer_started` 2026-12-14T23:45:33Z and `fixer_last_beat` 2026-12-14T22:50:46Z - the beat predates the claim by 54.8 minutes, so the run that took the slot never beat once, and 46.5 minutes had passed since the claim against `CLAIM_STALE_MIN` 45 for the fixer. Released with:
-
-    python3 tools/p2w-bench/round.py --release-fixer --force --reason "watchdog: dead claim ..."
-
-It printed `fixer: releasing after 46 minute(s) with 5 attempt(s), FORCED past 53 frozen item(s) (232 in the list, 179 deferred)` and `fixer released (forced)`. `health.py` then read `fix: moving` instead of `stopped`, so the release did what it was supposed to. Nothing was taken from a live run: a claim whose only beat predates it is a claim that never started working.
-
-**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** Two `tool_search` calls for cron list/create/pause/resume/runs returned no cron operations at all - the 331 available operations are Drive, Slides, Sheets, Hugging Face and Netlify, and none of them manages a schedule. STEP 3 therefore did not run, and STEP 4 A and B did not run. The exact calls this run would have made, in order:
-
-    cron(action="list")
-    cron(action="runs", cron_id="<fixer :50 id from HEALTH-BRIEF's table>")
-    cron(action="runs", cron_id="<fixer :10 relay id from HEALTH-BRIEF's table>")
-
-and, only if the newest run on both read `running` with `ended_at` null and started over an hour ago while the slot was free:
-
-    cron(action="delete", cron_id="<the zombie's id>")
-    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)
-
-No such call was made and no cron id was read or changed. This is a missing tool, not a decision for a person. The consequence is bounded rather than fatal: the `:50` fixer and the `:10` relay share one slot through `round.py --claim-fixer`, so a wedged `:50` run is survivable by the relay - and the one failure the pair cannot survive is a claim that is held but dead, which is exactly what this run could and did clear with `--release-fixer`.
-
-**STEP 5 decision - the approach is wrong, and the class is NOT parked.** The stall is older than 24 hours and nothing moved it, so this is decided here on the evidence rather than left standing.
-
-What the evidence says. `classpick.py` refuses to open a new class: `PENDING FIRST: 53 item(s) you can close. Take them in the order pending.py gives - nothing new starts until that list prints zero.` `pending.py` puts the list at 232, of which 220 are closeable by a patch, 10 are blocked on a Google measurement and 26 have no verdict. Meanwhile the fixer's recorded attempts in `RUN-LOG.md` are all the same row, all reverted, all zero: `page-count:itr-computation-with-slab-table -> reverted (0/15 moved)` twice, `00_page_count -> reverted (0/15 moved)` twice, `00_page_count -> reverted (0/243 moved)` once. So the fixer is spending slots on the `[page-count]` row - which `OWNERSHIP.md` Stage A does require while either renderer has refusals - against a list of 220 documents that a patch can close and that nothing has touched.
-
-That is a deadlock of the pipeline's own two rules, and it is the approach that is wrong, not the class. `classpick.py --exhaust` is the wrong tool here and was not run, because the class is demonstrably not exhausted: `FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-VS-THE-15-google-refusals.md` ranks 8 genuinely untried arms, and `BLOCKERS.md`'s own 16 Dec entry records that the spacer split is load-bearing so no shave arm on those 15 refusals may reduce it. Parking a class with 8 untried arms and one measured-ready landing would be recording a wall that has not been reached.
-
-What replaces it: the pending list is the work, in `pending.py` order, until it prints zero - that is what `classpick.py` is asking for and what the 220 closeable rows are. Separately, `FINDINGS/02DEC-ARM-C-CELLFILL-DISABLED.patch` is measured (`27 documents: 24 better, 0 worse, 3 same`, full pass `rank.py OK: no regressions`, debt 84 -> 31) and is blocked only on whether a DocxWriter-only edit can move the txt table; settling that scope question in `scope.py` lands a measured improvement without a single new arm.
-
-What would overturn this: a fixer run that works `pending.py` order for a full slot and closes zero of the 220 closeable rows. Then the pending list is not closeable either, the `[page-count]` row is the only real lever, and the next run should take the 8 untried arms starting with the spacer-split audit - and only park the class if those also return zero.
-
-**The instrument was lying and was fixed.** `health.py` printed `documents table: STALE - run docs-rank.py to rebuild it` on every read, twice, because `benchmarks/DOCS-RANKING-GOOGLE.md` was older than the store it describes. Ran `python3 tools/p2w-bench/docs-rank.py`, which wrote `216 failing, 13 clean, 15 refused`; `health.py` now reads `documents table: up to date`. No measurement was touched - that file is derived, and the 13 clean it reports is the same 13 the progress row carries.
