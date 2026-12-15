@@ -5583,3 +5583,89 @@ back.
 | date | what I was doing | the obstacle | unresolved |
 |---|---|---|---|
 | 2026-12-15 23:17 (relay, claimed 23:54) | Stage A `[page-count]`: built, compiled and measured a page-first scope for the pitch-in-line arm on 50 documents, then reverted it | **Stage A's only legal row cannot be written down.** `attempt.py` refuses every name for it. `--class 00_page_count` -> `PENDING FIRST - '00_page_count' is SKIPPED (54 row(s) still in the queue)`, even though the same file's `_unfrozen_pc` branch exists precisely to admit page-count rows while a refusal stands (its own comment: "while a refusal stands, every `page-count` row is admitted, frozen or not"), and `classpick.py` says `00_page_count` is the only class Stage A may take. `--class page-count:script-devanagari-heavy-08` (the `kind:who` key the guard's `_allowed` set builds) -> `refused: ... is not a class in benchmarks/DEFECT-CLASSES.md`, because `pending_row_ids()` does not list page-count rows: `pending.py` counts them as "7 blocked on a Google measurement (page_count_refused - no check to pass)". So the `_skipped` test fires before the page-count admission, and the per-document key is not in the class file. The run's attempt is therefore recorded in FINDINGS/PAGE-FIRST-IS-NOT-THE-SCOPE-AND-THE-FOLD-IS-15DEC-relay.md and not in ATTEMPTS.json. | **YES** - the fix is to make `attempt.py` admit a `page-count` row when `_count_refusals()` is non-zero, BEFORE the `_skipped` test (one condition, the same one `_unfrozen_pc` already computes), and to have `pending_row_ids()` include page-count rows from the gverify store rather than from `pending.py`. Not done this run: the slot's remaining time went to the measurement, and a change to the ledger's own admission rule wants the same before/after treatment as any other. What would overturn this: a run that records a Stage A attempt with a name from `pending.py --json` as it stands today. |
+
+## 16 Dec 00:06 IST (18:36Z) — watchdog: the ordering explanation is dead, and what stops google clean is two instruments on the only legal row
+
+**Is it moving? Yes.** health.py: measure-google done 244 of 244 at 2.2 h; matrix done 244 of 244 at
+2.5 h, and all 244 of those LIBREOFFICE results carry the engine in the tree; classify superseded at
+1.3 h; fix moving, 4 attempt(s) in 3 h at 1.4 h; txt moving, 233 clean and 11 failing at 2.2 h.
+round.py --phase: round 1 of 3, phase fix, 243 of 244 scored, 144 open classes. Nothing stopped, so
+STEP 3's zombie test and STEP 4 A/B had nothing to act on even with a cron tool.
+
+**The slot is free, and that is the truth this time — I did not release it and did not need to.** The
+:50 fixer claimed at 18:19:12Z, worked a corpus slice, wrote a finding and a blockers row, and freed
+the slot itself at 18:34:57Z (f6812b85c, `fixer_started` set to 0, 15 minutes, 0 attempts kept).
+status.py says IDLE and that is correct: round.py's claim() sets `age_min = 1e9` when `fixer_started`
+is 0 and deliberately does NOT consult `fixer_last_beat` there, so the 18:33:08Z beat cannot hold a
+released slot. One cosmetic fault worth naming: status.py prints "claim : 4 min old" beside the IDLE
+verdict, because that line reads the last beat while the verdict reads the claim. A reader who took the
+first line for a live claim would force-release a free slot and then find nothing to release. The
+:10 relay claims at 18:40Z, four minutes after this pass.
+
+**STEP 5 — the decision of the 21:01 pass is overturned by its own stated test, and I am replacing it.**
+That pass said: "What would overturn the decision: a pass that finds the store complete on the tree
+engine with google clean still 13 — then the ordering is fine and the class is the problem." That is
+what this pass finds. `gverify.py --report` now reads **244 of 244 on the engine in the tree
+(7cef7b3b4a2da27c) for Google and 244 of 244 for LibreOffice**, and google clean is still 13 with 222
+documents failing at least one check. A keep is no longer outrunning its evidence; the store is one
+engine and the answer is the same 13. So the ordering explanation is dead and must not be repeated by
+the next pass.
+
+**What actually stops it is not the engine and not the measurement — it is two instruments standing on
+the only legal row.** STAGE A admits nothing but `00_page_count` while a refusal stands (9 Google
+page-count refusals, LibreOffice 0), and both of these are recorded, fresh, and neither is fixed:
+
+- `attempt.py` refuses every name for that row. The 23:17 relay's row above proves it: `--class
+  00_page_count` returns "PENDING FIRST - '00_page_count' is SKIPPED", because the `_skipped` test
+  fires before the page-count admission that the same file's `_unfrozen_pc` branch already computes,
+  and the `kind:who` key it falls back to is not in the class file because `pending_row_ids()` does not
+  list page-count rows. So a Stage A attempt cannot be written to ATTEMPTS.json at all.
+- `regress.py --check` vetoes every arm that would clear a refusal, on the LibreOffice share@5 proxy,
+  while Google is the primary renderer (OWNERSHIP.md §4) and a Google refusal is what gates STAGE A.
+  The 13:19 row above measured seven arms that cleared Google refusals with zero page-count regressions
+  and were refused on the LO leg alone.
+
+**My decision: the approach is wrong in one respect, and this is what replaces it.** The pipeline is
+gating Stage A on the secondary renderer's pixel proxy and on a ledger that cannot admit the row it is
+meant to admit. In order: (1) `attempt.py` admits a `page-count` row when the refusal count is non-zero,
+before the `_skipped` test — the condition `_unfrozen_pc` already computes, no new rule; (2) the
+page-count arms already measured are landed scoped against `foldTopGapIntoMargin` (d90ccf870, "the
+page-first scope does not exist") and judged on Google's own check set first, LO share@5 second.
+Not a rewrite, not a new construct.
+
+**I did not land either change this run, and that is a decision, not a deferral.** The :10 relay claims
+this tree four minutes after this pass; an untested change to the ledger's own admission rule, committed
+into the tree a live fixer is about to claim, is exactly the blindness the six non-negotiables forbid —
+the relay said the same thing about this change and for the same reason. And `regress.py` is on the
+watchdog's forbidden list outright, so (2) is not mine to write at any time.
+
+**What would overturn this decision:** a run that records a Stage A attempt with a name from
+`pending.py --json` as it stands today — then the ledger is not the blocker and I was wrong about (1).
+Or an arm that clears a Google refusal without losing a document on LO share@5 — then the gate is not
+the blocker and I was wrong about (2). Either finding should be written here with the arm and the
+document list, and this section superseded rather than edited.
+
+**txt failing is flat at 11 and still flat by order, not by neglect.** Eleven rows at 11 now. STAGE A
+confines the fixer to `00_page_count` while either refusal count is above zero, and Google stands at 9
+refused, so no txt row is legal; `TXT_INDIC_CLUSTER_SPLIT` has 2 attempts, the last on 07 Dec, and
+parking it with `classpick.py --exhaust` would park a class the order forbids working. What would
+overturn this: refusals at zero with txt still at 11.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation, and STEP 3 and STEP 4 A/B cannot run. Nothing was recreated, no cron id changed, the table
+in HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls I would have made, in order,
+against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # :50 fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # :10 relay - the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I would not have deleted either fixer on this evidence: the slot was released cleanly by its own run
+fifteen minutes after it claimed, both crons are one owner through `round.py --claim-fixer`, and
+deleting one of the pair is what puts the silent-dead failure back.

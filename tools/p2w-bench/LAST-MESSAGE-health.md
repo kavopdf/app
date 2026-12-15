@@ -1,35 +1,56 @@
-# Watchdog — 15 Dec, 21:01 IST
+# P2W Watchdog - Run Report
 
-**The pipeline is moving. Nothing is stopped, nothing was paused, no cron was touched.**
+**16 Dec 2026 · 00:07 IST**
 
-## The five stages, from health.py
+> Nothing is stopped. The pipeline is moving, the fixer slot is free and correctly free, and the
+> thing that is flat is flat because two instruments stand on the only legal row.
 
-- measure-google — moving, 0 of 244, age 0.1 h
-- matrix — done, 244 of 244, age 2.1 h; 0 of 244 LibreOffice results carry the engine in the tree
-- classify — waiting, age 0.2 h
-- fix — moving, 2 attempt(s) in 3 h, age 0.0 h
-- txt — moving, 233 clean, 11 failing, age 1.3 h
+## Stages
 
-## The round, from round.py --phase
+| stage | state | progress | age |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 2.2 h |
+| matrix | done | 244 of 244 | 2.5 h |
+| classify | superseded |  | 1.3 h |
+| fix | moving | 4 attempt(s) in 3 h | 1.4 h |
+| txt | moving | 233 clean, 11 failing | 2.2 h |
 
-Round 1 of 3, phase fix.
+## Trend
 
-## Today's row against yesterday's, from progress.py
+| | 2026-12-14 | 2026-12-15 | |
+|:--|--:|--:|:--|
+| Google clean | 13 | **13** | no change |
+| Google measured | 229 | **235** | +6 |
+| .docx open | 158 | **157** | -1 |
+| .txt failing | 11 | **11** | no change |
 
-docx open 158 -> 157 (-1). txt failing 11 -> 11 (no change). google 229 -> 235 (+6). google clean 13 -> 13 (no change).
+## What this pass did
 
-## What moved, and what did not
+* Read health.py, health.py --stalled, progress.py, round.py --phase and gverify.py --report.
+* round.py --phase reads fix. Nothing is stopped, so the zombie test and the pause/resume repair had
+  nothing to act on; this watchdog also has no cron tool, so neither could run at all. That is written
+  plainly in BLOCKERS.md with the exact calls it would have made, against the cron ids in the brief.
+* Touched no cron, released no slot, paused nothing. The fixer slot was free and correctly free: the
+  run that held it freed it itself before this pass, so there was no dead run to clear.
 
-The fixer recorded an attempt one minute before this pass and it was kept, moving one document: that is the -1 in docx open, and the tip commit is that keep. So the slot is live, not wedged, and I did not release it — status.py says SILENT only because the run has been inside one step it did not announce.
+## The trend, against the previous row
 
-txt failing has now printed 11 on ten consecutive rows, and it is flat by order rather than by neglect: while either refusal count is above zero the only legal row is page-count, and the Google refusal count is above zero. I did not park it.
+.docx open moved by one and google measured moved by six, so work is landing. Google clean is flat at
+13 and .txt failing is flat at 11.
 
-## The number that matters is measured on an engine that no longer exists
+The flat Google clean is no longer an ordering artefact, and the last pass's own overturn test says so:
+gverify.py --report now reads the Google store and the LibreOffice store both complete on the engine in
+the tree, and clean is still 13. A keep is no longer outrunning its evidence. That decision is replaced
+in BLOCKERS.md, with what would overturn the replacement.
 
-google clean has printed 13 for seven consecutive rows while google measured climbed. The cause is in the store, not in the class. The Google store was complete on the previous engine minutes before this pass; the newest engine commit landed after it, so the engine-aware count is now 0 of 244 and every result in it is one engine old. progress.py counts files rather than engine-stamped results, so it keeps printing 235 and 13 — correctly, about an engine that has been replaced. I have not edited it.
+## What I decided
 
-That is the decision this pass records: the approach is wrong in one respect. A keep lands faster than the Google evidence that would confirm it, because the engine moves several times a day and a full Google pass takes hours. The replacement is a Google twin of the LibreOffice stale re-measure, so a construct's keep is checked through Google on the documents it touched before the next engine commit lands. Recorded in BLOCKERS.md with what would overturn it.
+The class is winnable and the measurement is honest. What stops the pipeline is two instruments standing
+on the only legal row: attempt.py will not admit a page-count row, so a Stage A attempt cannot be
+recorded at all; and regress.py vetoes every arm that would clear a refusal, on the secondary
+renderer's proxy, while Google is the primary renderer and a Google refusal is what gates the row.
 
-## Crons
-
-I have no cron tool. A paused or zombie cron cannot be moved by automation from here, and that is a missing tool, not a decision waiting for a person. No cron was recreated, so there is no new id to report, and the id table in HEALTH-BRIEF.md is unchanged. The exact calls I would have made are in BLOCKERS.md.
+I did not land either change. The relay claims this tree minutes after this pass, and an untested change
+to the ledger's own admission rule, committed into a tree a live fixer is about to claim, is the
+blindness the non-negotiables forbid. regress.py is on the watchdog's forbidden list outright. The two
+exact changes, in order, and what would prove me wrong about each are in BLOCKERS.md.
