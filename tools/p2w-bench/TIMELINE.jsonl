@@ -21318,3 +21318,12 @@
 {"t": 1797321220.0605295, "ist": "13:23:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797321223.2687368, "ist": "13:23:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797322266.5116959, "ist": "13:41:06", "ev": "beat", "d": "relay: refuted the auto-construct arm in Google, landing the claim-needs-a-beat fix"}
+{"t": 1797322387.8488243, "ist": "13:43:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797322389.6379774, "ist": "13:43:09", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797322389.6814003, "ist": "13:43:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797322392.8999689, "ist": "13:43:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797322400.6255882, "ist": "13:43:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797322412.0467515, "ist": "13:43:32", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797322412.0894768, "ist": "13:43:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797322415.3679366, "ist": "13:43:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797322418.5946753, "ist": "13:43:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
