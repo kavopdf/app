@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 11:56 → running IST · 6 min**
+**15 Dec 2026 · slot 11:56 → running IST · 11 min**
 
 
 ## Clean count
@@ -85,7 +85,7 @@
 
 | | |
 |:--|:--|
-| Measured | **23 min ago** |
+| Measured | **29 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -100,7 +100,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → running · 6 min |
+| Slot window | 11:56 → running · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 25 |
 | Silences over 2 min | 0 |

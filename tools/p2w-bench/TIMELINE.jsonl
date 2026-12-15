@@ -21171,3 +21171,9 @@
 {"t": 1797316512.7481256, "ist": "12:05:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797316512.7817948, "ist": "12:05:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797316515.6461089, "ist": "12:05:15", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797316667.676096, "ist": "12:07:47", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797316671.8118942, "ist": "12:07:51", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797316679.2042475, "ist": "12:07:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797316683.2568102, "ist": "12:08:03", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797316690.3523512, "ist": "12:08:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797316694.4553032, "ist": "12:08:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

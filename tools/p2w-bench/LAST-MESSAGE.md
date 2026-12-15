@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 11:56 → running IST · 5 min**
+**15 Dec 2026 · slot 11:56 → running IST · 11 min**
 
 
 ## Clean count
@@ -12,7 +12,6 @@
 | **1 check from clean** | **32** documents - one class fix finishes each outright |
 | 2 checks from clean | 42 documents |
 | 3 or more | 144 documents |
-
 
 ## Stage A, and the two numbers that decide it
 
@@ -51,8 +50,7 @@ engine, up from 0 of 244 when this run started. That was not my work - see the s
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
-
-## The slot this run inherited was dead, and the instrument is what killed it
+## The slot this run inherited was dead on the evidence, and the evidence was wrong
 
 The relay found the fixer slot claimed at 05:30:00Z, beating twice (05:37:33Z and 05:39:09Z,
 `corpus-slice: 1 of 1 converted`) and then silent. I watched the beacon every 55 s from 05:54Z:
@@ -60,18 +58,28 @@ The relay found the fixer slot claimed at 05:30:00Z, beating twice (05:37:33Z an
 `CLAIM_STALE_MIN = 45`. I released it at 06:26Z, wrote the reason into `BLOCKERS.md`, and claimed at
 11:56 IST.
 
-**The honest correction to that release: the run was not idle, it was unmeasurable.** Its commits
-show it measuring Google in batches at 05:59, 06:02, 06:06 and 06:10 - 244 documents in 40 minutes.
-`gverify.py` writes no beacon at all, so a run doing exactly the work the order asks for looks
-identical to a dead one for as long as the measurement lasts. The relay reaped a live run's slot on
-the rule, and the rule is the defect: **`gverify.py` must beat between batches.** I did not change
-it in this run, because a tool change needs its own measurement, and it is first in "what remains".
+**The run was not dead, and it was not silent either.** `TIMELINE.jsonl` records it beating at
+11:29:29, 11:33:06 and 11:36:29 IST - "gverify: 60 of 244 measured and committed", "120 of 244",
+"180 of 244" - and `round.py` refused every one of them with `heartbeat from a run that does not hold
+fixer`, because `owned_slot()` found no sandbox-local claim marker in `/tmp` to match the committed
+claim. Between 05:39 (beats landed on the beacon) and 05:59 (beats refused) the only thing that
+changed was that marker, which is what a pod restart does. So a run measuring 244 documents through
+Google had its beats thrown away, its beacon froze at 05:39, and the 45-minute window reaped it.
+
+That is the defect, and it is written up with the evidence table in
+`FINDINGS/A-RESTART-DISOWNS-THE-RUNS-OWN-CLAIM-AND-EVERY-BEAT-AFTER-IT-IS-DISCARDED-15DEC-agent.md`.
+The release itself was the right call on the evidence a relay could see; the evidence was the
+failure. My own first heartbeat this run was refused the same way, which is correct for a sandbox
+that has not claimed yet - and indistinguishable, from outside, from the case above.
 
 ## What remains, in order
 
-1. **`gverify.py` beats between batches.** 40 minutes of silence on a 45-minute stale window is what
-   got a working run reaped this morning. Prove the change by whether a run measuring Google is
-   still reaped.
+1. **A missing claim marker must not disown a live claim.** `OWN_CLAIM_DIR` defaults to `/tmp`,
+   which a pod restart wipes: after it, every beat from a run that does hold the claim is refused
+   and the run is reaped while it works. Land the two test cases named in the finding ("marker
+   deleted, claim live, beat must land" and "marker deleted, claim stale, beat must not land") and
+   the re-establish path. A beat per batch in `gverify.py` is still worth adding, and would not have
+   saved this run.
 2. The 5 LibreOffice refusals, as diagnosed below: `78_mixed` is a line placed below the text
    bottom (is the spilled line the footer, and is it written into the flow instead of the section
    footer?); the other four spill table rows and a restarted letterhead, and need their own arm.
@@ -127,7 +135,7 @@ it in this run, because a tool change needs its own measurement, and it is first
 
 | | |
 |:--|:--|
-| Measured | **23 min ago** |
+| Measured | **29 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -142,7 +150,7 @@ it in this run, because a tool change needs its own measurement, and it is first
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → running · 5 min |
+| Slot window | 11:56 → running · 11 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 25 |
 | Silences over 2 min | 0 |
@@ -175,5 +183,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
