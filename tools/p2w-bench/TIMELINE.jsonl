@@ -22344,3 +22344,11 @@
 {"t": 1797361960.0467598, "ist": "00:42:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797361963.4108775, "ist": "00:42:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797361966.7606664, "ist": "00:42:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797361976.3964963, "ist": "00:42:56", "ev": "attempt", "d": "page-count:300_prescription_rx -> lead"}
+{"t": 1797361976.4293714, "ist": "00:42:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797361976.4553401, "ist": "00:42:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797361979.9035366, "ist": "00:42:59", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797361979.9552147, "ist": "00:42:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797361979.9838016, "ist": "00:42:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797361983.2012296, "ist": "00:43:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797361986.5197988, "ist": "00:43:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
