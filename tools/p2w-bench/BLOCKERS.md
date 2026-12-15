@@ -5294,3 +5294,73 @@ last activity 20 min ago" on the claim stamp alone, so the stale decision was ta
 The :50 relay watched the beacon every 55 s from 05:54Z to 06:25Z rather than taking a live slot:
 15.3, 18.7, 23.3, 28.0, 32.7, 37.4, 42.1, 44.0, 45.9 min of silence. A live run would have beaten
 inside that window; this one did not.
+
+## 15 Dec 12:02 IST (06:32Z) - watchdog: moving, slot live, table rebuilt, no cron tool
+
+**The picture.** `health.py` at 06:32Z prints five rows: measure-google done 244 of 244 at 0.4 h,
+matrix done 244 of 244 at 1.4 h, classify moving at 1.3 h, fix moving with 6 attempt(s) in 3 h at
+0.0 h, txt moving 233 clean and 11 failing at 0.4 h. `health.py --stalled` prints "nothing is stopped"
+and exits 0. Nothing was stopped this pass, so nothing was moved.
+
+**The trend, and the signal in it.** `progress.py` appended nothing - the 15 Dec row already existed -
+and prints 2026-12-14 -> 2026-12-15: docx open 158 -> 158, txt failing 11 -> 11, google 229 -> 231,
+google clean 13 -> 13. **Both published columns are unchanged from the previous row, with 6 attempts
+recorded in the last 3 h beside them.** `docx open` has read 158 on the 13, 14 and 15 Dec rows and
+`txt failing` has read 11 on every row since 10 Dec. No past row was edited.
+
+**The fixer slot was not released, and should not be.** `ROUND.json` reads `fixer.agents: []` with
+`fixer_last_beat` at 06:30:09Z and `fixer_started` at 06:31:27Z - so the start stamp is newer than the
+beat, and the beat that is there belongs to the run before this claim. Both stamps sit well inside the
+45 min window `CLAIM_STALE_MIN["fixer"]` allows, `fixer_doing` reads "corpus-slice: 1 of 1 converted",
+and the 06:25Z relay entry above records a release and a re-claim. Releasing a fresh claim is the most
+expensive move this ledger records, so `round.py --release-fixer --force` was **not** run. `round.py
+--phase` reads `fix`, so `round.py --reopen` is not applicable and was not run either. Nothing was
+claimed by this pass: holding a slot it would not use is worse than leaving it.
+
+**Instrument: the documents table was stale and is rebuilt.** `health.py` printed "documents table:
+STALE - run docs-rank.py to rebuild it" and `docs-rank.py --check` agreed. `docs-rank.py` was run over
+the committed gverify results; it wrote 218 failing, 13 clean and 13 refused, and both `--check`
+("up to date") and `--verify` ("every line matches the store") now pass. Nothing was hand-edited. This
+table goes stale again as soon as gverify writes a result, which is why it reappears in the health
+output between passes; that is drift in the artefact, not a stopped stage.
+
+**Instrument, second finding: `round.py --phase` cannot carry the round numbers.** The watchdog prompt
+says `round.py --phase` owns "the round phase, rounds done, classes open", and `lastmessage.py --for
+health` reads exactly that command for its numbers. But `--phase` prints one word - `fix` this pass -
+while the block carrying `round 1 of 3`, `documents scored : 243 of 244` and `open classes : 145` is
+printed by `round.py --status`. So a report that quotes the rounds-done or classes-open figure is
+refused by the check, correctly, because the command the check reads does not print it. **`--phase` was
+not changed:** its own header says it exists as "just the phase, for a cron to compare", and every
+cron compares that string. The report quotes the phase only, and this mismatch is recorded here so the
+next pass does not re-derive it and does not try to widen `--phase`.
+
+**STEP 5 - the stall, and why this pass does not re-decide it.** `docx open` unchanged across three
+dated rows and `txt failing` unchanged across six is older than 24 hours, so it is the watchdog's
+question. It was decided earlier today on this ledger: the approach the trend indicts is the page-count
+shave family against the Google refusals - 82 reverted against 2 kept - because the height printed by
+`spacingTw()` is mutated afterwards by the auto rewrite, the `FOOTERGAP` shave, `foldTopGapIntoMargin()`
+and `footPart()`, and nothing re-measures the string actually written. The replacement recorded there
+is to re-measure the written string after those four mutations and then let the existing page-count
+lever act on a truthful number. **Nothing this pass measured overturns that, and no class was parked:
+`classpick.py --exhaust` was not run.** What would overturn it: an arm that moves `docx open` or
+`google clean` by at least 1 without costing a LibreOffice page, or a document whose printed height
+already matches its written bytes and still refuses.
+
+**This watchdog has no `cron` tool, so a paused or zombie cron cannot be moved by automation.** STEP 3
+and STEP 4 A/B could not run. `tool_search` over the connected tools returns no scheduler. The exact
+calls it would have made, with the ids read from HEALTH-BRIEF's table and not from memory:
+`cron(action="list")`; then for a stopped stage `cron(action="runs",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` to see whether the newest run is still listed `running` with
+`ended_at` null and a start older than an hour; a zombie would be `cron(action="delete",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="create", name=<same>, schedule=<same>,
+prompt=<same>)`, with the new id written back into HEALTH-BRIEF's table **and** into the watchdog
+prompt, because the id changes every time; a merely stale `next_fire_at` would be `cron(action="pause",
+cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` then `cron(action="resume", ...)` on the same id, once. That is
+a missing tool, not a decision waiting on a person. **Neither fixer cron was touched** - the :50 fixer
+(`01M7Y5WNJ9E0N78KRHX2TRJGQ6`) and its :10 relay (`01M7Y6DSBB2KBYAREFVMHYAB4D`) share one slot through
+`round.py --claim-fixer` and are the mechanism that survives a wedged :50 run, so deleting either of
+them would put the silent-dead failure back.
+
+**Files.** `benchmarks/PROGRESS.md` was not edited - the row existed. `benchmarks/DOCS-RANKING-GOOGLE.md`
+was regenerated by `docs-rank.py`. Nothing under `app/src/main/java/com/kavopdf/app/engine/` was
+touched, and no brief, verifier or progress script was edited.
