@@ -5282,3 +5282,15 @@ shave family live again.
 **Files.** `progress.py` appended the 15 Dec row and no past row was touched. `round.py --phase` reads
 `fix`, so `round.py --reopen` is not applicable and was not run. No file under
 `app/src/main/java/com/kavopdf/app/engine/` was touched, and no brief was edited.
+
+## 2026-12-15 06:25Z (11:55 IST) — relay released a dead fixer slot
+
+The fixer slot was claimed at 05:30:00Z and its beacon beat twice, at 05:37:33Z and 05:39:09Z
+(`corpus-slice: 1 of 1 converted`). Nothing after that: no beat, no commit, for 45.9 minutes at
+06:25:09Z, past `CLAIM_STALE_MIN["fixer"] = 45`. `round.py --claim-fixer` answered "fixer busy -
+last activity 20 min ago" on the claim stamp alone, so the stale decision was taken on the beacon
+(the field the claim path reads last), not on the start stamp.
+
+The :50 relay watched the beacon every 55 s from 05:54Z to 06:25Z rather than taking a live slot:
+15.3, 18.7, 23.3, 28.0, 32.7, 37.4, 42.1, 44.0, 45.9 min of silence. A live run would have beaten
+inside that window; this one did not.
