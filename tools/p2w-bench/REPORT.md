@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 13:23 → running IST · 1h 50m**
+**15 Dec 2026 · slot 13:23 → 15:14 IST · 1h 51m**
 
 
 ## Clean count
@@ -53,6 +53,8 @@
 
 ### The run before this one said
 
+>
+>
 > **Stage A, and the two numbers that decide it.** Google refused 13 and LibreOffice refused 5, both
 > read from `gverify.py --report` at the end of this run, both unchanged. Google is primary and the
 > LibreOffice number is quoted beside it, never alone. `gverify.py --matrix` reads LibreOffice 66 of 231
@@ -144,12 +146,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:23 → running · 1h 50m |
+| Slot window | 13:23 → 15:14 · 1h 51m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 212 |
+| Tool beats | 242 |
 | Longest silence | **21.1 min** — from 13:44:57, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **59 min of 101 = 59%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 6 |
+| Time with no tool call | **67 min of 111 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -157,13 +159,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `#` |
 | fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **1h 27m** | `###################` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 33m** | `###################` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **5 min** | `#` |
 
-The unattributed row is 20 distinct beat(s) that matched no phase. They said:
+The unattributed row is 21 distinct beat(s) that matched no phase. They said:
 
 - `fixer released (forced)`
 - `heartbeat from a run that does not hold fixer: gverify classify stage: regenerating the capability table`
