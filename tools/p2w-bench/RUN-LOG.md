@@ -198,3 +198,4 @@
 | 16 Dec 00:42 | fixer | attempt page-count:300_prescription_rx -> lead (0/? moved) |
 | 16 Dec 00:43 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
 | 16 Dec 00:43 | fixer | attempt page-count:script-devanagari-heavy-08 -> lead (0/? moved) |
+| 16 Dec 00:54 | fixer | slot claimed - fixer running |

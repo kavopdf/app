@@ -1,16 +1,13 @@
 {
- "agents": [
-  "00_pA-04",
-  "00_pB-03"
- ],
- "attempts": 3,
- "class": "page-count:script-devanagari-heavy-08",
- "docs_improved": 0,
- "ended": null,
+ "started_ts": 1797362667.559371,
+ "started": "00:54",
  "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "00:21",
- "started_ts": 1797360695.2934837
+ "needs_human": 0
 }
