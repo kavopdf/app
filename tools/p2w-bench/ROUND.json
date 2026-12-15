@@ -6,7 +6,22 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "00:04",
+        "claim": 1797358752.3405643,
+        "result": "landed: all three are 1/1/2 pages (source, LibreOffice, Google); the writer never declares the drawn pitch as a line box, Google charges w:before on top of its own face height; proposed pitch-in-line",
+        "role": "Explore",
+        "title": "page-count diagnosis on three Google refusals"
+      },
+      {
+        "at": "00:04",
+        "claim": 1797358752.3405643,
+        "result": "landed: unscoped arm 10 better / 19 same / 21 worse on share@5px with 2 new LO page refusals; the coupling is foldTopGapIntoMargin and the page-top gap, not per-line cost",
+        "role": "Explore",
+        "title": "pitch-in-line LibreOffice cost, 50 documents"
+      }
+    ],
     "agents_for_claim": 1797358752.3405643
   },
   "fixer_doing": "corpus-slice: 93 of 93 converted",
