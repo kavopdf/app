@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     217
-    not scored (page count)  14
-    engine                   1f222952ba07cfbe
+    failing at least one     218
+    not scored (page count)  13
+    engine                   877bcc93804498a0
 
 ## Distance to clean
 
@@ -18,7 +18,7 @@ A document with one check left is finished outright by one class fix. This is th
 |---:|---:|
 | 1 | 32 |
 | 2 | 42 |
-| 3 | 55 |
+| 3 | 56 |
 | 4 | 22 |
 | 5 | 23 |
 | 6 | 10 |
@@ -154,6 +154,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `hand-note-stamp-04` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `journal-2col-with-footnotes` | **3** | `18_displacement`, `23_line_pitch`, `37_super_subscript` |
 | `legal-pleading-us-02` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
+| `newspaper-2col-fullwidth-headline` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
 | `question-paper-marks-right-margin` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
 | `scan-form-clean-05` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `scan-form-shadow-06` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
@@ -284,7 +285,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `bus-timetable-station-left-times-right` |
 | `eq-matrix-05` |
 | `itr-computation-with-slab-table` |
-| `newspaper-2col-fullwidth-headline` |
 | `Prakashan_Print_Fidelity_Handbook` |
 | `price-list-2col-dense-right-aligned` |
 | `price-list-right-aligned-amounts` |
