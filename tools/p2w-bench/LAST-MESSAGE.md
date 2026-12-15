@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:54 → running IST · 20 min**
+**16 Dec 2026 · slot 00:54 → running IST · 30 min**
 
 
 ## Clean count
@@ -55,6 +55,8 @@
 >
 >
 >
+>
+>
 > A `w:before` shave is the only payer measured to move the Google page count on this class, and it
 > costs the ink.
 >
@@ -93,7 +95,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.5 h ago** |
+| Measured | **3.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -108,12 +110,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:54 → running · 20 min |
+| Slot window | 00:54 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 55 |
+| Tool beats | 57 |
 | Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 19 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **24 min of 30 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -121,9 +123,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| build - compiling the engine | **5 min** | `#######` |
-| fix - diagnose and change the engine | **10 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **5 min** | `####` |
+| fix - diagnose and change the engine | **10 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -151,18 +154,27 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 **STAGE A.** Google refused 9 of 244 and LibreOffice refused 0 of 244, read live off
 `gverify.py --report` on engine `7cef7b3b4a2da27c` with 244 of 244 measured on the engine in the
-tree. Google clean 13, LibreOffice clean 68 — the two numbers side by side, never the LibreOffice
-one alone. While either refusal count is above zero the only legal row is `[page-count]`, and that is
-the only row taken.
+tree — unchanged by everything below, because nothing landed. Google clean 13, LibreOffice clean 68,
+side by side and never the LibreOffice one alone. While either refusal count is above zero the only
+legal row is `[page-count]`, and that is the only row taken.
 
-**No engine change. No patch landed. One finding committed and pushed: `f3777adba`.** The change
-this run's evidence points at moves the page height of every document in the corpus; it needs 244
-conversions, a full-corpus `regress.py --check` and a Google render of every document it moves, and
-the slot had the diagnosis but not the measurement. An engine change nobody measured is what
-OWNERSHIP §4b forbids, so it is written down as a finding rather than half-landed.
+**One engine change was built, measured, and REVERTED — and that is the run's most useful result.**
+The writer's only term that charges a page for the height a renderer lays above what the model
+charges (`loAutoDeficitTw`) is gated on a floored fragment and on a face in `loFaceEm`'s six-face
+table, and eight of the nine refused documents name no face in it. `tools/p2w-bench/probe-face-em.py`
+(written this run) measured the faces on this pod and reproduced the four table entries it did not
+write (Liberation Sans 1.1500 against 1.1509, Liberation Serif and Times New Roman 1.1500 against
+1.1517, Noto Sans 1.3650 against 1.3636). The five it added — DejaVu Sans and Serif 1.1650, Arial
+1.1500, Courier New 1.1300, Noto Serif 1.3650 — were put in the table, the engine rebuilt, all 244
+documents converted, and the corpus compared. Eight of the nine refused documents came out
+byte-identical, so a face alone does not open the floored-fragment gate; one document that is **not**
+refused moved (`Prakashan_Print_Fidelity_Handbook`, one gap 1348 → 327). `regress.py --check`
+**REFUSED** it — `lo-leg: BLIND - no LibreOffice result carries the engine in the tree`, plus that
+document's `w:before-any 57 now, the mark has 56`. Reverted, rebuilt, corpus re-converted onto
+`7cef7b3b4a2da27c`. An engine change nobody measured is what OWNERSHIP §4b forbids, so it did not land.
 
-**Five Google renders of `300_prescription_rx` through Drive this run** (`gpage-local.py`, one unique
-upload name per arm, every export kept on disk):
+**Five Google renders of `300_prescription_rx` through Drive** (`gpage-local.py`, one unique upload
+name per arm, every export kept on disk):
 
 | arm | change | Google pages | `Dr. Meera Krishnan` y | source y |
 |---|---|---:|---:|---:|
@@ -178,35 +190,30 @@ against Google's +79.1 pt.
 Three things settled by a render rather than an argument. **The dose that clears the page is the
 drift, not a shave**: at 1580 tw every block is back on the coordinate the source drew it at
 (699.9 / 711.4 / 787.9 against 699.8 / 711.0 / 787.0), so the shave is a correction, not the
-displacement the previous run refused it for — that refusal is true of a dose larger than the drift
-and false at it. **The 43 anchored drawings are not the cause**: stripping every one moves the page
-3.7 pt and leaves 2 pages. **Google ignores `w:trHeight`'s `hRule` entirely**: `atLeast` → `exact` on
-nine rows renders identical to the control to 0.1 pt.
-
-And the defect that hides all of it: `loAutoDeficitTw()` — the writer's only term that charges a page
-for the height a renderer lays above what the model charges — is gated on a **floored fragment** and
-on a face in `loFaceEm`'s **six-face** table. Eight of the nine refused documents name no face in
-that table (Effra, DejaVuSans, Arial, CM10, Noto-Serif, NotoSerifDevanagari), so the arm returns
-before it computes a twip on every one of them. Meanwhile the model printed
-`writtenTw=16664 budgetTw=16836` — 8.6 pt of *slack* — on a page Google overflows by 79.1 pt.
+displacement the previous run refused the arm for — that refusal is true of a dose larger than the
+drift and false at it. **The 43 anchored drawings are not the cause**: stripping every one moves the
+page 3.7 pt and leaves 2 pages. **Google ignores `w:trHeight`'s `hRule` entirely**: `atLeast` →
+`exact` on nine rows renders identical to the control to 0.1 pt. And the model printed
+`writtenTw=16664 budgetTw=16836` — 8.6 pt of *slack* — on the page Google overflows by 79.1 pt.
 
 Rows closed: **0**. Attempts recorded: **3** — `page-count:300_prescription_rx` (9),
 `page-count:330_cad_drawing_sheet` (6), `page-count:eq-matrix-05` (7). Documents that became clean:
-**0**. Regressions: **0**, `regress.py --check` PASS on the full corpus.
+**0**. Regressions: **0**, `regress.py --check` PASS on the full corpus, twice — once for the finding
+and once after the engine was reverted.
 
-**What remains, and the next attempt it names.** Google refused 9, LibreOffice refused 0, so STAGE A
-is not cleared and no new class may be taken. `330_cad_drawing_sheet`,
-`price-list-right-aligned-amounts` and `script-devanagari-heavy-08` are the same shape as
-`300_prescription_rx` with an unmeasured face; `itr-computation-with-slab-table` is Arial with `auto=5`
-and no under-declared box in the element audit; `eq-matrix-05` carries `auto=0` and a different
-mechanism; `041122`, the Fillable form and `Prakashan` are 12 pages against 9/9/10 and each loses one
-surplus sheet under a shave and plateaus. The next attempt is: **measure DejaVuSans, Arial, Courier
-New, Noto-Serif and NotoSerifDevanagari on this pod, add them to `loFaceEm`, and lift the
-floored-fragment gate to every auto line whose charge exceeds its `w:line`** — then convert 244,
-`regress.py --check`, and render in Google every document it moves.
+**What remains.** Google refused 9, LibreOffice refused 0, so STAGE A is not cleared and no new
+class may be taken. `330_cad_drawing_sheet`, `price-list-right-aligned-amounts` and
+`script-devanagari-heavy-08` are the same shape as `300_prescription_rx` with an unmeasured face;
+`itr-computation-with-slab-table` is Arial with `auto=5` and no under-declared box in the element
+audit; `eq-matrix-05` carries `auto=0` and a different mechanism; `041122`, the Fillable form and
+`Prakashan` are 12 pages against 9/9/10 and each loses one surplus sheet under a shave and plateaus.
+The next attempt is: **lift the floored-fragment gate to every auto line whose charge exceeds its
+`w:line`, with the faces now measured** — then convert 244, re-measure the LibreOffice leg (244
+documents, about 20 minutes, which is the step this run could not pay for), and render in Google
+every document it moves.
 
 **Also found, not fixed.** `round.py --heartbeat` prints "no fixer claim held by this sandbox - beacon
 written, slot untouched" while `round.py --claim-fixer` correctly reports the slot busy with this
 run's own claim, last activity 0 min ago. The beacon is written, the slot is held, and the tool says
 otherwise — the same shape as `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
-and it is why this header reads 20 min for a run that claimed at 00:54 and reported at 01:55.
+and it is why this header reads 30 min for a run that claimed at 00:54 and reported at 02:30.

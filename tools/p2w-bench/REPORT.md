@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:54 → running IST · 20 min**
+**16 Dec 2026 · slot 00:54 → running IST · 30 min**
 
 
 ## Clean count
@@ -58,6 +58,8 @@
 >
 >
 >
+>
+>
 > A `w:before` shave is the only payer measured to move the Google page count on this class, and it
 > costs the ink.
 >
@@ -96,7 +98,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.5 h ago** |
+| Measured | **3.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -111,12 +113,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:54 → running · 20 min |
+| Slot window | 00:54 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 55 |
+| Tool beats | 57 |
 | Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **14 min of 19 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **24 min of 30 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -124,9 +126,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
-| build - compiling the engine | **5 min** | `#######` |
-| fix - diagnose and change the engine | **10 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **5 min** | `####` |
+| fix - diagnose and change the engine | **10 min** | `########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
