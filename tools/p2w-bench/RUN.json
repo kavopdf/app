@@ -1,25 +1,13 @@
 {
- "agents": [
-  "00_pA-03"
- ],
- "attempts": 4,
- "class": "00_page_count",
- "counted": [
-  [
-   "00_page_count",
-   1
-  ],
-  [
-   "00_page_count",
-   2
-  ]
- ],
- "docs_improved": 3,
- "ended": null,
+ "started_ts": 1797353548.3999605,
+ "started": "22:22",
  "ended_ts": null,
- "kept": 2,
- "needs_human": 0,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "20:20",
- "started_ts": 1797346248.8965144
+ "needs_human": 0
 }
