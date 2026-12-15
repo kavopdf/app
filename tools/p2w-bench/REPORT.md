@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 02:51
+# Fixer report - 2026-12-16 03:53
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 02:51 → 03:43 IST · 52 min**
+**16 Dec 2026 · slot 03:53 → running IST · 45 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (203 h ago) vs the gate is answering with a snapshot older than two days; subagents: 4 deployed vs no FINDINGS filename carries 38K7XJGHBR9WHRX7, 3088ZHPFEE91JV87 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 6.9 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (204 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,47 +36,25 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 03:16 | **reverted** | 0/None | row-height hRule=exact on the ordinary table path (the trPr written after the cells are built), four builds. BLANKET: CLIPS content in LibreOffice on 4 of the 9 Google refusals - eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404 - while every page count  |
+| 04:26 | **reverted** | None/None |  |
+| 04:26 | **reverted** | 0/None | auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byt |
+| 04:38 | **lead** | 0/None | bisection through Google Drive: the spill is one trailing note placed by w:spacing w:before=1898; raising the whole body 200 tw (10 pt) takes it 2 pages -> 1, 0 tw reproduces the store's 2. itr needs |
 
 ## Why nothing moved, in this run's own words
 
-> The arm this run took is the one the repository named as next, twice, and it is now closed.
->
-> `w:trHeight hRule="exact"` on the ordinary table row path. The 12 Dec finding called it "the only one
-> left that can clear a Google refusal without moving a LibreOffice baseline", and it is right about the
-> LibreOffice leg: narrowed to four row guards, all nine of the Google-refused documents render in
-> LibreOffice with the same page count and the same characters, and every one of their .docx changed.
->
-> Google refuses all nine anyway and makes three of them worse - 041122 12 -> 14, Fillable 12 -> 14,
-> Prakashan 12 -> 19. The reason is not tuning. A `cantSplit` row that cannot fit its content inside the
-> declared height is not clipped by Google, it is moved whole to the next page. `atLeast` let the row grow
-> and kept the page; `exact` forbids the growth and the row is pushed. LibreOffice never needs the growth
-> because its cell paragraphs are all `exact`, so its page count does not move - which is why this arm
-> looks clean on the renderer the user does not open and is broken on the one they do.
->
-> And the declaration itself is quantised in Google: it lays a declared height at
-> `(round(pt/0.75)+1)*0.75`, always the bucket above the declaration. So no declaration reproduces a drawn
-> pitch that is not a multiple of 0.75 pt. `atLeast` drifts Google, `exact` pushes Google, the rung costs
-> LibreOffice half a point a row. There is no third value of `w:hRule`, and the family is closed rather
-> than parked.
->
-> Before that, the blanket form of the same construct was measured and it clips: page counts do not move in
-> LibreOffice, so a page-count-only check would have passed it, and four of the nine lose characters -
-> eq-matrix-05 695 -> 642, Fillable 51615 -> 51568, 041122 51501 -> 51486, Prakashan 23426 -> 23404. That
-> is the check this run added to its own instrument before it trusted anything: character counts off the
-> LibreOffice render, not page counts.
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **6.0 h ago** |
+| Measured | **6.9 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -85,21 +63,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageGoogle-only growth audit-01` | per-element growth of the nine Google-only refusals, | 03:43 | - | - |
-| `pagedo-not-rebuild register-01` | register of 20 page-count arms already built and ref | 03:43 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 02:51 → 03:43 · 52 min |
+| Slot window | 03:53 → running · 45 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 51 |
-| Longest silence | **26.5 min** — from 03:16:24, after `row-exact arm refuted on both renderers; writing the finding and the r` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **42 min of 52 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 34 |
+| Longest silence | **32.5 min** — from 03:53:53, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **41 min of 45 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -107,10 +82,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| build - compiling the engine | **10 min** | `#####` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `##############` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **9 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `################` |
+| record - attempt, handoff, class rows | **2 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
