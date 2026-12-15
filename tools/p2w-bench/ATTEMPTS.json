@@ -2123,7 +2123,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 16,
+  "attempts": 18,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2324,10 +2324,20 @@
     "at": "2026-12-16 05:14",
     "outcome": "reverted",
     "reason": "Google-debt gap clamp (fitPage googleGapClamp): room = budget - flow - live googleExtraTw, applied only when the gap crosses the sheet in Google's model. Built, 244 converted on engine 11b3815140a8515"
+   },
+   {
+    "at": "2026-12-16 05:25",
+    "outcome": "reverted",
+    "reason": "SECOND ANGLE (row held open for the page-count class): TOP-MARGIN BISECTION of the 8 assets already in release probe-top-16dec-relay, measured through gpage.py this run (Drive, unique name per arm, Dr"
+   },
+   {
+    "at": "2026-12-16 05:25",
+    "outcome": "reverted",
+    "reason": "THIRD ANGLE (same row): ADVERSARIAL RE-MEASUREMENT of the reverted googleGapClamp arm by a second agent in its own copy - engine rebuilt, all 244 converted, CLAMPFIRE census taken: 648 clamp fires, ev"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-15T23:44Z",
+  "last_attempt": "2026-12-15T23:55Z",
   "last_engine": "88337c44c",
   "outcomes": [
    "reverted",
