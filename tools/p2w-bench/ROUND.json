@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797315989.4345505
   },
-  "fixer_doing": "relay: claimed a dead slot, reading the live numbers",
-  "fixer_doing_since": 1797315997.9715617,
+  "fixer_doing": "corpus-slice: 1 of 1 converted",
+  "fixer_doing_since": 1797316076.1125495,
   "fixer_engine_at_claim": "140c368bd",
-  "fixer_last_beat": 1797315997.971562,
+  "fixer_last_beat": 1797316076.1125503,
   "fixer_started": 1797315989.4345505,
   "history": [
     {
