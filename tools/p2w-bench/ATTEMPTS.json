@@ -1,8 +1,36 @@
 {
  "00_page_count": {
-  "attempts": 70,
+  "attempts": 72,
   "first_seen": null,
   "history": [
+   {
+    "at": "2026-12-15 18:06",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "LO-faithful page test, form 2 (reserve capped at the debt)"
+    },
+    "completed": 244,
+    "moved": 2,
+    "outcome": "reverted",
+    "total": 5,
+    "reason": "LO-faithful page test, SECOND form: reserve capped at min(400, debt). Built, 244 converted, 243/243 pixel measured. Cleared the same two refusals, but regress.py --check REFUSED on google_safe: bank-statement-horizontal-rules-only w:before-any 56 -> 57 (a page-top w:before, which Google drops, appeared because the pagination moved) and two documents were still shaved for nothing - bank-statement-horizontal-rules-only (Arial 6.5, 19 floored fragments) and 350_question_paper (DejaVuSans 8, 18), 76-77 pt each, both already at their source page count. What it proved: the over-charge is the UNMEASURED FACE, not the reserve. Narrowed to form 3 (measured faces only), which landed as ac47574e2."
+   },
+   {
+    "at": "2026-12-15 17:42",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "LO-faithful page test, form 1 (reserve always 400)"
+    },
+    "completed": 244,
+    "moved": 0,
+    "outcome": "reverted",
+    "total": 5,
+    "reason": "LO-faithful page test, FIRST form: the reserve was a flat 400 tw on every page that fired. Built, 244 converted, full-corpus pixel measured (243/243) and gated. regress.py --check REFUSED with three deepenings, and two of them gained NO page count: admission-form-labels-left-boxes-right 20.96 -> 27.59 (deficit 191 tw, slack 209 tw - the page was never over the paper) and legal-pleading-us-01 44.10 -> 49.40 (57 tw over the paper, 457 tw shaved because 400 of them were reserve). The third, 78_mixed 68.11 -> 74.01, did clear its page count 2 -> 1. What it proved: a reserve larger than the debt it protects is not a reserve, it is a shave of white space the page was entitled to. Narrowed to form 2."
+   },
    {
     "at": "2026-12-15 13:20",
     "changed": {
