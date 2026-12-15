@@ -1,433 +1,430 @@
 {
- "checks": {
-  "01_page_count": {
-   "ok": true,
-   "render": 1,
-   "source": 1
+  "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
+  "render": "/scratch/tmp/lo-one-nbz6c8b8/invoice-line-items-qty-rate-amount.pdf",
+  "passed": 46,
+  "total": 47,
+  "failed": [
+    "18_displacement"
+  ],
+  "engine": "514ec5c664d0e998",
+  "ok": false,
+  "checks": {
+    "01_page_count": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "04_chars_missing": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "05_chars_extra": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "08_image_count": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "10_font_sizes": {
+      "source": 7,
+      "render": 7,
+      "ok": true
+    },
+    "13_text_colours": {
+      "source": 4,
+      "render": 4,
+      "ok": true
+    },
+    "14_filled_shapes": {
+      "source": 576,
+      "render": 1761,
+      "ok": true
+    },
+    "17_matched_runs": {
+      "source": 87,
+      "render": 87,
+      "ok": true
+    },
+    "18_displacement": {
+      "source": 0,
+      "render": 1,
+      "ok": false,
+      "detail": {
+        "med_dy": -2.2,
+        "worst_dy": 5.0,
+        "med_dx": 0.5,
+        "bad_pages": [
+          0
+        ],
+        "runs_matched": 87,
+        "pages": [
+          {
+            "page": 1,
+            "runs": 87,
+            "n_out": 22,
+            "budget": 5,
+            "every_run_out": false,
+            "worst_pt": 5.01,
+            "worst_over_tolerance": 2.04
+          }
+        ],
+        "n_out": 22,
+        "out_runs": [
+          {
+            "abs_pt": 5.01,
+            "dy": -5.01,
+            "size": 7.2,
+            "text": "Terms: 30 days. Interest at 18% p.a. on "
+          },
+          {
+            "abs_pt": 5.01,
+            "dy": -5.01,
+            "size": 7.0,
+            "text": "Authorised signatory"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": -4.71,
+            "size": 7.2,
+            "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
+          },
+          {
+            "abs_pt": 4.51,
+            "dy": -4.51,
+            "size": 7.2,
+            "text": "Bank: HDFC Bank, Bhosari branch"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.0,
+            "text": "Bank details"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.4,
+            "text": "For Deccan Precision Works LLP"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 9.0,
+            "text": "Sunrise Industrial Fasteners Pvt. Ltd."
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.6,
+            "text": "GSTIN 06AASCS7788L1ZB  \u00b7  State: Haryana"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.4,
+            "text": "Due date"
+          },
+          {
+            "abs_pt": 4.21,
+            "dy": -4.21,
+            "size": 7.4,
+            "text": "13 November 2026"
+          },
+          {
+            "abs_pt": 4.11,
+            "dy": -4.11,
+            "size": 7.6,
+            "text": "Unit 7, Sector 14, Industrial Estate, Gu"
+          },
+          {
+            "abs_pt": 3.91,
+            "dy": -3.91,
+            "size": 7.8,
+            "text": "Amount in words: Rupees Four Lakh Fifty "
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 6.8,
+            "text": "Billed to"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.4,
+            "text": "Invoice no."
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.4,
+            "text": "DPW/26-27/0418"
+          },
+          {
+            "abs_pt": 3.81,
+            "dy": -3.81,
+            "size": 7.0,
+            "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": -3.21,
+            "size": 7.4,
+            "text": "Invoice date"
+          },
+          {
+            "abs_pt": 3.21,
+            "dy": -3.21,
+            "size": 7.4,
+            "text": "14 October 2026"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.4,
+            "text": "Delivery challan"
+          },
+          {
+            "abs_pt": 3.11,
+            "dy": -3.11,
+            "size": 7.4,
+            "text": "DC/26-27/1102"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Plot 22, MIDC Bhosari, Pune 411026  \u00b7  G"
+          },
+          {
+            "abs_pt": 2.71,
+            "dy": -2.71,
+            "size": 7.0,
+            "text": "Original for recipient"
+          }
+        ]
+      }
+    },
+    "23_line_pitch": {
+      "source": 18.4,
+      "render": 18.4,
+      "ok": true
+    },
+    "25_invisible_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "26_text_overlap": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "27_text_off_page": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "28_clipped_at_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "31_pages_lost_their_text": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "32_stroke_lines": {
+      "source": 4,
+      "render": 0,
+      "ok": true
+    },
+    "34a_span_size_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34b_span_colour_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "34c_span_weight_match": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "35_rotation": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "36_underline_rules": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "37_super_subscript": {
+      "source": [
+        0,
+        0
+      ],
+      "render": 0,
+      "ok": true
+    },
+    "38_list_markers": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "39_image_position": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "40_link_targets": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "42_justification_edges": {
+      "source": 0,
+      "render": 3,
+      "ok": true
+    },
+    "43_within_10pt_x": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "44_header_footer": {
+      "source": 7,
+      "render": 7,
+      "ok": true
+    },
+    "45_char_accuracy": {
+      "source": 100,
+      "render": 100,
+      "ok": true
+    },
+    "46_text_crossing_rule": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "47_margins": {
+      "source": 0.5,
+      "render": 0,
+      "ok": true
+    },
+    "48_image_area": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "49_page_size": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "50_annotation_text": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "51_field_values": {
+      "source": 0,
+      "render": 0,
+      "ok": true,
+      "detail": {
+        "state": "none",
+        "widgets": 0,
+        "empty": 0,
+        "unreadable": 0
+      }
+    },
+    "52_outline": {
+      "source": 0,
+      "render": 2,
+      "ok": true,
+      "detail": "source has no outline; render adds 2 entries (not scored)"
+    },
+    "53_embedded_faces": {
+      "source": 1,
+      "render": 1,
+      "ok": true
+    },
+    "54_image_dpi": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "55_orientation_mix": {
+      "source": [
+        0,
+        1
+      ],
+      "render": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    "59_shape_anchor": {
+      "source": 61,
+      "render": 61,
+      "ok": true
+    },
+    "60_text_column_right_edge": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "61_blank_not_filled": {
+      "source": 0,
+      "render": 0,
+      "ok": true
+    },
+    "62_table_columns": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "63_table_rows": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "64_table_span_across": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "65_table_span_down": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    },
+    "66_table_cell_width": {
+      "source": 1,
+      "render": 0,
+      "ok": true
+    }
   },
-  "04_chars_missing": {
-   "ok": true,
-   "render": 0,
-   "source": 0
+  "detail": {
+    "47_margins": {
+      "worst_median_pt": 0.5,
+      "worst_unregistered": 0,
+      "margin_bad": [],
+      "indent_bad": []
+    }
   },
-  "05_chars_extra": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "08_image_count": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "10_font_sizes": {
-   "ok": true,
-   "render": 7,
-   "source": 7
-  },
-  "13_text_colours": {
-   "ok": true,
-   "render": 4,
-   "source": 4
-  },
-  "14_filled_shapes": {
-   "ok": true,
-   "render": 1761,
-   "source": 576
-  },
-  "17_matched_runs": {
-   "ok": true,
-   "render": 87,
-   "source": 87
-  },
-  "18_displacement": {
-   "detail": {
-    "bad_pages": [
-     0
-    ],
-    "med_dx": 0.5,
-    "med_dy": -2.2,
-    "n_out": 22,
-    "out_runs": [
-     {
-      "abs_pt": 5.01,
-      "dy": -5.01,
-      "size": 7.2,
-      "text": "Terms: 30 days. Interest at 18% p.a. on "
-     },
-     {
-      "abs_pt": 5.01,
-      "dy": -5.01,
-      "size": 7.0,
-      "text": "Authorised signatory"
-     },
-     {
-      "abs_pt": 4.71,
-      "dy": -4.71,
-      "size": 7.2,
-      "text": "A/c no.: 50200041234567  \u00b7  IFSC: HDFC00"
-     },
-     {
-      "abs_pt": 4.51,
-      "dy": -4.51,
-      "size": 7.2,
-      "text": "Bank: HDFC Bank, Bhosari branch"
-     },
-     {
-      "abs_pt": 4.21,
-      "dy": -4.21,
-      "size": 7.0,
-      "text": "Bank details"
-     },
-     {
-      "abs_pt": 4.21,
-      "dy": -4.21,
-      "size": 7.4,
-      "text": "For Deccan Precision Works LLP"
-     },
-     {
-      "abs_pt": 4.21,
-      "dy": -4.21,
-      "size": 9.0,
-      "text": "Sunrise Industrial Fasteners Pvt. Ltd."
-     },
-     {
-      "abs_pt": 4.21,
-      "dy": -4.21,
-      "size": 7.6,
-      "text": "GSTIN 06AASCS7788L1ZB  \u00b7  State: Haryana"
-     },
-     {
-      "abs_pt": 4.21,
-      "dy": -4.21,
-      "size": 7.4,
-      "text": "Due date"
-     },
-     {
-      "abs_pt": 4.21,
-      "dy": -4.21,
-      "size": 7.4,
-      "text": "13 November 2026"
-     },
-     {
-      "abs_pt": 4.11,
-      "dy": -4.11,
-      "size": 7.6,
-      "text": "Unit 7, Sector 14, Industrial Estate, Gu"
-     },
-     {
-      "abs_pt": 3.91,
-      "dy": -3.91,
-      "size": 7.8,
-      "text": "Amount in words: Rupees Four Lakh Fifty "
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 6.8,
-      "text": "Billed to"
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 7.4,
-      "text": "Invoice no."
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 7.4,
-      "text": "DPW/26-27/0418"
-     },
-     {
-      "abs_pt": 3.81,
-      "dy": -3.81,
-      "size": 7.0,
-      "text": "HSN/SAC summary: 7318 \u2014 3,88,462.50  \u00b7  "
-     },
-     {
-      "abs_pt": 3.21,
-      "dy": -3.21,
-      "size": 7.4,
-      "text": "Invoice date"
-     },
-     {
-      "abs_pt": 3.21,
-      "dy": -3.21,
-      "size": 7.4,
-      "text": "14 October 2026"
-     },
-     {
-      "abs_pt": 3.11,
-      "dy": -3.11,
-      "size": 7.4,
-      "text": "Delivery challan"
-     },
-     {
-      "abs_pt": 3.11,
-      "dy": -3.11,
-      "size": 7.4,
-      "text": "DC/26-27/1102"
-     },
-     {
-      "abs_pt": 2.71,
-      "dy": -2.71,
-      "size": 7.0,
-      "text": "Plot 22, MIDC Bhosari, Pune 411026  \u00b7  G"
-     },
-     {
-      "abs_pt": 2.71,
-      "dy": -2.71,
-      "size": 7.0,
-      "text": "Original for recipient"
-     }
-    ],
-    "pages": [
-     {
-      "budget": 5,
-      "every_run_out": false,
-      "n_out": 22,
-      "page": 1,
-      "runs": 87,
-      "worst_over_tolerance": 2.04,
-      "worst_pt": 5.01
-     }
-    ],
-    "runs_matched": 87,
-    "worst_dy": 5.0
-   },
-   "ok": false,
-   "render": 1,
-   "source": 0
-  },
-  "23_line_pitch": {
-   "ok": true,
-   "render": 18.4,
-   "source": 18.4
-  },
-  "25_invisible_text": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "26_text_overlap": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "27_text_off_page": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "28_clipped_at_edge": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "31_pages_lost_their_text": {
-   "ok": true,
-   "render": 0,
-   "source": 1
-  },
-  "32_stroke_lines": {
-   "ok": true,
-   "render": 0,
-   "source": 4
-  },
-  "34a_span_size_match": {
-   "ok": true,
-   "render": 100,
-   "source": 100
-  },
-  "34b_span_colour_match": {
-   "ok": true,
-   "render": 100,
-   "source": 100
-  },
-  "34c_span_weight_match": {
-   "ok": true,
-   "render": 100,
-   "source": 100
-  },
-  "35_rotation": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "36_underline_rules": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "37_super_subscript": {
-   "ok": true,
-   "render": 0,
-   "source": [
-    0,
-    0
-   ]
-  },
-  "38_list_markers": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "39_image_position": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "40_link_targets": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "42_justification_edges": {
-   "ok": true,
-   "render": 3,
-   "source": 0
-  },
-  "43_within_10pt_x": {
-   "ok": true,
-   "render": 100,
-   "source": 100
-  },
-  "44_header_footer": {
-   "ok": true,
-   "render": 7,
-   "source": 7
-  },
-  "45_char_accuracy": {
-   "ok": true,
-   "render": 100,
-   "source": 100
-  },
-  "46_text_crossing_rule": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "47_margins": {
-   "ok": true,
-   "render": 0,
-   "source": 0.5
-  },
-  "48_image_area": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "49_page_size": {
-   "ok": true,
-   "render": 1,
-   "source": 1
-  },
-  "50_annotation_text": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "51_field_values": {
-   "detail": {
-    "empty": 0,
-    "state": "none",
-    "unreadable": 0,
-    "widgets": 0
-   },
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "52_outline": {
-   "detail": "source has no outline; render adds 2 entries (not scored)",
-   "ok": true,
-   "render": 2,
-   "source": 0
-  },
-  "53_embedded_faces": {
-   "ok": true,
-   "render": 1,
-   "source": 1
-  },
-  "54_image_dpi": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "55_orientation_mix": {
-   "ok": true,
-   "render": [
-    0,
-    1
-   ],
-   "source": [
-    0,
-    1
-   ]
-  },
-  "59_shape_anchor": {
-   "ok": true,
-   "render": 61,
-   "source": 61
-  },
-  "60_text_column_right_edge": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "61_blank_not_filled": {
-   "ok": true,
-   "render": 0,
-   "source": 0
-  },
-  "62_table_columns": {
-   "ok": true,
-   "render": 0,
-   "source": 1
-  },
-  "63_table_rows": {
-   "ok": true,
-   "render": 0,
-   "source": 1
-  },
-  "64_table_span_across": {
-   "ok": true,
-   "render": 0,
-   "source": 1
-  },
-  "65_table_span_down": {
-   "ok": true,
-   "render": 0,
-   "source": 1
-  },
-  "66_table_cell_width": {
-   "ok": true,
-   "render": 0,
-   "source": 1
-  }
- },
- "detail": {
-  "47_margins": {
-   "indent_bad": [],
-   "margin_bad": [],
-   "worst_median_pt": 0.5,
-   "worst_unregistered": 0
-  }
- },
- "document": "invoice-line-items-qty-rate-amount",
- "engine": "877bcc93804498a0",
- "failed": [
-  "18_displacement"
- ],
- "ok": false,
- "passed": 46,
- "render": "/scratch/tmp/lo-one-nt9sp1du/invoice-line-items-qty-rate-amount.pdf",
- "render_file": "/scratch/tmp/lo-one-nt9sp1du/invoice-line-items-qty-rate-amount.pdf",
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "source": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
- "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
- "total": 47
+  "document": "invoice-line-items-qty-rate-amount",
+  "source_file": "/scratch/work/p2w/corpus/invoice-line-items-qty-rate-amount.pdf",
+  "render_file": "/scratch/tmp/lo-one-nbz6c8b8/invoice-line-items-qty-rate-amount.pdf"
 }

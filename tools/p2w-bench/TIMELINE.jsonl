@@ -21074,3 +21074,5 @@
 {"t": 1797309390.6278288, "ist": "10:06:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797309393.7948327, "ist": "10:06:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797309842.062949, "ist": "10:14:02", "ev": "beat", "d": "measured auto arm on LO: clears 0, worsens 2; building the exact-advance variant"}
+{"t": 1797311239.034727, "ist": "10:37:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797311246.8451586, "ist": "10:37:26", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -261,8 +261,25 @@ public final class DocxWriter {
             Float.parseFloat(System.getProperty("p2w.autoEm", "1.15"));
     /** Paragraphs whose auto remainder had to be floored at zero: leading tighter than 1.15 em. */
     private static int autoFloorHits = 0;
-    private static boolean autoFlowLines() { return LINE_MODE != 0; }
-    private static boolean autoCellBoxes() { return LINE_MODE == 2; }
+    /**
+     * Pages in the SOURCE pdf this write is laying out, or -1 before the first page is seen.
+     *
+     * <p>Needed because the auto construct is only safe on a ONE-SHEET source. Measured 15 Dec on
+     * the 13 Google page-count refusals, this engine, both renderers: scoped to nothing it cleared
+     * 7 of the 13 (300_prescription_rx 2 -> 1, 363_warranty_card 2 -> 1, 59_landscape 3 -> 2,
+     * bus-timetable 2 -> 1, price-list-2col 2 -> 1, price-list-right 2 -> 1,
+     * script-devanagari-heavy-08 2 -> 1) and made THREE worse - 041122 12 -> 13, Fillable
+     * 12 -> 13, Prakashan 13 -> 19 - and all three are the multi-sheet sources (9, 9 and 10
+     * sheets). That is the same split the 12 Dec sweep recorded, so it is the source's sheet count
+     * and not the document that decides it: a one-sheet source has no break to displace.
+     */
+    private static int docSourcePages = -1;
+    private static boolean autoScopeOk() {
+        if (!"single".equals(System.getProperty("p2w.autoScope"))) return true;
+        return docSourcePages == 1;
+    }
+    private static boolean autoFlowLines() { return LINE_MODE != 0 && autoScopeOk(); }
+    private static boolean autoCellBoxes() { return LINE_MODE == 2 && autoScopeOk(); }
 
     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
     private static String spacing(int beforeTw, int lineTw, float size, boolean auto, boolean pageFirst) {
@@ -290,6 +307,17 @@ public final class DocxWriter {
                     + "\" w:lineRule=\"exact\"/>";
         }
         int boxTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
+        // THE BOX TAKEN OUT OF w:before MUST BE THE ADVANCE THE READER PUTS BACK.
+        //
+        // The auto construct moves one line box out of w:before and writes w:line="240" with
+        // lineRule="auto", so a reader that honours auto advances by w:before + 240/20 pt. For the
+        // construct to leave that advance UNCHANGED - which is the only reason it may be written
+        // on a document at all - the box removed from w:before has to be 240 twips, not a guess at
+        // the face's line height. AUTO_LINE_EM * size equals 240 only near 10.4 pt text: measured
+        // on the 13 Google page-count refusals this run, autoEm=1.18 takes 300_prescription_rx
+        // 1 -> 2 sheets and Prakashan 10 -> 11 in LibreOffice, and clears none of the two LO
+        // refusals in the set. At 240 the identity before + line/20 is exact for every size.
+        if ("advance".equals(System.getProperty("p2w.autoBox")) && autoScopeOk()) boxTw = 240;
         long b = (long) beforeTw + lineTw - boxTw;
         // The PAGE'S FIRST LINE is the one line whose baseline is not carried by the pitch
         // above it: it is placed absolutely, at `before` + LINE_BASE * box. Auto's box is
@@ -299,7 +327,16 @@ public final class DocxWriter {
         // lines below it, which is what 18_displacement was reading. Give it back here so
         // the first line stays on its own y; the pitch below it is set by the NEXT
         // paragraph's own before, so nothing else moves.
-        if (pageFirst) b += Math.round((1f - LINE_BASE) * (boxTw - lineTw));
+        // THE PAGE-FIRST CORRECTION IS THE ONE TERM THAT MOVES A READER, SO IT IS GATED.
+        //
+        // Every other term in this branch cancels: the box taken out of w:before is the advance
+        // w:line="240" puts back, so before + line/20 is the pitch the page drew and LibreOffice
+        // and Word lay the identical page. This term does not cancel - it adds
+        // (1 - LINE_BASE) * (box - line) to w:before and nothing takes it back - so a document
+        // with many pages gains it once per page. Measured on the 13 Google refusals this run:
+        // with it, Prakashan_Print_Fidelity_Handbook goes 10 -> 11 sheets in LibreOffice.
+        if (pageFirst && !"0".equals(System.getProperty("p2w.autoFirst")) && autoScopeOk())
+            b += Math.round((1f - LINE_BASE) * (boxTw - lineTw));
         // A PARAGRAPH WHOSE PITCH IS UNDER ONE BOX MUST NOT KEEP A WHOLE BOX.
         //
         // Flooring `before` at zero while leaving `w:line="240"` charges the paragraph a full 12 pt
@@ -1504,6 +1541,8 @@ public final class DocxWriter {
     public static Stats write(PdfToWord.Result result, File out) throws IOException {
         Ctx ctx = new Ctx();
         ctx.docName = out.getName().replaceFirst("\\.docx$", "");
+        // The auto construct's scope reads this; it must be set before a single page is written.
+        docSourcePages = result.report == null ? -1 : result.report.pages;
         censusOut();   // open the diagnostic streams before the first page, not at its end
         String documentXml = documentXml(result, ctx);
         // What the flow could not express, carried out where the pipeline can see it. A gap

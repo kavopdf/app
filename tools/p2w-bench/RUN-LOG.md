@@ -1,5 +1,4 @@
 | 12 Dec 06:33 | fixer | slot claimed - fixer running |
-| 12 Dec 06:33 | fixer | slot claimed - fixer running |
 | 12 Dec 06:40 | fixer | attempt page-count:77_arabic_rtl_document -> reverted |
 | 12 Dec 06:41 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |

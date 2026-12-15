@@ -1,52 +1,84 @@
 {
+ "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
+ "render": "/scratch/tmp/lo-one-3dzjslkf/78_mixed_english_devanagari_line.pdf",
+ "passed": 34,
+ "total": 42,
+ "failed": [
+  "01_page_count",
+  "17_matched_runs",
+  "18_displacement",
+  "23_line_pitch",
+  "43_within_10pt_x",
+  "47_margins",
+  "55_orientation_mix",
+  "60_text_column_right_edge"
+ ],
+ "engine": "514ec5c664d0e998",
+ "ok": false,
  "checks": {
   "01_page_count": {
-   "ok": false,
+   "source": 1,
    "render": 2,
-   "source": 1
+   "ok": false
   },
   "04_chars_missing": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "05_chars_extra": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "08_image_count": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "10_font_sizes": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "13_text_colours": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "14_filled_shapes": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "17_matched_runs": {
-   "ok": false,
+   "source": 43,
    "render": 28,
-   "source": 43
+   "ok": false
   },
   "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
    "detail": {
+    "med_dy": 29.2,
+    "worst_dy": 106.8,
+    "med_dx": 0.1,
     "bad_pages": [
      0
     ],
-    "med_dx": 0.1,
-    "med_dy": 29.2,
+    "runs_matched": 28,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 28,
+      "n_out": 24,
+      "budget": 2,
+      "every_run_out": false,
+      "worst_pt": 106.8,
+      "worst_over_tolerance": 27.74
+     }
+    ],
     "n_out": 24,
     "out_runs": [
      {
@@ -193,244 +225,209 @@
       "size": 11.0,
       "text": "\u0935\u093f\u0935\u0930\u0923"
      }
-    ],
-    "pages": [
-     {
-      "budget": 2,
-      "every_run_out": false,
-      "n_out": 24,
-      "page": 1,
-      "runs": 28,
-      "worst_over_tolerance": 27.74,
-      "worst_pt": 106.8
-     }
-    ],
-    "runs_matched": 28,
-    "worst_dy": 106.8
-   },
-   "ok": false,
-   "render": 1,
-   "source": 0
+    ]
+   }
   },
   "23_line_pitch": {
-   "ok": false,
+   "source": 26.5,
    "render": 28.2,
-   "source": 26.5
+   "ok": false
   },
   "25_invisible_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "26_text_overlap": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "27_text_off_page": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "28_clipped_at_edge": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "31_pages_lost_their_text": {
-   "ok": true,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": true
   },
   "32_stroke_lines": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "34a_span_size_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34b_span_colour_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "34c_span_weight_match": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "35_rotation": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "36_underline_rules": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "37_super_subscript": {
-   "ok": true,
-   "render": 0,
    "source": [
     0,
     0
-   ]
+   ],
+   "render": 0,
+   "ok": true
   },
   "38_list_markers": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "39_image_position": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "40_link_targets": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "42_justification_edges": {
-   "ok": true,
+   "source": 0,
    "render": 3,
-   "source": 0
+   "ok": true
   },
   "43_within_10pt_x": {
-   "ok": false,
+   "source": 100,
    "render": 89,
-   "source": 100
+   "ok": false
   },
   "44_header_footer": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "45_char_accuracy": {
-   "ok": true,
+   "source": 100,
    "render": 100,
-   "source": 100
+   "ok": true
   },
   "46_text_crossing_rule": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "47_margins": {
-   "ok": false,
+   "source": 0.1,
    "render": 3,
-   "source": 0.1
+   "ok": false
   },
   "48_image_area": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "49_page_size": {
-   "ok": true,
+   "source": 1,
    "render": 1,
-   "source": 1
+   "ok": true
   },
   "50_annotation_text": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "51_field_values": {
-   "detail": {
-    "empty": 0,
-    "state": "none",
-    "unreadable": 0,
-    "widgets": 0
-   },
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
   },
   "52_outline": {
-   "detail": "neither side carries an outline",
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true,
+   "detail": "neither side carries an outline"
   },
   "53_embedded_faces": {
-   "ok": true,
+   "source": 2,
    "render": 2,
-   "source": 2
+   "ok": true
   },
   "54_image_dpi": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "55_orientation_mix": {
-   "ok": false,
+   "source": [
+    0,
+    1
+   ],
    "render": [
     0,
     2
    ],
-   "source": [
-    0,
-    1
-   ]
+   "ok": false
   },
   "59_shape_anchor": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   },
   "60_text_column_right_edge": {
-   "ok": false,
+   "source": 1,
    "render": 0,
-   "source": 1
+   "ok": false
   },
   "61_blank_not_filled": {
-   "ok": true,
+   "source": 0,
    "render": 0,
-   "source": 0
+   "ok": true
   }
  },
  "detail": {
   "47_margins": {
+   "worst_median_pt": 0.1,
+   "worst_unregistered": 3,
+   "margin_bad": [],
    "indent_bad": [
     {
      "page": 1,
      "unregistered": 3,
      "worst_pt": 36.8
     }
-   ],
-   "margin_bad": [],
-   "worst_median_pt": 0.1,
-   "worst_unregistered": 3
+   ]
   }
  },
  "document": "78_mixed_english_devanagari_line",
- "engine": "877bcc93804498a0",
- "failed": [
-  "01_page_count",
-  "17_matched_runs",
-  "18_displacement",
-  "23_line_pitch",
-  "43_within_10pt_x",
-  "47_margins",
-  "55_orientation_mix",
-  "60_text_column_right_edge"
- ],
- "ok": false,
- "pages": 2,
- "passed": 34,
- "render": "/scratch/tmp/lo-one-zs49c9xv/78_mixed_english_devanagari_line.pdf",
- "render_file": "/scratch/tmp/lo-one-zs49c9xv/78_mixed_english_devanagari_line.pdf",
- "restamp_at": "2026-12-15T02:33Z",
- "restamp_proof": "grestamp.py: every zip entry of this document's .docx is identical between 1f222952ba07cfbe and 877bcc93804498a0, so the render this verdict was taken on is the render the tree makes",
- "restamped_from": "1f222952ba07cfbe",
- "source": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
  "source_file": "/scratch/work/p2w/corpus/78_mixed_english_devanagari_line.pdf",
+ "render_file": "/scratch/tmp/lo-one-3dzjslkf/78_mixed_english_devanagari_line.pdf",
  "status": "page_count_refused",
- "total": 42,
+ "pages": 2,
  "want": 1
 }
