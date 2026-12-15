@@ -22436,3 +22436,10 @@
 {"t": 1797363807.2211902, "ist": "01:13:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797363810.5003958, "ist": "01:13:30", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797363821.2212005, "ist": "01:13:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: measured 5 Google arms on 300_prescription_rx, writing the finding"}
+{"t": 1797363845.5025122, "ist": "01:14:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797363859.4463441, "ist": "01:14:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797363863.6340654, "ist": "01:14:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797363865.3897004, "ist": "01:14:25", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797363869.6233747, "ist": "01:14:29", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797363885.1315928, "ist": "01:14:45", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797363889.290637, "ist": "01:14:49", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

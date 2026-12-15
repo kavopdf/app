@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:21 → running IST · 24 min**
+**16 Dec 2026 · slot 00:54 → running IST · 20 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries 00_pA-04, 00_pB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -33,15 +33,15 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:script-devanagari-heavy-08` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:eq-matrix-05` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:42 | **lead** | 0/None | w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price |
-| 00:43 | **lead** | 0/None | w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price |
-| 00:43 | **lead** | 0/None | w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price |
+| 01:11 | **lead** | 0/None | GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE a |
+| 01:13 | **lead** | 0/None | Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-c |
+| 01:13 | **lead** | 0/None | Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow i |
 
 ## Why nothing moved, in this run's own words
 
@@ -49,6 +49,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -91,7 +93,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.0 h ago** |
+| Measured | **3.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -100,21 +102,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-04` | what is the last flow block on each surplus page of  | 00:45 | - | - |
-| `00_pB-03` | forecast on all 244 which w:before gaps cross the sh | 00:45 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:21 → running · 24 min |
+| Slot window | 00:54 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
-| Longest silence | **14.1 min** — from 00:21:54, after `pending.py: reading the pending gate` |
+| Tool beats | 55 |
+| Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 23 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 19 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -122,9 +121,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **5 min** | `#######` |
+| fix - diagnose and change the engine | **10 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -144,41 +143,70 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+
 ---
 
 ## This run, in its own words
 
 **STAGE A.** Google refused 9 of 244 and LibreOffice refused 0 of 244, read live off
 `gverify.py --report` on engine `7cef7b3b4a2da27c` with 244 of 244 measured on the engine in the
-tree. Google clean 13, LibreOffice clean 68 - the same two numbers the tables above carry, side by side and never the LibreOffice one alone.
+tree. Google clean 13, LibreOffice clean 68 — the two numbers side by side, never the LibreOffice
+one alone. While either refusal count is above zero the only legal row is `[page-count]`, and that is
+the only row taken.
 
-**Two commits landed, both pushed, neither touching the engine.** `c847a4c7d`: the recorder marked a
-page-count row `skipped` at skip.py's limit and then refused to write against it, while skip.py
-already held such a row open - measured in an isolated copy on one ledger row, HEAD took it to
-`state=skipped` and the patched tree leaves it `open`. `7d7e8d418`: the queue was showing **1**
-page-count row while **9** documents sit in `benchmarks/gverify` as refused; the other eight were
-dropped by a `skipped` state written under a rule that no longer applies. The queue now reads 9
-page-count rows and 208 pending.
+**No engine change. No patch landed. One finding committed and pushed: `f3777adba`.** The change
+this run's evidence points at moves the page height of every document in the corpus; it needs 244
+conversions, a full-corpus `regress.py --check` and a Google render of every document it moves, and
+the slot had the diagnosis but not the measurement. An engine change nobody measured is what
+OWNERSHIP §4b forbids, so it is written down as a finding rather than half-landed.
 
-**Three attempts, all rendered by Google this run** (`gpage.py`, unique name per arm, arms published
-as release assets, each arm one integer in `word/document.xml` - proved by undoing that integer and
-getting the control's XML back byte for byte):
+**Five Google renders of `300_prescription_rx` through Drive this run** (`gpage-local.py`, one unique
+upload name per arm, every export kept on disk):
 
-| row | change | control | arm |
-|---|---|---:|---:|
-| `300_prescription_rx` | `w:before` 1371 -> 205 | 2 pages | **1 page** |
-| `price-list-right-aligned-amounts` | `w:before` 1898 -> 879 | 2 pages | **1 page** |
-| `script-devanagari-heavy-08` | `w:before` 358 -> 241 | 2 pages | 2 pages |
-| `script-devanagari-heavy-08`, dose sweep | 180 / 120 / 0 | 2 pages | **1 page at all three** |
+| arm | change | Google pages | `Dr. Meera Krishnan` y | source y |
+|---|---|---:|---:|---:|
+| control | none | **2** | 778.9 | 699.8 |
+| `s1580` | largest gap `w:before` 7754 → 6174 | **1** | **699.9** | 699.8 |
+| `noanch` | all 43 `<wp:anchor>` stripped | 2 | 775.2 | 699.8 |
+| `hruleD` | table 1 `hRule` `atLeast` → `exact` | 2 | 778.9 | 699.8 |
+| `hruleE` | both tables `atLeast` → `exact` | 2 | 778.9 | 699.8 |
 
-So the `w:before` clamp is proven on the primary renderer for three of the six single-sheet
-refusals, and the dose for the third is at most 180 tw rather than the 241 the deficit arithmetic
-predicted. It is not landed: the engine's own room leaves all three gaps at full value, so the rule
-needs a reserve, and this table is its falsification. The other three documents overflow through a
-row set that does not fit (`330`, `itr`) or through carrier paragraphs Google lays at 13-23 pt
-(`eq-matrix-05`) - three separate mechanisms this arm does not touch.
+LibreOffice on the same control .docx: 1 page, `Dr. Meera Krishnan` at 734.9 — a drift of +35.1 pt
+against Google's +79.1 pt.
 
-Rows closed: 0. Attempts recorded as `lead` on all three rows worked. Two agents deployed; the first
-produced the diagnosis behind the clamp, the second could not see the repository and its numbers are
-used nowhere. Claimed 00:21, report at 02:35 - 134 minutes; `ROUND.json` records 00:43, so the
-pipeline's own window still understates the run by 22 minutes.
+Three things settled by a render rather than an argument. **The dose that clears the page is the
+drift, not a shave**: at 1580 tw every block is back on the coordinate the source drew it at
+(699.9 / 711.4 / 787.9 against 699.8 / 711.0 / 787.0), so the shave is a correction, not the
+displacement the previous run refused it for — that refusal is true of a dose larger than the drift
+and false at it. **The 43 anchored drawings are not the cause**: stripping every one moves the page
+3.7 pt and leaves 2 pages. **Google ignores `w:trHeight`'s `hRule` entirely**: `atLeast` → `exact` on
+nine rows renders identical to the control to 0.1 pt.
+
+And the defect that hides all of it: `loAutoDeficitTw()` — the writer's only term that charges a page
+for the height a renderer lays above what the model charges — is gated on a **floored fragment** and
+on a face in `loFaceEm`'s **six-face** table. Eight of the nine refused documents name no face in
+that table (Effra, DejaVuSans, Arial, CM10, Noto-Serif, NotoSerifDevanagari), so the arm returns
+before it computes a twip on every one of them. Meanwhile the model printed
+`writtenTw=16664 budgetTw=16836` — 8.6 pt of *slack* — on a page Google overflows by 79.1 pt.
+
+Rows closed: **0**. Attempts recorded: **3** — `page-count:300_prescription_rx` (9),
+`page-count:330_cad_drawing_sheet` (6), `page-count:eq-matrix-05` (7). Documents that became clean:
+**0**. Regressions: **0**, `regress.py --check` PASS on the full corpus.
+
+**What remains, and the next attempt it names.** Google refused 9, LibreOffice refused 0, so STAGE A
+is not cleared and no new class may be taken. `330_cad_drawing_sheet`,
+`price-list-right-aligned-amounts` and `script-devanagari-heavy-08` are the same shape as
+`300_prescription_rx` with an unmeasured face; `itr-computation-with-slab-table` is Arial with `auto=5`
+and no under-declared box in the element audit; `eq-matrix-05` carries `auto=0` and a different
+mechanism; `041122`, the Fillable form and `Prakashan` are 12 pages against 9/9/10 and each loses one
+surplus sheet under a shave and plateaus. The next attempt is: **measure DejaVuSans, Arial, Courier
+New, Noto-Serif and NotoSerifDevanagari on this pod, add them to `loFaceEm`, and lift the
+floored-fragment gate to every auto line whose charge exceeds its `w:line`** — then convert 244,
+`regress.py --check`, and render in Google every document it moves.
+
+**Also found, not fixed.** `round.py --heartbeat` prints "no fixer claim held by this sandbox - beacon
+written, slot untouched" while `round.py --claim-fixer` correctly reports the slot busy with this
+run's own claim, last activity 0 min ago. The beacon is written, the slot is held, and the tool says
+otherwise — the same shape as `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`,
+and it is why this header reads 20 min for a run that claimed at 00:54 and reported at 01:55.

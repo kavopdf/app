@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 00:21
+# Fixer report - 2026-12-16 00:54
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:21 → running IST · 24 min**
+**16 Dec 2026 · slot 00:54 → running IST · 20 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries 00_pA-04, 00_pB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -36,15 +36,15 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:script-devanagari-heavy-08` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:eq-matrix-05` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 00:42 | **lead** | 0/None | w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price |
-| 00:43 | **lead** | 0/None | w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price |
-| 00:43 | **lead** | 0/None | w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price |
+| 01:11 | **lead** | 0/None | GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE a |
+| 01:13 | **lead** | 0/None | Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-c |
+| 01:13 | **lead** | 0/None | Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow i |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +52,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -94,7 +96,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.0 h ago** |
+| Measured | **3.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -103,21 +105,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-04` | what is the last flow block on each surplus page of  | 00:45 | - | - |
-| `00_pB-03` | forecast on all 244 which w:before gaps cross the sh | 00:45 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:21 → running · 24 min |
+| Slot window | 00:54 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 60 |
-| Longest silence | **14.1 min** — from 00:21:54, after `pending.py: reading the pending gate` |
+| Tool beats | 55 |
+| Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 23 = 78%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 19 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,9 +124,9 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **14 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `###` |
+| build - compiling the engine | **5 min** | `#######` |
+| fix - diagnose and change the engine | **10 min** | `############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
