@@ -20928,3 +20928,8 @@
 {"t": 1797300477.7591977, "ist": "07:37:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797300500.7826772, "ist": "07:38:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797300504.7594476, "ist": "07:38:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797301439.2780285, "ist": "07:53:59", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797301439.281892, "ist": "07:53:59", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 87 min, last heartbeat"}
+{"t": 1797301439.3082824, "ist": "07:53:59", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797301439.3310604, "ist": "07:53:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797301492.8934402, "ist": "07:54:52", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
