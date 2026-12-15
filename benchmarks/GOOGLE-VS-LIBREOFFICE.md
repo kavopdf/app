@@ -1,25 +1,25 @@
-# Google Docs vs LibreOffice - the 42 checks, 230 documents
+# Google Docs vs LibreOffice - the 42 checks, 231 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 68 of 230 pass every check offered
-    Google Docs : 13 of 230 pass every check offered
+    LibreOffice : 68 of 231 pass every check offered
+    Google Docs : 13 of 231 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 1f222952ba07cfbe
-    tree now           : 1f222952ba07cfbe
-    Google on the tree engine      : 230 of 230 pairs
-    LibreOffice on the tree engine : 230 of 230 pairs
+    measured on        : 877bcc93804498a0
+    tree now           : 877bcc93804498a0
+    Google on the tree engine      : 231 of 231 pairs
+    LibreOffice on the tree engine : 231 of 231 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
 | `23_line_pitch` | 12 | 109 | **Google** |
-| `18_displacement` | 125 | 204 | **Google** |
-| `04_chars_missing` | 6 | 54 | **Google** |
-| `45_char_accuracy` | 1 | 39 | **Google** |
+| `18_displacement` | 126 | 205 | **Google** |
+| `04_chars_missing` | 6 | 55 | **Google** |
+| `45_char_accuracy` | 1 | 40 | **Google** |
 | `17_matched_runs` | 12 | 46 | **Google** |
 | `13_text_colours` | 9 | 41 | **Google** |
 | `59_shape_anchor` | 47 | 75 | **Google** |
@@ -34,9 +34,9 @@ Same source PDF, same instrument. Only the renderer differs.
 | `38_list_markers` | 1 | 3 | **Google** |
 | `34b_span_colour_match` | 0 | 2 | **Google** |
 | `51_field_values` | 0 | 2 | **Google** |
-| `26_text_overlap` | 11 | 12 | **Google** |
 | `31_pages_lost_their_text` | 0 | 1 | **Google** |
 | `46_text_crossing_rule` | 0 | 1 | **Google** |
+| `26_text_overlap` | 12 | 12 | same |
 | `35_rotation` | 12 | 12 | same |
 | `28_clipped_at_edge` | 8 | 8 | same |
 | `37_super_subscript` | 6 | 6 | same |
