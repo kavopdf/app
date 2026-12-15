@@ -253,8 +253,8 @@
     "completed": 243,
     "moved": 4,
     "outcome": "kept",
-    "total": 243,
-    "reason": "THE CELL BOX IS THE LINE BOX GOOGLE LAYS. A single-line table cell was written with a hairline box (0.069 em) under lineRule=\"exact\" while spacingTw() charged the row its w:trHeight - right for a reader that implements \"exact\", and Google does not. Google lays before + 1.18 em, so a row declared 328 tw and written before=254 lays 443 tw and every row grows by one line box: measured +7.4 pt/row on bus-timetable (16.4 pt pitch) and +5.8 pt/row on price-list-right-aligned-amounts (15.6 pt pitch). The arm declares the box AS Google's box inside the ctx.autoPage rewrite, so both renderers lay before + 1.18 em; w:before gives up 0.8 of the difference, before + LINE_BASE*box is unchanged, and the baseline does not move. Two arms were refuted first: shrinking w:before alone closes three and makes 363_warranty_card THREE pages (it moves the baseline up by what it takes out of before), and the unscoped matched box loses 59_shape_anchor on 02_stamp_rotated_15deg_upleft. Four bounds: ctx.autoPage, rowParts<=1, googleBoxTw<=rowLineTw, before+googleBoxTw>rowHeightTw. MEASURED full corpus, both renderers: Google page-count refusals 13 -> 9 (363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable 2->1, price-list-2col-dense 2->1), 0 new Google refusals over all 106 changed documents, LibreOffice page count unchanged on all 244, LO checks 3 documents better and 1 worse (gst-invoice-with-qr-code 44->43, 23_line_pitch). regress.py --check PASS both formats, 243/243 scored, google-safe PASS. Landed as 21aa6c2e2."
+    "reason": "THE CELL BOX IS THE LINE BOX GOOGLE LAYS. A single-line table cell was written with a hairline box (0.069 em) under lineRule=\"exact\" while spacingTw() charged the row its w:trHeight - right for a reader that implements \"exact\", and Google does not. Google lays before + 1.18 em, so a row declared 328 tw and written before=254 lays 443 tw and every row grows by one line box: measured +7.4 pt/row on bus-timetable (16.4 pt pitch) and +5.8 pt/row on price-list-right-aligned-amounts (15.6 pt pitch). The arm declares the box AS Google's box inside the ctx.autoPage rewrite, so both renderers lay before + 1.18 em; w:before gives up 0.8 of the difference, before + LINE_BASE*box is unchanged, and the baseline does not move. Two arms were refuted first: shrinking w:before alone closes three and makes 363_warranty_card THREE pages (it moves the baseline up by what it takes out of before), and the unscoped matched box loses 59_shape_anchor on 02_stamp_rotated_15deg_upleft. Four bounds: ctx.autoPage, rowParts<=1, googleBoxTw<=rowLineTw, before+googleBoxTw>rowHeightTw. MEASURED full corpus, both renderers: Google page-count refusals 13 -> 9 (363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable 2->1, price-list-2col-dense 2->1), 0 new Google refusals over all 106 changed documents, LibreOffice page count unchanged on all 244, LO checks 3 documents better and 1 worse (gst-invoice-with-qr-code 44->43, 23_line_pitch). regress.py --check PASS both formats, 243/243 scored, google-safe PASS. Landed as 21aa6c2e2.",
+    "total": 243
    }
   ],
   "last": null,
@@ -2320,7 +2320,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 4,
+  "attempts": 5,
   "first_seen": null,
   "history": [
    {
@@ -2363,27 +2363,44 @@
     "outcome": "reverted",
     "reason": "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2",
     "total": null
+   },
+   {
+    "at": "2026-12-15 15:33",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a cell's box is the line box Google lays, so a table row is its own w:trHeight"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw ask",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T08:00Z",
-  "last_engine": "140c368bd",
+  "last_engine": "21aa6c2e2",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count.",
+  "reason": "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw asked, 96.25 pt laid, LO lays 43.25). The spacer split (70% before / 30% line) therefore over-draws Google by 1.29x the line part and the title block falls 69.9 pt lower than LO's. Built spendTw=wantTw: Google gap 224.3 -> 171.2 pt (-53.1), LO byte-identical, Google-neutral on 360_restaurant_menu/68_journal_wide/374_org_chart/403_crossword (same passed/total, same failing checks, same page count). Still 2 pages - about 22 pt short: the 8 title-block rows are 14.6 pt in LO and 18.4 pt in Google, a second divergence of the same 2.1-2.3x law applied to the cell box. Reverted because the gate refuses an engine change whose LO table is unmeasured and gate.py --budget 275 is killed at 290 s. See FINDINGS/PAGE-COUNT-GOOGLE-CHARGES-A-FIXED-LINE-2-29X-NOT-21-6-PERCENT-15DEC-relay.md",
   "reasons": [
    "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
    "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715).",
-   "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count."
+   "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count.",
+   "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw asked, 96.25 pt laid, LO lays 43.25). The spacer split (70% before / 30% line) therefore over-draws Google by 1.29x the line part and the title block falls 69.9 pt lower than LO's. Built spendTw=wantTw: Google gap 224.3 -> 171.2 pt (-53.1), LO byte-identical, Google-neutral on 360_restaurant_menu/68_journal_wide/374_org_chart/403_crossword (same passed/total, same failing checks, same page count). Still 2 pages - about 22 pt short: the 8 title-block rows are 14.6 pt in LO and 18.4 pt in Google, a second divergence of the same 2.1-2.3x law applied to the cell box. Reverted because the gate refuses an engine change whose LO table is unmeasured and gate.py --budget 275 is killed at 290 s. See FINDINGS/PAGE-COUNT-GOOGLE-CHARGES-A-FIXED-LINE-2-29X-NOT-21-6-PERCENT-15DEC-relay.md"
   ],
   "requeues": 0,
-  "status": "OPEN"
+  "skipped_at": "15 Dec 15:33",
+  "state": "skipped",
+  "status": "OPEN",
+  "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:341_shipping_manifest": {
   "attempts": 2,
