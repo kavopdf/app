@@ -199,3 +199,4 @@
 | 15 Dec 15:33 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
 | 15 Dec 15:36 | fixer | slot FORCED released - no reason given |
 | 15 Dec 16:51 | classifier | slot claimed - classifier running |
+| 15 Dec 16:57 | fixer | attempt 00_page_count -> reverted (0/3 moved) |

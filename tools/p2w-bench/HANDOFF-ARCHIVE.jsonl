@@ -1360,3 +1360,4 @@
 {"_list": "agents", "_entry": {"id": "pageper-line-drift-01", "class": "page-count", "angle": "per-line-drift", "question": "is the auto box's pitch drift one ratio per document or per line", "expected": "per-line pitch table, source vs HEAD vs construct", "deployed": "15:01", "status": "running", "finding": "", "deployed_at": "2026-12-14T15:01"}}
 {"_list": "notes", "_entry": {"at": "07:22", "text": "attempt 48 on 00_page_count -> reverted"}}
 {"_list": "notes", "_entry": {"at": "09:45", "text": "attempt 49 on 00_page_count -> kept (1/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "11:42", "text": "attempt 5 on page-count:363_warranty_card -> reverted (2/244 moved)"}}
