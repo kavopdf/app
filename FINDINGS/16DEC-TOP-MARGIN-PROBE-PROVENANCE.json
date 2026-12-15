@@ -1,0 +1,98 @@
+{
+ "itr-computation-with-slab-table__top-0": {
+  "docx_bytes": 7385,
+  "docx_content_sha256": "f468b7650b3170d6e4f8ecdd1f23395b46f863e41d021dd627037b5cc1a56f5e",
+  "docx_sha256": "d97038cf84d4738a25231512b50f5e3b9854c47b817306156185447627f6f002",
+  "pages": 2,
+  "pdf_sha256": "b6c8dbade84cd792d575863d11749cab346957abf4e01b2c3d252caa1e3b0a1f",
+  "repo": "kavopdf/app",
+  "stem": "itr-computation-with-slab-table__top-0",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "itr-computation-with-slab-table__top-100": {
+  "docx_bytes": 7385,
+  "docx_content_sha256": "7c2e5835054ac5447acb01b818414b342010073cf30c189bd47752fb43092636",
+  "docx_sha256": "da13801a22251b7a967b8ba0b20059904c339e954226f013a086a539d6ae95df",
+  "pages": 2,
+  "pdf_sha256": "be08838925a7334166e0003dd727c636947708ad17ba5d122178ac8aa0a00133",
+  "repo": "kavopdf/app",
+  "stem": "itr-computation-with-slab-table__top-100",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "itr-computation-with-slab-table__top-200": {
+  "docx_bytes": 7384,
+  "docx_content_sha256": "f2ed584d6fbce584407422edc6920bb4bbc4515c70e3b701fec3909222c11747",
+  "docx_sha256": "db22fc00952542fd73b42f8df5a713e7d980b32725fdeebe3b3ace5711f85291",
+  "pages": 2,
+  "pdf_sha256": "756e5da1699347859e570fbf2bbdb836e9687b980fa9bb931ba2ae9a61772a6a",
+  "repo": "kavopdf/app",
+  "stem": "itr-computation-with-slab-table__top-200",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "itr-computation-with-slab-table__top-380": {
+  "docx_bytes": 7385,
+  "docx_content_sha256": "22e4a6461da5f8ecc1fe30aa827cf5bc8b20d8348395ead9aa2a26418970c862",
+  "docx_sha256": "f88a41ff323302a49b5317a75cea36d85d2a1e535668546e886fbeabece17197",
+  "pages": 2,
+  "pdf_sha256": "4c6db4a52e65edadc695b0bfb3ff2fbe47498def21960b255bfac5ee709fd8b6",
+  "repo": "kavopdf/app",
+  "stem": "itr-computation-with-slab-table__top-380",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "price-list-right-aligned-amounts__top-0": {
+  "docx_bytes": 8529,
+  "docx_content_sha256": "d18ae4e987fff8d05487435a4a2f27ed35abfc2d400c6f5b1dc368e8b4fc1b81",
+  "docx_sha256": "90141ae4463dd0ef246108303490a892bf5833eea74ef43a404c0bb0e2f2b125",
+  "pages": 2,
+  "pdf_sha256": "3dc25821d420ec4b4b3a8c902aa36ee5aedd12620d51383fdfea22cb93f99838",
+  "repo": "kavopdf/app",
+  "stem": "price-list-right-aligned-amounts__top-0",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "price-list-right-aligned-amounts__top-200": {
+  "docx_bytes": 8529,
+  "docx_content_sha256": "f35e0f021871672a0f0c7f2c7787f8fa7a6263171267baa52b9d99d344cd7b0d",
+  "docx_sha256": "21e2658a6b592ce9b98180ed94dd372f1fa27f4127e60923688bc005c8aee07f",
+  "pages": 1,
+  "pdf_sha256": "eb64915e87678cdb13b03fc7c9176c62d8184f567d6368d31b208add08e55fb8",
+  "repo": "kavopdf/app",
+  "stem": "price-list-right-aligned-amounts__top-200",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "price-list-right-aligned-amounts__top-400": {
+  "docx_bytes": 8529,
+  "docx_content_sha256": "8267a5d2e47acb0815d56034699cce89ae87ac1f39ae7a4944a692aa9d53d283",
+  "docx_sha256": "cace624c8c1e000fe2a47b8c881e630ebe4677c6e1cc3c7c4d1b2c1ecc9cabfe",
+  "pages": 1,
+  "pdf_sha256": "4f1bc9fb9ce045163b4c02bbbacda5561d6d90dea2619a459bde9df3ee93ef31",
+  "repo": "kavopdf/app",
+  "stem": "price-list-right-aligned-amounts__top-400",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ },
+ "price-list-right-aligned-amounts__top-800": {
+  "docx_bytes": 8528,
+  "docx_content_sha256": "e9592e0ab89d77a2e9c3da41cf9d27d56c168b62d4fc41e3de5d737acb5e4891",
+  "docx_sha256": "2d1046d2b04151f8adbbe3aec9515a18b120fd05f218b03443954ad9a123dbda",
+  "pages": 1,
+  "pdf_sha256": "12c6e7d6e7b5aacec629da11681a54de15d9e740426517678e37c8e926ec74e2",
+  "repo": "kavopdf/app",
+  "stem": "price-list-right-aligned-amounts__top-800",
+  "suffix": "topm16dec",
+  "tag": "probe-top-16dec-relay",
+  "why": null
+ }
+}

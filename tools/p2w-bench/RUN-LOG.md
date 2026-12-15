@@ -1,4 +1,3 @@
-| 12 Dec 17:15 | fixer | slot claimed - fixer running |
 | 12 Dec 17:23 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 17:25 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 17:30 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> lead (0/? moved) |

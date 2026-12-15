@@ -2123,7 +2123,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 15,
+  "attempts": 16,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2319,10 +2319,15 @@
     "outcome": "reverted",
     "reason": "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byt",
     "total": null
+   },
+   {
+    "at": "2026-12-16 05:14",
+    "outcome": "reverted",
+    "reason": "Google-debt gap clamp (fitPage googleGapClamp): room = budget - flow - live googleExtraTw, applied only when the gap crosses the sheet in Google's model. Built, 244 converted on engine 11b3815140a8515"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-15T22:56Z",
+  "last_attempt": "2026-12-15T23:44Z",
   "last_engine": "88337c44c",
   "outcomes": [
    "reverted",
