@@ -376,10 +376,6 @@
  "notes": [
   {
    "at": "16:10",
-   "text": "agent deployed: general / B - rank the next page-count arms from the surplus-page tables"
-  },
-  {
-   "at": "16:10",
    "text": "agent landed: explore / A -> none - its own sandbox had no clone, so it reported absence of evidence rather than a clean bill"
   },
   {
@@ -613,6 +609,10 @@
   {
    "at": "01:12",
    "text": "attempt 9 on page-count:300_prescription_rx -> lead"
+  },
+  {
+   "at": "01:13",
+   "text": "attempt 6 on page-count:330_cad_drawing_sheet -> lead"
   }
  ],
  "plan": "",
