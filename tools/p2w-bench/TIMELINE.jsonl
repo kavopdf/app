@@ -22245,3 +22245,4 @@
 {"t": 1797358754.275946, "ist": "23:49:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797358759.6536553, "ist": "23:49:19", "ev": "beat", "d": "Stage A: reading the pitch-in-line coupling before building the scoped arm"}
 {"t": 1797358811.1700952, "ist": "23:50:11", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797358834.113759, "ist": "23:50:34", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
