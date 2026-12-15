@@ -1,14 +1,14 @@
 {
  "ok": true,
  "clean": 13,
- "scored": 231,
- "failing": 218,
- "engine": "514ec5c664d0e998",
+ "scored": 234,
+ "failing": 221,
+ "engine": "574f5e4b1eddaf85",
  "records": 244,
  "txt_clean": 233,
  "txt_failing": 11,
  "txt_measured": 244,
  "txt_unavailable": false,
- "measured_newest": "2026-12-15 06:09 UTC",
- "at": "2026-12-15 06:09 UTC"
+ "measured_newest": "2026-12-15 09:33 UTC",
+ "at": "2026-12-15 09:33 UTC"
 }
