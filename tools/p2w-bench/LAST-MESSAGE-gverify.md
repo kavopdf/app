@@ -1,51 +1,38 @@
-**gverify - classify stage: class table regenerated, stage now fix**
+# P2W Google Verify - Run Report
 
-The stage read `classify` at the start of this run, so this run did the classify work and nothing else.
+**15 Dec 2026 · 11:40 IST · stage classify**
 
-## What was measured
+> 244 of 244 measured in Google (231 scored, 13 refused on page count). Google passes every check on 13 of the 231 scored; LibreOffice on 66 of the 231 pairs measured on the same engine.
+
+This run closed the Google side: the whole corpus was staged to a branch, fetched by Drive and collected in batches, with the LibreOffice pair landing alongside each document. Every result is committed, both halves now sit on one engine, and the capability table has been regenerated from them. Classification is the next stage and belongs to another cron.
+
+
+| check set | |
+|:--|--:|
+| checks applied | **41, 42, 44, 47 (mixed - a document is clean only against its own set)** |
+| measured against the current set | **72 of 231** |
+## Measured
 
 | | |
-|---|---:|
-| corpus | 244 |
-| measured through Google | 244 |
-| scored | 231 |
-| refused (page count) | 13 |
-| pass every check offered | 13 |
-| fail at least one | 218 |
+|:--|--:|
+| scored | **231** |
+| refused on page count | **13** |
+| clean in Google | **13** |
+| of those, clean against the full current set | **0** |
+| passes in LibreOffice (proxy, not the renderer the user opens) | **66** of 231 |
 
-All 244 results carry engine `877bcc93804498a0`, the engine in the tree. LibreOffice and Google are both at 244 of 244 on that engine, so the capability table is a real pair on every document, not a pair on two builds.
+## Checks Google fails and LibreOffice does not
 
-## What changed this run
+| check | Google | LibreOffice |
+|:--|--:|--:|
+| `23\_line\_pitch` | **109** | 14 |
+| `18\_displacement` | **205** | 129 |
+| `04\_chars\_missing` | **55** | 6 |
+| `45\_char\_accuracy` | **40** | 1 |
+| `17\_matched\_runs` | **46** | 12 |
+| `13\_text\_colours` | **41** | 9 |
+| `59\_shape\_anchor` | **75** | 47 |
+| `60\_text\_column\_right\_edge` | **49** | 25 |
 
-`benchmarks/DEFECT-CLASSES-GOOGLE.md` was older than the results: `classify_google.py --check` reported it stale. Regenerated it - 218 failing, 13 clean, 13 refused - and committed it alone. `benchmarks/DOCS-RANKING-GOOGLE.md` came with it. No engine code touched, no measurement taken, nothing in Drive touched.
+The first row is the class to take: `23\_line\_pitch`, 109 documents in Google against 14 in LibreOffice.
 
-`benchmarks/GOOGLE-VS-LIBREOFFICE.md` needed nothing: it was regenerated after the newest results and `gverify.py --matrix` today reproduces it byte for byte.
-
-## The capability table, where the two renderers disagree
-
-| check | LibreOffice fails | Google fails | who is stricter |
-|---|---:|---:|---|
-| `23_line_pitch` | 12 | 109 | Google |
-| `18_displacement` | 126 | 205 | Google |
-| `04_chars_missing` | 6 | 55 | Google |
-| `45_char_accuracy` | 1 | 40 | Google |
-| `17_matched_runs` | 12 | 46 | Google |
-| `13_text_colours` | 9 | 41 | Google |
-| `59_shape_anchor` | 47 | 75 | Google |
-| `60_text_column_right_edge` | 25 | 49 | Google |
-| `44_header_footer` | 9 | 27 | Google |
-| `25_invisible_text` | 4 | 16 | Google |
-| `47_margins` | 28 | 38 | Google |
-| `43_within_10pt_x` | 17 | 23 | Google |
-| `10_font_sizes` | 1 | 7 | Google |
-| `05_chars_extra` | 14 | 16 | Google |
-| `34c_span_weight_match` | 5 | 7 | Google |
-| `38_list_markers` | 1 | 3 | Google |
-
-LibreOffice passes 68 of 231, Google 13 of 231. The gap is the whole point: a check Google fails and LibreOffice passes names a construct LibreOffice honours and Google drops.
-
-## Stage
-
-`stage.py` now reads `fix` - it changed from `classify`. Next: fix one class at a time; 218 documents still fail a check. That is the fixer's stage, not this cron's, so this run stops here.
-
-Two things the next run should not re-derive: the class table is current as of this commit, and the engine is unchanged, so `gverify.py --matrix` will keep reproducing the table above until a measurement moves.
