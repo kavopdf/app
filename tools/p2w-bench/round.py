@@ -898,9 +898,11 @@ def claim(name):
         # Measure from the last real beat instead, which is what the next line already does.
         _claim_ts = float(s.get(key) or 0)
         _beats = [float(s.get(o) or 0) for o in ("%s_last_beat" % name, "%s_doing_since" % name)]
+        _no_beat_since_claim = False
         if (_claim_ts and max(_beats) < _claim_ts
                 and (time.time() - _claim_ts) / 60.0 > CLAIM_NO_BEAT_GRACE_MIN):
             newest = max(_beats)
+            _no_beat_since_claim = True
         try:
             # READ THE LAST LINE'S STAMP, NOT THE FILE'S MTIME.
             # The fixer's prompt makes every run execute `git checkout -- tools/p2w-bench/` before it
@@ -941,6 +943,27 @@ def claim(name):
         # is measured, not hypothetical: 12 Dec, a live run's 05:55 claim was called "dead 36.8
         # min with zero beats" while it was beating every 12 minutes locally. --heartbeat now
         # pushes the beat to refs/heads/beacon-<slot>, and this reads it before anything is reaped.
+        # A CLAIM WITH NO BEAT IS REAPED AT THE GRACE, NOT AT THE FULL WINDOW.
+        #
+        # The block above measures a beat-less claim from the last real beat, which is right - but
+        # it kept comparing that age against CLAIM_STALE_MIN, so the claim was reaped only once the
+        # PREVIOUS run's last beat was 45 minutes old. A dead claim that follows a beat by 35 minutes
+        # therefore held the slot for another 10 minutes on top of the 15 it already had.
+        #
+        # Measured 16 Dec 2026, this run, on origin: the :50 run claimed the fixer slot at 22:23:29Z,
+        # wrote no beat and pushed no beacon, and `--claim-fixer` answered "busy - last activity 39
+        # min ago (stale after 45 min)" at 22:48 - 25 minutes after a claim that had produced
+        # nothing. The relay waited 6 more minutes and took the slot at 22:54: a 31-minute hole in a
+        # slot that is 45 minutes wide. That is the same shape as the 43 percent of claims the ledger
+        # calls abandoned, and it is what makes a fixer run look short.
+        #
+        # A run that is working beats, and every beat is written to ROUND.json and pushed to
+        # refs/heads/beacon-<slot>, so a live run clears this within CLAIM_NO_BEAT_GRACE_MIN of its
+        # claim. The beacon is still read first, and a beacon at or after the claim restores the full
+        # window - a forty-minute render that beats every twelve minutes is never reaped here.
+        _limit_full = limit
+        if _no_beat_since_claim:
+            limit = min(limit, CLAIM_NO_BEAT_GRACE_MIN)
         if age_min >= limit:
             _b = _beacon_remote(name)
             if _b:
@@ -948,6 +971,9 @@ def claim(name):
                 age_min = claim_age_min(newest)
                 if age_min is None:
                     age_min = 1e9
+                if _b >= _claim_ts:
+                    _no_beat_since_claim = False
+                    limit = _limit_full
     if age_min < limit:
         print("%s busy - last activity %d min ago (stale after %d min)"
               % (name, age_min, limit))

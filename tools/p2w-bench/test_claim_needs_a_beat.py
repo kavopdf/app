@@ -114,6 +114,15 @@ def main():
     ok &= case("claim 60 min old, beat 60 min ago (none since)", 60, 60, False)
     # 6. no claim at all: the slot is free.
     ok &= case("no claim", None, None, False)
+    # 7. THE 16 DEC CASE - THE HOLE THE FIRST FIX LEFT. Claimed 25 minutes ago and never beat, but the
+    # PREVIOUS run's last beat was only 39 minutes old. The first fix measured the beat-less claim
+    # from the last real beat but still compared that age against CLAIM_STALE_MIN, so the dead claim
+    # was reaped only once the OLD beat crossed 45 minutes: it held the slot for 31 minutes after a
+    # claim that produced nothing. Measured on origin this run: claim 22:23:29Z, zero beats, zero
+    # beacons, "busy - last activity 39 min ago (stale after 45 min)" at 22:48, slot taken at 22:54.
+    ok &= case("claim 25 min old, no beat since it, last beat 39 min", 25, 39, False)
+    # 8. and the grace still protects a run that has just claimed and is still starting up.
+    ok &= case("claim 14 min old, no beat since it, last beat 39 min", 14, 39, True)
     print("\n  %s" % ("all cases agree" if ok
                      else "FAILURES ABOVE - a dead claim can still hold the slot"))
     return 0 if ok else 1
