@@ -21699,3 +21699,4 @@
 {"t": 1797333630.8481762, "ist": "16:50:30", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
 {"t": 1797333638.2545583, "ist": "16:50:38", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
 {"t": 1797333638.955636, "ist": "16:50:38", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797333687.3602006, "ist": "16:51:27", "ev": "claim", "d": "classifier claimed the slot"}
