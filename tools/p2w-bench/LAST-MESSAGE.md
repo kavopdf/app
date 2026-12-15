@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**15 Dec 2026 · slot 11:56 → running IST · 11 min**
+**15 Dec 2026 · slot 11:56 → 12:21 IST · 25 min**
 
 
 ## Clean count
@@ -25,6 +25,16 @@ allowed and the only row I took is `[page-count]`. Neither count moved this run.
 | not scored - page count did not match | 13 of 244 | 5 of 244 |
 | measured on the engine in the tree (`514ec5c664d0e998`) | 244 of 244 | 244 of 244 |
 
+Three measured arms were taken on `00_page_count` this run, all on the 5 LibreOffice refusals,
+all refuted with numbers. The third is the one worth carrying forward: `lineRule=auto` with
+`autoEm=2.15`, rendered across **all 244 documents in LibreOffice**, clears **3** of the 5 refusals
+(78_mixed 2 -> 1, script-tamil-01 2 -> 1, legal-indian-court-03 3 -> 2) and **adds 3 new ones**
+(405_sheet_music_lyrics, 64_newspaper_uneven_columns_ad_boxes, Prakashan_Print_Fidelity_Handbook -
+the 10 -> 11 the 15 Dec note predicted). 5 refused before, 5 after, three swapped each way: net zero
+and three documents worse, which the no-document-gets-worse rule forbids, so it was not landed. The
+three clears are real; the next run's job is to scope the construct so it reaches them without the
+three it breaks.
+
 The Google leg is no longer blind. The 244-document Google re-measure landed at 06:10Z in four
 committed batches (60, 120, 180, 244) and `gverify.py --report` now reads 244 of 244 on the tree
 engine, up from 0 of 244 when this run started. That was not my work - see the slot section below.
@@ -38,7 +48,7 @@ engine, up from 0 of 244 when this run started. That was not my work - see the s
 | | |
 |:--|:--|
 | **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (187 h ago) vs the gate is answering with a snapshot older than two days; charter: FIXER-BRIEF says: today       13 clean of 228 scored in Google;  233 clean of 244 in txt vs the stores say: ['today       13 clean of 231 scored in Google;  233 clean of 244 in txt'] - the charter every run reads first is stale; run charter.py --write |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-109.63%** — mean 6.71 → 14.07 |
 | Regressions | **136** (a rise over 0.05 on share5) — legal-indian-court-03, script-tamil-01, product-catalogue-code-left-price-right |
@@ -93,6 +103,8 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 12:01 | **reverted** | 0/5 | fitreserve=300 (15 pt) on the 5 LO page-count refusals: word/document.xml changed 5 of 5, LO page count identical 5 of 5 (041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3 |
+| 12:21 | **reverted** | 0/5 | pitchinline=1 (the whole pitch into w:line, before=0) on the 5 LO page-count refusals: LO page count identical 5 of 5 - 041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3. |
+| 12:21 | **reverted** | 0/5 | lineRule=auto + autoEm=2.15 on the FULL corpus, LO leg only: clears 3 of the 5 LO refusals (78_mixed 2->1, script-tamil-01 2->1, legal-indian-court-03 3->2) and ADDS 3 new ones - 405_sheet_music_lyric |
 
 ## Why nothing moved, in this run's own words
 
@@ -135,7 +147,7 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
 
 | | |
 |:--|:--|
-| Measured | **29 min ago** |
+| Measured | **42 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -144,17 +156,21 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-01` | which function in gverify.py must beat, and does a b | 12:12 | - | - |
+| `00_pB-01` | is the spilled line on 78_mixed a flow footer or a f | 12:12 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 11:56 → running · 11 min |
+| Slot window | 11:56 → 12:21 · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 25 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 5 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 81 |
+| Longest silence | **11.3 min** — from 12:01:30, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **15 min of 25 = 62%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -162,9 +178,10 @@ that has not claimed yet - and indistinguishable, from outside, from the case ab
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `######` |
-| build - compiling the engine | **3 min** | `#############` |
-| record - attempt, handoff, class rows | **0 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `#########` |
+| build - compiling the engine | **3 min** | `#####` |
+| fix - diagnose and change the engine | **4 min** | `######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

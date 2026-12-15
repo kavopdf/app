@@ -1347,3 +1347,9 @@
 {"_list": "notes", "_entry": {"at": "06:32", "text": "agent deployed: 00_page_count / B - which term is the 425 twips devanagari is short? the cell paragraphs' w:before, "}}
 {"_list": "agents", "_entry": {"id": "pageB-06", "class": "page-count", "angle": "B", "question": "read the store for all 16 Google refusals: source/Google/LO page counts, failing checks, pending rows, refusal shape", "expected": "07:20", "deployed": "07:11", "status": "running", "finding": "", "deployed_at": "2026-12-14T07:11"}}
 {"_list": "notes", "_entry": {"at": "06:38", "text": "attempt 3 on page-count:59_landscape_mixed_portrait -> reverted (0/16 moved)"}}
+{"_list": "notes", "_entry": {"at": "07:07", "text": "attempt 43 on 00_page_count -> lead"}}
+{"_list": "agents", "_entry": {"id": "pageA-02", "class": "page-count", "angle": "A", "question": "external research: how Google Docs represents w:lineRule=exact, and its floor being a multiple of the font", "expected": "12:15", "deployed": "12:34", "status": "running", "finding": "", "deployed_at": "2026-12-14T12:34"}}
+{"_list": "notes", "_entry": {"at": "07:11", "text": "agent deployed: page-count / A - built the page-count arm ledger from all 767 findings: every measured arm, its n"}}
+{"_list": "agents", "_entry": {"id": "pageB-01", "class": "page-count", "angle": "B", "question": "external research: why a trailing anchor-only paragraph with 21 floating shapes lands on page 2", "expected": "12:17", "deployed": "12:34", "status": "running", "finding": "", "deployed_at": "2026-12-14T12:34"}}
+{"_list": "notes", "_entry": {"at": "07:11", "text": "agent deployed: page-count / B - read the store for all 16 Google refusals: source/Google/LO page counts, failing"}}
+{"_list": "notes", "_entry": {"at": "07:11", "text": "attempt 44 on 00_page_count -> lead"}}

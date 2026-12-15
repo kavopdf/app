@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 11:56 |
-| ended | still running |
-| how it ended | - |
+| ended | 12:21 |
+| how it ended | released |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageA-02 | page-count | A | external research: how Google Docs represents w:lineRule=exact, and it | 12:34 | 12:15 | running |  |
-| pageB-01 | page-count | B | external research: why a trailing anchor-only paragraph with 21 floati | 12:34 | 12:17 | running |  |
 | pageisolate-ink-01 | page-count | isolate-ink | which component of the one-sheet arm causes the eq-matrix-05 regressio | 15:01 | attribution with numbers from five variants | running |  |
 | pageper-line-drift-01 | page-count | per-line-drift | is the auto box's pitch drift one ratio per document or per line | 15:01 | per-line pitch table, source vs HEAD vs construct | running |  |
 | explA-01 | explore | A | audit hand-written numbers that disagree with the tool that owns them | 16:10 | 16:12 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | pageB-02 | page-count | B | blast radius of the cell line-box charge across all 244 converted docx | 09:43 | 04:20 | running |  |
 | genedone-01 | general-purpose | done | ranked 210 one-sheet documents by Google page risk under the line-heig | 10:46 | 10:44 | running |  |
 | expldone-01 | explore | done | wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped | 10:46 | 10:49 | running |  |
+| 00_pA-01 | 00_page_count | A | which function in gverify.py must beat, and does a beat land on an own | 12:12 | 12:31 | running |  |
+| 00_pB-01 | 00_page_count | B | is the spilled line on 78_mixed a flow footer or a footer part | 12:12 | 12:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:07` agent deployed: page-count / model-undercharge - why does the writer judge 401_trifold_brochure at 6233 tw of a 11904 tw sheet wh
-- `20:07` agent deployed: page-count / harness-fidelity - what makes ConvertOne and corpus-convert.py produce different document.xml on 6 
-- `20:07` agent landed: page-count / model-undercharge -> FINDINGS/401-MODEL-UNDERCHARGE-IS-THE-FULL-SHEET-PANEL-14DEC-agent.md
-- `20:07` agent landed: page-count / harness-fidelity -> FINDINGS/CONVERTALL-STATE-LEAK-6-DOCUMENTS-14DEC-agent.md
 - `20:53` cellWrapLines (:5766) is a measured wrap estimator for cell lines that NO code calls (grep -rn: declaration only, introduced 7c1cd3c65 and never wired), while :9591/:9595 charge a cell one line per EXPLICIT break - a wrapped cell is charged 1 line and laid as 2-3, so rowContentTw/rowGrowTw/cellGrowPinnedTw all under-count and the page is judged shorter than Google draws it. 9 of the 15 Google refusals are table-dense. The arm: lift the greedy count to take (text, size, availTw) instead of a Box (the function reads only b.text/rotated/right/x/size, and the branch at :9449-9599 has no Box in scope) and charge it at :9591/:9595. Read FINDINGS/TWO-DEAD-GATES-IN-THE-PAGE-MODEL-ONE-CLEARS-A-REFUSAL-ONE-MOVES-NOTHING-14DEC-relay.md section 6 first.
 - `22:33` agent deployed: page-count / A - spec the cellWrapLines row-height patch, with risks and call sites
 - `22:37` agent deployed: page-count / A - per-face line height: LO lays 1.15-1.56 em by face, AFM says 0.79-0.93, Google m
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:46` agent deployed: general-purpose / done - ranked 210 one-sheet documents by Google page risk under the line-height constru
 - `10:46` agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou
 - `12:01` attempt 63 on 00_page_count -> reverted (0/5 moved)
+- `12:12` agent deployed: 00_page_count / A - which function in gverify.py must beat, and does a beat land on an owned slot
+- `12:12` agent deployed: 00_page_count / B - is the spilled line on 78_mixed a flow footer or a footer part
+- `12:21` attempt 64 on 00_page_count -> reverted (0/5 moved)
+- `12:21` attempt 65 on 00_page_count -> reverted (0/5 moved)
 
 ## Where the rest of the state lives
 
