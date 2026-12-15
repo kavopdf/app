@@ -21701,3 +21701,18 @@
 {"t": 1797333638.955636, "ist": "16:50:38", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
 {"t": 1797333687.3602006, "ist": "16:51:27", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797333717.0989969, "ist": "16:51:57", "ev": "release", "d": "classifier released"}
+{"t": 1797333685.984925, "ist": "16:51:25", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: Stage A arm: auto line construct scoped to one-sheet sources"}
+{"t": 1797333984.5587552, "ist": "16:56:24", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797333988.7201385, "ist": "16:56:28", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797333988.748188, "ist": "16:56:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797333992.0448637, "ist": "16:56:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797333997.5436382, "ist": "16:56:37", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797333997.572262, "ist": "16:56:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797334000.871845, "ist": "16:56:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797334010.605155, "ist": "16:56:50", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797334010.632629, "ist": "16:56:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797334013.9112616, "ist": "16:56:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797334019.3304281, "ist": "16:56:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797334019.3554149, "ist": "16:56:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797334022.6469307, "ist": "16:57:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797334028.8390768, "ist": "16:57:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
