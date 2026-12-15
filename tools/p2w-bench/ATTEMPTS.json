@@ -239,23 +239,25 @@
     "total": 3
    },
    {
-    "at": "2026-12-15 21:00",
+    "at": "2026-12-15 21:10",
     "changed": {
-     "files": [],
-     "last_engine_commit": "engine: charge the LO floored-pair residual where it decides the page"
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "the line box is a pair: descent(line above) + ascent(this line), measured per face"
     },
-    "completed": null,
+    "completed": 2,
     "moved": 1,
-    "outcome": "kept",
-    "reason": "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line Libre",
+    "outcome": "reverted",
+    "reason": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Latin = 0.408 + 1.069) was charged 1.15 and the page drifted +1.70 pt a line, +4.25 pt on the two mixed lines. Probe: soffice + PyMuPDF at 11 pt, cross-checked against fontTools hhea. Built with a per-face ascent/descent table (NotoSans 1.069/0.293, NotoSansDevanagari 0.896/0.408), measureReaderLine() per flow line, and spacing() taking prevDesc+asc instead of AUTO_LINE_EM. MEASURED: LibreOffice 78_mixed_english_devanagari_line 2 -> 1 (source 1) CLEARED, 40_devanagari_shaping_font 1 -> 1, the two Account Opening Forms 10 -> 10. Google 78_mixed 1 -> 1 and 40_devanagari 1 -> 1, measured through gpage.py on the arm's own docx bytes (suffix pairline, release p2w-fixer15dec-pairline). The change only ever REMOVES from w:before (1.189-1.477 em against 1.15) and w:before is charged 1:1 by LibreOffice, Word and Google, so no reader can lay the page taller. NOT LANDED: regress.py --check refuses it as an unmeasured engine (the pixel table and both renderer stores are on cfc62ded2403cb34, the tree hashes 6569dfda4213662b) and there is no override. Landing it needs the 244-render pixel leg and the Google leg re-measured on the new engine - a measurement slot's work, not a fixer slot's. Patch: PATCHES/pair-line-box-15DEC-relay.patch. Finding: FINDINGS/THE-LINE-BOX-IS-A-PAIR-DESCENT-ABOVE-PLUS-ASCENT-HERE-15DEC-agent.md. THIS IS THE ARM TO LAND NEXT: build it, run the full measurement, then commit.",
     "total": 3
    }
   ],
-  "last": "page-count row, STAGE A (Google 9 refused of 146 measured, LO 3 of 244). Two Account Opening Forms: the cell paragraph is given the room its merged block needs (guard :9537 and per-paragraph inset :9950 use the cellWrapLines 0.5em bound ins",
-  "last_attempt": "2026-12-15 20:20",
-  "last_engine": "aa50d61",
-  "last_moved": 1,
-  "last_moved_from": "proxy",
+  "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
+  "last_attempt": "2026-12-15 21:10",
+  "last_engine": "21aa6c2e2",
+  "last_moved": 0,
+  "last_moved_from": "google",
   "last_total": 3,
   "outcomes": [
    "kept",
@@ -320,7 +322,7 @@
    "reverted",
    "reverted",
    "reverted",
-   "kept"
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
