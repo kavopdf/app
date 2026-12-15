@@ -1,74 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 73,
+  "attempts": 74,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 18:06",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "LO-faithful page test, form 2 (reserve capped at the debt)"
-    },
-    "completed": 244,
-    "moved": 2,
-    "outcome": "reverted",
-    "reason": "LO-faithful page test, SECOND form: reserve capped at min(400, debt). Built, 244 converted, 243/243 pixel measured. Cleared the same two refusals, but regress.py --check REFUSED on google_safe: bank-statement-horizontal-rules-only w:before-any 56 -> 57 (a page-top w:before, which Google drops, appeared because the pagination moved) and two documents were still shaved for nothing - bank-statement-horizontal-rules-only (Arial 6.5, 19 floored fragments) and 350_question_paper (DejaVuSans 8, 18), 76-77 pt each, both already at their source page count. What it proved: the over-charge is the UNMEASURED FACE, not the reserve. Narrowed to form 3 (measured faces only), which landed as ac47574e2.",
-    "total": 5
-   },
-   {
-    "at": "2026-12-15 17:42",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "LO-faithful page test, form 1 (reserve always 400)"
-    },
-    "completed": 244,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "LO-faithful page test, FIRST form: the reserve was a flat 400 tw on every page that fired. Built, 244 converted, full-corpus pixel measured (243/243) and gated. regress.py --check REFUSED with three deepenings, and two of them gained NO page count: admission-form-labels-left-boxes-right 20.96 -> 27.59 (deficit 191 tw, slack 209 tw - the page was never over the paper) and legal-pleading-us-01 44.10 -> 49.40 (57 tw over the paper, 457 tw shaved because 400 of them were reserve). The third, 78_mixed 68.11 -> 74.01, did clear its page count 2 -> 1. What it proved: a reserve larger than the debt it protects is not a reserve, it is a shave of white space the page was entitled to. Narrowed to form 2.",
-    "total": 5
-   },
-   {
-    "at": "2026-12-15 13:20",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "page-count: the LO-faithful page test - LibreOffice refusals 5 -> 3"
-    },
-    "completed": 244,
-    "moved": 2,
-    "outcome": "kept",
-    "reason": "LO-faithful page test (charge the page at LibreOffice's own line height for lineRule=auto and pay the excess out of w:before). LibreOffice refused 5 -> 3 of 244: script-tamil-01 2->1, legal-indian-court-03 3->2. Google refused 9 -> 9 (the shave only shortens a page; the Google leg was not re-measured on this engine, so that number is carried, not claimed). word/document.xml differs on 2 of 244 against a TRUE HEAD rebuild. Scoped three times, each narrowing measured: (1) page must carry a floored fragment, lineRule=auto with line<120; (2) the reader charge must cross the paper and the 400-twip reserve is capped at the debt (uncapped it deepened admission-form-labels-left-boxes-right 20.96->27.59 and legal-pleading-us-01 44.10->49.40 for no page-count gain); (3) only a MEASURED face - with a 1.30 default, Arial 6.5 and DejaVuSans 8 pages were shaved 76-77 pt and gained nothing. regress.py --check PASS, regress-txt-gate PASS.",
-    "total": 5
-   },
-   {
-    "at": "2026-12-14 11:46",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "exact cell-box probe, both renderers: LibreOffice honours w:lineRule=exact as a clamp (laid 1.00/1.30/1.30/1.70/1.90/2.40 pt for asks 0.45-1.50 pt); GOOGLE IGNORES IT ENTIRELY and lays 12.25 pt at eve",
-    "total": 244
-   },
-   {
-    "at": "2026-12-14 16:02",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: the autoSlack shave reads the page height back off the bytes instead of subtra"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "floored box declared exact: 244 converted, 77/244 document.xml changed, all 84 affected measured in Google against a clean-HEAD control - 19 worse, 17 of those refused that were not, 1 cleared; LO 6->2 from the 09:4",
-    "total": 15
-   },
    {
     "at": "2026-12-14 18:08",
     "changed": {
@@ -303,13 +237,25 @@
     "outcome": "reverted",
     "reason": "page-count row, STAGE A (Google 9 refused of 146 measured, LO 3 of 244). Two Account Opening Forms: the cell paragraph is given the room its merged block needs (guard :9537 and per-paragraph inset :9950 use the cellWrapLines 0.5em bound instead of the first line's extent) and a sub-2 pt cell paragraph is charged a 1-twip box. Built, both converted, both renderers measured. LibreOffice 10 -> 9 on BOTH. Google 12 -> 14 on BOTH, measured through gpage.py on the arm's own docx bytes (suffix cellblock, release p2w-fixer15dec-2020-cellblock, docx sha256 in the provenance file). Google is primary: refused and reverted. Patch kept at PATCHES/cellblock-inset-and-sub2pt-box-15DEC-relay.patch; finding FINDINGS/THE-CELL-BLOCK-ARM-CLEARS-BOTH-LO-REFUSALS-AND-COSTS-TWO-GOOGLE-15DEC-relay.md. Next: inset only with the sub-2 pt box left at HEAD's 1.2 em, measured on Google; if LO then holds at 10, stop merging multi-line blocks into one CellPara at read time.",
     "total": 3
+   },
+   {
+    "at": "2026-12-15 21:00",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: charge the LO floored-pair residual where it decides the page"
+    },
+    "completed": null,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line Libre",
+    "total": 3
    }
   ],
   "last": "page-count row, STAGE A (Google 9 refused of 146 measured, LO 3 of 244). Two Account Opening Forms: the cell paragraph is given the room its merged block needs (guard :9537 and per-paragraph inset :9950 use the cellWrapLines 0.5em bound ins",
   "last_attempt": "2026-12-15 20:20",
-  "last_engine": "21aa6c2e2",
-  "last_moved": 0,
-  "last_moved_from": "google",
+  "last_engine": "aa50d61",
+  "last_moved": 1,
+  "last_moved_from": "proxy",
   "last_total": 3,
   "outcomes": [
    "kept",
@@ -373,12 +319,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as DEFAULT (p2w.lineRule=auto + autoScope=single + autoBox=advance): Google page-count refusals 9 -> 6, clears 300_prescription_rx 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1; 330_cad_drawing_sheet, eq-matrix-05, itr-computation-with-slab-table unchanged at 2. Touches 210 of 244 document.xml. Not landed: it is the arm the 12 Dec full-corpus run refuted at 15 documents worse (script-devanagari-heavy-08 share5 1.69 -> 93.21), and the Google page it clears on the three script documents is cleared by squeezing Devanagari lines to a hairline - the document broken, not the page count fixed. Reverted; 0 of 244 document.xml differ from HEAD.",
+  "reason": "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LibreOffice 2->1 (source 1), share5 68.11->67.24, page-count delta 27.61->0.00. Blast radius 1 of 244 by word/document.xml; full corpus re-measured, regress PASS, txt gate PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -440,7 +387,8 @@
    "lineRule=auto + autoEm=2.15 on the FULL corpus, LO leg only: clears 3 of the 5 LO refusals (78_mixed 2->1, script-tamil-01 2->1, legal-indian-court-03 3->2) and ADDS 3 new ones - 405_sheet_music_lyrics, 64_newspaper_uneven_columns_ad_boxes, Prakashan_Print_Fidelity_Handbook (the last is the 10->11 the 15 Dec note predicted). 244 rendered, 5 refused before and 5 after with three swapped each way: net zero and three documents worse, so refuted by the no-document-gets-worse rule. The 3 clears are real and the next run should scope the construct to reach them without the 3.",
    "FLOORED-LINE CHARGE, SCOPED TO THE BAND. A top-level paragraph with w:lineRule=exact and w:line below GOOGLE_LINE_EM*size is charged the deficit (the same law autoBoxDeficitTw already applies to a mixed-size auto line), but ONLY where the charge takes the page from outside Google's measured 1531-tw band to inside it, and paid by shaveEvenly. Built (8s), converted all 244 (38s), diffed sha256(word/document.xml) against the HEAD build. MEASURED: fires on script-devanagari-heavy-08 (debt 2739 tw, slack after charge 1306, want 225, paid 216); changes 54 of 244 documents - the band scope selects 22% of the corpus, not a handful, because most documents sit within 1531 tw of their budget; eq-matrix-05 is not reached at all (debt 5109 against 8389 tw of slack). It recovers at most 2739+216=2955 tw of the ~5580 tw Google overflows script-devanagari-heavy-08 by, so it cannot clear the refusal. No Google page count was spent: the arithmetic refutes it before a Drive round trip. Reverted; 0 documents moved.",
    "FLOORED-LINE CHARGE, SCOPED TO THE BAND. A top-level paragraph with w:lineRule=exact and w:line below GOOGLE_LINE_EM*size is charged the deficit, but ONLY where the charge takes the page from outside Google's measured 1531-tw band to inside it, paid by shaveEvenly. Built, converted all 244, diffed sha256(word/document.xml) against the HEAD build. MEASURED: fires on script-devanagari-heavy-08 (debt 2739 tw, slack 1306, want 225, paid 216); changes 54 of 244 documents - the band scope selects 22% of the corpus; eq-matrix-05 not reached (debt 5109 against 8389 tw of slack). Recovers at most 2955 tw of the ~5580 tw Google overflows that document by, so it cannot clear the refusal. Reverted; 0 documents moved.",
-   "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as DEFAULT (p2w.lineRule=auto + autoScope=single + autoBox=advance): Google page-count refusals 9 -> 6, clears 300_prescription_rx 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1; 330_cad_drawing_sheet, eq-matrix-05, itr-computation-with-slab-table unchanged at 2. Touches 210 of 244 document.xml. Not landed: it is the arm the 12 Dec full-corpus run refuted at 15 documents worse (script-devanagari-heavy-08 share5 1.69 -> 93.21), and the Google page it clears on the three script documents is cleared by squeezing Devanagari lines to a hairline - the document broken, not the page count fixed. Reverted; 0 of 244 document.xml differ from HEAD."
+   "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as DEFAULT (p2w.lineRule=auto + autoScope=single + autoBox=advance): Google page-count refusals 9 -> 6, clears 300_prescription_rx 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1; 330_cad_drawing_sheet, eq-matrix-05, itr-computation-with-slab-table unchanged at 2. Touches 210 of 244 document.xml. Not landed: it is the arm the 12 Dec full-corpus run refuted at 15 documents worse (script-devanagari-heavy-08 share5 1.69 -> 93.21), and the Google page it clears on the three script documents is cleared by squeezing Devanagari lines to a hairline - the document broken, not the page count fixed. Reverted; 0 of 244 document.xml differ from HEAD.",
+   "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LibreOffice 2->1 (source 1), share5 68.11->67.24, page-count delta 27.61->0.00. Blast radius 1 of 244 by word/document.xml; full corpus re-measured, regress PASS, txt gate PASS."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
