@@ -45,7 +45,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |
 | eq-fraction-03 | 57.1 | 1.4 | 0.0 | 1.0 | 23.0% |
 | text-held-twice-shadow-text | 56.12 | 0.0 | -2.4 | 4.0 | 43.0% |
-| 40_devanagari_shaping_font | 55.65 | 0.5 | 11.5 | 12.0 | 2.0% |
+| 40_devanagari_shaping_font | 55.65 | 0.0 | 8.6 | 12.0 | 1.0% |
 | 360_restaurant_menu | 52.24 | 0.0 | -4.8 | 11.0 | 16.0% |
 | 34_monospace_document | 51.54 | 0.0 | -7.2 | 6.0 | 12.0% |
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |

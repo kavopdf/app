@@ -1,13 +1,10 @@
 {
- "ran_at": "2026-12-15T02:04:05",
- "engine": "dd2b9b85f+6790c40ee4",
+ "ran_at": "2026-12-15T09:15:24",
+ "engine": "140c368bd+e294214595",
  "layers": {
   "ground_truth": {
-   "status": "pass",
-   "exit": 0,
-   "tail": [
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "rank.py publishes a measurement; it does not re-validate the instrument (gate.py:241 runs p2w.py --validate). The measurement it publishes was made by p2w.py, whose ground truth is layer 1 of that run."
   },
   "measurement": {
    "status": "ok",
@@ -16,45 +13,57 @@
    "complete": true
   },
   "txt_checks": {
-   "status": "available",
-   "exit": 0,
-   "note": "named semantic checks; advisory, not a size"
-  },
-  "census": {
-   "status": "ok",
-   "summary": [
-    "  images-mostly-missing    1",
-    "  rules-not-tables         10",
-    "  text-missing             19",
-    "  annotations-present      1",
-    "  none-identified          127",
-    "  warnings.warn("
-   ]
+   "status": "not-run",
+   "reason": "not a .txt measurement; see regress.py txt_regressions"
   }
  },
- "signatures": [
-  "[02:05:47]   content-loss    19 docs  median share@1px  75.8%",
-  "[02:05:47]   displacement   107 docs  median share@1px  37.6%",
-  "[02:05:47]   clean           85 docs  median share@1px   9.4%"
- ],
  "round": 1,
  "ratchet": {
   "status": "compared",
   "baseline_docs": 243,
   "current_docs": 243,
   "regressions": [],
-  "improvements": [
+  "improvements": [],
+  "within_noise": [
    {
-    "document": "newspaper-2col-fullwidth-headline",
-    "was": 89.2,
-    "now": 30.14,
-    "delta": -59.06
+    "document": "marksheet-subject-left-marks-right",
+    "was": 30.59,
+    "now": 24.33,
+    "delta": -6.26
+   },
+   {
+    "document": "302_radiology_report",
+    "was": 1.75,
+    "now": 0.0,
+    "delta": -1.75
+   },
+   {
+    "document": "362_price_list_dense",
+    "was": 0.97,
+    "now": 0.07,
+    "delta": -0.9
+   },
+   {
+    "document": "itr-computation-with-slab-table",
+    "was": 80.81,
+    "now": 80.12,
+    "delta": -0.69
+   },
+   {
+    "document": "payslip-label-left-amount-right",
+    "was": 8.74,
+    "now": 9.27,
+    "delta": 0.53
    }
   ],
-  "within_noise": [],
   "noise_floor": 6.8,
   "new_documents": [],
   "disappeared": []
  },
- "verdict": "OK: no regressions against baseline"
+ "verdict": "OK: no regressions against baseline",
+ "published_by": "tools/p2w-bench/rank.py",
+ "publish_notes": [
+  "score written by benchmarks/p2w.py rank(); publish by benchmarks/gate.py publish_ranking()",
+  "corpus stamp engine 574f5e4b1eddaf85 == tree 574f5e4b1eddaf85"
+ ]
 }

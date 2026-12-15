@@ -9595,6 +9595,59 @@ public final class DocxWriter {
                         && deficitTw <= MAX_FILL_TW) {
                     cellBeforeTw = rowHeightTw - cellBoxTw;
                 }
+                // A ROW GOOGLE WOULD GROW GETS THE BOX GOOGLE ITSELF LAYS.
+                //
+                // Every branch above leaves a single-line cell's box at the hairline (0.069 em)
+                // under lineRule="exact". LibreOffice honours "exact"; Google does not
+                // (DocxWriter.java:185-192) and lays the cell's paragraph at w:before plus its
+                // OWN line box, GOOGLE_LINE_EM = 1.18 em. So a row declared 328 tw and written
+                // before=254 lays 254 + 189 = 443 tw in Google and every row of the table grows
+                // by one line box - measured 15 Dec at +7.4 pt/row on
+                // bus-timetable-station-left-times-right (16.4 pt pitch) and +5.8 pt/row on
+                // price-list-right-aligned-amounts (15.6 pt pitch), 30 and 28 rows pairing
+                // cleanly. The fill arm above cannot reach them: their shortfall is 63 and 94 tw,
+                // past MAX_FILL_TW, because what they are short of is not the page's slack but
+                // Google's box.
+                //
+                // Declaring the box AS Google's box makes the two renderers agree by
+                // construction: LibreOffice honours the exact box (1.18 em), Google lays its own
+                // (1.18 em), both lay before + 1.18 em. w:before gives up 0.8 of the difference
+                // and the box carries it, so before + LINE_BASE * box is unchanged and the page's
+                // own baseline does not move in LibreOffice; and because spacingTw() charges a
+                // table by its w:trHeight (DocxWriter.java:654-662), the engine's own page height
+                // does not move by a twip either. Nothing new is emitted: the same w:spacing
+                // carries a larger w:line and a smaller w:before.
+                //
+                // MEASURED 15 DEC on the .docx bytes of the eight refused table documents, one
+                // arm, both renderers: Google 2 -> 1 page on bus-timetable,
+                // price-list-right-aligned-amounts, price-list-2col-dense-right-aligned and
+                // 363_warranty_card; LibreOffice unchanged at its source page count on all eight.
+                // Shrinking w:before ALONE (before = trHeight - 1.18 em, box left at the hairline)
+                // closes the first three and makes 363_warranty_card THREE pages, because it moves
+                // the baseline up by what it takes out of before; the box has to carry it.
+                //
+                // SCOPED FOUR TIMES, and each bound is why it is not a blanket rule:
+                //  * ctx.autoPage - only a page the writer already re-lays because its own height
+                //    plus the excess Google lays crosses the sheet; a page that fits is untouched.
+                //  * rowParts <= 1 - a multi-line cell's box is its line advance, not this.
+                //  * googleBoxTw <= rowLineTw - rowHeightTw is at least rowLineTw, so this cannot
+                //    lift before + box above the declared w:trHeight and grow a row in LibreOffice.
+                //  * before + googleBoxTw > rowHeightTw - the row must be one Google WOULD grow.
+                //    A row whose content already fits its pitch gains nothing and is left alone;
+                //    without this bound the arm fired on 02_stamp_rotated_15deg_upleft, where
+                //    LibreOffice lost 59_shape_anchor (40 -> 39 checks) for no page.
+                if (ctx.autoPage && rowParts <= 1 && cellSz > 0f && cellBoxTw > 0
+                        && vspan <= 1 && !cell.isEmpty()) {
+                    int googleBoxTw = (int) Math.max(1L,
+                            Math.round(GOOGLE_LINE_EM * cellSz * TWIPS_PER_PT));
+                    if (googleBoxTw > cellBoxTw && googleBoxTw <= rowLineTw
+                            && cellBeforeTw + googleBoxTw > rowHeightTw) {
+                        int shift = Math.round(LINE_BASE * (googleBoxTw - cellBoxTw));
+                        int roomTw = Math.max(0, rowHeightTw - googleBoxTw);
+                        cellBeforeTw = Math.max(0, Math.min(cellBeforeTw - shift, roomTw));
+                        cellBoxTw = googleBoxTw;
+                    }
+                }
                 if (cell.isEmpty() && rowTwHere > 0) {
                     cellBoxTw = 1;
                     cellBeforeTw = 0;

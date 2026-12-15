@@ -3198,13 +3198,13 @@
    "rows_intact_pct": 93.3,
    "rows_total": 45,
    "t02": {
-    "source": 27,
+    "source": 28,
     "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 15,
-    "txt": 15,
+    "source": 16,
+    "txt": 16,
     "verdict": "pass"
    },
    "t13": {
@@ -6147,8 +6147,8 @@
     "verdict": "pass"
    },
    "t08": {
-    "source": 4,
-    "txt": 4,
+    "source": 12,
+    "txt": 12,
     "verdict": "pass"
    },
    "t13": {
@@ -7996,12 +7996,12 @@
    "rows_total": 22,
    "t02": {
     "source": 20,
-    "txt": 95,
+    "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 18,
-    "txt": 18,
+    "source": 17,
+    "txt": 17,
     "verdict": "pass"
    },
    "t13": {
@@ -9551,7 +9551,7 @@
   },
   {
    "document": "Account_Opening_Form_Fillable_filled",
-   "pushed": 44,
+   "pushed": 42,
    "pushed_bad": 17,
    "pushed_detail": [
     {
@@ -9731,22 +9731,6 @@
      "y": 760.06
     },
     {
-     "by": 1,
-     "got": 98,
-     "page": 1,
-     "text": "PPO/FPPO",
-     "want": 97,
-     "y": 435.71
-    },
-    {
-     "by": 1,
-     "got": 128,
-     "page": 2,
-     "text": "No",
-     "want": 127,
-     "y": 268.44
-    },
-    {
      "by": 3,
      "got": 34,
      "page": 2,
@@ -9763,11 +9747,11 @@
      "y": 285.45
     },
     {
-     "by": 4,
+     "by": 3,
      "got": 131,
      "page": 2,
      "text": "No",
-     "want": 127,
+     "want": 128,
      "y": 285.45
     },
     {
@@ -9915,6 +9899,11 @@
     },
     {
      "page": 0,
+     "row": "Branch Name Branch Code",
+     "y": 125.5
+    },
+    {
+     "page": 0,
      "row": "jalapur 89",
      "y": 125.7
     },
@@ -9932,6 +9921,11 @@
      "page": 0,
      "row": "(For o\u0126ce use only)",
      "y": 146.6
+    },
+    {
+     "page": 0,
+     "row": "hsjw862",
+     "y": 159.1
     },
     {
      "page": 0,
@@ -9970,6 +9964,11 @@
     },
     {
      "page": 0,
+     "row": "25/10/1999",
+     "y": 286.7
+    },
+    {
+     "page": 0,
      "row": "5.Marital Status Married Unmarried Others 6. No of Dependers",
      "y": 304.9
     },
@@ -9977,11 +9976,6 @@
      "page": 0,
      "row": "8.Name of Guardian F I R S T N A M E M I D D L E N A M E L A S T N A M E",
      "y": 363.1
-    },
-    {
-     "page": 0,
-     "row": "*11.Occupation Type Service State Govt. Central Govt. Public Sector Undertaking Defence Pvt. Sector",
-     "y": 419.3
     },
     {
      "page": 0,
@@ -10000,16 +9994,6 @@
     },
     {
      "page": 0,
-     "row": "Salary Business Income Agriculture Investment Pension Others_____________________",
-     "y": 594.5
-    },
-    {
-     "page": 0,
-     "row": "Hindu Muslim Christian Sikh Others",
-     "y": 611.4
-    },
-    {
-     "page": 0,
      "row": "i. Visually impaired ii. Di\u0123erently abled",
      "y": 644.5
     },
@@ -10017,16 +10001,6 @@
      "page": 0,
      "row": "19.Educational Quali\u0124cation:",
      "y": 659.2
-    },
-    {
-     "page": 0,
-     "row": "upto 9th Class passed 10th Class passed Graduate (Gen.) Post Graduate(Gen.)",
-     "y": 661.2
-    },
-    {
-     "page": 0,
-     "row": "Med. Graduate/Post Graduate Eng. Graduate/Post Graduate Law Gradutae/Post Graduate",
-     "y": 677.5
     },
     {
      "page": 0,
@@ -10719,17 +10693,17 @@
      "y": 585.6
     }
    ],
-   "rows_intact": 437,
-   "rows_intact_pct": 73.0,
+   "rows_intact": 439,
+   "rows_intact_pct": 73.3,
    "rows_total": 599,
    "t02": {
-    "source": 532,
+    "source": 527,
     "txt": 0,
     "verdict": "abstain"
    },
    "t08": {
-    "source": 264,
-    "txt": 264,
+    "source": 261,
+    "txt": 261,
     "verdict": "pass"
    },
    "t13": {
@@ -13206,12 +13180,12 @@
    "rows_total": 18,
    "t02": {
     "source": 31,
-    "txt": 94,
+    "txt": 100,
     "verdict": "pass"
    },
    "t08": {
-    "source": 10,
-    "txt": 10,
+    "source": 8,
+    "txt": 8,
     "verdict": "pass"
    },
    "t13": {
@@ -20300,7 +20274,7 @@
    "rows_intact_pct": 44.0,
    "rows_total": 25,
    "t02": {
-    "source": 18,
+    "source": 19,
     "txt": 100,
     "verdict": "pass"
    },
