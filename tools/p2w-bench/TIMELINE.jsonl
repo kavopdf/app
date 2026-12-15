@@ -21595,3 +21595,13 @@
 {"t": 1797327876.0324483, "ist": "15:14:36", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797327882.6615255, "ist": "15:14:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797327886.9358008, "ist": "15:14:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797328795.3613927, "ist": "15:29:55", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: staging two-tables-stacked-with-no-gap"}
+{"t": 1797328858.5046816, "ist": "15:30:58", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: writing the capability matrix"}
+{"t": 1797328890.0187511, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.231721, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.3317175, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.394571, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.4645238, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.6349964, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.7314737, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797328890.7919953, "ist": "15:31:30", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
