@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     216
-    not scored (page count)  15
-    engine                   ee5a5b45773ee07f
+    failing at least one     217
+    not scored (page count)  14
+    engine                   1f222952ba07cfbe
 
 ## Distance to clean
 
@@ -22,7 +22,7 @@ A document with one check left is finished outright by one class fix. This is th
 | 4 | 22 |
 | 5 | 23 |
 | 6 | 10 |
-| 7 | 10 |
+| 7 | 11 |
 | 8 | 8 |
 | 9 | 7 |
 | 10 | 3 |
@@ -222,6 +222,7 @@ A document with one check left is finished outright by one class fix. This is th
 | `14_stamp_chars_positioned_td` | **7** | `04_chars_missing`, `13_text_colours`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `383_api_docs_page` | **7** | `18_displacement`, `23_line_pitch`, `25_invisible_text`, `43_within_10pt_x`, `47_margins`, `60_text_column_right_edge`, `66_table_cell_width` |
 | `400_comic_page_speech_bubbles` | **7** | `04_chars_missing`, `10_font_sizes`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `45_char_accuracy`, `59_shape_anchor` |
+| `401_trifold_brochure` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `66_two_col_footnotes_bottom` | **7** | `04_chars_missing`, `13_text_colours`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy` |
 | `77_arabic_rtl_document` | **7** | `17_matched_runs`, `18_displacement`, `26_text_overlap`, `43_within_10pt_x`, `47_margins`, `59_shape_anchor`, `60_text_column_right_edge` |
 | `80_gstin_pan_cin_ifsc_table` | **7** | `04_chars_missing`, `17_matched_runs`, `18_displacement`, `23_line_pitch`, `44_header_footer`, `45_char_accuracy`, `59_shape_anchor` |
@@ -278,7 +279,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `300_prescription_rx` |
 | `330_cad_drawing_sheet` |
 | `363_warranty_card` |
-| `401_trifold_brochure` |
 | `59_landscape_mixed_portrait` |
 | `Account_Opening_Form_Fillable_filled` |
 | `bus-timetable-station-left-times-right` |
