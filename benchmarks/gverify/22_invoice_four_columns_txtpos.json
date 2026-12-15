@@ -2,15 +2,15 @@
  "name": "22_invoice_four_columns_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:55",
+ "at": "2026-12-15T09:19:54",
  "passed": 41,
  "total": 42,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 21.7,
-  "worst_dy": 71.1,
+  "med_dy": 15.4,
+  "worst_dy": 42.5,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -23,254 +23,254 @@
     "n_out": 63,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 71.12,
-    "worst_over_tolerance": 21.39
+    "worst_pt": 42.5,
+    "worst_over_tolerance": 12.78
    }
   ],
   "n_out": 63,
   "out_runs": [
    {
-    "abs_pt": 71.12,
-    "dy": 71.12,
+    "abs_pt": 42.5,
+    "dy": 42.5,
     "size": 9.5,
     "text": "19,689.30"
    },
    {
-    "abs_pt": 53.25,
-    "dy": 53.25,
-    "size": 9.5,
-    "text": "Invoice total"
-   },
-   {
-    "abs_pt": 53.25,
-    "dy": 53.25,
-    "size": 9.5,
-    "text": "2,58,148.60"
-   },
-   {
-    "abs_pt": 53.12,
-    "dy": 53.12,
-    "size": 9.5,
-    "text": "SGST @ 9%"
-   },
-   {
-    "abs_pt": 50.54,
-    "dy": 50.54,
-    "size": 8.5,
-    "text": "Amount in words: Rupees Two Lakh Seventy"
-   },
-   {
-    "abs_pt": 50.43,
-    "dy": 50.43,
-    "size": 9.0,
-    "text": "For DECCAN OFFICE SUPPLIES"
-   },
-   {
-    "abs_pt": 46.3,
-    "dy": 46.3,
-    "size": 9.5,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 44.91,
-    "dy": 44.91,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 39.47,
-    "dy": 39.47,
+    "abs_pt": 26.88,
+    "dy": 26.88,
     "size": 9.5,
     "text": "Taxable value"
    },
    {
-    "abs_pt": 39.47,
-    "dy": 39.47,
+    "abs_pt": 26.88,
+    "dy": 26.88,
     "size": 9.5,
     "text": "2,18,770.00"
    },
    {
-    "abs_pt": 32.77,
-    "dy": 32.77,
+    "abs_pt": 25.5,
+    "dy": 25.5,
+    "size": 9.5,
+    "text": "Invoice total"
+   },
+   {
+    "abs_pt": 25.5,
+    "dy": 25.5,
+    "size": 9.5,
+    "text": "2,58,148.60"
+   },
+   {
+    "abs_pt": 25.25,
+    "dy": 25.25,
+    "size": 9.5,
+    "text": "CGST @ 9%"
+   },
+   {
+    "abs_pt": 24.5,
+    "dy": 24.5,
+    "size": 9.5,
+    "text": "SGST @ 9%"
+   },
+   {
+    "abs_pt": 22.79,
+    "dy": 22.79,
+    "size": 8.5,
+    "text": "Amount in words: Rupees Two Lakh Seventy"
+   },
+   {
+    "abs_pt": 22.68,
+    "dy": 22.68,
+    "size": 9.0,
+    "text": "For DECCAN OFFICE SUPPLIES"
+   },
+   {
+    "abs_pt": 20.17,
+    "dy": 20.17,
     "size": 9.0,
     "text": "Certificate folder, leatherette, A4"
    },
    {
-    "abs_pt": 32.77,
-    "dy": 32.77,
+    "abs_pt": 20.17,
+    "dy": 20.17,
     "size": 9.0,
     "text": "400"
    },
    {
-    "abs_pt": 32.77,
-    "dy": 32.77,
+    "abs_pt": 20.17,
+    "dy": 20.17,
     "size": 9.0,
     "text": "96.00"
    },
    {
-    "abs_pt": 32.77,
-    "dy": 32.77,
+    "abs_pt": 20.17,
+    "dy": 20.17,
     "size": 9.0,
     "text": "38,400.00"
    },
    {
-    "abs_pt": 31.17,
-    "dy": 31.17,
-    "size": 9.0,
-    "text": "Dust free chalk, box of fifty pieces"
-   },
-   {
-    "abs_pt": 31.17,
-    "dy": 31.17,
-    "size": 9.0,
-    "text": "90"
-   },
-   {
-    "abs_pt": 31.17,
-    "dy": 31.17,
-    "size": 9.0,
-    "text": "58.00"
-   },
-   {
-    "abs_pt": 31.17,
-    "dy": 31.17,
-    "size": 9.0,
-    "text": "5,220.00"
-   },
-   {
-    "abs_pt": 28.3,
-    "dy": 28.3,
-    "size": 9.5,
-    "text": "19,689.30"
-   },
-   {
-    "abs_pt": 25.12,
-    "dy": 25.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 9.0,
     "text": "Cartridge for laser printer, black"
    },
    {
-    "abs_pt": 25.12,
-    "dy": 25.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 9.0,
     "text": "12"
    },
    {
-    "abs_pt": 25.12,
-    "dy": 25.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 9.0,
     "text": "1,840.00"
    },
    {
-    "abs_pt": 25.12,
-    "dy": 25.12,
+    "abs_pt": 18.83,
+    "dy": 18.83,
     "size": 9.0,
     "text": "22,080.00"
    },
    {
-    "abs_pt": 24.28,
-    "dy": 24.28,
+    "abs_pt": 17.98,
+    "dy": 17.98,
     "size": 9.0,
     "text": "Transparent tape, 24 mm x 65 m"
    },
    {
-    "abs_pt": 24.28,
-    "dy": 24.28,
+    "abs_pt": 17.98,
+    "dy": 17.98,
     "size": 9.0,
     "text": "240"
    },
    {
-    "abs_pt": 24.28,
-    "dy": 24.28,
+    "abs_pt": 17.98,
+    "dy": 17.98,
     "size": 9.0,
     "text": "42.00"
    },
    {
-    "abs_pt": 24.28,
-    "dy": 24.28,
+    "abs_pt": 17.98,
+    "dy": 17.98,
     "size": 9.0,
     "text": "10,080.00"
    },
    {
-    "abs_pt": 23.43,
-    "dy": 23.43,
+    "abs_pt": 17.16,
+    "dy": 17.16,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 17.13,
+    "dy": 17.13,
     "size": 9.0,
     "text": "Self adhesive label sheet, A4, pack of t"
    },
    {
-    "abs_pt": 23.43,
-    "dy": 23.43,
+    "abs_pt": 17.13,
+    "dy": 17.13,
     "size": 9.0,
     "text": "80"
    },
    {
-    "abs_pt": 23.43,
-    "dy": 23.43,
+    "abs_pt": 17.13,
+    "dy": 17.13,
     "size": 9.0,
     "text": "176.00"
    },
    {
-    "abs_pt": 23.43,
-    "dy": 23.43,
+    "abs_pt": 17.13,
+    "dy": 17.13,
     "size": 9.0,
     "text": "14,080.00"
    },
    {
-    "abs_pt": 22.58,
-    "dy": 22.58,
+    "abs_pt": 16.87,
+    "dy": 16.87,
+    "size": 9.0,
+    "text": "Dust free chalk, box of fifty pieces"
+   },
+   {
+    "abs_pt": 16.87,
+    "dy": 16.87,
+    "size": 9.0,
+    "text": "90"
+   },
+   {
+    "abs_pt": 16.87,
+    "dy": 16.87,
+    "size": 9.0,
+    "text": "58.00"
+   },
+   {
+    "abs_pt": 16.87,
+    "dy": 16.87,
+    "size": 9.0,
+    "text": "5,220.00"
+   },
+   {
+    "abs_pt": 16.28,
+    "dy": 16.28,
     "size": 9.0,
     "text": "Stapler with 24/6 pins, heavy duty"
    },
    {
-    "abs_pt": 22.58,
-    "dy": 22.58,
+    "abs_pt": 16.28,
+    "dy": 16.28,
     "size": 9.0,
     "text": "45"
    },
    {
-    "abs_pt": 22.58,
-    "dy": 22.58,
+    "abs_pt": 16.28,
+    "dy": 16.28,
     "size": 9.0,
     "text": "268.00"
    },
    {
-    "abs_pt": 22.58,
-    "dy": 22.58,
+    "abs_pt": 16.28,
+    "dy": 16.28,
     "size": 9.0,
     "text": "12,060.00"
    },
    {
-    "abs_pt": 21.73,
-    "dy": 21.73,
+    "abs_pt": 15.43,
+    "dy": 15.43,
     "size": 9.0,
     "text": "Box file with lever arch, laminated"
    },
    {
-    "abs_pt": 21.73,
-    "dy": 21.73,
+    "abs_pt": 15.43,
+    "dy": 15.43,
     "size": 9.0,
     "text": "200"
    },
    {
-    "abs_pt": 21.73,
-    "dy": 21.73,
+    "abs_pt": 15.43,
+    "dy": 15.43,
     "size": 9.0,
     "text": "124.50"
    },
    {
-    "abs_pt": 21.73,
-    "dy": 21.73,
+    "abs_pt": 15.43,
+    "dy": 15.43,
     "size": 9.0,
     "text": "24,900.00"
    },
    {
-    "abs_pt": 20.88,
-    "dy": 20.88,
+    "abs_pt": 14.83,
+    "dy": 14.83,
     "size": 9.0,
-    "text": "White board marker, assorted colours, pa"
+    "text": "Ball point pen, blue, pack of ten"
+   },
+   {
+    "abs_pt": 14.83,
+    "dy": 14.83,
+    "size": 9.0,
+    "text": "150"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

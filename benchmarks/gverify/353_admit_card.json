@@ -2,20 +2,19 @@
  "name": "353_admit_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:00:43",
- "passed": 41,
+ "at": "2026-12-15T09:20:13",
+ "passed": 42,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "23_line_pitch",
   "26_text_overlap",
   "44_header_footer",
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 24.2,
-  "worst_dy": 60.5,
+  "med_dy": 15.9,
+  "worst_dy": 48.5,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -28,155 +27,155 @@
     "n_out": 43,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 60.45,
-    "worst_over_tolerance": 24.67
+    "worst_pt": 48.53,
+    "worst_over_tolerance": 19.81
    }
   ],
   "n_out": 43,
   "out_runs": [
    {
-    "abs_pt": 60.45,
-    "dy": 60.45,
+    "abs_pt": 48.53,
+    "dy": 48.53,
     "size": 7.0,
     "text": "21-04-2024"
    },
    {
-    "abs_pt": 60.45,
-    "dy": 60.45,
+    "abs_pt": 48.53,
+    "dy": 48.53,
     "size": 7.0,
     "text": "BLR-0441"
    },
    {
-    "abs_pt": 44.45,
-    "dy": 44.45,
-    "size": 7.0,
-    "text": "Paper II - Civil Engineering"
-   },
-   {
-    "abs_pt": 44.45,
-    "dy": 44.45,
-    "size": 7.0,
-    "text": "14:00 - 16:00"
-   },
-   {
-    "abs_pt": 44.45,
-    "dy": 44.45,
-    "size": 7.0,
-    "text": "13:00"
-   },
-   {
-    "abs_pt": 43.05,
-    "dy": 43.05,
+    "abs_pt": 34.48,
+    "dy": 34.48,
     "size": 7.0,
     "text": "4. Do not deface or fold this admit card"
    },
    {
-    "abs_pt": 42.59,
-    "dy": 42.59,
+    "abs_pt": 34.02,
+    "dy": 34.02,
     "size": 7.0,
     "text": "3. Mobile phones, smart watches and calc"
    },
    {
-    "abs_pt": 42.13,
-    "dy": 42.13,
+    "abs_pt": 33.56,
+    "dy": 33.56,
     "size": 7.0,
     "text": "2. Reach the venue at least 60 minutes b"
    },
    {
-    "abs_pt": 41.68,
-    "dy": 41.68,
+    "abs_pt": 33.1,
+    "dy": 33.1,
     "size": 7.0,
     "text": "1. Carry this admit card and a photo ID "
    },
    {
-    "abs_pt": 41.32,
-    "dy": 41.32,
+    "abs_pt": 32.75,
+    "dy": 32.75,
     "size": 6.5,
     "text": "INSTRUCTIONS TO CANDIDATES"
    },
    {
-    "abs_pt": 41.09,
-    "dy": 41.09,
+    "abs_pt": 32.53,
+    "dy": 32.53,
+    "size": 7.0,
+    "text": "Paper II - Civil Engineering"
+   },
+   {
+    "abs_pt": 32.53,
+    "dy": 32.53,
+    "size": 7.0,
+    "text": "14:00 - 16:00"
+   },
+   {
+    "abs_pt": 32.53,
+    "dy": 32.53,
+    "size": 7.0,
+    "text": "13:00"
+   },
+   {
+    "abs_pt": 32.03,
+    "dy": 32.03,
     "size": 7.0,
     "text": "Paper I - General Studies"
    },
    {
-    "abs_pt": 41.09,
-    "dy": 41.09,
+    "abs_pt": 32.03,
+    "dy": 32.03,
     "size": 7.0,
     "text": "10:00 - 12:00"
    },
    {
-    "abs_pt": 41.09,
-    "dy": 41.09,
+    "abs_pt": 32.03,
+    "dy": 32.03,
     "size": 7.0,
     "text": "09:00"
    },
    {
-    "abs_pt": 40.56,
-    "dy": 40.56,
+    "abs_pt": 31.99,
+    "dy": 31.99,
     "size": 8.0,
     "text": "Government Engineering College, K R Circ"
    },
    {
-    "abs_pt": 40.35,
-    "dy": 40.35,
+    "abs_pt": 31.78,
+    "dy": 31.78,
     "size": 6.5,
     "text": "VENUE"
    },
    {
-    "abs_pt": 37.73,
-    "dy": 37.73,
+    "abs_pt": 31.53,
+    "dy": 31.53,
     "size": 7.0,
     "text": "Paper"
    },
    {
-    "abs_pt": 37.73,
-    "dy": 37.73,
+    "abs_pt": 31.53,
+    "dy": 31.53,
     "size": 7.0,
     "text": "Date"
    },
    {
-    "abs_pt": 37.73,
-    "dy": 37.73,
+    "abs_pt": 31.53,
+    "dy": 31.53,
     "size": 7.0,
     "text": "Session"
    },
    {
-    "abs_pt": 37.73,
-    "dy": 37.73,
+    "abs_pt": 31.53,
+    "dy": 31.53,
     "size": 7.0,
     "text": "Reporting time"
    },
    {
-    "abs_pt": 37.73,
-    "dy": 37.73,
+    "abs_pt": 31.53,
+    "dy": 31.53,
     "size": 7.0,
     "text": "Venue code"
    },
    {
-    "abs_pt": 25.09,
-    "dy": 25.09,
+    "abs_pt": 16.03,
+    "dy": 16.03,
     "size": 7.0,
     "text": "21-04-2024"
    },
    {
-    "abs_pt": 25.09,
-    "dy": 25.09,
+    "abs_pt": 16.03,
+    "dy": 16.03,
     "size": 7.0,
     "text": "BLR-0441"
-   },
-   {
-    "abs_pt": 23.32,
-    "dy": 23.32,
-    "size": 7.0,
-    "text": "AE2024447182"
    },
    {
     "abs_pt": 15.8,
     "dy": 15.8,
     "size": 7.0,
     "text": "GENDER"
+   },
+   {
+    "abs_pt": 14.75,
+    "dy": 14.75,
+    "size": 7.0,
+    "text": "AE2024447182"
    },
    {
     "abs_pt": 14.45,
@@ -276,6 +275,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

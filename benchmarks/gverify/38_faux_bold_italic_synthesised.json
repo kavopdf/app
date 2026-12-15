@@ -2,19 +2,18 @@
  "name": "38_faux_bold_italic_synthesised",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:01:37",
- "passed": 37,
+ "at": "2026-12-15T09:20:24",
+ "passed": 38,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "18_displacement",
-  "23_line_pitch",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 35.6,
-  "worst_dy": 102.8,
+  "med_dy": 19.8,
+  "worst_dy": 73.8,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -24,176 +23,26 @@
    {
     "page": 1,
     "runs": 44,
-    "n_out": 36,
+    "n_out": 34,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 102.81,
-    "worst_over_tolerance": 32.64
+    "worst_pt": 73.81,
+    "worst_over_tolerance": 23.43
    }
   ],
-  "n_out": 36,
+  "n_out": 34,
   "out_runs": [
    {
-    "abs_pt": 102.81,
-    "dy": 102.81,
+    "abs_pt": 73.81,
+    "dy": 73.81,
     "size": 9.0,
     "text": "420"
    },
    {
-    "abs_pt": 102.81,
-    "dy": 102.81,
+    "abs_pt": 73.81,
+    "dy": 73.81,
     "size": 9.0,
     "text": "186"
-   },
-   {
-    "abs_pt": 59.81,
-    "dy": 59.81,
-    "size": 9.0,
-    "text": "420"
-   },
-   {
-    "abs_pt": 59.81,
-    "dy": 59.81,
-    "size": 9.0,
-    "text": "186"
-   },
-   {
-    "abs_pt": 48.81,
-    "dy": 48.81,
-    "size": 9.0,
-    "text": "M4"
-   },
-   {
-    "abs_pt": 48.81,
-    "dy": 48.81,
-    "size": 9.0,
-    "text": "570"
-   },
-   {
-    "abs_pt": 48.81,
-    "dy": 48.81,
-    "size": 9.0,
-    "text": "190"
-   },
-   {
-    "abs_pt": 48.81,
-    "dy": 48.81,
-    "size": 9.0,
-    "text": "40.1"
-   },
-   {
-    "abs_pt": 47.48,
-    "dy": 47.48,
-    "size": 9.5,
-    "text": "Guide: Dr. H. S. Prakash"
-   },
-   {
-    "abs_pt": 47.48,
-    "dy": 47.48,
-    "size": 9.5,
-    "text": "Head of Department: Dr. S. Vedavathi"
-   },
-   {
-    "abs_pt": 45.81,
-    "dy": 45.81,
-    "size": 9.0,
-    "text": "Note on this file: bold and italic on th"
-   },
-   {
-    "abs_pt": 45.81,
-    "dy": 45.81,
-    "size": 9.0,
-    "text": "The bold is a stroke drawn over the fill"
-   },
-   {
-    "abs_pt": 45.8,
-    "dy": 45.8,
-    "size": 9.0,
-    "text": "text matrix. A Word file that names a re"
-   },
-   {
-    "abs_pt": 45.62,
-    "dy": 45.62,
-    "size": 10.0,
-    "text": "The mixes were prepared with a water to "
-   },
-   {
-    "abs_pt": 45.61,
-    "dy": 45.61,
-    "size": 10.0,
-    "text": "measured by the slump flow test, and all"
-   },
-   {
-    "abs_pt": 41.81,
-    "dy": 41.81,
-    "size": 9.0,
-    "text": "M3"
-   },
-   {
-    "abs_pt": 41.81,
-    "dy": 41.81,
-    "size": 9.0,
-    "text": "380"
-   },
-   {
-    "abs_pt": 41.81,
-    "dy": 41.81,
-    "size": 9.0,
-    "text": "380"
-   },
-   {
-    "abs_pt": 41.81,
-    "dy": 41.81,
-    "size": 9.0,
-    "text": "43.8"
-   },
-   {
-    "abs_pt": 35.56,
-    "dy": 35.56,
-    "size": 9.0,
-    "text": "M2"
-   },
-   {
-    "abs_pt": 35.56,
-    "dy": 35.56,
-    "size": 9.0,
-    "text": "190"
-   },
-   {
-    "abs_pt": 35.56,
-    "dy": 35.56,
-    "size": 9.0,
-    "text": "570"
-   },
-   {
-    "abs_pt": 35.56,
-    "dy": 35.56,
-    "size": 9.0,
-    "text": "41.2"
-   },
-   {
-    "abs_pt": 29.31,
-    "dy": 29.31,
-    "size": 9.0,
-    "text": "M1"
-   },
-   {
-    "abs_pt": 29.31,
-    "dy": 29.31,
-    "size": 9.0,
-    "text": "0"
-   },
-   {
-    "abs_pt": 29.31,
-    "dy": 29.31,
-    "size": 9.0,
-    "text": "760"
-   },
-   {
-    "abs_pt": 29.31,
-    "dy": 29.31,
-    "size": 9.0,
-    "text": "38.4"
    },
    {
     "abs_pt": 23.06,
@@ -232,25 +81,163 @@
     "text": "Strength (MPa)"
    },
    {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "M1"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "0"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "760"
+   },
+   {
+    "abs_pt": 21.31,
+    "dy": 21.31,
+    "size": 9.0,
+    "text": "38.4"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "M2"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "190"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "570"
+   },
+   {
+    "abs_pt": 20.56,
+    "dy": 20.56,
+    "size": 9.0,
+    "text": "41.2"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "M3"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "380"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "380"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "43.8"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "M4"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "570"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "190"
+   },
+   {
+    "abs_pt": 19.81,
+    "dy": 19.81,
+    "size": 9.0,
+    "text": "40.1"
+   },
+   {
+    "abs_pt": 19.48,
+    "dy": 19.48,
+    "size": 9.5,
+    "text": "Guide: Dr. H. S. Prakash"
+   },
+   {
+    "abs_pt": 19.48,
+    "dy": 19.48,
+    "size": 9.5,
+    "text": "Head of Department: Dr. S. Vedavathi"
+   },
+   {
+    "abs_pt": 17.81,
+    "dy": 17.81,
+    "size": 9.0,
+    "text": "Note on this file: bold and italic on th"
+   },
+   {
+    "abs_pt": 17.81,
+    "dy": 17.81,
+    "size": 9.0,
+    "text": "The bold is a stroke drawn over the fill"
+   },
+   {
+    "abs_pt": 17.81,
+    "dy": 17.81,
+    "size": 9.0,
+    "text": "text matrix. A Word file that names a re"
+   },
+   {
+    "abs_pt": 17.63,
+    "dy": 17.63,
+    "size": 10.0,
+    "text": "The mixes were prepared with a water to "
+   },
+   {
+    "abs_pt": 17.61,
+    "dy": 17.61,
+    "size": 10.0,
+    "text": "measured by the slump flow test, and all"
+   },
+   {
     "abs_pt": 11.51,
     "dy": 11.51,
     "size": 9.5,
     "text": "Submitted in partial fulfilment of the r"
    },
    {
-    "abs_pt": 6.69,
-    "dy": -6.69,
+    "abs_pt": 3.31,
+    "dy": 3.31,
     "size": 9.0,
     "text": "420"
    },
    {
-    "abs_pt": 6.69,
-    "dy": -6.69,
+    "abs_pt": 3.31,
+    "dy": 3.31,
     "size": 9.0,
     "text": "186"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

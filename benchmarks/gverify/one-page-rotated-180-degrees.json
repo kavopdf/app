@@ -2,7 +2,7 @@
  "name": "one-page-rotated-180-degrees",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:08:27",
+ "at": "2026-12-15T09:20:52",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -13,7 +13,7 @@
   "63_table_rows"
  ],
  "displacement": {
-  "med_dy": 4.5,
+  "med_dy": 5.5,
   "worst_dy": 90.1,
   "med_dx": -0.5,
   "bad_pages": [
@@ -28,8 +28,8 @@
     "n_out": 58,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 81.37,
-    "worst_over_tolerance": 36.33
+    "worst_pt": 86.57,
+    "worst_over_tolerance": 36.5
    },
    {
     "page": 2,
@@ -56,22 +56,22 @@
     "text": "OK"
    },
    {
-    "abs_pt": 81.37,
-    "dy": -81.37,
+    "abs_pt": 86.57,
+    "dy": -86.57,
+    "size": 7.0,
+    "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
+   },
+   {
+    "abs_pt": 81.77,
+    "dy": -81.77,
     "size": 6.4,
     "text": "IA/2026/07  \u00b7  page 1 of 2"
    },
    {
-    "abs_pt": 81.37,
-    "dy": -81.37,
+    "abs_pt": 81.77,
+    "dy": -81.77,
     "size": 6.4,
     "text": "Page 1 of 2"
-   },
-   {
-    "abs_pt": 51.44,
-    "dy": 51.44,
-    "size": 7.4,
-    "text": "OK"
    },
    {
     "abs_pt": 44.8,
@@ -138,12 +138,6 @@
     "dy": -34.93,
     "size": 7.4,
     "text": "SOP-11.1"
-   },
-   {
-    "abs_pt": 32.29,
-    "dy": 32.29,
-    "size": 7.4,
-    "text": "Compliant"
    },
    {
     "abs_pt": 30.0,
@@ -230,61 +224,67 @@
     "text": "SOP-12.2"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "15"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "Downtime reasons captured in the log"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "SOP-12.4"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "Partly filled"
+   },
+   {
+    "abs_pt": 15.22,
+    "dy": -15.22,
+    "size": 7.4,
+    "text": "Minor"
+   },
+   {
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 7.4,
     "text": "10"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 7.4,
     "text": "Housekeeping and aisle clearance"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 7.4,
     "text": "SOP-09.3"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 7.4,
     "text": "Compliant"
    },
    {
-    "abs_pt": 19.04,
-    "dy": 19.04,
+    "abs_pt": 12.04,
+    "dy": 12.04,
     "size": 7.4,
     "text": "OK"
-   },
-   {
-    "abs_pt": 18.09,
-    "dy": 18.09,
-    "size": 7.4,
-    "text": "9"
-   },
-   {
-    "abs_pt": 18.09,
-    "dy": 18.09,
-    "size": 7.4,
-    "text": "Fire extinguishers within validity"
-   },
-   {
-    "abs_pt": 18.09,
-    "dy": 18.09,
-    "size": 7.4,
-    "text": "SOP-09.1"
-   },
-   {
-    "abs_pt": 18.09,
-    "dy": 18.09,
-    "size": 7.4,
-    "text": "Two expired"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

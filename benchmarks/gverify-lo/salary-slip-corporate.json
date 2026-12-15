@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render": "/scratch/tmp/lo-one-bnhkmo35/salary-slip-corporate.pdf",
+  "render": "/scratch/tmp/lo-one-lku41244/salary-slip-corporate.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "53_embedded_faces",
     "59_shape_anchor"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -57,7 +57,7 @@
       "ok": false,
       "detail": {
         "med_dy": -4.0,
-        "worst_dy": 68.8,
+        "worst_dy": 70.6,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -70,23 +70,185 @@
             "n_out": 138,
             "budget": 8,
             "every_run_out": false,
-            "worst_pt": 68.85,
-            "worst_over_tolerance": 26.58
+            "worst_pt": 70.55,
+            "worst_over_tolerance": 27.24
           }
         ],
         "n_out": 138,
         "out_runs": [
           {
-            "abs_pt": 68.85,
-            "dy": -68.85,
+            "abs_pt": 70.55,
+            "dy": -70.55,
             "size": 7.4,
             "text": "\u20b9"
           },
           {
-            "abs_pt": 18.45,
-            "dy": -18.45,
+            "abs_pt": 20.15,
+            "dy": -20.15,
             "size": 7.4,
             "text": "\u20b9"
+          },
+          {
+            "abs_pt": 20.15,
+            "dy": -20.15,
+            "size": 8.0,
+            "text": "5,616.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Basic salary"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "46,800.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Provident fund (employee)"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Medical allowance"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "1,250.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Professional tax"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.4,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "200.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Special allowance"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "9,800.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "TDS on salary"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.4,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "8,450.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Telephone and internet"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "2,000.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Group medical insurance"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.4,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "720.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "House rent allowance"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "18,720.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Provident fund (employer)"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "Conveyance allowance"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "1,600.00"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.8,
+            "text": "ESI (employee)"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 7.4,
+            "text": "\u20b9"
+          },
+          {
+            "abs_pt": 7.55,
+            "dy": -7.55,
+            "size": 8.0,
+            "text": "0.00"
           },
           {
             "abs_pt": 7.15,
@@ -101,210 +263,6 @@
             "text": "This is a system generated slip. For que"
           },
           {
-            "abs_pt": 6.75,
-            "dy": 6.75,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 6.75,
-            "dy": 6.75,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 6.75,
-            "dy": 6.75,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 6.75,
-            "dy": 6.75,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 6.75,
-            "dy": 6.75,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 6.75,
-            "dy": 6.75,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Medical allowance"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "1,250.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Professional tax"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "200.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Basic salary"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "46,800.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Provident fund (employee)"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "5,616.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "House rent allowance"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "18,720.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Provident fund (employer)"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "5,616.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Conveyance allowance"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "1,600.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "ESI (employee)"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "0.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Special allowance"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "9,800.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "TDS on salary"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "8,450.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Telephone and internet"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "2,000.00"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.8,
-            "text": "Group medical insurance"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 7.4,
-            "text": "\u20b9"
-          },
-          {
-            "abs_pt": 5.85,
-            "dy": -5.85,
-            "size": 8.0,
-            "text": "720.00"
-          },
-          {
             "abs_pt": 5.75,
             "dy": -5.75,
             "size": 7.0,
@@ -315,6 +273,48 @@
             "dy": -5.75,
             "size": 7.0,
             "text": "2.0"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "1.0"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "0.0"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "3.0"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "0.0"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "1.5"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "0.0"
+          },
+          {
+            "abs_pt": 5.75,
+            "dy": -5.75,
+            "size": 7.0,
+            "text": "7.5"
           }
         ]
       }
@@ -536,5 +536,5 @@
   },
   "document": "salary-slip-corporate",
   "source_file": "/scratch/work/p2w/corpus/salary-slip-corporate.pdf",
-  "render_file": "/scratch/tmp/lo-one-bnhkmo35/salary-slip-corporate.pdf"
+  "render_file": "/scratch/tmp/lo-one-lku41244/salary-slip-corporate.pdf"
 }

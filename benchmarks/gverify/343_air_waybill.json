@@ -2,7 +2,7 @@
  "name": "343_air_waybill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:00:22",
+ "at": "2026-12-15T09:20:10",
  "passed": 38,
  "total": 42,
  "failed": [
@@ -13,7 +13,7 @@
  ],
  "displacement": {
   "med_dy": 35.2,
-  "worst_dy": 70.4,
+  "worst_dy": 60.5,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -26,101 +26,101 @@
     "n_out": 35,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 70.39,
-    "worst_over_tolerance": 32.29
+    "worst_pt": 60.47,
+    "worst_over_tolerance": 27.72
    }
   ],
   "n_out": 35,
   "out_runs": [
    {
-    "abs_pt": 70.39,
-    "dy": 70.39,
+    "abs_pt": 60.47,
+    "dy": 60.47,
     "size": 7.5,
     "text": "Prepaid: 2,08,780.00    Collect: 0.00   "
    },
    {
-    "abs_pt": 70.07,
-    "dy": 70.07,
+    "abs_pt": 60.16,
+    "dy": 60.16,
     "size": 6.2,
     "text": "It is agreed that the goods described he"
    },
    {
-    "abs_pt": 69.85,
-    "dy": 69.85,
+    "abs_pt": 59.94,
+    "dy": 59.94,
     "size": 6.2,
     "text": "CONTRACT ON THE REVERSE HEREOF. The ship"
    },
    {
-    "abs_pt": 69.01,
-    "dy": 69.01,
+    "abs_pt": 59.09,
+    "dy": 59.09,
     "size": 6.5,
     "text": "Executed at BOM on 18-03-2024"
    },
    {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "12"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "C"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "1,144.0"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "182.50"
-   },
-   {
-    "abs_pt": 66.26,
-    "dy": 66.26,
-    "size": 7.5,
-    "text": "2,08,780.00"
-   },
-   {
-    "abs_pt": 63.05,
-    "dy": 63.05,
+    "abs_pt": 56.34,
+    "dy": 56.34,
     "size": 7.5,
     "text": "Pieces"
    },
    {
-    "abs_pt": 63.05,
-    "dy": 63.05,
+    "abs_pt": 56.34,
+    "dy": 56.34,
     "size": 7.5,
     "text": "Gross weight"
    },
    {
-    "abs_pt": 63.05,
-    "dy": 63.05,
+    "abs_pt": 56.34,
+    "dy": 56.34,
     "size": 7.5,
     "text": "Rate class"
    },
    {
-    "abs_pt": 63.05,
-    "dy": 63.05,
+    "abs_pt": 56.34,
+    "dy": 56.34,
     "size": 7.5,
     "text": "Chargeable wt"
    },
    {
-    "abs_pt": 63.05,
-    "dy": 63.05,
+    "abs_pt": 56.34,
+    "dy": 56.34,
     "size": 7.5,
     "text": "Rate"
    },
    {
-    "abs_pt": 63.05,
-    "dy": 63.05,
+    "abs_pt": 56.34,
+    "dy": 56.34,
     "size": 7.5,
     "text": "Charge"
+   },
+   {
+    "abs_pt": 56.34,
+    "dy": 56.34,
+    "size": 7.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 56.34,
+    "dy": 56.34,
+    "size": 7.5,
+    "text": "C"
+   },
+   {
+    "abs_pt": 56.34,
+    "dy": 56.34,
+    "size": 7.5,
+    "text": "1,144.0"
+   },
+   {
+    "abs_pt": 56.34,
+    "dy": 56.34,
+    "size": 7.5,
+    "text": "182.50"
+   },
+   {
+    "abs_pt": 56.34,
+    "dy": 56.34,
+    "size": 7.5,
+    "text": "2,08,780.00"
    },
    {
     "abs_pt": 35.61,
@@ -244,6 +244,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

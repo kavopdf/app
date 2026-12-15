@@ -2,7 +2,7 @@
  "name": "29_dot_leaders_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:57:35",
+ "at": "2026-12-15T09:19:56",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "23_line_pitch"
  ],
  "displacement": {
-  "med_dy": 11.7,
-  "worst_dy": 75.0,
+  "med_dy": 10.7,
+  "worst_dy": 43.9,
   "med_dx": -0.3,
   "bad_pages": [
    0
@@ -24,83 +24,77 @@
     "n_out": 39,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 75.05,
-    "worst_over_tolerance": 22.57
+    "worst_pt": 43.88,
+    "worst_over_tolerance": 13.2
    }
   ],
   "n_out": 39,
   "out_runs": [
    {
-    "abs_pt": 75.05,
-    "dy": 75.05,
+    "abs_pt": 43.88,
+    "dy": 43.88,
     "size": 9.5,
     "text": "24.94"
    },
    {
-    "abs_pt": 59.38,
-    "dy": 59.38,
+    "abs_pt": 30.48,
+    "dy": 30.48,
     "size": 11.0,
     "text": "Total"
    },
    {
-    "abs_pt": 59.38,
-    "dy": 59.38,
+    "abs_pt": 30.48,
+    "dy": 30.48,
     "size": 11.0,
     "text": "1,047.38"
    },
    {
-    "abs_pt": 57.05,
-    "dy": 57.05,
-    "size": 9.5,
-    "text": "SGST @ 2.5%"
-   },
-   {
-    "abs_pt": 56.12,
-    "dy": 56.12,
+    "abs_pt": 27.22,
+    "dy": 27.22,
     "size": 8.5,
     "text": "Payment by UPI, card and cash accepted. "
    },
    {
-    "abs_pt": 56.09,
-    "dy": 56.09,
+    "abs_pt": 27.2,
+    "dy": 27.2,
     "size": 8.5,
     "text": "Thank you for dining with us.  GSTIN 29A"
    },
    {
-    "abs_pt": 48.63,
-    "dy": 48.63,
-    "size": 9.5,
-    "text": "CGST @ 2.5%"
-   },
-   {
-    "abs_pt": 41.8,
-    "dy": 41.8,
-    "size": 9.5,
-    "text": "Service charge @ 5%"
-   },
-   {
-    "abs_pt": 41.8,
-    "dy": 41.8,
-    "size": 9.5,
-    "text": "47.50"
-   },
-   {
-    "abs_pt": 34.98,
-    "dy": 34.98,
+    "abs_pt": 26.53,
+    "dy": 26.53,
     "size": 9.5,
     "text": "Sub total"
    },
    {
-    "abs_pt": 34.98,
-    "dy": 34.98,
+    "abs_pt": 26.53,
+    "dy": 26.53,
     "size": 9.5,
     "text": "950.00"
    },
    {
-    "abs_pt": 30.63,
-    "dy": 30.63,
+    "abs_pt": 25.88,
+    "dy": 25.88,
     "size": 9.5,
-    "text": "24.94"
+    "text": "SGST @ 2.5%"
+   },
+   {
+    "abs_pt": 25.78,
+    "dy": 25.78,
+    "size": 9.5,
+    "text": "Service charge @ 5%"
+   },
+   {
+    "abs_pt": 25.78,
+    "dy": 25.78,
+    "size": 9.5,
+    "text": "47.50"
+   },
+   {
+    "abs_pt": 25.03,
+    "dy": 25.03,
+    "size": 9.5,
+    "text": "CGST @ 2.5%"
    },
    {
     "abs_pt": 19.42,
@@ -229,6 +223,12 @@
     "text": "95.00"
    },
    {
+    "abs_pt": 7.03,
+    "dy": 7.03,
+    "size": 9.5,
+    "text": "24.94"
+   },
+   {
     "abs_pt": 5.93,
     "dy": 5.93,
     "size": 10.0,
@@ -266,6 +266,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

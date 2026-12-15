@@ -2,7 +2,7 @@
  "name": "delivery-challan",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:05:51",
+ "at": "2026-12-15T09:20:41",
  "passed": 44,
  "total": 47,
  "failed": [
@@ -11,8 +11,8 @@
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 29.8,
-  "worst_dy": 123.6,
+  "med_dy": 22.9,
+  "worst_dy": 114.9,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -25,254 +25,254 @@
     "n_out": 76,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 123.63,
-    "worst_over_tolerance": 49.06
+    "worst_pt": 114.93,
+    "worst_over_tolerance": 45.61
    }
   ],
   "n_out": 76,
   "out_runs": [
    {
-    "abs_pt": 123.63,
-    "dy": 123.63,
+    "abs_pt": 114.93,
+    "dy": 114.93,
     "size": 7.2,
     "text": "Nos"
    },
    {
-    "abs_pt": 86.53,
-    "dy": 86.53,
-    "size": 7.2,
-    "text": "Nos"
-   },
-   {
-    "abs_pt": 68.43,
-    "dy": 68.43,
-    "size": 7.2,
-    "text": "Carton of 20"
-   },
-   {
-    "abs_pt": 67.73,
-    "dy": 67.73,
+    "abs_pt": 59.98,
+    "dy": 59.98,
     "size": 7.2,
     "text": "7318"
    },
    {
-    "abs_pt": 67.73,
-    "dy": 67.73,
+    "abs_pt": 59.98,
+    "dy": 59.98,
     "size": 7.2,
     "text": "Carton of 100"
    },
    {
-    "abs_pt": 49.33,
-    "dy": 49.33,
+    "abs_pt": 59.73,
+    "dy": 59.73,
+    "size": 7.2,
+    "text": "Carton of 20"
+   },
+   {
+    "abs_pt": 41.58,
+    "dy": 41.58,
     "size": 7.2,
     "text": "500"
    },
    {
-    "abs_pt": 49.33,
-    "dy": 49.33,
+    "abs_pt": 41.58,
+    "dy": 41.58,
     "size": 7.2,
     "text": "6.00"
    },
    {
-    "abs_pt": 33.39,
-    "dy": 33.39,
+    "abs_pt": 30.04,
+    "dy": 30.04,
     "size": 6.6,
     "text": "Store in-charge, Deccan Precision Works "
    },
    {
-    "abs_pt": 33.39,
-    "dy": 33.39,
+    "abs_pt": 30.04,
+    "dy": 30.04,
     "size": 6.6,
     "text": "For Sunrise Industrial Fasteners Pvt. Lt"
    },
    {
-    "abs_pt": 32.33,
-    "dy": 32.33,
-    "size": 7.2,
-    "text": "Total"
+    "abs_pt": 24.72,
+    "dy": 24.72,
+    "size": 6.6,
+    "text": "Prepared by"
    },
    {
-    "abs_pt": 32.33,
-    "dy": 32.33,
-    "size": 7.2,
-    "text": "1,440"
+    "abs_pt": 24.72,
+    "dy": 24.72,
+    "size": 6.6,
+    "text": "Received by"
    },
    {
-    "abs_pt": 32.33,
-    "dy": 32.33,
-    "size": 7.2,
-    "text": "17.28"
-   },
-   {
-    "abs_pt": 31.63,
-    "dy": 31.63,
-    "size": 7.2,
-    "text": "6"
-   },
-   {
-    "abs_pt": 31.63,
-    "dy": 31.63,
-    "size": 7.2,
-    "text": "Solenoid Valve 1/2 inch, 24V DC"
-   },
-   {
-    "abs_pt": 31.63,
-    "dy": 31.63,
-    "size": 7.2,
-    "text": "8481"
-   },
-   {
-    "abs_pt": 31.63,
-    "dy": 31.63,
-    "size": 7.2,
-    "text": "60"
-   },
-   {
-    "abs_pt": 31.63,
-    "dy": 31.63,
-    "size": 7.2,
-    "text": "0.72"
-   },
-   {
-    "abs_pt": 31.43,
-    "dy": 31.43,
-    "size": 7.2,
-    "text": "4"
-   },
-   {
-    "abs_pt": 31.43,
-    "dy": 31.43,
-    "size": 7.2,
-    "text": "Bearing 6205 ZZ, sealed"
-   },
-   {
-    "abs_pt": 31.43,
-    "dy": 31.43,
-    "size": 7.2,
-    "text": "8482"
-   },
-   {
-    "abs_pt": 31.43,
-    "dy": 31.43,
-    "size": 7.2,
-    "text": "100"
-   },
-   {
-    "abs_pt": 31.43,
-    "dy": 31.43,
-    "size": 7.2,
-    "text": "1.20"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.2,
-    "text": "5"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.2,
-    "text": "V-Belt A-42, wrapped"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.2,
-    "text": "4010"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.2,
-    "text": "80"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.2,
-    "text": "Carton of 20"
-   },
-   {
-    "abs_pt": 31.33,
-    "dy": 31.33,
-    "size": 7.2,
-    "text": "0.96"
-   },
-   {
-    "abs_pt": 30.93,
-    "dy": 30.93,
-    "size": 7.2,
-    "text": "3"
-   },
-   {
-    "abs_pt": 30.93,
-    "dy": 30.93,
-    "size": 7.2,
-    "text": "Hex Nut M10, galvanised, IS 1363"
-   },
-   {
-    "abs_pt": 30.83,
-    "dy": 30.83,
-    "size": 7.2,
-    "text": "2"
-   },
-   {
-    "abs_pt": 30.83,
-    "dy": 30.83,
-    "size": 7.2,
-    "text": "SS Washer 12mm, SS 304, DIN 125"
-   },
-   {
-    "abs_pt": 30.83,
-    "dy": 30.83,
-    "size": 7.2,
-    "text": "7318"
-   },
-   {
-    "abs_pt": 30.83,
-    "dy": 30.83,
-    "size": 7.2,
-    "text": "Carton of 100"
-   },
-   {
-    "abs_pt": 30.13,
-    "dy": 30.13,
+    "abs_pt": 23.43,
+    "dy": 23.43,
     "size": 7.2,
     "text": "1"
    },
    {
-    "abs_pt": 30.13,
-    "dy": 30.13,
+    "abs_pt": 23.43,
+    "dy": 23.43,
     "size": 7.2,
     "text": "MS Hex Bolt M10 x 60mm, zinc plated"
    },
    {
-    "abs_pt": 30.13,
-    "dy": 30.13,
+    "abs_pt": 23.43,
+    "dy": 23.43,
     "size": 7.2,
     "text": "200"
    },
    {
-    "abs_pt": 30.13,
-    "dy": 30.13,
+    "abs_pt": 23.43,
+    "dy": 23.43,
     "size": 7.2,
     "text": "2.40"
    },
    {
-    "abs_pt": 29.83,
-    "dy": 29.83,
+    "abs_pt": 23.43,
+    "dy": 23.43,
     "size": 7.2,
     "text": "Sl."
    },
    {
-    "abs_pt": 29.83,
-    "dy": 29.83,
+    "abs_pt": 23.43,
+    "dy": 23.43,
     "size": 7.2,
     "text": "Description of goods"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "HSN"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "Unit"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "Packing"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "Weight (kg)"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "2"
+   },
+   {
+    "abs_pt": 23.43,
+    "dy": 23.43,
+    "size": 7.2,
+    "text": "SS Washer 12mm, SS 304, DIN 125"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "3"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "Hex Nut M10, galvanised, IS 1363"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "4"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "Bearing 6205 ZZ, sealed"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "8482"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "100"
+   },
+   {
+    "abs_pt": 23.18,
+    "dy": 23.18,
+    "size": 7.2,
+    "text": "1.20"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "5"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "4010"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "80"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "0.96"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "Solenoid Valve 1/2 inch, 24V DC"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "8481"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "60"
+   },
+   {
+    "abs_pt": 22.93,
+    "dy": 22.93,
+    "size": 7.2,
+    "text": "0.72"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

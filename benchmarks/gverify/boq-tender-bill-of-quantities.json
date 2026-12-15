@@ -2,7 +2,7 @@
  "name": "boq-tender-bill-of-quantities",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:05:31",
+ "at": "2026-12-15T09:20:40",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 23.3,
+  "med_dy": 22.1,
   "worst_dy": 270.5,
   "med_dx": -0.2,
   "bad_pages": [
@@ -53,6 +53,12 @@
     "dy": -101.81,
     "size": 6.4,
     "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 34.07,
+    "dy": -34.07,
+    "size": 7.0,
+    "text": "Sqm"
    },
    {
     "abs_pt": 33.08,
@@ -119,36 +125,6 @@
     "dy": 31.33,
     "size": 7.0,
     "text": "1,46,300.00"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "21"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "Internal road, 3 m wide, with 100 mm WMM"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "640"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "1,420.00"
-   },
-   {
-    "abs_pt": 30.58,
-    "dy": 30.58,
-    "size": 7.0,
-    "text": "9,08,800.00"
    },
    {
     "abs_pt": 29.83,
@@ -269,9 +245,33 @@
     "dy": 28.08,
     "size": 7.0,
     "text": "Nos"
+   },
+   {
+    "abs_pt": 28.08,
+    "dy": 28.08,
+    "size": 7.0,
+    "text": "1"
+   },
+   {
+    "abs_pt": 28.08,
+    "dy": 28.08,
+    "size": 7.0,
+    "text": "2,48,000.00"
+   },
+   {
+    "abs_pt": 28.08,
+    "dy": 28.08,
+    "size": 7.0,
+    "text": "2,48,000.00"
+   },
+   {
+    "abs_pt": 26.58,
+    "dy": 26.58,
+    "size": 7.0,
+    "text": "15"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/381_incident_report_timeline.pdf",
-  "render": "/scratch/tmp/lo-one-c1ohz2f7/381_incident_report_timeline.pdf",
+  "render": "/scratch/tmp/lo-one-5dipm0t5/381_incident_report_timeline.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 2.1,
-        "worst_dy": 4.8,
+        "worst_dy": 4.7,
         "med_dx": 0.5,
         "bad_pages": [
           0
@@ -68,105 +68,105 @@
             "n_out": 22,
             "budget": 4,
             "every_run_out": false,
-            "worst_pt": 4.8,
-            "worst_over_tolerance": 1.83
+            "worst_pt": 4.7,
+            "worst_over_tolerance": 1.79
           }
         ],
         "n_out": 22,
         "out_runs": [
           {
-            "abs_pt": 4.8,
-            "dy": 4.8,
+            "abs_pt": 4.7,
+            "dy": 4.7,
             "size": 7.5,
             "text": "Time (IST)"
           },
           {
-            "abs_pt": 4.8,
-            "dy": 4.8,
+            "abs_pt": 4.7,
+            "dy": 4.7,
             "size": 7.5,
             "text": "Event"
           },
           {
-            "abs_pt": 4.8,
-            "dy": 4.8,
+            "abs_pt": 4.7,
+            "dy": 4.7,
             "size": 7.5,
             "text": "Owner"
           },
           {
-            "abs_pt": 4.8,
-            "dy": 4.8,
+            "abs_pt": 4.7,
+            "dy": 4.7,
             "size": 7.5,
             "text": "Action"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.5,
             "text": "03:12"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.5,
             "text": "Loader failed on batch 7"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.5,
             "text": "Automated"
           },
           {
-            "abs_pt": 4.3,
-            "dy": 4.3,
+            "abs_pt": 4.2,
+            "dy": 4.2,
             "size": 7.5,
             "text": "Alert raised to on-call"
           },
           {
-            "abs_pt": 3.8,
-            "dy": 3.8,
+            "abs_pt": 3.7,
+            "dy": 3.7,
             "size": 7.5,
             "text": "03:14"
           },
           {
-            "abs_pt": 3.8,
-            "dy": 3.8,
+            "abs_pt": 3.7,
+            "dy": 3.7,
             "size": 7.5,
             "text": "Alert acknowledged"
           },
           {
-            "abs_pt": 3.8,
-            "dy": 3.8,
+            "abs_pt": 3.7,
+            "dy": 3.7,
             "size": 7.5,
             "text": "R. Iyer"
           },
           {
-            "abs_pt": 3.8,
-            "dy": 3.8,
+            "abs_pt": 3.7,
+            "dy": 3.7,
             "size": 7.5,
             "text": "Checked service status"
           },
           {
-            "abs_pt": 3.3,
-            "dy": 3.3,
+            "abs_pt": 3.2,
+            "dy": 3.2,
             "size": 7.5,
             "text": "03:26"
           },
           {
-            "abs_pt": 3.3,
-            "dy": 3.3,
+            "abs_pt": 3.2,
+            "dy": 3.2,
             "size": 7.5,
             "text": "Root cause identified"
           },
           {
-            "abs_pt": 3.3,
-            "dy": 3.3,
+            "abs_pt": 3.2,
+            "dy": 3.2,
             "size": 7.5,
             "text": "R. Iyer"
           },
           {
-            "abs_pt": 3.3,
-            "dy": 3.3,
+            "abs_pt": 3.2,
+            "dy": 3.2,
             "size": 7.5,
             "text": "Duplicate pallet_id PUN-044711"
           },
@@ -177,26 +177,26 @@
             "text": "TIMELINE"
           },
           {
-            "abs_pt": 2.8,
-            "dy": 2.8,
+            "abs_pt": 2.7,
+            "dy": 2.7,
             "size": 7.5,
             "text": "03:41"
           },
           {
-            "abs_pt": 2.8,
-            "dy": 2.8,
+            "abs_pt": 2.7,
+            "dy": 2.7,
             "size": 7.5,
             "text": "Conflicting rows cleared"
           },
           {
-            "abs_pt": 2.8,
-            "dy": 2.8,
+            "abs_pt": 2.7,
+            "dy": 2.7,
             "size": 7.5,
             "text": "R. Iyer"
           },
           {
-            "abs_pt": 2.8,
-            "dy": 2.8,
+            "abs_pt": 2.7,
+            "dy": 2.7,
             "size": 7.5,
             "text": "DELETE 1 row in wh_pallet"
           },
@@ -426,5 +426,5 @@
   },
   "document": "381_incident_report_timeline",
   "source_file": "/scratch/work/p2w/corpus/381_incident_report_timeline.pdf",
-  "render_file": "/scratch/tmp/lo-one-c1ohz2f7/381_incident_report_timeline.pdf"
+  "render_file": "/scratch/tmp/lo-one-5dipm0t5/381_incident_report_timeline.pdf"
 }

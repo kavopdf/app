@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render": "/scratch/tmp/lo-one-k08hc8cb/eway-bill.pdf",
+  "render": "/scratch/tmp/lo-one-26hn4a88/eway-bill.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -65,14 +65,14 @@
           {
             "page": 1,
             "runs": 129,
-            "n_out": 15,
+            "n_out": 13,
             "budget": 7,
             "every_run_out": false,
             "worst_pt": 194.57,
             "worst_over_tolerance": 86.86
           }
         ],
-        "n_out": 15,
+        "n_out": 13,
         "out_runs": [
           {
             "abs_pt": 194.57,
@@ -97,18 +97,6 @@
             "dy": -4.41,
             "size": 6.0,
             "text": "Verify at ewaybillgst.gov.in"
-          },
-          {
-            "abs_pt": 3.39,
-            "dy": 3.39,
-            "size": 6.4,
-            "text": "FROM (CONSIGNOR)"
-          },
-          {
-            "abs_pt": 3.39,
-            "dy": 3.39,
-            "size": 6.4,
-            "text": "TO (CONSIGNEE)"
           },
           {
             "abs_pt": 2.81,
@@ -335,7 +323,7 @@
     },
     "59_shape_anchor": {
       "source": 123,
-      "render": 119,
+      "render": 121,
       "ok": true
     },
     "60_text_column_right_edge": {
@@ -384,5 +372,5 @@
   },
   "document": "eway-bill",
   "source_file": "/scratch/work/p2w/corpus/eway-bill.pdf",
-  "render_file": "/scratch/tmp/lo-one-k08hc8cb/eway-bill.pdf"
+  "render_file": "/scratch/tmp/lo-one-26hn4a88/eway-bill.pdf"
 }

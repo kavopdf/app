@@ -2,196 +2,177 @@
  "name": "305_vaccination_certificate",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:57:53",
- "passed": 38,
+ "at": "2026-12-15T09:19:59",
+ "passed": 39,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "23_line_pitch",
   "34b_span_colour_match",
   "34c_span_weight_match",
   "43_within_10pt_x",
   "45_char_accuracy"
  ],
  "displacement": {
-  "med_dy": 27.1,
-  "worst_dy": 74.2,
+  "med_dy": 20.0,
+  "worst_dy": 53.5,
   "med_dx": 0.1,
   "bad_pages": [
    0
   ],
-  "runs_matched": 46,
+  "runs_matched": 47,
   "pages": [
    {
     "page": 1,
     "runs": 37,
-    "n_out": 35,
+    "n_out": 36,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 74.15,
-    "worst_over_tolerance": 26.48
+    "worst_pt": 53.48,
+    "worst_over_tolerance": 19.1
    }
   ],
-  "n_out": 35,
+  "n_out": 36,
   "out_runs": [
    {
-    "abs_pt": 74.15,
-    "dy": 74.15,
+    "abs_pt": 53.48,
+    "dy": 53.48,
     "size": 8.0,
     "text": "COVISHIELD"
    },
    {
-    "abs_pt": 53.13,
-    "dy": 53.13,
+    "abs_pt": 36.98,
+    "dy": 36.98,
     "size": 8.0,
     "text": "PHC Whitefield"
    },
    {
-    "abs_pt": 53.13,
-    "dy": 53.13,
+    "abs_pt": 36.98,
+    "dy": 36.98,
     "size": 8.0,
     "text": "A. Kulkarni"
    },
    {
-    "abs_pt": 42.15,
-    "dy": 42.15,
-    "size": 8.0,
-    "text": "Precaution"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": 42.15,
-    "size": 8.0,
-    "text": "18-03-2022"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": 42.15,
-    "size": 8.0,
-    "text": "4121A114"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": 42.15,
-    "size": 8.0,
-    "text": "BMC Hall 4"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": 42.15,
-    "size": 8.0,
-    "text": "S. Bose"
-   },
-   {
-    "abs_pt": 39.7,
-    "dy": 39.7,
+    "abs_pt": 21.61,
+    "dy": 21.61,
     "size": 6.5,
     "text": "This is a computer generated certificate"
    },
    {
-    "abs_pt": 39.23,
-    "dy": 39.23,
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 8.0,
+    "text": "Precaution"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 8.0,
+    "text": "18-03-2022"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 8.0,
+    "text": "4121A114"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 8.0,
+    "text": "BMC Hall 4"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 8.0,
+    "text": "S. Bose"
+   },
+   {
+    "abs_pt": 21.14,
+    "dy": 21.14,
     "size": 6.5,
     "text": "Verify online"
    },
    {
-    "abs_pt": 38.57,
-    "dy": 38.57,
-    "size": 7.5,
-    "text": "This certificate is digitally signed and"
-   },
-   {
-    "abs_pt": 37.13,
-    "dy": 37.13,
+    "abs_pt": 20.98,
+    "dy": 20.98,
     "size": 8.0,
     "text": "2"
    },
    {
-    "abs_pt": 37.13,
-    "dy": 37.13,
-    "size": 8.0,
-    "text": "COVISHIELD"
-   },
-   {
-    "abs_pt": 37.13,
-    "dy": 37.13,
+    "abs_pt": 20.98,
+    "dy": 20.98,
     "size": 8.0,
     "text": "10-08-2021"
    },
    {
-    "abs_pt": 37.13,
-    "dy": 37.13,
+    "abs_pt": 20.98,
+    "dy": 20.98,
     "size": 8.0,
     "text": "4120Z037"
    },
    {
-    "abs_pt": 32.1,
-    "dy": 32.1,
+    "abs_pt": 20.48,
+    "dy": 20.48,
     "size": 8.0,
     "text": "1"
    },
    {
-    "abs_pt": 32.1,
-    "dy": 32.1,
+    "abs_pt": 20.48,
+    "dy": 20.48,
     "size": 8.0,
     "text": "12-06-2021"
    },
    {
-    "abs_pt": 32.1,
-    "dy": 32.1,
+    "abs_pt": 20.48,
+    "dy": 20.48,
     "size": 8.0,
     "text": "4120Z012"
    },
    {
-    "abs_pt": 27.08,
-    "dy": 27.08,
+    "abs_pt": 20.48,
+    "dy": 20.48,
+    "size": 7.5,
+    "text": "This certificate is digitally signed and"
+   },
+   {
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Dose"
    },
    {
-    "abs_pt": 27.08,
-    "dy": 27.08,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Vaccine"
    },
    {
-    "abs_pt": 27.08,
-    "dy": 27.08,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Date given"
    },
    {
-    "abs_pt": 27.08,
-    "dy": 27.08,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Batch"
    },
    {
-    "abs_pt": 27.08,
-    "dy": 27.08,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Centre"
    },
    {
-    "abs_pt": 27.08,
-    "dy": 27.08,
+    "abs_pt": 19.98,
+    "dy": 19.98,
     "size": 8.0,
     "text": "Administered by"
-   },
-   {
-    "abs_pt": 16.1,
-    "dy": 16.1,
-    "size": 8.0,
-    "text": "PHC Whitefield"
-   },
-   {
-    "abs_pt": 16.1,
-    "dy": 16.1,
-    "size": 8.0,
-    "text": "A. Kulkarni"
    },
    {
     "abs_pt": 11.89,
@@ -230,6 +211,30 @@
     "text": "BENEFICIARY REFERENCE ID"
    },
    {
+    "abs_pt": 4.98,
+    "dy": 4.98,
+    "size": 8.0,
+    "text": "COVISHIELD"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 8.0,
+    "text": "COVISHIELD"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 8.0,
+    "text": "PHC Whitefield"
+   },
+   {
+    "abs_pt": 4.48,
+    "dy": 4.48,
+    "size": 8.0,
+    "text": "A. Kulkarni"
+   },
+   {
     "abs_pt": 4.35,
     "dy": 4.35,
     "size": 11.5,
@@ -249,6 +254,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

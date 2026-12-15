@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render": "/scratch/tmp/lo-one-j4cr2r9x/04_stamp_180deg_upside_down.pdf",
+  "render": "/scratch/tmp/lo-one-gdscs_ul/04_stamp_180deg_upside_down.pdf",
   "passed": 39,
   "total": 42,
   "failed": [
@@ -8,7 +8,7 @@
     "35_rotation",
     "59_shape_anchor"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -109,14 +109,32 @@
           {
             "abs_pt": 4.71,
             "dy": 4.71,
+            "size": 8.0,
+            "text": "Student Name"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": 4.71,
             "size": 10.0,
             "text": "Ms. Ananya Rangappa"
           },
           {
-            "abs_pt": 4.61,
-            "dy": 4.61,
+            "abs_pt": 4.71,
+            "dy": 4.71,
             "size": 8.0,
-            "text": "Student Name"
+            "text": "Semester"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": 4.71,
+            "size": 8.0,
+            "text": "Category"
+          },
+          {
+            "abs_pt": 4.71,
+            "dy": 4.71,
+            "size": 8.0,
+            "text": "CET Rank"
           },
           {
             "abs_pt": 4.61,
@@ -127,32 +145,14 @@
           {
             "abs_pt": 4.61,
             "dy": 4.61,
-            "size": 8.0,
-            "text": "Semester"
-          },
-          {
-            "abs_pt": 4.61,
-            "dy": 4.61,
             "size": 9.0,
             "text": "III"
           },
           {
             "abs_pt": 4.61,
             "dy": 4.61,
-            "size": 8.0,
-            "text": "Category"
-          },
-          {
-            "abs_pt": 4.61,
-            "dy": 4.61,
             "size": 9.0,
             "text": "GM"
-          },
-          {
-            "abs_pt": 4.61,
-            "dy": 4.61,
-            "size": 8.0,
-            "text": "CET Rank"
           },
           {
             "abs_pt": 4.61,
@@ -397,5 +397,5 @@
   },
   "document": "04_stamp_180deg_upside_down",
   "source_file": "/scratch/work/p2w/corpus/04_stamp_180deg_upside_down.pdf",
-  "render_file": "/scratch/tmp/lo-one-j4cr2r9x/04_stamp_180deg_upside_down.pdf"
+  "render_file": "/scratch/tmp/lo-one-gdscs_ul/04_stamp_180deg_upside_down.pdf"
 }

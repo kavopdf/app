@@ -2,18 +2,17 @@
  "name": "332_bom_on_drawing",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:58:31",
- "passed": 43,
+ "at": "2026-12-15T09:20:05",
+ "passed": 44,
  "total": 47,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
   "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 33.7,
-  "worst_dy": 66.8,
+  "med_dy": 18.8,
+  "worst_dy": 48.8,
   "med_dx": 0.0,
   "bad_pages": [
    0
@@ -23,257 +22,257 @@
    {
     "page": 1,
     "runs": 50,
-    "n_out": 47,
+    "n_out": 48,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 66.76,
-    "worst_over_tolerance": 29.35
+    "worst_pt": 48.81,
+    "worst_over_tolerance": 21.45
    }
   ],
-  "n_out": 47,
+  "n_out": 48,
   "out_runs": [
    {
-    "abs_pt": 66.76,
-    "dy": 66.76,
+    "abs_pt": 48.81,
+    "dy": 48.81,
     "size": 6.5,
     "text": "8"
    },
    {
-    "abs_pt": 49.58,
-    "dy": 49.58,
+    "abs_pt": 28.23,
+    "dy": 28.23,
     "size": 6.0,
     "text": "2"
    },
    {
-    "abs_pt": 48.07,
-    "dy": 48.07,
+    "abs_pt": 26.72,
+    "dy": 26.72,
     "size": 6.0,
     "text": "3"
    },
    {
-    "abs_pt": 45.61,
-    "dy": 45.61,
+    "abs_pt": 24.27,
+    "dy": 24.27,
     "size": 6.0,
     "text": "4"
    },
    {
-    "abs_pt": 43.66,
-    "dy": 43.66,
+    "abs_pt": 22.31,
+    "dy": 22.31,
     "size": 6.0,
     "text": "5"
    },
    {
-    "abs_pt": 42.86,
-    "dy": 42.86,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "6"
    },
    {
-    "abs_pt": 42.86,
-    "dy": 42.86,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "RF-2206"
    },
    {
-    "abs_pt": 42.86,
-    "dy": 42.86,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "Beam end connector"
    },
    {
-    "abs_pt": 42.86,
-    "dy": 42.86,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "MS 5 mm"
    },
    {
-    "abs_pt": 42.86,
-    "dy": 42.86,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "16"
    },
    {
-    "abs_pt": 42.86,
-    "dy": 42.86,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "0.62"
    },
    {
-    "abs_pt": 39.81,
-    "dy": 39.81,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
-    "text": "5"
+    "text": "Item"
    },
    {
-    "abs_pt": 39.81,
-    "dy": 39.81,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
-    "text": "RF-2205"
+    "text": "Part no."
    },
    {
-    "abs_pt": 39.81,
-    "dy": 39.81,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
-    "text": "Anchor bolt M16x150"
+    "text": "Description"
    },
    {
-    "abs_pt": 39.81,
-    "dy": 39.81,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
-    "text": "GI"
+    "text": "Material"
    },
    {
-    "abs_pt": 39.81,
-    "dy": 39.81,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
-    "text": "32"
+    "text": "Qty"
    },
    {
-    "abs_pt": 39.81,
-    "dy": 39.81,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
-    "text": "0.18"
+    "text": "Unit wt (kg)"
    },
    {
-    "abs_pt": 38.51,
-    "dy": 38.51,
-    "size": 6.0,
-    "text": "1"
-   },
-   {
-    "abs_pt": 37.45,
-    "dy": 37.45,
-    "size": 6.5,
-    "text": "Total assembly weight: 148.6 kg (excludi"
-   },
-   {
-    "abs_pt": 36.76,
-    "dy": 36.76,
-    "size": 6.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 36.76,
-    "dy": 36.76,
-    "size": 6.5,
-    "text": "RF-2204"
-   },
-   {
-    "abs_pt": 36.76,
-    "dy": 36.76,
-    "size": 6.5,
-    "text": "Base plate 150x150x8"
-   },
-   {
-    "abs_pt": 36.76,
-    "dy": 36.76,
-    "size": 6.5,
-    "text": "MS plate"
-   },
-   {
-    "abs_pt": 36.76,
-    "dy": 36.76,
-    "size": 6.5,
-    "text": "1.42"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 6.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 6.5,
-    "text": "RF-2203"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 6.5,
-    "text": "Horizontal bracing"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 6.5,
-    "text": "MS 40x40x2"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 6.5,
-    "text": "12"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
-    "size": 6.5,
-    "text": "2.15"
-   },
-   {
-    "abs_pt": 30.66,
-    "dy": 30.66,
-    "size": 6.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 30.66,
-    "dy": 30.66,
-    "size": 6.5,
-    "text": "RF-2202"
-   },
-   {
-    "abs_pt": 30.66,
-    "dy": 30.66,
-    "size": 6.5,
-    "text": "Upright 2400 mm"
-   },
-   {
-    "abs_pt": 30.66,
-    "dy": 30.66,
-    "size": 6.5,
-    "text": "MS 80x40x2.5"
-   },
-   {
-    "abs_pt": 30.66,
-    "dy": 30.66,
-    "size": 6.5,
-    "text": "6.20"
-   },
-   {
-    "abs_pt": 27.61,
-    "dy": 27.61,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "1"
    },
    {
-    "abs_pt": 27.61,
-    "dy": 27.61,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "RF-2201"
    },
    {
-    "abs_pt": 27.61,
-    "dy": 27.61,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "Top tie beam"
    },
    {
-    "abs_pt": 27.61,
-    "dy": 27.61,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "MS 100x50x3"
    },
    {
-    "abs_pt": 27.61,
-    "dy": 27.61,
+    "abs_pt": 18.81,
+    "dy": 18.81,
     "size": 6.5,
     "text": "2"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "8.40"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "RF-2202"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "Upright 2400 mm"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "MS 80x40x2.5"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "6.20"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "RF-2203"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "Horizontal bracing"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "MS 40x40x2"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "12"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "2.15"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "RF-2204"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "Base plate 150x150x8"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "MS plate"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "1.42"
+   },
+   {
+    "abs_pt": 18.81,
+    "dy": 18.81,
+    "size": 6.5,
+    "text": "5"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

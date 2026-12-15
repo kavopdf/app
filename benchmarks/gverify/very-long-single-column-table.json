@@ -2,17 +2,16 @@
  "name": "very-long-single-column-table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:09:45",
- "passed": 44,
+ "at": "2026-12-15T09:21:01",
+ "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
-  "44_header_footer",
-  "59_shape_anchor"
+  "44_header_footer"
  ],
  "displacement": {
-  "med_dy": -15.0,
-  "worst_dy": 624.6,
+  "med_dy": -11.7,
+  "worst_dy": 630.4,
   "med_dx": 0.3,
   "bad_pages": [
    0,
@@ -24,246 +23,246 @@
    {
     "page": 1,
     "runs": 181,
-    "n_out": 165,
+    "n_out": 177,
     "budget": 10,
     "every_run_out": false,
-    "worst_pt": 624.64,
-    "worst_over_tolerance": 241.17
+    "worst_pt": 505.55,
+    "worst_over_tolerance": 195.19
    },
    {
     "page": 2,
     "runs": 181,
-    "n_out": 178,
+    "n_out": 177,
     "budget": 10,
     "every_run_out": false,
-    "worst_pt": 439.55,
-    "worst_over_tolerance": 169.71
+    "worst_pt": 630.4,
+    "worst_over_tolerance": 243.4
    },
    {
     "page": 3,
     "runs": 151,
-    "n_out": 144,
+    "n_out": 146,
     "budget": 8,
     "every_run_out": false,
-    "worst_pt": 532.05,
-    "worst_over_tolerance": 205.42
+    "worst_pt": 538.9,
+    "worst_over_tolerance": 208.07
    }
   ],
-  "n_out": 487,
+  "n_out": 500,
   "out_runs": [
    {
-    "abs_pt": 624.64,
-    "dy": 624.64,
+    "abs_pt": 630.4,
+    "dy": -630.4,
     "size": 7.4,
     "text": "Leave"
    },
    {
-    "abs_pt": 532.05,
-    "dy": -532.05,
-    "size": 7.4,
-    "text": "Leave"
-   },
-   {
-    "abs_pt": 439.55,
-    "dy": -439.55,
-    "size": 7.4,
-    "text": "Leave"
-   },
-   {
-    "abs_pt": 330.74,
-    "dy": 330.74,
+    "abs_pt": 612.5,
+    "dy": -612.5,
     "size": 7.4,
     "text": "26"
    },
    {
-    "abs_pt": 330.74,
-    "dy": 330.74,
+    "abs_pt": 612.5,
+    "dy": -612.5,
     "size": 7.4,
     "text": "0"
    },
    {
-    "abs_pt": 330.74,
-    "dy": 330.74,
+    "abs_pt": 612.5,
+    "dy": -612.5,
     "size": 7.4,
     "text": "Full attendance"
    },
    {
-    "abs_pt": 327.19,
-    "dy": 327.19,
+    "abs_pt": 538.9,
+    "dy": -538.9,
     "size": 7.4,
-    "text": "22"
+    "text": "Leave"
    },
    {
-    "abs_pt": 327.19,
-    "dy": 327.19,
+    "abs_pt": 505.55,
+    "dy": 505.55,
     "size": 7.4,
-    "text": "4"
+    "text": "Leave"
    },
    {
-    "abs_pt": 189.7,
-    "dy": -189.7,
+    "abs_pt": 278.05,
+    "dy": -278.05,
+    "size": 7.4,
+    "text": "24"
+   },
+   {
+    "abs_pt": 278.05,
+    "dy": -278.05,
+    "size": 7.4,
+    "text": "2"
+   },
+   {
+    "abs_pt": 248.45,
+    "dy": 248.45,
     "size": 7.4,
     "text": "26"
    },
    {
-    "abs_pt": 189.7,
-    "dy": -189.7,
+    "abs_pt": 248.45,
+    "dy": 248.45,
     "size": 7.4,
     "text": "0"
    },
    {
-    "abs_pt": 189.7,
-    "dy": -189.7,
+    "abs_pt": 248.45,
+    "dy": 248.45,
     "size": 7.4,
     "text": "Full attendance"
    },
    {
-    "abs_pt": 188.92,
-    "dy": -188.92,
+    "abs_pt": 190.71,
+    "dy": -190.71,
     "size": 6.4,
     "text": "Attendance register, September 2026  \u00b7  "
    },
    {
-    "abs_pt": 188.92,
-    "dy": -188.92,
+    "abs_pt": 190.71,
+    "dy": -190.71,
     "size": 6.4,
     "text": "Page 3 of 3"
    },
    {
-    "abs_pt": 123.2,
-    "dy": -123.2,
+    "abs_pt": 185.55,
+    "dy": -185.55,
     "size": 7.4,
     "text": "26"
    },
    {
-    "abs_pt": 123.2,
-    "dy": -123.2,
+    "abs_pt": 185.55,
+    "dy": -185.55,
     "size": 7.4,
     "text": "0"
    },
    {
-    "abs_pt": 123.2,
-    "dy": -123.2,
+    "abs_pt": 185.55,
+    "dy": -185.55,
     "size": 7.4,
     "text": "Full attendance"
    },
    {
-    "abs_pt": 89.95,
-    "dy": -89.95,
+    "abs_pt": 133.6,
+    "dy": -133.6,
     "size": 7.4,
     "text": "23"
    },
    {
-    "abs_pt": 89.95,
-    "dy": -89.95,
+    "abs_pt": 133.6,
+    "dy": -133.6,
     "size": 7.4,
     "text": "3"
    },
    {
-    "abs_pt": 89.95,
-    "dy": -89.95,
+    "abs_pt": 113.95,
+    "dy": -113.95,
+    "size": 7.4,
+    "text": "25"
+   },
+   {
+    "abs_pt": 113.95,
+    "dy": -113.95,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 105.45,
+    "dy": -105.45,
+    "size": 7.4,
+    "text": "25"
+   },
+   {
+    "abs_pt": 105.45,
+    "dy": -105.45,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 96.8,
+    "dy": -96.8,
+    "size": 7.4,
+    "text": "23"
+   },
+   {
+    "abs_pt": 96.8,
+    "dy": -96.8,
+    "size": 7.4,
+    "text": "3"
+   },
+   {
+    "abs_pt": 96.8,
+    "dy": -96.8,
     "size": 7.4,
     "text": "Leave"
    },
    {
-    "abs_pt": 84.7,
-    "dy": -84.7,
-    "size": 7.4,
-    "text": "22"
-   },
-   {
-    "abs_pt": 84.7,
-    "dy": -84.7,
-    "size": 7.4,
-    "text": "4"
-   },
-   {
-    "abs_pt": 74.47,
-    "dy": -74.47,
+    "abs_pt": 76.56,
+    "dy": -76.56,
     "size": 6.4,
     "text": "Attendance register, September 2026  \u00b7  "
    },
    {
-    "abs_pt": 74.47,
-    "dy": -74.47,
+    "abs_pt": 76.56,
+    "dy": -76.56,
     "size": 6.4,
     "text": "Page 2 of 3"
    },
    {
-    "abs_pt": 72.64,
-    "dy": 72.64,
-    "size": 7.4,
-    "text": "23"
-   },
-   {
-    "abs_pt": 72.64,
-    "dy": 72.64,
-    "size": 7.4,
-    "text": "3"
-   },
-   {
-    "abs_pt": 72.05,
-    "dy": -72.05,
-    "size": 7.4,
-    "text": "26"
-   },
-   {
-    "abs_pt": 72.05,
-    "dy": -72.05,
-    "size": 7.4,
-    "text": "0"
-   },
-   {
-    "abs_pt": 72.05,
-    "dy": -72.05,
-    "size": 7.4,
-    "text": "Full attendance"
-   },
-   {
-    "abs_pt": 69.5,
-    "dy": -69.5,
+    "abs_pt": 76.4,
+    "dy": -76.4,
     "size": 7.4,
     "text": "Leave"
    },
    {
-    "abs_pt": 63.15,
-    "dy": -63.15,
+    "abs_pt": 73.3,
+    "dy": 73.3,
     "size": 7.4,
-    "text": "24"
+    "text": "26"
    },
    {
-    "abs_pt": 63.15,
-    "dy": -63.15,
+    "abs_pt": 73.3,
+    "dy": 73.3,
     "size": 7.4,
-    "text": "2"
+    "text": "0"
    },
    {
-    "abs_pt": 60.7,
-    "dy": 60.7,
+    "abs_pt": 73.3,
+    "dy": 73.3,
     "size": 7.4,
-    "text": "24"
+    "text": "Full attendance"
    },
    {
-    "abs_pt": 60.7,
-    "dy": 60.7,
-    "size": 7.4,
-    "text": "2"
-   },
-   {
-    "abs_pt": 57.65,
-    "dy": 57.65,
+    "abs_pt": 63.95,
+    "dy": 63.95,
     "size": 7.4,
     "text": "23"
    },
    {
-    "abs_pt": 57.65,
-    "dy": 57.65,
+    "abs_pt": 63.95,
+    "dy": 63.95,
     "size": 7.4,
     "text": "3"
    },
    {
-    "abs_pt": 53.05,
-    "dy": 53.05,
+    "abs_pt": 59.4,
+    "dy": -59.4,
+    "size": 7.4,
+    "text": "25"
+   },
+   {
+    "abs_pt": 59.4,
+    "dy": -59.4,
+    "size": 7.4,
+    "text": "1"
+   },
+   {
+    "abs_pt": 56.95,
+    "dy": -56.95,
     "size": 7.4,
     "text": "Leave"
    },
@@ -293,6 +292,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

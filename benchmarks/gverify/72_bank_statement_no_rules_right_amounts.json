@@ -2,7 +2,7 @@
  "name": "72_bank_statement_no_rules_right_amounts",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:04:46",
+ "at": "2026-12-15T09:20:33",
  "passed": 40,
  "total": 42,
  "failed": [
@@ -10,8 +10,8 @@
   "23_line_pitch"
  ],
  "displacement": {
-  "med_dy": 27.1,
-  "worst_dy": 56.2,
+  "med_dy": 21.5,
+  "worst_dy": 50.6,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,254 +24,254 @@
     "n_out": 73,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 56.25,
-    "worst_over_tolerance": 18.69
+    "worst_pt": 50.57,
+    "worst_over_tolerance": 16.8
    }
   ],
   "n_out": 73,
   "out_runs": [
    {
-    "abs_pt": 56.25,
-    "dy": 56.25,
+    "abs_pt": 50.57,
+    "dy": 50.57,
     "size": 8.6,
     "text": "10,53,042.55"
    },
    {
-    "abs_pt": 39.25,
-    "dy": 39.25,
+    "abs_pt": 33.57,
+    "dy": 33.57,
     "size": 8.6,
     "text": "30-06-2025"
    },
    {
-    "abs_pt": 39.25,
-    "dy": 39.25,
+    "abs_pt": 33.57,
+    "dy": 33.57,
     "size": 8.6,
     "text": "Closing balance"
    },
    {
-    "abs_pt": 37.97,
-    "dy": 37.97,
+    "abs_pt": 32.3,
+    "dy": 32.3,
     "size": 8.6,
     "text": "25-06-2025"
    },
    {
-    "abs_pt": 37.97,
-    "dy": 37.97,
+    "abs_pt": 32.3,
+    "dy": 32.3,
     "size": 8.6,
     "text": "RTGS CR \u2014 Sree Balaji Electricals"
    },
    {
-    "abs_pt": 37.97,
-    "dy": 37.97,
+    "abs_pt": 32.3,
+    "dy": 32.3,
     "size": 8.6,
     "text": "1,42,000.00"
    },
    {
-    "abs_pt": 36.7,
-    "dy": 36.7,
+    "abs_pt": 31.02,
+    "dy": 31.02,
     "size": 8.6,
     "text": "18-06-2025"
    },
    {
-    "abs_pt": 36.7,
-    "dy": 36.7,
+    "abs_pt": 31.02,
+    "dy": 31.02,
     "size": 8.6,
     "text": "Processing fee \u2014 cheque return"
    },
    {
-    "abs_pt": 36.7,
-    "dy": 36.7,
+    "abs_pt": 31.02,
+    "dy": 31.02,
     "size": 8.6,
     "text": "590.00"
    },
    {
-    "abs_pt": 36.7,
-    "dy": 36.7,
+    "abs_pt": 31.02,
+    "dy": 31.02,
     "size": 8.6,
     "text": "9,11,042.55"
    },
    {
-    "abs_pt": 36.05,
-    "dy": 36.05,
+    "abs_pt": 30.38,
+    "dy": 30.38,
     "size": 8.0,
     "text": "Statement of account without drawn rules"
    },
    {
-    "abs_pt": 35.82,
-    "dy": 35.82,
+    "abs_pt": 30.15,
+    "dy": 30.15,
     "size": 8.6,
     "text": "Total debits: Rs. 7,32,410.00      Total"
    },
    {
-    "abs_pt": 35.42,
-    "dy": 35.42,
+    "abs_pt": 29.75,
+    "dy": 29.75,
     "size": 8.6,
     "text": "11-06-2025"
    },
    {
-    "abs_pt": 35.42,
-    "dy": 35.42,
+    "abs_pt": 29.75,
+    "dy": 29.75,
     "size": 8.6,
     "text": "Cheque 447107 \u2014 Anand Traders"
    },
    {
-    "abs_pt": 35.42,
-    "dy": 35.42,
+    "abs_pt": 29.75,
+    "dy": 29.75,
     "size": 8.6,
     "text": "88,240.00"
    },
    {
-    "abs_pt": 35.42,
-    "dy": 35.42,
+    "abs_pt": 29.75,
+    "dy": 29.75,
     "size": 8.6,
     "text": "9,11,632.55"
    },
    {
-    "abs_pt": 34.15,
-    "dy": 34.15,
+    "abs_pt": 28.48,
+    "dy": 28.48,
     "size": 8.6,
     "text": "04-06-2025"
    },
    {
-    "abs_pt": 34.15,
-    "dy": 34.15,
+    "abs_pt": 28.48,
+    "dy": 28.48,
     "size": 8.6,
     "text": "NEFT CR \u2014 Sri Lakshmi Fabrics"
    },
    {
-    "abs_pt": 34.15,
-    "dy": 34.15,
+    "abs_pt": 28.48,
+    "dy": 28.48,
     "size": 8.6,
     "text": "2,50,000.00"
    },
    {
-    "abs_pt": 34.15,
-    "dy": 34.15,
+    "abs_pt": 28.48,
+    "dy": 28.48,
     "size": 8.6,
     "text": "9,99,872.55"
    },
    {
-    "abs_pt": 32.88,
-    "dy": 32.88,
+    "abs_pt": 27.2,
+    "dy": 27.2,
     "size": 8.6,
     "text": "27-05-2025"
    },
    {
-    "abs_pt": 32.88,
-    "dy": 32.88,
+    "abs_pt": 27.2,
+    "dy": 27.2,
     "size": 8.6,
     "text": "Cheque 447106 \u2014 Karnataka Power Transmis"
    },
    {
-    "abs_pt": 32.88,
-    "dy": 32.88,
+    "abs_pt": 27.2,
+    "dy": 27.2,
     "size": 8.6,
     "text": "1,12,480.00"
    },
    {
-    "abs_pt": 32.88,
-    "dy": 32.88,
+    "abs_pt": 27.2,
+    "dy": 27.2,
     "size": 8.6,
     "text": "7,49,872.55"
    },
    {
-    "abs_pt": 31.6,
-    "dy": 31.6,
+    "abs_pt": 25.93,
+    "dy": 25.93,
     "size": 8.6,
     "text": "21-05-2025"
    },
    {
-    "abs_pt": 31.6,
-    "dy": 31.6,
+    "abs_pt": 25.93,
+    "dy": 25.93,
     "size": 8.6,
     "text": "RTGS CR \u2014 Kaveri Grameena Bank"
    },
    {
-    "abs_pt": 31.6,
-    "dy": 31.6,
+    "abs_pt": 25.93,
+    "dy": 25.93,
     "size": 8.6,
     "text": "1,00,000.00"
    },
    {
-    "abs_pt": 31.6,
-    "dy": 31.6,
+    "abs_pt": 25.93,
+    "dy": 25.93,
     "size": 8.6,
     "text": "8,62,352.55"
    },
    {
-    "abs_pt": 30.33,
-    "dy": 30.33,
+    "abs_pt": 24.65,
+    "dy": 24.65,
     "size": 8.6,
     "text": "14-05-2025"
    },
    {
-    "abs_pt": 30.33,
-    "dy": 30.33,
+    "abs_pt": 24.65,
+    "dy": 24.65,
     "size": 8.6,
     "text": "Cheque 447105 \u2014 Vijaya Prakash and Assoc"
    },
    {
-    "abs_pt": 30.33,
-    "dy": 30.33,
+    "abs_pt": 24.65,
+    "dy": 24.65,
     "size": 8.6,
     "text": "35,400.00"
    },
    {
-    "abs_pt": 30.33,
-    "dy": 30.33,
+    "abs_pt": 24.65,
+    "dy": 24.65,
     "size": 8.6,
     "text": "7,62,352.55"
    },
    {
-    "abs_pt": 29.05,
-    "dy": 29.05,
+    "abs_pt": 23.38,
+    "dy": 23.38,
     "size": 8.6,
     "text": "09-05-2025"
    },
    {
-    "abs_pt": 29.05,
-    "dy": 29.05,
+    "abs_pt": 23.38,
+    "dy": 23.38,
     "size": 8.6,
     "text": "Interest credit \u2014 OD account"
    },
    {
-    "abs_pt": 29.05,
-    "dy": 29.05,
+    "abs_pt": 23.38,
+    "dy": 23.38,
     "size": 8.6,
     "text": "6,842.00"
    },
    {
-    "abs_pt": 29.05,
-    "dy": 29.05,
+    "abs_pt": 23.38,
+    "dy": 23.38,
     "size": 8.6,
     "text": "7,97,752.55"
    },
    {
-    "abs_pt": 27.78,
-    "dy": 27.78,
+    "abs_pt": 22.1,
+    "dy": 22.1,
     "size": 8.6,
     "text": "02-05-2025"
    },
    {
-    "abs_pt": 27.78,
-    "dy": 27.78,
+    "abs_pt": 22.1,
+    "dy": 22.1,
     "size": 8.6,
     "text": "Cheque 447104 \u2014 Bharat Agencies"
    },
    {
-    "abs_pt": 27.78,
-    "dy": 27.78,
+    "abs_pt": 22.1,
+    "dy": 22.1,
     "size": 8.6,
     "text": "4,13,800.00"
    },
    {
-    "abs_pt": 27.78,
-    "dy": 27.78,
+    "abs_pt": 22.1,
+    "dy": 22.1,
     "size": 8.6,
     "text": "7,90,910.55"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render": "/scratch/tmp/lo-one-h9aytl2i/343_air_waybill.pdf",
+  "render": "/scratch/tmp/lo-one-s3aco2pv/343_air_waybill.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -178,42 +178,6 @@
             "text": "Consignee's name and address"
           },
           {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.5,
-            "text": "Pieces"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.5,
-            "text": "Gross weight"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.5,
-            "text": "Rate class"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.5,
-            "text": "Chargeable wt"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.5,
-            "text": "Rate"
-          },
-          {
-            "abs_pt": 2.95,
-            "dy": 2.95,
-            "size": 7.5,
-            "text": "Charge"
-          },
-          {
             "abs_pt": 2.9,
             "dy": -2.9,
             "size": 6.0,
@@ -224,6 +188,42 @@
             "dy": -2.9,
             "size": 6.0,
             "text": "Air Waybill No."
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.5,
+            "text": "Pieces"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.5,
+            "text": "Gross weight"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.5,
+            "text": "Rate class"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.5,
+            "text": "Chargeable wt"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.5,
+            "text": "Rate"
+          },
+          {
+            "abs_pt": 2.85,
+            "dy": 2.85,
+            "size": 7.5,
+            "text": "Charge"
           },
           {
             "abs_pt": 2.5,
@@ -432,5 +432,5 @@
   },
   "document": "343_air_waybill",
   "source_file": "/scratch/work/p2w/corpus/343_air_waybill.pdf",
-  "render_file": "/scratch/tmp/lo-one-h9aytl2i/343_air_waybill.pdf"
+  "render_file": "/scratch/tmp/lo-one-s3aco2pv/343_air_waybill.pdf"
 }

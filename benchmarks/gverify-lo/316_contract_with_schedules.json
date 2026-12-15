@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/316_contract_with_schedules.pdf",
-  "render": "/scratch/tmp/lo-one-4nh4islx/316_contract_with_schedules.pdf",
+  "render": "/scratch/tmp/lo-one-xr1465ws/316_contract_with_schedules.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "ok": false,
       "detail": {
         "med_dy": 0.9,
-        "worst_dy": 3.7,
+        "worst_dy": 3.8,
         "med_dx": 0.1,
         "bad_pages": [
           0
@@ -68,99 +68,99 @@
             "n_out": 15,
             "budget": 3,
             "every_run_out": false,
-            "worst_pt": 3.68,
-            "worst_over_tolerance": 1.31
+            "worst_pt": 3.78,
+            "worst_over_tolerance": 1.35
           }
         ],
         "n_out": 15,
         "out_runs": [
           {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "Storage"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "per pallet position per month"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "412.00"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "Handling (outbound)"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "per pallet"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "92.00"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "Loading / unloading"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "per tonne"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
-            "size": 8.0,
-            "text": "1,250.00"
-          },
-          {
-            "abs_pt": 3.68,
-            "dy": 3.68,
+            "abs_pt": 3.78,
+            "dy": 3.78,
             "size": 8.0,
             "text": "Service"
           },
           {
-            "abs_pt": 3.68,
-            "dy": 3.68,
+            "abs_pt": 3.78,
+            "dy": 3.78,
             "size": 8.0,
             "text": "Unit"
           },
           {
-            "abs_pt": 3.68,
-            "dy": 3.68,
+            "abs_pt": 3.78,
+            "dy": 3.78,
             "size": 8.0,
             "text": "Rate (INR)"
           },
           {
-            "abs_pt": 3.68,
-            "dy": 3.68,
+            "abs_pt": 3.78,
+            "dy": 3.78,
             "size": 8.0,
-            "text": "Handling (inbound)"
+            "text": "Storage"
           },
           {
-            "abs_pt": 3.68,
-            "dy": 3.68,
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "per pallet position per month"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "412.00"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "Handling (outbound)"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
             "size": 8.0,
             "text": "per pallet"
           },
           {
-            "abs_pt": 3.68,
-            "dy": 3.68,
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "92.00"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "Loading / unloading"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "per tonne"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "1,250.00"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "Handling (inbound)"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
+            "size": 8.0,
+            "text": "per pallet"
+          },
+          {
+            "abs_pt": 3.78,
+            "dy": 3.78,
             "size": 8.0,
             "text": "85.00"
           }
@@ -384,5 +384,5 @@
   },
   "document": "316_contract_with_schedules",
   "source_file": "/scratch/work/p2w/corpus/316_contract_with_schedules.pdf",
-  "render_file": "/scratch/tmp/lo-one-4nh4islx/316_contract_with_schedules.pdf"
+  "render_file": "/scratch/tmp/lo-one-xr1465ws/316_contract_with_schedules.pdf"
 }

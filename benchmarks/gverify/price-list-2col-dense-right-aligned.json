@@ -1,19 +1,277 @@
 {
  "name": "price-list-2col-dense-right-aligned",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-15T06:08:42",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 88,
-   "chars": 380,
-   "drawings": 1,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T09:20:53",
+ "passed": 40,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "46_text_crossing_rule"
  ],
- "export": "price-list-2col-dense-right-aligned.refused.pdf",
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "displacement": {
+  "med_dy": 3.7,
+  "worst_dy": 79.2,
+  "med_dx": -0.3,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 253,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 253,
+    "n_out": 201,
+    "budget": 13,
+    "every_run_out": false,
+    "worst_pt": 79.22,
+    "worst_over_tolerance": 30.59
+   }
+  ],
+  "n_out": 201,
+  "out_runs": [
+   {
+    "abs_pt": 79.22,
+    "dy": 79.22,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 37.26,
+    "dy": -37.26,
+    "size": 6.8,
+    "text": "Terms: payment 15 days from invoice  \u00b7  "
+   },
+   {
+    "abs_pt": 37.26,
+    "dy": -37.26,
+    "size": 6.8,
+    "text": "Page 1 of 1"
+   },
+   {
+    "abs_pt": 29.92,
+    "dy": 29.92,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 28.52,
+    "dy": 28.52,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 19.48,
+    "dy": -19.48,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 15.36,
+    "dy": 15.36,
+    "size": 8.0,
+    "text": "1,180.62"
+   },
+   {
+    "abs_pt": 15.36,
+    "dy": 15.36,
+    "size": 8.0,
+    "text": "3,880.95"
+   },
+   {
+    "abs_pt": 14.89,
+    "dy": 14.89,
+    "size": 7.8,
+    "text": "Hex Nut 20mm ID, black oxide"
+   },
+   {
+    "abs_pt": 14.89,
+    "dy": 14.89,
+    "size": 7.8,
+    "text": "Timing Belt IS 1367 Gr 8.8, black oxide"
+   },
+   {
+    "abs_pt": 14.42,
+    "dy": 14.42,
+    "size": 7.4,
+    "text": "Box of 100"
+   },
+   {
+    "abs_pt": 14.06,
+    "dy": 14.06,
+    "size": 8.0,
+    "text": "616.18"
+   },
+   {
+    "abs_pt": 14.06,
+    "dy": 14.06,
+    "size": 8.0,
+    "text": "3,454.30"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 8.0,
+    "text": "621.09"
+   },
+   {
+    "abs_pt": 14.05,
+    "dy": 14.05,
+    "size": 8.0,
+    "text": "3,626.31"
+   },
+   {
+    "abs_pt": 13.95,
+    "dy": 13.95,
+    "size": 8.0,
+    "text": "1,692.63"
+   },
+   {
+    "abs_pt": 13.95,
+    "dy": 13.95,
+    "size": 8.0,
+    "text": "1,861.68"
+   },
+   {
+    "abs_pt": 13.85,
+    "dy": 13.85,
+    "size": 8.0,
+    "text": "105.51"
+   },
+   {
+    "abs_pt": 13.85,
+    "dy": 13.85,
+    "size": 8.0,
+    "text": "3,239.67"
+   },
+   {
+    "abs_pt": 13.79,
+    "dy": 13.79,
+    "size": 7.8,
+    "text": "Hose Clamp M6 x 25mm, nylon"
+   },
+   {
+    "abs_pt": 13.79,
+    "dy": 13.79,
+    "size": 7.8,
+    "text": "V-Belt B-52, zinc plated"
+   },
+   {
+    "abs_pt": 13.75,
+    "dy": 13.75,
+    "size": 8.0,
+    "text": "1,410.35"
+   },
+   {
+    "abs_pt": 13.75,
+    "dy": 13.75,
+    "size": 8.0,
+    "text": "3,611.09"
+   },
+   {
+    "abs_pt": 13.69,
+    "dy": 13.69,
+    "size": 7.8,
+    "text": "Hose Clamp BS 3692, nylon"
+   },
+   {
+    "abs_pt": 13.69,
+    "dy": 13.69,
+    "size": 7.8,
+    "text": "V-Belt A-42, zinc plated"
+   },
+   {
+    "abs_pt": 13.62,
+    "dy": 13.62,
+    "size": 7.4,
+    "text": "Pack of 10"
+   },
+   {
+    "abs_pt": 13.59,
+    "dy": 13.59,
+    "size": 7.8,
+    "text": "Grease Nipple 63A, SS 304"
+   },
+   {
+    "abs_pt": 13.59,
+    "dy": 13.59,
+    "size": 7.8,
+    "text": "Sprocket M8 x 40mm, hot dip galvanised"
+   },
+   {
+    "abs_pt": 13.59,
+    "dy": 13.59,
+    "size": 7.8,
+    "text": "Hex Nut 32mm ID, black oxide"
+   },
+   {
+    "abs_pt": 13.59,
+    "dy": 13.59,
+    "size": 7.8,
+    "text": "V-Belt A-38, zinc plated"
+   },
+   {
+    "abs_pt": 13.49,
+    "dy": 13.49,
+    "size": 7.8,
+    "text": "Hex Nut 25mm ID, black oxide"
+   },
+   {
+    "abs_pt": 13.49,
+    "dy": 13.49,
+    "size": 7.8,
+    "text": "Timing Belt SS 304, black oxide"
+   },
+   {
+    "abs_pt": 13.42,
+    "dy": 13.42,
+    "size": 7.4,
+    "text": "Pack of 25"
+   },
+   {
+    "abs_pt": 13.32,
+    "dy": 13.32,
+    "size": 7.4,
+    "text": "Nos"
+   },
+   {
+    "abs_pt": 13.12,
+    "dy": 13.12,
+    "size": 7.4,
+    "text": "Pack of 10"
+   },
+   {
+    "abs_pt": 13.12,
+    "dy": 13.12,
+    "size": 7.4,
+    "text": "Box of 100"
+   },
+   {
+    "abs_pt": 13.06,
+    "dy": 13.06,
+    "size": 8.0,
+    "text": "2,943.55"
+   },
+   {
+    "abs_pt": 13.06,
+    "dy": 13.06,
+    "size": 8.0,
+    "text": "2,058.77"
+   },
+   {
+    "abs_pt": 12.66,
+    "dy": 12.66,
+    "size": 8.0,
+    "text": "25.02"
+   },
+   {
+    "abs_pt": 12.66,
+    "dy": 12.66,
+    "size": 8.0,
+    "text": "4,163.43"
+   }
+  ]
+ },
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

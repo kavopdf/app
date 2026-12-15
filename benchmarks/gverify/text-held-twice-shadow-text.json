@@ -2,7 +2,7 @@
  "name": "text-held-twice-shadow-text",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:09:41",
+ "at": "2026-12-15T09:21:00",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -13,8 +13,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 52.2,
-  "worst_dy": 147.5,
+  "med_dy": 45.6,
+  "worst_dy": 46.6,
   "med_dx": 0.2,
   "bad_pages": [
    0
@@ -27,209 +27,209 @@
     "n_out": 39,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 147.47,
-    "worst_over_tolerance": 56.94
+    "worst_pt": 46.62,
+    "worst_over_tolerance": 18.67
    }
   ],
   "n_out": 39,
   "out_runs": [
    {
-    "abs_pt": 147.47,
-    "dy": 147.47,
-    "size": 7.4,
-    "text": "+4.9%"
-   },
-   {
-    "abs_pt": 55.47,
-    "dy": 55.47,
+    "abs_pt": 46.62,
+    "dy": 46.62,
     "size": 7.4,
     "text": "Cable Gland PG-16, nylon"
    },
    {
-    "abs_pt": 55.47,
-    "dy": 55.47,
+    "abs_pt": 46.62,
+    "dy": 46.62,
     "size": 7.4,
     "text": "36.40"
    },
    {
-    "abs_pt": 55.47,
-    "dy": 55.47,
+    "abs_pt": 46.62,
+    "dy": 46.62,
     "size": 7.4,
     "text": "38.20"
    },
    {
-    "abs_pt": 54.97,
-    "dy": 54.97,
+    "abs_pt": 46.62,
+    "dy": 46.62,
     "size": 7.4,
-    "text": "V-Belt A-42, wrapped"
+    "text": "+4.9%"
    },
    {
-    "abs_pt": 54.97,
-    "dy": 54.97,
-    "size": 7.4,
-    "text": "214.50"
-   },
-   {
-    "abs_pt": 54.97,
-    "dy": 54.97,
-    "size": 7.4,
-    "text": "228.00"
-   },
-   {
-    "abs_pt": 54.97,
-    "dy": 54.97,
-    "size": 7.4,
-    "text": "+6.3%"
-   },
-   {
-    "abs_pt": 54.02,
-    "dy": 54.02,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "Bearing 6205 ZZ, sealed"
    },
    {
-    "abs_pt": 54.02,
-    "dy": 54.02,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "285.00"
    },
    {
-    "abs_pt": 54.02,
-    "dy": 54.02,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "296.00"
    },
    {
-    "abs_pt": 54.02,
-    "dy": 54.02,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "+3.9%"
    },
    {
-    "abs_pt": 53.47,
-    "dy": 53.47,
+    "abs_pt": 46.12,
+    "dy": 46.12,
+    "size": 7.4,
+    "text": "V-Belt A-42, wrapped"
+   },
+   {
+    "abs_pt": 46.12,
+    "dy": 46.12,
+    "size": 7.4,
+    "text": "214.50"
+   },
+   {
+    "abs_pt": 46.12,
+    "dy": 46.12,
+    "size": 7.4,
+    "text": "228.00"
+   },
+   {
+    "abs_pt": 46.12,
+    "dy": 46.12,
+    "size": 7.4,
+    "text": "+6.3%"
+   },
+   {
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "SS Washer 12mm, SS 304"
    },
    {
-    "abs_pt": 53.47,
-    "dy": 53.47,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "4.25"
    },
    {
-    "abs_pt": 53.47,
-    "dy": 53.47,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "4.50"
    },
    {
-    "abs_pt": 53.47,
-    "dy": 53.47,
+    "abs_pt": 46.12,
+    "dy": 46.12,
     "size": 7.4,
     "text": "+5.9%"
    },
    {
-    "abs_pt": 52.97,
-    "dy": 52.97,
-    "size": 7.4,
-    "text": "Hex Nut M10, galvanised"
+    "abs_pt": 45.74,
+    "dy": 45.74,
+    "size": 8.6,
+    "text": "Internal note: do not circulate this rev"
    },
    {
-    "abs_pt": 52.97,
-    "dy": 52.97,
-    "size": 7.4,
-    "text": "7.80"
-   },
-   {
-    "abs_pt": 52.97,
-    "dy": 52.97,
-    "size": 7.4,
-    "text": "8.15"
-   },
-   {
-    "abs_pt": 52.97,
-    "dy": 52.97,
-    "size": 7.4,
-    "text": "+4.5%"
-   },
-   {
-    "abs_pt": 52.22,
-    "dy": 52.22,
-    "size": 7.4,
-    "text": "MS Hex Bolt M10 x 60mm"
-   },
-   {
-    "abs_pt": 52.22,
-    "dy": 52.22,
-    "size": 7.4,
-    "text": "18.50"
-   },
-   {
-    "abs_pt": 52.22,
-    "dy": 52.22,
-    "size": 7.4,
-    "text": "19.40"
-   },
-   {
-    "abs_pt": 51.72,
-    "dy": 51.72,
-    "size": 7.4,
-    "text": "Item"
-   },
-   {
-    "abs_pt": 51.72,
-    "dy": 51.72,
-    "size": 7.4,
-    "text": "Old trade price (Rs)"
-   },
-   {
-    "abs_pt": 51.72,
-    "dy": 51.72,
-    "size": 7.4,
-    "text": "New trade price (Rs)"
-   },
-   {
-    "abs_pt": 51.72,
-    "dy": 51.72,
-    "size": 7.4,
-    "text": "Change"
-   },
-   {
-    "abs_pt": 48.73,
-    "dy": 48.73,
+    "abs_pt": 45.73,
+    "dy": 45.73,
     "size": 7.0,
     "text": "For Sunrise Hardware & Tools  \u00b7  pricing"
    },
    {
-    "abs_pt": 48.73,
-    "dy": 48.73,
-    "size": 8.6,
-    "text": "Internal note: do not circulate this rev"
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "MS Hex Bolt M10 x 60mm"
    },
    {
-    "abs_pt": 48.61,
-    "dy": 48.61,
-    "size": 8.6,
-    "text": "304 line before the circular is released"
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "18.50"
    },
    {
-    "abs_pt": 48.5,
-    "dy": 48.5,
-    "size": 8.6,
-    "text": "Internal note: do not circulate this rev"
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "19.40"
    },
    {
-    "abs_pt": 48.38,
-    "dy": 48.38,
-    "size": 8.6,
-    "text": "304 line before the circular is released"
-   },
-   {
-    "abs_pt": 39.78,
-    "dy": -39.78,
+    "abs_pt": 45.62,
+    "dy": 45.62,
     "size": 7.4,
     "text": "+4.9%"
+   },
+   {
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "Hex Nut M10, galvanised"
+   },
+   {
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "7.80"
+   },
+   {
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "8.15"
+   },
+   {
+    "abs_pt": 45.62,
+    "dy": 45.62,
+    "size": 7.4,
+    "text": "+4.5%"
+   },
+   {
+    "abs_pt": 45.61,
+    "dy": 45.61,
+    "size": 8.6,
+    "text": "304 line before the circular is released"
+   },
+   {
+    "abs_pt": 45.51,
+    "dy": 45.51,
+    "size": 8.6,
+    "text": "Internal note: do not circulate this rev"
+   },
+   {
+    "abs_pt": 45.38,
+    "dy": 45.38,
+    "size": 8.6,
+    "text": "304 line before the circular is released"
+   },
+   {
+    "abs_pt": 45.12,
+    "dy": 45.12,
+    "size": 7.4,
+    "text": "Item"
+   },
+   {
+    "abs_pt": 45.12,
+    "dy": 45.12,
+    "size": 7.4,
+    "text": "Old trade price (Rs)"
+   },
+   {
+    "abs_pt": 45.12,
+    "dy": 45.12,
+    "size": 7.4,
+    "text": "New trade price (Rs)"
+   },
+   {
+    "abs_pt": 45.12,
+    "dy": 45.12,
+    "size": 7.4,
+    "text": "Change"
    },
    {
     "abs_pt": 18.31,
@@ -269,6 +269,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

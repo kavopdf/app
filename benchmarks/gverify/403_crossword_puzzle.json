@@ -2,17 +2,16 @@
  "name": "403_crossword_puzzle",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:02:04",
- "passed": 39,
+ "at": "2026-12-15T09:20:26",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
   "59_shape_anchor"
  ],
  "displacement": {
   "med_dy": 6.1,
-  "worst_dy": 104.6,
+  "worst_dy": 52.4,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -25,89 +24,89 @@
     "n_out": 21,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 104.56,
-    "worst_over_tolerance": 42.68
+    "worst_pt": 52.39,
+    "worst_over_tolerance": 21.38
    }
   ],
   "n_out": 21,
   "out_runs": [
    {
-    "abs_pt": 104.56,
-    "dy": 104.56,
+    "abs_pt": 52.39,
+    "dy": 52.39,
     "size": 7.0,
     "text": "11. Loading bay (4)"
    },
    {
-    "abs_pt": 104.56,
-    "dy": 104.56,
+    "abs_pt": 52.39,
+    "dy": 52.39,
     "size": 7.0,
     "text": "10. Vehicle (3)"
    },
    {
-    "abs_pt": 96.55,
-    "dy": 96.55,
+    "abs_pt": 52.14,
+    "dy": 52.14,
     "size": 7.0,
     "text": "9. Not in stock (3,2,5)"
    },
    {
-    "abs_pt": 96.55,
-    "dy": 96.55,
+    "abs_pt": 52.14,
+    "dy": 52.14,
     "size": 7.0,
     "text": "7. Shelf (4)"
    },
    {
-    "abs_pt": 88.54,
-    "dy": 88.54,
+    "abs_pt": 51.88,
+    "dy": 51.88,
     "size": 7.0,
     "text": "8. Storage charge (4)"
    },
    {
-    "abs_pt": 88.54,
-    "dy": 88.54,
+    "abs_pt": 51.88,
+    "dy": 51.88,
     "size": 7.0,
     "text": "5. Consignment (8)"
    },
    {
-    "abs_pt": 80.54,
-    "dy": 80.54,
+    "abs_pt": 51.62,
+    "dy": 51.62,
     "size": 7.0,
     "text": "6. Despatch document (7)"
    },
    {
-    "abs_pt": 80.54,
-    "dy": 80.54,
+    "abs_pt": 51.62,
+    "dy": 51.62,
     "size": 7.0,
     "text": "3. Stock count (9)"
    },
    {
-    "abs_pt": 72.53,
-    "dy": 72.53,
+    "abs_pt": 51.36,
+    "dy": 51.36,
     "size": 7.0,
     "text": "4. Pallet measure, briefly (4)"
    },
    {
-    "abs_pt": 72.53,
-    "dy": 72.53,
+    "abs_pt": 51.36,
+    "dy": 51.36,
     "size": 7.0,
     "text": "2. Freight charge (6)"
    },
    {
-    "abs_pt": 56.02,
-    "dy": 56.02,
-    "size": 7.0,
-    "text": "1. Warehouse worker's complaint (8)"
-   },
-   {
-    "abs_pt": 50.9,
-    "dy": 50.9,
+    "abs_pt": 44.2,
+    "dy": 44.2,
     "size": 7.5,
     "text": "ACROSS"
    },
    {
-    "abs_pt": 50.9,
-    "dy": 50.9,
+    "abs_pt": 44.2,
+    "dy": 44.2,
     "size": 7.5,
     "text": "DOWN"
+   },
+   {
+    "abs_pt": 42.6,
+    "dy": 42.6,
+    "size": 7.0,
+    "text": "1. Warehouse worker's complaint (8)"
    },
    {
     "abs_pt": 6.13,
@@ -159,6 +158,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

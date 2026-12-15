@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-15T06:08:43",
+ "at": "2026-12-15T09:20:54",
  "extra_pages": [
   {
    "page": 2,
-   "words": 41,
-   "chars": 202,
+   "words": 24,
+   "chars": 127,
    "drawings": 1,
    "images": 0
   }
  ],
  "export": "price-list-right-aligned-amounts.refused.pdf",
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

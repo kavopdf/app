@@ -2,20 +2,19 @@
  "name": "01_stamp_rotated_15deg_upright",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:55:53",
- "passed": 36,
+ "at": "2026-12-15T09:19:47",
+ "passed": 37,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
-  "23_line_pitch",
   "35_rotation",
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 56.5,
-  "worst_dy": 125.2,
+  "med_dy": 22.5,
+  "worst_dy": 74.0,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -28,254 +27,254 @@
     "n_out": 68,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 125.15,
-    "worst_over_tolerance": 42.07
+    "worst_pt": 73.96,
+    "worst_over_tolerance": 24.86
    }
   ],
   "n_out": 68,
   "out_runs": [
    {
-    "abs_pt": 125.15,
-    "dy": 125.15,
+    "abs_pt": 73.96,
+    "dy": 73.96,
     "size": 8.5,
     "text": "7318"
    },
    {
-    "abs_pt": 92.5,
-    "dy": 92.5,
-    "size": 8.5,
-    "text": "1,565.55"
-   },
-   {
-    "abs_pt": 91.15,
-    "dy": 91.15,
+    "abs_pt": 39.96,
+    "dy": 39.96,
     "size": 8.5,
     "text": "900"
    },
    {
-    "abs_pt": 85.28,
-    "dy": 85.28,
-    "size": 8.5,
-    "text": "7318"
-   },
-   {
-    "abs_pt": 80.78,
-    "dy": 80.78,
-    "size": 8.5,
-    "text": "5"
-   },
-   {
-    "abs_pt": 80.78,
-    "dy": 80.78,
-    "size": 8.5,
-    "text": "Freight and handling \u2014 Bengaluru to Coim"
-   },
-   {
-    "abs_pt": 80.78,
-    "dy": 80.78,
-    "size": 8.5,
-    "text": "9965"
-   },
-   {
-    "abs_pt": 80.78,
-    "dy": 80.78,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 80.78,
-    "dy": 80.78,
-    "size": 8.5,
-    "text": "640.00"
-   },
-   {
-    "abs_pt": 80.78,
-    "dy": 80.78,
-    "size": 8.5,
-    "text": "640.00"
-   },
-   {
-    "abs_pt": 80.65,
-    "dy": 80.65,
-    "size": 8.5,
-    "text": "CGST @ 9%"
-   },
-   {
-    "abs_pt": 80.32,
-    "dy": 80.32,
-    "size": 8.5,
-    "text": "Taxable Value"
-   },
-   {
-    "abs_pt": 80.32,
-    "dy": 80.32,
-    "size": 8.5,
-    "text": "17,395.00"
-   },
-   {
-    "abs_pt": 80.07,
-    "dy": 80.07,
-    "size": 8.0,
-    "text": "Bank: HDFC Bank, Peenya Branch"
-   },
-   {
-    "abs_pt": 79.5,
-    "dy": 79.5,
-    "size": 8.5,
-    "text": "SGST @ 9%"
-   },
-   {
-    "abs_pt": 79.43,
-    "dy": 79.43,
-    "size": 8.0,
-    "text": "For SUNRISE FASTENERS PVT LTD"
-   },
-   {
-    "abs_pt": 79.43,
-    "dy": 79.43,
-    "size": 8.0,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 79.4,
-    "dy": 79.4,
+    "abs_pt": 39.46,
+    "dy": 39.46,
     "size": 8.5,
     "text": "1,200"
    },
    {
-    "abs_pt": 79.17,
-    "dy": 79.17,
-    "size": 8.0,
-    "text": "A/c No. 50200041882271   IFSC HDFC000051"
-   },
-   {
-    "abs_pt": 78.42,
-    "dy": 78.42,
-    "size": 8.5,
-    "text": "Round Off"
-   },
-   {
-    "abs_pt": 78.42,
-    "dy": 78.42,
-    "size": 8.5,
-    "text": "0.10"
-   },
-   {
-    "abs_pt": 78.38,
-    "dy": 78.38,
-    "size": 9.0,
-    "text": "TOTAL PAYABLE"
-   },
-   {
-    "abs_pt": 78.38,
-    "dy": 78.38,
-    "size": 9.5,
-    "text": "20,526.20"
-   },
-   {
-    "abs_pt": 78.36,
-    "dy": 78.36,
-    "size": 7.5,
-    "text": "Terms: Payment within 30 days. Interest "
-   },
-   {
-    "abs_pt": 77.94,
-    "dy": 77.94,
-    "size": 7.5,
-    "text": "Goods once sold will not be taken back."
-   },
-   {
-    "abs_pt": 77.55,
-    "dy": 77.55,
-    "size": 8.5,
-    "text": "Amount in words: Rupees Nineteen Thousan"
-   },
-   {
-    "abs_pt": 74.15,
-    "dy": 74.15,
-    "size": 8.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 74.15,
-    "dy": 74.15,
-    "size": 8.5,
-    "text": "Plain Washer M10, IS 2016"
-   },
-   {
-    "abs_pt": 74.15,
-    "dy": 74.15,
-    "size": 8.5,
-    "text": "1.05"
-   },
-   {
-    "abs_pt": 74.15,
-    "dy": 74.15,
-    "size": 8.5,
-    "text": "945.00"
-   },
-   {
-    "abs_pt": 68.28,
-    "dy": 68.28,
-    "size": 8.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 68.28,
-    "dy": 68.28,
-    "size": 8.5,
-    "text": "Spring Washer M10, IS 3063"
-   },
-   {
-    "abs_pt": 68.28,
-    "dy": 68.28,
-    "size": 8.5,
-    "text": "2.10"
-   },
-   {
-    "abs_pt": 68.28,
-    "dy": 68.28,
-    "size": 8.5,
-    "text": "1,890.00"
-   },
-   {
-    "abs_pt": 67.65,
-    "dy": 67.65,
+    "abs_pt": 37.61,
+    "dy": 37.61,
     "size": 8.5,
     "text": "1,565.55"
    },
    {
-    "abs_pt": 62.4,
-    "dy": 62.4,
+    "abs_pt": 25.76,
+    "dy": 25.76,
+    "size": 8.5,
+    "text": "CGST @ 9%"
+   },
+   {
+    "abs_pt": 25.42,
+    "dy": 25.42,
+    "size": 8.5,
+    "text": "Taxable Value"
+   },
+   {
+    "abs_pt": 25.42,
+    "dy": 25.42,
+    "size": 8.5,
+    "text": "17,395.00"
+   },
+   {
+    "abs_pt": 25.18,
+    "dy": 25.18,
+    "size": 8.0,
+    "text": "Bank: HDFC Bank, Peenya Branch"
+   },
+   {
+    "abs_pt": 24.61,
+    "dy": 24.61,
+    "size": 8.5,
+    "text": "SGST @ 9%"
+   },
+   {
+    "abs_pt": 24.54,
+    "dy": 24.54,
+    "size": 8.0,
+    "text": "For SUNRISE FASTENERS PVT LTD"
+   },
+   {
+    "abs_pt": 24.54,
+    "dy": 24.54,
+    "size": 8.0,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 24.28,
+    "dy": 24.28,
+    "size": 8.0,
+    "text": "A/c No. 50200041882271   IFSC HDFC000051"
+   },
+   {
+    "abs_pt": 24.13,
+    "dy": 24.13,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 24.13,
+    "dy": 24.13,
+    "size": 8.5,
+    "text": "Hex Bolt M10 x 40 mm, IS 1367 Cl. 8.8, H"
+   },
+   {
+    "abs_pt": 24.13,
+    "dy": 24.13,
+    "size": 8.5,
+    "text": "8.40"
+   },
+   {
+    "abs_pt": 24.13,
+    "dy": 24.13,
+    "size": 8.5,
+    "text": "10,080.00"
+   },
+   {
+    "abs_pt": 23.96,
+    "dy": 23.96,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 23.96,
+    "dy": 23.96,
+    "size": 8.5,
+    "text": "Freight and handling \u2014 Bengaluru to Coim"
+   },
+   {
+    "abs_pt": 23.96,
+    "dy": 23.96,
+    "size": 8.5,
+    "text": "9965"
+   },
+   {
+    "abs_pt": 23.96,
+    "dy": 23.96,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 23.96,
+    "dy": 23.96,
+    "size": 8.5,
+    "text": "640.00"
+   },
+   {
+    "abs_pt": 23.96,
+    "dy": 23.96,
+    "size": 8.5,
+    "text": "640.00"
+   },
+   {
+    "abs_pt": 23.53,
+    "dy": 23.53,
+    "size": 8.5,
+    "text": "Round Off"
+   },
+   {
+    "abs_pt": 23.53,
+    "dy": 23.53,
+    "size": 8.5,
+    "text": "0.10"
+   },
+   {
+    "abs_pt": 23.48,
+    "dy": 23.48,
+    "size": 9.0,
+    "text": "TOTAL PAYABLE"
+   },
+   {
+    "abs_pt": 23.48,
+    "dy": 23.48,
+    "size": 9.5,
+    "text": "20,526.20"
+   },
+   {
+    "abs_pt": 23.47,
+    "dy": 23.47,
+    "size": 7.5,
+    "text": "Terms: Payment within 30 days. Interest "
+   },
+   {
+    "abs_pt": 23.05,
+    "dy": 23.05,
+    "size": 7.5,
+    "text": "Goods once sold will not be taken back."
+   },
+   {
+    "abs_pt": 22.96,
+    "dy": 22.96,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 22.96,
+    "dy": 22.96,
+    "size": 8.5,
+    "text": "Plain Washer M10, IS 2016"
+   },
+   {
+    "abs_pt": 22.96,
+    "dy": 22.96,
+    "size": 8.5,
+    "text": "1.05"
+   },
+   {
+    "abs_pt": 22.96,
+    "dy": 22.96,
+    "size": 8.5,
+    "text": "945.00"
+   },
+   {
+    "abs_pt": 22.71,
+    "dy": 22.71,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 22.71,
+    "dy": 22.71,
+    "size": 8.5,
+    "text": "Spring Washer M10, IS 3063"
+   },
+   {
+    "abs_pt": 22.71,
+    "dy": 22.71,
+    "size": 8.5,
+    "text": "2.10"
+   },
+   {
+    "abs_pt": 22.71,
+    "dy": 22.71,
+    "size": 8.5,
+    "text": "1,890.00"
+   },
+   {
+    "abs_pt": 22.66,
+    "dy": 22.66,
+    "size": 8.5,
+    "text": "Amount in words: Rupees Nineteen Thousan"
+   },
+   {
+    "abs_pt": 22.46,
+    "dy": 22.46,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 62.4,
-    "dy": 62.4,
+    "abs_pt": 22.46,
+    "dy": 22.46,
     "size": 8.5,
     "text": "Hex Nut M10, IS 1367 Cl. 8, HDG"
    },
    {
-    "abs_pt": 62.4,
-    "dy": 62.4,
+    "abs_pt": 22.46,
+    "dy": 22.46,
     "size": 8.5,
     "text": "3.20"
-   },
-   {
-    "abs_pt": 62.4,
-    "dy": 62.4,
-    "size": 8.5,
-    "text": "3,840.00"
-   },
-   {
-    "abs_pt": 56.53,
-    "dy": 56.53,
-    "size": 8.5,
-    "text": "1"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

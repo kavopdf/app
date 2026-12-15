@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render": "/scratch/tmp/lo-one-dniz5mnn/marksheet-subject-left-marks-right.pdf",
+  "render": "/scratch/tmp/lo-one-ezx7czk1/marksheet-subject-left-marks-right.pdf",
   "passed": 46,
   "total": 47,
   "failed": [
     "18_displacement"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -54,8 +54,8 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -4.4,
-        "worst_dy": 8.5,
+        "med_dy": -4.0,
+        "worst_dy": 8.0,
         "med_dx": 0.6,
         "bad_pages": [
           0
@@ -68,249 +68,249 @@
             "n_out": 80,
             "budget": 6,
             "every_run_out": false,
-            "worst_pt": 8.45,
-            "worst_over_tolerance": 3.45
+            "worst_pt": 8.05,
+            "worst_over_tolerance": 3.29
           }
         ],
         "n_out": 80,
         "out_runs": [
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.4,
             "text": "A+"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.0,
             "text": "90 \u2013 100"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.0,
             "text": "GP 10"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.4,
             "text": "A"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.0,
             "text": "80 \u2013 89"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.0,
             "text": "GP 9"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.4,
             "text": "B+"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.0,
             "text": "70 \u2013 79"
           },
           {
-            "abs_pt": 8.45,
-            "dy": -8.45,
+            "abs_pt": 8.05,
+            "dy": -8.05,
             "size": 7.0,
             "text": "GP 8"
           },
           {
-            "abs_pt": 8.15,
-            "dy": -8.15,
+            "abs_pt": 7.75,
+            "dy": -7.75,
             "size": 7.4,
             "text": "Date of declaration: 24 June 2026"
           },
           {
-            "abs_pt": 8.15,
-            "dy": -8.15,
+            "abs_pt": 7.75,
+            "dy": -7.75,
             "size": 7.6,
             "text": "Controller of Examinations"
           },
           {
-            "abs_pt": 7.95,
-            "dy": -7.95,
+            "abs_pt": 7.65,
+            "dy": -7.65,
             "size": 7.0,
             "text": "Grading scale"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 7.8,
             "text": "HS401"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 7.8,
             "text": "Professional Communication"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 7.8,
             "text": "2"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 7.8,
             "text": "75"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 7.8,
             "text": "56"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 7.8,
             "text": "B"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
-            "size": 8.0,
-            "text": "Total credits earned"
-          },
-          {
-            "abs_pt": 6.95,
-            "dy": -6.95,
-            "size": 8.4,
-            "text": "26"
-          },
-          {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.0,
             "text": "Percentage"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.4,
             "text": "83.00 %"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.0,
             "text": "Semester grade point average (SGPA)"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.4,
             "text": "7.83"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.0,
             "text": "Cumulative grade point average (CGPA)"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.4,
             "text": "7.61"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
+            "size": 8.0,
+            "text": "Total credits earned"
+          },
+          {
+            "abs_pt": 6.55,
+            "dy": -6.55,
+            "size": 8.4,
+            "text": "26"
+          },
+          {
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.0,
             "text": "Total marks obtained"
           },
           {
-            "abs_pt": 6.95,
-            "dy": -6.95,
+            "abs_pt": 6.55,
+            "dy": -6.55,
             "size": 8.4,
             "text": "415 out of 500"
           },
           {
-            "abs_pt": 6.45,
-            "dy": -6.45,
+            "abs_pt": 6.05,
+            "dy": -6.05,
             "size": 7.8,
             "text": "CS408"
           },
           {
-            "abs_pt": 6.45,
-            "dy": -6.45,
+            "abs_pt": 6.05,
+            "dy": -6.05,
             "size": 7.8,
             "text": "Mini project"
           },
           {
-            "abs_pt": 6.45,
-            "dy": -6.45,
+            "abs_pt": 6.05,
+            "dy": -6.05,
             "size": 7.8,
             "text": "2"
           },
           {
-            "abs_pt": 6.45,
-            "dy": -6.45,
+            "abs_pt": 6.05,
+            "dy": -6.05,
             "size": 7.8,
             "text": "100"
           },
           {
-            "abs_pt": 6.45,
-            "dy": -6.45,
+            "abs_pt": 6.05,
+            "dy": -6.05,
             "size": 7.8,
             "text": "88"
           },
           {
-            "abs_pt": 6.45,
-            "dy": -6.45,
+            "abs_pt": 6.05,
+            "dy": -6.05,
             "size": 7.8,
             "text": "A"
           },
           {
-            "abs_pt": 5.95,
-            "dy": -5.95,
+            "abs_pt": 5.55,
+            "dy": -5.55,
             "size": 7.8,
             "text": "CS407"
           },
           {
-            "abs_pt": 5.95,
-            "dy": -5.95,
+            "abs_pt": 5.55,
+            "dy": -5.55,
             "size": 7.8,
             "text": "Database Laboratory"
           },
           {
-            "abs_pt": 5.95,
-            "dy": -5.95,
+            "abs_pt": 5.55,
+            "dy": -5.55,
             "size": 7.8,
             "text": "2"
           },
           {
-            "abs_pt": 5.95,
-            "dy": -5.95,
+            "abs_pt": 5.55,
+            "dy": -5.55,
             "size": 7.8,
             "text": "75"
           },
           {
-            "abs_pt": 5.95,
-            "dy": -5.95,
+            "abs_pt": 5.55,
+            "dy": -5.55,
             "size": 7.8,
             "text": "68"
           },
           {
-            "abs_pt": 5.95,
-            "dy": -5.95,
+            "abs_pt": 5.55,
+            "dy": -5.55,
             "size": 7.8,
             "text": "A+"
           }
@@ -534,5 +534,5 @@
   },
   "document": "marksheet-subject-left-marks-right",
   "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-dniz5mnn/marksheet-subject-left-marks-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-ezx7czk1/marksheet-subject-left-marks-right.pdf"
 }

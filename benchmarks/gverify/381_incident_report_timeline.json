@@ -2,18 +2,16 @@
  "name": "381_incident_report_timeline",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:01:24",
- "passed": 43,
+ "at": "2026-12-15T09:20:23",
+ "passed": 45,
  "total": 47,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
-  "25_invisible_text",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 46.9,
-  "worst_dy": 135.9,
+  "med_dy": 21.6,
+  "worst_dy": 96.6,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -23,257 +21,257 @@
    {
     "page": 1,
     "runs": 65,
-    "n_out": 62,
+    "n_out": 63,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 135.92,
-    "worst_over_tolerance": 51.78
+    "worst_pt": 96.56,
+    "worst_over_tolerance": 36.78
    }
   ],
-  "n_out": 62,
+  "n_out": 63,
   "out_runs": [
    {
-    "abs_pt": 135.92,
-    "dy": 135.92,
+    "abs_pt": 96.56,
+    "dy": 96.56,
     "size": 7.5,
     "text": "R. Iyer"
    },
    {
-    "abs_pt": 85.58,
-    "dy": 85.58,
-    "size": 7.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 85.58,
-    "dy": 85.58,
-    "size": 7.5,
-    "text": "Alert on any batch abort within 2 minute"
-   },
-   {
-    "abs_pt": 85.58,
-    "dy": 85.58,
-    "size": 7.5,
-    "text": "T. Rao"
-   },
-   {
-    "abs_pt": 85.58,
-    "dy": 85.58,
-    "size": 7.5,
-    "text": "22-03-2024"
-   },
-   {
-    "abs_pt": 81.59,
-    "dy": 81.59,
-    "size": 7.5,
-    "text": "R. Iyer"
-   },
-   {
-    "abs_pt": 80.97,
-    "dy": 80.97,
-    "size": 7.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 80.97,
-    "dy": 80.97,
-    "size": 7.5,
-    "text": "Reject duplicate consignment ids at the "
-   },
-   {
-    "abs_pt": 80.97,
-    "dy": 80.97,
-    "size": 7.5,
-    "text": "A. Bose"
-   },
-   {
-    "abs_pt": 80.97,
-    "dy": 80.97,
-    "size": 7.5,
-    "text": "05-04-2024"
-   },
-   {
-    "abs_pt": 76.35,
-    "dy": 76.35,
-    "size": 7.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 76.35,
-    "dy": 76.35,
-    "size": 7.5,
-    "text": "Add ON CONFLICT DO NOTHING to the pallet"
-   },
-   {
-    "abs_pt": 76.35,
-    "dy": 76.35,
-    "size": 7.5,
-    "text": "R. Iyer"
-   },
-   {
-    "abs_pt": 76.35,
-    "dy": 76.35,
-    "size": 7.5,
-    "text": "29-03-2024"
-   },
-   {
-    "abs_pt": 71.74,
-    "dy": 71.74,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
     "text": "#"
    },
    {
-    "abs_pt": 71.74,
-    "dy": 71.74,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
     "text": "Action"
    },
    {
-    "abs_pt": 71.74,
-    "dy": 71.74,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
     "text": "Owner"
    },
    {
-    "abs_pt": 71.74,
-    "dy": 71.74,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
     "text": "Due"
    },
    {
-    "abs_pt": 60.92,
-    "dy": 60.92,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
-    "text": "05:40"
+    "text": "1"
    },
    {
-    "abs_pt": 60.92,
-    "dy": 60.92,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
-    "text": "Incident closed"
+    "text": "Add ON CONFLICT DO NOTHING to the pallet"
    },
    {
-    "abs_pt": 60.92,
-    "dy": 60.92,
+    "abs_pt": 27.72,
+    "dy": 27.72,
     "size": 7.5,
-    "text": "Post-incident review scheduled"
+    "text": "R. Iyer"
    },
    {
-    "abs_pt": 59.43,
-    "dy": 59.43,
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "29-03-2024"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "Reject duplicate consignment ids at the "
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "A. Bose"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "05-04-2024"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "Alert on any batch abort within 2 minute"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "T. Rao"
+   },
+   {
+    "abs_pt": 27.72,
+    "dy": 27.72,
+    "size": 7.5,
+    "text": "22-03-2024"
+   },
+   {
+    "abs_pt": 22.11,
+    "dy": 22.11,
     "size": 7.0,
     "text": "ACTION ITEMS"
    },
    {
-    "abs_pt": 58.44,
-    "dy": 58.44,
-    "size": 8.5,
-    "text": "the whole batch on the first conflict."
-   },
-   {
-    "abs_pt": 58.03,
-    "dy": 58.03,
-    "size": 7.0,
-    "text": "ROOT CAUSE"
-   },
-   {
-    "abs_pt": 57.96,
-    "dy": 57.96,
-    "size": 8.5,
-    "text": "The upstream feed re-sent a consignment "
-   },
-   {
-    "abs_pt": 56.25,
-    "dy": 56.25,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "04:10"
+    "text": "Time (IST)"
    },
    {
-    "abs_pt": 56.25,
-    "dy": 56.25,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "Backlog dispatched"
+    "text": "Event"
    },
    {
-    "abs_pt": 56.25,
-    "dy": 56.25,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "S. Bose"
+    "text": "Owner"
    },
    {
-    "abs_pt": 56.25,
-    "dy": 56.25,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "412 consignments released"
+    "text": "Action"
    },
    {
-    "abs_pt": 51.59,
-    "dy": 51.59,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "03:44"
+    "text": "03:12"
    },
    {
-    "abs_pt": 51.59,
-    "dy": 51.59,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "Loader restarted"
+    "text": "Loader failed on batch 7"
    },
    {
-    "abs_pt": 51.59,
-    "dy": 51.59,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "Batch 7 completed: 412 rows"
+    "text": "Automated"
    },
    {
-    "abs_pt": 46.92,
-    "dy": 46.92,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
-    "text": "03:41"
+    "text": "Alert raised to on-call"
    },
    {
-    "abs_pt": 46.92,
-    "dy": 46.92,
-    "size": 7.5,
-    "text": "Conflicting rows cleared"
-   },
-   {
-    "abs_pt": 46.92,
-    "dy": 46.92,
-    "size": 7.5,
-    "text": "DELETE 1 row in wh_pallet"
-   },
-   {
-    "abs_pt": 42.26,
-    "dy": 42.26,
-    "size": 7.5,
-    "text": "03:26"
-   },
-   {
-    "abs_pt": 42.26,
-    "dy": 42.26,
-    "size": 7.5,
-    "text": "Root cause identified"
-   },
-   {
-    "abs_pt": 42.26,
-    "dy": 42.26,
-    "size": 7.5,
-    "text": "Duplicate pallet_id PUN-044711"
-   },
-   {
-    "abs_pt": 37.59,
-    "dy": 37.59,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
     "text": "03:14"
    },
    {
-    "abs_pt": 37.59,
-    "dy": 37.59,
+    "abs_pt": 21.56,
+    "dy": 21.56,
     "size": 7.5,
     "text": "Alert acknowledged"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Checked service status"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "03:26"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Root cause identified"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Duplicate pallet_id PUN-044711"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "03:41"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Conflicting rows cleared"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "DELETE 1 row in wh_pallet"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "03:44"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Loader restarted"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Batch 7 completed: 412 rows"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "04:10"
+   },
+   {
+    "abs_pt": 21.56,
+    "dy": 21.56,
+    "size": 7.5,
+    "text": "Backlog dispatched"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

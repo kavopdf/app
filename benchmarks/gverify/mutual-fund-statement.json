@@ -2,7 +2,7 @@
  "name": "mutual-fund-statement",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:08:19",
+ "at": "2026-12-15T09:20:50",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -34,14 +34,14 @@
    {
     "page": 2,
     "runs": 92,
-    "n_out": 84,
+    "n_out": 86,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 94.6,
-    "worst_over_tolerance": 38.61
+    "worst_pt": 101.1,
+    "worst_over_tolerance": 41.27
    }
   ],
-  "n_out": 246,
+  "n_out": 248,
   "out_runs": [
    {
     "abs_pt": 212.09,
@@ -74,28 +74,34 @@
     "text": "Page 1 of 2"
    },
    {
+    "abs_pt": 101.1,
+    "dy": -101.1,
+    "size": 7.0,
+    "text": "Active"
+   },
+   {
     "abs_pt": 99.69,
     "dy": 99.69,
     "size": 6.6,
     "text": "Purchase"
    },
    {
-    "abs_pt": 94.6,
-    "dy": -94.6,
-    "size": 7.0,
-    "text": "Active"
-   },
-   {
-    "abs_pt": 68.66,
-    "dy": -68.66,
+    "abs_pt": 71.16,
+    "dy": -71.16,
     "size": 6.4,
     "text": "Kaveri Asset Management Company  \u00b7  Foli"
    },
    {
-    "abs_pt": 68.66,
-    "dy": -68.66,
+    "abs_pt": 71.16,
+    "dy": -71.16,
     "size": 6.4,
     "text": "Page 2 of 2"
+   },
+   {
+    "abs_pt": 63.8,
+    "dy": -63.8,
+    "size": 7.0,
+    "text": "5,000"
    },
    {
     "abs_pt": 59.64,
@@ -108,12 +114,6 @@
     "dy": 59.64,
     "size": 6.6,
     "text": "10,000.00"
-   },
-   {
-    "abs_pt": 56.6,
-    "dy": -56.6,
-    "size": 7.0,
-    "text": "5,000"
    },
    {
     "abs_pt": 39.06,
@@ -218,73 +218,73 @@
     "text": "3,296.558"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "19/08/2026"
+    "abs_pt": 27.62,
+    "dy": -27.62,
+    "size": 6.8,
+    "text": "Table 4. Capital gains summary (equity o"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "Kaveri ELSS Tax Saver"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Scheme"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "Purchase (80C)"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Start date"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "60,000.00"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Amount (Rs)"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "742.118"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Debit date"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "80.8490"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Status"
    },
    {
-    "abs_pt": 27.34,
-    "dy": 27.34,
-    "size": 6.6,
-    "text": "742.118"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Instalments done"
    },
    {
-    "abs_pt": 26.84,
-    "dy": 26.84,
-    "size": 6.6,
-    "text": "05/08/2026"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Next debit"
    },
    {
-    "abs_pt": 26.84,
-    "dy": 26.84,
-    "size": 6.6,
-    "text": "174.220"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "Kaveri Bluechip Equity Fund"
    },
    {
-    "abs_pt": 26.84,
-    "dy": 26.84,
-    "size": 6.6,
-    "text": "43.0480"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "12/04/2026"
    },
    {
-    "abs_pt": 26.84,
-    "dy": 26.84,
-    "size": 6.6,
-    "text": "3,124.118"
+    "abs_pt": 27.5,
+    "dy": -27.5,
+    "size": 7.0,
+    "text": "10,000"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

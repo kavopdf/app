@@ -2,16 +2,15 @@
  "name": "25_signature_block_underscores_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:57:02",
- "passed": 40,
+ "at": "2026-12-15T09:19:55",
+ "passed": 41,
  "total": 42,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 11.8,
-  "worst_dy": 74.3,
+  "med_dy": 9.8,
+  "worst_dy": 43.3,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,83 +23,95 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 74.26,
-    "worst_over_tolerance": 24.96
+    "worst_pt": 43.33,
+    "worst_over_tolerance": 14.56
    }
   ],
   "n_out": 26,
   "out_runs": [
    {
-    "abs_pt": 74.26,
-    "dy": 74.26,
+    "abs_pt": 43.33,
+    "dy": 43.33,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 43.33,
+    "dy": 43.33,
+    "size": 8.5,
+    "text": "Authorised Signatory"
+   },
+   {
+    "abs_pt": 40.63,
+    "dy": 40.63,
     "size": 8.5,
     "text": "Place: Erode"
    },
    {
-    "abs_pt": 74.26,
-    "dy": 74.26,
+    "abs_pt": 40.63,
+    "dy": 40.63,
     "size": 8.5,
     "text": "Place: Coimbatore"
    },
    {
-    "abs_pt": 71.63,
-    "dy": 71.63,
-    "size": 8.5,
-    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
-   },
-   {
-    "abs_pt": 71.52,
-    "dy": 71.52,
-    "size": 9.0,
-    "text": "______________________________"
-   },
-   {
-    "abs_pt": 67.78,
-    "dy": 67.78,
+    "abs_pt": 40.38,
+    "dy": 40.38,
     "size": 8.5,
     "text": "Date: 28-08-2025"
    },
    {
-    "abs_pt": 67.78,
-    "dy": 67.78,
+    "abs_pt": 40.38,
+    "dy": 40.38,
     "size": 8.5,
     "text": "Date: 28-08-2025"
    },
    {
-    "abs_pt": 61.31,
-    "dy": 61.31,
+    "abs_pt": 40.13,
+    "dy": 40.13,
     "size": 8.5,
     "text": "Name: R. Sundaram"
    },
    {
-    "abs_pt": 61.31,
-    "dy": 61.31,
+    "abs_pt": 40.13,
+    "dy": 40.13,
     "size": 8.5,
     "text": "Name: S. Prakash"
    },
    {
-    "abs_pt": 58.83,
-    "dy": 58.83,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 58.83,
-    "dy": 58.83,
-    "size": 8.5,
-    "text": "Authorised Signatory"
-   },
-   {
-    "abs_pt": 48.84,
-    "dy": 48.84,
+    "abs_pt": 39.94,
+    "dy": 39.94,
     "size": 10.0,
     "text": "________________________________________"
    },
    {
-    "abs_pt": 48.84,
-    "dy": 48.84,
+    "abs_pt": 39.94,
+    "dy": 39.94,
     "size": 10.0,
     "text": "________________________________________"
+   },
+   {
+    "abs_pt": 39.33,
+    "dy": 39.33,
+    "size": 8.5,
+    "text": "Witness: K. Chinnasamy, No. 8, Surampatt"
+   },
+   {
+    "abs_pt": 39.23,
+    "dy": 39.23,
+    "size": 9.0,
+    "text": "______________________________"
+   },
+   {
+    "abs_pt": 20.05,
+    "dy": -20.05,
+    "size": 8.0,
+    "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
+   },
+   {
+    "abs_pt": 20.05,
+    "dy": -20.05,
+    "size": 8.0,
+    "text": "Page 1"
    },
    {
     "abs_pt": 13.67,
@@ -125,18 +136,6 @@
     "dy": 13.11,
     "size": 9.5,
     "text": "For KAVERI TEXTILES"
-   },
-   {
-    "abs_pt": 12.25,
-    "dy": 12.25,
-    "size": 8.0,
-    "text": "Sri Lakshmi Fabrics  \u2022  Agreement SLF/AG"
-   },
-   {
-    "abs_pt": 12.25,
-    "dy": 12.25,
-    "size": 8.0,
-    "text": "Page 1"
    },
    {
     "abs_pt": 11.75,
@@ -188,6 +187,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

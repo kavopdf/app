@@ -2,21 +2,20 @@
  "name": "14_stamp_chars_positioned_td",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:37",
- "passed": 35,
+ "at": "2026-12-15T09:19:53",
+ "passed": 36,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "18_displacement",
-  "23_line_pitch",
   "45_char_accuracy",
   "59_shape_anchor",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 22.6,
-  "worst_dy": 136.1,
+  "med_dy": 6.4,
+  "worst_dy": 26.7,
   "med_dx": -0.9,
   "bad_pages": [
    0
@@ -26,200 +25,20 @@
    {
     "page": 1,
     "runs": 49,
-    "n_out": 38,
+    "n_out": 40,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 136.07,
-    "worst_over_tolerance": 45.74
+    "worst_pt": 26.65,
+    "worst_over_tolerance": 8.96
    }
   ],
-  "n_out": 38,
+  "n_out": 40,
   "out_runs": [
    {
-    "abs_pt": 136.07,
-    "dy": 136.07,
+    "abs_pt": 26.65,
+    "dy": 26.65,
     "size": 8.5,
     "text": "Pass"
-   },
-   {
-    "abs_pt": 57.65,
-    "dy": 57.65,
-    "size": 8.5,
-    "text": "Pass"
-   },
-   {
-    "abs_pt": 46.07,
-    "dy": 46.07,
-    "size": 8.5,
-    "text": "6"
-   },
-   {
-    "abs_pt": 46.07,
-    "dy": 46.07,
-    "size": 8.5,
-    "text": "Salt spray corrosion"
-   },
-   {
-    "abs_pt": 46.07,
-    "dy": 46.07,
-    "size": 8.5,
-    "text": "96 hours, no red rust"
-   },
-   {
-    "abs_pt": 46.07,
-    "dy": 46.07,
-    "size": 8.5,
-    "text": "No red rust"
-   },
-   {
-    "abs_pt": 43.26,
-    "dy": 43.26,
-    "size": 8.0,
-    "text": "Quality Head"
-   },
-   {
-    "abs_pt": 43.15,
-    "dy": 43.15,
-    "size": 8.5,
-    "text": "For SUNRISE FASTENERS PVT LTD"
-   },
-   {
-    "abs_pt": 43.13,
-    "dy": 43.13,
-    "size": 8.5,
-    "text": "Inspector: K. Suresh Babu, QA Engineer"
-   },
-   {
-    "abs_pt": 43.0,
-    "dy": 43.0,
-    "size": 9.0,
-    "text": "Batch No. SF/HDG/2025/0821   |   Lot siz"
-   },
-   {
-    "abs_pt": 43.0,
-    "dy": 43.0,
-    "size": 9.0,
-    "text": "The above lot is certified as conforming"
-   },
-   {
-    "abs_pt": 39.65,
-    "dy": 39.65,
-    "size": 8.5,
-    "text": "5"
-   },
-   {
-    "abs_pt": 39.65,
-    "dy": 39.65,
-    "size": 8.5,
-    "text": "Thread gauge \u2014 GO / NO-GO"
-   },
-   {
-    "abs_pt": 39.65,
-    "dy": 39.65,
-    "size": 8.5,
-    "text": "IS 4218"
-   },
-   {
-    "abs_pt": 39.65,
-    "dy": 39.65,
-    "size": 8.5,
-    "text": "Accepted"
-   },
-   {
-    "abs_pt": 33.97,
-    "dy": 33.97,
-    "size": 8.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 33.97,
-    "dy": 33.97,
-    "size": 8.5,
-    "text": "Zinc coating thickness"
-   },
-   {
-    "abs_pt": 33.97,
-    "dy": 33.97,
-    "size": 8.5,
-    "text": "45 microns minimum"
-   },
-   {
-    "abs_pt": 33.97,
-    "dy": 33.97,
-    "size": 8.5,
-    "text": "52 microns"
-   },
-   {
-    "abs_pt": 28.3,
-    "dy": 28.3,
-    "size": 8.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 28.3,
-    "dy": 28.3,
-    "size": 8.5,
-    "text": "Hardness (HRB)"
-   },
-   {
-    "abs_pt": 28.3,
-    "dy": 28.3,
-    "size": 8.5,
-    "text": "70 to 100"
-   },
-   {
-    "abs_pt": 28.3,
-    "dy": 28.3,
-    "size": 8.5,
-    "text": "84"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.5,
-    "text": "Proof load test"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.5,
-    "text": "8,300 N minimum"
-   },
-   {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.5,
-    "text": "8,640 N"
-   },
-   {
-    "abs_pt": 16.95,
-    "dy": 16.95,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 16.95,
-    "dy": 16.95,
-    "size": 8.5,
-    "text": "Chemical composition (C, Mn, Si)"
-   },
-   {
-    "abs_pt": 16.95,
-    "dy": 16.95,
-    "size": 8.5,
-    "text": "IS 1367 Part 3"
-   },
-   {
-    "abs_pt": 16.95,
-    "dy": 16.95,
-    "size": 8.5,
-    "text": "Within limits"
    },
    {
     "abs_pt": 11.0,
@@ -252,19 +71,211 @@
     "text": "Result"
    },
    {
-    "abs_pt": 7.7,
-    "dy": -7.7,
+    "abs_pt": 9.4,
+    "dy": 9.4,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 9.4,
+    "dy": 9.4,
+    "size": 8.5,
+    "text": "Chemical composition (C, Mn, Si)"
+   },
+   {
+    "abs_pt": 9.4,
+    "dy": 9.4,
+    "size": 8.5,
+    "text": "IS 1367 Part 3"
+   },
+   {
+    "abs_pt": 9.4,
+    "dy": 9.4,
+    "size": 8.5,
+    "text": "Within limits"
+   },
+   {
+    "abs_pt": 8.65,
+    "dy": 8.65,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 8.65,
+    "dy": 8.65,
+    "size": 8.5,
+    "text": "Proof load test"
+   },
+   {
+    "abs_pt": 8.65,
+    "dy": 8.65,
+    "size": 8.5,
+    "text": "8,300 N minimum"
+   },
+   {
+    "abs_pt": 8.65,
+    "dy": 8.65,
+    "size": 8.5,
+    "text": "8,640 N"
+   },
+   {
+    "abs_pt": 8.6,
+    "dy": -8.6,
     "size": 8.5,
     "text": "Pass"
    },
    {
-    "abs_pt": 4.62,
-    "dy": 4.62,
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 8.5,
+    "text": "Hardness (HRB)"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 8.5,
+    "text": "70 to 100"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
+    "size": 8.5,
+    "text": "84"
+   },
+   {
+    "abs_pt": 7.9,
+    "dy": 7.9,
     "size": 8.5,
     "text": "Pass"
+   },
+   {
+    "abs_pt": 7.15,
+    "dy": 7.15,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 7.15,
+    "dy": 7.15,
+    "size": 8.5,
+    "text": "Zinc coating thickness"
+   },
+   {
+    "abs_pt": 7.15,
+    "dy": 7.15,
+    "size": 8.5,
+    "text": "45 microns minimum"
+   },
+   {
+    "abs_pt": 7.15,
+    "dy": 7.15,
+    "size": 8.5,
+    "text": "52 microns"
+   },
+   {
+    "abs_pt": 7.15,
+    "dy": 7.15,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "Thread gauge \u2014 GO / NO-GO"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "IS 4218"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "Accepted"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "Salt spray corrosion"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "96 hours, no red rust"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "No red rust"
+   },
+   {
+    "abs_pt": 6.4,
+    "dy": 6.4,
+    "size": 8.5,
+    "text": "Pass"
+   },
+   {
+    "abs_pt": 4.71,
+    "dy": 4.71,
+    "size": 8.0,
+    "text": "Quality Head"
+   },
+   {
+    "abs_pt": 4.61,
+    "dy": 4.61,
+    "size": 8.5,
+    "text": "For SUNRISE FASTENERS PVT LTD"
+   },
+   {
+    "abs_pt": 4.58,
+    "dy": 4.58,
+    "size": 8.5,
+    "text": "Inspector: K. Suresh Babu, QA Engineer"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 9.0,
+    "text": "Batch No. SF/HDG/2025/0821   |   Lot siz"
+   },
+   {
+    "abs_pt": 4.45,
+    "dy": 4.45,
+    "size": 9.0,
+    "text": "The above lot is certified as conforming"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

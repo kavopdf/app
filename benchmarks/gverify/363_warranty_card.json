@@ -1,19 +1,194 @@
 {
  "name": "363_warranty_card",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-15T06:00:59",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 16,
-   "chars": 128,
-   "drawings": 1,
-   "images": 15
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-15T09:20:19",
+ "passed": 39,
+ "total": 42,
+ "failed": [
+  "18_displacement",
+  "59_shape_anchor",
+  "60_text_column_right_edge"
  ],
- "export": "363_warranty_card.refused.pdf",
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "displacement": {
+  "med_dy": 15.8,
+  "worst_dy": 25.5,
+  "med_dx": -0.1,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 30,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 30,
+    "n_out": 26,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 25.5,
+    "worst_over_tolerance": 10.9
+   }
+  ],
+  "n_out": 26,
+  "out_runs": [
+   {
+    "abs_pt": 25.5,
+    "dy": 25.5,
+    "size": 7.5,
+    "text": "6. The company's decision on any claim s"
+   },
+   {
+    "abs_pt": 25.17,
+    "dy": 25.17,
+    "size": 7.5,
+    "text": "5. Consumables such as filters, lamps an"
+   },
+   {
+    "abs_pt": 24.85,
+    "dy": 24.85,
+    "size": 7.5,
+    "text": "4. The warranty card and the original in"
+   },
+   {
+    "abs_pt": 24.52,
+    "dy": 24.52,
+    "size": 7.5,
+    "text": "3. Damage caused by voltage fluctuation,"
+   },
+   {
+    "abs_pt": 24.2,
+    "dy": 24.2,
+    "size": 7.5,
+    "text": "2. Warranty is applicable only within th"
+   },
+   {
+    "abs_pt": 23.87,
+    "dy": 23.87,
+    "size": 7.5,
+    "text": "1. This warranty is valid for 24 months "
+   },
+   {
+    "abs_pt": 23.85,
+    "dy": 23.85,
+    "size": 7.0,
+    "text": "TERMS AND CONDITIONS"
+   },
+   {
+    "abs_pt": 23.42,
+    "dy": 23.42,
+    "size": 6.5,
+    "text": "www.meridianappliances.example/register"
+   },
+   {
+    "abs_pt": 23.02,
+    "dy": 23.02,
+    "size": 6.5,
+    "text": "Registered office: Plot 14, Peenya Indus"
+   },
+   {
+    "abs_pt": 22.89,
+    "dy": 22.89,
+    "size": 6.0,
+    "text": "HERE"
+   },
+   {
+    "abs_pt": 22.86,
+    "dy": 22.86,
+    "size": 7.0,
+    "text": "activate the extended warranty."
+   },
+   {
+    "abs_pt": 22.57,
+    "dy": 22.57,
+    "size": 6.5,
+    "text": "Customer care: 1800-123-4471 (toll free)"
+   },
+   {
+    "abs_pt": 22.5,
+    "dy": 22.5,
+    "size": 6.0,
+    "text": "AFFIX SERIAL NUMBER STICKER"
+   },
+   {
+    "abs_pt": 22.41,
+    "dy": 22.41,
+    "size": 7.0,
+    "text": "Scan to register your product online and"
+   },
+   {
+    "abs_pt": 15.82,
+    "dy": 15.82,
+    "size": 8.5,
+    "text": "ANANYA RAO"
+   },
+   {
+    "abs_pt": 15.82,
+    "dy": 15.82,
+    "size": 8.5,
+    "text": "+91 98450 11223"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": 9.07,
+    "size": 8.5,
+    "text": "Shreeji Electronics, Bengaluru"
+   },
+   {
+    "abs_pt": 9.07,
+    "dy": 9.07,
+    "size": 8.5,
+    "text": "SHE/2024/4471"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 8.5,
+    "text": "MR-540 / SN-4471A91B"
+   },
+   {
+    "abs_pt": 8.56,
+    "dy": 8.56,
+    "size": 8.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 6.41,
+    "dy": 6.41,
+    "size": 7.0,
+    "text": "CUSTOMER NAME"
+   },
+   {
+    "abs_pt": 6.41,
+    "dy": 6.41,
+    "size": 7.0,
+    "text": "CONTACT"
+   },
+   {
+    "abs_pt": 5.9,
+    "dy": 5.9,
+    "size": 7.0,
+    "text": "DEALER"
+   },
+   {
+    "abs_pt": 5.9,
+    "dy": 5.9,
+    "size": 7.0,
+    "text": "INVOICE NO."
+   },
+   {
+    "abs_pt": 5.39,
+    "dy": 5.39,
+    "size": 7.0,
+    "text": "MODEL / SERIAL NO."
+   },
+   {
+    "abs_pt": 5.39,
+    "dy": 5.39,
+    "size": 7.0,
+    "text": "DATE OF PURCHASE"
+   }
+  ]
+ },
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

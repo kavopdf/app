@@ -2,17 +2,16 @@
  "name": "10_stamp_as_image",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:27",
- "passed": 39,
+ "at": "2026-12-15T09:19:52",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 27.0,
-  "worst_dy": 59.2,
+  "med_dy": 7.9,
+  "worst_dy": 28.2,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -22,257 +21,257 @@
    {
     "page": 1,
     "runs": 52,
-    "n_out": 42,
+    "n_out": 43,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 59.18,
-    "worst_over_tolerance": 19.89
+    "worst_pt": 28.18,
+    "worst_over_tolerance": 9.47
    }
   ],
-  "n_out": 42,
+  "n_out": 43,
   "out_runs": [
    {
-    "abs_pt": 59.18,
-    "dy": 59.18,
+    "abs_pt": 28.18,
+    "dy": 28.18,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 11.78,
+    "dy": 11.78,
     "size": 8.5,
     "text": "1"
    },
    {
-    "abs_pt": 47.6,
-    "dy": 47.6,
-    "size": 8.5,
-    "text": "6"
-   },
-   {
-    "abs_pt": 47.6,
-    "dy": 47.6,
-    "size": 8.5,
-    "text": "Diesel storage tank 200 litres with stan"
-   },
-   {
-    "abs_pt": 47.6,
-    "dy": 47.6,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 47.6,
-    "dy": 47.6,
-    "size": 8.5,
-    "text": "6,750.00"
-   },
-   {
-    "abs_pt": 47.6,
-    "dy": 47.6,
-    "size": 8.5,
-    "text": "13,500.00"
-   },
-   {
-    "abs_pt": 44.84,
-    "dy": 44.84,
-    "size": 8.0,
-    "text": "Sales Manager"
-   },
-   {
-    "abs_pt": 44.73,
-    "dy": 44.73,
-    "size": 8.5,
-    "text": "For BHARAT AGENCIES"
-   },
-   {
-    "abs_pt": 44.71,
-    "dy": 44.71,
-    "size": 8.5,
-    "text": "Liquidated damages: 0.5% of order value "
-   },
-   {
-    "abs_pt": 44.69,
-    "dy": 44.69,
-    "size": 8.5,
-    "text": "Payment: 40% advance, 50% against profor"
-   },
-   {
-    "abs_pt": 44.66,
-    "dy": 44.66,
-    "size": 8.5,
-    "text": "Delivery: 21 days from the date of this "
-   },
-   {
-    "abs_pt": 44.53,
-    "dy": 44.53,
-    "size": 9.0,
-    "text": "Total order value: Rs. 4,36,900.00  (Rup"
-   },
-   {
-    "abs_pt": 42.15,
-    "dy": 42.15,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 41.18,
-    "dy": 41.18,
-    "size": 8.5,
-    "text": "5"
-   },
-   {
-    "abs_pt": 41.18,
-    "dy": 41.18,
-    "size": 8.5,
-    "text": "Annual maintenance contract, first year"
-   },
-   {
-    "abs_pt": 41.18,
-    "dy": 41.18,
-    "size": 8.5,
-    "text": "9,600.00"
-   },
-   {
-    "abs_pt": 41.18,
-    "dy": 41.18,
-    "size": 8.5,
-    "text": "9,600.00"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 8.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 8.5,
-    "text": "Installation and commissioning charges"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 8.5,
-    "text": "12,000.00"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 8.5,
-    "text": "12,000.00"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 8.5,
-    "text": "3"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 8.5,
-    "text": "Earthing kit with chemical earthing elec"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 8.5,
-    "text": "4"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 8.5,
-    "text": "4,250.00"
-   },
-   {
-    "abs_pt": 29.83,
-    "dy": 29.83,
-    "size": 8.5,
-    "text": "17,000.00"
-   },
-   {
-    "abs_pt": 24.15,
-    "dy": 24.15,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 24.15,
-    "dy": 24.15,
-    "size": 8.5,
-    "text": "Change-over switch 63A, 4-pole, manual"
-   },
-   {
-    "abs_pt": 24.15,
-    "dy": 24.15,
-    "size": 8.5,
-    "text": "8,400.00"
-   },
-   {
-    "abs_pt": 24.15,
-    "dy": 24.15,
-    "size": 8.5,
-    "text": "16,800.00"
-   },
-   {
-    "abs_pt": 19.23,
-    "dy": 19.23,
-    "size": 8.5,
-    "text": "Sl"
-   },
-   {
-    "abs_pt": 19.23,
-    "dy": 19.23,
-    "size": 8.5,
-    "text": "Item description"
-   },
-   {
-    "abs_pt": 19.23,
-    "dy": 19.23,
-    "size": 8.5,
-    "text": "Qty"
-   },
-   {
-    "abs_pt": 19.23,
-    "dy": 19.23,
-    "size": 8.5,
-    "text": "Rate"
-   },
-   {
-    "abs_pt": 19.23,
-    "dy": 19.23,
-    "size": 8.5,
-    "text": "Amount"
-   },
-   {
-    "abs_pt": 18.2,
-    "dy": 18.2,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 18.2,
-    "dy": 18.2,
+    "abs_pt": 11.78,
+    "dy": 11.78,
     "size": 8.5,
     "text": "Diesel Generator 15 kVA, single phase, s"
    },
    {
-    "abs_pt": 18.2,
-    "dy": 18.2,
+    "abs_pt": 11.78,
+    "dy": 11.78,
     "size": 8.5,
     "text": "1,84,000.00"
    },
    {
-    "abs_pt": 18.2,
-    "dy": 18.2,
+    "abs_pt": 11.78,
+    "dy": 11.78,
     "size": 8.5,
     "text": "3,68,000.00"
    },
    {
-    "abs_pt": 17.5,
-    "dy": 17.5,
+    "abs_pt": 11.68,
+    "dy": 11.68,
+    "size": 8.5,
+    "text": "Sl"
+   },
+   {
+    "abs_pt": 11.68,
+    "dy": 11.68,
+    "size": 8.5,
+    "text": "Item description"
+   },
+   {
+    "abs_pt": 11.68,
+    "dy": 11.68,
+    "size": 8.5,
+    "text": "Qty"
+   },
+   {
+    "abs_pt": 11.68,
+    "dy": 11.68,
+    "size": 8.5,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 11.68,
+    "dy": 11.68,
+    "size": 8.5,
+    "text": "Amount"
+   },
+   {
+    "abs_pt": 10.18,
+    "dy": 10.18,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 10.18,
+    "dy": 10.18,
+    "size": 8.5,
+    "text": "Change-over switch 63A, 4-pole, manual"
+   },
+   {
+    "abs_pt": 10.18,
+    "dy": 10.18,
+    "size": 8.5,
+    "text": "8,400.00"
+   },
+   {
+    "abs_pt": 10.18,
+    "dy": 10.18,
+    "size": 8.5,
+    "text": "16,800.00"
+   },
+   {
+    "abs_pt": 9.43,
+    "dy": 9.43,
+    "size": 8.5,
+    "text": "3"
+   },
+   {
+    "abs_pt": 9.43,
+    "dy": 9.43,
+    "size": 8.5,
+    "text": "Earthing kit with chemical earthing elec"
+   },
+   {
+    "abs_pt": 9.43,
+    "dy": 9.43,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 9.43,
+    "dy": 9.43,
+    "size": 8.5,
+    "text": "4,250.00"
+   },
+   {
+    "abs_pt": 9.43,
+    "dy": 9.43,
+    "size": 8.5,
+    "text": "17,000.00"
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": 8.68,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": 8.68,
+    "size": 8.5,
+    "text": "Installation and commissioning charges"
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": 8.68,
     "size": 8.5,
     "text": "1"
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": 8.68,
+    "size": 8.5,
+    "text": "12,000.00"
+   },
+   {
+    "abs_pt": 8.68,
+    "dy": 8.68,
+    "size": 8.5,
+    "text": "12,000.00"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "5"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "Annual maintenance contract, first year"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "1"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "9,600.00"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "9,600.00"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "6"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "Diesel storage tank 200 litres with stan"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "6,750.00"
+   },
+   {
+    "abs_pt": 7.93,
+    "dy": 7.93,
+    "size": 8.5,
+    "text": "13,500.00"
+   },
+   {
+    "abs_pt": 6.29,
+    "dy": 6.29,
+    "size": 8.0,
+    "text": "Sales Manager"
+   },
+   {
+    "abs_pt": 6.22,
+    "dy": -6.22,
+    "size": 8.5,
+    "text": "2"
+   },
+   {
+    "abs_pt": 6.19,
+    "dy": 6.19,
+    "size": 8.5,
+    "text": "For BHARAT AGENCIES"
+   },
+   {
+    "abs_pt": 6.16,
+    "dy": 6.16,
+    "size": 8.5,
+    "text": "Liquidated damages: 0.5% of order value "
+   },
+   {
+    "abs_pt": 6.14,
+    "dy": 6.14,
+    "size": 8.5,
+    "text": "Payment: 40% advance, 50% against profor"
+   },
+   {
+    "abs_pt": 6.12,
+    "dy": 6.12,
+    "size": 8.5,
+    "text": "Delivery: 21 days from the date of this "
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

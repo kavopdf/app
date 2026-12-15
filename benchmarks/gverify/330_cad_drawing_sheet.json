@@ -3,17 +3,17 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-15T05:58:31",
+ "at": "2026-12-15T09:20:04",
  "extra_pages": [
   {
    "page": 2,
-   "words": 17,
-   "chars": 86,
-   "drawings": 12,
+   "words": 14,
+   "chars": 61,
+   "drawings": 11,
    "images": 1
   }
  ],
  "export": "330_cad_drawing_sheet.refused.pdf",
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

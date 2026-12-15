@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render": "/scratch/tmp/lo-one-pzfwd98k/61_two_col_abstract_spanning.pdf",
+  "render": "/scratch/tmp/lo-one-9wszpkzk/61_two_col_abstract_spanning.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -425,5 +425,5 @@
   },
   "document": "61_two_col_abstract_spanning",
   "source_file": "/scratch/work/p2w/corpus/61_two_col_abstract_spanning.pdf",
-  "render_file": "/scratch/tmp/lo-one-pzfwd98k/61_two_col_abstract_spanning.pdf"
+  "render_file": "/scratch/tmp/lo-one-9wszpkzk/61_two_col_abstract_spanning.pdf"
 }

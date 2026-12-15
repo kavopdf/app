@@ -2,16 +2,15 @@
  "name": "320_balance_sheet_statutory",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:58:10",
- "passed": 45,
+ "at": "2026-12-15T09:20:02",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 54.5,
-  "worst_dy": 128.6,
+  "med_dy": 18.3,
+  "worst_dy": 143.0,
   "med_dx": -0.3,
   "bad_pages": [
    0
@@ -24,254 +23,254 @@
     "n_out": 72,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 128.62,
-    "worst_over_tolerance": 49.0
+    "worst_pt": 143.0,
+    "worst_over_tolerance": 54.61
    }
   ],
   "n_out": 72,
   "out_runs": [
    {
-    "abs_pt": 128.62,
-    "dy": 128.62,
+    "abs_pt": 143.0,
+    "dy": -143.0,
     "size": 7.5,
-    "text": "Total"
+    "text": "As per our report of even date attached."
    },
    {
-    "abs_pt": 128.62,
-    "dy": 128.62,
+    "abs_pt": 139.17,
+    "dy": -139.17,
     "size": 7.5,
-    "text": "1,68,20,450"
+    "text": "For R. Iyer & Associates, Chartered Acco"
    },
    {
-    "abs_pt": 122.91,
-    "dy": 122.91,
+    "abs_pt": 139.17,
+    "dy": -139.17,
     "size": 7.5,
-    "text": "Less: discounts and rebates"
+    "text": "For and on behalf of the Board"
    },
    {
-    "abs_pt": 122.91,
-    "dy": 122.91,
-    "size": 7.5,
-    "text": "(1,20,000)"
+    "abs_pt": 133.79,
+    "dy": -133.79,
+    "size": 7.0,
+    "text": "Sd/-  CA R. Iyer, Partner (M.No. 214471)"
    },
    {
-    "abs_pt": 118.97,
-    "dy": 118.97,
+    "abs_pt": 133.79,
+    "dy": -133.79,
+    "size": 7.0,
+    "text": "Sd/-  S. Mehta, Director (DIN 04471182)"
+   },
+   {
+    "abs_pt": 53.26,
+    "dy": 53.26,
     "size": 7.5,
     "text": "30,48,715"
    },
    {
-    "abs_pt": 118.97,
-    "dy": 118.97,
+    "abs_pt": 53.26,
+    "dy": 53.26,
     "size": 7.5,
     "text": "23,39,944"
    },
    {
-    "abs_pt": 117.19,
-    "dy": 117.19,
+    "abs_pt": 33.62,
+    "dy": 33.62,
+    "size": 7.5,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 33.62,
+    "dy": 33.62,
+    "size": 7.5,
+    "text": "1,68,20,450"
+   },
+   {
+    "abs_pt": 33.12,
+    "dy": 33.12,
+    "size": 7.5,
+    "text": "Less: discounts and rebates"
+   },
+   {
+    "abs_pt": 33.12,
+    "dy": 33.12,
+    "size": 7.5,
+    "text": "(1,20,000)"
+   },
+   {
+    "abs_pt": 32.62,
+    "dy": 32.62,
     "size": 7.5,
     "text": "Handling and value added services"
    },
    {
-    "abs_pt": 117.19,
-    "dy": 117.19,
+    "abs_pt": 32.62,
+    "dy": 32.62,
     "size": 7.5,
     "text": "25,40,340"
    },
    {
-    "abs_pt": 111.48,
-    "dy": 111.48,
+    "abs_pt": 32.12,
+    "dy": 32.12,
     "size": 7.5,
     "text": "Warehousing services"
    },
    {
-    "abs_pt": 111.48,
-    "dy": 111.48,
+    "abs_pt": 32.12,
+    "dy": 32.12,
     "size": 7.5,
     "text": "1,42,80,110"
    },
    {
-    "abs_pt": 105.76,
-    "dy": 105.76,
+    "abs_pt": 31.62,
+    "dy": 31.62,
     "size": 7.5,
     "text": "Note 12 - Revenue from operations"
    },
    {
-    "abs_pt": 96.18,
-    "dy": 96.18,
+    "abs_pt": 26.26,
+    "dy": 26.26,
     "size": 7.5,
     "text": "X. Earnings per equity share (Rs.)"
    },
    {
-    "abs_pt": 96.18,
-    "dy": 96.18,
+    "abs_pt": 26.26,
+    "dy": 26.26,
     "size": 7.5,
     "text": "19"
    },
    {
-    "abs_pt": 96.18,
-    "dy": 96.18,
+    "abs_pt": 26.26,
+    "dy": 26.26,
     "size": 7.5,
     "text": "304.87"
    },
    {
-    "abs_pt": 96.18,
-    "dy": 96.18,
+    "abs_pt": 26.26,
+    "dy": 26.26,
     "size": 7.5,
     "text": "233.99"
    },
    {
-    "abs_pt": 93.2,
-    "dy": 93.2,
+    "abs_pt": 25.76,
+    "dy": 25.76,
     "size": 8.0,
     "text": "Notes to accounts (extract)"
    },
    {
-    "abs_pt": 90.97,
-    "dy": 90.97,
+    "abs_pt": 25.26,
+    "dy": 25.26,
     "size": 7.5,
     "text": "IX. Total comprehensive income"
    },
    {
-    "abs_pt": 85.75,
-    "dy": 85.75,
+    "abs_pt": 24.26,
+    "dy": 24.26,
     "size": 7.5,
     "text": "VIII. Other comprehensive income"
    },
    {
-    "abs_pt": 85.75,
-    "dy": 85.75,
+    "abs_pt": 24.26,
+    "dy": 24.26,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 85.75,
-    "dy": 85.75,
+    "abs_pt": 24.26,
+    "dy": 24.26,
     "size": 7.5,
     "text": "-"
    },
    {
-    "abs_pt": 80.54,
-    "dy": 80.54,
+    "abs_pt": 23.26,
+    "dy": 23.26,
     "size": 7.5,
     "text": "VII. Profit for the year"
    },
    {
-    "abs_pt": 75.32,
-    "dy": 75.32,
+    "abs_pt": 22.26,
+    "dy": 22.26,
     "size": 7.5,
     "text": "VI. Tax expense"
    },
    {
-    "abs_pt": 75.32,
-    "dy": 75.32,
+    "abs_pt": 22.26,
+    "dy": 22.26,
     "size": 7.5,
     "text": "18"
    },
    {
-    "abs_pt": 75.32,
-    "dy": 75.32,
+    "abs_pt": 22.26,
+    "dy": 22.26,
     "size": 7.5,
     "text": "10,26,145"
    },
    {
-    "abs_pt": 75.32,
-    "dy": 75.32,
+    "abs_pt": 22.26,
+    "dy": 22.26,
     "size": 7.5,
     "text": "7,88,056"
    },
    {
-    "abs_pt": 70.11,
-    "dy": 70.11,
+    "abs_pt": 21.26,
+    "dy": 21.26,
     "size": 7.5,
     "text": "V. Profit before tax"
    },
    {
-    "abs_pt": 70.11,
-    "dy": 70.11,
+    "abs_pt": 21.26,
+    "dy": 21.26,
     "size": 7.5,
     "text": "40,74,860"
    },
    {
-    "abs_pt": 70.11,
-    "dy": 70.11,
+    "abs_pt": 21.26,
+    "dy": 21.26,
     "size": 7.5,
     "text": "31,28,000"
    },
    {
-    "abs_pt": 64.89,
-    "dy": 64.89,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 7.5,
     "text": "   Total expenses"
    },
    {
-    "abs_pt": 64.89,
-    "dy": 64.89,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 7.5,
     "text": "1,31,57,890"
    },
    {
-    "abs_pt": 64.89,
-    "dy": 64.89,
+    "abs_pt": 20.26,
+    "dy": 20.26,
     "size": 7.5,
     "text": "1,15,41,010"
    },
    {
-    "abs_pt": 59.68,
-    "dy": 59.68,
+    "abs_pt": 19.26,
+    "dy": 19.26,
     "size": 7.5,
     "text": "   Other expenses"
    },
    {
-    "abs_pt": 59.68,
-    "dy": 59.68,
+    "abs_pt": 19.26,
+    "dy": 19.26,
     "size": 7.5,
     "text": "17"
    },
    {
-    "abs_pt": 59.68,
-    "dy": 59.68,
+    "abs_pt": 19.26,
+    "dy": 19.26,
     "size": 7.5,
     "text": "9,21,560"
    },
    {
-    "abs_pt": 59.68,
-    "dy": 59.68,
+    "abs_pt": 19.26,
+    "dy": 19.26,
     "size": 7.5,
     "text": "9,52,200"
-   },
-   {
-    "abs_pt": 54.46,
-    "dy": 54.46,
-    "size": 7.5,
-    "text": "   Depreciation and amortisation"
-   },
-   {
-    "abs_pt": 54.46,
-    "dy": 54.46,
-    "size": 7.5,
-    "text": "16"
-   },
-   {
-    "abs_pt": 54.46,
-    "dy": 54.46,
-    "size": 7.5,
-    "text": "6,84,110"
-   },
-   {
-    "abs_pt": 54.46,
-    "dy": 54.46,
-    "size": 7.5,
-    "text": "5,92,300"
-   },
-   {
-    "abs_pt": 52.54,
-    "dy": 52.54,
-    "size": 7.5,
-    "text": "30,48,715"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

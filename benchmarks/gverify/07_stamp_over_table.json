@@ -2,7 +2,7 @@
  "name": "07_stamp_over_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:16",
+ "at": "2026-12-15T09:19:50",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -15,8 +15,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 17.1,
-  "worst_dy": 227.5,
+  "med_dy": 9.9,
+  "worst_dy": 240.3,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -26,257 +26,257 @@
    {
     "page": 1,
     "runs": 77,
-    "n_out": 69,
+    "n_out": 70,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 227.46,
-    "worst_over_tolerance": 81.24
+    "worst_pt": 240.31,
+    "worst_over_tolerance": 85.83
    }
   ],
-  "n_out": 69,
+  "n_out": 70,
   "out_runs": [
    {
-    "abs_pt": 227.46,
-    "dy": -227.46,
+    "abs_pt": 240.31,
+    "dy": -240.31,
     "size": 8.0,
     "text": "Page 1"
    },
    {
-    "abs_pt": 102.96,
-    "dy": 102.96,
+    "abs_pt": 90.11,
+    "dy": 90.11,
     "size": 9.5,
     "text": "3,14,854.40"
    },
    {
-    "abs_pt": 102.77,
-    "dy": 102.77,
+    "abs_pt": 89.92,
+    "dy": 89.92,
     "size": 8.5,
     "text": "16,867.20"
    },
    {
-    "abs_pt": 91.3,
-    "dy": 91.3,
+    "abs_pt": 78.45,
+    "dy": 78.45,
     "size": 9.0,
     "text": "Grand Total"
    },
    {
-    "abs_pt": 76.43,
-    "dy": 76.43,
+    "abs_pt": 63.58,
+    "dy": 63.58,
     "size": 8.0,
     "text": "Partner"
    },
    {
-    "abs_pt": 65.62,
-    "dy": 65.62,
+    "abs_pt": 52.77,
+    "dy": 52.77,
     "size": 8.5,
     "text": "SGST @ 6%"
    },
    {
-    "abs_pt": 49.89,
-    "dy": 49.89,
+    "abs_pt": 37.04,
+    "dy": 37.04,
     "size": 8.5,
     "text": "16,867.20"
    },
    {
-    "abs_pt": 38.74,
-    "dy": 38.74,
-    "size": 8.5,
-    "text": "CGST @ 6%"
-   },
-   {
-    "abs_pt": 36.01,
-    "dy": 36.01,
-    "size": 8.5,
-    "text": "2,81,120.00"
-   },
-   {
-    "abs_pt": 33.62,
-    "dy": 33.62,
+    "abs_pt": 27.19,
+    "dy": 27.19,
     "size": 8.5,
     "text": "28,400"
    },
    {
-    "abs_pt": 25.29,
-    "dy": 25.29,
+    "abs_pt": 25.89,
+    "dy": 25.89,
+    "size": 8.5,
+    "text": "CGST @ 6%"
+   },
+   {
+    "abs_pt": 23.16,
+    "dy": 23.16,
+    "size": 8.5,
+    "text": "2,81,120.00"
+   },
+   {
+    "abs_pt": 20.76,
+    "dy": -20.76,
+    "size": 8.0,
+    "text": "Kaveri Textiles  \u2022  Invoice KT/JW/2025/2"
+   },
+   {
+    "abs_pt": 12.44,
+    "dy": 12.44,
     "size": 8.5,
     "text": "Total job work charges"
    },
    {
-    "abs_pt": 22.62,
-    "dy": 22.62,
-    "size": 8.0,
-    "text": "E. & O.E.  Job work charges are exclusiv"
-   },
-   {
-    "abs_pt": 22.61,
-    "dy": 22.61,
-    "size": 8.0,
-    "text": "Delivery: Ex-factory, Sarcarsamakulam.  "
-   },
-   {
-    "abs_pt": 22.53,
-    "dy": 22.53,
-    "size": 8.5,
-    "text": "For KAVERI TEXTILES"
-   },
-   {
-    "abs_pt": 20.82,
-    "dy": 20.82,
-    "size": 8.5,
-    "text": "8"
-   },
-   {
-    "abs_pt": 20.82,
-    "dy": 20.82,
-    "size": 8.5,
-    "text": "KT-4424"
-   },
-   {
-    "abs_pt": 20.82,
-    "dy": 20.82,
-    "size": 8.5,
-    "text": "Godown handling and loading charges"
-   },
-   {
-    "abs_pt": 20.82,
-    "dy": 20.82,
+    "abs_pt": 12.19,
+    "dy": 12.19,
     "size": 8.5,
     "text": "1"
    },
    {
-    "abs_pt": 20.82,
-    "dy": 20.82,
-    "size": 8.5,
-    "text": "4,800.00"
-   },
-   {
-    "abs_pt": 20.82,
-    "dy": 20.82,
-    "size": 8.5,
-    "text": "4,800.00"
-   },
-   {
-    "abs_pt": 19.64,
-    "dy": 19.64,
-    "size": 8.5,
-    "text": "Sl"
-   },
-   {
-    "abs_pt": 19.64,
-    "dy": 19.64,
-    "size": 8.5,
-    "text": "Lot No."
-   },
-   {
-    "abs_pt": 19.64,
-    "dy": 19.64,
-    "size": 8.5,
-    "text": "Description of Process"
-   },
-   {
-    "abs_pt": 19.64,
-    "dy": 19.64,
-    "size": 8.5,
-    "text": "Qty (m)"
-   },
-   {
-    "abs_pt": 19.64,
-    "dy": 19.64,
-    "size": 8.5,
-    "text": "Rate"
-   },
-   {
-    "abs_pt": 19.64,
-    "dy": 19.64,
-    "size": 8.5,
-    "text": "Amount"
-   },
-   {
-    "abs_pt": 18.62,
-    "dy": 18.62,
-    "size": 8.5,
-    "text": "1"
-   },
-   {
-    "abs_pt": 18.62,
-    "dy": 18.62,
+    "abs_pt": 12.19,
+    "dy": 12.19,
     "size": 8.5,
     "text": "KT-4417"
    },
    {
-    "abs_pt": 18.62,
-    "dy": 18.62,
+    "abs_pt": 12.19,
+    "dy": 12.19,
     "size": 8.5,
     "text": "Grey fabric \u2014 desizing and scouring"
    },
    {
-    "abs_pt": 18.62,
-    "dy": 18.62,
+    "abs_pt": 12.19,
+    "dy": 12.19,
     "size": 8.5,
     "text": "12,400"
    },
    {
-    "abs_pt": 18.62,
-    "dy": 18.62,
+    "abs_pt": 12.19,
+    "dy": 12.19,
     "size": 8.5,
     "text": "2.40"
    },
    {
-    "abs_pt": 18.62,
-    "dy": 18.62,
+    "abs_pt": 12.19,
+    "dy": 12.19,
     "size": 8.5,
     "text": "29,760.00"
    },
    {
-    "abs_pt": 17.87,
-    "dy": 17.87,
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 8.5,
+    "text": "Sl"
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 8.5,
+    "text": "Lot No."
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 8.5,
+    "text": "Description of Process"
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 8.5,
+    "text": "Qty (m)"
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 8.5,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 8.5,
+    "text": "Amount"
+   },
+   {
+    "abs_pt": 11.44,
+    "dy": 11.44,
     "size": 8.5,
     "text": "2"
    },
    {
-    "abs_pt": 17.87,
-    "dy": 17.87,
+    "abs_pt": 11.44,
+    "dy": 11.44,
     "size": 8.5,
     "text": "KT-4418"
    },
    {
-    "abs_pt": 17.87,
-    "dy": 17.87,
+    "abs_pt": 11.44,
+    "dy": 11.44,
     "size": 8.5,
     "text": "Reactive dyeing \u2014 navy blue shade 19-402"
    },
    {
-    "abs_pt": 17.87,
-    "dy": 17.87,
+    "abs_pt": 11.44,
+    "dy": 11.44,
     "size": 8.5,
     "text": "9,800"
    },
    {
-    "abs_pt": 17.87,
-    "dy": 17.87,
+    "abs_pt": 11.44,
+    "dy": 11.44,
     "size": 8.5,
     "text": "8.60"
    },
    {
-    "abs_pt": 17.87,
-    "dy": 17.87,
+    "abs_pt": 11.44,
+    "dy": 11.44,
     "size": 8.5,
     "text": "84,280.00"
    },
    {
-    "abs_pt": 17.12,
-    "dy": 17.12,
+    "abs_pt": 10.69,
+    "dy": 10.69,
     "size": 8.5,
     "text": "3"
    },
    {
-    "abs_pt": 17.12,
-    "dy": 17.12,
+    "abs_pt": 10.69,
+    "dy": 10.69,
     "size": 8.5,
     "text": "KT-4419"
+   },
+   {
+    "abs_pt": 10.69,
+    "dy": 10.69,
+    "size": 8.5,
+    "text": "Reactive dyeing \u2014 ecru shade 11-0105"
+   },
+   {
+    "abs_pt": 10.69,
+    "dy": 10.69,
+    "size": 8.5,
+    "text": "6,200"
+   },
+   {
+    "abs_pt": 10.69,
+    "dy": 10.69,
+    "size": 8.5,
+    "text": "8.20"
+   },
+   {
+    "abs_pt": 10.69,
+    "dy": 10.69,
+    "size": 8.5,
+    "text": "50,840.00"
+   },
+   {
+    "abs_pt": 9.94,
+    "dy": 9.94,
+    "size": 8.5,
+    "text": "4"
+   },
+   {
+    "abs_pt": 9.94,
+    "dy": 9.94,
+    "size": 8.5,
+    "text": "KT-4420"
+   },
+   {
+    "abs_pt": 9.94,
+    "dy": 9.94,
+    "size": 8.5,
+    "text": "Stentering and finishing \u2014 63 inch width"
+   },
+   {
+    "abs_pt": 9.94,
+    "dy": 9.94,
+    "size": 8.5,
+    "text": "1.85"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

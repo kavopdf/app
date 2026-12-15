@@ -2,14 +2,14 @@
  "name": "purchase-order",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:08:50",
+ "at": "2026-12-15T09:20:55",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 32.2,
+  "med_dy": 32.0,
   "worst_dy": 164.2,
   "med_dx": 0.4,
   "bad_pages": [
@@ -54,94 +54,22 @@
     "text": "18"
    },
    {
-    "abs_pt": 53.35,
-    "dy": 53.35,
-    "size": 7.0,
-    "text": "450"
-   },
-   {
-    "abs_pt": 48.23,
-    "dy": -48.23,
+    "abs_pt": 55.57,
+    "dy": -55.57,
     "size": 6.4,
     "text": "Purchase order KHP/PO/26-27/0441  \u00b7  Kas"
    },
    {
-    "abs_pt": 48.23,
-    "dy": -48.23,
+    "abs_pt": 55.57,
+    "dy": -55.57,
     "size": 6.4,
     "text": "Page 1 of 1"
    },
    {
-    "abs_pt": 43.74,
-    "dy": 43.74,
-    "size": 7.2,
-    "text": "Amount in words: Rupees Four Lakh Eighty"
-   },
-   {
-    "abs_pt": 42.83,
-    "dy": 42.83,
-    "size": 6.8,
-    "text": "Terms and conditions"
-   },
-   {
-    "abs_pt": 42.5,
-    "dy": 42.5,
-    "size": 6.8,
-    "text": "1.  Goods must conform to the specificat"
-   },
-   {
-    "abs_pt": 42.18,
-    "dy": 42.18,
-    "size": 6.8,
-    "text": "2.  Each consignment must carry a test c"
-   },
-   {
-    "abs_pt": 41.85,
-    "dy": 41.85,
-    "size": 6.8,
-    "text": "3.  Rejected material will be returned a"
-   },
-   {
-    "abs_pt": 41.53,
-    "dy": 41.53,
-    "size": 6.8,
-    "text": "4.  Delay beyond the delivery date attra"
-   },
-   {
-    "abs_pt": 41.2,
-    "dy": 41.2,
-    "size": 6.8,
-    "text": "5.  Invoice must quote this purchase ord"
-   },
-   {
-    "abs_pt": 41.12,
-    "dy": 41.12,
+    "abs_pt": 53.35,
+    "dy": 53.35,
     "size": 7.0,
-    "text": "For Kastura Home Products Pvt. Ltd."
-   },
-   {
-    "abs_pt": 40.87,
-    "dy": 40.87,
-    "size": 7.2,
-    "text": "M. Sathe"
-   },
-   {
-    "abs_pt": 40.65,
-    "dy": 40.65,
-    "size": 6.8,
-    "text": "Purchase manager"
-   },
-   {
-    "abs_pt": 39.25,
-    "dy": 39.25,
-    "size": 7.0,
-    "text": "Grand total"
-   },
-   {
-    "abs_pt": 39.25,
-    "dy": 39.25,
-    "size": 7.0,
-    "text": "4,80,236.40"
+    "text": "450"
    },
    {
     "abs_pt": 36.7,
@@ -156,6 +84,12 @@
     "text": "73,256.40"
    },
    {
+    "abs_pt": 36.4,
+    "dy": 36.4,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Four Lakh Eighty"
+   },
+   {
     "abs_pt": 36.2,
     "dy": 36.2,
     "size": 7.0,
@@ -166,6 +100,12 @@
     "dy": 36.2,
     "size": 7.0,
     "text": "4,06,980.00"
+   },
+   {
+    "abs_pt": 35.49,
+    "dy": 35.49,
+    "size": 6.8,
+    "text": "Terms and conditions"
    },
    {
     "abs_pt": 35.45,
@@ -204,6 +144,12 @@
     "text": "74,400.00"
    },
    {
+    "abs_pt": 35.16,
+    "dy": 35.16,
+    "size": 6.8,
+    "text": "1.  Goods must conform to the specificat"
+   },
+   {
     "abs_pt": 34.95,
     "dy": 34.95,
     "size": 7.0,
@@ -232,6 +178,18 @@
     "dy": 34.95,
     "size": 7.0,
     "text": "41,400.00"
+   },
+   {
+    "abs_pt": 34.83,
+    "dy": 34.83,
+    "size": 6.8,
+    "text": "2.  Each consignment must carry a test c"
+   },
+   {
+    "abs_pt": 34.51,
+    "dy": 34.51,
+    "size": 6.8,
+    "text": "3.  Rejected material will be returned a"
    },
    {
     "abs_pt": 34.2,
@@ -264,13 +222,55 @@
     "text": "33,300.00"
    },
    {
+    "abs_pt": 34.18,
+    "dy": 34.18,
+    "size": 6.8,
+    "text": "4.  Delay beyond the delivery date attra"
+   },
+   {
+    "abs_pt": 33.86,
+    "dy": 33.86,
+    "size": 6.8,
+    "text": "5.  Invoice must quote this purchase ord"
+   },
+   {
+    "abs_pt": 33.78,
+    "dy": 33.78,
+    "size": 7.0,
+    "text": "For Kastura Home Products Pvt. Ltd."
+   },
+   {
+    "abs_pt": 33.53,
+    "dy": 33.53,
+    "size": 7.2,
+    "text": "M. Sathe"
+   },
+   {
     "abs_pt": 33.45,
     "dy": 33.45,
     "size": 7.0,
     "text": "5"
+   },
+   {
+    "abs_pt": 33.45,
+    "dy": 33.45,
+    "size": 7.0,
+    "text": "KAS-EL-0301"
+   },
+   {
+    "abs_pt": 33.45,
+    "dy": 33.45,
+    "size": 7.0,
+    "text": "Terminal block, 6 sq mm, 12 way"
+   },
+   {
+    "abs_pt": 33.45,
+    "dy": 33.45,
+    "size": 7.0,
+    "text": "300"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

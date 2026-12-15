@@ -2,22 +2,21 @@
  "name": "13_stamp_non_english",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:34",
- "passed": 34,
+ "at": "2026-12-15T09:19:53",
+ "passed": 35,
  "total": 42,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
   "17_matched_runs",
   "18_displacement",
-  "23_line_pitch",
   "35_rotation",
   "45_char_accuracy",
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 33.4,
-  "worst_dy": 55.5,
+  "med_dy": 24.4,
+  "worst_dy": 27.5,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -30,89 +29,23 @@
     "n_out": 15,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 55.46,
-    "worst_over_tolerance": 16.68
+    "worst_pt": 27.47,
+    "worst_over_tolerance": 8.26
    }
   ],
   "n_out": 15,
   "out_runs": [
    {
-    "abs_pt": 55.46,
-    "dy": 55.46,
-    "size": 9.5,
-    "text": "Fee paid"
-   },
-   {
-    "abs_pt": 55.46,
-    "dy": 55.46,
-    "size": 9.5,
-    "text": "Rs. 3,600.00 vide receipt KTB/RCP/8891"
-   },
-   {
-    "abs_pt": 51.87,
-    "dy": 51.87,
-    "size": 9.0,
-    "text": "Chief Translator"
-   },
-   {
-    "abs_pt": 51.71,
-    "dy": 51.71,
-    "size": 10.0,
-    "text": "Certified copy issued under the seal of "
-   },
-   {
-    "abs_pt": 51.7,
-    "dy": 51.7,
-    "size": 10.0,
-    "text": "For KARNATAKA TRANSLATION BUREAU"
-   },
-   {
-    "abs_pt": 48.09,
-    "dy": 48.09,
+    "abs_pt": 27.47,
+    "dy": 27.47,
     "size": 9.5,
     "text": "Purpose"
    },
    {
-    "abs_pt": 48.09,
-    "dy": 48.09,
+    "abs_pt": 27.47,
+    "dy": 27.47,
     "size": 9.5,
     "text": "Submission before the Sub-Registrar, Kun"
-   },
-   {
-    "abs_pt": 46.67,
-    "dy": 46.67,
-    "size": 9.5,
-    "text": "Number of pages"
-   },
-   {
-    "abs_pt": 46.67,
-    "dy": 46.67,
-    "size": 9.5,
-    "text": "12 (twelve)"
-   },
-   {
-    "abs_pt": 40.04,
-    "dy": 40.04,
-    "size": 9.5,
-    "text": "Translated language"
-   },
-   {
-    "abs_pt": 40.04,
-    "dy": 40.04,
-    "size": 9.5,
-    "text": "Hindi"
-   },
-   {
-    "abs_pt": 33.42,
-    "dy": 33.42,
-    "size": 9.5,
-    "text": "Original language"
-   },
-   {
-    "abs_pt": 33.42,
-    "dy": 33.42,
-    "size": 9.5,
-    "text": "Kannada"
    },
    {
     "abs_pt": 26.79,
@@ -125,9 +58,75 @@
     "dy": 26.79,
     "size": 9.5,
     "text": "Sale deed bearing document No. KUN/4471/"
+   },
+   {
+    "abs_pt": 26.39,
+    "dy": 26.39,
+    "size": 9.5,
+    "text": "Fee paid"
+   },
+   {
+    "abs_pt": 26.39,
+    "dy": 26.39,
+    "size": 9.5,
+    "text": "Rs. 3,600.00 vide receipt KTB/RCP/8891"
+   },
+   {
+    "abs_pt": 24.97,
+    "dy": 24.97,
+    "size": 9.5,
+    "text": "Original language"
+   },
+   {
+    "abs_pt": 24.97,
+    "dy": 24.97,
+    "size": 9.5,
+    "text": "Kannada"
+   },
+   {
+    "abs_pt": 24.72,
+    "dy": 24.72,
+    "size": 9.5,
+    "text": "Translated language"
+   },
+   {
+    "abs_pt": 24.72,
+    "dy": 24.72,
+    "size": 9.5,
+    "text": "Hindi"
+   },
+   {
+    "abs_pt": 24.47,
+    "dy": 24.47,
+    "size": 9.5,
+    "text": "Number of pages"
+   },
+   {
+    "abs_pt": 24.47,
+    "dy": 24.47,
+    "size": 9.5,
+    "text": "12 (twelve)"
+   },
+   {
+    "abs_pt": 24.37,
+    "dy": 24.37,
+    "size": 9.0,
+    "text": "Chief Translator"
+   },
+   {
+    "abs_pt": 24.21,
+    "dy": 24.21,
+    "size": 10.0,
+    "text": "Certified copy issued under the seal of "
+   },
+   {
+    "abs_pt": 24.21,
+    "dy": 24.21,
+    "size": 10.0,
+    "text": "For KARNATAKA TRANSLATION BUREAU"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

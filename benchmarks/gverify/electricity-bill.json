@@ -2,15 +2,15 @@
  "name": "electricity-bill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:05:52",
+ "at": "2026-12-15T09:20:42",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 28.1,
-  "worst_dy": 83.2,
+  "med_dy": 18.1,
+  "worst_dy": 71.7,
   "med_dx": -0.0,
   "bad_pages": [
    0
@@ -20,257 +20,257 @@
    {
     "page": 1,
     "runs": 125,
-    "n_out": 122,
+    "n_out": 120,
     "budget": 7,
     "every_run_out": false,
-    "worst_pt": 83.25,
-    "worst_over_tolerance": 33.04
+    "worst_pt": 71.7,
+    "worst_over_tolerance": 28.45
    }
   ],
-  "n_out": 122,
+  "n_out": 120,
   "out_runs": [
    {
-    "abs_pt": 83.25,
-    "dy": 83.25,
-    "size": 7.2,
-    "text": "31"
-   },
-   {
-    "abs_pt": 75.29,
-    "dy": 75.29,
+    "abs_pt": 71.7,
+    "dy": 71.7,
     "size": 7.2,
     "text": "\u2014"
    },
    {
-    "abs_pt": 64.36,
-    "dy": 64.36,
+    "abs_pt": 54.86,
+    "dy": 54.86,
     "size": 7.2,
     "text": "2"
    },
    {
-    "abs_pt": 55.14,
-    "dy": 55.14,
+    "abs_pt": 51.55,
+    "dy": 51.55,
     "size": 7.2,
     "text": "454 units"
    },
    {
-    "abs_pt": 39.99,
-    "dy": 39.99,
+    "abs_pt": 36.4,
+    "dy": 36.4,
     "size": 7.2,
     "text": "12"
    },
    {
-    "abs_pt": 39.99,
-    "dy": 39.99,
+    "abs_pt": 36.4,
+    "dy": 36.4,
     "size": 7.2,
     "text": "Net amount payable"
    },
    {
-    "abs_pt": 39.99,
-    "dy": 39.99,
+    "abs_pt": 36.4,
+    "dy": 36.4,
     "size": 7.2,
     "text": "5,313.25"
    },
    {
-    "abs_pt": 39.24,
-    "dy": 39.24,
+    "abs_pt": 35.96,
+    "dy": 35.96,
     "size": 7.2,
-    "text": "11"
+    "text": "31"
    },
    {
-    "abs_pt": 39.24,
-    "dy": 39.24,
-    "size": 7.2,
-    "text": "Add: arrears from previous bill"
-   },
-   {
-    "abs_pt": 39.24,
-    "dy": 39.24,
-    "size": 7.2,
-    "text": "0.00"
-   },
-   {
-    "abs_pt": 38.49,
-    "dy": 38.49,
+    "abs_pt": 34.9,
+    "dy": 34.9,
     "size": 7.2,
     "text": "10"
    },
    {
-    "abs_pt": 38.49,
-    "dy": 38.49,
+    "abs_pt": 34.9,
+    "dy": 34.9,
     "size": 7.2,
     "text": "Less: prompt payment rebate"
    },
    {
-    "abs_pt": 38.49,
-    "dy": 38.49,
+    "abs_pt": 34.9,
+    "dy": 34.9,
     "size": 7.2,
     "text": "1% if paid by due date"
    },
    {
-    "abs_pt": 38.49,
-    "dy": 38.49,
+    "abs_pt": 34.9,
+    "dy": 34.9,
     "size": 7.2,
     "text": "(53.67)"
    },
    {
-    "abs_pt": 37.99,
-    "dy": 37.99,
+    "abs_pt": 34.4,
+    "dy": 34.4,
     "size": 7.2,
     "text": "9"
    },
    {
-    "abs_pt": 37.99,
-    "dy": 37.99,
+    "abs_pt": 34.4,
+    "dy": 34.4,
     "size": 7.2,
     "text": "Sub-total"
    },
    {
-    "abs_pt": 37.99,
-    "dy": 37.99,
+    "abs_pt": 34.4,
+    "dy": 34.4,
     "size": 7.2,
     "text": "5,366.92"
    },
    {
-    "abs_pt": 37.24,
-    "dy": 37.24,
-    "size": 7.2,
-    "text": "8"
-   },
-   {
-    "abs_pt": 37.24,
-    "dy": 37.24,
-    "size": 7.2,
-    "text": "Tax on sale of electricity"
-   },
-   {
-    "abs_pt": 37.24,
-    "dy": 37.24,
-    "size": 7.2,
-    "text": "5%"
-   },
-   {
-    "abs_pt": 37.24,
-    "dy": 37.24,
-    "size": 7.2,
-    "text": "211.26"
-   },
-   {
-    "abs_pt": 36.74,
-    "dy": 36.74,
+    "abs_pt": 33.15,
+    "dy": 33.15,
     "size": 7.2,
     "text": "7"
    },
    {
-    "abs_pt": 36.74,
-    "dy": 36.74,
+    "abs_pt": 33.15,
+    "dy": 33.15,
     "size": 7.2,
     "text": "Wheeling charges"
    },
    {
-    "abs_pt": 36.74,
-    "dy": 36.74,
+    "abs_pt": 33.15,
+    "dy": 33.15,
     "size": 7.2,
     "text": "0.94"
    },
    {
-    "abs_pt": 36.74,
-    "dy": 36.74,
+    "abs_pt": 33.15,
+    "dy": 33.15,
     "size": 7.2,
     "text": "426.76"
    },
    {
-    "abs_pt": 35.99,
-    "dy": 35.99,
-    "size": 7.2,
-    "text": "6"
-   },
-   {
-    "abs_pt": 35.99,
-    "dy": 35.99,
-    "size": 7.2,
-    "text": "Fuel adjustment charge"
-   },
-   {
-    "abs_pt": 35.99,
-    "dy": 35.99,
-    "size": 7.2,
-    "text": "0.42"
-   },
-   {
-    "abs_pt": 35.99,
-    "dy": 35.99,
-    "size": 7.2,
-    "text": "190.68"
-   },
-   {
-    "abs_pt": 35.24,
-    "dy": 35.24,
+    "abs_pt": 31.65,
+    "dy": 31.65,
     "size": 7.2,
     "text": "5"
    },
    {
-    "abs_pt": 35.24,
-    "dy": 35.24,
+    "abs_pt": 31.65,
+    "dy": 31.65,
     "size": 7.2,
     "text": "Electricity duty"
    },
    {
-    "abs_pt": 35.24,
-    "dy": 35.24,
+    "abs_pt": 31.65,
+    "dy": 31.65,
     "size": 7.2,
     "text": "On energy charges"
    },
    {
-    "abs_pt": 35.24,
-    "dy": 35.24,
+    "abs_pt": 31.65,
+    "dy": 31.65,
     "size": 7.2,
     "text": "9.30%"
    },
    {
-    "abs_pt": 35.24,
-    "dy": 35.24,
+    "abs_pt": 31.65,
+    "dy": 31.65,
     "size": 7.2,
     "text": "331.02"
    },
    {
-    "abs_pt": 34.74,
-    "dy": 34.74,
+    "abs_pt": 31.15,
+    "dy": 31.15,
     "size": 7.2,
     "text": "4"
    },
    {
-    "abs_pt": 34.74,
-    "dy": 34.74,
+    "abs_pt": 31.15,
+    "dy": 31.15,
     "size": 7.2,
     "text": "Fixed charges"
    },
    {
-    "abs_pt": 34.74,
-    "dy": 34.74,
+    "abs_pt": 31.15,
+    "dy": 31.15,
     "size": 7.2,
     "text": "5 kW"
    },
    {
-    "abs_pt": 34.74,
-    "dy": 34.74,
+    "abs_pt": 31.15,
+    "dy": 31.15,
     "size": 7.2,
     "text": "130.00"
    },
    {
-    "abs_pt": 34.74,
-    "dy": 34.74,
+    "abs_pt": 31.15,
+    "dy": 31.15,
     "size": 7.2,
     "text": "650.00"
    },
    {
-    "abs_pt": 33.99,
-    "dy": 33.99,
+    "abs_pt": 29.9,
+    "dy": 29.9,
     "size": 7.2,
-    "text": "3"
+    "text": "2"
+   },
+   {
+    "abs_pt": 29.9,
+    "dy": 29.9,
+    "size": 7.2,
+    "text": "Energy charges, slab 2 (101-300 units)"
+   },
+   {
+    "abs_pt": 29.9,
+    "dy": 29.9,
+    "size": 7.2,
+    "text": "200 units"
+   },
+   {
+    "abs_pt": 29.9,
+    "dy": 29.9,
+    "size": 7.2,
+    "text": "7.15"
+   },
+   {
+    "abs_pt": 29.9,
+    "dy": 29.9,
+    "size": 7.2,
+    "text": "1,430.00"
+   },
+   {
+    "abs_pt": 29.25,
+    "dy": 29.25,
+    "size": 7.2,
+    "text": "11"
+   },
+   {
+    "abs_pt": 29.25,
+    "dy": 29.25,
+    "size": 7.2,
+    "text": "Add: arrears from previous bill"
+   },
+   {
+    "abs_pt": 29.25,
+    "dy": 29.25,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 29.1,
+    "dy": 29.1,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Five Thousand Th"
+   },
+   {
+    "abs_pt": 28.88,
+    "dy": 28.88,
+    "size": 6.8,
+    "text": "Pay online at mahadiscom.in or through a"
+   },
+   {
+    "abs_pt": 28.75,
+    "dy": 28.75,
+    "size": 6.6,
+    "text": "If unpaid after the due date, a delayed "
+   },
+   {
+    "abs_pt": 28.4,
+    "dy": 28.4,
+    "size": 7.2,
+    "text": "Sl."
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

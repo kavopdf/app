@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render": "/scratch/tmp/lo-one-f8prw474/itr-computation-with-slab-table.pdf",
+  "render": "/scratch/tmp/lo-one-7_ofjgqe/itr-computation-with-slab-table.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "32_stroke_lines",
     "63_table_rows"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -89,14 +89,14 @@
             "text": "\u2014"
           },
           {
-            "abs_pt": 35.85,
-            "dy": -35.85,
+            "abs_pt": 37.55,
+            "dy": -37.55,
             "size": 7.4,
             "text": "Balance tax payable / (refundable)"
           },
           {
-            "abs_pt": 35.85,
-            "dy": -35.85,
+            "abs_pt": 37.55,
+            "dy": -37.55,
             "size": 7.4,
             "text": "13,427.20"
           },
@@ -239,6 +239,18 @@
             "text": "1,50,000.00"
           },
           {
+            "abs_pt": 30.05,
+            "dy": -30.05,
+            "size": 7.4,
+            "text": "Less: tax deducted at source by employer"
+          },
+          {
+            "abs_pt": 30.05,
+            "dy": -30.05,
+            "size": 7.4,
+            "text": "3,60,000.00"
+          },
+          {
             "abs_pt": 29.95,
             "dy": -29.95,
             "size": 7.2,
@@ -291,18 +303,6 @@
             "dy": -28.55,
             "size": 7.2,
             "text": "18,400.00"
-          },
-          {
-            "abs_pt": 28.35,
-            "dy": -28.35,
-            "size": 7.4,
-            "text": "Less: tax deducted at source by employer"
-          },
-          {
-            "abs_pt": 28.35,
-            "dy": -28.35,
-            "size": 7.4,
-            "text": "3,60,000.00"
           },
           {
             "abs_pt": 28.15,
@@ -536,5 +536,5 @@
   },
   "document": "itr-computation-with-slab-table",
   "source_file": "/scratch/work/p2w/corpus/itr-computation-with-slab-table.pdf",
-  "render_file": "/scratch/tmp/lo-one-f8prw474/itr-computation-with-slab-table.pdf"
+  "render_file": "/scratch/tmp/lo-one-7_ofjgqe/itr-computation-with-slab-table.pdf"
 }

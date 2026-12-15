@@ -2,7 +2,7 @@
  "name": "table-inside-two-column-page",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:09:31",
+ "at": "2026-12-15T09:20:58",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,8 +10,8 @@
   "23_line_pitch"
  ],
  "displacement": {
-  "med_dy": 7.9,
-  "worst_dy": 34.9,
+  "med_dy": 6.3,
+  "worst_dy": 15.8,
   "med_dx": -0.5,
   "bad_pages": [
    0
@@ -21,188 +21,38 @@
    {
     "page": 1,
     "runs": 64,
-    "n_out": 48,
+    "n_out": 49,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 34.89,
-    "worst_over_tolerance": 13.85
+    "worst_pt": 15.76,
+    "worst_over_tolerance": 6.62
    }
   ],
-  "n_out": 48,
+  "n_out": 49,
   "out_runs": [
    {
-    "abs_pt": 34.89,
-    "dy": 34.89,
-    "size": 7.2,
-    "text": "0.10"
-   },
-   {
-    "abs_pt": 18.4,
-    "dy": 18.4,
+    "abs_pt": 15.76,
+    "dy": 15.76,
     "size": 6.8,
     "text": "Weights sum to 1.00. Baseline is the bui"
    },
    {
-    "abs_pt": 16.49,
-    "dy": 16.49,
-    "size": 7.2,
-    "text": "Merged cell recall"
-   },
-   {
-    "abs_pt": 16.49,
-    "dy": 16.49,
-    "size": 7.2,
-    "text": "61.8"
-   },
-   {
-    "abs_pt": 16.49,
-    "dy": 16.49,
-    "size": 7.2,
-    "text": "72.4"
-   },
-   {
-    "abs_pt": 16.24,
-    "dy": 16.24,
+    "abs_pt": 13.6,
+    "dy": 13.6,
     "size": 8.9,
     "text": "We therefore model the page as a sequenc"
    },
    {
-    "abs_pt": 15.74,
-    "dy": 15.74,
-    "size": 7.2,
-    "text": "Header detection"
-   },
-   {
-    "abs_pt": 15.74,
-    "dy": 15.74,
-    "size": 7.2,
-    "text": "94.0"
-   },
-   {
-    "abs_pt": 15.74,
-    "dy": 15.74,
-    "size": 7.2,
-    "text": "95.5"
-   },
-   {
-    "abs_pt": 15.45,
-    "dy": 15.45,
-    "size": 7.2,
-    "text": "Cell position"
-   },
-   {
-    "abs_pt": 15.45,
-    "dy": 15.45,
-    "size": 7.2,
-    "text": "0.25"
-   },
-   {
-    "abs_pt": 15.45,
-    "dy": 15.45,
-    "size": 7.2,
-    "text": "91.2"
-   },
-   {
-    "abs_pt": 15.45,
-    "dy": 15.45,
-    "size": 7.2,
-    "text": "94.8"
-   },
-   {
-    "abs_pt": 15.4,
-    "dy": 15.4,
-    "size": 7.2,
-    "text": "Row boundary"
-   },
-   {
-    "abs_pt": 15.4,
-    "dy": 15.4,
-    "size": 7.2,
-    "text": "0.20"
-   },
-   {
-    "abs_pt": 15.4,
-    "dy": 15.4,
-    "size": 7.2,
-    "text": "88.6"
-   },
-   {
-    "abs_pt": 15.4,
-    "dy": 15.4,
-    "size": 7.2,
-    "text": "93.2"
-   },
-   {
-    "abs_pt": 15.17,
-    "dy": 15.17,
+    "abs_pt": 12.52,
+    "dy": 12.52,
     "size": 8.9,
     "text": "rather than a single column structure. W"
    },
    {
-    "abs_pt": 14.9,
-    "dy": 14.9,
-    "size": 7.2,
-    "text": "Cell text exact"
-   },
-   {
-    "abs_pt": 14.9,
-    "dy": 14.9,
-    "size": 7.2,
-    "text": "0.35"
-   },
-   {
-    "abs_pt": 14.9,
-    "dy": 14.9,
-    "size": 7.2,
-    "text": "96.4"
-   },
-   {
-    "abs_pt": 14.9,
-    "dy": 14.9,
-    "size": 7.2,
-    "text": "97.1"
-   },
-   {
-    "abs_pt": 14.75,
-    "dy": 14.75,
-    "size": 7.2,
-    "text": "Metric"
-   },
-   {
-    "abs_pt": 14.75,
-    "dy": 14.75,
-    "size": 7.2,
-    "text": "Weight"
-   },
-   {
-    "abs_pt": 14.75,
-    "dy": 14.75,
-    "size": 7.2,
-    "text": "Baseline"
-   },
-   {
-    "abs_pt": 14.75,
-    "dy": 14.75,
-    "size": 7.2,
-    "text": "Current"
-   },
-   {
-    "abs_pt": 14.09,
-    "dy": 14.09,
+    "abs_pt": 11.45,
+    "dy": 11.45,
     "size": 8.9,
     "text": "detected independently; across bands, th"
-   },
-   {
-    "abs_pt": 13.02,
-    "dy": 13.02,
-    "size": 8.9,
-    "text": "natural top-to-bottom order of the bands"
-   },
-   {
-    "abs_pt": 11.94,
-    "dy": 11.94,
-    "size": 8.9,
-    "text": "element simply terminates the current ba"
    },
    {
     "abs_pt": 11.03,
@@ -211,10 +61,10 @@
     "text": "document was converted incorrectly."
    },
    {
-    "abs_pt": 10.86,
-    "dy": 10.86,
+    "abs_pt": 10.37,
+    "dy": 10.37,
     "size": 8.9,
-    "text": "which is exactly how a human reader reso"
+    "text": "natural top-to-bottom order of the bands"
    },
    {
     "abs_pt": 9.96,
@@ -223,10 +73,10 @@
     "text": "in production systems where an operator "
    },
    {
-    "abs_pt": 9.49,
-    "dy": 9.49,
+    "abs_pt": 9.29,
+    "dy": 9.29,
     "size": 8.9,
-    "text": "Error analysis shows three recurring pat"
+    "text": "element simply terminates the current ba"
    },
    {
     "abs_pt": 8.88,
@@ -235,10 +85,154 @@
     "text": "inconsistent. This keeps the failure mod"
    },
    {
-    "abs_pt": 8.41,
-    "dy": 8.41,
+    "abs_pt": 8.35,
+    "dy": 8.35,
+    "size": 7.2,
+    "text": "Metric"
+   },
+   {
+    "abs_pt": 8.35,
+    "dy": 8.35,
+    "size": 7.2,
+    "text": "Weight"
+   },
+   {
+    "abs_pt": 8.35,
+    "dy": 8.35,
+    "size": 7.2,
+    "text": "Baseline"
+   },
+   {
+    "abs_pt": 8.35,
+    "dy": 8.35,
+    "size": 7.2,
+    "text": "Current"
+   },
+   {
+    "abs_pt": 8.22,
+    "dy": 8.22,
     "size": 8.9,
-    "text": "that is visually centred across the page"
+    "text": "which is exactly how a human reader reso"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "Cell text exact"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "0.35"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "96.4"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "97.1"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "Cell position"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "0.25"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "91.2"
+   },
+   {
+    "abs_pt": 8.1,
+    "dy": 8.1,
+    "size": 7.2,
+    "text": "94.8"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "Row boundary"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "0.20"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "88.6"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "93.2"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "Header detection"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "0.10"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "94.0"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "95.5"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "Merged cell recall"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "0.10"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "61.8"
+   },
+   {
+    "abs_pt": 7.85,
+    "dy": 7.85,
+    "size": 7.2,
+    "text": "72.4"
    },
    {
     "abs_pt": 7.81,
@@ -247,10 +241,10 @@
     "text": "exceptions can then be applied only wher"
    },
    {
-    "abs_pt": 7.34,
-    "dy": 7.34,
+    "abs_pt": 6.84,
+    "dy": 6.84,
     "size": 8.9,
-    "text": "text objects, one per column, which no g"
+    "text": "Error analysis shows three recurring pat"
    },
    {
     "abs_pt": 6.73,
@@ -259,10 +253,16 @@
     "text": "for the large majority of pages, and a s"
    },
    {
-    "abs_pt": 6.26,
-    "dy": 6.26,
+    "abs_pt": 6.37,
+    "dy": -6.37,
     "size": 8.9,
-    "text": "distinguish from ordinary body text. The"
+    "text": "positive rate under three per cent on ou"
+   },
+   {
+    "abs_pt": 5.77,
+    "dy": 5.77,
+    "size": 8.9,
+    "text": "that is visually centred across the page"
    },
    {
     "abs_pt": 5.66,
@@ -272,6 +272,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

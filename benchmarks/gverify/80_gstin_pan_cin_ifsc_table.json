@@ -2,7 +2,7 @@
  "name": "80_gstin_pan_cin_ifsc_table",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:04:58",
+ "at": "2026-12-15T09:20:36",
  "passed": 35,
  "total": 42,
  "failed": [
@@ -15,8 +15,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 28.4,
-  "worst_dy": 423.1,
+  "med_dy": 33.0,
+  "worst_dy": 265.0,
   "med_dx": -0.9,
   "bad_pages": [
    0
@@ -26,257 +26,257 @@
    {
     "page": 1,
     "runs": 60,
-    "n_out": 55,
+    "n_out": 58,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 423.05,
-    "worst_over_tolerance": 172.67
+    "worst_pt": 265.04,
+    "worst_over_tolerance": 108.18
    }
   ],
-  "n_out": 55,
+  "n_out": 58,
   "out_runs": [
    {
-    "abs_pt": 423.05,
-    "dy": 423.05,
+    "abs_pt": 265.04,
+    "dy": 265.04,
     "size": 7.0,
     "text": "CIN"
    },
    {
-    "abs_pt": 416.05,
-    "dy": 416.05,
+    "abs_pt": 264.24,
+    "dy": 264.24,
     "size": 7.0,
     "text": "PAN"
    },
    {
-    "abs_pt": 416.05,
-    "dy": 416.05,
+    "abs_pt": 264.24,
+    "dy": 264.24,
     "size": 7.0,
     "text": "Address"
    },
    {
-    "abs_pt": 412.96,
-    "dy": 412.96,
+    "abs_pt": 261.59,
+    "dy": 261.59,
     "size": 7.0,
     "text": "GSTIN"
    },
    {
-    "abs_pt": 412.96,
-    "dy": 412.96,
+    "abs_pt": 261.59,
+    "dy": 261.59,
     "size": 7.0,
     "text": "IFSC"
    },
    {
-    "abs_pt": 303.74,
-    "dy": 303.74,
+    "abs_pt": 157.22,
+    "dy": 157.22,
     "size": 9.0,
     "text": "\u2014"
    },
    {
-    "abs_pt": 147.87,
-    "dy": 147.87,
-    "size": 9.0,
-    "text": "U51909KA2011PTC088412"
-   },
-   {
-    "abs_pt": 146.14,
-    "dy": 146.14,
-    "size": 8.5,
-    "text": "two identifiers on one line, and a mono "
-   },
-   {
-    "abs_pt": 146.11,
-    "dy": 146.11,
-    "size": 8.5,
-    "text": "Identifiers appear here as whole tokens "
-   },
-   {
-    "abs_pt": 146.03,
-    "dy": 146.03,
-    "size": 9.0,
-    "text": "Deputy Commissioner (Commercial Taxes), "
-   },
-   {
-    "abs_pt": 140.98,
-    "dy": 140.98,
+    "abs_pt": 81.17,
+    "dy": 81.17,
     "size": 9.0,
     "text": "AACFB2214J"
    },
    {
-    "abs_pt": 140.96,
-    "dy": 140.96,
+    "abs_pt": 81.15,
+    "dy": 81.15,
     "size": 8.2,
     "text": "Yeshwanthpur APMC Yard, Bengaluru 560 02"
    },
    {
-    "abs_pt": 137.78,
-    "dy": 137.78,
+    "abs_pt": 80.07,
+    "dy": 80.07,
+    "size": 9.0,
+    "text": "U51909KA2011PTC088412"
+   },
+   {
+    "abs_pt": 79.68,
+    "dy": 79.68,
+    "size": 8.5,
+    "text": "two identifiers on one line, and a mono "
+   },
+   {
+    "abs_pt": 79.66,
+    "dy": 79.66,
+    "size": 8.5,
+    "text": "Identifiers appear here as whole tokens "
+   },
+   {
+    "abs_pt": 79.57,
+    "dy": 79.57,
+    "size": 9.0,
+    "text": "Deputy Commissioner (Commercial Taxes), "
+   },
+   {
+    "abs_pt": 76.62,
+    "dy": 76.62,
     "size": 9.0,
     "text": "29AACFB2214J1ZM"
    },
    {
-    "abs_pt": 137.78,
-    "dy": 137.78,
+    "abs_pt": 76.62,
+    "dy": 76.62,
     "size": 9.0,
     "text": "ICIC0000441"
    },
    {
-    "abs_pt": 112.84,
-    "dy": 112.84,
+    "abs_pt": 66.32,
+    "dy": 66.32,
     "size": 9.0,
     "text": "AABCS1123R"
    },
    {
-    "abs_pt": 112.82,
-    "dy": 112.82,
+    "abs_pt": 66.3,
+    "dy": 66.3,
     "size": 8.2,
     "text": "Perundurai Road, Erode 638 001"
    },
    {
-    "abs_pt": 109.65,
-    "dy": 109.65,
+    "abs_pt": 61.77,
+    "dy": 61.77,
     "size": 9.0,
     "text": "33AABCS1123R1Z4"
    },
    {
-    "abs_pt": 109.65,
-    "dy": 109.65,
+    "abs_pt": 61.77,
+    "dy": 61.77,
     "size": 9.0,
     "text": "NUCB0000189"
    },
    {
-    "abs_pt": 84.7,
-    "dy": 84.7,
+    "abs_pt": 51.48,
+    "dy": 51.48,
     "size": 9.0,
     "text": "AAGFA7712L"
    },
    {
-    "abs_pt": 84.68,
-    "dy": 84.68,
+    "abs_pt": 51.45,
+    "dy": 51.45,
     "size": 8.2,
     "text": "Chikpet Market, Bengaluru 560 053"
    },
    {
-    "abs_pt": 81.51,
-    "dy": 81.51,
+    "abs_pt": 46.93,
+    "dy": 46.93,
     "size": 9.0,
     "text": "29AAGFA7712L1ZR"
    },
    {
-    "abs_pt": 81.51,
-    "dy": 81.51,
+    "abs_pt": 46.93,
+    "dy": 46.93,
     "size": 9.0,
     "text": "HDFC0000512"
    },
    {
-    "abs_pt": 56.57,
-    "dy": 56.57,
-    "size": 9.0,
-    "text": "AAECK9921M"
-   },
-   {
-    "abs_pt": 56.54,
-    "dy": 56.54,
-    "size": 8.2,
-    "text": "Sarcarsamakulam, Coimbatore 641 107"
-   },
-   {
-    "abs_pt": 53.37,
-    "dy": 53.37,
-    "size": 9.0,
-    "text": "33AAECK9921M1ZP"
-   },
-   {
-    "abs_pt": 53.37,
-    "dy": 53.37,
-    "size": 9.0,
-    "text": "NUCB0000189"
-   },
-   {
-    "abs_pt": 39.46,
-    "dy": -39.46,
+    "abs_pt": 44.1,
+    "dy": -44.1,
     "size": 7.0,
     "text": "GSTIN"
    },
    {
-    "abs_pt": 39.46,
-    "dy": -39.46,
+    "abs_pt": 44.1,
+    "dy": -44.1,
     "size": 7.0,
     "text": "IFSC"
    },
    {
-    "abs_pt": 36.36,
-    "dy": -36.36,
-    "size": 7.0,
-    "text": "PAN"
-   },
-   {
-    "abs_pt": 36.36,
-    "dy": -36.36,
-    "size": 7.0,
-    "text": "Address"
-   },
-   {
-    "abs_pt": 35.32,
-    "dy": 35.32,
-    "size": 9.0,
-    "text": "U27240KA2009PTC041882"
-   },
-   {
-    "abs_pt": 34.5,
-    "dy": 34.5,
-    "size": 7.0,
-    "text": "CIN"
-   },
-   {
-    "abs_pt": 33.71,
-    "dy": 33.71,
+    "abs_pt": 41.88,
+    "dy": -41.88,
     "size": 7.5,
     "text": "Status: VERIFIED"
    },
    {
-    "abs_pt": 30.15,
-    "dy": -30.15,
-    "size": 7.5,
-    "text": "Status: VERIFIED"
-   },
-   {
-    "abs_pt": 29.37,
-    "dy": -29.37,
-    "size": 7.0,
-    "text": "CIN"
-   },
-   {
-    "abs_pt": 28.54,
-    "dy": -28.54,
+    "abs_pt": 41.63,
+    "dy": -41.63,
     "size": 9.0,
     "text": "\u2014"
    },
    {
-    "abs_pt": 28.43,
-    "dy": 28.43,
-    "size": 9.0,
-    "text": "AABCS4821K"
-   },
-   {
-    "abs_pt": 28.4,
-    "dy": 28.4,
-    "size": 8.2,
-    "text": "Peenya Industrial Area, Bengaluru 560 05"
-   },
-   {
-    "abs_pt": 27.5,
-    "dy": 27.5,
+    "abs_pt": 41.45,
+    "dy": -41.45,
     "size": 7.0,
     "text": "PAN"
    },
    {
-    "abs_pt": 27.5,
-    "dy": 27.5,
+    "abs_pt": 41.45,
+    "dy": -41.45,
     "size": 7.0,
     "text": "Address"
+   },
+   {
+    "abs_pt": 40.65,
+    "dy": -40.65,
+    "size": 7.0,
+    "text": "CIN"
+   },
+   {
+    "abs_pt": 36.63,
+    "dy": 36.63,
+    "size": 9.0,
+    "text": "AAECK9921M"
+   },
+   {
+    "abs_pt": 36.61,
+    "dy": 36.61,
+    "size": 8.2,
+    "text": "Sarcarsamakulam, Coimbatore 641 107"
+   },
+   {
+    "abs_pt": 36.5,
+    "dy": 36.5,
+    "size": 7.0,
+    "text": "CIN"
+   },
+   {
+    "abs_pt": 35.7,
+    "dy": 35.7,
+    "size": 7.0,
+    "text": "PAN"
+   },
+   {
+    "abs_pt": 35.7,
+    "dy": 35.7,
+    "size": 7.0,
+    "text": "Address"
+   },
+   {
+    "abs_pt": 35.53,
+    "dy": 35.53,
+    "size": 9.0,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 35.27,
+    "dy": 35.27,
+    "size": 7.5,
+    "text": "Status: VERIFIED"
+   },
+   {
+    "abs_pt": 33.05,
+    "dy": 33.05,
+    "size": 7.0,
+    "text": "GSTIN"
+   },
+   {
+    "abs_pt": 33.05,
+    "dy": 33.05,
+    "size": 7.0,
+    "text": "IFSC"
+   },
+   {
+    "abs_pt": 32.08,
+    "dy": 32.08,
+    "size": 9.0,
+    "text": "33AAECK9921M1ZP"
+   },
+   {
+    "abs_pt": 32.08,
+    "dy": 32.08,
+    "size": 9.0,
+    "text": "NUCB0000189"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

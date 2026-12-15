@@ -1,13 +1,13 @@
 {
   "source": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render": "/scratch/tmp/lo-one-6m4vzwct/406_passport_mrz_page.pdf",
+  "render": "/scratch/tmp/lo-one-q3ueezkc/406_passport_mrz_page.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
     "18_displacement",
     "59_shape_anchor"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -55,7 +55,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.3,
+        "med_dy": -1.1,
         "worst_dy": 3.8,
         "med_dx": 0.1,
         "bad_pages": [
@@ -66,14 +66,14 @@
           {
             "page": 1,
             "runs": 31,
-            "n_out": 5,
+            "n_out": 9,
             "budget": 2,
             "every_run_out": false,
             "worst_pt": 3.78,
             "worst_over_tolerance": 1.62
           }
         ],
-        "n_out": 5,
+        "n_out": 9,
         "out_runs": [
           {
             "abs_pt": 3.78,
@@ -100,17 +100,41 @@
             "text": "This passport is the property of the Rep"
           },
           {
+            "abs_pt": 2.7,
+            "dy": -2.7,
+            "size": 6.0,
+            "text": "Nationality"
+          },
+          {
+            "abs_pt": 2.7,
+            "dy": -2.7,
+            "size": 6.0,
+            "text": "Date of birth"
+          },
+          {
             "abs_pt": 2.68,
             "dy": -2.68,
             "size": 5.5,
             "text": "Machine readable zone - do not write bel"
+          },
+          {
+            "abs_pt": 2.2,
+            "dy": -2.2,
+            "size": 6.0,
+            "text": "Surname"
+          },
+          {
+            "abs_pt": 2.2,
+            "dy": -2.2,
+            "size": 6.0,
+            "text": "Given names"
           }
         ]
       }
     },
     "23_line_pitch": {
       "source": 11.8,
-      "render": 12.4,
+      "render": 13.4,
       "ok": true
     },
     "25_invisible_text": {
@@ -300,5 +324,5 @@
   },
   "document": "406_passport_mrz_page",
   "source_file": "/scratch/work/p2w/corpus/406_passport_mrz_page.pdf",
-  "render_file": "/scratch/tmp/lo-one-6m4vzwct/406_passport_mrz_page.pdf"
+  "render_file": "/scratch/tmp/lo-one-q3ueezkc/406_passport_mrz_page.pdf"
 }

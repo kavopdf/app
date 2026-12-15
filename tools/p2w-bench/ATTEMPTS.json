@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 65,
+  "attempts": 66,
   "first_seen": null,
   "history": [
    {
@@ -241,6 +241,20 @@
     "outcome": "reverted",
     "reason": "lineRule=auto + autoEm=2.15 on the FULL corpus, LO leg only: clears 3 of the 5 LO refusals (78_mixed 2->1, script-tamil-01 2->1, legal-indian-court-03 3->2) and ADDS 3 new ones - 405_sheet_music_lyric",
     "total": 5
+   },
+   {
+    "at": "2026-12-15 14:30",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "page-count: a cell's box is the line box Google lays, so a table row is its own w:trHeight"
+    },
+    "completed": 243,
+    "moved": 4,
+    "outcome": "kept",
+    "total": 243,
+    "reason": "THE CELL BOX IS THE LINE BOX GOOGLE LAYS. A single-line table cell was written with a hairline box (0.069 em) under lineRule=\"exact\" while spacingTw() charged the row its w:trHeight - right for a reader that implements \"exact\", and Google does not. Google lays before + 1.18 em, so a row declared 328 tw and written before=254 lays 443 tw and every row grows by one line box: measured +7.4 pt/row on bus-timetable (16.4 pt pitch) and +5.8 pt/row on price-list-right-aligned-amounts (15.6 pt pitch). The arm declares the box AS Google's box inside the ctx.autoPage rewrite, so both renderers lay before + 1.18 em; w:before gives up 0.8 of the difference, before + LINE_BASE*box is unchanged, and the baseline does not move. Two arms were refuted first: shrinking w:before alone closes three and makes 363_warranty_card THREE pages (it moves the baseline up by what it takes out of before), and the unscoped matched box loses 59_shape_anchor on 02_stamp_rotated_15deg_upleft. Four bounds: ctx.autoPage, rowParts<=1, googleBoxTw<=rowLineTw, before+googleBoxTw>rowHeightTw. MEASURED full corpus, both renderers: Google page-count refusals 13 -> 9 (363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable 2->1, price-list-2col-dense 2->1), 0 new Google refusals over all 106 changed documents, LibreOffice page count unchanged on all 244, LO checks 3 documents better and 1 worse (gst-invoice-with-qr-code 44->43, 23_line_pitch). regress.py --check PASS both formats, 243/243 scored, google-safe PASS. Landed as 21aa6c2e2."
    }
   ],
   "last": null,

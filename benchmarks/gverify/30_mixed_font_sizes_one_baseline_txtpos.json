@@ -2,17 +2,16 @@
  "name": "30_mixed_font_sizes_one_baseline_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:57:48",
- "passed": 39,
+ "at": "2026-12-15T09:20:00",
+ "passed": 40,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
   "59_shape_anchor"
  ],
  "displacement": {
   "med_dy": 5.8,
-  "worst_dy": 45.5,
+  "worst_dy": 13.5,
   "med_dx": -0.2,
   "bad_pages": [
    0
@@ -22,111 +21,15 @@
    {
     "page": 1,
     "runs": 38,
-    "n_out": 25,
+    "n_out": 23,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 45.49,
-    "worst_over_tolerance": 14.44
+    "worst_pt": 13.49,
+    "worst_over_tolerance": 4.28
    }
   ],
-  "n_out": 25,
+  "n_out": 23,
   "out_runs": [
-   {
-    "abs_pt": 45.49,
-    "dy": 45.49,
-    "size": 9.0,
-    "text": "Refundable caution deposit"
-   },
-   {
-    "abs_pt": 45.49,
-    "dy": 45.49,
-    "size": 9.0,
-    "text": "5,000.00"
-   },
-   {
-    "abs_pt": 42.61,
-    "dy": 42.61,
-    "size": 8.5,
-    "text": "Sri Vinayaka Institute of Technology, Ke"
-   },
-   {
-    "abs_pt": 42.4,
-    "dy": 42.4,
-    "size": 9.5,
-    "text": "Total payable at the time of admission: "
-   },
-   {
-    "abs_pt": 42.37,
-    "dy": 42.37,
-    "size": 9.5,
-    "text": "Last date for payment of fee: 18 Septemb"
-   },
-   {
-    "abs_pt": 42.26,
-    "dy": 42.26,
-    "size": 10.0,
-    "text": "Registrar"
-   },
-   {
-    "abs_pt": 38.94,
-    "dy": 38.94,
-    "size": 26.0,
-    "text": "04"
-   },
-   {
-    "abs_pt": 38.94,
-    "dy": 38.94,
-    "size": 12.0,
-    "text": "Important dates"
-   },
-   {
-    "abs_pt": 38.49,
-    "dy": 38.49,
-    "size": 9.0,
-    "text": "Sports and cultural fee"
-   },
-   {
-    "abs_pt": 38.49,
-    "dy": 38.49,
-    "size": 9.0,
-    "text": "1,500.00"
-   },
-   {
-    "abs_pt": 32.24,
-    "dy": 32.24,
-    "size": 9.0,
-    "text": "Laboratory and library fee"
-   },
-   {
-    "abs_pt": 32.24,
-    "dy": 32.24,
-    "size": 9.0,
-    "text": "8,400.00"
-   },
-   {
-    "abs_pt": 25.99,
-    "dy": 25.99,
-    "size": 9.0,
-    "text": "University fee (VTU)"
-   },
-   {
-    "abs_pt": 25.99,
-    "dy": 25.99,
-    "size": 9.0,
-    "text": "6,120.00"
-   },
-   {
-    "abs_pt": 19.74,
-    "dy": 19.74,
-    "size": 9.0,
-    "text": "Tuition fee \u2014 first year"
-   },
-   {
-    "abs_pt": 19.74,
-    "dy": 19.74,
-    "size": 9.0,
-    "text": "58,750.00"
-   },
    {
     "abs_pt": 13.49,
     "dy": 13.49,
@@ -138,6 +41,90 @@
     "dy": 13.49,
     "size": 9.0,
     "text": "Amount (Rs.)"
+   },
+   {
+    "abs_pt": 11.74,
+    "dy": 11.74,
+    "size": 9.0,
+    "text": "Tuition fee \u2014 first year"
+   },
+   {
+    "abs_pt": 11.74,
+    "dy": 11.74,
+    "size": 9.0,
+    "text": "58,750.00"
+   },
+   {
+    "abs_pt": 10.99,
+    "dy": 10.99,
+    "size": 9.0,
+    "text": "University fee (VTU)"
+   },
+   {
+    "abs_pt": 10.99,
+    "dy": 10.99,
+    "size": 9.0,
+    "text": "6,120.00"
+   },
+   {
+    "abs_pt": 10.24,
+    "dy": 10.24,
+    "size": 9.0,
+    "text": "Laboratory and library fee"
+   },
+   {
+    "abs_pt": 10.24,
+    "dy": 10.24,
+    "size": 9.0,
+    "text": "8,400.00"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "Refundable caution deposit"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "5,000.00"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "Sports and cultural fee"
+   },
+   {
+    "abs_pt": 9.49,
+    "dy": 9.49,
+    "size": 9.0,
+    "text": "1,500.00"
+   },
+   {
+    "abs_pt": 7.62,
+    "dy": 7.62,
+    "size": 8.5,
+    "text": "Sri Vinayaka Institute of Technology, Ke"
+   },
+   {
+    "abs_pt": 7.41,
+    "dy": 7.41,
+    "size": 9.5,
+    "text": "Total payable at the time of admission: "
+   },
+   {
+    "abs_pt": 7.38,
+    "dy": 7.38,
+    "size": 9.5,
+    "text": "Last date for payment of fee: 18 Septemb"
+   },
+   {
+    "abs_pt": 7.27,
+    "dy": 7.27,
+    "size": 10.0,
+    "text": "Registrar"
    },
    {
     "abs_pt": 5.84,
@@ -183,6 +170,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

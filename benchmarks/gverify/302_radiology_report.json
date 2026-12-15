@@ -2,7 +2,7 @@
  "name": "302_radiology_report",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:57:36",
+ "at": "2026-12-15T09:19:57",
  "passed": 39,
  "total": 42,
  "failed": [
@@ -11,8 +11,8 @@
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 54.3,
-  "worst_dy": 61.8,
+  "med_dy": 31.3,
+  "worst_dy": 38.8,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -25,188 +25,188 @@
     "n_out": 29,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 61.82,
-    "worst_over_tolerance": 27.17
+    "worst_pt": 38.82,
+    "worst_over_tolerance": 17.06
    }
   ],
   "n_out": 29,
   "out_runs": [
    {
-    "abs_pt": 61.82,
-    "dy": 61.82,
+    "abs_pt": 38.82,
+    "dy": 38.82,
     "size": 6.5,
     "text": "This report is based on the images provi"
    },
    {
-    "abs_pt": 61.37,
-    "dy": 61.37,
+    "abs_pt": 38.37,
+    "dy": 38.37,
     "size": 6.5,
     "text": "Consultant Radiologist - Reg. KMC/28411/"
    },
    {
-    "abs_pt": 60.61,
-    "dy": 60.61,
+    "abs_pt": 37.61,
+    "dy": 37.61,
     "size": 8.0,
     "text": "Dr. A. Bhat, MD, DNB (Radiodiagnosis)"
    },
    {
-    "abs_pt": 59.8,
-    "dy": 59.8,
+    "abs_pt": 36.8,
+    "dy": 36.8,
     "size": 7.0,
     "text": "RECOMMENDATION"
    },
    {
-    "abs_pt": 59.73,
-    "dy": 59.73,
+    "abs_pt": 36.73,
+    "dy": 36.73,
     "size": 8.5,
     "text": "Clinical correlation with ENT opinion fo"
    },
    {
-    "abs_pt": 59.03,
-    "dy": 59.03,
+    "abs_pt": 36.03,
+    "dy": 36.03,
     "size": 8.5,
     "text": "3. Partially empty sella - incidental."
    },
    {
-    "abs_pt": 58.45,
-    "dy": 58.45,
+    "abs_pt": 35.45,
+    "dy": 35.45,
     "size": 8.5,
     "text": "2. Left maxillary sinusitis."
    },
    {
-    "abs_pt": 57.87,
-    "dy": 57.87,
+    "abs_pt": 34.87,
+    "dy": 34.87,
     "size": 8.5,
     "text": "1. No acute intracranial abnormality."
    },
    {
-    "abs_pt": 57.56,
-    "dy": 57.56,
+    "abs_pt": 34.56,
+    "dy": 34.56,
     "size": 7.0,
     "text": "IMPRESSION"
    },
    {
-    "abs_pt": 56.55,
-    "dy": 56.55,
+    "abs_pt": 33.55,
+    "dy": 33.55,
     "size": 8.5,
     "text": "in the left maxillary sinus."
    },
    {
-    "abs_pt": 56.08,
-    "dy": 56.08,
+    "abs_pt": 33.08,
+    "dy": 33.08,
     "size": 8.5,
     "text": "cerebellum and brainstem are unremarkabl"
    },
    {
-    "abs_pt": 55.6,
-    "dy": 55.6,
+    "abs_pt": 32.6,
+    "dy": 32.6,
     "size": 8.5,
     "text": "system is normal in size and configurati"
    },
    {
-    "abs_pt": 55.2,
-    "dy": 55.2,
+    "abs_pt": 32.2,
+    "dy": 32.2,
     "size": 7.0,
     "text": "FINDINGS"
    },
    {
-    "abs_pt": 55.13,
-    "dy": 55.13,
+    "abs_pt": 32.13,
+    "dy": 32.13,
     "size": 8.5,
     "text": "The cerebral parenchyma shows normal gre"
    },
    {
-    "abs_pt": 54.3,
-    "dy": 54.3,
+    "abs_pt": 31.3,
+    "dy": 31.3,
     "size": 8.5,
     "text": "Dr. Meera Krishnan"
    },
    {
-    "abs_pt": 54.3,
-    "dy": 54.3,
+    "abs_pt": 31.3,
+    "dy": 31.3,
     "size": 8.5,
     "text": "T1, T2, FLAIR, DWI"
    },
    {
-    "abs_pt": 54.26,
-    "dy": 54.26,
+    "abs_pt": 31.26,
+    "dy": 31.26,
     "size": 7.0,
     "text": "TECHNIQUE"
    },
    {
-    "abs_pt": 54.19,
-    "dy": 54.19,
+    "abs_pt": 31.19,
+    "dy": 31.19,
     "size": 8.5,
     "text": "Multiplanar multisequential imaging of t"
    },
    {
-    "abs_pt": 53.49,
-    "dy": 53.49,
+    "abs_pt": 30.49,
+    "dy": 30.49,
     "size": 8.5,
     "text": "Recurrent headache for three months, no "
    },
    {
-    "abs_pt": 53.17,
-    "dy": 53.17,
+    "abs_pt": 30.17,
+    "dy": 30.17,
     "size": 7.0,
     "text": "CLINICAL INDICATION"
    },
    {
-    "abs_pt": 44.89,
-    "dy": 44.89,
+    "abs_pt": 19.94,
+    "dy": 19.94,
     "size": 7.0,
     "text": "REFERRING DOCTOR"
    },
    {
-    "abs_pt": 44.89,
-    "dy": 44.89,
+    "abs_pt": 19.94,
+    "dy": 19.94,
     "size": 7.0,
     "text": "SEQUENCE"
    },
    {
-    "abs_pt": 28.23,
-    "dy": 28.23,
+    "abs_pt": 11.03,
+    "dy": 11.03,
     "size": 8.5,
     "text": "ANANYA RAO"
    },
    {
-    "abs_pt": 28.23,
-    "dy": 28.23,
+    "abs_pt": 11.03,
+    "dy": 11.03,
     "size": 8.5,
     "text": "34 / F"
    },
    {
-    "abs_pt": 28.23,
-    "dy": 28.23,
+    "abs_pt": 11.03,
+    "dy": 11.03,
     "size": 8.5,
     "text": "18-03-2024"
    },
    {
-    "abs_pt": 16.82,
-    "dy": 16.82,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.0,
     "text": "PATIENT NAME"
    },
    {
-    "abs_pt": 16.82,
-    "dy": 16.82,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.0,
     "text": "AGE / SEX"
    },
    {
-    "abs_pt": 16.82,
-    "dy": 16.82,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.0,
     "text": "STUDY DATE"
    },
    {
-    "abs_pt": 16.82,
-    "dy": 16.82,
+    "abs_pt": 9.07,
+    "dy": 9.07,
     "size": 7.0,
     "text": "ACCESSION"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

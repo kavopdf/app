@@ -2,7 +2,7 @@
  "name": "322_mutual_fund_factsheet",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:58:18",
+ "at": "2026-12-15T09:30:49",
  "passed": 37,
  "total": 47,
  "failed": [
@@ -280,6 +280,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

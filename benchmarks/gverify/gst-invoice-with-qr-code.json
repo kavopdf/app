@@ -2,7 +2,7 @@
  "name": "gst-invoice-with-qr-code",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:07:32",
+ "at": "2026-12-15T09:20:46",
  "passed": 43,
  "total": 47,
  "failed": [
@@ -12,8 +12,8 @@
   "66_table_cell_width"
  ],
  "displacement": {
-  "med_dy": 35.0,
-  "worst_dy": 127.0,
+  "med_dy": 29.3,
+  "worst_dy": 121.1,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -26,15 +26,15 @@
     "n_out": 93,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 127.0,
-    "worst_over_tolerance": 54.98
+    "worst_pt": 121.1,
+    "worst_over_tolerance": 52.42
    }
   ],
   "n_out": 93,
   "out_runs": [
    {
-    "abs_pt": 127.0,
-    "dy": 127.0,
+    "abs_pt": 121.1,
+    "dy": 121.1,
     "size": 6.6,
     "text": "2,000"
    },
@@ -43,54 +43,6 @@
     "dy": 90.2,
     "size": 6.6,
     "text": "750"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "1"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "Caustic soda flakes 99%, technical grade"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "2815"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "CSF/2610/14"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "47.57"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "95,140.00"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "17,125.20"
-   },
-   {
-    "abs_pt": 35.5,
-    "dy": 35.5,
-    "size": 6.6,
-    "text": "1,12,265.20"
    },
    {
     "abs_pt": 35.5,
@@ -198,60 +150,6 @@
     "abs_pt": 35.25,
     "dy": 35.25,
     "size": 6.6,
-    "text": "3"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "Hydrochloric acid 33%, commercial grade"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "2806"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "HCA/2609/22"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "1,000"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "84.04"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "84,040.00"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "15,127.20"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
-    "text": "99,167.20"
-   },
-   {
-    "abs_pt": 35.25,
-    "dy": 35.25,
-    "size": 6.6,
     "text": "4"
    },
    {
@@ -271,9 +169,111 @@
     "dy": 35.25,
     "size": 6.6,
     "text": "CAM/2610/03"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "134.33"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "2,68,660.00"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "48,358.80"
+   },
+   {
+    "abs_pt": 35.25,
+    "dy": 35.25,
+    "size": 6.6,
+    "text": "3,17,018.80"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "5"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "Sodium lauryl sulphate, powder"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "3402"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "SLS/2609/19"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "142.57"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "1,06,927.50"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "19,246.95"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "1,26,174.45"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "Total"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "9,24,240.00"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "1,66,363.20"
+   },
+   {
+    "abs_pt": 35.0,
+    "dy": 35.0,
+    "size": 6.6,
+    "text": "10,90,603.20"
+   },
+   {
+    "abs_pt": 29.6,
+    "dy": 29.6,
+    "size": 6.6,
+    "text": "1"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

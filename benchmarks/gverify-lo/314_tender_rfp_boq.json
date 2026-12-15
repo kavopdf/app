@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render": "/scratch/tmp/lo-one-2it8gbat/314_tender_rfp_boq.pdf",
+  "render": "/scratch/tmp/lo-one-nr7zlxg9/314_tender_rfp_boq.pdf",
   "passed": 44,
   "total": 47,
   "failed": [
@@ -8,7 +8,7 @@
     "59_shape_anchor",
     "63_table_rows"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -56,7 +56,7 @@
       "render": 1,
       "ok": false,
       "detail": {
-        "med_dy": -0.4,
+        "med_dy": -0.5,
         "worst_dy": 5.1,
         "med_dx": 0.1,
         "bad_pages": [
@@ -344,5 +344,5 @@
   },
   "document": "314_tender_rfp_boq",
   "source_file": "/scratch/work/p2w/corpus/314_tender_rfp_boq.pdf",
-  "render_file": "/scratch/tmp/lo-one-2it8gbat/314_tender_rfp_boq.pdf"
+  "render_file": "/scratch/tmp/lo-one-nr7zlxg9/314_tender_rfp_boq.pdf"
 }

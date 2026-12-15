@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render": "/scratch/tmp/lo-one-v6yrb8g1/one-page-rotated-180-degrees.pdf",
+  "render": "/scratch/tmp/lo-one-vv47uqre/one-page-rotated-180-degrees.pdf",
   "passed": 41,
   "total": 47,
   "failed": [
@@ -11,7 +11,7 @@
     "62_table_columns",
     "63_table_rows"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -102,8 +102,8 @@
             "text": "Page 1 of 2"
           },
           {
-            "abs_pt": 8.81,
-            "dy": -8.81,
+            "abs_pt": 99.01,
+            "dy": -99.01,
             "size": 7.0,
             "text": "Auditor: S. Kulkarni, internal audit  \u00b7 "
           },
@@ -549,5 +549,5 @@
   },
   "document": "one-page-rotated-180-degrees",
   "source_file": "/scratch/work/p2w/corpus/one-page-rotated-180-degrees.pdf",
-  "render_file": "/scratch/tmp/lo-one-v6yrb8g1/one-page-rotated-180-degrees.pdf"
+  "render_file": "/scratch/tmp/lo-one-vv47uqre/one-page-rotated-180-degrees.pdf"
 }

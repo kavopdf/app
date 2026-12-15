@@ -2,18 +2,17 @@
  "name": "property-tax-receipt",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:08:48",
- "passed": 43,
+ "at": "2026-12-15T09:20:54",
+ "passed": 44,
  "total": 47,
  "failed": [
   "04_chars_missing",
   "13_text_colours",
-  "18_displacement",
-  "59_shape_anchor"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 26.2,
-  "worst_dy": 124.5,
+  "med_dy": 17.4,
+  "worst_dy": 120.6,
   "med_dx": 0.1,
   "bad_pages": [
    0
@@ -23,257 +22,257 @@
    {
     "page": 1,
     "runs": 104,
-    "n_out": 102,
+    "n_out": 99,
     "budget": 6,
     "every_run_out": false,
-    "worst_pt": 124.47,
-    "worst_over_tolerance": 49.39
+    "worst_pt": 120.63,
+    "worst_over_tolerance": 47.87
    }
   ],
-  "n_out": 102,
+  "n_out": 99,
   "out_runs": [
    {
-    "abs_pt": 124.47,
-    "dy": 124.47,
+    "abs_pt": 120.63,
+    "dy": 120.63,
     "size": 7.2,
     "text": "\u2014"
    },
    {
-    "abs_pt": 83.67,
-    "dy": 83.67,
+    "abs_pt": 73.43,
+    "dy": 73.43,
     "size": 7.2,
     "text": "On ARV"
    },
    {
-    "abs_pt": 52.12,
-    "dy": 52.12,
+    "abs_pt": 41.88,
+    "dy": 41.88,
     "size": 7.2,
     "text": "9,943.59"
    },
    {
-    "abs_pt": 48.12,
-    "dy": 48.12,
+    "abs_pt": 37.88,
+    "dy": 37.88,
     "size": 7.2,
     "text": "Flat rate"
    },
    {
-    "abs_pt": 34.47,
-    "dy": 34.47,
-    "size": 7.2,
-    "text": "14"
-   },
-   {
-    "abs_pt": 34.47,
-    "dy": 34.47,
-    "size": 7.2,
-    "text": "Balance"
-   },
-   {
-    "abs_pt": 34.47,
-    "dy": 34.47,
-    "size": 7.2,
-    "text": "0.00"
-   },
-   {
-    "abs_pt": 33.72,
-    "dy": 33.72,
-    "size": 7.2,
-    "text": "13"
-   },
-   {
-    "abs_pt": 33.72,
-    "dy": 33.72,
-    "size": 7.2,
-    "text": "Amount paid"
-   },
-   {
-    "abs_pt": 32.97,
-    "dy": 32.97,
-    "size": 7.2,
-    "text": "12"
-   },
-   {
-    "abs_pt": 32.97,
-    "dy": 32.97,
-    "size": 7.2,
-    "text": "Net amount payable"
-   },
-   {
-    "abs_pt": 32.47,
-    "dy": 32.47,
+    "abs_pt": 28.63,
+    "dy": 28.63,
     "size": 7.2,
     "text": "11"
    },
    {
-    "abs_pt": 32.47,
-    "dy": 32.47,
+    "abs_pt": 28.63,
+    "dy": 28.63,
     "size": 7.2,
     "text": "Add: water charges (metered)"
    },
    {
-    "abs_pt": 32.47,
-    "dy": 32.47,
+    "abs_pt": 28.63,
+    "dy": 28.63,
     "size": 7.2,
     "text": "42 kl @ 12.50"
    },
    {
-    "abs_pt": 32.47,
-    "dy": 32.47,
+    "abs_pt": 28.63,
+    "dy": 28.63,
     "size": 7.2,
     "text": "525.00"
    },
    {
-    "abs_pt": 31.72,
-    "dy": 31.72,
-    "size": 7.2,
-    "text": "10"
-   },
-   {
-    "abs_pt": 31.72,
-    "dy": 31.72,
-    "size": 7.2,
-    "text": "Add: interest for late payment"
-   },
-   {
-    "abs_pt": 31.72,
-    "dy": 31.72,
-    "size": 7.2,
-    "text": "1.25% per month"
-   },
-   {
-    "abs_pt": 31.72,
-    "dy": 31.72,
-    "size": 7.2,
-    "text": "5 months"
-   },
-   {
-    "abs_pt": 31.72,
-    "dy": 31.72,
-    "size": 7.2,
-    "text": "551.55"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 7.2,
-    "text": "9"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 7.2,
-    "text": "Less: early payment rebate"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 7.2,
-    "text": "2% up to 31 May"
-   },
-   {
-    "abs_pt": 31.22,
-    "dy": 31.22,
-    "size": 7.2,
-    "text": "(180.96)"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 7.2,
-    "text": "8"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 7.2,
-    "text": "Sub-total"
-   },
-   {
-    "abs_pt": 30.47,
-    "dy": 30.47,
-    "size": 7.2,
-    "text": "9,048.00"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 7.2,
-    "text": "7"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 7.2,
-    "text": "Fire tax"
-   },
-   {
-    "abs_pt": 29.72,
-    "dy": 29.72,
-    "size": 7.2,
-    "text": "180.00"
-   },
-   {
-    "abs_pt": 29.22,
-    "dy": 29.22,
+    "abs_pt": 25.38,
+    "dy": 25.38,
     "size": 7.2,
     "text": "6"
    },
    {
-    "abs_pt": 29.22,
-    "dy": 29.22,
+    "abs_pt": 25.38,
+    "dy": 25.38,
     "size": 7.2,
     "text": "Tree tax"
    },
    {
-    "abs_pt": 29.22,
-    "dy": 29.22,
+    "abs_pt": 25.38,
+    "dy": 25.38,
     "size": 7.2,
     "text": "120.00"
    },
    {
-    "abs_pt": 28.47,
-    "dy": 28.47,
+    "abs_pt": 24.23,
+    "dy": 24.23,
     "size": 7.2,
-    "text": "5"
+    "text": "14"
    },
    {
-    "abs_pt": 28.47,
-    "dy": 28.47,
+    "abs_pt": 24.23,
+    "dy": 24.23,
     "size": 7.2,
-    "text": "Street light tax"
+    "text": "Balance"
    },
    {
-    "abs_pt": 28.47,
-    "dy": 28.47,
+    "abs_pt": 24.23,
+    "dy": 24.23,
     "size": 7.2,
-    "text": "1.50%"
+    "text": "0.00"
    },
    {
-    "abs_pt": 28.47,
-    "dy": 28.47,
+    "abs_pt": 23.48,
+    "dy": 23.48,
     "size": 7.2,
-    "text": "729.00"
+    "text": "13"
    },
    {
-    "abs_pt": 27.97,
-    "dy": 27.97,
+    "abs_pt": 23.48,
+    "dy": 23.48,
     "size": 7.2,
-    "text": "4"
+    "text": "Amount paid"
    },
    {
-    "abs_pt": 27.97,
-    "dy": 27.97,
+    "abs_pt": 23.38,
+    "dy": 23.38,
     "size": 7.2,
-    "text": "Sewerage benefit tax"
+    "text": "Amount in words: Rupees Nine Thousand Ni"
    },
    {
-    "abs_pt": 27.97,
-    "dy": 27.97,
+    "abs_pt": 23.01,
+    "dy": 23.01,
+    "size": 6.8,
+    "text": "This receipt is valid for the financial "
+   },
+   {
+    "abs_pt": 22.73,
+    "dy": 22.73,
     "size": 7.2,
-    "text": "2.50%"
+    "text": "12"
+   },
+   {
+    "abs_pt": 22.73,
+    "dy": 22.73,
+    "size": 7.2,
+    "text": "Net amount payable"
+   },
+   {
+    "abs_pt": 22.53,
+    "dy": 22.53,
+    "size": 6.8,
+    "text": "Paid by: SANDEEP KULKARNI  \u00b7  Transactio"
+   },
+   {
+    "abs_pt": 22.27,
+    "dy": 22.27,
+    "size": 7.0,
+    "text": "For Pune Municipal Corporation"
+   },
+   {
+    "abs_pt": 22.13,
+    "dy": 22.13,
+    "size": 7.2,
+    "text": "1"
+   },
+   {
+    "abs_pt": 22.13,
+    "dy": 22.13,
+    "size": 7.2,
+    "text": "Annual rateable value"
+   },
+   {
+    "abs_pt": 22.13,
+    "dy": 22.13,
+    "size": 7.2,
+    "text": "Area x base rate"
+   },
+   {
+    "abs_pt": 22.13,
+    "dy": 22.13,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 22.13,
+    "dy": 22.13,
+    "size": 7.2,
+    "text": "48,600.00"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 7.2,
+    "text": "10"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 7.2,
+    "text": "Add: interest for late payment"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 7.2,
+    "text": "1.25% per month"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 7.2,
+    "text": "5 months"
+   },
+   {
+    "abs_pt": 21.48,
+    "dy": 21.48,
+    "size": 7.2,
+    "text": "551.55"
+   },
+   {
+    "abs_pt": 21.42,
+    "dy": 21.42,
+    "size": 7.2,
+    "text": "Tax superintendent"
+   },
+   {
+    "abs_pt": 21.1,
+    "dy": 21.1,
+    "size": 6.8,
+    "text": "Property tax department"
+   },
+   {
+    "abs_pt": 20.98,
+    "dy": 20.98,
+    "size": 7.2,
+    "text": "9"
+   },
+   {
+    "abs_pt": 20.98,
+    "dy": 20.98,
+    "size": 7.2,
+    "text": "Less: early payment rebate"
+   },
+   {
+    "abs_pt": 20.98,
+    "dy": 20.98,
+    "size": 7.2,
+    "text": "2% up to 31 May"
+   },
+   {
+    "abs_pt": 20.98,
+    "dy": 20.98,
+    "size": 7.2,
+    "text": "(180.96)"
+   },
+   {
+    "abs_pt": 20.23,
+    "dy": 20.23,
+    "size": 7.2,
+    "text": "8"
+   },
+   {
+    "abs_pt": 20.23,
+    "dy": 20.23,
+    "size": 7.2,
+    "text": "Sub-total"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

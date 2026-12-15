@@ -2,7 +2,7 @@
  "name": "form16-part-b",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:07:25",
+ "at": "2026-12-15T09:20:43",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
   "44_header_footer"
  ],
  "displacement": {
-  "med_dy": -2.5,
+  "med_dy": -6.8,
   "worst_dy": 139.9,
   "med_dx": 0.3,
   "bad_pages": [
@@ -31,14 +31,14 @@
    {
     "page": 2,
     "runs": 60,
-    "n_out": 54,
+    "n_out": 56,
     "budget": 3,
     "every_run_out": false,
     "worst_pt": 139.89,
     "worst_over_tolerance": 62.45
    }
   ],
-  "n_out": 104,
+  "n_out": 106,
   "out_runs": [
    {
     "abs_pt": 139.89,
@@ -53,8 +53,8 @@
     "text": "Page 2 of 2"
    },
    {
-    "abs_pt": 131.84,
-    "dy": -131.84,
+    "abs_pt": 138.24,
+    "dy": -138.24,
     "size": 7.2,
     "text": "0.00"
    },
@@ -107,6 +107,60 @@
     "text": "See rule 31(1)(b)"
    },
    {
+    "abs_pt": 32.34,
+    "dy": -32.34,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 32.34,
+    "dy": -32.34,
+    "size": 7.2,
+    "text": "Deductions under Chapter VI-A"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": -31.09,
+    "size": 7.2,
+    "text": "    (b) Section 80CCD(1B) \u2014 national pen"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": -31.09,
+    "size": 7.2,
+    "text": "50,000.00"
+   },
+   {
+    "abs_pt": 31.09,
+    "dy": -31.09,
+    "size": 7.2,
+    "text": "50,000.00"
+   },
+   {
+    "abs_pt": 29.09,
+    "dy": -29.09,
+    "size": 7.2,
+    "text": "    Total Chapter VI-A deductions"
+   },
+   {
+    "abs_pt": 29.09,
+    "dy": -29.09,
+    "size": 7.2,
+    "text": "2,34,800.00"
+   },
+   {
+    "abs_pt": 27.84,
+    "dy": -27.84,
+    "size": 7.2,
+    "text": "8"
+   },
+   {
+    "abs_pt": 27.84,
+    "dy": -27.84,
+    "size": 7.2,
+    "text": "Tax on total income"
+   },
+   {
     "abs_pt": 26.69,
     "dy": -26.69,
     "size": 7.2,
@@ -131,16 +185,16 @@
     "text": "Allowed (Rs)"
    },
    {
-    "abs_pt": 25.94,
-    "dy": -25.94,
+    "abs_pt": 25.84,
+    "dy": -25.84,
     "size": 7.2,
-    "text": "6"
+    "text": "11"
    },
    {
-    "abs_pt": 25.94,
-    "dy": -25.94,
+    "abs_pt": 25.84,
+    "dy": -25.84,
     "size": 7.2,
-    "text": "Deductions under Chapter VI-A"
+    "text": "Health and education cess at 4 per cent"
    },
    {
     "abs_pt": 25.19,
@@ -179,24 +233,6 @@
     "text": "3,84,400.00"
    },
    {
-    "abs_pt": 24.69,
-    "dy": -24.69,
-    "size": 7.2,
-    "text": "    (b) Section 80CCD(1B) \u2014 national pen"
-   },
-   {
-    "abs_pt": 24.69,
-    "dy": -24.69,
-    "size": 7.2,
-    "text": "50,000.00"
-   },
-   {
-    "abs_pt": 24.69,
-    "dy": -24.69,
-    "size": 7.2,
-    "text": "50,000.00"
-   },
-   {
     "abs_pt": 24.63,
     "dy": 24.63,
     "size": 7.2,
@@ -207,6 +243,18 @@
     "dy": 24.63,
     "size": 7.2,
     "text": "2,400.00"
+   },
+   {
+    "abs_pt": 24.59,
+    "dy": -24.59,
+    "size": 7.2,
+    "text": "13"
+   },
+   {
+    "abs_pt": 24.59,
+    "dy": -24.59,
+    "size": 7.2,
+    "text": "Tax deducted at source during the year"
    },
    {
     "abs_pt": 24.59,
@@ -231,57 +279,9 @@
     "dy": -24.44,
     "size": 7.0,
     "text": "Date: 31 May 2026"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "For Nirvaan Packaging Industries"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "Verification"
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "I, A. Deshpande, do hereby certify that "
-   },
-   {
-    "abs_pt": 24.44,
-    "dy": -24.44,
-    "size": 7.0,
-    "text": "Place: Pune"
-   },
-   {
-    "abs_pt": 23.94,
-    "dy": -23.94,
-    "size": 7.2,
-    "text": "    (c) Section 80D \u2014 medical insurance"
-   },
-   {
-    "abs_pt": 23.94,
-    "dy": -23.94,
-    "size": 7.2,
-    "text": "25,000.00"
-   },
-   {
-    "abs_pt": 23.94,
-    "dy": -23.94,
-    "size": 7.2,
-    "text": "25,000.00"
-   },
-   {
-    "abs_pt": 23.88,
-    "dy": 23.88,
-    "size": 7.2,
-    "text": "    (b) Entertainment allowance under se"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

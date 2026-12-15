@@ -1,14 +1,15 @@
 {
   "source": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render": "/scratch/tmp/lo-one-50n02w47/gst-invoice-with-qr-code.pdf",
-  "passed": 44,
+  "render": "/scratch/tmp/lo-one-92z8nfj6/gst-invoice-with-qr-code.pdf",
+  "passed": 43,
   "total": 47,
   "failed": [
     "18_displacement",
+    "23_line_pitch",
     "59_shape_anchor",
     "66_table_cell_width"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -143,56 +144,56 @@
             "text": "10,90,603.20"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "6"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "Caustic potash flakes 90%"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "2815"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "CPF/2610/11"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "2,000"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "138.39"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "2,76,780.00"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "49,820.40"
           },
           {
-            "abs_pt": 9.68,
-            "dy": -9.68,
+            "abs_pt": 9.78,
+            "dy": -9.78,
             "size": 6.6,
             "text": "3,26,600.40"
           },
@@ -321,8 +322,8 @@
     },
     "23_line_pitch": {
       "source": 18.4,
-      "render": 17.4,
-      "ok": true
+      "render": 17.3,
+      "ok": false
     },
     "25_invisible_text": {
       "source": 1,
@@ -536,5 +537,5 @@
   },
   "document": "gst-invoice-with-qr-code",
   "source_file": "/scratch/work/p2w/corpus/gst-invoice-with-qr-code.pdf",
-  "render_file": "/scratch/tmp/lo-one-50n02w47/gst-invoice-with-qr-code.pdf"
+  "render_file": "/scratch/tmp/lo-one-92z8nfj6/gst-invoice-with-qr-code.pdf"
 }

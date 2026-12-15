@@ -2,7 +2,7 @@
  "name": "03_stamp_vertical_90deg",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:09",
+ "at": "2026-12-15T09:19:48",
  "passed": 36,
  "total": 44,
  "failed": [
@@ -16,8 +16,8 @@
   "63_table_rows"
  ],
  "displacement": {
-  "med_dy": 56.7,
-  "worst_dy": 203.5,
+  "med_dy": 35.4,
+  "worst_dy": 89.2,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -30,254 +30,254 @@
     "n_out": 91,
     "budget": 5,
     "every_run_out": false,
-    "worst_pt": 203.48,
-    "worst_over_tolerance": 72.67
+    "worst_pt": 89.18,
+    "worst_over_tolerance": 31.85
    }
   ],
   "n_out": 91,
   "out_runs": [
    {
-    "abs_pt": 203.48,
-    "dy": 203.48,
+    "abs_pt": 89.18,
+    "dy": 89.18,
     "size": 8.0,
     "text": "UPI"
    },
    {
-    "abs_pt": 86.02,
-    "dy": 86.02,
+    "abs_pt": 64.72,
+    "dy": 64.72,
     "size": 8.0,
     "text": "1,60,412.55"
    },
    {
-    "abs_pt": 70.52,
-    "dy": 70.52,
+    "abs_pt": 49.22,
+    "dy": 49.22,
     "size": 8.0,
     "text": "30-06-2025"
    },
    {
-    "abs_pt": 70.52,
-    "dy": 70.52,
+    "abs_pt": 49.22,
+    "dy": 49.22,
     "size": 8.0,
     "text": "C/F \u2014 Closing Balance"
    },
    {
-    "abs_pt": 68.32,
-    "dy": 68.32,
+    "abs_pt": 47.03,
+    "dy": 47.03,
     "size": 8.0,
     "text": "21-06-2025"
    },
    {
-    "abs_pt": 68.32,
-    "dy": 68.32,
+    "abs_pt": 47.03,
+    "dy": 47.03,
     "size": 8.0,
     "text": "SI \u2014 LIC OF INDIA PREMIUM"
    },
    {
-    "abs_pt": 68.32,
-    "dy": 68.32,
+    "abs_pt": 47.03,
+    "dy": 47.03,
     "size": 8.0,
     "text": "SI"
    },
    {
-    "abs_pt": 68.32,
-    "dy": 68.32,
+    "abs_pt": 47.03,
+    "dy": 47.03,
     "size": 8.0,
     "text": "3,174.00"
    },
    {
-    "abs_pt": 67.64,
-    "dy": 67.64,
+    "abs_pt": 46.34,
+    "dy": 46.34,
     "size": 7.5,
     "text": "This is a system generated statement. Pl"
    },
    {
-    "abs_pt": 67.61,
-    "dy": 67.61,
+    "abs_pt": 46.31,
+    "dy": 46.31,
     "size": 7.5,
     "text": "Interest credited during the period: Rs."
    },
    {
-    "abs_pt": 66.87,
-    "dy": 66.87,
+    "abs_pt": 45.58,
+    "dy": 45.58,
     "size": 8.0,
     "text": "12-06-2025"
    },
    {
-    "abs_pt": 66.87,
-    "dy": 66.87,
+    "abs_pt": 45.58,
+    "dy": 45.58,
     "size": 8.0,
     "text": "ATM WDL \u2014 GANDHI BAZAAR"
    },
    {
-    "abs_pt": 66.87,
-    "dy": 66.87,
+    "abs_pt": 45.58,
+    "dy": 45.58,
     "size": 8.0,
     "text": "ATM"
    },
    {
-    "abs_pt": 66.87,
-    "dy": 66.87,
+    "abs_pt": 45.58,
+    "dy": 45.58,
     "size": 8.0,
     "text": "15,000.00"
    },
    {
-    "abs_pt": 66.87,
-    "dy": 66.87,
+    "abs_pt": 45.58,
+    "dy": 45.58,
     "size": 8.0,
     "text": "1,63,586.55"
    },
    {
-    "abs_pt": 65.42,
-    "dy": 65.42,
+    "abs_pt": 44.13,
+    "dy": 44.13,
     "size": 8.0,
     "text": "03-06-2025"
    },
    {
-    "abs_pt": 65.42,
-    "dy": 65.42,
+    "abs_pt": 44.13,
+    "dy": 44.13,
     "size": 8.0,
     "text": "NEFT CR \u2014 RENT FROM TENANT"
    },
    {
-    "abs_pt": 65.42,
-    "dy": 65.42,
+    "abs_pt": 44.13,
+    "dy": 44.13,
     "size": 8.0,
     "text": "NEFT"
    },
    {
-    "abs_pt": 65.42,
-    "dy": 65.42,
+    "abs_pt": 44.13,
+    "dy": 44.13,
     "size": 8.0,
     "text": "18,000.00"
    },
    {
-    "abs_pt": 65.42,
-    "dy": 65.42,
+    "abs_pt": 44.13,
+    "dy": 44.13,
     "size": 8.0,
     "text": "1,78,586.55"
    },
    {
-    "abs_pt": 63.98,
-    "dy": 63.98,
+    "abs_pt": 42.68,
+    "dy": 42.68,
     "size": 8.0,
     "text": "28-05-2025"
    },
    {
-    "abs_pt": 63.98,
-    "dy": 63.98,
+    "abs_pt": 42.68,
+    "dy": 42.68,
     "size": 8.0,
     "text": "UPI/DR/AMAZON PAY INDIA"
    },
    {
-    "abs_pt": 63.98,
-    "dy": 63.98,
+    "abs_pt": 42.68,
+    "dy": 42.68,
     "size": 8.0,
     "text": "1,299.00"
    },
    {
-    "abs_pt": 63.98,
-    "dy": 63.98,
+    "abs_pt": 42.68,
+    "dy": 42.68,
     "size": 8.0,
     "text": "1,60,586.55"
    },
    {
-    "abs_pt": 62.53,
-    "dy": 62.53,
+    "abs_pt": 41.23,
+    "dy": 41.23,
     "size": 8.0,
     "text": "15-05-2025"
    },
    {
-    "abs_pt": 62.53,
-    "dy": 62.53,
+    "abs_pt": 41.23,
+    "dy": 41.23,
     "size": 8.0,
     "text": "TD RENEWAL \u2014 INT CREDIT"
    },
    {
-    "abs_pt": 62.53,
-    "dy": 62.53,
+    "abs_pt": 41.23,
+    "dy": 41.23,
     "size": 8.0,
     "text": "TD"
    },
    {
-    "abs_pt": 62.53,
-    "dy": 62.53,
+    "abs_pt": 41.23,
+    "dy": 41.23,
     "size": 8.0,
     "text": "6,180.00"
    },
    {
-    "abs_pt": 62.53,
-    "dy": 62.53,
+    "abs_pt": 41.23,
+    "dy": 41.23,
     "size": 8.0,
     "text": "1,61,885.55"
    },
    {
-    "abs_pt": 61.08,
-    "dy": 61.08,
+    "abs_pt": 39.78,
+    "dy": 39.78,
     "size": 8.0,
     "text": "09-05-2025"
    },
    {
-    "abs_pt": 61.08,
-    "dy": 61.08,
+    "abs_pt": 39.78,
+    "dy": 39.78,
     "size": 8.0,
     "text": "ECS DR \u2014 KAVERI GRAMEENA BANK EMI"
    },
    {
-    "abs_pt": 61.08,
-    "dy": 61.08,
+    "abs_pt": 39.78,
+    "dy": 39.78,
     "size": 8.0,
     "text": "ECS"
    },
    {
-    "abs_pt": 61.08,
-    "dy": 61.08,
+    "abs_pt": 39.78,
+    "dy": 39.78,
     "size": 8.0,
     "text": "7,442.00"
    },
    {
-    "abs_pt": 61.08,
-    "dy": 61.08,
+    "abs_pt": 39.78,
+    "dy": 39.78,
     "size": 8.0,
     "text": "1,55,705.55"
    },
    {
-    "abs_pt": 59.63,
-    "dy": 59.63,
+    "abs_pt": 38.33,
+    "dy": 38.33,
     "size": 8.0,
     "text": "02-05-2025"
    },
    {
-    "abs_pt": 59.63,
-    "dy": 59.63,
+    "abs_pt": 38.33,
+    "dy": 38.33,
     "size": 8.0,
     "text": "UPI/DR/BESCOM ELECTRICITY"
    },
    {
-    "abs_pt": 59.63,
-    "dy": 59.63,
+    "abs_pt": 38.33,
+    "dy": 38.33,
     "size": 8.0,
     "text": "2,840.00"
    },
    {
-    "abs_pt": 59.63,
-    "dy": 59.63,
+    "abs_pt": 38.33,
+    "dy": 38.33,
     "size": 8.0,
     "text": "1,63,147.55"
    },
    {
-    "abs_pt": 58.18,
-    "dy": 58.18,
+    "abs_pt": 36.88,
+    "dy": 36.88,
     "size": 8.0,
     "text": "30-04-2025"
    },
    {
-    "abs_pt": 58.18,
-    "dy": 58.18,
+    "abs_pt": 36.88,
+    "dy": 36.88,
     "size": 8.0,
     "text": "BANK CHARGES \u2014 SMS ALERT"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

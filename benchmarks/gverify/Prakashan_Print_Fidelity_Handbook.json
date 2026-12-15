@@ -1,33 +1,26 @@
 {
  "name": "Prakashan_Print_Fidelity_Handbook",
  "status": "page_count_refused",
- "pages": 13,
+ "pages": 12,
  "want": 10,
- "at": "2026-12-15T06:05:17",
+ "at": "2026-12-15T09:20:36",
  "extra_pages": [
   {
    "page": 11,
-   "words": 365,
-   "chars": 1721,
-   "drawings": 14,
-   "images": 11
-  },
-  {
-   "page": 12,
-   "words": 151,
-   "chars": 735,
-   "drawings": 25,
+   "words": 170,
+   "chars": 852,
+   "drawings": 27,
    "images": 19
   },
   {
-   "page": 13,
-   "words": 19,
-   "chars": 117,
-   "drawings": 10,
+   "page": 12,
+   "words": 0,
+   "chars": 0,
+   "drawings": 1,
    "images": 22
   }
  ],
  "export": "Prakashan_Print_Fidelity_Handbook.refused.pdf",
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

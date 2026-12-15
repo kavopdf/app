@@ -2,15 +2,15 @@
  "name": "316_contract_with_schedules",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:58:01",
+ "at": "2026-12-15T09:20:01",
  "passed": 46,
  "total": 47,
  "failed": [
   "18_displacement"
  ],
  "displacement": {
-  "med_dy": 8.1,
-  "worst_dy": 50.5,
+  "med_dy": 7.6,
+  "worst_dy": 34.3,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -20,128 +20,122 @@
    {
     "page": 1,
     "runs": 42,
-    "n_out": 31,
+    "n_out": 30,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 50.47,
-    "worst_over_tolerance": 18.03
+    "worst_pt": 34.3,
+    "worst_over_tolerance": 12.25
    }
   ],
-  "n_out": 31,
+  "n_out": 30,
   "out_runs": [
    {
-    "abs_pt": 50.47,
-    "dy": 50.47,
+    "abs_pt": 34.3,
+    "dy": 34.3,
     "size": 8.0,
     "text": "per pallet"
    },
    {
-    "abs_pt": 36.29,
-    "dy": 36.29,
+    "abs_pt": 17.1,
+    "dy": 17.1,
     "size": 8.0,
     "text": "Loading / unloading"
    },
    {
-    "abs_pt": 36.29,
-    "dy": 36.29,
+    "abs_pt": 17.1,
+    "dy": 17.1,
     "size": 8.0,
     "text": "per tonne"
    },
    {
-    "abs_pt": 36.29,
-    "dy": 36.29,
+    "abs_pt": 17.1,
+    "dy": 17.1,
     "size": 8.0,
     "text": "1,250.00"
    },
    {
-    "abs_pt": 32.87,
-    "dy": 32.87,
+    "abs_pt": 16.7,
+    "dy": 16.7,
     "size": 8.0,
     "text": "Handling (outbound)"
    },
    {
-    "abs_pt": 32.87,
-    "dy": 32.87,
+    "abs_pt": 16.7,
+    "dy": 16.7,
     "size": 8.0,
     "text": "92.00"
    },
    {
-    "abs_pt": 30.86,
-    "dy": 30.86,
-    "size": 9.5,
-    "text": "Authorised Signatory      Authorised Sig"
-   },
-   {
-    "abs_pt": 30.41,
-    "dy": 30.41,
-    "size": 9.5,
-    "text": "_________________________      _________"
-   },
-   {
-    "abs_pt": 29.96,
-    "dy": 29.96,
-    "size": 9.5,
-    "text": "For Shreeji Logistics Pvt Ltd      For M"
-   },
-   {
-    "abs_pt": 29.95,
-    "dy": 29.95,
-    "size": 9.5,
-    "text": "IN WITNESS WHEREOF the parties have exec"
-   },
-   {
-    "abs_pt": 29.44,
-    "dy": 29.44,
+    "abs_pt": 16.3,
+    "dy": 16.3,
     "size": 8.0,
     "text": "Handling (inbound)"
    },
    {
-    "abs_pt": 29.44,
-    "dy": 29.44,
+    "abs_pt": 16.3,
+    "dy": 16.3,
     "size": 8.0,
     "text": "85.00"
    },
    {
-    "abs_pt": 26.02,
-    "dy": 26.02,
+    "abs_pt": 15.9,
+    "dy": 15.9,
     "size": 8.0,
     "text": "Storage"
    },
    {
-    "abs_pt": 26.02,
-    "dy": 26.02,
+    "abs_pt": 15.9,
+    "dy": 15.9,
     "size": 8.0,
     "text": "per pallet position per month"
    },
    {
-    "abs_pt": 26.02,
-    "dy": 26.02,
+    "abs_pt": 15.9,
+    "dy": 15.9,
     "size": 8.0,
     "text": "412.00"
    },
    {
-    "abs_pt": 22.6,
-    "dy": 22.6,
+    "abs_pt": 15.74,
+    "dy": 15.74,
+    "size": 9.5,
+    "text": "Authorised Signatory      Authorised Sig"
+   },
+   {
+    "abs_pt": 15.5,
+    "dy": 15.5,
     "size": 8.0,
     "text": "Service"
    },
    {
-    "abs_pt": 22.6,
-    "dy": 22.6,
+    "abs_pt": 15.5,
+    "dy": 15.5,
     "size": 8.0,
     "text": "Unit"
    },
    {
-    "abs_pt": 22.6,
-    "dy": 22.6,
+    "abs_pt": 15.5,
+    "dy": 15.5,
     "size": 8.0,
     "text": "Rate (INR)"
    },
    {
-    "abs_pt": 11.84,
-    "dy": 11.84,
-    "size": 8.0,
-    "text": "per pallet"
+    "abs_pt": 15.29,
+    "dy": 15.29,
+    "size": 9.5,
+    "text": "_________________________      _________"
+   },
+   {
+    "abs_pt": 14.84,
+    "dy": 14.84,
+    "size": 9.5,
+    "text": "IN WITNESS WHEREOF the parties have exec"
+   },
+   {
+    "abs_pt": 14.84,
+    "dy": 14.84,
+    "size": 9.5,
+    "text": "For Shreeji Logistics Pvt Ltd      For M"
    },
    {
     "abs_pt": 8.72,
@@ -217,6 +211,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

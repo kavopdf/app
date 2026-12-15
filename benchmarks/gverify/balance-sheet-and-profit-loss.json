@@ -2,7 +2,7 @@
  "name": "balance-sheet-and-profit-loss",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:05:16",
+ "at": "2026-12-15T09:20:39",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,7 +10,7 @@
   "44_header_footer"
  ],
  "displacement": {
-  "med_dy": -8.4,
+  "med_dy": -8.6,
   "worst_dy": 178.4,
   "med_dx": -0.1,
   "bad_pages": [
@@ -22,7 +22,7 @@
    {
     "page": 1,
     "runs": 85,
-    "n_out": 83,
+    "n_out": 82,
     "budget": 5,
     "every_run_out": false,
     "worst_pt": 172.39,
@@ -38,7 +38,7 @@
     "worst_over_tolerance": 79.63
    }
   ],
-  "n_out": 169,
+  "n_out": 168,
   "out_runs": [
    {
     "abs_pt": 178.36,
@@ -65,16 +65,16 @@
     "text": "Page 1 of 2"
    },
    {
-    "abs_pt": 43.64,
-    "dy": 43.64,
-    "size": 7.2,
-    "text": "11"
-   },
-   {
     "abs_pt": 40.01,
     "dy": -40.01,
     "size": 7.2,
     "text": "19"
+   },
+   {
+    "abs_pt": 37.24,
+    "dy": 37.24,
+    "size": 7.2,
+    "text": "11"
    },
    {
     "abs_pt": 37.04,
@@ -107,6 +107,30 @@
     "text": "24"
    },
    {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "I.  Revenue from operations"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "17"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "8,412.60"
+   },
+   {
+    "abs_pt": 30.51,
+    "dy": -30.51,
+    "size": 7.2,
+    "text": "7,688.40"
+   },
+   {
     "abs_pt": 29.74,
     "dy": 29.74,
     "size": 7.2,
@@ -125,76 +149,40 @@
     "text": "5,077.19"
    },
    {
-    "abs_pt": 28.99,
-    "dy": 28.99,
+    "abs_pt": 29.26,
+    "dy": -29.26,
     "size": 7.2,
-    "text": "    (d) Other current assets"
+    "text": "III.  Total income"
    },
    {
-    "abs_pt": 28.99,
-    "dy": 28.99,
+    "abs_pt": 29.26,
+    "dy": -29.26,
     "size": 7.2,
-    "text": "16"
+    "text": "8,499.04"
    },
    {
-    "abs_pt": 28.99,
-    "dy": 28.99,
+    "abs_pt": 29.26,
+    "dy": -29.26,
     "size": 7.2,
-    "text": "94.38"
+    "text": "7,762.52"
    },
    {
-    "abs_pt": 28.99,
-    "dy": 28.99,
+    "abs_pt": 27.26,
+    "dy": -27.26,
     "size": 7.2,
-    "text": "90.95"
+    "text": "    (b) Purchases of stock-in-trade"
    },
    {
-    "abs_pt": 28.49,
-    "dy": 28.49,
+    "abs_pt": 27.26,
+    "dy": -27.26,
     "size": 7.2,
-    "text": "    (c) Cash and cash equivalents"
+    "text": "412.44"
    },
    {
-    "abs_pt": 28.49,
-    "dy": 28.49,
+    "abs_pt": 27.26,
+    "dy": -27.26,
     "size": 7.2,
-    "text": "15"
-   },
-   {
-    "abs_pt": 28.49,
-    "dy": 28.49,
-    "size": 7.2,
-    "text": "192.55"
-   },
-   {
-    "abs_pt": 28.49,
-    "dy": 28.49,
-    "size": 7.2,
-    "text": "174.28"
-   },
-   {
-    "abs_pt": 27.74,
-    "dy": 27.74,
-    "size": 7.2,
-    "text": "    (b) Trade receivables"
-   },
-   {
-    "abs_pt": 27.74,
-    "dy": 27.74,
-    "size": 7.2,
-    "text": "14"
-   },
-   {
-    "abs_pt": 27.74,
-    "dy": 27.74,
-    "size": 7.2,
-    "text": "1,268.40"
-   },
-   {
-    "abs_pt": 27.74,
-    "dy": 27.74,
-    "size": 7.2,
-    "text": "1,051.06"
+    "text": "388.20"
    },
    {
     "abs_pt": 26.99,
@@ -227,46 +215,28 @@
     "text": "2.  Current assets"
    },
    {
-    "abs_pt": 25.74,
-    "dy": 25.74,
+    "abs_pt": 26.01,
+    "dy": -26.01,
     "size": 7.2,
-    "text": "    (c) Intangible assets"
+    "text": "    (d) Employee benefits expense"
    },
    {
-    "abs_pt": 25.74,
-    "dy": 25.74,
+    "abs_pt": 26.01,
+    "dy": -26.01,
     "size": 7.2,
-    "text": "12"
+    "text": "21"
    },
    {
-    "abs_pt": 25.74,
-    "dy": 25.74,
+    "abs_pt": 26.01,
+    "dy": -26.01,
     "size": 7.2,
-    "text": "26.12"
+    "text": "1,142.80"
    },
    {
-    "abs_pt": 25.74,
-    "dy": 25.74,
+    "abs_pt": 26.01,
+    "dy": -26.01,
     "size": 7.2,
-    "text": "31.44"
-   },
-   {
-    "abs_pt": 25.24,
-    "dy": 25.24,
-    "size": 7.2,
-    "text": "    (b) Capital work in progress"
-   },
-   {
-    "abs_pt": 25.24,
-    "dy": 25.24,
-    "size": 7.2,
-    "text": "188.44"
-   },
-   {
-    "abs_pt": 25.24,
-    "dy": 25.24,
-    "size": 7.2,
-    "text": "141.12"
+    "text": "1,048.66"
    },
    {
     "abs_pt": 24.86,
@@ -279,9 +249,39 @@
     "dy": -24.86,
     "size": 7.2,
     "text": "Note"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "2025-26"
+   },
+   {
+    "abs_pt": 24.86,
+    "dy": -24.86,
+    "size": 7.2,
+    "text": "2024-25"
+   },
+   {
+    "abs_pt": 24.01,
+    "dy": -24.01,
+    "size": 7.2,
+    "text": "    (g) Other expenses"
+   },
+   {
+    "abs_pt": 24.01,
+    "dy": -24.01,
+    "size": 7.2,
+    "text": "23"
+   },
+   {
+    "abs_pt": 24.01,
+    "dy": -24.01,
+    "size": 7.2,
+    "text": "1,024.36"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

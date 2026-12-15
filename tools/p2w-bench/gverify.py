@@ -688,7 +688,25 @@ def collect_lo(name, force=False):
     os.makedirs(LORES, exist_ok=True)
     out_json = os.path.join(LORES, name + ".json")
     if os.path.exists(out_json) and not force:
-        return "already have it"
+        # AN EXPLICIT --lo IS A REQUEST TO MEASURE THIS DOCUMENT, AND IT USED TO BE SILENTLY IGNORED.
+        #
+        # Measured 15 Dec: a run re-measured the LibreOffice side of all 106 documents this commit
+        # changed with `gverify.py --lo <name>`, read the store back, and reported "0 documents worse,
+        # 0 page-count changes". Every one of those 106 calls had returned "already have it" - the CLI
+        # never passes force - so the comparison it printed was the 06 Dec baseline against itself.
+        # The arm was then measured properly with --lo-stale, which does pass force, and the true
+        # answer was 3 documents better and 1 worse. A comparison of a store with itself always looks
+        # perfect, and that is the most expensive kind of green.
+        #
+        # So the guard now names the engine the stored row describes and says which command
+        # re-measures it, instead of answering a request with a shrug.
+        try:
+            _d = json.load(open(out_json, encoding="utf-8"))
+        except Exception:
+            _d = {}
+        return ("already have it - the stored row is on engine %s and this did NOT re-measure it. "
+                "Use --lo-stale (it passes force) to re-measure."
+                % (_d.get("engine") or "unknown"))
     # A SHARED OUTPUT DIRECTORY AND A SHARED LIBREOFFICE PROFILE ARE WHY THIS FAILED WITH NO REASON.
     # Measured 26 Nov: two gverify.py --lo calls returned "soffice produced nothing" and the caller had
     # nothing to go on, because the return code was never read. A fixed /tmp/lo-one means a second

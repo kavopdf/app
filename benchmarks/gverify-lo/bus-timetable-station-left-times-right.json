@@ -1,12 +1,12 @@
 {
   "source": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render": "/scratch/tmp/lo-one-isidmk_p/bus-timetable-station-left-times-right.pdf",
+  "render": "/scratch/tmp/lo-one-2pzgpr95/bus-timetable-station-left-times-right.pdf",
   "passed": 41,
   "total": 42,
   "failed": [
     "18_displacement"
   ],
-  "engine": "514ec5c664d0e998",
+  "engine": "574f5e4b1eddaf85",
   "ok": false,
   "checks": {
     "01_page_count": {
@@ -87,212 +87,200 @@
             "text": "1"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC sleeper"
+            "text": "Shivshahi  \u00b7  AC seater"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC sleeper"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Ordinary  \u00b7  via Satara"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Shivshahi  \u00b7  AC seater"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Ordinary  \u00b7  via Satara"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Shivshahi  \u00b7  AC seater"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC sleeper"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Ordinary  \u00b7  via Satara"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Ordinary  \u00b7  night service"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Shivshahi  \u00b7  AC seater"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Shivshahi  \u00b7  AC sleeper"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 8.2,
-            "text": "Semi-luxury  \u00b7  non-AC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC seater"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 8.2,
-            "text": "Shivshahi  \u00b7  AC sleeper"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Ordinary  \u00b7  night service"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Shivshahi  \u00b7  AC sleeper"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
-          },
-          {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
-            "size": 6.4,
-            "text": "MSRTC"
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
           },
           {
-            "abs_pt": 2.89,
-            "dy": 2.89,
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Ordinary  \u00b7  via Satara"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC seater"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Ordinary  \u00b7  via Satara"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC seater"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC sleeper"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC seater"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Semi-luxury  \u00b7  non-AC"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC seater"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC seater"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
+            "size": 8.2,
+            "text": "Shivshahi  \u00b7  AC sleeper"
+          },
+          {
+            "abs_pt": 2.99,
+            "dy": 2.99,
             "size": 8.2,
             "text": "Shivshahi  \u00b7  AC seater"
           },
@@ -305,8 +293,20 @@
           {
             "abs_pt": 2.89,
             "dy": 2.89,
-            "size": 8.2,
-            "text": "Semi-luxury  \u00b7  non-AC"
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": 2.89,
+            "size": 6.4,
+            "text": "MSRTC"
+          },
+          {
+            "abs_pt": 2.89,
+            "dy": 2.89,
+            "size": 6.4,
+            "text": "MSRTC"
           },
           {
             "abs_pt": 2.89,
@@ -509,5 +509,5 @@
   },
   "document": "bus-timetable-station-left-times-right",
   "source_file": "/scratch/work/p2w/corpus/bus-timetable-station-left-times-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-isidmk_p/bus-timetable-station-left-times-right.pdf"
+  "render_file": "/scratch/tmp/lo-one-2pzgpr95/bus-timetable-station-left-times-right.pdf"
 }

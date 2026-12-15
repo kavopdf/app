@@ -2,16 +2,15 @@
  "name": "370_offer_letter",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:01:09",
- "passed": 45,
+ "at": "2026-12-15T09:20:21",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 24.5,
-  "worst_dy": 43.1,
+  "med_dy": 12.8,
+  "worst_dy": 15.8,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -24,137 +23,131 @@
     "n_out": 26,
     "budget": 2,
     "every_run_out": false,
-    "worst_pt": 43.08,
-    "worst_over_tolerance": 14.48
+    "worst_pt": 15.83,
+    "worst_over_tolerance": 4.65
    }
   ],
   "n_out": 26,
   "out_runs": [
    {
-    "abs_pt": 43.08,
-    "dy": 43.08,
-    "size": 8.5,
-    "text": "Total fixed cost to company"
-   },
-   {
-    "abs_pt": 43.08,
-    "dy": 43.08,
-    "size": 8.5,
-    "text": "13,92,000"
-   },
-   {
-    "abs_pt": 41.64,
-    "dy": 41.64,
+    "abs_pt": 15.83,
+    "dy": 15.83,
     "size": 10.5,
     "text": "Director - Human Resources"
    },
    {
-    "abs_pt": 40.54,
-    "dy": 40.54,
+    "abs_pt": 14.73,
+    "dy": 14.73,
     "size": 10.5,
     "text": "Sd/-"
    },
    {
-    "abs_pt": 39.99,
-    "dy": 39.99,
+    "abs_pt": 14.18,
+    "dy": 14.18,
     "size": 10.5,
     "text": "Yours sincerely,"
    },
    {
-    "abs_pt": 39.44,
-    "dy": 39.44,
-    "size": 10.5,
-    "text": "We look forward to welcoming you to the "
-   },
-   {
-    "abs_pt": 39.32,
-    "dy": 39.32,
+    "abs_pt": 13.82,
+    "dy": 13.82,
     "size": 8.5,
     "text": "Performance bonus (target)"
    },
    {
-    "abs_pt": 39.32,
-    "dy": 39.32,
+    "abs_pt": 13.82,
+    "dy": 13.82,
     "size": 8.5,
     "text": "1,20,000"
    },
    {
-    "abs_pt": 38.89,
-    "dy": 38.89,
-    "size": 10.5,
-    "text": "letter."
-   },
-   {
-    "abs_pt": 38.34,
-    "dy": 38.34,
-    "size": 10.5,
-    "text": "check. Please confirm acceptance by sign"
-   },
-   {
-    "abs_pt": 37.9,
-    "dy": 37.9,
-    "size": 10.5,
-    "text": "This offer is subject to satisfactory ve"
-   },
-   {
-    "abs_pt": 35.87,
-    "dy": 35.87,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 8.5,
-    "text": "Provident fund (employer contribution)"
+    "text": "Total fixed cost to company"
    },
    {
-    "abs_pt": 35.87,
-    "dy": 35.87,
+    "abs_pt": 13.8,
+    "dy": 13.8,
     "size": 8.5,
-    "text": "72,000"
+    "text": "13,92,000"
    },
    {
-    "abs_pt": 31.76,
-    "dy": 31.76,
+    "abs_pt": 13.63,
+    "dy": 13.63,
+    "size": 10.5,
+    "text": "We look forward to welcoming you to the "
+   },
+   {
+    "abs_pt": 13.32,
+    "dy": 13.32,
     "size": 8.5,
     "text": "Special allowance"
    },
    {
-    "abs_pt": 31.76,
-    "dy": 31.76,
+    "abs_pt": 13.32,
+    "dy": 13.32,
     "size": 8.5,
     "text": "3,40,800"
    },
    {
-    "abs_pt": 27.96,
-    "dy": 27.96,
+    "abs_pt": 13.3,
+    "dy": 13.3,
+    "size": 8.5,
+    "text": "Provident fund (employer contribution)"
+   },
+   {
+    "abs_pt": 13.3,
+    "dy": 13.3,
+    "size": 8.5,
+    "text": "72,000"
+   },
+   {
+    "abs_pt": 13.3,
+    "dy": 13.3,
     "size": 8.5,
     "text": "Conveyance allowance"
    },
    {
-    "abs_pt": 27.96,
-    "dy": 27.96,
+    "abs_pt": 13.3,
+    "dy": 13.3,
     "size": 8.5,
     "text": "19,200"
    },
    {
-    "abs_pt": 24.5,
-    "dy": 24.5,
+    "abs_pt": 13.08,
+    "dy": 13.08,
+    "size": 10.5,
+    "text": "letter."
+   },
+   {
+    "abs_pt": 12.82,
+    "dy": 12.82,
     "size": 8.5,
     "text": "House rent allowance"
    },
    {
-    "abs_pt": 24.5,
-    "dy": 24.5,
+    "abs_pt": 12.82,
+    "dy": 12.82,
     "size": 8.5,
     "text": "2,40,000"
    },
    {
-    "abs_pt": 20.35,
-    "dy": 20.35,
+    "abs_pt": 12.8,
+    "dy": 12.8,
     "size": 8.5,
     "text": "Basic salary"
    },
    {
-    "abs_pt": 20.35,
-    "dy": 20.35,
+    "abs_pt": 12.8,
+    "dy": 12.8,
     "size": 8.5,
     "text": "6,00,000"
+   },
+   {
+    "abs_pt": 12.53,
+    "dy": 12.53,
+    "size": 10.5,
+    "text": "check. Please confirm acceptance by sign"
    },
    {
     "abs_pt": 12.35,
@@ -167,6 +160,12 @@
     "dy": 12.2,
     "size": 8.5,
     "text": "Amount (INR per"
+   },
+   {
+    "abs_pt": 12.09,
+    "dy": 12.09,
+    "size": 10.5,
+    "text": "This offer is subject to satisfactory ve"
    },
    {
     "abs_pt": 11.82,
@@ -188,6 +187,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

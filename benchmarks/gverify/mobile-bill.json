@@ -2,16 +2,15 @@
  "name": "mobile-bill",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:08:14",
- "passed": 45,
+ "at": "2026-12-15T09:20:50",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "59_shape_anchor"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 26.3,
-  "worst_dy": 159.4,
+  "med_dy": 16.4,
+  "worst_dy": 164.3,
   "med_dx": -0.1,
   "bad_pages": [
    0
@@ -21,257 +20,257 @@
    {
     "page": 1,
     "runs": 112,
-    "n_out": 110,
+    "n_out": 104,
     "budget": 6,
     "every_run_out": false,
-    "worst_pt": 159.44,
-    "worst_over_tolerance": 71.18
+    "worst_pt": 164.33,
+    "worst_over_tolerance": 73.36
    }
   ],
-  "n_out": 110,
+  "n_out": 104,
   "out_runs": [
    {
-    "abs_pt": 159.44,
-    "dy": -159.44,
+    "abs_pt": 164.33,
+    "dy": -164.33,
     "size": 6.4,
     "text": "Vistara Telecom  \u00b7  +91 98200 44112  \u00b7  "
    },
    {
-    "abs_pt": 159.44,
-    "dy": -159.44,
+    "abs_pt": 164.33,
+    "dy": -164.33,
     "size": 6.4,
     "text": "Page 1 of 1"
    },
    {
-    "abs_pt": 81.49,
-    "dy": 81.49,
+    "abs_pt": 71.49,
+    "dy": 71.49,
     "size": 7.2,
     "text": "Unlimited"
    },
    {
-    "abs_pt": 81.49,
-    "dy": 81.49,
+    "abs_pt": 71.49,
+    "dy": 71.49,
     "size": 7.2,
     "text": "\u2014"
    },
    {
-    "abs_pt": 81.49,
-    "dy": 81.49,
+    "abs_pt": 71.49,
+    "dy": 71.49,
     "size": 7.2,
     "text": "0.00"
    },
    {
-    "abs_pt": 64.59,
-    "dy": 64.59,
+    "abs_pt": 53.59,
+    "dy": 53.59,
     "size": 7.2,
     "text": "\u2014"
    },
    {
-    "abs_pt": 54.71,
-    "dy": 54.71,
+    "abs_pt": 43.37,
+    "dy": 43.37,
     "size": 7.4,
     "text": "104.76"
    },
    {
-    "abs_pt": 44.69,
-    "dy": 44.69,
+    "abs_pt": 34.69,
+    "dy": 34.69,
     "size": 7.2,
     "text": "3 GB per day"
    },
    {
-    "abs_pt": 38.46,
-    "dy": 38.46,
+    "abs_pt": 26.97,
+    "dy": 26.97,
     "size": 7.4,
     "text": "10"
    },
    {
-    "abs_pt": 38.46,
-    "dy": 38.46,
+    "abs_pt": 26.97,
+    "dy": 26.97,
     "size": 7.4,
     "text": "Net amount payable"
    },
    {
-    "abs_pt": 38.46,
-    "dy": 38.46,
+    "abs_pt": 26.97,
+    "dy": 26.97,
     "size": 7.4,
     "text": "873.52"
    },
    {
-    "abs_pt": 37.96,
-    "dy": 37.96,
+    "abs_pt": 26.52,
+    "dy": 26.52,
+    "size": 7.2,
+    "text": "Amount in words: Rupees Eight Hundred Se"
+   },
+   {
+    "abs_pt": 26.47,
+    "dy": 26.47,
     "size": 7.4,
     "text": "9"
    },
    {
-    "abs_pt": 37.96,
-    "dy": 37.96,
+    "abs_pt": 26.47,
+    "dy": 26.47,
     "size": 7.4,
     "text": "Less: advance payment received"
    },
    {
-    "abs_pt": 37.96,
-    "dy": 37.96,
+    "abs_pt": 26.47,
+    "dy": 26.47,
     "size": 7.4,
     "text": "(500.00)"
    },
    {
-    "abs_pt": 37.06,
-    "dy": 37.06,
+    "abs_pt": 26.3,
+    "dy": 26.3,
+    "size": 6.8,
+    "text": "SAC 998413  \u00b7  This is a tax invoice und"
+   },
+   {
+    "abs_pt": 26.17,
+    "dy": 26.17,
+    "size": 6.6,
+    "text": "For assistance call 198 from your Vistar"
+   },
+   {
+    "abs_pt": 25.72,
+    "dy": 25.72,
     "size": 7.4,
     "text": "8"
    },
    {
-    "abs_pt": 37.06,
-    "dy": 37.06,
+    "abs_pt": 25.72,
+    "dy": 25.72,
     "size": 7.4,
     "text": "Total amount payable"
    },
    {
-    "abs_pt": 37.06,
-    "dy": 37.06,
+    "abs_pt": 25.72,
+    "dy": 25.72,
     "size": 7.4,
     "text": "1,373.52"
    },
    {
-    "abs_pt": 36.31,
-    "dy": 36.31,
+    "abs_pt": 24.97,
+    "dy": 24.97,
     "size": 7.4,
     "text": "7"
    },
    {
-    "abs_pt": 36.31,
-    "dy": 36.31,
+    "abs_pt": 24.97,
+    "dy": 24.97,
     "size": 7.4,
     "text": "SGST at 9 per cent"
    },
    {
-    "abs_pt": 35.81,
-    "dy": 35.81,
+    "abs_pt": 24.47,
+    "dy": 24.47,
     "size": 7.4,
     "text": "6"
    },
    {
-    "abs_pt": 35.81,
-    "dy": 35.81,
+    "abs_pt": 24.47,
+    "dy": 24.47,
     "size": 7.4,
     "text": "CGST at 9 per cent"
    },
    {
-    "abs_pt": 35.06,
-    "dy": 35.06,
+    "abs_pt": 23.72,
+    "dy": 23.72,
     "size": 7.4,
     "text": "5"
    },
    {
-    "abs_pt": 35.06,
-    "dy": 35.06,
+    "abs_pt": 23.72,
+    "dy": 23.72,
     "size": 7.4,
     "text": "Sub-total"
    },
    {
-    "abs_pt": 35.06,
-    "dy": 35.06,
+    "abs_pt": 23.72,
+    "dy": 23.72,
     "size": 7.4,
     "text": "1,164.00"
    },
    {
-    "abs_pt": 34.56,
-    "dy": 34.56,
+    "abs_pt": 23.22,
+    "dy": 23.22,
     "size": 7.4,
     "text": "4"
    },
    {
-    "abs_pt": 34.56,
-    "dy": 34.56,
+    "abs_pt": 23.22,
+    "dy": 23.22,
     "size": 7.4,
     "text": "One-time charges \u2014 eSIM replacement"
    },
    {
-    "abs_pt": 34.56,
-    "dy": 34.56,
+    "abs_pt": 23.22,
+    "dy": 23.22,
     "size": 7.4,
     "text": "50.00"
    },
    {
-    "abs_pt": 33.66,
-    "dy": 33.66,
+    "abs_pt": 22.47,
+    "dy": 22.47,
     "size": 7.4,
     "text": "3"
    },
    {
-    "abs_pt": 33.66,
-    "dy": 33.66,
+    "abs_pt": 22.47,
+    "dy": 22.47,
     "size": 7.4,
     "text": "Value added services"
    },
    {
-    "abs_pt": 33.66,
-    "dy": 33.66,
+    "abs_pt": 22.47,
+    "dy": 22.47,
     "size": 7.4,
     "text": "147.00"
    },
    {
-    "abs_pt": 32.91,
-    "dy": 32.91,
+    "abs_pt": 21.72,
+    "dy": 21.72,
     "size": 7.4,
     "text": "2"
    },
    {
-    "abs_pt": 32.91,
-    "dy": 32.91,
+    "abs_pt": 21.72,
+    "dy": 21.72,
     "size": 7.4,
     "text": "International roaming charges"
    },
    {
-    "abs_pt": 32.91,
-    "dy": 32.91,
+    "abs_pt": 21.72,
+    "dy": 21.72,
     "size": 7.4,
     "text": "168.00"
    },
    {
-    "abs_pt": 32.41,
-    "dy": 32.41,
+    "abs_pt": 21.22,
+    "dy": 21.22,
     "size": 7.4,
     "text": "1"
    },
    {
-    "abs_pt": 32.41,
-    "dy": 32.41,
+    "abs_pt": 21.22,
+    "dy": 21.22,
     "size": 7.4,
     "text": "Monthly rental \u2014 Infinity 799"
    },
    {
-    "abs_pt": 32.41,
-    "dy": 32.41,
+    "abs_pt": 21.22,
+    "dy": 21.22,
     "size": 7.4,
     "text": "799.00"
    },
    {
-    "abs_pt": 31.66,
-    "dy": 31.66,
+    "abs_pt": 20.47,
+    "dy": 20.47,
     "size": 7.4,
     "text": "Sl."
-   },
-   {
-    "abs_pt": 31.66,
-    "dy": 31.66,
-    "size": 7.4,
-    "text": "Particulars"
-   },
-   {
-    "abs_pt": 31.66,
-    "dy": 31.66,
-    "size": 7.4,
-    "text": "Amount (Rs)"
-   },
-   {
-    "abs_pt": 31.41,
-    "dy": 31.41,
-    "size": 7.2,
-    "text": "Amount in words: Rupees Eight Hundred Se"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

@@ -94,7 +94,7 @@
   "56_table_indented_from_margin": 12.08,
   "57_centred_title_page_left_body_pages": 8.46,
   "58_header_rule_footer_rule": 0.04,
-  "59_landscape_mixed_portrait": 0.01,
+  "59_landscape_mixed_portrait": 14.67,
   "60_page_border": 2.87,
   "61_two_col_abstract_spanning": 22.18,
   "62_two_col_newsletter_pull_quote": 0.14,
@@ -121,7 +121,7 @@
   "boq-horizontal-rules-only": 49.69,
   "boq-tender-bill-of-quantities": 31.51,
   "brochure-3col-with-sidebar-box": 21.73,
-  "bus-timetable-station-left-times-right": 8.55,
+  "bus-timetable-station-left-times-right": 9.0,
   "checkbox-mixed-07": 50.91,
   "checkbox-ticked-06": 34.88,
   "delivery-challan": 43.86,
@@ -165,5 +165,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-15 09:15"
+ "taken_at": "2026-12-15 09:42"
 }

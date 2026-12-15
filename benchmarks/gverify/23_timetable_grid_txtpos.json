@@ -2,7 +2,7 @@
  "name": "23_timetable_grid_txtpos",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:56:58",
+ "at": "2026-12-15T09:19:55",
  "passed": 45,
  "total": 47,
  "failed": [
@@ -10,8 +10,8 @@
   "59_shape_anchor"
  ],
  "displacement": {
-  "med_dy": 21.9,
-  "worst_dy": 61.9,
+  "med_dy": 21.7,
+  "worst_dy": 61.7,
   "med_dx": 0.5,
   "bad_pages": [
    0
@@ -24,254 +24,254 @@
     "n_out": 60,
     "budget": 4,
     "every_run_out": false,
-    "worst_pt": 61.91,
-    "worst_over_tolerance": 19.65
+    "worst_pt": 61.66,
+    "worst_over_tolerance": 19.57
    }
   ],
   "n_out": 60,
   "out_runs": [
    {
-    "abs_pt": 61.91,
-    "dy": 61.91,
+    "abs_pt": 61.66,
+    "dy": 61.66,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "\u2014"
    },
    {
-    "abs_pt": 23.91,
-    "dy": 23.91,
+    "abs_pt": 23.66,
+    "dy": 23.66,
     "size": 9.0,
     "text": "\u2014"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 23.41,
-    "dy": 23.41,
+    "abs_pt": 23.16,
+    "dy": 23.16,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 23.06,
-    "dy": 23.06,
+    "abs_pt": 22.81,
+    "dy": 22.81,
     "size": 8.0,
     "text": "SAT"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "LAB-C"
    },
    {
-    "abs_pt": 22.91,
-    "dy": 22.91,
+    "abs_pt": 22.66,
+    "dy": 22.66,
     "size": 9.0,
     "text": "LAB-C"
    },
    {
-    "abs_pt": 22.56,
-    "dy": 22.56,
+    "abs_pt": 22.31,
+    "dy": 22.31,
     "size": 8.0,
     "text": "FRI"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "DS"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 22.41,
-    "dy": 22.41,
+    "abs_pt": 22.16,
+    "dy": 22.16,
     "size": 9.0,
     "text": "OE"
    },
    {
-    "abs_pt": 22.06,
-    "dy": 22.06,
+    "abs_pt": 21.81,
+    "dy": 21.81,
     "size": 8.0,
     "text": "THU"
    },
    {
-    "abs_pt": 21.91,
-    "dy": 21.91,
+    "abs_pt": 21.66,
+    "dy": 21.66,
     "size": 9.0,
     "text": "M-III"
    },
    {
-    "abs_pt": 21.91,
-    "dy": 21.91,
+    "abs_pt": 21.66,
+    "dy": 21.66,
     "size": 9.0,
     "text": "DE"
    },
    {
-    "abs_pt": 21.91,
-    "dy": 21.91,
+    "abs_pt": 21.66,
+    "dy": 21.66,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 21.91,
-    "dy": 21.91,
+    "abs_pt": 21.66,
+    "dy": 21.66,
     "size": 9.0,
     "text": "CO"
    },
    {
-    "abs_pt": 21.91,
-    "dy": 21.91,
+    "abs_pt": 21.66,
+    "dy": 21.66,
     "size": 9.0,
     "text": "LAB-B"
    },
    {
-    "abs_pt": 21.91,
-    "dy": 21.91,
+    "abs_pt": 21.66,
+    "dy": 21.66,
     "size": 9.0,
     "text": "LAB-B"
    },
    {
-    "abs_pt": 21.56,
-    "dy": 21.56,
+    "abs_pt": 21.31,
+    "dy": 21.31,
     "size": 8.0,
     "text": "WED"
    },
    {
-    "abs_pt": 21.41,
-    "dy": 21.41,
+    "abs_pt": 21.16,
+    "dy": 21.16,
     "size": 9.0,
     "text": "DS"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

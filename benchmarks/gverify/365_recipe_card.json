@@ -2,18 +2,17 @@
  "name": "365_recipe_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T06:01:04",
- "passed": 38,
+ "at": "2026-12-15T09:20:20",
+ "passed": 39,
  "total": 42,
  "failed": [
   "18_displacement",
-  "23_line_pitch",
   "47_margins",
   "60_text_column_right_edge"
  ],
  "displacement": {
-  "med_dy": 68.8,
-  "worst_dy": 104.3,
+  "med_dy": 0.4,
+  "worst_dy": 4.0,
   "med_dx": -0.6,
   "bad_pages": [
    0
@@ -23,257 +22,53 @@
    {
     "page": 1,
     "runs": 45,
-    "n_out": 41,
+    "n_out": 6,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 104.28,
-    "worst_over_tolerance": 35.05
+    "worst_pt": 4.03,
+    "worst_over_tolerance": 1.35
    }
   ],
-  "n_out": 41,
+  "n_out": 6,
   "out_runs": [
    {
-    "abs_pt": 104.28,
-    "dy": 104.28,
+    "abs_pt": 4.03,
+    "dy": 4.03,
     "size": 8.5,
-    "text": "1 tsp"
+    "text": "Paneer, grated"
    },
    {
-    "abs_pt": 93.81,
-    "dy": 93.81,
+    "abs_pt": 4.03,
+    "dy": 4.03,
     "size": 8.5,
-    "text": "minutes. Serve hot with naan."
+    "text": "250 g"
    },
    {
-    "abs_pt": 93.33,
-    "dy": 93.33,
-    "size": 8.5,
-    "text": "5."
-   },
-   {
-    "abs_pt": 93.33,
-    "dy": 93.33,
-    "size": 8.5,
-    "text": "Add the koftas, crush the kasuri methi o"
-   },
-   {
-    "abs_pt": 92.47,
-    "dy": 92.47,
-    "size": 8.5,
-    "text": "minutes."
-   },
-   {
-    "abs_pt": 91.99,
-    "dy": 91.99,
-    "size": 8.5,
-    "text": "4."
-   },
-   {
-    "abs_pt": 91.99,
-    "dy": 91.99,
-    "size": 8.5,
-    "text": "Add cream, garam masala, salt and 1 cup "
-   },
-   {
-    "abs_pt": 91.13,
-    "dy": 91.13,
-    "size": 8.5,
-    "text": "cook for 6 minutes."
-   },
-   {
-    "abs_pt": 90.65,
-    "dy": 90.65,
-    "size": 8.5,
-    "text": "3."
-   },
-   {
-    "abs_pt": 90.65,
-    "dy": 90.65,
-    "size": 8.5,
-    "text": "For the gravy, heat oil, add the tomato "
-   },
-   {
-    "abs_pt": 89.8,
-    "dy": 89.8,
-    "size": 8.5,
-    "text": "paper."
-   },
-   {
-    "abs_pt": 89.32,
-    "dy": 89.32,
-    "size": 8.5,
-    "text": "2."
-   },
-   {
-    "abs_pt": 89.32,
-    "dy": 89.32,
-    "size": 8.5,
-    "text": "Deep fry the balls on medium heat until "
-   },
-   {
-    "abs_pt": 89.28,
-    "dy": 89.28,
-    "size": 8.5,
-    "text": "Kasuri methi"
-   },
-   {
-    "abs_pt": 88.46,
-    "dy": 88.46,
-    "size": 8.5,
-    "text": "ginger-garlic paste. Knead into a soft d"
-   },
-   {
-    "abs_pt": 87.98,
-    "dy": 87.98,
-    "size": 8.5,
-    "text": "1."
-   },
-   {
-    "abs_pt": 87.98,
-    "dy": 87.98,
-    "size": 8.5,
-    "text": "Mix the grated paneer, mashed potato, co"
-   },
-   {
-    "abs_pt": 87.51,
-    "dy": 87.51,
-    "size": 8.0,
-    "text": "METHOD"
-   },
-   {
-    "abs_pt": 82.45,
-    "dy": 82.45,
-    "size": 8.5,
-    "text": "Garam masala"
-   },
-   {
-    "abs_pt": 75.62,
-    "dy": 75.62,
-    "size": 8.5,
-    "text": "Cream"
-   },
-   {
-    "abs_pt": 75.62,
-    "dy": 75.62,
-    "size": 8.5,
-    "text": "3 tbsp"
-   },
-   {
-    "abs_pt": 68.79,
-    "dy": 68.79,
-    "size": 8.5,
-    "text": "Cashew paste"
-   },
-   {
-    "abs_pt": 68.79,
-    "dy": 68.79,
-    "size": 8.5,
-    "text": "2 tbsp"
-   },
-   {
-    "abs_pt": 67.45,
-    "dy": 67.45,
-    "size": 8.5,
-    "text": "1 tsp"
-   },
-   {
-    "abs_pt": 61.96,
-    "dy": 61.96,
-    "size": 8.5,
-    "text": "Tomato puree"
-   },
-   {
-    "abs_pt": 61.96,
-    "dy": 61.96,
-    "size": 8.5,
-    "text": "1 cup"
-   },
-   {
-    "abs_pt": 52.56,
-    "dy": 52.56,
-    "size": 8.5,
-    "text": "Oil for frying"
-   },
-   {
-    "abs_pt": 52.56,
-    "dy": 52.56,
-    "size": 8.5,
-    "text": "as needed"
-   },
-   {
-    "abs_pt": 50.79,
-    "dy": 50.79,
-    "size": 8.0,
-    "text": "FOR THE GRAVY"
-   },
-   {
-    "abs_pt": 45.73,
-    "dy": 45.73,
-    "size": 8.5,
-    "text": "Salt"
-   },
-   {
-    "abs_pt": 45.73,
-    "dy": 45.73,
-    "size": 8.5,
-    "text": "to taste"
-   },
-   {
-    "abs_pt": 38.9,
-    "dy": 38.9,
-    "size": 8.5,
-    "text": "Ginger-garlic paste"
-   },
-   {
-    "abs_pt": 38.9,
-    "dy": 38.9,
-    "size": 8.5,
-    "text": "1 tsp"
-   },
-   {
-    "abs_pt": 32.07,
-    "dy": 32.07,
-    "size": 8.5,
-    "text": "Green chilli, chopped"
-   },
-   {
-    "abs_pt": 32.07,
-    "dy": 32.07,
-    "size": 8.5,
-    "text": "2"
-   },
-   {
-    "abs_pt": 25.24,
-    "dy": 25.24,
-    "size": 8.5,
-    "text": "Cornflour"
-   },
-   {
-    "abs_pt": 25.24,
-    "dy": 25.24,
-    "size": 8.5,
-    "text": "2 tbsp"
-   },
-   {
-    "abs_pt": 18.41,
-    "dy": 18.41,
+    "abs_pt": 3.31,
+    "dy": 3.31,
     "size": 8.5,
     "text": "Boiled potato, mashed"
    },
    {
-    "abs_pt": 18.41,
-    "dy": 18.41,
+    "abs_pt": 3.31,
+    "dy": 3.31,
     "size": 8.5,
     "text": "2 medium"
    },
    {
-    "abs_pt": 11.58,
-    "dy": 11.58,
+    "abs_pt": 3.21,
+    "dy": 3.21,
     "size": 8.5,
-    "text": "Paneer, grated"
+    "text": "minutes. Serve hot with naan."
+   },
+   {
+    "abs_pt": 3.09,
+    "dy": -3.09,
+    "size": 8.0,
+    "text": "METHOD"
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

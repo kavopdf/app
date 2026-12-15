@@ -2,16 +2,15 @@
  "name": "303_discharge_summary",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T05:57:42",
- "passed": 45,
+ "at": "2026-12-15T09:19:58",
+ "passed": 46,
  "total": 47,
  "failed": [
-  "18_displacement",
-  "23_line_pitch"
+  "18_displacement"
  ],
  "displacement": {
-  "med_dy": 27.6,
-  "worst_dy": 54.5,
+  "med_dy": 20.5,
+  "worst_dy": 24.9,
   "med_dx": -0.4,
   "bad_pages": [
    0
@@ -24,161 +23,161 @@
     "n_out": 43,
     "budget": 3,
     "every_run_out": false,
-    "worst_pt": 54.49,
-    "worst_over_tolerance": 22.24
+    "worst_pt": 24.88,
+    "worst_over_tolerance": 10.16
    }
   ],
   "n_out": 43,
   "out_runs": [
    {
-    "abs_pt": 54.49,
-    "dy": 54.49,
+    "abs_pt": 24.88,
+    "dy": 24.88,
     "size": 7.0,
     "text": "Resident Medical Officer"
    },
    {
-    "abs_pt": 54.49,
-    "dy": 54.49,
+    "abs_pt": 24.88,
+    "dy": 24.88,
     "size": 7.0,
     "text": "Dr. Meera Krishnan, Consultant"
    },
    {
-    "abs_pt": 51.33,
-    "dy": 51.33,
-    "size": 8.0,
-    "text": "Tab. Prednisolone"
-   },
-   {
-    "abs_pt": 51.33,
-    "dy": 51.33,
-    "size": 8.0,
-    "text": "20 mg"
-   },
-   {
-    "abs_pt": 51.33,
-    "dy": 51.33,
-    "size": 8.0,
-    "text": "1-0-0 tapering"
-   },
-   {
-    "abs_pt": 51.33,
-    "dy": 51.33,
-    "size": 8.0,
-    "text": "5 days"
-   },
-   {
-    "abs_pt": 50.19,
-    "dy": 50.19,
+    "abs_pt": 20.58,
+    "dy": 20.58,
     "size": 8.0,
     "text": "WARNING SIGNS: return immediately if bre"
    },
    {
-    "abs_pt": 49.57,
-    "dy": 49.57,
-    "size": 8.5,
-    "text": "Review in chest medicine OPD on 25-03-20"
-   },
-   {
-    "abs_pt": 49.25,
-    "dy": 49.25,
-    "size": 7.0,
-    "text": "FOLLOW UP"
-   },
-   {
-    "abs_pt": 45.41,
-    "dy": 45.41,
-    "size": 8.0,
-    "text": "Tab. Azithromycin"
-   },
-   {
-    "abs_pt": 45.41,
-    "dy": 45.41,
-    "size": 8.0,
-    "text": "500 mg"
-   },
-   {
-    "abs_pt": 45.41,
-    "dy": 45.41,
-    "size": 8.0,
-    "text": "1-0-0"
-   },
-   {
-    "abs_pt": 45.41,
-    "dy": 45.41,
-    "size": 8.0,
-    "text": "3 days"
-   },
-   {
-    "abs_pt": 39.49,
-    "dy": 39.49,
-    "size": 8.0,
-    "text": "Tab. Montelukast + Levocetirizine"
-   },
-   {
-    "abs_pt": 39.49,
-    "dy": 39.49,
-    "size": 8.0,
-    "text": "10/5 mg"
-   },
-   {
-    "abs_pt": 39.49,
-    "dy": 39.49,
-    "size": 8.0,
-    "text": "0-0-1"
-   },
-   {
-    "abs_pt": 39.49,
-    "dy": 39.49,
-    "size": 8.0,
-    "text": "15 days"
-   },
-   {
-    "abs_pt": 33.57,
-    "dy": 33.57,
-    "size": 8.0,
-    "text": "Formoterol + Budesonide inhaler"
-   },
-   {
-    "abs_pt": 33.57,
-    "dy": 33.57,
-    "size": 8.0,
-    "text": "6 mcg/200 mcg"
-   },
-   {
-    "abs_pt": 33.57,
-    "dy": 33.57,
-    "size": 8.0,
-    "text": "2 puffs twice daily"
-   },
-   {
-    "abs_pt": 33.57,
-    "dy": 33.57,
-    "size": 8.0,
-    "text": "30 days"
-   },
-   {
-    "abs_pt": 27.64,
-    "dy": 27.64,
+    "abs_pt": 20.54,
+    "dy": 20.54,
     "size": 8.0,
     "text": "Medicine"
    },
    {
-    "abs_pt": 27.64,
-    "dy": 27.64,
+    "abs_pt": 20.54,
+    "dy": 20.54,
     "size": 8.0,
     "text": "Dose"
    },
    {
-    "abs_pt": 27.64,
-    "dy": 27.64,
+    "abs_pt": 20.54,
+    "dy": 20.54,
     "size": 8.0,
     "text": "Frequency"
    },
    {
-    "abs_pt": 27.64,
-    "dy": 27.64,
+    "abs_pt": 20.54,
+    "dy": 20.54,
     "size": 8.0,
     "text": "Duration"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "Formoterol + Budesonide inhaler"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "6 mcg/200 mcg"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "2 puffs twice daily"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "30 days"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "Tab. Montelukast + Levocetirizine"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "10/5 mg"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "0-0-1"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "15 days"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "Tab. Azithromycin"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "500 mg"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "1-0-0"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "3 days"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "Tab. Prednisolone"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "20 mg"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "1-0-0 tapering"
+   },
+   {
+    "abs_pt": 20.54,
+    "dy": 20.54,
+    "size": 8.0,
+    "text": "5 days"
+   },
+   {
+    "abs_pt": 19.95,
+    "dy": 19.95,
+    "size": 8.5,
+    "text": "Review in chest medicine OPD on 25-03-20"
+   },
+   {
+    "abs_pt": 19.64,
+    "dy": 19.64,
+    "size": 7.0,
+    "text": "FOLLOW UP"
    },
    {
     "abs_pt": 13.63,
@@ -272,6 +271,6 @@
    }
   ]
  },
- "engine": "514ec5c664d0e998",
- "checks": "410325-1797313895"
+ "engine": "574f5e4b1eddaf85",
+ "checks": "410325-1797319651"
 }

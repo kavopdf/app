@@ -5,10 +5,6 @@
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:52 | fixer | slot claimed - fixer running |
-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
 | 12 Dec 06:54 | fixer | slot claimed - fixer running |
