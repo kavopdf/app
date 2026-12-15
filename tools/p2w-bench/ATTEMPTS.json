@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 63,
+  "attempts": 64,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-14 07:11",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "MEASUREMENT, moved 0. Diagnosed the pre-existing regress-txt-gate.sh failure (it fails identically at HEAD with this run's change stashed, so it is not this run's). 244 compared, 3 flagged: 601_fillab",
-    "total": null
-   },
    {
     "at": "2026-12-14 07:16",
     "changed": {
@@ -241,6 +229,18 @@
     "outcome": "reverted",
     "reason": "fitreserve=300 (15 pt) on the 5 LO page-count refusals: word/document.xml changed 5 of 5, LO page count identical 5 of 5 (041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3",
     "total": 5
+   },
+   {
+    "at": "2026-12-15 12:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the auto construct at the reader's own advance, scoped to one-sheet sources"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "pitchinline=1 (the whole pitch into w:line, before=0) on the 5 LO page-count refusals: LO page count identical 5 of 5 - 041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3. ",
+    "total": 5
    }
   ],
   "last": null,
@@ -305,12 +305,13 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "fitreserve=300 (15 pt) on the 5 LO page-count refusals: word/document.xml changed 5 of 5, LO page count identical 5 of 5 (041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3). Shaves gaps on every document it touches and clears nothing - refuted as a page-count fix, not kept.",
+  "reason": "pitchinline=1 (the whole pitch into w:line, before=0) on the 5 LO page-count refusals: LO page count identical 5 of 5 - 041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3. Refuted: a reader that honours exact lays the same pitch wherever the number sits, so this construct cannot reach an overrun.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -367,7 +368,8 @@
    "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->13 pages. Touches 3 of the 18 refused documents, zero refusals cleared, reverted. FINDINGS/THE-ROW-HEIGHT-CHARGED-AN-AUTO-LINE-AS-TWIPS-15DEC-relay.md",
    "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan 13->20, itr 2->2. The spacer split is LOAD-BEARING and no arm on the 15 may reduce it; this refutes the shave direction for the whole class.",
    "LANDED (bd8c9754b, engine 1f222952ba07cfbe). An anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. Google refused 15 -> 14: 401_trifold_brochure renders 1 page in Google (was 2) and 1 in LibreOffice; Google 32/42 -> 35/42; LO share@5 0.06 -> 0.03. 1 of 244 .docx changed, 243 proven byte-identical. Eleven Drive round trips on the HEAD docx: v0 2, v1 1, v2 2, v3 2, v4 2, v5 1, v6 2, v7 2, v8 2, v9 2, v10 1 - the cell is the charge, not the count and not the height.",
-   "fitreserve=300 (15 pt) on the 5 LO page-count refusals: word/document.xml changed 5 of 5, LO page count identical 5 of 5 (041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3). Shaves gaps on every document it touches and clears nothing - refuted as a page-count fix, not kept."
+   "fitreserve=300 (15 pt) on the 5 LO page-count refusals: word/document.xml changed 5 of 5, LO page count identical 5 of 5 (041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3). Shaves gaps on every document it touches and clears nothing - refuted as a page-count fix, not kept.",
+   "pitchinline=1 (the whole pitch into w:line, before=0) on the 5 LO page-count refusals: LO page count identical 5 of 5 - 041122 10, Fillable 10, 78_mixed 2, script-tamil-01 2, legal-indian-court-03 3. Refuted: a reader that honours exact lays the same pitch wherever the number sits, so this construct cannot reach an overrun."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
