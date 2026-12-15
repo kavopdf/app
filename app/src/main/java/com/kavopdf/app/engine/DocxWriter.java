@@ -1804,6 +1804,24 @@ public final class DocxWriter {
         /** The same debt, summed over the cell, so the row can be as tall as what it writes. */
         int wrapDebtTotalTw;
         /**
+         * The band of a PLACED PICTURE that lies inside this column cell's own top gap, in points
+         * from the page top, or -1 when the cell has none.
+         *
+         * <p>An anchored picture is drawn {@code relativeFrom="page"} with {@code wrapNone} (see
+         * {@code anchoredPicture}), so it occupies NO flow height: the flow walks past the place on
+         * the page that the picture covers. A cell whose first line sits below such a picture
+         * therefore measures a gap that CONTAINS the picture's whole band and spends it as
+         * {@code w:before} - charging the page for space the picture already fills. On
+         * newspaper-2col-fullwidth-headline that is 164.41 pt of a 191.05 pt gap, 3288 of the row's
+         * 11667 twips, and the row comes out 583.35 pt tall for a band the page drew at 353.60 pt.
+         *
+         * <p>Set by {@link #columnPage} for each cell, read by {@link #flowFromBox}. Only a band
+         * that lies WHOLLY above the cell's own band top is recorded: a picture the cell's text has
+         * to clear is not a band the cell may stop paying for.
+         */
+        float cellPicTopPt = -1f;
+        float cellPicBottomPt = -1f;
+        /**
          * True while writing the inside of a layout-table cell.
          *
          * <p>A cell's text starts at the column's own left edge, so every indent inside it is
@@ -3931,6 +3949,29 @@ public final class DocxWriter {
                 // top edge, so no debt from the previous cell may follow it in.
                 ctx.wrapDebtTw = 0;
                 ctx.wrapDebtTotalTw = 0;
+                // THE PLACED PICTURE THIS CELL'S FIRST GAP HAS TO WALK PAST, if there is one.
+                //
+                // A Picture is never flow content: blockTop() answers -1 for it, the cell loop
+                // below skips it on that answer, and the block pass puts every positioned block in
+                // `after` so it is emitted after this table as a page-anchored drawing. It
+                // therefore has no height in this cell - but its band sits on the page between the
+                // row's top edge and the cell's first line, and the gap the cell spends to reach
+                // that line runs straight through it.
+                ctx.cellPicTopPt = -1f;
+                ctx.cellPicBottomPt = -1f;
+                for (Object b : page.blocks) {
+                    if (!(b instanceof Picture)) continue;
+                    Picture pic = (Picture) b;
+                    if (!pic.placed || pic.hPt <= 0f) continue;
+                    if (pic.topPt < rowEndPt || pic.topPt >= subTop) continue;
+                    // The cell's text has to clear a band that reaches into its own band: keep
+                    // paying for that one.
+                    if (pic.topPt + pic.hPt > subTop) continue;
+                    if (ctx.cellPicTopPt >= 0f
+                            && pic.topPt + pic.hPt <= ctx.cellPicBottomPt) continue;
+                    ctx.cellPicTopPt = pic.topPt;
+                    ctx.cellPicBottomPt = pic.topPt + pic.hPt;
+                }
                 boolean any = false;
                 for (Object b : cells[c]) {
                     float t = blockTop(b);
@@ -4272,6 +4313,10 @@ public final class DocxWriter {
     }
 
     /** An image lifted out of the PDF and placed where it was. */
+    /** The share of a cell's top gap a placed picture's band must cover before the cell stops
+     * paying for it. See the measurement at its use site in {@code flowFromBox}. */
+    static final float PICBAND_MIN_FRAC = 0.75f;
+
     public static final class Picture {
         public final byte[] png;
         public final int widthEmu;
@@ -6277,6 +6322,39 @@ public final class DocxWriter {
             float edgeGap = topPt - ctx.afterTablePt;
             placeTopPt = ctx.afterTablePt;
             ctx.afterTablePt = -1f;
+            // A PLACED PICTURE'S BAND IS NOT SPACE THIS CELL HAS TO BUY.
+            //
+            // edgeGap is measured from the row's own top edge, and that edge is the FLOW's
+            // position, which is above the picture because the picture occupies no flow height.
+            // The part of the gap the picture's band covers is paper the page has already filled,
+            // so measuring through it charges the band twice: once by drawing the picture there,
+            // once by spending it as w:before - and w:before is exactly what flowTwOf sums into the
+            // row's w:trHeight. Start the gap at the band's bottom instead. The row is then as tall
+            // as the text it holds and no w:trHeight is edited anywhere.
+            if (ctx.inColumn && ctx.cellPicTopPt >= 0f) {
+                float bandFrom = Math.max(placeTopPt, ctx.cellPicTopPt);
+                float bandTo = Math.min(topPt, ctx.cellPicBottomPt);
+                // AND ONLY WHEN THE BAND IS THE GAP, NOT PART OF IT.
+                //
+                // Measured with -Dp2w.debugRow on the three documents this condition reaches:
+                // newspaper-2col-fullwidth-headline covered/gap = 164.41/200.80 = 0.819;
+                // Prakashan_Print_Fidelity_Handbook 157.68/250.27 = 0.630 (and 0.602, 0.608 on its
+                // other bands); 361_product_catalogue_grid 105.0/180.40 = 0.582 (and 0.369).
+                // On the last two the band is a PART of the gap and the rest of the gap is paper
+                // the page really left: taking the band out of it moves their text, and on
+                // Prakashan it turns a gap into a w:before-after-pagebreak, which is a construct
+                // Google ignores - google_safe refuses exactly that (8 -> 9). So the repair is
+                // limited to a gap the band accounts for three quarters of, which is the shape of
+                // the defect: a cell whose first line sits just under a picture, and nothing else.
+                //
+                // The 0.75 is fitted to three measured documents and is named as such: a run that
+                // finds a fourth document where the band is most of the gap but the rest is real
+                // should measure it and move this, not widen it blind.
+                if (bandTo > bandFrom
+                        && (bandTo - bandFrom) >= PICBAND_MIN_FRAC * Math.max(0.01f, edgeGap)) {
+                    edgeGap = Math.max(0f, edgeGap - (bandTo - bandFrom));
+                }
+            }
             // Inside a cell a wide gap is SPACE, not a position: the cell is a fixed rectangle
             // whose height is measured from exactly what it writes, so spending the gap keeps the
             // line where the page put it and keeps it as text. Anchoring it instead made a text
