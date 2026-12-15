@@ -1,6 +1,9 @@
 {
- "agents": [],
- "attempts": 1,
+ "agents": [
+  "00_ppixel-leg-01",
+  "gategoogle-first-01"
+ ],
+ "attempts": 2,
  "class": "page-count:price-list-2col-dense-right-aligned",
  "docs_improved": 0,
  "ended": null,

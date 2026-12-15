@@ -2306,7 +2306,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 3,
+  "attempts": 4,
   "first_seen": null,
   "history": [
    {
@@ -2337,22 +2337,36 @@
     "outcome": "reverted",
     "reason": "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 ",
     "total": null
+   },
+   {
+    "at": "2026-12-15 14:17",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: the auto construct at the reader's own advance, scoped to one-sheet sources"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2",
+    "total": null
    }
   ],
   "last": null,
   "last_attempt": "2026-12-14T08:00Z",
-  "last_engine": "9414a54dd",
+  "last_engine": "140c368bd",
   "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715).",
+  "reason": "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count.",
   "reasons": [
    "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
-   "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715)."
+   "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715).",
+   "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count."
   ],
   "requeues": 0,
   "status": "OPEN"
