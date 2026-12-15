@@ -1,0 +1,211 @@
+rank,doc,tier,delta_per_line,body_pt,body_src,table_rows,row_pitch_pt,table_block_pt,max_tr_height_tw,spacer_paragraphs,line_pitch_src,filled_shapes,google_status
+1,40_devanagari_shaping_font,A-positive-delta,0.9799999999999986,11.0,median of 23 displaced runs,7,15.0,105.0,,1,14.9,0,ok
+2,78_mixed_english_devanagari_line,A-positive-delta,0.9799999999999986,11.0,median of 24 displaced runs,0,,,,0,26.5,0,ok
+3,script-kannada-05,A-positive-delta,0.9799999999999986,11.0,median of 5 displaced runs,,,,,,29.0,71275,ok
+4,script-tamil-01,A-positive-delta,0.9799999999999986,11.0,median of 40 displaced runs,,,,,,29.0,28446,ok
+5,77_arabic_rtl_document,A-positive-delta,0.8899376947040487,10.923676012461058,docx bytes (gv-auto),5,38.0,190.0,750,1,0,0,ok
+6,eq-display-02,A-positive-delta,0.8620000000000001,10.9,median of 40 displaced runs,,,,,,0,0,ok
+7,eq-fraction-03,A-positive-delta,0.8620000000000001,10.9,median of 40 displaced runs,,,,,,60.6,0,ok
+8,eq-integral-04,A-positive-delta,0.8620000000000001,10.9,median of 40 displaced runs,,,,,,72.1,0,ok
+9,32_serif_nondefault_body,A-positive-delta,0.7278122743682314,10.786281588447654,docx bytes (gv-auto),0,,,,0,16.2,0,ok
+10,checkbox-mixed-07,A-positive-delta,0.3899999999999988,10.5,median of 27 displaced runs,,,,,,32.0,2220,ok
+11,checkbox-ticked-06,A-positive-delta,0.3899999999999988,10.5,median of 33 displaced runs,,,,,,32.0,0,ok
+12,47_grey_body_black_headings,A-positive-delta,0.29793808049535464,10.421981424148607,docx bytes (gv-auto),0,,,,0,19.9,0,ok
+13,45_coloured_callout_box,B-marginal,-0.034011142061283195,10.14066852367688,docx bytes (gv-auto),0,,,,0,14.5,50781,ok
+14,49_coloured_background_block_paragraph,B-marginal,-0.10789396170839538,10.078055964653903,docx bytes (gv-auto),0,,,,0,14.5,115368,ok
+15,24_address_block_indents_txtpos,B-marginal,-0.15399752475247475,10.038985148514852,docx bytes (gv-auto),0,,,,0,17.0,0,ok
+16,37_font_not_embedded_substitution,B-marginal,-0.15995475113122204,10.03393665158371,docx bytes (gv-auto),0,,,,0,16.6,0,ok
+17,18_centred_heading_left_body_txtpos,B-marginal,-0.17351168511685344,10.022447724477244,docx bytes (gv-auto),0,,,,0,22.0,0,ok
+18,41_coloured_headings_white_bg,B-marginal,-0.20000000000000107,10.0,median of 8 displaced runs,12,18.0,216.0,,0,18.0,0,ok
+19,53_single_space_body_15_headings,B-marginal,-0.20000000000000107,10.0,median of 9 displaced runs,0,,,,0,14.0,0,ok
+20,19_hanging_indent_txtpos,B-marginal,-0.29839616613418585,9.916613418530352,docx bytes (gv-auto),0,,,,0,13.8,0,ok
+21,370_offer_letter,C-shorter,-0.4673891625615756,9.773399014778326,docx bytes (gv-auto),8,18.0,144.0,610,1,18.3,11647,ok
+22,54_two_column_body_full_width_header_footer,C-shorter,-0.7169720279720284,9.561888111888113,docx bytes (gv-auto),1,164.65,164.7,3545,0,11.8,38098,ok
+23,312_affidavit_stamp_paper,C-shorter,-0.7900000000000009,9.5,median of 22 displaced runs,0,,,,0,13.4,0,ok
+24,51_two_cm_margins,C-shorter,-0.8451025056947614,9.453302961275627,docx bytes (gv-auto),0,,,,0,14.0,0,ok
+25,eq-mixed-06,C-shorter,-0.849000000000002,9.45,median of 40 displaced runs,,,,,,0,0,ok
+26,52_one_cm_margin_wide_body,C-shorter,-0.8620441097364182,9.4389456697149,docx bytes (gv-auto),6,17.0,102.0,340,1,17.0,8500,ok
+27,table-of-contents-dot-leaders,C-shorter,-0.9079999999999995,9.4,median of 40 displaced runs,0,,,,0,25.0,0,ok
+28,62_two_col_newsletter_pull_quote,C-shorter,-0.9526011904761909,9.36220238095238,docx bytes (gv-auto),1,322.55,322.6,6963,0,11.2,73696,ok
+29,annual-review-2col-uneven-columns,C-shorter,-1.0259999999999998,9.3,median of 35 displaced runs,3,255.2,765.6,,0,13.0,576,ok
+30,newspaper-2col-fullwidth-headline,C-shorter,-1.0544711263579192,9.275871926815324,docx bytes (gv-auto),1,538.8,538.8,11667,0,12.4,0,ok
+31,26_footnote_marker_bottom_note_txtpos,C-shorter,-1.3163143176733794,9.05397091722595,docx bytes (gv-auto),0,,,,0,13.1,0,ok
+32,04_stamp_180deg_upside_down,C-shorter,-1.3800000000000008,9.0,median of 21 displaced runs,9,18.0,162.0,,2,18.0,18126,ok
+33,30_mixed_font_sizes_one_baseline_txtpos,C-shorter,-1.3800000000000008,9.0,median of 9 displaced runs,6,18.0,108.0,,1,18.0,7560,ok
+34,33_sans_nondefault_body,C-shorter,-1.3800000000000008,9.0,median of 29 displaced runs,6,19.0,114.0,,1,19.0,17819,ok
+35,38_faux_bold_italic_synthesised,C-shorter,-1.3800000000000008,9.0,median of 38 displaced runs,5,18.0,90.0,,1,18.0,8460,ok
+36,71_invoice_space_aligned_no_rules,C-shorter,-1.3800000000000008,9.0,median of 19 displaced runs,14,18.0,252.0,,0,18.0,0,ok
+37,80_gstin_pan_cin_ifsc_table,C-shorter,-1.3800000000000008,9.0,median of 5 displaced runs,20,14.0,280.0,,5,14.0,0,ok
+38,question-paper-marks-right-margin,C-shorter,-1.3800000000000008,9.0,median of 5 displaced runs,6,16.9,101.4,,0,16.9,0,ok
+39,70_magazine_drop_cap_photo_caption,C-shorter,-1.4193886156008428,8.966619817287421,docx bytes (gv-auto),0,,,,0,13.4,0,ok
+40,journal-2col-with-footnotes,C-shorter,-1.4979999999999993,8.9,median of 40 displaced runs,0,,,,0,11.5,0,ok
+41,table-inside-two-column-page,C-shorter,-1.4979999999999993,8.9,median of 40 displaced runs,7,19.0,133.0,,0,11.8,0,ok
+42,27_two_column_left_short_txtpos,C-shorter,-1.6159999999999997,8.8,median of 10 displaced runs,4,89.33,357.3,,0,11.0,0,ok
+43,61_two_col_abstract_spanning,C-shorter,-1.6159999999999997,8.8,median of 26 displaced runs,1,207.6,207.6,,0,10.8,45428,ok
+44,brochure-3col-with-sidebar-box,C-shorter,-1.6159999999999997,8.8,median of 40 displaced runs,2,277.98,556.0,,0,12.2,76009,ok
+45,25_signature_block_underscores_txtpos,C-shorter,-1.6750000000000007,8.75,median of 6 displaced runs,10,15.0,150.0,,2,15.0,0,ok
+46,34_monospace_document,C-shorter,-1.8520000000000003,8.6,median of 40 displaced runs,0,,,,0,12.4,0,ok
+47,401_trifold_brochure,C-shorter,-1.8676959619952491,8.586698337292162,docx bytes (gv-auto),6,13.0,78.0,5110,1,13.5,169612,ok
+48,newsletter-3col-header-footer,C-shorter,-1.9698663041015188,8.500113301608883,docx bytes (gv-auto),4,15.12,60.5,11339,1,12.0,101728,ok
+49,01_stamp_rotated_15deg_upright,C-shorter,-1.9700000000000006,8.5,median of 12 displaced runs,9,17.0,153.0,,1,17.0,20384,ok
+50,06_rect_paid_stamp_red_transparent,C-shorter,-1.9700000000000006,8.5,median of 12 displaced runs,12,16.5,198.0,,1,16.5,10075,ok
+51,07_stamp_over_table,C-shorter,-1.9700000000000006,8.5,median of 23 displaced runs,12,18.0,216.0,,1,18.0,21634,ok
+52,10_stamp_as_image,C-shorter,-1.9700000000000006,8.5,median of 6 displaced runs,7,18.0,126.0,,1,18.0,18306,ok
+53,14_stamp_chars_positioned_td,C-shorter,-1.9700000000000006,8.5,median of 5 displaced runs,7,18.0,126.0,,1,18.0,18306,ok
+54,28_value_overflows_cell_txtpos,C-shorter,-1.9700000000000006,8.5,median of 22 displaced runs,0,,,,0,30.0,12120,ok
+55,334_patent_document,C-shorter,-1.9700000000000006,8.5,median of 32 displaced runs,0,,,,0,12.0,0,ok
+56,365_recipe_card,C-shorter,-1.9700000000000006,8.5,median of 23 displaced runs,12,15.0,180.0,,0,16.0,0,ok
+57,56_table_indented_from_margin,C-shorter,-1.9700000000000006,8.5,median of 15 displaced runs,9,18.0,162.0,,1,18.0,8172,ok
+58,360_restaurant_menu,C-shorter,-2.044735618826264,8.436664729808252,docx bytes (gv-auto),12,20.0,240.0,440,2,0,259,ok
+59,68_journal_wide_table_spanning,C-shorter,-2.3240000000000016,8.2,median of 40 displaced runs,7,19.0,133.0,,1,19.0,9538,ok
+60,admission-form-labels-left-boxes-right,C-shorter,-2.3240000000000016,8.2,median of 33 displaced runs,0,,,,0,27.0,576,ok
+61,product-catalogue-code-left-price-right,C-shorter,-2.3240000000000016,8.2,median of 40 displaced runs,1,715.6,715.6,,0,11.0,0,ok
+62,03_stamp_vertical_90deg,C-shorter,-2.5600000000000005,8.0,median of 40 displaced runs,19,15.5,294.5,,2,15.5,7657,ok
+63,314_tender_rfp_boq,C-shorter,-2.5600000000000005,8.0,median of 8 displaced runs,17,15.0,255.0,,2,15.0,37378,ok
+64,316_contract_with_schedules,C-shorter,-2.5600000000000005,8.0,median of 15 displaced runs,5,17.6,88.0,,1,18.0,7744,ok
+65,326_itr_computation,C-shorter,-2.5600000000000005,8.0,median of 40 displaced runs,16,15.0,240.0,,2,14.0,36358,ok
+66,350_question_paper,C-shorter,-2.5600000000000005,8.0,median of 40 displaced runs,0,,,,0,23.0,0,ok
+67,55_sidebar_box_beside_body,C-shorter,-2.5600000000000005,8.0,median of 29 displaced runs,3,106.6,319.8,,0,12.3,32380,ok
+68,600_reviewed_invoice_with_annotations,C-shorter,-2.5600000000000005,8.0,median of 24 displaced runs,11,14.0,154.0,,1,16.0,2613,ok
+69,67_two_col_with_sidebar,C-shorter,-2.5600000000000005,8.0,median of 30 displaced runs,2,222.97,445.9,,0,12.0,43345,ok
+70,eq-inline-01,C-shorter,-2.5600000000000005,8.0,median of 13 displaced runs,,,,,,0,0,ok
+71,406_passport_mrz_page,C-shorter,-2.651642011834319,7.922337278106509,docx bytes (gv-auto),11,11.0,121.0,290,2,11.8,0,ok
+72,marksheet-subject-left-marks-right,C-shorter,-2.796000000000001,7.8,median of 40 displaced runs,20,16.0,320.0,,3,18.4,576,ok
+73,salary-slip-corporate,C-shorter,-2.796000000000001,7.8,median of 40 displaced runs,22,18.0,396.0,,2,18.4,64937,ok
+74,payslip-label-left-amount-right,C-shorter,-2.9813080771979994,7.642959256611865,docx bytes (gv-auto),21,12.6,264.6,348,2,13.4,484,ok
+75,320_balance_sheet_statutory,C-shorter,-3.0605141388174815,7.5758354755784065,docx bytes (gv-auto),21,14.0,294.0,280,2,14.0,6860,ok
+76,381_incident_report_timeline,C-shorter,-3.1500000000000004,7.5,median of 22 displaced runs,12,15.0,180.0,,2,15.0,33359,ok
+77,391_survey_questionnaire_grid,C-shorter,-3.1500000000000004,7.5,median of 8 displaced runs,0,,,,0,22.0,10670,ok
+78,invoice-line-items-qty-rate-amount,C-shorter,-3.2680000000000007,7.4,median of 22 displaced runs,12,18.0,216.0,,1,18.4,576,ok
+79,mobile-bill,C-shorter,-3.2680000000000007,7.4,median of 40 displaced runs,24,18.0,432.0,,3,18.4,18145,ok
+80,report-2col-table-spanning-both-columns,C-shorter,-3.2680000000000007,7.4,median of 40 displaced runs,7,18.0,126.0,,1,18.4,0,ok
+81,salary-slip-factory-wages,C-shorter,-3.2680000000000007,7.4,median of 40 displaced runs,23,18.0,414.0,,3,18.4,13561,ok
+82,text-held-twice-shadow-text,C-shorter,-3.2680000000000007,7.4,median of 40 displaced runs,7,18.0,126.0,,1,18.4,0,ok
+83,325_demat_holdings_statement,C-shorter,-3.5039999999999996,7.2,median of 9 displaced runs,12,15.0,180.0,,2,15.0,35675,ok
+84,admit-card,C-shorter,-3.5039999999999996,7.2,median of 40 displaced runs,11,18.0,198.0,,2,18.4,8450,ok
+85,delivery-challan,C-shorter,-3.5039999999999996,7.2,median of 40 displaced runs,8,18.0,144.0,,1,18.4,729,ok
+86,electricity-bill,C-shorter,-3.5039999999999996,7.2,median of 40 displaced runs,23,18.0,414.0,,3,18.4,33881,ok
+87,marksheet-university-consolidated,C-shorter,-3.5039999999999996,7.2,median of 40 displaced runs,21,18.0,378.0,,3,18.4,5424,ok
+88,property-tax-receipt,C-shorter,-3.5039999999999996,7.2,median of 40 displaced runs,21,18.0,378.0,,2,18.4,23261,ok
+89,344_customs_declaration,C-shorter,-3.5657196613358426,7.147695202257761,docx bytes (gv-auto),9,15.0,135.0,350,2,18.0,28855,ok
+90,insurance-policy-schedule,C-shorter,-3.6220000000000017,7.1,median of 14 displaced runs,22,18.0,396.0,,3,18.4,17998,ok
+91,340_bill_of_lading,C-shorter,-3.74,7.0,median of 40 displaced runs,3,15.0,45.0,,1,14.5,8076,ok
+92,353_admit_card,C-shorter,-3.74,7.0,median of 23 displaced runs,3,16.0,48.0,,1,12.0,33489,ok
+93,374_org_chart,C-shorter,-3.74,7.0,median of 9 displaced runs,3,8.15,24.5,,1,0,30600,ok
+94,39_small_caps_letter_spacing,C-shorter,-3.74,7.0,median of 40 displaced runs,1,72.1,72.1,,0,18.0,0,ok
+95,boq-horizontal-rules-only,C-shorter,-3.74,7.0,median of 40 displaced runs,0,,,,0,18.4,0,ok
+96,eway-bill,C-shorter,-3.74,7.0,median of 15 displaced runs,24,18.0,432.0,,3,18.4,64686,ok
+97,purchase-order,C-shorter,-3.74,7.0,median of 40 displaced runs,13,18.0,234.0,,1,18.4,729,ok
+98,315_gazette_notification,C-shorter,-3.976000000000001,6.8,median of 10 displaced runs,1,141.15,141.2,,0,8.4,0,ok
+99,balance-sheet-two-columns-of-figures,C-shorter,-3.976000000000001,6.8,median of 10 displaced runs,16,11.6,185.6,,1,11.6,0,ok
+100,boq-tender-bill-of-quantities,C-shorter,-3.976000000000001,6.8,median of 7 displaced runs,26,18.0,468.0,,1,18.4,0,ok
+101,bank-statement-horizontal-rules-only,C-shorter,-4.212000000000001,6.6,median of 40 displaced runs,0,,,,0,18.4,0,ok
+102,gst-invoice-3line-items,C-shorter,-4.212000000000001,6.6,median of 40 displaced runs,13,18.0,234.0,,2,18.4,729,ok
+103,gst-invoice-with-qr-code,C-shorter,-4.212000000000001,6.6,median of 40 displaced runs,8,18.0,144.0,,1,18.4,23598,ok
+104,332_bom_on_drawing,C-shorter,-4.33,6.5,median of 27 displaced runs,7,15.0,105.0,,1,15.0,6270,ok
+105,343_air_waybill,C-shorter,-4.33,6.5,median of 27 displaced runs,2,18.0,36.0,,1,14.0,10185,ok
+106,361_product_catalogue_grid,C-shorter,-4.33,6.5,median of 13 displaced runs,2,240.5,481.0,,0,18.0,21023,ok
+107,46_chart_coloured_labels_body_text,C-shorter,-4.33,6.5,median of 12 displaced runs,0,,,,0,36.0,42979,ok
+108,341_shipping_manifest,C-shorter,-4.691729257641922,6.193449781659389,docx bytes (gv-auto),25,13.0,325.0,260,1,13.0,34909,ok
+109,382_architecture_diagram,C-shorter,-4.92,6.0,median of 28 displaced runs,0,,,,0,80.0,44880,ok
+110,394_map_with_legend,C-shorter,-4.92,6.0,median of 15 displaced runs,0,,,,0,0,160258,ok
+111,375_attendance_register,C-shorter,-5.392,5.6,median of 40 displaced runs,13,16.0,208.0,,1,16.0,36265,ok
+112,390_wide_data_appendix,C-shorter,-5.807030748049565,5.248279027076641,docx bytes (gv-auto),19,13.0,247.0,260,1,13.0,34591,ok
+113,403_crossword_puzzle,C-shorter,-6.1000000000000005,5.0,median of 13 displaced runs,7,11.0,77.0,,1,11.0,81796,ok
+114,02_stamp_rotated_15deg_upleft,unknown-type-size,,,not stated,16,17.0,272.0,,2,17.0,17486,ok
+115,05_round_company_seal_curved_text,unknown-type-size,,,not stated,0,,,,0,15.7,0,ok
+116,08_two_overlapping_stamps,unknown-type-size,,,not stated,5,18.0,90.0,,1,18.0,17946,ok
+117,09_stamp_font_not_embedded,unknown-type-size,,,not stated,0,,,,0,15.2,0,ok
+118,11_stamp_with_signature_image,unknown-type-size,,,not stated,0,,,,0,20.0,0,ok
+119,13_stamp_non_english,unknown-type-size,,,not stated,6,19.0,114.0,,1,19.0,9120,ok
+120,15_stamp_on_scanned_page,unknown-type-size,,,not stated,0,,,,0,0,0,ok
+121,16_right_aligned_amounts_txtpos,unknown-type-size,,,not stated,13,19.0,247.0,,0,19.0,0,ok
+122,17_three_column_widths_txtpos,unknown-type-size,,,not stated,0,,,,0,22.0,0,ok
+123,20_numbered_list_separate_column_txtpos,unknown-type-size,,,not stated,1,403.25,403.2,,0,38.6,0,ok
+124,21_form_labels_x60_values_x300_txtpos,unknown-type-size,,,not stated,0,,,,0,24.0,0,ok
+125,22_invoice_four_columns_txtpos,unknown-type-size,,,not stated,16,19.0,304.0,,2,19.0,0,ok
+126,23_timetable_grid_txtpos,unknown-type-size,,,not stated,7,40.0,280.0,,1,40.0,18977,ok
+127,29_dot_leaders_txtpos,unknown-type-size,,,not stated,5,18.0,90.0,,1,22.0,0,ok
+128,301_lab_report_panel,unknown-type-size,,,not stated,14,15.0,210.0,,1,15.0,33184,ok
+129,302_radiology_report,unknown-type-size,,,not stated,4,10.32,41.3,,1,12.0,0,ok
+130,303_discharge_summary,unknown-type-size,,,not stated,5,15.0,75.0,,1,15.0,31461,ok
+131,304_package_insert_small_print,unknown-type-size,,,not stated,0,,,,0,7.8,0,ok
+132,305_vaccination_certificate,unknown-type-size,,,not stated,4,16.0,64.0,,1,16.0,45530,ok
+133,306_clinical_protocol_synopsis,unknown-type-size,,,not stated,20,17.0,340.0,,2,17.0,34644,ok
+134,310_court_judgment,unknown-type-size,,,not stated,0,,,,0,16.0,0,ok
+135,311_fir_police_form,unknown-type-size,,,not stated,13,16.0,208.0,,3,16.0,8288,ok
+136,313_power_of_attorney,unknown-type-size,,,not stated,0,,,,0,18.5,0,ok
+137,317_rti_response,unknown-type-size,,,not stated,0,,,,0,21.0,0,ok
+138,318_court_summons_form,unknown-type-size,,,not stated,3,18.0,54.0,,1,18.0,0,ok
+139,31_times_body_arial_headings,unknown-type-size,,,not stated,0,,,,0,28.0,0,ok
+140,321_auditors_report,unknown-type-size,,,not stated,0,,,,0,14.0,0,ok
+141,322_mutual_fund_factsheet,unknown-type-size,,,not stated,22,14.0,308.0,,3,14.0,39131,ok
+142,323_credit_card_statement,unknown-type-size,,,not stated,17,14.0,238.0,,2,14.0,32968,ok
+143,331_pid_diagram,unknown-type-size,,,not stated,0,,,,0,118.0,0,ok
+144,333_datasheet_spec_tables,unknown-type-size,,,not stated,26,14.0,364.0,,3,14.0,36782,ok
+145,335_msds_safety_data_sheet,unknown-type-size,,,not stated,4,13.0,52.0,,1,13.0,26370,ok
+146,342_packing_list,unknown-type-size,,,not stated,5,16.0,80.0,,1,16.0,28959,ok
+147,351_omr_answer_sheet,unknown-type-size,,,not stated,15,14.0,210.0,,0,14.0,1544,ok
+148,352_certificate_ornate_border,unknown-type-size,,,not stated,0,,,,0,0,0,ok
+149,35_four_typefaces_one_page,unknown-type-size,,,not stated,7,19.0,133.0,,1,19.0,8930,ok
+150,362_price_list_dense,unknown-type-size,,,not stated,29,8.4,243.6,,1,8.4,0,ok
+151,364_event_ticket,unknown-type-size,,,not stated,6,10.32,61.9,,1,14.0,18118,ok
+152,36_embedded_subset_font,unknown-type-size,,,not stated,7,20.0,140.0,,1,20.0,0,ok
+153,371_experience_certificate,unknown-type-size,,,not stated,0,,,,0,16.0,0,ok
+154,372_timesheet_grid,unknown-type-size,,,not stated,7,20.0,140.0,,1,20.0,42820,ok
+155,373_leave_application_form,unknown-type-size,,,not stated,5,26.0,130.0,,2,12.5,0,ok
+156,380_runbook_terminal_output,unknown-type-size,,,not stated,0,,,,0,13.0,132297,ok
+157,383_api_docs_page,unknown-type-size,,,not stated,13,14.0,182.0,,3,14.0,93603,ok
+158,392_statistical_console_output,unknown-type-size,,,not stated,0,,,,0,9.6,0,ok
+159,393_spectrum_peak_table,unknown-type-size,,,not stated,4,14.0,56.0,,1,14.0,5880,ok
+160,400_comic_page_speech_bubbles,unknown-type-size,,,not stated,0,,,,0,0,325164,ok
+161,402_calendar_month_grid,unknown-type-size,,,not stated,6,62.0,372.0,,1,62.0,0,ok
+162,404_sudoku_grid,unknown-type-size,,,not stated,9,44.0,396.0,,1,88.0,0,ok
+163,405_sheet_music_lyrics,unknown-type-size,,,not stated,0,,,,0,120.0,1296,ok
+164,407_id_card_front_back,unknown-type-size,,,not stated,0,,,,0,12.0,72896,ok
+165,410_form_xobject_reused,unknown-type-size,,,not stated,0,,,,0,45.0,0,ok
+166,411_nested_xobject_transforms,unknown-type-size,,,not stated,0,,,,0,0,0,ok
+167,413_tagged_pdf_actualtext,unknown-type-size,,,not stated,0,,,,0,0,0,ok
+168,414_transparency_softmask,unknown-type-size,,,not stated,0,,,,0,0,0,ok
+169,415_inline_images,unknown-type-size,,,not stated,0,,,,0,0,0,ok
+170,42_table_coloured_header_alternating_rows,unknown-type-size,,,not stated,8,20.0,160.0,,1,20.0,36960,ok
+171,43_red_stamp_over_black_text,unknown-type-size,,,not stated,0,,,,0,14.5,0,ok
+172,44_coloured_underlined_hyperlinks,unknown-type-size,,,not stated,0,,,,0,22.0,0,ok
+173,48_form_coloured_border_coloured_values,unknown-type-size,,,not stated,0,,,,0,24.0,0,ok
+174,50_invoice_coloured_total_row,unknown-type-size,,,not stated,10,20.0,200.0,,1,20.0,13672,ok
+175,601_fillable_admission_form,unknown-type-size,,,not stated,0,,,,0,26.0,0,ok
+176,60_page_border,unknown-type-size,,,not stated,0,,,,0,0,64,ok
+177,63_three_column_brochure,unknown-type-size,,,not stated,2,207.0,414.0,,0,13.0,58932,ok
+178,64_newspaper_uneven_columns_ad_boxes,unknown-type-size,,,not stated,2,361.95,723.9,,1,9.9,0,ok
+179,65_two_col_full_width_figure_caption,unknown-type-size,,,not stated,0,,,,0,10.8,387,ok
+180,66_two_col_footnotes_bottom,unknown-type-size,,,not stated,0,,,,0,10.7,0,ok
+181,69_two_col_legal_numbered_clauses,unknown-type-size,,,not stated,0,,,,0,10.2,0,ok
+182,72_bank_statement_no_rules_right_amounts,unknown-type-size,,,not stated,18,17.0,306.0,,1,17.0,0,ok
+183,73_marksheet_subject_marks_grade,unknown-type-size,,,not stated,9,19.0,171.0,,1,19.0,0,ok
+184,74_balance_sheet_indented_subitems,unknown-type-size,,,not stated,10,17.0,170.0,,0,17.0,0,ok
+185,75_merged_header_cell_three_columns,unknown-type-size,,,not stated,8,17.0,136.0,,1,17.0,7582,ok
+186,76_devanagari_table,unknown-type-size,,,not stated,6,15.0,90.0,,1,26.5,0,ok
+187,79_inr_indian_digit_grouping_table,unknown-type-size,,,not stated,5,20.0,100.0,,1,20.0,9680,ok
+188,checkbox-acroform-08,unknown-type-size,,,not stated,,,,,,37.0,11579,ok
+189,checkbox-blank-05,unknown-type-size,,,not stated,,,,,,32.0,0,ok
+190,gst-invoice-horizontal-rules-only,unknown-type-size,,,not stated,0,,,,0,18.4,0,ok
+191,hand-note-mixed-03,unknown-type-size,,,not stated,,,,,,0,0,ok
+192,hand-note-plain-02,unknown-type-size,,,not stated,,,,,,0,0,ok
+193,hand-note-ruled-01,unknown-type-size,,,not stated,,,,,,0,0,ok
+194,hand-note-stamp-04,unknown-type-size,,,not stated,,,,,,0,0,ok
+195,legal-lineno-table-04,unknown-type-size,,,not stated,,,,,,24.0,0,ok
+196,magazine-2col-pullquote-spanning,unknown-type-size,,,not stated,0,,,,0,12.9,0,ok
+197,policy-2col-spanning-section-heading,unknown-type-size,,,not stated,0,,,,0,12.9,13810,ok
+198,scan-form-clean-05,unknown-type-size,,,not stated,,,,,,0,0,ok
+199,scan-form-shadow-06,unknown-type-size,,,not stated,,,,,,0,0,ok
+200,scan-receipt-07,unknown-type-size,,,not stated,,,,,,0,0,ok
+201,scan-tilted-08,unknown-type-size,,,not stated,,,,,,0,0,ok
+202,script-bengali-02,unknown-type-size,,,not stated,,,,,,32.4,0,ok
+203,script-gujarati-04,unknown-type-size,,,not stated,,,,,,26.2,26271,ok
+204,script-malayalam-06,unknown-type-size,,,not stated,,,,,,34.2,0,ok
+205,script-mixed-indian-07,unknown-type-size,,,not stated,,,,,,25.5,0,ok
+206,script-telugu-03,unknown-type-size,,,not stated,,,,,,0,0,ok
+207,table-with-merged-cells,unknown-type-size,,,not stated,12,18.0,216.0,,1,18.4,18777,ok
+208,table-with-no-header-row,unknown-type-size,,,not stated,26,18.0,468.0,,1,18.4,0,ok
+209,table-with-rotated-header,unknown-type-size,,,not stated,13,18.0,234.0,,1,18.4,37757,ok
+210,two-tables-stacked-with-no-gap,unknown-type-size,,,not stated,13,18.0,234.0,,1,18.4,0,ok

@@ -1,4 +1,4 @@
-# Fixer run — 15 Dec 2026 · slot 09:59 -> running IST · 39 min
+# Fixer run — 15 Dec 2026 · slot 09:59 -> running IST · 46 min
 
 ## Stage A, and the two numbers that decide it
 
@@ -100,11 +100,37 @@ One row, `00_page_count`, two measured arms:
 3. The multi-sheet family (9, 9, 10 sheets) needs its own arm; the auto construct is measured
    non-monotonic there and must not be applied to it.
 
+## Two open questions the second angle raised, recorded rather than resolved
+
+Both were filed this run and neither is settled, so neither is claimed as a result:
+
+1. **The sign of the change on a flow-only page is not measured.** The risk model I ranked with
+   assumes Google lays `natural line height` for a flow line, so the construct's delta is
+   `natural - 12 pt` and a line whose face lays more than 12 pt gets *longer*. The engine's own
+   javadoc reads Google as laying `w:line`-proportional height in both constructs, i.e. a flat
+   `-12 pt` per line at every size — under which **no one-sheet document can gain a page** and the
+   risk list is empty. Every document this arm actually cleared is a *table* document, where the
+   cell branch (Google provably ignores `w:line` inside a cell) does the work, so the six clears are
+   consistent with both readings. One render settles it: `78_mixed_english_devanagari_line` or
+   `32_serif_nondefault_body` at HEAD and under the arm, comparing last-ink y. Filed as
+   `tools/p2w-bench/15DEC-one-sheet-page-risk.csv` (210 rows) with the ranking and its caveat.
+
+2. **The HEAD Google page counts for the three multi-sheet documents are disputed.** The store
+   (`benchmarks/gverify/*.json`) records 12 / 12 / 13 and that is what the table above quotes and
+   what `gverify.py --report` prints. A second reading of the same bytes taken this run puts them at
+   14 / 14 / 19. The 12/12/13 figures are the 14 Dec release's; the difference does not change the
+   verdict on this construct (all three are worse either way, and all three are scoped out and
+   byte-identical), but the next run should not inherit 12/12/13 as fact.
+   Filed with the multi-sheet spec as `tools/p2w-bench/FINDINGS/MULTI-SHEET-PAGECOUNT-ARM-SPEC-15DEC-agent.md`,
+   which also refutes the audit's "early break at 1468-1470" reading for this family (the breaks sit
+   on source page boundaries, and at this HEAD `breakPage` is at 1503) and names
+   `MULTI-SHEET-CELL-BOX` as the arm to build instead.
+
 ## The .txt (second product)
 
 | | |
 |:--|:--|
-| Measured | **2.3 h ago** |
+| Measured | **2.4 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -117,10 +143,10 @@ changed this run.
 
 | | |
 |:--|:--|
-| Tool beats | 28 |
+| Tool beats | 30 |
 | Longest silence | **23.3 min** — from 10:14:02, after `measured auto arm on LO: clears 0, worsens 2; building the exact-advan` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **35 min of 38 = 91%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **35 min of 40 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 | setup - claim, housekeeping, reading the gate | **2 min** | `#` |
 | build - compiling the engine | **6 min** | `###` |
@@ -132,4 +158,4 @@ of a construct that is already refuted. It is still 35 minutes that made no meas
 
 ## How long the run took
 
-**39 minutes** (`round.py`, claimed 04:29 UTC).
+**46 minutes** (`report.py`; claimed 04:29 UTC).
