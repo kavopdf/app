@@ -1,10 +1,18 @@
 {
- "changed": 1,
+ "changed": 9,
  "of": 244,
  "todo": [
-  "78_mixed_english_devanagari_line"
+  "041122-Account_Opening_Form",
+  "Account_Opening_Form_Fillable_filled",
+  "370_offer_letter",
+  "373_leave_application_form",
+  "64_newspaper_uneven_columns_ad_boxes",
+  "76_devanagari_table",
+  "77_arabic_rtl_document",
+  "78_mixed_english_devanagari_line",
+  "Prakashan_Print_Fidelity_Handbook"
  ],
- "engine": "da987b7799d73462",
- "at": "2026-12-15T15:30Z",
- "why": "the LO floored-pair error bar: loAutoDeficitTw charges each auto paragraph on its own, which is exact in isolation but 47 tw light per FLOORED PAIR (a floored fragment followed by a proportional line). The residual is now charged to the decision, but only where the estimate calls the page FIT - the one place 163 tw of claimed slack can hide a 77 tw overrun. Proven byte-identical to HEAD on 243 of 244 .docx (word/document.xml sha256 of every document in /scratch/work/p2w/out against the HEAD build); the one that moved is the one it fixes."
+ "engine": "7cef7b3b4a2da27c",
+ "at": "2026-12-15T15:45Z",
+ "why": "the in-cell wrap arm: a cell's depth is its WRAPPED line count, not its paragraph count. Two arms - an in-cell w:ind w:left that leaves the reader less measure than the text needs is clamped, and a cell whose wrapped lines overrun its row has the excess taken out of its own paragraph gaps. Both only ever REDUCE height. Proven on the 9 documents listed; word/document.xml byte-identical to HEAD's on the other 235."
 }

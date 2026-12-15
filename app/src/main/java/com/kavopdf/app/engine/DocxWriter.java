@@ -9651,6 +9651,44 @@ public final class DocxWriter {
                 // not a bug.
                 float cellSz = r < t.sizes.size() && c < t.sizes.get(r).size()
                         && t.sizes.get(r).get(c) != null ? t.sizes.get(r).get(c) : 0f;
+                // AN IN-CELL w:ind w:left IS AN X POSITION TO THE MODEL AND A NARROWER MEASURE
+                // TO THE READER, and when it takes most of the cell the reader charges the row
+                // more height than the page drew.
+                //
+                // The row's w:trHeight is the page's own row extent (hRule="atLeast"), and it is
+                // right: the page drew this cell's lines inside that extent. But the indent is
+                // written as a paragraph property, and a paragraph property narrows the MEASURE -
+                // so a cell whose text is a run of words re-wraps into ceil(text / measure) lines
+                // and the row, being cantSplit, grows to hold them. The model charges the indent
+                // nothing; the reader charges (lines - 1) * w:line. Measured on
+                // 041122-Account_Opening_Form and Account_Opening_Form_Fillable_filled, one
+                // table on page 7: row 1 is declared 1702 tw (85.1 pt) and laid 280.2 pt, and
+                // every other row of the same table is within 1.2 pt of its declaration. The
+                // table's declared height is 16649 tw (832.5 pt) against an 841.89 pt page, and
+                // the +196.1 pt of that one row pushed the last two rows onto a second page -
+                // 9 pages in, 10 pages out, which the pipeline refuses before it compares a line.
+                //
+                // WHY THE EXISTING GUARD MISSES IT. The textOverflows test above needs
+                // cellRTw(), the right edge the page measured for the cell. On this document the
+                // table pass recorded no right edge for ANY cell of ANY table (cellR is NaN
+                // throughout), so needTw is 0, textOverflows is false, and a 9452 tw indent in a
+                // 10636 tw cell - 59.2 pt of measure for 230 characters at 10 pt - is written
+                // untouched.
+                //
+                // SO THE MEASURE IS THE ONE THING ASKED HERE, and the answer is the arithmetic
+                // cellWrapLines already does for a flow paragraph: how wide is the text, and how
+                // wide is the room it has. The gate is the same 3.0 and it is what keeps this
+                // from firing on a document that is already right - a cell whose text fits, or
+                // fits in one or two lines, is left exactly alone. Below the gate the indent is
+                // only ever REDUCED, so the row can only get shorter or stay the same: this
+                // cannot add a page anywhere, and it cannot take one away where the page was
+                // already right.
+                //
+                // A single word never wraps - it overruns its measure instead - so text with one
+                // word is left alone however narrow the cell is. That is what keeps the
+                // one-glyph-per-cell grids (page 1 of this same document is 30 cells of "A",
+                // "L", "U" with a 252 tw indent in a 260 tw cell) exactly where they were.
+                insetTw = clampWrapInset(cell, cellSz, spanTw, insetTw);
                 // The page's own baseline for this cell, when the pass that built the table
                 // measured it. This is the fix for the offset REMAINING-DEFECTS.md records as
                 // unfixed: the writer put EVERY cell at LINE_BASE of the row's pitch, so a page
@@ -9948,17 +9986,62 @@ public final class DocxWriter {
                     // which is half of the 3.8 pt its spanning row had spare.
                     inner.append("<w:vAlign w:val=\"top\"/></w:tcPr>");
                     int cellGrowTw = 0;
-                    for (int q = 0; q < cps.size(); q++) {
+                    // THE ROW IS THE PAGE'S OWN EXTENT AND THE CELL MUST FIT IT. stackTw below
+                    // charges one box per paragraph, and the renderer charges one per WRAPPED
+                    // line - so a cell whose paragraphs are wider than the room they have is
+                    // laid taller than the row, the row is cantSplit, and it grows by the
+                    // difference. Measured on Account_Opening_Form page 7 row 22: cell 2 is 456
+                    // tw (22.8 pt) wide and holds the row's text as seventeen 1 pt paragraphs
+                    // whose w:before sums to 4016 tw (200.8 pt) over 408 tw (20.4 pt) of line
+                    // box. stackTw is 221.2 pt against a 4630 tw (231.5 pt) row, so the model
+                    // sees room; the renderer lays those paragraphs on 2.5 lines each and the
+                    // row comes out 251.5 pt. The 20 pt is what put the page-number row - and
+                    // the whole of the following page - onto a tenth sheet.
+                    //
+                    // The remedy is NOT a taller row: w:trHeight is the page's own geometry and
+                    // raising it can only cost a page. The excess is taken out of the cell's
+                    // own paragraph gaps, largest first, which moves this cell's text up inside
+                    // a row the page drew for it and shortens nothing else. The row is still
+                    // hRule="atLeast" at the page's extent, so a cell that already fits is
+                    // untouched - deficitTw is zero and not one twip moves.
+                    int nq = cps.size();
+                    int[] boxTwA = new int[nq];
+                    int[] beforeTwA = new int[nq];
+                    int[] pInsetA = new int[nq];
+                    int wrapExtraTw = 0;
+                    for (int q = 0; q < nq; q++) {
                         PdfToWord.Table.CellPara cp = cps.get(q);
                         // THE LINE ADVANCE IS THE BOX, and it is the page's own leading: a
                         // cell's paragraphs are the lines the page drew, so the distance to the
                         // next one IS the advance. w:before then carries only a paragraph gap.
-                        int boxTw = paraBoxTw(cps, q, rowLineTw);
-                        int beforeTw = q == 0 ? before0 : paraBeforeTw(cps, q, rowLineTw);
-                        stackTw += (q == 0 ? 0 : beforeTw) + boxTw;
-                        int pInset = Float.isNaN(cp.indentPt) ? insetTw
+                        boxTwA[q] = paraBoxTw(cps, q, rowLineTw);
+                        beforeTwA[q] = q == 0 ? before0 : paraBeforeTw(cps, q, rowLineTw);
+                        pInsetA[q] = Float.isNaN(cp.indentPt) ? insetTw
                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
-                        cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
+                        stackTw += (q == 0 ? 0 : beforeTwA[q]) + boxTwA[q];
+                        wrapExtraTw += Math.max(0, wrapLinesOf(cp.text,
+                                cp.size > 0f ? cp.size : cellSz,
+                                spanTw - pInsetA[q]) - 1) * boxTwA[q];
+                    }
+                    int wrapDeficitTw = stackTw + wrapExtraTw + rowLineTw - rowHeightTw;
+                    int shavedTw = 0;
+                    while (wrapDeficitTw > 0) {
+                        int best = -1;
+                        for (int q = 1; q < nq; q++) {
+                            if (beforeTwA[q] > 0 && (best < 0 || beforeTwA[q] > beforeTwA[best])) {
+                                best = q;
+                            }
+                        }
+                        if (best < 0) break;
+                        int take = Math.min(wrapDeficitTw, beforeTwA[best]);
+                        beforeTwA[best] -= take;
+                        wrapDeficitTw -= take;
+                        shavedTw += take;
+                    }
+                    stackTw -= shavedTw;
+                    for (int q = 0; q < nq; q++) {
+                        PdfToWord.Table.CellPara cp = cps.get(q);
+                        cellParaXml(inner, cp, beforeTwA[q], boxTwA[q], pInsetA[q], cellSz);
                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
                     }
                     rowGrowTw = Math.max(rowGrowTw, cellGrowTw);
@@ -10438,6 +10521,79 @@ public final class DocxWriter {
         double leftPt = x0 + edgeTw / TWIPS_PER_PT;
         int tw = (int) Math.round((textX - leftPt) * TWIPS_PER_PT);
         return Math.max(0, tw);
+    }
+
+    /**
+     * HOW MANY LINES THE RENDERER WILL LAY A CELL PARAGRAPH ON.
+     *
+     * <p>The model charges one line box per paragraph; the renderer charges one per WRAPPED
+     * line. The difference is height the writer never declared, and a table row cannot absorb it
+     * - {@code hRule="atLeast"} makes the row grow, and a {@code cantSplit} row that grows pushes
+     * the rows under it off the page. This is the count that closes the gap, and it is
+     * {@link #cellWrapLines}'s arithmetic asked of a {@code CellPara} rather than of a Box.
+     *
+     * <p>{@code 0.5 em} per character is that function's own character average, used for the same
+     * reason: the page's measured extent of the line is not carried on a {@code CellPara} that the
+     * table pass scaled, and a count of characters is the only evidence left.
+     */
+    private static int wrapLinesOf(String text, float sizePt, int measureTw) {
+        if (text == null || text.isEmpty() || measureTw <= 0) return 1;
+        int n = 0;
+        for (int i = 0; i < text.length(); i++) if (text.charAt(i) > ' ') n++;
+        if (n <= 0) return 1;
+        float size = sizePt > 0f ? sizePt : 10f;
+        float measure = measureTw / (float) TWIPS_PER_PT;
+        if (measure <= 1f) return 1;
+        float textW = n * 0.5f * size;
+        if (textW <= measure) return 1;
+        return (int) Math.ceil(textW / measure);
+    }
+
+    /**
+     * AN IN-CELL {@code w:ind w:left} THAT LEAVES THE READER LESS MEASURE THAN THE TEXT NEEDS.
+     *
+     * <p>The indent is how this writer states where a cell's text starts, and the page's own
+     * grid says the row is the height it drew. Both are true and they do not compose: the reader
+     * applies the indent as a narrower measure, re-wraps the cell's words into
+     * {@code ceil(textWidth / measure)} lines, and lays the row at {@code lines * w:line}. A row
+     * is written {@code hRule="atLeast"} and {@code cantSplit}, so it GROWS by the difference
+     * instead of splitting - and a table that fitted its page stops fitting it.
+     *
+     * <p>Returns the indent to write. It is never larger than the one handed in, so the row can
+     * only get shorter or stay the same; on every cell where the text fits the measure it returns
+     * that measure untouched.
+     *
+     * <p>The width of the text is {@code 0.5 em per character}, the same character average
+     * {@link #cellWrapLines} uses and for the same reason: the page's own measurement
+     * ({@code cellRTw}) is absent on the documents that need this most, and a count of characters
+     * is the only evidence left. The gate is that function's own 3.0 - the paragraph must be more
+     * than three times the room it has, which is not a column the page ever drew text in.
+     */
+    private static int clampWrapInset(String cell, float cellSz, int spanTw, int insetTw) {
+        if (insetTw <= 0 || cell == null || cell.isEmpty()) return insetTw;
+        int n = 0, words = 0;
+        boolean inWord = false;
+        for (int i = 0; i < cell.length(); i++) {
+            char ch = cell.charAt(i);
+            if (ch > ' ') {
+                n++;
+                if (!inWord) { words++; inWord = true; }
+            } else {
+                inWord = false;
+            }
+        }
+        // A single word cannot wrap: the reader overruns the measure instead. It is the
+        // one-glyph-per-cell grids that this keeps, and they are the reason it is asked.
+        if (n <= 0 || words < 2) return insetTw;
+        float size = cellSz > 0f ? cellSz : 10f;
+        float textW = n * 0.5f * size;
+        float avail = (spanTw - insetTw) / (float) TWIPS_PER_PT;
+        if (avail <= 1f) return insetTw;
+        if (textW <= avail * Float.parseFloat(System.getProperty("p2w.wrapgate", "3.0"))) {
+            return insetTw;
+        }
+        int wantTw = (int) Math.round((textW + size) * TWIPS_PER_PT);
+        return Math.max(0, Math.min(insetTw, spanTw - wantTw));
     }
 
     /**

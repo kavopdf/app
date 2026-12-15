@@ -1,8 +1,8 @@
 rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p90_pt,max_pt,text_recall,chars_missing,worst_page,pages,colour_share,coloured_px,tone_share,order_share,font_share,renderer
-1,Account_Opening_Form_Fillable_filled,content-loss,content-missing-partly-replaced,98.72,98.65,98.65,98.65,98.65,477.6,687.84,937.92,99.68,129,9,9,0.00,520618,47.78,78.95,100.00,lo-7.4.7.2-c2cb43f9c758a342
-2,041122-Account_Opening_Form,content-loss,content-missing-partly-replaced,98.72,98.65,98.65,98.65,98.65,477.6,687.84,937.92,99.68,127,9,9,0.00,520621,47.78,79.14,100.00,lo-7.4.7.2-c2cb43f9c758a342
+1,Account_Opening_Form_Fillable_filled,content-loss,content-missing-nothing-in-its-place,99.02,99.02,99.02,99.02,99.02,495.36,749.76,929.76,99.68,129,8,9,0.00,520618,40.11,78.95,100.00,lo-7.4.7.2-c2cb43f9c758a342
+2,041122-Account_Opening_Form,content-loss,content-missing-nothing-in-its-place,99.02,99.02,99.02,99.02,99.02,495.36,749.76,929.76,99.68,127,8,9,0.00,520621,40.11,79.14,100.00,lo-7.4.7.2-c2cb43f9c758a342
 3,itr-computation-with-slab-table,content-loss,content-missing-partly-replaced,91.11,88.01,85.66,80.12,64.47,7.68,24.48,37.92,100.0,0,1,1,,0,60.46,95.50,100.00,lo-7.4.7.2-c2cb43f9c758a342
-4,77_arabic_rtl_document,content-loss,content-missing-partly-replaced,88.31,83.57,80.29,73.7,62.21,10.08,26.88,42.72,100.0,0,1,1,,0,57.64,83.50,100.00,lo-7.4.7.2-c2cb43f9c758a342
+4,77_arabic_rtl_document,content-loss,content-missing-partly-replaced,88.11,83.21,79.88,73.12,62.01,10.08,26.88,42.72,100.0,0,1,1,,0,57.13,83.50,100.00,lo-7.4.7.2-c2cb43f9c758a342
 5,legal-indian-court-03,mixed,content-partly-lost-and-displaced,86.96,82.17,78.73,71.5,55.81,7.2,15.84,32.64,100.0,0,1,2,,0,39.81,74.68,100.00,lo-7.4.7.2-c2cb43f9c758a342
 6,script-tamil-01,content-loss,content-missing-partly-replaced,86.06,79.39,75.93,71.03,61.86,10.08,23.04,53.28,100.0,0,1,1,87.92,61496,75.34,95.38,100.00,lo-7.4.7.2-c2cb43f9c758a342
 7,eq-mixed-06,mixed,content-missing-partly-replaced,88.63,82.34,77.61,70.67,55.94,7.2,25.92,47.04,98.57,9,1,1,,0,60.54,73.53,100.00,lo-7.4.7.2-c2cb43f9c758a342
@@ -71,8 +71,8 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 70,53_single_space_body_15_headings,displacement,content-present-wholly-displaced,62.46,47.55,35.38,13.1,2.78,1.92,3.84,6.24,100.0,0,1,1,42.61,6945,63.39,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 71,question-paper-marks-right-margin,displacement,content-present-wholly-displaced,52.76,39.32,29.49,13.04,0.21,1.92,2.88,12.96,100.0,0,1,1,,0,74.52,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 72,27_two_column_left_short_txtpos,displacement,content-present-wholly-displaced,59.61,43.99,33.62,12.55,1.16,1.92,3.36,8.64,100.0,0,1,1,51.39,4386,64.65,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
-73,76_devanagari_table,mixed,content-partly-lost,38.53,22.67,15.94,12.47,9.86,1.44,17.28,31.2,100.0,0,1,1,100.00,851,80.25,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
-74,75_merged_header_cell_three_columns,displacement,content-present-wholly-displaced,42.14,23.4,18.41,12.26,7.28,1.44,14.4,17.28,100.0,0,1,1,34.06,9082,67.31,97.83,100.00,lo-7.4.7.2-c2cb43f9c758a342
+73,75_merged_header_cell_three_columns,displacement,content-present-wholly-displaced,42.14,23.4,18.41,12.26,7.28,1.44,14.4,17.28,100.0,0,1,1,34.06,9082,67.31,97.83,100.00,lo-7.4.7.2-c2cb43f9c758a342
+74,76_devanagari_table,content-loss,content-missing-partly-replaced,39.93,25.54,17.97,12.25,10.3,1.44,24.48,32.16,100.0,0,1,1,100.00,851,77.67,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 75,56_table_indented_from_margin,displacement,content-present-wholly-displaced,39.97,31.19,25.43,12.08,2.62,1.92,4.32,6.72,100.0,0,1,1,45.18,5126,78.65,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 76,invoice-line-items-qty-rate-amount,displacement,content-present-wholly-displaced,56.46,43.81,35.76,11.52,0.88,1.92,3.36,13.92,100.0,0,1,1,95.40,2176,72.58,91.61,100.00,lo-7.4.7.2-c2cb43f9c758a342
 77,71_invoice_space_aligned_no_rules,displacement,content-present-wholly-displaced,47.79,33.23,23.69,11.19,0.95,1.44,3.84,7.68,100.0,0,1,1,65.43,3937,70.81,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
@@ -214,7 +214,7 @@ rank,document,signature,problem,share1,share2,share3,share5,share10,median_pt,p9
 213,54_two_column_body_full_width_header_footer,clean,none,6.28,3.68,2.32,0.0,0.0,1.44,1.92,2.88,100.0,0,1,1,96.33,161025,93.11,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 214,17_three_column_widths_txtpos,clean,none,39.79,24.11,12.72,0.0,0.0,1.44,1.92,2.88,100.0,0,1,1,40.28,9873,73.56,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 215,318_court_summons_form,clean,none,22.32,7.45,1.85,0.0,0.0,0.96,1.44,2.88,100.0,0,1,1,33.41,2254,73.69,81.09,100.00,lo-7.4.7.2-c2cb43f9c758a342
-216,373_leave_application_form,clean,none,14.02,4.76,2.61,0.0,0.0,0.96,1.92,2.4,100.0,0,1,1,,0,67.35,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
+216,373_leave_application_form,clean,none,16.0,5.93,2.64,0.0,0.0,0.96,1.92,2.4,100.0,0,1,1,,0,66.67,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
 217,26_footnote_marker_bottom_note_txtpos,clean,none,39.1,24.21,13.65,0.0,0.0,1.44,1.92,2.4,100.0,0,1,1,49.78,4273,72.73,99.64,100.00,lo-7.4.7.2-c2cb43f9c758a342
 218,302_radiology_report,clean,none,15.88,7.87,4.42,0.0,0.0,0.96,2.4,2.4,100.0,0,1,1,,0,78.66,96.63,100.00,lo-7.4.7.2-c2cb43f9c758a342
 219,306_clinical_protocol_synopsis,clean,none,0.4,0.04,0.03,0.0,0.0,0.96,0.96,2.4,100.0,0,1,1,98.21,116312,95.85,100.00,100.00,lo-7.4.7.2-c2cb43f9c758a342
