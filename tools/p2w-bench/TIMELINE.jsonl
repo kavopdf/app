@@ -22403,3 +22403,4 @@
 {"t": 1797363665.6182687, "ist": "01:11:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797363671.5790272, "ist": "01:11:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797363671.623898, "ist": "01:11:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797363685.1301901, "ist": "01:11:25", "ev": "beat", "d": "corpus-slice: 10 of 82 converted"}
