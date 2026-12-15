@@ -2,9 +2,6 @@
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 13:24 | fixer | slot claimed - fixer running |
-| 12 Dec 13:24 | fixer | slot claimed - fixer running |
-| 12 Dec 13:24 | fixer | slot claimed - fixer running |
-| 12 Dec 13:24 | fixer | slot claimed - fixer running |
 | 12 Dec 14:22 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 14:25 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 14:54 | fixer | slot claimed - fixer running |
@@ -198,3 +195,6 @@
 | 16 Dec 01:27 | fixer | attempt page-count:itr-computation-with-slab-table -> lead (0/? moved) |
 | 16 Dec 01:29 | fixer | attempt page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
 | 16 Dec 01:54 | fixer | slot claimed - fixer running |
+| 16 Dec 02:13 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
+| 16 Dec 02:26 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
+| 16 Dec 02:28 | fixer | attempt page-count:300_prescription_rx -> lead (1/? moved) |
