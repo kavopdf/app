@@ -27,6 +27,33 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **16 DEC (fixer) — THE ROW-HEIGHT `hRule` FAMILY IS CLOSED ON BOTH RENDERERS. DO NOT BUILD A FOURTH VARIANT
+> WITHOUT A MEASUREMENT THAT SHOWS A READER LAYING A DECLARED ROW HEIGHT AT THE DECLARATION.**
+>
+> `FINDINGS/ROW-HEIGHT-EXACT-16DEC-fixer.md`. `w:trHeight hRule="exact"` is the arm the 12 Dec finding named as
+> "the only one left that can clear a Google refusal without moving a LibreOffice baseline". Built this run on
+> the ordinary table row path, four builds, measured on all nine Google refusals, both renderers.
+>
+> * **Blanket `exact` CLIPS.** Page counts do not move in LibreOffice, so a page-count-only check would pass it -
+>   and four of the nine lose characters: `eq-matrix-05` 695 → 642, `Fillable` 51615 → 51568, `041122` 51501 →
+>   51486, `Prakashan` 23426 → 23404. A `w:trHeight` under `exact` is a hard cap and a cell holding a picture, or
+>   one that re-wraps under its own column width, is cut off.
+> * **Narrowed to four row guards** (no `<w:drawing`/`<w:pict`, no `<w:ind`, the page measured the cell's text and
+>   it fits its column, `rowHeightTw >= rowContentTw`): **zero characters lost and no LibreOffice page moves on
+>   any of the nine**, and every one of the nine `.docx` changed. On the LibreOffice leg it is exactly the clean
+>   arm that was promised.
+> * **And Google refuses all nine anyway, and makes three of them WORSE:** `041122` 12 → 14, `Fillable` 12 → 14,
+>   `Prakashan` 12 → 19. Google refused 9 before and 9 after.
+> * **The reason is structural.** A `cantSplit` row that cannot fit its content inside the declared height is not
+>   clipped by Google - it is MOVED, whole, to the next page. `atLeast` let the row grow; `exact` forbids the
+>   growth and the row is pushed. And Google lays a declared `w:trHeight` at `(round(pt/0.75)+1)*0.75`, always the
+>   bucket ABOVE the declaration, so no declaration reproduces a drawn pitch that is not a multiple of 0.75 pt.
+>   `atLeast` drifts Google, `exact` pushes Google, the rung costs LibreOffice 0.5 pt a row. There is no third
+>   value of `w:hRule`.
+>
+> Engine reverted, `regress.py --check` PASS on the full corpus, attempt recorded as #14 on
+> `page-count:300_prescription_rx` (`reverted`, `moved: 0`).
+
 > **15 DEC (fixer, second run) — LANDED: A PLACED PICTURE'S BAND IS NO LONGER CHARGED TWICE IN A COLUMN
 > CELL. `newspaper-2col-fullwidth-headline` IS 1 PAGE IN GOOGLE AND 1 IN LIBREOFFICE.** (`f09111520`)
 >

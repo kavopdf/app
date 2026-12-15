@@ -1,0 +1,1001 @@
+{
+ "041122-Account_Opening_Form": {
+  "ctrl_lines": 1294,
+  "pages": {},
+  "cf": {
+   "total": -58.7,
+   "pairs": 1294,
+   "cov": 1.0,
+   "n_pos": 80,
+   "med": 3.6,
+   "mx": [
+    26.0,
+    "Bank / Branch to a5x rubber stamp of",
+    1.0
+   ],
+   "hist": [
+    [
+     3.7,
+     13
+    ],
+    [
+     1.3,
+     10
+    ],
+    [
+     3.6,
+     10
+    ],
+    [
+     7.0,
+     5
+    ]
+   ],
+   "pymupdf_pages": 9
+  },
+  "empty": {
+   "total": -122.1,
+   "pairs": 1294,
+   "cov": 1.0,
+   "n_pos": 12,
+   "med": 2.4,
+   "mx": [
+    31.7,
+    "(*Witnesess are mandatory only in case of th",
+    1.0
+   ],
+   "hist": [
+    [
+     2.4,
+     2
+    ],
+    [
+     1.4,
+     2
+    ],
+    [
+     2.7,
+     1
+    ],
+    [
+     2.2,
+     1
+    ]
+   ],
+   "pymupdf_pages": 9
+  },
+  "celltext": {
+   "total": 1.1,
+   "pairs": 1294,
+   "cov": 1.0,
+   "n_pos": 71,
+   "med": 3.6,
+   "mx": [
+    13.2,
+    "Instruction:",
+    1.0
+   ],
+   "hist": [
+    [
+     3.7,
+     13
+    ],
+    [
+     1.0,
+     10
+    ],
+    [
+     3.6,
+     10
+    ],
+    [
+     1.1,
+     9
+    ]
+   ],
+   "pymupdf_pages": 9
+  },
+  "bodytext": {
+   "total": 62.4,
+   "pairs": 1294,
+   "cov": 1.0,
+   "n_pos": 24,
+   "med": 1.3,
+   "mx": [
+    37.9,
+    "Card Type",
+    1.0
+   ],
+   "hist": [
+    [
+     1.3,
+     6
+    ],
+    [
+     0.5,
+     3
+    ],
+    [
+     0.6,
+     3
+    ],
+    [
+     3.3,
+     2
+    ]
+   ],
+   "pymupdf_pages": 9
+  }
+ },
+ "300_prescription_rx": {
+  "ctrl_lines": 50,
+  "pages": {},
+  "cf": {
+   "total": -27.0,
+   "pairs": 50,
+   "cov": 1.0,
+   "n_pos": 2,
+   "med": 5.2,
+   "mx": [
+    8.6,
+    "Flat 402, Palm Meadows, Whitefield, Bengalur",
+    7.5
+   ],
+   "hist": [
+    [
+     8.6,
+     1
+    ],
+    [
+     1.8,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "empty": {
+   "total": 2.9,
+   "pairs": 50,
+   "cov": 1.0,
+   "n_pos": 2,
+   "med": 5.15,
+   "mx": [
+    5.2,
+    "Rx",
+    26.0
+   ],
+   "hist": [
+    [
+     5.1,
+     1
+    ],
+    [
+     5.2,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "celltext": {
+   "total": 3.9,
+   "pairs": 50,
+   "cov": 1.0,
+   "n_pos": 2,
+   "med": 1.95,
+   "mx": [
+    3.4,
+    "Flat 402, Palm Meadows, Whitefield, Bengalur",
+    7.5
+   ],
+   "hist": [
+    [
+     3.4,
+     1
+    ],
+    [
+     0.5,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "bodytext": {
+   "total": -29.9,
+   "pairs": 50,
+   "cov": 1.0,
+   "n_pos": 0,
+   "med": 0,
+   "mx": [
+    0.0,
+    "SHRIRAM MULTISPECIALITY HOSPITAL",
+    13.0
+   ],
+   "hist": [],
+   "pymupdf_pages": 1
+  }
+ },
+ "330_cad_drawing_sheet": {
+  "ctrl_lines": 40,
+  "pages": {},
+  "cf": {
+   "total": -38.3,
+   "pairs": 40,
+   "cov": 1.0,
+   "n_pos": 2,
+   "med": 1.1,
+   "mx": [
+    1.3,
+    "PROJECT",
+    5.5
+   ],
+   "hist": [
+    [
+     1.3,
+     1
+    ],
+    [
+     0.9,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "empty": {
+   "total": -39.6,
+   "pairs": 40,
+   "cov": 1.0,
+   "n_pos": 2,
+   "med": 1.15,
+   "mx": [
+    1.3,
+    "PROJECT",
+    5.5
+   ],
+   "hist": [
+    [
+     1.3,
+     1
+    ],
+    [
+     1.0,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "celltext": {
+   "total": 0.0,
+   "pairs": 40,
+   "cov": 1.0,
+   "n_pos": 0,
+   "med": 0,
+   "mx": [
+    0.1,
+    "CHAKAN WAREHOUSE - PHASE II",
+    6.5
+   ],
+   "hist": [],
+   "pymupdf_pages": 1
+  },
+  "bodytext": {
+   "total": 1.3,
+   "pairs": 40,
+   "cov": 1.0,
+   "n_pos": 1,
+   "med": 1.3,
+   "mx": [
+    1.3,
+    "Rev",
+    5.5
+   ],
+   "hist": [
+    [
+     1.3,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  }
+ },
+ "Account_Opening_Form_Fillable_filled": {
+  "ctrl_lines": 1322,
+  "pages": {},
+  "cf": {
+   "total": -58.7,
+   "pairs": 1322,
+   "cov": 1.0,
+   "n_pos": 112,
+   "med": 3.5,
+   "mx": [
+    26.0,
+    "Bank / Branch to a6x rubber stamp of",
+    1.0
+   ],
+   "hist": [
+    [
+     3.7,
+     13
+    ],
+    [
+     3.6,
+     10
+    ],
+    [
+     1.3,
+     8
+    ],
+    [
+     1.5,
+     6
+    ]
+   ],
+   "pymupdf_pages": 9
+  },
+  "empty": {
+   "total": -122.1,
+   "pairs": 1322,
+   "cov": 1.0,
+   "n_pos": 15,
+   "med": 2.4,
+   "mx": [
+    31.7,
+    "(*Witnesess are mandatory only in case of th",
+    1.0
+   ],
+   "hist": [
+    [
+     5.6,
+     2
+    ],
+    [
+     2.4,
+     2
+    ],
+    [
+     1.4,
+     2
+    ],
+    [
+     0.6,
+     1
+    ]
+   ],
+   "pymupdf_pages": 9
+  },
+  "celltext": {
+   "total": 1.1,
+   "pairs": 1322,
+   "cov": 1.0,
+   "n_pos": 93,
+   "med": 2.7,
+   "mx": [
+    13.2,
+    "Instruction:",
+    1.0
+   ],
+   "hist": [
+    [
+     1.1,
+     13
+    ],
+    [
+     3.7,
+     13
+    ],
+    [
+     3.6,
+     10
+    ],
+    [
+     1.0,
+     9
+    ]
+   ],
+   "pymupdf_pages": 9
+  },
+  "bodytext": {
+   "total": 62.4,
+   "pairs": 1322,
+   "cov": 1.0,
+   "n_pos": 36,
+   "med": 1.85,
+   "mx": [
+    37.9,
+    "Card Type",
+    1.0
+   ],
+   "hist": [
+    [
+     1.3,
+     6
+    ],
+    [
+     0.6,
+     4
+    ],
+    [
+     5.3,
+     4
+    ],
+    [
+     1.5,
+     3
+    ]
+   ],
+   "pymupdf_pages": 9
+  }
+ },
+ "Prakashan_Print_Fidelity_Handbook": {
+  "ctrl_lines": 885,
+  "pages": {},
+  "cf": {
+   "total": -18.3,
+   "pairs": 882,
+   "cov": 0.997,
+   "n_pos": 165,
+   "med": 2.6,
+   "mx": [
+    64.8,
+    "FRENCH",
+    6.0
+   ],
+   "hist": [
+    [
+     0.5,
+     17
+    ],
+    [
+     0.8,
+     10
+    ],
+    [
+     1.1,
+     10
+    ],
+    [
+     2.3,
+     7
+    ]
+   ],
+   "pymupdf_pages": 10
+  },
+  "empty": {
+   "total": -40.2,
+   "pairs": 885,
+   "cov": 1.0,
+   "n_pos": 9,
+   "med": 2.6,
+   "mx": [
+    41.9,
+    "Typography and character coverage ..........",
+    9.0
+   ],
+   "hist": [
+    [
+     1.2,
+     3
+    ],
+    [
+     41.9,
+     2
+    ],
+    [
+     2.8,
+     1
+    ],
+    [
+     36.9,
+     1
+    ]
+   ],
+   "pymupdf_pages": 10
+  },
+  "celltext": {
+   "total": 6.2,
+   "pairs": 883,
+   "cov": 0.998,
+   "n_pos": 107,
+   "med": 1.5,
+   "mx": [
+    64.7,
+    "FRENCH",
+    6.0
+   ],
+   "hist": [
+    [
+     0.5,
+     17
+    ],
+    [
+     0.8,
+     10
+    ],
+    [
+     3.3,
+     7
+    ],
+    [
+     0.7,
+     7
+    ]
+   ],
+   "pymupdf_pages": 10
+  },
+  "bodytext": {
+   "total": 15.6,
+   "pairs": 884,
+   "cov": 0.999,
+   "n_pos": 71,
+   "med": 5.8,
+   "mx": [
+    44.3,
+    "Handbook",
+    33.0
+   ],
+   "hist": [
+    [
+     3.8,
+     7
+    ],
+    [
+     1.0,
+     7
+    ],
+    [
+     5.8,
+     4
+    ],
+    [
+     8.8,
+     4
+    ]
+   ],
+   "pymupdf_pages": 10
+  }
+ },
+ "eq-matrix-05": {
+  "ctrl_lines": 127,
+  "pages": {},
+  "cf": {
+   "total": 391.0,
+   "pairs": 120,
+   "cov": 0.945,
+   "n_pos": 42,
+   "med": 3.75,
+   "mx": [
+    60.3,
+    "and its determinant is",
+    11.0
+   ],
+   "hist": [
+    [
+     3.4,
+     7
+    ],
+    [
+     3.2,
+     6
+    ],
+    [
+     13.7,
+     4
+    ],
+    [
+     3.3,
+     3
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "empty": {
+   "total": 7.8,
+   "pairs": 127,
+   "cov": 1.0,
+   "n_pos": 5,
+   "med": 7.1,
+   "mx": [
+    10.5,
+    "1",
+    10.5
+   ],
+   "hist": [
+    [
+     7.1,
+     3
+    ],
+    [
+     10.5,
+     1
+    ],
+    [
+     7.0,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "celltext": {
+   "total": 145.8,
+   "pairs": 127,
+   "cov": 1.0,
+   "n_pos": 31,
+   "med": 3.4,
+   "mx": [
+    14.9,
+    "\u2223",
+    10.5
+   ],
+   "hist": [
+    [
+     3.4,
+     7
+    ],
+    [
+     3.2,
+     6
+    ],
+    [
+     3.3,
+     3
+    ],
+    [
+     13.7,
+     2
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "bodytext": {
+   "total": 286.8,
+   "pairs": 120,
+   "cov": 0.945,
+   "n_pos": 13,
+   "med": 13.7,
+   "mx": [
+    60.3,
+    "and its determinant is",
+    11.0
+   ],
+   "hist": [
+    [
+     13.7,
+     2
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     2.3,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  }
+ },
+ "itr-computation-with-slab-table": {
+  "ctrl_lines": 114,
+  "pages": {},
+  "cf": {
+   "total": 3.7,
+   "pairs": 114,
+   "cov": 1.0,
+   "n_pos": 8,
+   "med": 5.75,
+   "mx": [
+    6.4,
+    "Income chargeable under the head Salaries",
+    7.0
+   ],
+   "hist": [
+    [
+     6.4,
+     2
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     5.7,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "empty": {
+   "total": 1.6,
+   "pairs": 114,
+   "cov": 1.0,
+   "n_pos": 1,
+   "med": 5.8,
+   "mx": [
+    5.8,
+    "Less: tax deducted at source by employer",
+    7.0
+   ],
+   "hist": [
+    [
+     5.8,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "celltext": {
+   "total": 2.2,
+   "pairs": 114,
+   "cov": 1.0,
+   "n_pos": 8,
+   "med": 4.05,
+   "mx": [
+    6.4,
+    "Income chargeable under the head Salaries",
+    7.0
+   ],
+   "hist": [
+    [
+     0.5,
+     2
+    ],
+    [
+     6.4,
+     2
+    ],
+    [
+     2.0,
+     1
+    ],
+    [
+     6.1,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "bodytext": {
+   "total": 0.0,
+   "pairs": 114,
+   "cov": 1.0,
+   "n_pos": 0,
+   "med": 0,
+   "mx": [
+    0.0,
+    "R. SUBRAMANIAN & CO.",
+    11.0
+   ],
+   "hist": [],
+   "pymupdf_pages": 1
+  }
+ },
+ "price-list-right-aligned-amounts": {
+  "ctrl_lines": 201,
+  "pages": {},
+  "cf": {
+   "total": 43.2,
+   "pairs": 201,
+   "cov": 1.0,
+   "n_pos": 66,
+   "med": 1.5,
+   "mx": [
+    4.2,
+    "Gat No. 214, Chakan, Pune 410501 \u00b7 GSTIN 27A",
+    11.0
+   ],
+   "hist": [
+    [
+     0.7,
+     22
+    ],
+    [
+     1.7,
+     13
+    ],
+    [
+     1.5,
+     10
+    ],
+    [
+     1.6,
+     8
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "empty": {
+   "total": -0.3,
+   "pairs": 201,
+   "cov": 1.0,
+   "n_pos": 0,
+   "med": 0,
+   "mx": [
+    0.0,
+    "KASTURA HOME PRODUCTS PVT. LTD.",
+    12.0
+   ],
+   "hist": [],
+   "pymupdf_pages": 1
+  },
+  "celltext": {
+   "total": 31.2,
+   "pairs": 201,
+   "cov": 1.0,
+   "n_pos": 62,
+   "med": 1.4,
+   "mx": [
+    1.7,
+    "2",
+    8.0
+   ],
+   "hist": [
+    [
+     0.7,
+     22
+    ],
+    [
+     1.7,
+     13
+    ],
+    [
+     1.5,
+     10
+    ],
+    [
+     1.6,
+     8
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "bodytext": {
+   "total": 12.3,
+   "pairs": 201,
+   "cov": 1.0,
+   "n_pos": 4,
+   "med": 3.7,
+   "mx": [
+    4.2,
+    "Gat No. 214, Chakan, Pune 410501 \u00b7 GSTIN 27A",
+    11.0
+   ],
+   "hist": [
+    [
+     4.1,
+     1
+    ],
+    [
+     4.2,
+     1
+    ],
+    [
+     0.6,
+     1
+    ],
+    [
+     3.3,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  }
+ },
+ "script-devanagari-heavy-08": {
+  "ctrl_lines": 32,
+  "pages": {},
+  "cf": {
+   "total": 184.3,
+   "pairs": 32,
+   "cov": 1.0,
+   "n_pos": 18,
+   "med": 13.15,
+   "mx": [
+    16.9,
+    "\u0936\u094d\u0930\u0943\u0902\u0916\u0932\u093e, \u0938\u0902\u0938\u094d\u0915\u0943\u0924\u093f \u0914\u0930 \u0936\u0941\u0926\u094d\u0927 \u0909\u091a\u094d\u091a\u093e\u0930\u0923",
+    11.5
+   ],
+   "hist": [
+    [
+     16.4,
+     3
+    ],
+    [
+     16.9,
+     2
+    ],
+    [
+     16.8,
+     2
+    ],
+    [
+     16.5,
+     2
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "empty": {
+   "total": -6.6,
+   "pairs": 32,
+   "cov": 1.0,
+   "n_pos": 0,
+   "med": 0,
+   "mx": [
+    0.0,
+    "\u0939\u093f\u0902\u0926\u0940 \u092a\u093e\u0920\u094d\u092f\u092a\u0941\u0938\u094d\u0924\u0915 \u00b7 \u0915\u0915\u094d\u0937\u093e 9 \u00b7 \u092a\u093e\u0920 8",
+    11.0
+   ],
+   "hist": [],
+   "pymupdf_pages": 1
+  },
+  "celltext": {
+   "total": 15.0,
+   "pairs": 32,
+   "cov": 1.0,
+   "n_pos": 7,
+   "med": 2.3,
+   "mx": [
+    9.7,
+    "\u0936\u092c\u094d\u0926",
+    11.0
+   ],
+   "hist": [
+    [
+     2.3,
+     2
+    ],
+    [
+     2.1,
+     2
+    ],
+    [
+     9.7,
+     1
+    ],
+    [
+     2.5,
+     1
+    ]
+   ],
+   "pymupdf_pages": 1
+  },
+  "bodytext": {
+   "total": 175.8,
+   "pairs": 32,
+   "cov": 1.0,
+   "n_pos": 12,
+   "med": 16.45,
+   "mx": [
+    16.9,
+    "\u0936\u094d\u0930\u0943\u0902\u0916\u0932\u093e, \u0938\u0902\u0938\u094d\u0915\u0943\u0924\u093f \u0914\u0930 \u0936\u0941\u0926\u094d\u0927 \u0909\u091a\u094d\u091a\u093e\u0930\u0923",
+    11.5
+   ],
+   "hist": [
+    [
+     16.4,
+     3
+    ],
+    [
+     16.9,
+     2
+    ],
+    [
+     16.8,
+     2
+    ],
+    [
+     16.5,
+     2
+    ]
+   ],
+   "pymupdf_pages": 1
+  }
+ }
+}

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 01:54
+# Fixer report - 2026-12-16 02:51
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 01:54 → running IST · 33 min**
+**16 Dec 2026 · slot 02:51 → running IST · 26 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **2 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (201 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries pageA-02, pageB-03 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (202 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,53 +36,80 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:300_prescription_rx` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:13 | **reverted** | 0/None | autoslack guard opened (googleExtraTwSeen > pageBudgetTw -> >0 && result.pages.size()==1). MEASURED through Drive, 9 Google renders: 300_prescription_rx 2->1 and price-list-right-aligned-amounts 2->1 |
-| 02:26 | **reverted** | 0/None | auto-floor units arm: spacing() floored a paragraph's w:line to beforeTw+lineTw but emitted it with lineRule=auto, where the value is a 240ths-of-a-line MULTIPLE, not twips. Fixed to 240*(before+line) |
+| 03:16 | **reverted** | 0/None | row-height hRule=exact on the ordinary table path (the trPr written after the cells are built), four builds. BLANKET: CLIPS content in LibreOffice on 4 of the 9 Google refusals - eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404 - while every page count  |
+| 03:20 | **reverted** | 0/None | row-height hRule=exact on the ordinary table path (DocxWriter, the trPr written after the cells are built), four builds. BLANKET: CLIPS content in LibreOffice on 4 of the 9 Google refusals - eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404. NARROWED (no |
 
 ## Why nothing moved, in this run's own words
+
+> The arm this run took is the one the repository named as next, twice, and it is now closed.
+>
+> `w:trHeight hRule="exact"` on the ordinary table row path. The 12 Dec finding called it "the only one
+> left that can clear a Google refusal without moving a LibreOffice baseline", and it is right about the
+> LibreOffice leg: narrowed to four row guards, all nine of the Google-refused documents render in
+> LibreOffice with the same page count and the same characters, and every one of their .docx changed.
+>
+> Google refuses all nine anyway and makes three of them worse - 041122 12 -> 14, Fillable 12 -> 14,
+> Prakashan 12 -> 19. The reason is not tuning. A `cantSplit` row that cannot fit its content inside the
+> declared height is not clipped by Google, it is moved whole to the next page. `atLeast` let the row grow
+> and kept the page; `exact` forbids the growth and the row is pushed. LibreOffice never needs the growth
+> because its cell paragraphs are all `exact`, so its page count does not move - which is why this arm
+> looks clean on the renderer the user does not open and is broken on the one they do.
+>
+> And the declaration itself is quantised in Google: it lays a declared height at
+> `(round(pt/0.75)+1)*0.75`, always the bucket above the declaration. So no declaration reproduces a drawn
+> pitch that is not a multiple of 0.75 pt. `atLeast` drifts Google, `exact` pushes Google, the rung costs
+> LibreOffice half a point a row. There is no third value of `w:hRule`, and the family is closed rather
+> than parked.
+>
+> Before that, the blanket form of the same construct was measured and it clips: page counts do not move in
+> LibreOffice, so a page-count-only check would have passed it, and four of the nine lose characters -
+> eq-matrix-05 695 -> 642, Fillable 51615 -> 51568, 041122 51501 -> 51486, Prakashan 23426 -> 23404. That
+> is the check this run added to its own instrument before it trusted anything: character counts off the
+> LibreOffice render, not page counts.
+
+### The run before this one said
 
 > Three arms were built, converted across the whole corpus, measured before and after, and refused by
 > regress.py. Each one was refused for the same reason, and that reason is the finding.
 >
 > 1. THE AUTOSLACK ARM. The guard at DocxWriter.java:2665 compared googleExtraTwSeen - a per-line sum,
->    2751 tw on 300_prescription_rx - against pageBudgetTw, the sheet height, 16836 tw. No page with
->    fewer than ~213 flow lines can satisfy it, so the arm written for single-sheet pages was dead.
->    Opened, it works: nine Google renders through Drive, 300_prescription_rx 2 -> 1 and
->    price-list-right-aligned-amounts 2 -> 1, and 300's signature moved from y 778.9 to 711.0 against
->    the source's 699.8. It also takes the three multi-sheet documents the wrong way, 041122 12 -> 14,
->    Fillable 12 -> 14, Prakashan 12 -> 19. Narrowed to result.pages.size() == 1 the three multi-sheet
->    documents come out byte-identical, but the arm still changes 20 of 244 docx and 8 of those rise on
->    the LibreOffice share@5 leg - 302_radiology 0.00 -> 6.08, 374_org_chart 5.47 -> 15.16. It cannot
->    be narrowed further: slack, extra and want all overlap between the 2 that clear and the 8 that
->    worsen, so there is no threshold that is both general and safe.
+> 2751 tw on 300_prescription_rx - against pageBudgetTw, the sheet height, 16836 tw. No page with
+> fewer than ~213 flow lines can satisfy it, so the arm written for single-sheet pages was dead.
+> Opened, it works: nine Google renders through Drive, 300_prescription_rx 2 -> 1 and
+> price-list-right-aligned-amounts 2 -> 1, and 300's signature moved from y 778.9 to 711.0 against
+> the source's 699.8. It also takes the three multi-sheet documents the wrong way, 041122 12 -> 14,
+> Fillable 12 -> 14, Prakashan 12 -> 19. Narrowed to result.pages.size() == 1 the three multi-sheet
+> documents come out byte-identical, but the arm still changes 20 of 244 docx and 8 of those rise on
+> the LibreOffice share@5 leg - 302_radiology 0.00 -> 6.08, 374_org_chart 5.47 -> 15.16. It cannot
+> be narrowed further: slack, extra and want all overlap between the 2 that clear and the 8 that
+> worsen, so there is no threshold that is both general and safe.
 >
 > 2. THE AUTO-FLOOR UNITS ARM. spacing() floors w:line to beforeTw + lineTw and emits it with
->    lineRule="auto", where the value is a 240ths-of-a-line multiple, not twips. On 300_prescription_rx
->    that asked for 1.99 lines of a 26 pt face - 60.5 pt for a 23.85 pt pitch, 37 pt of the document's
->    79 pt overrun. Corrected to 240*(before+line)/box, it changes 77 of 244 docx and scores 36 better
->    and 14 worse, with 46_chart_coloured_labels_body_text going 7.30 -> 57.66. The bug is real; the
->    correction collapses the line where pitch/box is extreme, and the floor's honest answer there is
->    the font's own line height.
+> lineRule="auto", where the value is a 240ths-of-a-line multiple, not twips. On 300_prescription_rx
+> that asked for 1.99 lines of a 26 pt face - 60.5 pt for a 23.85 pt pitch, 37 pt of the document's
+> 79 pt overrun. Corrected to 240*(before+line)/box, it changes 77 of 244 docx and scores 36 better
+> and 14 worse, with 46_chart_coloured_labels_body_text going 7.30 -> 57.66. The bug is real; the
+> correction collapses the line where pitch/box is extreme, and the floor's honest answer there is
+> the font's own line height.
 >
 > 3. THE PATTERN. Every arm that MOVES a page pays on the LibreOffice leg. So the three construct fixes
->    found in section 4 of the finding are the shape that does not: a table column sized to the drawn
->    text width with 1 pt of slack so the cell wraps in Google only (10.4 pt), two paragraphs holding a
->    single space that emit a line in Google and none in LibreOffice (22 pt), and the units bug above,
->    narrowed (37 pt). Applied together on the emitted .docx they take 300_prescription_rx from 2 pages
->    to 1 through Drive, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source. None
->    of the three moves a page, so none carries the cost that refused all three engine arms.
+> found in section 4 of the finding are the shape that does not: a table column sized to the drawn
+> text width with 1 pt of slack so the cell wraps in Google only (10.4 pt), two paragraphs holding a
+> single space that emit a line in Google and none in LibreOffice (22 pt), and the units bug above,
+> narrowed (37 pt). Applied together on the emitted .docx they take 300_prescription_rx from 2 pages
+> to 1 through Drive, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source. None
+> of the three moves a page, so none carries the cost that refused all three engine arms.
 >
 > That is why nothing landed: the two engine changes that could be built this run were trades, and the
 > change that is not a trade was not built.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -132,14 +159,16 @@
 >
 >
 > Accounts share 3% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 21% of their significant words - a different account (the cut is 50%).
 
-Accounts share 21% of their significant words - a different account (the cut is 50%).
+Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.7 h ago** |
+| Measured | **5.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -148,21 +177,18 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-02` | audit the engine's page budget against w:pgMar - ref | 02:27 | - | - |
-| `pageB-03` | reconcile the shave-vs-drift contradiction and find  | 02:27 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:54 → running · 33 min |
+| Slot window | 02:51 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 36 |
-| Longest silence | **9.1 min** — from 02:17:12, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **29 min of 33 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 46 |
+| Longest silence | **6.7 min** — from 03:01:50, after `reading cell/row construct findings; picked the trHeight arm` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **15 min of 25 = 61%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -170,17 +196,10 @@ Accounts share 21% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
-| fix - diagnose and change the engine | **9 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **13 min** | `#########` |
-| record - attempt, handoff, class rows | **3 min** | `##` |
-| other - not attributed to a tool | **4 min** | `###` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `guard narrowed to single-page docs: blast radius 20 of 244, measuring share5 on all 20`
-- `page-count:300_prescription_rx -> reverted`
-- `heartbeat from a run that does not hold fixer: finding extended: 3 located writer defects take 300_prescriptio`
+| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| build - compiling the engine | **10 min** | `#########` |
+| fix - diagnose and change the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **7 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1,0 +1,1109 @@
+{
+ "041122-Account_Opening_Form": {
+  "T": 0.0,
+  "page_h": 841.8897705078125,
+  "pairs": 1294,
+  "cov": 1.0,
+  "total": 783.19,
+  "n_pos": 75,
+  "med": 3.6,
+  "mx": [
+   816.5,
+   "Instruction:",
+   1.0
+  ],
+  "hist": [
+   [
+    3.7,
+    13,
+    []
+   ],
+   [
+    1.3,
+    10,
+    [
+     [
+      [
+       1,
+       2,
+       "Effra",
+       "cell",
+       "text"
+      ],
+      1.35,
+      390
+     ],
+     [
+      [
+       1,
+       2,
+       "Effra",
+       "body",
+       "text"
+      ],
+      1.35,
+      188
+     ],
+     [
+      [
+       1,
+       2,
+       "INHERIT",
+       "body",
+       "empty"
+      ],
+      1.35,
+      11
+     ]
+    ]
+   ],
+   [
+    3.6,
+    10,
+    []
+   ],
+   [
+    7.0,
+    5,
+    []
+   ]
+  ],
+  "last_y": 581.0,
+  "last_pg": 8,
+  "nlines": 1294,
+  "census": [
+   [
+    [
+     1,
+     2,
+     "Effra",
+     "cell",
+     "text"
+    ],
+    390,
+    1.35
+   ],
+   [
+    [
+     1,
+     2,
+     "Effra",
+     "body",
+     "text"
+    ],
+    188,
+    1.35
+   ],
+   [
+    [
+     1,
+     null,
+     "INHERIT",
+     "cell",
+     "empty"
+    ],
+    172,
+    14.95
+   ],
+   [
+    [
+     24,
+     2,
+     "Effra",
+     "cell",
+     "text"
+    ],
+    66,
+    0.2
+   ],
+   [
+    [
+     200,
+     2,
+     "Effra",
+     "cell",
+     "text"
+    ],
+    17,
+    -8.6
+   ]
+  ]
+ },
+ "300_prescription_rx": {
+  "T": 13.2,
+  "page_h": 841.8897705078125,
+  "pairs": 50,
+  "cov": 1.0,
+  "total": 2.9,
+  "n_pos": 2,
+  "med": 5.2,
+  "mx": [
+   8.6,
+   "Flat 402, Palm Meadows, Whitefield, Bengaluru ",
+   7.5
+  ],
+  "hist": [
+   [
+    8.6,
+    1,
+    []
+   ],
+   [
+    1.8,
+    1,
+    []
+   ]
+  ],
+  "last_y": 836.9,
+  "last_pg": 0,
+  "nlines": 50,
+  "census": [
+   [
+    [
+     189,
+     16,
+     "DejaVuSans",
+     "cell",
+     "text"
+    ],
+    25,
+    -0.15
+   ],
+   [
+    [
+     165,
+     14,
+     "DejaVuSans",
+     "cell",
+     "text"
+    ],
+    4,
+    -0.15
+   ],
+   [
+    [
+     201,
+     17,
+     "DejaVuSans",
+     "cell",
+     "text"
+    ],
+    4,
+    -0.15
+   ],
+   [
+    [
+     1,
+     null,
+     "INHERIT",
+     "cell",
+     "empty"
+    ],
+    3,
+    14.95
+   ],
+   [
+    [
+     142,
+     12,
+     "DejaVuSans",
+     "cell",
+     "text"
+    ],
+    2,
+    -0.1
+   ]
+  ]
+ },
+ "330_cad_drawing_sheet": {
+  "T": 19.75,
+  "page_h": 595.303955078125,
+  "pairs": 40,
+  "cov": 1.0,
+  "total": -38.3,
+  "n_pos": 2,
+  "med": 1.1,
+  "mx": [
+   1.3,
+   "PROJECT",
+   5.5
+  ],
+  "hist": [
+   [
+    1.3,
+    1,
+    [
+     [
+      [
+       1,
+       2,
+       "INHERIT",
+       "body",
+       "empty"
+      ],
+      1.35,
+      1
+     ]
+    ]
+   ],
+   [
+    0.9,
+    1,
+    []
+   ]
+  ],
+  "last_y": 563.9,
+  "last_pg": 0,
+  "nlines": 40,
+  "census": [
+   [
+    [
+     130,
+     11,
+     "DejaVuSans",
+     "cell",
+     "text"
+    ],
+    24,
+    -0.1
+   ],
+   [
+    [
+     153,
+     13,
+     "DejaVuSans",
+     "cell",
+     "text"
+    ],
+    8,
+    -0.05
+   ],
+   [
+    [
+     1,
+     null,
+     "INHERIT",
+     "cell",
+     "empty"
+    ],
+    8,
+    14.95
+   ],
+   [
+    [
+     1,
+     12,
+     "DejaVuSans",
+     "body",
+     "text"
+    ],
+    1,
+    6.95
+   ],
+   [
+    [
+     865,
+     2,
+     "INHERIT",
+     "body",
+     "empty"
+    ],
+    1,
+    -41.85
+   ]
+  ]
+ },
+ "Account_Opening_Form_Fillable_filled": {
+  "T": 0.0,
+  "page_h": 841.8897705078125,
+  "pairs": 1322,
+  "cov": 1.0,
+  "total": 783.19,
+  "n_pos": 98,
+  "med": 3.6,
+  "mx": [
+   816.5,
+   "Instruction:",
+   1.0
+  ],
+  "hist": [
+   [
+    3.7,
+    13,
+    []
+   ],
+   [
+    3.6,
+    10,
+    []
+   ],
+   [
+    1.3,
+    9,
+    [
+     [
+      [
+       1,
+       2,
+       "Effra",
+       "cell",
+       "text"
+      ],
+      1.35,
+      360
+     ],
+     [
+      [
+       1,
+       2,
+       "Effra",
+       "body",
+       "text"
+      ],
+      1.35,
+      190
+     ],
+     [
+      [
+       1,
+       2,
+       "INHERIT",
+       "body",
+       "empty"
+      ],
+      1.35,
+      11
+     ]
+    ]
+   ],
+   [
+    7.9,
+    5,
+    []
+   ]
+  ],
+  "last_y": 581.0,
+  "last_pg": 8,
+  "nlines": 1322,
+  "census": [
+   [
+    [
+     1,
+     2,
+     "Effra",
+     "cell",
+     "text"
+    ],
+    360,
+    1.35
+   ],
+   [
+    [
+     1,
+     null,
+     "INHERIT",
+     "cell",
+     "empty"
+    ],
+    194,
+    14.95
+   ],
+   [
+    [
+     1,
+     2,
+     "Effra",
+     "body",
+     "text"
+    ],
+    190,
+    1.35
+   ],
+   [
+    [
+     24,
+     2,
+     "Effra",
+     "cell",
+     "text"
+    ],
+    68,
+    0.2
+   ],
+   [
+    [
+     120,
+     2,
+     "Effra",
+     "cell",
+     "text"
+    ],
+    23,
+    -4.6
+   ]
+  ]
+ },
+ "Prakashan_Print_Fidelity_Handbook": {
+  "T": 0.0,
+  "page_h": 841.8897705078125,
+  "pairs": 882,
+  "cov": 0.997,
+  "total": 823.59,
+  "n_pos": 127,
+  "med": 2.3,
+  "mx": [
+   673.5,
+   "Standard deviation of the measured density; no",
+   6.5
+  ],
+  "hist": [
+   [
+    0.5,
+    16,
+    [
+     [
+      [
+       142,
+       11,
+       "Noto-Sans",
+       "cell",
+       "text"
+      ],
+      0.4,
+      18
+     ],
+     [
+      [
+       154,
+       12,
+       "Noto-Sans",
+       "cell",
+       "text"
+      ],
+      0.5,
+      8
+     ],
+     [
+      [
+       168,
+       13,
+       "Noto-Serif",
+       "cell",
+       "text"
+      ],
+      0.5,
+      5
+     ]
+    ]
+   ],
+   [
+    0.8,
+    9,
+    [
+     [
+      [
+       175,
+       14,
+       "Noto-Serif",
+       "cell",
+       "text"
+      ],
+      0.75,
+      104
+     ],
+     [
+      [
+       146,
+       12,
+       "Noto-Sans",
+       "cell",
+       "text"
+      ],
+      0.9,
+      18
+     ],
+     [
+      [
+       271,
+       21,
+       "Noto-Serif",
+       "cell",
+       "text"
+      ],
+      0.75,
+      5
+     ]
+    ]
+   ],
+   [
+    0.7,
+    7,
+    [
+     [
+      [
+       175,
+       14,
+       "Noto-Serif",
+       "cell",
+       "text"
+      ],
+      0.75,
+      104
+     ],
+     [
+      [
+       151,
+       12,
+       "Noto-Sans",
+       "cell",
+       "text"
+      ],
+      0.65,
+      8
+     ],
+     [
+      [
+       271,
+       21,
+       "Noto-Serif",
+       "cell",
+       "text"
+      ],
+      0.75,
+      5
+     ]
+    ]
+   ],
+   [
+    2.3,
+    5,
+    []
+   ]
+  ],
+  "last_y": 767.4,
+  "last_pg": 9,
+  "nlines": 885,
+  "census": [
+   [
+    [
+     1,
+     15,
+     "Noto-Serif",
+     "body",
+     "text"
+    ],
+    131,
+    10.15
+   ],
+   [
+    [
+     175,
+     14,
+     "Noto-Serif",
+     "cell",
+     "text"
+    ],
+    104,
+    0.75
+   ],
+   [
+    [
+     170,
+     14,
+     "Noto-Serif",
+     "cell",
+     "text"
+    ],
+    57,
+    1.0
+   ],
+   [
+    [
+     1,
+     13,
+     "Noto-Sans",
+     "body",
+     "text"
+    ],
+    52,
+    8.85
+   ],
+   [
+    [
+     1,
+     2,
+     "INHERIT",
+     "body",
+     "empty"
+    ],
+    45,
+    1.35
+   ]
+  ]
+ },
+ "eq-matrix-05": {
+  "T": 82.45,
+  "page_h": 841.8897705078125,
+  "pairs": 107,
+  "cov": 0.843,
+  "total": 415.64,
+  "n_pos": 41,
+  "med": 3.8,
+  "mx": [
+   60.3,
+   "and its determinant is",
+   11.0
+  ],
+  "hist": [
+   [
+    3.4,
+    7,
+    []
+   ],
+   [
+    3.2,
+    6,
+    []
+   ],
+   [
+    13.7,
+    3,
+    [
+     [
+      [
+       13,
+       21,
+       "CMEX10",
+       "cell",
+       "text"
+      ],
+      13.65,
+      17
+     ],
+     [
+      [
+       13,
+       21,
+       "CMMI10",
+       "body",
+       "text"
+      ],
+      13.65,
+      7
+     ],
+     [
+      [
+       13,
+       21,
+       "CMR10",
+       "cell",
+       "text"
+      ],
+      13.65,
+      7
+     ]
+    ]
+   ],
+   [
+    3.3,
+    3,
+    []
+   ]
+  ],
+  "last_y": 489.6,
+  "last_pg": 0,
+  "nlines": 127,
+  "census": [
+   [
+    [
+     1,
+     null,
+     "INHERIT",
+     "cell",
+     "empty"
+    ],
+    38,
+    14.95
+   ],
+   [
+    [
+     13,
+     21,
+     "CMEX10",
+     "cell",
+     "text"
+    ],
+    17,
+    13.65
+   ],
+   [
+    [
+     262,
+     21,
+     "CMR10",
+     "cell",
+     "text"
+    ],
+    17,
+    1.2
+   ],
+   [
+    [
+     1,
+     21,
+     "CMMI10",
+     "body",
+     "text"
+    ],
+    8,
+    14.25
+   ],
+   [
+    [
+     1,
+     21,
+     "CMR10",
+     "body",
+     "text"
+    ],
+    8,
+    14.25
+   ]
+  ]
+ },
+ "itr-computation-with-slab-table": {
+  "T": 19.35,
+  "page_h": 841.8897705078125,
+  "pairs": 114,
+  "cov": 1.0,
+  "total": 3.7,
+  "n_pos": 8,
+  "med": 5.75,
+  "mx": [
+   6.4,
+   "Income chargeable under the head Salaries",
+   7.0
+  ],
+  "hist": [
+   [
+    6.4,
+    2,
+    []
+   ],
+   [
+    2.0,
+    1,
+    []
+   ],
+   [
+    0.5,
+    1,
+    []
+   ],
+   [
+    5.7,
+    1,
+    []
+   ]
+  ],
+  "last_y": 803.0,
+  "last_pg": 0,
+  "nlines": 114,
+  "census": [
+   [
+    [
+     170,
+     14,
+     "Arial",
+     "cell",
+     "text"
+    ],
+    72,
+    -0.5
+   ],
+   [
+    [
+     1,
+     null,
+     "INHERIT",
+     "cell",
+     "empty"
+    ],
+    25,
+    14.95
+   ],
+   [
+    [
+     175,
+     14,
+     "Arial",
+     "cell",
+     "text"
+    ],
+    18,
+    -0.75
+   ],
+   [
+    [
+     10,
+     14,
+     "Arial",
+     "cell",
+     "text"
+    ],
+    7,
+    7.5
+   ],
+   [
+    [
+     179,
+     15,
+     "Arial",
+     "cell",
+     "text"
+    ],
+    4,
+    -0.25
+   ]
+  ]
+ },
+ "price-list-right-aligned-amounts": {
+  "T": 49.35,
+  "page_h": 841.8897705078125,
+  "pairs": 201,
+  "cov": 1.0,
+  "total": 30.9,
+  "n_pos": 62,
+  "med": 1.25,
+  "mx": [
+   1.7,
+   "2",
+   8.0
+  ],
+  "hist": [
+   [
+    0.7,
+    22,
+    []
+   ],
+   [
+    1.7,
+    13,
+    []
+   ],
+   [
+    1.5,
+    10,
+    [
+     [
+      [
+       156,
+       16,
+       "Times New Roman",
+       "cell",
+       "text"
+      ],
+      1.4,
+      32
+     ]
+    ]
+   ],
+   [
+    1.6,
+    8,
+    []
+   ]
+  ],
+  "last_y": 803.3,
+  "last_pg": 0,
+  "nlines": 201,
+  "census": [
+   [
+    [
+     156,
+     16,
+     "Times New Roman",
+     "cell",
+     "text"
+    ],
+    32,
+    1.4
+   ],
+   [
+    [
+     196,
+     16,
+     "Times New Roman",
+     "cell",
+     "text"
+    ],
+    22,
+    -0.6
+   ],
+   [
+    [
+     175,
+     14,
+     "Courier New",
+     "cell",
+     "text"
+    ],
+    22,
+    -0.75
+   ],
+   [
+    [
+     198,
+     16,
+     "Times New Roman",
+     "cell",
+     "text"
+    ],
+    22,
+    -0.7
+   ],
+   [
+    [
+     208,
+     17,
+     "Times New Roman",
+     "cell",
+     "text"
+    ],
+    22,
+    -0.6
+   ]
+  ]
+ },
+ "script-devanagari-heavy-08": {
+  "T": 66.5,
+  "page_h": 841.8897705078125,
+  "pairs": 32,
+  "cov": 1.0,
+  "total": 184.3,
+  "n_pos": 18,
+  "med": 13.15,
+  "mx": [
+   16.9,
+   "\u0936\u094d\u0930\u0943\u0902\u0916\u0932\u093e, \u0938\u0902\u0938\u094d\u0915\u0943\u0924\u093f \u0914\u0930 \u0936\u0941\u0926\u094d\u0927 \u0909\u091a\u094d\u091a\u093e\u0930\u0923",
+   11.5
+  ],
+  "hist": [
+   [
+    16.4,
+    3,
+    [
+     [
+      [
+       13,
+       22,
+       "NotoSerifDevanagari",
+       "cell",
+       "text"
+      ],
+      16.45,
+      21
+     ],
+     [
+      [
+       13,
+       22,
+       "NotoSerifDevanagari",
+       "body",
+       "text"
+      ],
+      16.45,
+      9
+     ]
+    ]
+   ],
+   [
+    16.9,
+    2,
+    []
+   ],
+   [
+    16.8,
+    2,
+    []
+   ],
+   [
+    16.5,
+    2,
+    [
+     [
+      [
+       13,
+       22,
+       "NotoSerifDevanagari",
+       "cell",
+       "text"
+      ],
+      16.45,
+      21
+     ],
+     [
+      [
+       13,
+       22,
+       "NotoSerifDevanagari",
+       "body",
+       "text"
+      ],
+      16.45,
+      9
+     ]
+    ]
+   ]
+  ],
+  "last_y": 640.2,
+  "last_pg": 0,
+  "nlines": 32,
+  "census": [
+   [
+    [
+     13,
+     22,
+     "NotoSerifDevanagari",
+     "cell",
+     "text"
+    ],
+    21,
+    16.45
+   ],
+   [
+    [
+     13,
+     22,
+     "NotoSerifDevanagari",
+     "body",
+     "text"
+    ],
+    9,
+    16.45
+   ],
+   [
+    [
+     13,
+     23,
+     "NotoSerifDevanagari",
+     "body",
+     "text"
+    ],
+    2,
+    17.25
+   ],
+   [
+    [
+     158,
+     2,
+     "INHERIT",
+     "body",
+     "empty"
+    ],
+    1,
+    -6.5
+   ]
+  ]
+ }
+}
