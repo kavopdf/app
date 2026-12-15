@@ -22775,3 +22775,7 @@
 {"t": 1797376222.5168657, "ist": "04:40:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797376225.875563, "ist": "04:40:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797376229.1361253, "ist": "04:40:29", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797376236.8400106, "ist": "04:40:36", "ev": "attempt", "d": "page-count:330_cad_drawing_sheet -> reverted"}
+{"t": 1797376236.8603392, "ist": "04:40:36", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797376236.8796592, "ist": "04:40:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797376240.1554408, "ist": "04:40:40", "ev": "beat", "d": "classrow.py: refreshing the class file"}

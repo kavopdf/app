@@ -90,7 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:43` agent deployed: page-count / Google-only growth audit - per-element growth of the nine Google-only refusals, LibreOffice as control - la
 - `03:43` agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice 
 - `04:26` attempt 15 on page-count:300_prescription_rx -> reverted
-- `04:38` attempt 8 on page-count:price-list-right-aligned-amounts -> lead
+- `04:40` attempt 7 on page-count:330_cad_drawing_sheet -> reverted
 
 ## Where the rest of the state lives
 

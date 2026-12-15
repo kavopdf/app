@@ -6,27 +6,12 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "04:37",
-        "claim": 1797373409.5382056,
-        "result": "",
-        "role": "",
-        "title": "general-purpose:nine-refusals-audit"
-      },
-      {
-        "at": "04:37",
-        "claim": 1797373409.5382056,
-        "result": "",
-        "role": "",
-        "title": "general-purpose:absolute-gap-arm-spec"
-      }
-    ],
+    "agents": [],
     "agents_for_claim": 1797373409.5382056
   },
   "fixer_engine_at_claim": "88337c44c",
   "fixer_last_beat": 1797372550.0551739,
-  "fixer_started": 1797376104.6490417,
+  "fixer_started": 1797376236.840106,
   "history": [
     {
       "at": "2026-12-04 22:08",

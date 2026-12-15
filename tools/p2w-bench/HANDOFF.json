@@ -610,8 +610,8 @@
    "text": "attempt 15 on page-count:300_prescription_rx -> reverted"
   },
   {
-   "at": "04:38",
-   "text": "attempt 8 on page-count:price-list-right-aligned-amounts -> lead"
+   "at": "04:40",
+   "text": "attempt 7 on page-count:330_cad_drawing_sheet -> reverted"
   }
  ],
  "plan": "",

@@ -1,10 +1,7 @@
 {
- "agents": [
-  "general-purpose:nine-refusals-audit",
-  "general-purpose:absolute-gap-arm-spec"
- ],
- "attempts": 3,
- "class": "page-count:price-list-right-aligned-amounts",
+ "agents": [],
+ "attempts": 4,
+ "class": "page-count:330_cad_drawing_sheet",
  "docs_improved": 0,
  "ended": null,
  "ended_ts": null,
