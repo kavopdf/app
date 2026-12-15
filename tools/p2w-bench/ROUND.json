@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797308958.7677422
   },
-  "fixer_doing": "corpus-slice: 94 of 94 converted",
-  "fixer_doing_since": 1797309371.3891182,
+  "fixer_doing": "measured auto arm on LO: clears 0, worsens 2; building the exact-advance variant",
+  "fixer_doing_since": 1797309842.0632372,
   "fixer_engine_at_claim": "f09111520",
-  "fixer_last_beat": 1797309371.3891187,
+  "fixer_last_beat": 1797309842.0632374,
   "fixer_started": 1797308958.7677422,
   "history": [
     {

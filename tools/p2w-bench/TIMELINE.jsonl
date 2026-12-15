@@ -21068,3 +21068,9 @@
 {"t": 1797309360.2770753, "ist": "10:06:00", "ev": "beat", "d": "corpus-slice: 80 of 94 converted"}
 {"t": 1797309365.9619968, "ist": "10:06:05", "ev": "beat", "d": "corpus-slice: 90 of 94 converted"}
 {"t": 1797309371.3890696, "ist": "10:06:11", "ev": "beat", "d": "corpus-slice: 94 of 94 converted"}
+{"t": 1797309381.003802, "ist": "10:06:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797309384.319097, "ist": "10:06:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797309387.4667947, "ist": "10:06:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797309390.6278288, "ist": "10:06:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797309393.7948327, "ist": "10:06:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797309842.062949, "ist": "10:14:02", "ev": "beat", "d": "measured auto arm on LO: clears 0, worsens 2; building the exact-advance variant"}
