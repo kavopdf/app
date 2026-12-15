@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:54 → running IST · 30 min**
+**16 Dec 2026 · slot 00:54 → running IST · 34 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 6 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -33,7 +33,7 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:eq-matrix-05` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
 
 ## What was tried
 
@@ -42,6 +42,8 @@
 | 01:11 | **lead** | 0/None | GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE a |
 | 01:13 | **lead** | 0/None | Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-c |
 | 01:13 | **lead** | 0/None | Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow i |
+| 01:27 | **lead** | 0/None | Built and measured this run, then REFUSED by the gate and reverted: loFaceEm gained the five faces probe-face-em.py measured (DejaVuSans/Serif 1.1650, Arial 1.1500, Courier New 1.1300, NotoSerif 1.365 |
+| 01:28 | **lead** | 0/None | The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754 |
 
 ## Why nothing moved, in this run's own words
 
@@ -49,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -110,12 +114,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:54 → running · 30 min |
+| Slot window | 00:54 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
+| Tool beats | 69 |
 | Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 30 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **27 min of 34 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -125,8 +129,9 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | build - compiling the engine | **5 min** | `####` |
-| fix - diagnose and change the engine | **10 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
+| fix - diagnose and change the engine | **13 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -196,10 +201,29 @@ page 3.7 pt and leaves 2 pages. **Google ignores `w:trHeight`'s `hRule` entirely
 `exact` on nine rows renders identical to the control to 0.1 pt. And the model printed
 `writtenTw=16664 budgetTw=16836` — 8.6 pt of *slack* — on the page Google overflows by 79.1 pt.
 
-Rows closed: **0**. Attempts recorded: **3** — `page-count:300_prescription_rx` (9),
-`page-count:330_cad_drawing_sheet` (6), `page-count:eq-matrix-05` (7). Documents that became clean:
+Rows closed: **0**. Attempts recorded: **5** — `page-count:300_prescription_rx` (9),
+`page-count:330_cad_drawing_sheet` (6), `page-count:eq-matrix-05` (7),
+`page-count:itr-computation-with-slab-table` (6), `page-count:price-list-right-aligned-amounts` (7). Documents that became clean:
 **0**. Regressions: **0**, `regress.py --check` PASS on the full corpus, twice — once for the finding
 and once after the engine was reverted.
+
+
+**And the one thing never tried is now measured too — without building it.** Lifting the gate to every
+auto line would pay, on `300_prescription_rx`, exactly **790 tw (39.5 pt)**: `Rx` 727 + the hospital
+bar 63, everything else 0, computed from the page's own XML with the measured faces. That dose applied
+to the page's largest gap and rendered by Google gave **2 pages** with the signature at **739.4** —
+against a prediction of 739.4. The page is 1580 tw over, so the gate lift pays **half the debt and
+calls it fitted**: a displacement with no gain, on a page whose signature it moves 39.5 pt off its
+source position. The third term the model would need — per-row cell content against `w:trHeight` —
+returns **0 tw** on this page while Google visibly grows the table by 11.6 and 19.9 pt. So no
+XML-side term available to this engine predicts the drift, and the only payer measured to clear these
+pages is the page's own largest gap at the drift, **measured per document**.
+
+**Also settled against my own change.** The face addition was already refuted on 15 Dec:
+`FINDINGS/00_page_count-LO-FAITHFUL-PAGE-TEST-CLOSES-TWO-OF-THE-THREE-LO-ONLY-REFUSALS-15DEC-fixer.md`
+§4.3 shaved `bank-statement-horizontal-rules-only` 76.75 pt and `350_question_paper` 72.05 pt with
+**no page-count gain**, which is why the arm refuses an unmeasured face at all. Those are the same two
+faces and the same document the gate refused this run on.
 
 **What remains.** Google refused 9, LibreOffice refused 0, so STAGE A is not cleared and no new
 class may be taken. `330_cad_drawing_sheet`, `price-list-right-aligned-amounts` and
@@ -207,10 +231,13 @@ class may be taken. `330_cad_drawing_sheet`, `price-list-right-aligned-amounts` 
 `itr-computation-with-slab-table` is Arial with `auto=5` and no under-declared box in the element
 audit; `eq-matrix-05` carries `auto=0` and a different mechanism; `041122`, the Fillable form and
 `Prakashan` are 12 pages against 9/9/10 and each loses one surplus sheet under a shave and plateaus.
-The next attempt is: **lift the floored-fragment gate to every auto line whose charge exceeds its
-`w:line`, with the faces now measured** — then convert 244, re-measure the LibreOffice leg (244
-documents, about 20 minutes, which is the step this run could not pay for), and render in Google
-every document it moves.
+The next attempt, in order: (1) `gverify.py --lo-stale` over 244 so the LO leg is not blind, then land
+the measured faces — a prerequisite, not a fix; (2) measure the drift on the remaining eight the way
+this run measured it on `300_prescription_rx` — bisect the largest gap until Google answers with the
+source page count and read the shift of the last block, two to three Drive renders each; (3) only then
+decide whether the drift is a per-document dose or whether the 2.0 ratio (1580 / 790, offered as a
+coincidence on one document) holds. **Do not build the gate lift on its own: this run measured what it
+does, and it does nothing.**
 
 **Also found, not fixed.** `round.py --heartbeat` prints "no fixer claim held by this sandbox - beacon
 written, slot untouched" while `round.py --claim-fixer` correctly reports the slot busy with this

@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 00:54 → running IST · 30 min**
+**16 Dec 2026 · slot 00:54 → running IST · 35 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **1 disagreement(s)** - gate snapshot: taken 2026-12-07 17:06 (200 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,7 +36,7 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:eq-matrix-05` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
 
 ## What was tried
 
@@ -45,6 +45,8 @@
 | 01:11 | **lead** | 0/None | GOOGLE 4 arms on the current engine, all rendered this run through Drive: control 2 pages, signature at y778.9 vs source 699.8 (drift +79.1pt); shave of 1580 tw from the page's largest gap -> 1 PAGE a |
 | 01:13 | **lead** | 0/None | Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-c |
 | 01:13 | **lead** | 0/None | Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow i |
+| 01:27 | **lead** | 0/None | Built and measured this run, then REFUSED by the gate and reverted: loFaceEm gained the five faces probe-face-em.py measured (DejaVuSans/Serif 1.1650, Arial 1.1500, Courier New 1.1300, NotoSerif 1.365 |
+| 01:28 | **lead** | 0/None | The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754 |
 
 ## Why nothing moved, in this run's own words
 
@@ -52,6 +54,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 >
@@ -113,12 +117,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 00:54 → running · 30 min |
+| Slot window | 00:54 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 57 |
+| Tool beats | 69 |
 | Longest silence | **10.8 min** — from 00:59:50, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 30 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **27 min of 34 = 78%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -128,8 +132,9 @@
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | build - compiling the engine | **5 min** | `####` |
-| fix - diagnose and change the engine | **10 min** | `########` |
-| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `########` |
+| fix - diagnose and change the engine | **13 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **10 min** | `#######` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
