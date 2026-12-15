@@ -5670,3 +5670,57 @@ against the ids read from that table:
 I would not have deleted either fixer on this evidence: the slot was released cleanly by its own run
 fifteen minutes after it claimed, both crons are one owner through `round.py --claim-fixer`, and
 deleting one of the pair is what puts the silent-dead failure back.
+
+## 16 Dec 03:05 IST (21:34Z) — watchdog: moving, the slot is fresh, the .txt row has stopped being stopped, and there is still no cron tool
+
+**The picture is moving and nothing was acted on.** measure-google done 244 of 244 (5.2 h), matrix done
+244 of 244 (5.5 h), classify superseded (4.3 h), fix moving 11 attempt(s) in 3 h (0.6 h), txt moving
+233 clean / 11 failing (5.2 h), inputs 5.9 h, table current. `health.py --json` carries no blockers.
+`classify` is superseded, which is not a stall: the class table is older than the results by design
+while the fixer works.
+
+**The .txt stage moved off stopped.** It read stopped on 15 Dec and reads moving now at 5.2 h with its
+inputs current, so its feeder has committed. That is the change of state this pass, and it is the one
+thing the previous trend row could not show.
+
+**Trend.** Today's row already existed and agrees with the live tables, so `progress.py` appended
+nothing and there was nothing to commit on it. Against the previous row: docx open 158 -> 157, txt
+failing 11 -> 11, google 229 -> 235, google clean 13 -> 13. So txt failing is flat for another row with
+the fixer at 11 attempt(s) in 3 h beside it — a hard row, not an idle one, and not the flat-row signal
+that asks for a fixer attempt count in this file. google clean flat at 13 while google scored rose 229 ->
+235 is the number to watch: the measurement is filling in and the clean count is not following it.
+
+**Slot.** Claimed shortly before this pass, no beacon yet, `status.py` reads SILENT on a claim of that
+age. The run before it released the slot cleanly after its own attempts. A claim that fresh is not a
+dead slot and the relay cron covers a wedged fixer cron, so `round.py --release-fixer --force` was NOT
+run. `round.py --reopen` does not apply: the phase is fix, not done.
+
+**STEP 5 — the previous pass's ledger claim is overturned by evidence, and I am replacing that half of
+its decision.** It recorded that `attempt.py` refuses every name for the `00_page_count` row, so no
+Stage A attempt could be written at all. Two attempt commits for `page-count:300_prescription_rx` were
+recorded at 20:58Z (e4dfad1ac, 75f85eb37) and both carry measured arms, so the ledger admits the row and
+that explanation must not be repeated by the next pass. The other half of that decision stands: the arms
+built were all refused and none landed, and `regress.py --check` still judges on the LibreOffice share@5
+proxy while Google is primary and a Google refusal gates STAGE A. `regress.py` is on this watchdog's
+forbidden list, so it was not touched. **What would overturn this:** an arm that clears a Google refusal
+without losing a document on the LibreOffice leg, recorded with its document list — then the gate is not
+the blocker and the class is.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. The platform step and both cron actions cannot run: nothing was recreated, no cron id
+changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls I would have
+made, in order, against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # relay - both of the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I would not have deleted either fixer on this evidence: the slot was released cleanly by its own run,
+both crons are one owner through `round.py --claim-fixer`, and deleting one of the pair is what puts the
+silent-dead failure back.
