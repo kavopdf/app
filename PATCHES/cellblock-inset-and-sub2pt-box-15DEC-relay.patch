@@ -1,0 +1,267 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 21f6d4c0b..c27ecd6ca 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -9536,9 +9536,53 @@ public final class DocxWriter {
+                 // twips to spare, the render's does not, and the word broke as "Rat" over "e".
+                 // A cell the page drew on one line became two, every row of the table doubled -
+                 // 18.4 pt on the page, 35 pt in the render - and everything under it moved.
+-                int needTw = Float.isNaN(textR) ? 0 : (int) Math.ceil(textR) + 20;
+-                boolean textOverflows = !Float.isNaN(textR) && textR > 0f
+-                        && insetTw + needTw > spanTw;
++                // THE ROOM THE BLOCK NEEDS, NOT THE ROOM ITS FIRST LINE NEEDS.
++                //
++                // The guard above was written for a cell the page drew on ONE line, and it asks
++                // textR - the extent of the FIRST line in the cell. When the reader merged a
++                // whole block of the page's lines into one paragraph in this cell, the first
++                // line is a short label and the block is the paragraph the renderer wraps:
++                // 041122-Account_Opening_Form's Annexure-1 row 1 is one 10636-twip cell whose
++                // paragraph is given a 9452-twip inset - 59 pt of a 532 pt cell - while the
++                // block it carries was drawn 526 pt wide on the page. The engine charges that
++                // paragraph as one line box; the reader wraps it into 27 lines and the row,
++                // declared atLeast 84 pt, arrives at 280 pt. Two such rows put a whole sheet of
++                // the table on a page the source does not have.
++                //
++                // So the test asks the merged block's own width. The bound is the same one
++                // cellWrapLines() uses for a cell - half an em per character - and it is a
++                // BOUND, not a measurement: the page's drawn extent for the block is not in the
++                // model (parasAt keeps the first line's box only), so a cell whose text is
++                // narrow gets a few twips of inset back rather than none.
++                float widestPt = 0f;
++                java.util.List<PdfToWord.Table.CellPara> blockCps = t.parasAt(r, c);
++                for (PdfToWord.Table.CellPara cp0 : blockCps) {
++                    int nc0 = 0;
++                    String s0 = cp0.text == null ? "" : cp0.text;
++                    for (int q0 = 0; q0 < s0.length(); q0++) {
++                        if (s0.charAt(q0) > ' ') nc0++;
++                    }
++                    if (nc0 > 0) {
++                        float em0 = cp0.size > 0f && !Float.isNaN(cp0.size) ? cp0.size : 10f;
++                        widestPt = Math.max(widestPt, nc0 * 0.5f * em0);
++                    }
++                }
++                if (!cell.isEmpty()) {
++                    int nc0 = 0;
++                    for (int q0 = 0; q0 < cell.length(); q0++) {
++                        if (cell.charAt(q0) > ' ') nc0++;
++                    }
++                    if (nc0 > 0) {
++                        float em0 = r < t.sizes.size() && c < t.sizes.get(r).size()
++                                && t.sizes.get(r).get(c) != null && t.sizes.get(r).get(c) > 0f
++                                ? t.sizes.get(r).get(c) : 10f;
++                        widestPt = Math.max(widestPt, nc0 * 0.5f * em0);
++                    }
++                }
++                int needTw = widestPt > 0f
++                        ? (int) Math.ceil(widestPt * TWIPS_PER_PT) + 20
++                        : (Float.isNaN(textR) ? 0 : (int) Math.ceil(textR) + 20);
++                boolean textOverflows = needTw > 0 && insetTw + needTw > spanTw;
+                 if (textOverflows) insetTw = Math.max(0, spanTw - needTw);
+                 inner.append("<w:tc><w:tcPr><w:tcW w:w=\"").append(spanTw)
+                         .append("\" w:type=\"dxa\"/>");
+@@ -9912,9 +9956,29 @@ public final class DocxWriter {
+                         // next one IS the advance. w:before then carries only a paragraph gap.
+                         int boxTw = paraBoxTw(cps, q, rowLineTw);
+                         int beforeTw = q == 0 ? before0 : paraBeforeTw(cps, q, rowLineTw);
++                        // A PARAGRAPH BELOW 2 PT IS A CARRIED TEXT LAYER, NOT A LINE OF TYPE,
++                        // AND IT MUST NOT BE CHARGED A LINE ADVANCE.
++                        //
++                        // 041122-Account_Opening_Form's Annexure-1 row 22 has a second cell of
++                        // 456 twips (22.8 pt) holding the form's 17-line duplicate text layer at
++                        // w:sz=2 (1 pt). At 22.8 pt of width each of those paragraphs wraps into
++                        // about three lines, so the cell lays ~51 line advances where 17 are
++                        // charged - 251.5 pt against the 231.5 pt the row declares - and that
++                        // 20 pt is the whole of what kept the table 13.6 pt over its sheet after
++                        // the inset above was corrected. The box is a hairline instead, which is
++                        // what a 1 pt line needs; w:before still carries the page's own gap, so
++                        // every paragraph stays where the page drew it and only the height it
++                        // reserves changes.
++                        if (cp.size > 0f && cp.size < 2f) boxTw = 1;
+                         stackTw += (q == 0 ? 0 : beforeTw) + boxTw;
+                         int pInset = Float.isNaN(cp.indentPt) ? insetTw
+                                 : (int) Math.max(0L, Math.round(cp.indentPt * TWIPS_PER_PT));
++                        // THE SAME TEST THE CELL ABOVE TOOK, or the two disagree: a per-paragraph
++                        // inset that is larger than the room the block needs re-breaks the value
++                        // the guard above just made fit (gst-invoice-with-qr-code, at :9530).
++                        if (needTw > 0 && pInset + needTw > spanTw) {
++                            pInset = Math.max(0, spanTw - needTw);
++                        }
+                         cellParaXml(inner, cp, beforeTw, boxTw, pInset, cellSz);
+                         cellGrowTw += googleLineExcessTw(cp.size > 0f ? cp.size : cellSz);
+                     }
+diff --git a/tools/p2w-bench/HANDOFF.json b/tools/p2w-bench/HANDOFF.json
+index 5601a2155..5c19cd4e8 100644
+--- a/tools/p2w-bench/HANDOFF.json
++++ b/tools/p2w-bench/HANDOFF.json
+@@ -371,7 +371,7 @@
+    "plan": ""
+   }
+  ],
+- "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 146 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.",
++ "next": "READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because \"no .docx output directory\" was ever the reason it could not run. PENDING FIRST: 189 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.",
+  "next_class": "",
+  "notes": [
+   {
+@@ -617,9 +617,9 @@
+  ],
+  "plan": "",
+  "run": {
+-  "started": "13:23",
+-  "ended": "18:57",
+-  "ended_how": "released"
++  "started": "20:20",
++  "ended": null,
++  "ended_how": null
+  },
+  "needs_human": [
+   {
+diff --git a/tools/p2w-bench/HANDOFF.md b/tools/p2w-bench/HANDOFF.md
+index a44fb007f..9a38accde 100644
+--- a/tools/p2w-bench/HANDOFF.md
++++ b/tools/p2w-bench/HANDOFF.md
+@@ -19,9 +19,9 @@ unfinished work, not as a result.
+ 
+ | | |
+ |---|---|
+-| started | 13:23 |
+-| ended | 18:57 |
+-| how it ended | released |
++| started | 20:20 |
++| ended | still running |
++| how it ended | - |
+ | plan | - |
+ 
+ ## The picture, in the words of the run that left it
+@@ -30,7 +30,7 @@ unfinished work, not as a result.
+ 
+ ## What the next run should do first
+ 
+-> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 146 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
++> READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-AGENTS-24NOV.md - every open class root-caused, with the measurement that proves it. CORPUS: regress.py --check now builds the converted corpus itself (corpus-slice.py, 240 s a slice - a COLD pod needs TWO gate calls, the first fills one slice and ends at the 290 s ceiling, the second finishes and writes the stamp) - do not convert by hand, and do not skip the gate because "no .docx output directory" was ever the reason it could not run. PENDING FIRST: 189 item(s) you can close - run pending.py and take them in its order before the class below. STAGE A is still the only work: Google refused 15, LibreOffice refused 6 (corrected 14 Dec: the tool that owns both numbers, pagecount.py, says 15 and 6, and a 244-document Google page-count baseline measured the same 15). DO NOT RE-MEASURE OR RE-BUILD THE atLeast ARM - IT IS REFUTED ON THE FULL CORPUS. Measured 14 Dec on 243 documents against a clean-HEAD control build (patch FINDINGS/patches/atleast-reader-face-guard-13DEC-fixer.patch, applied, engine rebuilt, 244 converted, 243 scored; then app/ reverted, rebuilt, 244 converted, 243 scored again on the same pod): 81 documents WORSE on share5 and 24 better, 138 unchanged. The Indic families still take the absolute declaration (script-devanagari-heavy-08 1.69->47.62, script-kannada-05 8.47->50.81, script-telugu-03 3.67->42.70, script-bengali-02 2.84->40.34, script-malayalam-06 5.29->34.38), and so do Latin documents nowhere near an Indic face (electricity-bill 28.83->41.67, mobile-bill 29.56->41.26, purchase-order 18.44->29.14, mutual-fund-statement 19.50->32.61), so the reader-face table does not gate the construct and moving its constant is not the fix. The arm's Google half is real (6 refusals cleared, 0 Google document worse, 13 Dec) and its LO half costs 81 documents: that is a trade, not a patch. THE NEXT ATTEMPT IS TO SCOPE IT TO THE PAGES THE ENGINE'S OWN MODEL SAYS OVERFLOW, the way the landed 6fc88ecea scoped the auto line box (ctx.autoPage / googleLineExcessTw, 121 of 244 carrying it, share5 moved 0 of 243). Read FINDINGS/THE-ATLEAST-READER-FACE-ARM-COSTS-81-DOCUMENTS-MEASURED-ON-A-CLEAN-HEAD-CONTROL-14DEC-fixer.md before touching this class. CONTROL TABLE IS FREE: a clean build of HEAD reproduces benchmarks/RANKING.csv byte-identically on all 243 rows (only STATE.json ran_at moved, verdict 'OK: no regressions against baseline'), so the committed table IS the clean-HEAD control and only the arm needs measuring. A full leg costs 91 s to convert at -j 4 plus about 20 min to score 243 at ~5 s a document. FIXED THIS RUN: p2w.py's soffice retry re-entered itself with no depth cap, so a truncated .docx retried every 1 s until the deadline and spent two whole measurement budgets on one file (0 documents measured in two passes of --budget 210). It is now depth-capped at one, as its own comment always said; a document that survives both attempts is logged as unrendered. A conversion killed at the 300 s call limit leaves truncated .docx behind - check zip validity before trusting a corpus build.
+ 
+ ## Agents deployed and not yet accounted for
+ 
+diff --git a/tools/p2w-bench/RUN-LOG.md b/tools/p2w-bench/RUN-LOG.md
+index 831ded12b..30cbf60ec 100644
+--- a/tools/p2w-bench/RUN-LOG.md
++++ b/tools/p2w-bench/RUN-LOG.md
+@@ -1,5 +1,3 @@
+-| 12 Dec 06:52 | fixer | slot claimed - fixer running |
+-| 12 Dec 06:54 | fixer | slot claimed - fixer running |
+ | 12 Dec 06:54 | fixer | slot claimed - fixer running |
+ | 12 Dec 06:54 | fixer | slot claimed - fixer running |
+ | 12 Dec 06:54 | fixer | slot claimed - fixer running |
+@@ -198,3 +196,5 @@
+ | 15 Dec 16:51 | classifier | slot claimed - classifier running |
+ | 15 Dec 16:57 | fixer | attempt 00_page_count -> reverted (0/3 moved) |
+ | 15 Dec 16:59 | fixer | slot FORCED released - relay 15 Dec. The release gate wants 3 attempts; this slot recorded 1 engine attempt (00_page_count, engine a524ad5e61de709c, built + all 244 converted + 6 refusals rendered through Google + reverted) |
++| 15 Dec 20:20 | fixer | slot claimed - fixer running |
++| 15 Dec 20:21 | fixer | slot claimed - fixer running |
+diff --git a/tools/p2w-bench/RUN.json b/tools/p2w-bench/RUN.json
+index 4d4aa064f..17e374ab1 100644
+--- a/tools/p2w-bench/RUN.json
++++ b/tools/p2w-bench/RUN.json
+@@ -1,18 +1,13 @@
+ {
+- "agents": [
+-  "00_ppixel-leg-01",
+-  "gategoogle-first-01"
+- ],
+- "attempts": 3,
+- "class": "00_page_count",
++ "started_ts": 1797346248.8965144,
++ "started": "20:20",
++ "ended_ts": null,
++ "ended": null,
++ "class": "",
++ "attempts": 0,
++ "kept": 0,
+  "docs_improved": 0,
+- "ended": "18:56",
+- "ended_note": "1 attempt on 00_page_count, kept: the LO-faithful page test (ac47574e2)",
+- "ended_ts": 1797341177.423688,
+- "kept": 1,
+- "needs_human": 0,
++ "agents": [],
+  "obstacles_cleared": 0,
+- "started": "16:57",
+- "started_note": "cron start 11:27:22Z; claim commit e047ec48d at 11:30:28+0000 (17:00 IST)",
+- "started_ts": 1797334020.0
++ "needs_human": 0
+ }
+\ No newline at end of file
+diff --git a/tools/p2w-bench/TIMELINE.jsonl b/tools/p2w-bench/TIMELINE.jsonl
+index 2b4a70328..2be1331bb 100644
+--- a/tools/p2w-bench/TIMELINE.jsonl
++++ b/tools/p2w-bench/TIMELINE.jsonl
+@@ -21814,3 +21814,37 @@
+ {"t": 1797344067.2903214, "ist": "19:44:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+ {"t": 1797344067.377735, "ist": "19:44:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+ {"t": 1797344067.428061, "ist": "19:44:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
++{"t": 1797346129.0848293, "ist": "20:18:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
++{"t": 1797346145.8811042, "ist": "20:19:05", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
++{"t": 1797346146.2214897, "ist": "20:19:06", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
++{"t": 1797346146.5485148, "ist": "20:19:06", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
++{"t": 1797346164.3746924, "ist": "20:19:24", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
++{"t": 1797346164.7332313, "ist": "20:19:24", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
++{"t": 1797346165.1007965, "ist": "20:19:25", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
++{"t": 1797346165.541219, "ist": "20:19:25", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
++{"t": 1797346166.0060968, "ist": "20:19:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
++{"t": 1797346166.4441774, "ist": "20:19:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
++{"t": 1797346166.857224, "ist": "20:19:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
++{"t": 1797346167.2351484, "ist": "20:19:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
++{"t": 1797346172.6284103, "ist": "20:19:32", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
++{"t": 1797346180.1881626, "ist": "20:19:40", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
++{"t": 1797346180.5532415, "ist": "20:19:40", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
++{"t": 1797346183.0685296, "ist": "20:19:43", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
++{"t": 1797346189.7225797, "ist": "20:19:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
++{"t": 1797346211.1162205, "ist": "20:20:11", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
++{"t": 1797346211.2507834, "ist": "20:20:11", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
++{"t": 1797346211.3623896, "ist": "20:20:11", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
++{"t": 1797346213.6962013, "ist": "20:20:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
++{"t": 1797346213.7523272, "ist": "20:20:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
++{"t": 1797346213.799237, "ist": "20:20:13", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
++{"t": 1797346222.1804516, "ist": "20:20:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
++{"t": 1797346222.7361934, "ist": "20:20:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
++{"t": 1797346227.5724587, "ist": "20:20:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797346231.0836928, "ist": "20:20:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797346234.4820395, "ist": "20:20:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797346237.8036609, "ist": "20:20:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797346241.057929, "ist": "20:20:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797346256.0688157, "ist": "20:20:56", "ev": "claim", "d": "fixer claimed the slot"}
++{"t": 1797346256.1023731, "ist": "20:20:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
++{"t": 1797346256.1241586, "ist": "20:20:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
++{"t": 1797346271.254918, "ist": "20:21:11", "ev": "claim", "d": "fixer claimed the slot"}
+diff --git a/tools/p2w-bench/TRACE.md b/tools/p2w-bench/TRACE.md
+index 87ced52c9..3d34e565d 100644
+--- a/tools/p2w-bench/TRACE.md
++++ b/tools/p2w-bench/TRACE.md
+@@ -6,15 +6,6 @@
+ | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
+ | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
+ | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
+-| 13 Dec 22:59 | fixer | claim | fixer claimed the slot |
+-| 13 Dec 23:16 | fixer | build-engine | started |
+-| 13 Dec 23:16 | fixer | build-engine | engine built in 8s |
+-| 13 Dec 23:28 | fixer | build-engine | started |
+-| 13 Dec 23:28 | fixer | build-engine | engine built in 7s |
+-| 14 Dec 00:08 | fixer | claim | fixer claimed the slot |
+-| 14 Dec 00:08 | fixer | stale-claim | fixer slot was stale (47 min) - the previous run ended without releasing it |
+-| 14 Dec 00:20 | fixer | build-engine | started |
+-| 14 Dec 00:20 | fixer | build-engine | engine built in 8s |
+ | 14 Dec 00:21 | fixer | build-engine | started |
+ | 14 Dec 00:21 | fixer | build-engine | engine built in 7s |
+ | 14 Dec 00:23 | fixer | build-engine | started |
+@@ -406,3 +397,12 @@
+ | 15 Dec 16:57 | baseline | attempt | 00_page_count -> reverted (0/3 moved) |
+ | 15 Dec 18:45 | fixer | build-engine | started |
+ | 15 Dec 18:45 | fixer | build-engine | engine built in 7s |
++| 15 Dec 20:20 | fixer | claim | fixer claimed the slot |
++| 15 Dec 20:20 | fixer | stale-claim | fixer slot was stale (120 min) - the previous run ended without releasing it |
++| 15 Dec 20:21 | fixer | claim | fixer claimed the slot |
++| 15 Dec 20:38 | fixer | build-engine | started |
++| 15 Dec 20:38 | fixer | build-engine | engine unchanged, compile skipped |
++| 15 Dec 20:46 | fixer | build-engine | started |
++| 15 Dec 20:46 | fixer | build-engine | started |
++| 15 Dec 20:46 | fixer | build-engine | started |
++| 15 Dec 20:46 | fixer | build-engine | engine built in 6s |

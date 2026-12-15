@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 72,
+  "attempts": 73,
   "first_seen": null,
   "history": [
    {
@@ -14,8 +14,8 @@
     "completed": 244,
     "moved": 2,
     "outcome": "reverted",
-    "total": 5,
-    "reason": "LO-faithful page test, SECOND form: reserve capped at min(400, debt). Built, 244 converted, 243/243 pixel measured. Cleared the same two refusals, but regress.py --check REFUSED on google_safe: bank-statement-horizontal-rules-only w:before-any 56 -> 57 (a page-top w:before, which Google drops, appeared because the pagination moved) and two documents were still shaved for nothing - bank-statement-horizontal-rules-only (Arial 6.5, 19 floored fragments) and 350_question_paper (DejaVuSans 8, 18), 76-77 pt each, both already at their source page count. What it proved: the over-charge is the UNMEASURED FACE, not the reserve. Narrowed to form 3 (measured faces only), which landed as ac47574e2."
+    "reason": "LO-faithful page test, SECOND form: reserve capped at min(400, debt). Built, 244 converted, 243/243 pixel measured. Cleared the same two refusals, but regress.py --check REFUSED on google_safe: bank-statement-horizontal-rules-only w:before-any 56 -> 57 (a page-top w:before, which Google drops, appeared because the pagination moved) and two documents were still shaved for nothing - bank-statement-horizontal-rules-only (Arial 6.5, 19 floored fragments) and 350_question_paper (DejaVuSans 8, 18), 76-77 pt each, both already at their source page count. What it proved: the over-charge is the UNMEASURED FACE, not the reserve. Narrowed to form 3 (measured faces only), which landed as ac47574e2.",
+    "total": 5
    },
    {
     "at": "2026-12-15 17:42",
@@ -28,8 +28,8 @@
     "completed": 244,
     "moved": 0,
     "outcome": "reverted",
-    "total": 5,
-    "reason": "LO-faithful page test, FIRST form: the reserve was a flat 400 tw on every page that fired. Built, 244 converted, full-corpus pixel measured (243/243) and gated. regress.py --check REFUSED with three deepenings, and two of them gained NO page count: admission-form-labels-left-boxes-right 20.96 -> 27.59 (deficit 191 tw, slack 209 tw - the page was never over the paper) and legal-pleading-us-01 44.10 -> 49.40 (57 tw over the paper, 457 tw shaved because 400 of them were reserve). The third, 78_mixed 68.11 -> 74.01, did clear its page count 2 -> 1. What it proved: a reserve larger than the debt it protects is not a reserve, it is a shave of white space the page was entitled to. Narrowed to form 2."
+    "reason": "LO-faithful page test, FIRST form: the reserve was a flat 400 tw on every page that fired. Built, 244 converted, full-corpus pixel measured (243/243) and gated. regress.py --check REFUSED with three deepenings, and two of them gained NO page count: admission-form-labels-left-boxes-right 20.96 -> 27.59 (deficit 191 tw, slack 209 tw - the page was never over the paper) and legal-pleading-us-01 44.10 -> 49.40 (57 tw over the paper, 457 tw shaved because 400 of them were reserve). The third, 78_mixed 68.11 -> 74.01, did clear its page count 2 -> 1. What it proved: a reserve larger than the debt it protects is not a reserve, it is a shave of white space the page was entitled to. Narrowed to form 2.",
+    "total": 5
    },
    {
     "at": "2026-12-15 13:20",
@@ -42,8 +42,8 @@
     "completed": 244,
     "moved": 2,
     "outcome": "kept",
-    "total": 5,
-    "reason": "LO-faithful page test (charge the page at LibreOffice's own line height for lineRule=auto and pay the excess out of w:before). LibreOffice refused 5 -> 3 of 244: script-tamil-01 2->1, legal-indian-court-03 3->2. Google refused 9 -> 9 (the shave only shortens a page; the Google leg was not re-measured on this engine, so that number is carried, not claimed). word/document.xml differs on 2 of 244 against a TRUE HEAD rebuild. Scoped three times, each narrowing measured: (1) page must carry a floored fragment, lineRule=auto with line<120; (2) the reader charge must cross the paper and the 400-twip reserve is capped at the debt (uncapped it deepened admission-form-labels-left-boxes-right 20.96->27.59 and legal-pleading-us-01 44.10->49.40 for no page-count gain); (3) only a MEASURED face - with a 1.30 default, Arial 6.5 and DejaVuSans 8 pages were shaved 76-77 pt and gained nothing. regress.py --check PASS, regress-txt-gate PASS."
+    "reason": "LO-faithful page test (charge the page at LibreOffice's own line height for lineRule=auto and pay the excess out of w:before). LibreOffice refused 5 -> 3 of 244: script-tamil-01 2->1, legal-indian-court-03 3->2. Google refused 9 -> 9 (the shave only shortens a page; the Google leg was not re-measured on this engine, so that number is carried, not claimed). word/document.xml differs on 2 of 244 against a TRUE HEAD rebuild. Scoped three times, each narrowing measured: (1) page must carry a floored fragment, lineRule=auto with line<120; (2) the reader charge must cross the paper and the 400-twip reserve is capped at the debt (uncapped it deepened admission-form-labels-left-boxes-right 20.96->27.59 and legal-pleading-us-01 44.10->49.40 for no page-count gain); (3) only a MEASURED face - with a 1.30 default, Arial 6.5 and DejaVuSans 8 pages were shaved 76-77 pt and gained nothing. regress.py --check PASS, regress-txt-gate PASS.",
+    "total": 5
    },
    {
     "at": "2026-12-14 11:46",
@@ -289,10 +289,24 @@
     "outcome": "reverted",
     "reason": "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as",
     "total": 3
+   },
+   {
+    "at": "2026-12-15 20:20",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "cell block: the inset guard asks the merged block's width, and a sub-2 pt cell paragraph is charged a hairline box"
+    },
+    "completed": 2,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "page-count row, STAGE A (Google 9 refused of 146 measured, LO 3 of 244). Two Account Opening Forms: the cell paragraph is given the room its merged block needs (guard :9537 and per-paragraph inset :9950 use the cellWrapLines 0.5em bound instead of the first line's extent) and a sub-2 pt cell paragraph is charged a 1-twip box. Built, both converted, both renderers measured. LibreOffice 10 -> 9 on BOTH. Google 12 -> 14 on BOTH, measured through gpage.py on the arm's own docx bytes (suffix cellblock, release p2w-fixer15dec-2020-cellblock, docx sha256 in the provenance file). Google is primary: refused and reverted. Patch kept at PATCHES/cellblock-inset-and-sub2pt-box-15DEC-relay.patch; finding FINDINGS/THE-CELL-BLOCK-ARM-CLEARS-BOTH-LO-REFUSALS-AND-COSTS-TWO-GOOGLE-15DEC-relay.md. Next: inset only with the sub-2 pt box left at HEAD's 1.2 em, measured on Google; if LO then holds at 10, stop merging multi-line blocks into one CellPara at read time.",
+    "total": 3
    }
   ],
-  "last": null,
-  "last_attempt": "2026-12-15T05:17Z",
+  "last": "page-count row, STAGE A (Google 9 refused of 146 measured, LO 3 of 244). Two Account Opening Forms: the cell paragraph is given the room its merged block needs (guard :9537 and per-paragraph inset :9950 use the cellWrapLines 0.5em bound ins",
+  "last_attempt": "2026-12-15 20:20",
   "last_engine": "21aa6c2e2",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -353,6 +367,7 @@
    "reverted",
    "reverted",
    "kept",
+   "reverted",
    "reverted",
    "reverted",
    "reverted",

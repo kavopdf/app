@@ -39,6 +39,62 @@ CLASSES_TXT = os.path.join(HERE, "txt", "DEFECT-CLASSES-TXT.md")
 ATTEMPTS = os.path.join(HERE, "ATTEMPTS.json")
 ROTATION = os.path.join(HERE, "ROTATION.json")
 GV = os.path.join(ROOT, "benchmarks", "gverify")
+GV_LO = os.path.join(ROOT, "benchmarks", "gverify-lo")
+
+
+def refusals():
+    """(google_refused, google_measured, lo_refused, lo_measured), read from the two stores.
+
+    STAGE A IS THE USER'S FIRST ORDER AND THIS TOOL WAS POINTING PAST IT.
+
+    User, 10 Dec: "1. pahle google render par aur LO par refusal zero ho jaaye 2. wo sabhi pending kaam
+    khatam ho jaaye jiske baad new documents fixing start ho jaaye 3. new documents fixing start ho
+    jaaye". While either refusal count is above zero, the ONLY legal row is `00_page_count`
+    `[page-count]` - OWNERSHIP.md §4 says so in the same words.
+
+    Measured 15 Dec: both counts were above zero (Google 9 of 146 measured, LibreOffice 3 of 244) and
+    this tool answered `refused: PENDING FIRST: 52 item(s) you can close` - which sends a run at the
+    pending list, the work the order says comes SECOND. A gate that refuses the only legal row and
+    points at an illegal one is worse than no gate: it is obeyed.
+
+    A refusal is counted whatever engine its record carries. That is deliberate and it is the
+    conservative direction: a record on an older engine may already be fixed, and the cost of
+    believing it is one run spent on a page-count row, which is what STAGE A asks for anyway.
+    """
+    try:
+        import gverify as _gv
+        tree = _gv._engine_now()
+    except Exception:
+        tree = None
+
+    def _count(path):
+        """(refused, records, on-the-engine-in-the-tree, refused on that engine)."""
+        n = m = t = nt = 0
+        try:
+            for f in os.listdir(path):
+                if not f.endswith(".json"):
+                    continue
+                try:
+                    j = json.load(open(os.path.join(path, f), encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(j, dict) or "checks" not in j and "total" not in j:
+                    continue
+                m += 1
+                ref = j.get("status") == "page_count_refused"
+                if ref:
+                    n += 1
+                if tree and (j.get("engine") or "")[:16] == tree[:16]:
+                    t += 1
+                    if ref:
+                        nt += 1
+        except Exception:
+            return 0, 0, 0, 0
+        return n, m, t, nt
+    g, gm, gt, gt_r = _count(GV)
+    l, lm, lt, lt_r = _count(GV_LO)
+    return {"google": g, "google_rows": gm, "google_tree": gt, "google_tree_refused": gt_r,
+            "lo": l, "lo_rows": lm, "lo_tree": lt, "lo_tree_refused": lt_r}
 
 LEVERAGE_RATIO = 3.0
 MIN_ATTEMPTS_FOR_A_VERDICT = 2
@@ -707,6 +763,18 @@ def decide():
     #
     # So the gate now removes the blocked CLASSES from the ranking and picks among the rest. If every
     # class is blocked, the refusal below still fires and says so.
+    # STAGE A BEFORE THE PENDING LIST, BECAUSE THE USER PUT IT FIRST.
+    _r = refusals()
+    if _r["google"] or _r["lo"]:
+        return "00_page_count", (
+            "STAGE A: google %d refused (%d of the %d rows are on the engine in the tree, %d of those "
+            "refused), libreoffice %d refused of %d rows (%d on the tree engine). While either is above "
+            "zero the only legal row is 00_page_count [page-count] - the pending list and every new "
+            "class wait for it (OWNERSHIP.md §4, the user's order of 10 Dec). Google is primary: a "
+            "change that clears LibreOffice and adds a Google refusal is not a fix."
+            % (_r["google"], _r["google_tree"], _r["google_rows"], _r["google_tree_refused"],
+               _r["lo"], _r["lo_rows"], _r["lo_tree"])), rot
+
     _np, _nd, _nw = _pending()
 
     # PENDING FIRST, AND IT IS A REFUSAL, NOT A WARNING.
@@ -794,6 +862,13 @@ def main(argv):
         # table sees a ranked list and picks from it without ever being told the gate is shut. The 04:52
         # run did exactly that: classpick exited 3 with "PENDING FIRST: 18 item(s)" on the plain path,
         # and the run went to 18_displacement anyway because it had read --leverage instead.
+        _r = refusals()
+        if _r["google"] or _r["lo"]:
+            print("refused: STAGE A: google %d refused (%d of %d rows on the tree engine), "
+                  "libreoffice %d refused of %d rows - the only legal row is 00_page_count "
+                  "[page-count]. Pending rows and new classes wait for it."
+                  % (_r["google"], _r["google_tree"], _r["google_rows"], _r["lo"], _r["lo_rows"]))
+            print("")
         _np, _nd, _nw = _pending()
         if _np > 0:
             print("refused: PENDING FIRST: %d item(s) you can close - take them in the order "
