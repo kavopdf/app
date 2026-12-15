@@ -27,6 +27,39 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **15 DEC (fixer, second run) — THE FLOORED-LINE UNIT ARM IS CLOSED ON THE GOOGLE LEG. DO NOT BUILD ANY
+> `w:lineRule` VARIANT OF THIS CLASS AGAIN.**
+>
+> `FINDINGS/THE-FLOORED-LINE-ARM-CLEARS-THREE-LO-REFUSALS-AND-MAKES-SIX-GOOGLE-ONES-15DEC-fixer.md`.
+> The 14 Dec narrowing (rewrite the floored `w:line="N" w:lineRule="auto"` tokens to `exact`, but only on a
+> document whose total clamp surplus is >= 1370 tw and whose floors all carry one pitch) was BUILT this run.
+> The selection set was recomputed from all 244 `word/document.xml`: **6 documents**. Measured on engine
+> `d7195d02345f1a1a`, both renderers, one build, two suffixed arms through `gpage.py`.
+>
+> * **The LibreOffice leg does exactly what was claimed.** `soffice` page counts, off vs on:
+>   `78_mixed_english_devanagari_line` 2 -> 1, `legal-indian-court-03` 3 -> 2, `script-tamil-01` 2 -> 1,
+>   the other three unchanged. **LO refusals 6 -> 3, none worse.**
+> * **The Google leg refuses it.** Six distinct docx sha256 per arm: **all six documents become Google
+>   page-count refusals.** Google 15 -> 21. `table-of-contents-dot-leaders` 1 -> 2,
+>   `legal-indian-court-03` 2 -> 3, `script-tamil-01` 1 -> 2, `legal-pleading-us-02` 2 -> 3,
+>   `bank-statement-horizontal-rules-only` 1 -> 2, `78_mixed_english_devanagari_line` 1 -> 2.
+>   Google is primary: **not a fix.** Engine reverted.
+> * **AND THE REASON IS STRUCTURAL, SO NO RE-TUNING OF THE TWO CLAUSES CAN HELP.** The two renderers need
+>   opposite declarations for a floored fragment, measured on the pod at 11 pt:
+>   `w:line="13" auto` -> LO 7.50 pt (clamps to a **fixed half-line**) / Google 0.65 pt;
+>   `w:line="13" exact` -> LO 0.65 pt / Google 12.98 pt (**Google ignores exact**);
+>   `w:line="240" auto` -> 15.00 pt. There is no third value, and no `auto` value under 50 % gives LO less
+>   than 7.50 pt. Every variant of this arm is a choice of which renderer to break.
+> * **The arm the next run should build is the READER, not the writer: reader-side fragment merge.** A
+>   floored fragment is a continuation of the line above that the reader split into its own paragraph; the
+>   only construct that lays 0.65 pt in both renderers is one where no line box is declared at all, i.e. the
+>   fragment is merged into the paragraph above it at read time. Do not spend another run on `w:lineRule`.
+> * The two audits this rests on are committed beside it:
+>   `FINDINGS/15DEC-LO-REFUSALS-AND-THE-NARROWED-FLOORED-LINE-Onyx-Node.md` (the six LO refusals, each with
+>   the construct that places its surplus page and a file:line, proved by a surgery that moves the page
+>   count and one that does not) and `FINDINGS/15DEC-PER-ELEMENT-CHARGE-VS-GOOGLE-LAST-INK-onyx.md` (the 15
+>   Google refusals, each with the engine's judged height against Google's measured last-ink y in twips).
+>
 > **15 DEC (fixer) — THE AUTOSLACK/SHAVE FAMILY IS MEASURED AND CLOSED. DO NOT BUILD IT AGAIN.**
 >
 > `FINDINGS/THE-AUTOSLACK-ARM-FIRES-ON-ONE-DOCUMENT-AND-FIXING-ITS-SCOPE-COSTS-THREE-15DEC-fixer.md`.

@@ -1921,7 +1921,7 @@
   "state": "open"
  },
  "page-count-lo:78_mixed_english_devanagari_line": {
-  "attempts": 2,
+  "attempts": 3,
   "history": [
    {
     "at": "2026-12-14 22:39",
@@ -1932,33 +1932,48 @@
     "at": "2026-12-15 01:40",
     "outcome": "reverted",
     "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   },
+   {
+    "at": "2026-12-15 06:46",
+    "outcome": "reverted",
+    "reason": "narrowed floored-line unit arm (surplus>=1370tw, one pitch) rewritten to lineRule=exact on the 6-doc selection set; BUILT and converted 244, measured both legs. LO 6->3 refusals, this doc CLEARED. GOO"
    }
   ],
-  "last_attempt": "2026-12-14T20:10Z",
+  "last_attempt": "2026-12-15T01:16Z",
   "state": "open"
  },
  "page-count-lo:legal-indian-court-03": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-15 01:40",
     "outcome": "reverted",
     "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   },
+   {
+    "at": "2026-12-15 06:46",
+    "outcome": "reverted",
+    "reason": "narrowed floored-line unit arm (surplus>=1370tw, one pitch) rewritten to lineRule=exact on the 6-doc selection set; BUILT and converted 244, measured both legs. LO 6->3 refusals, this doc CLEARED. GOO"
    }
   ],
-  "last_attempt": "2026-12-14T20:10Z",
+  "last_attempt": "2026-12-15T01:16Z",
   "state": "open"
  },
  "page-count-lo:script-tamil-01": {
-  "attempts": 1,
+  "attempts": 2,
   "history": [
    {
     "at": "2026-12-15 01:40",
     "outcome": "reverted",
     "reason": "floored box declared exact: LO 6->2 refused (this doc cleared), but Google refusals 15->31 over all 244 - 17 newly refused. Reverted. FINDINGS/15DEC-FLOORED-EXACT-COSTS-17-GOOGLE-REFUSALS-MEASURED-ALL"
+   },
+   {
+    "at": "2026-12-15 06:46",
+    "outcome": "reverted",
+    "reason": "narrowed floored-line unit arm (surplus>=1370tw, one pitch) rewritten to lineRule=exact on the 6-doc selection set; BUILT and converted 244, measured both legs. LO 6->3 refusals, this doc CLEARED. GOO"
    }
   ],
-  "last_attempt": "2026-12-14T20:10Z",
+  "last_attempt": "2026-12-15T01:16Z",
   "state": "open"
  },
  "page-count:01_stamp_rotated_15deg_upright": {

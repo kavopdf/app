@@ -1,0 +1,69 @@
+document,floored,distinct_pitches,surplus_tw,surplus_pt,pitches,clause_surplus_ge_1370,clause_one_pitch,SELECTED,lo_pages_store,source_pages_store
+table-of-contents-dot-leaders,31,1,3702,185.1,13,1,1,1,1,1
+legal-indian-court-03,24,1,3452,172.6,13,1,1,1,3,2
+script-tamil-01,25,1,3418,170.9,13,1,1,1,2,1
+eq-mixed-06,53,30,3242,162.1,11 13 19 23 32 48 58 60 61 63,1,0,0,1,1
+legal-pleading-us-02,19,1,2862,143.1,13,1,1,1,2,2
+newsletter-3col-header-footer,33,5,2695,134.8,10 12 90 120 129,1,0,0,1,1
+eq-fraction-03,42,19,1750,87.5,13 16 19 32 33 63 70 80 85 87,1,0,0,1,1
+350_question_paper,35,3,1666,83.3,9 17 168,1,0,0,1,1
+bank-statement-horizontal-rules-only,19,1,1532,76.6,8,1,1,1,1,1
+78_mixed_english_devanagari_line,10,1,1370,68.5,13,1,1,1,2,1
+legal-pleading-us-01,9,1,1274,63.7,13,0,1,0,2,2
+eq-integral-04,29,14,1174,58.7,13 18 19 48 60 63 69 87 109 117,0,0,0,1,1
+checkbox-ticked-06,8,2,1064,53.2,13 38,0,0,0,1,1
+Account_Opening_Form_Fillable_filled,41,7,1054,52.7,1 2 3 9 11 32 37,0,0,0,10,9
+report-2col-table-spanning-both-columns,10,3,1044,52.2,16 21 34,0,0,0,1,1
+checkbox-mixed-07,6,2,853,42.6,13 25,0,0,0,1,1
+Prakashan_Print_Fidelity_Handbook,30,7,758,37.9,8 9 71 91 138 160 164,0,0,0,10,10
+eq-display-02,13,6,664,33.2,13 32 33 39 148 150,0,0,0,1,1
+brochure-3col-with-sidebar-box,9,5,607,30.4,12 40 77 122 183,0,0,0,1,1
+70_magazine_drop_cap_photo_caption,3,3,514,25.7,12 60 208,0,0,0,1,1
+041122-Account_Opening_Form,43,6,489,24.4,1 2 3 15 19 21,0,0,0,10,9
+67_two_col_with_sidebar,16,3,435,21.8,29 169 180,0,0,0,1,1
+12_stamp_across_page_break,3,2,372,18.6,11 81,0,0,0,2,2
+46_chart_coloured_labels_body_text,9,9,339,16.9,10 36 40 42 47 66 71 85 96,0,0,0,1,1
+28_value_overflows_cell_txtpos,3,1,312,15.6,12,0,1,0,1,1
+text-held-twice-shadow-text,3,1,248,12.4,40,0,1,0,1,1
+marksheet-subject-left-marks-right,4,3,210,10.5,10 77 143,0,0,0,1,1
+353_admit_card,5,5,154,7.7,10 41 81 161 191,0,0,0,1,1
+delivery-challan,8,8,152,7.6,52 55 63 100 114 122 130 133,0,0,0,1,1
+77_arabic_rtl_document,1,1,137,6.8,13,0,1,0,1,1
+50_invoice_coloured_total_row,1,1,117,5.8,13,0,1,0,1,1
+gst-invoice-multipage-item-table,9,5,112,5.6,40 100 102 114 116,0,0,0,4,4
+04_stamp_180deg_upside_down,1,1,111,5.5,12,0,1,0,1,1
+30_mixed_font_sizes_one_baseline_txtpos,1,1,111,5.5,12,0,1,0,1,1
+382_architecture_diagram,13,5,93,4.7,40 79 99 119 137,0,0,0,1,1
+gst-invoice-with-qr-code,6,6,88,4.4,58 62 99 112 115 155,0,0,0,1,1
+mutual-fund-statement,1,1,85,4.2,10,0,1,0,2,2
+price-list-right-aligned-amounts,3,3,85,4.2,10 103 117,0,0,0,1,1
+315_gazette_notification,1,1,80,4.0,9,0,1,0,1,1
+bus-timetable-station-left-times-right,1,1,80,4.0,9,0,1,0,1,1
+journal-2col-with-footnotes,4,2,72,3.6,92 119,0,0,0,1,1
+purchase-order,5,5,69,3.5,40 102 116 128 160,0,0,0,1,1
+343_air_waybill,1,1,67,3.4,8,0,1,0,1,1
+05_round_company_seal_curved_text,2,2,63,3.1,80 159,0,0,0,1,1
+55_sidebar_box_beside_body,4,4,60,3.0,53 98 144 190,0,0,0,1,1
+406_passport_mrz_page,2,2,55,2.8,61 111,0,0,0,1,1
+form16-part-b,2,2,55,2.8,40 160,0,0,0,2,2
+admission-form-labels-left-boxes-right,2,2,43,2.1,73 135,0,0,0,1,1
+price-list-2col-dense-right-aligned,2,2,25,1.2,70 130,0,0,0,1,1
+332_bom_on_drawing,1,1,20,1.0,62,0,1,0,1,1
+annual-review-2col-uneven-columns,2,2,20,1.0,82 117,0,0,0,1,1
+gst-invoice-3line-items,4,3,20,1.0,92 102 116,0,0,0,1,1
+01_stamp_rotated_15deg_upright,7,7,19,0.9,99 100 119 120 140 141 160,0,0,0,1,1
+06_rect_paid_stamp_red_transparent,6,6,15,0.8,101 119 120 140 141 159,0,0,0,1,1
+salary-slip-corporate,2,2,14,0.7,102 116,0,0,0,1,1
+39_small_caps_letter_spacing,1,1,13,0.7,1,0,1,0,1,1
+payslip-label-left-amount-right,2,2,12,0.6,90 110,0,0,0,1,1
+342_packing_list,3,3,4,0.2,91 98 142,0,0,0,1,1
+21_form_labels_x60_values_x300_txtpos,1,1,0,0.0,160,0,1,0,1,1
+316_contract_with_schedules,1,1,0,0.0,193,0,1,0,1,1
+370_offer_letter,1,1,0,0.0,229,0,1,0,1,1
+374_org_chart,1,1,0,0.0,100,0,1,0,1,1
+53_single_space_body_15_headings,9,1,0,0.0,200,0,1,0,1,1
+71_invoice_space_aligned_no_rules,1,1,0,0.0,180,0,1,0,1,1
+academic-paper-ieee-2col-abstract,9,2,0,0.0,149 169,0,0,0,2,2
+invoice-line-items-qty-rate-amount,2,2,0,0.0,103 117,0,0,0,1,1
+product-catalogue-code-left-price-right,40,2,0,0.0,167 177,0,0,0,1,1
+question-paper-marks-right-margin,1,1,0,0.0,182,0,1,0,1,1
