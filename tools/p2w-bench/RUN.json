@@ -1,17 +1,13 @@
 {
- "agents": [
-  "4PWS-01",
-  "463M-01"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "02:59",
- "ended_ts": 1797456549.9683542,
+ "started_ts": 1797457655.2042236,
+ "started": "03:17",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "note": "window restored 17 Dec 02:59 from the claim commit 3269876aa (20:29 UTC = 01:59 IST). The classifier cron claimed the slot at 02:48 during this fixer run and its release wrote the previous fixer window 01:20->01:47 into this file, so this run read 0 attempts.",
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "01:59",
- "started_ts": 1797452940.0
+ "needs_human": 0
 }

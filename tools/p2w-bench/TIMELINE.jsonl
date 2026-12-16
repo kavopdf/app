@@ -25563,3 +25563,7 @@
 {"t": 1797457317.1709237, "ist": "03:11:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797457317.2058108, "ist": "03:11:57", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797457322.1112475, "ist": "03:12:02", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797457657.1433733, "ist": "03:17:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797457657.1722376, "ist": "03:17:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797457657.1931868, "ist": "03:17:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797457661.84309, "ist": "03:17:41", "ev": "beat", "d": "relay: claimed the free slot, reading live numbers"}
