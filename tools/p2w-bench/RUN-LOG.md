@@ -1,6 +1,5 @@
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
-| 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:11 | fixer | attempt 00_page_count -> reverted (4/16 moved) |
 | 13 Dec 10:38 | fixer | attempt 00_page_count -> reverted (4/16 moved) |
 | 13 Dec 10:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -199,3 +198,4 @@
 | 16 Dec 16:59 | fixer | slot claimed - fixer running |
 | 16 Dec 17:18 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/1 moved) |
 | 16 Dec 17:24 | fixer | slot FORCED released - one engine arm built, measured on both renderers and through Drive, refuted on blast radius (97 of 244) and reverted - corpus byte-identical to HEAD on 244 of 244, regress PASS; two agents recorded; t |
+| 16 Dec 18:00 | fixer | slot claimed - fixer running |

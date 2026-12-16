@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 14 Dec 21:51 | fixer | claim | fixer claimed the slot |
 | 14 Dec 21:51 | fixer | stale-claim | fixer slot was stale (60 min) - the previous run ended without releasing it |
 | 14 Dec 22:03 | fixer | build-engine | started |
 | 14 Dec 22:03 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +405,4 @@
 | 16 Dec 17:16 | fixer | build-engine | started |
 | 16 Dec 17:16 | fixer | build-engine | engine built in 8s |
 | 16 Dec 17:18 | fixer | attempt | page-count:price-list-right-aligned-amounts -> reverted (0/1 moved) |
+| 16 Dec 18:00 | fixer | claim | fixer claimed the slot |
