@@ -23584,3 +23584,19 @@
 {"t": 1797397793.501079, "ist": "10:39:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797397793.5232894, "ist": "10:39:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797397796.965584, "ist": "10:39:56", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797397820.1190026, "ist": "10:40:20", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: landed ac625193c; now measuring the autoSlackTw arm cost at N=2000/4000"}
+{"t": 1797398035.52664, "ist": "10:43:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797398051.155383, "ist": "10:44:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398055.5757165, "ist": "10:44:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797398112.2201078, "ist": "10:45:12", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398117.697876, "ist": "10:45:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797398126.5906582, "ist": "10:45:26", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398132.1344504, "ist": "10:45:32", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797398141.4365208, "ist": "10:45:41", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398146.9368, "ist": "10:45:46", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797398150.6559741, "ist": "10:45:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398156.1793418, "ist": "10:45:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797398161.7269924, "ist": "10:46:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398167.2333596, "ist": "10:46:07", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797398169.725502, "ist": "10:46:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797398175.1746533, "ist": "10:46:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

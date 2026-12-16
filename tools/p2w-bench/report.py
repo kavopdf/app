@@ -13,7 +13,7 @@ told apart from a hope.
     python3 tools/p2w-bench/report.py            # the report
     python3 tools/p2w-bench/report.py --json     # same, machine-readable
 """
-import csv, glob, json, os, re, sys, time
+import csv, glob, hashlib, json, os, re, sys, time
 
 # THE REPORT IS NOT WORK, AND IT MUST NOT BE COUNTED AS ANY. This is set BEFORE the helpers below
 # are called, so the beats pending.py, chain.py and gaps.py write while building this report are
@@ -854,6 +854,51 @@ def _same_engine(stamp, now):
     return _e == _n or _n.startswith(_e) or _e.startswith(_n)
 
 
+__P2W_DOCXML_MEMO = {}
+_DOCXML_MEMO = __P2W_DOCXML_MEMO
+
+
+def _record_current(name, j):
+    """Does this stored verdict describe the .docx this build emits?
+
+    THE ENGINE STAMP IS A COARSE KEY FOR THIS QUESTION, AND THIS REPORT IS WHERE IT COST THE MOST.
+    A Google verdict is a fact about the `.docx` that was uploaded and the source PDF, so an engine
+    change that leaves `word/document.xml` byte-identical cannot invalidate it. Measured 16 Dec: a
+    patch whose output was byte-identical on 244 of 244 documents made this report print
+    "Documents clean in Google: **0**" and "Clean on an engine that is not in the tree: 13" - a
+    report telling the next run that nothing had ever been measured on the code in the tree, on a
+    corpus that had just been measured on it.
+
+    Same rule, same field, same reason as `gverify._record_current` and
+    `regress._verdict_on_this_build`: the engine stamp, or the `docxml` hash the verdict carries.
+    A verdict with neither keeps the old behaviour exactly.
+    """
+    if _same_engine(j.get("engine"), engine_now()):
+        return True
+    was = j.get("docxml")
+    if not was:
+        return False
+    now = _docxml_sha(name)
+    return bool(now) and now == was
+
+
+def _docxml_sha(name):
+    """sha256 of `word/document.xml` in the .docx this build emits for `name`, or None."""
+    if name in _DOCXML_MEMO:
+        return _DOCXML_MEMO[name]
+    v = None
+    p = os.path.join("/scratch/work/p2w/out", name + ".docx")
+    if os.path.exists(p):
+        try:
+            import zipfile
+            with zipfile.ZipFile(p) as z:
+                v = hashlib.sha256(z.read("word/document.xml")).hexdigest()
+        except Exception:
+            v = None
+    _DOCXML_MEMO[name] = v
+    return v
+
+
 def google_store_state():
     """(scored, unstamped, {engine: rows}, newest `at`) over the scored rows in the store.
 
@@ -911,7 +956,7 @@ def check_instances():
             j = json.load(open(path, encoding="utf-8"))
         except Exception:
             continue
-        if (j.get("engine") or "") != now:
+        if not _record_current(os.path.basename(path)[:-5], j):
             continue
         # A DOCUMENT THAT OFFERED NO CHECK IS NOT A DOCUMENT IN THE DENOMINATOR.
         #
@@ -971,7 +1016,7 @@ def google_fixed():
         ok = not (j.get("failed") or [])
         if ok:
             fixed += 1
-        if _same_engine(j.get("engine"), now):
+        if _record_current(os.path.basename(f)[:-5], j):
             scored_cur += 1
             if ok:
                 fixed_cur += 1
@@ -1878,7 +1923,7 @@ def main(argv):
             if not _scored(_r_h):
                 continue
             if not (_r_h.get("failed") or []):
-                if _same_engine(_r_h.get("engine"), _tree_h):
+                if _record_current(_fn_h[:-5], _r_h):
                     _clean_now += 1
                 else:
                     _clean_older += 1

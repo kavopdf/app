@@ -202,3 +202,29 @@ A document whose `word/document.xml` is identical but whose Google verdict diffe
 measured, `document.xml` is not the whole of the render and this rule is wrong. It has not been
 measured; the rule is the narrowest one that covers the observed facts, and the fallback for a
 record without the hash is the old behaviour exactly.
+
+## 8. The same rule in `report.py`, found by trying to write this report
+
+The first draft of this run's report was produced by `report.py` **after** the fix above, and it
+printed:
+
+```
+| **Documents clean in Google** | **0** |
+| Clean on an engine that is not in the tree | **13** - not counted above, and not this engine's number |
+| Check-instances passing | not measured on this engine yet |
+```
+
+on a store that `gverify.py --report` was reading, on the same tree, as `google 244 of 244`. Two
+tools, one page, two answers - the failure this repository keeps producing. `report.py` had the
+engine-only rule in four places, including the headline clean count.
+
+It now uses `_record_current`, the same rule and the same field, and prints **13**, which is what
+`gverify.py --report` prints and what the store says. The four `score@5`-style rows it still lists
+under "not measured on this engine yet" are gone with it.
+
+Left alone, deliberately: `report.py`'s self-check still says *"kept change: 1 code commit(s) in
+this window vs ATTEMPTS.json has no kept record"*. `attempt.py` refuses `outcome=kept` when
+`moved=0`, and this change moved **0 of 244** documents, so the honest record is `lead` - attempt 19
+on `page-count:300_prescription_rx`, whose reason names this file. A commit that moves no document
+is not a kept fix, and teaching `attempt.py` to accept one would be the loosening this file exists
+to avoid.
