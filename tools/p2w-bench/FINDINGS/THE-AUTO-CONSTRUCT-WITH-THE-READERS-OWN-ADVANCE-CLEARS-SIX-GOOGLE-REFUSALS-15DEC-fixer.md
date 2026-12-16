@@ -100,5 +100,14 @@ exact defect OWNERSHIP §4b forbids.
    did not render) — that is the only remaining evidence gap, and the direction of the construct
    (a shorter laid line) makes a new refusal unlikely but does not prove it absent.
 
+> **TAKEN, AND IT REFUTES THIS ARM — 16 DEC, second fixer run.** Step 4 was done first, on **all
+> 244**, through the release-asset path. The construct **clears 4 and breaks 4**: `07_stamp_over_table`,
+> `360_restaurant_menu`, `40_devanagari_shaping_font` and `newsletter-3col-header-footer` all go
+> **1 → 2** in Google and all four are page-count-clean at HEAD. Google refused 9 → 9. Steps 1-3 were
+> therefore not taken and the gates stay as they are. The direction is **not** one way, and §2(1) is
+> why: Google ignores `w:line` under `auto` and advances by its own `r*size`, so the 240-twip box only
+> cancels near 10.4 pt text and drifts LOOSER at every other size.
+> `FINDINGS/THE-ADVANCE-BOX-ARM-CLEARS-FOUR-AND-BREAKS-FOUR-MEASURED-ON-ALL-244-16DEC-fixer.md`.
+
 **What would overturn this:** a one-sheet document that gains a Google page under the construct, or
 a pixel-leg regression on the full corpus. Both are measurements, not arguments.

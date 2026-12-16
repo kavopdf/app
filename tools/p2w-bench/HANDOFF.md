@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `14:29` attempt 24 on page-count:300_prescription_rx -> reverted
 - `14:29` attempt 25 on page-count:300_prescription_rx -> reverted
 - `15:14` attempt 80 on 00_page_count -> reverted (0/244 moved)
 - `15:22` agent deployed: page-count / B - render the nine Google-refused documents through Drive and report what content l
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:24` attempt 86 on 00_page_count -> reverted (0/15 moved)
 - `21:31` agent deployed: 00_page_count / A - where the surplus height of the 12-for-9 refusals comes from, per bucket in poin
 - `21:31` agent deployed: 00_page_count / B - where the surplus height of the six single-sheet refusals comes from, per bucket
+- `22:45` attempt 86 on 00_page_count -> reverted (4/9 moved)
 
 ## Where the rest of the state lives
 

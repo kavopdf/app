@@ -27,6 +27,41 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **16 DEC (fixer, second run) — THE ADVANCE-BOX ARM IS CLOSED. MEASURED ON ALL 244 IN GOOGLE IT CLEARS FOUR
+> AND BREAKS FOUR. DO NOT REBUILD IT, AND DO NOT LAND IT AS A DEFAULT.**
+>
+> `FINDINGS/THE-ADVANCE-BOX-ARM-CLEARS-FOUR-AND-BREAKS-FOUR-MEASURED-ON-ALL-244-16DEC-fixer.md`.
+> `-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single`, built on the whole
+> corpus (210 of 244 `.docx` changed; the three multi-sheet form documents byte-identical, so the scope works).
+> Google page count measured for **all 244** through the release-asset path, not the ~170 that were skipped.
+>
+> * **Clears 4:** `300_prescription_rx` 2→1, `eq-matrix-05` 2→1, `price-list-right-aligned-amounts` 2→1,
+>   `script-devanagari-heavy-08` 2→1.
+> * **Breaks 4 that are page-count-clean at HEAD:** `07_stamp_over_table` 1→2, `360_restaurant_menu` 1→2,
+>   `40_devanagari_shaping_font` 1→2, `newsletter-3col-header-footer` 1→2. Re-measured on a second Drive name
+>   (`--suffix b2`), same answers. **Google refused 9 → 9.**
+> * **The 15 Dec finding's premise was half right and it is the half that matters.** "before + `w:line`/20 is
+>   the pitch the page drew, for every font size" holds for a reader that implements `lineRule`. Google does
+>   not: under `auto` it ignores `w:line` and advances by its own box, `r*size`. The construct cancels only
+>   near **10.4 pt**; at every other size it moves, and it can move **looser**, because a fixed 240 twips is
+>   taken out of `w:before` whatever the face advances. The arm is therefore not one-directional and the
+>   one-sheet scope cannot rescue it.
+> * Engine unchanged (built by property), corpus rebuilt at HEAD, **0 of 244** differ from the pre-arm
+>   snapshot, `regress.py --check` PASS. Attempt **#86** on `00_page_count`, `reverted`, `moved 4`, `google 0`.
+>
+> **WHAT THIS RUN LEAVES AS THE INSTRUMENT:** a full-corpus Google page count of any build is now one release
+> plus a resumable driver — publish the build's 244 `.docx` as release assets, then `gpage.py --tag <tag>
+> --suffix <label> --stems-from <chunk> --json <out>` in ~50-document chunks (`--jobs 5`, about 250 s a chunk).
+> Cross-checked against `gpage-local.py` on three documents: same answers. The evidence gap that killed this
+> arm existed for a day only because nobody had a way to render 244 documents without 244 `upload` calls.
+>
+> **WHAT IS LEFT ON THE SIX ONE-SHEET REFUSALS:** `330_cad_drawing_sheet` and
+> `itr-computation-with-slab-table` stay at 2 under the arm, and their second sheet's last ink is at
+> **75.1 pt** and **74.1 pt** — a sheet holding about one line. They are the measured candidates for the
+> empty-surplus-sheet arm. The next arm must change what **Google lays**, not what the reader is asked to
+> lay: a per-paragraph size guard that fires only where Google's advance is measurably equal to the declared
+> box, or the reader-side merge in `16DEC-SAME-BASELINE-FRAGMENT-MERGE-SPEC-agent.md`.
+
 > **16 DEC (fixer) — THE ROW-HEIGHT `hRule` FAMILY IS CLOSED ON BOTH RENDERERS. DO NOT BUILD A FOURTH VARIANT
 > WITHOUT A MEASUREMENT THAT SHOWS A READER LAYING A DECLARED ROW HEIGHT AT THE DECLARATION.**
 >
