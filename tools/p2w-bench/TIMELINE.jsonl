@@ -25545,3 +25545,5 @@
 {"t": 1797456546.5338945, "ist": "02:59:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797456559.196577, "ist": "02:59:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797456565.0688136, "ist": "02:59:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797456586.8403554, "ist": "02:59:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797456592.9529076, "ist": "02:59:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
