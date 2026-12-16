@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797457655.2042236
   },
-  "fixer_doing": "relay: attempt 99 - re-measuring -Dp2w.lineRule=auto on the tree engine",
-  "fixer_doing_since": 1797460175.3088558,
+  "fixer_doing": "relay: attempt 100 - autoSlackTw=4000 pixel cost, never measured",
+  "fixer_doing_since": 1797460720.316344,
   "fixer_engine_at_claim": "9f68aa189",
-  "fixer_last_beat": 1797460175.308856,
+  "fixer_last_beat": 1797460720.3163445,
   "fixer_started": 1797457655.2042236,
   "history": [
     {
