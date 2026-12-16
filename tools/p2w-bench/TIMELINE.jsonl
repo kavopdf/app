@@ -23889,3 +23889,8 @@
 {"t": 1797402750.0292299, "ist": "12:02:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797402753.5574627, "ist": "12:02:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797402756.964351, "ist": "12:02:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402771.2895432, "ist": "12:02:51", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 1 of 1 converted"}
+{"t": 1797402776.567702, "ist": "12:02:56", "ev": "attempt", "d": "page-count:300_prescription_rx -> reverted"}
+{"t": 1797402776.5930119, "ist": "12:02:56", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797402776.615638, "ist": "12:02:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402780.1063719, "ist": "12:03:00", "ev": "beat", "d": "classrow.py: refreshing the class file"}
