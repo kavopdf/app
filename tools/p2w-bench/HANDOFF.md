@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 08:22 |
+| started | 08:03 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,6 +66,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
+- `01:29` attempt 7 on page-count:price-list-right-aligned-amounts -> lead
 - `01:31` agent deployed: page-count / A - per-element height model of all nine refused documents
 - `01:31` agent deployed: page-count / B - face table and gate-lift history across FINDINGS
 - `01:31` agent landed: page-count / A -> FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md
@@ -90,7 +91,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:52` attempt 9 on page-count:price-list-right-aligned-amounts -> reverted (1/1 moved)
 - `07:53` agent deployed: pageA-07 /  - 
 - `07:54` agent deployed: pageB-04 /  - 
-- `08:47` attempt 77 on 00_page_count -> reverted (0/9 moved)
 
 ## Where the rest of the state lives
 
