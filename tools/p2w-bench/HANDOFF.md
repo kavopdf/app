@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 04:18 |
-| ended | still running |
-| how it ended | - |
+| ended | 05:23 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| read-01 | reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md |  |  | 12:01 |  | running |  |
-| news-01 | newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md |  |  | 12:01 |  | running |  |
 | pageclamp-site-01 | page-count | clamp-site | where in the rewrite's own pass a clamp of the one w:before that cross | 12:50 | 13:33 | running |  |
 | pagelo-leg-01 | page-count | lo-leg | what the proven w:before clamp costs on the LibreOffice leg, measured  | 12:50 | 13:41 | running |  |
 | pageA-08 | page-count | A | which path emits one extra w:before when a page is shortened | 13:57 | 13:52 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 463M-01 | 00_page_count | per-segment payment plan for the three multi-sheet forms | which page of 041122 / Fillable / Prakashan overflows, by how many twi | 01:45 | a per-page table with the twips each segment must find | landed | FINDINGS/MULTISHEET-SEGMENT-PLAN-TWO-PAGES-HOLD-DEBT-WITH-NO-GAP-TO-PAY-IT-17DEC-agent.md - pages 5 and 6 of both forms hold 13,195 tw of debt and 0 tw of w:before; Prakashan page 9 short 6,288 tw |
 | page-01 | page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list |  |  | 03:53 |  | running |  |
 | OCR -01 | OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path |  |  | 03:59 |  | running |  |
+| 00_pA-05 | 00_page_count | A | why four one-sheet documents render as two pages in Google - built the | 05:22 | 23:05 | running |  |
+| 00_pA-06 | 00_page_count | A | why three multi-sheet documents render 12 sheets for 9 in Google and 9 | 05:22 | 23:15 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:55` agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the 
-- `18:56` attempt 83 on 00_page_count -> lead (0/244 moved)
 - `20:05` attempt 84 on 00_page_count -> reverted (0/244 moved)
 - `20:17` agent deployed: page / A - which construct clears a refusal with no pixel cost
 - `20:17` agent deployed: gate / B - adversarial audit of this run's three findings
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `03:53` agent deployed: page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list /  - 
 - `03:59` agent deployed: OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path /  - 
 - `05:11` attempt 101 on 00_page_count -> kept
+- `05:22` agent deployed: 00_page_count / A - why four one-sheet documents render as two pages in Google - built the engine, c
+- `05:22` agent deployed: 00_page_count / A - why three multi-sheet documents render 12 sheets for 9 in Google and 9 in LibreO
 
 ## Where the rest of the state lives
 
