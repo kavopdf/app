@@ -22920,3 +22920,4 @@
 {"t": 1797383951.0156407, "ist": "06:49:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797383955.2023425, "ist": "06:49:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797384512.3123538, "ist": "06:58:32", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797384534.657827, "ist": "06:58:54", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
