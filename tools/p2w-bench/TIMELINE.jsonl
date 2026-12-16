@@ -25340,3 +25340,37 @@
 {"t": 1797449333.8064947, "ist": "00:58:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797449337.3298242, "ist": "00:58:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797449342.4904907, "ist": "00:59:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797449847.8199093, "ist": "01:07:27", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797449865.0253718, "ist": "01:07:45", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797449865.3510087, "ist": "01:07:45", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797449865.6946452, "ist": "01:07:45", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797449884.4835114, "ist": "01:08:04", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1797449884.8705478, "ist": "01:08:04", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1797449885.3344653, "ist": "01:08:05", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1797449885.7362883, "ist": "01:08:05", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1797449886.1305459, "ist": "01:08:06", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1797449886.5057707, "ist": "01:08:06", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1797449886.9632156, "ist": "01:08:06", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1797449887.3981395, "ist": "01:08:07", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1797449890.0743911, "ist": "01:08:10", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1797449899.7287612, "ist": "01:08:19", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1797449899.9949856, "ist": "01:08:19", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1797449902.2854867, "ist": "01:08:22", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1797449906.9189239, "ist": "01:08:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1797449930.0001397, "ist": "01:08:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
+{"t": 1797449930.0962205, "ist": "01:08:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
+{"t": 1797449930.2105606, "ist": "01:08:50", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
+{"t": 1797449931.2375758, "ist": "01:08:51", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
+{"t": 1797449931.3000407, "ist": "01:08:51", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
+{"t": 1797449931.3333547, "ist": "01:08:51", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
+{"t": 1797449939.6038198, "ist": "01:08:59", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 16 converted"}
+{"t": 1797449940.1703994, "ist": "01:09:00", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of 16 converted"}
+{"t": 1797449967.0132818, "ist": "01:09:27", "ev": "claim", "d": "baseline claimed the slot"}
+{"t": 1797450781.7913694, "ist": "01:23:01", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450783.5110981, "ist": "01:23:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450783.5475035, "ist": "01:23:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450785.1688888, "ist": "01:23:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450788.2937067, "ist": "01:23:08", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450790.0101256, "ist": "01:23:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450790.0526946, "ist": "01:23:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797450791.698075, "ist": "01:23:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}

@@ -115,10 +115,27 @@ def _is_current(j, now):
     # stage.py both read 80 (12 scored, 68 refused). The headline said three-quarters done and the
     # plan said two-thirds to go. The rule below is gverify.py:_done()'s, copied rather than
     # re-derived, because two counters of the same store must not disagree.
+    # AND ON 16 DEC gverify SHARPENED THAT RULE AND THIS COPY DID NOT FOLLOW, WHICH IS THE SAME
+    # DISAGREEMENT ONE STEP FURTHER ON.
+    #
+    # `_record_current` (gverify.py:274, landed 16 Dec) accepts a record two ways: its engine stamp
+    # is the tree's, OR the `word/document.xml` hash it carries is the hash this build emits. A
+    # document whose bytes did not move cannot have a different verdict, so the second way is a
+    # measurement and not a policy. This function kept only the first, so on the engine in the tree
+    # (b7c0aa5cdc44e916) it read "Google measured 0 of 244, Google clean 0" over a store in which
+    # gverify.py --report, in the same minute, read "google 244 of 244" - 244 of 244 current by
+    # docx bytes. A report that tells the next cron nothing was measured while another tool says
+    # everything was is the exact failure this comment block was written to stop.
+    #
+    # So the rule is delegated to the one function that owns it rather than copied a third time.
     if not now:
         return True
-    e = j.get("engine") or ""
-    return bool(e) and (e == now or now.startswith(e) or e.startswith(now))
+    try:
+        import gverify as _gv
+        return bool(_gv._record_current(j.get("name") or "", j))
+    except Exception:
+        e = j.get("engine") or ""
+        return bool(e) and (e == now or now.startswith(e) or e.startswith(now))
 
 
 def google_state():
