@@ -1493,3 +1493,5 @@
 {"_list": "notes", "_entry": {"at": "04:42", "text": "agent deployed: page-count / A - same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr"}}
 {"_list": "notes", "_entry": {"at": "05:24", "text": "agent deployed: page-count / A - measure the 8 top-margin probe assets in release probe-top-16dec-relay through g"}}
 {"_list": "agents", "_entry": {"angle": "", "class": "Untried page-count arms vs the nine refusals", "deployed": "08:58", "deployed_at": "2026-12-16T08:58", "expected": "", "finding": "", "id": "Untr-01", "question": "", "status": "running"}}
+{"_list": "notes", "_entry": {"at": "05:24", "text": "agent deployed: page-count / A - adversarial verification of 621168d65 - refuted 2 of 3 claims: only 7 of 9 carry"}}
+{"_list": "agents", "_entry": {"angle": "", "class": "Audit of the line-box re-parameterisation", "deployed": "08:58", "deployed_at": "2026-12-16T08:58", "expected": "", "finding": "", "id": "Audi-01", "question": "", "status": "running"}}

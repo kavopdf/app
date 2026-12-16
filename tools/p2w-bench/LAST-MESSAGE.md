@@ -124,10 +124,10 @@ of the price on a single document, and the script scope is new. The row is not c
 |:--|:--|
 | Slot window | 03:17 → running · 41 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 14 |
+| Tool beats | 16 |
 | Longest silence | **13.6 min** — from 03:18:33, after `relay: engine built, converting 244-doc corpus` |
 | Silences over 2 min | 4 |
-| Time with no tool call | **39 min of 40 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **39 min of 41 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,7 +135,7 @@ of the price on a single document, and the script scope is new. The row is not c
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##################` |
 
 The 13.6-minute silence is the Google leg: `gpage-all.leg` holds one tool call for ~4.5 minutes at a
