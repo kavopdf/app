@@ -383,10 +383,6 @@
  "notes": [
   {
    "at": "07:03",
-   "text": "agent deployed: page-count / A - does the source PDF last-ink y predict the Google page break"
-  },
-  {
-   "at": "07:03",
    "text": "agent deployed: page-count / B - which line-box constructs make googleExtraTw over-count"
   },
   {
@@ -620,6 +616,10 @@
   {
    "at": "03:59",
    "text": "agent deployed: OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path /  - "
+  },
+  {
+   "at": "05:11",
+   "text": "attempt 101 on 00_page_count -> kept"
   }
  ],
  "plan": "",

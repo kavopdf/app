@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:55` agent deployed: 00_page_count / A - same-baseline fragment merge: the exact <w:p> open site, the guard, the tab-stop
 - `18:55` agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the 
 - `18:56` attempt 83 on 00_page_count -> lead (0/244 moved)
 - `20:05` attempt 84 on 00_page_count -> reverted (0/244 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `02:58` attempt 97 on 00_page_count -> lead
 - `03:53` agent deployed: page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list /  - 
 - `03:59` agent deployed: OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path /  - 
+- `05:11` attempt 101 on 00_page_count -> kept
 
 ## Where the rest of the state lives
 

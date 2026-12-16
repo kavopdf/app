@@ -25764,3 +25764,7 @@
 {"t": 1797464301.2320273, "ist": "05:08:21", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (6 in this pass)"}
 {"t": 1797464476.9131806, "ist": "05:11:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797464489.3743887, "ist": "05:11:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797464506.3197935, "ist": "05:11:46", "ev": "attempt", "d": "00_page_count -> kept"}
+{"t": 1797464506.345463, "ist": "05:11:46", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797464506.3702652, "ist": "05:11:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797464509.9448054, "ist": "05:11:49", "ev": "beat", "d": "classrow.py: refreshing the class file"}
