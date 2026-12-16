@@ -25567,3 +25567,7 @@
 {"t": 1797457657.1722376, "ist": "03:17:37", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797457657.1931868, "ist": "03:17:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797457661.84309, "ist": "03:17:41", "ev": "beat", "d": "relay: claimed the free slot, reading live numbers"}
+{"t": 1797457668.3475583, "ist": "03:17:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797457671.7219431, "ist": "03:17:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797457675.0291169, "ist": "03:17:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797457713.0538, "ist": "03:18:33", "ev": "beat", "d": "relay: engine built, converting 244-doc corpus"}
