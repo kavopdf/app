@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "23:44",
-        "claim": 1797443391.876409,
-        "result": "Both 11 Dec findings re-checked at HEAD. RUN-WINDOW-RESETS is fixed (claim() keeps the occupancy's first stamp, round.py:1049-1064); residual in report.py:564-567 reading the timeline in file order. FORTY-THREE-PERCENT-OF-CLAIMS-DIE is still present as behaviour: no atexit/signal/finally, release is only a separate command, so a killed run never frees the slot; 190 claims / 144 releases / 76 killed in HEAD's own timeline, 31% on 13-16 Dec. Three verified patches proposed (four silent slot clears at 2288/2329/2506/2559 emit no killed line; the never-pushed claim is not unwound before return 1 at 1243/1252; the kill line at 1354-1356 carries no attempt or silence count). Not applied this run.",
-        "role": "Explore",
-        "title": "Findings code audit"
-      },
-      {
-        "at": "23:44",
-        "claim": 1797443391.876409,
-        "result": "041122 + Fillable + Prakashan are 5 of the 9 Google refusals and the only multi-sheet ones, and no construct in the repo is aimed at them. Page boundary is not the defect: 8/8/9 breaks land exactly on the 9/9/10 source boundaries at 73-100% shingle overlap. The divergence is height, and the one renderer divergence measured to the twip is the cell box: a 1-twip box under exact is honoured by LibreOffice and charged 12.25 pt by Google, 11.8 pt per row. Arm 1: the writer already declares Google's own cell box on a single-line cell of a rewritten page (DocxWriter.java:9983-9996) and that form was Drive-measured at Fillable 12->11 and Prakashan 13->11, but the blocker is that ctx.autoPage is only true on a page the writer already re-lays, and 041122 page 7 carries 0 tw of w:before, so googleExtraTwSeen is 0 and the page is never rewritten. That gate, not the cell predicate, is the work. Recorded in FINDINGS/16DEC-THE-FIRST-MULTISHEET-PAGECOUNT-ARM-RANKED-16DEC-agent.md.",
-        "role": "Explore",
-        "title": "Multi-sheet refusal arm"
-      }
-    ],
-    "agents_for_claim": 1797443391.876409
+    "agents": [],
+    "agents_for_claim": 1797445791.622923
   },
   "fixer_engine_at_claim": "ac625193c",
   "fixer_last_beat": 1797444218.8079503,
-  "fixer_started": 0,
+  "fixer_started": 1797445791.622923,
   "history": [
     {
       "at": "2026-12-04 22:08",
