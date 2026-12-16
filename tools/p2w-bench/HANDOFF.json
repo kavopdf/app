@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "00:45",
-   "text": "agent landed: 00_page_count / A -> FINDINGS/THE-SIX-SINGLE-SHEET-OVERFLOWS-ARE-SIX-MECHANISMS-AND-THE-BEFORE-CLAMP-IS-PROVEN-ON-THREE-16DEC-relay.md"
-  },
-  {
    "at": "01:12",
    "text": "attempt 9 on page-count:300_prescription_rx -> lead"
   },
@@ -610,6 +606,10 @@
   {
    "at": "18:55",
    "text": "agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the "
+  },
+  {
+   "at": "18:56",
+   "text": "attempt 83 on 00_page_count -> lead (0/244 moved)"
   }
  ],
  "plan": "",

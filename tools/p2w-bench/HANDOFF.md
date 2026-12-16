@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `12:01` agent deployed: reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md /  - 
 - `12:01` agent deployed: newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md /  - 
 - `12:02` attempt 22 on page-count:300_prescription_rx -> reverted
 - `12:44` attempt 11 on page-count:price-list-right-aligned-amounts -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `18:40` attempt 82 on 00_page_count -> reverted (0/244 moved)
 - `18:55` agent deployed: 00_page_count / A - same-baseline fragment merge: the exact <w:p> open site, the guard, the tab-stop
 - `18:55` agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the 
+- `18:56` attempt 83 on 00_page_count -> lead (0/244 moved)
 
 ## Where the rest of the state lives
 
