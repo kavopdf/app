@@ -23880,3 +23880,12 @@
 {"t": 1797402669.5441134, "ist": "12:01:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797402673.119436, "ist": "12:01:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797402673.1494167, "ist": "12:01:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402721.3895197, "ist": "12:02:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 1 of 1 converted"}
+{"t": 1797402735.2826073, "ist": "12:02:15", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797402735.346106, "ist": "12:02:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402738.884411, "ist": "12:02:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402742.3510067, "ist": "12:02:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402749.9721365, "ist": "12:02:29", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797402750.0292299, "ist": "12:02:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402753.5574627, "ist": "12:02:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797402756.964351, "ist": "12:02:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
