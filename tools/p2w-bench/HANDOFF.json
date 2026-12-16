@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "04:42",
-   "text": "agent deployed: page-count / A - where Google's own export gains the height on 300_prescription_rx and script-dev"
-  },
-  {
-   "at": "04:42",
    "text": "agent deployed: page-count / A - same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr"
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "01:45",
    "text": "agent deployed: 463MMP6ZW49PJVCRPFZZM86NYX per-segment payment plan for the three multi-sheet refusals: 5 of 7 segments payable, pages 5 and 6 hold 13,195 tw of debt with no w:before at all (Explore, completed) /  - "
+  },
+  {
+   "at": "02:58",
+   "text": "attempt 96 on 00_page_count -> lead"
   }
  ],
  "plan": "",
