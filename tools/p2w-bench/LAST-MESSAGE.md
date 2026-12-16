@@ -1,4 +1,4 @@
-# P2W Fixer - 17 Dec 2026 · slot 03:17 → running IST · 40 min
+**17 Dec 2026 · slot 03:17 → running IST · 55 min**
 
 **STAGE A.** Both refusal counts that decide it, read off the tools that own them, on the engine in
 the tree (`cc26032089ec6e51`):
@@ -70,9 +70,12 @@ Landed and pushed (`51fa871a4` at the head):
 Reverted, not landed: the engine arm. After the revert the tree is byte-identical to the measured
 build on **244 of 244** documents and the store still reads 13 clean / 7 refused.
 
-## The attempt, and the row it was taken on
+## The attempts, and the row they were taken on
 
-One attempt, on `00_page_count` — the only kind Stage A allows.
+Three attempts, all on `00_page_count` — the only kind Stage A allows. Every one has a patch, a build,
+a Google render of its own bytes and a LibreOffice measurement of the same documents, and every one is
+`reverted`. The full table is `FINDINGS/17DEC-THREE-PAGE-COUNT-ARMS-MEASURED-BOTH-LEGS-AND-ALL-THREE-
+REFUTED-17DEC-relay.md`.
 
 **Attempt 98 — the non-Latin line box, scoped by the line's own script.** `googleLineExcessTw`
 charged a flat `GOOGLE_LINE_EM` 1.18 em on every flow line. That constant was measured on a Latin
@@ -93,10 +96,26 @@ path is byte-identical.
 `w:before` pool the five shave rewriters draw on, so the page is rewritten and its ink destroyed —
 one page count bought with 91.6 points of pixel debt on the same document.
 
+**Attempt 99 — `-Dp2w.lineRule=auto`.** An existing flag the repo's own 08 Dec note said takes 8 of 10
+refused documents from two pages to one; it had not been re-measured since the engine moved four times.
+181 of 244 changed. Google: `script-devanagari-heavy-08` **2 → 1 CLEARED** and `eq-matrix-05`
+**2 → 1 CLEARED**, `itr-slab`/`330_cad`/`Prakashan`/`041122` unchanged, `Fillable` **unmeasured** (the
+tool bridge dropped mid-leg — counted as unmeasured, never as clean). LibreOffice: 1.69 → **93.21** and
+23.87 → **32.62**. Two page counts for 91.5 points of ink on one document and 8.8 on the other.
+
+**Attempt 100 — `-Dp2w.autoSlackTw=4000 -Dp2w.autoSlackAll=1`.** The 14 Dec finding measured this
+probe's Google side and never its pixel leg. 54 of 244 changed, and only one of the seven is among
+them: `330_cad_drawing_sheet` **2 → 2, not cleared** — but its ink **improves**, share5 10.83 → 7.08.
+Not a regression, not a fix, and not an arm for the seven: the probe was for two documents that left
+the refusal list on 16 Dec.
+
 The class was already refuted twice (`09DEC-...-REFUTED-ON-LO`;
 `16DEC-THE-LINE-BOX-ARM-IS-REFUTED-AT-CORPUS-SCALE`, §6 "Do not re-open this arm"). **This run should
-have read that before spending 45 minutes on it.** It is recorded anyway: it is the first measurement
-of the price on a single document, and the script scope is new. The row is not closed.
+have read that before spending its first hour on it.** What the three together add: 98 and 99 reach
+the same document by two different routes and take it from share5 1.69 to ~93 both times. That is one
+mechanism observed twice, not two failed ideas — any arm that answers Google's extra line box by
+re-laying the page destroys the page. **The shape still untried is a charge that makes the page test
+read the truth without granting the rewrite permission that currently comes with it.**
 
 ## What remains
 
@@ -122,12 +141,12 @@ of the price on a single document, and the script scope is new. The row is not c
 
 | | |
 |:--|:--|
-| Slot window | 03:17 → running · 41 min |
+| Slot window | 03:17 → running · 55 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
+| Tool beats | 18 |
 | Longest silence | **13.6 min** — from 03:18:33, after `relay: engine built, converting 244-doc corpus` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **39 min of 41 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **48 min of 51 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -135,8 +154,8 @@ of the price on a single document, and the script scope is new. The row is not c
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###################` |
 
 The 13.6-minute silence is the Google leg: `gpage-all.leg` holds one tool call for ~4.5 minutes at a
 time and writes no beacon between documents, so a run doing the measurement Stage A needs looks idle

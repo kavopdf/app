@@ -25597,3 +25597,7 @@
 {"t": 1797460162.6130908, "ist": "03:59:22", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797460175.308767, "ist": "03:59:35", "ev": "beat", "d": "relay: attempt 99 - re-measuring -Dp2w.lineRule=auto on the tree engine"}
 {"t": 1797460720.316084, "ist": "04:08:40", "ev": "beat", "d": "relay: attempt 100 - autoSlackTw=4000 pixel cost, never measured"}
+{"t": 1797460971.8667166, "ist": "04:12:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797460977.3029294, "ist": "04:12:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797460988.9847548, "ist": "04:13:08", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797460994.4534967, "ist": "04:13:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
