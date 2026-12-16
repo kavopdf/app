@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 09:59 → running IST · 46 min**
+**16 Dec 2026 · slot 09:59 → running IST · 47 min**
 
 
 ## Clean count
@@ -45,42 +45,6 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> **Because the one live arm in the pipeline was aimed at a reader that does not exist, and I proved
-> it with three Drive renders instead of a fourth argument.**
->
-> Three runs — `eb0373a14`, `d80ac6306` and the 08:03 relay — have carried "put the source's own pitch
-> into `w:line`" as the next Stage-A fix. The rule was measured on the `.docx` leg (185 of 244 change)
-> and on two LibreOffice page counts, and never on Google, because the run that built it had no Drive
-> round trip. Its whole justification was one sentence in `DocxWriter.spacingTw`'s comment: *"Google
-> Docs reads `w:line` as twips whatever `w:lineRule` says."*
->
-> I applied the saved patch, built it, and put it in front of Google beside a HEAD control in the same
-> session. HEAD reproduced the store's 12 pages for `041122` and `Fillable_filled` exactly. The arm
-> gave **21 pages** with `w:lineRule="exact"` and **14** with `w:lineRule="auto"` — same twips, one
-> keyword apart, so the value is not what moved the page. A twips reading predicts fewer pages than
-> 12; a multiple reading predicts fewer too. Google's count went up, twice, on both documents. The
-> sentence is false and every arm built on it is dead on arrival.
->
-> **A second reason, visible without Google:** the `exact` form takes
-> `Account_Opening_Form_Fillable_filled` from 9 LibreOffice pages to **10**. That document is clean in
-> both renderers today. The previous run measured the `exact` form's LibreOffice counts on `041122` and
-> `Prakashan` — the document the form does nothing for — and not on the one it breaks.
->
-> **So nothing moved and that is the result.** 0 of 9 refusals cleared, 1 attempt recorded as
-> `reverted` (attempt 78 on `00_page_count`), 0 rows closed. The value is that three runs' worth of
-> carried thread is now closed by measurement, and the next run starts from A1 and A2 instead of from
-> a rule that cannot work. I also found and fixed a pipeline defect that cost this run its first claim:
-> `round.py --claim-fixer` pushes the claim through `git pull --rebase`, which refuses a dirty tree, and
-> `install-gate.sh` — the documented step before the claim — leaves `TIMELINE.jsonl` dirty. A cold pod
-> could therefore never take the slot, and the failure message reads exactly like a rival run holding
-> it, which is the one message a relay must not misread.
->
->
->
-> Accounts share 2% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -100,7 +64,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 46 min |
+| Slot window | 09:59 → running · 47 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 152 |
 | Longest silence | **7.8 min** — from 10:05:27, after `stage A: 9 google page-count refusals; reading autoSlack arm in engine` |
