@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 13:13 → running IST · 23 min**
+**16 Dec 2026 · slot 13:13 → running IST · 43 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (213 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (213 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.39%** — mean 6.71 → 13.92 |
@@ -73,6 +73,32 @@
 
 ### The run before this one said
 
+> The arm is the right mechanism and the wrong trigger.
+>
+> A `w:before` that crosses the bottom of the sheet is a gap Google discards - it breaks the page for
+> it and then drops the space-before at the top of the new sheet, so the gap buys a whole sheet and
+> draws nothing. Clamping that one integer moves no ink. That is proven on Drive, one integer per
+> document, and this run reproduced it: `300_prescription_rx` 1371 -> 0 gave one page where the control
+> gives two, and four further changed documents stayed at their source page count.
+>
+> But the engine can only FIND that gap through its own estimate of Google's excess, `googleExtraTwSeen`,
+> and on this corpus that estimate is large on 84 documents, 75 of which Google already renders at their
+> source page count. Measured with `-Dp2w.debugFlow=1` on the four documents the arm was aimed at: 300
+> `extra=2751`, price-list `extra=1077`, 330_cad `extra=766`, itr `extra=866` - and all four are refused,
+> so the estimate does not separate them from the 75 it is wrong about. The clamp then shortens pages
+> that were never broken, a downstream arm takes a different branch, and one more paragraph carrying a
+> `w:before` is emitted on six of them. The `w:before-any` ratchet may only fall - and `google_safe.py`
+> documents that construct as "not a defect on its own (Google honours it 1:1 except at a page top)" -
+> so a legitimate cascade and a spread look identical at that mark, and the gate refuses the commit.
+>
+> Only 3 of the 84 changed documents move a pixel level, and the ratchet justifies all three. So the ink
+> cost of the construct is genuinely near zero; what fails is the discriminator. The next run's two
+> measurements are named in FINDINGS/THE-CROSSING-GAP-CLAMP-CLEARS-ONE-GOOGLE-REFUSAL-AND-FIRES-ON-
+> EIGHTY-FOUR-DOCUMENTS-16DEC-relay.md section 6: the per-page `extra=` on the nine refused documents
+> against the 75 non-refused ones the arm also fires on, and which downstream arm emits the extra
+> `w:before`, so the ratchet can be answered with a number rather than a bypass.
+>
+>
 > Both arms were correct on Google and wrong on the pixel leg, and the reason is the same in both
 > cases: the engine can move a page's height, but it cannot tell a gap Google DISCARDS from a gap
 > Google DRAWS.
@@ -93,14 +119,16 @@
 > gap is free - and the one measurement that answers that question is the Google export itself. Every
 > arm that has cleared a refusal on Google has been the arm that clamped the gap crossing the sheet
 > bottom, and none of them could be scoped without a render.
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.3 h ago** |
+| Measured | **2.6 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -109,18 +137,21 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-08` | which path emits one extra w:before when a page is s | 13:57 | - | - |
+| `pageB-02` | does any model quantity separate the nine Google ref | 13:57 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 13:13 → running · 23 min |
+| Slot window | 13:13 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 34 |
-| Longest silence | **13.8 min** — from 13:14:48, after `relay: reading the w:before clamp arm the last run named (DocxWriter:2` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **17 min of 22 = 76%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 40 |
+| Longest silence | **20.8 min** — from 13:36:21, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **37 min of 43 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -128,9 +159,9 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
 | fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `#################` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

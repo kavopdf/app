@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| gategoogle-first-01 | gate | google-first | write the google-first gate spec and its falsification tests | 14:13 | spec with file:line sites and 29 test cases | running |  |
-| 00_pA-03 | 00_page_count | A | why the two Account Opening Forms render one page too many in LibreOff | 20:56 | 20:25 | running |  |
 | 00_pA-04 | 00_page_count | A | what is the last flow block on each surplus page of the six single-she | 00:45 | 02:00 | running |  |
 | 00_pB-03 | 00_page_count | B | forecast on all 244 which w:before gaps cross the sheet bottom and wha | 00:45 | 01:10 | running |  |
 | pageA-01 | page-count | A | per-element height model of all nine refused documents | 01:31 | 01:05 | landed |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | news-01 | newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md |  |  | 12:01 |  | running |  |
 | pageclamp-site-01 | page-count | clamp-site | where in the rewrite's own pass a clamp of the one w:before that cross | 12:50 | 13:33 | running |  |
 | pagelo-leg-01 | page-count | lo-leg | what the proven w:before clamp costs on the LibreOffice leg, measured  | 12:50 | 13:41 | running |  |
+| pageA-08 | page-count | A | which path emits one extra w:before when a page is shortened | 13:57 | 13:52 | running |  |
+| pageB-02 | page-count | B | does any model quantity separate the nine Google refusals from the res | 13:57 | 13:52 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:26` attempt 15 on page-count:300_prescription_rx -> reverted
-- `04:40` attempt 7 on page-count:330_cad_drawing_sheet -> reverted
 - `04:42` agent deployed: page-count / A - where Google's own export gains the height on 300_prescription_rx and script-dev
 - `04:42` agent deployed: page-count / A - same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr
 - `05:24` agent deployed: page-count / A - measure the 8 top-margin probe assets in release probe-top-16dec-relay through g
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:50` agent deployed: page-count / clamp-site - where in the rewrite's own pass a clamp of the one w:before that crosses the she
 - `12:50` agent deployed: page-count / lo-leg - what the proven w:before clamp costs on the LibreOffice leg, measured on the thr
 - `13:36` attempt 23 on page-count:300_prescription_rx -> reverted
+- `13:57` agent deployed: page-count / A - which path emits one extra w:before when a page is shortened
+- `13:57` agent deployed: page-count / B - does any model quantity separate the nine Google refusals from the rest
 
 ## Where the rest of the state lives
 

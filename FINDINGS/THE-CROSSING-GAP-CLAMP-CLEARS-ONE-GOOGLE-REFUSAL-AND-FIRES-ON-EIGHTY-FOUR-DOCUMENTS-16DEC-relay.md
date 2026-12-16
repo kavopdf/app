@@ -103,6 +103,35 @@ from a spread at that mark.
 * Release `p2w-crossgap-arm-16dec-relay` kept as evidence (5 arm documents). Nothing deleted.
 * Attempt 23 recorded on `page-count:300_prescription_rx`.
 
+## 5b. Two agents were deployed, and both answered
+
+**`FINDINGS/16DEC-THE-EXTRA-W-BEFORE-IS-FOOTPART-KEEPING-THE-FOOT-IN-THE-BODY-agent.md`** - the +1
+`w:before` on the six documents is `footPart()`, `DocxWriter.java:3160`: `if (before < (int) (0.04 *
+pageHeightTw)) return xml;`. The foot band is lifted into `word/footer1.xml` and leaves
+`word/document.xml` only while its gap clears 673 twips on an 842 pt sheet. Clamp that gap below the
+floor and the paragraph stays in the body - one more counted element, no other change. So the ratchet
+refusal is a **known cascade with a named site**, not a spread: it is answerable by excluding the foot
+band's own gap from the clamp, or by measuring with `-Dp2w.nofootpart=1` (which needs no build).
+
+**`FINDINGS/CROSSING-GAP-CLAMP-NO-MODEL-QUANTITY-SEPARATES-THE-NINE-16DEC.md`** - measured over the
+whole corpus on engine `19282927258e6ed6`, per-page numbers in
+`FINDINGS/crossing-gap-trigger-per-page.csv`: **no quantity in the engine's own model separates the
+nine refusals from the rest.** The refused range sits strictly INSIDE the clean range on every
+quantity - `extra` 766-7189 refused against 834-19957 clean; `extra/exact` 0.052-0.430 against
+0.051-1.411; judged overrun 0.025-1.413 against 0.015-1.305. At zero false positives, `extra`,
+`extra/exact`, the clamped gap and gap/budget catch **0 of 9**; the overrun and the debt catch 2 of 9;
+`(auto-budget)/budget` and the firing-page count catch 3 of 9 - and those three are the multi-page
+refusals this construct does not clear, while the one it does clear sits inside the clean range. Two
+of the nine are structurally out of reach (one abandoned by its own rewrite, one never rewritten).
+That agent also measured the trigger firing on 125 documents where this run's byte diff found 84
+changed; both are right about different things - the trigger fires, and 84 of those firings actually
+move a byte.
+
+**So the answer to "is the discriminator in the model" is no, and that is the run's most useful
+result.** What the class needs is not a threshold but a calibration: the per-construct error
+`r = Google's laid height - (exact + extra)`, measured separately for body flow, table cells and
+in-column layout tables.
+
 ## 6. What the next run should do
 
 1. **Do not rebuild the clamp's mechanism.** It clears a Google refusal with one integer and a
