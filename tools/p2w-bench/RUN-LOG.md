@@ -1,5 +1,3 @@
-| 13 Dec 21:20 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 13 Dec 21:20 | fixer | slot claimed - fixer running |
 | 13 Dec 22:16 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 22:59 | fixer | slot claimed - fixer running |
 | 14 Dec 00:08 | fixer | slot claimed - fixer running |
@@ -200,3 +198,4 @@
 | 17 Dec 01:09 | baseline | slot claimed - baseline running |
 | 17 Dec 01:20 | fixer | slot claimed - fixer running |
 | 17 Dec 01:47 | fixer | slot FORCED released - no reason given |
+| 17 Dec 02:48 | classifier | slot claimed - classifier running |
