@@ -168,3 +168,33 @@ Clamped those 17 extents (and their matching `a:ext`) to 1 EMU and rendered it:
 
 **Refuted.** The page-sized declaration is not what makes Google lay 12 sheets for 9. Recorded as
 attempt 6 on `page-count:041122-Account_Opening_Form`.
+
+## 10. The instrument document: what a reader charges a declared row
+
+To name the residual instead of guessing it, a synthetic three-table document was built and rendered
+through Google this run (`gpage-local-pitchprobe16dec.pdf`, one page). Each table has four rows, one
+short 7 pt line per cell, and nothing else.
+
+| table | declared `w:trHeight` | cell `w:before` | Google row pitch |
+|---|---:|---:|---:|
+| A | 312 tw = 15.6 pt | 0 | **19.44 pt** |
+| B | 400 tw = 20.0 pt | 0 | **20.25 pt** |
+| C | 312 tw = 15.6 pt | 200 tw = 10.0 pt | **29.44 pt** |
+
+What it establishes, read as differences rather than absolutes:
+
+* **A cell's `w:before` is charged 1:1.** C - A = 10.00 pt for a 200 tw declaration, exactly. That is
+  the assumption every `w:before` arm in this class rests on, and it holds.
+* **A row is laid at `max(declaration, content)`, plus a small reader constant.** B (declaration-bound)
+  sits 0.25 pt above its declaration; A (content-bound, because the probe's paragraph carries the
+  template's own `w:after`) sits 3.84 pt above its declaration. So the constant is **~0.25 pt a row**,
+  not 0.95, and the rest of the residual in §7 is *content the writer's model does not count* - in the
+  probe, the paragraph's space-after.
+
+So the target for a future arm is now a specific one: **the terms inside a cell that the writer
+charges as neither `w:before` nor `w:line`.** That is a smaller and better-defined question than
+"the reader adds something".
+
+The probe is not a substitute for the corpus: it is a synthetic document with the template's default
+paragraph style, and its absolutes are not the corpus's. The two differences above are what it was
+built to measure.
