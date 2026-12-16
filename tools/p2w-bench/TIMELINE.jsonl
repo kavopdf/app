@@ -23566,3 +23566,4 @@
 {"t": 1797397415.5808196, "ist": "10:33:35", "ev": "beat", "d": "p2w.py: scoring legal-pleading-us-01 (10 in this pass)"}
 {"t": 1797397421.1410291, "ist": "10:33:41", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (12 in this pass)"}
 {"t": 1797397484.0116208, "ist": "10:34:44", "ev": "beat", "d": "score-slice: scoring, 119 s in"}
+{"t": 1797397504.3955567, "ist": "10:35:04", "ev": "beat", "d": "score-slice: slice 1 starting, 12 to go"}
