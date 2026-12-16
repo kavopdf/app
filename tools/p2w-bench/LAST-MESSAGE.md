@@ -76,87 +76,6 @@
 > attack the reader's own term, and the cheapest measurement that would name it is a document with one
 > row and one line, where the reader's per-row charge can be read off a single render.
 
-### The run before this one said
-
-> The arm is the right mechanism and the wrong trigger.
->
-> A `w:before` that crosses the bottom of the sheet is a gap Google discards - it breaks the page for
-> it and then drops the space-before at the top of the new sheet, so the gap buys a whole sheet and
-> draws nothing. Clamping that one integer moves no ink. That is proven on Drive, one integer per
-> document, and this run reproduced it: `300_prescription_rx` 1371 -> 0 gave one page where the control
-> gives two, and four further changed documents stayed at their source page count.
->
-> But the engine can only FIND that gap through its own estimate of Google's excess, `googleExtraTwSeen`,
-> and on this corpus that estimate is large on 84 documents, 75 of which Google already renders at their
-> source page count. Measured with `-Dp2w.debugFlow=1` on the four documents the arm was aimed at: 300
-> `extra=2751`, price-list `extra=1077`, 330_cad `extra=766`, itr `extra=866` - and all four are refused,
-> so the estimate does not separate them from the 75 it is wrong about. The clamp then shortens pages
-> that were never broken, a downstream arm takes a different branch, and one more paragraph carrying a
-> `w:before` is emitted on six of them. The `w:before-any` ratchet may only fall - and `google_safe.py`
-> documents that construct as "not a defect on its own (Google honours it 1:1 except at a page top)" -
-> so a legitimate cascade and a spread look identical at that mark, and the gate refuses the commit.
->
-> Only 3 of the 84 changed documents move a pixel level, and the ratchet justifies all three. So the ink
-> cost of the construct is genuinely near zero; what fails is the discriminator. The next run's two
-> measurements are named in FINDINGS/THE-CROSSING-GAP-CLAMP-CLEARS-ONE-GOOGLE-REFUSAL-AND-FIRES-ON-
-> EIGHTY-FOUR-DOCUMENTS-16DEC-relay.md section 6: the per-page `extra=` on the nine refused documents
-> against the 75 non-refused ones the arm also fires on, and which downstream arm emits the extra
-> `w:before`, so the ratchet can be answered with a number rather than a bypass.
->
->
-> The arm is the right mechanism and the wrong trigger.
->
-> A `w:before` that crosses the bottom of the sheet is a gap Google discards - it breaks the page for
-> it and then drops the space-before at the top of the new sheet, so the gap buys a whole sheet and
-> draws nothing. Clamping that one integer moves no ink. That is proven on Drive, one integer per
-> document, and this run reproduced it: `300_prescription_rx` 1371 -> 0 gave one page where the control
-> gives two, and four further changed documents stayed at their source page count.
->
-> But the engine can only FIND that gap through its own estimate of Google's excess, `googleExtraTwSeen`,
-> and on this corpus that estimate is large on 84 documents, 75 of which Google already renders at their
-> source page count. Measured with `-Dp2w.debugFlow=1` on the four documents the arm was aimed at: 300
-> `extra=2751`, price-list `extra=1077`, 330_cad `extra=766`, itr `extra=866` - and all four are refused,
-> so the estimate does not separate them from the 75 it is wrong about. The clamp then shortens pages
-> that were never broken, a downstream arm takes a different branch, and one more paragraph carrying a
-> `w:before` is emitted on six of them. The `w:before-any` ratchet may only fall - and `google_safe.py`
-> documents that construct as "not a defect on its own (Google honours it 1:1 except at a page top)" -
-> so a legitimate cascade and a spread look identical at that mark, and the gate refuses the commit.
->
-> Only 3 of the 84 changed documents move a pixel level, and the ratchet justifies all three. So the ink
-> cost of the construct is genuinely near zero; what fails is the discriminator. The next run's two
-> measurements are named in FINDINGS/THE-CROSSING-GAP-CLAMP-CLEARS-ONE-GOOGLE-REFUSAL-AND-FIRES-ON-
-> EIGHTY-FOUR-DOCUMENTS-16DEC-relay.md section 6: the per-page `extra=` on the nine refused documents
-> against the 75 non-refused ones the arm also fires on, and which downstream arm emits the extra
-> `w:before`, so the ratchet can be answered with a number rather than a bypass.
->
->
-> Both arms were correct on Google and wrong on the pixel leg, and the reason is the same in both
-> cases: the engine can move a page's height, but it cannot tell a gap Google DISCARDS from a gap
-> Google DRAWS.
->
-> Half A (`!ctx.inColumn` at the two Google-excess charge sites) removes a height the renderer cannot
-> lay inside a fixed-height row. The arithmetic is right and the consequence is the opposite of the
-> intent: the excess is what makes the rewrite fire, so removing it stopped four column pages being
-> rewritten and Google refused them instead of rendering them (315, 63, legal-pleading-us-01,
-> newsletter-3col: 1->2, 1->2, 2->3, 1->2).
->
-> Half B pays the page's own judged overrun out of the gap above the last body line. On
-> price-list-right-aligned-amounts that gap IS the gap Google breaks for, so the payment is free and
-> the page comes back from 2 pages to 1. On 374_org_chart, 375_attendance_register, 342_packing_list
-> and 42_table_coloured_header it is a gap Google draws, so the payment moves ink: 5.47 -> 15.16,
-> 2.03 -> 2.40, 0.27 -> 0.58, 0.00 -> 0.41.
->
-> So the class is not short of a way to take height out of a page. It is short of a way to know WHICH
-> gap is free - and the one measurement that answers that question is the Google export itself. Every
-> arm that has cleared a refusal on Google has been the arm that clamped the gap crossing the sheet
-> bottom, and none of them could be scoped without a render.
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -261,8 +180,13 @@ quarter of the corpus would be rewritten on a measurement that does not cover it
     landed   two refutations recorded in ATTEMPTS.json, with the numbers
     NOT landed  the row-fit as an engine or pipeline change - reason above
 
-Engine bytes unchanged: `gverify` still reads 244 of 244 measured on the engine in the tree
-(`19282927258e6ed6`), so every count above is current.
+Engine bytes unchanged. `gverify.py --report` now prints the two facts separately, because this
+run found it was printing one label over both: **244 of 244 rows are current against the engine in
+the tree (`19282927258e6ed6`)**, and **8 of those 244 carry that engine's own stamp** - the other
+236 are current because their `word/document.xml` is the hash this build emits. `report.py`'s
+self-check had been reading the same store as "2 engines: 7cef7b3b4a2da27c=236,
+19282927258e6ed6=8", so the two tools disagreed in public and only one of them was saying what it
+meant. Fixed in this run.
 
 ## Rows closed, attempts made
 

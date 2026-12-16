@@ -1128,8 +1128,45 @@ def report():
                 pass
     except Exception:
         pass
-    print("  on the engine in the tree (%s): google %d of %d, libreoffice %d of %d"
+    # A ROW CAN BE CURRENT WITHOUT CARRYING THE ENGINE IN THE TREE, AND THIS LINE CALLED BOTH
+    # "ON THE ENGINE IN THE TREE".
+    #
+    # `_record_current` accepts a record two ways: its engine stamp is the tree's, OR the
+    # `word/document.xml` hash it carries is the hash this build emits. The second way is the
+    # currency rule landed 16 Dec and it is right - a document whose bytes did not move cannot have
+    # a different verdict - but the two are DIFFERENT FACTS and this line printed one label over
+    # both. Measured 16 Dec 14:20: this line read "on the engine in the tree (19282927258e6ed6):
+    # google 244 of 244" while `report.py`'s own self-check read the same store as "2 engines:
+    # 7cef7b3b4a2da27c=236, 19282927258e6ed6=8". Both numbers were true; the label was not, and a
+    # reader taking it as "every row was measured on this code" would be reading a claim nobody
+    # measured. Print the two counts, so the claim matches the count.
+    _g_stamp = 0
+    for _n in done:
+        try:
+            if _same_engine(json.load(open(os.path.join(RES, _n + ".json"),
+                                           encoding="utf-8")).get("engine"), _fp):
+                _g_stamp += 1
+        except Exception:
+            pass
+    _lo_stamp = 0
+    try:
+        for _f in os.listdir(_lo_dir):
+            if not _f.endswith(".json"):
+                continue
+            try:
+                if _same_engine(json.load(open(os.path.join(_lo_dir, _f),
+                                               encoding="utf-8")).get("engine"), _fp):
+                    _lo_stamp += 1
+            except Exception:
+                pass
+    except Exception:
+        pass
+    print("  current against the engine in the tree (%s): google %d of %d, libreoffice %d of %d"
           % (_fp[:16], _g_on, len(done), _lo_on, _lo_all))
+    print("    of those, carrying the engine stamp itself: google %d of %d, libreoffice %d of %d"
+          " (the rest are current because their word/document.xml is the hash this build emits -"
+          " the same document, not the same code)"
+          % (_g_stamp, len(done), _lo_stamp, _lo_all))
     if _g_on != len(done) or _lo_on != _lo_all:
         print("    the two halves are NOT on one engine - a pass-rate that compares them is a"
               " comparison across engines, and the table cannot say which code produced which row")
