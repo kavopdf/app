@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 15:57 |
-| ended | still running |
-| how it ended | - |
+| ended | 16:23 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageA-01 | page-count | A | per-element height model of all nine refused documents | 01:31 | 01:05 | landed |  |
-| pageB-01 | page-count | B | face table and gate-lift history across FINDINGS | 01:31 | 01:12 | landed |  |
 | pageA-02 | page-count:300_prescription_rx | A | audit the engine's page budget against w:pgMar - refuted at 0 tw of ma | 02:27 | 02:00 | running |  |
 | pageB-03 | page-count:300_prescription_rx | B | reconcile the shave-vs-drift contradiction and find the missing share5 | 02:27 | 02:01 | running |  |
 | pageGoogle-only growth audit-01 | page-count | Google-only growth audit | per-element growth of the nine Google-only refusals, LibreOffice as co | 03:43 | 03:02 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | pageB-02 | page-count | B | does any model quantity separate the nine Google refusals from the res | 13:57 | 13:52 | running |  |
 | pageB-05 | page-count | B | render the nine Google-refused documents through Drive and report what | 15:22 | 15:00 | running |  |
 | pageB-06 | page-count | B | the delegated Drive loop is blocked: a sub-agent cannot call the platf | 15:22 | 15:01 | running |  |
+| 00_pA-01 | 00_page_count | A | read DocxWriter page-height, margins, line-height and the cell box; pr | 16:22 | 16:08 | running |  |
+| 00_pA-02 | 00_page_count | A | audited the nine refusals element by element against Google's extra_pa | 16:22 | 16:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:03` agent landed: page-count / B -> (no file)
-- `07:52` attempt 9 on page-count:price-list-right-aligned-amounts -> reverted (1/1 moved)
 - `07:53` agent deployed: pageA-07 /  - 
 - `07:54` agent deployed: pageB-04 /  - 
 - `08:58` agent deployed: Untried page-count arms vs the nine refusals /  - 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `15:22` agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload
 - `16:19` attempt 7 on page-count:itr-computation-with-slab-table -> reverted
 - `16:20` attempt 8 on page-count:itr-computation-with-slab-table -> reverted
+- `16:22` agent deployed: 00_page_count / A - read DocxWriter page-height, margins, line-height and the cell box; proposed a b
+- `16:22` agent deployed: 00_page_count / A - audited the nine refusals element by element against Google's extra_pages census
 
 ## Where the rest of the state lives
 

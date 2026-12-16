@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "00_pA-01",
+  "00_pA-02"
+ ],
  "attempts": 2,
  "class": "page-count:itr-computation-with-slab-table",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "16:23",
+ "ended_ts": 1797418389.0653672,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
