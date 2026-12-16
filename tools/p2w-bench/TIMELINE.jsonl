@@ -23442,3 +23442,4 @@
 {"t": 1797395383.9305658, "ist": "09:59:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797395390.8940942, "ist": "09:59:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797395727.9101167, "ist": "10:05:27", "ev": "beat", "d": "stage A: 9 google page-count refusals; reading autoSlack arm in engine"}
+{"t": 1797396195.9761066, "ist": "10:13:15", "ev": "beat", "d": "proved docxml currency rule: old gate discards 244/244 verdicts for unchanged bytes; new keeps 244"}
