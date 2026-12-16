@@ -373,10 +373,6 @@
  "notes": [
   {
    "at": "00:43",
-   "text": "attempt 6 on page-count:price-list-right-aligned-amounts -> lead"
-  },
-  {
-   "at": "00:43",
    "text": "attempt 7 on page-count:script-devanagari-heavy-08 -> lead"
   },
   {
@@ -610,6 +606,10 @@
   {
    "at": "17:24",
    "text": "agent deployed: Explore / payer-selection signal: what separates the page Google breaks from the page it lays right - FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md - the payer mus"
+  },
+  {
+   "at": "18:40",
+   "text": "attempt 81 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
