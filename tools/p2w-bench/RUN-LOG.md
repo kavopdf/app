@@ -1,6 +1,3 @@
-| 12 Dec 17:25 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
-| 12 Dec 17:30 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> lead (0/? moved) |
-| 12 Dec 19:19 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 12 Dec 19:19 | fixer | slot claimed - fixer running |
 | 12 Dec 19:36 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/1 moved) |
 | 12 Dec 17:56 | fixer | slot claimed - fixer running |
@@ -199,3 +196,5 @@
 | 16 Dec 04:58 | fixer | slot claimed - fixer running |
 | 16 Dec 06:02 | fixer | slot claimed - fixer running |
 | 16 Dec 07:04 | fixer | slot FORCED released - no reason given |
+| 16 Dec 07:15 | fixer | slot claimed - fixer running |
+| 16 Dec 07:52 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (1/1 moved) |

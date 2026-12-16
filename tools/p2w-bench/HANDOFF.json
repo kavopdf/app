@@ -377,10 +377,6 @@
  "notes": [
   {
    "at": "03:42",
-   "text": "agent deployed: page-count:newspaper-2col-fullwidth-headline / bandcharge - where the cell's first w:before is computed and what a general suppression would"
-  },
-  {
-   "at": "03:42",
    "text": "agent deployed: page-count / surplus - what the surplus sheet carries for every refused document"
   },
   {
@@ -614,6 +610,10 @@
   {
    "at": "07:03",
    "text": "agent landed: page-count / B -> (no file)"
+  },
+  {
+   "at": "07:52",
+   "text": "attempt 9 on page-count:price-list-right-aligned-amounts -> reverted (1/1 moved)"
   }
  ],
  "plan": "",

@@ -1410,3 +1410,4 @@
 {"_list": "agents", "_entry": {"id": "measA-01", "class": "measure", "angle": "A", "question": "the 15 Google page-count refusals: engine's judged height vs Google's measured last-ink y, per document, with the construct and a verified file:line", "expected": "06:20", "deployed": "06:52", "status": "running", "finding": "", "deployed_at": "2026-12-15T06:52"}}
 {"_list": "notes", "_entry": {"at": "01:44", "text": "agent deployed: page-count-attempt-history / A - which arms are proven inert on the 15 Google page-count refusals and which remai"}}
 {"_list": "notes", "_entry": {"at": "01:47", "text": "agent deployed: next-page-count-arms / A - ranked arms on the 15 Google refusals + the pixel leg is now the wall"}}
+{"_list": "notes", "_entry": {"at": "03:42", "text": "agent deployed: page-count:newspaper-2col-fullwidth-headline / bandcharge - where the cell's first w:before is computed and what a general suppression would"}}

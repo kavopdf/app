@@ -6,20 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 14 Dec 08:18 | fixer | build-engine | engine built in 7s |
-| 14 Dec 08:18 | fixer | build-engine | started |
-| 14 Dec 08:19 | fixer | build-engine | engine built in 7s |
-| 14 Dec 08:27 | fixer | build-engine | started |
-| 14 Dec 08:27 | fixer | build-engine | engine unchanged, compile skipped |
-| 14 Dec 08:28 | fixer | build-engine | started |
-| 14 Dec 08:28 | fixer | build-engine | engine built in 7s |
-| 14 Dec 08:29 | fixer | build-engine | started |
-| 14 Dec 08:29 | fixer | build-engine | engine built in 7s |
-| 14 Dec 08:34 | fixer | build-engine | started |
-| 14 Dec 08:34 | fixer | build-engine | started |
-| 14 Dec 08:34 | fixer | build-engine | engine built in 7s |
-| 14 Dec 08:34 | fixer | build-engine | started |
-| 14 Dec 08:34 | fixer | build-engine | engine built in 7s |
 | 14 Dec 09:36 | fixer | build-engine | started |
 | 14 Dec 09:36 | fixer | build-engine | engine built in 7s |
 | 14 Dec 09:45 | fixer | attempt | 00_page_count -> kept (1/244 moved) |
@@ -406,3 +392,17 @@
 | 16 Dec 06:58 | fixer | build-engine | engine built in 7s |
 | 16 Dec 07:00 | fixer | build-engine | started |
 | 16 Dec 07:00 | fixer | build-engine | engine unchanged, compile skipped |
+| 16 Dec 07:15 | fixer | claim | fixer claimed the slot |
+| 16 Dec 07:35 | fixer | build-engine | started |
+| 16 Dec 07:35 | fixer | build-engine | engine built in 7s |
+| 16 Dec 07:45 | fixer | build-engine | started |
+| 16 Dec 07:45 | fixer | build-engine | engine built in 7s |
+| 16 Dec 07:46 | fixer | build-engine | started |
+| 16 Dec 07:46 | fixer | build-engine | engine built in 8s |
+| 16 Dec 07:47 | fixer | build-engine | started |
+| 16 Dec 07:47 | fixer | build-engine | engine built in 7s |
+| 16 Dec 07:48 | fixer | build-engine | started |
+| 16 Dec 07:49 | fixer | build-engine | engine built in 7s |
+| 16 Dec 07:50 | fixer | build-engine | started |
+| 16 Dec 07:50 | fixer | build-engine | engine built in 7s |
+| 16 Dec 07:52 | fixer | attempt | page-count:price-list-right-aligned-amounts -> reverted (1/1 moved) |

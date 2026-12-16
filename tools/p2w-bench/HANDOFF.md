@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 06:02 |
-| ended | 07:04 |
-| how it ended | forced |
+| started | 07:15 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:13` attempt 6 on page-count:330_cad_drawing_sheet -> lead
 - `01:13` attempt 7 on page-count:eq-matrix-05 -> lead
 - `01:27` attempt 6 on page-count:itr-computation-with-slab-table -> lead
 - `01:29` attempt 7 on page-count:price-list-right-aligned-amounts -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:03` agent deployed: page-count / B - which line-box constructs make googleExtraTw over-count
 - `07:03` agent landed: page-count / A -> (no file)
 - `07:03` agent landed: page-count / B -> (no file)
+- `07:52` attempt 9 on page-count:price-list-right-aligned-amounts -> reverted (1/1 moved)
 
 ## Where the rest of the state lives
 

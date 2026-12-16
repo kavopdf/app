@@ -1,0 +1,106 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 245986b5a..fa7fe4207 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -279,6 +279,33 @@ public final class DocxWriter {
+         return docSourcePages == 1;
+     }
+     private static boolean autoFlowLines() { return LINE_MODE != 0 && autoScopeOk(); }
++
++    /**
++     * Whether a paragraph written INSIDE a layout-table cell is charged its Google line excess.
++     *
++     * <p>ON BY DEFAULT, so every arm built before 16 Dec is byte-identical when this is left alone.
++     * `-Dp2w.colCharge=0` turns the charge off inside a column cell, which is arm 5 of
++     * FINDINGS/THE-IN-COLUMN-CHARGE-IS-THE-OVERCOUNT-16DEC-agent.md: a columns page is written as a
++     * fixed-geometry layout table whose rows are `w:trHeight w:hRule="atLeast"`, and the file's own
++     * comment at :1831-1839 forbids that charge entering the page-break test because "a charge that
++     * entered the page-break test would rewrite pages that fit today". Measured 16 Dec on engine
++     * df613ed43f1a90a6: 239 unchanged, 5 changed, every one a column document.
++     */
++    private static boolean colCharge() {
++        return !"0".equals(System.getProperty("p2w.colCharge", "1"));
++    }
++
++    /**
++     * The ceiling, in twips, on a judged-overrun shave. 0 (the default) turns the arm off entirely.
++     *
++     * <p>`-Dp2w.judgedShaveMax=N` makes a page whose judged height overruns the sheet by at most N
++     * twips pay that overrun out of its last body gap. See the block at the call site for why a
++     * ceiling exists at all.
++     */
++    private static int judgedShaveMaxTw() {
++        String v = System.getProperty("p2w.judgedShaveMax", "0");
++        try { return Integer.parseInt(v.trim()); } catch (RuntimeException e) { return 0; }
++    }
+     private static boolean autoCellBoxes() { return LINE_MODE == 2 && autoScopeOk(); }
+ 
+     /** One paragraph's {@code w:spacing}, in the construct the mode selects. */
+@@ -2722,6 +2749,47 @@ public final class DocxWriter {
+                 }
+             }
+ 
++            // THE JUDGED OVERRUN, PAID OUT OF THE LAST BODY GAP - SCOPED BY ITS OWN SIZE.
++            //
++            // The block above pays a page that FITS our model down to the GOOGLE_UNDERCOUNT_TW
++            // boundary (1531), so it never fires on a page the model already calls over the sheet:
++            // judgedSlackTw is negative there. This one fires exactly on those pages and pays the
++            // overrun the model reports - `(writtenTw + googleExtraTwSeen) - pageBudgetTw` - out of
++            // the last body gap, which is the gap the arms table records as pixel-safe (identical
++            // to three significant figures at 1531 and at 4000 tw).
++            //
++            // Measured 16 Dec through real Drive renders, one release per arm: this payment through
++            // shaveGapThatCanPay cleared price-list-right-aligned-amounts 2 -> 1 and
++            // 300_prescription_rx 2 -> 1 and changed 47 of 244 documents, so it could not land.
++            // Through shaveLastBodyGap it changes 7 of 244 and still clears price-list 2 -> 1.
++            //
++            // WHY A CEILING, AND WHY IT IS THE WHOLE POINT OF THIS ARM. `exact + extra` is not
++            // Google's laid height in general - measured 16 Dec: 305_vaccination_certificate
++            // 17474 judged against a 16836 sheet is ONE page in Google, 361_product_catalogue_grid
++            // 21650 is ONE page, 62_two_col_newsletter_pull_quote 23196 is ONE page. The excess is
++            // accumulated per line and it over-charges exactly the constructs Google does not
++            // re-lay, and it does so in proportion to how many lines of them the page carries. So
++            // the model's overrun is a measurement on a page that overruns by a little and a
++            // description of a construct on a page that overruns by a lot. The ceiling is where
++            // that changes. It is a property, not a document list: no document is named here and
++            // none can be, and the number is set by the dose sweep recorded in the finding.
++            //
++            // NO BOOKKEEPING. The relay's construct is a pure byte rewrite of one integer; the
++            // `writtenTw -= gaveTw` and `ctx.flowTw -= gaveTw` forms re-lay the rest of the page and
++            // were measured 16 Dec to hand 11_stamp_with_signature_image an extra paragraph and
++            // 62_two_col_newsletter_pull_quote another.
++            int judgedShaveMax = judgedShaveMaxTw();
++            if (judgedShaveMax > 0 && !autoFlowLines() && !ctx.autoPage
++                    && googleExtraTwSeen > 0) {
++                int judgedOverTw = (writtenTw + googleExtraTwSeen) - pageBudgetTw;
++                if (judgedOverTw > 0 && judgedOverTw <= judgedShaveMax) {
++                    int gaveTw = shaveLastBodyGap(pg, judgedOverTw);
++                    if (gaveTw > 0 && System.getProperty("p2w.debugFlow") != null) {
++                        System.err.println("JUDGEDSH over=" + judgedOverTw + " gave=" + gaveTw);
++                    }
++                }
++            }
++
+             // A PAGE THAT FITS OUR MODEL AND NOT GOOGLE'S PAYS ITS GOOGLE EXCESS OUT OF ITS OWN
+             // GAPS, EVENLY, WHEN THE GAPS CAN COVER IT.
+             //
+@@ -5884,7 +5952,8 @@ public final class DocxWriter {
+             tabs.append("<w:tab w:val=\"left\" w:pos=\"").append(posTw).append("\"/>");
+         }
+ 
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size);
++        if (!ctx.autoPage && (!ctx.inColumn || colCharge()))
++            ctx.googleExtraTw += googleLineExcessTw(size);
+         sb.append("<w:p><w:pPr>")
+                 // w:tabs comes first, before w:snapToGrid. CT_PPr defines a sequence and tabs
+                 // precedes snapToGrid in it; written last - which it was - every one of these
+@@ -6848,7 +6917,8 @@ public final class DocxWriter {
+             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+         }
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
++        if (!ctx.autoPage && (!ctx.inColumn || colCharge()))
++            ctx.googleExtraTw += googleLineExcessTw(b.size);
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                 .append("<w:ind w:left=\"").append(pIndentTw)

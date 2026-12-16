@@ -2123,7 +2123,7 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 15,
+  "attempts": 18,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -2319,10 +2319,25 @@
     "outcome": "reverted",
     "reason": "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byt",
     "total": null
+   },
+   {
+    "at": "2026-12-16 05:14",
+    "outcome": "reverted",
+    "reason": "Google-debt gap clamp (fitPage googleGapClamp): room = budget - flow - live googleExtraTw, applied only when the gap crosses the sheet in Google's model. Built, 244 converted on engine 11b3815140a8515"
+   },
+   {
+    "at": "2026-12-16 05:25",
+    "outcome": "reverted",
+    "reason": "SECOND ANGLE (row held open for the page-count class): TOP-MARGIN BISECTION of the 8 assets already in release probe-top-16dec-relay, measured through gpage.py this run (Drive, unique name per arm, Dr"
+   },
+   {
+    "at": "2026-12-16 05:25",
+    "outcome": "reverted",
+    "reason": "THIRD ANGLE (same row): ADVERSARIAL RE-MEASUREMENT of the reverted googleGapClamp arm by a second agent in its own copy - engine rebuilt, all 244 converted, CLAMPFIRE census taken: 648 clamp fires, ev"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-15T22:56Z",
+  "last_attempt": "2026-12-15T23:55Z",
   "last_engine": "88337c44c",
   "outcomes": [
    "reverted",
@@ -2437,7 +2452,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 6,
+  "attempts": 7,
   "first_seen": null,
   "history": [
    {
@@ -2504,6 +2519,18 @@
     "outcome": "lead",
     "reason": "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-c",
     "total": null
+   },
+   {
+    "at": "2026-12-16 04:40",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "line-raise rule (w:line -> 1.15*sz, w:before cut by the same) applied to 276 paragraphs over 10 documents: LibreOffice-neutral on 4 of 10, moves 6 of 10 (eq-matrix 207.60 pt, script-dev 9.60, itr 4.70",
+    "total": null
    }
   ],
   "last": null,
@@ -2517,15 +2544,17 @@
    "reverted",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
-  "reason": "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-correction arm (loAutoDeficitTw, gated on floored<120 AND a measured face) cannot fire on it. DejaVuSans is absent from the 6-face table.",
+  "reason": "line-raise rule (w:line -> 1.15*sz, w:before cut by the same) applied to 276 paragraphs over 10 documents: LibreOffice-neutral on 4 of 10, moves 6 of 10 (eq-matrix 207.60 pt, script-dev 9.60, itr 4.70, admit-card 2.20, 330 2.20) and takes 300_prescription_rx 1 -> 2 LO pages. REFUTED - one EM constant cannot express a face whose natural is 1.117-1.555 em. FINDINGS/THE-LINE-RAISE-RULE-IS-REFUTED-BECAUSE-ONE-EM-CONSTANT-CANNOT-EXPRESS-A-FACE-16DEC-fixer.md",
   "reasons": [
    "401 arm 3: engine change mergeTrailingAnchorParagraph (a trailing text-less page-relative-anchor paragraph merged into the paragraph above) built and rendered through gpage.py: 401_trifold_brochure STILL 2 Google pages, so the paragraph line box is not the cause. Bisected the 26 anchors too: dropping 0-6 gives 1 page; 0-2, 3-4, 5-6, 5 alone, 6 alone each stay at 2 - no subset smaller than 7 clears it, so it is the cluster's aggregate, not one shape. The engine change was reverted; tree is HEAD.",
    "anchor-line term: ANCHORLINE on this page is 248-307 tw against a 766 tw Google excess; not enough, bytes unchanged. Separately: foot-part transform traced and declines here at guard 5 (bottomTw 5238 < 0.90*11906=10715).",
    "-Dp2w.fitreserve=300 (the fit reserve the engine squeezes against, default 96 tw), built and measured in Google on the 4 of 13 refusals whose bytes it changes: 041122 12->12, Fillable 12->12, 300 2->2, 330 2->2. Zero cleared, so not a lead. It was never rendered in Google before: the 14 Dec run measured it only on the 5 LO refusals, where it moved 5 of 5 bytes and no page count.",
    "15 Dec relay STAGE A: measured Google's exact-line charge on this document's own table spacer - w:before is 1:1 (removing 2015 tw moved Google 100.75 pt) and a tall w:line is charged 2.29x (865 tw asked, 96.25 pt laid, LO lays 43.25). The spacer split (70% before / 30% line) therefore over-draws Google by 1.29x the line part and the title block falls 69.9 pt lower than LO's. Built spendTw=wantTw: Google gap 224.3 -> 171.2 pt (-53.1), LO byte-identical, Google-neutral on 360_restaurant_menu/68_journal_wide/374_org_chart/403_crossword (same passed/total, same failing checks, same page count). Still 2 pages - about 22 pt short: the 8 title-block rows are 14.6 pt in LO and 18.4 pt in Google, a second divergence of the same 2.1-2.3x law applied to the cell box. Reverted because the gate refuses an engine change whose LO table is unmeasured and gate.py --budget 275 is killed at 290 s. See FINDINGS/PAGE-COUNT-GOOGLE-CHARGES-A-FIXED-LINE-2-29X-NOT-21-6-PERCENT-15DEC-relay.md",
-   "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-correction arm (loAutoDeficitTw, gated on floored<120 AND a measured face) cannot fire on it. DejaVuSans is absent from the 6-face table."
+   "Not attempted on the renderer this run. Measured on the bytes instead: every one of the 9 refused documents uses a face that loFaceEm() does not carry (330 = DejaVuSans), so the engine's only height-correction arm (loAutoDeficitTw, gated on floored<120 AND a measured face) cannot fire on it. DejaVuSans is absent from the 6-face table.",
+   "line-raise rule (w:line -> 1.15*sz, w:before cut by the same) applied to 276 paragraphs over 10 documents: LibreOffice-neutral on 4 of 10, moves 6 of 10 (eq-matrix 207.60 pt, script-dev 9.60, itr 4.70, admit-card 2.20, 330 2.20) and takes 300_prescription_rx 1 -> 2 LO pages. REFUTED - one EM constant cannot express a face whose natural is 1.117-1.555 em. FINDINGS/THE-LINE-RAISE-RULE-IS-REFUTED-BECAUSE-ONE-EM-CONSTANT-CANNOT-EXPRESS-A-FACE-16DEC-fixer.md"
   ],
   "requeues": 0,
   "skipped_at": "15 Dec 15:33",
@@ -2618,6 +2647,18 @@
   "last_attempt": "2026-12-11T21:54Z",
   "state": "skipped",
   "why": "reached 5 attempts without closing"
+ },
+ "page-count:361_product_catalogue_grid": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-16 07:02",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-16T01:32Z",
+  "state": "open"
  },
  "page-count:363_warranty_card": {
   "attempts": 5,
@@ -3671,7 +3712,7 @@
   "status": "OPEN"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3735,6 +3776,18 @@
     "outcome": "lead",
     "reason": "The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754",
     "total": null
+   },
+   {
+    "at": "2026-12-16 04:38",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "bisection through Google Drive: the spill is one trailing note placed by w:spacing w:before=1898; raising the whole body 200 tw (10 pt) takes it 2 pages -> 1, 0 tw reproduces the store's 2. itr needs ",
+    "total": null
    }
   ],
   "last": null,
@@ -3747,14 +3800,16 @@
    "reverted",
    "lead",
    "lead",
+   "lead",
    "lead"
   ],
-  "reason": "The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754->6964) and rendered by Google -> 2 PAGES with the signature at 739.4 (predicted 739.4). The measured drift is 1580 tw, so the arm pays half the debt and clears nothing - a displacement with no gain. The third term (per-row cell content height vs trHeight) returns 0 tw on this page while Google visibly grows the table by 11.6 and 19.9 pt. The only measured payer is the largest gap at the drift, and the drift must be measured per document.",
+  "reason": "bisection through Google Drive: the spill is one trailing note placed by w:spacing w:before=1898; raising the whole body 200 tw (10 pt) takes it 2 pages -> 1, 0 tw reproduces the store's 2. itr needs more than the 380 tw its top margin allows. No engine change: the mechanism is measured, the arm spec is committed (THE-ABSOLUTE-GAP-SHAVE-ARM-SPEC-16DEC-relay.md) and it predicts the single-reserve form is inert (needed 1666/1944-2537/4566 tw against an engine undercount of 1531).",
   "reasons": [
    "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
    "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
    "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358.",
-   "The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754->6964) and rendered by Google -> 2 PAGES with the signature at 739.4 (predicted 739.4). The measured drift is 1580 tw, so the arm pays half the debt and clears nothing - a displacement with no gain. The third term (per-row cell content height vs trHeight) returns 0 tw on this page while Google visibly grows the table by 11.6 and 19.9 pt. The only measured payer is the largest gap at the drift, and the drift must be measured per document."
+   "The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754->6964) and rendered by Google -> 2 PAGES with the signature at 739.4 (predicted 739.4). The measured drift is 1580 tw, so the arm pays half the debt and clears nothing - a displacement with no gain. The third term (per-row cell content height vs trHeight) returns 0 tw on this page while Google visibly grows the table by 11.6 and 19.9 pt. The only measured payer is the largest gap at the drift, and the drift must be measured per document.",
+   "bisection through Google Drive: the spill is one trailing note placed by w:spacing w:before=1898; raising the whole body 200 tw (10 pt) takes it 2 pages -> 1, 0 tw reproduces the store's 2. itr needs more than the 380 tw its top margin allows. No engine change: the mechanism is measured, the arm spec is committed (THE-ABSOLUTE-GAP-SHAVE-ARM-SPEC-16DEC-relay.md) and it predicts the single-reserve form is inert (needed 1666/1944-2537/4566 tw against an engine undercount of 1531)."
   ],
   "skipped_at": "14 Dec 19:42",
   "state": "skipped",
