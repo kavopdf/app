@@ -656,6 +656,23 @@ def add(args):
                 print("note: %r is SKIPPED by its attempt count, but %s are still refused and"
                       " HARD RULE 0 orders page-count rows - admitted (OWNERSHIP.md 4.1)."
                       % (name, _refusal_text()))
+            if _mandatory_pc and name not in _allowed:
+                # THE EXEMPTION ABOVE LIFTED ONE GATE AND NOT THE SECOND, SO THE ROW STILL COULD NOT
+                # BE RECORDED. `_allowed` is built from the queue's DOCUMENT names plus the class
+                # each document maps to - and that mapping skips any class whose attempts are spent,
+                # which is `00_page_count`. So a run that obeyed HARD RULE 0 got the note above and
+                # then "refused: PENDING FIRST ... not one of them" on the next line.
+                #
+                # Measured 16 Dec, relay slot: 9 Google refusals and 0 LibreOffice refusals standing,
+                # the arm built and measured through Google on all nine, and `attempt.py --class
+                # 00_page_count` answered "refused: PENDING FIRST - 57 row(s) in the queue and
+                # '00_page_count' is not one of them". BLOCKERS.md has the same defect for 15 Dec.
+                #
+                # The admission is exactly as narrow as the one above: the page-count class NAME
+                # only, only while a refusal stands. It admits no document into anything - the ledger
+                # is where a line about work already done is written - and it does nothing at all
+                # once both refusal counts read zero.
+                _allowed.add(name)
             if name not in _allowed:
                 print("refused: PENDING FIRST - %d row(s) in the queue and %r is not one of them." % (_n, name))
                 print("         The queue decides the order; take its first row. An attempt recorded")

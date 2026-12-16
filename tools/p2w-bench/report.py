@@ -508,11 +508,52 @@ def self_check():
                     _at = str(_d.get("at") or "")
                     if _at and (_old is None or _at < _old):
                         _old = _at
-            if len(_c) > 1:
-                _top = sorted(_c.items(), key=lambda x: -x[1])[:3]
+            # A ROW WHOSE .docx IS THE ONE THE TREE EMITS IS NOT A ROW FROM ANOTHER BUILD.
+            #
+            # This counted distinct `engine` stamps and called any two a sum across builds. Measured
+            # 16 Dec, relay slot: both stores hold 236 rows stamped 7cef7b3b4a2da27c and 8 stamped
+            # 19282927258e6ed6, so the check fired - while gverify.py --report on the same stores read
+            # "current against the engine in the tree (19282927258e6ed6): google 244 of 244,
+            # libreoffice 244 of 244", because the 236 carry the word/document.xml hash THIS build
+            # emits. Verified by hand on 300_prescription_rx: sha256 of word/document.xml in the tree
+            # build is a553f8f6e3cd2c6a..., the hash the row records. Same document, so the page
+            # count and the checks are the same measurement - not a sum across builds.
+            #
+            # So the split is counted over the rows that are NOT the tree's document. Nothing is
+            # loosened: a row whose body differs still counts against the engine that wrote it, and
+            # a store that genuinely mixes builds still fires.
+            _cur = 0
+            _stale = {}
+            try:
+                _bodies = (json.load(open("/scratch/work/p2w/.stamp", encoding="utf-8")) or {}).get("bodies") or {}
+            except Exception:
+                _bodies = {}
+            for _p in glob.glob(os.path.join(ROOT, "benchmarks", _leg, "*.json")):
+                try:
+                    _d = json.load(open(_p, encoding="utf-8"))
+                except Exception:
+                    continue
+                _nm = str(_d.get("name") or _d.get("document") or "")
+                if _nm.startswith("."):
+                    continue
+                _want = _bodies.get(_nm)
+                if _want and str(_d.get("docxml") or "") == str(_want):
+                    _cur += 1
+                else:
+                    _e2 = _d.get("engine")
+                    _stale[_e2] = _stale.get(_e2, 0) + 1
+            if len(_stale) > 1:
+                _top = sorted(_stale.items(), key=lambda x: -x[1])[:3]
                 out.append(("%s engines" % _leg,
-                            "%d engines: %s" % (len(_c), ", ".join("%s=%d" % (k, v) for k, v in _top)),
-                            "a store must hold one engine, or every count is a sum across builds"))
+                            "%d engines over the %d row(s) that are not this tree's document: %s"
+                            % (len(_stale), sum(_stale.values()),
+                               ", ".join("%s=%d" % (k, v) for k, v in _top)),
+                            "those rows are a sum across builds; %d row(s) are the tree's document" % _cur))
+            elif _stale:
+                out.append(("%s engines" % _leg,
+                            "1 engine over the %d row(s) that are not this tree's document"
+                            % sum(_stale.values()),
+                            "%d row(s) are the tree's document and were measured for it" % _cur))
         if _rs:
             out.append(("restamped rows", "%d rows carry restamp_at" % _rs,
                         "those verdicts are inherited, not measured on the engine in the tree"))

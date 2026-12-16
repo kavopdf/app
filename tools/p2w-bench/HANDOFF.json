@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "02:27",
-   "text": "agent deployed: page-count:300_prescription_rx / A - audit the engine's page budget against w:pgMar - refuted at 0 tw of margin error"
-  },
-  {
-   "at": "02:27",
    "text": "agent deployed: page-count:300_prescription_rx / B - reconcile the shave-vs-drift contradiction and find the missing share5 measureme"
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "22:52",
    "text": "attempt 89 on 00_page_count -> reverted (0/2 moved)"
+  },
+  {
+   "at": "23:37",
+   "text": "attempt 90 on 00_page_count -> reverted (0/9 moved)"
   }
  ],
  "plan": "",

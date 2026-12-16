@@ -1,107 +1,91 @@
+# STAGE A — the pod was cold, the measurement is now current on 244 of 244, one arm refuted 0 of 9, three instrument defects fixed
+
+slot 23:19 -> running IST. Claimed at 23:19 with `round.py --claim-fixer`; no force-release was
+needed and none was made.
+
+**Stage A, and the two refusal counts that decide it: Google refused 9, LibreOffice refused 0.** Because
+a Google refusal stands, the only row HARD RULE 0 permits is `[page-count]`, and that is the only row
+this run worked. Google is primary; LibreOffice is the second gate and it is at zero.
+
+**The pod was cold when the slot was claimed, so getting the measurement current was the first work.**
+No corpus, no JDK, no engine classes: `gverify.py --report` read `8 verified | 0 pass every check
+offered | 8 refused` out of 244, because 236 verdicts could not be compared to the engine in the tree,
+and OWNERSHIP §4b makes re-measuring the corpus the only work in that state.
+
+    corpus-fetch.sh                     corpus: 244 PDFs, 244 scored in RANKING.csv, 0 missing
+    jdk-fetch.sh                        java at /scratch/work/.p2w-jdk/jdk/bin/java
+    build-engine.sh                     engine built - ConvertAll ready (7s)
+    corpus-convert.py --ensure -j 4     244 converted in 1.6 min - cached for engine 19282927258e6ed6
+    gverify.py --report                 244 verified | 13 pass every check offered | 222 fail at least one | 9 refused (page count)
+                                        current against 19282927258e6ed6: google 244 of 244, libreoffice 244 of 244
+    pagecount.py                        Google refused 9, LibreOffice refused 0, refused by both 0, Google-only 9
+
+**Google clean 13 of 244.** `gverify.py --matrix` reads LibreOffice 68 and Google 13 pass-every-check,
+and that table says of itself that it is stale (`measured on 7cef7b3b4a2da27c`, `tree now
+19282927258e6ed6`), so those two figures are a comparison across engines and neither is a current
+count. The only current Google figure this run has is the 13 above, taken after the corpus was rebuilt
+on the engine in the tree.
+
+**The arm: `paraMarkOnePt`, 0 of 9 cleared, measured through Google Docs on all nine.** The engine
+collapses a paragraph with `w:line="1" w:lineRule="exact"`, and its own comments say Google does not
+implement `exact`, which is why most emission sites also write a 1 pt paragraph mark
+(`w:pPr/w:rPr/w:sz=2`). Two cell sites did not: 1062 collapsed paragraphs across 139 documents carried
+no mark size. Built (`921a8c9819f06ce9`), 53 of 244 `word/document.xml` changed, corpus reconverted,
+and every one of the nine refusals measured through Google Docs from a published release asset
+(`p2w-parmark16dec-relay`, suffix `pm16r`):
+
+| document | src | HEAD | arm |
+|---|---:|---:|---:|
+| `041122-Account_Opening_Form` | 9 | 12 | **12** |
+| `Account_Opening_Form_Fillable_filled` | 9 | 12 | **12** |
+| `Prakashan_Print_Fidelity_Handbook` | 10 | 12 | **12** |
+| `eq-matrix-05` | 1 | 2 | **2** |
+| `itr-computation-with-slab-table` | 1 | 2 | **2** |
+| `300_prescription_rx` | 1 | 2 | **2** |
+| `330_cad_drawing_sheet` | 1 | 2 | **2** |
+| `price-list-right-aligned-amounts` | 1 | 2 | **2** |
+| `script-devanagari-heavy-08` | 1 | 2 | **2** |
+
+`041122` lost 577 paragraph-mark line boxes and not one sheet. So Google already collapses an empty
+paragraph, and the surplus sheets of `eq-matrix-05` (38 empties, 531.86 pt of surplus block), `041122`
+(172) and `Fillable` (194) are not made of them. That closes the family, and it is worth more than the
+arm.
+
+**Reverted, and the tree is clean.** Engine back to `19282927258e6ed6`, corpus reconverted,
+`corpus-convert.py --status` reads `cache verified: 12 of 12 sampled documents are byte-identical to a
+fresh conversion`, and `regress.py --check` reads **PASS** on the full corpus (`161 document(s) frozen`,
+`txt: no document worse than baseline`, `3 movement(s), every one justified`, `google-safe: no construct
+Google ignores has spread`). Attempt 90 recorded against `00_page_count`, `reverted`, 0 of 9 moved.
+
+**Three instrument defects found and fixed, each on a proof, none of them a loosened detector.**
+
+1. `pagecount.py` marked all nine refusals `STALE` on their `engine` field, while
+   `sha256(word/document.xml)` of the tree build of `300_prescription_rx` is `a553f8f6e3cd2c6a…` — the
+   exact hash the record carries. Same document, same render, same page count. `gverify.py` already
+   states that rule; the table contradicted it and told every run to re-measure nine documents it had
+   already measured.
+2. `attempt.py` could not record the row HARD RULE 0 orders: its page-count exemption lifted the
+   attempt-count gate but not the queue gate, so the run got `admitted (OWNERSHIP.md 4.1)` and then
+   `refused: PENDING FIRST - 57 row(s) in the queue and '00_page_count' is not one of them`. The same
+   defect BLOCKERS.md recorded on 15 Dec. Now closed, narrowly: page-count only, only while a refusal
+   stands, inert once both counts read zero.
+3. `report.py`'s self-check counted `engine` stamps and called two a sum across builds, on the same day
+   `gverify.py` read 244 of 244 current. It now counts the split over the rows that are not the tree's
+   document, and it surfaced a number that was invisible before: 8 of the 244 Google rows are not this
+   build's bytes — the scanned hand-note/scan set — so their verdict is inherited, not re-measured.
+   236 of 244 are byte-identical to the tree's document.
+
+**What remains.** 9 Google and 0 LibreOffice refusals to zero, then `pending.py`'s 159 rows, then 243 of
+244 clean on both renderers. `041122`, `Fillable` (both 9 -> 12) and `Prakashan` (10 -> 12) are 5 of the
+9 refusals, they are the only multi-sheet ones, and every construct measured in this repository is
+scoped to a one-sheet source (`autoScopeOk()`, `DocxWriter.java:288`) because the auto construct took
+`041122` from 12 to 13. They have no live arm at all — the next run should build the first multi-sheet
+one rather than a tenth one-sheet arm.
+
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 21:55 → 22:49 IST · 53 min**
+**16 Dec 2026 · slot 23:19 → running IST · 19 min**
 
-
-## Stage, and the two counts that decide it
-
-**STAGE A.** Both refusal counts must read 0 before any other row may be taken.
-
-    refused (page count), both gates: google 9 of 244, libreoffice 0 of 244
-
-Google refused **9 of 244**, LibreOffice refused **0 of 244**. LibreOffice is already at zero, so the
-whole of STAGE A is the nine Google refusals. The clean counts side by side, Google first: **Google
-13** documents pass every check offered (primary), **LibreOffice 68** of the **235** compared (secondary - and that
-half is one engine stale, which the matrix says itself; the LibreOffice *refusal* count of 0 is
-current).
-
-## In hand, and what landed
-
-**No engine patch was in hand and none landed.** The arm built this run is refuted, and landing it
-would have broken four documents that are clean today. One commit landed - a measurement and its
-record, not an engine change:
-
-    page-count: the advance-box arm measured on all 244 in Google clears 4 and breaks 4
-                - closed, not landed          (+ attempt #88 on 00_page_count)
-
-## This run's attempt: the advance-box arm, on all 244, refuted
-
-Row `00_page_count` (`[page-count]`), attempt **#88**, outcome **reverted**, `moved 4`, `google 0`.
-
-The 15 Dec run committed the scoped auto construct gated and OFF with one evidence gap: it had
-rendered only the 13 refusals, never the ~170 one-sheet documents already page-count-clean. That gap
-is closed **on all 244** here - the build's 244 `.docx` published as release assets and measured
-through `gpage.py` in resumable chunks, cross-checked against `gpage-local.py` on three documents
-with identical answers.
-
-    -Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single
-    210 of 244 word/document.xml changed; the 3 multi-sheet form documents byte-identical,
-    so the one-sheet scope works exactly as designed
-
-| | documents | Google |
-|:--|:--|:--|
-| cleared | 300_prescription_rx, eq-matrix-05, price-list-right-aligned-amounts, script-devanagari-heavy-08 | 2 -> **1** each |
-| unchanged | 330_cad_drawing_sheet, itr-computation-with-slab-table | 2 -> 2 |
-| unchanged, out of scope | 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook | 12 / 12 / 12 -> same |
-| **broken** | **07_stamp_over_table, 360_restaurant_menu, 40_devanagari_shaping_font, newsletter-3col-header-footer** | **1 -> 2** each |
-
-**Google refused 9 -> 9.** Four cleared, four broken, and the four broken ones are page-count-clean
-at HEAD - documents a user can open correctly today would open at the wrong page count. All four
-were re-measured on a second, independent Drive name (`--suffix b2`): same answers.
-
-The reason is structural. Under `lineRule="auto"` Google ignores `w:line` and advances by its own
-`r*size`, so the fixed 240 twips taken out of `w:before` cancels only near 10.4 pt text and drifts
-**looser** at every other size. The arm is not one-directional, and the one-sheet scope removes the
-multi-page amplification but not the per-line error.
-
-### Attempt #89, after the diagnosis: the page budget is not the binding constraint
-
-`-Dp2w.fitreserve=-1600` (a negative reserve **adds** 80 pt of page budget) built on those same two
-documents, output compared by `sha256(word/document.xml)` against HEAD: **byte-identical on both**.
-A property that changes no byte cannot move a page count, so the attempt fails at the build step and
-no Google render was spent on it. Different value and different direction from the 15 Dec
-`fitreserve=300` measurement; it closes "the reserve is the lever" for these two.
-
-## Rows closed
-
-**None.** One row advanced: `00_page_count` carries attempt #88 and the arm the register left open is
-now closed as refuted, so no later run spends a slot rebuilding it.
-
-## What remains
-
-1. Nine Google refusals, unchanged: three multi-sheet forms (`041122` 12/9, `Fillable` 12/9,
-   `Prakashan` 12/10) and six one-sheet documents at 2/1.
-2. `330_cad_drawing_sheet` and `itr-computation-with-slab-table` - the two the arm did not move -
-   were rendered at HEAD through Google and their surplus page **read**, not inferred: it is a
-   **table band**, not an empty sheet. `330`'s page 2 carries the right-hand column of a CAD title
-   block (five label/value pairs, y 23.6 -> 93.7, 76.7 pt of band); `itr`'s carries the last two rows
-   of the computation table plus its header (y 18.2 -> 53.6, 35.5 pt). Both are real content, so no
-   construct can be deleted to recover the page - the charge on the rows above has to come down by
-   at least 76.7 pt and 35.5 pt respectively. Written up in
-   `FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md`.
-3. The next arm must change what **Google lays**, not what the reader is asked to lay: a
-   per-paragraph size guard that fires only where Google's advance is measurably equal to the
-   declared box, or the reader-side fragment merge in
-   `16DEC-SAME-BASELINE-FRAGMENT-MERGE-SPEC-agent.md`.
-4. `pending.py` reads 159, none of it takeable while a Google refusal stands.
-
-## Verified before and after
-
-Built at the arm's props (engine `a450ed76b59ad22a`), 244 of 244 converted. The release asset's
-`word/document.xml` sha256 differs from the HEAD build on every document cited, so each render is
-attributable to the arm's bytes. After: engine back to the tree's own, corpus rebuilt, **0 of 244**
-`.docx` differ from the pre-arm snapshot, `regress.py --check` **PASS** on the full corpus,
-`google-safe` PASS.
-
-## One correction to the pipeline's own record, made this run
-
-The window above is this run's real one. Before it, `RUN.json` still carried the **previous** run's
-window (20:57 -> 21:32) and `report.py` printed it as this run's - the defect
-`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` names. `round.py --claim-fixer`
-does not stamp `RUN.json`, so a report generated after a claim describes the run before it. The
-record is corrected here; the writer that keeps doing it is named in `BLOCKERS.md`.
-
----
 
 ## Clean count
 
@@ -122,8 +106,8 @@ record is corrected here; the writer that keeps doing it is named in `BLOCKERS.m
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 7.4 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -139,18 +123,20 @@ record is corrected here; the writer that keeps doing it is named in `BLOCKERS.m
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:30 | **reverted** | 1/244 | TWO ARMS, BOTH MEASURED ON THE ENGINE IN THE TREE. (A) The landed cell-box construct unscoped from ctx.autoPage (DocxWriter.java:9983, one conjunct deleted): REFUTED AT THE SITE with no upload - byte-identical output on 16 table-heavy documents including all six single-sheet refusals, because the 17 |
-| 22:46 | **reverted** | 4/9 | THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the |
+| 23:37 | **reverted** | 0/9 | paraMarkOnePt: every w:pPr carrying w:line="1" w:lineRule="exact" with no pPr/rPr gets <w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>, so a collapsed paragraph declares a 1pt paragraph mark inste |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
+### The run before this one said
+
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -159,21 +145,18 @@ record is corrected here; the writer that keeps doing it is named in `BLOCKERS.m
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-04` | where the surplus height of the 12-for-9 refusals co | 21:31 | - | - |
-| `00_pB-02` | where the surplus height of the six single-sheet ref | 21:31 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:55 → 22:49 · 53 min |
+| Slot window | 23:19 → running · 19 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **23.6 min** — from 22:09:34, after `corpus-slice: 6 of 6 converted` |
+| Tool beats | 24 |
+| Longest silence | **4.4 min** — from 23:29:17, after `relay: measuring the paraMarkOnePt arm through Google` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **41 min of 51 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 17 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -181,17 +164,15 @@ record is corrected here; the writer that keeps doing it is named in `BLOCKERS.m
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **8 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| fix - diagnose and change the engine | **3 min** | `####` |
+| other - not attributed to a tool | **11 min** | `#############` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: snapshotting HEAD corpus, about to build the advance-construct arm on all 244`
-- `STAGE A: Google page counts for the advance-box arm, 244 documents`
-- `fixer released (forced)`
+- `relay: corpus fetched (244), JDK installed, building engine`
+- `relay: built the paraMarkOnePt arm (collapsed paragraphs get a 1pt mark)`
+- `relay: measuring the paraMarkOnePt arm through Google`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

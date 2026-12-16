@@ -55,6 +55,25 @@ def tree_engine():
         return ""
 
 
+def body_matches(name, docxml):
+    """Is this record's word/document.xml the hash the corpus in the cache emits for it?
+
+    The corpus stamp records one body hash per document. A record carrying that hash describes
+    the same .docx this build writes, whatever engine stamp it also carries - and a page count
+    belongs to the .docx. Missing stamp or missing hash answers False, so the caller keeps the
+    old, stricter verdict rather than inventing a current one.
+    """
+    if not docxml:
+        return False
+    try:
+        with open("/scratch/work/p2w/.stamp", encoding="utf-8") as f:
+            bodies = (json.load(f) or {}).get("bodies") or {}
+    except Exception:
+        return False
+    want = bodies.get(name)
+    return bool(want) and str(want) == str(docxml)
+
+
 def load(d, name):
     try:
         with open(os.path.join(d, name + ".json"), encoding="utf-8") as f:
@@ -128,7 +147,18 @@ def main(argv):
         for rec in (gr, lr):
             e = (rec or {}).get("engine")
             if e and eng and str(e)[:12] != str(eng)[:12]:
-                stale = "stale"
+                # A record whose word/document.xml is the hash THIS build emits describes the
+                # same document, and a page count is a property of the document, not of the
+                # source that produced it. gverify.py --report has said so since 11 Dec ("the
+                # rest are current because their word/document.xml is the hash this build
+                # emits"); this table was contradicting it.
+                #
+                # Measured 16 Dec: all nine refusals carry engine 7cef7b3b4a2da27c and docxml
+                # a553f8f6e3cd... on 300_prescription_rx, and the tree build of that document
+                # hashes to a553f8f6e3cd... - byte-identical. This table called all nine STALE,
+                # which tells a run to re-measure documents it has already measured.
+                if not body_matches(n, (rec or {}).get("docxml")):
+                    stale = "stale"
         rows.append({"document": n, "source": gs if gs is not None else ls,
                      "google": gp, "google_refused": gref,
                      "lo": lp, "lo_refused": lref,

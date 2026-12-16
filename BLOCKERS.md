@@ -1173,3 +1173,65 @@ delete live work, and no class has been shown unwinnable by a measurement this r
 overturn this: the beacon going quiet past the stale limit with the phase still fix, or a class whose
 attempt budget is spent with no untried arm left in FINDINGS/ - then the class is parked with the
 measurement that proves it, not with an opinion.
+
+---
+
+## 2026-12-16 23:19 IST — relay `:10`: the pod was COLD, three instrument defects fixed, one arm refuted 0 of 9
+
+**The slot.** `round.py --claim-fixer` at 23:19 answered `fixer claimed at 23:19 (on origin)`. No
+force-release was needed and none was made. `round.py --phase` reads `fix`, so the run worked.
+
+**The pod was cold, and that was the first work.** No corpus, no JDK, no engine classes.
+`gverify.py --report` read `8 verified | 0 pass every check offered | 8 refused` — 236 of 244
+verdicts could not be compared to the engine in the tree, which OWNERSHIP §4b makes the only work.
+`corpus-fetch.sh` → `244 PDFs, 0 missing`; `jdk-fetch.sh`; `build-engine.sh`; `corpus-convert.py
+--ensure -j 4` → `244 converted in 1.6 min`. `gverify.py --report` then read `244 verified | 13 pass
+every check offered | 222 fail at least one | 9 refused (page count)`, `google 244 of 244,
+libreoffice 244 of 244` current. `pagecount.py`: Google refused 9, LibreOffice refused 0.
+
+**The arm, and its result.** `paraMarkOnePt` — every `w:pPr` carrying `w:line="1" w:lineRule="exact"`
+with no `w:rPr` gets a 1 pt paragraph mark. Built (`921a8c9819f06ce9`), 53 of 244 `word/document.xml`
+changed, corpus reconverted, and measured through Google Docs on **all nine** refusals via
+`gpage.py --tag p2w-parmark16dec-relay --suffix pm16r`: 12, 12, 12, 2, 2, 2, 2, 2, 2 — **identical to
+HEAD on all nine, 0 cleared**. Reverted; engine back to `19282927258e6ed6`, corpus reconverted and
+cache verified byte-identical, `regress.py --check` **PASS** on the full corpus. Attempt 90 recorded
+against `00_page_count`, `reverted`, 0 of 9 moved. The result is worth more than the arm: Google
+already collapses an empty paragraph, so the empty paragraphs of `eq-matrix-05` (38),
+`041122-Account_Opening_Form` (172) and `Account_Opening_Form_Fillable_filled` (194) are **not** what
+their surplus sheets are made of.
+
+**Three defects fixed, each on a proof, none of them a loosened detector.**
+
+1. `pagecount.py` marked all nine refusals `STALE` because their `engine` field reads
+   `7cef7b3b4a2da27c`. `300_prescription_rx`'s record carries `docxml a553f8f6e3cd2c6a…` and
+   `sha256(word/document.xml)` of the tree build is `a553f8f6e3cd2c6a…` — same document, so the same
+   render and the same page count. `gverify.py` already states that rule; the table contradicted it.
+   `body_matches()` now reads the corpus stamp's per-document body hash. The flag still fires when the
+   body genuinely differs.
+2. `attempt.py` could not record the row HARD RULE 0 orders. Its page-count exemption lifted the
+   attempt-count gate only; `_allowed` is built from queue document names plus their mapped class, and
+   that mapping skips a class whose attempts are spent — `00_page_count`. So the run got
+   `admitted (OWNERSHIP.md 4.1)` and then `refused: PENDING FIRST - 57 row(s) in the queue and
+   '00_page_count' is not one of them`. Fixed narrowly: the class name is admitted too, page-count
+   only, only while a refusal stands, inert once both counts read zero. This is the same defect
+   BLOCKERS.md recorded on 15 Dec; it is now closed rather than recorded again.
+3. `report.py`'s self-check counted `engine` stamps and called two a sum across builds — `2 engines:
+   7cef7b3b4a2da27c=236, 19282927258e6ed6=8` — on the same day `gverify.py` read `244 of 244` current.
+   It now counts the split over the rows that are not the tree's document and says how many are.
+
+**One number the fix surfaced that was not visible before.** 8 of the 244 Google rows are not the
+tree's document: `hand-note-plain-02`, `hand-note-mixed-03`, `hand-note-ruled-01`,
+`hand-note-stamp-04`, `scan-form-clean-05`, `scan-form-shadow-06`, `scan-receipt-07`,
+`scan-tilted-08`. This build emits `word/document.xml` `2578c1fe0dd6…` for six of them and a
+per-document hash for the other two; the store carries a different body hash for each. They carry the
+tree's **engine** stamp, so `gverify.py` counts them current — they do not carry the tree's **bytes**,
+so their verdict is inherited, not re-measured. Not fixed here: re-measuring them is a Drive round
+trip per document and the run's measurement budget went on the nine refusals. What would overturn the
+reading: a `gverify.py` pass over those eight showing the store's body hash is what this build emits.
+
+**Where the count is stuck, for the next run.** `041122-Account_Opening_Form`,
+`Account_Opening_Form_Fillable_filled` (both 9 → 12) and `Prakashan_Print_Fidelity_Handbook` (10 → 12)
+are 5 of the 9 refusals, they are the only multi-sheet ones, and every construct measured in this
+repository is scoped to a one-sheet source (`autoScopeOk()`, `DocxWriter.java:288`) because the auto
+construct took `041122` from 12 to 13. They therefore have no live arm at all. A tenth one-sheet arm
+is worth less than the first multi-sheet one.

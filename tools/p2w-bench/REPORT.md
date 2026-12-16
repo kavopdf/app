@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 21:55
+# Fixer report - 2026-12-16 23:19
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 21:55 → 22:49 IST · 53 min**
+**16 Dec 2026 · slot 23:19 → running IST · 20 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 7.4 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 8.2 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,9 +42,7 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 22:30 | **reverted** | 1/244 | TWO ARMS, BOTH MEASURED ON THE ENGINE IN THE TREE. (A) The landed cell-box construct unscoped from ctx.autoPage (DocxWriter.java:9983, one conjunct deleted): REFUTED AT THE SITE with no upload - byte-identical output on 16 table-heavy documents including all six single-sheet refusals, because the 17 |
-| 22:46 | **reverted** | 4/9 | THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the |
-| 22:51 | **reverted** | 0/2 | THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md): |
+| 23:37 | **reverted** | 0/9 | paraMarkOnePt: every w:pPr carrying w:line="1" w:lineRule="exact" with no pPr/rPr gets <w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>, so a collapsed paragraph declares a 1pt paragraph mark inste |
 
 ## Why nothing moved, in this run's own words
 
@@ -57,7 +55,7 @@
 
 | | |
 |:--|:--|
-| Measured | **7.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **8.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -66,21 +64,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-04` | where the surplus height of the 12-for-9 refusals co | 21:31 | - | - |
-| `00_pB-02` | where the surplus height of the six single-sheet ref | 21:31 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:55 → 22:49 · 53 min |
+| Slot window | 23:19 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 78 |
-| Longest silence | **23.6 min** — from 22:09:34, after `corpus-slice: 6 of 6 converted` |
+| Tool beats | 24 |
+| Longest silence | **4.4 min** — from 23:29:17, after `relay: measuring the paraMarkOnePt arm through Google` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **41 min of 51 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **17 min of 17 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -88,17 +83,15 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **8 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `#####` |
+| fix - diagnose and change the engine | **3 min** | `####` |
+| other - not attributed to a tool | **11 min** | `#############` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: snapshotting HEAD corpus, about to build the advance-construct arm on all 244`
-- `STAGE A: Google page counts for the advance-box arm, 244 documents`
-- `fixer released (forced)`
+- `relay: corpus fetched (244), JDK installed, building engine`
+- `relay: built the paraMarkOnePt arm (collapsed paragraphs get a 1pt mark)`
+- `relay: measuring the paraMarkOnePt arm through Google`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
