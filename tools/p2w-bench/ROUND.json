@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797413103.1524796
   },
-  "fixer_doing": "arms reverted, corpus byte-identical to HEAD, writing the report",
-  "fixer_doing_since": 1797414585.0141244,
   "fixer_engine_at_claim": "ac625193c",
   "fixer_last_beat": 1797414585.0141246,
-  "fixer_started": 1797413103.1524796,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
