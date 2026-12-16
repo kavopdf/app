@@ -4,14 +4,29 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "17:23",
+        "claim": 1797420550.9621196,
+        "result": "PAGECOUNT-UNTRIED-ARMS.md - ranked 5 candidates with file:line and a one-build refutation each; its top candidate (body-level anchored box written as its own paragraph) was REFUTED by this run's measurement: 0 of the 9 carry a drawing-only paragraph - the drawings ride on text paragraphs already, from the 15 Dec carrier hoist",
+        "role": "Research",
+        "title": "page-count arms: which mechanisms are untried against the 9 Google refusals"
+      },
+      {
+        "at": "17:23",
+        "claim": 1797420550.9621196,
+        "result": "PAYER-SIGNAL-SPEC.md - the payer must be the CROSSING paragraph (the first whose Google top passes the sheet bottom), not the last gap; the writer has no such verdict today, only page scalars; refutation is the reserve arm's own instrument - flag the ledger, convert 244, refute if any non-refused document changes bytes",
+        "role": "Explore",
+        "title": "payer-selection signal: what separates the page Google breaks from the page it lays right"
+      }
+    ],
     "agents_for_claim": 1797420550.9621196
   },
   "fixer_doing": "report fix committed; measuring the Google reserve arm",
   "fixer_doing_since": 1797421159.544397,
   "fixer_engine_at_claim": "ac625193c",
   "fixer_last_beat": 1797421159.5443974,
-  "fixer_started": 1797420550.9621196,
+  "fixer_started": 1797421704.1152499,
   "history": [
     {
       "at": "2026-12-04 22:08",
