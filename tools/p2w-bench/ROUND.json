@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797428512.5414197
   },
-  "fixer_doing": "p2w.py: scoring bank-statement-horizontal-ru (2 in this pass)",
-  "fixer_doing_since": 1797430814.041936,
+  "fixer_doing": "p2w.py: scoring boq-tender-bill-of-quantitie (4 in this pass)",
+  "fixer_doing_since": 1797430822.7905715,
   "fixer_engine_at_claim": "ac625193c",
-  "fixer_last_beat": 1797430814.0419364,
+  "fixer_last_beat": 1797430822.790572,
   "fixer_started": 1797428512.5414197,
   "history": [
     {
