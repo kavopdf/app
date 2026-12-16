@@ -39,7 +39,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
 | table-of-contents-dot-leaders | 63.93 | 3.4 | 0.0 | 0.0 | 12.0% |
 | 12_stamp_across_page_break | 62.76 | 0.0 | 1.5 | 53.0 | 0.0% |
-| eq-display-02 | 59.82 | -0.5 | -6.7 | 6.0 | 0.0% |
+| eq-display-02 | 59.82 | -0.5 | 1.4 | 1.0 | 15.0% |
 | 350_question_paper | 58.96 | 0.0 | -10.6 | 2.0 | 9.0% |
 | eq-integral-04 | 58.77 | 4.8 | -1.4 | 1.0 | 16.0% |
 | 39_small_caps_letter_spacing | 57.37 | 0.0 | 5.3 | 33.0 | 0.0% |

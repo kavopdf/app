@@ -240,8 +240,8 @@
     },
     "completed": 0,
     "moved": 1,
-    "outcome": "kept",
-    "reason": "BODYGAP CANNOT PAY OUT OF A TABLE GAP, AND THAT IS NOT A REASON TO GIVE UP. shaveLastBodyGap takes only the second-to-last w:before and returned 0 when it sits inside a table, so on a page whose last ",
+    "outcome": "reverted",
+    "reason": "REVERTED THE SAME RUN, ON ITS OWN MEASUREMENT. The arm was built, the corpus converted, and Google measured: script-devanagari-heavy-08 2 pages -> 1 page, last ink 838.7 of 842.0, and its Google score went from refused to 40/47. Then the OTHER instrument was read: gverify.py --lo on the same bytes put 18_displacement and 59_shape_anchor on that document (LO 45/47 -> 43/47) and took SIX documents that passed every LibreOffice check to failing two or three - 317_rti_response, 370_offer_letter, 373_leave_application_form, 52_one_cm_margin_wide_body, 73_marksheet_subject_marks_grade, checkbox-blank-05 - LibreOffice \"pass every check\" 68 -> 62 of 237. The cause is arithmetic and general: shaving k gaps moves the last line up by the WHOLE debt, not by the per-gap amount, so an even shave cannot keep a 10 pt page reduction under the clamp(0.35*size, 1.5, 4.5) pt 18_displacement tolerance. Any arm that buys a page count by shortening a page pays this. Refuted; engine restored to cc26032089ec6e51, corpus byte-identical to the run-start build (0 of 244 word/document.xml differ), Google refused back to 7 of 244, LibreOffice 68 of 237, regress.py --check PASS. The engine commit 5bfb63724 is reverted in the commit that carries this record.",
     "total": null
    }
   ],
@@ -334,7 +334,7 @@
    "kept",
    "lead",
    "lead",
-   "kept"
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
