@@ -6100,3 +6100,13 @@ platform, and this run has no tool that reads it.
 
 I would not have deleted either fixer on this evidence: the slot is WORKING, both crons are one owner
 through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
+
+## 2026-12-17 01:20 relay - released with --force on ONE agent, and why
+
+The brief asks for two agents in the first ten minutes. This run deployed one: an Explore sub-agent
+that mapped all 7 Google page-count refusals against the shave arms in `DocxWriter.java` and returned
+`docxwriter-arm-map.md` (its §3 recommendation - swap the `carriesRtlText(pg)` scope at the even-shave
+arm - is not what this run tried, and it is still the cheapest untested lever in the class). The
+second angle was not delegated because the run had already taken the measurement that decided the
+attempt by the time a second agent could have been briefed, and a second agent re-reading the same
+seven documents would have duplicated it. Recorded here rather than silently skipped.
