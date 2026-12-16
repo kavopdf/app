@@ -1,4 +1,3 @@
-| 13 Dec 09:02 | fixer | slot claimed - fixer running |
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
@@ -198,3 +197,4 @@
 | 16 Dec 15:14 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 16 Dec 15:58 | fixer | slot claimed - fixer running |
 | 16 Dec 16:19 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted |
+| 16 Dec 16:20 | fixer | attempt page-count:itr-computation-with-slab-table -> reverted |

@@ -24436,3 +24436,8 @@
 {"t": 1797418195.3000548, "ist": "16:19:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797418198.945493, "ist": "16:19:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797418202.3568182, "ist": "16:20:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418213.157359, "ist": "16:20:13", "ev": "attempt", "d": "page-count:itr-computation-with-slab-table -> reverted"}
+{"t": 1797418213.182385, "ist": "16:20:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797418213.2029872, "ist": "16:20:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418216.6818674, "ist": "16:20:16", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797418218.5107265, "ist": "16:20:18", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: two arms refuted in Google, writing the report"}

@@ -90,6 +90,22 @@ A 74-paragraph change that moves Google's own export by 0.0 pt is not a small ef
 read the paragraph mark's `w:sz` when it lays an empty paragraph.** The arm is refuted, and it is
 refuted on the renderer that decides the class.
 
+## 2b. Second arm, different approach: an EMPTY 1 pt RUN instead of the paragraph mark
+
+If Google reads the tallest *run* rather than the paragraph mark, an empty `<w:r>` carrying
+`<w:rPr><w:sz w:val="2"/></w:rPr>` would do what the paragraph mark did not. Built the same way on the
+same 38 paragraphs of `eq-matrix-05`, one Drive round trip (`a16eqmr2`):
+
+```
+eq-matrix-05  source 1  HEAD 2  arm-pPr 2  arm-empty-run 2   surplus-sheet ink 205.5 / 205.5 / 205.5 pt
+LibreOffice   1 page in all three builds
+```
+
+Identical again. **So Google charges an empty paragraph nothing at all, in either construct** — the
+empty-cell paragraphs are neutral to Google's page count and were never the surplus sheet. That is a
+result worth having: two of the four candidates this class has been attacked with are now excluded by
+measurement rather than by argument, and neither arm moved LibreOffice.
+
 ## 3. What the Google export actually says the cause is
 
 `gpage-local.py` keeps the export, so the geometry is not inferred. `eq-matrix-05`, page 1:
