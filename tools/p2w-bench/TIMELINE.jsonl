@@ -23524,3 +23524,4 @@
 {"t": 1797397113.5810113, "ist": "10:28:33", "ev": "beat", "d": "p2w.py: scoring 80_gstin_pan_cin_ifsc_table (2 in this pass)"}
 {"t": 1797397117.4224262, "ist": "10:28:37", "ev": "beat", "d": "p2w.py: scoring admit-card (4 in this pass)"}
 {"t": 1797397121.2630248, "ist": "10:28:41", "ev": "beat", "d": "p2w.py: scoring balance-sheet-two-columns-of (6 in this pass)"}
+{"t": 1797397125.1319742, "ist": "10:28:45", "ev": "beat", "d": "p2w.py: scoring boq-horizontal-rules-only (8 in this pass)"}
