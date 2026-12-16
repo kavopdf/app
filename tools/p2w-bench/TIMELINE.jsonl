@@ -25087,3 +25087,4 @@
 {"t": 1797443606.2716603, "ist": "23:23:26", "ev": "beat", "d": "relay: corpus fetched (244), JDK installed, building engine"}
 {"t": 1797443826.2836697, "ist": "23:27:06", "ev": "beat", "d": "relay: built the paraMarkOnePt arm (collapsed paragraphs get a 1pt mark)"}
 {"t": 1797443957.7286246, "ist": "23:29:17", "ev": "beat", "d": "relay: measuring the paraMarkOnePt arm through Google"}
+{"t": 1797444218.8076859, "ist": "23:33:38", "ev": "beat", "d": "relay: arm refuted 0 of 9 - reverting the engine"}
