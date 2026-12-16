@@ -1,6 +1,6 @@
 # Fixer run — 16 Dec 2026
 
-**16 Dec 2026 · slot 17:59 -> running IST · 46 min**
+**16 Dec 2026 · slot 17:59 -> 18:57 IST · 57 min**
 
 ## Which stage, and the two numbers that decide it
 
@@ -26,7 +26,7 @@ outcome `reverted`, `moved: 0`).
 
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 17:59 → running IST · 46 min**
+**16 Dec 2026 · slot 17:59 → 18:57 IST · 57 min**
 
 
 ## Clean count
@@ -48,8 +48,8 @@ outcome `reverted`, `moved: 0`).
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (218 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (218 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -67,6 +67,7 @@ outcome `reverted`, `moved: 0`).
 |--:|:--|--:|:--|
 | 18:40 | **reverted** | 0/244 | NEGATIVE w:before (behind -Dp2w.autoNeg=1): a floored fragment written as w:line=240 auto with w:before=drawn-240 gives LibreOffice pitch=before+line=drawn and Google pitch=before+1.18em=drawn, so bot |
 | 18:40 | **reverted** | 0/244 | THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300 |
+| 18:56 | **lead** | 0/244 | THE MERGE'S BLAST RADIUS, MEASURED, SO THE NEXT RUN DOES NOT BUILD IT BLIND. With three paragraph-level constructs now refuted on both renderers (exact hairline = a full line in Google; auto with a sm |
 
 ## Why nothing moved, in this run's own words
 
@@ -105,41 +106,11 @@ outcome `reverted`, `moved: 0`).
 > with one build's render - which is how the first table in this run read 36 better and 14 worse and the
 > right answer was 9 and 2.
 
-### The run before this one said
-
-> Nothing moved because the one arm this run could build attacks the right construct with the wrong
-> payer, and the measurement says so in a way no constant can fix.
->
-> The construct is real and it is proven: with `googleExtraTwSeen` paid out of a page's last non-zero
-> gap at reserve 800, `price-list-right-aligned-amounts` renders **1 page in Google for a 1-page
-> source**, and the control built from the same tree renders **2** - both measured through Drive this
-> run, unique names, same route. That is a fourth document on which the clamp works.
->
-> What refuses it is the blast radius: **97 of 244 documents change, 92 of them not refused in Google
-> at all**, and narrowing the arm to the pages the engine's own charge already puts over the paper still
-> changes 93. A reserve taken against the paper fires on every page within it of the paper - that is the
-> family of arms the brief already records as refuted, and it is why this one was reverted instead of
-> landed.
->
-> The diagnosis is not "the constant is wrong". It is that **`googleExtraTwSeen` is a charge, not a
-> verdict**: it puts 93 documents over the paper on at least one page while only 9 are refused, so no
-> threshold on it separates the page that Google breaks from the page it lays correctly. The next arm
-> has to build the signal that does - the one gap that crosses the sheet bottom, on the page whose flow
-> is what makes it cross - and then pay from that gap alone.
->
-> The other half of the run is why this diagnosis was even possible: the slot opened on a pod with no
-> built corpus, and both reports read `0 clean` over a store holding 13 clean rows that were
-> byte-identical to the build. Two minutes of `corpus-convert.py --ensure` turned `8 verified | 0 clean |
-> 0 refused` into `244 verified | 13 clean | 9 refused`, and the patch that landed this run makes both
-> reports say "the corpus is not built" instead of printing a zero.
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **3.3 h ago** |
+| Measured | **3.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -148,18 +119,21 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-03` | same-baseline fragment merge: the exact <w:p> open s | 18:55 | - | - |
+| `00_pB-01` | the images-only last sheet on 041122/Fillable/Prakas | 18:55 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:59 → running · 46 min |
+| Slot window | 17:59 → 18:57 · 57 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 58 |
 | Longest silence | **24.3 min** — from 18:08:49, after `corpus-slice: 10 of 184 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **38 min of 44 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **50 min of 57 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -167,14 +141,14 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
 | build - compiling the engine | **2 min** | `#` |
-| fix - diagnose and change the engine | **5 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `###############` |
+| fix - diagnose and change the engine | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **3 min** | `##` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 - `STAGE A: measuring Google line pitch vs declared on eq-matrix-05`
 - `floorUnit arm: LO 800.6 vs source 800.9, Google 2 pages 1 line over; running corpus regression`
@@ -245,6 +219,40 @@ its source page count. `312_affidavit_stamp_paper` 64.13 → 1.99, `390_wide_dat
    build's render for both. Measured: an arm read 36 better / 14 worse through that cache and 9 better /
    2 worse keyed on the docx's bytes. `tools/p2w-bench/pixab.py` is committed so the next run cannot make
    that mistake.
+
+
+**Attempt 83 — the merge's blast radius, measured. Lead.** With all three paragraph-level
+constructs refuted on both renderers, the only arm left for a same-baseline fragment is the merge.
+This attempt prices it over all 244 built `word/document.xml`: top-level paragraphs with
+`lineRule="exact"` and `0 < w:line <= 13` — **133 of 244 documents carry at least one, 2111 such
+paragraphs, 1202 of them merge candidates** (they carry text, have a preceding text paragraph, and
+sit at a left indent above zero). `416_many_tiny_pages` alone contributes 1199 and is the exempt
+document; without it, 912 fragments and 602 candidates over 132 documents. `eq-matrix-05` carries
+**23** top-level floored fragments, not 38 — the other 15 are inside its two tables. **So the merge is
+not a six-document arm**, and the next run must scope it to the page the engine already rewrites
+before it converts anything.
+
+## Two agents, in the first hour, and what they returned
+
+Both are specs, not patches; neither built or converted anything, and both are committed under
+`tools/p2w-bench/FINDINGS/`.
+
+* **A — the fragment merge.** The `<w:p>` is opened at `DocxWriter.java:5928` (`flowRow`) or `:6867`
+  (`flowFromBox`), dispatched from `para()` at `:4486` by the page loop at `:3459`, and the previous
+  sibling is the `sb.length() - 6` offset that loop records at `:3486` — that offset is the merge's
+  insertion point. The guard is the floored branch's own `b < 0` at `:349` **plus** the 0.2 pt
+  continuation test at `:6573`, without which an 8 pt-pitch line merges and `18_displacement` fails.
+  Two things it found that this run would have got wrong: `04_chars_missing` and `45_char_accuracy`
+  are multiset tests that cannot see order at all, and the check that owned reading order
+  (`22_reading_order`) is retired at `verify_google.py:6486` — so the reordering is genuinely
+  unjudged and `googleExtraTw` at `:6891` must be corrected or the page test keeps charging the 38
+  lines the merge removes.
+* **B — the images-only sheet.** A shape is written by `shapeRun()` at `:5113` and inserted at the last
+  text paragraph's `</w:p>` (`:3458`, `:3486`), so it inherits **that** paragraph's spacing rather than
+  the hairline `SHAPE_PARA_PPR` at `:5064-5069`; no vertical clamp exists anywhere (`:8196-8200`
+  declines it explicitly). The off-page `posOffset` candidate is **refuted on the bytes** — 0 of 2653
+  anchors sit beyond the page — and the surviving construct is a coalesce of a page's stroke-only
+  shapes into one multi-subpath `custGeom`, on the `geom()` `:5009-5036` precedent.
 
 ## What remains
 
