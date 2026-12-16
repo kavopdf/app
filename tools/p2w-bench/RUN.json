@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Findings code audit",
-  "Multi-sheet refusal arm"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "23:53",
- "ended_ts": 1797445390.9148364,
+ "started_ts": 1797446845.0959642,
+ "started": "00:17",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "23:19",
- "started_ts": 1797443391.876409
+ "needs_human": 0
 }
