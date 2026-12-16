@@ -23575,3 +23575,8 @@
 {"t": 1797397570.1842632, "ist": "10:36:10", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (12 in this pass)"}
 {"t": 1797397602.6095557, "ist": "10:36:42", "ev": "beat", "d": "score-slice: scoring, 96 s in"}
 {"t": 1797397634.3650486, "ist": "10:37:14", "ev": "beat", "d": "gate refused 4 pixel regressions on byte-identical docx - proving instrument nondeterminism"}
+{"t": 1797397779.149596, "ist": "10:39:39", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797397780.8529172, "ist": "10:39:40", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797397780.914473, "ist": "10:39:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797397787.7503688, "ist": "10:39:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797397787.8080468, "ist": "10:39:47", "ev": "beat", "d": "pending.py: reading the pending gate"}

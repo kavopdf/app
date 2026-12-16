@@ -2127,49 +2127,8 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 18,
+  "attempts": 19,
   "history": [
-   {
-    "at": "2026-12-11 19:25",
-    "outcome": "reverted",
-    "reason": "p2w.pitchbox arm (pitch box in w:line, exact): LO 363_warranty_card 7.63->17.57, 300_prescription_rx 4.76->5.62, bus-timetable 8.55->8.85; 5 of 8 unchanged; REFUSED, reverted. FINDINGS/PITCHBOX-W-LINE"
-   },
-   {
-    "at": "2026-12-11 23:36",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "reverted",
-    "reason": "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one f",
-    "total": null
-   },
-   {
-    "at": "2026-12-11 23:39",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "reverted",
-    "reason": "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 au",
-    "total": null
-   },
-   {
-    "at": "2026-12-12 04:23",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: the auto construct is a decision about ONE page and no longer survives the page it"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "lead",
-    "reason": "Built the one-sheet scope of the auto line box (ONE_SHEET_AUTO set from result.pages.size()==1; autoFlowLines/autoCellBoxes OR it in). Scope verified on the bytes: 041122 (9 source pages) carries 349 ",
-    "total": null
-   },
    {
     "at": "2026-12-12 09:58",
     "outcome": "reverted",
@@ -2338,11 +2297,28 @@
     "at": "2026-12-16 05:25",
     "outcome": "reverted",
     "reason": "THIRD ANGLE (same row): ADVERSARIAL RE-MEASUREMENT of the reverted googleGapClamp arm by a second agent in its own copy - engine rebuilt, all 244 converted, CLAMPFIRE census taken: 648 clamp fires, ev"
+   },
+   {
+    "at": "2026-12-16 10:39",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code disca",
+    "total": 244
    }
   ],
   "last": null,
   "last_attempt": "2026-12-15T23:55Z",
-  "last_engine": "88337c44c",
+  "last_engine": "88337c44c+750285154d",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
+  "last_total": 244,
   "outcomes": [
    "reverted",
    "reverted",
@@ -2356,11 +2332,12 @@
    "reverted",
    "lead",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, lead, reverted, reverted, reverted, lead, lead, reverted, reverted, lead, reverted)",
   "parked_at": "16 Dec 04:26",
-  "reason": "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byte-identical), LO refusals 0->0 - but REFUTED on the pixel leg: LibreOffice baselines move on 24 of 24 sampled changed documents, median 0.7-23.8 pt, max 64.20 pt. FINDINGS/THE-AUTO-CONSTRUCT-CLEARS-THREE-GOOGLE-REFUSALS-AND-MOVES-EVERY-BASELINE-IT-TOUCHES-16DEC-fixer.md",
+  "reason": "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code discarded 244/244 verdicts. FINDINGS/16DEC-A-VERDICT-IS-A-FACT-ABOUT-A-DOCX-NOT-AN-ENGINE-STAMP-fixer.md",
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
@@ -2375,7 +2352,8 @@
    "auto-floor units arm: spacing() floored a paragraph's w:line to beforeTw+lineTw but emitted it with lineRule=auto, where the value is a 240ths-of-a-line MULTIPLE, not twips. Fixed to 240*(before+line)/boxTw. MEASURED: 300_prescription_rx emits w:line=191 auto instead of 477 auto; Google still 2 pages (last-page ink bottom 41.8 -> 32.3, so the arm is real but worth ~31 of the 79 pt this page needs). Blast radius 77 of 244 docx. Full share5 on all 77: 36 BETTER (312_affidavit 64.13->1.99, delivery-challan 43.86->24.57, purchase-order 18.44->1.91, marksheet 24.33->8.89, 53_single_space 13.10->0.00), 14 WORSE (46_chart_coloured_labels_body_text 7.30->57.66, 350_question_paper 58.96->66.46, 55_sidebar_box 27.54->34.13, 70_magazine_drop_cap 32.69->37.00, journal-2col 45.94->48.13, 382_architecture 9.88->11.82, 374_org_chart 5.47->7.37, 332_bom 10.67->12.08, report-2col 42.37->43.39, price-list-2col 2.66->3.32, 353_admit_card 1.22->1.82, Prakashan 68.53->68.99, eq-mixed-06 70.67->70.86, price-list-right 2.08->2.18). 0 page-count changes in LibreOffice. REFUSED by regress.py - a trade. The units bug is REAL and worth narrowing (the floor's true answer when pitch < one box is the font's own line height, 240 auto, not a tiny multiple), but the naive correction collapses lines where the ratio is extreme. Reverted; tree back on 7cef7b3b, gate PASS. See FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c.",
    "six byte-level arms on the emitted .docx, each a change built, rendered through Drive and compared against the HEAD control: (1) w:noWrap on all 40 cells -> 2 pages, byte-identical render, Google ignores noWrap; (2) UHID column 1616->1900 tw -> 2 pages, every line up 10.3 pt, the cell wraps in Google only; (3) w:lineRule auto->exact on the Rx paragraph (w:line=477, a 26 pt run) -> 2 pages, -30.8 pt; (4) all three together -> 1 PAGE, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source, signature 694.3 against the source 699.8 (-5.5) where HEAD put it at 778.9 (+79.1). (5)+(6) two paragraphs holding a single space emit an ~11 pt line in Google and none in LibreOffice, 22 pt of Google-only height. NOT landed: this is proof on the byte, not an engine change; the three writer sites and the full-corpus re-measure are the next run's work. FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c",
    "row-height hRule=exact on the ordinary table path, four builds: blanket CLIPS content in LibreOffice on 4 of 9 (eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404); narrowed to no-picture + no-w:ind + page-measured text fits its column + rowHeightTw>=rowContentTw gives zero content loss and identical LibreOffice page counts on all 9, but Google Docs PUSHES a cantSplit row it cannot fit to the next page instead of clipping it - measured through Drive: 041122 12->14, Fillable 12->14, Prakashan 12->19, and none of the nine cleared. Google refused 9 before and 9 after.",
-   "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byte-identical), LO refusals 0->0 - but REFUTED on the pixel leg: LibreOffice baselines move on 24 of 24 sampled changed documents, median 0.7-23.8 pt, max 64.20 pt. FINDINGS/THE-AUTO-CONSTRUCT-CLEARS-THREE-GOOGLE-REFUSALS-AND-MOVES-EVERY-BASELINE-IT-TOUCHES-16DEC-fixer.md"
+   "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byte-identical), LO refusals 0->0 - but REFUTED on the pixel leg: LibreOffice baselines move on 24 of 24 sampled changed documents, median 0.7-23.8 pt, max 64.20 pt. FINDINGS/THE-AUTO-CONSTRUCT-CLEARS-THREE-GOOGLE-REFUSALS-AND-MOVES-EVERY-BASELINE-IT-TOUCHES-16DEC-fixer.md",
+   "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code discarded 244/244 verdicts. FINDINGS/16DEC-A-VERDICT-IS-A-FACT-ABOUT-A-DOCX-NOT-AN-ENGINE-STAMP-fixer.md"
   ],
   "reset_at": "2026-12-15T22:56Z",
   "skipped_at": "14 Dec 12:25",
