@@ -683,3 +683,4 @@
 {"at": "2026-12-16 13:35", "attempt": 23, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-16 14:29", "attempt": 24, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-16 14:29", "attempt": 25, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-16 16:18", "attempt": 7, "class": "page-count:itr-computation-with-slab-table", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}

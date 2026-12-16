@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "14:17",
-   "text": "attempt 4 on page-count:330_cad_drawing_sheet -> reverted"
-  },
-  {
    "at": "15:33",
    "text": "attempt 5 on page-count:330_cad_drawing_sheet -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "15:22",
    "text": "agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload"
+  },
+  {
+   "at": "16:19",
+   "text": "attempt 7 on page-count:itr-computation-with-slab-table -> reverted"
   }
  ],
  "plan": "",

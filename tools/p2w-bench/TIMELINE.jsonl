@@ -24428,3 +24428,7 @@
 {"t": 1797418126.1378644, "ist": "16:18:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797418129.5844398, "ist": "16:18:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797418132.9385498, "ist": "16:18:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418143.8095562, "ist": "16:19:03", "ev": "attempt", "d": "page-count:itr-computation-with-slab-table -> reverted"}
+{"t": 1797418143.8345509, "ist": "16:19:03", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797418143.8552804, "ist": "16:19:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418147.3691752, "ist": "16:19:07", "ev": "beat", "d": "classrow.py: refreshing the class file"}
