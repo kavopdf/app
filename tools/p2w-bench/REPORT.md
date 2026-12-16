@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 17:59
+# Fixer report - 2026-12-16 19:11
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 17:59 → 18:57 IST · 57 min**
+**16 Dec 2026 · slot 19:11 → running IST · 56 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (218 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (219 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,11 +42,13 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 18:40 | **reverted** | 0/244 | NEGATIVE w:before (behind -Dp2w.autoNeg=1): a floored fragment written as w:line=240 auto with w:before=drawn-240 gives LibreOffice pitch=before+line=drawn and Google pitch=before+1.18em=drawn, so bot |
-| 18:40 | **reverted** | 0/244 | THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300 |
-| 18:56 | **lead** | 0/244 | THE MERGE'S BLAST RADIUS, MEASURED, SO THE NEXT RUN DOES NOT BUILD IT BLIND. With three paragraph-level constructs now refuted on both renderers (exact hairline = a full line in Google; auto with a sm |
+| 20:05 | **reverted** | 0/244 | THE LINE-BOX RE-PARAMETERISATION AT CORPUS SCALE - REFUTED ON THE PIXEL LEG, WHICH IS THE MEASUREMENT THE 16 DEC RUN LEFT OPEN. Recorded with --force because pending.py's queue does not list 00_page_c |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Nothing moved because the two arms that could serve BOTH renderers were measured and neither can be
 > landed, and the reason is a property of the construct rather than a constant to tune.
@@ -59,9 +61,9 @@
 >
 > There are only three ways to write a sub-line paragraph, and this run measured the third:
 >
->   exact with a hairline   LibreOffice 0.65 pt, Google a full line        (HEAD, the defect)
->   auto with a small line  LibreOffice clamps at half a line, Google tiny  (the floor family, refuted)
->   auto + negative before  LibreOffice breaks the page                    (refuted here, 1 sheet -> 30)
+> exact with a hairline   LibreOffice 0.65 pt, Google a full line        (HEAD, the defect)
+> auto with a small line  LibreOffice clamps at half a line, Google tiny  (the floor family, refuted)
+> auto + negative before  LibreOffice breaks the page                    (refuted here, 1 sheet -> 30)
 >
 > The third was the one shape that gives both readers the drawn pitch with no ink moving in either. It is
 > unavailable: a paragraph carrying a negative w:before starts a new sheet in LibreOffice, 108 of them and
@@ -87,7 +89,7 @@
 
 | | |
 |:--|:--|
-| Measured | **3.5 h ago** |
+| Measured | **4.7 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -96,21 +98,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-03` | same-baseline fragment merge: the exact <w:p> open s | 18:55 | - | - |
-| `00_pB-01` | the images-only last sheet on 041122/Fillable/Prakas | 18:55 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 17:59 → 18:57 · 57 min |
+| Slot window | 19:11 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 58 |
-| Longest silence | **24.3 min** — from 18:08:49, after `corpus-slice: 10 of 184 converted` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **50 min of 57 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 186 |
+| Longest silence | **7.0 min** — from 19:23:53, after `corpus-slice: 90 of 228 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **17 min of 55 = 32%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,18 +117,18 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
-| build - compiling the engine | **2 min** | `#` |
-| fix - diagnose and change the engine | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-| other - not attributed to a tool | **3 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
+| build - compiling the engine | **6 min** | `###` |
+| fix - diagnose and change the engine | **3 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 7 distinct beat(s) that matched no phase. They said:
+The unattributed row is 8 distinct beat(s) that matched no phase. They said:
 
-- `STAGE A: measuring Google line pitch vs declared on eq-matrix-05`
-- `floorUnit arm: LO 800.6 vs source 800.9, Google 2 pages 1 line over; running corpus regression`
-- `00_page_count -> reverted`
+- `score-slice: slice 1 starting, 243 to go`
+- `score-slice: slice 1 starting, 207 to go`
+- `score-slice: slice 1 starting, 169 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -33,16 +33,28 @@ esac
 # claim that has not beaten for 45 minutes, reaps a live run, and two runs work one tree. That is
 # the shape the ledger calls "43 percent of claims die without releasing", measured on this hook.
 #
-# So the gate is skipped ONLY when both are true, and the second test is the one that matters:
-#   1. the commit says what it is (subject begins "beacon:" or "claim:"), and
-#   2. EVERY path it changed is under tools/p2w-bench/ - state, tables, ledgers, findings - so it
-#      cannot carry an engine, a writer, a benchmark input or a document.
-# A commit with one file outside that directory is judged exactly as it was before.
+# BLOCKERS.md named this on 04 Dec 23:19 ("the pre-commit hook refuses EVERY commit, including a
+# state commit ... the hook is not scoped to the files a commit touches") and prescribed the fix
+# ("skip when scope.py says the change is neither docx, txt nor engine"). This is that scope, done
+# with the file list instead of scope.py, and it is deliberately NARROWER than "anything under
+# tools/p2w-bench/": that directory also holds this gate, regress.py, scope.py, the .txt table
+# --check compares, DEBT-JUSTIFIED.json, DEBT-SNAPSHOT.json and every conversion and measurement
+# tool. A commit that could touch those and be skipped is a gate that can be moved out of its own
+# way. So the exemption is the EXACT SEVEN FILES round.py's beacon writes (round.py:_push_beacon)
+# and nothing else - not a directory, not a prefix.
+STATE_ONLY="tools/p2w-bench/ROUND.json tools/p2w-bench/RUN.json tools/p2w-bench/TIMELINE.jsonl tools/p2w-bench/TRACE.md tools/p2w-bench/HANDOFF.json tools/p2w-bench/HANDOFF.md tools/p2w-bench/RUN-LOG.md"
 case "$(git log -1 --format=%s 2>/dev/null)" in
   "beacon:"*|"claim:"*)
-    _outside="$(git diff-tree --no-commit-id --name-only -r HEAD | grep -v '^tools/p2w-bench/' | head -1)"
-    if [ -z "$_outside" ]; then
-      echo "POST-COMMIT GATE: state-only commit (beacon/claim) - nothing to measure" >&2
+    _paths="$(git diff-tree --no-commit-id --name-only -r HEAD)"
+    _outside=""
+    for _p in $_paths; do
+      case " $STATE_ONLY " in
+        *" $_p "*) ;;
+        *) _outside="$_p"; break ;;
+      esac
+    done
+    if [ -z "$_outside" ] && [ -n "$_paths" ]; then
+      echo "POST-COMMIT GATE: state-only commit (beacon/claim, $(echo "$_paths" | wc -l) file(s) from round.py's own list) - nothing to measure" >&2
       exit 0
     fi
     ;;
