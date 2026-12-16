@@ -1642,6 +1642,7 @@ def txt():
     # only the fallback. Both sides go through mktime against the same wall clock, so the sandbox's own
     # timezone cancels out and the IST stamp needs no offset constant.
     _txt_age_h = None
+    _at = ""
     try:
         _st = json.load(open(os.path.join(HERE, "txt", "STATE-TXT.json"), encoding="utf-8"))
         _at = str(_st.get("at") or "")[:16]
@@ -1719,7 +1720,7 @@ def txt():
             "failing": len(bad), "top": top,
             "moved": moved, "regressed": regressed,
             "pct": round(100.0 * len(clean) / len(rows), 1),
-            "age_h": _txt_age_h}
+            "age_h": _txt_age_h, "at": _at}
 
 
 def subagents():
@@ -2523,10 +2524,19 @@ def main(argv):
         # reading as a healthy one. The age goes first so a stale table cannot look current.
         if tx.get("age_h") is not None:
             _a = tx["age_h"]
-            L.append("| Measured | **%s ago**%s |" % (
-                ("%.1f h" % _a) if _a >= 1 else ("%d min" % int(_a * 60)),
-                "" if _a < 6 else " - nothing re-measures this on a schedule; run "
-                "`txt_gate.py --score 60`" if _a >= 6 else ""))
+            # THE ROW IS A TIMESTAMP, NOT A RELATIVE AGE, BECAUSE A RELATIVE AGE CANNOT BE CHECKED.
+            #
+            # lastmessage.py compares every Progress-table number against a fresh report.py run, and
+            # this row printed "27 min ago" - a value that changes every minute it is not regenerated.
+            # So a report a run committed could never match the checker's own run, and the run was
+            # told "1 number does not match" for a table it had copied correctly. Measured 17 Dec:
+            # the 02:55 fixer report failed verification on exactly this row, twice.
+            #
+            # The absolute stamp is what the row is about ("how old are these numbers, read from the
+            # data"), it is stable across re-runs, and the 6-hour stale warning is unchanged.
+            _warn = (" - %.1f h old; nothing re-measures this on a schedule; run "
+                     "`txt_gate.py --score 60`" % _a) if _a >= 6 else ""
+            L.append("| Measured | **%s**%s |" % (str(tx.get("at") or "not stamped"), _warn))
         L.append("| Scored | **%d** of %d |" % (tx["scored"], tx.get("total") or tx["scored"]))
         L.append("| Clean - every applicable check passes | **%d** (%.1f%%) |" % (tx["clean"], tx["pct"]))
         L.append("| Failing at least one check | **%d** |" % tx["failing"])

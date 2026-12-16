@@ -22,10 +22,10 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (28 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (225 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **6 disagreement(s)** - kept change: 1 code commit(s) in this window, first: instrument: the even-shave census, and the page- vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (29 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
-| Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
+| Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
 | **Fixed - Google, every applicable check** | **13** of the **237** re-measured on this engine - **0** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
@@ -36,6 +36,10 @@
 | The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > The slot I claimed was dead: the :50 run's beacon was 57 minutes old against a 45-minute window, so I
 > force-released nothing and claimed at 01:20. Phase is `fix`, STAGE A is the only legal row, and the
@@ -96,7 +100,7 @@
 
 | | |
 |:--|:--|
-| Measured | **28 min ago** |
+| Measured | **2026-12-17 02:29** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
