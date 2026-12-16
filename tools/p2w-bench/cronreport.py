@@ -96,7 +96,7 @@ def _current_engine():
         return ""
 
 
-def _is_current(j, now):
+def _is_current(j, now, name=None):
     """A FILE ON DISK IS NOT A MEASUREMENT - the same rule gverify.py:_done() has applied since 21 Nov.
 
     Measured 1 Dec 2026: this counted every .json in benchmarks/gverify with no engine filter and
@@ -132,7 +132,14 @@ def _is_current(j, now):
         return True
     try:
         import gverify as _gv
-        return bool(_gv._record_current(j.get("name") or "", j))
+        # A LIBREOFFICE RECORD CARRIES NO `name` FIELD. Google's does; the LO half is written by
+        # collect_lo() and keys its document by FILE NAME only. So `j.get("name") or ""` handed
+        # _record_current an empty name, _docxml_sha("") returned None, and the docx-bytes branch was
+        # dead for every LO record - the currency test silently degraded to the engine stamp. Measured
+        # 17 Dec: this generator printed "LibreOffice on 2 of the 19 pairs measured on the same engine"
+        # while gverify.py --matrix, over the same store in the same minute, read 68 of 237 passing and
+        # "LibreOffice on the tree engine : 237 of 237 pairs". The caller passes the file stem now.
+        return bool(_gv._record_current(name or j.get("name") or "", j))
     except Exception:
         e = j.get("engine") or ""
         return bool(e) and (e == now or now.startswith(e) or e.startswith(now))
@@ -571,7 +578,7 @@ def gverify():
             j = json.load(open(f, encoding="utf-8"))
         except Exception:
             continue
-        if not _is_current(j, _now):
+        if not _is_current(j, _now, os.path.basename(f)[:-5]):
             continue
         lpairs += 1
         if not any(v.get("ok") is False for v in (j.get("checks") or {}).values()):

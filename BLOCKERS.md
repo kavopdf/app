@@ -1259,3 +1259,29 @@ spec leaves the blast radius open; it is not a one-build change.
 What would overturn this: a run that lands a scoped construct and measures it on the full corpus in
 Google. The named next arms, with the measurement each needs first, are in
 `FINDINGS/THE-NINE-REFUSALS-RE-MEASURED-ON-THE-TREE-ENGINE-17DEC-relay.md` §3–§5.
+
+---
+
+# 2026-12-17 02:33 IST - gverify, classify stage: two instrument readings that disagreed
+
+**1. The matrix banner says MOVED while every row is the tree's own document.**
+`gverify.py --matrix` prints `measured on : 7cef7b3b4a2da27c` and `tree now : b7c0aa5cdc44e916 <- MOVED:
+this table is stale, re-run --matrix`, directly above `Google on the tree engine : 237 of 237 pairs` and
+`LibreOffice on the tree engine : 237 of 237 pairs`. Both of those counts use `_record_current`, which
+accepts a record whose `word/document.xml` hash is the hash this build emits; the banner is the only line
+still reading the raw `engine` string. Measured this run over the whole store: all 244 records carry a
+`docxml` hash equal to `_docxml_sha(name)` for the tree's build, 0 mismatches, so no verdict is inherited
+and no document needs re-measuring. The banner is about the engine stamp, not the bytes.
+*What would clear it:* `--matrix` naming "measured on" from the docx-bytes test it already applies rather
+than from the modal `engine` string, or a Google re-measure of the corpus on the current engine, which
+costs a Drive round trip per document and moves no verdict. The table is committed as the tool prints
+it, unedited.
+
+**2. `cronreport.py` counted the LibreOffice half by engine stamp only - fixed here, on a measurement.**
+`_is_current` delegated to `gverify._record_current(j.get("name") or "", j)`. A Google record carries a
+`name` field; a LibreOffice record does not - `collect_lo()` keys its document by file name only. So the
+docx-bytes branch was dead for every LO record, `_docxml_sha("")` returned None, and the currency test
+fell back to the stamp alone. In the same minute this generator printed "LibreOffice on 2 of the 19 pairs
+measured on the same engine" while `gverify.py --matrix` read 68 of 237 passing over 237 of 237 pairs.
+`_is_current` now takes the file stem and the LO loop passes it; the generator and `--matrix` agree. No
+engine code was touched.
