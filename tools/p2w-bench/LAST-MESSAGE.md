@@ -1,4 +1,4 @@
-**16 Dec 2026 · slot 12:13 → running IST · 32 min**
+**16 Dec 2026 · slot 12:13 → running IST · 37 min**
 
 **Which stage, and the two numbers that decide it.** STAGE A - refusals are not zero on both
 renderers, so no other row was legal. Read live off `gverify.py --report` at the end of the run, on
@@ -8,9 +8,10 @@ engine `19282927258e6ed6`:
 google refused 9 of 244   |   libreoffice refused 0 of 244
 ```
 
-**Google clean vs LibreOffice clean, side by side.** Google **13** pass every check offered, of 244
-verified; LibreOffice **68** pass every check offered (`gverify.py --matrix`). Google is primary and
-Google is the number that is far behind. 
+**Google clean vs LibreOffice clean, side by side.** Google **13** pass every check offered; LibreOffice
+**68** pass every check offered (`gverify.py --matrix`). Google is primary and Google is the number
+that is far behind.
+
 **The slot.** Claimed 12:13 with the slot free - origin's `ROUND.json` read `fixer_started: 0` and the
 :50 run had released at 12:03 (`2e3d3fa`). No force-release was needed and none was done.
 
@@ -36,6 +37,28 @@ bought with four documents, one nearly tripled - refused and reverted.
 `FINDINGS/THE-JUDGED-OVERRUN-PAYMENT-CLEARS-ONE-GOOGLE-REFUSAL-AND-COSTS-FOUR-PIXEL-LEVELS-16DEC-relay.md`
 carries both tables. **This reproduces the 16 Dec fixer's own measurement of the same family to the
 digit** (`374_org_chart 5.47 -> 15.16` in both), from a separate build and a separate conversion.
+
+## And the arm the NEXT run should build, with its two legs both measured
+
+The only construct that is correct on Google and free on the pixel leg is the clamp of the ONE
+`w:before` that crosses the sheet bottom: Google discards such a gap, so clamping it moves no ink above
+it. It is proven on Google for three of the six single-sheet refusals (300: 1371->205, price-list:
+1898->879, script: 358->180, each 2 pages -> 1). Its LibreOffice cost was a fear until this run
+measured it - one integer rewritten per document, both legs rendered here:
+
+| document | `soffice` pages | agree% | ink1% |
+|---|---|---|---|
+| `300_prescription_rx` | 1 -> 1 | 97.86 -> 97.86 | 62.37 -> 62.37 |
+| `price-list-right-aligned-amounts` | 1 -> 1 | 96.90 -> 96.87 | 64.99 -> 63.03 |
+| `script-devanagari-heavy-08` | 1 -> 1 | 98.24 -> 98.15 | 78.50 -> 73.90 |
+
+Three Google refusals for a hundredth of a point of LibreOffice agreement, and no page count moves -
+against one refusal for a document that triples on the arm above. Two sub-agents worked this run: one
+named the engine site for the clamp (line 2680, the last statements of the `ctx.autoPage` rewrite
+block, where `autoTw` at 2510 and `googleExtraTwSeen` at 2397 are both live) and wrote the walk; the
+other question - the LibreOffice leg - this run answered by measuring it. The two numbers the next run
+must read before writing the clamp are the per-page `extra=` on these three (`-Dp2w.debugBudget=1`) and
+whether `script-devanagari-heavy-08` keeps the auto construct (`AUTOPAGE ABANDONED` at 2669).
 
 ## Rows, attempts, and what closed
 
@@ -76,43 +99,41 @@ digit** (`374_org_chart 5.47 -> 15.16` in both), from a separate build and a sep
 - Four releases published and kept as evidence: `p2w-overbody-ctl-16dec-relay`,
   `p2w-overbody-arm-16dec-relay`, `p2w-ob2ctl-16dec-relay`, `p2w-ob2arm-16dec-relay`. Nothing deleted.
 
-## What remains, and the one step this run narrowed it to
+## What remains
 
 Google 9 refusals: six single-sheet (`300_prescription_rx`, `330_cad_drawing_sheet`, `eq-matrix-05`,
 `itr-computation-with-slab-table`, `price-list-right-aligned-amounts`, `script-devanagari-heavy-08`)
 and three multi-sheet forms (`041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`,
 `Prakashan_Print_Fidelity_Handbook`). Pending 205 rows wait behind them and were not touched, correctly.
 
-The only construct in this repository that is both correct on Google and free on the pixel leg is the
-`w:before` clamp where the gap would cross the sheet bottom - Google discards such a gap, so clamping
-it moves no ink above it, and it is proven on three of the six (300: 1371->205, price-list: 1898->879,
-script: 358->180). It is not landable because `fitPage` cannot see the renderer's excess - and this run
-measured why: **adding the excess to `fitPage` changes 0 of 244**, because every one of these pages is
-written with `ctx.autoPage` true, where the excess is deliberately not charged. The clamp has to be
-applied inside the rewrite's own pass, where `autoTw` and the page's excess are both known to the
-twip, instead of through `fitPage`. That is a small change and it is the next one.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.4 h ago** |
+| Measured | **1.5 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
+## Subagents
+
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageclamp-site-01` | where in the rewrite's own pass a clamp of the one w | 12:50 | - | - |
+| `pagelo-leg-01` | what the proven w:before clamp costs on the LibreOff | 12:50 | - | - |
+
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:13 → running · 32 min |
+| Slot window | 12:13 → running · 37 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 72 |
+| Tool beats | 78 |
 | Longest silence | **13.2 min** — from 12:13:37, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **16 min of 30 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **22 min of 37 = 60%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -120,8 +141,9 @@ twip, instead of through `fitPage`. That is a small change and it is the next on
 
 | Phase | Time | |
 |:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | fix - diagnose and change the engine | **2 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `###################` |
+| measure or build - a conversion, screen or compile writes no beacon | **25 min** | `##################` |
 | other - not attributed to a tool | **1 min** | `#` |
 
 The unattributed row is 4 distinct beat(s) that matched no phase. They said:

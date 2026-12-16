@@ -148,3 +148,38 @@ tripled, is the trade the 15 Dec arm (1 refusal, 181 documents), the 16 Dec fixe
    and already pays debts out of gaps three times over (`shaveBandGap`, `shaveLastGap`,
    `shaveFootRow`); what it has never done is clamp the ONE gap that crosses the bottom rather than
    pay an arbitrary debt out of the nearest one that fits.
+
+---
+
+## 8. The one measurement the clamp needed, taken at the end of this run
+
+The next arm named in §7 is the `w:before` clamp, and the question it has always carried is what it
+costs on the LibreOffice leg: there the page FITS, so the gap is spent and clamping it displaces the
+text below. That was a fear, not a number. It is a number now.
+
+Built by rewriting ONE `w:before` integer in the tree's own `.docx` - exactly the arm the 16 Dec relay
+measured through Drive - one occurrence per document, nothing else touched:
+
+| document | gap | `soffice` pages ctl -> arm | agree% ctl -> arm | ink1% ctl -> arm |
+|---|---:|---|---|---|
+| `300_prescription_rx` | 1371 -> 205 | 1 -> 1 | 97.86 -> **97.86** | 62.37 -> 62.37 |
+| `price-list-right-aligned-amounts` | 1898 -> 879 | 1 -> 1 | 96.90 -> **96.87** | 64.99 -> 63.03 |
+| `script-devanagari-heavy-08` | 358 -> 180 | 1 -> 1 | 98.24 -> **98.15** | 78.50 -> 73.90 |
+
+(`pixel-score.py --score <source.pdf> <soffice render>`, both legs rendered this run.)
+
+**So the clamp costs LibreOffice 0.00, 0.03 and 0.09 points of agreement on the three documents it
+clears, and no page count moves.** Compare the arm this run refused: `374_org_chart` 5.47 -> 15.16 on
+`share5`. Three Google refusals for a hundredth of a point is a different order of trade from one
+refusal for a document that triples, and it is the first time this class has had a construct whose
+two legs have both been measured and both survived.
+
+**What is still not established**, and it is the whole of the next run's work: whether the engine can
+find that gap itself. A sub-agent reading `DocxWriter.java` this run named the site - line 2680, the
+last two statements of the `ctx.autoPage` rewrite block, where `autoTw` (2510) and `googleExtraTwSeen`
+(2397) are both live - and wrote the walk: the last top-level `w:before` whose prefix height
+(`spacingTw(pg.substring(0, at))`) plus the page's Google excess still leaves the sheet. It also named
+the two numbers that decide it, and neither is in the file: the per-page `extra=` on these three
+documents (`-Dp2w.debugBudget=1`) and whether `script-devanagari-heavy-08`'s page keeps the auto
+construct or is reverted by the abandon test at 2669 (`AUTOPAGE ABANDONED`). **Read those two before
+writing the clamp.**

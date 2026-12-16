@@ -198,3 +198,4 @@
 | 16 Dec 12:02 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
 | 16 Dec 12:13 | fixer | slot claimed - fixer running |
 | 16 Dec 12:44 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/? moved) |
+| 16 Dec 12:51 | fixer | slot FORCED released - no reason given |

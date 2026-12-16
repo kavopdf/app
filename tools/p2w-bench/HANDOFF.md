@@ -20,8 +20,8 @@ unfinished work, not as a result.
 | | |
 |---|---|
 | started | 12:13 |
-| ended | still running |
-| how it ended | - |
+| ended | 12:51 |
+| how it ended | forced |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pB-01 | 00_page_count | B | is the spilled line on 78_mixed a flow footer or a footer part | 12:12 | 12:35 | running |  |
-| 00_ppixel-leg-01 | 00_page_count | pixel-leg | is the LO share@5 veto a real loss or a proxy artefact | 14:13 | PROXY ARTEFACT or REAL LOSS with the measurement | running |  |
 | gategoogle-first-01 | gate | google-first | write the google-first gate spec and its falsification tests | 14:13 | spec with file:line sites and 29 test cases | running |  |
 | 00_pA-03 | 00_page_count | A | why the two Account Opening Forms render one page too many in LibreOff | 20:56 | 20:25 | running |  |
 | 00_pA-04 | 00_page_count | A | what is the last flow block on each surplus page of the six single-she | 00:45 | 02:00 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | Audi-01 | Audit of the line-box re-parameterisation |  |  | 08:58 |  | running |  |
 | read-01 | reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md |  |  | 12:01 |  | running |  |
 | news-01 | newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md |  |  | 12:01 |  | running |  |
+| pageclamp-site-01 | page-count | clamp-site | where in the rewrite's own pass a clamp of the one w:before that cross | 12:50 | 13:33 | running |  |
+| pagelo-leg-01 | page-count | lo-leg | what the proven w:before clamp costs on the LibreOffice leg, measured  | 12:50 | 13:41 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:28` attempt 12 on page-count:300_prescription_rx -> lead
-- `03:43` agent deployed: page-count / Google-only growth audit - per-element growth of the nine Google-only refusals, LibreOffice as control - la
 - `03:43` agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice 
 - `04:26` attempt 15 on page-count:300_prescription_rx -> reverted
 - `04:40` attempt 7 on page-count:330_cad_drawing_sheet -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:01` agent deployed: newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md /  - 
 - `12:02` attempt 22 on page-count:300_prescription_rx -> reverted
 - `12:44` attempt 11 on page-count:price-list-right-aligned-amounts -> reverted
+- `12:50` agent deployed: page-count / clamp-site - where in the rewrite's own pass a clamp of the one w:before that crosses the she
+- `12:50` agent deployed: page-count / lo-leg - what the proven w:before clamp costs on the LibreOffice leg, measured on the thr
 
 ## Where the rest of the state lives
 
