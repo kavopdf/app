@@ -24073,3 +24073,28 @@
 {"t": 1797407042.6144047, "ist": "13:14:02", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797407042.63532, "ist": "13:14:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797407088.471621, "ist": "13:14:48", "ev": "beat", "d": "relay: reading the w:before clamp arm the last run named (DocxWriter:2680)"}
+{"t": 1797407918.2254438, "ist": "13:28:38", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
+{"t": 1797407942.4070804, "ist": "13:29:02", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797407953.4805186, "ist": "13:29:13", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1797407964.4929833, "ist": "13:29:24", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1797407976.209094, "ist": "13:29:36", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1797407987.279509, "ist": "13:29:47", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1797407998.2938006, "ist": "13:29:58", "ev": "beat", "d": "p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1797408019.5657768, "ist": "13:30:19", "ev": "beat", "d": "p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1797408030.874568, "ist": "13:30:30", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1797408042.067594, "ist": "13:30:42", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1797408053.3611813, "ist": "13:30:53", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1797408064.2321684, "ist": "13:31:04", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1797408075.293712, "ist": "13:31:15", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1797408097.38713, "ist": "13:31:37", "ev": "beat", "d": "p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1797408108.3969405, "ist": "13:31:48", "ev": "beat", "d": "p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1797408119.7894948, "ist": "13:31:59", "ev": "beat", "d": "p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1797408131.1183312, "ist": "13:32:11", "ev": "beat", "d": "p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1797408142.0069113, "ist": "13:32:22", "ev": "beat", "d": "p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1797408152.9824479, "ist": "13:32:32", "ev": "beat", "d": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1797408345.7186716, "ist": "13:35:45", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797408347.4928982, "ist": "13:35:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797408348.969617, "ist": "13:35:48", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797408348.995304, "ist": "13:35:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797408352.3894396, "ist": "13:35:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797408355.768099, "ist": "13:35:55", "ev": "beat", "d": "pending.py: reading the pending gate"}

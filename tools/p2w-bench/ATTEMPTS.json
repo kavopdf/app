@@ -2127,13 +2127,8 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 22,
+  "attempts": 23,
   "history": [
-   {
-    "at": "2026-12-13 13:17",
-    "outcome": "reverted",
-    "reason": "single-sheet cell box with advance>=box guard: LO 1->2 pages (a new LO refusal), 47 auto cell paragraphs vs 13 - reverted"
-   },
    {
     "at": "2026-12-13 16:49",
     "changed": {
@@ -2325,6 +2320,18 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 2 (same run): THE ONE DOCUMENT THAT BLOCKS THE CLAMP IS A REAL LOSS, NOT A PAGE-COUNT ARTEFACT. Bisected on the pod: newspaper-2col-fullwidth-headline's clamp arm and its HEAD control rendered",
     "total": null
+   },
+   {
+    "at": "2026-12-16 13:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "crossing-gap clamp: 300_prescription_rx 2 -> 1 CLEARED on Google (Drive, this run) with 0 new refusals in a 5-document sample, but it fires on 84 of 244 documents because the modelled googleExtraTw is",
+    "total": null
    }
   ],
   "last": null,
@@ -2349,11 +2356,12 @@
    "reverted",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, lead, reverted, reverted, reverted, lead, lead, reverted, reverted, lead, reverted)",
   "parked_at": "16 Dec 04:26",
-  "reason": "ATTEMPT 2 (same run): THE ONE DOCUMENT THAT BLOCKS THE CLAMP IS A REAL LOSS, NOT A PAGE-COUNT ARTEFACT. Bisected on the pod: newspaper-2col-fullwidth-headline's clamp arm and its HEAD control rendered through soffice in the same session - 'CIVIC INFRASTRUCTURE' moves 139.2 -> 97.5 pt and the standfirst with it, same 1 page, same ink bottom 819.8, so that document's LibreOffice render really does move 41.7 pt up and its source draws the headline block where HEAD puts it. share5 30.14 -> 34.39 is a true reading. An independent Explore agent refuted all six candidate non-fitted discriminators with data - size/box ratio (newspaper 0.731 and 0.832 straddle 300's 0.798), pageFirst (341 and 390 are page-first and BETTER), next sibling (all four followed by w:p), in-cell (none of the four is in a w:tc), ctx.cols (not passed into spacing() at all). Engine reverted again, corpus rebuilt, gate PASS.",
+  "reason": "crossing-gap clamp: 300_prescription_rx 2 -> 1 CLEARED on Google (Drive, this run) with 0 new refusals in a 5-document sample, but it fires on 84 of 244 documents because the modelled googleExtraTw is wrong in both directions; gate refuses on w:before-any +1 on 6 documents and 041122 joining the debt. Target-selection is the blocker, not the construct",
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
@@ -2371,7 +2379,8 @@
    "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byte-identical), LO refusals 0->0 - but REFUTED on the pixel leg: LibreOffice baselines move on 24 of 24 sampled changed documents, median 0.7-23.8 pt, max 64.20 pt. FINDINGS/THE-AUTO-CONSTRUCT-CLEARS-THREE-GOOGLE-REFUSALS-AND-MOVES-EVERY-BASELINE-IT-TOUCHES-16DEC-fixer.md",
    "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code discarded 244/244 verdicts. FINDINGS/16DEC-A-VERDICT-IS-A-FACT-ABOUT-A-DOCX-NOT-AN-ENGINE-STAMP-fixer.md",
    "AUTO-FLOOR MULTIPLE CLAMP (the floor's w:line is a multiple of a line, not a length). One line in DocxWriter.spacing(): lineOut = min(240, max(1, before+line)) where the floor already fires. Built, whole corpus converted, full 243-document pixel leg scored and published by rank.py, and 300 rendered through Google with its HEAD control in the same session. GOOGLE: Medicine header 249.8 -> 219.0 pt, signature 778.9 -> 748.1 pt, i.e. -30.8 pt of the 79 pt the page is over; the page count stays 2 and both exports are kept. LIBREOFFICE pixel leg: 15 docx changed, 14 better or equal (312_affidavit_stamp_paper 64.13 -> 1.49, 341_shipping_manifest 5.80 -> 1.46, 300 4.76 -> 3.89, 381 1.43 -> 0.56, 390 4.84 -> 4.54, 375 2.03 -> 1.85) and 1 worse (newspaper-2col-fullwidth-headline 30.14 -> 34.39). regress.py --check REFUSED on that one document, no override. Engine reverted, tree restored, gate PASS. Finding: FINDINGS/16DEC-THE-AUTO-FLOOR-WRITES-A-LENGTH-INTO-A-MULTIPLE-16DEC-fixer.md",
-   "ATTEMPT 2 (same run): THE ONE DOCUMENT THAT BLOCKS THE CLAMP IS A REAL LOSS, NOT A PAGE-COUNT ARTEFACT. Bisected on the pod: newspaper-2col-fullwidth-headline's clamp arm and its HEAD control rendered through soffice in the same session - 'CIVIC INFRASTRUCTURE' moves 139.2 -> 97.5 pt and the standfirst with it, same 1 page, same ink bottom 819.8, so that document's LibreOffice render really does move 41.7 pt up and its source draws the headline block where HEAD puts it. share5 30.14 -> 34.39 is a true reading. An independent Explore agent refuted all six candidate non-fitted discriminators with data - size/box ratio (newspaper 0.731 and 0.832 straddle 300's 0.798), pageFirst (341 and 390 are page-first and BETTER), next sibling (all four followed by w:p), in-cell (none of the four is in a w:tc), ctx.cols (not passed into spacing() at all). Engine reverted again, corpus rebuilt, gate PASS."
+   "ATTEMPT 2 (same run): THE ONE DOCUMENT THAT BLOCKS THE CLAMP IS A REAL LOSS, NOT A PAGE-COUNT ARTEFACT. Bisected on the pod: newspaper-2col-fullwidth-headline's clamp arm and its HEAD control rendered through soffice in the same session - 'CIVIC INFRASTRUCTURE' moves 139.2 -> 97.5 pt and the standfirst with it, same 1 page, same ink bottom 819.8, so that document's LibreOffice render really does move 41.7 pt up and its source draws the headline block where HEAD puts it. share5 30.14 -> 34.39 is a true reading. An independent Explore agent refuted all six candidate non-fitted discriminators with data - size/box ratio (newspaper 0.731 and 0.832 straddle 300's 0.798), pageFirst (341 and 390 are page-first and BETTER), next sibling (all four followed by w:p), in-cell (none of the four is in a w:tc), ctx.cols (not passed into spacing() at all). Engine reverted again, corpus rebuilt, gate PASS.",
+   "crossing-gap clamp: 300_prescription_rx 2 -> 1 CLEARED on Google (Drive, this run) with 0 new refusals in a 5-document sample, but it fires on 84 of 244 documents because the modelled googleExtraTw is wrong in both directions; gate refuses on w:before-any +1 on 6 documents and 041122 joining the debt. Target-selection is the blocker, not the construct"
   ],
   "reset_at": "2026-12-15T22:56Z",
   "skipped_at": "14 Dec 12:25",

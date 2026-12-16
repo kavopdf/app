@@ -1,14 +1,15 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 86e0464c4 beacon: fixer beat at 12:40
-date:   2026-12-16T07:10Z
+commit: 800bbb5dd beacon: fixer beat at 13:32
+date:   2026-12-16T08:02Z
 
-  engine fingerprint : c5b3b044eecd906f
+  engine fingerprint : 2930f74544f219a8
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 19282927258e6ed6, the tree is 3ab4ffe6f3d4615d
+  ENGINE CHANGED (docx): table measured on 19282927258e6ed6, the tree is 96c5dafe0f0d7369
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : 225 of 243 .docx unchanged in this build (engine 3ab4ffe6f3d4615d, 18 of 244 moved)
-  google-leg : 234 of 244 results carry the engine in the tree, 10 do not
-  lo-leg     : 226 of 244 results carry the engine in the tree, 18 do not
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 19282927258e6ed6, the tree is 96c5dafe0f0d7369 - a list from another build names a different set of documents)
+               a rise is judged as a regression, as before
+  google-leg : 160 of 244 results carry the engine in the tree, 84 do not
+  lo-leg     : 152 of 244 results carry the engine in the tree, 92 do not
   docx: no document got worse, and no new one joined the debt
   docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -20,10 +21,12 @@ date:   2026-12-16T07:10Z
   debt: JUSTIFIED  Account_Opening_Form_Fillable_fill 98.65 -> 99.02   DEEPENED   (page-count class: Google renders 12 pages for 9 - judged the)
   debt ratchet: 3 movement(s), every one justified in this commit - allowed
 
-  A per-document rise below may be the engine change and not this diff. Attribute it
-  to a commit before fixing it, and re-stamp with --reason when the old number is
-  shown to be a measurement of another engine's output.
-  62_two_col_newsletter_pull_quote: w:before-any 34 now, the mark has 33 for this document
+  brochure-3col-with-sidebar-box: w:before-any 84 now, the mark has 83 for this document
+  gst-invoice-with-qr-code: w:before-any 93 now, the mark has 92 for this document
+  question-paper-marks-right-margin: w:before-any 41 now, the mark has 40 for this document
+  report-2col-table-spanning-both-columns: w:before-any 88 now, the mark has 87 for this document
+  table-inside-two-column-page: w:before-any 64 now, the mark has 63 for this document
+  table-of-contents-dot-leaders: w:before-any 55 now, the mark has 54 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
