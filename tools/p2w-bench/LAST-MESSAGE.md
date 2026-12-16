@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 13:13 → running IST · 59 min**
+**16 Dec 2026 · slot 13:13 → running IST · 1h 00m**
 
 
 ## Clean count
@@ -98,7 +98,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 13:13 → running · 59 min |
+| Slot window | 13:13 → running · 1h 00m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 42 |
 | Longest silence | **20.8 min** — from 13:36:21, after `pending.py: reading the pending gate` |
@@ -157,6 +157,7 @@ STAGE A is the only legal work while either count is above zero, and the row kin
 | 1 | same arm | Prakashan_Print_Fidelity_Handbook | 12 -> 12 | 10 -> 10 |
 | 2 | row-fit `--pad-tw 28` (content fitted to declaration minus assumed reader cell padding) | price-list-right-aligned-amounts | 1 -> 1, **identical geometry** — REFUTED | 1 -> 1 |
 | 3 | full-page-extent anchors clamped to 1 EMU | 041122-Account_Opening_Form | 12 -> 12 — REFUTED | 9 -> 9 |
+| 4 | **instrument document**: three tables, one 7 pt line a cell, declarations 312 / 400 / 312+200 tw | pitchprobe16dec (synthetic) | 1 page, row pitch **19.44 / 20.25 / 29.44 pt** | — |
 
 Every Google number is a Drive render made in this run, one unique upload tag per arm
 (`gpage-local.py`). Every LibreOffice number is `soffice` on this pod.
@@ -202,9 +203,11 @@ renderers, compared against HEAD, with one line saying why it failed.
 
 1. Google refused 9, LibreOffice refused 0. The two mechanisms this class has been chasing —
    a `w:before` shave and a `w:trHeight`/`hRule` declaration — are now both measured to their wall
-   on the same nine documents. The remaining surplus is a **reader** term (~0.95 pt a row on a
-   table, ~1.4 pt a row on the same table before the fit) that the writer neither declares nor
-   charges, and the next arm has to attack that, not the spacing.
+   on the same nine documents. Arm 4 named the residual instead of guessing it: a cell's `w:before`
+   is charged **1:1** (29.44 − 19.44 = exactly 10.00 pt for a 200 tw declaration) and the reader
+   adds only **~0.25 pt a row**. So the rest of the corpus surplus is **content the writer's model
+   does not count** — terms inside a cell that are neither `w:before` nor `w:line`. That is the next
+   arm's target, and it is now a specific question rather than "the reader adds something".
 2. `rowfit.py --from-store` is a measured repair for 1 of 9 at zero LibreOffice cost. It becomes
    landable the day a post-conversion step exists that the gate itself builds; until then a docx
    written outside the engine is a document the gate cannot score.
