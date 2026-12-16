@@ -1,10 +1,13 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "page-01",
+  "page-02"
+ ],
+ "attempts": 1,
  "class": "page-count:price-list-right-aligned-amounts",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "07:55",
+ "ended_ts": 1797387905.1888332,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

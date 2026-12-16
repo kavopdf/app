@@ -1411,3 +1411,7 @@
 {"_list": "notes", "_entry": {"at": "01:44", "text": "agent deployed: page-count-attempt-history / A - which arms are proven inert on the 15 Google page-count refusals and which remai"}}
 {"_list": "notes", "_entry": {"at": "01:47", "text": "agent deployed: next-page-count-arms / A - ranked arms on the 15 Google refusals + the pixel leg is now the wall"}}
 {"_list": "notes", "_entry": {"at": "03:42", "text": "agent deployed: page-count:newspaper-2col-fullwidth-headline / bandcharge - where the cell's first w:before is computed and what a general suppression would"}}
+{"_list": "notes", "_entry": {"at": "03:42", "text": "agent deployed: page-count / surplus - what the surplus sheet carries for every refused document"}}
+{"_list": "agents", "_entry": {"id": "measB-01", "class": "measure", "angle": "B", "question": "the 6 LibreOffice refusals: which construct places each surplus page, plus the narrowed floored-line fix and its exact selection set on all 244", "expected": "06:30", "deployed": "06:52", "status": "running", "finding": "", "deployed_at": "2026-12-15T06:52"}}
+{"_list": "notes", "_entry": {"at": "03:43", "text": "attempt 55 on 00_page_count -> reverted"}}
+{"_list": "agents", "_entry": {"id": "attr-01", "class": "attribution: per-line height attribution of 363_warranty_card and eq-matrix-05 against Google's own render", "angle": "", "question": "", "expected": "", "deployed": "09:43", "status": "running", "finding": "", "deployed_at": "2026-12-15T09:43"}}
