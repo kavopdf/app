@@ -25375,3 +25375,12 @@
 {"t": 1797450790.0526946, "ist": "01:23:10", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797450791.698075, "ist": "01:23:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797450832.3336911, "ist": "01:23:52", "ev": "release", "d": "baseline released"}
+{"t": 1797451033.5760734, "ist": "01:27:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: classify stage: regenerating the capability table"}
+{"t": 1797451053.7837503, "ist": "01:27:33", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451056.252629, "ist": "01:27:36", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451057.534319, "ist": "01:27:37", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451057.9675002, "ist": "01:27:37", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451058.6079986, "ist": "01:27:38", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451061.0858333, "ist": "01:27:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451062.3842542, "ist": "01:27:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797451062.8210535, "ist": "01:27:42", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
