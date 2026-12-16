@@ -23204,3 +23204,153 @@
 {"t": 1797391686.4556222, "ist": "08:58:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797391689.840372, "ist": "08:58:09", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797391694.056111, "ist": "08:58:14", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797390864.874468, "ist": "08:44:24", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 228 converted"}
+{"t": 1797390880.8057082, "ist": "08:44:40", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 228 converted"}
+{"t": 1797390881.13634, "ist": "08:44:41", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 228 converted"}
+{"t": 1797390881.462121, "ist": "08:44:41", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 228 converted"}
+{"t": 1797390901.3956838, "ist": "08:45:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 228 converted"}
+{"t": 1797390901.7968132, "ist": "08:45:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 228 converted"}
+{"t": 1797390902.2633617, "ist": "08:45:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 228 converted"}
+{"t": 1797390902.7899618, "ist": "08:45:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 80 of 228 converted"}
+{"t": 1797390903.2445526, "ist": "08:45:03", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 90 of 228 converted"}
+{"t": 1797390903.640379, "ist": "08:45:03", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 100 of 228 converted"}
+{"t": 1797390904.0074155, "ist": "08:45:04", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 110 of 228 converted"}
+{"t": 1797390904.419326, "ist": "08:45:04", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 120 of 228 converted"}
+{"t": 1797390909.3746932, "ist": "08:45:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 130 of 228 converted"}
+{"t": 1797390917.7278135, "ist": "08:45:17", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 140 of 228 converted"}
+{"t": 1797390918.033142, "ist": "08:45:18", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 150 of 228 converted"}
+{"t": 1797390919.304957, "ist": "08:45:19", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 160 of 228 converted"}
+{"t": 1797390926.298535, "ist": "08:45:26", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 170 of 228 converted"}
+{"t": 1797390948.040511, "ist": "08:45:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 180 of 228 converted"}
+{"t": 1797390948.1299002, "ist": "08:45:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 190 of 228 converted"}
+{"t": 1797390948.1979816, "ist": "08:45:48", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 200 of 228 converted"}
+{"t": 1797390949.2133412, "ist": "08:45:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 210 of 228 converted"}
+{"t": 1797390949.2723572, "ist": "08:45:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 220 of 228 converted"}
+{"t": 1797390949.3071947, "ist": "08:45:49", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 228 of 228 converted"}
+{"t": 1797391089.06922, "ist": "08:48:09", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: slice 1 starting, 243 to go"}
+{"t": 1797391102.612105, "ist": "08:48:22", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797391104.3631032, "ist": "08:48:24", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
+{"t": 1797391106.110103, "ist": "08:48:26", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 06_rect_paid_stamp_red_trans (6 in this pass)"}
+{"t": 1797391107.821316, "ist": "08:48:27", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 08_two_overlapping_stamps (8 in this pass)"}
+{"t": 1797391109.6340547, "ist": "08:48:29", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 10_stamp_as_image (10 in this pass)"}
+{"t": 1797391111.4904885, "ist": "08:48:31", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 13_stamp_non_english (12 in this pass)"}
+{"t": 1797391123.353963, "ist": "08:48:43", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 15_stamp_on_scanned_page (2 in this pass)"}
+{"t": 1797391125.3800113, "ist": "08:48:45", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 17_three_column_widths_txtpo (4 in this pass)"}
+{"t": 1797391127.188455, "ist": "08:48:47", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
+{"t": 1797391128.989804, "ist": "08:48:48", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
+{"t": 1797391130.7415926, "ist": "08:48:50", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1797391132.4697702, "ist": "08:48:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
+{"t": 1797391144.7700465, "ist": "08:49:04", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 27_two_column_left_short_txt (2 in this pass)"}
+{"t": 1797391146.5214863, "ist": "08:49:06", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 29_dot_leaders_txtpos (4 in this pass)"}
+{"t": 1797391148.3314931, "ist": "08:49:08", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 301_lab_report_panel (6 in this pass)"}
+{"t": 1797391150.1346502, "ist": "08:49:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 303_discharge_summary (8 in this pass)"}
+{"t": 1797391151.8735514, "ist": "08:49:11", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 305_vaccination_certificate (10 in this pass)"}
+{"t": 1797391153.6199489, "ist": "08:49:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)"}
+{"t": 1797391165.4678812, "ist": "08:49:25", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 311_fir_police_form (2 in this pass)"}
+{"t": 1797391167.2389235, "ist": "08:49:27", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 313_power_of_attorney (4 in this pass)"}
+{"t": 1797391169.0230145, "ist": "08:49:29", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 315_gazette_notification (6 in this pass)"}
+{"t": 1797391170.8067832, "ist": "08:49:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 317_rti_response (8 in this pass)"}
+{"t": 1797391172.5777063, "ist": "08:49:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 31_times_body_arial_headings (10 in this pass)"}
+{"t": 1797391174.364245, "ist": "08:49:34", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 321_auditors_report (12 in this pass)"}
+{"t": 1797391186.6367257, "ist": "08:49:46", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 323_credit_card_statement (2 in this pass)"}
+{"t": 1797391188.4006689, "ist": "08:49:48", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 326_itr_computation (4 in this pass)"}
+{"t": 1797391190.2299335, "ist": "08:49:50", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 330_cad_drawing_sheet (6 in this pass)"}
+{"t": 1797391191.8529687, "ist": "08:49:51", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 332_bom_on_drawing (8 in this pass)"}
+{"t": 1797391193.5800998, "ist": "08:49:53", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 334_patent_document (10 in this pass)"}
+{"t": 1797391195.424545, "ist": "08:49:55", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 33_sans_nondefault_body (12 in this pass)"}
+{"t": 1797391208.9396427, "ist": "08:50:08", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 341_shipping_manifest (2 in this pass)"}
+{"t": 1797391210.7263474, "ist": "08:50:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 343_air_waybill (4 in this pass)"}
+{"t": 1797391212.4832299, "ist": "08:50:12", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 34_monospace_document (6 in this pass)"}
+{"t": 1797391214.3240013, "ist": "08:50:14", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 351_omr_answer_sheet (8 in this pass)"}
+{"t": 1797391216.10922, "ist": "08:50:16", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 353_admit_card (10 in this pass)"}
+{"t": 1797391217.9080198, "ist": "08:50:17", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 360_restaurant_menu (12 in this pass)"}
+{"t": 1797391230.9657044, "ist": "08:50:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 362_price_list_dense (2 in this pass)"}
+{"t": 1797391232.614826, "ist": "08:50:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 364_event_ticket (4 in this pass)"}
+{"t": 1797391234.3526883, "ist": "08:50:34", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 36_embedded_subset_font (6 in this pass)"}
+{"t": 1797391236.1220827, "ist": "08:50:36", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 371_experience_certificate (8 in this pass)"}
+{"t": 1797391237.8265707, "ist": "08:50:37", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 373_leave_application_form (10 in this pass)"}
+{"t": 1797391239.4925106, "ist": "08:50:39", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 375_attendance_register (12 in this pass)"}
+{"t": 1797391252.1057584, "ist": "08:50:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 380_runbook_terminal_output (2 in this pass)"}
+{"t": 1797391253.94701, "ist": "08:50:53", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 382_architecture_diagram (4 in this pass)"}
+{"t": 1797391255.6149526, "ist": "08:50:55", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 38_faux_bold_italic_synthesi (6 in this pass)"}
+{"t": 1797391257.3538086, "ist": "08:50:57", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 391_survey_questionnaire_gri (8 in this pass)"}
+{"t": 1797391258.996606, "ist": "08:50:58", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 393_spectrum_peak_table (10 in this pass)"}
+{"t": 1797391260.7465775, "ist": "08:51:00", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 39_small_caps_letter_spacing (12 in this pass)"}
+{"t": 1797391273.0049968, "ist": "08:51:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 401_trifold_brochure (2 in this pass)"}
+{"t": 1797391274.7061503, "ist": "08:51:14", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 403_crossword_puzzle (4 in this pass)"}
+{"t": 1797391276.3787706, "ist": "08:51:16", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 405_sheet_music_lyrics (6 in this pass)"}
+{"t": 1797391278.090433, "ist": "08:51:18", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 407_id_card_front_back (8 in this pass)"}
+{"t": 1797391279.7936733, "ist": "08:51:19", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 410_form_xobject_reused (10 in this pass)"}
+{"t": 1797391281.4481256, "ist": "08:51:21", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 413_tagged_pdf_actualtext (12 in this pass)"}
+{"t": 1797391292.7056057, "ist": "08:51:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 415_inline_images (2 in this pass)"}
+{"t": 1797391294.3234375, "ist": "08:51:34", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 42_table_coloured_header_alt (4 in this pass)"}
+{"t": 1797391296.0932636, "ist": "08:51:36", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 44_coloured_underlined_hyper (6 in this pass)"}
+{"t": 1797391297.8631217, "ist": "08:51:37", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 46_chart_coloured_labels_bod (8 in this pass)"}
+{"t": 1797391299.630987, "ist": "08:51:39", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 48_form_coloured_border_colo (10 in this pass)"}
+{"t": 1797391301.3483834, "ist": "08:51:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 50_invoice_coloured_total_ro (12 in this pass)"}
+{"t": 1797391387.2508223, "ist": "08:53:07", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: slice 1 starting, 123 to go"}
+{"t": 1797391390.4921474, "ist": "08:53:10", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 52_one_cm_margin_wide_body (2 in this pass)"}
+{"t": 1797391392.287996, "ist": "08:53:12", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 54_two_column_body_full_widt (4 in this pass)"}
+{"t": 1797391394.0778527, "ist": "08:53:14", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 56_table_indented_from_margi (6 in this pass)"}
+{"t": 1797391395.825502, "ist": "08:53:15", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 601_fillable_admission_form (8 in this pass)"}
+{"t": 1797391397.5759575, "ist": "08:53:17", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 61_two_col_abstract_spanning (10 in this pass)"}
+{"t": 1797391399.3955183, "ist": "08:53:19", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 63_three_column_brochure (12 in this pass)"}
+{"t": 1797391401.1563792, "ist": "08:53:21", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 65_two_col_full_width_figure (2 in this pass)"}
+{"t": 1797391402.939635, "ist": "08:53:22", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 67_two_col_with_sidebar (4 in this pass)"}
+{"t": 1797391404.699098, "ist": "08:53:24", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 69_two_col_legal_numbered_cl (6 in this pass)"}
+{"t": 1797391406.5115201, "ist": "08:53:26", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 71_invoice_space_aligned_no_ (8 in this pass)"}
+{"t": 1797391408.2817216, "ist": "08:53:28", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 73_marksheet_subject_marks_g (10 in this pass)"}
+{"t": 1797391410.000135, "ist": "08:53:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 75_merged_header_cell_three_ (12 in this pass)"}
+{"t": 1797391411.7437944, "ist": "08:53:31", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 77_arabic_rtl_document (2 in this pass)"}
+{"t": 1797391413.420639, "ist": "08:53:33", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 79_inr_indian_digit_grouping (4 in this pass)"}
+{"t": 1797391415.151108, "ist": "08:53:35", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring admission-form-labels-left-b (6 in this pass)"}
+{"t": 1797391416.9216943, "ist": "08:53:36", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring annual-review-2col-uneven-co (8 in this pass)"}
+{"t": 1797391418.6788511, "ist": "08:53:38", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring bank-statement-horizontal-ru (10 in this pass)"}
+{"t": 1797391420.4580827, "ist": "08:53:40", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring boq-tender-bill-of-quantitie (12 in this pass)"}
+{"t": 1797391432.5830874, "ist": "08:53:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring bus-timetable-station-left-t (2 in this pass)"}
+{"t": 1797391434.3100097, "ist": "08:53:54", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring checkbox-blank-05 (4 in this pass)"}
+{"t": 1797391436.0507104, "ist": "08:53:56", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring checkbox-ticked-06 (6 in this pass)"}
+{"t": 1797391437.7855413, "ist": "08:53:57", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring electricity-bill (8 in this pass)"}
+{"t": 1797391439.5300856, "ist": "08:53:59", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring eq-fraction-03 (10 in this pass)"}
+{"t": 1797391441.2721128, "ist": "08:54:01", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring eq-integral-04 (12 in this pass)"}
+{"t": 1797391455.4573472, "ist": "08:54:15", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring eq-mixed-06 (2 in this pass)"}
+{"t": 1797391457.2329924, "ist": "08:54:17", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring gst-invoice-3line-items (4 in this pass)"}
+{"t": 1797391458.986224, "ist": "08:54:18", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring gst-invoice-with-qr-code (6 in this pass)"}
+{"t": 1797391461.2775893, "ist": "08:54:21", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring hand-note-plain-02 (8 in this pass)"}
+{"t": 1797391463.642105, "ist": "08:54:23", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring hand-note-stamp-04 (10 in this pass)"}
+{"t": 1797391465.7867436, "ist": "08:54:25", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring invoice-line-items-qty-rate- (12 in this pass)"}
+{"t": 1797391478.0211723, "ist": "08:54:38", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring journal-2col-with-footnotes (2 in this pass)"}
+{"t": 1797391479.726133, "ist": "08:54:39", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring magazine-2col-pullquote-span (4 in this pass)"}
+{"t": 1797391481.5176842, "ist": "08:54:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring marksheet-university-consoli (6 in this pass)"}
+{"t": 1797391483.2607934, "ist": "08:54:43", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring newsletter-3col-header-foote (8 in this pass)"}
+{"t": 1797391485.2268589, "ist": "08:54:45", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring payslip-label-left-amount-ri (10 in this pass)"}
+{"t": 1797391487.00734, "ist": "08:54:47", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring price-list-2col-dense-right- (12 in this pass)"}
+{"t": 1797391501.2734625, "ist": "08:55:01", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring product-catalogue-code-left- (2 in this pass)"}
+{"t": 1797391502.9975007, "ist": "08:55:02", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring purchase-order (4 in this pass)"}
+{"t": 1797391504.7411113, "ist": "08:55:04", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring report-2col-table-spanning-b (6 in this pass)"}
+{"t": 1797391506.5142367, "ist": "08:55:06", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring salary-slip-factory-wages (8 in this pass)"}
+{"t": 1797391508.7259295, "ist": "08:55:08", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring scan-form-shadow-06 (10 in this pass)"}
+{"t": 1797391511.1877377, "ist": "08:55:11", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring scan-tilted-08 (12 in this pass)"}
+{"t": 1797391523.457014, "ist": "08:55:23", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring script-devanagari-heavy-08 (2 in this pass)"}
+{"t": 1797391525.1902544, "ist": "08:55:25", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring script-kannada-05 (4 in this pass)"}
+{"t": 1797391526.9459271, "ist": "08:55:26", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring script-mixed-indian-07 (6 in this pass)"}
+{"t": 1797391528.6799502, "ist": "08:55:28", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring script-telugu-03 (8 in this pass)"}
+{"t": 1797391530.4140618, "ist": "08:55:30", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring table-of-contents-dot-leader (10 in this pass)"}
+{"t": 1797391532.141901, "ist": "08:55:32", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring table-with-no-header-row (12 in this pass)"}
+{"t": 1797391543.921978, "ist": "08:55:43", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring text-held-twice-shadow-text (2 in this pass)"}
+{"t": 1797391545.614572, "ist": "08:55:45", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 12_stamp_across_page_break (4 in this pass)"}
+{"t": 1797391548.861472, "ist": "08:55:48", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 57_centred_title_page_left_b (6 in this pass)"}
+{"t": 1797391552.1836767, "ist": "08:55:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 59_landscape_mixed_portrait (8 in this pass)"}
+{"t": 1797391555.466294, "ist": "08:55:55", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring balance-sheet-and-profit-los (10 in this pass)"}
+{"t": 1797391558.7718859, "ist": "08:55:58", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring legal-indian-court-03 (12 in this pass)"}
+{"t": 1797391638.7745368, "ist": "08:57:18", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: scoring, 251 s in"}
+{"t": 1797391655.8884685, "ist": "08:57:35", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: slice 1 starting, 15 to go"}
+{"t": 1797391659.9600825, "ist": "08:57:39", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring legal-pleading-us-02 (2 in this pass)"}
+{"t": 1797391663.3367493, "ist": "08:57:43", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring one-page-rotated-180-degrees (4 in this pass)"}
+{"t": 1797391667.2253008, "ist": "08:57:47", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring landscape-page-inside-portra (6 in this pass)"}
+{"t": 1797391672.1064866, "ist": "08:57:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring very-long-single-column-tabl (8 in this pass)"}
+{"t": 1797391677.9591663, "ist": "08:57:57", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 412_page_labels_roman (10 in this pass)"}
+{"t": 1797391686.026191, "ist": "08:58:06", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring 324_loan_amortisation_schedu (12 in this pass)"}
+{"t": 1797391752.9157736, "ist": "08:59:12", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring Account_Opening_Form_Fillabl (2 in this pass)"}
+{"t": 1797391791.5929177, "ist": "08:59:51", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: scoring, 135 s in"}
+{"t": 1797392029.567, "ist": "09:03:49", "ev": "finding", "d": "pitchinline pixel leg measured on the current engine: regress REFUSED, 101 of 243 worse, 2 new LO page-count refusals (041122 9->10, Fillable 9->10) - do not land. FINDINGS/16DEC-PITCHINLINE-PIXEL-LEG-MEASURED-101-OF-243-REFUSED-fixer.md"}
