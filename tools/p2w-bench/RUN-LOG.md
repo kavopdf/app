@@ -1,4 +1,3 @@
-| 13 Dec 16:22 | fixer | slot claimed - fixer running |
 | 13 Dec 16:49 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 13 Dec 16:57 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 13 Dec 16:57 | fixer | attempt page-count:newsletter-3col-header-footer -> reverted |
@@ -198,3 +197,4 @@
 | 16 Dec 21:55 | fixer | slot claimed - fixer running |
 | 16 Dec 22:45 | fixer | attempt 00_page_count -> reverted (4/9 moved) |
 | 16 Dec 22:46 | fixer | attempt 00_page_count -> reverted (4/9 moved) |
+| 16 Dec 22:52 | fixer | attempt 00_page_count -> reverted (0/2 moved) |

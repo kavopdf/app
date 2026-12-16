@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `15:14` attempt 80 on 00_page_count -> reverted (0/244 moved)
 - `15:22` agent deployed: page-count / B - render the nine Google-refused documents through Drive and report what content l
 - `15:22` agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload
 - `16:19` attempt 7 on page-count:itr-computation-with-slab-table -> reverted
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `21:31` agent deployed: 00_page_count / B - where the surplus height of the six single-sheet refusals comes from, per bucket
 - `22:45` attempt 86 on 00_page_count -> reverted (4/9 moved)
 - `22:46` attempt 88 on 00_page_count -> reverted (4/9 moved)
+- `22:52` attempt 89 on 00_page_count -> reverted (0/2 moved)
 
 ## Where the rest of the state lives
 

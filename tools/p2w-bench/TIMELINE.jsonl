@@ -25065,3 +25065,8 @@
 {"t": 1797441670.0817246, "ist": "22:51:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797441675.7292957, "ist": "22:51:15", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797441716.7996202, "ist": "22:51:56", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797441721.0927513, "ist": "22:52:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 2 of 2 converted"}
+{"t": 1797441726.8897557, "ist": "22:52:06", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797441726.9152112, "ist": "22:52:06", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797441726.9360332, "ist": "22:52:06", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797441730.4891903, "ist": "22:52:10", "ev": "beat", "d": "classrow.py: refreshing the class file"}

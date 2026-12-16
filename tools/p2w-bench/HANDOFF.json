@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "02:26",
-   "text": "attempt 11 on page-count:300_prescription_rx -> reverted"
-  },
-  {
    "at": "02:27",
    "text": "agent deployed: page-count:300_prescription_rx / A - audit the engine's page budget against w:pgMar - refuted at 0 tw of margin error"
   },
@@ -612,6 +608,10 @@
   {
    "at": "22:46",
    "text": "attempt 88 on 00_page_count -> reverted (4/9 moved)"
+  },
+  {
+   "at": "22:52",
+   "text": "attempt 89 on 00_page_count -> reverted (0/2 moved)"
   }
  ],
  "plan": "",
