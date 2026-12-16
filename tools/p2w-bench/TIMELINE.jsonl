@@ -23434,3 +23434,11 @@
 {"t": 1797394707.4319408, "ist": "09:48:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797394723.2475235, "ist": "09:48:43", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797394727.6170895, "ist": "09:48:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797395371.6885974, "ist": "09:59:31", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797395371.7219205, "ist": "09:59:31", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797395371.7426555, "ist": "09:59:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797395377.4420342, "ist": "09:59:37", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797395380.747506, "ist": "09:59:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797395383.9305658, "ist": "09:59:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797395390.8940942, "ist": "09:59:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797395727.9101167, "ist": "10:05:27", "ev": "beat", "d": "stage A: 9 google page-count refusals; reading autoSlack arm in engine"}
