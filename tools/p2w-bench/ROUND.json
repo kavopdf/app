@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797428512.5414197
   },
-  "fixer_doing": "relay: lineBox arm built, corpus scoring 106/243",
-  "fixer_doing_since": 1797430510.3025703,
+  "fixer_doing": "score-slice: slice 1 starting, 137 to go",
+  "fixer_doing_since": 1797430516.5551486,
   "fixer_engine_at_claim": "ac625193c",
-  "fixer_last_beat": 1797430510.3025706,
+  "fixer_last_beat": 1797430516.5551488,
   "fixer_started": 1797428512.5414197,
   "history": [
     {

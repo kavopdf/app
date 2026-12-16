@@ -24730,3 +24730,4 @@
 {"t": 1797430416.1235247, "ist": "19:43:36", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (8 in this pass)"}
 {"t": 1797430485.497571, "ist": "19:44:45", "ev": "beat", "d": "relay: lineBox arm built, corpus scoring 106/243"}
 {"t": 1797430510.3023345, "ist": "19:45:10", "ev": "beat", "d": "relay: lineBox arm built, corpus scoring 106/243"}
+{"t": 1797430516.5550973, "ist": "19:45:16", "ev": "beat", "d": "score-slice: slice 1 starting, 137 to go"}
