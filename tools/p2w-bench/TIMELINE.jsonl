@@ -23567,3 +23567,4 @@
 {"t": 1797397421.1410291, "ist": "10:33:41", "ev": "beat", "d": "p2w.py: scoring mutual-fund-statement (12 in this pass)"}
 {"t": 1797397484.0116208, "ist": "10:34:44", "ev": "beat", "d": "score-slice: scoring, 119 s in"}
 {"t": 1797397504.3955567, "ist": "10:35:04", "ev": "beat", "d": "score-slice: slice 1 starting, 12 to go"}
+{"t": 1797397515.0340514, "ist": "10:35:15", "ev": "beat", "d": "p2w.py: scoring 602_bookmarked_annual_report (2 in this pass)"}
