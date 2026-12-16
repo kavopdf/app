@@ -23471,3 +23471,4 @@
 {"t": 1797396632.4377778, "ist": "10:20:32", "ev": "beat", "d": "p2w.py: scoring 321_auditors_report (10 in this pass)"}
 {"t": 1797396762.6717494, "ist": "10:22:42", "ev": "beat", "d": "score-slice: scoring, 254 s in"}
 {"t": 1797396784.1267276, "ist": "10:23:04", "ev": "beat", "d": "score-slice: slice 1 starting, 195 to go"}
+{"t": 1797396790.0409963, "ist": "10:23:10", "ev": "beat", "d": "p2w.py: scoring 323_credit_card_statement (2 in this pass)"}
