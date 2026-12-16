@@ -1,8 +1,22 @@
 {
  "00_page_count": {
-  "attempts": 97,
+  "attempts": 98,
   "first_seen": null,
   "history": [
+   {
+    "at": "2026-12-17 04:02",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "engine: whole-corpus Google page-count leg re-measured on the tree engine (measurement only, no engine change)"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "THE NON-LATIN LINE BOX, SCOPED BY THE LINE'S OWN SCRIPT. googleLineExcessTw charged a flat GOOGLE_LINE_EM 1.18 em on every flow line; a substituted Indic face lays taller, so on those lines the page test read room where Google read overflow. Arm: a letter above U+024F in the line's own text selects 1.75 em (measured, live Drive render) and the Latin path is byte-identical. MEASURED, before and after, both legs. CONTROL (em 1.18, property absent): word/document.xml identical on 244 of 244. ARM: 6 of 244 changed (76_devanagari_table, 77_arabic_rtl_document, script-devanagari-heavy-08, script-kannada-05, script-mixed-indian-07, script-telugu-03); the first scope, any codepoint above U+024F, moved 11 because five Latin documents carry one em-dash or one bullet - narrowed to letters. GOOGLE, release p2w-glineem-nonlatin-17dec, unique name per document: script-devanagari-heavy-08 2 -> 1 CLEARED, the other five unchanged at their source count, nothing worse. LIBREOFFICE, measure1.py on the same document: share5 1.69 -> 93.31, median 0.96 -> 38.40 pt, max 21.12 -> 142.08 - the page is REWRITTEN by the break test the charge feeds and its ink is destroyed. The control at 1.18 reproduces the committed table exactly (share5 1.69), so the 93.31 is the arm and not the build. One Google page count bought with 91.6 points of pixel debt on the same document is not a fix. Same class as 09DEC-LINE-BOX-AT-GOOGLE-LAYS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO and 16DEC-THE-LINE-BOX-ARM-IS-REFUTED-AT-CORPUS-SCALE: every twip charged into ctx.googleExtraTw is spent out of the w:before pool the five shave rewriters draw on, so the page reflows. The script scope makes the arm smaller, not different. Engine reverted, rebuilt, corpus reconverted on cc26032089ec6e51, 244 of 244 byte-identical to the measured build, regress.py --check PASS.",
+    "total": 7
+   },
    {
     "at": "2026-12-16 08:47",
     "changed": {
