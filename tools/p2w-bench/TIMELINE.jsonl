@@ -24658,3 +24658,4 @@
 {"t": 1797428865.1469488, "ist": "19:17:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797428868.6382082, "ist": "19:17:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797428896.354186, "ist": "19:18:16", "ev": "beat", "d": "relay: stage A, 9 google page-count refusals, reading the arms"}
+{"t": 1797429129.4315906, "ist": "19:22:09", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
