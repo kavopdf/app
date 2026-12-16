@@ -24757,3 +24757,4 @@
 {"t": 1797430804.0040386, "ist": "19:50:04", "ev": "beat", "d": "score-slice: slice 1 starting, 91 to go"}
 {"t": 1797430814.0418854, "ist": "19:50:14", "ev": "beat", "d": "p2w.py: scoring bank-statement-horizontal-ru (2 in this pass)"}
 {"t": 1797430822.790501, "ist": "19:50:22", "ev": "beat", "d": "p2w.py: scoring boq-tender-bill-of-quantitie (4 in this pass)"}
+{"t": 1797430831.6216643, "ist": "19:50:31", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (6 in this pass)"}
