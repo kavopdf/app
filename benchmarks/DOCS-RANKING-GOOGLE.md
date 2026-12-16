@@ -7,8 +7,8 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
     documents in the store   244
     clean, every check       13
     failing at least one     214
-    not scored (page count)  9
-    on another engine        8   <- their verdict is not this engine's
+    not scored (page count)  7
+    on another engine        10   <- their verdict is not this engine's
     engine                   7cef7b3b4a2da27c
 
 ## Distance to clean
@@ -274,23 +274,23 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | document |
 |---|
 | `041122-Account_Opening_Form` |
-| `300_prescription_rx` |
 | `330_cad_drawing_sheet` |
 | `Account_Opening_Form_Fillable_filled` |
 | `eq-matrix-05` |
 | `itr-computation-with-slab-table` |
 | `Prakashan_Print_Fidelity_Handbook` |
-| `price-list-right-aligned-amounts` |
 | `script-devanagari-heavy-08` |
 
 ## On another engine — do not read as this engine's
 
 | document | engine |
 |---|---|
+| `300_prescription_rx` | `8fbaffd71597ab7a` |
 | `hand-note-mixed-03` | `19282927258e6ed6` |
 | `hand-note-plain-02` | `19282927258e6ed6` |
 | `hand-note-ruled-01` | `19282927258e6ed6` |
 | `hand-note-stamp-04` | `19282927258e6ed6` |
+| `price-list-right-aligned-amounts` | `8fbaffd71597ab7a` |
 | `scan-form-clean-05` | `19282927258e6ed6` |
 | `scan-form-shadow-06` | `19282927258e6ed6` |
 | `scan-receipt-07` | `19282927258e6ed6` |
