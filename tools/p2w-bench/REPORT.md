@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 08:03
+# Fixer report - 2026-12-16 09:20
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 08:03 → 08:57 IST · 54 min**
+**16 Dec 2026 · slot 09:20 → 09:48 IST · 27 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 11.2 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (208 h ago) vs the gate is answering with a snapshot older than two days; subagents: 4 deployed vs no FINDINGS filename carries Untried page-cou, Audit of the lin - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **3 disagreement(s)** - .txt age: measured 12.1 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (209 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries A2 absolute-gap , Google line adva - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -36,44 +36,56 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 08:40 | **reverted** | None/None | pitchinline=1 (pitch folded into w:line, before=0): Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_price-list-right-aligned-amounts). LO page count 1 -> 1. Not landed: the LO pixel cost of the |
-| 08:40 | **reverted** | None/None | pitchinline=1: Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_script-devanagari-heavy-08). LO page count 1 -> 1. Not landed for the same unmeasured LO pixel cost. |
-| 08:47 | **reverted** | 0/9 | line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pi |
+| 09:29 | **reverted** | 0/9 | pitchfromsource: Google 12->21 with w:lineRule=exact and 12->14 with w:lineRule=auto on 041122 and Fillable_filled, HEAD control reproduced the store's 12 for both in the same Drive session; LO held 9 |
 
 ## Why nothing moved, in this run's own words
 
-> Stage A, so the only legal row was [page-count], and I took it: the line-box re-parameterisation.
+> **Because the one live arm in the pipeline was aimed at a reader that does not exist, and I proved
+> it with three Drive renders instead of a fourth argument.**
 >
-> It works on the primary renderer. `script-devanagari-heavy-08` is 2 pages from the HEAD build and 1
-> page from the arm, both uploaded to Drive in this session, and `price-list-right-aligned-amounts` is 1
-> page from the arm against the 2 the store records. Two of three refusals cleared, and the pixel leg is
-> identical on 6 of 6 documents screened.
+> Three runs — `eb0373a14`, `d80ac6306` and the 08:03 relay — have carried "put the source's own pitch
+> into `w:line`" as the next Stage-A fix. The rule was measured on the `.docx` leg (185 of 244 change)
+> and on two LibreOffice page counts, and never on Google, because the run that built it had no Drive
+> round trip. Its whole justification was one sentence in `DocxWriter.spacingTw`'s comment: *"Google
+> Docs reads `w:line` as twips whatever `w:lineRule` says."*
 >
-> It did not land because it changes `word/document.xml` on 112 of 244 documents, and the corpus pass
-> that licenses 112 changed documents is `score-slice.py`, about 43 minutes, which this run did not have
-> left after the three arms it built and the Drive measurements. Two refusals for 112 documents is the
-> same trade the pipeline refused twice this week for a smaller blast radius, so landing it unmeasured
-> would be the defect, not the fix.
+> I applied the saved patch, built it, and put it in front of Google beside a HEAD control in the same
+> session. HEAD reproduced the store's 12 pages for `041122` and `Fillable_filled` exactly. The arm
+> gave **21 pages** with `w:lineRule="exact"` and **14** with `w:lineRule="auto"` — same twips, one
+> keyword apart, so the value is not what moved the page. A twips reading predicts fewer pages than
+> 12; a multiple reading predicts fewer too. Google's count went up, twice, on both documents. The
+> sentence is false and every arm built on it is dead on arrival.
 >
-> Two arms died inside the same attempt, with numbers. `-Dp2w.autoSlackTw=4000` fires on none of the
-> nine refusals on this engine - AUTOSLACK never printed and document.xml is byte-identical on all six
-> single-sheet refusals converted with it - so the 14 Dec "4000 is the boundary" belongs to an engine
-> two moves back. And the judged-height gate is dead in both directions: `eq-matrix-05` is refused with
-> `exact + extra` 3829 twips UNDER budget, while `62_two_col_newsletter_pull_quote` is one page 6360
-> twips OVER it. No threshold on that quantity separates a broken page from a clean one, which is the
-> answer to the scoping question the 16 Dec fixer left open.
+> **A second reason, visible without Google:** the `exact` form takes
+> `Account_Opening_Form_Fillable_filled` from 9 LibreOffice pages to **10**. That document is clean in
+> both renderers today. The previous run measured the `exact` form's LibreOffice counts on `041122` and
+> `Prakashan` — the document the form does nothing for — and not on the one it breaks.
+>
+> **So nothing moved and that is the result.** 0 of 9 refusals cleared, 1 attempt recorded as
+> `reverted` (attempt 78 on `00_page_count`), 0 rows closed. The value is that three runs' worth of
+> carried thread is now closed by measurement, and the next run starts from A1 and A2 instead of from
+> a rule that cannot work. I also found and fixed a pipeline defect that cost this run its first claim:
+> `round.py --claim-fixer` pushes the claim through `git pull --rebase`, which refuses a dirty tree, and
+> `install-gate.sh` — the documented step before the claim — leaves `TIMELINE.jsonl` dirty. A cold pod
+> could therefore never take the slot, and the failure message reads exactly like a rival run holding
+> it, which is the one message a relay must not misread.
+
+### The run before this one said
+
+
+Accounts share 2% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **11.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **12.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -82,21 +94,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Untr-01` | Untried page-count arms vs the nine refusals | 08:58 | - | - |
-| `Audi-01` | Audit of the line-box re-parameterisation | 08:58 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:03 → 08:57 · 54 min |
+| Slot window | 09:20 → 09:48 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 137 |
-| Longest silence | **11.4 min** — from 08:03:30, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **38 min of 54 = 71%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 20 |
+| Longest silence | **17.3 min** — from 09:30:55, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **24 min of 27 = 91%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -104,17 +113,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| build - compiling the engine | **13 min** | `######` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `###########` |
-| other - not attributed to a tool | **4 min** | `##` |
-
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
-
-- `diagnosed 041122: engine pitch 240tw vs source 10.8pt; measuring arm`
-- `fixer released (forced)`
-- `00_page_count -> reverted`
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **7 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

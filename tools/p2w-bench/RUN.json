@@ -1,10 +1,13 @@
 {
- "agents": [],
- "attempts": 2,
+ "agents": [
+  "A2 absolute-gap cap",
+  "Google line advance"
+ ],
+ "attempts": 1,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "09:48",
+ "ended_ts": 1797394710.831916,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

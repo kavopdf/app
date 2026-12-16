@@ -1205,10 +1205,32 @@ def claim(name):
         # 19:59 slot was refused this way: "--claim-fixer refused because RUN.json / ROUND.json were
         # dirty from the run's own heartbeat and git pull --rebase will not run on a dirty tree".
         # Commit the state files first, then the rebase has nothing to complain about.
-        sh("git add tools/p2w-bench/ROUND.json tools/p2w-bench/RUN.json 2>/dev/null", timeout=60)
+        #
+        # AND IT MUST BE EVERY FILE THE TOOLS WRITE, NOT TWO OF THEM. Measured 16 Dec on a cold pod:
+        # the documented bootstrap runs `tools/install-gate.sh` BEFORE the claim, and install-gate.sh
+        # ends with pod-prep.sh -> corpus-slice.py, which writes TIMELINE.jsonl on every slice beat.
+        # So the very first claim of a cold run met a tree dirty in TIMELINE.jsonl alone and died with
+        # "the claim never reached origin (error: please commit or stash them.)" - a run that had done
+        # nothing wrong and held nothing. It read exactly like a rival claim, which is the worst
+        # possible failure mode for this line: the next step for a relay that believes the slot is
+        # taken is to stand down. The six files below are the ones the tools in this directory write;
+        # they are state, they are never an engine change, and they belong in the claim commit.
+        _state = " ".join("tools/p2w-bench/" + f for f in (
+            "ROUND.json", "RUN.json", "TIMELINE.jsonl", "TRACE.md", "RUN-LOG.md",
+            "HANDOFF.json", "HANDOFF.md", "ATTEMPTS.json", "ATTEMPTS.json.bak",
+            "CLASS-HISTORY.jsonl", "HANDOFF-ARCHIVE.jsonl", "PROGRESS.md", "BLOCKERS.md"))
+        sh("git add -- %s 2>/dev/null" % _state, timeout=60)
         sh("git -c user.email=320240581+Onyx-Node@users.noreply.github.com -c user.name=Onyx-Node "
            "commit -q -m 'claim: %s' 2>/dev/null" % name, timeout=90)
-        r = sh("git pull -q --rebase origin main && git push -q origin main", timeout=60)
+        # AND THE LIST CAN NEVER BE COMPLETE, so the rebase must not depend on it. A tool added next
+        # month writes a file nobody listed here, and the claim dies again on a tree the run had
+        # every right to be dirty. `rebase.autostash` makes the pull work whatever is dirty and puts
+        # it back afterwards - the enumeration above is then an optimisation (it gets the beats into
+        # the claim commit) and not a correctness requirement. Measured 16 Dec: the enumerated add
+        # still failed the claim, because attempt.py had written ATTEMPTS.json.bak,
+        # CLASS-HISTORY.jsonl and HANDOFF-ARCHIVE.jsonl, none of which were on the list.
+        r = sh("git -c rebase.autostash=true pull -q --rebase origin main && git push -q origin main",
+               timeout=120)
         if r[0] != 0:
             print("%s - the claim never reached origin (%s). Standing down rather than working a "
                   "slot the other run cannot see." % (name, (r[1] or "").strip().splitlines()[-1][:160]

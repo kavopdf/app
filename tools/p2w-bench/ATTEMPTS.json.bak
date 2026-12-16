@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 76,
+  "attempts": 77,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 03:43",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "autoLineUnitTw - the column row height charged a w:line under lineRule=auto as twips. Measured on all 244 both renderers: LO refused 6->6, Google newspaper 2->2, 363_warranty_card 2->2, Prakashan 19->",
-    "total": null
-   },
    {
     "at": "2026-12-15 04:47",
     "changed": {
@@ -251,14 +239,26 @@
     "outcome": "kept",
     "reason": "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. ",
     "total": 3
+   },
+   {
+    "at": "2026-12-16 08:47",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pi",
+    "total": 9
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
   "last_attempt": "2026-12-15 21:10",
-  "last_engine": "88337c4",
-  "last_moved": 2,
+  "last_engine": "88337c44c",
+  "last_moved": 0,
   "last_moved_from": "proxy",
-  "last_total": 3,
+  "last_total": 9,
   "outcomes": [
    "kept",
    "error",
@@ -324,12 +324,13 @@
    "reverted",
    "reverted",
    "kept",
-   "kept"
+   "kept",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
+  "reason": "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pixel leg 6 of 6 sampled identical; changes 112 of 244 document.xml. Not landed: the corpus pass that licenses 112 changed documents is ~43 min. Engine back on 7cef7b3b4a2da27c, regress.py --check PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -394,7 +395,8 @@
    "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as DEFAULT (p2w.lineRule=auto + autoScope=single + autoBox=advance): Google page-count refusals 9 -> 6, clears 300_prescription_rx 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1; 330_cad_drawing_sheet, eq-matrix-05, itr-computation-with-slab-table unchanged at 2. Touches 210 of 244 document.xml. Not landed: it is the arm the 12 Dec full-corpus run refuted at 15 documents worse (script-devanagari-heavy-08 share5 1.69 -> 93.21), and the Google page it clears on the three script documents is cleared by squeezing Devanagari lines to a hairline - the document broken, not the page count fixed. Reverted; 0 of 244 document.xml differ from HEAD.",
    "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LibreOffice 2->1 (source 1), share5 68.11->67.24, page-count delta 27.61->0.00. Blast radius 1 of 244 by word/document.xml; full corpus re-measured, regress PASS, txt gate PASS.",
    "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24. Blast radius 1 of 244.",
-   "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive."
+   "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
+   "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pixel leg 6 of 6 sampled identical; changes 112 of 244 document.xml. Not landed: the corpus pass that licenses 112 changed documents is ~43 min. Engine back on 7cef7b3b4a2da27c, regress.py --check PASS."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
@@ -3712,7 +3714,7 @@
   "status": "OPEN"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 9,
+  "attempts": 10,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3800,10 +3802,15 @@
     "outcome": "reverted",
     "reason": "the judged-overrun shave through shaveLastBodyGap, ceiling 500 tw, clears price-list-right-aligned-amounts 2 -> 1 in Google (release p2w-judgedsh-16dec-relay, real Drive render this session) and chang",
     "total": 1
+   },
+   {
+    "at": "2026-12-16 08:40",
+    "outcome": "reverted",
+    "reason": "pitchinline=1 (pitch folded into w:line, before=0): Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_price-list-right-aligned-amounts). LO page count 1 -> 1. Not landed: the LO pixel cost of the"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T07:58Z",
+  "last_attempt": "2026-12-16T03:10Z",
   "last_engine": "88337c44c",
   "last_moved": 1,
   "last_moved_from": "google",
@@ -3825,12 +3832,13 @@
    "bisection through Google Drive: the spill is one trailing note placed by w:spacing w:before=1898; raising the whole body 200 tw (10 pt) takes it 2 pages -> 1, 0 tw reproduces the store's 2. itr needs more than the 380 tw its top margin allows. No engine change: the mechanism is measured, the arm spec is committed (THE-ABSOLUTE-GAP-SHAVE-ARM-SPEC-16DEC-relay.md) and it predicts the single-reserve form is inert (needed 1666/1944-2537/4566 tw against an engine undercount of 1531).",
    "the judged-overrun shave through shaveLastBodyGap, ceiling 500 tw, clears price-list-right-aligned-amounts 2 -> 1 in Google (release p2w-judgedsh-16dec-relay, real Drive render this session) and changes 6 of 244 - but the ceiling does not separate it from five clean documents whose overruns (148-443 tw) bracket its 428, and landing it needs a 43-minute pixel pass plus six real Google renders that this slot could not complete. Patch kept at FINDINGS/JUDGED-OVERRUN-SHAVE-CEILING-16DEC-relay.patch"
   ],
+  "reset_at": "2026-12-16T03:09Z",
   "skipped_at": "14 Dec 19:42",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "why": "re-opened 2026-12-16T03:09Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -3884,10 +3892,15 @@
     "outcome": "lead",
     "reason": "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price",
     "total": null
+   },
+   {
+    "at": "2026-12-16 08:40",
+    "outcome": "reverted",
+    "reason": "pitchinline=1: Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_script-devanagari-heavy-08). LO page count 1 -> 1. Not landed for the same unmeasured LO pixel cost."
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T08:07Z",
+  "last_attempt": "2026-12-16T03:10Z",
   "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3901,9 +3914,10 @@
    "ONE-SHEET FLOW-ONLY AUTO LINE BOX - REFUTED ON THE LIBREOFFICE LEG ON THE FULL CORPUS. Arm: ONE_SHEET_AUTO = result.pages.size()==1 widens autoFlowLines() only (autoCellBoxes() untouched), so every flow paragraph of a single-sheet source is written w:line=240 lineRule=auto with the remainder of the pitch in w:before. Built, 244/244 converted, 243/243 scored, compared against the committed clean-HEAD table (which reproduces byte-identically, so it is the control): 41 documents WORSE, 56 better, 146 unchanged. Worst: script-devanagari-heavy-08 1.69->93.31 (+91.62), script-bengali-02 2.84->88.91, newsletter-3col-header-footer 6.31->89.77, script-mixed-indian-07 6.39->79.31, script-kannada-05 8.47->75.49, script-telugu-03 3.67->65.27, script-malayalam-06 5.29->60.32, 76_devanagari_table 12.47->63.28, 46_chart_coloured_labels 7.30->44.19, gst-invoice-horizontal-rules-only 0.38->30.84. The 12 Dec claim that flow-only auto costs LibreOffice nothing was measured on 23 documents and does not hold on 244. Mechanism: LibreOffice lays before+line-(AUTO_LINE_EM*size) + its own face line height, so the drift is (r_LO-1.15)*size per line and r_LO is a property of the substitute face - large for complex scripts, which is why the Indic families carry the worst numbers. Google leg NOT measured on this arm; the arm was withdrawn before the Drive round trips because the LibreOffice leg refuses it.",
    "w:before clamp measured on the GOOGLE render, unique tag per arm (p2w-clamp-base-16dec-relay / p2w-clamp-arm-16dec-relay): one integer per document, base 2 pages. 300 1371->205 = 1 page CLEARED; price-list 1898->879 = 1 page CLEARED; script 358->241 = still 2, dose sweep 180/120/0 = 1 page, so its clamp is <=180 not 241. Construct proven on the primary renderer; the engine rule that writes it is not landed - it needs a reserve, because the model's own room leaves script's gap at 358."
   ],
+  "reset_at": "2026-12-16T03:09Z",
   "skipped_at": "14 Dec 14:45",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "why": "re-opened 2026-12-16T03:09Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "regression/row-rung-zero-arm": {
   "attempts": 3,
