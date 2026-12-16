@@ -24490,3 +24490,10 @@
 {"t": 1797420563.184486, "ist": "16:59:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797420566.444185, "ist": "16:59:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797421159.5441298, "ist": "17:09:19", "ev": "beat", "d": "report fix committed; measuring the Google reserve arm"}
+{"t": 1797421686.2550383, "ist": "17:18:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797421686.2891755, "ist": "17:18:06", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797421687.7654283, "ist": "17:18:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797421691.1108398, "ist": "17:18:11", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797421691.1584468, "ist": "17:18:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797421694.6818027, "ist": "17:18:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797421698.1177201, "ist": "17:18:18", "ev": "beat", "d": "pending.py: reading the pending gate"}

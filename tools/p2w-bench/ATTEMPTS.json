@@ -3771,7 +3771,7 @@
   "status": "OPEN"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 12,
+  "attempts": 13,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3896,12 +3896,24 @@
     "moved": 0,
     "outcome": "reverted",
     "reason": "ROW-FIT (a row's cell content fitted inside its own w:trHeight, tool tools/p2w-bench/rowfit.py): Google price-list-right-aligned-amounts 2 -> 1 CLEARED (gpage-local.py, tag rowfit16dec, this run); 300_prescription_rx 2->2 (page-2 ink 104.4->41.8 pt), eq-matrix-05 2->2, itr 2->2, Fillable 12->12, Prakashan 12->12. LibreOffice page count identical on all nine. NOT LANDED: the rule changes 60 of 244 documents (324_loan_amortisation_schedule 246 rows/787 pt) with no pixel measurement of those 60, and the arm's own Google export still lays 17.0 pt a row against the source's 15.6 - a ~1.4 pt/row residual the 1.18 em model does not charge. FINDINGS/16DEC-ROW-FIT-CLEARS-ONE-REFUSAL-AND-CHANGES-60-OF-244-fixer.md SECOND ARM THIS RUN (self-falsification): rowfit --pad-tw 28 (content fitted to declaration minus 28 tw of assumed reader cell padding) renders IDENTICAL to the first arm - Google 1 page, first row 120.4, pitch 17.0/17.0/17.0/17.0, last row 720.8. Refuted. The cell's w:before is exhausted (capped at the 156 tw that exists) so a further shave has nowhere to come from, and the fitted row's own content is 321 tw against a 312 declaration while Google lays 340 tw - a ~0.95 pt/row reader term a w:before shave cannot reach. That is the wall, and it is the same wall the w:trHeight hRule family hit."
+   },
+   {
+    "at": "2026-12-16 17:18",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "google-fit reserve arm: clears price-list in Google (2->1 through Drive, control 2 on the same route) but changes 97 of 244 documents, 92 of them not refused - a flat reserve on googleExtraTwSeen fire",
+    "total": 1
    }
   ],
   "last": null,
   "last_attempt": "2026-12-16T08:37Z",
-  "last_engine": "4790fb5d5",
-  "last_moved": 1,
+  "last_engine": "ac625193c",
+  "last_moved": 0,
   "last_moved_from": "google",
   "last_total": 1,
   "outcomes": [
@@ -3911,9 +3923,10 @@
    "lead",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
-  "reason": "the page's own judged overrun (written+extra-budget) paid from the gap above the last body line: Google cleared price-list-right-aligned-amounts 2->1 with 0 new refusals in 10 changed documents (gpage.py, control and arm both rendered this run), and cost 4 documents on the LibreOffice pixel leg: 374_org_chart 5.47->15.16, 375_attendance_register 2.03->2.40, 342_packing_list 0.27->0.58, 42_table_coloured_header 0.00->0.41. Refuted on the pixel leg, engine reverted, regress PASS.",
+  "reason": "google-fit reserve arm: clears price-list in Google (2->1 through Drive, control 2 on the same route) but changes 97 of 244 documents, 92 of them not refused - a flat reserve on googleExtraTwSeen fires on every page within 800 tw of the paper; narrowing it to pages the charge already puts over the paper still changes 93. Cannot land under no-document-gets-worse. Engine reverted, corpus byte-identical to HEAD on 244 of 244.",
   "reasons": [
    "THE PINNED TABLE GROWTH IN THE LADDER'S BUDGET - measured, refuted as a trade. On a page the squeeze ladder has already rewritten, cellUnpaidTw (the part of cellGrowTw a row's own w:trHeight cannot absorb and no gap paid) was subtracted from the budget the ladder works to, so the ladder finally ran on pages the rewrite had landed UNDER the paper (320: auto 15809, paper 16836, unpaid 1814). Measured through Drive, four of the twenty Google refusals: price-list-right-aligned-amounts 2 -> 1 CLEARED (unpaid 6128), bus-timetable 2 -> 2 (4224), price-list-2col 2 -> 2 (5561), itr-computation 2 -> 2 (1657, page 1 moved 38 -> 43 of 46 lines). Full-corpus pixel measurement, 82 of 243, engine 0ea782fb08588fb4 vs HEAD 30b5fab92ee3657c: 17 rose, 12 of them NOT refused - 29_dot_leaders_txtpos 0.00 -> 43.80, 36_embedded_subset_font 0.01 -> 30.11, 13_stamp_non_english 0.01 -> 27.90, 302_radiology_report 1.75 -> 26.81. A census with -Dp2w.debugFlow=1 shows the change fires on 42 of 244 documents and 22 of those are not refused, and no threshold on unpaid separates them from the refusals (the clean 29_dot_leaders and the refusal 320 sit in the same 1000-2000 band). One refusal cleared for twelve clean documents damaged is the trade the rules forbid, so it was reverted: tree HEAD, engine 30b5fab92ee3657c, corpus reconverted on it, regress.py --check PASS. Google 20, LibreOffice 7, unchanged. The premise is also wrong for the document it was built on: Google breaks 320 with 314 pt of sheet still free, because the signature block is placed by a fixed 347 pt gap that Google's 130 pt taller table then pushes past the bottom edge - a gap-placement defect, not a total-height one. FINDINGS/THE-PINNED-GROWTH-IN-THE-LADDER-CLEARS-ONE-AND-COSTS-TWELVE-12DEC-relay.md",
    "cell box on a rewritten page: Google refused 1->2 becomes 39/42 with 01_page_count PASS through Drive; LO share@5 2.08 -> 15.46 on the same bytes.",
@@ -3921,7 +3934,8 @@
    "The gate lift measured WITHOUT building it, on 300_prescription_rx: its exact dose computed from the page's own XML with the measured faces is 790 tw (39.5 pt), applied to the page's largest gap (7754->6964) and rendered by Google -> 2 PAGES with the signature at 739.4 (predicted 739.4). The measured drift is 1580 tw, so the arm pays half the debt and clears nothing - a displacement with no gain. The third term (per-row cell content height vs trHeight) returns 0 tw on this page while Google visibly grows the table by 11.6 and 19.9 pt. The only measured payer is the largest gap at the drift, and the drift must be measured per document.",
    "bisection through Google Drive: the spill is one trailing note placed by w:spacing w:before=1898; raising the whole body 200 tw (10 pt) takes it 2 pages -> 1, 0 tw reproduces the store's 2. itr needs more than the 380 tw its top margin allows. No engine change: the mechanism is measured, the arm spec is committed (THE-ABSOLUTE-GAP-SHAVE-ARM-SPEC-16DEC-relay.md) and it predicts the single-reserve form is inert (needed 1666/1944-2537/4566 tw against an engine undercount of 1531).",
    "the judged-overrun shave through shaveLastBodyGap, ceiling 500 tw, clears price-list-right-aligned-amounts 2 -> 1 in Google (release p2w-judgedsh-16dec-relay, real Drive render this session) and changes 6 of 244 - but the ceiling does not separate it from five clean documents whose overruns (148-443 tw) bracket its 428, and landing it needs a 43-minute pixel pass plus six real Google renders that this slot could not complete. Patch kept at FINDINGS/JUDGED-OVERRUN-SHAVE-CEILING-16DEC-relay.patch",
-   "the page's own judged overrun (written+extra-budget) paid from the gap above the last body line: Google cleared price-list-right-aligned-amounts 2->1 with 0 new refusals in 10 changed documents (gpage.py, control and arm both rendered this run), and cost 4 documents on the LibreOffice pixel leg: 374_org_chart 5.47->15.16, 375_attendance_register 2.03->2.40, 342_packing_list 0.27->0.58, 42_table_coloured_header 0.00->0.41. Refuted on the pixel leg, engine reverted, regress PASS."
+   "the page's own judged overrun (written+extra-budget) paid from the gap above the last body line: Google cleared price-list-right-aligned-amounts 2->1 with 0 new refusals in 10 changed documents (gpage.py, control and arm both rendered this run), and cost 4 documents on the LibreOffice pixel leg: 374_org_chart 5.47->15.16, 375_attendance_register 2.03->2.40, 342_packing_list 0.27->0.58, 42_table_coloured_header 0.00->0.41. Refuted on the pixel leg, engine reverted, regress PASS.",
+   "google-fit reserve arm: clears price-list in Google (2->1 through Drive, control 2 on the same route) but changes 97 of 244 documents, 92 of them not refused - a flat reserve on googleExtraTwSeen fires on every page within 800 tw of the paper; narrowing it to pages the charge already puts over the paper still changes 93. Cannot land under no-document-gets-worse. Engine reverted, corpus byte-identical to HEAD on 244 of 244."
   ],
   "reset_at": "2026-12-16T03:09Z",
   "skipped_at": "14 Dec 19:42",
