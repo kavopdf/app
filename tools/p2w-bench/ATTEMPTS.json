@@ -1,58 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 100,
+  "attempts": 101,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 04:42",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: whole-corpus Google page-count leg re-measured on the tree engine (measurement only, no engine change)"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "THE WIDER AUTOSLACK BOUNDARY AND ITS PIXEL COST - THE HALF NOBODY HAD MEASURED. -Dp2w.autoSlackTw=4000 with -Dp2w.autoSlackAll=1, the two-property probe the 14 Dec finding ran by hand; that finding measured the Google side and said the same setting moved 50 of 244 documents and only two were refusals, and never measured the pixel leg. MEASURED on the tree engine: 54 of 244 changed, and only ONE of the seven refusals is among them (330_cad_drawing_sheet) - so the probe is a probe for 300_prescription_rx and 59_landscape_mixed_portrait, documents that left the refusal list when the unpaid-cell-growth arm landed on 16 Dec, and it is NOT an arm for the seven that remain. GOOGLE, release p2w-slack4k-17dec: 330_cad_drawing_sheet 2 -> 2, NOT CLEARED. LIBREOFFICE, measure1.py: share5 10.83 -> 7.08, median 5.76 -> 2.88 - the arm IMPROVES that document's ink. So it is not a regression and it is not a fix: it buys no page count on any of the seven, and it is recorded here so the next run does not spend a slot re-measuring it. Kept as a datum: the boundary widening is ink-positive on 330_cad_drawing_sheet, which is the opposite sign to attempts 98 and 99.",
-    "total": 7
-   },
-   {
-    "at": "2026-12-17 04:35",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: whole-corpus Google page-count leg re-measured on the tree engine (measurement only, no engine change)"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "W:LINE RULE = AUTO, RE-MEASURED ON THE TREE ENGINE. -Dp2w.lineRule=auto, an existing flag; the repo's own 08 Dec note said it takes 8 of 10 refused documents from two pages to one and breaks none of 4 that already pass, and that had not been re-measured since the engine moved four times. MEASURED: 181 of 244 changed. GOOGLE, release p2w-lrauto-17dec, unique name per document: script-devanagari-heavy-08 2 -> 1 CLEARED and eq-matrix-05 2 -> 1 CLEARED; itr-computation-with-slab-table 2 -> 2, 330_cad_drawing_sheet 2 -> 2, Prakashan 12 -> 12, 041122 12 -> 12; Account_Opening_Form_Fillable_filled UNMEASURED (the tool bridge dropped during the leg - counted as unmeasured, never as clean). LIBREOFFICE, measure1.py, same engine: script-devanagari-heavy-08 share5 1.69 -> 93.21, median 0.96 -> 38.88; eq-matrix-05 23.87 -> 32.62. Two page counts bought with 91.5 points on one document and 8.8 on the other, across a 181-document blast radius. Same class and same cause as attempt 98: the arm re-lays the page. Refuted on its own two winners.",
-    "total": 7
-   },
-   {
-    "at": "2026-12-17 04:02",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "engine: whole-corpus Google page-count leg re-measured on the tree engine (measurement only, no engine change)"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "THE NON-LATIN LINE BOX, SCOPED BY THE LINE'S OWN SCRIPT. googleLineExcessTw charged a flat GOOGLE_LINE_EM 1.18 em on every flow line; a substituted Indic face lays taller, so on those lines the page test read room where Google read overflow. Arm: a letter above U+024F in the line's own text selects 1.75 em (measured, live Drive render) and the Latin path is byte-identical. MEASURED, before and after, both legs. CONTROL (em 1.18, property absent): word/document.xml identical on 244 of 244. ARM: 6 of 244 changed (76_devanagari_table, 77_arabic_rtl_document, script-devanagari-heavy-08, script-kannada-05, script-mixed-indian-07, script-telugu-03); the first scope, any codepoint above U+024F, moved 11 because five Latin documents carry one em-dash or one bullet - narrowed to letters. GOOGLE, release p2w-glineem-nonlatin-17dec, unique name per document: script-devanagari-heavy-08 2 -> 1 CLEARED, the other five unchanged at their source count, nothing worse. LIBREOFFICE, measure1.py on the same document: share5 1.69 -> 93.31, median 0.96 -> 38.40 pt, max 21.12 -> 142.08 - the page is REWRITTEN by the break test the charge feeds and its ink is destroyed. The control at 1.18 reproduces the committed table exactly (share5 1.69), so the 93.31 is the arm and not the build. One Google page count bought with 91.6 points of pixel debt on the same document is not a fix. Same class as 09DEC-LINE-BOX-AT-GOOGLE-LAYS-IT-FIXES-23-IN-GOOGLE-REFUTED-ON-LO and 16DEC-THE-LINE-BOX-ARM-IS-REFUTED-AT-CORPUS-SCALE: every twip charged into ctx.googleExtraTw is spent out of the w:before pool the five shave rewriters draw on, so the page reflows. The script scope makes the arm smaller, not different. Engine reverted, rebuilt, corpus reconverted on cc26032089ec6e51, 244 of 244 byte-identical to the measured build, regress.py --check PASS.",
-    "total": 7
-   },
-   {
-    "at": "2026-12-16 08:47",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pi",
-    "total": 9
-   },
    {
     "at": "2026-12-16 09:29",
     "changed": {
@@ -281,11 +231,23 @@
     "outcome": "lead",
     "reason": "INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago'",
     "total": null
+   },
+   {
+    "at": "2026-12-17 05:11",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "page-count: a table gap cannot pay, and is not a reason to give up"
+    },
+    "completed": 0,
+    "moved": 1,
+    "outcome": "kept",
+    "reason": "BODYGAP CANNOT PAY OUT OF A TABLE GAP, AND THAT IS NOT A REASON TO GIVE UP. shaveLastBodyGap takes only the second-to-last w:before and returned 0 when it sits inside a table, so on a page whose last ",
+    "total": null
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
   "last_attempt": "2026-12-16T20:47Z",
-  "last_engine": "9f68aa189",
+  "last_engine": "5bfb63724",
   "last_moved": 3,
   "last_moved_from": "google",
   "last_total": 244,
@@ -371,12 +333,13 @@
    "reverted",
    "kept",
    "lead",
-   "lead"
+   "lead",
+   "kept"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago', twice, on a report that had copied the table correctly; a value that changes every minute can never match the checker's own run. After: exit 0, '8 Progress row(s) match report.py'. Stale warning unchanged.",
+  "reason": "BODYGAP CANNOT PAY OUT OF A TABLE GAP, AND THAT IS NOT A REASON TO GIVE UP. shaveLastBodyGap takes only the second-to-last w:before and returned 0 when it sits inside a table, so on a page whose last body content IS a table the whole debt went unpaid. It now falls back to an even shave over the page's BODY gaps (every top-level w:before except the foot paragraph's), each giving up at most EVEN_SHAVE_STEP_TW. Arm scope unchanged (judgedSlack >= 0, wantTw > 0, i.e. inside the 1531 boundary). MEASURED GOOGLE 17 Dec: script-devanagari-heavy-08 2 pages -> 1, last ink 838.7 of 842.0; Google refused 7 -> 6 of 244; LibreOffice refused 0 -> 0. 15 of 244 docx moved; the other 14 measured in Google and all 14 still render at their source page count. p2w.py 243/243 measured on this engine. regress.py --check PASS, txt gate PASS. commit 5bfb63724",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -458,7 +421,8 @@
    "multi-sheet cell box, empty cell included: the same widening as the attempt before it, plus '!cell.isEmpty()' dropped from the predicate, so the box the writer declares 1 twip for an empty cell (DocxWriter.java:9997-9999) also takes Google's 1.18 em declaration. Built (engine 8305a2a4677a68df), 244 converted, and the corpus is BYTE-IDENTICAL to the previous attempt: the same 2 of 244 word/document.xml changed (Prakashan, 324_loan_amortisation_schedule), 041122 and Fillable still unchanged. So on this corpus the empty-cell term is inert - the arm's bounding conditions, not its empty-cell exclusion, are what stop it reaching the two 9-sheet forms. No Google measurement was taken because the bytes are the same bytes already measured at Prakashan 12. Reverted.",
    "unpaid-cell-growth arm: autoSlack shave now reaches a rewritten page whose FOOTERGAP paid nothing (cellGrowTw >= FOOTER_SHAVE_MIN_TW, gave 0). Google refused 9 -> 7 of 244; 300_prescription_rx 2->1 page, GOOGLE 45/47; price-list-right-aligned-amounts refused -> 39/42; 330_cad_drawing_sheet still refused (extra sheet holds 1 drawing + 1 image). 3 of 244 docx moved. regress.py --check PASS, txt gate PASS. commit 72b76d950",
    "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OWNERSHIP 4.1 makes mandatory while 7 Google refusals stood (row at 94 attempts, SKIPPED). The mandatory branch below already refused to park a page-count row; the entry guard ran first and made it unreachable. After: attempt 95 recorded, exit 0, held open.",
-   "INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago', twice, on a report that had copied the table correctly; a value that changes every minute can never match the checker's own run. After: exit 0, '8 Progress row(s) match report.py'. Stale warning unchanged."
+   "INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago', twice, on a report that had copied the table correctly; a value that changes every minute can never match the checker's own run. After: exit 0, '8 Progress row(s) match report.py'. Stale warning unchanged.",
+   "BODYGAP CANNOT PAY OUT OF A TABLE GAP, AND THAT IS NOT A REASON TO GIVE UP. shaveLastBodyGap takes only the second-to-last w:before and returned 0 when it sits inside a table, so on a page whose last body content IS a table the whole debt went unpaid. It now falls back to an even shave over the page's BODY gaps (every top-level w:before except the foot paragraph's), each giving up at most EVEN_SHAVE_STEP_TW. Arm scope unchanged (judgedSlack >= 0, wantTw > 0, i.e. inside the 1531 boundary). MEASURED GOOGLE 17 Dec: script-devanagari-heavy-08 2 pages -> 1, last ink 838.7 of 842.0; Google refused 7 -> 6 of 244; LibreOffice refused 0 -> 0. 15 of 244 docx moved; the other 14 measured in Google and all 14 still render at their source page count. p2w.py 243/243 measured on this engine. regress.py --check PASS, txt gate PASS. commit 5bfb63724"
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
