@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 09:59
+# Fixer report - 2026-12-16 10:56
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 09:59 → running IST · 47 min**
+**16 Dec 2026 · slot 10:56 → running IST · 56 min**
 
 
 ## Clean count
@@ -12,6 +12,9 @@
 |---|---:|
 | **Documents clean in Google** | **13** |
 | Why this line exists | a probe that refutes a patch is measurement, not progress - this is the number that says whether a document became usable |
+| **1 check from clean** | **0** documents - one class fix finishes each outright |
+| 2 checks from clean | 0 documents |
+| 3 or more | 8 documents |
 
 ## Progress
 
@@ -22,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - kept change: 1 code commit(s) in this window, first: gverify/regress/corpus-changed: a verdict is cur vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; .txt age: measured 13.0 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (210 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (211 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.39%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,7 +42,8 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:39 | **lead** | 0/244 | PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code disca |
+| 11:45 | **reverted** | None/None |  |
+| 11:45 | **reverted** | 0/None | AUTO-FLOOR MULTIPLE CLAMP (the floor's w:line is a multiple of a line, not a length). One line in DocxWriter.spacing(): lineOut = min(240, max(1, before+line)) where the floor already fires. Built, wh |
 
 ## Why nothing moved, in this run's own words
 
@@ -49,7 +53,7 @@
 
 | | |
 |:--|:--|
-| Measured | **13.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **33 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -64,12 +68,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:59 → running · 47 min |
+| Slot window | 10:56 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 152 |
-| Longest silence | **7.8 min** — from 10:05:27, after `stage A: 9 google page-count refusals; reading autoSlack arm in engine` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **25 min of 44 = 58%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 256 |
+| Longest silence | **5.4 min** — from 11:45:54, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 7 |
+| Time with no tool call | **21 min of 54 = 40%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -77,16 +81,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **32 min** | `################` |
-| other - not attributed to a tool | **8 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
+| build - compiling the engine | **27 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `#########` |
+| other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 10 distinct beat(s) that matched no phase. They said:
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
 
-- `proved docxml currency rule: old gate discards 244/244 verdicts for unchanged bytes; new keeps 244`
+- `fixer: dead claim cleared by a new claim - ran 38 min, last heartbeat`
 - `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 241 to go`
+- `score-slice: slice 1 starting, 239 to go`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

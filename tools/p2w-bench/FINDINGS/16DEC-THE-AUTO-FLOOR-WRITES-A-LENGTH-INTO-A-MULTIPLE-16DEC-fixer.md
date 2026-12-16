@@ -146,6 +146,15 @@ carries it must also carry `newspaper-2col-fullwidth-headline`'s leading back, o
   `p2w.py --budget 240` calls took the table from 0 to 243 of 243. The 43-minute figure in
   `score-slice.py`'s header assumes a cold corpus and is what makes every run believe the pixel leg
   is unaffordable.
+* **The run clock understated this run by 49 minutes**, and the number to check is the sandbox's
+  own. `runclock.py` printed `claimed : 06:15 / elapsed : 6 min` at 06:21Z, while the sandbox
+  started at 05:25:58Z and `--claim-fixer` printed `fixer claimed at 10:56` (05:26Z). So the stamp
+  `claim()` kept was not the occupancy's first stamp — `_own_claim_first()` returned nothing and
+  the code fell through to `time.time()`. This is the defect
+  `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md` names, still open, and it is
+  the one that makes every report of a long run look like a short one. The honest duration is
+  **55 minutes**, measured from the pod's `started_at`, not from `runclock.py`.
+
 
 ## 6. What was not done
 

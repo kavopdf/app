@@ -375,10 +375,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "05:03",
-   "text": "attempt 5 on page-count:itr-computation-with-slab-table -> reverted (0/15 moved)"
-  },
-  {
    "at": "06:52",
    "text": "agent deployed: measure / A - the 15 Google page-count refusals: engine's judged height vs Google's measured l"
   },
@@ -613,6 +609,10 @@
   {
    "at": "10:39",
    "text": "attempt 19 on page-count:300_prescription_rx -> lead (0/244 moved)"
+  },
+  {
+   "at": "11:45",
+   "text": "attempt 21 on page-count:300_prescription_rx -> reverted"
   }
  ],
  "plan": "",

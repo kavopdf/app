@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:31` agent landed: page-count / B -> FINDINGS/16DEC-THE-DOSE-IS-THE-DRIFT-AND-THE-HEIGHT-ARM-IS-BLIND-TO-ALL-NINE-fixer.md
 - `02:13` attempt 10 on page-count:300_prescription_rx -> reverted
 - `02:26` attempt 11 on page-count:300_prescription_rx -> reverted
 - `02:27` agent deployed: page-count:300_prescription_rx / A - audit the engine's page budget against w:pgMar - refuted at 0 tw of margin error
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:58` agent deployed: Audit of the line-box re-parameterisation /  - 
 - `09:29` attempt 78 on 00_page_count -> reverted (0/9 moved)
 - `10:39` attempt 19 on page-count:300_prescription_rx -> lead (0/244 moved)
+- `11:45` attempt 21 on page-count:300_prescription_rx -> reverted
 
 ## Where the rest of the state lives
 
