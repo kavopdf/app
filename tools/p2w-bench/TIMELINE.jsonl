@@ -24483,3 +24483,10 @@
 {"t": 1797418574.9586864, "ist": "16:26:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797418576.1748903, "ist": "16:26:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797418576.592469, "ist": "16:26:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797420552.962147, "ist": "16:59:12", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797420553.0077527, "ist": "16:59:13", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797420553.0296326, "ist": "16:59:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797420559.8248687, "ist": "16:59:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797420563.184486, "ist": "16:59:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797420566.444185, "ist": "16:59:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797421159.5441298, "ist": "17:09:19", "ev": "beat", "d": "report fix committed; measuring the Google reserve arm"}
