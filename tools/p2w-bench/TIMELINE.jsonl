@@ -23478,3 +23478,4 @@
 {"t": 1797396805.4549835, "ist": "10:23:25", "ev": "beat", "d": "p2w.py: scoring 334_patent_document (10 in this pass)"}
 {"t": 1797396809.3947337, "ist": "10:23:29", "ev": "beat", "d": "p2w.py: scoring 33_sans_nondefault_body (12 in this pass)"}
 {"t": 1797396813.4249988, "ist": "10:23:33", "ev": "beat", "d": "p2w.py: scoring 341_shipping_manifest (2 in this pass)"}
+{"t": 1797396817.392716, "ist": "10:23:37", "ev": "beat", "d": "p2w.py: scoring 343_air_waybill (4 in this pass)"}
