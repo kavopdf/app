@@ -25670,3 +25670,4 @@
 {"t": 1797463103.089763, "ist": "04:48:23", "ev": "beat", "d": "p2w.py: scoring 331_pid_diagram (8 in this pass)"}
 {"t": 1797463111.2692816, "ist": "04:48:31", "ev": "beat", "d": "p2w.py: scoring 333_datasheet_spec_tables (10 in this pass)"}
 {"t": 1797463119.6348054, "ist": "04:48:39", "ev": "beat", "d": "p2w.py: scoring 335_msds_safety_data_sheet (12 in this pass)"}
+{"t": 1797463139.5808086, "ist": "04:48:59", "ev": "beat", "d": "p2w.py: scoring 340_bill_of_lading (2 in this pass)"}
