@@ -6122,3 +6122,47 @@ about an arm calibrated to the constant I had just shown to be wrong. Two guesse
 counter is not work, it is a number - and the same run landed the two agent reports that make the
 next three attempts cheap: the arm map for all seven refusals, and the per-segment plan that shows
 pages 5 and 6 of each account form hold 13,195 tw of debt with no `w:before` to pay it.
+
+## 2026-12-17 03:08 watchdog - nothing stopped, the instrument is a build behind, and no cron tool
+
+**Stages.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google reads
+`unreadable` at 2.2 h, matrix `done` 244 of 244 at 0.3 h, classify `waiting` at 0.2 h, fix `moving`
+with 4 attempt(s) in 3 h at 0.2 h, txt `moving` 233 clean and 11 failing at 0.6 h. `round.py --phase`
+reads `fix`, round 1 of 3, 144 classes open, 157 of 243 documents open on the LibreOffice proxy.
+
+**Slot.** `fixer_started` is 0 in `origin/main:tools/p2w-bench/ROUND.json` and `fixer.agents` is empty,
+so the slot is free and no run is holding it. Nothing was released: `--release-fixer --force` is for a
+slot held by a dead run, and there is no claim to release. `--reopen` does not apply either, because
+the phase is `fix` and not `done`.
+
+**No cron tool, so this is a missing tool and not a decision.** This watchdog has no `cron` tool, so a
+paused or zombie cron cannot be moved by automation. The calls it would have made, in the order the
+brief gives them, are `cron(action="list")`, then `cron(action="runs", cron_id=<fixer id from
+HEALTH-BRIEF's table>)` for a stopped stage, then `cron(action="pause", cron_id=...)` followed by
+`cron(action="resume", cron_id=...)` for a stale `next_fire_at`, and `cron(action="delete",
+cron_id=...)` followed by `cron(action="create", name=..., schedule=..., prompt=...)` for a zombie run
+whose newest run is `running` with `ended_at` null. None of those was made and no cron state was read;
+the slot and the timeline are the only witnesses this run has, and both show a live pipeline.
+
+**STEP 5 decision: the instrument is lying, and it is one engine behind.** `gverify.py --report` line
+one reads 244 record(s) in the store, 0 of them measured on the engine in the tree
+(`cc26032089ec6e51`). The store's newest commit is `72b76d950` at 2026-12-16 19:28:01 UTC and the
+engine commit in the tree is `9f68aa189` at 2026-12-16 21:24:18 UTC, so every Google number this run
+can read - 237 measured, 13 clean, 7 refused - was produced by code that is not in the tree. Under
+OWNERSHIP 4b that means no number about the corpus is true right now, and the next engine change must
+not land before the measurement catches up. That is a decision this run can take on the evidence and
+is recorded rather than parked, because a parked class would be a verdict on the wrong document set.
+
+**A second instrument defect, on the fixer's own record.** The newest two attempt commits, `d823945f3`
+and `90c169160`, are both `attempt: 00_page_count -> lead (0 of None)`, and the timeline at 02:58 IST
+logs the same row twice. A result of `lead` with no document count cannot say what was measured or on
+which documents, so those two attempts cannot be counted as movement in either direction. Not edited
+here - `ATTEMPTS.json` is the fixer's record, not the watchdog's - but the next fixer run should read
+the two rows before it trusts its own attempt count.
+
+**What would overturn the STEP 5 decision.** One `gverify.py` run on the tree's engine that reports
+more than 0 of 244 current, or a `health.py` measure-google row that reads `done` or `moving` against
+the engine in the tree instead of `unreadable`. The `unreadable` state itself has a separate cause
+this run did not fix: `corpus-convert.py --status` reports 0 corpus PDFs on this pod, so the built
+`.docx` cannot be compared to the store at all until `corpus-fetch.sh` and `corpus-convert.py
+--ensure` have run.
