@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **7 disagreement(s)** - .txt age: measured 7.4 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,6 +44,7 @@
 |--:|:--|--:|:--|
 | 22:30 | **reverted** | 1/244 | TWO ARMS, BOTH MEASURED ON THE ENGINE IN THE TREE. (A) The landed cell-box construct unscoped from ctx.autoPage (DocxWriter.java:9983, one conjunct deleted): REFUTED AT THE SITE with no upload - byte-identical output on 16 table-heavy documents including all six single-sheet refusals, because the 17 |
 | 22:46 | **reverted** | 4/9 | THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the |
+| 22:51 | **reverted** | 0/2 | THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md): |
 
 ## Why nothing moved, in this run's own words
 

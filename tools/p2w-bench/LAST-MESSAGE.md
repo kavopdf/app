@@ -54,6 +54,14 @@ The reason is structural. Under `lineRule="auto"` Google ignores `w:line` and ad
 **looser** at every other size. The arm is not one-directional, and the one-sheet scope removes the
 multi-page amplification but not the per-line error.
 
+### Attempt #89, after the diagnosis: the page budget is not the binding constraint
+
+`-Dp2w.fitreserve=-1600` (a negative reserve **adds** 80 pt of page budget) built on those same two
+documents, output compared by `sha256(word/document.xml)` against HEAD: **byte-identical on both**.
+A property that changes no byte cannot move a page count, so the attempt fails at the build step and
+no Google render was spent on it. Different value and different direction from the 15 Dec
+`fitreserve=300` measurement; it closes "the reserve is the lever" for these two.
+
 ## Rows closed
 
 **None.** One row advanced: `00_page_count` carries attempt #88 and the arm the register left open is
