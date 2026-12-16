@@ -1127,3 +1127,49 @@ what turned a measured, general, Google-improving arm into a revert this run.
 Released with `--force` and this reason. The next run should either start with a measurement budget
 (a `gate.py` run split across calls, which p2w.py does support - it leaves progress) or take a
 non-engine row.
+
+## 16 Dec 06:10 IST watchdog - nothing is stopped, the trend row is flat, and this run has no cron tool
+
+health.py, all five rows: measure-google done 244 of 244 at 8.3 h, matrix done 244 of 244 at 8.6 h,
+classify superseded at 7.3 h (the class table is newer than the results it summarises, so that row is
+current, not late - health.py's own superseded state, not a stage nobody ran), fix moving with
+8 attempt(s) in 3 h at 0.8 h, txt moving 233 clean and 11 failing at 8.3 h. `health.py --stalled` exits
+0 and prints "nothing is stopped".
+
+**The trend row, with the fixer's attempt count beside it.** progress.py appended 2026-12-16 as docx
+open 157 of 243, txt failing 11 of 244, google 235, google clean 13 - every one of the four identical
+to the 2026-12-15 row. The fixer's count for the same window is 8 attempts in 3 h. So attempts are
+being made and measured while the headline numbers do not move. This is the picture the 12 Dec watchdog
+recorded at 6 attempts in 3 h, now six days long: docx open has read 157 or 158 on every row from
+2026-12-11 to today, and txt failing has read 11 on every row from 2026-12-09.
+
+**No slot action taken, and none was needed.** ROUND.json holds a fixer claim at 00:32:30Z and
+refs/heads/beacon-fixer last moved at 00:38:13Z, minutes before this pass. The slot is held by a live
+run, not a dead one, so `round.py --release-fixer --force` was NOT called: nothing was released that
+was still beating. `round.py --reopen` was NOT called either - round.py --phase reads fix, not done, so
+there is nothing to re-open.
+
+**No cron tool, so a paused or zombie cron cannot be moved by automation.** This watchdog has no cron
+tool: it is not in this run's tool list, and a tool_search for cron scheduling returns only unrelated
+Google, Hugging Face and Netlify operations. If a fixer or relay cron were paused, wedged, or firing a
+stale next_fire_at, the calls this run would have made are:
+
+    cron(action="list")
+    cron(action="runs", cron_id="<the fixer id from HEALTH-BRIEF's table>")
+    cron(action="pause", cron_id="<id>"); cron(action="resume", cron_id="<id>")        # stale next_fire_at
+    cron(action="delete", cron_id="<id>")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)                 # zombie run
+
+None of them was made and this entry does not claim any cron state was inspected. What the watchdog can
+see instead is the slot and the beacon, and both say the fixer is live: a run that is dead stops writing
+beacon commits, and the beacon moved within the last few minutes.
+
+**Decision on the flat row - not parked, and not released.** Round 1 of 3 is in phase fix with 243 of
+244 documents scored and 144 classes open. The fixer's own HANDOFF names its next arm - the page-count
+shave scoped to the pages the engine's model says overflow, with the atLeast reader-face arm refuted on
+the full corpus and the w:before dose table refuted on the pixel leg - and the agents it deployed on
+16 Dec are still running. Parking a class with `classpick.py --exhaust` on the watchdog's say-so would
+delete live work, and no class has been shown unwinnable by a measurement this run made. What would
+overturn this: the beacon going quiet past the stale limit with the phase still fix, or a class whose
+attempt budget is spent with no untried arm left in FINDINGS/ - then the class is parked with the
+measurement that proves it, not with an opinion.
