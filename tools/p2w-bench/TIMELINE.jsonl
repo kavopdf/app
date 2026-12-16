@@ -24653,3 +24653,8 @@
 {"t": 1797428809.0781496, "ist": "19:16:49", "ev": "beat", "d": "corpus-slice: 30 of 50 converted"}
 {"t": 1797428816.3198552, "ist": "19:16:56", "ev": "beat", "d": "corpus-slice: 40 of 50 converted"}
 {"t": 1797428823.6636882, "ist": "19:17:03", "ev": "beat", "d": "corpus-slice: 50 of 50 converted"}
+{"t": 1797428837.107135, "ist": "19:17:17", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797428861.5567868, "ist": "19:17:41", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797428865.1469488, "ist": "19:17:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797428868.6382082, "ist": "19:17:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797428896.354186, "ist": "19:18:16", "ev": "beat", "d": "relay: stage A, 9 google page-count refusals, reading the arms"}
