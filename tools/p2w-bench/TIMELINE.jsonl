@@ -24603,3 +24603,15 @@
 {"t": 1797426657.9772923, "ist": "18:40:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797426661.4906774, "ist": "18:41:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797426663.2039263, "ist": "18:41:03", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: recording 2 page-count attempts, committing finding + pixab.py"}
+{"t": 1797426851.951013, "ist": "18:44:11", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: writing the report"}
+{"t": 1797426853.266458, "ist": "18:44:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797426871.4635973, "ist": "18:44:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797426877.011303, "ist": "18:44:37", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797426878.7847147, "ist": "18:44:38", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797426884.2343514, "ist": "18:44:44", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797426933.6803668, "ist": "18:45:33", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797426939.1859438, "ist": "18:45:39", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797426942.257878, "ist": "18:45:42", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797426947.7522826, "ist": "18:45:47", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797426959.4464092, "ist": "18:45:59", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797426964.80848, "ist": "18:46:04", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
