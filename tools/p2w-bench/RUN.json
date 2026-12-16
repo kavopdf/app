@@ -1,16 +1,13 @@
 {
- "agents": [
-  "read-01",
-  "news-01"
- ],
- "attempts": 3,
- "class": "page-count:300_prescription_rx",
+ "agents": [],
+ "attempts": 1,
+ "class": "",
  "docs_improved": 0,
- "ended": "12:03",
- "ended_ts": 1797402818.9702847,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "10:56",
- "started_ts": 1797398799.2481167
+ "started": "12:13",
+ "started_ts": 1797403380.8990383
 }

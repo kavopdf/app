@@ -1,19 +1,14 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 3f7c02349 beacon: fixer beat at 08:44
-date:   2026-12-16T03:14Z
+commit: 86e0464c4 beacon: fixer beat at 12:40
+date:   2026-12-16T07:10Z
 
-  engine fingerprint : b2358c97a8d8c45e
+  engine fingerprint : c5b3b044eecd906f
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 7cef7b3b4a2da27c, the tree is 24617586634efe4a
+  ENGINE CHANGED (docx): table measured on 19282927258e6ed6, the tree is 3ab4ffe6f3d4615d
              An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 7cef7b3b4a2da27c, the tree is 24617586634efe4a - a list from another build names a different set of documents)
-               a rise is judged as a regression, as before
-  google-leg : BLIND - no Google result carries the engine in the tree
-               (244 rows on other engines or with no stamp; the newest is 0.1 h older than the newest .java)
-               A PASS here covers the LibreOffice leg only. Collect the Google
-               results into benchmarks/gverify/ and re-run before believing it.
-  lo-leg     : BLIND - no LibreOffice result carries the engine in the tree
-               (244 rows on other engines; RANKING.csv may describe an engine this tree does not contain)
+  docx bytes : 225 of 243 .docx unchanged in this build (engine 3ab4ffe6f3d4615d, 18 of 244 moved)
+  google-leg : 234 of 244 results carry the engine in the tree, 10 do not
+  lo-leg     : 226 of 244 results carry the engine in the tree, 18 do not
   docx: no document got worse, and no new one joined the debt
   docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
@@ -25,7 +20,10 @@ date:   2026-12-16T03:14Z
   debt: JUSTIFIED  Account_Opening_Form_Fillable_fill 98.65 -> 99.02   DEEPENED   (page-count class: Google renders 12 pages for 9 - judged the)
   debt ratchet: 3 movement(s), every one justified in this commit - allowed
 
-  google-safe : no construct Google ignores has spread
+  A per-document rise below may be the engine change and not this diff. Attribute it
+  to a commit before fixing it, and re-stamp with --reason when the old number is
+  shown to be a measurement of another engine's output.
+  62_two_col_newsletter_pull_quote: w:before-any 34 now, the mark has 33 for this document
   REFUSED. This commit would land a regression or an unmeasured engine.
   There is no override. Fix the change or revert it.
 
