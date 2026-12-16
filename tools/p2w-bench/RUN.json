@@ -1,16 +1,13 @@
 {
- "agents": [
-  "page-01",
-  "page-02"
- ],
- "attempts": 1,
- "class": "page-count:price-list-right-aligned-amounts",
- "docs_improved": 0,
- "ended": "07:55",
- "ended_ts": 1797387905.1888332,
+ "started_ts": 1797389538.5815532,
+ "started": "08:22",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "07:15",
- "started_ts": 1797385515.4081225
+ "needs_human": 0
 }
