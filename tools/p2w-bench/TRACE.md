@@ -6,9 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 14 Dec 16:02 | fixer | attempt | 00_page_count -> reverted (0/15 moved) |
-| 14 Dec 16:29 | classifier | claim | classifier claimed the slot |
-| 14 Dec 17:53 | fixer | claim | fixer claimed the slot |
 | 14 Dec 17:54 | fixer | stale-claim | fixer slot was stale (69 min) - the previous run ended without releasing it |
 | 14 Dec 18:05 | fixer | build-engine | started |
 | 14 Dec 18:05 | fixer | build-engine | engine built in 8s |
@@ -406,3 +403,6 @@
 | 16 Dec 12:32 | fixer | build-engine | engine unchanged, compile skipped |
 | 16 Dec 12:37 | fixer | build-engine | started |
 | 16 Dec 12:37 | fixer | build-engine | engine unchanged, compile skipped |
+| 16 Dec 12:41 | fixer | build-engine | started |
+| 16 Dec 12:42 | fixer | build-engine | engine built in 11s |
+| 16 Dec 12:44 | fixer | attempt | page-count:price-list-right-aligned-amounts -> reverted (0/? moved) |

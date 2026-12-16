@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "09:43",
-   "text": "agent deployed: page-count / B - blast radius of the cell line-box charge across all 244 converted docx"
-  },
-  {
    "at": "10:46",
    "text": "agent deployed: general-purpose / done - ranked 210 one-sheet documents by Google page risk under the line-height constru"
   },
@@ -612,6 +608,10 @@
   {
    "at": "12:02",
    "text": "attempt 22 on page-count:300_prescription_rx -> reverted"
+  },
+  {
+   "at": "12:44",
+   "text": "attempt 11 on page-count:price-list-right-aligned-amounts -> reverted"
   }
  ],
  "plan": "",

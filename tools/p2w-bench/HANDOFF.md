@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `02:27` agent deployed: page-count:300_prescription_rx / B - reconcile the shave-vs-drift contradiction and find the missing share5 measureme
 - `02:28` attempt 12 on page-count:300_prescription_rx -> lead
 - `03:43` agent deployed: page-count / Google-only growth audit - per-element growth of the nine Google-only refusals, LibreOffice as control - la
 - `03:43` agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:01` agent deployed: reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md /  - 
 - `12:01` agent deployed: newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md /  - 
 - `12:02` attempt 22 on page-count:300_prescription_rx -> reverted
+- `12:44` attempt 11 on page-count:price-list-right-aligned-amounts -> reverted
 
 ## Where the rest of the state lives
 
