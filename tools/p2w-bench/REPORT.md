@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 07:15
+# Fixer report - 2026-12-16 08:22
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 07:15 → 07:55 IST · 39 min**
+**16 Dec 2026 · slot 08:22 → running IST · 26 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 10.2 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (207 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries page-01, page-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.1 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (208 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -36,15 +36,38 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:52 | **reverted** | 1/1 | the judged-overrun shave through shaveLastBodyGap, ceiling 500 tw, clears price-list-right-aligned-amounts 2 -> 1 in Google (release p2w-judgedsh-16dec-relay, real Drive render this session) and chang |
+| 08:47 | **reverted** | 0/9 | line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pi |
 
 ## Why nothing moved, in this run's own words
+
+> Stage A, so the only legal row was [page-count], and I took it: the line-box re-parameterisation.
+>
+> It works on the primary renderer. `script-devanagari-heavy-08` is 2 pages from the HEAD build and 1
+> page from the arm, both uploaded to Drive in this session, and `price-list-right-aligned-amounts` is 1
+> page from the arm against the 2 the store records. Two of three refusals cleared, and the pixel leg is
+> identical on 6 of 6 documents screened.
+>
+> It did not land because it changes `word/document.xml` on 112 of 244 documents, and the corpus pass
+> that licenses 112 changed documents is `score-slice.py`, about 43 minutes, which this run did not have
+> left after the three arms it built and the Drive measurements. Two refusals for 112 documents is the
+> same trade the pipeline refused twice this week for a smaller blast radius, so landing it unmeasured
+> would be the defect, not the fix.
+>
+> Two arms died inside the same attempt, with numbers. `-Dp2w.autoSlackTw=4000` fires on none of the
+> nine refusals on this engine - AUTOSLACK never printed and document.xml is byte-identical on all six
+> single-sheet refusals converted with it - so the 14 Dec "4000 is the boundary" belongs to an engine
+> two moves back. And the judged-height gate is dead in both directions: `eq-matrix-05` is refused with
+> `exact + extra` 3829 twips UNDER budget, while `62_two_col_newsletter_pull_quote` is one page 6360
+> twips OVER it. No threshold on that quantity separates a broken page from a clean one, which is the
+> answer to the scoping question the 16 Dec fixer left open.
+
+### The run before this one said
 
 > Stage A. Google refused 9 of 244, LibreOffice refused 0 of 244, and 244 of 244 rows sit on the
 > engine in the tree, so `[page-count]` was the only legal row and I took it - on
@@ -60,18 +83,18 @@
 > It did not land for two measured reasons, and neither is "the construct is wrong".
 >
 > 1. NO CEILING SEPARATES THE REFUSAL FROM THE CLEAN DOCUMENTS. The arm's blast radius is 10 of 244 at
->    an open ceiling and 6 of 244 at 500 tw, and the per-document overruns off the engine's own
->    `-Dp2w.debugFlow=1` are: form16-part-b 148, 375_attendance_register 162, 42_table 246,
->    56_table_indented_from_margin 299, **price-list-right-aligned-amounts 428 (the refusal)**,
->    374_org_chart 443, 77_arabic_rtl_document 598, 405_sheet_music_lyrics 1515, 342_packing_list 2162,
->    62_two_col_newsletter_pull_quote 6180. The refusal's 428 sits between two documents Google already
->    renders at one page. A ceiling that admits it admits at least four clean documents' ink; one that
->    excludes 443 excludes 428 too and clears nothing.
+> an open ceiling and 6 of 244 at 500 tw, and the per-document overruns off the engine's own
+> `-Dp2w.debugFlow=1` are: form16-part-b 148, 375_attendance_register 162, 42_table 246,
+> 56_table_indented_from_margin 299, **price-list-right-aligned-amounts 428 (the refusal)**,
+> 374_org_chart 443, 77_arabic_rtl_document 598, 405_sheet_music_lyrics 1515, 342_packing_list 2162,
+> 62_two_col_newsletter_pull_quote 6180. The refusal's 428 sits between two documents Google already
+> renders at one page. A ceiling that admits it admits at least four clean documents' ink; one that
+> excludes 443 excludes 428 too and clears nothing.
 >
 > 2. IT REACHES ONE OF NINE. `300_prescription_rx`, `330_cad_drawing_sheet`, `eq-matrix-05`,
->    `itr-computation-with-slab-table`, `script-devanagari-heavy-08`, `041122-Account_Opening_Form`,
->    `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` print no JUDGEDSH
->    line at all - they never reach this branch, so no setting of it can touch them.
+> `itr-computation-with-slab-table`, `script-devanagari-heavy-08`, `041122-Account_Opening_Form`,
+> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` print no JUDGEDSH
+> line at all - they never reach this branch, so no setting of it can touch them.
 >
 > So landing it costs a 43-minute pixel pass - which reads `scored 0/243` on every pod, because the
 > results live under `/scratch/work/p2w/` and nothing carries them forward on a byte proof - plus six
@@ -85,9 +108,8 @@
 > with the second defect found beside it - `grestamp.py --prove` reports 8 phantom changes when one
 > side was converted by `variant-convert.py` (the four `hand-note-*` and four `scan-*` documents),
 > against 0 when both sides are `corpus-convert.py` output.
-
-### The run before this one said
-
+>
+>
 > Stage A: the only legal row is [page-count], and I took the six single-sheet Google refusals.
 >
 > Nothing moved because the construct that fixes two of them cannot be aimed at them from inside the
@@ -123,6 +145,8 @@
 > So the answer to "why did nothing move" is: the engine can now produce the bytes that clear two
 > refusals, and it cannot tell which pages need them. The three documents in (3) are the calibration set
 > for the number that would let it.
+>
+> Accounts share 23% of their significant words - a different account (the cut is 50%).
 
 Accounts share 23% of their significant words - a different account (the cut is 50%).
 
@@ -130,7 +154,7 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Measured | **10.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **11.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -139,21 +163,18 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `page-01` | pageA-07 | 07:53 | - | - |
-| `page-02` | pageB-04 | 07:54 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:15 → 07:55 · 39 min |
+| Slot window | 08:22 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **36.9 min** — from 07:15:36, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **36 min of 39 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 64 |
+| Longest silence | **5.1 min** — from 08:28:27, after `corpus-slice: 20 of 201 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **16 min of 25 = 66%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -161,9 +182,10 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **36 min** | `#####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
+| build - compiling the engine | **11 min** | `##########` |
+| fix - diagnose and change the engine | **2 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

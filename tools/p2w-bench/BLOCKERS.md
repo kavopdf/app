@@ -5754,3 +5754,14 @@ places it is not (the margin, the row height, the flow line's own box), and both
 with it list, per document, every arm already measured against each of the nine.
 
 Released with `--force` on that record.
+
+## 16 Dec 08:22 IST - the 08:03 claim was force-released (relay)
+
+The :50 claim at 08:03 (`655ecfac3`) committed a finding at 08:04 and then produced no beat and no
+commit for 18 minutes. `fixer_last_beat` read 07:01, 80 minutes old against `CLAIM_STALE_MIN = 45`,
+so the run holding the slot was judged dead and the slot was force-released, then claimed at 08:22.
+
+The restamp on inherit (OWNERSHIP §4c, `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`)
+then wrote `fixer_started = 08:22` while `fixer_last_beat` stayed at 07:01, and `runclock.py` read the
+run as 0 minutes old at 03:17 UTC. The window is reported from the claim commit instead:
+08:22 -> 08:47 IST, 25 minutes.

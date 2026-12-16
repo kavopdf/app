@@ -674,3 +674,4 @@
 {"at": "2026-12-16 04:38", "attempt": 8, "class": "page-count:price-list-right-aligned-amounts", "outcome": "lead", "requeues": 0, "round": 1, "status": null}
 {"at": "2026-12-16 04:40", "attempt": 7, "class": "page-count:330_cad_drawing_sheet", "outcome": "reverted", "requeues": 0, "round": 1, "status": "OPEN"}
 {"at": "2026-12-16 07:52", "attempt": 9, "class": "page-count:price-list-right-aligned-amounts", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-16 08:47", "attempt": 77, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
