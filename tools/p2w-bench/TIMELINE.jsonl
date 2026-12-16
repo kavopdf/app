@@ -23473,3 +23473,4 @@
 {"t": 1797396784.1267276, "ist": "10:23:04", "ev": "beat", "d": "score-slice: slice 1 starting, 195 to go"}
 {"t": 1797396790.0409963, "ist": "10:23:10", "ev": "beat", "d": "p2w.py: scoring 323_credit_card_statement (2 in this pass)"}
 {"t": 1797396794.0052917, "ist": "10:23:14", "ev": "beat", "d": "p2w.py: scoring 326_itr_computation (4 in this pass)"}
+{"t": 1797396797.8409371, "ist": "10:23:17", "ev": "beat", "d": "p2w.py: scoring 330_cad_drawing_sheet (6 in this pass)"}
