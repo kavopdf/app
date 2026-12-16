@@ -1,4 +1,3 @@
-| 13 Dec 06:05 | fixer | attempt 00_page_count -> reverted (0/20 moved) |
 | 13 Dec 06:19 | fixer | attempt 00_page_count -> kept (4/20 moved) |
 | 13 Dec 06:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 06:52 | classifier | slot claimed - classifier running |
@@ -199,3 +198,4 @@
 | 16 Dec 12:13 | fixer | slot claimed - fixer running |
 | 16 Dec 12:44 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/? moved) |
 | 16 Dec 12:51 | fixer | slot FORCED released - no reason given |
+| 16 Dec 13:14 | fixer | slot claimed - fixer running |
