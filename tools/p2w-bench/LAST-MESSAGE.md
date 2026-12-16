@@ -74,6 +74,12 @@ full corpus.** The patch and every number are committed as
   page** by hand on the byte (`AUTO-SLACK-ARM-…-16DEC-fixer.md` §4c).
 * Any arm carrying this clamp must also carry that one document's leading back, or the gate refuses it.
 
+## Subagents
+
+None deployed. This run worked one angle alone and says so rather than claiming two: the pod
+has one CPU and the slot went to a full-corpus conversion, a 243-document pixel pass and two Google
+exports, which a second agent would have queued behind. Released with `--force` on that reason.
+
 ## Pipeline notes, measured this run
 
 * A killed run leaves `.git/index.lock`; every later git call — **including `round.py --heartbeat`'s
@@ -87,10 +93,9 @@ full corpus.** The patch and every number are committed as
   defect in `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`.
 
 ## The txt
-
 | | |
 |:--|:--|
-| Measured | **33 min ago** |
+| Measured | **34 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,10 +103,9 @@ full corpus.** The patch and every number are committed as
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
 ## Timing
-
 | | |
 |:--|:--|
-| Slot window | 10:56 → running · 55 min |
+| Slot window | 10:56 → running · 56 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 256 |
 | Longest silence | **5.4 min** — from 11:45:54, after `classrow.py: refreshing the class file` |
@@ -113,7 +117,7 @@ full corpus.** The patch and every number are committed as
 ### Where the time went
 
 | Phase | Time | |
-|:--|:--:|:--|
+|:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **3 min** | `#` |
 | build - compiling the engine | **27 min** | `###########` |
 | measure or build - a conversion, screen or compile writes no beacon | **22 min** | `#########` |
