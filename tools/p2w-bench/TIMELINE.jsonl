@@ -23058,3 +23058,4 @@
 {"t": 1797388407.0392346, "ist": "08:03:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797388410.549147, "ist": "08:03:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797389093.9414184, "ist": "08:14:53", "ev": "beat", "d": "diagnosed 041122: engine pitch 240tw vs source 10.8pt; measuring arm"}
+{"t": 1797389357.8982086, "ist": "08:19:17", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
