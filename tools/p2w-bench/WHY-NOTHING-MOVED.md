@@ -1,20 +1,29 @@
-Stage A, so the only legal row was [page-count], and I took it: the line-box re-parameterisation.
+Both arms were built, converted over all 244 documents, measured against a HEAD control built by the
+same harness, and reverted. Neither changed a single page count.
 
-It works on the primary renderer. `script-devanagari-heavy-08` is 2 pages from the HEAD build and 1
-page from the arm, both uploaded to Drive in this session, and `price-list-right-aligned-amounts` is 1
-page from the arm against the 2 the store records. Two of three refusals cleared, and the pixel leg is
-identical on 6 of 6 documents screened.
+**Arm 1, the crossing-gap clamp, is refuted by the page's own structure.** The idea was that the block
+which crosses a flow page's sheet is its last one and it crosses by the page's own Google debt, so
+clamping that one `w:before` pays the page back. The engine's own debug lines say otherwise. On
+`300_prescription_rx` the page's debt is 1917 tw and its last top-level `w:before` is 168 tw - the
+clamp can pay 8.8 % of it. On `itr-computation-with-slab-table` it is 165 against 803; on
+`330_cad_drawing_sheet`, 0 against 201. The claim the arm rests on is false on every one-page refusal
+in the corpus, and a clamp that pays only part of a debt changes bytes on a page that still has to be
+rewritten anyway. Priced before it is taken, it changes 17 of 244 documents, moves 0 LibreOffice page
+counts, and clears 0 of 9 Google refusals.
 
-It did not land because it changes `word/document.xml` on 112 of 244 documents, and the corpus pass
-that licenses 112 changed documents is `score-slice.py`, about 43 minutes, which this run did not have
-left after the three arms it built and the Drive measurements. Two refusals for 112 documents is the
-same trade the pipeline refused twice this week for a smaller blast radius, so landing it unmeasured
-would be the defect, not the fix.
+**Arm 2 is refuted by the engine's own arithmetic, in one line.** `300_prescription_rx` prints
+`AUTOPAGE auto=16664` with the one-line reserve subtracted from the rewrite's budget and `auto=16664`
+without it - identical to the twip. `pageBody()` in the auto construct does not shorten its lines
+against `ctx.budgetTw`; the rewritten page's height is its own geometry. No target handed to that call
+can move it, so the arm cannot exist in the form the earlier finding suggested.
 
-Two arms died inside the same attempt, with numbers. `-Dp2w.autoSlackTw=4000` fires on none of the
-nine refusals on this engine - AUTOSLACK never printed and document.xml is byte-identical on all six
-single-sheet refusals converted with it - so the 14 Dec "4000 is the boundary" belongs to an engine
-two moves back. And the judged-height gate is dead in both directions: `eq-matrix-05` is refused with
-`exact + extra` 3829 twips UNDER budget, while `62_two_col_newsletter_pull_quote` is one page 6360
-twips OVER it. No threshold on that quantity separates a broken page from a clean one, which is the
-answer to the scoping question the 16 Dec fixer left open.
+**What the two refutations leave is a number, and it is the next arm.** Google's own export of the
+tree's `300_prescription_rx` renders 2 pages with page 1's text ending at 801.43 pt of 842.00 and a
+two-line footer on page 2, while the model calls the finished page 16400 tw = 820.00 pt against an
+841.80 pt budget. The auto construct runs `ctx.googleExtraTw = 0` before `AUTOPAGE-FINAL` is printed,
+so the rewritten page is judged by a model that has stopped counting the very excess it was rewritten
+for. That is why a page can read 436 tw of slack and still spill: the payer must be re-charged from
+the string that is actually written, not from the model that wrote it.
+
+That is consistent with what the run before this one concluded from the other side - that the surplus
+is a reader term the writer does not declare. This run adds where the writer stops counting it.
