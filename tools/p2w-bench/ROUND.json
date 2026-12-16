@@ -9,10 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797395369.8943186
   },
-  "fixer_doing": "p2w.py: scoring 10_stamp_as_image (8 in this pass)",
-  "fixer_doing_since": 1797396526.2765052,
+  "fixer_doing": "p2w.py: scoring 13_stamp_non_english (10 in this pass)",
+  "fixer_doing_since": 1797396530.2381103,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797396526.2765057,
+  "fixer_last_beat": 1797396530.2381108,
   "fixer_started": 1797395369.8943186,
   "history": [
     {
