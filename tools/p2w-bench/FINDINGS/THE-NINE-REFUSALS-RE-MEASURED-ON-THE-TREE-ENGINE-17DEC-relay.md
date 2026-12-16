@@ -127,3 +127,46 @@ gap is charged at by `table()` versus what the two declarations above it sum to.
 The next arm for **041122 / Fillable** is not a page-count arm at all until the 665 images on their
 eleventh sheet are explained: a page with 125 words and 665 images is not a page one line spilled
 onto.
+
+---
+
+## 5. CORRECTION, same run — the census counts shapes, and the images are rasterised shapes
+
+A second agent audited the emitted bytes and the engine source after §3 was written. §3(a) and §3(b)
+as written are **wrong in their reading of the numbers**, and this section supersedes them. The
+census table in §2 is unchanged and still correct; what it means is not what §3 said.
+
+* **`images` is not placements.** `gverify.py:456` counts `len(pg.get_images(full=True))` — image
+  XObjects in the page's resources — and Google exports an anchored vector shape as a raster image
+  (`verify_google.py:1261-1266`). Of 2653 anchors in 041122's `word/document.xml`, **2652 are
+  `wps:wsp` vector shapes and exactly one is a real picture.**
+* **The 665-image sheet is a whole source page, not a pile.** Each Google page carries exactly one
+  source page's drawings: p1 647, p2 559, p3 419, p4 232, p5 55, p6 26, p8 26, p9 9, and
+  **p11 665 + p12 15 = 680 = source page 9's whole set.** The document is not image-heavy and
+  nothing collapsed.
+* **The surplus sheet p12 is the tail of one welded anchor bundle.** A page's shapes are all written
+  as runs at one insert point (`pageBody()`, `DocxWriter.java:3474-3476` and `:3486`), so 2653 anchors
+  sit in 20 paragraphs, the largest holding 646. The bundle is indivisible, and the anchor travels
+  with the paragraph that holds it — measured in this very document: source page 7's flow spilled and
+  its 26 drawings are on Google's p8, not p7. p12 exists because source page 9's 680-anchor bundle
+  could not fit on p11.
+* **Page 3 is not broken early.** Google p3 holds 99 flow words against LibreOffice's 819 — but 720
+  of those words sit inside 124 `wps:txbx` text boxes, which Google rasterises. 97 flow words + 720
+  box words = 817 ≈ 819. The page is complete; only the counter sees a break.
+
+So §3(a)'s conclusion needs restating: the forms' twelfth sheet holds **0 text-layer words because
+its words are inside rasterised text boxes and its shapes are rasterised shapes**, not because the
+flow put nothing on it. The empty-surplus-sheet arm is closed for 330 and itr and is not the arm for
+the forms — for a different reason than §3(a) gave.
+
+And §3(b) stands, more strongly: 041122 and Fillable are not one line away from 9. Their surplus is
+three sheets, of which p10 is flow overflow (143 words, 0 images) and p11-p12 are one anchor bundle
+that does not fit.
+
+**The named next arm for the forms is therefore the one `16DEC-THE-IMAGES-ONLY-SHEET-SPEC-agent.md`
+specified and nobody has built:** coalesce a page's text-less stroke-only shapes into **one** anchor
+per page — `geom()` `:5009-5036` already writes one `<a:path>` with many sub-paths and
+`anchorShape()` `:8148-8161` already takes an arbitrary `geomXml` (`stampBox()` uses it at `:8135`),
+so no new construct is asked of either renderer. Its first measurement is 041122 12 → 9 with
+`Prakashan_Print_Fidelity_Handbook` as the counter-example (its surplus sheet carries *more* images,
+22, than the sheet before it, 19). Evidence: `041122-ANCHOR-CENSUS-EVIDENCE-17DEC-explore.md`.

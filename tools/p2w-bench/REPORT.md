@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 00:17 → running IST · 16 min**
+**17 Dec 2026 · slot 00:17 → running IST · 20 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (27 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (223 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (27 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (224 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -42,17 +42,11 @@
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
->
->
->
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **1.2 h ago** |
+| Measured | **1.3 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -61,18 +55,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageExplore-01` | read FIXER-BRIEF and the 16DEC arm findings and retu | 00:34 | - | - |
+| `pageExplore-02` | explain 041122's 665-image sheet and the early break | 00:37 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:17 → running · 16 min |
+| Slot window | 00:17 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
+| Tool beats | 36 |
 | Longest silence | **12.7 min** — from 00:20:33, after `corpus-slice: 228 of 228 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **12 min of 15 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **16 min of 20 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,8 +77,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `###########` |
-| build - compiling the engine | **1 min** | `###########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `#################` |
+| build - compiling the engine | **1 min** | `#####` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

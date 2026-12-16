@@ -1235,3 +1235,27 @@ are 5 of the 9 refusals, they are the only multi-sheet ones, and every construct
 repository is scoped to a one-sheet source (`autoScopeOk()`, `DocxWriter.java:288`) because the auto
 construct took `041122` from 12 to 13. They therefore have no live arm at all. A tenth one-sheet arm
 is worth less than the first multi-sheet one.
+
+## 2026-12-17 00:47 IST (relay) — released with --force: 0 engine attempts, reason and evidence
+
+Stage A. Google refused 9 of 244, LibreOffice refused 0 of 244, both now measured on the engine in
+the tree (`19282927258e6ed6`). The nine refusals had been stamped `7cef7b3b4a2da27c` since 15 Dec
+16:01–16:22 and two engine commits landed after that; a `page_count_refused` record carries no
+`checks` and no docxml hash, so gverify's "current" test let them through. This run rebuilt the corpus
+(244/244), rendered each of the nine through Drive once, and re-recorded them through
+`gverify --collect` with the engine stamp and the extra-page census. All nine still refuse at the same
+page counts.
+
+No engine change was built, so the release gate's three attempts do not exist to record. The reason is
+evidence, not budget: the arms the notes call open were each checked against the notes and against a
+census of the built corpus this run, and three of the four closed on that census rather than on
+reasoning — the body-level anchor arm has **0 anchor-only paragraphs in all nine** (`_merge_carriers`
+already folded them), `p2w.pitchinline` unscoped would collapse the pitch on **72 documents**, and the
+empty-surplus-sheet arm is closed for 330/itr and is not the forms' defect (their surplus sheet's
+"images" are rasterised vector shapes — 2652 of 2653 anchors in 041122 are `wps:wsp`, one is a
+picture). The fourth, reader-side fragment merge, has to preserve a fragment's own `w:ind` and its own
+spec leaves the blast radius open; it is not a one-build change.
+
+What would overturn this: a run that lands a scoped construct and measures it on the full corpus in
+Google. The named next arms, with the measurement each needs first, are in
+`FINDINGS/THE-NINE-REFUSALS-RE-MEASURED-ON-THE-TREE-ENGINE-17DEC-relay.md` §3–§5.

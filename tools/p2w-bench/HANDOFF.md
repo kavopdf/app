@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageA-07 | page-count | A | does the source PDF last-ink y predict the Google page break | 07:03 | 06:34 | running |  |
-| pageB-04 | page-count | B | which line-box constructs make googleExtraTw over-count | 07:03 | 06:36 | running |  |
 | page-01 | pageA-07 |  |  | 07:53 |  | running |  |
 | page-02 | pageB-04 |  |  | 07:54 |  | running |  |
 | Untr-01 | Untried page-count arms vs the nine refusals |  |  | 08:58 |  | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | gateB-01 | gate | B | adversarial audit of this run's three findings | 20:17 | 20:05 | landed | FINDINGS/16DEC-THREE-FINDINGS-ADVERSARIAL-REVIEW.md |
 | 00_pA-04 | 00_page_count | A | where the surplus height of the 12-for-9 refusals comes from, per buck | 21:31 | 21:00 | running |  |
 | 00_pB-02 | 00_page_count | B | where the surplus height of the six single-sheet refusals comes from,  | 21:31 | 21:05 | running |  |
+| pageExplore-01 | page-count | Explore | read FIXER-BRIEF and the 16DEC arm findings and return which page-coun | 00:34 | 18:52 | running |  |
+| pageExplore-02 | page-count | Explore | explain 041122's 665-image sheet and the early break on page 3 from th | 00:37 | 19:09 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `16:20` attempt 8 on page-count:itr-computation-with-slab-table -> reverted
-- `16:22` agent deployed: 00_page_count / A - read DocxWriter page-height, margins, line-height and the cell box; proposed a b
 - `16:22` agent deployed: 00_page_count / A - audited the nine refusals element by element against Google's extra_pages census
 - `17:18` attempt 13 on page-count:price-list-right-aligned-amounts -> reverted (0/1 moved)
 - `17:24` agent deployed: Research / page-count arms: which mechanisms are untried against the 9 Google refusals - FINDINGS/PAGECOUNT-UNTRIED-ARMS-16DEC-agent.md - 5 ranked candidates with file:l
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:37` attempt 90 on 00_page_count -> reverted (0/9 moved)
 - `23:50` attempt 91 on 00_page_count -> reverted (0/1 moved)
 - `23:50` attempt 92 on 00_page_count -> reverted (0/1 moved)
+- `00:34` agent deployed: page-count / Explore - read FIXER-BRIEF and the 16DEC arm findings and return which page-count arms rem
+- `00:37` agent deployed: page-count / Explore - explain 041122's 665-image sheet and the early break on page 3 from the engine s
 
 ## Where the rest of the state lives
 

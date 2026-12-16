@@ -1481,3 +1481,7 @@
 {"_list": "notes", "_entry": {"at": "02:27", "text": "agent deployed: page-count:300_prescription_rx / A - audit the engine's page budget against w:pgMar - refuted at 0 tw of margin error"}}
 {"_list": "notes", "_entry": {"at": "02:27", "text": "agent deployed: page-count:300_prescription_rx / B - reconcile the shave-vs-drift contradiction and find the missing share5 measureme"}}
 {"_list": "notes", "_entry": {"at": "02:28", "text": "attempt 12 on page-count:300_prescription_rx -> lead"}}
+{"_list": "notes", "_entry": {"at": "03:43", "text": "agent deployed: page-count / Google-only growth audit - per-element growth of the nine Google-only refusals, LibreOffice as control - la"}}
+{"_list": "agents", "_entry": {"id": "pageA-07", "class": "page-count", "angle": "A", "question": "does the source PDF last-ink y predict the Google page break", "expected": "06:34", "deployed": "07:03", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:03"}}
+{"_list": "notes", "_entry": {"at": "03:43", "text": "agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice "}}
+{"_list": "agents", "_entry": {"id": "pageB-04", "class": "page-count", "angle": "B", "question": "which line-box constructs make googleExtraTw over-count", "expected": "06:36", "deployed": "07:03", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:03"}}
