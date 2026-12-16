@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797403380.8990383
   },
-  "fixer_doing": "p2w.py: scoring 42_table_coloured_header_alt (2 in this pass)",
-  "fixer_doing_since": 1797405056.8341398,
   "fixer_engine_at_claim": "4790fb5",
   "fixer_last_beat": 1797405056.8341403,
-  "fixer_started": 1797405240.5000143,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
