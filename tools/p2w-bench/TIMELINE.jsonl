@@ -24799,3 +24799,4 @@
 {"t": 1797431272.48903, "ist": "19:57:52", "ev": "beat", "d": "p2w.py: scoring landscape-page-inside-portra (10 in this pass)"}
 {"t": 1797431284.3711796, "ist": "19:58:04", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (12 in this pass)"}
 {"t": 1797431366.35846, "ist": "19:59:26", "ev": "beat", "d": "score-slice: scoring, 261 s in"}
+{"t": 1797431380.7422318, "ist": "19:59:40", "ev": "beat", "d": "score-slice: slice 1 starting, 7 to go"}
