@@ -24413,3 +24413,18 @@
 {"t": 1797417301.4443285, "ist": "16:05:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797417906.8035743, "ist": "16:15:06", "ev": "beat", "d": "census of the 9 google refusals read; testing a per-page pitch fold"}
 {"t": 1797417967.3115973, "ist": "16:16:07", "ev": "beat", "d": "found the mechanism: empty table cells charge Google a full line; building an arm"}
+{"t": 1797418071.0293975, "ist": "16:17:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797418088.7239602, "ist": "16:18:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797418088.770873, "ist": "16:18:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418092.2082708, "ist": "16:18:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418097.0956552, "ist": "16:18:17", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418102.5911396, "ist": "16:18:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418107.4403389, "ist": "16:18:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418113.347976, "ist": "16:18:33", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797418113.3946319, "ist": "16:18:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418116.7856834, "ist": "16:18:36", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418120.2140713, "ist": "16:18:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418126.0883873, "ist": "16:18:46", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797418126.1378644, "ist": "16:18:46", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418129.5844398, "ist": "16:18:49", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418132.9385498, "ist": "16:18:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
