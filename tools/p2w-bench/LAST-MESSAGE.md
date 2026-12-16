@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 10:56 → running IST · 55 min**
+**16 Dec 2026 · slot 10:56 → running IST · 66 min**
 
 ## Stage, and the two numbers that decide it
 
@@ -56,13 +56,15 @@ full corpus.** The patch and every number are committed as
 
 ## Rows closed
 
-**0.** One attempt, recorded, that paid 30.8 of the 79 pt the row needs without closing it.
+**0.** Two attempts recorded, one of which paid 30.8 of the 79 pt the row needs without closing it,
+and one of which proved the blocking regression is real.
 
 ## Attempts
 
 | row | attempts | outcome | the measured number |
 |---|---:|---|---|
 | `page-count:300_prescription_rx` | 21 (held open — a refusal stands) | reverted | Google -30.8 pt, 2 pages → 2 pages; LibreOffice 15 docx changed, 14 better / 1 worse |
+| `page-count:300_prescription_rx` | 22 | reverted | `newspaper-2col-fullwidth-headline` bisected: the clamp moves `CIVIC INFRASTRUCTURE` 139.2 → 97.5 pt in LibreOffice, same 1 page, same ink bottom 819.8 — the +4.25 is a real loss of drawn space, not a page-count artefact |
 
 ## What remains
 
@@ -89,13 +91,13 @@ exports, which a second agent would have queued behind. Released with `--force` 
   `JAVA_TOOL_OPTIONS=-Xmx600m` with `-j 1` converts the whole corpus in 33 s.
 * A full pixel pass is ~10 minutes when the corpus is already converted, not the 43 minutes
   `score-slice.py`'s header claims: four `p2w.py --budget 240` calls took the table from 0 to 243 of 243.
-* `runclock.py` said `elapsed : 6 min`; the pod's own `started_at` says 55 minutes. That is the open
+* `runclock.py` said `elapsed : 6 min`; the pod's own `started_at` says 66 minutes at the release. That is the open
   defect in `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`.
 
 ## The txt
 | | |
 |:--|:--|
-| Measured | **34 min ago** |
+| Measured | **45 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -105,12 +107,12 @@ exports, which a second agent would have queued behind. Released with `--force` 
 ## Timing
 | | |
 |:--|:--|
-| Slot window | 10:56 → running · 56 min |
+| Slot window | 10:56 → 12:03 · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 256 |
-| Longest silence | **5.4 min** — from 11:45:54, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **21 min of 54 = 40%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 281 |
+| Longest silence | **9.8 min** — from 11:51:15, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 8 |
+| Time with no tool call | **31 min of 66 = 47%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,12 +120,12 @@ exports, which a second agent would have queued behind. Released with `--force` 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `#` |
-| build - compiling the engine | **27 min** | `###########` |
-| measure or build - a conversion, screen or compile writes no beacon | **22 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| build - compiling the engine | **27 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `##########` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 38 min, last heartbeat`
 - `score-slice: slice 1 starting, 243 to go`
