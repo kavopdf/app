@@ -2127,18 +2127,8 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 19,
+  "attempts": 21,
   "history": [
-   {
-    "at": "2026-12-12 09:58",
-    "outcome": "reverted",
-    "reason": "REWRITE RESERVE = the page's own googleExtraTwSeen paid by shaveToFit on pages the rewrite already fired. VERIFIED ON GOOGLE via a real Drive round trip: 300_prescription_rx 2 pages -> 1 (page 1 ends "
-   },
-   {
-    "at": "2026-12-13 11:27",
-    "outcome": "reverted",
-    "reason": "GXFLOOR CHARGE (reverted): googleLineExcessTw = max(0, 0.069*size - hairline) instead of (1.18*size - hairline). 125 of 244 document.xml change; all rendered with soffice and scored with p2w.py::measu"
-   },
    {
     "at": "2026-12-13 11:56",
     "outcome": "reverted",
@@ -2311,11 +2301,28 @@
     "outcome": "lead",
     "reason": "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code disca",
     "total": 244
+   },
+   {
+    "at": "2026-12-16 11:45",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-16 11:45",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "AUTO-FLOOR MULTIPLE CLAMP (the floor's w:line is a multiple of a line, not a length). One line in DocxWriter.spacing(): lineOut = min(240, max(1, before+line)) where the floor already fires. Built, wh",
+    "total": null
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-15T23:55Z",
-  "last_engine": "88337c44c+750285154d",
+  "last_attempt": "2026-12-16T06:15Z",
+  "last_engine": "ac625193c",
   "last_moved": 0,
   "last_moved_from": "proxy",
   "last_total": 244,
@@ -2333,11 +2340,12 @@
    "lead",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, lead, reverted, reverted, reverted, lead, lead, reverted, reverted, lead, reverted)",
   "parked_at": "16 Dec 04:26",
-  "reason": "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code discarded 244/244 verdicts. FINDINGS/16DEC-A-VERDICT-IS-A-FACT-ABOUT-A-DOCX-NOT-AN-ENGINE-STAMP-fixer.md",
+  "reason": "AUTO-FLOOR MULTIPLE CLAMP (the floor's w:line is a multiple of a line, not a length). One line in DocxWriter.spacing(): lineOut = min(240, max(1, before+line)) where the floor already fires. Built, whole corpus converted, full 243-document pixel leg scored and published by rank.py, and 300 rendered through Google with its HEAD control in the same session. GOOGLE: Medicine header 249.8 -> 219.0 pt, signature 778.9 -> 748.1 pt, i.e. -30.8 pt of the 79 pt the page is over; the page count stays 2 and both exports are kept. LIBREOFFICE pixel leg: 15 docx changed, 14 better or equal (312_affidavit_stamp_paper 64.13 -> 1.49, 341_shipping_manifest 5.80 -> 1.46, 300 4.76 -> 3.89, 381 1.43 -> 0.56, 390 4.84 -> 4.54, 375 2.03 -> 1.85) and 1 worse (newspaper-2col-fullwidth-headline 30.14 -> 34.39). regress.py --check REFUSED on that one document, no override. Engine reverted, tree restored, gate PASS. Finding: FINDINGS/16DEC-THE-AUTO-FLOOR-WRITES-A-LENGTH-INTO-A-MULTIPLE-16DEC-fixer.md",
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
@@ -2353,7 +2361,8 @@
    "six byte-level arms on the emitted .docx, each a change built, rendered through Drive and compared against the HEAD control: (1) w:noWrap on all 40 cells -> 2 pages, byte-identical render, Google ignores noWrap; (2) UHID column 1616->1900 tw -> 2 pages, every line up 10.3 pt, the cell wraps in Google only; (3) w:lineRule auto->exact on the Rx paragraph (w:line=477, a 26 pt run) -> 2 pages, -30.8 pt; (4) all three together -> 1 PAGE, ink bottom 812.6 of 841.9, all 54 text lines within 10 pt of the source, signature 694.3 against the source 699.8 (-5.5) where HEAD put it at 778.9 (+79.1). (5)+(6) two paragraphs holding a single space emit an ~11 pt line in Google and none in LibreOffice, 22 pt of Google-only height. NOT landed: this is proof on the byte, not an engine change; the three writer sites and the full-corpus re-measure are the next run's work. FINDINGS/AUTO-SLACK-ARM-CLEARS-TWO-GOOGLE-REFUSALS-AND-COSTS-EIGHT-DOCUMENTS-16DEC-fixer.md 4c",
    "row-height hRule=exact on the ordinary table path, four builds: blanket CLIPS content in LibreOffice on 4 of 9 (eq-matrix-05 695->642 chars, Fillable 51615->51568, 041122 51501->51486, Prakashan 23426->23404); narrowed to no-picture + no-w:ind + page-measured text fits its column + rowHeightTw>=rowContentTw gives zero content loss and identical LibreOffice page counts on all 9, but Google Docs PUSHES a cantSplit row it cannot fit to the next page instead of clipping it - measured through Drive: 041122 12->14, Fillable 12->14, Prakashan 12->19, and none of the nine cleared. Google refused 9 before and 9 after.",
    "auto construct (lineRule=auto autoBox=advance autoFirst=0 autoScope=single): Google 9->6 (300 2->1, price-list 2->1, script-dev 2->1 CLEARED; 330/eq-matrix/itr unchanged; 041122/Fillable/Prakashan byte-identical), LO refusals 0->0 - but REFUTED on the pixel leg: LibreOffice baselines move on 24 of 24 sampled changed documents, median 0.7-23.8 pt, max 64.20 pt. FINDINGS/THE-AUTO-CONSTRUCT-CLEARS-THREE-GOOGLE-REFUSALS-AND-MOVES-EVERY-BASELINE-IT-TOUCHES-16DEC-fixer.md",
-   "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code discarded 244/244 verdicts. FINDINGS/16DEC-A-VERDICT-IS-A-FACT-ABOUT-A-DOCX-NOT-AN-ENGINE-STAMP-fixer.md"
+   "PIPELINE, not a document arm: the currency rule that makes an engine change cost only the documents it moved. Corpus moved 0 of 244 (document.xml identical on 244/244); both gates PASS; old code discarded 244/244 verdicts. FINDINGS/16DEC-A-VERDICT-IS-A-FACT-ABOUT-A-DOCX-NOT-AN-ENGINE-STAMP-fixer.md",
+   "AUTO-FLOOR MULTIPLE CLAMP (the floor's w:line is a multiple of a line, not a length). One line in DocxWriter.spacing(): lineOut = min(240, max(1, before+line)) where the floor already fires. Built, whole corpus converted, full 243-document pixel leg scored and published by rank.py, and 300 rendered through Google with its HEAD control in the same session. GOOGLE: Medicine header 249.8 -> 219.0 pt, signature 778.9 -> 748.1 pt, i.e. -30.8 pt of the 79 pt the page is over; the page count stays 2 and both exports are kept. LIBREOFFICE pixel leg: 15 docx changed, 14 better or equal (312_affidavit_stamp_paper 64.13 -> 1.49, 341_shipping_manifest 5.80 -> 1.46, 300 4.76 -> 3.89, 381 1.43 -> 0.56, 390 4.84 -> 4.54, 375 2.03 -> 1.85) and 1 worse (newspaper-2col-fullwidth-headline 30.14 -> 34.39). regress.py --check REFUSED on that one document, no override. Engine reverted, tree restored, gate PASS. Finding: FINDINGS/16DEC-THE-AUTO-FLOOR-WRITES-A-LENGTH-INTO-A-MULTIPLE-16DEC-fixer.md"
   ],
   "reset_at": "2026-12-15T22:56Z",
   "skipped_at": "14 Dec 12:25",
