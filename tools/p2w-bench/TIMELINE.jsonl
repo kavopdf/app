@@ -24572,3 +24572,4 @@
 {"t": 1797424212.836047, "ist": "18:00:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797424216.2653139, "ist": "18:00:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797424245.0341046, "ist": "18:00:45", "ev": "beat", "d": "STAGE A: read 9 Google refusals, reading w:before shave finding"}
+{"t": 1797424335.1019702, "ist": "18:02:15", "ev": "beat", "d": "STAGE A: measuring Google line pitch vs declared on eq-matrix-05"}

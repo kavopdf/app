@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797424192.3713388
   },
-  "fixer_doing": "STAGE A: read 9 Google refusals, reading w:before shave finding",
-  "fixer_doing_since": 1797424245.0343623,
+  "fixer_doing": "STAGE A: measuring Google line pitch vs declared on eq-matrix-05",
+  "fixer_doing_since": 1797424335.1022081,
   "fixer_engine_at_claim": "ac625193c",
-  "fixer_last_beat": 1797424245.0343628,
+  "fixer_last_beat": 1797424335.1022089,
   "fixer_started": 1797424192.3713388,
   "history": [
     {
