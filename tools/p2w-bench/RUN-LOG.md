@@ -1,4 +1,3 @@
-| 12 Dec 17:23 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 17:25 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> reverted (0/? moved) |
 | 12 Dec 17:30 | fixer | attempt page-count:newspaper-2col-fullwidth-headline -> lead (0/? moved) |
 | 12 Dec 19:19 | fixer | slot FORCED released - see INCIDENTS.md for why |
