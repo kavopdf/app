@@ -24939,3 +24939,21 @@
 {"t": 1797436958.010225, "ist": "21:32:38", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797436958.034253, "ist": "21:32:38", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797436958.0548875, "ist": "21:32:38", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797441200.423367, "ist": "22:43:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797441206.8852115, "ist": "22:43:26", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797441210.589943, "ist": "22:43:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797441223.6052976, "ist": "22:43:43", "ev": "release", "d": "fixer released (forced)"}
+{"t": 1797441223.629239, "ist": "22:43:43", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797441223.650076, "ist": "22:43:43", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797441232.507829, "ist": "22:43:52", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797441237.964079, "ist": "22:43:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797441240.0253088, "ist": "22:44:00", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797441245.4332588, "ist": "22:44:05", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797441277.9865887, "ist": "22:44:37", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797441283.5368674, "ist": "22:44:43", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797441301.3166873, "ist": "22:45:01", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797441306.7702732, "ist": "22:45:06", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797441310.8550038, "ist": "22:45:10", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797441316.3570514, "ist": "22:45:16", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797441319.611701, "ist": "22:45:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797441325.067699, "ist": "22:45:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}

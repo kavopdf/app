@@ -5997,3 +5997,21 @@ cron was left paused. The calls I would have made, in order, against the ids rea
 
 I would not have deleted either fixer on this evidence: the slot is WORKING, both crons are one owner
 through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
+
+## 16 Dec, relay (:10 slot) - why this slot is released with --force
+
+`round.py --release-fixer` refused with "nothing recorded", and that refusal is a bookkeeping
+defect, not an empty run. This run made **two measured attempts** on the `[page-count]` row (both
+recorded in `ATTEMPTS.json` at 22:30, both reverted, the tree left at HEAD) and deployed one
+sub-agent whose report is committed with them. `_attempts_this_run()` windows `ATTEMPTS.json`
+entries on `RUN.json`'s `started_ts`..`ended_ts`; `RUN.json` in this clone still describes the
+**20:57-21:32 run** (started_ts 1797434879, ended_ts 1797436961), because a concurrent claim
+(`0db43446b`, 16:25 UTC) rewrote `ROUND.json` without resetting `RUN.json`. My entries at 22:30
+therefore fall outside the window and count as zero.
+
+Two runs were live on one slot tonight (this relay claimed 15:47 UTC, `0db43446b` claimed 16:25 UTC,
+and that claim's last beat is 15:54 UTC - 78 minutes stale at release time). That is the same
+concurrency the 11 Dec findings name, and it is why the record and the ledger disagree.
+
+Nothing is blocked. The work is in `FINDINGS/THE-RUNLESS-LINE-LAW-CLEARS-ONE-GOOGLE-REFUSAL-AND-
+COSTS-FIVE-DOCUMENTS-16DEC-relay.md` and in `ATTEMPTS.json` (`00_page_count`, 22:30).
