@@ -24464,3 +24464,6 @@
 {"t": 1797418385.524866, "ist": "16:23:05", "ev": "release", "d": "fixer released (forced)"}
 {"t": 1797418385.5559328, "ist": "16:23:05", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797418385.5772016, "ist": "16:23:05", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797418515.099871, "ist": "16:25:15", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: stage classify - regenerating capability table + class table, then commit"}
+{"t": 1797418527.6171825, "ist": "16:25:27", "ev": "claim", "d": "classifier claimed the slot"}
+{"t": 1797418540.2486124, "ist": "16:25:40", "ev": "release", "d": "classifier released"}

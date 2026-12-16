@@ -6,8 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     222
+    failing at least one     214
     not scored (page count)  9
+    on another engine        8   <- their verdict is not this engine's
     engine                   7cef7b3b4a2da27c
 
 ## Distance to clean
@@ -18,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 |---:|---:|
 | 1 | 47 |
 | 2 | 47 |
-| 3 | 49 |
+| 3 | 41 |
 | 4 | 19 |
 | 5 | 21 |
 | 6 | 8 |
@@ -160,20 +161,12 @@ A document with one check left is finished outright by one class fix. This is th
 | `brochure-3col-with-sidebar-box` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
 | `checkbox-blank-05` | **3** | `18_displacement`, `23_line_pitch`, `47_margins` |
 | `delivery-challan` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
-| `hand-note-mixed-03` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `hand-note-plain-02` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `hand-note-ruled-01` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `hand-note-stamp-04` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `journal-2col-with-footnotes` | **3** | `18_displacement`, `23_line_pitch`, `37_super_subscript` |
 | `legal-pleading-us-02` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
 | `newspaper-2col-fullwidth-headline` | **3** | `04_chars_missing`, `18_displacement`, `45_char_accuracy` |
 | `property-tax-receipt` | **3** | `04_chars_missing`, `13_text_colours`, `18_displacement` |
 | `question-paper-marks-right-margin` | **3** | `18_displacement`, `23_line_pitch`, `60_text_column_right_edge` |
 | `salary-slip-corporate` | **3** | `17_matched_runs`, `18_displacement`, `53_embedded_faces` |
-| `scan-form-clean-05` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `scan-form-shadow-06` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `scan-receipt-07` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
-| `scan-tilted-08` | **3** | `05_chars_extra`, `13_text_colours`, `28_clipped_at_edge` |
 | `table-across-page-break-repeated-header` | **3** | `18_displacement`, `44_header_footer`, `59_shape_anchor` |
 | `table-of-contents-dot-leaders` | **3** | `18_displacement`, `47_margins`, `60_text_column_right_edge` |
 | `09_stamp_font_not_embedded` | **4** | `04_chars_missing`, `13_text_colours`, `35_rotation`, `59_shape_anchor` |
@@ -289,4 +282,17 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | `Prakashan_Print_Fidelity_Handbook` |
 | `price-list-right-aligned-amounts` |
 | `script-devanagari-heavy-08` |
+
+## On another engine — do not read as this engine's
+
+| document | engine |
+|---|---|
+| `hand-note-mixed-03` | `19282927258e6ed6` |
+| `hand-note-plain-02` | `19282927258e6ed6` |
+| `hand-note-ruled-01` | `19282927258e6ed6` |
+| `hand-note-stamp-04` | `19282927258e6ed6` |
+| `scan-form-clean-05` | `19282927258e6ed6` |
+| `scan-form-shadow-06` | `19282927258e6ed6` |
+| `scan-receipt-07` | `19282927258e6ed6` |
+| `scan-tilted-08` | `19282927258e6ed6` |
 
