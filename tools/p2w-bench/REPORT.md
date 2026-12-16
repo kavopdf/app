@@ -1,10 +1,11 @@
-# Fixer report - 2026-12-17 03:17
+# Fixer report - 2026-12-17 04:18
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 03:17 → running IST · 55 min**
+**17 Dec 2026 · slot 04:18 → running IST · 1h 03m**
 
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -22,8 +23,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (31 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (227 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - kept change: 2 code commit(s) in this window, first: revert: the even body-gap shave buys a page and  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (32 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -33,13 +34,13 @@
 | Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 04:02 | **reverted** | 0/7 | THE NON-LATIN LINE BOX, SCOPED BY THE LINE'S OWN SCRIPT. googleLineExcessTw charged a flat GOOGLE_LINE_EM 1.18 em on every flow line; a substituted Indic face lays taller, so on those lines the page test read room where Google read overflow. Arm: a letter above U+024F in the line's own text selects  |
+| 05:11 | **reverted** | 1/None | REVERTED THE SAME RUN, ON ITS OWN MEASUREMENT. The arm was built, the corpus converted, and Google measured: script-devanagari-heavy-08 2 pages -> 1 page, last ink 838.7 of 842.0, and its Google score went from refused to 40/47. Then the OTHER instrument was read: gverify.py --lo on the same bytes p |
 
 ## Why nothing moved, in this run's own words
 
@@ -58,21 +59,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `page-01` | page-count refusal diagnosis (Explore sub-agent, rea | 03:53 | - | - |
-| `OCR -01` | OCR and gate audit (Explore sub-agent, read-only): r | 03:59 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 03:17 → running · 55 min |
+| Slot window | 04:18 → running · 1h 03m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **13.6 min** — from 03:18:33, after `relay: engine built, converting 244-doc corpus` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **48 min of 51 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 188 |
+| Longest silence | **16.8 min** — from 04:19:03, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **32 min of 61 = 52%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,8 +78,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###################` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `#################` |
+| other - not attributed to a tool | **3 min** | `#` |
+
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
+
+- `stage A: shaveLastBodyGap returns 0 on devanagari because the 2nd-last gap is a table gap; writing the even fa`
+- `stage A: patch built, devanagari 1 page in Google; re-measuring the corpus for the gate`
+- `00_page_count -> kept`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
