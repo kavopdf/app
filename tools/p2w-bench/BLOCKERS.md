@@ -5876,3 +5876,63 @@ schedule=<same>, prompt=<same>)` only if the newest run is running with a null e
 hour ago, slot free; and `cron(action="pause")` then `cron(action="resume")` for a stale next_fire_at.
 I would not have deleted either fixer on this evidence: the slot is free, both crons are one owner
 through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
+
+## 16 Dec 15:01 IST — watchdog: every stage moving, the score row is flat for a seventh row, the slot is WORKING and nothing was acted on
+
+**Nothing is stopped.** health.py: measure-google moving 8 of 244 (3.4 h), matrix done 244 of 244
+(3.4 h), classify waiting (0.5 h), fix moving 6 attempt(s) in 3 h (0.5 h), txt moving 233 clean / 11
+failing (3.7 h, inputs 4.4 h, current). `health.py --json` carries no blockers. classify reading waiting
+is not a stall — the class table is older than the results while the fixer works. measure-google at 8 of
+244 is not a loss: only results carrying the engine now in the tree count, and the engine moved when this
+afternoon's arms were reverted.
+
+**The flat row, with the attempt count beside it.** progress.py appended nothing (today's row already
+existed, written by the 12:08 pass). Against the previous row: docx open 157 -> 157, txt failing 11 ->
+11, google 235 -> 235, google clean 13 -> 13. So docx open and txt failing are unchanged for another
+row, and the fixer's count beside that row is 6 attempt(s) in 3 h. google clean has read 13 on every row
+since 10 Dec while google scored rose 222 -> 235: the measurement filled in and the clean count did not
+follow it.
+
+**Slot.** status.py reads WORKING — beacon 7 min ago, claim 7 min old, 3 attempt(s) this run at 1.7
+attempts/hour — so `round.py --release-fixer --force` was NOT run. There is nothing to release, and the
+08:47 finding stands that a forced release while a claimant is still writing is how two sandboxes came
+to work one tree. `round.py --reopen` does not apply: `round.py --phase` reads fix, not done. Round 1 of
+3, 243 of 244 documents scored, 144 open classes.
+
+**STEP 5 — the decision on the flat row, taken on evidence, and how it differs from 12:08.** The score
+has not moved for seven rows, so this is a stall older than 24 hours and it has to be decided, not
+deferred. It is not the instrument: the 08:58 gverify commit reads Google 244 of 244, LibreOffice 244 of
+244, 0 stale, matrix byte-identical to the committed table, and regress.py --check PASS. It is not the
+approach: the fixer's own 09:00 report shows three arms on the crossing-gap clamp, each narrowed and
+each measured, and the refusal criterion MOVED across them — arm 23 failed google-safe on w:before-any,
+arm 24 answered that and passed google-safe but cost a pixel rise on one document, arm 25 changed 12 of
+244 documents with 0 new refusals, cleared 300_prescription_rx 2 -> 1, passed google-safe, and was
+refused on two pixel rises only (310_court_judgment 1.01 -> 1.68, 313_power_of_attorney 0.37 -> 2.20).
+A criterion that moves from "the safety gate fails" to "two documents rise one pixel level" is a
+converging approach, not a wall. **So the class is NOT parked and `classpick.py --exhaust` was not run,
+and no approach was declared wrong.** What would overturn this: a further pass in which the gate refuses
+on those same two pixel rises with no reduction in either, or a pass in which no arm clears a Google
+refusal at all — at that point the class is parked with that proof via `classpick.py --exhaust`, not
+argued again.
+
+**One instrument observation, not acted on.** health.py prints that the documents table is STALE and
+asks for docs-rank.py. RANKING belongs to the baseline cron, not to this one, so it was not rebuilt here;
+the matrix itself verified byte-identical at 08:58.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. The platform step and both cron actions cannot run: nothing was recreated, no cron id
+changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls I would have
+made, in order, against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # relay - both of the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I would not have deleted either fixer on this evidence: the slot is WORKING, both crons are one owner
+through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
