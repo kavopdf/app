@@ -39,6 +39,7 @@
    }
   ],
   "got": 2,
+  "superseded": "NOT REFUSED any more - cleared by the unpaid-cell-growth arm (ATTEMPTS.json 00_page_count reason 78, commit 72b76d950). Kept as the 17 Dec census it is; do not count it as a live refusal.",
   "want": 1
  },
  "330_cad_drawing_sheet": {
@@ -104,6 +105,7 @@
   "got": 12,
   "want": 10
  },
+ "_census": "THE STORE CARRIES SEVEN page_count_refused ROWS, NOT NINE. gverify.py --report on engine b7c0aa5cdc44e916, read 17 Dec 02:04 after the corpus was built 244/244: \"refused (page count), both gates: google 7 of 244, libreoffice 0 of 244\". 300_prescription_rx and price-list-right-aligned-amounts are kept here for their extra-page census and are marked superseded. This file is a census, not the live list - gverify.py --report is the tool that owns the refusal count. Stamped 2026-12-17 by the 17 Dec fixer run because HANDOFF.json carried both \"seven\" and \"all nine still refuse\".",
  "eq-matrix-05": {
   "engine": "19282927258e6ed6",
   "extra_pages": [
@@ -144,6 +146,7 @@
    }
   ],
   "got": 2,
+  "superseded": "NOT REFUSED any more - cleared by the unpaid-cell-growth arm (ATTEMPTS.json 00_page_count reason 78, commit 72b76d950). Kept as the 17 Dec census it is; do not count it as a live refusal.",
   "want": 1
  },
  "script-devanagari-heavy-08": {

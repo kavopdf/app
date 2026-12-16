@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 94,
+  "attempts": 95,
   "first_seen": null,
   "history": [
    {
@@ -266,10 +266,15 @@
     "outcome": "reverted",
     "reason": "page-count row, STAGE A (Google 7 refused of 244, LO 0). The charge Google's line box is ONE constant 1.18 em for every face; measured this run through Drive on a per-face probe (11 pt, w:before=600 w:line=13 exact, box = advance - 30 pt): Times 1.150, Liberation Serif/Sans 1.200 (Arial), DejaVuSans 1.215 (Verdana), NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561 - confirmed on script-devanagari-heavy-08 (47.16 pt advance on 601 tw = 1.556 em). Built, 244 converted, 3 of 244 word/document.xml moved (76_devanagari_table, 77_arabic_rtl_document, script-mixed-indian-07). No refusal cleared: script-devanagari-heavy-08 lands at 16411 of 16836 (21 pt of slack) and still spills, and a measured 400 tw (20 pt) shave of w:before takes it to 1 page with last ink at 834.5 of 842. LibreOffice leg, head vs arm: 76_devanagari_table 12.25 -> 12.97 WORSE, 77_arabic_rtl_document 73.12 -> 71.81, script-mixed-indian-07 6.39 -> 2.80. One document worse is a refusal: reverted, tree back to b7c0aa5cdc44e916, 0 of 244 document.xml differ from HEAD. The cost is the pinned-growth arm (DocxWriter.java:2476) firing 766 tw earlier on 76. Next: re-base ONE arm on the per-face charge and measure the same three documents, or measure the CM faces (CMR10/CMMI10/CMEX10/CMSY10) that carry eq-matrix-05's 151 pt model error. Patch at PATCHES/17DEC-per-face-google-line-box-REVERTED.patch; finding FINDINGS/THE-GOOGLE-LINE-BOX-IS-PER-FACE-AND-EVERY-ARM-IS-CALIBRATED-TO-ONE-CONSTANT-17DEC-relay.md.",
     "total": 1
+   },
+   {
+    "at": "2026-12-17 02:17",
+    "outcome": "reverted",
+    "reason": "U1 even-shave scope swap (carriesRtlText -> !ctx.autoPage) at DocxWriter:2874: BUILT + 8 docs converted + document.xml hashed + LO pages counted. 4 docs changed bytes, 0 page counts moved on either le"
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
-  "last_attempt": "2026-12-15 21:10",
+  "last_attempt": "2026-12-16T20:47Z",
   "last_engine": "72b76d950",
   "last_moved": 3,
   "last_moved_from": "google",
@@ -444,9 +449,10 @@
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
   "skipped_at": "15 Dec 12:01",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "unskipped_at": "2026-12-16T20:47Z",
+  "why": "skip lifted 2026-12-16T20:47Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,

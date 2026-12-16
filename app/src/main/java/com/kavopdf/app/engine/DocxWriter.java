@@ -1105,6 +1105,47 @@ public final class DocxWriter {
     }
 
     /**
+     * The even shave's own census: how many top-level {@code w:before} gaps a page carries, what
+     * they add up to, and how much they can give under {@link #EVEN_SHAVE_STEP_TW}.
+     *
+     * <p>Every arm in this family is scoped by two numbers - how far the page's Google excess is
+     * over the sheet, and whether its own gaps can pay that in full under the per-gap cap - and
+     * neither was readable without changing behaviour, so each run re-derived them by reading this
+     * code instead of measuring. Printed under {@code -Dp2w.debugGaps}. Returns {gaps, totalTw,
+     * capTw}; reads the same positions {@link #shaveEvenly} would move, and writes nothing.
+     */
+    private static int[] evenShaveCensus(CharSequence xml) {
+        int gaps = 0, total = 0, cap = 0, depth = 0, i = 0, n = xml.length();
+        while (i < n) {
+            if (startsWith(xml, "<w:tbl>", i)) {
+                depth++;
+                i += 7;
+            } else if (startsWith(xml, "</w:tbl>", i)) {
+                if (depth > 0) depth--;
+                i += 8;
+            } else if (startsWith(xml, "<w:txbxContent>", i)) {
+                depth++;
+                i += 15;
+            } else if (startsWith(xml, "</w:txbxContent>", i)) {
+                if (depth > 0) depth--;
+                i += 16;
+            } else if (startsWith(xml, BEFORE, i)) {
+                int j = i + BEFORE.length();
+                if (depth == 0) {
+                    int v = digits(xml, j);
+                    gaps++;
+                    total += v;
+                    cap += Math.min(v, EVEN_SHAVE_STEP_TW);
+                }
+                i = j;
+            } else {
+                i++;
+            }
+        }
+        return new int[] {gaps, total, cap};
+    }
+
+    /**
      * Does this page carry text in a right-to-left script?
      *
      * <p>This is the scope of the even shave, and it is the one thing that makes the arm safe:
@@ -2822,6 +2863,14 @@ public final class DocxWriter {
             // the two Account_Opening_Form documents, where Google lays 12 sheets for 9 - is left
             // exactly as it is for an arm that can pay it, because a partial shave there is
             // displacement bought for no page.
+            if (System.getProperty("p2w.debugGaps") != null) {
+                int[] _cen = evenShaveCensus(pg);
+                System.err.println("EVENCENSUS over=" + ((writtenTw + googleExtraTwSeen) - pageBudgetTw)
+                        + " extra=" + googleExtraTwSeen + " written=" + writtenTw
+                        + " budget=" + pageBudgetTw + " rtl=" + carriesRtlText(pg)
+                        + " auto=" + ctx.autoPage + " gaps=" + _cen[0] + " total=" + _cen[1]
+                        + " cap=" + _cen[2]);
+            }
             if (!autoFlowLines() && googleExtraTwSeen > 0 && carriesRtlText(pg)) {
                 int googleOverTw = (writtenTw + googleExtraTwSeen) - pageBudgetTw;
                 if (googleOverTw > 0 && googleOverTw <= EVEN_SHAVE_MAX_TW) {

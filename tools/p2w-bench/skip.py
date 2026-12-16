@@ -229,9 +229,29 @@ def cmd_attempt(d, key, reason=''):
     except Exception:
         pass
     e = d.setdefault(key, {'attempts': 0, 'state': 'open'})
-    if e.get('state') == 'skipped':
+    _kind0 = key.split(':', 1)[0] if ':' in key else key
+    _mandatory0 = (_kind0 in ('page-count', 'page-count-lo', '00_page_count')
+                   and count_refusals())
+    if e.get('state') == 'skipped' and not _mandatory0:
         print("  %s is SKIPPED. Reset it first with --reset if you mean to try again." % key)
         return 1
+    # THE SKIP GUARD ABOVE USED TO SWALLOW THE HARD RULE.
+    #
+    # The mandatory branch further down already refuses to PARK a page-count row while a refusal
+    # stands, and its comment records why (15 Dec: two measured arms recorded, the row parked both
+    # times, 15 Google + 6 LibreOffice refusals standing). But this guard runs FIRST, so a row that
+    # had been parked before the rule existed could never be recorded again: measured 17 Dec,
+    # `00_page_count` stood at 94 attempts and `SKIPPED`, and `--attempt` answered "Reset it first"
+    # for the one row kind OWNERSHIP 4.1 makes mandatory while 7 Google refusals stood. The run that
+    # obeyed the hard rule could not write down that it had.
+    #
+    # So a mandatory row's skip is lifted here rather than obeyed. The tally and the history stay -
+    # a reset lifts the skip, not the tally, and the same holds for this path.
+    if e.get('state') == 'skipped' and _mandatory0:
+        e['state'] = 'open'
+        e['unskipped_at'] = now()
+        e['why'] = ('skip lifted %s: a page-count row is the only work while a refusal stands '
+                    '(OWNERSHIP 4.1). It had been skipped because: %s' % (now(), e.get('why')))
     _lim0 = limit_for(key)
     if _lim0 == 0:
         print("  %s takes no attempts - it is closed by a measurement, not by a change." % key)

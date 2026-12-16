@@ -13,7 +13,7 @@ that cannot work.
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 19 | 168.7% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
+| text-missing | 19 | 172.5% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
 | none-identified | 126 | 2905.2% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
@@ -85,9 +85,9 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
 | eq-matrix-05 | 23.67 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | 03_stamp_vertical_90deg | 22.64 | 1 | 0 | 0 | 1611 | 1364 | 23 | 108 |
+| 330_cad_drawing_sheet | 10.83 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
 | 332_bom_on_drawing | 10.67 | 1 | 0 | 0 | 650 | 545 | 58 | 42 |
 | 23_timetable_grid_txtpos | 10.51 | 1 | 0 | 0 | 909 | 769 | 26 | 56 |
-| 330_cad_drawing_sheet | 7.08 | 1 | 0 | 0 | 497 | 384 | 113 | 40 |
 | 14_stamp_chars_positioned_td | 6.84 | 1 | 0 | 0 | 956 | 797 | 14 | 35 |
 | 352_certificate_ornate_border | 6.32 | 1 | 1 | 2 | 484 | 409 | 16 | 0 |
 | eq-inline-01 | 6.16 | 1 | 0 | 0 | 1191 | 798 | 5 | 0 |
