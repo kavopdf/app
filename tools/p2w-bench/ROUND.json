@@ -9,8 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797388387.9073708
   },
+  "fixer_doing": "diagnosed 041122: engine pitch 240tw vs source 10.8pt; measuring arm",
+  "fixer_doing_since": 1797389093.9417288,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797384710.9946733,
+  "fixer_last_beat": 1797389093.9417293,
   "fixer_started": 1797388387.9073708,
   "history": [
     {
