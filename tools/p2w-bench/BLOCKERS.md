@@ -5765,3 +5765,20 @@ The restamp on inherit (OWNERSHIP §4c, `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-
 then wrote `fixer_started = 08:22` while `fixer_last_beat` stayed at 07:01, and `runclock.py` read the
 run as 0 minutes old at 03:17 UTC. The window is reported from the claim commit instead:
 08:22 -> 08:47 IST, 25 minutes.
+
+## 16 Dec 08:47 IST - A SECOND RUN WAS WORKING INSIDE THIS SLOT (relay)
+
+Measured, not inferred. This run force-released the 08:03 claim at 08:22 IST and claimed
+(`git log` -> `claim: fixer takes the slot`, 02:52 UTC). While that claim was held, origin/main
+received `c1570cc12` 03:10, `7e7768bb0` 03:10, `329553074` 03:12 - a full fixer report headed
+"slot 08:03 -> running IST · 39 min" - and a gate change. So the run whose heartbeat was 80 minutes
+old was alive and pushing the whole time, and two sandboxes worked one tree for 25 minutes.
+
+That is the failure `FINDINGS/FORTY-THREE-PERCENT-OF-CLAIMS-DIE-WITHOUT-RELEASING-11DEC-agent.md`
+names, one level worse: the claim was released as stale while the claimant was still writing. The
+witness that would have caught it is the COMMIT LOG, not `fixer_last_beat` - a run that is working
+commits, and `git log --since` on the claim window is the check `round.py --release-fixer --force`
+does not make.
+
+Nothing was lost this run: both lines of work are on main (`b8ae0bf2b` merges them), the engine is
+unchanged by either, and `regress.py --check` reads PASS. The blocker is the release rule.
