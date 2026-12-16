@@ -24467,3 +24467,19 @@
 {"t": 1797418515.099871, "ist": "16:25:15", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: stage classify - regenerating capability table + class table, then commit"}
 {"t": 1797418527.6171825, "ist": "16:25:27", "ev": "claim", "d": "classifier claimed the slot"}
 {"t": 1797418540.2486124, "ist": "16:25:40", "ev": "release", "d": "classifier released"}
+{"t": 1797418563.7129257, "ist": "16:26:03", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418564.2652571, "ist": "16:26:04", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418565.5229216, "ist": "16:26:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418565.949128, "ist": "16:26:05", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418566.6050775, "ist": "16:26:06", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418567.10027, "ist": "16:26:07", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418568.3581266, "ist": "16:26:08", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418568.7818766, "ist": "16:26:08", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418571.649521, "ist": "16:26:11", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418572.1919596, "ist": "16:26:12", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418573.4386067, "ist": "16:26:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418573.8594527, "ist": "16:26:13", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418574.4835718, "ist": "16:26:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418574.9586864, "ist": "16:26:14", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418576.1748903, "ist": "16:26:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797418576.592469, "ist": "16:26:16", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
