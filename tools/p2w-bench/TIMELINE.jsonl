@@ -25573,3 +25573,15 @@
 {"t": 1797457713.0538, "ist": "03:18:33", "ev": "beat", "d": "relay: engine built, converting 244-doc corpus"}
 {"t": 1797458529.0960937, "ist": "03:32:09", "ev": "beat", "d": "relay: google page-count leg 173/244 measured on tree engine"}
 {"t": 1797459280.1631403, "ist": "03:44:40", "ev": "beat", "d": "relay: arm built (script-scoped googleLineEm 1.75), converting for the after-measurement"}
+{"t": 1797459751.453395, "ist": "03:52:31", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797459757.0470154, "ist": "03:52:37", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797459759.5416284, "ist": "03:52:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797459765.0607367, "ist": "03:52:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797459791.4769797, "ist": "03:53:11", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797459797.0506392, "ist": "03:53:17", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797459799.2372823, "ist": "03:53:19", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797459804.7202303, "ist": "03:53:24", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797459807.748534, "ist": "03:53:27", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797459813.3368235, "ist": "03:53:33", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797459815.580783, "ist": "03:53:35", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797459815.608816, "ist": "03:53:35", "ev": "beat", "d": "pending.py: reading the pending gate"}

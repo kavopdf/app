@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| Untr-01 | Untried page-count arms vs the nine refusals |  |  | 08:58 |  | running |  |
 | Audi-01 | Audit of the line-box re-parameterisation |  |  | 08:58 |  | running |  |
 | read-01 | reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md |  |  | 12:01 |  | running |  |
 | news-01 | newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md |  |  | 12:01 |  | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | pageExplore-02 | page-count | Explore | explain 041122's 665-image sheet and the early break on page 3 from th | 00:37 | 19:09 | running |  |
 | 4PWS-01 | 00_page_count | which shave arm could reach each of the 7 refusals, and the guard that blocks it | map each of the 7 Google page-count refusals to the arm in DocxWriter. | 01:45 | a per-document arm table and one general change to try first | landed | FINDINGS/ARMMAP-THE-7-REFUSALS-AGAINST-THE-SHAVE-ARMS-17DEC-agent.md - its cheapest untested lever is the scope swap at the even-shave arm (carriesRtlText(pg) -> the rewrite predicate) |
 | 463M-01 | 00_page_count | per-segment payment plan for the three multi-sheet forms | which page of 041122 / Fillable / Prakashan overflows, by how many twi | 01:45 | a per-page table with the twips each segment must find | landed | FINDINGS/MULTISHEET-SEGMENT-PLAN-TWO-PAGES-HOLD-DEBT-WITH-NO-GAP-TO-PAY-IT-17DEC-agent.md - pages 5 and 6 of both forms hold 13,195 tw of debt and 0 tw of w:before; Prakashan page 9 short 6,288 tw |
+| page-01 | page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list |  |  | 03:53 |  | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `18:40` attempt 81 on 00_page_count -> reverted (0/244 moved)
 - `18:40` attempt 82 on 00_page_count -> reverted (0/244 moved)
 - `18:55` agent deployed: 00_page_count / A - same-baseline fragment merge: the exact <w:p> open site, the guard, the tab-stop
 - `18:55` agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `01:45` agent deployed: 463MMP6ZW49PJVCRPFZZM86NYX per-segment payment plan for the three multi-sheet refusals: 5 of 7 segments payable, pages 5 and 6 hold 13,195 tw of debt with no w:before at all (Explore, completed) /  - 
 - `02:58` attempt 96 on 00_page_count -> lead
 - `02:58` attempt 97 on 00_page_count -> lead
+- `03:53` agent deployed: page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list /  - 
 
 ## Where the rest of the state lives
 

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-17 01:59
+# Fixer report - 2026-12-17 03:17
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 01:59 → 02:59 IST · 1h 00m**
+**17 Dec 2026 · slot 03:17 → running IST · 35 min**
 
 
 ## Clean count
@@ -15,33 +15,32 @@
 
 ## Progress
 
-| Check-instances passing | **9536** of 10315 (92.4%) on 237 documents |
-| Check-instances still failing | **779** |
+| Check-instances passing | **9232** of 9987 (92.4%) on 229 documents |
+| Check-instances still failing | **755** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - kept change: 1 code commit(s) in this window, first: instrument: the even-shave census, and the page- vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (29 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (30 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **237** re-measured on this engine - **0** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **229** re-measured on this engine - **8** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 8 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 02:17 | **reverted** | None/None | U1 even-shave scope swap (carriesRtlText -> !ctx.autoPage) at DocxWriter:2874: BUILT + 8 docs converted + document.xml hashed + LO pages counted. 4 docs changed bytes, 0 page counts moved on either le |
-| 02:58 | **lead** | 0/None | INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OW |
-| 02:58 | **lead** | 0/None | INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago' |
+| 04:02 | **reverted** | 0/7 | THE NON-LATIN LINE BOX, SCOPED BY THE LINE'S OWN SCRIPT. googleLineExcessTw charged a flat GOOGLE_LINE_EM 1.18 em on every flow line; a substituted Indic face lays taller, so on those lines the page test read room where Google read overflow. Arm: a letter above U+024F in the line's own text selects  |
 
 ## Why nothing moved, in this run's own words
 
@@ -58,7 +57,7 @@
 
 | | |
 |:--|:--|
-| Measured | **2026-12-17 02:29** |
+| Measured | **2026-12-17 03:18** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -67,21 +66,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `4PWS-01` | map each of the 7 Google page-count refusals to the  | 01:45 | - | - |
-| `463M-01` | which page of 041122 / Fillable / Prakashan overflow | 01:45 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:59 → 02:59 · 1h 00m |
+| Slot window | 03:17 → running · 35 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 80 |
-| Longest silence | **18.0 min** — from 02:29:06, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Tool beats | 10 |
+| Longest silence | **13.6 min** — from 03:18:33, after `relay: engine built, converting 244-doc corpus` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **26 min of 31 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **26 min of 27 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -89,8 +85,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `#######` |
-| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **26 min** | `#####################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
