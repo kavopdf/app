@@ -1,16 +1,18 @@
 {
- "started_ts": 1797388387.9073708,
- "started": "08:03",
- "ended_ts": 1797391653.633419,
- "ended": "08:57",
- "class": "",
- "attempts": 0,
- "kept": 0,
- "docs_improved": 0,
  "agents": [
   "Untried page-count arms vs the nine refusals",
-  "Audit of the line-box re-parameterisation"
+  "Audit of the line-box re-parameterisation",
+  "Untr-01",
+  "Audi-01"
  ],
+ "attempts": 3,
+ "class": "",
+ "docs_improved": 0,
+ "ended": "08:57",
+ "ended_ts": 1797391653.633419,
+ "kept": 0,
+ "needs_human": 0,
  "obstacles_cleared": 0,
- "needs_human": 0
+ "started": "08:03",
+ "started_ts": 1797388387.9073708
 }
