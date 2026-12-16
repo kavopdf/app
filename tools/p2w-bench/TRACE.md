@@ -8,8 +8,6 @@
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
 | 14 Dec 13:59 | fixer | build-engine | engine built in 7s |
 | 14 Dec 13:59 | fixer | build-engine | started |
-| 14 Dec 13:59 | fixer | build-engine | engine built in 7s |
-| 14 Dec 13:59 | fixer | build-engine | started |
 | 14 Dec 14:00 | fixer | build-engine | engine built in 7s |
 | 14 Dec 14:00 | fixer | build-engine | started |
 | 14 Dec 14:00 | fixer | build-engine | engine built in 7s |
@@ -406,3 +404,5 @@
 | 16 Dec 10:38 | fixer | build-engine | started |
 | 16 Dec 10:38 | fixer | build-engine | engine unchanged, compile skipped |
 | 16 Dec 10:39 | fixer | attempt | page-count:300_prescription_rx -> lead (0/244 moved) |
+| 16 Dec 10:56 | fixer | claim | fixer claimed the slot |
+| 16 Dec 10:56 | fixer | stale-claim | fixer slot was stale (19 min) - the previous run ended without releasing it |
