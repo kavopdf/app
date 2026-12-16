@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797461321.975399
   },
-  "fixer_doing": "stage A: patch built, devanagari 1 page in Google; re-measuring the corpus for the gate",
-  "fixer_doing_since": 1797462640.3582132,
+  "fixer_doing": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)",
+  "fixer_doing_since": 1797462700.5129478,
   "fixer_engine_at_claim": "9f68aa189",
-  "fixer_last_beat": 1797462640.3582137,
+  "fixer_last_beat": 1797462700.5129483,
   "fixer_started": 1797461321.975399,
   "history": [
     {
