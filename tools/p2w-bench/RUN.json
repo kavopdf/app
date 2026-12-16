@@ -1,13 +1,16 @@
 {
  "started_ts": 1797388387.9073708,
  "started": "08:03",
- "ended_ts": null,
- "ended": null,
+ "ended_ts": 1797391653.633419,
+ "ended": "08:57",
  "class": "",
  "attempts": 0,
  "kept": 0,
  "docs_improved": 0,
- "agents": [],
+ "agents": [
+  "Untried page-count arms vs the nine refusals",
+  "Audit of the line-box re-parameterisation"
+ ],
  "obstacles_cleared": 0,
  "needs_human": 0
 }
