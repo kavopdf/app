@@ -103,3 +103,39 @@ paragraph is its exhaustion reason.
 * The judged-height gate: `eq-matrix-05` refused 3829 twips under budget, `62_two_col_newsletter`
   clean 6360 twips over it. Not a gate, in either direction.
 * The "fold the top gap into the margin" arm is already refuted (16 Dec) and is not re-opened here.
+
+## 7. CORRECTION - an independent audit refuted §2's rationale, not the measurement
+
+`FINDINGS/AUDIT-LINE-BOX-REPARAMETERISATION-16DEC-agent.md` (sub-agent, same run, read-only) was
+asked to prove §2 wrong. It partly did, and the correction belongs here rather than in a later run.
+
+**§2 said the exact-line baseline sits at `line - descent` from the box top, so moving equal amounts
+out of `before` and into `line` leaves the baseline fixed. That is wrong.** The engine's own measured
+law is `DocxWriter.java:393-400`: "in every case `boxHeight - baselineY` came to 0.2 of the box …
+the space from the box top to the baseline is `LINE_BASE * box`" with `LINE_BASE = 0.8`. Under that
+law the residual is `(1 - LINE_BASE) * delta`, about 1.89 pt at 8.5 pt and 2.35 pt at 10.5 pt. It
+does not accumulate only because `delta` cancels between neighbours when both are re-parameterised -
+which is why the 6-of-6 pixel screen read "same" while the sentence that predicted it was false.
+
+**Worse for the arm, and decisive:** `DocxWriter.java:9769-9775` already measured this exact
+transform at the row level and rejected it - "writing `before = rowLineTw - box` instead moved every
+cell 0.2 * row pitch lower and 18_median_dy went 64 -> 100 documents". `before = rowLineTw - box` is
+this arm's invariant. So the construct has a measured failure on the pixel leg that the 6-document
+screen was too small to see.
+
+**§2 also asserted Google's charge as `1.18 em`. The measurement it cites is `1.15 em`** -
+`GOOGLE-EXPORT-GROWTH-FOUR-DOCS.md` §1 reads 17.574 pt = 7.8 + 1.15 x 8.5 on an 8.5 pt run. The two
+constants in `DocxWriter` describe different constructs (cell row vs flow paragraph), and the cell
+case is not even uniform: 16 of 38 rows grew by one line and 22 did not.
+
+**And `googleLineExcessTw` (`:6195`) never reads the emitted `w:line`** - it is
+`(1.18*size - hairlinePt(size)) * 20`, a function of the run size alone - so the writer's own
+accounting is blind to this arm. That is why `AUTOPAGE exact=` read identically on HEAD and on the
+arm for all nine refusals: the model did not move, only the bytes did.
+
+**What survives:** the two Google renders in §3 - `script-devanagari-heavy-08` 2 -> 1 against a HEAD
+control uploaded in the same session, and `price-list-right-aligned-amounts` -> 1. Those are measured
+page counts, not reasoning, and the audit did not touch them. **What does not survive:** the claim
+that the change is layout-neutral by construction. It is not, and the next run must treat the
+112-document pixel leg as the question, not as a formality. See §5: the corpus pass decides it either
+way.
