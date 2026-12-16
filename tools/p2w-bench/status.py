@@ -85,18 +85,6 @@ def collect():
     elapsed = mins(run.get("started_ts"))
     attempts = run.get("attempts", 0) or 0
 
-    # THE RUN RECORD IS NOT ALWAYS THIS CLAIM'S RUN. RUN.json is written by the run that is working.
-    # A run that claims the slot does not rewrite it until it starts attempting, so for the first
-    # minutes of every slot RUN.json still holds the run that ENDED. Measured 16 Dec 21:02 IST: the
-    # slot was claimed at 20:57 and beating, and this printed "this run: started 19:11, 112 min
-    # elapsed, 1 attempt(s), 0.5 attempts/hour - a run not making attempts" - about the run that
-    # ended at 20:18 and had already released. That alarm is the exact false reading the 18:12 pass
-    # removed from health.py, surviving in a second tool. The clock and the attempt count belong to
-    # the claim only when the record was written after it.
-    run_is_current = (not started) or (run.get("started_ts") or 0) >= started
-    if not run_is_current:
-        elapsed, attempts = None, 0
-
     # THE VERDICT IS THE CLAIM, AND THE CLAIM'S AGE IS TIME SINCE THE RUN LAST SPOKE. This paragraph used
     # to say "round.py --heartbeat refreshes the claim as well as the beacon, so on a live run the two
     # agree". It does not: round.py's heartbeat stopped rewriting fixer_started on purpose, and its own
@@ -122,7 +110,6 @@ def collect():
     return {"claim_age_min": round(claim_age, 1) if claim_age is not None else None,
             "silent_min": round(silent, 1) if silent is not None else None,
             "doing": doing, "doing_for_min": round(mins(doing_since), 1) if doing_since else None,
-            "run_current": run_is_current, "run_ended": run.get("ended"),
             "run_started": run.get("started"), "elapsed_min": round(elapsed, 0) if elapsed else None,
             "attempts": attempts, "kept": run.get("kept", 0), "partial": run.get("partial", 0),
             "attempts_per_hour": round(rate, 1) if rate is not None else None,
@@ -148,11 +135,7 @@ def main(argv):
     else:
         L.append("doing        : (not reported - the run has not said)")
     L.append("")
-    if d["run_started"] and not d.get("run_current", True):
-        L.append("this run     : no record yet - RUN.json still holds the run that ended at %s"
-                 % (d.get("run_ended") or "?"))
-        L.append("progress     : (this run has not reported an attempt yet)")
-    elif d["run_started"]:
+    if d["run_started"]:
         L.append("this run     : started %s, %.0f min elapsed"
                  % (d["run_started"], d["elapsed_min"] or 0))
         L.append("progress     : %d attempt(s) - %d kept, %d partial"

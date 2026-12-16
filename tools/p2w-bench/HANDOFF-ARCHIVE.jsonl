@@ -1470,3 +1470,4 @@
 {"_list": "agents", "_entry": {"id": "pageA-04", "class": "page-count", "angle": "A", "question": "same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr-computation-with-slab-table and eq-matrix-05, and a test of the line-box hypothesis on each", "expected": "04:44", "deployed": "04:42", "status": "running", "finding": "", "deployed_at": "2026-12-16T04:42"}}
 {"_list": "notes", "_entry": {"at": "01:27", "text": "attempt 6 on page-count:itr-computation-with-slab-table -> lead"}}
 {"_list": "notes", "_entry": {"at": "01:29", "text": "attempt 7 on page-count:price-list-right-aligned-amounts -> lead"}}
+{"_list": "notes", "_entry": {"at": "01:31", "text": "agent deployed: page-count / A - per-element height model of all nine refused documents"}}

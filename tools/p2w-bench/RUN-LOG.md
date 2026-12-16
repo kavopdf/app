@@ -1,6 +1,3 @@
-| 13 Dec 12:04 | fixer | slot claimed - fixer running |
-| 13 Dec 12:18 | fixer | slot claimed - fixer running |
-| 13 Dec 12:32 | fixer | attempt page-count:041122-Account_Opening_Form -> reverted (0/30 moved) |
 | 13 Dec 12:38 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/2 moved) |
 | 13 Dec 12:42 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/1 moved) |
 | 13 Dec 12:45 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved) |
@@ -199,3 +196,5 @@
 | 16 Dec 19:17 | fixer | slot claimed - fixer running |
 | 16 Dec 20:05 | fixer | attempt 00_page_count -> reverted (0/244 moved) |
 | 16 Dec 20:18 | fixer | slot FORCED released - no reason given |
+| 16 Dec 20:58 | fixer | slot claimed - fixer running |
+| 16 Dec 21:24 | fixer | attempt 00_page_count -> reverted (0/15 moved) |
