@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "read-01",
+  "news-01"
+ ],
  "attempts": 2,
  "class": "page-count:300_prescription_rx",
  "docs_improved": 0,
