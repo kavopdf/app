@@ -1,8 +1,32 @@
 {
  "00_page_count": {
-  "attempts": 98,
+  "attempts": 100,
   "first_seen": null,
   "history": [
+   {
+    "at": "2026-12-17 04:42",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: whole-corpus Google page-count leg re-measured on the tree engine (measurement only, no engine change)"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "THE WIDER AUTOSLACK BOUNDARY AND ITS PIXEL COST - THE HALF NOBODY HAD MEASURED. -Dp2w.autoSlackTw=4000 with -Dp2w.autoSlackAll=1, the two-property probe the 14 Dec finding ran by hand; that finding measured the Google side and said the same setting moved 50 of 244 documents and only two were refusals, and never measured the pixel leg. MEASURED on the tree engine: 54 of 244 changed, and only ONE of the seven refusals is among them (330_cad_drawing_sheet) - so the probe is a probe for 300_prescription_rx and 59_landscape_mixed_portrait, documents that left the refusal list when the unpaid-cell-growth arm landed on 16 Dec, and it is NOT an arm for the seven that remain. GOOGLE, release p2w-slack4k-17dec: 330_cad_drawing_sheet 2 -> 2, NOT CLEARED. LIBREOFFICE, measure1.py: share5 10.83 -> 7.08, median 5.76 -> 2.88 - the arm IMPROVES that document's ink. So it is not a regression and it is not a fix: it buys no page count on any of the seven, and it is recorded here so the next run does not spend a slot re-measuring it. Kept as a datum: the boundary widening is ink-positive on 330_cad_drawing_sheet, which is the opposite sign to attempts 98 and 99.",
+    "total": 7
+   },
+   {
+    "at": "2026-12-17 04:35",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: whole-corpus Google page-count leg re-measured on the tree engine (measurement only, no engine change)"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "W:LINE RULE = AUTO, RE-MEASURED ON THE TREE ENGINE. -Dp2w.lineRule=auto, an existing flag; the repo's own 08 Dec note said it takes 8 of 10 refused documents from two pages to one and breaks none of 4 that already pass, and that had not been re-measured since the engine moved four times. MEASURED: 181 of 244 changed. GOOGLE, release p2w-lrauto-17dec, unique name per document: script-devanagari-heavy-08 2 -> 1 CLEARED and eq-matrix-05 2 -> 1 CLEARED; itr-computation-with-slab-table 2 -> 2, 330_cad_drawing_sheet 2 -> 2, Prakashan 12 -> 12, 041122 12 -> 12; Account_Opening_Form_Fillable_filled UNMEASURED (the tool bridge dropped during the leg - counted as unmeasured, never as clean). LIBREOFFICE, measure1.py, same engine: script-devanagari-heavy-08 share5 1.69 -> 93.21, median 0.96 -> 38.88; eq-matrix-05 23.87 -> 32.62. Two page counts bought with 91.5 points on one document and 8.8 on the other, across a 181-document blast radius. Same class and same cause as attempt 98: the arm re-lays the page. Refuted on its own two winners.",
+    "total": 7
+   },
    {
     "at": "2026-12-17 04:02",
     "changed": {
