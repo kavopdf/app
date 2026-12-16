@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797461321.975399
   },
-  "fixer_doing": "p2w.py: scoring delivery-challan (2 in this pass)",
-  "fixer_doing_since": 1797463740.6918428,
+  "fixer_doing": "p2w.py: scoring eq-display-02 (4 in this pass)",
+  "fixer_doing_since": 1797463749.4634924,
   "fixer_engine_at_claim": "9f68aa189",
-  "fixer_last_beat": 1797463740.6918433,
+  "fixer_last_beat": 1797463749.4634926,
   "fixer_started": 1797461321.975399,
   "history": [
     {
