@@ -168,3 +168,43 @@ change that does not exist, and no number in this file comes from a store read t
 re-measure.
 
 Google 9 refused, LibreOffice 0 refused, before and after. Stage A, unchanged.
+
+---
+
+## 5. Addendum - the crossing block on `300_prescription_rx` is located, and it is a `w:before`
+
+Measured after the report was written, same run, same files.
+
+The source page ends with a two-line footer drawn at a 9 pt pitch:
+
+```
+source p1  bottom=793.45  'Not valid for medico-legal purposes. Please carry this prescription to'
+source p1  bottom=802.45  'pharmacy along with a photo ID. Medicines once sold are not returnable'
+```
+
+Google keeps those same two lines together and puts **both** on page 2, so the block that crosses is
+this footer. In the tree's `.docx` its first line is one paragraph:
+
+```
+w:line=240  lineRule=auto  before=1371  sz=13 (6.5 pt)
+text: 'Not valid for medico-legal purposes. Please carry this prescription to the'
+```
+
+`w:before="1371"` is **68.55 pt of space-before on the paragraph that crosses the sheet**, and Google
+charges `w:before` **on top of** the line box rather than inside it - which is this engine's own
+documented reader difference, written at `DocxWriter.spacing()`:
+
+> THE PITCH BELONGS IN w:line, NOT IN w:before - GOOGLE CHARGES BOTH. ... Google Docs does not
+> implement exact: it lays its own full line height and charges before on top, so the pitch becomes
+> before + r*size.
+
+So the named cause for this document is not a missing height term at all: **68.55 pt of the page's
+height sits in a `w:before` on the block that crosses, and the page was not written in the
+pitch-in-line construct.** That is the arm to measure next, and it is the same construct as the
+`p2w.lineRule=auto` family already in the tree - scoped, this time, to the single page whose own model
+says it is over, which is the scope the 15 Dec run did not have and the reason its document-wide form
+was refused.
+
+Prediction, so the next run can refute it in one render: converting that one paragraph's
+`w:before="1371"` into its line box should take `300_prescription_rx` from 2 Google pages to 1, and
+should move no LibreOffice page count, because LibreOffice already treats before as part of the pitch.
