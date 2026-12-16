@@ -25709,3 +25709,4 @@
 {"t": 1797463543.376244, "ist": "04:55:43", "ev": "beat", "d": "p2w.py: scoring 64_newspaper_uneven_columns_ (8 in this pass)"}
 {"t": 1797463552.17803, "ist": "04:55:52", "ev": "beat", "d": "p2w.py: scoring 66_two_col_footnotes_bottom (10 in this pass)"}
 {"t": 1797463560.5666094, "ist": "04:56:00", "ev": "beat", "d": "p2w.py: scoring 68_journal_wide_table_spanni (12 in this pass)"}
+{"t": 1797463633.260733, "ist": "04:57:13", "ev": "beat", "d": "p2w.py: scoring 70_magazine_drop_cap_photo_c (2 in this pass)"}
