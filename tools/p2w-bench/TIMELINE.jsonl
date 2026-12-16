@@ -24776,3 +24776,4 @@
 {"t": 1797430980.9661772, "ist": "19:53:00", "ev": "beat", "d": "p2w.py: scoring payslip-label-left-amount-ri (2 in this pass)"}
 {"t": 1797430989.7723358, "ist": "19:53:09", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (4 in this pass)"}
 {"t": 1797430998.4966073, "ist": "19:53:18", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (6 in this pass)"}
+{"t": 1797431007.1055672, "ist": "19:53:27", "ev": "beat", "d": "p2w.py: scoring purchase-order (8 in this pass)"}
