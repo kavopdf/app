@@ -1,1234 +1,1479 @@
 {
- "documents": 244,
- "engine": "ee5a5b45773ee07f",
- "google_refused": 15,
+ "what": "Google Docs page count for every document in the corpus, measured at HEAD",
+ "why": "The store records a page count only for a REFUSED document, so without this table there is no Google page count for the clean ones and an engine change cannot be shown not to have pushed one of them onto a surplus sheet. It is also the baseline the next engine change is compared against.",
  "instrument": "tools/p2w-bench/gpage-all.py - unique upload name per document, the Drive copy deleted after export, page count read from the exported PDF with PyMuPDF",
- "measured_at": "2026-12-14T10:12Z-10:27Z",
- "release": "p2w-head-full-14dec-relay (the 244 .docx this table describes)",
+ "documents": 244,
+ "engine": "cc26032089ec6e51",
+ "google_refused": 7,
+ "measured_at": "2026-12-17T03:35Z-03:59Z",
+ "release": "p2w-relay17dec-full244 (the 244 .docx this table describes, built by engine cc26032089ec6e51)",
+ "wall_clock": "about 12 minutes for 244 documents at concurrency 10 (3.5 s a document)",
+ "unmeasured": 0,
+ "unmeasured_stems": [],
  "rows": {
   "01_stamp_rotated_15deg_upright": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2116accc0c68234ad76477403e714c088eb02ef00eeec182b3bd9bedd4bb2aa0"
   },
   "02_stamp_rotated_15deg_upleft": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a040fdfecca830e447f6b5e382ba59b90b823204240d444e42161d180a8e1a51"
   },
   "03_stamp_vertical_90deg": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "92b40771b1afa783545c807ed8ea63002247a0194b4c440c907ea45ac25bc439"
   },
   "041122-Account_Opening_Form": {
+   "source": 9,
    "google": 12,
    "refused": true,
-   "source": 9
+   "docx_content_sha256": "d12d7f1422effc4bd5112295ea596fab0a17e60d5a4b8552950d76aa79475aa3"
   },
   "04_stamp_180deg_upside_down": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "32ebd0fd09d01450fc7d47b61aaf71dc49ed91aa2ca61521588435fa820669ae"
   },
   "05_round_company_seal_curved_text": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "08f41c29f34b077234c7d31df2b046f14d1db593302dd68841556759f9f7b02b"
   },
   "06_rect_paid_stamp_red_transparent": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "96358c8daec4408b879f575e34b02a3231ff1f34e49a857e789e6969d586d94c"
   },
   "07_stamp_over_table": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f22b21020609ea19a49be928c6d745a8ad5638adb8d262840e9cc3684dd6c14a"
   },
   "08_two_overlapping_stamps": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "83c3b4d86432171c6ed2848849deed0f4cc838cf6c8da5542da4bc72ac6e7c39"
   },
   "09_stamp_font_not_embedded": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "34d73e6f2f3661c9ea25ed889c0bc04ef58b8294ec154fdf39e3a2b827a53690"
   },
   "10_stamp_as_image": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "51487f572e67d3cc69eadeb40d2639120bf450d312cd3d0173d0c88d8227a7bb"
   },
   "11_stamp_with_signature_image": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f6f4643885f6f2685b2f3e10673fe6b9ae04ad8ec45f58548da895efba2d9fb0"
   },
   "12_stamp_across_page_break": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "3dbf481673077151129901aeb6734bfbe5f9bb9dee3ca1ae0458852d3318e8a6"
   },
   "13_stamp_non_english": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "6357dd8110e503d4c7e4cb83027d84b109249d51539204e67ecf5d78e033edd1"
   },
   "14_stamp_chars_positioned_td": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a6582357c7758b0ea652473a4f6342a0d48512f850949f51fcb6653dae770f25"
   },
   "15_stamp_on_scanned_page": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "853df6b76d246a28c5c6df02f4ff96cb2e422d0461bf66045b24af3d528a5453"
   },
   "16_right_aligned_amounts_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ce8ab11d20037440daa25139952b286d89d14107e281a392af3107a731301827"
   },
   "17_three_column_widths_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "02aecc43c686aff66b03c1d88c065c2fa5cd2be957a776501ab8f6adc0278c9b"
   },
   "18_centred_heading_left_body_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2a6d151da58b505d0dc7937be9221904042d3d5499cbd17b362eb8ddc4b82cc9"
   },
   "19_hanging_indent_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7b9c12c16d7f9c1d6140edcf13779feb65e598a595aa71eb5e08676e2b5d1cba"
   },
   "20_numbered_list_separate_column_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "54c7cff62c86d0410dd87789c8ede61793a2eaffe00ef45d4af602c40e1f4d66"
   },
   "21_form_labels_x60_values_x300_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0db522e975d86080ba9c93e80f3f0548d750c47476569cc6b7c9803d47119b1f"
   },
   "22_invoice_four_columns_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "071d7c8d21ef6390cbf00a905d16807b3db4d99eef29e492ccfbbcb70a5492d3"
   },
   "23_timetable_grid_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "75bf0619a6f70d83d2867f199b04dc65c4510200c8483c228a4d0d8a1bb772bf"
   },
   "24_address_block_indents_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "e49635c18e9b0aabb033387701c0d4b4fb703a4c21970df922dc60b69bd11438"
   },
   "25_signature_block_underscores_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "e07f65c962ffbf6f11c224c67f6bfdcb6845149820a08fe66ce06fb3af365d2c"
   },
   "26_footnote_marker_bottom_note_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1fe0c4385b9b29e41b866967a3a9d1d7e3efccb1f2035fab9a69c1dc044e3940"
   },
   "27_two_column_left_short_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1515e0254e2a26eadc3b2cdb640f0708bbdfa69378034e35b913dd4483e63e13"
   },
   "28_value_overflows_cell_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5f8fe95e8d5de244e2a10622f6d914cfd1314e6d727c95631ddc1299f60df931"
   },
   "29_dot_leaders_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0749dc2e6130480a72127eac006bb29f08c14080a66543470f0a8b2a014e3188"
   },
   "300_prescription_rx": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "4b14695f1e9d2ad3775321c3ef5b35f36d36d21bf0648112f1ab40692a992036"
   },
   "301_lab_report_panel": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2cf9eb96b2601cad5ccb8af6d525ef5f6e485c6e05c40130f899c16ca4f60737"
   },
   "302_radiology_report": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "02254e5111898a559b2d9aca920b63b2158e4de404cd23994bb0d1c4a8f4850a"
   },
   "303_discharge_summary": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f224f84aa1d8637c0bbee77a9a75b57ca03ce5532d1b266642bed7507cae1ff8"
   },
   "304_package_insert_small_print": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "424dc969abf276ed2ac42da9e27c8644e012987061aade2fc036f9875e52892e"
   },
   "305_vaccination_certificate": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1b2c988cd95f79724386a78b886f9e2becee4899ad6905750171827f38a9a227"
   },
   "306_clinical_protocol_synopsis": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7b44d35ce5f4379fd18331a2f6f366ca0aef49cd93e208c85cb616b828882ac2"
   },
   "30_mixed_font_sizes_one_baseline_txtpos": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "9a68a08dcaeaa8b6df45ddb4cf26d9968fd8be0adf1dae164e1912e40d95814a"
   },
   "310_court_judgment": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "40f53c0ef7785361e65b309cfdf665e5074e46d067921bbae97fbd3fc0325e43"
   },
   "311_fir_police_form": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "11aacde9f1eb92372e3f2635e993a3130964774d97b7f788131877aadb228233"
   },
   "312_affidavit_stamp_paper": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "993836abd65cac529e0a6dd8c6901d3b57f5b0fe4a0dfbb092fe78329008fae1"
   },
   "313_power_of_attorney": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2f351c440a2226a59ba912346c99ec2dfa23642f9f3340bfc4fc10c2b449085b"
   },
   "314_tender_rfp_boq": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "eb8049d876ad9b975b52f14f10507ac2c9741353e1847c62c6692eb34c0f6862"
   },
   "315_gazette_notification": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "167b37fa74a114d73bd1d69d70a392299085a78243f8b6a0d5f192bc8f38e600"
   },
   "316_contract_with_schedules": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f76ecd81cbc23042925d98bb591fcbdd64dc48895d60157e328f02940cd8ceb4"
   },
   "317_rti_response": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "10ae0257dd73dade163f60555a8c6d9f58d758b9da6b8e5df5fb103f05dd41e9"
   },
   "318_court_summons_form": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "c1716bbcb0bbf2e25bf8237d484ee07892b4f5e7de79cb01fd9c0851f9028d52"
   },
   "31_times_body_arial_headings": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1130d8306785a9c51c7aff437efcf84b88dd4de3f63db07f787206a6d1b11183"
   },
   "320_balance_sheet_statutory": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5f21d0ecbd4d10075f2c0a54b0ad57d34349d9544b0a32bdd9b8ac6788389dfd"
   },
   "321_auditors_report": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "4ca708ce47fa0885467acc26b02ae9c13b723c767c2d71abc6d02e9757b6ce0b"
   },
   "322_mutual_fund_factsheet": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "36bd3fc448f71424679b7e63bc16e4ab16c64f75d8b766c22c43275c3d201975"
   },
   "323_credit_card_statement": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "55d07931af544a028d0501fd31ca2b0a720213000e86b53fa7435f29565874cb"
   },
   "324_loan_amortisation_schedule": {
+   "source": 7,
    "google": 7,
    "refused": false,
-   "source": 7
+   "docx_content_sha256": "e04c32b9a9477597a25a678832eaef2bdbb3c5074aaabec422e639a1fb0987cd"
   },
   "325_demat_holdings_statement": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1497d134d96f3d1e77b5c79ba01c75cafee53dcef3d2143284c8fc6ff7c4b2ef"
   },
   "326_itr_computation": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "fbacfdd854cda34ee4aace093cac9d0e34ae86b2a90ecdc9098076ee5948584b"
   },
   "32_serif_nondefault_body": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "847d08c72a1c2268ae77a4f0d56e6401fc927184ed0f562dac044d36a2a148a3"
   },
   "330_cad_drawing_sheet": {
+   "source": 1,
    "google": 2,
    "refused": true,
-   "source": 1
+   "docx_content_sha256": "0b0ed4146947ce5f161fc48c9cc1b249904aff008ee206ad338ccd2b83ae7154"
   },
   "331_pid_diagram": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0e1f51c39848e0789a42e0e933f043f344ca8a5e1e0694de516bdccc568e9db7"
   },
   "332_bom_on_drawing": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5ff59c1909a42c865a8c377c63e0f1a42cd818c3dbe67cd48bb9e95acac99980"
   },
   "333_datasheet_spec_tables": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1293520c772e54560d88ac5710977275ae433c9afc4f8ef366828f909aa6d6f6"
   },
   "334_patent_document": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "cd61ff9773e73cad491ca3d7118506f069fbfe11e38026eb402036eb986ee329"
   },
   "335_msds_safety_data_sheet": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2ca513d9e6c1b8ead426039569e9668e5b2bb4bc6ccd32150c773ddf90461571"
   },
   "33_sans_nondefault_body": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "3744f4824035aba55151f6d74bcecf3d504cd004db93d39b1727e2fea88ae427"
   },
   "340_bill_of_lading": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "3630d31ec937db0fc039f95a35453ebb8b87ce5565962a4fea7a228d64a1e959"
   },
   "341_shipping_manifest": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "e5457072f1a3b1350e8aec30b568041455e2cab2b67c0fef2ede7b16f9574e48"
   },
   "342_packing_list": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a71418649e049c666090376de52bcb5e9358f0ae212f83a5d41ca535b340aed6"
   },
   "343_air_waybill": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b98a3e5da6aeb0aae68166e972eef62e9d5da32433e8e52684daae5a8b5d07e1"
   },
   "344_customs_declaration": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0a4c4699bdbacd4c15736e672719a6c025699c7d1be21b0ae75ae7ba6587aa65"
   },
   "34_monospace_document": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "fa1aa504ed2ebd6e2cb46c73f607a347e18bc431544c679250b292e267965463"
   },
   "350_question_paper": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ac47d0720ca132d72b2072ec14dd5caed6ef93d8fe6958994791515336c59944"
   },
   "351_omr_answer_sheet": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "feabc2231ab6b34fd13109bd03fa0de35717b57ca04b91f7f4452a9b21bb5436"
   },
   "352_certificate_ornate_border": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "c4fa1964b43c6b0247feb4538e190de39bea0ee29e36bae6bd2f4c9b582e7378"
   },
   "353_admit_card": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "74a50d48fe281eeaa254646d7896bfd679acc1d4167d14ec1309f8d5d1d2a870"
   },
   "35_four_typefaces_one_page": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "51c47818fefdaed39c26b015aa7326a22b490f3d7c560b2a96f4568bd8613dcf"
   },
   "360_restaurant_menu": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "8f49ab5995c26bdb287ee85e796a1a76f038c11c13ff4d6338ff4d3d52af146e"
   },
   "361_product_catalogue_grid": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "919c75df83610db83f8846341a0196b949ff2c6359bd59a8516506b6a1904752"
   },
   "362_price_list_dense": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "95c600401881acf5503e7d687d7f99d37c3b8eeb3a26b6747916910f94a488b6"
   },
   "363_warranty_card": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "afce8ac1d37a9e6e1e69f7b52658978ae1059681a66d8fcc23b12842cdb2e3b5"
   },
   "364_event_ticket": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b975f36bbc739fae010e6cc2f2e4194423fcddb78a2d15d2f76dd1b15c3c5091"
   },
   "365_recipe_card": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2d8a953b4f61e7519dadbd92ac673bf5c7093d9fa80e3b8008ab9bec8d507e06"
   },
   "36_embedded_subset_font": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "d4fa1f5e98731db0e0cb2e667e6425f2b6816b513f8c81de301f0a2e89657fb7"
   },
   "370_offer_letter": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "354bbcad1de75c904c9a284cd395ceb3fe959ef173e2446ae209ff59fb3429a1"
   },
   "371_experience_certificate": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f42e16b076546d285ccf04eb49f7b39937fc2affed942d71f86513fd91dad602"
   },
   "372_timesheet_grid": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7612a3f13d2e99e9f9211bda9e250d28694181c8d11b7346b18fe4a40f969c3b"
   },
   "373_leave_application_form": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "368141670e825f329cf54484f80194e7deef84a77d24430e4d2e1174af4c831c"
   },
   "374_org_chart": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f6b20b2b46ee291f52bd83d7adc078ab46221651db9afb08281da8d68bdd4284"
   },
   "375_attendance_register": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7c864b6e34d3c5fedac93f0a6125a8568572f1370e5e2c48732448986723e7d4"
   },
   "37_font_not_embedded_substitution": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "43f5d636c3181dc096a82f447d08a99fe588d7a23e5ea44a4b2d34ba4777504a"
   },
   "380_runbook_terminal_output": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5c7086ae1d64f02ede186cbca0b69426c5d0d19630dde4cfb6455892c470312a"
   },
   "381_incident_report_timeline": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2721ae1455fc8310af4a146aa60ef4ae43e0e03eb400dfc30c89a3f1b86d1ff0"
   },
   "382_architecture_diagram": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f001a675e02d3197a4bdc2db738c4035ecf13fab49c72e416c56fede8384affb"
   },
   "383_api_docs_page": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "01f8d8c47ac122041b18731dab7fa7f773e701fb2aa0bb7de94e081bb7d9f125"
   },
   "38_faux_bold_italic_synthesised": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "6886626fd33fe7262ecc9ce45ddab70d259fef99b03e44af21d66e4e65b73b78"
   },
   "390_wide_data_appendix": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0a96a1c6939782ffef54668d06d00992381152b6797fddea732fa77d269c5e5c"
   },
   "391_survey_questionnaire_grid": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f2653c5c3ecc8c89243ab4b3267bc3545948f8d36325789c0d965c1a6c161efc"
   },
   "392_statistical_console_output": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1db92e6144cbb8daee051e9384dbdbc5328e617b4e3073309865d1aed373c7ff"
   },
   "393_spectrum_peak_table": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7c603c38011b067c2e844bb50c898b2d23816e7818d0541aac6d97619faac74c"
   },
   "394_map_with_legend": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "d8f906daa1ce5bb2a853af3cd6e280839d2286a64bcff59a34a02448afd0ac46"
   },
   "39_small_caps_letter_spacing": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "11ced425868d6a94affd0ef45b9a17ed08e2db3e32277378e48f575f01a54be2"
   },
   "400_comic_page_speech_bubbles": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "879f25830d3afc6536a1844da774015d4eba6b3793eb4f2c27ac6216cbc3066f"
   },
   "401_trifold_brochure": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "7449ffd90e40a90a4124cde4b9a671685cc30de201193876bffd242897fd7aaa"
   },
   "402_calendar_month_grid": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "140947fcb7b3dc95d10bd025daeb12c4ad346606a04c2d788444fd87867ac5aa"
   },
   "403_crossword_puzzle": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a312d8ce42b55ffe4c8e9e215cfa64ddbd5e679d1bf087ec553cf3e12f49f595"
   },
   "404_sudoku_grid": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "16b2a3e2f5ba20ff15b8d5a4daa479fa1c838367a0e7707fbdd3f82c00a0590e"
   },
   "405_sheet_music_lyrics": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "783edf4c523ba86bf17b5e19fbc2105e53917859b26aa490630ff4479b2a2031"
   },
   "406_passport_mrz_page": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "33ec639dc83723246f674fe6c218ddcc20ae3e1cd7998fd4034c90d96bf988e7"
   },
   "407_id_card_front_back": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "74ce8f72a65be1b52aad5b98e91934851e953cb9c4f6660d82af60d9d800a70c"
   },
   "40_devanagari_shaping_font": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "da64d94fd2ec5006cfc3ff0e16bb06acb61ad23cff7eb5c17b6a47b3ff4db16d"
   },
   "410_form_xobject_reused": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "40c3528446e54174b5a299d96c09172584bc607aeba4c69e4da6693e7bc1be71"
   },
   "411_nested_xobject_transforms": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b29863a85b184bbd2dab64d03295ef8b2f1e81f96d4b0542d3d9cc302b95d199"
   },
   "412_page_labels_roman": {
+   "source": 5,
    "google": 5,
    "refused": false,
-   "source": 5
+   "docx_content_sha256": "d5e38d228f9c411569e8b249d96201c15dc4d03ed5edd87280216a02b934e927"
   },
   "413_tagged_pdf_actualtext": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "125df58b59075725bb1e05f529896a7dc53dea2fd7762c7ba6267a0ec73a60e7"
   },
   "414_transparency_softmask": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "168ae22d6a645258cc8a67b8223d63ab6111b9c4333b822f1101671b609870ab"
   },
   "415_inline_images": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2c60183567851380c4a3ee295122adedf991fbec7d6d164eb737a6f8b4a113b0"
   },
   "416_many_tiny_pages": {
+   "source": 300,
    "google": 300,
    "refused": false,
-   "source": 300
+   "docx_content_sha256": "3efbfc2c8823ec822023f9e5ef5e4ebdd47ef4fd4b48c9d2e8fb5884bb07fe03"
   },
   "417_rotate180_and_mirrored": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "c6ef3d344342dd5abc6c41388c4261ccc49fad6c6434eec7f625b3113404430c"
   },
   "41_coloured_headings_white_bg": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "25636316fb3d5bc697b9c21e3b2e8040843a6347f70306a620307ad96f65dc59"
   },
   "42_table_coloured_header_alternating_rows": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "035a9db81ba3dd66d829d4187f9bc1b8b88abe53d96429e38aef870006afa54a"
   },
   "43_red_stamp_over_black_text": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7a8b43634ea9705b19a570a97fafcdde517e2ab5a66616016dd74da724eb4a34"
   },
   "44_coloured_underlined_hyperlinks": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "86cb4c8a397e3c4f25892f6a02a89faca9c5206a11cea3d2a092b9adfa0099ac"
   },
   "45_coloured_callout_box": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "4f3e7b63b236b57051f8c55897b231fcc7e013d209fe3eaddfcf9a61ee3134a0"
   },
   "46_chart_coloured_labels_body_text": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "639994a84eab37cc78b0a3217f465c6e34a9ee3f23db386b3a85e5ef64cb3290"
   },
   "47_grey_body_black_headings": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "becdf4e059cfec96a6ce694e2b0a598bdb1e93de3bd21c046893bd1f6139f20b"
   },
   "48_form_coloured_border_coloured_values": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "8a61d0b2805675b9939217f29c12561180a2d0ffec09f8e9a7944cdc5c81f562"
   },
   "49_coloured_background_block_paragraph": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ab67e5c2c16555a5236805bdd7f6cfcacc2b80a17df5a2e87bd661b266369a50"
   },
   "50_invoice_coloured_total_row": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "cf27e64ed94d02f4b1414b7cbbf2fa73a833984df6f867a5d2810eef22748d1d"
   },
   "51_two_cm_margins": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2f6e0be7753f83ee7baec1ca90188f46dcf0183316d5a148ecf3101809bf76cc"
   },
   "52_one_cm_margin_wide_body": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "8092253f5075655c4c8d6019a74ec4e1ef82eeeab52f9761c08d0978c21ccca0"
   },
   "53_single_space_body_15_headings": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "402372e1091a95bc7919ce6be8db9bce42bca049ae9b2afa4e23002501ecde3d"
   },
   "54_two_column_body_full_width_header_footer": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1d5d2a385ad98dfd50cbe7730826ef410ffc1d94ca29ff6bd216ea7bf74cf3dc"
   },
   "55_sidebar_box_beside_body": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "d72f24a75a4a892f48bdf930d49a96c604b11e8019ac405898547e54c76dd6be"
   },
   "56_table_indented_from_margin": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "9bd7530fab5bbf4578f6e88dd52f48293a9c4dbe191e0ad8d2a197d66333ee94"
   },
   "57_centred_title_page_left_body_pages": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "0cb7998a807681149575ed3a8f196ee1838728fcfd87ab058864c56033a1957e"
   },
   "58_header_rule_footer_rule": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "ef2ee5a3622b7f1836f8c22cc5ccd916db09045b399930e8769eff7366823a4b"
   },
   "59_landscape_mixed_portrait": {
-   "google": 3,
-   "refused": true,
-   "source": 2
+   "source": 2,
+   "google": 2,
+   "refused": false,
+   "docx_content_sha256": "e41e578b22a98ce6e721ff396411c85b0d92b9211bc4da5853bde7456a48f3d7"
   },
   "600_reviewed_invoice_with_annotations": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "cc1f671ab5c9a5e5d300ccaeb46094f3694700e4ccebef6d18d94b98f7e88227"
   },
   "601_fillable_admission_form": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ffa519cb374194617648baea50ade54296039322aeacb4440bf8353d5928db16"
   },
   "602_bookmarked_annual_report": {
+   "source": 3,
    "google": 3,
    "refused": false,
-   "source": 3
+   "docx_content_sha256": "cd495e927e3935279d9be8a5e2d9f448c9380aa667ce4dc32bac5d53a421535e"
   },
   "60_page_border": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0b35322d0975acb698c77ee29d46a102ca08c573cf4ade0bacbe8c73db5f0921"
   },
   "61_two_col_abstract_spanning": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "21427c1085c260e5f3bbc33a02e5c07ce678753138da6b7451467a5c654603ab"
   },
   "62_two_col_newsletter_pull_quote": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "6fe06102a9ecd0fce8e9461b24c2f9656f97d6836a3832eded3802e8e323a7cd"
   },
   "63_three_column_brochure": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "8b9a7efca392b5185e41cbef689f77c6190854c5716cd1c5ed351dc9a24e802e"
   },
   "64_newspaper_uneven_columns_ad_boxes": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "6e9be60346fa1554a49b5c633ef449ca23592382f510aa8b771adf3fd1aaaa0f"
   },
   "65_two_col_full_width_figure_caption": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "d03725c5972a1f4cb9eb9e7958f97e5bf2a52175eff03fd4d090a89fbfb077fc"
   },
   "66_two_col_footnotes_bottom": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "896d716318e935e8dfb297ba1d9d980e7851f34532789075488dda0ecdcb59c8"
   },
   "67_two_col_with_sidebar": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "550b228351e919b29857ffa4b5a71dc4155418f2d97c173fc804fb70515f706f"
   },
   "68_journal_wide_table_spanning": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a3dc787e432cbc0538fd8547c4c86c0ce63dbc1746fc73d9e835a55739fdcb6e"
   },
   "69_two_col_legal_numbered_clauses": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "129dcc395357b4333dc5d9cfeb9cc2dbd697b9b962cc948607bb000d758473ec"
   },
   "70_magazine_drop_cap_photo_caption": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a4dc4469d90228386490e128bd8978fe017a81c0c03dec4fe3d842011355d87b"
   },
   "71_invoice_space_aligned_no_rules": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f39414fab1113d8169be9b53d5d3f5cb60f5c3512c2523ecd63b34bdd4012175"
   },
   "72_bank_statement_no_rules_right_amounts": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "84c3909b94fb3ec86f665157309d5d2286af0b475a428a34db447071ecebdd1b"
   },
   "73_marksheet_subject_marks_grade": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b400a43837cef56374ecbf061bf5fb08e5ffffe30e4ad0e91f20372b1af74f1c"
   },
   "74_balance_sheet_indented_subitems": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "0d2fcbd7a347116c63bfab08fbd3e688929a00d563ae78023e9ecbeb0e3d8eb1"
   },
   "75_merged_header_cell_three_columns": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f9575c0130084537f6ebc95814a2b63b4fbfdae24c4a55b4abbab940da290840"
   },
   "76_devanagari_table": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "347d704876453f505427ac0090538e41991d4c9fa875b610435c100b8a2ec75a"
   },
   "77_arabic_rtl_document": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a99d5f2f0289a930ba0bb9885f8f2545af69c7a7c32f660c5d5fc2311d52bfd3"
   },
   "78_mixed_english_devanagari_line": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "9cacd7c032335655829a080905a9ea170f6a9c979989a6bbce644e499c25c41c"
   },
   "79_inr_indian_digit_grouping_table": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "adbd455529f9d58332ffd7d6fba3e5285f0a1b96126483ab62f27e4e4df294ad"
   },
   "80_gstin_pan_cin_ifsc_table": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b7b2b0c4dfb4f3d6c5733d7ad764d4ff3169aaef32cad282b035ed982957fbd5"
   },
   "Account_Opening_Form_Fillable_filled": {
+   "source": 9,
    "google": 12,
    "refused": true,
-   "source": 9
+   "docx_content_sha256": "393ddb21f00c0696a376696ad4d0db10b9157cd5e2455dd8f1c0cb7c30224318"
   },
   "Prakashan_Print_Fidelity_Handbook": {
-   "google": 13,
+   "source": 10,
+   "google": 12,
    "refused": true,
-   "source": 10
+   "docx_content_sha256": "29a9f570a28ff60713bd503c81bd49e8541ffbb5b9e7bdc191b2f9af3ab1325b"
   },
   "academic-paper-ieee-2col-abstract": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "f936a799924ca8d38072659ca4d3e5734436c6609cc6aa9611c3c7f88e06db8c"
   },
   "admission-form-labels-left-boxes-right": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "739d38b5dcb18e4f042122f41de1746737773aed1a60b993eacfa7e87da8f757"
   },
   "admit-card": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "8c15201a6ba681c6db506b481fecd51b5639eb8d69d4f998f443a4252a1ea937"
   },
   "annual-review-2col-uneven-columns": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5d242a49ed9d8384adab2cbb33a9d251eae129d23c3baa2e86e3cdaa7f8ad6d4"
   },
   "balance-sheet-and-profit-loss": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "59b2d9766ce55f357e0fdcc238d444fd6c0f3044dfbd4d496e2452cb023ebf8d"
   },
   "balance-sheet-two-columns-of-figures": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "544b37d24958c31c5918e53327909d7517ba3c01852cb2d5ddc36b1ffbe07ae6"
   },
   "bank-statement-5-pages": {
+   "source": 5,
    "google": 5,
    "refused": false,
-   "source": 5
+   "docx_content_sha256": "b7c2e520177836c6b0f93c1ccc72dafdada8695f50e64a60f60cfd13c5858fe6"
   },
   "bank-statement-horizontal-rules-only": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7fb9a1b3fb212782dd9da106f1bdaab45686161777fa5c80f6848870c6e2be38"
   },
   "boq-horizontal-rules-only": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "de6afe6b816719afa5b7bfa6391f8cdc841340736130e9f1d8df558d66c13475"
   },
   "boq-tender-bill-of-quantities": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "df5327788a5fed315401120108a4092eb5aef65629cf3ef40fa51ccf65ecda94"
   },
   "brochure-3col-with-sidebar-box": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "e7d312d847e08bf9b6a07a8506a4c32a9eff8babc14a85bd1f3fd3caed47a78c"
   },
   "bus-timetable-station-left-times-right": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "81576565695633a676f209d305442bf123d6c89cbb9e42e7ac3a612d0c954a4e"
   },
   "checkbox-acroform-08": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "3ad13de4b31ed9acfa3f18975f880d65c4c74b2b5ce443da57f75ff4aec25e26"
   },
   "checkbox-blank-05": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "05c20dbb208e42bfd505e11d701a9448d0a7324ee7b39e9f1217a4b1450abcf3"
   },
   "checkbox-mixed-07": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f02251a0034274685542b2d3a22a09d94d7c702c0181fe99a5a97844ba557fd4"
   },
   "checkbox-ticked-06": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "de81c201acaf218581454816fd05909f885b8484191b42f8c7d16460cb6a7b7f"
   },
   "delivery-challan": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "aede8a04314f074371b6a69de9c562695a4b619ff5d1bcad7533adafed2fbbde"
   },
   "electricity-bill": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b2cde2d5c01d0bcb88084ba1ae16eb3399e711140577ec7fd5379c6075c63aa4"
   },
   "eq-display-02": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "44a3d62e6872a0358183c6348059416a96e19f30ebcec1bb9909586d03c80376"
   },
   "eq-fraction-03": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "def79c6ebc5a1ac94ae6fa828d300530cc9cbddfb686ed32503666a138ac91fd"
   },
   "eq-inline-01": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "37a71195df65b8d88b27166242dc20efb021b99a7bd804d1acdb214a7d1286e1"
   },
   "eq-integral-04": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "bca0dfa0d139afa04f35c810d5b3d323a1c89a26bac21594fbe0de7fe1234723"
   },
   "eq-matrix-05": {
+   "source": 1,
    "google": 2,
    "refused": true,
-   "source": 1
+   "docx_content_sha256": "21d5d1e9218a1a463f9951703e842957d4f7d0451453e98efb1201d0db7adf55"
   },
   "eq-mixed-06": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "3d9fef29e362d9ca4cb3786b046341f7902c31eb12eb3ae5975c6cc24dac702a"
   },
   "eway-bill": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "02577f5f080c64b4052e0fd6ddd5ae4a3f643ddce5687205a386138d7a64fccf"
   },
   "form16-part-b": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "52c6117d6b9666ad8a9f5da8ad7bcfa89f6f23ebf4491fd352ba5f91f7b8fe64"
   },
   "gst-invoice-3line-items": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "de1f7aee8b076def1170a9848549bb1d279b97fdfc292cc6373859657531fe43"
   },
   "gst-invoice-horizontal-rules-only": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f2572d54649c1a03c7f89db4ab8652458874c450ed314902e2b7747e423f937b"
   },
   "gst-invoice-multipage-item-table": {
+   "source": 4,
    "google": 4,
    "refused": false,
-   "source": 4
+   "docx_content_sha256": "aa35b40518703b400477076c617fd8ed25cc1a5faea3154fb062660b5306b500"
   },
   "gst-invoice-with-qr-code": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "3d70f252851d9fd1fb6554936c941b0edd6151cd31c73b234236859a8fc33fb8"
   },
   "hand-note-mixed-03": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "7c5b33db156d653e9a7daae17c3e033553f47dccce2b041dd8ff5c5ec2071e19"
   },
   "hand-note-plain-02": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "fa7e831a8d0a44107b4187339e7d5b7e8cff17a6b31d21dfc6c73da27e8c2509"
   },
   "hand-note-ruled-01": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ae82430f891c35cce1006c0e17c536b0bfbfb4b9b036c84942d68319d62b172b"
   },
   "hand-note-stamp-04": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "4ef4f083891ea13ad64bdb26529d6e99b52f6741d24bcb389b8cc540c3d2d487"
   },
   "insurance-policy-schedule": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "003ae52314d3f3a31947d314ff45e8e3cf07f7ba8d3e291e266d7723c5dcf810"
   },
   "invoice-line-items-qty-rate-amount": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ae21889b1dae53d2dae30e674380c7dd23fd036c4f940658cd10f529a523927c"
   },
   "itr-computation-with-slab-table": {
+   "source": 1,
    "google": 2,
    "refused": true,
-   "source": 1
+   "docx_content_sha256": "f468b7650b3170d6e4f8ecdd1f23395b46f863e41d021dd627037b5cc1a56f5e"
   },
   "journal-2col-with-footnotes": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "dddfe6b40828a0dca6c36eed74e11cfaaef17c1d42c023d9e86909221efe6e47"
   },
   "landscape-page-inside-portrait-document": {
+   "source": 3,
    "google": 3,
    "refused": false,
-   "source": 3
+   "docx_content_sha256": "faf6d93787dacd0ab903ad4eb55d980b3333188fd9d16df1b35a5ee9757cd98b"
   },
   "legal-indian-court-03": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "034afaaddd39f9831dcb03e687408c01dd973a53b8daa7baf65a8dd92a4cb79c"
   },
   "legal-lineno-table-04": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "8b8f70c0da1f12ca82eb2b4dcc0072de6a7d518ad9f0341805e29954de34ca4a"
   },
   "legal-pleading-us-01": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "33d4913841389622514d7ccab8c09f853fa89f5f8230ab43f51aa13c337fde5e"
   },
   "legal-pleading-us-02": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "cf238f25c2aa44574eff871becc31b2526e7caab9c0bab52033fc696cc77e42b"
   },
   "magazine-2col-pullquote-spanning": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a891052cc7ded34e21d095765c876613d7fe4aba8b7da7c131ffb25a0442f2db"
   },
   "marksheet-subject-left-marks-right": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1dde7d3b0902562b68da1a00b0e1373e62b00a8444f35d7e1565732961953c9b"
   },
   "marksheet-university-consolidated": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1923ab3c1a39912fce92f58fd0f0f3a88f40552252a1ebbbf6ac1fdf19b2306b"
   },
   "mobile-bill": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "266d09d834b32b2a912db11fea2d51695185b05f1ace96677dfeec0980e2f269"
   },
   "mutual-fund-statement": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "782a58b26328e586e1e3361b8534171277510547cbef45d35bdfac42dfd27e14"
   },
   "newsletter-3col-header-footer": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "d0f8cd1e959b337a39df53cb87123766de52f60d2b728e4acfd64d2b36f760b5"
   },
   "newspaper-2col-fullwidth-headline": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "1294428b06e6d5810b27f6594b50209cc77ece7f5f7732f89022313c4c5ece57"
   },
   "one-page-rotated-180-degrees": {
+   "source": 2,
    "google": 2,
    "refused": false,
-   "source": 2
+   "docx_content_sha256": "7f5b2873a435fd855b82164dc938163e3f4b6e48a3690fddbfb32b76ccced26c"
   },
   "payslip-label-left-amount-right": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5f25b4da12d58a42b9d677fd2e0a9969171bb9545250816d4e2d4862e199c359"
   },
   "policy-2col-spanning-section-heading": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b93ae4f4961a04c2c6fb962825b2cb8194f69b8d528bffcf6367561790f75c48"
   },
   "price-list-2col-dense-right-aligned": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "9471f06760f8c56b9cae1f68337d06b66568373b4d4efb0c92db787c331120eb"
   },
   "price-list-right-aligned-amounts": {
-   "google": 2,
-   "refused": true,
-   "source": 1
+   "source": 1,
+   "google": 1,
+   "refused": false,
+   "docx_content_sha256": "59d2ae176e6a216629c43408c827095d2e25ae19a652e010c4e758cbd1772090"
   },
   "product-catalogue-code-left-price-right": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "bbd4a33c950779629dcb34ae3683264e18a164cc9a41c127a6550f11dd5f4f77"
   },
   "property-tax-receipt": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "26c2d907d6beb9642e4d66d3f861fc0b265d0238f3547f968b44e948816dac17"
   },
   "purchase-order": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "b2e400131cbe1c18be90a1eb6ee36e91805886710b220920738ca0683758853b"
   },
   "question-paper-marks-right-margin": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "6ceefdda44614d72f50c61930fa1f05f3c02ac2cf046d98abe20cdc8d3482332"
   },
   "report-2col-table-spanning-both-columns": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ae2bbbb6526294a19ff7ad0aad6f5e9bb597403995f6191dfdfb1ca9c48fa1d2"
   },
   "salary-slip-corporate": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "cde9ead5941c569d917b559f35887a5c5f8e2f0dce9d2560a74bb4e846de6d47"
   },
   "salary-slip-factory-wages": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "c2ae5edbebc02d50959466568ef1c5b9ba583625988030c2c234ca0ed67c360b"
   },
   "scan-form-clean-05": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "34b747660cd16e610f9fdccd3d2c97cb2a0208b01c5f43a133852d32f91bd7f5"
   },
   "scan-form-shadow-06": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "f3757d18c9a28bb7b102128daf504b0a2b63d2b5376762c76b658c654ce4fe81"
   },
   "scan-receipt-07": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "a2a163aa9006da544f7d5733f42c4bdf69befd17b5278ea1ce8e2e4d8f9521c1"
   },
   "scan-tilted-08": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "15d126672ee30df2302bfd87b18f7eca2fb927d6b22ca654905d3024eb1d753b"
   },
   "script-bengali-02": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1d6b24989bbf4b6cd972e68ef6ddf5cd18bce49d4121873c5b640b5838004801"
   },
   "script-devanagari-heavy-08": {
+   "source": 1,
    "google": 2,
    "refused": true,
-   "source": 1
+   "docx_content_sha256": "7c34a4f95a7429bb545c735fa02af8fff4d3bdba8a2edc05fd643bb015694a0e"
   },
   "script-gujarati-04": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "077e30f46cd2e787dd293331c579d7d179ac1d7779a4f5fa65b88341633bc52c"
   },
   "script-kannada-05": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "9b2833ae85c809302d182be93dae88759aaa6b8bd6bb0b7c924fdd287a20bdff"
   },
   "script-malayalam-06": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5f3ee286bdd35be749c5d859d7f4b99c9d16645be234b2a247bfb569e87f4991"
   },
   "script-mixed-indian-07": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "17c0f5dba3fab39728840a36bda038c431913f0152561df48fe0b3ac86a7046b"
   },
   "script-tamil-01": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "1f132760a07062b497436d1609c23c8053424754e98653918e7e6f7429058238"
   },
   "script-telugu-03": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "35bda0492d1a5b639fa9ea88f42878344cceb60a66393ccf7b4909587b4ab4ee"
   },
   "table-across-page-break-repeated-header": {
+   "source": 3,
    "google": 3,
    "refused": false,
-   "source": 3
+   "docx_content_sha256": "561a24a7f0028a30ee04d91085d3496956cc3516ba252539400c66656d42da1f"
   },
   "table-inside-two-column-page": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "ece0897f815ca8f749dd7d4c774e4db8755095521f35e07e1effecbcb49c9130"
   },
   "table-of-contents-dot-leaders": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "5309b3f42aa5f04635cc13e092624e5bdb09a302d26811104d90af78c6ef6053"
   },
   "table-with-merged-cells": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "38436f447f894bc425bf9ed164a69f29e3c39b8590aa34285067dd52de3ae5fb"
   },
   "table-with-no-header-row": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "af38ccb2683413a6b54fa64e3c749e502ebdcd92c65800e8750723d21fde17e7"
   },
   "table-with-rotated-header": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "06e40e32298617fbd7384cd0d02602c022dceb7138e8448c23173f231a0f671f"
   },
   "text-held-twice-shadow-text": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "2e10f3f4ad872fcae427d605293faecd870ead57c7de0b29efe676fccb928101"
   },
   "two-tables-stacked-with-no-gap": {
+   "source": 1,
    "google": 1,
    "refused": false,
-   "source": 1
+   "docx_content_sha256": "4765e959bc4609bf64f36cfe7a69958a15575fdc82c90c79bf1748859944c4b8"
   },
   "very-long-single-column-table": {
+   "source": 3,
    "google": 3,
    "refused": false,
-   "source": 3
+   "docx_content_sha256": "9d27976e515871f120aa1e95a75187ef6e67d7b0c24ddd6c9f39696de692a881"
   }
- },
- "unmeasured": 0,
- "wall_clock": "about 11 minutes for 244 documents at concurrency 12 (2.5-2.9 s a document)",
- "what": "Google Docs page count for every document in the corpus, measured at HEAD",
- "why": "The store records a page count only for a REFUSED document, so before this table there was no Google page count for any of the 229 clean ones, and an engine change could not be shown not to have pushed one of them onto a surplus sheet. It is also the baseline the next engine change is compared against."
+ }
 }
