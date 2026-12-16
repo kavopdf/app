@@ -5,13 +5,13 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797407033.0647898
+    "agents_for_claim": 1797409499.2121565
   },
   "fixer_doing": "p2w.py: scoring 30_mixed_font_sizes_one_base (12 in this pass)",
   "fixer_doing_since": 1797408152.9827325,
   "fixer_engine_at_claim": "ac625193c",
   "fixer_last_beat": 1797408152.982733,
-  "fixer_started": 1797408364.665096,
+  "fixer_started": 1797409499.2121565,
   "history": [
     {
       "at": "2026-12-04 22:08",
