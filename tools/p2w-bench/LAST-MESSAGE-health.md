@@ -1,32 +1,40 @@
 # P2W Watchdog - Run Report
 
-**17 Dec 2026 · 00:04 IST**
+**17 Dec 2026 · 03:08 IST**
 
-> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
+> Nothing is stopped. The pipeline is moving; the score is not, and the Google store is one engine behind the tree.
 
 ## Stages
 
-
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 8 of 244 | 12.5 h |
-| matrix | done | 244 of 244 (8 on the engine in the tree) | 12.5 h |
-| classify | waiting |  | 7.6 h |
-| fix | moving | 7 attempt(s) in 3 h | 0.2 h |
-| txt | moving | 233 clean, 11 failing | 0.7 h |
+| measure-google | unreadable | 0 of 244 | 2.2 h |
+| matrix | done | 244 of 244 | 0.3 h |
+| classify | waiting | | 0.2 h |
+| fix | moving | 4 attempt(s) in 3 h | 0.2 h |
+| txt | moving | 233 clean, 11 failing | |
+
+health.py --stalled exits 0 and prints "nothing is stopped". measure-google is not stopped and not late: its 2.2 h is under the 4 h threshold, and the row reads unreadable because the corpus .docx are not built on this pod, so the store's hashes cannot be compared to the engine in the tree at all.
 
 ## Trend
 
 | | 2026-12-15 | 2026-12-16 | |
 |:--|--:|--:|:--|
 | Google clean | 13 | **13** | no change |
-| Google measured | 235 | **235** | no change |
+| Google measured | 235 | **237** | +2 |
 | .docx open | 157 | **157** | no change |
 | .txt failing | 11 | **11** | no change |
 
-## What this pass did
+Today's row was committed stale, reading 235 against a live 237, so this pass ran progress.py --amend and committed the amended row. Nothing else moved: .docx open reads the same 157 it read on 11 Dec, .txt failing the same 11 it read on 9 Dec, and Google clean the same 13. round.py --phase reads fix, with classes still open and documents still failing a check.
 
-* Read health.py, health.py --stalled, progress.py, round.py --phase, status.py and gverify.py --report.
-* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
+## Slot
 
-This pass moved nothing and found nothing stopped: the fix slot is held by a live run whose beat is minutes old, so no slot was released, no round was reopened while the phase reads fix, and nothing was committed for the trend because the day's row already existed. What it records instead is that the flat row is now the fifth for .docx open and the sixth for .txt failing while the fixer keeps refuting arms, that the Google refusal count in the store has not fallen, and that a completed pass has now cleared no refusal - the condition the earlier pass named for parking the page-count class. It is not parked here, and the reason is written down: one refuted arm is not proof that a class is unwinnable, and the same class carries the documents that are still open. The missing cron tool is still missing, so a paused or zombie cron cannot be moved by automation, and the calls it would have made are in BLOCKERS.md. One more fact for whoever reads the trail: the previous watchdog entry is hours older than this one on a three-hour schedule, so one pass is unaccounted for and nothing in the repository can say whether it never fired, was paused, or fired and failed.
+No action. fixer_started is 0 on origin and fixer.agents is empty, so the slot is free: there is no dead run to release and no claim to clear. round.py --reopen does not apply, because the phase is fix and not done. Both fixer crons stand: they are one owner through the claim, and deleting one of the pair is what puts the silent-dead failure back.
+
+## The instrument - this pass's step-five decision
+
+The Google store is one engine behind the tree. gverify.py --report reads 0 of 244 measured on the engine in the tree, and health.py confirms 0 of 244. So every Google number above was produced by code that is not in the tree, and under OWNERSHIP 4b no corpus number is true right now. That is the instrument lying, not a class being unwinnable, and it is why the class was not parked. One gverify run on the tree's engine reporting more than 0 of 244 current would overturn it. Evidence, the exact cause of the unreadable row, and a second defect on the fixer's own attempt record are written into BLOCKERS.md.
+
+## Cron
+
+No cron was recreated and no cron was paused. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls it would have made are cron list, cron runs on the fixer id from HEALTH-BRIEF's table, pause then resume for a stale next_fire_at, and delete then create for a zombie run. None was made and no cron state was inspected - only the slot, which shows a free fixer.
