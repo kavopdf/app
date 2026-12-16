@@ -830,5 +830,21 @@
   "ended_how": "killed - never released the slot",
   "ended_source": "last heartbeat",
   "duration_min": 37.7
+ },
+ {
+  "agents": [],
+  "attempts": 1,
+  "class": "page-count:300_prescription_rx",
+  "docs_improved": 0,
+  "ended": "(never)",
+  "ended_ts": 1797408152.982733,
+  "kept": 0,
+  "needs_human": 0,
+  "obstacles_cleared": 0,
+  "started": "13:13",
+  "started_ts": 1797407033.0647898,
+  "ended_how": "killed - never released the slot",
+  "ended_source": "last heartbeat",
+  "duration_min": 18.7
  }
 ]

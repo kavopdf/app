@@ -3721,7 +3721,7 @@
   "status": "OPEN"
  },
  "page-count:price-list-right-aligned-amounts": {
-  "attempts": 11,
+  "attempts": 12,
   "history": [
    {
     "at": "2026-12-11 19:25",
@@ -3826,10 +3826,30 @@
     "outcome": "reverted",
     "reason": "the page's own judged overrun (written+extra-budget) paid from the gap above the last body line: Google cleared price-list-right-aligned-amounts 2->1 with 0 new refusals in 10 changed documents (gpage",
     "total": null
+   },
+   {
+    "at": "2026-12-16 14:07",
+    "outcome": "reverted",
+    "reason": "ROW-FIT (a row's cell content fitted inside its own w:trHeight, tool tools/p2w-bench/rowfit.py): Google price-list-right-aligned-amounts 2 -> 1 CLEARED (gpage-local.py, tag rowfit16dec, this run); 300_prescription_rx 2->2 (page-2 ink 104.4->41.8 pt), eq-matrix-05 2->2, itr 2->2, Fillable 12->12, Prakashan 12->12. LibreOffice page count identical on all nine. NOT LANDED: the rule changes 60 of 244 documents (324_loan_amortisation_schedule 246 rows/787 pt) with no pixel measurement of those 60, and the arm's own Google export still lays 17.0 pt a row against the source's 15.6 - a ~1.4 pt/row residual the 1.18 em model does not charge. FINDINGS/16DEC-ROW-FIT-CLEARS-ONE-REFUSAL-AND-CHANGES-60-OF-244-fixer.md",
+    "moved": 0,
+    "changed": {
+     "files": [
+      "tools/p2w-bench/rowfit.py"
+     ],
+     "last_engine_commit": "no engine change - byte-level arm on the emitted .docx, engine 19282927258e6ed6"
+    },
+    "google": {
+     "before": {
+      "price-list-right-aligned-amounts": 2
+     },
+     "after": {
+      "price-list-right-aligned-amounts": 1
+     }
+    }
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-16T03:10Z",
+  "last_attempt": "2026-12-16T08:37Z",
   "last_engine": "4790fb5d5",
   "last_moved": 1,
   "last_moved_from": "google",
