@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 14:55 → running IST · 25 min**
+**16 Dec 2026 · slot 14:55 → 15:22 IST · 27 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (214 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (214 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -51,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 > Three arms were built, rendered on Google through Drive and compared against HEAD. One cleared a
 > refusal. Nothing moved in the store, and the reason is the same for all three: the surplus that
 > makes Google lay one more sheet is a **reader** term, not spacing the writer controls.
@@ -86,7 +88,7 @@
 
 | | |
 |:--|:--|
-| Measured | **4.0 h ago** |
+| Measured | **4.1 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -95,18 +97,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageB-05` | render the nine Google-refused documents through Dri | 15:22 | - | - |
+| `pageB-06` | the delegated Drive loop is blocked: a sub-agent can | 15:22 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:55 → running · 25 min |
+| Slot window | 14:55 → 15:22 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 39 |
+| Tool beats | 50 |
 | Longest silence | **8.4 min** — from 14:59:17, after `STAGE A: measuring how much text sits inside anchored text boxes, per ` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **19 min of 24 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **22 min of 27 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -114,13 +119,13 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `######` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `#######` |
 | build - compiling the engine | **1 min** | `##` |
 | fix - diagnose and change the engine | **9 min** | `########` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **5 min** | `#####` |
 
-The unattributed row is 6 distinct beat(s) that matched no phase. They said:
+The unattributed row is 7 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 19 min, last heartbeat`
 - `STAGE A: measuring how much text sits inside anchored text boxes, per document`
