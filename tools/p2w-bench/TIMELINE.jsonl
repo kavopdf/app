@@ -22879,3 +22879,4 @@
 {"t": 1797381167.1826103, "ist": "06:02:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797381170.470916, "ist": "06:02:50", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797381201.4894779, "ist": "06:03:21", "ev": "beat", "d": "Stage A: reading the EVENSHAVE post-rewrite shave path"}
+{"t": 1797381493.051585, "ist": "06:08:13", "ev": "beat", "d": "arm: AUTOSLACK gated on the judged overrun (written+extra>budget), not extra>budget"}
