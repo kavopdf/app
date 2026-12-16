@@ -24804,3 +24804,13 @@
 {"t": 1797431408.593606, "ist": "20:00:08", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)"}
 {"t": 1797431429.86051, "ist": "20:00:29", "ev": "beat", "d": "p2w.py: scoring Account_Opening_Form_Fillabl (6 in this pass)"}
 {"t": 1797431476.389768, "ist": "20:01:16", "ev": "beat", "d": "score-slice: scoring, 88 s in"}
+{"t": 1797431699.156118, "ist": "20:04:59", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797431699.1888845, "ist": "20:04:59", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797431702.7666318, "ist": "20:05:02", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797431708.6972065, "ist": "20:05:08", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797431708.7564485, "ist": "20:05:08", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797431712.3475633, "ist": "20:05:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797431718.9858122, "ist": "20:05:18", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797431719.0187757, "ist": "20:05:19", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797431722.5831888, "ist": "20:05:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797431731.444469, "ist": "20:05:31", "ev": "beat", "d": "attempt.py: recording an attempt"}
