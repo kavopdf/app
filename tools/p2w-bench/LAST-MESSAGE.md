@@ -63,10 +63,14 @@ now closed as refuted, so no later run spends a slot rebuilding it.
 
 1. Nine Google refusals, unchanged: three multi-sheet forms (`041122` 12/9, `Fillable` 12/9,
    `Prakashan` 12/10) and six one-sheet documents at 2/1.
-2. `330_cad_drawing_sheet` and `itr-computation-with-slab-table` - the two the arm did not move - have
-   a second sheet whose last ink is at **75.1 pt** and **74.1 pt**. A sheet holding about one line:
-   the measured candidates for the empty-surplus-sheet arm, which has no pixel cost if the construct
-   can be found.
+2. `330_cad_drawing_sheet` and `itr-computation-with-slab-table` - the two the arm did not move -
+   were rendered at HEAD through Google and their surplus page **read**, not inferred: it is a
+   **table band**, not an empty sheet. `330`'s page 2 carries the right-hand column of a CAD title
+   block (five label/value pairs, y 23.6 -> 93.7, 76.7 pt of band); `itr`'s carries the last two rows
+   of the computation table plus its header (y 18.2 -> 53.6, 35.5 pt). Both are real content, so no
+   construct can be deleted to recover the page - the charge on the rows above has to come down by
+   at least 76.7 pt and 35.5 pt respectively. Written up in
+   `FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md`.
 3. The next arm must change what **Google lays**, not what the reader is asked to lay: a
    per-paragraph size guard that fires only where Google's advance is measurably equal to the
    declared box, or the reader-side fragment merge in
