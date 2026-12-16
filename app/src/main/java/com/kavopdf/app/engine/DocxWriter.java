@@ -2442,6 +2442,10 @@ public final class DocxWriter {
                 }
             }
             boolean autoRewrote = false;
+            // What this page's rewrite left of its table growth unpaid: set inside the rewrite
+            // block, read by the autoSlack scope below it. See "the one case the scope above
+            // misses" at the autoSlack arm.
+            boolean autoUnpaidCellGrowth = false;
             int autoRewriteTw = 0;
             // What this page's own sum is still short of Google's, in twips - charged below to
             // the guard and to nothing else. 0 on every page that is not rewritten.
@@ -2632,6 +2636,7 @@ public final class DocxWriter {
                 // charged nothing at all, so the only pages this term can move are pages that
                 // carry the construct AND were already refused in Google - the two conditions
                 // under which the page scores nothing today.
+                autoUnpaidCellGrowth = cellGrowTw >= FOOTER_SHAVE_MIN_TW && gaveTw == 0;
                 int boxTw = autoBoxDeficitTw(pg);
                 autoScopeTw = boxTw > 0 ? boxTw + Math.max(0, cellGrowTw - gaveTw) : 0;
                 if (System.getProperty("p2w.debugFlow") != null) {
@@ -2702,7 +2707,36 @@ public final class DocxWriter {
             // distance from that page's slack to the boundary. A page with 1531 or more of slack is
             // never touched, and the walk-back in shaveGapThatCanPay refuses a partial payment, so
             // a page whose gaps cannot hold the whole of it is left exactly as written.
-            if (autoRewrote && (autoSlackAll() || googleExtraTwSeen > pageBudgetTw)
+            //
+            // AND THE ONE CASE THE SCOPE ABOVE MISSES: A REWRITTEN PAGE WHOSE OVERRUN IS NOT ITS
+            // LINE BOXES BUT ITS TABLE'S GROWTH, LEFT ENTIRELY UNPAID.
+            //
+            // Measured 16 Dec through Drive, on the tree engine: 300_prescription_rx (1 source
+            // page, Google renders 2). BUDGET written=16002 extra=2751 pinned=927 cellGrow=1535
+            // budget=16836; the rewrite fires and lands the page at 16664 of 16836 (172 twips of
+            // slack), and FOOTERGAP then gives back 0 of the 1535 twips of cell growth it owes -
+            // the page ends inside its table, so shaveLastGap has no subject. Google answers with
+            // a second sheet.
+            //
+            // The scope above is off here twice over: googleExtraTwSeen (2751) is below the paper
+            // (16836), and the arm is a no-op unless autoSlackAll is set. Turning the whole arm on
+            // (autoSlackTw=4000 autoSlackAll=1) DOES clear this document - measured this run: the
+            // same .docx uploaded to Drive renders ONE page, last ink at 705.8 of 842 - but it
+            // moves 52 of 244 documents to do it, and 51 of those are pages that fit today.
+            //
+            // The discriminator is the unpaid growth itself, and it costs no new constant: it is
+            // the SAME two conditions the FOOTERGAP arm above runs on (cellGrowTw >=
+            // FOOTER_SHAVE_MIN_TW, 1500) with its payment at ZERO. A page that never entered that
+            // arm owes nothing this rule can name, and the arm must not reach it: measured 16 Dec,
+            // 59_landscape_mixed_portrait carries 1134 twips of growth - below the 1500 floor, so
+            // FOOTERGAP never ran on it - and paying it there cost the document one Google check
+            // (2 -> 3 failing) on a page Google already renders correctly. Every one of the 52
+            // documents the wide arm moves carries gave>0 or grow=0 on its rewritten pages
+            // (measured this run, all 52, with -Dp2w.debugFlow=1), and this arm reaches exactly
+            // the pages whose FOOTERGAP ran and paid nothing: 300_prescription_rx,
+            // price-list-right-aligned-amounts and 330_cad_drawing_sheet in this corpus.
+            boolean unpaidCellGrowth = autoUnpaidCellGrowth;
+            if (autoRewrote && (autoSlackAll() || googleExtraTwSeen > pageBudgetTw || unpaidCellGrowth)
                     && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
                 int autoSlackTw = pageBudgetTw - writtenTw;
                 int wantTw = autoSlackBoundaryTw() - autoSlackTw;

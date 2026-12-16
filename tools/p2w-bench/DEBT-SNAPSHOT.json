@@ -1,10 +1,11 @@
 {
  "baseline": "benchmarks/RANKING-BASELINE.csv",
- "count": 161,
+ "count": 162,
  "documents": {
   "01_stamp_rotated_15deg_upright": 4.05,
   "02_stamp_rotated_15deg_upleft": 0.17,
   "03_stamp_vertical_90deg": 22.64,
+  "041122-Account_Opening_Form": 99.02,
   "04_stamp_180deg_upside_down": 3.28,
   "05_round_company_seal_curved_text": 0.78,
   "06_rect_paid_stamp_red_transparent": 3.66,
@@ -24,7 +25,7 @@
   "25_signature_block_underscores_txtpos": 2.05,
   "27_two_column_left_short_txtpos": 12.55,
   "28_value_overflows_cell_txtpos": 37.57,
-  "300_prescription_rx": 0.35,
+  "300_prescription_rx": 4.76,
   "301_lab_report_panel": 1.11,
   "302_radiology_report": 1.75,
   "305_vaccination_certificate": 0.75,
@@ -104,9 +105,9 @@
   "72_bank_statement_no_rules_right_amounts": 0.23,
   "73_marksheet_subject_marks_grade": 0.42,
   "74_balance_sheet_indented_subitems": 0.23,
-  "76_devanagari_table": 12.47,
-  "77_arabic_rtl_document": 73.7,
-  "78_mixed_english_devanagari_line": 68.11,
+  "76_devanagari_table": 12.25,
+  "77_arabic_rtl_document": 73.12,
+  "78_mixed_english_devanagari_line": 67.24,
   "79_inr_indian_digit_grouping_table": 2.12,
   "80_gstin_pan_cin_ifsc_table": 5.41,
   "Account_Opening_Form_Fillable_filled": 98.65,
@@ -138,7 +139,7 @@
   "invoice-line-items-qty-rate-amount": 11.52,
   "itr-computation-with-slab-table": 80.12,
   "journal-2col-with-footnotes": 45.94,
-  "legal-indian-court-03": 94.04,
+  "legal-indian-court-03": 71.5,
   "legal-pleading-us-01": 44.1,
   "legal-pleading-us-02": 64.03,
   "marksheet-subject-left-marks-right": 24.33,
@@ -159,11 +160,11 @@
   "salary-slip-factory-wages": 34.21,
   "script-kannada-05": 8.47,
   "script-mixed-indian-07": 6.39,
-  "script-tamil-01": 75.64,
+  "script-tamil-01": 71.03,
   "table-of-contents-dot-leaders": 63.93,
   "table-with-no-header-row": 0.72,
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-15 09:42"
+ "taken_at": "2026-12-16 19:25"
 }
