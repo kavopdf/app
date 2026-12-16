@@ -6,12 +6,27 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "09:48",
+        "claim": 1797393038.9620388,
+        "result": "Refuted on its own criterion: 244/244 byte-identical by default (gate holds), 2 of 244 changed with -Dp2w.gapcap=1, and 330_cad_drawing_sheet byte-identical - its w:before=\"2015\" is the table writer's spacer paragraph (spacerTw=2880 split 70/30 at DocxWriter.java:8744) and the flow ledger reads 3798 tw of room against a 2880 tw spacer, so min(gap, room-lineTw) cannot fire. No LibreOffice regression on any rendered document.",
+        "role": "general-purpose",
+        "title": "A2 absolute-gap cap"
+      },
+      {
+        "at": "09:48",
+        "claim": 1797393038.9620388,
+        "result": "Measured Google's own renders: under lineRule=auto the advance is exactly (w:line/240) x 1.2 x em (240 tw -> 2.70 pt = 1.20 em; 180 tw -> 2.08 pt = 0.92 em), so w:line IS a proportional lever; under lineRule=exact Google applies the value as an em multiple (180 -> 9.00 em = 20.25 pt), which is the 21 pages. The 14 pages come from page-break effects, not pitch.",
+        "role": "general-purpose",
+        "title": "Google line advance"
+      }
+    ],
     "agents_for_claim": 1797393038.9620388
   },
   "fixer_engine_at_claim": "88337c44c",
   "fixer_last_beat": 1797390877.9521382,
-  "fixer_started": 1797393038.9620388,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
