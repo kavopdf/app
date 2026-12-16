@@ -9,10 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797395369.8943186
   },
-  "fixer_doing": "p2w.py: scoring 362_price_list_dense (2 in this pass)",
-  "fixer_doing_since": 1797396837.8661819,
+  "fixer_doing": "p2w.py: scoring 364_event_ticket (4 in this pass)",
+  "fixer_doing_since": 1797396841.8130844,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797396837.8661823,
+  "fixer_last_beat": 1797396841.8130848,
   "fixer_started": 1797395369.8943186,
   "history": [
     {
