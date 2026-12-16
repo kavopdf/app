@@ -24338,3 +24338,20 @@
 {"t": 1797413963.7499552, "ist": "15:09:23", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
 {"t": 1797413973.9300225, "ist": "15:09:33", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
 {"t": 1797413983.561958, "ist": "15:09:43", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1797413994.5573826, "ist": "15:09:54", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1797414291.5376604, "ist": "15:14:51", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797414291.718096, "ist": "15:14:51", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797414291.7399, "ist": "15:14:51", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797414291.7640631, "ist": "15:14:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797414295.2898576, "ist": "15:14:55", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797414359.93321, "ist": "15:15:59", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 10 of 76 converted"}
+{"t": 1797414360.07653, "ist": "15:16:00", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 20 of 76 converted"}
+{"t": 1797414360.2437031, "ist": "15:16:00", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 30 of 76 converted"}
+{"t": 1797414361.8319416, "ist": "15:16:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 40 of 76 converted"}
+{"t": 1797414361.9757671, "ist": "15:16:01", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 50 of 76 converted"}
+{"t": 1797414362.1091754, "ist": "15:16:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 60 of 76 converted"}
+{"t": 1797414362.4899642, "ist": "15:16:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 70 of 76 converted"}
+{"t": 1797414362.5524535, "ist": "15:16:02", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 76 of 76 converted"}
+{"t": 1797414528.7701828, "ist": "15:18:48", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: arms reverted, corpus restored byte-identical to HEAD, writing the report"}
+{"t": 1797414581.1799004, "ist": "15:19:41", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: arms reverted, corpus byte-identical to HEAD, writing the report"}
+{"t": 1797414585.0140781, "ist": "15:19:45", "ev": "beat", "d": "arms reverted, corpus byte-identical to HEAD, writing the report"}
