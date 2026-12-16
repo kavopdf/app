@@ -24408,3 +24408,7 @@
 {"t": 1797417267.5525742, "ist": "16:04:27", "ev": "beat", "d": "corpus-slice: 50 of 52 converted"}
 {"t": 1797417274.5966978, "ist": "16:04:34", "ev": "beat", "d": "corpus-slice: 52 of 52 converted"}
 {"t": 1797417285.50335, "ist": "16:04:45", "ev": "beat", "d": "pod-prep warm, reading live numbers"}
+{"t": 1797417294.4805374, "ist": "16:04:54", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797417298.0486588, "ist": "16:04:58", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797417301.4443285, "ist": "16:05:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797417906.8035743, "ist": "16:15:06", "ev": "beat", "d": "census of the 9 google refusals read; testing a per-page pitch fold"}
