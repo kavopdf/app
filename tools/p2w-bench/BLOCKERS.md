@@ -5937,3 +5937,63 @@ made, in order, against the ids read from that table:
 
 I would not have deleted either fixer on this evidence: the slot is WORKING, both crons are one owner
 through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
+
+## 16 Dec 18:12 IST — watchdog: the stopped stage was the instrument, and it is fixed; the slot is WORKING
+
+**Nothing is stopped, and the one row that read `stopped` was this pod, not the pipeline.** Before this
+pass health.py read measure-google **stopped 8 of 244 (6.5 h)** and cronreport.py's headline told a
+watchdog "1 stage(s) stopped: measure-google". The evidence contradicts that reading. gverify's last
+commit is 06:05 UTC — "gverify 16dec: last 8 documents measured through Google ... Google leg 244 of 244,
+stage -> classify" — and its own report over the same store prints `NOT BUILT HERE: 236 of 244`: those
+verdicts carry a word/document.xml hash whose .docx is not on this pod, so they cannot be compared to the
+engine in the tree. `corpus-convert.py --ensure` answers `no corpus PDFs found` on this pod, so the
+comparison cannot be made here at all. progress.py agrees: google 221 -> 224 -> 228 -> 229 -> 235 over the
+last five rows, flat only on today's row, with google clean 13 throughout.
+
+**The decision, and it is STEP 5's third branch — the instrument was lying.** health.py turned "this pod
+cannot read the store" into "the stage stopped", and that is the number a watchdog acts on: a future run
+would pause or delete a gverify cron that is working, exactly as the 29 Nov txt row sent a pass to the
+wrong cron. Fixed in this commit, in both places that read it: health.py's measure-google row now counts
+the verdicts whose .docx is absent and, when there are any, reports state `unreadable` with the count and
+the build command in `why`, instead of `stopped`; cronreport.py's headline and its "What this pass did"
+line carry that word and never print an all-clear over it. It reads `unreadable 8 of 244 (6.5 h)` now,
+and `health.py --stalled` prints `nothing is stopped`. **This is the sibling of the fixer's own 11:39
+commit, "a verdict the pod cannot compare is not a zero - name the unbuilt corpus", which did the same
+thing for gverify.py --report.** What would overturn it: a pod with the corpus built where the same row
+still reads `unreadable`, or a store whose verdicts carry the engine in the tree and still read 8 of 244.
+
+**The flat row, with the attempt count beside it.** progress.py appended nothing (today's row already
+existed). Against the previous row: docx open 157 -> 157, txt failing 11 -> 11, google 235 -> 235, google
+clean 13 -> 13. So docx open and txt failing are unchanged for another row, and the fixer's count beside
+that row is 4 attempt(s) in 3 h.
+
+**STEP 5 on the flat row: the 15:01 decision stands and nothing overturns it.** That entry parked
+nothing, because the refusal criterion was still moving across arms rather than sitting still. Today's
+commits show the same motion after it: 10:50 the empty 1 pt run inert on the 38 empty-cell paragraphs,
+11:48 the google-fit reserve clearing price-list in Google and refused at 97 of 244 changed, 11:53 two
+agents' findings committed with the top untried arm refuted. An approach that refutes an arm an hour is
+converging, not walled. What would overturn it is unchanged: the gate refusing on the same two pixel rises
+with no reduction in either, or a pass in which no arm clears a Google refusal at all — then the class is
+parked with `classpick.py --exhaust`, not argued again.
+
+**Slot.** `round.py --claim-fixer` reads `fixer busy - last activity 6 min ago (stale after 45 min)`, and
+ROUND.json has the slot claimed at 12:29 UTC with a beat at 11:39 UTC, so `--release-fixer --force` was
+NOT run. `round.py --reopen` does not apply: `round.py --phase` reads `fix` and refused with "the phase is
+fix, not done - there is nothing to reopen". ROUND.json reads round 1 of rounds_total 3, phase fix.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched, and no
+cron was left paused. The calls I would have made, in order, against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # relay - both of the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I would not have deleted either fixer on this evidence: the slot is WORKING, both crons are one owner
+through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.

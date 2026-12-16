@@ -344,10 +344,48 @@ def compute():
     txt = _txt_state()
     out = {"corpus": total, "stages": {}}
 
-    out["stages"]["measure-google"] = {
-        "done": g, "of": total, "age_h": round(_newest(GVERIFY), 1),
-        "state": "done" if total and g >= total else
-                 ("moving" if _newest(GVERIFY) < THRESHOLD["measure-google"] else "stopped")}
+    # A COLD POD CANNOT READ THE GOOGLE STORE, AND THIS ROW CALLED THAT "stopped". `g` is
+    # gverify._done(), which counts a row only when it carries the engine in the tree or its
+    # word/document.xml hash matches the .docx this build emits - and a pod with no out/ has no .docx,
+    # so byte-current rows read as unmeasured. Measured 16 Dec 17:06 IST on a fresh pod: this row said
+    # `stopped 8 of 244` over a store that held 244 verdicts, 235 of them scored, 13 clean, while
+    # gverify's own report printed `8 verified` and `NOT BUILT HERE: 236 of 244` over the same files.
+    # A watchdog that acts on that number pauses or deletes a cron that is working. So when the store
+    # holds verdicts this pod cannot compare, the row says it cannot be read here - a fact about the
+    # pod - instead of inventing a stop.
+    _unbuilt = 0
+    _store = 0
+    try:
+        import gverify as _gu
+        _fp = _gu._engine_now()
+        for _f in os.listdir(GVERIFY):
+            if not _f.endswith(".json"):
+                continue
+            _store += 1
+            try:
+                _d = json.load(open(os.path.join(GVERIFY, _f), encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(_d, dict) or _gu._same_engine(_d.get("engine"), _fp):
+                continue
+            if _d.get("docxml") and _gu._docxml_sha(_f[:-5]) is None:
+                _unbuilt += 1
+    except Exception:
+        _unbuilt = 0
+    _mg = {"done": g, "of": total, "age_h": round(_newest(GVERIFY), 1)}
+    if total and g >= total:
+        _mg["state"] = "done"
+    elif _unbuilt:
+        _mg["state"] = "unreadable"
+        _mg["unbuilt"] = _unbuilt
+        _mg["why"] = ("%d of %d verdict(s) carry a word/document.xml hash whose .docx is not on this "
+                      "pod, so they cannot be compared to the engine in the tree. That is a corpus "
+                      "that is not built here, not a stage that stopped - build it with "
+                      "corpus-convert.py --ensure and this row answers over all %d"
+                      % (_unbuilt, _store, total))
+    else:
+        _mg["state"] = ("moving" if _newest(GVERIFY) < THRESHOLD["measure-google"] else "stopped")
+    out["stages"]["measure-google"] = _mg
 
     # `of` WAS `g`, THE GOOGLE COUNT. Once the Google count became engine-aware (82 of 213) the matrix
     # line printed "done 213 of 82" - a fraction greater than one, which is the same class of nonsense

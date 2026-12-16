@@ -636,11 +636,24 @@ def watchdog():
     stages = need(h.get("stages") or {}, "health.py printed no stages")
     need(h.get("corpus"), "health.py reports a corpus of 0 - there is nothing to watch")
     stopped = [k for k, v in stages.items() if v.get("state") == "stopped"]
+    # A STAGE THIS POD CANNOT READ IS NOT A STOP, AND THE PULL-QUOTE MUST NOT SAY EITHER THING.
+    # health.py reads `measure-google` through gverify._done(), which needs the built .docx, so on a
+    # fresh pod the row reads `8 of 244` over a store holding 244 verdicts - and this generator's
+    # headline then told a watchdog a stage had stopped when nothing had. The row now says
+    # `unreadable` and names the build command; the report says the same, in the same place.
+    unreadable = [k for k, v in stages.items() if v.get("state") == "unreadable"]
     rows = progress_rows()
+    if stopped:
+        headline = "**%d stage(s) stopped: %s**" % (len(stopped), ", ".join(stopped))
+    elif unreadable:
+        headline = ("**%s cannot be read on this pod** - the corpus is not built here, so the store "
+                    "cannot be compared to the engine in the tree. That is not a stop."
+                    % ", ".join(unreadable))
+    else:
+        headline = "Nothing is stopped."
     L = ["# P2W Watchdog - Run Report", "",
          "**%s · %s IST**" % (d, t), "",
-         "> %s" % ("**%d stage(s) stopped: %s**" % (len(stopped), ", ".join(stopped)) if stopped
-                   else "Nothing is stopped."), "",
+         "> %s" % headline, "",
          "## Stages", ""]
     # THE STAGES TABLE WAS EMPTY ON EVERY CLEAN PASS. The row-building lines below used to sit inside
     # `if _stale:`, so the five rows were written only when today's progress row disagreed with the
@@ -708,7 +721,11 @@ def watchdog():
         L.append("")
     L += ["## What this pass did", "",
           "* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.",
-          "* %s" % ("**A stage is stopped** - see BLOCKERS.md." if stopped else "Nothing needed moving.")]
+          "* %s" % ("**A stage is stopped** - see BLOCKERS.md." if stopped else
+                     ("**%s** cannot be read on this pod - the corpus is not built here, so its "
+                      "store cannot be compared to the engine in the tree. Build it with "
+                      "corpus-convert.py --ensure, or read it on a pod that has one."
+                      % ", ".join(unreadable) if unreadable else "Nothing needed moving."))]
     # A PASS THAT REPAIRED AN INSTRUMENT DID SOMETHING, AND "Nothing needed moving" WOULD SAY IT DID NOT.
     # The txt row reads `superseded` when the table is newer than the engine and the two scripts that
     # can change a .txt score; that state only exists because a watchdog pass put it there, so the
