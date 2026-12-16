@@ -24733,3 +24733,4 @@
 {"t": 1797430516.5550973, "ist": "19:45:16", "ev": "beat", "d": "score-slice: slice 1 starting, 137 to go"}
 {"t": 1797430526.721223, "ist": "19:45:26", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (2 in this pass)"}
 {"t": 1797430535.4156055, "ist": "19:45:35", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (4 in this pass)"}
+{"t": 1797430543.8758466, "ist": "19:45:43", "ev": "beat", "d": "p2w.py: scoring 42_table_coloured_header_alt (6 in this pass)"}
