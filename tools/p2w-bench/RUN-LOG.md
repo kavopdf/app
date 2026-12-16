@@ -1,9 +1,3 @@
-| 12 Dec 19:36 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/1 moved) |
-| 12 Dec 17:56 | fixer | slot claimed - fixer running |
-| 12 Dec 21:27 | fixer | slot FORCED released - see INCIDENTS.md for why |
-| 12 Dec 22:53 | fixer | slot claimed - fixer running |
-| 12 Dec 23:17 | fixer | slot claimed - fixer running |
-| 13 Dec 01:16 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 01:16 | fixer | slot claimed - fixer running |
 | 13 Dec 02:19 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 02:19 | fixer | slot claimed - fixer running |
@@ -202,3 +196,5 @@
 | 16 Dec 08:22 | fixer | slot claimed - fixer running |
 | 16 Dec 08:47 | fixer | attempt 00_page_count -> reverted (0/9 moved) |
 | 16 Dec 08:03 | fixer | slot claimed - fixer running |
+| 16 Dec 09:21 | fixer | slot claimed - fixer running |
+| 16 Dec 09:29 | fixer | attempt 00_page_count -> reverted (0/9 moved) |

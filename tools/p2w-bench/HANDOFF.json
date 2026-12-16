@@ -375,10 +375,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "04:48",
-   "text": "agent deployed: page-count-arms-triage:A - separate the 52 page-count arms that were MEASURED from the ones only ARGUED, across both findings directories, and rank the 8 untried ones with line numbers verified in the tree: returned FINDINGS/16DEC-PAGE-COUNT-ARMS-TRIED-AND-UNTRIED-VS-THE-15-google-refusals.md /  - "
-  },
-  {
    "at": "04:58",
    "text": "agent deployed: per-page-audit-15:A - audit the 15 Google refusals page by page, model height vs LibreOffice ink vs source ink, and name where the model and the renderer disagree: 41 pages, 20 disagree by more than one line box, only ONE page of the 41 is actually over the paper in LO (401_trifold_brochure p1, over by 1 twip); returned FINDINGS/16DEC-PER-PAGE-AUDIT-OF-THE-15-GOOGLE-REFUSALS-41-PAGES-MEASURED-agent.md /  - "
   },
@@ -613,6 +609,10 @@
   {
    "at": "08:58",
    "text": "agent deployed: Audit of the line-box re-parameterisation /  - "
+  },
+  {
+   "at": "09:29",
+   "text": "attempt 78 on 00_page_count -> reverted (0/9 moved)"
   }
  ],
  "plan": "",
