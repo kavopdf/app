@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 07:15 → 07:55 IST · 39 min**
+**16 Dec 2026 · slot 08:03 → running IST · 39 min**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **3 disagreement(s)** - .txt age: measured 10.2 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (207 h ago) vs the gate is answering with a snapshot older than two days; subagents: 2 deployed vs no FINDINGS filename carries page-01, page-02 - the work may be on disk under a topic name, and the next run cannot find it by id; rename it with the id first |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **2 disagreement(s)** - .txt age: measured 11.0 h ago vs nothing re-measures it on a schedule; gate snapshot: taken 2026-12-07 17:06 (208 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -33,15 +33,20 @@
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:52 | **reverted** | 1/1 | the judged-overrun shave through shaveLastBodyGap, ceiling 500 tw, clears price-list-right-aligned-amounts 2 -> 1 in Google (release p2w-judgedsh-16dec-relay, real Drive render this session) and chang |
+| 08:40 | **reverted** | None/None | pitchinline=1 (pitch folded into w:line, before=0): Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_price-list-right-aligned-amounts). LO page count 1 -> 1. Not landed: the LO pixel cost of the |
+| 08:40 | **reverted** | None/None | pitchinline=1: Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_script-devanagari-heavy-08). LO page count 1 -> 1. Not landed for the same unmeasured LO pixel cost. |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Stage A. Google refused 9 of 244, LibreOffice refused 0 of 244, and 244 of 244 rows sit on the
 > engine in the tree, so `[page-count]` was the only legal row and I took it - on
@@ -57,18 +62,18 @@
 > It did not land for two measured reasons, and neither is "the construct is wrong".
 >
 > 1. NO CEILING SEPARATES THE REFUSAL FROM THE CLEAN DOCUMENTS. The arm's blast radius is 10 of 244 at
->    an open ceiling and 6 of 244 at 500 tw, and the per-document overruns off the engine's own
->    `-Dp2w.debugFlow=1` are: form16-part-b 148, 375_attendance_register 162, 42_table 246,
->    56_table_indented_from_margin 299, **price-list-right-aligned-amounts 428 (the refusal)**,
->    374_org_chart 443, 77_arabic_rtl_document 598, 405_sheet_music_lyrics 1515, 342_packing_list 2162,
->    62_two_col_newsletter_pull_quote 6180. The refusal's 428 sits between two documents Google already
->    renders at one page. A ceiling that admits it admits at least four clean documents' ink; one that
->    excludes 443 excludes 428 too and clears nothing.
+> an open ceiling and 6 of 244 at 500 tw, and the per-document overruns off the engine's own
+> `-Dp2w.debugFlow=1` are: form16-part-b 148, 375_attendance_register 162, 42_table 246,
+> 56_table_indented_from_margin 299, **price-list-right-aligned-amounts 428 (the refusal)**,
+> 374_org_chart 443, 77_arabic_rtl_document 598, 405_sheet_music_lyrics 1515, 342_packing_list 2162,
+> 62_two_col_newsletter_pull_quote 6180. The refusal's 428 sits between two documents Google already
+> renders at one page. A ceiling that admits it admits at least four clean documents' ink; one that
+> excludes 443 excludes 428 too and clears nothing.
 >
 > 2. IT REACHES ONE OF NINE. `300_prescription_rx`, `330_cad_drawing_sheet`, `eq-matrix-05`,
->    `itr-computation-with-slab-table`, `script-devanagari-heavy-08`, `041122-Account_Opening_Form`,
->    `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` print no JUDGEDSH
->    line at all - they never reach this branch, so no setting of it can touch them.
+> `itr-computation-with-slab-table`, `script-devanagari-heavy-08`, `041122-Account_Opening_Form`,
+> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` print no JUDGEDSH
+> line at all - they never reach this branch, so no setting of it can touch them.
 >
 > So landing it costs a 43-minute pixel pass - which reads `scored 0/243` on every pod, because the
 > results live under `/scratch/work/p2w/` and nothing carries them forward on a byte proof - plus six
@@ -82,9 +87,8 @@
 > with the second defect found beside it - `grestamp.py --prove` reports 8 phantom changes when one
 > side was converted by `variant-convert.py` (the four `hand-note-*` and four `scan-*` documents),
 > against 0 when both sides are `corpus-convert.py` output.
-
-### The run before this one said
-
+>
+>
 > Stage A: the only legal row is [page-count], and I took the six single-sheet Google refusals.
 >
 > Nothing moved because the construct that fixes two of them cannot be aimed at them from inside the
@@ -120,14 +124,14 @@
 > So the answer to "why did nothing move" is: the engine can now produce the bytes that clear two
 > refusals, and it cannot tell which pages need them. The three documents in (3) are the calibration set
 > for the number that would let it.
-
-Accounts share 23% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 23% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **10.2 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **11.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -136,21 +140,18 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `page-01` | pageA-07 | 07:53 | - | - |
-| `page-02` | pageB-04 | 07:54 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 07:15 → 07:55 · 39 min |
+| Slot window | 08:03 → running · 39 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 26 |
-| Longest silence | **36.9 min** — from 07:15:36, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **36 min of 39 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 42 |
+| Longest silence | **12.5 min** — from 08:27:12, after `corpus-slice: 1 of 1 converted` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **32 min of 37 = 87%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,8 +160,13 @@ Accounts share 23% of their significant words - a different account (the cut is 
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **36 min** | `#####################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| build - compiling the engine | **7 min** | `#####` |
+| measure or build - a conversion, screen or compile writes no beacon | **23 min** | `##############` |
+| other - not attributed to a tool | **4 min** | `###` |
+
+The unattributed row is 1 distinct beat(s) that matched no phase. They said:
+
+- `diagnosed 041122: engine pitch 240tw vs source 10.8pt; measuring arm`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -181,51 +187,56 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
   written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+## This slot, in the owner's terms
 
-## The stage, and the two refusal counts that decide it
+**Stage A.** Google refused **9** of 244, LibreOffice refused **0** of 244 — `[page-count]` was the
+only row taken. Clean side by side: **Google 13 of 244 pass every check offered; LibreOffice 68 of 243 pairs.**
+(Both copied from `gverify.py --report` / `--matrix`.) Pending 211.
 
-| | |
-|---|---:|
-| **Stage** | **A** - a refusal is not zero, so no other row may be taken |
-| **Google refused** (primary, `gverify.py --report`) | **9 of 244** |
-| **LibreOffice refused** (secondary) | **0 of 244** |
-| Rows on the engine in the tree | 244 of 244 |
+### The patch that landed: the gate was excusing 235 documents on a list from a different change
 
-Side by side, both renderers, same tree: **Google clean 13**, **LibreOffice clean 68** (the matrix
-compares 235 pairs; the corpus is 244). Google is the number that matters and it is quoted first.
+`regress.py --check` returned **PASS** on a build that changed **all 244** documents, saying
+`docx bytes : 234 of 243 .docx unchanged in this build`. Hashing every `.docx` against HEAD:
+**244 of 244 differ.** The cause is `benchmarks/DOCX-CHANGED.json` — committed by `88337c44c`
+(15 Dec, the in-cell wrap arm). Its stamp guard compares the file's `engine 7cef7b3b4a2da27c` with
+`engine_fingerprint("docx")`, which hashes the `.java` only, so a build that changes a **build flag**
+passes the guard and a list describing a different change excuses 235 documents from the table
+clauses. Fixed and pushed as `17a59bc17`: the list is trusted only when the working tree **modifies**
+it; anything else returns `None` and every table clause runs, as before the rule existed. The gate now
+prints `docx bytes : no usable changed-list (DOCX-CHANGED.json is committed and unmodified...)`.
 
-## Patch in hand, and what landed
+Any PASS in the last day carrying `docx bytes : ... unchanged in this build` was reached with 235
+documents excluded on that stale list, and is not evidence. This run does not rewrite those; it stops
+the next one.
 
-One patch in hand, **no engine change landed**. It is the judged-overrun shave with a ceiling
-(`-Dp2w.judgedShaveMax`), the arm the 16 Dec fixer's handoff named, and it is **proved inert by
-default**: HEAD and this engine, both converted by `corpus-convert.py`, are byte-identical on
-244 of 244.
+### Attempts, with the numbers
 
-It works and it is measured: blast radius **10 of 244** open, **6 of 244** at 500 tw, and
-**`price-list-right-aligned-amounts` 2 -> 1 in Google** through a real Drive render this session
-(release `p2w-judgedsh-16dec-relay`, suffix `jsh500`).
+| arm | measured | result |
+|---|---|---|
+| `-Dp2w.pitchinline=1`, 6 single-page refusals | Google pages (Drive) | **2 cleared**: `price-list-right-aligned-amounts` 2→1, `script-devanagari-heavy-08` 2→1; `300`, `330`, `eq-matrix-05`, `itr` stay 2. LO page count 1→1 on all six |
+| `-Dp2w.pitchinline=1`, 3 multi-page refusals | LO page count | `041122` 9→10, `Fillable_filled` 9→10 — would add two LO refusals |
+| `-Dp2w.keepauto=0` on `041122` | Google pages | **12 → 19. Refuted** |
+| engine budget model, `041122` | `-Dp2w.debugBudget=1` | page 3 written 6363 of 16836 while pages 1,2,4,5,6 carry 3871–7189 twips of Google excess; source page 5 has 125 lines on 78 baselines and the writer emits 91 paragraphs at `w:line="240" exact` = 1092 pt on an 842 pt sheet |
 
-It did not land because no ceiling separates that refusal from the documents Google already renders
-correctly - its overrun is 428 tw, between `56_table_indented_from_margin` at 299 and
-`374_org_chart` at 443, neither of them refused - and because it reaches **one of nine** refusals:
-the other eight never print a JUDGEDSH line at all. Landing it costs a 43-minute pixel pass that
-reads `scored 0/243` on every pod plus six real Google renders (four Drive round trips each), for one
-refusal and five clean documents' ink. Patch kept at
-`FINDINGS/JUDGED-OVERRUN-SHAVE-CEILING-16DEC-relay.patch`.
+`pitchinline` is **not landed**: it clears a refusal and leaves the LO page count alone, but its
+LibreOffice *pixel* cost is unmeasured (`score-slice.py`, ~43 min, not run this slot) and the ledger's
+standing number against it is 101 of 243 documents lost.
 
-## Rows closed and attempts
+### Rows
 
-| | |
-|---|---:|
-| Rows closed | **0** |
-| Attempts | **1** - `page-count:price-list-right-aligned-amounts`, attempt 9, `reverted`, `moved 1`, `google 1`, `completed 0` |
-| Sub-agents | **2**, both findings committed (`FINDING-MULTIPAGE-OVERFLOW-16DEC-agent.md`, `FINDING-HAIRLINE-DISCRIMINATOR-16DEC-agent.md`) |
+Attempts recorded with `skip.py --attempt` on `page-count:price-list-right-aligned-amounts` (10/5) and
+`page-count:script-devanagari-heavy-08` (8/5). Both were **SKIPPED while 9 refusals stood**, which
+contradicts HARD RULE 0, so both were reset to open before recording. **0 rows closed** — no refusal
+count moved in a committed build. 1 patch in hand, landed.
 
-## What remains
+### Remains
 
-Stage A: **9 Google page-count refusals, 0 LibreOffice refusals**, unchanged. The next run's first job
-is not another page-count arm - it is the **pixel carry-forward**, so a 6-document engine change costs
-six documents of scoring instead of 243. Every other leg of the gate carries forward on a byte proof;
-that one does not, and that is what holds Stage A at 9. Two instrument defects are in `BLOCKERS.md`:
-the missing carry-forward, and `grestamp.py --prove` reporting 8 phantom changes when one side was
-converted by `variant-convert.py`.
+Google 9 refused, LibreOffice 0, 13 clean of 244. Next run's cheapest specified question: build with
+`P2W_PROPS="-Dp2w.pitchinline=1"` (1.5 min), run `score-slice.py` to completion (~43 min), then
+`regress.py --check --only docx`. If the pixel leg holds, that flag clears 2 of 9 refusals for free.
+If not, the scoping left is per page: fold only where `written + extra + pinned` crosses
+`pageBudgetTw`.
+
+Run took about 1 h 15 m (08:03 → ~09:20 IST). The 38 min window above is the known run-window reset
+(`FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`): the merge took origin's
+`ROUND.json`, whose `fixer_started` is a later claim than this run's.
