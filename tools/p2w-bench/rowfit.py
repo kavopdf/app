@@ -88,7 +88,7 @@ def _advance(p):
     return b + max(ln, box), b
 
 
-def fit_bytes(xml, verbose=False):
+def fit_bytes(xml, verbose=False, pad_tw=0):
     """Apply the rule to a `word/document.xml` tree. Returns (rows fitted, twips given back)."""
     x = etree.fromstring(xml)
     rows = 0
@@ -109,7 +109,7 @@ def fit_bytes(xml, verbose=False):
             tc, adv = max(advs, key=lambda t: t[1])
             if adv <= declared:
                 continue
-            need = adv - declared
+            need = adv - (declared - pad_tw)
             ps = tc.findall(W + 'p')
             befores = [_advance(p)[1] for p in ps]
             total = sum(befores)
@@ -131,12 +131,12 @@ def fit_bytes(xml, verbose=False):
     return x, rows, given
 
 
-def fit(src, dst, verbose=False):
+def fit(src, dst, verbose=False, pad_tw=0):
     """Copy `src` to `dst` with the rule applied. Returns (rows fitted, twips given back)."""
     zin = zipfile.ZipFile(src)
     data = {n: zin.read(n) for n in zin.namelist()}
     zin.close()
-    x, rows, given = fit_bytes(data['word/document.xml'], verbose)
+    x, rows, given = fit_bytes(data['word/document.xml'], verbose, pad_tw)
     if rows:
         data['word/document.xml'] = etree.tostring(
             x, xml_declaration=True, encoding='UTF-8', standalone=True)
@@ -174,6 +174,9 @@ def main():
     ap.add_argument("--out", help="directory to write the fitted .docx into")
     ap.add_argument("--from-store", action="store_true",
                     help="fit every document the Google store records as refused")
+    ap.add_argument("--pad-tw", type=int, default=0,
+                    help="twips of reader cell padding the row lays beyond its content; the "
+                         "content is fitted to (declaration - pad). Measured 16 Dec: 28.")
     ap.add_argument("--census", action="store_true",
                     help="print which documents the rule would change, and by how much")
     a = ap.parse_args()
@@ -195,7 +198,8 @@ def main():
             continue
         if a.out:
             os.makedirs(a.out, exist_ok=True)
-            rows, given = fit(src, os.path.join(a.out, n + ".docx"), verbose=a.census)
+            rows, given = fit(src, os.path.join(a.out, n + ".docx"), verbose=a.census,
+                              pad_tw=a.pad_tw)
         else:
             zin = zipfile.ZipFile(src)
             _, rows, given = fit_bytes(zin.read('word/document.xml'))

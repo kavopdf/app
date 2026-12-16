@@ -104,3 +104,46 @@ gate does not cover. That is the piece of work this finding hands on, and it is 
 * A measurement of Google's per-row charge beyond the cell content (the ~1.4 pt/row residual): if
   it is a table cell margin (`w:tblCellMar`) the writer does not charge, that is a second, separate
   term and it is the one that would make the fit a true correction.
+
+## 7. The falsification this run ran on itself, and what it found
+
+The residual in §4 was measured as ~1.4 pt a row, so the obvious next hypothesis is: *Google
+charges the row's cell padding on top of its content, so declare the content 28 tw shorter.*
+`rowfit.py --pad-tw 28` builds that arm; it was uploaded under its own tag
+(`rowfitpad16dec-price-list-right-aligned-amounts`) and rendered through Drive this run.
+
+**It is byte-for-byte the same render.** Same page count (1), same first row (120.4), same pitch
+(17.0, 17.0, 17.0, 17.0), same last row (720.8). The hypothesis is refuted: the extra 28 tw does
+nothing.
+
+The reason is in the fitted row itself. After the fit, the row is
+
+    w:trHeight w:val="312" w:hRule="atLeast"
+    cell paragraph: w:before="156" w:line="156" w:lineRule="exact", w:sz 14 (7 pt)
+
+so the writer's own content is 156 + max(156, 1.18 x 7 x 20) = 321 tw = 16.05 pt against a 15.6 pt
+declaration, and the cell's `w:before` is already down to the point where a further 28 tw has
+nowhere to come from - the shave is capped at the `w:before` that exists. Google lays the row at
+**17.0 pt**, i.e. about 0.95 pt more than the content the writer charges and 1.4 pt more than the
+declaration.
+
+**That residual is not reachable by a `w:before` shave.** It is either the reader's own cell padding
+or its line box for the cell's face, and both are the same wall the `w:trHeight hRule` family hit on
+16 Dec: the writer cannot declare a height the reader lays, because the reader adds a term the
+writer does not write.
+
+So the row-fit is exactly what it measured as - one refusal cleared, no LibreOffice page moved, a
+quarter of the corpus rewritten for it - and **it cannot be extended into the correction it looked
+like.** The line of enquiry this closes is: *the remaining surplus on these tables is not spacing the
+writer controls.*
+
+## 8. What this run hands on, in priority order
+
+1. **The 8 remaining refusals need a mechanism that is not a `w:before` shave and not a row height.**
+   Both have now been measured to their wall on the same nine documents.
+2. `rowfit.py --from-store` is a working, measured repair for 1 of 9 at zero LibreOffice cost. It
+   becomes landable the day the pipeline has a post-conversion step the gate itself builds - until
+   then it is an arm, and calling it landed would be a claim the gate does not cover.
+3. The `+0.95 pt a row` residual is a *reader* term. Measuring it on a document with one row and one
+   line would settle whether it is cell padding or line box, and that number is the one any future
+   row-height arm needs before it is built.
