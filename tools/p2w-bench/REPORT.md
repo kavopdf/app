@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-17 01:20
+# Fixer report - 2026-12-17 01:59
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 01:20 → 01:47 IST · 26 min**
+**17 Dec 2026 · slot 01:59 → 02:59 IST · 1h 00m**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - kept change: 1 code commit(s) in this window, first: instrument: the even-shave census, and the page- vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (29 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -35,66 +35,24 @@
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
 | The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
+## What was tried
+
+| At | Outcome | Moved | What it measured |
+|--:|:--|--:|:--|
+| 02:17 | **reverted** | None/None | U1 even-shave scope swap (carriesRtlText -> !ctx.autoPage) at DocxWriter:2874: BUILT + 8 docs converted + document.xml hashed + LO pages counted. 4 docs changed bytes, 0 page counts moved on either le |
+| 02:58 | **lead** | 0/None | INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OW |
+| 02:58 | **lead** | 0/None | INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago' |
+
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
 ### The run before this one said
 
-> The slot I claimed was dead: the :50 run's beacon was 57 minutes old against a 45-minute window, so I
-> force-released nothing and claimed at 01:20. Phase is `fix`, STAGE A is the only legal row, and the
-> two numbers that decide it are **Google 7 refused, LibreOffice 0 refused** — 244 verified, and
-> every check offered passes on **13** of them in Google against **68** in LibreOffice. Google is
-> primary and it is the 13 that matters.
->
-> One attempt, on `[page-count]`, and it failed on the gate's own number. The measurement behind it is
-> the run's real product: **Google's line box is a property of the face, and the engine charges one
-> constant — 1.18 em — for every face in the corpus.** I measured eight faces through Drive on a probe
-> document (one-line paragraphs, `w:before=600 w:line=13 exact`, 11 pt, box = advance − 30 pt): Times
-> New Roman 1.150, Liberation Serif and Sans 1.200 (Google substitutes Arial), DejaVuSans 1.215
-> (Verdana), NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561.
-> Confirmed on a real corpus document, not just the probe: `script-devanagari-heavy-08` lays its lines
-> 47.16 pt apart on a 601 tw `w:before`, so the box Google laid is 1.556 em against the 1.18 the writer
-> charges. That is 4.1 pt a line the page's own sum never sees.
->
-> And that is the whole of that document's defect. It is 5.8 pt over its sheet: 20 pt of gap clears it,
-> measured — head renders 2 pages with the trailing practice sentence alone on page 2, and the same
-> document with 400 tw removed from `w:before` renders 1 page with its last ink at 834.5 of 842. The
-> writer's model reads the page 67 pt SHORT of the paper, so no arm fires and the page is emitted
-> exactly as written.
->
-> So I built the per-face charge (measured faces above the 1.18 default only, so it can only ever charge
-> more, and only where the charge was too small), converted all 244 documents, and diffed the bytes:
-> 3 of 244 moved — `76_devanagari_table`, `77_arabic_rtl_document`, `script-mixed-indian-07` — and no
-> refusal cleared. Then the LibreOffice leg, head against arm, on the same instrument that reproduces the
-> committed table to the digit: `77_arabic_rtl_document` 73.12 → 71.81 and `script-mixed-indian-07`
-> 6.39 → 2.80, but **`76_devanagari_table` 12.25 → 12.97, a document that was fine and is not one of the
-> seven**. The corrected charge makes the pinned-growth arm fire 766 tw earlier on it and shave 49 pt of
-> ink from a page that was already right.
->
-> One document worse is a refusal, so the change is reverted: tree back on `b7c0aa5cdc44e916`, corpus
-> re-converted, 0 of 244 `word/document.xml` differ from HEAD, `regress.py --check` PASS. What landed is
-> the measurement — the finding, the reverted patch, and attempt 94 on the row — because the next run
-> should not have to take eight Drive round trips to learn what a face lays.
->
-> Why the correction alone cannot land: four arms read `googleExtraTw` and three of them were tuned
-> against 1.18. The pinned-growth arm is the one that cost a document. The next attempt is one arm
-> re-based on the per-face charge, measured on the same three documents, which are the only three the
-> charge moves at all. The other open measurement is the Computer Modern faces (`CMR10`, `CMMI10`,
-> `CMEX10`, `CMSY10`) that carry `eq-matrix-05`'s last equation — that document is 191 pt of model slack
-> against 205 pt of spilled content, and I did not measure those faces, so its model error stays
-> unexplained rather than explained.
->
-> Two agents were deployed. The first mapped all seven refusals against the shave arms in
-> `DocxWriter.java`; its cheapest untested lever is a scope swap at the even-shave arm
-> (`carriesRtlText(pg)` → the rewrite's own predicate), which this run did not try. The second went at
-> the three multi-sheet forms and answered the question the 16 Dec audit left open: a PER-PAGE payment
-> does work on five of the seven overflowing segments of each account form, but **pages 5 and 6 of both
-> forms hold 13,195 tw of debt and exactly zero `w:before`** — 92 and 77 paragraphs of continuous text,
-> no table, no gap — so no shave of any size can reach them, and `Prakashan`'s page 9 is short 6,288 tw
-> because 6,197 tw of its in-cell gap sits inside one `hRule="exact"` row where it cannot shorten
-> anything. That is the shape of the remaining work: the cheap gaps are gone, and what is left on the
-> three forms is debt that lives in flowed text, not in white space.
+> It did not move a document, and it did not expect to: the one arm it could measure is refuted by
+> its own precondition. What it did move is the measurement - from 195 of 244 documents with 47
+> verdicts whose .docx was not on the pod, to 244 of 244 on the engine in the tree on both
+> renderers. Every number in the tables below is now the number the tool owns.
 
 ## The txt
 
@@ -118,12 +76,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:20 → 01:47 · 26 min |
+| Slot window | 01:59 → 02:59 · 1h 00m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
-| Longest silence | **18.2 min** — from 01:27:13, after `heartbeat from a run that does not hold fixer: classify stage: regener` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 26 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 80 |
+| Longest silence | **18.0 min** — from 02:29:06, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **26 min of 31 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -131,14 +89,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###########` |
-| other - not attributed to a tool | **3 min** | `###########` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `baseline released`
-- `heartbeat from a run that does not hold fixer: classify stage: regenerating the capability table`
-- `fixer released (forced)`
+| setup - claim, housekeeping, reading the gate | **7 min** | `#######` |
+| measure or build - a conversion, screen or compile writes no beacon | **15 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

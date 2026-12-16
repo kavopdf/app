@@ -698,3 +698,5 @@
 {"at": "2026-12-16 23:37", "attempt": 90, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-16 23:50", "attempt": 91, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-16 23:50", "attempt": 92, "class": "00_page_count", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-17 02:58", "attempt": 96, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}
+{"at": "2026-12-17 02:58", "attempt": 97, "class": "00_page_count", "outcome": "lead", "requeues": 0, "round": 1, "status": "PARKED"}

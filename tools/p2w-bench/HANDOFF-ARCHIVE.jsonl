@@ -1489,3 +1489,5 @@
 {"_list": "agents", "_entry": {"id": "page-01", "class": "pageA-07", "angle": "", "question": "", "expected": "", "deployed": "07:53", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:53"}}
 {"_list": "notes", "_entry": {"at": "04:40", "text": "attempt 7 on page-count:330_cad_drawing_sheet -> reverted"}}
 {"_list": "agents", "_entry": {"id": "page-02", "class": "pageB-04", "angle": "", "question": "", "expected": "", "deployed": "07:54", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:54"}}
+{"_list": "notes", "_entry": {"at": "04:42", "text": "agent deployed: page-count / A - where Google's own export gains the height on 300_prescription_rx and script-dev"}}
+{"_list": "notes", "_entry": {"at": "04:42", "text": "agent deployed: page-count / A - same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr"}}

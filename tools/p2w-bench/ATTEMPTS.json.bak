@@ -1,74 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 91,
+  "attempts": 96,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 16:18",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "page-count: a cell's box is the line box Google lays, so a table row is its own w:trHeight"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "FLOORED-LINE CHARGE, SCOPED TO THE BAND. A top-level paragraph with w:lineRule=exact and w:line below GOOGLE_LINE_EM*size is charged the deficit, but ONLY where the charge takes the page from outside ",
-    "total": null
-   },
-   {
-    "at": "2026-12-15 16:57",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "page-count: a cell's box is the line box Google lays, so a table row is its own w:trHeight"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "relay 15 Dec, row page-count:300_prescription_rx (Stage A; all 9 Google page-count rows are SKIPPED at 5/5, so this is a re-opened look at the class, not a new class). One-sheet auto line construct as",
-    "total": 3
-   },
-   {
-    "at": "2026-12-15 20:20",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "cell block: the inset guard asks the merged block's width, and a sub-2 pt cell paragraph is charged a hairline box"
-    },
-    "completed": 2,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "page-count row, STAGE A (Google 9 refused of 146 measured, LO 3 of 244). Two Account Opening Forms: the cell paragraph is given the room its merged block needs (guard :9537 and per-paragraph inset :9950 use the cellWrapLines 0.5em bound instead of the first line's extent) and a sub-2 pt cell paragraph is charged a 1-twip box. Built, both converted, both renderers measured. LibreOffice 10 -> 9 on BOTH. Google 12 -> 14 on BOTH, measured through gpage.py on the arm's own docx bytes (suffix cellblock, release p2w-fixer15dec-2020-cellblock, docx sha256 in the provenance file). Google is primary: refused and reverted. Patch kept at PATCHES/cellblock-inset-and-sub2pt-box-15DEC-relay.patch; finding FINDINGS/THE-CELL-BLOCK-ARM-CLEARS-BOTH-LO-REFUSALS-AND-COSTS-TWO-GOOGLE-15DEC-relay.md. Next: inset only with the sub-2 pt box left at HEAD's 1.2 em, measured on Google; if LO then holds at 10, stop merging multi-line blocks into one CellPara at read time.",
-    "total": 3
-   },
-   {
-    "at": "2026-12-15 21:10",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "the line box is a pair: descent(line above) + ascent(this line), measured per face"
-    },
-    "completed": 2,
-    "moved": 1,
-    "outcome": "reverted",
-    "reason": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Latin = 0.408 + 1.069) was charged 1.15 and the page drifted +1.70 pt a line, +4.25 pt on the two mixed lines. Probe: soffice + PyMuPDF at 11 pt, cross-checked against fontTools hhea. Built with a per-face ascent/descent table (NotoSans 1.069/0.293, NotoSansDevanagari 0.896/0.408), measureReaderLine() per flow line, and spacing() taking prevDesc+asc instead of AUTO_LINE_EM. MEASURED: LibreOffice 78_mixed_english_devanagari_line 2 -> 1 (source 1) CLEARED, 40_devanagari_shaping_font 1 -> 1, the two Account Opening Forms 10 -> 10. Google 78_mixed 1 -> 1 and 40_devanagari 1 -> 1, measured through gpage.py on the arm's own docx bytes (suffix pairline, release p2w-fixer15dec-pairline). The change only ever REMOVES from w:before (1.189-1.477 em against 1.15) and w:before is charged 1:1 by LibreOffice, Word and Google, so no reader can lay the page taller. NOT LANDED: regress.py --check refuses it as an unmeasured engine (the pixel table and both renderer stores are on cfc62ded2403cb34, the tree hashes 6569dfda4213662b) and there is no override. Landing it needs the 244-render pixel leg and the Google leg re-measured on the new engine - a measurement slot's work, not a fixer slot's. Patch: PATCHES/pair-line-box-15DEC-relay.patch. Finding: FINDINGS/THE-LINE-BOX-IS-A-PAIR-DESCENT-ABOVE-PLUS-ASCENT-HERE-15DEC-agent.md. THIS IS THE ARM TO LAND NEXT: build it, run the full measurement, then commit.",
-    "total": 3
-   },
-   {
-    "at": "2026-12-15 21:37",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
-    },
-    "completed": null,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24",
-    "total": 3
-   },
    {
     "at": "2026-12-15 21:37",
     "changed": {
@@ -252,14 +186,71 @@
     "outcome": "reverted",
     "reason": "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a s",
     "total": 1
+   },
+   {
+    "at": "2026-12-16 23:50",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "multi-sheet cell box, empty cell included: the same widening as the attempt before it, plus '!cell.isEmpty()' dropped from the predicate, so the box the writer declares 1 twip for an empty cell (DocxW",
+    "total": 1
+   },
+   {
+    "at": "2026-12-17 00:59",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the autoSlack shave reaches a rewritten page whose table growth went unpaid"
+    },
+    "completed": 2,
+    "moved": 3,
+    "outcome": "kept",
+    "reason": "unpaid-cell-growth arm: autoSlack shave now reaches a rewritten page whose FOOTERGAP paid nothing (cellGrowTw >= FOOTER_SHAVE_MIN_TW, gave 0). Google refused 9 -> 7 of 244; 300_prescription_rx 2->1 pa",
+    "total": 244
+   },
+   {
+    "at": "2026-12-16 20:07",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "googleLineExcessTw(size, face): a measured per-face Google line box (NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561; 1.18 default)"
+    },
+    "completed": 3,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "page-count row, STAGE A (Google 7 refused of 244, LO 0). The charge Google's line box is ONE constant 1.18 em for every face; measured this run through Drive on a per-face probe (11 pt, w:before=600 w:line=13 exact, box = advance - 30 pt): Times 1.150, Liberation Serif/Sans 1.200 (Arial), DejaVuSans 1.215 (Verdana), NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561 - confirmed on script-devanagari-heavy-08 (47.16 pt advance on 601 tw = 1.556 em). Built, 244 converted, 3 of 244 word/document.xml moved (76_devanagari_table, 77_arabic_rtl_document, script-mixed-indian-07). No refusal cleared: script-devanagari-heavy-08 lands at 16411 of 16836 (21 pt of slack) and still spills, and a measured 400 tw (20 pt) shave of w:before takes it to 1 page with last ink at 834.5 of 842. LibreOffice leg, head vs arm: 76_devanagari_table 12.25 -> 12.97 WORSE, 77_arabic_rtl_document 73.12 -> 71.81, script-mixed-indian-07 6.39 -> 2.80. One document worse is a refusal: reverted, tree back to b7c0aa5cdc44e916, 0 of 244 document.xml differ from HEAD. The cost is the pinned-growth arm (DocxWriter.java:2476) firing 766 tw earlier on 76. Next: re-base ONE arm on the per-face charge and measure the same three documents, or measure the CM faces (CMR10/CMMI10/CMEX10/CMSY10) that carry eq-matrix-05's 151 pt model error. Patch at PATCHES/17DEC-per-face-google-line-box-REVERTED.patch; finding FINDINGS/THE-GOOGLE-LINE-BOX-IS-PER-FACE-AND-EVERY-ARM-IS-CALIBRATED-TO-ONE-CONSTANT-17DEC-relay.md.",
+    "total": 1
+   },
+   {
+    "at": "2026-12-17 02:17",
+    "outcome": "reverted",
+    "reason": "U1 even-shave scope swap (carriesRtlText -> !ctx.autoPage) at DocxWriter:2874: BUILT + 8 docs converted + document.xml hashed + LO pages counted. 4 docs changed bytes, 0 page counts moved on either le"
+   },
+   {
+    "at": "2026-12-17 02:58",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "instrument: the even-shave census, and the page-count arm it refutes"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OW",
+    "total": null
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
-  "last_attempt": "2026-12-15 21:10",
-  "last_engine": "ac625193c+63d13fc6f8",
-  "last_moved": 0,
+  "last_attempt": "2026-12-16T20:47Z",
+  "last_engine": "9f68aa189",
+  "last_moved": 3,
   "last_moved_from": "google",
-  "last_total": 1,
+  "last_total": 244,
   "outcomes": [
    "kept",
    "error",
@@ -338,12 +329,15 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "reverted",
+   "kept",
+   "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a single-line cell the way a rewritten page already does. Built (engine 15efaf5442d417e6), 244 converted, 2 of 244 word/document.xml changed: Prakashan_Print_Fidelity_Handbook (refused, 10 src -> 12) and 324_loan_amortisation_schedule (not refused). 041122 and Fillable did NOT change, so the arm's other conditions (googleBoxTw <= rowLineTw, cellBeforeTw + googleBoxTw > rowHeightTw) never hold on their cells and this construct cannot reach them. Measured through Google Docs (release p2w-mscell16dec-relay, suffix ms16r): Prakashan 12 -> 12, not cleared; 324_loan_amortisation_schedule 7, unchanged from its source, so no regression. 0 of 1 cleared. Reverted.",
+  "reason": "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OWNERSHIP 4.1 makes mandatory while 7 Google refusals stood (row at 94 attempts, SKIPPED). The mandatory branch below already refused to park a page-count row; the entry guard ran first and made it unreachable. After: attempt 95 recorded, exit 0, held open.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -421,14 +415,18 @@
    "THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the whole corpus: 210 of 244 word/document.xml changed, the 3 multi-sheet form documents byte-identical as the scope intends. Measured the GOOGLE page count for ALL 244 through the release-asset path (release p2w-adv16dec-fixer, gpage.py, 244 assets, cross-checked against gpage-local.py on three documents). It CLEARS 4 - 300_prescription_rx 2->1, eq-matrix-05 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - and BREAKS 4 that are page-count-clean at HEAD: 07_stamp_over_table 1->2, 360_restaurant_menu 1->2, 40_devanagari_shaping_font 1->2, newsletter-3col-header-footer 1->2. All four are in the changed set and all four were re-measured on a second independent Drive name (suffix b2) with the same answer. Google refused 9 -> 9. 330_cad_drawing_sheet and itr-computation-with-slab-table unchanged at 2, their second sheet's last ink at 75.1pt and 74.1pt. WHY: under lineRule=auto Google ignores w:line and advances by its own r*size, so the fixed 240 twips taken out of w:before cancels only near 10.4pt text and drifts LOOSER at every other size - the arm is not one-directional and the one-sheet scope cannot rescue it. Engine reverted to HEAD; corpus rebuilt at HEAD (0 of 244 differ from the pre-arm snapshot); regress.py --check PASS on the full corpus.",
    "THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md): the surplus on 330_cad_drawing_sheet is a 76.7 pt title-block band and on itr-computation-with-slab-table a 35.5 pt two-row band, both under the 1500 tw (75 pt) FOOTER_SHAVE_MIN_TW floor except 330 at 1534 tw. If the flow were merely short of budget, ADDING budget should let the band fit, so built -Dp2w.fitreserve=-1600 (the reserve is SUBTRACTED from pageBudgetTw, so a negative one adds 80 pt of budget) on both documents, ConvertOne per document, output compared by sha256(word/document.xml) against the HEAD build: BYTE-IDENTICAL on both - 330 5d4c76ee7069, itr 6f9988f6e860, same as HEAD. A property that does not change a byte cannot move a page count, so the attempt fails at the build step and no Google render was spent on it. This is a different value and a different DIRECTION from the 15 Dec fitreserve=300 measurement (which found 4 of 13 documents change and none clear) and it closes 'the reserve is the lever' for these two. Corpus restored to HEAD afterwards.",
    "paraMarkOnePt: every w:pPr carrying w:line=\"1\" w:lineRule=\"exact\" with no pPr/rPr gets <w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr>, so a collapsed paragraph declares a 1pt paragraph mark instead of inheriting the document default. Built (engine 921a8c9819f06ce9), 53 of 244 word/document.xml changed, corpus reconverted. Measured through Google Docs via gpage.py on all nine refusals (release p2w-parmark16dec-relay, suffix pm16r, assets published so each count is attributable to bytes): 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2, 300_prescription 2, 330_cad 2, price-list 2, script-dev 2 - identical to HEAD on all nine, 0 of 9 cleared. Google already collapses an empty paragraph and does not charge it the paragraph mark size; the 531.86pt surplus on eq-matrix-05 is not its 38 empty paragraphs. Closes the collapsed-paragraph-mark-size family. Reverted; engine back to 19282927258e6ed6, corpus reconverted and cache verified byte-identical.",
-   "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a single-line cell the way a rewritten page already does. Built (engine 15efaf5442d417e6), 244 converted, 2 of 244 word/document.xml changed: Prakashan_Print_Fidelity_Handbook (refused, 10 src -> 12) and 324_loan_amortisation_schedule (not refused). 041122 and Fillable did NOT change, so the arm's other conditions (googleBoxTw <= rowLineTw, cellBeforeTw + googleBoxTw > rowHeightTw) never hold on their cells and this construct cannot reach them. Measured through Google Docs (release p2w-mscell16dec-relay, suffix ms16r): Prakashan 12 -> 12, not cleared; 324_loan_amortisation_schedule 7, unchanged from its source, so no regression. 0 of 1 cleared. Reverted."
+   "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a single-line cell the way a rewritten page already does. Built (engine 15efaf5442d417e6), 244 converted, 2 of 244 word/document.xml changed: Prakashan_Print_Fidelity_Handbook (refused, 10 src -> 12) and 324_loan_amortisation_schedule (not refused). 041122 and Fillable did NOT change, so the arm's other conditions (googleBoxTw <= rowLineTw, cellBeforeTw + googleBoxTw > rowHeightTw) never hold on their cells and this construct cannot reach them. Measured through Google Docs (release p2w-mscell16dec-relay, suffix ms16r): Prakashan 12 -> 12, not cleared; 324_loan_amortisation_schedule 7, unchanged from its source, so no regression. 0 of 1 cleared. Reverted.",
+   "multi-sheet cell box, empty cell included: the same widening as the attempt before it, plus '!cell.isEmpty()' dropped from the predicate, so the box the writer declares 1 twip for an empty cell (DocxWriter.java:9997-9999) also takes Google's 1.18 em declaration. Built (engine 8305a2a4677a68df), 244 converted, and the corpus is BYTE-IDENTICAL to the previous attempt: the same 2 of 244 word/document.xml changed (Prakashan, 324_loan_amortisation_schedule), 041122 and Fillable still unchanged. So on this corpus the empty-cell term is inert - the arm's bounding conditions, not its empty-cell exclusion, are what stop it reaching the two 9-sheet forms. No Google measurement was taken because the bytes are the same bytes already measured at Prakashan 12. Reverted.",
+   "unpaid-cell-growth arm: autoSlack shave now reaches a rewritten page whose FOOTERGAP paid nothing (cellGrowTw >= FOOTER_SHAVE_MIN_TW, gave 0). Google refused 9 -> 7 of 244; 300_prescription_rx 2->1 page, GOOGLE 45/47; price-list-right-aligned-amounts refused -> 39/42; 330_cad_drawing_sheet still refused (extra sheet holds 1 drawing + 1 image). 3 of 244 docx moved. regress.py --check PASS, txt gate PASS. commit 72b76d950",
+   "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OWNERSHIP 4.1 makes mandatory while 7 Google refusals stood (row at 94 attempts, SKIPPED). The mandatory branch below already refused to park a page-count row; the entry guard ran first and made it unreachable. After: attempt 95 recorded, exit 0, held open."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
   "skipped_at": "15 Dec 12:01",
-  "state": "skipped",
+  "state": "open",
   "status": "PARKED",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "unskipped_at": "2026-12-16T20:47Z",
+  "why": "skip lifted 2026-12-16T20:47Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "01_stamp_rotated_15deg_upright": {
   "attempts": 2,

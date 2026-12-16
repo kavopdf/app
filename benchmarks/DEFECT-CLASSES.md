@@ -12,11 +12,11 @@ outlier pixel dominates it.
 
 | signature | problem | open | fixed |
 |---|---|---|---|
-| content-loss | content-missing-partly-replaced | 19 | 2 |
+| content-loss | content-missing-partly-replaced | 20 | 2 |
 | content-loss | content-missing-nothing-in-its-place | 5 | 0 |
 | mixed | content-partly-lost-and-displaced | 12 | 2 |
 | mixed | content-partly-lost | 1 | 0 |
-| displacement | content-present-wholly-displaced | 42 | 20 |
+| displacement | content-present-wholly-displaced | 41 | 20 |
 | displacement | content-present-partly-displaced | 16 | 16 |
 | clean | single-element-far-out | 2 | 0 |
 | clean | none | 0 | 106 |
@@ -119,7 +119,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 82 | `academic-paper-ieee-2col-abstract` | content-partly-lost-and-displaced | 47.63 | 71.04 | 2 | OPEN | - |
 | 83 | `311_fir_police_form` | content-present-partly-displaced | 0.00 | 2.40 | 1 | FIXED | no defect |
 | 84 | `table-of-contents-dot-leaders` | content-partly-lost-and-displaced | 63.93 | 80.64 | 1 | OPEN | - |
-| 85 | `330_cad_drawing_sheet` | content-present-wholly-displaced | 7.08 | 14.88 | 1 | OPEN | - |
+| 85 | `330_cad_drawing_sheet` | content-missing-partly-replaced | 10.83 | 13.92 | 1 | OPEN | - |
 | 86 | `10_stamp_as_image` | content-present-wholly-displaced | 15.76 | 4.80 | 1 | OPEN | - |
 | 87 | `56_table_indented_from_margin` | content-present-wholly-displaced | 12.08 | 6.72 | 1 | OPEN | - |
 | 88 | `02_stamp_rotated_15deg_upleft` | content-present-partly-displaced | 0.17 | 2.88 | 1 | FIXED | no defect |
