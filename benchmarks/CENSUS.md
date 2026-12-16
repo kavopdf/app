@@ -7,15 +7,15 @@ is unambiguous. `none-identified` means the counts do not point at one cause,
 and that is a real answer - a wrong mechanism sends the fixer after a patch
 that cannot work.
 
-**159 defective documents censused.**
+**157 defective documents censused.**
 
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
-| rules-not-tables | 10 | 201.0% | boq-horizontal-rules-only 49.7%@5 p1 |
-| text-missing | 19 | 167.5% | academic-paper-ieee-2col-abstract 46.4%@5 p2 |
+| rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
+| text-missing | 19 | 168.7% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 128 | 2910.1% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 126 | 2905.2% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -27,13 +27,13 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|
 | Account_Opening_Form_Fillable_fill | 99.02 | 0.1 | -7.3 | 0.0 | 62.0% |
 | 041122-Account_Opening_Form | 99.02 | 0.1 | -7.3 | 0.0 | 62.0% |
-| itr-computation-with-slab-table | 80.12 | 0.0 | -23.5 | 10.0 | 1.0% |
+| itr-computation-with-slab-table | 80.12 | 0.0 | -23.5 | 9.0 | 1.0% |
 | 77_arabic_rtl_document | 73.12 | 0.5 | 32.2 | 20.0 | 1.0% |
 | legal-indian-court-03 | 71.5 | 0.0 | -29.8 | 13.0 | 3.0% |
-| script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
+| script-tamil-01 | 71.03 | 0.5 | 79.2 | 4.0 | 11.0% |
 | eq-mixed-06 | 70.67 | -1.9 | 9.6 | 4.0 | 15.0% |
 | product-catalogue-code-left-price- | 70.44 | 0.0 | -8.2 | 7.0 | 20.0% |
-| Prakashan_Print_Fidelity_Handbook | 68.53 | 51.4 | -57.8 | 0.0 | 19.0% |
+| Prakashan_Print_Fidelity_Handbook | 68.53 | 51.5 | -57.8 | 0.0 | 19.0% |
 | 78_mixed_english_devanagari_line | 67.24 | 0.0 | 79.2 | 4.0 | 17.0% |
 | 312_affidavit_stamp_paper | 64.13 | 0.0 | 19.7 | 25.0 | 1.0% |
 | legal-pleading-us-02 | 64.03 | 0.0 | 0.0 | 0.0 | 10.0% |
@@ -51,7 +51,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | checkbox-mixed-07 | 50.91 | 0.0 | 33.6 | 3.0 | 5.0% |
 | boq-horizontal-rules-only | 49.69 | 0.0 | 0.0 | 0.0 | 6.0% |
 | bank-statement-horizontal-rules-on | 47.74 | 0.0 | 0.0 | 0.0 | 0.0% |
-| academic-paper-ieee-2col-abstract | 46.37 | 0.0 | -3.0 | 2.0 | 4.0% |
+| academic-paper-ieee-2col-abstract | 47.63 | 0.0 | -3.0 | 2.0 | 4.0% |
 | journal-2col-with-footnotes | 45.94 | 0.0 | -10.1 | 11.0 | 8.0% |
 | legal-pleading-us-01 | 44.1 | 0.0 | 22.4 | 35.0 | 7.0% |
 | delivery-challan | 43.86 | 0.0 | -3.8 | 0.0 | 0.0% |
@@ -70,10 +70,10 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | boq-horizontal-rules-only | 49.69 | 1 | 0 | 0 | 2289 | 2326 | 33 | 0 |
 | bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
 | checkbox-ticked-06 | 34.88 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
+| 394_map_with_legend | 25.06 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
 | admission-form-labels-left-boxes-r | 20.96 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 391_survey_questionnaire_grid | 17.98 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 | 382_architecture_diagram | 9.88 | 1 | 0 | 0 | 382 | 365 | 34 | 0 |
-| 394_map_with_legend | 9.16 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
 | 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 807 | 24 | 0 |
 | 405_sheet_music_lyrics | 1.93 | 1 | 0 | 0 | 371 | 382 | 144 | 0 |
 | 21_form_labels_x60_values_x300_txt | 1.49 | 1 | 0 | 0 | 1219 | 1117 | 21 | 0 |
@@ -82,7 +82,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
-| academic-paper-ieee-2col-abstract | 46.37 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
+| academic-paper-ieee-2col-abstract | 47.63 | 2 | 0 | 0 | 6480 | 3410 | 14 | 24 |
 | eq-matrix-05 | 23.67 | 1 | 0 | 0 | 629 | 369 | 1 | 95 |
 | 03_stamp_vertical_90deg | 22.64 | 1 | 0 | 0 | 1611 | 1364 | 23 | 108 |
 | 332_bom_on_drawing | 10.67 | 1 | 0 | 0 | 650 | 545 | 58 | 42 |
@@ -108,7 +108,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | 600_reviewed_invoice_with_annotati | 8.22 | 1 | 0 | 0 | 776 | 722 | 23 | 50 |
 
-## none-identified (128 documents)
+## none-identified (126 documents)
 
 | document | share@5 | worst page | src img | docx img | src chars | docx chars | src draws | docx cells |
 |---|---|---|---|---|---|---|---|---|
@@ -137,4 +137,4 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | checkbox-mixed-07 | 50.91 | 1 | 0 | 0 | 755 | 742 | 18 | 0 |
 | journal-2col-with-footnotes | 45.94 | 1 | 0 | 0 | 4346 | 4311 | 2 | 0 |
 | legal-pleading-us-01 | 44.1 | 1 | 0 | 0 | 3303 | 3281 | 8 | 4 |
-| ... 103 more | | | | | | | | |
+| ... 101 more | | | | | | | | |

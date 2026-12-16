@@ -23,6 +23,31 @@ case "$(git log -1 --format=%s 2>/dev/null)" in
   "Revert "*|"Merge "*) exit 0 ;;
 esac
 
+# A BEACON OR A CLAIM CARRIES STATE, NOT A DOCUMENT - AND THIS GATE UNDID EVERY ONE OF THEM.
+#
+# regress.py --check refuses whenever the ENGINE in the tree has moved, which is right for a commit
+# that lands engine code and wrong for a commit that lands `ROUND.json` and a beat. But the fixer's
+# own heartbeat commits exactly that, so the moment a run starts measuring an engine change - which
+# is the 43-minute window it must survive - every beat it writes is undone by this hook, the beacon
+# push then has nothing new to send, and the claim stops moving on origin. The next slot reads a
+# claim that has not beaten for 45 minutes, reaps a live run, and two runs work one tree. That is
+# the shape the ledger calls "43 percent of claims die without releasing", measured on this hook.
+#
+# So the gate is skipped ONLY when both are true, and the second test is the one that matters:
+#   1. the commit says what it is (subject begins "beacon:" or "claim:"), and
+#   2. EVERY path it changed is under tools/p2w-bench/ - state, tables, ledgers, findings - so it
+#      cannot carry an engine, a writer, a benchmark input or a document.
+# A commit with one file outside that directory is judged exactly as it was before.
+case "$(git log -1 --format=%s 2>/dev/null)" in
+  "beacon:"*|"claim:"*)
+    _outside="$(git diff-tree --no-commit-id --name-only -r HEAD | grep -v '^tools/p2w-bench/' | head -1)"
+    if [ -z "$_outside" ]; then
+      echo "POST-COMMIT GATE: state-only commit (beacon/claim) - nothing to measure" >&2
+      exit 0
+    fi
+    ;;
+esac
+
 OUT="$(python3 tools/p2w-bench/regress.py --check 2>&1)"
 RC=$?
 if [ $RC -eq 0 ]; then exit 0; fi
