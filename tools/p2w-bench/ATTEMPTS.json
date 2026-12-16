@@ -1,22 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 82,
+  "attempts": 83,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 09:45",
-    "changed": {
-     "files": [
-      "FINDINGS/15DEC-GOOGLES-OWN-INK-MEASURED-ALL-13-REFUSALS-15DEC-relay.md"
-     ],
-     "last_engine_commit": "no engine change - the measurement is the attempt"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "measured",
-    "reason": "ATTEMPT 3 of 3 - the store's page counts re-measured. benchmarks/gverify holds 12 / 12 / 13 for 041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled and Prakashan_Print_Fidelity_Handbook, all stamped engine 877bcc93804498a0 by restamp. Rendered twice today through gpage.py under two suffixes with a provenance hash per document: 14 / 14 / 19 both times. Eight of the 13 refusals compare byte-identical by content hash to the corpus cache, so the build is the tree's. The store's three numbers are the known-bad staging-folder measurement, not a second opinion; the refusal COUNT is unaffected (all three are refused either way). Settles the '12/12/13 vs 14/14/19 - UNVERIFIED' contradiction in 16DEC-PAGE-COUNT-ARMS in favour of 14/14/19.",
-    "total": null
-   },
    {
     "at": "2026-12-15 10:37",
     "changed": {
@@ -250,6 +236,18 @@
     "outcome": "reverted",
     "reason": "THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300",
     "total": 244
+   },
+   {
+    "at": "2026-12-16 18:56",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "lead",
+    "reason": "THE MERGE'S BLAST RADIUS, MEASURED, SO THE NEXT RUN DOES NOT BUILD IT BLIND. With three paragraph-level constructs now refuted on both renderers (exact hairline = a full line in Google; auto with a sm",
+    "total": 244
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -329,12 +327,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "reverted"
+   "reverted",
+   "lead"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300_prescription_rx: the Rx heading (sz 52, w:line=477 auto = 1.99 lines at 26 pt) is laid 59.5 pt tall instead of 23.85, which pushes the medicines table 36.5 pt down; the correction writes 191 and the table returns to 181.7 against the source's 181.5, page last ink 836.9 -> 800.6 against the source's 800.9. MEASURED Google on 300: still 2 pages, but page 1 ends at 837.9 of 842 and page 2 falls from 2 footer lines to 1 - 24 pt from one sheet. FULL CORPUS pixel leg (tools/p2w-bench/pixab.py, renders keyed on docx sha256): 25 of 244 change, 9 better, 2 worse (eq-mixed-06 70.67->70.86, eq-display-02 59.82->59.99), 14 unchanged, every document on its source page count; 312_affidavit_stamp_paper 64.13->1.99, 390_wide_data_appendix 4.84->0.04, 300_prescription_rx 4.76->0.39. NOT LANDED: clears no refusal, and a flip changes the engine fingerprint so 244 documents would owe a Google re-measurement (OWNERSHIP 4b). Patch committed at FINDINGS/16DEC-FLOORUNIT-BEHIND-A-PROPERTY-NOT-LANDED-fixer.patch, default off, tree default build byte-identical.",
+  "reason": "THE MERGE'S BLAST RADIUS, MEASURED, SO THE NEXT RUN DOES NOT BUILD IT BLIND. With three paragraph-level constructs now refuted on both renderers (exact hairline = a full line in Google; auto with a small line = a clamped half line in LibreOffice; negative w:before = a page break in LibreOffice), the only arm left for a same-baseline fragment is the MERGE - the fragment's runs appended to the paragraph above with a tab stop at its own left indent. This attempt is the measurement that prices it, over all 244 built word/document.xml: top-level paragraphs with lineRule=exact and 0 < w:line <= 13. RESULT: 133 of 244 documents carry at least one, 2111 such paragraphs in total, and 1202 of them are merge candidates (they carry text, have a preceding text paragraph, and sit at a left indent above zero). 416_many_tiny_pages alone contributes 1199 fragments and 600 candidates and is the exempt document; without it, 912 fragments and 602 candidates over 132 documents. eq-matrix-05 carries 23 top-level floored fragments, not 38 - the other 15 are inside its two tables. SO THE MERGE IS NOT A SIX-DOCUMENT ARM: it touches more than half the corpus, and the next run must scope it to the page the engine already rewrites (ctx.autoPage / the page whose Google excess is over the paper) before it converts anything. Spec: FINDINGS/16DEC-SAME-BASELINE-FRAGMENT-MERGE-SPEC-agent.md.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -405,7 +404,8 @@
    "THE CROSSING-GAP CLAMP, SCOPED AND PRICED (16 Dec fixer). Arm: in the rewrite pass, clamp the page's LAST top-level w:before by the page's own Google debt (written+extra-budget), top-level only, single-column pages only, and take the clamp ONLY when it pays the debt whole. Built, 244 converted, sha256(word/document.xml) diffed against the HEAD build. MEASURED: it fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803) and 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt - so a last-gap clamp cannot pay a page debt. Under the full-payment rule it changes 17 of 244 documents and clears 0 of 9 Google refusals. LibreOffice page counts measured on all 17 (soffice + PyMuPDF): 17 of 17 unchanged, 0 new refusals - so the bytes change and no page moves. Second arm on the same build: aim the auto rewrite one line inside the sheet (googleLineExcessTw(9.5)=211 tw off ctx.budgetTw at the rewrite). MEASURED REFUTED: 300_prescription_rx prints AUTOPAGE auto=16664 with and without the reserve, identical, because pageBody() in the auto construct does not read ctx.budgetTw to shorten lines - the rewrite's height is its own geometry, so no target can move it. 21 of 244 documents changed, 0 of 9 refusals cleared. Both reverted; 0 of 244 document.xml differ from HEAD.",
    "CROSSING-GAP CLAMP scoped+priced, and the one-line reserve on the auto rewrite. MEASURED: clamp fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803), 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt, so a last-gap clamp cannot pay a page debt. Full-payment rule: 17 of 244 document.xml change, 0 of 9 Google refusals cleared, LO page counts on all 17 unchanged (0 new refusals). One-line reserve on the auto rewrite: 300_prescription_rx prints AUTOPAGE auto=16664 with and without it, identical, because pageBody() in the auto construct does not read ctx.budgetTw - the rewrite's height is its own geometry. 21 of 244 changed, 0 refusals cleared. Both reverted, 0 of 244 differ from HEAD.",
    "NEGATIVE w:before (behind -Dp2w.autoNeg=1): a floored fragment written as w:line=240 auto with w:before=drawn-240 gives LibreOffice pitch=before+line=drawn and Google pitch=before+1.18em=drawn, so both readers should charge the 0.65 pt the page drew and no ink moves in either. BUILT and measured: LibreOffice renders 300_prescription_rx as 30 pages (65 rows), the minimal form (only the 38 line<=13 paragraphs) as 32 pages - LibreOffice does not implement a negative w:before in a .docx and turns each one into a page break, 108 values and 108 breaks. REFUTED on the secondary renderer. Reverted; 0 of 244 differ from HEAD.",
-   "THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300_prescription_rx: the Rx heading (sz 52, w:line=477 auto = 1.99 lines at 26 pt) is laid 59.5 pt tall instead of 23.85, which pushes the medicines table 36.5 pt down; the correction writes 191 and the table returns to 181.7 against the source's 181.5, page last ink 836.9 -> 800.6 against the source's 800.9. MEASURED Google on 300: still 2 pages, but page 1 ends at 837.9 of 842 and page 2 falls from 2 footer lines to 1 - 24 pt from one sheet. FULL CORPUS pixel leg (tools/p2w-bench/pixab.py, renders keyed on docx sha256): 25 of 244 change, 9 better, 2 worse (eq-mixed-06 70.67->70.86, eq-display-02 59.82->59.99), 14 unchanged, every document on its source page count; 312_affidavit_stamp_paper 64.13->1.99, 390_wide_data_appendix 4.84->0.04, 300_prescription_rx 4.76->0.39. NOT LANDED: clears no refusal, and a flip changes the engine fingerprint so 244 documents would owe a Google re-measurement (OWNERSHIP 4b). Patch committed at FINDINGS/16DEC-FLOORUNIT-BEHIND-A-PROPERTY-NOT-LANDED-fixer.patch, default off, tree default build byte-identical."
+   "THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300_prescription_rx: the Rx heading (sz 52, w:line=477 auto = 1.99 lines at 26 pt) is laid 59.5 pt tall instead of 23.85, which pushes the medicines table 36.5 pt down; the correction writes 191 and the table returns to 181.7 against the source's 181.5, page last ink 836.9 -> 800.6 against the source's 800.9. MEASURED Google on 300: still 2 pages, but page 1 ends at 837.9 of 842 and page 2 falls from 2 footer lines to 1 - 24 pt from one sheet. FULL CORPUS pixel leg (tools/p2w-bench/pixab.py, renders keyed on docx sha256): 25 of 244 change, 9 better, 2 worse (eq-mixed-06 70.67->70.86, eq-display-02 59.82->59.99), 14 unchanged, every document on its source page count; 312_affidavit_stamp_paper 64.13->1.99, 390_wide_data_appendix 4.84->0.04, 300_prescription_rx 4.76->0.39. NOT LANDED: clears no refusal, and a flip changes the engine fingerprint so 244 documents would owe a Google re-measurement (OWNERSHIP 4b). Patch committed at FINDINGS/16DEC-FLOORUNIT-BEHIND-A-PROPERTY-NOT-LANDED-fixer.patch, default off, tree default build byte-identical.",
+   "THE MERGE'S BLAST RADIUS, MEASURED, SO THE NEXT RUN DOES NOT BUILD IT BLIND. With three paragraph-level constructs now refuted on both renderers (exact hairline = a full line in Google; auto with a small line = a clamped half line in LibreOffice; negative w:before = a page break in LibreOffice), the only arm left for a same-baseline fragment is the MERGE - the fragment's runs appended to the paragraph above with a tab stop at its own left indent. This attempt is the measurement that prices it, over all 244 built word/document.xml: top-level paragraphs with lineRule=exact and 0 < w:line <= 13. RESULT: 133 of 244 documents carry at least one, 2111 such paragraphs in total, and 1202 of them are merge candidates (they carry text, have a preceding text paragraph, and sit at a left indent above zero). 416_many_tiny_pages alone contributes 1199 fragments and 600 candidates and is the exempt document; without it, 912 fragments and 602 candidates over 132 documents. eq-matrix-05 carries 23 top-level floored fragments, not 38 - the other 15 are inside its two tables. SO THE MERGE IS NOT A SIX-DOCUMENT ARM: it touches more than half the corpus, and the next run must scope it to the page the engine already rewrites (ctx.autoPage / the page whose Google excess is over the paper) before it converts anything. Spec: FINDINGS/16DEC-SAME-BASELINE-FRAGMENT-MERGE-SPEC-agent.md."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
