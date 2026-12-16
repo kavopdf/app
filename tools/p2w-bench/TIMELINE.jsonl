@@ -23657,3 +23657,4 @@
 {"t": 1797399833.8790646, "ist": "11:13:53", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
 {"t": 1797399844.36802, "ist": "11:14:04", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
 {"t": 1797399854.573385, "ist": "11:14:14", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
+{"t": 1797399872.8822055, "ist": "11:14:32", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
