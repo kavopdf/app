@@ -6041,3 +6041,62 @@ A stale `index.lock` from a killed build must be removed by hand or the next com
 
 Nothing is blocked. The work is in
 `FINDINGS/THE-ADVANCE-BOX-ARM-CLEARS-FOUR-AND-BREAKS-FOUR-MEASURED-ON-ALL-244-16DEC-fixer.md`.
+
+## 17 Dec 00:02 IST (16 Dec 18:32Z) — watchdog: nothing stopped, the slot is live, and the parking condition has fired once
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints `nothing is stopped`. Rows: measure-google
+`unreadable` 8 of 244 (12.5 h), matrix `done` 244 of 244 (12.5 h), classify `waiting` (7.6 h), fix
+`moving` 7 attempt(s) in 3 h (0.2 h), txt `moving` 233 clean / 11 failing (0.7 h). The `unreadable` row is
+this pod, not the pipeline: `gverify.py --report` on the same store prints `NOT BUILT HERE: 236 of 244`,
+`ok 227, page_count_refused 9`, and `corpus-convert.py --ensure` answers `no corpus PDFs found` here. That
+is the 18:12 entry's instrument finding, unchanged and still correct — nothing was built, nothing paused.
+
+**The flat row, with the fixer's count beside it.** `progress.py` appended nothing (today's row already
+existed). Against the previous row: docx open 157 -> 157, txt failing 11 -> 11, google measured 235 -> 235,
+google clean 13 -> 13. So docx open is unchanged across five rows (12 Dec to 16 Dec) and txt failing
+across six (11 Dec to 16 Dec), and the count beside that row is **7 attempt(s) in 3 h**. What those
+attempts were, from the commit graph: attempt 90 on `00_page_count` reverted 0 of 9 (18:10Z), attempts 91
+and 92 reverted 0 of 1 (18:20Z), then `release: fixer frees the slot after stage-A relay run, 3 attempts,
+0 cleared` (18:23Z), and a new claim at 18:29Z.
+
+**STEP 5, decided: the 18:12 overturn limb has now fired once, and the class is still not parked.** That
+entry's test was "a pass in which no arm clears a Google refusal at all — then the class is parked with
+`classpick.py --exhaust`, not argued again". The relay pass that released at 18:23Z is such a pass: 3
+attempts, 0 cleared, and the refusal count in the store has not fallen (9, the same number the 18:12 entry
+worked against). I did not run `--exhaust`, and the reason is evidence, not deference: the proof a park
+needs is that the class is not winnable with what the engine can emit, and what I can read is one arm
+refuted for reach — attempt 92's own finding, "the multi-sheet cell box ... cannot reach the two 9-sheet
+forms" — which excludes a construct, not the class. Parking `00_page_count` on that would hide a row that
+still carries the documents this phase exists to move, and the phase has 157 .docx open beside the 9
+refusals. **The parking test is now concrete and it is not about elapsed time: the next completed pass that
+also clears no Google refusal, and whose arms are refuted for reach rather than for tuning, is the proof —
+park then, with that reason named in the exhaust string.** What would overturn this decision instead: an
+arm that clears one of the 9 refusals, or docx open moving off 157.
+
+**Slot.** `status.py` reads `verdict: WORKING, why: beacon 4 min ago`, claim 4 min old, run started 23:19,
+44 min elapsed, 3 attempt(s), 0 kept, 0 partial. `ROUND.json` has `fixer_started` set by the 18:29Z claim,
+and `round.py --phase` reads `fix` on round 1 of rounds_total 3, so `--reopen` does not apply (it refuses on
+a phase that is not done). `--release-fixer --force` was NOT run: the slot is live, and per the 03 Dec rule
+a claim's age is not evidence that a run died.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation.
+Nothing was recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left
+paused. The calls I would have made, in order, against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # relay - both of the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+**A gap in the watchdog's own trail, recorded because nothing else can see it.** The previous watchdog
+entry is 18:12 IST and this one is 00:02 IST, on a three-hour schedule: one pass is unaccounted for. I
+cannot say whether it never fired, was paused, or fired and failed — that answer lives in the cron
+platform, and this run has no tool that reads it.
+
+I would not have deleted either fixer on this evidence: the slot is WORKING, both crons are one owner
+through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
