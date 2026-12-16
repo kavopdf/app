@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797450609.2579768
   },
-  "fixer_doing": "relay: claimed slot, reading live numbers",
-  "fixer_doing_since": 1797450621.352698,
   "fixer_engine_at_claim": "72b76d950",
   "fixer_last_beat": 1797450621.3526983,
-  "fixer_started": 1797450609.2579768,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
