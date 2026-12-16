@@ -23530,3 +23530,4 @@
 {"t": 1797397136.7572746, "ist": "10:28:56", "ev": "beat", "d": "p2w.py: scoring checkbox-mixed-07 (2 in this pass)"}
 {"t": 1797397140.8079784, "ist": "10:29:00", "ev": "beat", "d": "p2w.py: scoring delivery-challan (4 in this pass)"}
 {"t": 1797397144.794133, "ist": "10:29:04", "ev": "beat", "d": "p2w.py: scoring eq-display-02 (6 in this pass)"}
+{"t": 1797397148.6143577, "ist": "10:29:08", "ev": "beat", "d": "p2w.py: scoring eq-inline-01 (8 in this pass)"}
