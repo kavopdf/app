@@ -19,8 +19,8 @@ tree is `19282927258e6ed6`. It is quoted with that caveat rather than as today's
 | `FINDINGS/16DEC-FLOORUNIT-BEHIND-A-PROPERTY-NOT-LANDED-fixer.patch` | **in hand, NOT landed** — behind `-Dp2w.floorUnit=1`, default off, so the tree's default build is byte-identical on all 244 |
 | negative `w:before` (`-Dp2w.autoNeg=1`) | **refuted, reverted** |
 
-No engine change landed, and no row closed: both attempts are on `00_page_count` (attempts 81 and 82,
-outcome `reverted`, `moved: 0`).
+No engine change landed, and no row closed: all three attempts are on `00_page_count` — attempts 81
+and 82 `reverted`, attempt 83 a `lead`, every one of them `moved: 0`.
 
 ---
 
