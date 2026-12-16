@@ -1,38 +1,36 @@
-## Is the pipeline moving
+# P2W Watchdog - Run Report
 
-No, not in outcome. The fix stage reads moving on 12 attempts in 3 h, but every column that counts is flat: docx open 158 to 158, txt failing 11 to 11, google clean 13 to 13. Google measured went 228 to 229 - one more document scored, not one more passed.
+**16 Dec 2026 · 06:10 IST**
+
+> Nothing is stopped. The pipeline is moving; the score is not.
+
+## Stages
 
 | stage | state | progress | age |
-|---|---|---|---|
-| measure-google | done | 244 of 244 | 5.0 h |
-| matrix | done | 244 of 244 | 11.0 h |
-| classify | superseded | - | 4.7 h |
-| fix | moving | 12 attempt(s) in 3 h | 0.4 h |
-| txt | stopped | 233 clean, 11 failing | 37.8 h |
+|:--|:--|--:|--:|
+| measure-google | done | 244 of 244 | 8.3 h |
+| matrix | done | 244 of 244 | 8.6 h |
+| classify | superseded |  | 7.3 h |
+| fix | moving | 8 attempt(s) in 3 h | 0.8 h |
+| txt | moving | 233 clean, 11 failing | 8.3 h |
 
-Round phase fix, round 1 of 3.
+health.py --stalled exits 0. classify reads superseded because the class table is newer than the results it summarises - current, not late.
 
-## The stopped stage
+## Trend
 
-txt: 11 of the 244 documents fail a .txt check. I did not take the row's word for it - the .txt table's stamp names the engine this tree contains and the table is committed after its inputs, so the 11 is this engine's real result, not a stale table.
+| | 2026-12-15 | 2026-12-16 | |
+|:--|--:|--:|:--|
+| Google clean | 13 | **13** | no change |
+| Google measured | 235 | **235** | no change |
+| .docx open | 157 | **157** | no change |
+| .txt failing | 11 | **11** | no change |
 
-The cause is measured, not guessed. Every attempt in the last stretch is page-count work, re-working one arm against an engine that is not changing, and those attempts revert. Five of the 11 failures are one class - Indic script extraction, failing t01\_word\_accuracy and t07\_symbol\_counts - and one decoding change closes all five. Those rows sit far down a queue whose head never closes, so they are never reached.
+round.py --phase reads fix, with classes still open and documents still failing a check.
 
-## What I did
+## What this pass did
 
-- round.py --reopen: refused, the phase is fix, not done.
-- round.py --release-fixer: not run. The slot is held by a live claim with fresh beacons, so nothing is dead to release.
-- classpick.py: refuses to pick a class, the pending list is not empty.
-- No cron was paused, resumed, deleted or created, and no cron id changed.
+No slot action, because none was needed. ROUND.json holds a fixer claim at 00:32:30Z and refs/heads/beacon-fixer last moved at 00:38:13Z, minutes before this pass: the slot is held by a live run, so release-fixer --force was not called and nothing still beating was released. round.py --reopen does not apply - the phase is fix, not done.
 
-## This watchdog has no cron tool
+The trend row is flat against 2026-12-15 with 8 attempts in 3 h beside it, and that is the sixth day of a flat row: docx open reads the same 157 it read on 2026-12-11, and txt failing reads the same 11 it read on 2026-12-09. Recorded in BLOCKERS.md, not parked: the fixer's HANDOFF names its next arm and its agents are still running, so no class is shown unwinnable by any measurement this pass made.
 
-A paused or zombie cron cannot be moved by automation from this slot. The calls it would have made, ids read from HEALTH-BRIEF's table, are written into BLOCKERS.md with this pass. That is a missing tool, not a decision waiting on a person.
-
-## The decision
-
-The approach is wrong: the queue is ordered by document and worked from its head, the head is page-count and regression work, and a page-count arm cannot change extracted text. Replacement: order by defect class, retire attempt-exhausted rows so the head dequeues, take the Indic-script class before any further page-count row, and emit .txt rows for the three failing documents that have none.
-
-Not parked. The class is winnable - the five Indic documents fail the same two checks, which is one defect, and parking it would hide a real defect behind a label.
-
-It would be overturned by one attempt on that class moving a document, by a .txt row closing with no queue change, or by docx open moving off 158 on a non-page-count class.
+No cron was recreated and no cron was paused. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls it would have made are cron list, cron runs on the fixer id from HEALTH-BRIEF's table, pause then resume for a stale next_fire_at, and delete then create for a zombie run. None was made, and no cron state was inspected - only the slot and the beacon, which both show a live fixer.
