@@ -1,52 +1,73 @@
-# Watchdog - run report
+# Watchdog — the pipeline is moving, and the score row is flat again
 
-**Is the pipeline moving? Yes. Every stage that can move is moving, nothing is stopped, nothing was acted on, and the score row is flat for a sixth day.**
+**16 Dec 2026 · 12:08 IST**
 
-## The five stages
+## Five stages, from health.py
 
 | stage | state | progress | age |
 |---|---|---|---|
-| measure-google | done | 244 of 244 | 11.2 h |
-| matrix | done | 244 of 244 | 11.5 h |
-| classify | superseded | class table older than the results | 10.3 h |
-| fix | moving | 5 attempt(s) in 3 h | 0.3 h |
-| txt | moving | 233 clean, 11 failing | 11.2 h |
+| measure-google | moving | 8 of 244 | 0.6 h |
+| matrix | done | 244 of 244 | 0.6 h |
+| classify | waiting | — | 1.5 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.1 h |
+| txt | moving | 233 clean, 11 failing | 0.8 h |
 
-Nothing is stopped, and health.py --json reports no blockers. classify reads superseded, which is not a
-stall: the class table is older than the results by design while the fixer works.
+health.py --json carries no blockers. Nothing is stopped, so no stage needed unsticking.
 
-## The trend
+classify reading waiting is not a stall. The class table is older than the results while the fixer
+works, which is the design. measure-google at 8 of 244 is not a loss either: only the results that
+carry the engine now in the tree count, and the engine moved when the fixer's attempts were reverted
+this morning. That stage is moving, not regressing.
 
-Today's row already existed when progress.py ran, so it appended nothing and there was nothing to commit
-on it. Against the previous row: docx open 157 -> 157, txt failing 11 -> 11, google 235 -> 235, google
-clean 13 -> 13.
+## The trend row, from progress.py
 
-That is a flat row, and the number that has to sit beside it is the fixer's 5 attempt(s) in 3 h. A hard
-row, not an idle one. google clean has read 13 on every row since 10 Dec while google scored rose to
-235: the measurement filled in and the clean count did not follow it.
+Today's row already existed, so nothing was appended and there was nothing to commit on
+benchmarks/PROGRESS.md. Against the last row:
 
-## The round
+| | last | today |
+|---|---|---|
+| docx open | 157 | 157 |
+| txt failing | 11 of 244 | 11 of 244 |
+| google | 235 | 235 |
+| google clean | 13 | 13 |
 
-The phase is fix. round.py --phase prints that word and nothing else, so the round and class
-counts are not in this report: no tool behind it prints them.
+No movement on any of the four. This is the flat row the brief asks to be named, and the fixer's
+attempt count beside it is 5 attempt(s) in 3 h. It has been recorded in BLOCKERS.md.
 
-## What was done, and what was not
+## Round
 
-The slot is free - status.py reads IDLE - so there was nothing to release and the forced release was not
-run. Reopening does not apply either: the phase is fix, not done. No cron was recreated, so no cron id
-changed.
+round.py --phase reads fix, so round.py --reopen does not apply — that call is for a done phase with
+documents still failing, and this phase is not done.
 
-**This watchdog has no cron tool.** A paused or zombie cron cannot be moved by automation here: no cron
-was listed, no run history was read, nothing was paused and nothing was left paused. The exact calls I
-would have made, against the ids in the health brief's table, are written into BLOCKERS.md.
+The slot is free. status.py reads IDLE with no fixer claim, so round.py --release-fixer --force was
+not run: there is nothing to release, and a forced release while a claimant is still writing is how
+two sandboxes came to work one tree this morning.
 
-## The decision on the flat row
+## STEP 5 — the flat score, decided on the evidence
 
-A sixth day without the clean count moving is not a coordination problem: the slot is free, 5 attempt(s)
-landed in the last 3 h, and a measured finding was committed minutes before this pass. It is not the
-instrument either - both done stages read 244 of 244 and no blocker is recorded.
+The score has not moved, and this is still not a coordination problem. The fixer is working: beacons
+land every minute, two attempts and a full Google round trip were committed before 12:00 IST, and the
+engine is reverted clean with the gate PASS.
 
-So no class was parked this pass. Two untried arms with measured doses are on record, and the next fixer
-slot should take one of them rather than a further page-count construct, which this engine has now
-refused twice. What would overturn that: both arms built and refused with their numbers, and then the
-class is parked with that proof, not argued again.
+The previous pass left the class open on one condition — that both live arms be built and refused with
+their numbers. Half of that has now happened. A2, the absolute-gap cap, was built and measured and
+refused on its own stated criterion: the property-off build is byte-identical at 244 of 244, and with
+it on it changes 2 documents and not 330_cad_drawing_sheet, so the gap is not written where that arm
+looks. A1, the anchor-only carriers on eq-matrix-05, is still live and still untried.
+
+So the class is not parked this pass, and classpick.py --exhaust was not run. What would overturn
+that: A1 built and refused with its numbers, at which point the class is parked with that proof.
+
+## No cron tool
+
+This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. Nothing was
+recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left paused.
+The calls I would have made, against the ids read from that table:
+
+cron(action="list"), then cron(action="runs") for the fixer and for the relay, both of the pair read,
+then cron(action="delete") and cron(action="create") only if the newest run is running with a null
+ended_at, older than an hour, with the slot free; and cron(action="pause") followed by
+cron(action="resume") for a stale next_fire_at.
+
+I would not have deleted either fixer on this evidence: the slot is free, the pair is one owner
+through round.py --claim-fixer, and deleting one of them puts the silent-dead failure back.

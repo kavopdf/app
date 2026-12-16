@@ -5834,3 +5834,43 @@ made, in order, against the ids read from that table:
 
 I would not have deleted either fixer on this evidence: the slot is free, both crons are one owner
 through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
+
+## 16 Dec 12:08 IST — watchdog: moving on every stage, the score row is flat again, and A2 is refused while A1 is still live
+
+**Nothing is stopped and nothing was acted on.** health.py: measure-google moving 8 of 244 (0.6 h),
+matrix done 244 of 244 (0.6 h), classify waiting (1.5 h), fix moving 5 attempt(s) in 3 h (0.1 h), txt
+moving 233 clean / 11 failing (0.8 h). No blockers. classify reading waiting is not a stall — the class
+table is older than the results while the fixer works. measure-google at 8 of 244 is not a loss: only
+results carrying the engine now in the tree count, and the engine moved when this morning's attempts
+were reverted.
+
+**The flat row, with the attempt count beside it.** progress.py appended nothing (today's row already
+existed). Against the previous row: docx open 157 -> 157, txt failing 11 -> 11, google 235 -> 235,
+google clean 13 -> 13. docx open and txt failing are unchanged for another row, and the fixer's count
+beside that row is 5 attempt(s) in 3 h. google clean has read 13 on every row while google scored rose
+222 -> 235: the measurement filled in and the clean count did not follow it.
+
+**Slot.** status.py reads IDLE — no fixer claim, the slot is free — so `round.py --release-fixer
+--force` was NOT run. `round.py --reopen` does not apply: `round.py --phase` reads fix, not done.
+The fixer is alive: beacons every minute, two attempts and a full Google round trip committed before
+12:00 IST (the auto-floor clamp reverted, the newspaper bisection reverted), gate PASS.
+
+**STEP 5 — the decision, and how it changed since 09:05.** The previous pass left the class open on one
+condition: that both live arms be built and refused with their numbers. Half of that has landed. A2,
+the absolute-gap cap, is now built and measured and refused on its own stated criterion
+(`FINDINGS/FINDING-A2-ABSOLUTE-GAP-CAP-16DEC-agent.md`): the property-off build is byte-identical to
+HEAD at 244/244, and with it on it changes 2 of 244 documents and not `330_cad_drawing_sheet`, because
+330's gap is not written where that arm looks. No document got worse. A1, anchor-only carriers for
+`eq-matrix-05`, is still live and still untried. **So the class is NOT parked and `classpick.py
+--exhaust` was not run.** What would overturn this: A1 built and refused with its numbers, at which
+point the class is parked with that proof, not argued again.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. Nothing was recreated, no cron id changed, the table in HEALTH-BRIEF.md is untouched, and
+no cron was left paused. The calls I would have made, in order, against the ids read from that table:
+`cron(action="list")`, `cron(action="runs", cron_id=<fixer>)`, `cron(action="runs", cron_id=<relay>)`
+(both of the pair, both read), then `cron(action="delete")` + `cron(action="create", name=<same>,
+schedule=<same>, prompt=<same>)` only if the newest run is running with a null ended_at, started over an
+hour ago, slot free; and `cron(action="pause")` then `cron(action="resume")` for a stale next_fire_at.
+I would not have deleted either fixer on this evidence: the slot is free, both crons are one owner
+through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
