@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 85,
+  "attempts": 87,
   "first_seen": null,
   "history": [
    {
@@ -240,6 +240,20 @@
     "outcome": "reverted",
     "reason": "THE EMPTY-CELL MARK SIZE - BUILT, CONVERTED, AND MEASURED ON GOOGLE, AND THE PAGE COUNT DID NOT MOVE ON ANY OF 15 DOCUMENTS. The construct: a mark-only <w:p> in a table cell declaring w:line=\"1\" w:lin",
     "total": 15
+   },
+   {
+    "at": "2026-12-16 22:30",
+    "outcome": "reverted",
+    "changed": {
+     "files": [
+      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
+     ],
+     "last_engine_commit": "(nothing kept - tree left at 1928292725)"
+    },
+    "completed": 133,
+    "moved": 1,
+    "total": 244,
+    "reason": "TWO ARMS, BOTH MEASURED ON THE ENGINE IN THE TREE. (A) The landed cell-box construct unscoped from ctx.autoPage (DocxWriter.java:9983, one conjunct deleted): REFUTED AT THE SITE with no upload - byte-identical output on 16 table-heavy documents including all six single-sheet refusals, because the 176 gate fires on price-list-right-aligned-amounts are all cells re-laid by the multi-paragraph branch at :10017, which recomputes before0 from the absolute baseline and box0 from paraBoxTw and discards the gate's writes. (B) No runless paragraph may declare its height in w:line - spendTw=wantTw at :8737, hairline left in w:line, before+line invariant. 133 of 244 documents changed. Google measured on ALL 133 with docx provenance: 0 new refusals, script-devanagari-heavy-08 2->1 CLEARED, both Account Opening Forms 12->11, Prakashan 12->11 - so Google refusals 9->8. LibreOffice page-count refusals 0 of 244 (full corpus, lopages.py). But five documents each fail ONE more of Google's 42 checks - 373_leave_application_form 2->3 and 390_wide_data_appendix 3->4 (+59_shape_anchor), eway-bill 1->2, script-gujarati-04 9->10 and script-tamil-01 7->8 (+25_invisible_text) - reproduced on two independent Drive renders of the same bytes. regress.py --check refuses it and there is no override, so the tree is left at HEAD. Narrowings refuted: the carrier left at HEAD keeps the same five losses; roomTw==0 only loses the cleared refusal (bytes return to HEAD on 300, eq-matrix-05, price-list-right, script-devanagari-heavy-08); no gap threshold separates them (losers 120-557 tw, winner 525 tw). Next: pair the gap correction with the construct that owns 59_shape_anchor/25_invisible_text instead of dosing the gap. Also measured: Prakashan read 12 on one render and 11 on two others of the same bytes - needs a third read before any arm claims it. See FINDINGS/THE-RUNLESS-LINE-LAW-CLEARS-ONE-GOOGLE-REFUSAL-AND-COSTS-FIVE-DOCUMENTS-16DEC-relay.md"
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
