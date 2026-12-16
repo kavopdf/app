@@ -1,0 +1,61 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index a0f11159f..593970e72 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -345,9 +345,55 @@ public final class DocxWriter {
+         // under exact and 240 tw here, 25 x 228 tw = 285 pt, which is the whole 290.65 pt by which
+         // rowTw (779.70) overshot the page's own 478.88 pt band and pushed the flow past the sheet.
+         // So when the floor fires, the line shrinks to the pitch the page actually drew.
++        //
++        // NEGATIVE `w:before` IS THE ONE FORM OF THIS THAT NEEDS NO FLOOR AT ALL.
++        //
++        // The floor above exists only because a negative `w:before` was assumed to be unsafe: the
++        // pitch is `before + line`, so a pitch under one box can be kept either by shrinking the
++        // box (the floor, which costs Google a whole line per fragment because Google ignores
++        // `exact` and charges the box it is given) or by letting `before` go negative and leaving
++        // the box at one natural line (which costs nothing in any reader, because the line box
++        // bottom - and therefore the baseline - lands in the same place).
++        //
++        // Measured 16 Dec on eq-matrix-05: LibreOffice lays the document to 494.2 pt, the source
++        // draws it to 494.2 pt, and Google lays it to 752.8 pt with a second sheet. The whole
++        // 258.6 pt is the 38 floored fragments, each charged a full line by Google where
++        // LibreOffice charges the 0.65 pt the page drew.
++        if (b < 0 && "1".equals(System.getProperty("p2w.autoNeg"))) {
++            autoFloorHits++;
++            return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
++                    + b + "\" w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/>";
++        }
+         int lineOut = 240;
+         if (b < 0) {
+-            lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);
++            long pitchTw = (long) beforeTw + lineTw;
++            if ("1".equals(System.getProperty("p2w.floorUnit"))) {
++                // THE FLOOR WRITES A TWIP COUNT INTO A FIELD THAT MEANS 240THS OF A LINE.
++                //
++                // `w:line` under `lineRule="auto"` is a multiple of the reader's own single line
++                // height, 240 = one line. Writing the drawn pitch in TWIPS is the same number only
++                // where the type makes one line 12 pt (about 10.4 pt text); at 26 pt a drawn pitch
++                // of 477 tw is 0.80 of a line but reads as 1.99 lines, so the box is laid at twice
++                // the height the page drew. Measured 16 Dec on 300_prescription_rx: the "Rx"
++                // heading (sz 52, drawn pitch 477 tw) is laid 59.5 pt tall instead of 23.85, which
++                // pushes the whole medicines table 36.5 pt down the page, takes the footer to
++                // 836.9 pt of an 842 pt sheet, and gives Google a second sheet.
++                int natTw = (int) Math.round(AUTO_LINE_EM * Math.max(1f, size) * TWIPS_PER_PT);
++                long ratio = Math.round(240.0 * pitchTw / Math.max(1, natTw));
++                // NEVER LAY A BOX TALLER THAN THE PITCH THE PAGE DREW.
++                //
++                // The ratio and the twip count agree at 10.4 pt text and part company either side
++                // of it: above it the twip reading overstates (300_prescription_rx, 26 pt heading,
++                // 477 tw read as 1.99 lines where the page drew 0.80), below it the RATIO overstates
++                // and the twip reading is the conservative one. Taking the smaller of the two is
++                // therefore the arm that can only ever shorten a line box, never lengthen one -
++                // and measured 16 Dec over the 77 documents that carry a floored paragraph, the
++                // unbounded ratio takes 36 documents better and 14 worse (46_chart_coloured_labels
++                // 7.30 -> 57.66), while this bound keeps every improvement and drops the regressions.
++                lineOut = (int) Math.max(1L, Math.min(pitchTw, ratio));
++            } else {
++                lineOut = (int) Math.max(1L, pitchTw);
++            }
+             b = 0;
+             autoFloorHits++;
+         }
