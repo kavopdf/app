@@ -7,11 +7,9 @@
     "agents": [],
     "agents_for_claim": 1797457655.2042236
   },
-  "fixer_doing": "relay: attempt 100 - autoSlackTw=4000 pixel cost, never measured",
-  "fixer_doing_since": 1797460720.316344,
   "fixer_engine_at_claim": "9f68aa189",
   "fixer_last_beat": 1797460720.3163445,
-  "fixer_started": 1797457655.2042236,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
