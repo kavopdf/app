@@ -22922,3 +22922,6 @@
 {"t": 1797384512.3123538, "ist": "06:58:32", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797384534.657827, "ist": "06:58:54", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
 {"t": 1797384544.615096, "ist": "06:59:04", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
+{"t": 1797384554.7118042, "ist": "06:59:14", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797384555.1977327, "ist": "06:59:15", "ev": "beat", "d": "corpus-slice: 10 of 201 converted"}
+{"t": 1797384556.2836735, "ist": "06:59:16", "ev": "beat", "d": "corpus-slice: 20 of 201 converted"}
