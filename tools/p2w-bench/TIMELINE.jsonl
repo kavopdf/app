@@ -24574,3 +24574,4 @@
 {"t": 1797424245.0341046, "ist": "18:00:45", "ev": "beat", "d": "STAGE A: read 9 Google refusals, reading w:before shave finding"}
 {"t": 1797424335.1019702, "ist": "18:02:15", "ev": "beat", "d": "STAGE A: measuring Google line pitch vs declared on eq-matrix-05"}
 {"t": 1797424679.8263192, "ist": "18:07:59", "ev": "beat", "d": "floorUnit arm: LO 800.6 vs source 800.9, Google 2 pages 1 line over; running corpus regression"}
+{"t": 1797424689.6133826, "ist": "18:08:09", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
