@@ -25719,3 +25719,4 @@
 {"t": 1797463698.569261, "ist": "04:58:18", "ev": "beat", "d": "p2w.py: scoring balance-sheet-two-columns-of (4 in this pass)"}
 {"t": 1797463706.9903877, "ist": "04:58:26", "ev": "beat", "d": "p2w.py: scoring boq-horizontal-rules-only (6 in this pass)"}
 {"t": 1797463715.3325799, "ist": "04:58:35", "ev": "beat", "d": "p2w.py: scoring brochure-3col-with-sidebar-b (8 in this pass)"}
+{"t": 1797463723.665877, "ist": "04:58:43", "ev": "beat", "d": "p2w.py: scoring checkbox-acroform-08 (10 in this pass)"}
