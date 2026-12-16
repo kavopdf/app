@@ -25085,3 +25085,4 @@
 {"t": 1797443411.0325305, "ist": "23:20:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797443414.3985493, "ist": "23:20:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797443606.2716603, "ist": "23:23:26", "ev": "beat", "d": "relay: corpus fetched (244), JDK installed, building engine"}
+{"t": 1797443826.2836697, "ist": "23:27:06", "ev": "beat", "d": "relay: built the paraMarkOnePt arm (collapsed paragraphs get a 1pt mark)"}
