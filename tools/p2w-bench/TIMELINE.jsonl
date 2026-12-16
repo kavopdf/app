@@ -25335,3 +25335,8 @@
 {"t": 1797449028.3088174, "ist": "00:53:48", "ev": "beat", "d": "p2w.py: scoring 342_packing_list (4 in this pass)"}
 {"t": 1797449037.2213042, "ist": "00:53:57", "ev": "beat", "d": "p2w.py: scoring 374_org_chart (6 in this pass)"}
 {"t": 1797449045.9045515, "ist": "00:54:05", "ev": "beat", "d": "p2w.py: scoring 59_landscape_mixed_portrait (8 in this pass)"}
+{"t": 1797449332.1125371, "ist": "00:58:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797449333.7676513, "ist": "00:58:53", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797449333.8064947, "ist": "00:58:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797449337.3298242, "ist": "00:58:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797449342.4904907, "ist": "00:59:02", "ev": "beat", "d": "attempt.py: recording an attempt"}
