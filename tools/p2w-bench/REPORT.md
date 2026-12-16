@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 19:11 → running IST · 56 min**
+**16 Dec 2026 · slot 19:11 → 20:18 IST · 1h 06m**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (219 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (219 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -50,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 > Nothing moved because the two arms that could serve BOTH renderers were measured and neither can be
 > landed, and the reason is a property of the construct rather than a constant to tune.
 >
@@ -89,7 +91,7 @@
 
 | | |
 |:--|:--|
-| Measured | **4.7 h ago** |
+| Measured | **4.9 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,18 +100,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `pageA-01` | which construct clears a refusal with no pixel cost | 20:17 | 20:17 | not recorded |
+| `gateB-01` | adversarial audit of this run's three findings | 20:17 | 20:18 | 1 min |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:11 → running · 56 min |
+| Slot window | 19:11 → 20:18 · 1h 06m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 186 |
-| Longest silence | **7.0 min** — from 19:23:53, after `corpus-slice: 90 of 228 converted` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **17 min of 55 = 32%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 199 |
+| Longest silence | **10.9 min** — from 20:06:55, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **28 min of 66 = 43%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -118,13 +123,13 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **6 min** | `###` |
+| build - compiling the engine | **6 min** | `##` |
 | fix - diagnose and change the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###############` |
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **1 min** | `#` |
 
-The unattributed row is 8 distinct beat(s) that matched no phase. They said:
+The unattributed row is 9 distinct beat(s) that matched no phase. They said:
 
 - `score-slice: slice 1 starting, 243 to go`
 - `score-slice: slice 1 starting, 207 to go`

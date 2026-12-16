@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "pageA-01",
+  "gateB-01"
+ ],
  "attempts": 1,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "20:18",
+ "ended_ts": 1797432512.4536746,
  "kept": 0,
  "started": "19:11",
  "started_ts": 1797428512.5414197,
