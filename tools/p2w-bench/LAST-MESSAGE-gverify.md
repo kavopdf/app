@@ -1,26 +1,20 @@
-# Google verify - run report
+**gverify, stage `classify`: the Google measurement is complete, and nothing was measured this run because nothing needed to be.**
 
-**Stage `classify`: the measuring work is finished, and this run found nothing left to measure.**
+The store already holds a current verdict for every corpus document. The stage only said `measure-google` at the start because this pod had no built `.docx` to hash; once the corpus was built the same results read as complete. Numbers below are from `gverify.py --report`, `stage.py` and `gverify.py --matrix`.
 
-| what the tool read | value |
+| what | count |
 |---|---:|
-| corpus | 244 |
+| corpus documents | 244 |
 | measured through Google | 244 |
 | scored | 235 |
-| refused on page count, not passes | 9 |
+| refused on page count | 9 |
 | pass every check offered | 13 |
 | fail at least one check | 222 |
-| LibreOffice pass every check offered | 68 of 235 |
-| Google pass every check offered | 13 of 235 |
-| stale LibreOffice results | 0 of 0 |
+| LibreOffice current on the tree engine | 244 |
 
-**Three reads, and each says the same thing.**
+8 of the 244 carry the engine stamp itself. The rest are current because their `word/document.xml` is the hash this build emits: the same document, not the same code. No re-measure was owed, so none was taken.
 
-- `gverify.py --plan` - `244 of 244 documents have a Google result; 0 to go`.
-- `gverify.py --lo-stale 40` - `LibreOffice on it : 244 of 244 documents`, `re-measuring 0 of 0 stale`.
-- `gverify.py --matrix` - regenerated and diffed against the committed `benchmarks/GOOGLE-VS-LIBREOFFICE.md`: byte-identical. The table is current, so this run had no table to commit and committed none.
-
-**Top five checks, Google fails against LibreOffice fails.**
+## Which check fails how many documents
 
 | check | Google fails | LibreOffice fails |
 |---|---:|---:|
@@ -29,7 +23,21 @@
 | `23\_line\_pitch` | 60 | 14 |
 | `04\_chars\_missing` | 55 | 6 |
 | `60\_text\_column\_right\_edge` | 50 | 25 |
+| `17\_matched\_runs` | 46 | 11 |
+| `13\_text\_colours` | 41 | 9 |
+| `45\_char\_accuracy` | 40 | 1 |
+| `47\_margins` | 36 | 29 |
+| `44\_header\_footer` | 27 | 9 |
+| `43\_within\_10pt\_x` | 22 | 17 |
 
-**One thing the table prints that is not a measurement.** The header carries `<- MOVED: this table is stale` directly above `Google on the tree engine : 235 of 235 pairs` and `LibreOffice on the tree engine : 235 of 235 pairs`. The two coverage lines are the measurement; the banner is a header defect recorded in `BLOCKERS.md` on 16 Dec and not fixed here, because this cron measures and does not edit the instrument.
+## The capability table
 
-**Next.** `classify` - the classifier cron groups the 222 failing documents, and `DEFECT-CLASSES-GOOGLE.md` being older than the results is what holds the stage. No engine code changed, and nothing was measured against one.
+`benchmarks/GOOGLE-VS-LIBREOFFICE.md` is committed and is byte-identical to what `--matrix` prints now: 235 documents, LibreOffice 68 of 235 pass every check, Google 13 of 235 pass every check, both halves 235 of 235 pairs current. It is generated, not written, and this run changed nothing in it.
+
+Its header still carries `MOVED: this table is stale, re-run --matrix` above rows that are current, because the banner tests currency by engine hash while `_record_current()` now tests it by `word/document.xml`. That is a recorded tool defect in `BLOCKERS.md` from the earlier pass today, not a measurement, and this cron does not edit the instrument.
+
+## What this run did, and what is next
+
+Fetched the corpus (244 PDFs, 0 missing), installed the engine, and built 244 `.docx` on engine `19282927258e6ed6`. That build is what turned the stage from `measure-google` into `classify`, and it is now recorded in `BLOCKERS.md`: on a cold pod `stage.py` reads `measure-google` and `--plan` would hand out 60 documents that already carry a current verdict.
+
+Next, and not this cron's slot: classify the 222 failing documents. The stage is `classify` and that is where this run stops.
