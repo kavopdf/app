@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 06:02 → running IST · 1h 00m**
+**16 Dec 2026 · slot 06:02 → 07:04 IST · 1h 01m**
 
 
 ## Clean count
@@ -101,12 +101,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:02 → running · 1h 00m |
+| Slot window | 06:02 → 07:04 · 1h 01m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 74 |
+| Tool beats | 79 |
 | Longest silence | **20.0 min** — from 06:19:20, after `last-body-gap judged shave: price-list 2->1 on Google, 6 others unchan` |
 | Silences over 2 min | 5 |
-| Time with no tool call | **50 min of 60 = 83%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **50 min of 61 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -114,15 +114,16 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **8 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **9 min** | `###` |
 | build - compiling the engine | **11 min** | `####` |
 | measure or build - a conversion, screen or compile writes no beacon | **36 min** | `##############` |
 | other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `arm: AUTOSLACK gated on the judged overrun (written+extra>budget), not extra>budget`
 - `last-body-gap judged shave: price-list 2->1 on Google, 6 others unchanged; stamping verdicts`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -188,4 +189,4 @@ out of memory before it was measured; nothing about it is claimed.
 **Documents made worse: 0.** Nothing deleted. The five releases this run published are evidence and
 stay.
 
-**How long the run took:** claimed 06:02 IST, released 07:08 - **66 minutes**, read off `runclock.py`.
+**How long the run took:** claimed 06:02 IST, released 07:03 - **61 minutes**, the number `round.py --release-fixer` printed.
