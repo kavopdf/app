@@ -24782,3 +24782,4 @@
 {"t": 1797431092.447077, "ist": "19:54:52", "ev": "beat", "d": "score-slice: slice 1 starting, 43 to go"}
 {"t": 1797431112.2214167, "ist": "19:55:12", "ev": "beat", "d": "p2w.py: scoring scan-form-shadow-06 (2 in this pass)"}
 {"t": 1797431127.1902416, "ist": "19:55:27", "ev": "beat", "d": "p2w.py: scoring scan-tilted-08 (4 in this pass)"}
+{"t": 1797431136.6018164, "ist": "19:55:36", "ev": "beat", "d": "p2w.py: scoring script-devanagari-heavy-08 (6 in this pass)"}
