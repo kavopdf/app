@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| 00_pA-04 | 00_page_count | A | what is the last flow block on each surplus page of the six single-she | 00:45 | 02:00 | running |  |
-| 00_pB-03 | 00_page_count | B | forecast on all 244 which w:before gaps cross the sheet bottom and wha | 00:45 | 01:10 | running |  |
 | pageA-01 | page-count | A | per-element height model of all nine refused documents | 01:31 | 01:05 | landed |  |
 | pageB-01 | page-count | B | face table and gate-lift history across FINDINGS | 01:31 | 01:12 | landed |  |
 | pageA-02 | page-count:300_prescription_rx | A | audit the engine's page budget against w:pgMar - refuted at 0 tw of ma | 02:27 | 02:00 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | pagelo-leg-01 | page-count | lo-leg | what the proven w:before clamp costs on the LibreOffice leg, measured  | 12:50 | 13:41 | running |  |
 | pageA-08 | page-count | A | which path emits one extra w:before when a page is shortened | 13:57 | 13:52 | running |  |
 | pageB-02 | page-count | B | does any model quantity separate the nine Google refusals from the res | 13:57 | 13:52 | running |  |
+| pageB-05 | page-count | B | render the nine Google-refused documents through Drive and report what | 15:22 | 15:00 | running |  |
+| pageB-06 | page-count | B | the delegated Drive loop is blocked: a sub-agent cannot call the platf | 15:22 | 15:01 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:24` agent deployed: page-count / A - adversarial verification of 621168d65 - refuted 2 of 3 claims: only 7 of 9 carry
-- `07:03` agent deployed: page-count / A - does the source PDF last-ink y predict the Google page break
 - `07:03` agent deployed: page-count / B - which line-box constructs make googleExtraTw over-count
 - `07:03` agent landed: page-count / A -> (no file)
 - `07:03` agent landed: page-count / B -> (no file)
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:29` attempt 24 on page-count:300_prescription_rx -> reverted
 - `14:29` attempt 25 on page-count:300_prescription_rx -> reverted
 - `15:14` attempt 80 on 00_page_count -> reverted (0/244 moved)
+- `15:22` agent deployed: page-count / B - render the nine Google-refused documents through Drive and report what content l
+- `15:22` agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload
 
 ## Where the rest of the state lives
 
