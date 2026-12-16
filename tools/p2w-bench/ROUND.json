@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797461321.975399
   },
-  "fixer_doing": "stage A: reading DocxWriter page-fit charge sites to verify the two findings",
-  "fixer_doing_since": 1797462351.3725235,
+  "fixer_doing": "stage A: shaveLastBodyGap returns 0 on devanagari because the 2nd-last gap is a table gap; writing the even fallback",
+  "fixer_doing_since": 1797462498.0365412,
   "fixer_engine_at_claim": "9f68aa189",
-  "fixer_last_beat": 1797462351.372524,
+  "fixer_last_beat": 1797462498.0365417,
   "fixer_started": 1797461321.975399,
   "history": [
     {

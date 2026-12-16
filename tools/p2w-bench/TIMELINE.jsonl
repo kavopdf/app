@@ -25638,3 +25638,4 @@
 {"t": 1797461340.3278072, "ist": "04:19:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797461343.7185564, "ist": "04:19:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797462351.3724067, "ist": "04:35:51", "ev": "beat", "d": "stage A: reading DocxWriter page-fit charge sites to verify the two findings"}
+{"t": 1797462498.036274, "ist": "04:38:18", "ev": "beat", "d": "stage A: shaveLastBodyGap returns 0 on devanagari because the 2nd-last gap is a table gap; writing the even fallback"}
