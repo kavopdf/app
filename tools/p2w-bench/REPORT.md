@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 13:13 → running IST · 43 min**
+**16 Dec 2026 · slot 13:13 → running IST · 59 min**
 
 
 ## Clean count
@@ -26,7 +26,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (213 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.39%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -43,8 +43,43 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:35 | **reverted** | 0/None | crossing-gap clamp: 300_prescription_rx 2 -> 1 CLEARED on Google (Drive, this run) with 0 new refusals in a 5-document sample, but it fires on 84 of 244 documents because the modelled googleExtraTw is |
+| 14:07 | **reverted** | 0/None | ROW-FIT (a row's cell content fitted inside its own w:trHeight, tool tools/p2w-bench/rowfit.py): Google price-list-right-aligned-amounts 2 -> 1 CLEARED (gpage-local.py, tag rowfit16dec, this run); 300_prescription_rx 2->2 (page-2 ink 104.4->41.8 pt), eq-matrix-05 2->2, itr 2->2, Fillable 12->12, Pra |
+| 14:26 | **reverted** | 0/None | FULL-PAGE-EXTENT ANCHORS ARE NOT THE CHARGE. 041122 carries 2653 wp:anchor drawings, all behindDoc, all relativeFrom=page, all inside one sheet (max page-relative y 835.7 pt of 841.9); 17 of them declare wp:extent 7559993x10692003 EMU - the whole A4 page - for a custGeom that draws a line or a box.  |
 
 ## Why nothing moved, in this run's own words
+
+> Three arms were built, rendered on Google through Drive and compared against HEAD. One cleared a
+> refusal. Nothing moved in the store, and the reason is the same for all three: the surplus that
+> makes Google lay one more sheet is a **reader** term, not spacing the writer controls.
+>
+> **The row-fit cleared one and cannot be scoped.** `price-list-right-aligned-amounts` 2 -> 1 with no
+> LibreOffice page moved on any of the nine. But the rule changes 60 of 244 documents, one by 787 pt,
+> and the pixel leg of those 60 is unmeasured. Landing it would trade one refusal for an unmeasured
+> rewrite of a quarter of the corpus - the exact trade that reverted the auto-slack arm.
+>
+> **And it is not the correction it looked like.** The source PDF draws that table at a 15.6 pt pitch
+> and the writer declares exactly 15.6 pt, so the growth looked like the writer outgrowing its own
+> declaration. After the fit the arm's own Google export still lays 17.0 pt a row. The second arm
+> (`--pad-tw 28`, fitting the content to declaration minus an assumed reader cell padding) rendered
+> byte-identical geometry, which refutes the padding hypothesis and shows why: the cell's `w:before`
+> is already at 156 tw and the shave is capped at what exists. The residual is ~0.95 pt a row of
+> reader term - cell padding or the line box for the cell's face - and no `w:before` shave reaches it.
+>
+> **That is the same wall the `w:trHeight hRule` family hit this morning.** Two independent
+> mechanisms, both measured to the same place: the writer cannot declare a height the reader lays,
+> because the reader adds a term the writer does not write. Any further row-height or spacing arm on
+> this class is spending a run to arrive here again.
+>
+> **The three multi-sheet refusals are not page-sized shape extents either.** 17 of `041122`'s 2653
+> anchored drawings declare the whole A4 page as their extent; clamping those to 1 EMU gave Google 12
+> -> 12 and LibreOffice 9 -> 9. Refuted, and it costs nothing to know.
+>
+> So the honest state is: the discriminator for this class is not a model quantity (the previous run
+> measured that too), and the payer is not a spacing integer the writer owns. The next arm has to
+> attack the reader's own term, and the cheapest measurement that would name it is a document with one
+> row and one line, where the reader's per-row charge can be read off a single render.
+
+### The run before this one said
 
 > The arm is the right mechanism and the wrong trigger.
 >
@@ -70,9 +105,8 @@
 > EIGHTY-FOUR-DOCUMENTS-16DEC-relay.md section 6: the per-page `extra=` on the nine refused documents
 > against the 75 non-refused ones the arm also fires on, and which downstream arm emits the extra
 > `w:before`, so the ratchet can be answered with a number rather than a bypass.
-
-### The run before this one said
-
+>
+>
 > The arm is the right mechanism and the wrong trigger.
 >
 > A `w:before` that crosses the bottom of the sheet is a gap Google discards - it breaks the page for
@@ -121,14 +155,16 @@
 > bottom, and none of them could be scoped without a render.
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.6 h ago** |
+| Measured | **2.9 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -146,12 +182,12 @@ Accounts share 62% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 13:13 → running · 43 min |
+| Slot window | 13:13 → running · 59 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
+| Tool beats | 42 |
 | Longest silence | **20.8 min** — from 13:36:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **37 min of 43 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **52 min of 58 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -159,9 +195,9 @@ Accounts share 62% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

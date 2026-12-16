@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 13:13 → running IST · 43 min**
+**16 Dec 2026 · slot 13:13 → running IST · 59 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (213 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **37** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.39%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -40,8 +40,43 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 13:35 | **reverted** | 0/None | crossing-gap clamp: 300_prescription_rx 2 -> 1 CLEARED on Google (Drive, this run) with 0 new refusals in a 5-document sample, but it fires on 84 of 244 documents because the modelled googleExtraTw is |
+| 14:07 | **reverted** | 0/None | ROW-FIT (a row's cell content fitted inside its own w:trHeight, tool tools/p2w-bench/rowfit.py): Google price-list-right-aligned-amounts 2 -> 1 CLEARED (gpage-local.py, tag rowfit16dec, this run); 300_prescription_rx 2->2 (page-2 ink 104.4->41.8 pt), eq-matrix-05 2->2, itr 2->2, Fillable 12->12, Pra |
+| 14:26 | **reverted** | 0/None | FULL-PAGE-EXTENT ANCHORS ARE NOT THE CHARGE. 041122 carries 2653 wp:anchor drawings, all behindDoc, all relativeFrom=page, all inside one sheet (max page-relative y 835.7 pt of 841.9); 17 of them declare wp:extent 7559993x10692003 EMU - the whole A4 page - for a custGeom that draws a line or a box.  |
 
 ## Why nothing moved, in this run's own words
+
+> Three arms were built, rendered on Google through Drive and compared against HEAD. One cleared a
+> refusal. Nothing moved in the store, and the reason is the same for all three: the surplus that
+> makes Google lay one more sheet is a **reader** term, not spacing the writer controls.
+>
+> **The row-fit cleared one and cannot be scoped.** `price-list-right-aligned-amounts` 2 -> 1 with no
+> LibreOffice page moved on any of the nine. But the rule changes 60 of 244 documents, one by 787 pt,
+> and the pixel leg of those 60 is unmeasured. Landing it would trade one refusal for an unmeasured
+> rewrite of a quarter of the corpus - the exact trade that reverted the auto-slack arm.
+>
+> **And it is not the correction it looked like.** The source PDF draws that table at a 15.6 pt pitch
+> and the writer declares exactly 15.6 pt, so the growth looked like the writer outgrowing its own
+> declaration. After the fit the arm's own Google export still lays 17.0 pt a row. The second arm
+> (`--pad-tw 28`, fitting the content to declaration minus an assumed reader cell padding) rendered
+> byte-identical geometry, which refutes the padding hypothesis and shows why: the cell's `w:before`
+> is already at 156 tw and the shave is capped at what exists. The residual is ~0.95 pt a row of
+> reader term - cell padding or the line box for the cell's face - and no `w:before` shave reaches it.
+>
+> **That is the same wall the `w:trHeight hRule` family hit this morning.** Two independent
+> mechanisms, both measured to the same place: the writer cannot declare a height the reader lays,
+> because the reader adds a term the writer does not write. Any further row-height or spacing arm on
+> this class is spending a run to arrive here again.
+>
+> **The three multi-sheet refusals are not page-sized shape extents either.** 17 of `041122`'s 2653
+> anchored drawings declare the whole A4 page as their extent; clamping those to 1 EMU gave Google 12
+> -> 12 and LibreOffice 9 -> 9. Refuted, and it costs nothing to know.
+>
+> So the honest state is: the discriminator for this class is not a model quantity (the previous run
+> measured that too), and the payer is not a spacing integer the writer owns. The next arm has to
+> attack the reader's own term, and the cheapest measurement that would name it is a document with one
+> row and one line, where the reader's per-row charge can be read off a single render.
+
+### The run before this one said
 
 > The arm is the right mechanism and the wrong trigger.
 >
@@ -67,9 +102,8 @@
 > EIGHTY-FOUR-DOCUMENTS-16DEC-relay.md section 6: the per-page `extra=` on the nine refused documents
 > against the 75 non-refused ones the arm also fires on, and which downstream arm emits the extra
 > `w:before`, so the ratchet can be answered with a number rather than a bypass.
-
-### The run before this one said
-
+>
+>
 > The arm is the right mechanism and the wrong trigger.
 >
 > A `w:before` that crosses the bottom of the sheet is a gap Google discards - it breaks the page for
@@ -118,14 +152,16 @@
 > bottom, and none of them could be scoped without a render.
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 62% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2.6 h ago** |
+| Measured | **2.9 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -143,12 +179,12 @@ Accounts share 62% of their significant words - **the same blocker, named twice*
 
 | | |
 |:--|:--|
-| Slot window | 13:13 → running · 43 min |
+| Slot window | 13:13 → running · 59 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 40 |
+| Tool beats | 42 |
 | Longest silence | **20.8 min** — from 13:36:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **37 min of 43 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **52 min of 58 = 90%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -156,9 +192,9 @@ Accounts share 62% of their significant words - **the same blocker, named twice*
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| fix - diagnose and change the engine | **3 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **16 min** | `#################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `###################` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -178,86 +214,81 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-## Which stage, and the two numbers that decide it
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+# FIXER 16 DEC 13:55 IST — STAGE A. Three arms built and measured on Google; one clears a refusal, two are refuted. Google 9 / LibreOffice 0 unchanged.
 
-| | |
-|---|---:|
-| **Google refused (page count)** | **9** of 244 |
-| **LibreOffice refused (page count)** | **0** of 244 |
-| Stage | **A** - refusals zero on both renderers is the only work until it holds |
-| Row taken | `00_page_count`, the only row Stage A admits |
+**Stage: A.** Both refusal counts, from `gverify.py --report`, at the claim and now:
 
-Both read live off `gverify.py --report` on engine `19282927258e6ed6`, 244 of 244 measured on the
-engine in the tree.
+    Google       9 refused of 244      (13 pass every check offered)
+    LibreOffice  0 refused of 244      (68 pairs pass every check offered, 235 pairs compared)
+    pending      160 rows
 
-## The clean counts, side by side
+STAGE A is the only legal work while either count is above zero, and the row kind is
+`[page-count]` (`classpick.py`: `00_page_count`).
 
-| | Google (primary) | LibreOffice (secondary) |
-|---|---:|---:|
-| pass every check offered | **13** | **68** |
-| refused on page count | **9** | **0** |
+## The three arms this run built, rendered and compared against HEAD
 
-Google is the number that matters. LibreOffice's 68 is measured over the 235 documents the matrix
-compares, and it is already clean on refusals - the second gate is not what blocks the corpus.
+| # | arm | document | Google HEAD -> arm | LibreOffice |
+|---|---|---|---:|---|
+| 1 | **row-fit**: a table row's cell content fitted inside its own `w:trHeight` | price-list-right-aligned-amounts | **2 -> 1 CLEARED** | 1 -> 1 |
+| 1 | same arm | 300_prescription_rx | 2 -> 2 (page-2 ink 104.4 -> 41.8 pt) | 1 -> 1 |
+| 1 | same arm | eq-matrix-05 | 2 -> 2 | 1 -> 1 |
+| 1 | same arm | itr-computation-with-slab-table | 2 -> 2 | 1 -> 1 |
+| 1 | same arm | Account_Opening_Form_Fillable_filled | 12 -> 12 | 9 -> 9 |
+| 1 | same arm | Prakashan_Print_Fidelity_Handbook | 12 -> 12 | 10 -> 10 |
+| 2 | row-fit `--pad-tw 28` (content fitted to declaration minus assumed reader cell padding) | price-list-right-aligned-amounts | 1 -> 1, **identical geometry** — REFUTED | 1 -> 1 |
+| 3 | full-page-extent anchors clamped to 1 EMU | 041122-Account_Opening_Form | 12 -> 12 — REFUTED | 9 -> 9 |
 
-## The arm built this run, and what it measured
+Every Google number is a Drive render made in this run, one unique upload tag per arm
+(`gpage-local.py`). Every LibreOffice number is `soffice` on this pod.
 
-The 12:13 relay named it in its section 7.3 and did not build it: **the crossing-gap clamp, inside the
-rewrite's own pass**, keyed on the page's own Google debt (`writtenTw + googleExtraTwSeen -
-pageBudgetTw`) rather than a fitted constant. One helper and one call site in `DocxWriter.java`. It
-changes **exactly one integer per document**.
+## Why the one that works is not landed
 
-| measurement | result |
-|:--|:--|
-| Google, `300_prescription_rx`, Drive, unique suffix, this run | **2 -> 1 pages, CLEARED** |
-| Google, 4 further changed documents, all source 1 page | 1 -> 1, **no new refusal** |
-| Full corpus, `word/document.xml` against a byte-identical control | **84 of 244 changed** |
-| Of those 84, Google-refused | **1** - the arm's scope is wrong by about 84 to 1 |
-| Pixel leg, full corpus, both formats | **3 of 244 move a level**, every one ratchet-justified |
-| Gate | **REFUSED** - `w:before-any` +1 on 6 documents |
+The row-fit changes **60 of 244 documents** (`rowfit.py --census`), one of them by 787 pt, and the
+pixel leg of those 60 is unmeasured. It also turns out not to be the fidelity correction it looked
+like: the source PDF draws that table at a 15.6 pt pitch, the writer declares exactly 15.6 pt, and
+the arm's own Google export still lays **17.0 pt** — a ~0.95 pt a row reader term (cell padding or
+line box) that no `w:before` shave can reach, because the cell's `w:before` is already exhausted at
+156 tw. That is the same wall the `w:trHeight hRule` family hit this morning.
 
-The construct is proven on the primary renderer and its ink cost is near zero. What fails is the
-discriminator: `googleExtraTwSeen` is the engine's *estimate* of what Google lays, it is wrong in both
-directions, and keying the crossing test on it fires on 84 documents instead of 9.
+So it is a **finding, not a landed patch**: one refusal clears and no LibreOffice page moves, but a
+quarter of the corpus would be rewritten on a measurement that does not cover it.
 
-## Patches in hand
+## Patches in hand and what landed
 
-| arm | built | measured | landed |
-|:--|:--|:--|:--|
-| crossing-gap clamp (this run) | yes | Google 9 -> 8 in the sample, 84 of 244 changed, 3 pixel levels | **no** - gate refused on `w:before-any` +1 on 6 documents |
-| judged-overrun payment (12:13 relay) | yes | 1 refusal cleared, 4 pixel levels worse | no - refused by that run |
-| `!ctx.inColumn` at the charge sites (12:13 relay) | yes | 4 new Google refusals | no - refused on Google |
-| `w:before` clamp, Drive dose table (earlier) | yes | 3 of the 6 single-sheet refusals clear, LO costs 0.00/0.03/0.09 | no - the engine could not locate the gap |
+    landed   tools/p2w-bench/rowfit.py              the rule, with --census / --from-store / --pad-tw
+    landed   FINDINGS/16DEC-ROW-FIT-CLEARS-ONE-REFUSAL-AND-CHANGES-60-OF-244-fixer.md
+    landed   two refutations recorded in ATTEMPTS.json, with the numbers
+    NOT landed  the row-fit as an engine or pipeline change - reason above
 
-**Nothing landed. The tree is `19282927258e6ed6` and the corpus is byte-identical to the control this
-run started on: 0 of 244 `word/document.xml` differ. `regress.py --check` PASS on the full corpus,
-both formats.**
+Engine bytes unchanged: `gverify` still reads 244 of 244 measured on the engine in the tree
+(`19282927258e6ed6`), so every count above is current.
 
-## Rows closed, attempts, and what remains
+## Rows closed, attempts made
 
-| | |
-|---|---:|
-| Attempts this run | **1** - attempt 23 on `page-count:300_prescription_rx` |
-| Agents deployed | **2**, both landed, both filed in `FINDINGS/` |
-| Rows closed | **0** |
-| Documents clean in Google | 13 of 244 - unchanged |
-| Pending | **160** rows, 8 closeable by a patch |
-| What remains for this class | a discriminator that separates the 9 spilled pages from the 75 the arm also fires on |
+    rows closed        0
+    attempts           3 on [page-count] rows
+                       12 on page-count:price-list-right-aligned-amounts (held open)
+                       6  on page-count:041122-Account_Opening_Form
 
-## The two agents, and what they settled
+Each attempt is a change that differs from HEAD, built, measured before and after on both
+renderers, compared against HEAD, with one line saying why it failed.
 
-| agent | question | answer |
-|:--|:--|:--|
-| Explore | which path emits the extra `w:before` | **`footPart()`, `DocxWriter.java:3160`** - the foot band leaves `document.xml` only while its gap clears 673 twips of an 842 pt sheet; clamp below that and the paragraph stays in the body. A known cascade with a named site, not a spread |
-| general-purpose | can any model quantity separate the 9 refusals from the rest | **no** - the refused range sits strictly inside the clean range on `extra`, `extra/exact` and judged overrun; at zero false positives every candidate catches 0 to 3 of 9 |
+## What remains, in the order the next run should take it
 
-The second answer is the run's most useful result: the discriminator is not in the model, so the class
-needs a calibration of the renderer's error per construct, not a threshold. Per-page numbers are in
-`FINDINGS/crossing-gap-trigger-per-page.csv`; both findings are filed in `FINDINGS/`.
+1. Google refused 9, LibreOffice refused 0. The two mechanisms this class has been chasing —
+   a `w:before` shave and a `w:trHeight`/`hRule` declaration — are now both measured to their wall
+   on the same nine documents. The remaining surplus is a **reader** term (~0.95 pt a row on a
+   table, ~1.4 pt a row on the same table before the fit) that the writer neither declares nor
+   charges, and the next arm has to attack that, not the spacing.
+2. `rowfit.py --from-store` is a measured repair for 1 of 9 at zero LibreOffice cost. It becomes
+   landable the day a post-conversion step exists that the gate itself builds; until then a docx
+   written outside the engine is a document the gate cannot score.
+3. The three multi-sheet refusals (12 -> 9, 12 -> 9, 12 -> 10) plateau under every shave and are
+   not made of page-sized shape extents either (measured and refuted this run). They need their own
+   diagnosis.
 
-## Evidence kept
+## Duration
 
-* Release `p2w-crossgap-arm-16dec-relay` - five arm documents, each render attributable to its bytes.
-* `FINDINGS/THE-CROSSING-GAP-CLAMP-CLEARS-ONE-GOOGLE-REFUSAL-AND-FIRES-ON-EIGHTY-FOUR-DOCUMENTS-16DEC-relay.md`
-* Attempt 23 recorded in `ATTEMPTS.json`.
-* Nothing deleted. Nothing written to the user's Drive root.
+Claimed 13:55 IST, report written 14:12 IST — 17 minutes of work so far, and the slot is still held;
+work continues until the platform ends the run.
