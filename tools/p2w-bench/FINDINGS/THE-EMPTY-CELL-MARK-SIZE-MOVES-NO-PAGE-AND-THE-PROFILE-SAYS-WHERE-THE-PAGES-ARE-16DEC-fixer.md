@@ -81,10 +81,10 @@ every cell of a row counts a row's height once per cell in it. Any future run th
 summing over cell paragraphs will overstate it by the row count.
 
 **2. The arm is not a no-op on layout.** `300_prescription_rx` page 1 ink bottom moved
-**837.9 → 797.9** — 40 pt of Google flow height recovered from 3 paragraphs — and the footer it
-spills is 41.8 pt. That document is now **2.3 pt** from closing, and this arm is what gave it the
-40. It is reverted only because it lands no page; it is the baseline the next arm on this document
-starts from.
+**837.9 → 797.9** — 40 pt of Google flow height recovered from 3 paragraphs. Its footer needs
+**76.2 pt** (`w:before` 68.5 + a 7.7 pt line at 6.5 pt) and page 1 has **44.1 pt** free, so it is
+**32.1 pt** from closing, not 2.3. It is reverted because it lands no page; it is the baseline the
+next arm on this document starts from, and 32 pt is the size of the hole it has to fill.
 
 **3. The payer is a page, and nothing on this row has been aimed at a page.** This is the finding
 that matters. `gpage-local.py` reports one number — the total page count — and every arm on this row
@@ -92,8 +92,8 @@ for two weeks was chosen from that number: the line-box re-parameterisation, the
 auto construct, the crossing-gap clamp, the negative `w:before`. Each moved the total. None was aimed
 at a page. The per-page profile shows they are different problems:
 
-    300_prescription_rx    src [802.5]           google [797.9, 41.8]
-    price-list-...-amounts src [803.8]           google [740.8, 60.5]
+    300_prescription_rx    src [802.5]           google [797.9, 41.8]   needs 76.2, has 44.1
+    price-list-...-amounts src [803.8]           google [740.8, 60.5]   needs 103.2, has 101.2
     330_cad_drawing_sheet  src [582.6]           google [586.0, 106.7]   (landscape, H=595.3)
     itr-computation-...    src [830.0]           google [830.2, 53.6]
     script-devanagari-08   src [641.6]           google [813.0, 83.6]
@@ -104,14 +104,20 @@ at a page. The per-page profile shows they are different problems:
 and Google lays 1006 pt of it, twice the height. A construct that clears the orphans does nothing for
 eq-matrix, and a construct that halves eq-matrix's height is not what the others need.
 
-**4. `price-list-right-aligned-amounts` is a "should have fitted".** Page 1 ends at 740.8 with
-**101.2 pt free**; the block Google pushed is **60.5 pt**. It had 40.7 pt more room than the block
-needs, and Google pushed it anyway. That is not a height problem at all — it is Google measuring the
-pushed block as taller than it draws it, which is what a table row carrying a `w:trHeight` above its
-drawn content does. That document has 38 `cantSplit` rows with 38 `w:trHeight`. **This is the next arm
-on this row and it is cheap:** find the row whose declared height exceeds its drawn height on
-`price-list`, and price it. If a row's declared height is what decides the split, the fix is to write
-the row height the row draws, not the height the pitch stack computes.
+**4. AND THE "SHOULD HAVE FITTED" THIS RUN WROTE DOWN FIRST IS WRONG — RETRACTED IN THE SAME RUN.**
+The first reading of `price-list-right-aligned-amounts` was: page 1 ends at 740.8 with 101.2 pt free,
+the block Google pushed draws only 60.5 pt, so Google pushed a block that fitted by 40.7 pt, which is
+a `w:trHeight` problem. **That is refuted by the declaration.** The pushed paragraph carries
+`w:before="1898"` — 94.9 pt — plus a 7.7 pt line at `sz=14` (7 pt): it needs **103.2 pt** and page 1
+had **101.2 pt**, so it is short by **2.0 pt** and Google was right to push it. The trap is general
+and it caught this run: **a paragraph's `w:before` is not drawn at the top of a page**, so the ink on
+the pushed page is a lower bound on the block's height, never the height itself. `300_prescription_rx`
+is the same trap one document over — 41.8 pt of ink against a 76.2 pt declaration.
+
+The tool this run wrote printed "near miss of 40.7 pt" from the ink alone. It now prints the ink as a
+lower bound and says where the requirement actually lives. **Both near misses are 2.0 and 32.1 pt of
+real hole, not 40.7 and 2.3 — and the search for a row-height defect on `price-list` is cancelled
+before it was built, which is the point of writing it down.**
 
 ## The tool this run wrote
 
@@ -130,3 +136,7 @@ the one thing 041122 is not.
 A Google page count for `price-list-right-aligned-amounts` or `300_prescription_rx` that moves on a
 construct the profile says is aimed at the orphan page. The profile is a claim about where the height
 is; the page count is the claim about whether it matters. Neither is evidence for the other.
+
+And the retraction in point 4 is itself falsifiable: if a Google render of `price-list` shows its
+footer on page 1 after `w:before` is reduced by 2 pt and nothing else moves, then the 103.2 pt
+declaration was not the requirement and the row-height reading was right after all.

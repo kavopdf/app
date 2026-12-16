@@ -116,17 +116,31 @@ def compare(name, g, s):
             break
     tail = g[len(s)]["ink"] if len(g) > len(s) else 0.0
     short = [i + 1 for i in range(min(len(g), len(s))) if g[i]["ink"] < s[i]["ink"] - 1.0]
-    print("  surplus %.1f pt on the page after the source's last; the first page Google breaks "
-          "early is %s" % (tail, first if first else "none (the surplus is at the end only)"))
+    print("  surplus %.1f pt of ink on the page after the source's last; the first page Google "
+          "breaks early is %s" % (tail, first if first else "none (the surplus is at the end only)"))
     if short:
         print("  pages where Google's ink ends above the source's: %s"
               % ", ".join(str(p) for p in short))
         free = round(h - g[first - 1]["ink"], 1) if first else 0.0
-        print("  page %s had %.1f pt free and the block it pushed is %.1f pt, so this is a "
-              "near miss of %.1f pt" % (first, free, tail, abs(tail - free))
-              if first and tail > 0 else "")
+        print("  page %s had %.1f pt free below its lowest ink" % (first, free) if first else "")
     print("  the last page carries %.1f pt of ink%s"
           % (tail, " - an orphan, not a page of extra height" if tail < 120 else ""))
+    # WHAT THIS TOOL CANNOT TELL YOU, SAID HERE SO NOBODY READS IT INTO THE NUMBERS.
+    #
+    # The ink on the pushed page is NOT the space the block needs, and the difference is not small.
+    # A paragraph's w:before is not drawn at the top of a page, so a block that needs 76.2 pt
+    # (before 68.5 + a 7.7 pt line) can show 41.8 pt of ink when it lands on page 2 - measured 16 Dec
+    # on 300_prescription_rx, where this tool first printed "page 1 had 44.1 pt free and the block it
+    # pushed is 41.8 pt, so this is a near miss of 2.3 pt" and the declaration says it was 32.1 pt
+    # short. price-list-right-aligned-amounts is the same trap: 60.5 pt of ink, 103.2 pt of
+    # declaration (before 94.9 + a 7.7 pt line), against 101.2 pt free - short by 2.0 pt, not the
+    # 40.7 pt of room the ink alone suggests. So the free space above is real and the ink below is a
+    # LOWER BOUND on the requirement; the requirement itself is `w:before + w:line` on the first
+    # paragraph of the pushed block, and that is in the docx, not in the render.
+    if len(g) > len(s):
+        print("  the block's ink on the page it was pushed to is a LOWER BOUND on what it needs: a")
+        print("  paragraph's w:before is not drawn at a page top, so read `w:before + w:line` on the")
+        print("  first paragraph of the pushed block in the docx before calling this a near miss.")
 
 
 def main():

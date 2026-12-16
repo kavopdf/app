@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 20:57 → running IST · 31 min**
+**16 Dec 2026 · slot 20:57 → running IST · 32 min**
 
 
 ## Clean count
@@ -60,65 +60,30 @@
 > the row count.
 >
 > The arm was not a no-op on layout - 300_prescription_rx page 1 ink bottom moved 837.9 to 797.9, 40 pt
-> of Google flow height recovered from three paragraphs, against a footer spill of 41.8 pt - so the
-> construct is real and worth 40 pt on a document that is now 2.3 pt from closing. It is reverted only
-> because it lands no page, and landing it would have put 32 unmeasured documents in front of Google on
-> the strength of six controls.
+> of Google flow height recovered from three paragraphs - so the construct is real and worth 40 pt on a
+> document whose footer needs 76.2 pt against the 44.1 pt it now has free. It is reverted only because
+> it lands no page, and landing it would have put 32 unmeasured documents in front of Google on the
+> strength of six controls.
 >
 > What the run did land is the instrument that makes the next arm aimable. `gprofile.py` prints the y of
 > the lowest ink on every page of the Google export against the source. `gpage-local.py` reports one
 > number and every arm on this row for two weeks was chosen from it: the line-box re-parameterisation,
 > the floored line, the auto construct, the crossing-gap clamp, the negative w:before. All five moved the
 > total; none was aimed at a page. The profile shows the nine refusals are not one defect. Four are a
-> 41.8 to 83.6 pt orphan pushed onto a second page. eq-matrix-05 is not: its source is half a sheet at
+> 41.8 to 106.7 pt orphan pushed onto a second page. eq-matrix-05 is not: its source is half a sheet at
 > 496.8 pt and Google lays 1006 pt of it, twice the height, which is Google's charge on 38 paragraphs
-> written w:line="13" exact - 0.65 pt in LibreOffice, a full line in Google. And
-> price-list-right-aligned-amounts is not a height problem at all: page 1 ended at 740.8 with 101.2 pt
-> free and Google pushed a 60.5 pt block anyway, which is what a row carrying a w:trHeight above its
-> drawn content does. That is the next arm and it is cheap.
-
-### The run before this one said
-
+> written w:line="13" exact - 0.65 pt in LibreOffice, a full line in Google.
 >
->
->
->
-> Nothing moved because the two arms that could serve BOTH renderers were measured and neither can be
-> landed, and the reason is a property of the construct rather than a constant to tune.
->
-> The construct is now located beyond argument. On eq-matrix-05, same bytes, three renders: the source
-> draws its last baseline at 494.2 pt, LibreOffice lays the same document at 494.2 pt, and Google lays it
-> at 752.8 pt with a second sheet. LibreOffice reproduces the source to 0.0 pt, so the writer's placement
-> is right and the 258.6 pt is Google's charge on the 38 paragraphs written w:line="13" exact - 0.65 pt in
-> LibreOffice, a full line in Google, which does not implement exact.
->
-> There are only three ways to write a sub-line paragraph, and this run measured the third:
->
-> exact with a hairline   LibreOffice 0.65 pt, Google a full line        (HEAD, the defect)
-> auto with a small line  LibreOffice clamps at half a line, Google tiny  (the floor family, refuted)
-> auto + negative before  LibreOffice breaks the page                    (refuted here, 1 sheet -> 30)
->
-> The third was the one shape that gives both readers the drawn pitch with no ink moving in either. It is
-> unavailable: a paragraph carrying a negative w:before starts a new sheet in LibreOffice, 108 of them and
-> 30 sheets where HEAD has 1. So the fragment cannot be a paragraph of its own, and every remaining fix is
-> a merge rather than an attribute - the writer has to append the fragment's runs to the paragraph above
-> with a tab stop at the fragment's own left indent. That is a writer change, not a property, and it is
-> the only unmeasured arm left in this class that can serve both renderers.
->
-> The second arm - the floor writing a twip count into a field that means 240ths of a line - is correct
-> and it is measured: it takes 300_prescription_rx's header from 218.0 pt back to 181.7 against the
-> source's 181.5, its page last ink from 836.9 to 800.6 against the source's 800.9, and on Google it
-> takes page 2 from two footer lines to one, page 1 ending at 837.9 of 842. It is 24 pt from clearing a
-> refusal and it does not clear one, and flipping it to default-on changes the engine fingerprint, which
-> makes 244 documents owe a Google re-measurement that this slot cannot pay for. Landing it anyway is the
-> one thing OWNERSHIP.md 4b forbids.
->
-> So: no refusal cleared, no engine change landed, and the two attempts are the evidence. What did land
-> is the localisation, the refutation, and a tool that stops a two-build comparison from being answered
-> with one build's render - which is how the first table in this run read 36 better and 14 worse and the
-> right answer was 9 and 2.
-
-Accounts share 20% of their significant words - a different account (the cut is 50%).
+> And the run then tried to prove itself wrong, and did. The first reading of
+> price-list-right-aligned-amounts was that Google pushed a 60.5 pt block off a page with 101.2 pt free,
+> a should-have-fitted and therefore a row-height defect. The declaration says otherwise: the pushed
+> paragraph carries w:before="1898" (94.9 pt) plus a 7.7 pt line, so it needs 103.2 pt against the 101.2
+> pt free - short by 2.0 pt, and Google was right. The trap is general: a paragraph's w:before is not
+> drawn at the top of a page, so the ink on the pushed page is a lower bound on the block's height, never
+> the height itself. 300_prescription_rx is the same trap one document over, 41.8 pt of ink against a
+> 76.2 pt declaration. gprofile.py printed "near miss of 40.7 pt" from the ink alone and now prints the
+> ink as a lower bound and says where the requirement lives. Both documents are 2.0 and 32.1 pt of real
+> hole, not 40.7 and 2.3 - and one arm was cancelled before it was built, which is the point.
 
 ## The txt
 
@@ -139,7 +104,7 @@ Accounts share 20% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 20:57 → running · 31 min |
+| Slot window | 20:57 → running · 32 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 37 |
 | Longest silence | **17.2 min** — from 20:58:21, after `pending.py: reading the pending gate` |
