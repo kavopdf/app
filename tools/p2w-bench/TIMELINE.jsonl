@@ -24758,3 +24758,4 @@
 {"t": 1797430814.0418854, "ist": "19:50:14", "ev": "beat", "d": "p2w.py: scoring bank-statement-horizontal-ru (2 in this pass)"}
 {"t": 1797430822.790501, "ist": "19:50:22", "ev": "beat", "d": "p2w.py: scoring boq-tender-bill-of-quantitie (4 in this pass)"}
 {"t": 1797430831.6216643, "ist": "19:50:31", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (6 in this pass)"}
+{"t": 1797430840.387482, "ist": "19:50:40", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (8 in this pass)"}
