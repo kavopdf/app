@@ -1,18 +1,13 @@
 {
- "agents": [
-  "Untried page-count arms vs the nine refusals",
-  "Audit of the line-box re-parameterisation",
-  "Untr-01",
-  "Audi-01"
- ],
- "attempts": 3,
+ "agents": [],
+ "attempts": 1,
  "class": "",
  "docs_improved": 0,
- "ended": "08:57",
- "ended_ts": 1797391653.633419,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "08:03",
- "started_ts": 1797388387.9073708
+ "started": "09:20",
+ "started_ts": 1797393038.9620388
 }
