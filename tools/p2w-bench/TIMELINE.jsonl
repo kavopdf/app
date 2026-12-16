@@ -23681,3 +23681,4 @@
 {"t": 1797400083.686575, "ist": "11:18:03", "ev": "beat", "d": "score-slice: slice 1 starting, 239 to go"}
 {"t": 1797400111.0949306, "ist": "11:18:31", "ev": "beat", "d": "p2w.py: scoring 06_rect_paid_stamp_red_trans (2 in this pass)"}
 {"t": 1797400120.0361896, "ist": "11:18:40", "ev": "beat", "d": "p2w.py: scoring 08_two_overlapping_stamps (4 in this pass)"}
+{"t": 1797400128.9705327, "ist": "11:18:48", "ev": "beat", "d": "p2w.py: scoring 10_stamp_as_image (6 in this pass)"}
