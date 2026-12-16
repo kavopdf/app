@@ -25413,3 +25413,6 @@
 {"t": 1797450616.171722, "ist": "01:20:16", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797450616.1923516, "ist": "01:20:16", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797450621.3526359, "ist": "01:20:21", "ev": "beat", "d": "relay: claimed slot, reading live numbers"}
+{"t": 1797450628.0028849, "ist": "01:20:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797450631.5981, "ist": "01:20:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797450634.9810092, "ist": "01:20:34", "ev": "beat", "d": "pending.py: reading the pending gate"}
