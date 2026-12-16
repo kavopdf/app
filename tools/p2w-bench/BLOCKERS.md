@@ -6015,3 +6015,29 @@ concurrency the 11 Dec findings name, and it is why the record and the ledger di
 
 Nothing is blocked. The work is in `FINDINGS/THE-RUNLESS-LINE-LAW-CLEARS-ONE-GOOGLE-REFUSAL-AND-
 COSTS-FIVE-DOCUMENTS-16DEC-relay.md` and in `ATTEMPTS.json` (`00_page_count`, 22:30).
+
+## 16 Dec, fixer (:50 slot, claim 21:55 IST) - the window writer, and two runs on one slot
+
+Two facts, both measured this run, neither blocked work.
+
+**1. `round.py --claim-fixer` does not stamp `RUN.json`.** A claim rewrites `ROUND.json` and leaves
+`RUN.json` describing the run before it. Measured 22:49 IST: `RUN.json` held `20:57 -> 21:32`, the
+relay's window, while this slot had been claimed at 21:55 - so `report.py` printed the previous
+run's window as this run's header, and `_attempts_this_run()` windows `ATTEMPTS.json` on
+`started_ts`..`ended_ts` and would count this run's attempts as zero. The relay hit the same thing at
+22:30 (see the entry above). This run corrected the record by hand and said so in `LAST-MESSAGE.md`.
+**The fix belongs in `round.py`'s claim path: write `RUN.json`'s `started`/`started_ts` at the moment
+the claim succeeds, and `ended`/`ended_ts` at release.** Not done here - it was 60 minutes in and the
+report was owed; it is named so the next run does it in the first ten minutes rather than at the end.
+
+**2. A full rebuild at HEAD started at 17:03:10 UTC while a property-keyed corpus was on disk**, and
+a stale `.git/index.lock` was left at 17:06:21 with no git process behind it. Observed, not explained:
+`.progress.json` reads engine `19282927258e6ed6` at `2026-12-16T17:03:10`, 160 of 244 `.docx` carry
+mtimes 17:03-17:06, and the arm's own engine was `a450ed76b59ad22a`. Whatever starts it, the
+consequence is a rule for every run: **after any long measurement, re-verify that the corpus on disk
+is the engine you think it is before reading a number off it.** This run did, found 160 documents
+reverted, rebuilt, and proved 0 of 244 differ from its pre-arm snapshot before trusting anything.
+A stale `index.lock` from a killed build must be removed by hand or the next commit cannot be made.
+
+Nothing is blocked. The work is in
+`FINDINGS/THE-ADVANCE-BOX-ARM-CLEARS-FOUR-AND-BREAKS-FOUR-MEASURED-ON-ALL-244-16DEC-fixer.md`.

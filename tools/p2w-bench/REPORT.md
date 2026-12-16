@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 20:57
+# Fixer report - 2026-12-16 21:55
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 20:57 → 21:32 IST · 34 min**
+**16 Dec 2026 · slot 21:55 → 22:49 IST · 53 min**
 
 
 ## Clean count
@@ -25,8 +25,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **7 disagreement(s)** - .txt age: measured 7.3 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **7 disagreement(s)** - .txt age: measured 7.4 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,58 +42,18 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 21:18 | **reverted** | 0/15 | THE EMPTY-CELL MARK SIZE - BUILT, CONVERTED, AND MEASURED ON GOOGLE, AND THE PAGE COUNT DID NOT MOVE ON ANY OF 15 DOCUMENTS. The construct: a mark-only <w:p> in a table cell declaring w:line="1" w:lin |
+| 22:30 | **reverted** | 1/244 | TWO ARMS, BOTH MEASURED ON THE ENGINE IN THE TREE. (A) The landed cell-box construct unscoped from ctx.autoPage (DocxWriter.java:9983, one conjunct deleted): REFUTED AT THE SITE with no upload - byte-identical output on 16 table-heavy documents including all six single-sheet refusals, because the 17 |
+| 22:46 | **reverted** | 4/9 | THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the |
 
 ## Why nothing moved, in this run's own words
 
 *(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
 
-### The run before this one said
-
-> Nothing moved because the arm this run built was aimed at a bucket that is not the payer, and the
-> measurement that says so is the one the run took: on `Account_Opening_Form_Fillable_filled`, 194
-> mark-only table-cell paragraphs had their inherited 10 pt mark cut to 1 pt, LibreOffice's page count
-> held at 9 on all 25 affected documents, and Google's page count held at 12 on all 15 documents put in
-> front of it - nine refused plus six controls. Zero closed, zero added.
->
-> The bucket was nominated by both of this run's sub-agent reports on the nine refused documents, from
-> the arithmetic 184 empty paragraphs x 11.8 pt = 2035 pt = 2.42 sheets on 041122. That arithmetic is
-> wrong and it is wrong for a reason that generalises: a table row is as tall as its tallest cell, not
-> the sum of its cells, so summing per-paragraph height over every cell of a row counts a row's height
-> once per cell in it. Any run that prices a bucket by summing over cell paragraphs will overstate it by
-> the row count.
->
-> The arm was not a no-op on layout - 300_prescription_rx page 1 ink bottom moved 837.9 to 797.9, 40 pt
-> of Google flow height recovered from three paragraphs - so the construct is real and worth 40 pt on a
-> document whose footer needs 76.2 pt against the 44.1 pt it now has free. It is reverted only because
-> it lands no page, and landing it would have put 32 unmeasured documents in front of Google on the
-> strength of six controls.
->
-> What the run did land is the instrument that makes the next arm aimable. `gprofile.py` prints the y of
-> the lowest ink on every page of the Google export against the source. `gpage-local.py` reports one
-> number and every arm on this row for two weeks was chosen from it: the line-box re-parameterisation,
-> the floored line, the auto construct, the crossing-gap clamp, the negative w:before. All five moved the
-> total; none was aimed at a page. The profile shows the nine refusals are not one defect. Four are a
-> 41.8 to 106.7 pt orphan pushed onto a second page. eq-matrix-05 is not: its source is half a sheet at
-> 496.8 pt and Google lays 1006 pt of it, twice the height, which is Google's charge on 38 paragraphs
-> written w:line="13" exact - 0.65 pt in LibreOffice, a full line in Google.
->
-> And the run then tried to prove itself wrong, and did. The first reading of
-> price-list-right-aligned-amounts was that Google pushed a 60.5 pt block off a page with 101.2 pt free,
-> a should-have-fitted and therefore a row-height defect. The declaration says otherwise: the pushed
-> paragraph carries w:before="1898" (94.9 pt) plus a 7.7 pt line, so it needs 103.2 pt against the 101.2
-> pt free - short by 2.0 pt, and Google was right. The trap is general: a paragraph's w:before is not
-> drawn at the top of a page, so the ink on the pushed page is a lower bound on the block's height, never
-> the height itself. 300_prescription_rx is the same trap one document over, 41.8 pt of ink against a
-> 76.2 pt declaration. gprofile.py printed "near miss of 40.7 pt" from the ink alone and now prints the
-> ink as a lower bound and says where the requirement lives. Both documents are 2.0 and 32.1 pt of real
-> hole, not 40.7 and 2.3 - and one arm was cancelled before it was built, which is the point.
-
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **7.3 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **7.4 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -111,12 +71,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 20:57 → 21:32 · 34 min |
+| Slot window | 21:55 → 22:49 · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 48 |
-| Longest silence | **17.2 min** — from 20:58:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **27 min of 34 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 78 |
+| Longest silence | **23.6 min** — from 22:09:34, after `corpus-slice: 6 of 6 converted` |
+| Silences over 2 min | 5 |
+| Time with no tool call | **41 min of 51 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -124,11 +84,17 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| build - compiling the engine | **4 min** | `###` |
-| fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `############` |
-| record - attempt, handoff, class rows | **4 min** | `###` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `##` |
+| build - compiling the engine | **8 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **35 min** | `###############` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+
+- `STAGE A: snapshotting HEAD corpus, about to build the advance-construct arm on all 244`
+- `STAGE A: Google page counts for the advance-box arm, 244 documents`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
