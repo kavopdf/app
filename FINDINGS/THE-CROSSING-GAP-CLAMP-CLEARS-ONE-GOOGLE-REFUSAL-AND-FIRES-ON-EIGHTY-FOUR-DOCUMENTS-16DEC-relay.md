@@ -1,0 +1,118 @@
+# THE CROSSING-GAP CLAMP CLEARS `300_prescription_rx` ON GOOGLE - AND FIRES ON 84 OF 244 DOCUMENTS
+
+**16 Dec 2026, relay slot (claimed 13:14 IST, slot free - the :50 run had released at 13:12).
+Stage A. Google refused 9, LibreOffice refused 0, both read live off `gverify.py --report` on engine
+`19282927258e6ed6`, 244 of 244 measured on the engine in the tree.**
+
+This is the arm the 12:13 relay named in its §7.3 and did not build: *the clamp has to be applied
+inside the rewrite's own pass, where `autoTw` and the page's excess are both known numbers, rather
+than through `fitPage`.* It was built, it works on the renderer, and it is refused by the gate on
+scope. Every number below is from this run.
+
+---
+
+## 1. What was built
+
+One helper and one call site, both in `DocxWriter.java`:
+
+* `clampCrossingGap(pg, wantTw, totalTw, extraTw, budgetTw)` - one pass over the page's own bytes,
+  the same sum `spacingTw` takes the page's height with (`w:before` + `w:line` + `w:trHeight` at
+  table/text-box depth 0), recording the height above each top-level `w:before`. The FIRST gap whose
+  bottom - prefix, plus the page's excess spread over the page in proportion to how far down the gap
+  sits, plus the gap itself - passes the sheet edge is the crossing point; the gap clamped is the
+  LARGEST gap at or below that point, by `min(its value, the page's Google debt)`.
+* the call site is the last statement of the `ctx.autoPage` rewrite block (after
+  `writtenTw = autoTw; autoRewriteTw = autoTw;`), gated on `autoRewrote && crossDebtTw > 0`, with
+  `writtenTw` re-read off the bytes afterwards.
+
+**THE ARM CHANGES EXACTLY ONE INTEGER PER DOCUMENT**, which is the same shape as the 16 Dec Drive
+measurement that proved the construct. Verified by diffing the emitted `word/document.xml` against
+the control build:
+
+   300_prescription_rx              1371 -> 0        (one changed region)
+   price-list-right-aligned-amounts 1898 -> 1470     (one changed region)
+   330_cad_drawing_sheet            2015 -> 1407     (one changed region)
+
+## 2. The primary renderer: ONE CLEARED, NO NEW REFUSAL IN THE SAMPLE
+
+`gpage.py`, release `p2w-crossgap-arm-16dec-relay`, unique suffix per build, each count attributable
+to the bytes that produced it:
+
+| document | control | arm | |
+|---|---:|---:|---|
+| `300_prescription_rx` | **2** | **1** | **CLEARED** |
+| `374_org_chart` | 1 | 1 | held (source 1 page) |
+| `gst-invoice-with-qr-code` | 1 | 1 | held (source 1 page) |
+| `brochure-3col-with-sidebar-box` | 1 | 1 | held (source 1 page) |
+| `table-of-contents-dot-leaders` | 1 | 1 | held (source 1 page) |
+
+The four held documents are all in the 84-document changed set, so this is a real check that the arm
+does not push a document Google already renders correctly over the edge. **Google 9 -> 8.**
+
+## 3. And the scope is the whole defect: 84 of 244 documents change
+
+    changed word/document.xml : 84 of 244, against a byte-identical control on the same pod
+    of those 84, Google-refused: 1   (the nine refusals; 300 is the only one this arm reaches)
+
+So the arm's target-selection is wrong by a factor of about 84 to 1. The reason is the number the
+clamp is keyed on: `googleExtraTwSeen` is the ENGINE'S ESTIMATE of what Google will lay, and the
+corpus already records it being wrong in both directions. Measured this run, `-Dp2w.debugFlow=1`,
+the four documents it was expected to reach:
+
+| document | exact | `extra=` (model) | budget | auto | Google truth |
+|---|---:|---:|---:|---:|---|
+| `300_prescription_rx` | 16002 | 2751 | 16836 | 16664 | 2 pages |
+| `price-list-right-aligned-amounts` | 16056 | 1077 | 16836 | 16187 | 2 pages |
+| `330_cad_drawing_sheet` | 11339 | 766 | 11904 | 11746 | 2 pages |
+| `itr-computation-with-slab-table` | 16773 | 866 | 16836 | 17081 | 2 pages |
+
+The estimate is what decides whether a gap "crosses", so the clamp fires wherever the estimate is
+large - which is 84 documents, not 9. **The construct is not the problem; the discriminator is.**
+This is the same wall the class has hit all week, reached from a new direction.
+
+## 4. The gate refuses it, and it is right to
+
+`regress.py --check`, full corpus, both formats, on the arm engine `96c5dafe0f0d7369`:
+
+    docx: no document got worse, and no new one joined the debt
+    txt : no document worse than baseline
+    debt ratchet: 3 movement(s), every one justified - allowed
+      041122-Account_Opening_Form       98.65 -> 99.02   JOINED
+      300_prescription_rx                0.35 -> 4.76    DEEPENED
+      Account_Opening_Form_Fillable_fill 98.65 -> 99.02  DEEPENED
+    google-safe: w:before-any 84 now, the mark has 83  (brochure-3col-with-sidebar-box)
+                 ... the same +1 on gst-invoice-with-qr-code, question-paper-marks-right-margin,
+                 report-2col-table-spanning-both-columns, table-inside-two-column-page,
+                 table-of-contents-dot-leaders
+    REFUSED. This commit would land a regression or an unmeasured engine.
+
+**Only 3 of the 84 changed documents move a pixel level**, and the ratchet allows all three - so the
+ink cost of the construct is genuinely near zero, which is the best news in this file. What refuses
+the commit is the `w:before-any` ratchet: clamping a gap shortens the page, the page then has slack,
+a downstream arm takes a different branch, and one more paragraph carrying a `w:before` is emitted.
+`w:before-any` is documented in `google_safe.py` as *"not a defect on its own (Google honours it 1:1
+except at a page top)"*, and the mark may only fall - so a legitimate cascade is indistinguishable
+from a spread at that mark.
+
+## 5. State after this run
+
+* Engine reverted to `19282927258e6ed6`; corpus rebuilt on it and **0 of 244** `word/document.xml`
+  differ from the control this run started on.
+* `regress.py --check` **PASS** on the full corpus, both formats.
+* Google refused **9 of 244**, LibreOffice refused **0 of 244** - unchanged.
+* Release `p2w-crossgap-arm-16dec-relay` kept as evidence (5 arm documents). Nothing deleted.
+* Attempt 23 recorded on `page-count:300_prescription_rx`.
+
+## 6. What the next run should do
+
+1. **Do not rebuild the clamp's mechanism.** It clears a Google refusal with one integer and a
+   near-zero pixel cost. What it needs is a discriminator that separates the 9 pages Google spills
+   from the 75 it does not.
+2. **The two numbers that would give it, both cheap:** the per-page `extra=` the model charges on the
+   nine refused documents versus the 75 non-refused ones it also fires on - if the model's estimate
+   is the discriminator it will separate there; and the `w:before-any` cascade (which downstream arm
+   emits the extra paragraph) so the ratchet can be answered with a measurement rather than a
+   bypass.
+3. **`price-list-right-aligned-amounts` is one gap away and the arm proves the size of the move it
+   needs: 428 twips** (1898 -> 1470 clears it, measured 16 Dec by the judged-overrun arm, and this
+   run's debt arithmetic lands on the same 428 independently).

@@ -1,4 +1,3 @@
-| 13 Dec 06:22 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 06:52 | classifier | slot claimed - classifier running |
 | 13 Dec 07:45 | fixer | attempt page-count:363_warranty_card -> reverted (2/244 moved) |
 | 13 Dec 08:14 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +197,4 @@
 | 16 Dec 12:44 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/? moved) |
 | 16 Dec 12:51 | fixer | slot FORCED released - no reason given |
 | 16 Dec 13:14 | fixer | slot claimed - fixer running |
+| 16 Dec 13:36 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |

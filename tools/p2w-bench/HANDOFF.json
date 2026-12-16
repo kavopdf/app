@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "12:01",
-   "text": "attempt 63 on 00_page_count -> reverted (0/5 moved)"
-  },
-  {
    "at": "12:12",
    "text": "agent deployed: 00_page_count / A - which function in gverify.py must beat, and does a beat land on an owned slot"
   },
@@ -612,6 +608,10 @@
   {
    "at": "12:50",
    "text": "agent deployed: page-count / lo-leg - what the proven w:before clamp costs on the LibreOffice leg, measured on the thr"
+  },
+  {
+   "at": "13:36",
+   "text": "attempt 23 on page-count:300_prescription_rx -> reverted"
   }
  ],
  "plan": "",

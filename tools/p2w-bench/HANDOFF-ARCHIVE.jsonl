@@ -1433,3 +1433,4 @@
 {"_list": "agents", "_entry": {"id": "00_pB-01", "class": "00_page_count", "angle": "B", "question": "is the spilled line on 78_mixed a flow footer or a footer part", "expected": "12:35", "deployed": "12:12", "status": "running", "finding": "", "deployed_at": "2026-12-15T12:12"}}
 {"_list": "notes", "_entry": {"at": "10:46", "text": "agent deployed: explore / done - wrote the multi-sheet page-count arm spec: MULTI-SHEET-CELL-BOX scoped to docSou"}}
 {"_list": "agents", "_entry": {"id": "00_ppixel-leg-01", "class": "00_page_count", "angle": "pixel-leg", "question": "is the LO share@5 veto a real loss or a proxy artefact", "expected": "PROXY ARTEFACT or REAL LOSS with the measurement", "deployed": "14:13", "status": "running", "finding": "", "deployed_at": "2026-12-15T14:13"}}
+{"_list": "notes", "_entry": {"at": "12:01", "text": "attempt 63 on 00_page_count -> reverted (0/5 moved)"}}

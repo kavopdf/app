@@ -680,3 +680,4 @@
 {"at": "2026-12-16 11:45", "attempt": 21, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-16 12:02", "attempt": 22, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}
 {"at": "2026-12-16 12:43", "attempt": 11, "class": "page-count:price-list-right-aligned-amounts", "outcome": "reverted", "requeues": 0, "round": 1, "status": null}
+{"at": "2026-12-16 13:35", "attempt": 23, "class": "page-count:300_prescription_rx", "outcome": "reverted", "requeues": 0, "round": 1, "status": "PARKED"}

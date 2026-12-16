@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:43` agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice 
 - `04:26` attempt 15 on page-count:300_prescription_rx -> reverted
 - `04:40` attempt 7 on page-count:330_cad_drawing_sheet -> reverted
 - `04:42` agent deployed: page-count / A - where Google's own export gains the height on 300_prescription_rx and script-dev
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `12:44` attempt 11 on page-count:price-list-right-aligned-amounts -> reverted
 - `12:50` agent deployed: page-count / clamp-site - where in the rewrite's own pass a clamp of the one w:before that crosses the she
 - `12:50` agent deployed: page-count / lo-leg - what the proven w:before clamp costs on the LibreOffice leg, measured on the thr
+- `13:36` attempt 23 on page-count:300_prescription_rx -> reverted
 
 ## Where the rest of the state lives
 
