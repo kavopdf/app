@@ -372,10 +372,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "00:43",
-   "text": "attempt 7 on page-count:script-devanagari-heavy-08 -> lead"
-  },
-  {
    "at": "00:45",
    "text": "agent deployed: 00_page_count / A - what is the last flow block on each surplus page of the six single-sheet Google "
   },
@@ -610,6 +606,10 @@
   {
    "at": "18:40",
    "text": "attempt 81 on 00_page_count -> reverted (0/244 moved)"
+  },
+  {
+   "at": "18:40",
+   "text": "attempt 82 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",

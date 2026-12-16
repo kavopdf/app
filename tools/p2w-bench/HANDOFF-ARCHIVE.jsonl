@@ -1456,3 +1456,5 @@
 {"_list": "agents", "_entry": {"id": "pageA-02", "class": "page-count:300_prescription_rx", "angle": "A", "question": "audit the engine's page budget against w:pgMar - refuted at 0 tw of margin error", "expected": "02:00", "deployed": "02:27", "status": "running", "finding": "", "deployed_at": "2026-12-16T02:27"}}
 {"_list": "notes", "_entry": {"at": "00:42", "text": "attempt 8 on page-count:300_prescription_rx -> lead"}}
 {"_list": "agents", "_entry": {"id": "pageB-03", "class": "page-count:300_prescription_rx", "angle": "B", "question": "reconcile the shave-vs-drift contradiction and find the missing share5 measurement", "expected": "02:01", "deployed": "02:27", "status": "running", "finding": "", "deployed_at": "2026-12-16T02:27"}}
+{"_list": "notes", "_entry": {"at": "00:43", "text": "attempt 6 on page-count:price-list-right-aligned-amounts -> lead"}}
+{"_list": "notes", "_entry": {"at": "00:43", "text": "attempt 7 on page-count:script-devanagari-heavy-08 -> lead"}}

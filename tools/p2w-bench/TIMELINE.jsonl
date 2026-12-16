@@ -24598,3 +24598,8 @@
 {"t": 1797426645.7187083, "ist": "18:40:45", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797426649.2687085, "ist": "18:40:49", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797426652.1025126, "ist": "18:40:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797426657.9293103, "ist": "18:40:57", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797426657.9512868, "ist": "18:40:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797426657.9772923, "ist": "18:40:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797426661.4906774, "ist": "18:41:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797426663.2039263, "ist": "18:41:03", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: recording 2 page-count attempts, committing finding + pixab.py"}

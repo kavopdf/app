@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:58` agent deployed: Audit of the line-box re-parameterisation /  - 
-- `09:29` attempt 78 on 00_page_count -> reverted (0/9 moved)
 - `10:39` attempt 19 on page-count:300_prescription_rx -> lead (0/244 moved)
 - `11:45` attempt 21 on page-count:300_prescription_rx -> reverted
 - `12:01` agent deployed: reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md /  - 
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:18` attempt 13 on page-count:price-list-right-aligned-amounts -> reverted (0/1 moved)
 - `17:24` agent deployed: Research / page-count arms: which mechanisms are untried against the 9 Google refusals - FINDINGS/PAGECOUNT-UNTRIED-ARMS-16DEC-agent.md - 5 ranked candidates with file:l
 - `17:24` agent deployed: Explore / payer-selection signal: what separates the page Google breaks from the page it lays right - FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md - the payer mus
+- `18:40` attempt 81 on 00_page_count -> reverted (0/244 moved)
+- `18:40` attempt 82 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 
