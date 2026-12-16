@@ -25572,3 +25572,4 @@
 {"t": 1797457675.0291169, "ist": "03:17:55", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797457713.0538, "ist": "03:18:33", "ev": "beat", "d": "relay: engine built, converting 244-doc corpus"}
 {"t": 1797458529.0960937, "ist": "03:32:09", "ev": "beat", "d": "relay: google page-count leg 173/244 measured on tree engine"}
+{"t": 1797459280.1631403, "ist": "03:44:40", "ev": "beat", "d": "relay: arm built (script-scoped googleLineEm 1.75), converting for the after-measurement"}
