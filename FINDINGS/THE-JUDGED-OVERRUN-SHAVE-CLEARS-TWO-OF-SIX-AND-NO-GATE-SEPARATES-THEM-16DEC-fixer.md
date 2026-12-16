@@ -191,3 +191,53 @@ difference is the arm, not the sharding.
 * Google refused **9 of 244**, LibreOffice refused **0 of 244** - unchanged. Stage A is still the
   only stage, and Stage A is still where the work is.
 * Nothing deleted. The five releases this run published are evidence and stay.
+
+---
+
+## 8. Two agents, and the fifth arm they produced
+
+Two investigations ran in this slot and both are committed beside this file.
+
+`FINDINGS/LASTINK-PREDICTOR-16DEC-agent.md` tested whether the SOURCE PDF's last-ink y predicts the
+Google break. It does not. Twelve documents, three candidate quantities, and every monotone threshold
+scores 9 of 12 - identical to the trivial constant "all twelve break", which is exactly the three
+calibration documents in §4 as false positives. `writtenTw` is numerically closest to the ink (median
+error 149 tw on the nine, 22 on the three) but it is a clamped quantity and the outcome still splits
+2 breaks to 3 fits among the five documents where it agrees with the ink within 47 tw. The finding's
+own conclusion is the one that matters: the excess is **construct-dependent, not height-dependent** -
+the two largest per-line excesses in the sample (361 at 169.8 tw/line, 62 at 196.5) are both ONE page
+in Google, so the accumulated excess over-charges exactly the constructs Google does not re-lay.
+
+`FINDINGS/THE-IN-COLUMN-CHARGE-IS-THE-OVERCOUNT-16DEC-agent.md` says where. Both accumulation sites
+(`DocxWriter.java:5887` in `flowRow`, `:6851` in `flowFromBox`) charge `googleLineExcessTw` on a
+paragraph that may be a cell of the fixed-geometry layout table a columns page is written as, whose
+height is declared `w:trHeight w:hRule="exact"` (`:4319-4321`) - and `:4316-4318` says in the file's
+own words "the renderer has no line-box of its own to add to it". `:1831-1839` forbids this charge
+entering the page-break test for exactly the reason this run measured from the other side: "a charge
+that entered the page-break test would rewrite pages that fit today". `:2245-2246` points at "line
+~5133"; the gates are at 5887 and 6851, which is why a grep for the quoted numbers finds nothing.
+
+**Arm 5, built and measured: `!ctx.inColumn` on both sites.** Engine `df613ed43f1a90a6`, corpus
+converted 244 of 244, diffed against the HEAD build by `grestamp.py --prove`:
+
+    unchanged 239, changed 5
+    CHANGED  315_gazette_notification
+    CHANGED  361_product_catalogue_grid
+    CHANGED  63_three_column_brochure
+    CHANGED  legal-pleading-us-01
+    CHANGED  newsletter-3col-header-footer
+
+Five documents, every one a column document, **and not one of them a Google page-count refusal**. So
+the arm is correct in the sense the finding predicts - it moves only column pages - and it buys
+nothing for Stage A on its own: it changes no refusal's bytes, so it cannot clear one. Landing it
+would need the full 244-document Google and LibreOffice restamp for a page count that does not move,
+and `regress.py --check` refuses an unmeasured engine, so it was not landed.
+
+**The combined arm was attempted and is NOT measured.** The in-column fix plus the §3 shave, on the
+theory that an honest `extra` would let the judged overrun separate the broken pages from the clean
+ones. It was built but the block landed inside `AUTOSLACK`'s scope rather than after it, was moved,
+and the slot ran out of memory before the corpus was rebuilt on it. Nothing about it is claimed here.
+The exact form to build next run is the §3 block with `judgedOverTw = (writtenTw + googleExtraTwSeen) -
+pageBudgetTw` and `shaveLastBodyGap`, on top of `!ctx.inColumn` at both charge sites - and its
+falsification is `62_two_col_newsletter_pull_quote`, which is the document that refused the §5 form
+and is a column document, so the in-column fix is the one thing that could plausibly rescue it.

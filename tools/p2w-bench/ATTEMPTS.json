@@ -2648,6 +2648,18 @@
   "state": "skipped",
   "why": "reached 5 attempts without closing"
  },
+ "page-count:361_product_catalogue_grid": {
+  "attempts": 1,
+  "history": [
+   {
+    "at": "2026-12-16 07:02",
+    "outcome": "reverted",
+    "reason": ""
+   }
+  ],
+  "last_attempt": "2026-12-16T01:32Z",
+  "state": "open"
+ },
  "page-count:363_warranty_card": {
   "attempts": 5,
   "history": [
