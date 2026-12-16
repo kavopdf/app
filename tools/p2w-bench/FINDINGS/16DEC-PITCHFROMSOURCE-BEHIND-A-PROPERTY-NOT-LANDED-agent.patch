@@ -1,0 +1,43 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 245986b5a..d7b666de3 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -345,6 +345,38 @@ public final class DocxWriter {
+         // under exact and 240 tw here, 25 x 228 tw = 285 pt, which is the whole 290.65 pt by which
+         // rowTw (779.70) overshot the page's own 478.88 pt band and pushed the flow past the sheet.
+         // So when the floor fires, the line shrinks to the pitch the page actually drew.
++        // THE PITCH THE PAGE DREW, WRITTEN AS THE BOX - `-Dp2w.pitchfromsource=1`.
++        //
++        // The auto construct above is exact for Word and LibreOffice: it moves
++        // `pitch - box` into w:before and writes w:line="240", the declaration of ONE line, so
++        // both readers advance by before + their own line height = the pitch. Google Docs reads
++        // w:line as TWIPS whatever w:lineRule says (the writer's own note at spacingTw, and the
++        // 2404 tw disagreement it records between the page's sum and Google's render), so the
++        // same bytes make every line before + 12 pt instead of the 9 pt the page drew.
++        //
++        // This mode writes the pitch itself as the box and leaves nothing in w:before, which is
++        // the one form in which the three readers agree on the number: w:lineRule="exact" is
++        // twips to Word and LibreOffice, and w:line is twips to Google. The advance is then
++        // exactly the pitch in every reader, and it can never be more than the pitch - the box
++        // is the pitch. Where the source sets its lines TIGHTER than one line box this is the
++        // only construct that can say so at all; where it sets them looser the box grows with
++        // the pitch and never past it.
++        //
++        // THE PAGE'S FIRST LINE GIVES BACK THE BOX ABOVE ITS BASELINE. A baseline sits at
++        // LINE_BASE of its box (see LINE_BASE), so replacing a hairline box with the pitch moves
++        // that baseline down by LINE_BASE * (pitch - hairline). The pitch below it is unchanged,
++        // so the shift is per page and not per line - take it out of the page's own top gap.
++        if ("1".equals(System.getProperty("p2w.pitchfromsource"))) {
++            int pitchTw = (int) Math.max(1L, (long) beforeTw + lineTw);
++            int firstTw = 0;
++            if (pageFirst) {
++                firstTw = (int) Math.max(0L,
++                        (long) beforeTw - Math.round(LINE_BASE * (pitchTw - lineTw)));
++            }
++            return "<w:spacing w:beforeAutospacing=\"0\" w:afterAutospacing=\"0\" w:before=\""
++                    + firstTw + "\" w:after=\"0\" w:line=\"" + pitchTw
++                    + "\" w:lineRule=\"exact\"/>";
++        }
+         int lineOut = 240;
+         if (b < 0) {
+             lineOut = (int) Math.max(1L, (long) beforeTw + lineTw);

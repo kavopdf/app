@@ -6,18 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 14 Dec 09:36 | fixer | build-engine | engine built in 7s |
-| 14 Dec 09:45 | fixer | attempt | 00_page_count -> kept (1/244 moved) |
-| 14 Dec 09:46 | fixer | build-engine | started |
-| 14 Dec 09:46 | fixer | build-engine | engine built in 7s |
-| 14 Dec 09:50 | fixer | build-engine | started |
-| 14 Dec 09:50 | fixer | build-engine | engine built in 7s |
-| 14 Dec 09:55 | fixer | build-engine | started |
-| 14 Dec 09:56 | fixer | build-engine | engine built in 7s |
-| 14 Dec 10:31 | fixer | build-engine | started |
-| 14 Dec 10:31 | fixer | build-engine | engine built in 8s |
-| 14 Dec 10:47 | classifier | claim | classifier claimed the slot |
-| 14 Dec 10:59 | fixer | claim | fixer claimed the slot |
 | 14 Dec 10:59 | fixer | stale-claim | fixer slot was stale (75 min) - the previous run ended without releasing it |
 | 14 Dec 11:10 | fixer | build-engine | started |
 | 14 Dec 11:10 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +394,15 @@
 | 16 Dec 07:50 | fixer | build-engine | engine built in 7s |
 | 16 Dec 07:52 | fixer | attempt | page-count:price-list-right-aligned-amounts -> reverted (1/1 moved) |
 | 16 Dec 08:03 | fixer | claim | fixer claimed the slot |
+| 16 Dec 09:11 | baseline | build-engine | started |
+| 16 Dec 09:11 | baseline | build-engine | engine built in 7s |
+| 16 Dec 09:12 | baseline | build-engine | started |
+| 16 Dec 09:12 | baseline | build-engine | engine built in 7s |
+| 16 Dec 09:12 | baseline | build-engine | started |
+| 16 Dec 09:12 | baseline | build-engine | engine built in 7s |
+| 16 Dec 09:13 | baseline | build-engine | started |
+| 16 Dec 09:13 | baseline | build-engine | engine built in 7s |
+| 16 Dec 09:14 | baseline | build-engine | started |
+| 16 Dec 09:14 | baseline | build-engine | engine built in 8s |
+| 16 Dec 09:17 | baseline | build-engine | started |
+| 16 Dec 09:17 | baseline | build-engine | engine built in 7s |
