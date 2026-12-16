@@ -9,10 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797395369.8943186
   },
-  "fixer_doing": "p2w.py: scoring gst-invoice-multipage-item-t (6 in this pass)",
-  "fixer_doing_since": 1797397529.2306914,
+  "fixer_doing": "p2w.py: scoring bank-statement-5-pages (8 in this pass)",
+  "fixer_doing_since": 1797397538.572253,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797397529.230692,
+  "fixer_last_beat": 1797397538.5722535,
   "fixer_started": 1797395369.8943186,
   "history": [
     {
