@@ -6,14 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 15 Dec 03:43 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
-| 15 Dec 04:20 | fixer | claim | fixer claimed the slot |
-| 15 Dec 04:31 | fixer | build-engine | started |
-| 15 Dec 04:31 | fixer | build-engine | engine built in 8s |
-| 15 Dec 04:41 | fixer | build-engine | started |
-| 15 Dec 04:41 | fixer | build-engine | engine built in 7s |
-| 15 Dec 04:44 | fixer | build-engine | started |
-| 15 Dec 04:44 | fixer | build-engine | engine built in 7s |
 | 15 Dec 04:46 | fixer | attempt | page-count:itr-computation-with-slab-table -> reverted (0/15 moved) |
 | 15 Dec 04:47 | fixer | attempt | 00_page_count -> reverted (0/15 moved) |
 | 15 Dec 04:59 | fixer | build-engine | started |
@@ -406,3 +398,11 @@
 | 16 Dec 23:34 | fixer | build-engine | started |
 | 16 Dec 23:34 | fixer | build-engine | engine unchanged, compile skipped |
 | 16 Dec 23:37 | fixer | attempt | 00_page_count -> reverted (0/9 moved) |
+| 16 Dec 23:44 | fixer | build-engine | started |
+| 16 Dec 23:44 | fixer | build-engine | engine built in 7s |
+| 16 Dec 23:48 | fixer | build-engine | started |
+| 16 Dec 23:48 | fixer | build-engine | engine built in 7s |
+| 16 Dec 23:50 | fixer | attempt | 00_page_count -> reverted (0/1 moved) |
+| 16 Dec 23:50 | fixer | attempt | 00_page_count -> reverted (0/1 moved) |
+| 16 Dec 23:50 | fixer | build-engine | started |
+| 16 Dec 23:50 | fixer | build-engine | engine built in 7s |

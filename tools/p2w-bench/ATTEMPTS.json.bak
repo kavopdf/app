@@ -1,36 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 89,
+  "attempts": 91,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 14:30",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "page-count: a cell's box is the line box Google lays, so a table row is its own w:trHeight"
-    },
-    "completed": 243,
-    "moved": 4,
-    "outcome": "kept",
-    "reason": "THE CELL BOX IS THE LINE BOX GOOGLE LAYS. A single-line table cell was written with a hairline box (0.069 em) under lineRule=\"exact\" while spacingTw() charged the row its w:trHeight - right for a reader that implements \"exact\", and Google does not. Google lays before + 1.18 em, so a row declared 328 tw and written before=254 lays 443 tw and every row grows by one line box: measured +7.4 pt/row on bus-timetable (16.4 pt pitch) and +5.8 pt/row on price-list-right-aligned-amounts (15.6 pt pitch). The arm declares the box AS Google's box inside the ctx.autoPage rewrite, so both renderers lay before + 1.18 em; w:before gives up 0.8 of the difference, before + LINE_BASE*box is unchanged, and the baseline does not move. Two arms were refuted first: shrinking w:before alone closes three and makes 363_warranty_card THREE pages (it moves the baseline up by what it takes out of before), and the unscoped matched box loses 59_shape_anchor on 02_stamp_rotated_15deg_upleft. Four bounds: ctx.autoPage, rowParts<=1, googleBoxTw<=rowLineTw, before+googleBoxTw>rowHeightTw. MEASURED full corpus, both renderers: Google page-count refusals 13 -> 9 (363_warranty_card 2->1, 59_landscape_mixed_portrait 3->2, bus-timetable 2->1, price-list-2col-dense 2->1), 0 new Google refusals over all 106 changed documents, LibreOffice page count unchanged on all 244, LO checks 3 documents better and 1 worse (gst-invoice-with-qr-code 44->43, 23_line_pitch). regress.py --check PASS both formats, 243/243 scored, google-safe PASS. Landed as 21aa6c2e2.",
-    "total": 243
-   },
-   {
-    "at": "2026-12-15 16:13",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "page-count: a cell's box is the line box Google lays, so a table row is its own w:trHeight"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "FLOORED-LINE CHARGE, SCOPED TO THE BAND. A top-level paragraph with w:lineRule=exact and w:line below GOOGLE_LINE_EM*size is charged the deficit (the same law autoBoxDeficitTw already applies to a mix",
-    "total": null
-   },
    {
     "at": "2026-12-15 16:18",
     "changed": {
@@ -254,14 +226,40 @@
     "outcome": "reverted",
     "reason": "THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md):",
     "total": 2
+   },
+   {
+    "at": "2026-12-16 23:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "paraMarkOnePt: every w:pPr carrying w:line=\"1\" w:lineRule=\"exact\" with no pPr/rPr gets <w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr>, so a collapsed paragraph declares a 1pt paragraph mark inste",
+    "total": 9
+   },
+   {
+    "at": "2026-12-16 23:50",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a s",
+    "total": 1
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
   "last_attempt": "2026-12-15 21:10",
-  "last_engine": "ac625193c",
+  "last_engine": "ac625193c+63d13fc6f8",
   "last_moved": 0,
   "last_moved_from": "google",
-  "last_total": 2,
+  "last_total": 1,
   "outcomes": [
    "kept",
    "error",
@@ -338,12 +336,14 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md): the surplus on 330_cad_drawing_sheet is a 76.7 pt title-block band and on itr-computation-with-slab-table a 35.5 pt two-row band, both under the 1500 tw (75 pt) FOOTER_SHAVE_MIN_TW floor except 330 at 1534 tw. If the flow were merely short of budget, ADDING budget should let the band fit, so built -Dp2w.fitreserve=-1600 (the reserve is SUBTRACTED from pageBudgetTw, so a negative one adds 80 pt of budget) on both documents, ConvertOne per document, output compared by sha256(word/document.xml) against the HEAD build: BYTE-IDENTICAL on both - 330 5d4c76ee7069, itr 6f9988f6e860, same as HEAD. A property that does not change a byte cannot move a page count, so the attempt fails at the build step and no Google render was spent on it. This is a different value and a different DIRECTION from the 15 Dec fitreserve=300 measurement (which found 4 of 13 documents change and none clear) and it closes 'the reserve is the lever' for these two. Corpus restored to HEAD afterwards.",
+  "reason": "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a single-line cell the way a rewritten page already does. Built (engine 15efaf5442d417e6), 244 converted, 2 of 244 word/document.xml changed: Prakashan_Print_Fidelity_Handbook (refused, 10 src -> 12) and 324_loan_amortisation_schedule (not refused). 041122 and Fillable did NOT change, so the arm's other conditions (googleBoxTw <= rowLineTw, cellBeforeTw + googleBoxTw > rowHeightTw) never hold on their cells and this construct cannot reach them. Measured through Google Docs (release p2w-mscell16dec-relay, suffix ms16r): Prakashan 12 -> 12, not cleared; 324_loan_amortisation_schedule 7, unchanged from its source, so no regression. 0 of 1 cleared. Reverted.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -419,7 +419,9 @@
    "THE LINE-BOX RE-PARAMETERISATION AT CORPUS SCALE - REFUTED ON THE PIXEL LEG, WHICH IS THE MEASUREMENT THE 16 DEC RUN LEFT OPEN. Recorded with --force because pending.py's queue does not list 00_page_count while classpick.py says it is the only legal row (STAGE A, 9 Google refusals) - the two tools disagree and that is a defect for the next run. Built as the default in DocxWriter.spacing (!auto branch): before'=before-(natural-line), line'=natural, only where before can pay, natural=1.18em. Google through gpage-local.py, HEAD control uploaded in the same Drive session: script-devanagari-heavy-08 2->1 (last-page ink 83.6->715.9 pt), price-list-right-aligned-amounts 2->1 (60.5->818.8), Prakashan_Print_Fidelity_Handbook 12->11; eq-matrix-05 2 (138.7 pt left over), itr 2, 300 2, 330 2, 041122 12, Fillable 12 - so 9 refusals -> 7. LibreOffice on all nine: page counts identical to source (9,1,1,9,10,1,1,1,1), 0 refusals. Full corpus: 244 converted, word/document.xml changed on 120 of 244 and identical on 124; score-slice 243/243; rank.py published 'REGRESSION: 7 document(s) worse than baseline'; regress.py --check REFUSED with 32 documents moving the debt (mutual-fund-statement 19.50->34.80, 411_nested_xobject_transforms 0.00->12.20, purchase-order 18.44->29.94, 410_form_xobject_reused 0.00->4.68, 412_page_labels_roman 0.00->4.14). ATTRIBUTED, NOT ASSUMED: measure1.py on the same engine with -Dp2w.lineBox=0 reproduces the committed table exactly (19.50, 0.00, 18.44, 0.00, 0.00), so the rise is the flag and nothing else. THE MECHANISM IS ARITHMETIC: a reader puts the baseline at LINE_BASE of the declared box, so a line whose box grows by (natural-line) has its ink (1-LINE_BASE)*(natural-line) higher - 2.35 pt at 10.5 pt type, 4.9 px at 150 dpi, exactly at the share@5px bar - and it cannot be given back without lengthening the LibreOffice advance by the same amount, which would add LO refusals. A trade: 2 Google refusals for 32 documents' ink. Refused. Reverted; tree rebuilt and corpus reconverted on 19282927258e6ed6, regress.py --check PASS.",
    "THE EMPTY-CELL MARK SIZE - BUILT, CONVERTED, AND MEASURED ON GOOGLE, AND THE PAGE COUNT DID NOT MOVE ON ANY OF 15 DOCUMENTS. The construct: a mark-only <w:p> in a table cell declaring w:line=\"1\" w:lineRule=\"exact\" with no <w:rPr>, so the mark inherited TableText's 10 pt. 53 of 244 documents carry 1065 of them - 041122 172, Fillable_filled 194, bank-statement-5-pages 120, 404_sudoku_grid 51, form16-part-b 44, eq-matrix-05 38, purchase-order 26, itr 25, table-with-rotated-header 23, 300_prescription_rx 3, 330_cad_drawing_sheet 8, Prakashan 9. Patch: emit <w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr> into pPr at both table emission sites (DocxWriter.java 10098 and cellParaXml 10403) when the cell paragraph is empty - the exact pattern cellXml already writes at 4335. Verified in the bytes: after the build the unsized construct is 0 on 51 of 53 documents and 3 paragraphs on the 2 that carry a sectPr. LibreOffice page counts on 25 of the affected documents: identical to source on 25 of 25, 0 refusals. GOOGLE through gpage-local.py on the built arm, one Drive session, 15 documents: 041122 12, Fillable 12, Prakashan 12, 300_prescription_rx 2, 330 2, eq-matrix-05 2, itr 2, price-list 2, script-devanagari-heavy-08 2, bank-statement-5-pages 5, 404_sudoku_grid 1, form16-part-b 2, balance-sheet-and-profit-loss 2, purchase-order 1, table-with-rotated-header 1 - every one the same page count as HEAD. So the arm closes ZERO refusals and adds zero. WHAT IT DID PROVE: it is not a no-op on layout - 300_prescription_rx page 1 ink bottom moved 837.9 -> 797.9, 40 pt recovered, and the spilled footer on page 2 is 41.8 pt, so that document is now 2.3 pt from closing and the arm gave it 40. And it refutes the bucket the two 16 Dec sub-agent reports both nominated as the payer: an empty cell paragraph is NOT charged a full line by Google, because 194 of them on Fillable_filled moved nothing. A row is as tall as its tallest cell, not the sum of its cells, so summing per-paragraph height over a row's cells (2035 pt on 041122) overstates the page by the row count, not the paragraph count. REVERTED - it lands no page and it would have put 32 unmeasured documents in front of Google on the strength of 6 controls. Kept as the measured baseline the next arm on this row starts from. RECORDED ONCE: the first attempt.py call for this arm was killed by the kernel after it had already written the record, and the retry wrote a second one for the same arm; report.py then printed '2 attempt(s)' for a run that made one. The duplicate is removed here, not left to inflate the count.",
    "THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the whole corpus: 210 of 244 word/document.xml changed, the 3 multi-sheet form documents byte-identical as the scope intends. Measured the GOOGLE page count for ALL 244 through the release-asset path (release p2w-adv16dec-fixer, gpage.py, 244 assets, cross-checked against gpage-local.py on three documents). It CLEARS 4 - 300_prescription_rx 2->1, eq-matrix-05 2->1, price-list-right-aligned-amounts 2->1, script-devanagari-heavy-08 2->1 - and BREAKS 4 that are page-count-clean at HEAD: 07_stamp_over_table 1->2, 360_restaurant_menu 1->2, 40_devanagari_shaping_font 1->2, newsletter-3col-header-footer 1->2. All four are in the changed set and all four were re-measured on a second independent Drive name (suffix b2) with the same answer. Google refused 9 -> 9. 330_cad_drawing_sheet and itr-computation-with-slab-table unchanged at 2, their second sheet's last ink at 75.1pt and 74.1pt. WHY: under lineRule=auto Google ignores w:line and advances by its own r*size, so the fixed 240 twips taken out of w:before cancels only near 10.4pt text and drifts LOOSER at every other size - the arm is not one-directional and the one-sheet scope cannot rescue it. Engine reverted to HEAD; corpus rebuilt at HEAD (0 of 244 differ from the pre-arm snapshot); regress.py --check PASS on the full corpus.",
-   "THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md): the surplus on 330_cad_drawing_sheet is a 76.7 pt title-block band and on itr-computation-with-slab-table a 35.5 pt two-row band, both under the 1500 tw (75 pt) FOOTER_SHAVE_MIN_TW floor except 330 at 1534 tw. If the flow were merely short of budget, ADDING budget should let the band fit, so built -Dp2w.fitreserve=-1600 (the reserve is SUBTRACTED from pageBudgetTw, so a negative one adds 80 pt of budget) on both documents, ConvertOne per document, output compared by sha256(word/document.xml) against the HEAD build: BYTE-IDENTICAL on both - 330 5d4c76ee7069, itr 6f9988f6e860, same as HEAD. A property that does not change a byte cannot move a page count, so the attempt fails at the build step and no Google render was spent on it. This is a different value and a different DIRECTION from the 15 Dec fitreserve=300 measurement (which found 4 of 13 documents change and none clear) and it closes 'the reserve is the lever' for these two. Corpus restored to HEAD afterwards."
+   "THE PAGE BUDGET IS NOT THE BINDING CONSTRAINT ON THE TWO SURPLUS BANDS. Follows from this run's own diagnosis (FINDINGS/16DEC-THE-TWO-SURPLUS-SHEETS-ARE-TABLE-BAND-OVERRUNS-NOT-EMPTY-SHEETS-fixer.md): the surplus on 330_cad_drawing_sheet is a 76.7 pt title-block band and on itr-computation-with-slab-table a 35.5 pt two-row band, both under the 1500 tw (75 pt) FOOTER_SHAVE_MIN_TW floor except 330 at 1534 tw. If the flow were merely short of budget, ADDING budget should let the band fit, so built -Dp2w.fitreserve=-1600 (the reserve is SUBTRACTED from pageBudgetTw, so a negative one adds 80 pt of budget) on both documents, ConvertOne per document, output compared by sha256(word/document.xml) against the HEAD build: BYTE-IDENTICAL on both - 330 5d4c76ee7069, itr 6f9988f6e860, same as HEAD. A property that does not change a byte cannot move a page count, so the attempt fails at the build step and no Google render was spent on it. This is a different value and a different DIRECTION from the 15 Dec fitreserve=300 measurement (which found 4 of 13 documents change and none clear) and it closes 'the reserve is the lever' for these two. Corpus restored to HEAD afterwards.",
+   "paraMarkOnePt: every w:pPr carrying w:line=\"1\" w:lineRule=\"exact\" with no pPr/rPr gets <w:rPr><w:sz w:val=\"2\"/><w:szCs w:val=\"2\"/></w:rPr>, so a collapsed paragraph declares a 1pt paragraph mark instead of inheriting the document default. Built (engine 921a8c9819f06ce9), 53 of 244 word/document.xml changed, corpus reconverted. Measured through Google Docs via gpage.py on all nine refusals (release p2w-parmark16dec-relay, suffix pm16r, assets published so each count is attributable to bytes): 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2, 300_prescription 2, 330_cad 2, price-list 2, script-dev 2 - identical to HEAD on all nine, 0 of 9 cleared. Google already collapses an empty paragraph and does not charge it the paragraph mark size; the 531.86pt surplus on eq-matrix-05 is not its 38 empty paragraphs. Closes the collapsed-paragraph-mark-size family. Reverted; engine back to 19282927258e6ed6, corpus reconverted and cache verified byte-identical.",
+   "multi-sheet cell box: the googleBoxTw arm at DocxWriter.java:9983 widened from 'ctx.autoPage &&' to '(ctx.autoPage || docSourcePages > 1) &&', so a multi-sheet source gets Google's own cell box on a single-line cell the way a rewritten page already does. Built (engine 15efaf5442d417e6), 244 converted, 2 of 244 word/document.xml changed: Prakashan_Print_Fidelity_Handbook (refused, 10 src -> 12) and 324_loan_amortisation_schedule (not refused). 041122 and Fillable did NOT change, so the arm's other conditions (googleBoxTw <= rowLineTw, cellBeforeTw + googleBoxTw > rowHeightTw) never hold on their cells and this construct cannot reach them. Measured through Google Docs (release p2w-mscell16dec-relay, suffix ms16r): Prakashan 12 -> 12, not cleared; 324_loan_amortisation_schedule 7, unchanged from its source, so no regression. 0 of 1 cleared. Reverted."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

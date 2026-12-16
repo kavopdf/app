@@ -1,5 +1,3 @@
-| 13 Dec 16:57 | fixer | attempt page-count:newsletter-3col-header-footer -> reverted |
-| 13 Dec 17:04 | fixer | attempt page-count:newsletter-3col-header-footer -> reverted |
 | 13 Dec 17:07 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 18:55 | fixer | slot claimed - fixer running |
 | 13 Dec 20:00 | fixer | slot claimed - fixer running |
@@ -198,3 +196,5 @@
 | 16 Dec 22:52 | fixer | attempt 00_page_count -> reverted (0/2 moved) |
 | 16 Dec 23:19 | fixer | slot claimed - fixer running |
 | 16 Dec 23:37 | fixer | attempt 00_page_count -> reverted (0/9 moved) |
+| 16 Dec 23:50 | fixer | attempt 00_page_count -> reverted (0/1 moved) |
+| 16 Dec 23:50 | fixer | attempt 00_page_count -> reverted (0/1 moved) |

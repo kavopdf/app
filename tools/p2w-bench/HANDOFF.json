@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "02:28",
-   "text": "attempt 12 on page-count:300_prescription_rx -> lead"
-  },
-  {
    "at": "03:43",
    "text": "agent deployed: page-count / Google-only growth audit - per-element growth of the nine Google-only refusals, LibreOffice as control - la"
   },
@@ -612,6 +608,10 @@
   {
    "at": "23:50",
    "text": "attempt 91 on 00_page_count -> reverted (0/1 moved)"
+  },
+  {
+   "at": "23:50",
+   "text": "attempt 92 on 00_page_count -> reverted (0/1 moved)"
   }
  ],
  "plan": "",
