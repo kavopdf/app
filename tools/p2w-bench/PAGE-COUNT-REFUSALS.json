@@ -1,0 +1,163 @@
+{
+ "041122-Account_Opening_Form": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 624,
+    "drawings": 5,
+    "images": 0,
+    "page": 10,
+    "words": 143
+   },
+   {
+    "chars": 259,
+    "drawings": 142,
+    "images": 665,
+    "page": 11,
+    "words": 125
+   },
+   {
+    "chars": 0,
+    "drawings": 1,
+    "images": 15,
+    "page": 12,
+    "words": 0
+   }
+  ],
+  "got": 12,
+  "want": 9
+ },
+ "300_prescription_rx": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 124,
+    "drawings": 1,
+    "images": 1,
+    "page": 2,
+    "words": 23
+   }
+  ],
+  "got": 2,
+  "want": 1
+ },
+ "330_cad_drawing_sheet": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 61,
+    "drawings": 11,
+    "images": 1,
+    "page": 2,
+    "words": 14
+   }
+  ],
+  "got": 2,
+  "want": 1
+ },
+ "Account_Opening_Form_Fillable_filled": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 624,
+    "drawings": 5,
+    "images": 0,
+    "page": 10,
+    "words": 143
+   },
+   {
+    "chars": 259,
+    "drawings": 142,
+    "images": 665,
+    "page": 11,
+    "words": 125
+   },
+   {
+    "chars": 0,
+    "drawings": 1,
+    "images": 15,
+    "page": 12,
+    "words": 0
+   }
+  ],
+  "got": 12,
+  "want": 9
+ },
+ "Prakashan_Print_Fidelity_Handbook": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 852,
+    "drawings": 27,
+    "images": 19,
+    "page": 11,
+    "words": 170
+   },
+   {
+    "chars": 0,
+    "drawings": 1,
+    "images": 22,
+    "page": 12,
+    "words": 0
+   }
+  ],
+  "got": 12,
+  "want": 10
+ },
+ "eq-matrix-05": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 53,
+    "drawings": 1,
+    "images": 17,
+    "page": 2,
+    "words": 49
+   }
+  ],
+  "got": 2,
+  "want": 1
+ },
+ "itr-computation-with-slab-table": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 118,
+    "drawings": 7,
+    "images": 0,
+    "page": 2,
+    "words": 24
+   }
+  ],
+  "got": 2,
+  "want": 1
+ },
+ "price-list-right-aligned-amounts": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 127,
+    "drawings": 1,
+    "images": 0,
+    "page": 2,
+    "words": 24
+   }
+  ],
+  "got": 2,
+  "want": 1
+ },
+ "script-devanagari-heavy-08": {
+  "engine": "19282927258e6ed6",
+  "extra_pages": [
+   {
+    "chars": 61,
+    "drawings": 1,
+    "images": 0,
+    "page": 2,
+    "words": 13
+   }
+  ],
+  "got": 2,
+  "want": 1
+ }
+}
