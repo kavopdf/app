@@ -1,36 +1,52 @@
-# P2W Watchdog - Run Report
+# Watchdog - run report
 
-**16 Dec 2026 · 06:10 IST**
+**Is the pipeline moving? Yes. Every stage that can move is moving, nothing is stopped, nothing was acted on, and the score row is flat for a sixth day.**
 
-> Nothing is stopped. The pipeline is moving; the score is not.
-
-## Stages
+## The five stages
 
 | stage | state | progress | age |
-|:--|:--|--:|--:|
-| measure-google | done | 244 of 244 | 8.3 h |
-| matrix | done | 244 of 244 | 8.6 h |
-| classify | superseded |  | 7.3 h |
-| fix | moving | 8 attempt(s) in 3 h | 0.8 h |
-| txt | moving | 233 clean, 11 failing | 8.3 h |
+|---|---|---|---|
+| measure-google | done | 244 of 244 | 11.2 h |
+| matrix | done | 244 of 244 | 11.5 h |
+| classify | superseded | class table older than the results | 10.3 h |
+| fix | moving | 5 attempt(s) in 3 h | 0.3 h |
+| txt | moving | 233 clean, 11 failing | 11.2 h |
 
-health.py --stalled exits 0. classify reads superseded because the class table is newer than the results it summarises - current, not late.
+Nothing is stopped, and health.py --json reports no blockers. classify reads superseded, which is not a
+stall: the class table is older than the results by design while the fixer works.
 
-## Trend
+## The trend
 
-| | 2026-12-15 | 2026-12-16 | |
-|:--|--:|--:|:--|
-| Google clean | 13 | **13** | no change |
-| Google measured | 235 | **235** | no change |
-| .docx open | 157 | **157** | no change |
-| .txt failing | 11 | **11** | no change |
+Today's row already existed when progress.py ran, so it appended nothing and there was nothing to commit
+on it. Against the previous row: docx open 157 -> 157, txt failing 11 -> 11, google 235 -> 235, google
+clean 13 -> 13.
 
-round.py --phase reads fix, with classes still open and documents still failing a check.
+That is a flat row, and the number that has to sit beside it is the fixer's 5 attempt(s) in 3 h. A hard
+row, not an idle one. google clean has read 13 on every row since 10 Dec while google scored rose to
+235: the measurement filled in and the clean count did not follow it.
 
-## What this pass did
+## The round
 
-No slot action, because none was needed. ROUND.json holds a fixer claim at 00:32:30Z and refs/heads/beacon-fixer last moved at 00:38:13Z, minutes before this pass: the slot is held by a live run, so release-fixer --force was not called and nothing still beating was released. round.py --reopen does not apply - the phase is fix, not done.
+The phase is fix. round.py --phase prints that word and nothing else, so the round and class
+counts are not in this report: no tool behind it prints them.
 
-The trend row is flat against 2026-12-15 with 8 attempts in 3 h beside it, and that is the sixth day of a flat row: docx open reads the same 157 it read on 2026-12-11, and txt failing reads the same 11 it read on 2026-12-09. Recorded in BLOCKERS.md, not parked: the fixer's HANDOFF names its next arm and its agents are still running, so no class is shown unwinnable by any measurement this pass made.
+## What was done, and what was not
 
-No cron was recreated and no cron was paused. This watchdog has no cron tool, so a paused or zombie cron cannot be moved by automation. The calls it would have made are cron list, cron runs on the fixer id from HEALTH-BRIEF's table, pause then resume for a stale next_fire_at, and delete then create for a zombie run. None was made, and no cron state was inspected - only the slot and the beacon, which both show a live fixer.
+The slot is free - status.py reads IDLE - so there was nothing to release and the forced release was not
+run. Reopening does not apply either: the phase is fix, not done. No cron was recreated, so no cron id
+changed.
+
+**This watchdog has no cron tool.** A paused or zombie cron cannot be moved by automation here: no cron
+was listed, no run history was read, nothing was paused and nothing was left paused. The exact calls I
+would have made, against the ids in the health brief's table, are written into BLOCKERS.md.
+
+## The decision on the flat row
+
+A sixth day without the clean count moving is not a coordination problem: the slot is free, 5 attempt(s)
+landed in the last 3 h, and a measured finding was committed minutes before this pass. It is not the
+instrument either - both done stages read 244 of 244 and no blocker is recorded.
+
+So no class was parked this pass. Two untried arms with measured doses are on record, and the next fixer
+slot should take one of them rather than a further page-count construct, which this engine has now
+refused twice. What would overturn that: both arms built and refused with their numbers, and then the
+class is parked with that proof, not argued again.

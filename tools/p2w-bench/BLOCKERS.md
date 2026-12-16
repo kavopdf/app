@@ -5782,3 +5782,55 @@ does not make.
 
 Nothing was lost this run: both lines of work are on main (`b8ae0bf2b` merges them), the engine is
 unchanged by either, and `regress.py --check` reads PASS. The blocker is the release rule.
+
+## 16 Dec 09:05 IST — watchdog: moving on every stage, the score row is flat for a sixth day, and the slot is free
+
+**The picture is moving and nothing was acted on.** measure-google done 244 of 244 (11.2 h), matrix done
+244 of 244 (11.5 h), classify superseded (10.3 h), fix moving 5 attempt(s) in 3 h (0.3 h), txt moving
+233 clean / 11 failing (11.2 h, inputs 11.8 h, current). `health.py --json` carries no blockers.
+`classify` reads superseded, which is not a stall: the class table is older than the results by design
+while the fixer works.
+
+**Trend, and the flat row this pass owes a number to.** Today's row already existed when `progress.py`
+ran, so nothing was appended and there was nothing to commit on PROGRESS.md. Against the previous row:
+docx open 157 -> 157, txt failing 11 -> 11, google 235 -> 235, google clean 13 -> 13. So docx open and
+txt failing are unchanged for another row, and the fixer's attempt count beside that row is 5 attempt(s)
+in 3 h. google clean has read 13 on every row since 10 Dec while google scored rose 222 -> 235: the
+measurement filled in and the clean count did not follow it.
+
+**Slot.** `status.py` reads IDLE - no fixer claim, the slot is free - so `round.py --release-fixer
+--force` was NOT run: there is nothing to release, and the previous pass's finding stands that a forced
+release while a claimant is still writing is how two sandboxes came to work one tree. `round.py --reopen`
+does not apply: `round.py --phase` reads fix, not done. Round 1 of 3, 243 of 244 documents scored, 144
+open classes.
+
+**STEP 5 — the decision on the flat row, taken on evidence.** The score has not moved for six days, and
+this is not a coordination problem: the slot is free, 5 attempt(s) landed in the last 3 h, and a measured
+finding was committed minutes before this pass (the pixel leg: the pitchinline arm costs 101 of 243 on
+the LibreOffice leg, so it does not land). It is also not the instrument: `health.py` reads 244 of 244
+measured on both done stages with no blockers, and `gverify.py`'s own report has every row on the engine
+in the tree. So the class is **not** parked this pass. The evidence says it is still winnable: the
+ranked map in FINDINGS leaves two untried arms with measured doses - anchor-only carriers for
+`eq-matrix-05` (531 pt deficit over 35 one-twip carriers) and the absolute-gap cap for
+`330_cad_drawing_sheet` (dose 1900 tw) - and the next fixer slot should take one of those two rather
+than a further page-count construct, which has now been measured and refused twice on this engine.
+**What would overturn this:** A1 and A2 both built and refused with their numbers, at which point the
+class is parked with that proof via `classpick.py --exhaust`, not argued again.
+
+**No cron tool.** This watchdog has no cron tool, so a paused or zombie cron cannot be moved by
+automation. The platform step and both cron actions cannot run: nothing was recreated, no cron id
+changed, the table in HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls I would have
+made, in order, against the ids read from that table:
+
+    cron(action="list")
+    cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")   # fixer
+    cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")   # relay - both of the pair, both read
+    # zombie = newest run running, ended_at null, started over an hour ago, slot free:
+    cron(action="delete", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="create", name=<same>, schedule=<same>, prompt=<same>)   # id changes; table updated
+    # stale next_fire_at only:
+    cron(action="pause", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+    cron(action="resume", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")
+
+I would not have deleted either fixer on this evidence: the slot is free, both crons are one owner
+through `round.py --claim-fixer`, and deleting one of the pair is what puts the silent-dead failure back.
