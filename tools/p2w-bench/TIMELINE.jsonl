@@ -25641,3 +25641,4 @@
 {"t": 1797462498.036274, "ist": "04:38:18", "ev": "beat", "d": "stage A: shaveLastBodyGap returns 0 on devanagari because the 2nd-last gap is a table gap; writing the even fallback"}
 {"t": 1797462640.3579743, "ist": "04:40:40", "ev": "beat", "d": "stage A: patch built, devanagari 1 page in Google; re-measuring the corpus for the gate"}
 {"t": 1797462700.5126884, "ist": "04:41:40", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
+{"t": 1797462709.1533613, "ist": "04:41:49", "ev": "beat", "d": "p2w.py: scoring 04_stamp_180deg_upside_down (4 in this pass)"}
