@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 14 Dec 19:20 | fixer | build-engine | started |
 | 14 Dec 19:20 | fixer | build-engine | engine unchanged, compile skipped |
 | 14 Dec 19:25 | fixer | build-engine | started |
 | 14 Dec 19:25 | fixer | build-engine | engine unchanged, compile skipped |
@@ -406,3 +405,4 @@
 | 16 Dec 14:26 | fixer | build-engine | engine unchanged, compile skipped |
 | 16 Dec 14:29 | fixer | attempt | page-count:300_prescription_rx -> reverted (0/? moved) |
 | 16 Dec 14:29 | fixer | attempt | page-count:300_prescription_rx -> reverted (0/? moved) |
+| 16 Dec 14:55 | fixer | claim | fixer claimed the slot |
