@@ -2042,7 +2042,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2070,6 +2070,18 @@
     "outcome": "reverted",
     "reason": "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->",
     "total": 30
+   },
+   {
+    "at": "2026-12-16 14:26",
+    "outcome": "reverted",
+    "moved": 0,
+    "completed": 0,
+    "total": null,
+    "reason": "FULL-PAGE-EXTENT ANCHORS ARE NOT THE CHARGE. 041122 carries 2653 wp:anchor drawings, all behindDoc, all relativeFrom=page, all inside one sheet (max page-relative y 835.7 pt of 841.9); 17 of them declare wp:extent 7559993x10692003 EMU - the whole A4 page - for a custGeom that draws a line or a box. Clamping those 17 extents (and their a:ext) to 1 EMU: Google 12 -> 12 (gpage-local.py, tag extent16dec, this run), LibreOffice 9 -> 9. Refuted - the page-sized declaration is not what makes Google lay 12 sheets for 9.",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "no engine change - byte-level arm on the emitted .docx"
+    }
    }
   ],
   "last": null,

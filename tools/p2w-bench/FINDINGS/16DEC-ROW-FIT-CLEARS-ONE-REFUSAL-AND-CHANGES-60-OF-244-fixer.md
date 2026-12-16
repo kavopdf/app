@@ -147,3 +147,24 @@ writer controls.*
 3. The `+0.95 pt a row` residual is a *reader* term. Measuring it on a document with one row and one
    line would settle whether it is cell padding or line box, and that number is the one any future
    row-height arm needs before it is built.
+
+## 9. A second refutation, on the three multi-sheet refusals
+
+`041122-Account_Opening_Form` (12 -> 9), `Account_Opening_Form_Fillable_filled` (12 -> 9) and
+`Prakashan_Print_Fidelity_Handbook` (12 -> 10) do not respond to any shave: the 15 Dec dose table
+has them plateau at 11 sheets and 480 pt buys nothing over 240. They are a different defect, so this
+run looked at what they are made of.
+
+`041122` carries **2653 `wp:anchor` drawings**, every one `behindDoc="1"`, every one
+`relativeFrom="page"` in both axes, and every one inside a single sheet (max page-relative y
+835.7 pt of 841.9). **17 of them declare `wp:extent` 7559993 x 10692003 EMU - the whole A4 page -
+for a `custGeom` that draws a line or a box.** That is a page-sized declaration on a shape that is
+not a page, and it is a candidate for "Google lays 12 sheets where the source has 9".
+
+Clamped those 17 extents (and their matching `a:ext`) to 1 EMU and rendered it:
+
+    Google       12 -> 12    (gpage-local.py, tag extent16dec, this run)
+    LibreOffice   9 ->  9
+
+**Refuted.** The page-sized declaration is not what makes Google lay 12 sheets for 9. Recorded as
+attempt 6 on `page-count:041122-Account_Opening_Form`.
