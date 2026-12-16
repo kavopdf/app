@@ -9,10 +9,10 @@
     "agents": [],
     "agents_for_claim": 1797395369.8943186
   },
-  "fixer_doing": "proved docxml currency rule: old gate discards 244/244 verdicts for unchanged bytes; new keeps 244",
-  "fixer_doing_since": 1797396195.9762003,
+  "fixer_doing": "score-slice: slice 1 starting, 243 to go",
+  "fixer_doing_since": 1797396202.3953571,
   "fixer_engine_at_claim": "88337c44c",
-  "fixer_last_beat": 1797396195.9762008,
+  "fixer_last_beat": 1797396202.3953576,
   "fixer_started": 1797395369.8943186,
   "history": [
     {
