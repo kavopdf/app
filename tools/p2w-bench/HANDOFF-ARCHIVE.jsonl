@@ -1451,3 +1451,4 @@
 {"_list": "agents", "_entry": {"id": "pageA-01", "class": "page-count", "angle": "A", "question": "per-element height model of all nine refused documents", "expected": "01:05", "deployed": "01:31", "status": "landed", "finding": "", "deployed_at": "2026-12-16T01:31", "landed_at": "2026-12-16T07:03"}}
 {"_list": "notes", "_entry": {"at": "20:56", "text": "agent deployed: 00_page_count / A - why the two Account Opening Forms render one page too many in LibreOffice - foun"}}
 {"_list": "agents", "_entry": {"id": "pageB-01", "class": "page-count", "angle": "B", "question": "face table and gate-lift history across FINDINGS", "expected": "01:12", "deployed": "01:31", "status": "landed", "finding": "", "deployed_at": "2026-12-16T01:31", "landed_at": "2026-12-16T07:03"}}
+{"_list": "notes", "_entry": {"at": "21:37", "text": "attempt 75 on 00_page_count -> kept (1/3 moved)"}}

@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 15:57
+# Fixer report - 2026-12-16 16:59
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 15:57 → running IST · 24 min**
+**16 Dec 2026 · slot 16:59 → running IST · 20 min**
 
 
 ## Clean count
@@ -18,35 +18,61 @@
 
 ## Progress
 
-| Check-instances passing | **9345** of 10095 (92.6%) on 232 documents |
-| Check-instances still failing | **750** |
+| Check-instances passing | **9452** of 10226 (92.4%) on 235 documents |
+| Check-instances still failing | **774** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (215 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (216 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **232** re-measured on this engine - **3** of the 235 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 3 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **13** of the **235** re-measured on this engine - **0** of the 235 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **9** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:itr-computation-with-slab-table` by hand instead |
+| The rotation says | `18_displacement` - the run chose `page-count:price-list-right-aligned-amounts` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 16:18 | **reverted** | None/None | empty-cell paragraph mark set to 1pt: Google page count 2 -> 2 and surplus-sheet ink 53.6 -> 53.6 pt on 4 of 4 documents (8 Drive round trips) - Google ignores w:pPr/w:rPr/w:sz for an empty paragraph' |
-| 16:20 | **reverted** | None/None | second arm, different construct: an empty 1pt <w:r> in each of the 38 empty-cell paragraphs - Google 2 pages, surplus ink 205.5 pt, identical to HEAD and to the pPr arm. Google charges an empty paragr |
+| 17:18 | **reverted** | 0/1 | google-fit reserve arm: clears price-list in Google (2->1 through Drive, control 2 on the same route) but changes 97 of 244 documents, 92 of them not refused - a flat reserve on googleExtraTwSeen fire |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing moved because the one arm this run could build attacks the right construct with the wrong
+> payer, and the measurement says so in a way no constant can fix.
+>
+> The construct is real and it is proven: with `googleExtraTwSeen` paid out of a page's last non-zero
+> gap at reserve 800, `price-list-right-aligned-amounts` renders **1 page in Google for a 1-page
+> source**, and the control built from the same tree renders **2** - both measured through Drive this
+> run, unique names, same route. That is a fourth document on which the clamp works.
+>
+> What refuses it is the blast radius: **97 of 244 documents change, 92 of them not refused in Google
+> at all**, and narrowing the arm to the pages the engine's own charge already puts over the paper still
+> changes 93. A reserve taken against the paper fires on every page within it of the paper - that is the
+> family of arms the brief already records as refuted, and it is why this one was reverted instead of
+> landed.
+>
+> The diagnosis is not "the constant is wrong". It is that **`googleExtraTwSeen` is a charge, not a
+> verdict**: it puts 93 documents over the paper on at least one page while only 9 are refused, so no
+> threshold on it separates the page that Google breaks from the page it lays correctly. The next arm
+> has to build the signal that does - the one gap that crosses the sheet bottom, on the page whose flow
+> is what makes it cross - and then pay from that gap alone.
+>
+> The other half of the run is why this diagnosis was even possible: the slot opened on a pod with no
+> built corpus, and both reports read `0 clean` over a store holding 13 clean rows that were
+> byte-identical to the build. Two minutes of `corpus-convert.py --ensure` turned `8 verified | 0 clean |
+> 0 refused` into `244 verified | 13 clean | 9 refused`, and the patch that landed this run makes both
+> reports say "the corpus is not built" instead of printing a zero.
+
+### The run before this one said
 
 > Both arms were built, measured against a HEAD control rendered in the same session, and reverted. Neither
 > moved a single page count, and the reason is not that the arms were badly chosen — it is that the
@@ -93,9 +119,8 @@
 > **So the next arm is not a reserve, a shave, a box or a paragraph mark.** It is grouping flow items that
 > share one baseline into one paragraph, which is an engine change and not a patch — which is why this run
 > measured the mechanism rather than claiming to have fixed it.
-
-### The run before this one said
-
+>
+>
 > Both arms were built, converted over all 244 documents, measured against a HEAD control built by the
 > same harness, and reverted. Neither changed a single page count.
 >
@@ -163,14 +188,16 @@
 > row and one line, where the reader's per-row charge can be read off a single render.
 >
 > Accounts share 17% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 23% of their significant words - a different account (the cut is 50%).
 
-Accounts share 23% of their significant words - a different account (the cut is 50%).
+Accounts share 15% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **54 min ago** |
+| Measured | **1.9 h ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -185,12 +212,12 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 15:57 → running · 24 min |
+| Slot window | 16:59 → running · 20 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 56 |
-| Longest silence | **10.1 min** — from 16:05:01, after `pending.py: reading the pending gate` |
+| Tool beats | 20 |
+| Longest silence | **9.9 min** — from 16:59:26, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **13 min of 22 = 59%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **18 min of 19 = 95%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -198,17 +225,9 @@ Accounts share 23% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `###` |
-| build - compiling the engine | **5 min** | `######` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `###########` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **2 min** | `##` |
-
-The unattributed row is 5 distinct beat(s) that matched no phase. They said:
-
-- `fixer: dead claim cleared by a new claim - ran 25 min, last heartbeat`
-- `found the mechanism: empty table cells charge Google a full line; building an arm`
-- `page-count:itr-computation-with-slab-table -> reverted`
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| fix - diagnose and change the engine | **8 min** | `##########` |
+| measure or build - a conversion, screen or compile writes no beacon | **9 min** | `###########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

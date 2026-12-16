@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `07:53` agent deployed: pageA-07 /  - 
 - `07:54` agent deployed: pageB-04 /  - 
 - `08:58` agent deployed: Untried page-count arms vs the nine refusals /  - 
 - `08:58` agent deployed: Audit of the line-box re-parameterisation /  - 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `16:20` attempt 8 on page-count:itr-computation-with-slab-table -> reverted
 - `16:22` agent deployed: 00_page_count / A - read DocxWriter page-height, margins, line-height and the cell box; proposed a b
 - `16:22` agent deployed: 00_page_count / A - audited the nine refusals element by element against Google's extra_pages census
+- `17:18` attempt 13 on page-count:price-list-right-aligned-amounts -> reverted (0/1 moved)
 
 ## Where the rest of the state lives
 

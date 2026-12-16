@@ -373,10 +373,6 @@
  "notes": [
   {
    "at": "21:37",
-   "text": "attempt 75 on 00_page_count -> kept (1/3 moved)"
-  },
-  {
-   "at": "21:37",
    "text": "attempt 76 on 00_page_count -> kept (2/3 moved)"
   },
   {
@@ -610,6 +606,10 @@
   {
    "at": "16:22",
    "text": "agent deployed: 00_page_count / A - audited the nine refusals element by element against Google's extra_pages census"
+  },
+  {
+   "at": "17:18",
+   "text": "attempt 13 on page-count:price-list-right-aligned-amounts -> reverted (0/1 moved)"
   }
  ],
  "plan": "",

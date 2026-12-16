@@ -1,7 +1,6 @@
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:09 | fixer | slot claimed - fixer running |
-| 13 Dec 10:09 | fixer | slot claimed - fixer running |
 | 13 Dec 10:11 | fixer | attempt 00_page_count -> reverted (4/16 moved) |
 | 13 Dec 10:38 | fixer | attempt 00_page_count -> reverted (4/16 moved) |
 | 13 Dec 10:39 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +197,4 @@
 | 16 Dec 16:23 | fixer | slot FORCED released - slot end: report committed and validated (lastmessage.py EXIT 0); two arms built and measured in Google, both refuted; no engine patch in hand to land |
 | 16 Dec 16:25 | classifier | slot claimed - classifier running |
 | 16 Dec 16:59 | fixer | slot claimed - fixer running |
+| 16 Dec 17:18 | fixer | attempt page-count:price-list-right-aligned-amounts -> reverted (0/1 moved) |
