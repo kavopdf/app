@@ -895,6 +895,33 @@ _DEBT_N = 0
 DOCX_CHANGED = os.path.join(ROOT, "benchmarks", "DOCX-CHANGED.json")
 
 
+def _docx_changed_is_this_build():
+    """True only when `benchmarks/DOCX-CHANGED.json` differs from the copy in HEAD.
+
+    A changed-list is a statement about ONE build. It is committed so the next run can read which
+    documents a landed change reached - but that also means a list written for an old arm sits in
+    the tree and would excuse the same documents for every later build. A build flag does not move
+    the engine fingerprint (it hashes the .java only), so the stamp check cannot tell the two
+    builds apart. The only quantity that can is whether the file was written again: a list this
+    run's conversion produced is uncommitted or modified, and a list nobody rewrote is HEAD's.
+
+    Never raises: an unreadable or git-less tree returns False, which sends the caller to the
+    strict path (every clause runs). That direction is the only safe one.
+    """
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "diff", "--quiet", "HEAD", "--",
+                            os.path.relpath(DOCX_CHANGED, ROOT)],
+                           capture_output=True, text=True, timeout=30)
+        if r.returncode == 0:
+            return False        # identical to HEAD: written by an earlier commit
+        if r.returncode == 1:
+            return True         # modified in the working tree: this run wrote it
+        return False
+    except Exception:
+        return False
+
+
+
 def unchanged_bytes_set():
     """The documents whose `.docx` CONTENT this build did not change, or (None, reason).
 
@@ -943,6 +970,27 @@ def unchanged_bytes_set():
     if not isinstance(of, int) or of < len(todo):
         return None, ("%s is malformed (of=%r, %d moved)" % (os.path.basename(DOCX_CHANGED), of,
                                                              len(todo)))
+    # THE ENGINE STAMP IS NOT ENOUGH, AND A COMMITTED LIST IS THE PROOF.
+    #
+    # Measured 16 Dec. `benchmarks/DOCX-CHANGED.json` is a COMMITTED artifact: commit 88337c44c
+    # wrote it on 15 Dec for the in-cell wrap arm and it carries `engine 7cef7b3b4a2da27c`, nine
+    # moved documents and the arm's own reason. A later build that changes a BUILD FLAG - not a
+    # .java - hashes the same engine fingerprint, so `was != now` passed and this function handed
+    # back "engine 7cef7b3b4a2da27c, 9 of 244 moved" for a build that moved ALL 244 (verified by
+    # hashing every .docx against the HEAD build: 244 of 244 differ). The gate then printed
+    # "234 of 243 .docx unchanged in this build" and excused 235 documents from the table clauses
+    # on the strength of a list describing a different change, and the run read PASS.
+    #
+    # Two holes, one fix each:
+    #   1. A list must describe THIS build, not a build of the same .java. So it may only be
+    #      trusted when the working tree MODIFIES it (produced by this run's conversion) - a list
+    #      identical to the one in HEAD was written by some earlier commit and names that commit's
+    #      documents.
+    #   2. When it cannot be trusted, return None: every table clause then runs, which is the
+    #      behaviour that existed before this rule and can only be STRICTER.
+    if not _docx_changed_is_this_build():
+        return None, ("%s is committed and unmodified, so it describes the change that wrote it, "
+                      "not this build" % os.path.basename(DOCX_CHANGED))
     changed = set(str(x) for x in todo)
     return changed, "engine %s, %d of %d moved" % (was, len(changed), of)
 
