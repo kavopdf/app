@@ -6,27 +6,12 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "08:57",
-        "claim": 1797389538.5815532,
-        "result": "Ranked map of 8 arms; A1 anchor-only carriers for eq-matrix-05 (531 pt deficit, 35 one-twip carriers) and A2 the absolute-gap cap for 330_cad (dose 1900 tw measured) are the only untried arms that could clear a NEW document; itr-computation has no reachable arm",
-        "role": "Explore",
-        "title": "Untried page-count arms vs the nine refusals"
-      },
-      {
-        "at": "08:57",
-        "claim": 1797389538.5815532,
-        "result": "Refuted the finding's section 2: the baseline law is LINE_BASE*box (0.8), not line-descent, and DocxWriter:9769-9775 already rejected before=rowLineTw-box at the row level (18_median_dy 64 -> 100). The two Google page counts survive; the layout-neutrality claim does not",
-        "role": "general-purpose",
-        "title": "Audit of the line-box re-parameterisation"
-      }
-    ],
-    "agents_for_claim": 1797389538.5815532
+    "agents": [],
+    "agents_for_claim": 1797393038.9620388
   },
   "fixer_engine_at_claim": "88337c44c",
   "fixer_last_beat": 1797390877.9521382,
-  "fixer_started": 0,
+  "fixer_started": 1797393038.9620388,
   "history": [
     {
       "at": "2026-12-04 22:08",
