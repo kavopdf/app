@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 79,
+  "attempts": 80,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 06:24",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "engine: an anchored drawing inside a table cell costs Google a whole sheet - hoist it to t"
-    },
-    "completed": 1,
-    "moved": 1,
-    "outcome": "kept",
-    "reason": "LANDED (bd8c9754b, engine 1f222952ba07cfbe). An anchored drawing written inside a column-page table cell is emitted into the page's carrier paragraph, carrying the cell's left edge into its offset. Go",
-    "total": null
-   },
    {
     "at": "2026-12-15 09:36",
     "changed": {
@@ -255,6 +243,18 @@
     "outcome": "reverted",
     "reason": "THE CROSSING-GAP CLAMP, SCOPED AND PRICED (16 Dec fixer). Arm: in the rewrite pass, clamp the page's LAST top-level w:before by the page's own Google debt (written+extra-budget), top-level only, singl",
     "total": 244
+   },
+   {
+    "at": "2026-12-16 15:14",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "CROSSING-GAP CLAMP scoped+priced, and the one-line reserve on the auto rewrite. MEASURED: clamp fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803), 330_cad_drawing_shee",
+    "total": 244
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -331,12 +331,13 @@
    "kept",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "THE CROSSING-GAP CLAMP, SCOPED AND PRICED (16 Dec fixer). Arm: in the rewrite pass, clamp the page's LAST top-level w:before by the page's own Google debt (written+extra-budget), top-level only, single-column pages only, and take the clamp ONLY when it pays the debt whole. Built, 244 converted, sha256(word/document.xml) diffed against the HEAD build. MEASURED: it fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803) and 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt - so a last-gap clamp cannot pay a page debt. Under the full-payment rule it changes 17 of 244 documents and clears 0 of 9 Google refusals. LibreOffice page counts measured on all 17 (soffice + PyMuPDF): 17 of 17 unchanged, 0 new refusals - so the bytes change and no page moves. Second arm on the same build: aim the auto rewrite one line inside the sheet (googleLineExcessTw(9.5)=211 tw off ctx.budgetTw at the rewrite). MEASURED REFUTED: 300_prescription_rx prints AUTOPAGE auto=16664 with and without the reserve, identical, because pageBody() in the auto construct does not read ctx.budgetTw to shorten lines - the rewrite's height is its own geometry, so no target can move it. 21 of 244 documents changed, 0 of 9 refusals cleared. Both reverted; 0 of 244 document.xml differ from HEAD.",
+  "reason": "CROSSING-GAP CLAMP scoped+priced, and the one-line reserve on the auto rewrite. MEASURED: clamp fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803), 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt, so a last-gap clamp cannot pay a page debt. Full-payment rule: 17 of 244 document.xml change, 0 of 9 Google refusals cleared, LO page counts on all 17 unchanged (0 new refusals). One-line reserve on the auto rewrite: 300_prescription_rx prints AUTOPAGE auto=16664 with and without it, identical, because pageBody() in the auto construct does not read ctx.budgetTw - the rewrite's height is its own geometry. 21 of 244 changed, 0 refusals cleared. Both reverted, 0 of 244 differ from HEAD.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -404,7 +405,8 @@
    "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
    "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pixel leg 6 of 6 sampled identical; changes 112 of 244 document.xml. Not landed: the corpus pass that licenses 112 changed documents is ~43 min. Engine back on 7cef7b3b4a2da27c, regress.py --check PASS.",
    "pitchfromsource: Google 12->21 with w:lineRule=exact and 12->14 with w:lineRule=auto on 041122 and Fillable_filled, HEAD control reproduced the store's 12 for both in the same Drive session; LO held 9/9 on auto but Fillable went 9->10 on exact. Both writable forms are worse than HEAD on the primary renderer, so the inference 'Google reads w:line as twips whatever w:lineRule says' is refuted and the rule is not aimed at the right reader.",
-   "THE CROSSING-GAP CLAMP, SCOPED AND PRICED (16 Dec fixer). Arm: in the rewrite pass, clamp the page's LAST top-level w:before by the page's own Google debt (written+extra-budget), top-level only, single-column pages only, and take the clamp ONLY when it pays the debt whole. Built, 244 converted, sha256(word/document.xml) diffed against the HEAD build. MEASURED: it fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803) and 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt - so a last-gap clamp cannot pay a page debt. Under the full-payment rule it changes 17 of 244 documents and clears 0 of 9 Google refusals. LibreOffice page counts measured on all 17 (soffice + PyMuPDF): 17 of 17 unchanged, 0 new refusals - so the bytes change and no page moves. Second arm on the same build: aim the auto rewrite one line inside the sheet (googleLineExcessTw(9.5)=211 tw off ctx.budgetTw at the rewrite). MEASURED REFUTED: 300_prescription_rx prints AUTOPAGE auto=16664 with and without the reserve, identical, because pageBody() in the auto construct does not read ctx.budgetTw to shorten lines - the rewrite's height is its own geometry, so no target can move it. 21 of 244 documents changed, 0 of 9 refusals cleared. Both reverted; 0 of 244 document.xml differ from HEAD."
+   "THE CROSSING-GAP CLAMP, SCOPED AND PRICED (16 Dec fixer). Arm: in the rewrite pass, clamp the page's LAST top-level w:before by the page's own Google debt (written+extra-budget), top-level only, single-column pages only, and take the clamp ONLY when it pays the debt whole. Built, 244 converted, sha256(word/document.xml) diffed against the HEAD build. MEASURED: it fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803) and 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt - so a last-gap clamp cannot pay a page debt. Under the full-payment rule it changes 17 of 244 documents and clears 0 of 9 Google refusals. LibreOffice page counts measured on all 17 (soffice + PyMuPDF): 17 of 17 unchanged, 0 new refusals - so the bytes change and no page moves. Second arm on the same build: aim the auto rewrite one line inside the sheet (googleLineExcessTw(9.5)=211 tw off ctx.budgetTw at the rewrite). MEASURED REFUTED: 300_prescription_rx prints AUTOPAGE auto=16664 with and without the reserve, identical, because pageBody() in the auto construct does not read ctx.budgetTw to shorten lines - the rewrite's height is its own geometry, so no target can move it. 21 of 244 documents changed, 0 of 9 refusals cleared. Both reverted; 0 of 244 document.xml differ from HEAD.",
+   "CROSSING-GAP CLAMP scoped+priced, and the one-line reserve on the auto rewrite. MEASURED: clamp fires on 300_prescription_rx (debt 1917 tw), itr-computation-with-slab-table (803), 330_cad_drawing_sheet (201) and pays 168 tw on all three - the page's last top-level w:before is 168 tw against a 1917 tw debt, so a last-gap clamp cannot pay a page debt. Full-payment rule: 17 of 244 document.xml change, 0 of 9 Google refusals cleared, LO page counts on all 17 unchanged (0 new refusals). One-line reserve on the auto rewrite: 300_prescription_rx prints AUTOPAGE auto=16664 with and without it, identical, because pageBody() in the auto construct does not read ctx.budgetTw - the rewrite's height is its own geometry. 21 of 244 changed, 0 refusals cleared. Both reverted, 0 of 244 differ from HEAD."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
