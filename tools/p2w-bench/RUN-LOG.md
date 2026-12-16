@@ -1,8 +1,3 @@
-| 13 Dec 12:38 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/2 moved) |
-| 13 Dec 12:42 | fixer | attempt page-count:330_cad_drawing_sheet -> reverted (0/1 moved) |
-| 13 Dec 12:45 | fixer | attempt page-count:Account_Opening_Form_Fillable_filled -> reverted (0/2 moved) |
-| 13 Dec 12:57 | fixer | slot claimed - fixer running |
-| 13 Dec 14:41 | fixer | slot claimed - fixer running |
 | 13 Dec 16:22 | fixer | slot claimed - fixer running |
 | 13 Dec 16:49 | fixer | attempt page-count:300_prescription_rx -> reverted |
 | 13 Dec 16:57 | fixer | attempt page-count:300_prescription_rx -> reverted |
@@ -202,3 +197,4 @@
 | 16 Dec 22:43 | fixer | slot FORCED released - two measured attempts recorded in ATTEMPTS.json 22:30, RUN.json window belongs to the 20:57-21:32 run after a concurrent claim rewrote ROUND.json - see BLOCKERS.md 16 Dec |
 | 16 Dec 21:55 | fixer | slot claimed - fixer running |
 | 16 Dec 22:45 | fixer | attempt 00_page_count -> reverted (4/9 moved) |
+| 16 Dec 22:46 | fixer | attempt 00_page_count -> reverted (4/9 moved) |

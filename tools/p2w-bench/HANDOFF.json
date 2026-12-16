@@ -374,10 +374,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "02:13",
-   "text": "attempt 10 on page-count:300_prescription_rx -> reverted"
-  },
-  {
    "at": "02:26",
    "text": "attempt 11 on page-count:300_prescription_rx -> reverted"
   },
@@ -612,6 +608,10 @@
   {
    "at": "22:45",
    "text": "attempt 86 on 00_page_count -> reverted (4/9 moved)"
+  },
+  {
+   "at": "22:46",
+   "text": "attempt 88 on 00_page_count -> reverted (4/9 moved)"
   }
  ],
  "plan": "",
