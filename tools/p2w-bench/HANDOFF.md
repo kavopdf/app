@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageGoogle-only growth audit-01 | page-count | Google-only growth audit | per-element growth of the nine Google-only refusals, LibreOffice as co | 03:43 | 03:02 | running |  |
-| pagedo-not-rebuild register-01 | page-count | do-not-rebuild register | register of 20 page-count arms already built and refused with their Li | 03:43 | 03:30 | running |  |
 | pageA-03 | page-count | A | where Google's own export gains the height on 300_prescription_rx and  | 04:42 | 04:32 | running |  |
 | pageA-04 | page-count | A | same accounting for price-list-right-aligned-amounts, 330_cad_drawing_ | 04:42 | 04:44 | running |  |
 | pageA-05 | page-count | A | measure the 8 top-margin probe assets in release probe-top-16dec-relay | 05:24 | 06:00 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 00_pA-02 | 00_page_count | A | audited the nine refusals element by element against Google's extra_pa | 16:22 | 16:10 | running |  |
 | Resepage-count arms: which mechanisms are untried against the 9 Google refusals-01 | Research | page-count arms: which mechanisms are untried against the 9 Google refusals | FINDINGS/PAGECOUNT-UNTRIED-ARMS-16DEC-agent.md - 5 ranked candidates w | 17:24 | 18:30 | running |  |
 | Explpayer-selection signal: what separates the page Google breaks from the page it lays right-01 | Explore | payer-selection signal: what separates the page Google breaks from the page it lays right | FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md - the | 17:24 | 19:40 | running |  |
+| 00_pA-03 | 00_page_count | A | same-baseline fragment merge: the exact <w:p> open site, the guard, th | 18:55 | 18:35 | running |  |
+| 00_pB-01 | 00_page_count | B | the images-only last sheet on 041122/Fillable/Prakashan: the anchor ca | 18:55 | 18:35 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `10:39` attempt 19 on page-count:300_prescription_rx -> lead (0/244 moved)
-- `11:45` attempt 21 on page-count:300_prescription_rx -> reverted
 - `12:01` agent deployed: reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md /  - 
 - `12:01` agent deployed: newspaper discriminator (Explore): refuted all six candidate non-fitted discriminators with data, and CLAIMS its own LO render gives the opposite sign on newspaper (89.42 -> 22.14, 2 -> 1 pages) - unverified, recorded as the next run's first measurement - FINDINGS/16DEC-NEWSPAPER-DISCRIMINATOR-AGENT-CLAIMS-THE-SIGN-IS-OPPOSITE-agent.md /  - 
 - `12:02` attempt 22 on page-count:300_prescription_rx -> reverted
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:24` agent deployed: Explore / payer-selection signal: what separates the page Google breaks from the page it lays right - FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md - the payer mus
 - `18:40` attempt 81 on 00_page_count -> reverted (0/244 moved)
 - `18:40` attempt 82 on 00_page_count -> reverted (0/244 moved)
+- `18:55` agent deployed: 00_page_count / A - same-baseline fragment merge: the exact <w:p> open site, the guard, the tab-stop
+- `18:55` agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the 
 
 ## Where the rest of the state lives
 
