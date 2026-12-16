@@ -1,4 +1,3 @@
-| 13 Dec 03:18 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 03:52 | fixer | slot claimed - fixer running |
 | 13 Dec 05:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 05:15 | fixer | slot claimed - fixer running |
