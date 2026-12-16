@@ -8,7 +8,7 @@ Same source PDF, same instrument. Only the renderer differs.
 ## Which engine each half was measured on
 
     measured on        : 7cef7b3b4a2da27c
-    tree now           : 7cef7b3b4a2da27c
+    tree now           : 19282927258e6ed6  <- MOVED: this table is stale, re-run --matrix
     Google on the tree engine      : 235 of 235 pairs
     LibreOffice on the tree engine : 235 of 235 pairs
 
