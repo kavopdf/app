@@ -25762,3 +25762,4 @@
 {"t": 1797464260.5569835, "ist": "05:07:40", "ev": "beat", "d": "p2w.py: scoring bank-statement-5-pages (2 in this pass)"}
 {"t": 1797464277.7957237, "ist": "05:07:57", "ev": "beat", "d": "p2w.py: scoring 041122-Account_Opening_Form (4 in this pass)"}
 {"t": 1797464301.2320273, "ist": "05:08:21", "ev": "beat", "d": "p2w.py: scoring Prakashan_Print_Fidelity_Han (6 in this pass)"}
+{"t": 1797464476.9131806, "ist": "05:11:16", "ev": "beat", "d": "attempt.py: recording an attempt"}

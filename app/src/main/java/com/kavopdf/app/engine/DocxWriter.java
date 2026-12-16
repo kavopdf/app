@@ -1407,10 +1407,86 @@ public final class DocxWriter {
         if (starts.size() < 2) return 0;
         int at = starts.get(starts.size() - 2);
         int val = vals.get(vals.size() - 2);
-        if (tableDepthAt(pg, at) > 0) return 0;
-        if (val < wantTw) return 0;
+        // A GAP INSIDE A TABLE IS NOT A GAP THIS ARM MAY TAKE, AND IT IS NOT A REASON TO GIVE UP.
+        //
+        // The single-gap walk above takes the second-to-last `w:before` on the page, on the
+        // measurement that the gap above the last BODY line is the one with room in it. On a page
+        // whose last body content IS a table, that gap is a cell gap: `tableDepthAt` refuses it and
+        // the whole debt went unpaid even when the page carried thousands of twips of top-level
+        // gap above the table. Measured 17 Dec on script-devanagari-heavy-08 (1 source page, Google
+        // renders 2, the second sheet holding the last line's 13 words): judged slack 1328 twips,
+        // the boundary wants 203, the page carries 12 top-level gaps - and index 31, the second to
+        // last, is at table depth 1, so this function returned 0 and the page was written as it
+        // stood. The page's top-level gaps total 8430 twips; 203 of them is 0.9 pt a gap.
+        //
+        // So the arm falls back to the even shave, which touches ONLY top-level gaps and can never
+        // move one by more than EVEN_SHAVE_STEP_TW. The scope that decides WHICH pages reach this
+        // arm is unchanged - it is still `judgedSlack >= 0 && wantTw > 0`, i.e. a page the model
+        // puts inside the 1531-twip Google boundary - so no page that fits today is reached by it
+        // that was not reached before; only pages whose one candidate gap was unusable now pay.
+        if (tableDepthAt(pg, at) > 0) return shaveBodyGapsEvenly(pg, wantTw);
+        if (val < wantTw) return shaveBodyGapsEvenly(pg, wantTw);
         pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
         return wantTw;
+    }
+
+    /**
+     * {@link #shaveEvenly} over the page's BODY gaps - every top-level {@code w:before} except the
+     * last one, which belongs to the foot paragraph.
+     *
+     * <p>WHY THE LAST ONE IS EXCLUDED. {@code footPart} moves the foot paragraph into a section
+     * footer after this method has run, so at this point the final top-level gap is the footer's.
+     * Shaving it changes no height on the page it was measured on - measured 10 Dec on
+     * 76_devanagari_table, removing all 517 twips of the footer gap left the document at 2 pages -
+     * so crediting it back to the page would leave the model SHORTER than the page it emitted,
+     * which is the failure the ladder in {@code pageBody} documents at length.
+     *
+     * <p>WHY IT EXISTS. The single-gap arm pays from ONE gap and refuses a partial payment, and on
+     * a table page the one gap it looks at is a cell gap it may not touch. This pays the same debt
+     * out of the gaps it CAN touch, spread so no single line moves more than a fraction of the 5 px
+     * the displacement check resolves. ALL OR NOTHING, like every other arm in this family: a page
+     * that can only pay part of its debt keeps its bytes.
+     *
+     * @return the twips actually given up, or 0 if the body gaps cannot pay it all.
+     */
+    private static int shaveBodyGapsEvenly(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        java.util.List<Integer> starts = new java.util.ArrayList<>();
+        java.util.List<Integer> vals = new java.util.ArrayList<>();
+        while (m.find()) {
+            int at = m.start(1);
+            if (tableDepthAt(pg, at) > 0) continue;
+            starts.add(at);
+            vals.add(Integer.parseInt(m.group(1)));
+        }
+        if (starts.size() > 1) {
+            starts.remove(starts.size() - 1);
+            vals.remove(vals.size() - 1);
+        }
+        int cap = 0;
+        for (int v : vals) cap += Math.min(v, EVEN_SHAVE_STEP_TW);
+        if (cap < wantTw) return 0;
+        int paid = 0;
+        // BACKWARDS, so a replacement that changes the number's width cannot move an offset this
+        // loop has not read yet.
+        for (int k = starts.size() - 1; k >= 0; k--) {
+            int at = starts.get(k);
+            int v = vals.get(k);
+            int room = Math.min(v, EVEN_SHAVE_STEP_TW);
+            int give = (int) Math.max(1L, ((long) room * wantTw) / cap);
+            if (give > v) give = v;
+            int nv = v - give;
+            String was = Integer.toString(v), now = Integer.toString(nv);
+            if (was.length() != now.length()) {
+                pg.replace(at, at + was.length(), now);
+            } else {
+                for (int c = 0; c < was.length(); c++) pg.setCharAt(at + c, now.charAt(c));
+            }
+            paid += give;
+        }
+        return paid;
     }
 
     /**
