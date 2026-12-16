@@ -66,8 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `04:42` agent deployed: page-count / A - where Google's own export gains the height on 300_prescription_rx and script-dev
-- `04:42` agent deployed: page-count / A - same accounting for price-list-right-aligned-amounts, 330_cad_drawing_sheet, itr
 - `05:24` agent deployed: page-count / A - measure the 8 top-margin probe assets in release probe-top-16dec-relay through g
 - `05:24` agent deployed: page-count / A - adversarial verification of 621168d65 - refuted 2 of 3 claims: only 7 of 9 carry
 - `07:03` agent deployed: page-count / A - does the source PDF last-ink y predict the Google page break
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `13:36` attempt 23 on page-count:300_prescription_rx -> reverted
 - `13:57` agent deployed: page-count / A - which path emits one extra w:before when a page is shortened
 - `13:57` agent deployed: page-count / B - does any model quantity separate the nine Google refusals from the rest
+- `14:29` attempt 24 on page-count:300_prescription_rx -> reverted
+- `14:29` attempt 25 on page-count:300_prescription_rx -> reverted
 
 ## Where the rest of the state lives
 

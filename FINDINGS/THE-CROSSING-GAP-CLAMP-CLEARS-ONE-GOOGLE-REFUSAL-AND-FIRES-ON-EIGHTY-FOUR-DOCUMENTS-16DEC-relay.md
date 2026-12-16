@@ -132,6 +132,46 @@ result.** What the class needs is not a threshold but a calibration: the per-con
 `r = Google's laid height - (exact + extra)`, measured separately for body flow, table cells and
 in-column layout tables.
 
+## 5c. Two narrower arms were built and measured after the agents landed
+
+**Attempt 24 - the foot band excluded.** The agent named `footPart():3160` as the cascade site, so
+the clamp stopped treating the page's last top-level gap (the foot band's own) as a candidate. The
+diagnosis was right and the measurement is unambiguous:
+
+| | arm 1 | arm 24 |
+|---|---:|---:|
+| documents whose `word/document.xml` changes | 84 of 244 | **37 of 244** |
+| `w:before-any` rises | 6 documents | **0** - google-safe PASSES |
+| `300_prescription_rx` on Google | 2 -> 1 | 2 -> 1 (bytes identical) |
+
+So 47 of the 84 changes and all six ratchet rises were the foot band keeping its paragraph in the
+body. And the pixel leg still refuses it: **7 documents worse**, `21_form_labels_x60_values_x300_txtpos`
+1.49 -> 9.54, `316_contract_with_schedules` 2.60 -> 4.91, `350_question_paper` 58.96 -> 64.40,
+`371_experience_certificate` 0.00 -> 2.65 (JOINED), `checkbox-mixed-07`, `eq-integral-04`,
+`report-2col-table-spanning-both-columns`.
+
+**Attempt 25 - scoped by `!hasColumnBands(page)`.** A multi-column page's height is not a sum of gaps,
+so the clamp was restricted to single-column pages. This is the best arm this class has had:
+
+    changed           12 of 244   (300_prescription_rx, the two Account_Opening forms, and nine others)
+    Google, all 12    measured on Drive this run: 0 new refusals
+                      300_prescription_rx 2 -> 1  CLEARED
+                      the other 11 all at their source page count
+    google-safe       PASS
+    full corpus       243 scored, table stamped, verdict "OK: no regressions against baseline"
+    gate              REFUSED on two pixel rises only:
+                        310_court_judgment     1.01 -> 1.68
+                        313_power_of_attorney  0.37 -> 2.20
+
+Two documents at +0.67 and +1.83 of `share@5` for one Google refusal cleared. That is a far better
+trade than any earlier arm in this class (1 refusal for 4 pixel levels, one of them tripled; 2
+refusals for 47 documents) - and it is still a trade, so it is not landed.
+
+**The three arms together say where the remaining work is:** the construct is real and cheap, the
+cascade is solved, and the residual cost is two documents that carry a foot band the clamp shortens
+without clearing. A fourth arm that leaves the foot band's *page* alone entirely - rather than only
+its gap - is the next thing to build, and it is small.
+
 ## 6. What the next run should do
 
 1. **Do not rebuild the clamp's mechanism.** It clears a Google refusal with one integer and a
@@ -142,6 +182,10 @@ in-column layout tables.
    is the discriminator it will separate there; and the `w:before-any` cascade (which downstream arm
    emits the extra paragraph) so the ratchet can be answered with a measurement rather than a
    bypass.
-3. **`price-list-right-aligned-amounts` is one gap away and the arm proves the size of the move it
+3. **Build the fourth arm: `!hasColumnBands(page)` AND no foot band on the page.** Attempt 25's only
+   two costs are `310_court_judgment` and `313_power_of_attorney`; both are documents whose foot band
+   the clamp shortened. Excluding pages that carry one is the same shape of scope that took 84
+   documents to 12.
+4. **`price-list-right-aligned-amounts` is one gap away and the arm proves the size of the move it
    needs: 428 twips** (1898 -> 1470 clears it, measured 16 Dec by the judged-overrun arm, and this
    run's debt arithmetic lands on the same 428 independently).

@@ -1438,3 +1438,5 @@
 {"_list": "agents", "_entry": {"id": "gategoogle-first-01", "class": "gate", "angle": "google-first", "question": "write the google-first gate spec and its falsification tests", "expected": "spec with file:line sites and 29 test cases", "deployed": "14:13", "status": "running", "finding": "", "deployed_at": "2026-12-15T14:13"}}
 {"_list": "notes", "_entry": {"at": "12:12", "text": "agent deployed: 00_page_count / B - is the spilled line on 78_mixed a flow footer or a footer part"}}
 {"_list": "agents", "_entry": {"id": "00_pA-03", "class": "00_page_count", "angle": "A", "question": "why the two Account Opening Forms render one page too many in LibreOffice - found the merged cell block given 59pt of a 532pt cell, its patch measured and refused on its own test, finding in FINDINGS/THE-TWO-ACCOUNT-FORMS-...-15DEC-agent.md", "expected": "20:25", "deployed": "20:56", "status": "running", "finding": "", "deployed_at": "2026-12-15T20:56"}}
+{"_list": "notes", "_entry": {"at": "12:21", "text": "attempt 64 on 00_page_count -> reverted (0/5 moved)"}}
+{"_list": "notes", "_entry": {"at": "12:21", "text": "attempt 65 on 00_page_count -> reverted (0/5 moved)"}}
