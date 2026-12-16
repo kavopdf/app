@@ -1,7 +1,6 @@
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 16:59 → running IST · 20 min**
-
+**16 Dec 2026 · slot 16:59 → 17:24 IST · 24 min**
 ## STAGE A - the two refusal counts that decide it
 
 | | |
@@ -36,6 +35,9 @@ each with the command that settles it. Both legs measured by hiding and restorin
 
 
 
+
+
+
 ## Clean count
 
 | | |
@@ -55,7 +57,7 @@ each with the command that settles it. Both legs measured by hiding and restorin
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (216 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (216 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -102,127 +104,6 @@ each with the command that settles it. Both legs measured by hiding and restorin
 > 0 refused` into `244 verified | 13 clean | 9 refused`, and the patch that landed this run makes both
 > reports say "the corpus is not built" instead of printing a zero.
 
-### The run before this one said
-
-> Both arms were built, measured against a HEAD control rendered in the same session, and reverted. Neither
-> moved a single page count, and the reason is not that the arms were badly chosen — it is that the
-> construct they attack is not the one that costs the sheet.
->
-> **The mechanism I went after, and the census that named it.** `word/document.xml` was walked with
-> `lxml` and every `<w:p>` with no `<w:r>` was counted, split by whether it sits inside a `<w:tc>`.
-> `eq-matrix-05` has 40 such paragraphs and **38 of them are inside a table cell**; `itr-computation-with-slab-table`
-> 30 and 25; `330_cad_drawing_sheet` 10 and 8; `300_prescription_rx` 5 and 3. `DocxWriter.java:10098-10104`
-> is what writes them: an empty cell takes `cellBoxTw = 1` and `cellBeforeTw = 0` from the branch at
-> `:9996`, so `spacing(0, 1, 0, …)` emits `w:before="0" w:line="1" w:lineRule="exact"`. LibreOffice honours
-> `exact` and lays that 0.05 pt; Google does not implement `exact` at all (`DocxWriter.java:185-192`). So
-> 38 rows growing by one line each was a real hypothesis with a real census behind it.
->
-> **Arm 1 — the paragraph mark.** Give each empty-cell paragraph the 1 pt paragraph mark the engine already
-> writes on the anchor-carrier paragraph (`<w:pPr><w:rPr><w:sz w:val="2"/>`): 74 paragraphs across four
-> documents. Google page counts 2, 2, 2, 2 — the same as HEAD — and the surplus sheet's last ink identical
-> to a tenth of a point on every pair (205.5, 53.6, 106.7, 41.8 pt). LibreOffice 1 page in every build.
->
-> **Arm 2 — a different construct for the same 38 paragraphs.** If Google reads the tallest *run* rather
-> than the paragraph mark, an empty `<w:r><w:rPr><w:sz w:val="2"/></w:rPr></w:r>` would do what the
-> paragraph mark did not. Google 2 pages, ink 205.5 pt — identical again.
->
-> Two arms, two constructs, **not one point of Google geometry between them and HEAD.** The conclusion is
-> not that the arm needs a different constant; it is that **Google charges an empty paragraph nothing at
-> all.** Empty cells are neutral to Google's page count and were never the surplus sheet. That is worth
-> having as a fact, because four of the nine refusals carry dozens of them and the next run no longer has
-> to wonder.
->
-> **What the measurement says the cause is, and it is not a construct at all.** `gpage-local.py` keeps
-> Google's export, so this is read off the render rather than inferred from the model. On `eq-matrix-05`,
-> page 1: the source PDF draws its content down to **496.8 pt**; Google lays the same content down to
-> **755.3 pt**. That is **1.52x**, and the final equation block is 116 pt tall with 86.7 pt left on the
-> sheet — so the sheet is added. The engine's own model puts that page's flow at 420.8 pt, which is exactly
-> why the writer believes the page is half empty and never asks for a rewrite: **the model and the reader
-> disagree by half a page and the model is the one that decides whether to act.**
->
-> That is the same sentence the 15 Dec finding wrote and the 16 Dec `041122` audit re-derived per page —
-> *"the writer lays a page's flow 1.5-1.8x taller than the source drew it"* — now confirmed from Google's
-> own export instead of from LibreOffice or from the model. The surplus is the flow's pitch: 78 distinct
-> source baselines written as 91 paragraphs at `w:line="240" exact`, each charging a whole box whether the
-> page drew a line there or not.
->
-> **So the next arm is not a reserve, a shave, a box or a paragraph mark.** It is grouping flow items that
-> share one baseline into one paragraph, which is an engine change and not a patch — which is why this run
-> measured the mechanism rather than claiming to have fixed it.
->
->
-> Both arms were built, converted over all 244 documents, measured against a HEAD control built by the
-> same harness, and reverted. Neither changed a single page count.
->
-> **Arm 1, the crossing-gap clamp, is refuted by the page's own structure.** The idea was that the block
-> which crosses a flow page's sheet is its last one and it crosses by the page's own Google debt, so
-> clamping that one `w:before` pays the page back. The engine's own debug lines say otherwise. On
-> `300_prescription_rx` the page's debt is 1917 tw and its last top-level `w:before` is 168 tw - the
-> clamp can pay 8.8 % of it. On `itr-computation-with-slab-table` it is 165 against 803; on
-> `330_cad_drawing_sheet`, 0 against 201. The claim the arm rests on is false on every one-page refusal
-> in the corpus, and a clamp that pays only part of a debt changes bytes on a page that still has to be
-> rewritten anyway. Priced before it is taken, it changes 17 of 244 documents, moves 0 LibreOffice page
-> counts, and clears 0 of 9 Google refusals.
->
-> **Arm 2 is refuted by the engine's own arithmetic, in one line.** `300_prescription_rx` prints
-> `AUTOPAGE auto=16664` with the one-line reserve subtracted from the rewrite's budget and `auto=16664`
-> without it - identical to the twip. `pageBody()` in the auto construct does not shorten its lines
-> against `ctx.budgetTw`; the rewritten page's height is its own geometry. No target handed to that call
-> can move it, so the arm cannot exist in the form the earlier finding suggested.
->
-> **What the two refutations leave is a number, and it is the next arm.** Google's own export of the
-> tree's `300_prescription_rx` renders 2 pages with page 1's text ending at 801.43 pt of 842.00 and a
-> two-line footer on page 2, while the model calls the finished page 16400 tw = 820.00 pt against an
-> 841.80 pt budget. The auto construct runs `ctx.googleExtraTw = 0` before `AUTOPAGE-FINAL` is printed,
-> so the rewritten page is judged by a model that has stopped counting the very excess it was rewritten
-> for. That is why a page can read 436 tw of slack and still spill: the payer must be re-charged from
-> the string that is actually written, not from the model that wrote it.
->
-> That is consistent with what the run before this one concluded from the other side - that the surplus
-> is a reader term the writer does not declare. This run adds where the writer stops counting it.
->
->
->
->
->
->
-> Three arms were built, rendered on Google through Drive and compared against HEAD. One cleared a
-> refusal. Nothing moved in the store, and the reason is the same for all three: the surplus that
-> makes Google lay one more sheet is a **reader** term, not spacing the writer controls.
->
-> **The row-fit cleared one and cannot be scoped.** `price-list-right-aligned-amounts` 2 -> 1 with no
-> LibreOffice page moved on any of the nine. But the rule changes 60 of 244 documents, one by 787 pt,
-> and the pixel leg of those 60 is unmeasured. Landing it would trade one refusal for an unmeasured
-> rewrite of a quarter of the corpus - the exact trade that reverted the auto-slack arm.
->
-> **And it is not the correction it looked like.** The source PDF draws that table at a 15.6 pt pitch
-> and the writer declares exactly 15.6 pt, so the growth looked like the writer outgrowing its own
-> declaration. After the fit the arm's own Google export still lays 17.0 pt a row. The second arm
-> (`--pad-tw 28`, fitting the content to declaration minus an assumed reader cell padding) rendered
-> byte-identical geometry, which refutes the padding hypothesis and shows why: the cell's `w:before`
-> is already at 156 tw and the shave is capped at what exists. The residual is ~0.95 pt a row of
-> reader term - cell padding or the line box for the cell's face - and no `w:before` shave reaches it.
->
-> **That is the same wall the `w:trHeight hRule` family hit this morning.** Two independent
-> mechanisms, both measured to the same place: the writer cannot declare a height the reader lays,
-> because the reader adds a term the writer does not write. Any further row-height or spacing arm on
-> this class is spending a run to arrive here again.
->
-> **The three multi-sheet refusals are not page-sized shape extents either.** 17 of `041122`'s 2653
-> anchored drawings declare the whole A4 page as their extent; clamping those to 1 EMU gave Google 12
-> -> 12 and LibreOffice 9 -> 9. Refuted, and it costs nothing to know.
->
-> So the honest state is: the discriminator for this class is not a model quantity (the previous run
-> measured that too), and the payer is not a spacing integer the writer owns. The next arm has to
-> attack the reader's own term, and the cheapest measurement that would name it is a document with one
-> row and one line, where the reader's per-row charge can be read off a single render.
->
-> Accounts share 17% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 23% of their significant words - a different account (the cut is 50%).
-
-Accounts share 15% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -236,18 +117,28 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+**Two agents this run, both recorded with `round.py --agent`** (the row this replaces is report.py's
+and it reads a different ledger, so it is wrong for this run):
+
+* *Research* - "page-count arms: which mechanisms are untried against the 9 Google refusals" ->
+  `FINDINGS/PAGECOUNT-UNTRIED-ARMS-16DEC-agent.md`. Its top candidate was **refuted by this run's own
+  measurement**: 0 of the 9 carry a drawing-only paragraph; the drawings already ride on text
+  paragraphs from the 15 Dec carrier hoist.
+* *Explore* - "payer-selection signal" -> `FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md`.
+  The payer must be the **crossing paragraph** - the first whose Google top passes the sheet bottom -
+  not the last gap on a page merely near it. No such verdict exists in the writer today, which is the
+  next arm's work.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 16:59 → running · 20 min |
+| Slot window | 16:59 → 17:24 · 24 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 20 |
+| Tool beats | 25 |
 | Longest silence | **9.9 min** — from 16:59:26, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **18 min of 19 = 95%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **23 min of 24 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -255,7 +146,7 @@ Accounts share 15% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
 | fix - diagnose and change the engine | **8 min** | `##########` |
 | measure or build - a conversion, screen or compile writes no beacon | **9 min** | `###########` |
 ## Best results this round

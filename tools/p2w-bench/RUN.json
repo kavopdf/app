@@ -1,13 +1,15 @@
 {
  "agents": [
   "page-count arms: which mechanisms are untried against the 9 ",
-  "payer-selection signal: what separates the page Google break"
+  "payer-selection signal: what separates the page Google break",
+  "Resepage-count arms: which mechanisms are untried against the 9 Google refusals-01",
+  "Explpayer-selection signal: what separates the page Google breaks from the page it lays right-01"
  ],
  "attempts": 1,
  "class": "page-count:price-list-right-aligned-amounts",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "17:24",
+ "ended_ts": 1797422044.0756025,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
