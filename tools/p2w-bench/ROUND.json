@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "21:31",
-        "claim": 1797434879.6008132,
-        "result": "Built the three multi-page-refused docx at HEAD and measured per-bucket height: sub-line exact paragraphs add 2529/2786/1221 pt on 041122/Fillable/Prakashan, of which the EMPTY ones 2035/2294/120; nominated the empty-cell mark size as the payer and proposed w:sz=2 on the mark. That bucket was then measured on Google and refuted by this run (15 documents, page count unchanged).",
-        "role": "Explore",
-        "title": "Surplus height 12-for-9"
-      },
-      {
-        "at": "21:31",
-        "claim": 1797434879.6008132,
-        "result": "Built and converted the six single-sheet refusals at HEAD; reported per-document bucket tables and that 300/330/eq-matrix/itr carry 3/8/38/25 empty in-cell paragraphs, and that no document has a text-free surplus sheet except the last. Its six docx plus the ink-bottom idea became gprofile.py, which this run landed.",
-        "role": "Explore",
-        "title": "Surplus height 2-for-1"
-      }
-    ],
-    "agents_for_claim": 1797434879.6008132
+    "agents": [],
+    "agents_for_claim": 1797438341.2538564
   },
   "fixer_engine_at_claim": "ac625193c",
   "fixer_last_beat": 1797436468.6608374,
-  "fixer_started": 0,
+  "fixer_started": 1797438341.2538564,
   "history": [
     {
       "at": "2026-12-04 22:08",
