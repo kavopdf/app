@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797461321.975399
   },
-  "fixer_doing": "p2w.py: scoring table-with-merged-cells (2 in this pass)",
-  "fixer_doing_since": 1797464037.3767385,
+  "fixer_doing": "p2w.py: scoring table-with-rotated-header (4 in this pass)",
+  "fixer_doing_since": 1797464046.3962448,
   "fixer_engine_at_claim": "9f68aa189",
-  "fixer_last_beat": 1797464037.376739,
+  "fixer_last_beat": 1797464046.3962452,
   "fixer_started": 1797461321.975399,
   "history": [
     {
