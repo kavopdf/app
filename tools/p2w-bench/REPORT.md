@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 01:20 → running IST · 26 min**
+**17 Dec 2026 · slot 01:20 → 01:47 IST · 26 min**
 
 
 ## Clean count
@@ -96,7 +96,7 @@
 
 | | |
 |:--|:--|
-| Measured | **26 min ago** |
+| Measured | **27 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -114,12 +114,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:20 → running · 26 min |
+| Slot window | 01:20 → 01:47 · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 15 |
+| Tool beats | 20 |
 | Longest silence | **18.2 min** — from 01:27:13, after `heartbeat from a run that does not hold fixer: classify stage: regener` |
 | Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 25 = 98%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **24 min of 26 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -130,10 +130,11 @@
 | setup - claim, housekeeping, reading the gate | **3 min** | `###########` |
 | other - not attributed to a tool | **3 min** | `###########` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `baseline released`
 - `heartbeat from a run that does not hold fixer: classify stage: regenerating the capability table`
+- `fixer released (forced)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
