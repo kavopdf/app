@@ -894,6 +894,53 @@ _DEBT_N = 0
 
 DOCX_CHANGED = os.path.join(ROOT, "benchmarks", "DOCX-CHANGED.json")
 
+# The engine's own output. Read by google_safe.py and by `_verdict_on_this_build` below.
+DOCX_OUT = "/scratch/work/p2w/out"
+_DOCXML_MEMO = {}
+
+
+def _docxml_sha(name):
+    """sha256 of `word/document.xml` in the .docx this build emits for `name`, or None."""
+    if name in _DOCXML_MEMO:
+        return _DOCXML_MEMO[name]
+    v = None
+    p = os.path.join(DOCX_OUT, name + ".docx")
+    if os.path.exists(p):
+        try:
+            import zipfile
+            with zipfile.ZipFile(p) as z:
+                v = hashlib.sha256(z.read("word/document.xml")).hexdigest()
+        except Exception:
+            v = None
+    _DOCXML_MEMO[name] = v
+    return v
+
+
+def _verdict_on_this_build(name, d):
+    """Does this stored verdict describe the .docx this build emits?
+
+    THE ENGINE FINGERPRINT ANSWERS A COARSER QUESTION THAN THE ONE BEING ASKED. A verdict is a fact
+    about the bytes that were rendered and about the source PDF, so an engine change that leaves a
+    document's `word/document.xml` byte-identical cannot invalidate it - and this gate's own docx
+    leg already says so: `unchanged_bytes_set` excuses a document whose content hash did not move
+    on the ground that "a document whose bytes this change did not touch cannot have been made
+    worse by this change". Reading the fingerprint alone contradicted that rule two screens below
+    it. Measured 16 Dec: a patch that produced identical `word/document.xml` on 244 of 244
+    documents printed "google-leg: BLIND" and "lo-leg: BLIND" and refused the commit as an
+    unmeasured engine.
+
+    Same rule, same reason, same field as `gverify._record_current`: the engine fingerprint, or the
+    `docxml` hash the verdict carries. A verdict with neither stays unknown, which is the old
+    behaviour and can only be stricter.
+    """
+    if str(d.get("engine") or "") == engine_fingerprint("docx"):
+        return True
+    was = d.get("docxml")
+    if not was:
+        return False
+    now = _docxml_sha(name)
+    return bool(now) and now == was
+
 
 def _docx_changed_is_this_build():
     """True only when `benchmarks/DOCX-CHANGED.json` differs from the copy in HEAD.
@@ -1199,11 +1246,10 @@ def docx_regressions(gbase=None):
             if not _f.endswith(".json"):
                 continue
             try:
-                _e = str(json.load(open(os.path.join(_gvdir, _f), encoding="utf-8"))
-                         .get("engine") or "")
+                _rec = json.load(open(os.path.join(_gvdir, _f), encoding="utf-8"))
             except Exception:
-                _e = ""
-            if _e == _gfp:
+                _rec = {}
+            if _verdict_on_this_build(_f[:-5], _rec):
                 _gon += 1
             else:
                 _goff += 1
@@ -1262,11 +1308,10 @@ def docx_regressions(gbase=None):
             if not _f.endswith(".json"):
                 continue
             try:
-                _e = str(json.load(open(os.path.join(_lodir, _f), encoding="utf-8"))
-                         .get("engine") or "")
+                _rec = json.load(open(os.path.join(_lodir, _f), encoding="utf-8"))
             except Exception:
-                _e = ""
-            if _e == _fp:
+                _rec = {}
+            if _verdict_on_this_build(_f[:-5], _rec):
                 _on += 1
             else:
                 _off += 1

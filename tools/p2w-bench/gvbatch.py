@@ -210,7 +210,11 @@ def main(argv):
         out = os.path.join(RES, n + ".json")
         if os.path.exists(out):
             try:
-                if (json.load(open(out, encoding="utf-8")).get("engine") or "") == eng:
+                # A VERDICT IS CURRENT WHEN THE BYTES IT DESCRIBES ARE. Same rule as
+                # gverify._record_current: the engine stamp, or the word/document.xml hash the
+                # verdict was measured on. See the long note above `_docxml_sha` in gverify.py.
+                import gverify as _gv
+                if _gv._record_current(n, json.load(open(out, encoding="utf-8"))):
                     continue
             except Exception:
                 pass
@@ -265,6 +269,12 @@ def main(argv):
         except Exception:
             return 0
         d["engine"] = eng
+        # THE BYTES THIS VERDICT IS ABOUT, RECORDED WITH IT.
+        try:
+            import gverify as _gv2
+            d["docxml"] = _gv2._docxml_sha(n)
+        except Exception:
+            pass
         d["render"] = "google"
         rec = refusal(n, with_pages(d)) or d
         json.dump(rec, open(out, "w", encoding="utf-8"), indent=1)

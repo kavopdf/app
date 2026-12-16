@@ -87,6 +87,32 @@ def _verdict_engine(name):
         return None
 
 
+def _verdict_current(name, cur):
+    """Is there a verdict on disk that describes the bytes this build emits?
+
+    THE ENGINE STAMP IS A COARSE KEY FOR THIS QUESTION. A verdict is a fact about the `.docx` that
+    was uploaded and about the source PDF, so an engine change that leaves a document's
+    `word/document.xml` byte-identical cannot invalidate it - and `record()` below hashes exactly
+    that quantity, so it already knows which documents moved. The stamp moves when ANY engine file
+    changes, which is a different question, and answering it instead refused to record a manifest
+    on 16 Dec for 9 documents whose verdicts were taken on the same bytes the build emits now.
+
+    Same rule, same reason, same field as `gverify._record_current`: the engine stamp, or the
+    `docxml` hash the verdict carries. A verdict with neither stays unknown.
+    """
+    if cur is not None and _verdict_engine(name) == cur:
+        return True
+    try:
+        d = json.load(open(os.path.join(GVERIFY, name + ".json"), encoding="utf-8"))
+    except Exception:
+        return False
+    was = d.get("docxml")
+    if not was:
+        return False
+    now = _sha(os.path.join(CACHE, name + ".docx"))
+    return bool(now) and now == was
+
+
 def _current_engine():
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -111,7 +137,7 @@ def record(quiet=False, force=False):
     prev_changed = _load(CHANGED)
     cur = _current_engine()
     pending = [n for n in (prev_changed.get("todo") or [])
-               if cur is None or _verdict_engine(n) != cur]
+               if cur is None or not _verdict_current(n, cur)]
     if pending and not force:
         print("  REFUSED to record: %d document(s) are listed as changed and have no verdict on"
               % len(pending))
@@ -129,7 +155,15 @@ def record(quiet=False, force=False):
     json.dump({"docx": now, "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
               open(MANIFEST, "w", encoding="utf-8"), indent=0)
     json.dump({"changed": sorted(changed), "unmeasured": sorted(unmeasured),
-               "todo": todo, "of": len(now), "at": time.strftime("%Y-%m-%dT%H:%M:%S")},
+               "todo": todo, "of": len(now), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+               # THE STAMP OF THE BUILD THIS LIST DESCRIBES, WRITTEN WITH THE LIST.
+               # `regress.unchanged_bytes_set()` refuses a list that carries none ("it cannot say
+               # which build it describes"), so a list written by this tool was unusable by the
+               # gate that exists to consume it - measured 16 Dec: --record wrote a manifest, the
+               # gate answered "carries no engine stamp" and ran every table clause, and the four
+               # instrument-drift rows it was built to excuse were refused again. The gate's own
+               # field, written by the tool that produces the list.
+               "engine": cur or ""},
               open(CHANGED, "w", encoding="utf-8"), indent=0)
     if not quiet:
         print("  %d .docx recorded: %d changed since the last record, %d never measured, %d to measure"

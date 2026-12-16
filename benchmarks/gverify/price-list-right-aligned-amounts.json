@@ -15,5 +15,6 @@
  ],
  "export": "price-list-right-aligned-amounts.refused.pdf",
  "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139"
+ "checks": "410325-1797350139",
+ "docxml": "fdf2a9e2384e32a9f1750060fac17da0d6d35f3f07ef9becf9e9508485f295dd"
 }

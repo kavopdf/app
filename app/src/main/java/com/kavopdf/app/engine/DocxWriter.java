@@ -1514,6 +1514,46 @@ public final class DocxWriter {
     private static final int GOOGLE_UNDERCOUNT_TW = 1531;
 
     /**
+     * The boundary the {@code autoSlack} shave walks a rewritten page's slack down to, as a probe.
+     *
+     * <p>{@code -Dp2w.autoSlackTw=N} overrides {@link #GOOGLE_UNDERCOUNT_TW}. Absent, this returns
+     * the constant and the arm is byte-for-byte what it was - verified this run: with neither
+     * property set, {@code word/document.xml} is identical on 244 of 244 documents.
+     *
+     * <p>WHY A PROPERTY AND NOT A NEW CONSTANT. {@code FINDINGS/1531-IS-NOT-THE-BOUNDARY-THESE-PAGES-
+     * NEED-4000-14DEC-fixer.md} measured that 1531 clears {@code newsletter-3col-header-footer} and
+     * does NOT clear {@code 300_prescription_rx} (172 twips of slack, still spilled) or
+     * {@code 59_landscape_mixed_portrait}; at 4000 both cleared, and the LibreOffice leg was
+     * identical to three significant figures at 1531 and at 4000 because the gap being shaved sits
+     * below the last content line. The arm was left as a probe because the same setting moved 50 of
+     * 244 documents and only two of them were refusals. A probe that lives in one run's working
+     * tree is re-typed by the next run and re-measured from nothing; a property is measured once and
+     * then narrowed by whoever can afford the render. This is that property.
+     */
+    private static int autoSlackBoundaryTw() {
+        String v = System.getProperty("p2w.autoSlackTw");
+        if (v == null || v.isEmpty()) return GOOGLE_UNDERCOUNT_TW;
+        try {
+            int n = Integer.parseInt(v.trim());
+            return n > 0 ? n : GOOGLE_UNDERCOUNT_TW;
+        } catch (NumberFormatException e) {
+            return GOOGLE_UNDERCOUNT_TW;
+        }
+    }
+
+    /**
+     * Drop the {@code googleExtraTwSeen > pageBudgetTw} scope on the {@code autoSlack} shave.
+     *
+     * <p>{@code -Dp2w.autoSlackAll=1}. Off by default, and off means the landed arm's scope is
+     * unchanged. Used with {@link #autoSlackBoundaryTw()} it is the two-property probe the 14 Dec
+     * finding ran by hand, and it is what a run needs to reproduce that measurement without
+     * editing this file.
+     */
+    private static boolean autoSlackAll() {
+        return "1".equals(System.getProperty("p2w.autoSlackAll", "0"));
+    }
+
+    /**
      * The largest Google excess, in twips, that a page may pay out of its own gaps by moving them.
      *
      * <p>1200 twips is 60 pt: two line boxes at the tallest body size this corpus carries (26 pt at
@@ -2662,10 +2702,10 @@ public final class DocxWriter {
             // distance from that page's slack to the boundary. A page with 1531 or more of slack is
             // never touched, and the walk-back in shaveGapThatCanPay refuses a partial payment, so
             // a page whose gaps cannot hold the whole of it is left exactly as written.
-            if (autoRewrote && googleExtraTwSeen > pageBudgetTw
+            if (autoRewrote && (autoSlackAll() || googleExtraTwSeen > pageBudgetTw)
                     && !"0".equals(System.getProperty("p2w.autoSlack", "1"))) {
                 int autoSlackTw = pageBudgetTw - writtenTw;
-                int wantTw = GOOGLE_UNDERCOUNT_TW - autoSlackTw;
+                int wantTw = autoSlackBoundaryTw() - autoSlackTw;
                 if (autoSlackTw >= 0 && wantTw > 0) {
                     int gaveTw = shaveGapThatCanPay(pg, wantTw);
                     if (gaveTw > 0) {

@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 77,
+  "attempts": 78,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-15 04:47",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "p2w fixer 15dec: REVERT f4fba2ddf - the keepAuto narrowing re-refuses four documents in Go"
-    },
-    "completed": null,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "spacer split OFF (SPACER_SPEND_FRAC=0, the pre-27-Nov w:line-only declaration) on the four refused table documents, measured through Drive with unique names: 041122 12->15, Fillable 12->16, Prakashan ",
-    "total": 15
-   },
    {
     "at": "15 Dec 06:23",
     "moved": null,
@@ -251,6 +239,18 @@
     "outcome": "reverted",
     "reason": "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pi",
     "total": 9
+   },
+   {
+    "at": "2026-12-16 09:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "engine: a cell's depth is its wrapped line count, not its paragraph count"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "pitchfromsource: Google 12->21 with w:lineRule=exact and 12->14 with w:lineRule=auto on 041122 and Fillable_filled, HEAD control reproduced the store's 12 for both in the same Drive session; LO held 9",
+    "total": 9
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -325,12 +325,13 @@
    "reverted",
    "kept",
    "kept",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pixel leg 6 of 6 sampled identical; changes 112 of 244 document.xml. Not landed: the corpus pass that licenses 112 changed documents is ~43 min. Engine back on 7cef7b3b4a2da27c, regress.py --check PASS.",
+  "reason": "pitchfromsource: Google 12->21 with w:lineRule=exact and 12->14 with w:lineRule=auto on 041122 and Fillable_filled, HEAD control reproduced the store's 12 for both in the same Drive session; LO held 9/9 on auto but Fillable went 9->10 on exact. Both writable forms are worse than HEAD on the primary renderer, so the inference 'Google reads w:line as twips whatever w:lineRule says' is refuted and the rule is not aimed at the right reader.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -396,7 +397,8 @@
    "LO floored-pair error bar (aa50d61): the deficit estimate is 47 tw light per floored pair and the residual is charged only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LibreOffice 2->1 (source 1), share5 68.11->67.24, page-count delta 27.61->0.00. Blast radius 1 of 244 by word/document.xml; full corpus re-measured, regress PASS, txt gate PASS.",
    "LO floored-pair error bar (aa50d61): 47 tw per floored pair charged to the decision only where the estimate calls the page FIT. 78_mixed_english_devanagari_line LO 2->1 (source 1), share5 68.11->67.24. Blast radius 1 of 244.",
    "in-cell wrap arm (88337c4): a cell's depth is its WRAPPED line count. 041122-Account_Opening_Form 10->9 and Account_Opening_Form_Fillable_filled 10->9 in LibreOffice, source 9. Blast radius 9 of 244. Google not cleared: both still 12 pages for 9, measured through Drive.",
-   "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pixel leg 6 of 6 sampled identical; changes 112 of 244 document.xml. Not landed: the corpus pass that licenses 112 changed documents is ~43 min. Engine back on 7cef7b3b4a2da27c, regress.py --check PASS."
+   "line-box re-parameterisation (-Dp2w.lineBox=1): clears script-devanagari-heavy-08 2->1 and price-list-right-aligned-amounts 2->1 in Google, HEAD control measured in the same session; itr unchanged; pixel leg 6 of 6 sampled identical; changes 112 of 244 document.xml. Not landed: the corpus pass that licenses 112 changed documents is ~43 min. Engine back on 7cef7b3b4a2da27c, regress.py --check PASS.",
+   "pitchfromsource: Google 12->21 with w:lineRule=exact and 12->14 with w:lineRule=auto on 041122 and Fillable_filled, HEAD control reproduced the store's 12 for both in the same Drive session; LO held 9/9 on auto but Fillable went 9->10 on exact. Both writable forms are worse than HEAD on the primary renderer, so the inference 'Google reads w:line as twips whatever w:lineRule says' is refuted and the rule is not aimed at the right reader."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

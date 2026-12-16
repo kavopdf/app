@@ -1,538 +1,539 @@
 {
-  "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render": "/scratch/tmp/lo-one-ozchs_ov/marksheet-subject-left-marks-right.pdf",
-  "passed": 46,
-  "total": 47,
-  "failed": [
-    "18_displacement"
-  ],
-  "engine": "7cef7b3b4a2da27c",
-  "ok": false,
-  "checks": {
-    "01_page_count": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "04_chars_missing": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "05_chars_extra": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "08_image_count": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "10_font_sizes": {
-      "source": 7,
-      "render": 7,
-      "ok": true
-    },
-    "13_text_colours": {
-      "source": 4,
-      "render": 4,
-      "ok": true
-    },
-    "14_filled_shapes": {
-      "source": 576,
-      "render": 1789,
-      "ok": true
-    },
-    "17_matched_runs": {
-      "source": 109,
-      "render": 109,
-      "ok": true
-    },
-    "18_displacement": {
-      "source": 0,
-      "render": 1,
-      "ok": false,
-      "detail": {
-        "med_dy": -4.0,
-        "worst_dy": 8.0,
-        "med_dx": 0.6,
-        "bad_pages": [
-          0
-        ],
-        "runs_matched": 109,
-        "pages": [
-          {
-            "page": 1,
-            "runs": 109,
-            "n_out": 80,
-            "budget": 6,
-            "every_run_out": false,
-            "worst_pt": 8.05,
-            "worst_over_tolerance": 3.29
-          }
-        ],
-        "n_out": 80,
-        "out_runs": [
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.4,
-            "text": "A+"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.0,
-            "text": "90 \u2013 100"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.0,
-            "text": "GP 10"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.4,
-            "text": "A"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.0,
-            "text": "80 \u2013 89"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.0,
-            "text": "GP 9"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.4,
-            "text": "B+"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.0,
-            "text": "70 \u2013 79"
-          },
-          {
-            "abs_pt": 8.05,
-            "dy": -8.05,
-            "size": 7.0,
-            "text": "GP 8"
-          },
-          {
-            "abs_pt": 7.75,
-            "dy": -7.75,
-            "size": 7.4,
-            "text": "Date of declaration: 24 June 2026"
-          },
-          {
-            "abs_pt": 7.75,
-            "dy": -7.75,
-            "size": 7.6,
-            "text": "Controller of Examinations"
-          },
-          {
-            "abs_pt": 7.65,
-            "dy": -7.65,
-            "size": 7.0,
-            "text": "Grading scale"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 7.8,
-            "text": "HS401"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 7.8,
-            "text": "Professional Communication"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 7.8,
-            "text": "2"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 7.8,
-            "text": "75"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 7.8,
-            "text": "56"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 7.8,
-            "text": "B"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.0,
-            "text": "Percentage"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.4,
-            "text": "83.00 %"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.0,
-            "text": "Semester grade point average (SGPA)"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.4,
-            "text": "7.83"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.0,
-            "text": "Cumulative grade point average (CGPA)"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.4,
-            "text": "7.61"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.0,
-            "text": "Total credits earned"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.4,
-            "text": "26"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.0,
-            "text": "Total marks obtained"
-          },
-          {
-            "abs_pt": 6.55,
-            "dy": -6.55,
-            "size": 8.4,
-            "text": "415 out of 500"
-          },
-          {
-            "abs_pt": 6.05,
-            "dy": -6.05,
-            "size": 7.8,
-            "text": "CS408"
-          },
-          {
-            "abs_pt": 6.05,
-            "dy": -6.05,
-            "size": 7.8,
-            "text": "Mini project"
-          },
-          {
-            "abs_pt": 6.05,
-            "dy": -6.05,
-            "size": 7.8,
-            "text": "2"
-          },
-          {
-            "abs_pt": 6.05,
-            "dy": -6.05,
-            "size": 7.8,
-            "text": "100"
-          },
-          {
-            "abs_pt": 6.05,
-            "dy": -6.05,
-            "size": 7.8,
-            "text": "88"
-          },
-          {
-            "abs_pt": 6.05,
-            "dy": -6.05,
-            "size": 7.8,
-            "text": "A"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 7.8,
-            "text": "CS407"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 7.8,
-            "text": "Database Laboratory"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 7.8,
-            "text": "2"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 7.8,
-            "text": "75"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 7.8,
-            "text": "68"
-          },
-          {
-            "abs_pt": 5.55,
-            "dy": -5.55,
-            "size": 7.8,
-            "text": "A+"
-          }
-        ]
-      }
-    },
-    "23_line_pitch": {
-      "source": 18.4,
-      "render": 17.9,
-      "ok": true
-    },
-    "25_invisible_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "26_text_overlap": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "27_text_off_page": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "28_clipped_at_edge": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "31_pages_lost_their_text": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "32_stroke_lines": {
-      "source": 4,
-      "render": 0,
-      "ok": true
-    },
-    "34a_span_size_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34b_span_colour_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "34c_span_weight_match": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "35_rotation": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "36_underline_rules": {
-      "source": 0,
-      "render": 6,
-      "ok": true
-    },
-    "37_super_subscript": {
-      "source": [
-        0,
-        0
-      ],
-      "render": 0,
-      "ok": true
-    },
-    "38_list_markers": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "39_image_position": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "40_link_targets": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "42_justification_edges": {
-      "source": 0,
-      "render": 3,
-      "ok": true
-    },
-    "43_within_10pt_x": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "44_header_footer": {
-      "source": 7,
-      "render": 7,
-      "ok": true
-    },
-    "45_char_accuracy": {
-      "source": 100,
-      "render": 100,
-      "ok": true
-    },
-    "46_text_crossing_rule": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "47_margins": {
-      "source": 0.6,
-      "render": 2,
-      "ok": true
-    },
-    "48_image_area": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "49_page_size": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "50_annotation_text": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "51_field_values": {
-      "source": 0,
-      "render": 0,
-      "ok": true,
-      "detail": {
-        "state": "none",
-        "widgets": 0,
-        "empty": 0,
-        "unreadable": 0
-      }
-    },
-    "52_outline": {
-      "source": 0,
-      "render": 1,
-      "ok": true,
-      "detail": "source has no outline; render adds 1 entries (not scored)"
-    },
-    "53_embedded_faces": {
-      "source": 1,
-      "render": 1,
-      "ok": true
-    },
-    "54_image_dpi": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "55_orientation_mix": {
-      "source": [
-        0,
-        1
-      ],
-      "render": [
-        0,
-        1
-      ],
-      "ok": true
-    },
-    "59_shape_anchor": {
-      "source": 61,
-      "render": 61,
-      "ok": true
-    },
-    "60_text_column_right_edge": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "61_blank_not_filled": {
-      "source": 0,
-      "render": 0,
-      "ok": true
-    },
-    "62_table_columns": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "63_table_rows": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "64_table_span_across": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "65_table_span_down": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    },
-    "66_table_cell_width": {
-      "source": 1,
-      "render": 0,
-      "ok": true
-    }
+ "source": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
+ "render": "/scratch/tmp/lo-one-ozchs_ov/marksheet-subject-left-marks-right.pdf",
+ "passed": 46,
+ "total": 47,
+ "failed": [
+  "18_displacement"
+ ],
+ "engine": "7cef7b3b4a2da27c",
+ "ok": false,
+ "checks": {
+  "01_page_count": {
+   "source": 1,
+   "render": 1,
+   "ok": true
   },
-  "detail": {
-    "47_margins": {
-      "worst_median_pt": 0.6,
-      "worst_unregistered": 2,
-      "margin_bad": [],
-      "indent_bad": []
-    }
+  "04_chars_missing": {
+   "source": 0,
+   "render": 0,
+   "ok": true
   },
-  "document": "marksheet-subject-left-marks-right",
-  "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
-  "render_file": "/scratch/tmp/lo-one-ozchs_ov/marksheet-subject-left-marks-right.pdf"
+  "05_chars_extra": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "08_image_count": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "10_font_sizes": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "13_text_colours": {
+   "source": 4,
+   "render": 4,
+   "ok": true
+  },
+  "14_filled_shapes": {
+   "source": 576,
+   "render": 1789,
+   "ok": true
+  },
+  "17_matched_runs": {
+   "source": 109,
+   "render": 109,
+   "ok": true
+  },
+  "18_displacement": {
+   "source": 0,
+   "render": 1,
+   "ok": false,
+   "detail": {
+    "med_dy": -4.0,
+    "worst_dy": 8.0,
+    "med_dx": 0.6,
+    "bad_pages": [
+     0
+    ],
+    "runs_matched": 109,
+    "pages": [
+     {
+      "page": 1,
+      "runs": 109,
+      "n_out": 80,
+      "budget": 6,
+      "every_run_out": false,
+      "worst_pt": 8.05,
+      "worst_over_tolerance": 3.29
+     }
+    ],
+    "n_out": 80,
+    "out_runs": [
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.4,
+      "text": "A+"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.0,
+      "text": "90 \u2013 100"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.0,
+      "text": "GP 10"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.4,
+      "text": "A"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.0,
+      "text": "80 \u2013 89"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.0,
+      "text": "GP 9"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.4,
+      "text": "B+"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.0,
+      "text": "70 \u2013 79"
+     },
+     {
+      "abs_pt": 8.05,
+      "dy": -8.05,
+      "size": 7.0,
+      "text": "GP 8"
+     },
+     {
+      "abs_pt": 7.75,
+      "dy": -7.75,
+      "size": 7.4,
+      "text": "Date of declaration: 24 June 2026"
+     },
+     {
+      "abs_pt": 7.75,
+      "dy": -7.75,
+      "size": 7.6,
+      "text": "Controller of Examinations"
+     },
+     {
+      "abs_pt": 7.65,
+      "dy": -7.65,
+      "size": 7.0,
+      "text": "Grading scale"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 7.8,
+      "text": "HS401"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 7.8,
+      "text": "Professional Communication"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 7.8,
+      "text": "2"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 7.8,
+      "text": "75"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 7.8,
+      "text": "56"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 7.8,
+      "text": "B"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.0,
+      "text": "Percentage"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.4,
+      "text": "83.00 %"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.0,
+      "text": "Semester grade point average (SGPA)"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.4,
+      "text": "7.83"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.0,
+      "text": "Cumulative grade point average (CGPA)"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.4,
+      "text": "7.61"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.0,
+      "text": "Total credits earned"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.4,
+      "text": "26"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.0,
+      "text": "Total marks obtained"
+     },
+     {
+      "abs_pt": 6.55,
+      "dy": -6.55,
+      "size": 8.4,
+      "text": "415 out of 500"
+     },
+     {
+      "abs_pt": 6.05,
+      "dy": -6.05,
+      "size": 7.8,
+      "text": "CS408"
+     },
+     {
+      "abs_pt": 6.05,
+      "dy": -6.05,
+      "size": 7.8,
+      "text": "Mini project"
+     },
+     {
+      "abs_pt": 6.05,
+      "dy": -6.05,
+      "size": 7.8,
+      "text": "2"
+     },
+     {
+      "abs_pt": 6.05,
+      "dy": -6.05,
+      "size": 7.8,
+      "text": "100"
+     },
+     {
+      "abs_pt": 6.05,
+      "dy": -6.05,
+      "size": 7.8,
+      "text": "88"
+     },
+     {
+      "abs_pt": 6.05,
+      "dy": -6.05,
+      "size": 7.8,
+      "text": "A"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 7.8,
+      "text": "CS407"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 7.8,
+      "text": "Database Laboratory"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 7.8,
+      "text": "2"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 7.8,
+      "text": "75"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 7.8,
+      "text": "68"
+     },
+     {
+      "abs_pt": 5.55,
+      "dy": -5.55,
+      "size": 7.8,
+      "text": "A+"
+     }
+    ]
+   }
+  },
+  "23_line_pitch": {
+   "source": 18.4,
+   "render": 17.9,
+   "ok": true
+  },
+  "25_invisible_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "26_text_overlap": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "27_text_off_page": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "28_clipped_at_edge": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "31_pages_lost_their_text": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "32_stroke_lines": {
+   "source": 4,
+   "render": 0,
+   "ok": true
+  },
+  "34a_span_size_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34b_span_colour_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "34c_span_weight_match": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "35_rotation": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "36_underline_rules": {
+   "source": 0,
+   "render": 6,
+   "ok": true
+  },
+  "37_super_subscript": {
+   "source": [
+    0,
+    0
+   ],
+   "render": 0,
+   "ok": true
+  },
+  "38_list_markers": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "39_image_position": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "40_link_targets": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "42_justification_edges": {
+   "source": 0,
+   "render": 3,
+   "ok": true
+  },
+  "43_within_10pt_x": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "44_header_footer": {
+   "source": 7,
+   "render": 7,
+   "ok": true
+  },
+  "45_char_accuracy": {
+   "source": 100,
+   "render": 100,
+   "ok": true
+  },
+  "46_text_crossing_rule": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "47_margins": {
+   "source": 0.6,
+   "render": 2,
+   "ok": true
+  },
+  "48_image_area": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "49_page_size": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "50_annotation_text": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "51_field_values": {
+   "source": 0,
+   "render": 0,
+   "ok": true,
+   "detail": {
+    "state": "none",
+    "widgets": 0,
+    "empty": 0,
+    "unreadable": 0
+   }
+  },
+  "52_outline": {
+   "source": 0,
+   "render": 1,
+   "ok": true,
+   "detail": "source has no outline; render adds 1 entries (not scored)"
+  },
+  "53_embedded_faces": {
+   "source": 1,
+   "render": 1,
+   "ok": true
+  },
+  "54_image_dpi": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "55_orientation_mix": {
+   "source": [
+    0,
+    1
+   ],
+   "render": [
+    0,
+    1
+   ],
+   "ok": true
+  },
+  "59_shape_anchor": {
+   "source": 61,
+   "render": 61,
+   "ok": true
+  },
+  "60_text_column_right_edge": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "61_blank_not_filled": {
+   "source": 0,
+   "render": 0,
+   "ok": true
+  },
+  "62_table_columns": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "63_table_rows": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "64_table_span_across": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "65_table_span_down": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  },
+  "66_table_cell_width": {
+   "source": 1,
+   "render": 0,
+   "ok": true
+  }
+ },
+ "detail": {
+  "47_margins": {
+   "worst_median_pt": 0.6,
+   "worst_unregistered": 2,
+   "margin_bad": [],
+   "indent_bad": []
+  }
+ },
+ "document": "marksheet-subject-left-marks-right",
+ "source_file": "/scratch/work/p2w/corpus/marksheet-subject-left-marks-right.pdf",
+ "render_file": "/scratch/tmp/lo-one-ozchs_ov/marksheet-subject-left-marks-right.pdf",
+ "docxml": "2e300d7613b131a42e67d12c7e111669e7ca2ed670651fbd18296f3f532e0433"
 }

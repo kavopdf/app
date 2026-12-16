@@ -1,4 +1,3 @@
-| 13 Dec 03:16 | fixer | attempt page-count:363_warranty_card -> lead (2/244 moved) |
 | 13 Dec 03:18 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 13 Dec 03:52 | fixer | slot claimed - fixer running |
 | 13 Dec 05:15 | fixer | slot FORCED released - see INCIDENTS.md for why |
@@ -198,3 +197,4 @@
 | 16 Dec 09:30 | fixer | slot claimed - fixer running |
 | 16 Dec 09:48 | fixer | slot FORCED released - no reason given |
 | 16 Dec 09:59 | fixer | slot claimed - fixer running |
+| 16 Dec 10:39 | fixer | attempt page-count:300_prescription_rx -> lead (0/244 moved) |

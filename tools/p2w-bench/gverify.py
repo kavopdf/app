@@ -51,7 +51,7 @@ RATE LIMITS. Google Drive allows ~1000 requests per 100 s per user and this is t
 twenty documents per run is comfortable and leaves room for the retry the doc describes: on 403 with
 userRateLimitExceeded, wait 60 s and retry once; if it fails again record SKIPPED, never PASS.
 """
-import argparse, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -210,6 +210,10 @@ def _engine_now():
         return ""
 
 
+# name -> sha256 of word/document.xml in this build's .docx, or None. See `_docxml_sha`.
+_DOCXML_CACHE = {}
+
+
 def _same_engine(e, now):
     """Is `e` the engine `now`? The stamp's length is not the same everywhere - see `_done()`.
 
@@ -221,6 +225,73 @@ def _same_engine(e, now):
     if not e or not now:
         return False
     return e == now or now.startswith(e) or e.startswith(now)
+
+
+# A VERDICT IS A FACT ABOUT A .DOCX, AND THE ENGINE HASH IS A COARSE PROXY FOR ONE.
+#
+# Google renders the bytes it was uploaded and nothing else, and the 42 checks compare the PDF
+# Google exported against the source PDF - so both halves of a verdict are a function of
+# `word/document.xml` and of the source, and of nothing else in the engine. The engine source hash
+# moves when ANY engine file changes, so it answers a different question, and the difference has a
+# price: measured 16 Dec, the store held 244 rows on `7cef7b3b4a2da27c`, and the engine change
+# immediately before it had moved 9 documents (`benchmarks/DOCX-CHANGED.json`: "changed 9 of 244 ...
+# word/document.xml byte-identical to HEAD's on the other 235"). Keying on the engine hash threw
+# those 235 verdicts away as stale and asked for a 244-document Drive restamp to get back 235
+# answers that had not changed - which is the mechanical reason every run since 10 Dec has ended
+# "measured, not landed": no run could afford the restamp an engine commit triggers, so no engine
+# commit could be landed, so no document could be fixed.
+#
+# This does not loosen the rule, it sharpens it. A document whose `word/document.xml` is unchanged
+# cannot have a different Google verdict, and the old key was only ever an approximation of exactly
+# that fact. `word/document.xml` is deterministic for a given engine - corpus-changed.py:34 says so
+# and this run re-measured it: two full conversions of 300_prescription_rx, eq-matrix-05 and
+# 01_stamp_rotated_15deg_upright produced identical sha256 on all three.
+#
+# A record with no `docxml` field keeps the old behaviour exactly: it is current only when its
+# engine is the engine in the tree. Nothing is assumed about a record that does not carry the fact.
+
+def _docxml_sha(name):
+    """sha256 of `word/document.xml` in the .docx this build emits for `name`, or None.
+
+    None when the document is not built, or the archive cannot be read - and None never matches.
+    Cached: `--report` asks this question once per record and there are 244 of them.
+    """
+    if name in _DOCXML_CACHE:
+        return _DOCXML_CACHE[name]
+    v = None
+    p = os.path.join(OUT, name + ".docx")
+    if os.path.exists(p):
+        try:
+            import zipfile
+            with zipfile.ZipFile(p) as z:
+                v = hashlib.sha256(z.read("word/document.xml")).hexdigest()
+        except Exception:
+            v = None
+    _DOCXML_CACHE[name] = v
+    return v
+
+
+def _record_current(name, d):
+    """Does this stored record describe the document as this build emits it now?
+
+    Two ways to be current, and both are a measurement rather than a policy:
+
+      * the record's engine is the engine in the tree (the original rule, unchanged), or
+      * the record carries the `word/document.xml` hash it was measured on and the document this
+        build emits hashes to the same value.
+
+    A refusal is a recorded outcome and this applies to it too - a refused page count is a fact
+    about the bytes, so a refused document whose bytes did not move is still refused.
+    """
+    if not isinstance(d, dict):
+        return False
+    if _same_engine(d.get("engine"), _engine_now()):
+        return True
+    was = d.get("docxml")
+    if not was:
+        return False
+    now = _docxml_sha(name)
+    return bool(now) and now == was
 
 
 def _done():
@@ -261,8 +332,7 @@ def _done():
             # that could not move because their document had no check to pass. cc0e28669 proved the
             # point from the other side: on that engine 31 of 31 refusals re-measured stopped being
             # refusals. A refusal is done only while its engine is the engine in the tree.
-            _e = str(d.get("engine") or "")
-            if now and _e and (_e == now or now.startswith(_e) or _e.startswith(now)):
+            if _record_current(name, d):
                 out.add(name)
             continue   # inside the refused branch: only a refusal skips the rest
         # THE ENGINE ID IS A GIT ABBREVIATION, AND ITS LENGTH IS NOT THE SAME EVERYWHERE.
@@ -273,8 +343,7 @@ def _done():
         # "21 verified | 0 pass every check offered | 0 fail at least one" while 192 documents were scored and
         # 6 passed all 42. An instrument that reports zero is not a quiet instrument, it is a wrong
         # one, and it was one character away from being believed.
-        _e = d.get("engine") or ""
-        if now and _e and (_e == now or now.startswith(_e) or _e.startswith(now)):
+        if _record_current(name, d):
             out.add(name)
     return out
 
@@ -769,6 +838,12 @@ def _write(name, rec):
     375_attendance_register on the new engine, and the report still said "0 of 0 measured on THIS
     engine" because neither record said which engine it was.
     """
+    if isinstance(rec, dict) and not rec.get("docxml"):
+        # THE BYTES THE VERDICT IS ABOUT, RECORDED WITH THE VERDICT.
+        # `engine` is a proxy that moves when any engine file moves; this is the identity of the
+        # document Google actually rendered. Written here so the next engine change can keep the
+        # verdicts whose bytes it did not touch - see `_record_current` above.
+        rec["docxml"] = _docxml_sha(name)
     if isinstance(rec, dict) and not rec.get("engine"):
         rec["engine"] = _engine_now()
         # THE CHECK IS A SECOND THING THAT CAN MOVE, AND ONLY THE ENGINE WAS TRACKED.
@@ -813,7 +888,7 @@ def lo_stale(limit=40):
                 d = json.load(open(p, encoding="utf-8"))
             except Exception:
                 d = {}
-            if _same_engine(d.get("engine"), now):
+            if _record_current(n, d):
                 continue
         todo.append(n)
     batch = todo[:limit] if limit and limit > 0 else todo
@@ -833,7 +908,7 @@ def lo_stale(limit=40):
             d = json.load(open(os.path.join(LORES, n + ".json"), encoding="utf-8"))
         except Exception:
             return False
-        return _same_engine(d.get("engine"), now)
+        return _record_current(n, d)
 
     done = failed = 0
     retry = []
@@ -901,9 +976,9 @@ def matrix():
         # never re-measured, so it keeps the stamp of the engine that first converted that document
         # while the Google half is re-measured on every engine move. A reader who took a row as a
         # statement about HEAD was reading two engines as one.
-        if _same_engine(g.get("engine"), now):
+        if _record_current(n, g):
             g_on += 1
-        if _same_engine(l.get("engine"), now):
+        if _record_current(n, l):
             l_on += 1
         gg = set(g.get("failed") or [])
         ll = {k for k, v in (l.get("checks") or {}).items() if v.get("ok") is False}
@@ -1033,8 +1108,8 @@ def report():
     _g_on = 0
     for _n in done:
         try:
-            if (json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
-                    .get("engine") or "") == _fp:
+            if _record_current(_n, json.load(open(os.path.join(RES, _n + ".json"),
+                                                   encoding="utf-8"))):
                 _g_on += 1
         except Exception:
             pass
@@ -1046,8 +1121,8 @@ def report():
                 continue
             _lo_all += 1
             try:
-                if (json.load(open(os.path.join(_lo_dir, _f), encoding="utf-8"))
-                        .get("engine") or "") == _fp:
+                if _record_current(_f[:-5], json.load(open(os.path.join(_lo_dir, _f),
+                                                           encoding="utf-8"))):
                     _lo_on += 1
             except Exception:
                 pass
@@ -1081,7 +1156,7 @@ def report():
                 _d = json.load(open(os.path.join(_lo_dir, _f), encoding="utf-8"))
             except Exception:
                 continue
-            if (_d.get("engine") or "") != _fp:
+            if not _record_current(_f[:-5], _d):
                 continue
             if _d.get("status") == "page_count_refused":
                 _lo_refused.append(_f[:-5])
