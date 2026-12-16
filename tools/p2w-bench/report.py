@@ -1911,6 +1911,16 @@ def main(argv):
         # and the older-engine rows are named in a second line rather than counted as this engine's.
         _clean_now = 0
         _clean_older = 0
+        # A CLEAN ROW THAT CANNOT BE COMPARED IS NOT A CLEAN ROW ON ANOTHER ENGINE.
+        #
+        # `_record_current` is False for three different facts: the engine moved and the bytes moved
+        # with it, the row carries no docxml at all, and the row carries a docxml whose .docx THIS
+        # POD HAS NOT BUILT. The third is a fact about the sandbox, not the corpus - and on a fresh
+        # pod it made this headline read "Documents clean in Google: 0" over a store holding 13
+        # clean rows that were byte-identical to the build. Measured 16 Dec 16:59, and corrected two
+        # minutes later by `corpus-convert.py --ensure`, which turned the same store into 13 clean.
+        # The count is named separately so the zero cannot be read as a measurement of the corpus.
+        _clean_unbuilt = 0
         _tree_h = engine_now()
         _gd_h = os.path.join(ROOT, "benchmarks", "gverify")
         for _fn_h in os.listdir(_gd_h):
@@ -1925,6 +1935,8 @@ def main(argv):
             if not (_r_h.get("failed") or []):
                 if _record_current(_fn_h[:-5], _r_h):
                     _clean_now += 1
+                elif _r_h.get("docxml") and _docxml_sha(_fn_h[:-5]) is None:
+                    _clean_unbuilt += 1
                 else:
                     _clean_older += 1
         L.append("## Clean count")
@@ -1935,6 +1947,10 @@ def main(argv):
         if _clean_older:
             L.append("| Clean on an engine that is not in the tree | **%d** - not counted above, "
                      "and not this engine's number |" % _clean_older)
+        if _clean_unbuilt:
+            L.append("| Clean, but the .docx is NOT BUILT on this pod | **%d** - the comparison "
+                     "could not be made, which is not a zero: run "
+                     "`corpus-convert.py --ensure` |" % _clean_unbuilt)
         L.append("| Why this line exists | a probe that refutes a patch is measurement, not progress - "
                  "this is the number that says whether a document became usable |")
         # DISTANCE TO CLEAN. The clean count alone cannot show a run getting closer: 176 documents

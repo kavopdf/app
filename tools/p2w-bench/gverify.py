@@ -1171,6 +1171,41 @@ def report():
         print("    the two halves are NOT on one engine - a pass-rate that compares them is a"
               " comparison across engines, and the table cannot say which code produced which row")
 
+    # A VERDICT THAT CANNOT BE COMPARED BECAUSE THE CORPUS IS NOT BUILT IS NOT A VERDICT THAT THE
+    # BYTES MOVED - AND THIS REPORT COULD NOT TELL THE TWO APART.
+    #
+    # `_record_current` answers False in three different situations: the engine moved AND the bytes
+    # moved (a real staleness), the record carries no docxml at all (an old row), and the record
+    # carries a docxml but THIS POD HAS NOT BUILT THE DOCUMENT, so `_docxml_sha` returns None and
+    # nothing can be compared. The third one is not a fact about the corpus, it is a fact about the
+    # pod: a fresh sandbox has no /scratch/work/p2w/out, so every verdict that the 16 Dec currency
+    # rule made comparable reads as stale again.
+    #
+    # Measured 16 Dec 16:59: on a fresh pod this report printed "8 verified | 0 pass every check
+    # offered | 8 fail at least one | 0 refused (page count)" over a store holding 244 rows, and
+    # report.py's headline read "Documents clean in Google: 0" - while 13 rows were clean and 236 of
+    # them were byte-identical to the build. Two minutes of `corpus-convert.py --ensure` turned the
+    # same store into "244 verified | 13 pass every check offered | 9 refused". A run reading the
+    # first number plans against a corpus nobody has ever measured; the honest statement is that the
+    # comparison could not be made, and it names the command that makes it.
+    _unbuilt = []
+    for _n in _store:
+        try:
+            _d = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(_d, dict) or _same_engine(_d.get("engine"), _fp):
+            continue
+        if _d.get("docxml") and _docxml_sha(_n) is None:
+            _unbuilt.append(_n)
+    if _unbuilt:
+        print("  NOT BUILT HERE: %d of %d verdict(s) carry a word/document.xml hash whose .docx is"
+              " not on this pod," % (len(_unbuilt), len(_store)))
+        print("    so they cannot be compared to the engine in the tree. That is a corpus that is"
+              " not built - NOT 'the bytes moved' and NOT 'nothing was measured'.")
+        print("    Build it and this report answers over all %d:"
+              "  python3 tools/p2w-bench/corpus-convert.py --ensure" % len(_store))
+
     # THE SECOND GATE'S REFUSAL COUNT WAS NEVER PRINTED, AND THE STAGE DECISION IS MADE ON IT.
     #
     # The line above prints `refused (page count)` over the GOOGLE store and nothing else, so a run
