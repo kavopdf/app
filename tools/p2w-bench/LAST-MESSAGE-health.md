@@ -30,4 +30,5 @@ This pass found that the stopped stage was this pod, not the pipeline: the Googl
 
 * Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
 * **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
-
+* The fixer slot is busy and beating, so nothing was released; round.py --phase reads fix, so there was nothing to reopen.
+* No cron tool on this watchdog, so no cron could be listed, paused or recreated. Nothing was recreated, no cron id changed, no cron was left paused; the exact calls and why neither fixer was deleted are in BLOCKERS.md.
