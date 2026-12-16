@@ -75,9 +75,11 @@ gives both renderers the drawn pitch for a sub-line paragraph.
                                        32 pages  one row per page
 ```
 
-**LibreOffice does not implement a negative `w:before` in a .docx: it turns each one into a page
-break.** 108 negative values, 108 breaks. The construct is dead on the secondary renderer, so it is
-dead: Google is primary but LibreOffice is the gate a document must also pass.
+**LibreOffice does not implement a negative `w:before` in a .docx: a paragraph carrying one starts a
+new sheet.** The arm writes 108 negative values and the document comes out 30 sheets with 65 rows -
+one or two rows per sheet, where HEAD has 127 rows on one. That is not a layout, it is a break. The
+construct is dead on the secondary renderer, so it is dead: Google is primary but LibreOffice is the
+gate a document must also pass.
 
 Do not rebuild it. It is the one shape that would have cost nothing in either reader, and it is
 unavailable.
@@ -119,7 +121,10 @@ surgery only (Rx 477 -> 240, no re-solve) 2       767.9        2 footer lines (4
 the arm (Rx -> 191, gaps re-solved)     2        837.9        1 footer line (32.3 pt)
 ```
 
-**It does not clear the refusal, and it comes within one line of doing so.** Page 1 ends at 837.9 of
+**It does not clear the refusal, and it comes within one line of doing so.** `Prakashan_Print_Fidelity_Handbook`
+is the only other refusal the arm changes (it is one of the 25) and it was measured on Google in this
+run too: tag `a16bunitprak`, **12 pages before and 12 after** against a 10-sheet source, last-page ink
+11.2 pt. The arm clears no refusal on either document. Page 1 ends at 837.9 of
 842 and the last footer line needs about 24 pt more. Everything above the footer in Google is still
 +37 pt against the source (the patient-information table and the medicines rows are each laid taller by
 Google than by LibreOffice), so the residual is the general Google line-height inflation, not one
