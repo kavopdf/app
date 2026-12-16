@@ -1485,3 +1485,7 @@
 {"_list": "agents", "_entry": {"id": "pageA-07", "class": "page-count", "angle": "A", "question": "does the source PDF last-ink y predict the Google page break", "expected": "06:34", "deployed": "07:03", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:03"}}
 {"_list": "notes", "_entry": {"at": "03:43", "text": "agent deployed: page-count / do-not-rebuild register - register of 20 page-count arms already built and refused with their LibreOffice "}}
 {"_list": "agents", "_entry": {"id": "pageB-04", "class": "page-count", "angle": "B", "question": "which line-box constructs make googleExtraTw over-count", "expected": "06:36", "deployed": "07:03", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:03"}}
+{"_list": "notes", "_entry": {"at": "04:26", "text": "attempt 15 on page-count:300_prescription_rx -> reverted"}}
+{"_list": "agents", "_entry": {"id": "page-01", "class": "pageA-07", "angle": "", "question": "", "expected": "", "deployed": "07:53", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:53"}}
+{"_list": "notes", "_entry": {"at": "04:40", "text": "attempt 7 on page-count:330_cad_drawing_sheet -> reverted"}}
+{"_list": "agents", "_entry": {"id": "page-02", "class": "pageB-04", "angle": "", "question": "", "expected": "", "deployed": "07:54", "status": "running", "finding": "", "deployed_at": "2026-12-16T07:54"}}

@@ -1,6 +1,7 @@
 {
  "agents": [
-  "4PWS22YKE79NGRCCGSDFSVWWAH: arm map for the 7 page-count refusals (completed, 408 s, docxwriter-arm-map.md)"
+  "4PWS-01",
+  "463M-01"
  ],
  "attempts": 0,
  "class": "00_page_count",

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 01:20 → running IST · 19 min**
+**17 Dec 2026 · slot 01:20 → running IST · 25 min**
 
 
 ## Clean count
@@ -33,7 +33,7 @@ legal row is `[page-count]`, and every other row waits.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (28 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (225 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (28 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (225 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 0 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -91,12 +91,23 @@ legal row is `[page-count]`, and every other row waits.
 > `CMEX10`, `CMSY10`) that carry `eq-matrix-05`'s last equation — that document is 191 pt of model slack
 > against 205 pt of spilled content, and I did not measure those faces, so its model error stays
 > unexplained rather than explained.
+>
+> Two agents were deployed. The first mapped all seven refusals against the shave arms in
+> `DocxWriter.java`; its cheapest untested lever is a scope swap at the even-shave arm
+> (`carriesRtlText(pg)` → the rewrite's own predicate), which this run did not try. The second went at
+> the three multi-sheet forms and answered the question the 16 Dec audit left open: a PER-PAGE payment
+> does work on five of the seven overflowing segments of each account form, but **pages 5 and 6 of both
+> forms hold 13,195 tw of debt and exactly zero `w:before`** — 92 and 77 paragraphs of continuous text,
+> no table, no gap — so no shave of any size can reach them, and `Prakashan`'s page 9 is short 6,288 tw
+> because 6,197 tw of its in-cell gap sits inside one `hRule="exact"` row where it cannot shorten
+> anything. That is the shape of the remaining work: the cheap gaps are gone, and what is left on the
+> three forms is debt that lives in flowed text, not in white space.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **19 min ago** |
+| Measured | **26 min ago** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -105,18 +116,21 @@ legal row is `[page-count]`, and every other row waits.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `4PWS-01` | map each of the 7 Google page-count refusals to the  | 01:45 | - | - |
+| `463M-01` | which page of 041122 / Fillable / Prakashan overflow | 01:45 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 01:20 → running · 19 min |
+| Slot window | 01:20 → running · 25 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 11 |
-| Longest silence | **3.4 min** — from 01:23:52, after `baseline released` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **6 min of 7 = 94%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 15 |
+| Longest silence | **18.2 min** — from 01:27:13, after `heartbeat from a run that does not hold fixer: classify stage: regener` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **24 min of 25 = 98%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -124,8 +138,8 @@ legal row is `[page-count]`, and every other row waits.
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `##########` |
-| other - not attributed to a tool | **3 min** | `############` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `###########` |
+| other - not attributed to a tool | **3 min** | `###########` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:
 
