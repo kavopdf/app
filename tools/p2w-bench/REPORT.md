@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 20:57 → running IST · 32 min**
+**16 Dec 2026 · slot 20:57 → running IST · 34 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - .txt age: measured 6.0 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
+| **Self-check** | **7 disagreement(s)** - .txt age: measured 6.1 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -89,7 +89,7 @@
 
 | | |
 |:--|:--|
-| Measured | **6.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **6.1 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -98,18 +98,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-04` | where the surplus height of the 12-for-9 refusals co | 21:31 | - | - |
+| `00_pB-02` | where the surplus height of the six single-sheet ref | 21:31 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 20:57 → running · 32 min |
+| Slot window | 20:57 → running · 34 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
+| Tool beats | 43 |
 | Longest silence | **17.2 min** — from 20:58:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **24 min of 30 = 79%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **27 min of 33 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -117,9 +120,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
 | build - compiling the engine | **4 min** | `####` |
 | fix - diagnose and change the engine | **3 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `#############` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `############` |
 | record - attempt, handoff, class rows | **4 min** | `###` |
 ## Best results this round
 
