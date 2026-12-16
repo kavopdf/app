@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-16 19:11
+# Fixer report - 2026-12-16 20:57
 
 ```
 # P2W Fixer - Run Report
 
-**16 Dec 2026 · slot 19:11 → 20:18 IST · 1h 06m**
+**16 Dec 2026 · slot 20:57 → running IST · 31 min**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gate snapshot: taken 2026-12-07 17:06 (219 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 6.0 h ago vs nothing re-measures it on a schedule; gverify engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds; gverify-lo engines: 2 engines: 7cef7b3b4a2da27c=236, 19282927258e6ed6=8 vs a store must hold one engine, or every count is a sum across builds |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.34%** — mean 6.71 → 13.92 |
@@ -42,14 +42,45 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:05 | **reverted** | 0/244 | THE LINE-BOX RE-PARAMETERISATION AT CORPUS SCALE - REFUTED ON THE PIXEL LEG, WHICH IS THE MEASUREMENT THE 16 DEC RUN LEFT OPEN. Recorded with --force because pending.py's queue does not list 00_page_c |
+| 21:18 | **reverted** | 0/15 | THE EMPTY-CELL MARK SIZE - BUILT, CONVERTED, AND MEASURED ON GOOGLE, AND THE PAGE COUNT DID NOT MOVE ON ANY OF 15 DOCUMENTS. The construct: a mark-only <w:p> in a table cell declaring w:line="1" w:lin |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the arm this run built was aimed at a bucket that is not the payer, and the
+> measurement that says so is the one the run took: on `Account_Opening_Form_Fillable_filled`, 194
+> mark-only table-cell paragraphs had their inherited 10 pt mark cut to 1 pt, LibreOffice's page count
+> held at 9 on all 25 affected documents, and Google's page count held at 12 on all 15 documents put in
+> front of it - nine refused plus six controls. Zero closed, zero added.
+>
+> The bucket was nominated by both of this run's sub-agent reports on the nine refused documents, from
+> the arithmetic 184 empty paragraphs x 11.8 pt = 2035 pt = 2.42 sheets on 041122. That arithmetic is
+> wrong and it is wrong for a reason that generalises: a table row is as tall as its tallest cell, not
+> the sum of its cells, so summing per-paragraph height over every cell of a row counts a row's height
+> once per cell in it. Any run that prices a bucket by summing over cell paragraphs will overstate it by
+> the row count.
+>
+> The arm was not a no-op on layout - 300_prescription_rx page 1 ink bottom moved 837.9 to 797.9, 40 pt
+> of Google flow height recovered from three paragraphs, against a footer spill of 41.8 pt - so the
+> construct is real and worth 40 pt on a document that is now 2.3 pt from closing. It is reverted only
+> because it lands no page, and landing it would have put 32 unmeasured documents in front of Google on
+> the strength of six controls.
+>
+> What the run did land is the instrument that makes the next arm aimable. `gprofile.py` prints the y of
+> the lowest ink on every page of the Google export against the source. `gpage-local.py` reports one
+> number and every arm on this row for two weeks was chosen from it: the line-box re-parameterisation,
+> the floored line, the auto construct, the crossing-gap clamp, the negative w:before. All five moved the
+> total; none was aimed at a page. The profile shows the nine refusals are not one defect. Four are a
+> 41.8 to 83.6 pt orphan pushed onto a second page. eq-matrix-05 is not: its source is half a sheet at
+> 496.8 pt and Google lays 1006 pt of it, twice the height, which is Google's charge on 38 paragraphs
+> written w:line="13" exact - 0.65 pt in LibreOffice, a full line in Google. And
+> price-list-right-aligned-amounts is not a height problem at all: page 1 ended at 740.8 with 101.2 pt
+> free and Google pushed a 60.5 pt block anyway, which is what a row carrying a w:trHeight above its
+> drawn content does. That is the next arm and it is cheap.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Nothing moved because the two arms that could serve BOTH renderers were measured and neither can be
@@ -87,11 +118,13 @@
 > with one build's render - which is how the first table in this run read 36 better and 14 worse and the
 > right answer was 9 and 2.
 
+Accounts share 20% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **4.9 h ago** |
+| Measured | **6.0 h ago** - nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -100,21 +133,18 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pageA-01` | which construct clears a refusal with no pixel cost | 20:17 | 20:17 | not recorded |
-| `gateB-01` | adversarial audit of this run's three findings | 20:17 | 20:18 | 1 min |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 19:11 → 20:18 · 1h 06m |
+| Slot window | 20:57 → running · 31 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 199 |
-| Longest silence | **10.9 min** — from 20:06:55, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **28 min of 66 = 43%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 37 |
+| Longest silence | **17.2 min** — from 20:58:21, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **24 min of 30 = 79%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -122,18 +152,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `##` |
-| build - compiling the engine | **6 min** | `##` |
-| fix - diagnose and change the engine | **3 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **46 min** | `###############` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **1 min** | `#` |
-
-The unattributed row is 9 distinct beat(s) that matched no phase. They said:
-
-- `score-slice: slice 1 starting, 243 to go`
-- `score-slice: slice 1 starting, 207 to go`
-- `score-slice: slice 1 starting, 169 to go`
+| build - compiling the engine | **4 min** | `####` |
+| fix - diagnose and change the engine | **3 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **17 min** | `#############` |
+| record - attempt, handoff, class rows | **4 min** | `###` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
