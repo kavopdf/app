@@ -375,10 +375,6 @@
  "notes": [
   {
    "at": "12:21",
-   "text": "attempt 64 on 00_page_count -> reverted (0/5 moved)"
-  },
-  {
-   "at": "12:21",
    "text": "attempt 65 on 00_page_count -> reverted (0/5 moved)"
   },
   {
@@ -612,6 +608,10 @@
   {
    "at": "13:57",
    "text": "agent deployed: page-count / B - does any model quantity separate the nine Google refusals from the rest"
+  },
+  {
+   "at": "14:29",
+   "text": "attempt 24 on page-count:300_prescription_rx -> reverted"
   }
  ],
  "plan": "",

@@ -2139,22 +2139,8 @@
   "state": "open"
  },
  "page-count:300_prescription_rx": {
-  "attempts": 24,
+  "attempts": 25,
   "history": [
-   {
-    "at": "2026-12-13 16:57",
-    "changed": {
-     "files": [
-      "DocxWriter.java"
-     ],
-     "last_engine_commit": "page-count: shave the gap that PLACES the foot band, scoped to real growth and additive"
-    },
-    "completed": null,
-    "moved": null,
-    "outcome": "reverted",
-    "reason": "shaveBandGap pays the first top-level gap after the last table that can HOLD the debt instead of the first one it meets (a Heading3's 168-twip gap defeated it on 300_prescription_rx). 2 of 244 change ",
-    "total": null
-   },
    {
     "at": "2026-12-14 12:25",
     "changed": {
@@ -2344,6 +2330,18 @@
     "outcome": "reverted",
     "reason": "crossing-gap clamp with the foot band excluded (the agent's named cascade site, footPart:3160). The cascade is answered - google-safe PASSES and 6 of 6 w:before-any rises vanish, 84 changed documents ",
     "total": null
+   },
+   {
+    "at": "2026-12-16 14:29",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "crossing-gap clamp scoped by !hasColumnBands: 12 of 244 documents change, ALL 12 measured on Drive with 0 new refusals and 300_prescription_rx CLEARED 2 -> 1, google-safe PASS, table stamped - and the",
+    "total": null
    }
   ],
   "last": null,
@@ -2370,11 +2368,12 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, lead, reverted, reverted, reverted, lead, lead, reverted, reverted, lead, reverted)",
   "parked_at": "16 Dec 04:26",
-  "reason": "crossing-gap clamp with the foot band excluded (the agent's named cascade site, footPart:3160). The cascade is answered - google-safe PASSES and 6 of 6 w:before-any rises vanish, 84 changed documents fall to 37 - but the pixel leg refuses it: 7 documents worse, 21_form_labels_x60_values_x300_txtpos 1.49 -> 9.54",
+  "reason": "crossing-gap clamp scoped by !hasColumnBands: 12 of 244 documents change, ALL 12 measured on Drive with 0 new refusals and 300_prescription_rx CLEARED 2 -> 1, google-safe PASS, table stamped - and the gate still refuses on two pixel rises: 310_court_judgment 1.01 -> 1.68 and 313_power_of_attorney 0.37 -> 2.20. The smallest cost of the three arms and still not free",
   "reasons": [
    "cell AUTO box scoped to ctx.autoPage (autoCellBoxes()||ctx.autoPage, with a spacer guard where auto's floor would fire): REFUTED on the LibreOffice page count - 300_prescription_rx 1 -> 2 pages (one footer line spills), Prakashan 10 -> 11, and the two 9-page Account_Opening_Form documents stay at 10. The cell box is also the cell's fill against its row, so a natural box eats the row's spare height. Second arm on the same row (pitch in w:line, before=0): LO stays at 1 page but Google still renders 2 - the surplus is the two-line disclaimer footer, not the cell pitch. See FINDINGS/12DEC-THE-CELL-LINE-BOX-CLEARS-320-IN-GOOGLE-AND-COSTS-53-LO-DOCUMENTS-fixer.md",
    "auto box with the FLOOR GUARD (spacingCell: if before+line-box < 0 keep exact), so a one-twip spacer cell is not turned into a 1.15 em line): the guard changed 4 spacer paragraphs back to exact (47 auto, 9 exact in the bytes) and the LibreOffice render was STILL 2 pages - the growth is in the real cell lines (pitch 200 twips drawn, before'=16 + LO's natural line for the face), not in the spacers. Refuted: the guard is correct and worth keeping in any future arm, but it does not clear the refusal.",
@@ -2394,7 +2393,8 @@
    "AUTO-FLOOR MULTIPLE CLAMP (the floor's w:line is a multiple of a line, not a length). One line in DocxWriter.spacing(): lineOut = min(240, max(1, before+line)) where the floor already fires. Built, whole corpus converted, full 243-document pixel leg scored and published by rank.py, and 300 rendered through Google with its HEAD control in the same session. GOOGLE: Medicine header 249.8 -> 219.0 pt, signature 778.9 -> 748.1 pt, i.e. -30.8 pt of the 79 pt the page is over; the page count stays 2 and both exports are kept. LIBREOFFICE pixel leg: 15 docx changed, 14 better or equal (312_affidavit_stamp_paper 64.13 -> 1.49, 341_shipping_manifest 5.80 -> 1.46, 300 4.76 -> 3.89, 381 1.43 -> 0.56, 390 4.84 -> 4.54, 375 2.03 -> 1.85) and 1 worse (newspaper-2col-fullwidth-headline 30.14 -> 34.39). regress.py --check REFUSED on that one document, no override. Engine reverted, tree restored, gate PASS. Finding: FINDINGS/16DEC-THE-AUTO-FLOOR-WRITES-A-LENGTH-INTO-A-MULTIPLE-16DEC-fixer.md",
    "ATTEMPT 2 (same run): THE ONE DOCUMENT THAT BLOCKS THE CLAMP IS A REAL LOSS, NOT A PAGE-COUNT ARTEFACT. Bisected on the pod: newspaper-2col-fullwidth-headline's clamp arm and its HEAD control rendered through soffice in the same session - 'CIVIC INFRASTRUCTURE' moves 139.2 -> 97.5 pt and the standfirst with it, same 1 page, same ink bottom 819.8, so that document's LibreOffice render really does move 41.7 pt up and its source draws the headline block where HEAD puts it. share5 30.14 -> 34.39 is a true reading. An independent Explore agent refuted all six candidate non-fitted discriminators with data - size/box ratio (newspaper 0.731 and 0.832 straddle 300's 0.798), pageFirst (341 and 390 are page-first and BETTER), next sibling (all four followed by w:p), in-cell (none of the four is in a w:tc), ctx.cols (not passed into spacing() at all). Engine reverted again, corpus rebuilt, gate PASS.",
    "crossing-gap clamp: 300_prescription_rx 2 -> 1 CLEARED on Google (Drive, this run) with 0 new refusals in a 5-document sample, but it fires on 84 of 244 documents because the modelled googleExtraTw is wrong in both directions; gate refuses on w:before-any +1 on 6 documents and 041122 joining the debt. Target-selection is the blocker, not the construct",
-   "crossing-gap clamp with the foot band excluded (the agent's named cascade site, footPart:3160). The cascade is answered - google-safe PASSES and 6 of 6 w:before-any rises vanish, 84 changed documents fall to 37 - but the pixel leg refuses it: 7 documents worse, 21_form_labels_x60_values_x300_txtpos 1.49 -> 9.54"
+   "crossing-gap clamp with the foot band excluded (the agent's named cascade site, footPart:3160). The cascade is answered - google-safe PASSES and 6 of 6 w:before-any rises vanish, 84 changed documents fall to 37 - but the pixel leg refuses it: 7 documents worse, 21_form_labels_x60_values_x300_txtpos 1.49 -> 9.54",
+   "crossing-gap clamp scoped by !hasColumnBands: 12 of 244 documents change, ALL 12 measured on Drive with 0 new refusals and 300_prescription_rx CLEARED 2 -> 1, google-safe PASS, table stamped - and the gate still refuses on two pixel rises: 310_court_judgment 1.01 -> 1.68 and 313_power_of_attorney 0.37 -> 2.20. The smallest cost of the three arms and still not free"
   ],
   "reset_at": "2026-12-15T22:56Z",
   "skipped_at": "14 Dec 12:25",
