@@ -367,6 +367,43 @@ def have_valid_docx():
     return len([f for f in names if _docx_ok(os.path.join(CACHE, f))])
 
 
+def ensure_sidecar(src, quiet=False):
+    """Write `<name>.ocr.json` beside `src` when the PDF has no text layer, and say so when it cannot.
+
+    ONE FUNCTION, BECAUSE THE CORPUS PATH DID NOT HAVE IT. The sidecar step lived only inside
+    `convert_one()`, and the corpus never calls `convert_one()` - it calls `convert_shard()`, which
+    only SYMLINKS a sidecar that already exists. So on a cold pod no sidecar was ever written and
+    the eight image-only scans converted to an image-only `.docx` with a 0-byte `.txt` and
+    `applicable = 0` in RANKING-TXT.csv, in silence. Measured 17 Dec: the eight came out carrying
+    one shared empty body hash (`2578c1fe0dd6…`) - seven different documents cannot share a body
+    hash - so the table held a score for nothing.
+
+    Returns True when a sidecar is present afterwards (written now or already there), False when it
+    could not be written. Never raises: a document that cannot be OCR'd must still convert, and the
+    failure must be NAMED rather than swallowed.
+    """
+    side = os.path.splitext(src)[0] + ".ocr.json"
+    if os.path.exists(side):
+        return True
+    try:
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location("ocr_sidecar", os.path.join(HERE, "ocr-sidecar.py"))
+        _mod = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(_mod)
+        if _mod.has_text_layer(src):
+            return True
+        pages = _mod.ocr_pdf(src)
+        with open(side, "w", encoding="utf-8") as f:
+            json.dump({"pages": pages}, f, ensure_ascii=False)
+        return True
+    except Exception as e:
+        # NOT `pass`. A swallowed failure is how eight empty documents stayed invisible for a month.
+        if not quiet:
+            print("  no OCR sidecar for %s: %s: %s - this document converts WITHOUT its text"
+                  % (os.path.basename(src), type(e).__name__, str(e)[:160]))
+        return False
+
+
 def convert_one(args):
     """One document. Returns (name, ok, seconds, message). Independent, so it runs in any worker."""
     src, out, cp, java = args
@@ -390,32 +427,9 @@ def convert_one(args):
         # Runs before the conversion, because ConvertAll reads `<name>.ocr.json` beside the PDF and
         # passes it as the OcrHook. A document that already has a text layer is skipped inside the
         # tool, so this costs nothing on the other 236.
-        try:
-            # THE NAME CONVERTALL READS, NOT THE NAME THIS WOULD NATURALLY PICK.
-            #
-            # ConvertAll.java:40 builds `pdf.getName().replaceFirst("\\.pdf$", "") + ".ocr.json"`,
-            # so it looks for `hand-note-ruled-01.ocr.json`. This wrote `src + ".ocr.json"`, which is
-            # `hand-note-ruled-01.pdf.ocr.json` - a different file. Measured 03 Dec end to end: the
-            # sidecar was written, ConvertAll did not find it, and the .txt came out 0 bytes with
-            # "page 1 has no text layer and was not OCR'd". The tool worked and the pair did not
-            # meet, which is the same failure as the tool never being called.
-            _side = os.path.splitext(src)[0] + ".ocr.json"
-            if not os.path.exists(_side):
-                import importlib.util as _ilu
-                _sp = _ilu.spec_from_file_location(
-                    "ocr_sidecar", os.path.join(HERE, "ocr-sidecar.py"))
-                _mod = _ilu.module_from_spec(_sp)
-                _sp.loader.exec_module(_mod)
-                if not _mod.has_text_layer(src):
-                    _pages = _mod.ocr_pdf(src)
-                    import json as _json
-                    with open(_side, "w", encoding="utf-8") as _f:
-                        _json.dump({"pages": _pages}, _f, ensure_ascii=False)
-        except Exception:
-            # A document that cannot be OCR'd still converts: the engine writes the page image and
-            # the .txt is empty, which is what it did before. Refusing the conversion here would turn
-            # "no text" into "no file".
-            pass
+        # The sidecar itself is written by ensure_sidecar(), which the corpus path calls too -
+        # it used to live only here, and the corpus never calls this function.
+        ensure_sidecar(src)
         shard = "/scratch/work/.cc-shard-%s" % str(abs(hash(src)) % 100000)
         if os.path.isdir(shard):
             shutil.rmtree(shard, ignore_errors=True)
@@ -736,6 +750,11 @@ def convert_shard(args):
             # to both the PDF and the sidecar, 433 bytes again. So the tool worked and the pair did not
             # meet - the same failure as 03 Dec, one level further out. All eight image-only scans came
             # out `applicable = 0` in RANKING-TXT.csv for this reason, not because they have no text.
+            # THE SIDECAR MUST EXIST BEFORE IT CAN BE SYMLINKED. This loop used to symlink only a
+            # sidecar that was already there, and the corpus never calls convert_one() - so on a
+            # cold pod nothing ever wrote one and the eight image-only scans came out empty.
+            # Measured 17 Dec: seven of them shared one body hash, i.e. an empty document.
+            ensure_sidecar(src, quiet=True)
             _side = os.path.splitext(src)[0] + ".ocr.json"
             if os.path.exists(_side):
                 os.symlink(_side, os.path.join(shard, os.path.basename(_side)))

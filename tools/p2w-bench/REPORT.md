@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-17 06:53
+# Fixer report - 2026-12-17 08:15
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 06:53 → running IST · 1h 28m**
+**17 Dec 2026 · slot 08:15 → running IST · 8 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (35 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (231 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,13 +39,15 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 07:26 | **reverted** | 2/7 | AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive: |
-| 07:26 | **reverted** | 0/7 | FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 a |
-| 07:27 | **reverted** | 1/7 | LINE CONSTRUCT SWEEP, 4 arms on the 7 (lineRule=auto; auto+autoScope=single; pitchinline=1; auto+autoBox=advance+autoFirst=0): every arm clears script-devanagari-heavy-08 2->1 and every arm leaves eq- |
 | 08:16 | **reverted** | None/None | AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES (attempt 105 repeated with BOTH legs measured this run through Drive, controlled HEAD-vs-AUTO on the same three documents): eq-matrix-05 2->1 CLEARED, script |
 | 08:21 | **reverted** | None/None | CARRIER-PARAGRAPH JOIN PROBE (pure .docx edit on HEAD bytes, no engine change): the last top-level paragraph of the document - the shape carrier flushShapes appends after the page's last block - had i |
+| 08:23 | **reverted** | 0/244 | ATTEMPT (17DEC relay): re-price the line box - carry a paragraph's pitch in w:line instead of w:before, so a reader that ignores lineRule is charged the pitch the page drew. Five variants by surgery o |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > # Why nothing moved, 17 Dec fixer
 >
@@ -62,9 +64,9 @@
 > So the measurement was made, controlled: the same three documents, built twice (HEAD `exact`, and
 > the patch), each through Drive, each exported the same way.
 >
->     eq-matrix-05                        HEAD 2 pages -> auto 1 page    CLEARED
->     script-devanagari-heavy-08          HEAD 2 pages -> auto 1 page    CLEARED
->     bank-statement-horizontal-rules-only HEAD 1 page -> auto 2 pages   NEW REFUSAL
+> eq-matrix-05                        HEAD 2 pages -> auto 1 page    CLEARED
+> script-devanagari-heavy-08          HEAD 2 pages -> auto 1 page    CLEARED
+> bank-statement-horizontal-rules-only HEAD 1 page -> auto 2 pages   NEW REFUSAL
 >
 > `bank-statement-horizontal-rules-only` passes every check today. Google is primary, so 2 cleared and
 > 1 added is net 7 -> 6, and it is not a fix. That is the whole answer to "why nothing moved": the arm
@@ -78,9 +80,8 @@
 > (`ctx.autoPage` / `googleLineExcessTw`, landed 6fc88ecea, 121 of 244 carrying it with share5 moved
 > on 0 of 243) is the right shape. Its trigger is short on the seven, and that is the defect to fix -
 > not the default.
-
-### The run before this one said
-
+>
+>
 > # Why nothing moved, 17 Dec fixer
 >
 > Nothing moved because the one arm that clears refusals on this engine was measured on BOTH legs this
@@ -124,8 +125,8 @@
 > to move a page count.
 >
 > Accounts share 12% of their significant words - a different account (the cut is 50%).
-
-Accounts share 80% of their significant words - **the same blocker, named twice** (the cut is 50%).
+>
+> Accounts share 80% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -140,30 +141,19 @@ Accounts share 80% of their significant words - **the same blocker, named twice*
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pexplore-01` | which code path appends a shape-carrier paragraph af | 08:18 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:53 → running · 1h 28m |
+| Slot window | 08:15 → running · 8 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 38 |
-| Longest silence | **50.6 min** — from 07:27:44, after `heartbeat from a run that does not hold fixer: writing the report: att` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **85 min of 87 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 6 |
+| Silences over 2 min | 0 |
+| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
-| fix - diagnose and change the engine | **27 min** | `#################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

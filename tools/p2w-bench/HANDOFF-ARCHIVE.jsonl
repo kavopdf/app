@@ -1507,3 +1507,4 @@
 {"_list": "notes", "_entry": {"at": "07:53", "text": "agent deployed: pageA-07 /  - "}}
 {"_list": "notes", "_entry": {"at": "07:54", "text": "agent deployed: pageB-04 /  - "}}
 {"_list": "notes", "_entry": {"at": "08:58", "text": "agent deployed: Untried page-count arms vs the nine refusals /  - "}}
+{"_list": "notes", "_entry": {"at": "09:29", "text": "attempt 78 on 00_page_count -> reverted (0/9 moved)"}}

@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:31` agent deployed: 00_page_count / A - where the surplus height of the 12-for-9 refusals comes from, per bucket in poin
 - `21:31` agent deployed: 00_page_count / B - where the surplus height of the six single-sheet refusals comes from, per bucket
 - `22:45` attempt 86 on 00_page_count -> reverted (4/9 moved)
 - `22:46` attempt 88 on 00_page_count -> reverted (4/9 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:26` attempt 106 on 00_page_count -> reverted (0/7 moved)
 - `07:27` attempt 107 on 00_page_count -> reverted (1/7 moved)
 - `08:18` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
+- `08:23` attempt 110 on 00_page_count -> reverted (0/244 moved)
 
 ## Where the rest of the state lives
 

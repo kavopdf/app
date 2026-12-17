@@ -382,10 +382,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "09:29",
-   "text": "attempt 78 on 00_page_count -> reverted (0/9 moved)"
-  },
-  {
    "at": "10:39",
    "text": "attempt 19 on page-count:300_prescription_rx -> lead (0/244 moved)"
   },
@@ -620,6 +616,10 @@
   {
    "at": "08:18",
    "text": "agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and"
+  },
+  {
+   "at": "08:23",
+   "text": "attempt 110 on 00_page_count -> reverted (0/244 moved)"
   }
  ],
  "plan": "",
