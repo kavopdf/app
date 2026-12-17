@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-17 09:00
+# Fixer report - 2026-12-17 09:55
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 09:00 → 09:41 IST · 41 min**
+**17 Dec 2026 · slot 09:55 → running IST · 22 min**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (36 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (37 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,11 +39,48 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 09:14 | **reverted** | 0/244 | MERGE PAGE RULES - the arm FINDINGS/16DEC-THE-IMAGES-ONLY-SHEET-SPEC-agent.md specified and nobody had built. Built as written: page-level pass, one anchor per (lineRgb,lineWidth) group for the page's text-less stroke-only shapes, -Dp2w.mergeRules behind a property, geom()'s single <a:path> template |
-| 09:33 | **reverted** | 0/244 | ATTEMPT 105 FINISHED, AND IT IS NET ZERO. FINDINGS/17DEC-THE-AUTO-CONSTRUCT-SCOPED-TO-ONE-SHEET-CLEARS-TWO-REFUSALS-GATE-BLOCKS-LANDING.md left two defaults unlanded (p2w.lineRule=auto, p2w.autoScope=single) plus a named candidate: gate footPart()'s xmlBottomTw on the mode so the foot paragraph move |
-| 09:38 | **reverted** | None/None |  |
+| 10:15 | **reverted** | 0/None | REWRITE-OVERRUN ABANDON RULE (attempt 113). A rewrite that lands a page OVER the budget on a page the exact model had inside it is abandoned. Built and measured on 041122-Account_Opening_Form: Google |
+| 10:16 | **reverted** | 0/None | SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, |
 
 ## Why nothing moved, in this run's own words
+
+> Both arms were aimed at a page the model already describes, and both died on a measurement rather
+> than on an opinion.
+>
+> The first one was aimed at a defect the code really has. `DocxWriter.java:2715` abandons an auto
+> rewrite only when it came out SHORTER and paid nothing; nothing stops a rewrite that comes out LONGER
+> than the sheet on a page the exact model had inside it. The census over all 244 found that on 36
+> pages of 28 documents, and on 041122-Account_Opening_Form page 1 the rewrite takes a page that fits
+> (16742 of 16836) to 28894 - 12,058 twips over the sheet. That document and its filled variant are two
+> of the seven live Google refusals, so the arithmetic looked like the whole answer.
+>
+> It is not. Built and measured on Google through Drive, against a HEAD control rebuilt on this pod and
+> measured on the same instrument in the same run: HEAD gives 12 pages, the arm gives 19. The rewrite is
+> load-bearing. The `w:line="240" w:lineRule="auto"` it writes is what makes Google lay the page at the
+> pitch the writer believes; take it away and Google lays the exact page far taller than the model's
+> `google=` figure ever predicted. So `AUTOPAGE google=` is not a prediction of the exact page, and any
+> arm built on reading it as one is building on a number that has now been measured wrong.
+>
+> What the control export did give is the real shape of 041122: its pages 1 and 2 break at y=661 and
+> y=662 on an 842 pt sheet. Google is breaking a page with 180 pt of blank paper under it, and the page
+> carries more characters than the source page did. That is a keep-together decision, not a height, and
+> it is where the next arm on those two documents has to look.
+>
+> The second arm was the one repair out of six in the 17DEC charge finding that survived a source audit:
+> `autoSlackTw >= 0` to `wantTw > 0` at line 2784, so a page the rewrite landed OVER the sheet still
+> owes and gets paid. On itr-computation-with-slab-table the arithmetic is real - `autoSlackTw = -245`,
+> `wantTw = 1776` - and the guard was the only thing between the page and a payment. It is still inert:
+> the whole corpus was converted under it and itr's `word/document.xml` is byte-identical, because 6619
+> of that page's 6639 twips of growth sit inside table cells and `shaveGapThatCanPay` refuses a gap
+> inside a table. It changes exactly two documents, property-tax-receipt and admit-card, and no refusal
+> names either. Dropped without a Drive measurement, because there is no page-count question left to ask
+> of it.
+>
+> Both arms are in the tree as reverted, both recorded in ATTEMPTS.json, neither committed as an engine
+> change. The engine in the tree is the engine that was measured: `cc26032089ec6e51`, corpus rebuilt on
+> this pod, 0 of 244 `word/document.xml` differ from the pre-arm snapshot, `regress.py --check` PASS.
+
+### The run before this one said
 
 > The one arm this run built was aimed at a page the model can see, and the secondary renderer
 > refused the payment.
@@ -73,6 +110,8 @@
 > HEAD. What this run did move is the measurement: the LibreOffice half of the corpus went from 208 of
 > 244 on the tree engine to 244 of 244, and the corpus was rebuilt and verified 244 of 244.
 
+Accounts share 18% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -86,21 +125,34 @@
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `00_pA-07` | why the shave on 330_cad_drawing_sheet stops 267 tw  | 08:44 | - | - |
-| `00_pB-03` | Google-side share5 of the four remaining refused doc | 08:44 | - | - |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:00 → 09:41 · 41 min |
+| Slot window | 09:55 → running · 22 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 1 |
-| Silences over 2 min | 0 |
+| Tool beats | 42 |
+| Longest silence | **17.3 min** — from 09:58:29, after `corpus-slice: 228 of 228 converted` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **17 min of 21 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
+| build - compiling the engine | **1 min** | `##` |
+| fix - diagnose and change the engine | **17 min** | `##################` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `00_page_count -> reverted`
+- `heartbeat from a run that does not hold fixer: report: two arms refuted, writing LAST-MESSAGE`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
