@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797542591.4538953
   },
-  "fixer_doing": "p2w.py: scoring 323_credit_card_statement (8 in this pass)",
-  "fixer_doing_since": 1797543816.16327,
+  "fixer_doing": "p2w.py: scoring 326_itr_computation (10 in this pass)",
+  "fixer_doing_since": 1797543825.9486144,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797543816.1632705,
+  "fixer_last_beat": 1797543825.9486146,
   "fixer_started": 1797542591.4538953,
   "history": [
     {
