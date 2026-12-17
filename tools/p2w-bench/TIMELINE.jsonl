@@ -27277,3 +27277,4 @@
 {"t": 1797532734.535977, "ist": "00:08:54", "ev": "beat", "d": "corpus built (244/244 on tree engine); STAGE A: google 5 refused, LO 0; reading page-count arms"}
 {"t": 1797532949.6246212, "ist": "00:12:29", "ev": "beat", "d": "measured google renders of all 5 refused docs; testing cantSplit as the page-count cause"}
 {"t": 1797533607.9703116, "ist": "00:23:27", "ev": "beat", "d": "corpus-slice: 10 of 238 converted"}
+{"t": 1797533618.0046053, "ist": "00:23:38", "ev": "beat", "d": "corpus-slice: 20 of 238 converted"}
