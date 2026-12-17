@@ -1,31 +1,31 @@
-**gverify - classify stage.** The Google measurement is complete, so this run wrote the capability table and the class table and stopped. No engine code touched.
+**gverify — classify stage: both tables regenerated, the stage is now `fix`**
 
-| | count |
+The stage read `classify` when this run started: 244 documents in the corpus, 244 measured through Google (239 scored, 5 refused), 226 failing at least one check, and both the capability table and the class table older than the results. Both were regenerated from the store and committed, and `stage.py` now reads `fix` — not this cron's stage.
+
+**The LibreOffice half was a build behind.** `--matrix` reported the LibreOffice column for fewer pairs on the tree's engine than the Google column. `--lo-stale` re-measured the documents whose LibreOffice json was not the tree's build, and both halves now read `google 244 of 244, libreoffice 244 of 244` against the engine in the tree; the table reads `both halves, 239 of 239 pairs` measured on the bytes this tree builds.
+
+**The capability table — `benchmarks/GOOGLE-VS-LIBREOFFICE.md`, 239 documents**
+
+| renderer | pass every check offered |
 |---|---:|
-| documents with a Google result | 244 |
-| scored (both renders, checks applied) | 238 |
-| refused by Google on page count | 6 |
-| Google passes every check offered | 13 of 238 |
-| LibreOffice passes every check offered | 68 of 238 |
-| documents failing at least one check | 225 |
+| LibreOffice | 68 of 239 |
+| Google Docs | 13 of 239 |
 
-Refused is not a pass: the six page-count refusals (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook, eq-matrix-05, itr-computation-with-slab-table, script-devanagari-heavy-08) carry no checks and are counted apart from the 13 clean.
-
-**The checks that cost the most documents** (Google fails / LibreOffice fails):
-
-| check | Google | LibreOffice |
+| check | LibreOffice fails | Google fails |
 |---|---:|---:|
-| `18\_displacement` | 212 | 134 |
-| `59\_shape\_anchor` | 75 | 47 |
-| `23\_line\_pitch` | 60 | 14 |
-| `04\_chars\_missing` | 56 | 6 |
-| `60\_text\_column\_right\_edge` | 50 | 25 |
-| `17\_matched\_runs` | 47 | 11 |
-| `13\_text\_colours` | 41 | 9 |
-| `45\_char\_accuracy` | 41 | 1 |
-| `47\_margins` | 37 | 29 |
-| `44\_header\_footer` | 27 | 9 |
+| `18\_displacement` | 135 | 213 |
+| `59\_shape\_anchor` | 47 | 76 |
+| `23\_line\_pitch` | 14 | 61 |
+| `04\_chars\_missing` | 6 | 57 |
+| `60\_text\_column\_right\_edge` | 25 | 50 |
+| `17\_matched\_runs` | 11 | 48 |
+| `13\_text\_colours` | 9 | 41 |
+| `45\_char\_accuracy` | 1 | 41 |
 
-Three constructs LibreOffice honours and Google does not: `51\_field\_values` (2), `31\_pages\_lost\_their\_text` (1), `34b\_span\_colour\_match` (1). Two Google honours and LibreOffice does not: `14\_filled\_shapes` (4), `34a\_span\_size\_match` (2).
+Constructs LibreOffice honours and Google does not — the sentence a fixer needs: `51\_field\_values` on 2 documents, `31\_pages\_lost\_their\_text` on 1, `34b\_span\_colour\_match` on 1. In the other direction Google honours `14\_filled\_shapes` on 4 documents and `34a\_span\_size\_match` on 2.
 
-All 37 class rows in `benchmarks/DEFECT-CLASSES-GOOGLE.md` are OPEN, so no round can close. Next stage is fix: one class at a time, starting where the gap is widest.
+**The banner that said MOVED over a table that was not stale.** `--matrix` printed `<- MOVED: this table is stale` directly above `239 of 239 pairs` on both halves. The counts use the docx-bytes test; the banner was the only line still reading the modal engine string. Only `google 1 of 244` records carry the engine stamp itself — the rest are current because their `word/document.xml` is the hash this build emits. The banner now names the bytes test when every row of both halves passes it, and keeps the engine line when one does not. No engine code was touched.
+
+**The class table.** `classify_google.py` rewrote `benchmarks/DEFECT-CLASSES-GOOGLE.md` (every row OPEN) and `benchmarks/DOCS-RANKING-GOOGLE.md` from the same store, so `stage.py` advanced `classify` to `fix`. `00\_page\_count` is 5 open, one fewer than the table committed this morning: the fixer's trailing-gap arm cleared a Google refusal.
+
+**Next, and it is the fixer's slot.** 226 documents still fail a check. `18\_displacement` alone costs 213, and LibreOffice fails 135 of those, so the majority of that class is a Google-only displacement — the largest single class on the table.
