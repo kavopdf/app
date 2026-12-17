@@ -1,67 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 23:00 → 23:31 IST · 31 min**
-
-## This run — Stage A. Google 5 refused / LibreOffice 0 refused, unchanged. One attempt (135), reverted, 0 of 5 moved.
-
-**Stage A.** Google refused **5** of 244, LibreOffice refused **0** of 244, at the start and at the
-end. While either is above zero, `00_page_count` is the only legal row, and it is the only row this run
-took. Pending (152) and every new class wait for Stage B and were not touched.
-
-**The two clean counts, Google first:** Google **13** of 244 pass every check offered; LibreOffice
-**68** of 244. Both halves are current on the engine in the tree, `562b4558250de5d3` — google 244 of
-244, libreoffice 244 of 244 — re-verified after the corpus was rebuilt at HEAD at the end of the run.
-
-## The slot at the top of the run, and the 22 dead minutes in it
-
-The :50 run committed `claim: fixer takes the slot` at 17:30:16Z and never beat again: origin's
-`fixer_last_beat` was 75.6 minutes older than the reading and belonged to the previous run, and no
-commit followed the claim. `--claim-fixer` still answered *"fixer busy - last activity 2 min ago"*,
-because this relay's own pre-claim `--heartbeat` pushed `refs/heads/beacon-fixer` at 17:49:41Z while
-holding no claim, and `claim()` accepts any beacon at or after the claim stamp (`round.py:984`).
-Released with `--release-fixer --force`, reason in `BLOCKERS.md`, slot claimed at 23:23. The defect and
-its fix are in this run's finding.
-
-## The attempt, and why it failed
-
-**Attempt 135, `00_page_count`, `reverted`, 0 of 5 moved.** Dropped the `autoSlackTw >= 0` sign guard on
-the `AUTOSLACK` shave (`DocxWriter.java:2861`) so a page already past the sheet can be walked down to
-the boundary. Built, all 244 converted, measured on both legs, compared against HEAD, reverted.
-
-The engine's own ledger, `-Dp2w.debugBudget=1 -Dp2w.debugFlow=1`, on `itr-computation-with-slab-table`:
-
-    BUDGET written=16773 flow=17288 extra=866 pinned=1657 cellGrow=6619 budget=16836
-    AUTOPAGE exact=16773 google=17639 extra=866 budget=16836 auto=17081
-    AUTOPAGE-FINAL spacing=16049
-
-The rewrite lands the page at 16049 of 16836, so the old guard already admitted it; the want is
-computed and `shaveGapThatCanPay` returns 0 — the page has no top-level gap of 1500 or more outside a
-table. The sign was never the term that failed; the payer was. Footprint on the full corpus, both
-builds, every `word/document.xml` hashed: **2** documents differ (`admit-card`, `property-tax-receipt`),
-neither refused on either renderer. LibreOffice on the three targets: `itr` 80.12 unchanged,
-`eq-matrix-05` 23.87 against 23.67, `Prakashan` 68.95 against 68.53 — both slightly worse, for no page.
-
-## A second arm closed without a Drive call
-
-The 16 Dec roadmap ranks "anchor-only carriers get no line box" first for `eq-matrix-05`, on a census of
-17 separate paragraphs. On the emitted bytes of this build `eq-matrix-05` has 169 paragraphs, 4 holding
-a `wp:anchor`, and **0** anchor-only; the two account forms have 2 each. The carrier merge is at
-`DocxWriter.java:8201` and `:5307` and is working, so A1 has nothing left to merge on the document it
-was aimed at. Recorded so the next run does not spend a Drive round trip on it.
-
-## Rows, attempts, what remains
-
-Rows closed **0**; attempts **1** (135), `00_page_count`, `reverted`. `regress.py --check` PASS on the
-rebuilt HEAD corpus — no document worse in either format. Remaining: the five Google page-count
-refusals — `041122-Account_Opening_Form`, `Account_Opening_Form_Fillable_filled`,
-`Prakashan_Print_Fidelity_Handbook`, `eq-matrix-05`, `itr-computation-with-slab-table`. LibreOffice 0.
-Committed `4a4d34ad0` (finding) and `4193c5c22` (attempt 135 in `ATTEMPTS.json`). Engine unchanged.
-
----
-
-# P2W Fixer - Run Report
-
-**17 Dec 2026 · slot 23:00 → 23:31 IST · 31 min**
+**18 Dec 2026 · slot 23:59 → running IST · 44 min**
 
 
 ## Clean count
@@ -83,8 +22,8 @@ Committed `4a4d34ad0` (finding) and `4193c5c22` (attempt 135 in `ATTEMPTS.json`)
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (50 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (246 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (51 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (248 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.72%** — mean 6.71 → 13.95 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -94,22 +33,89 @@ Committed `4a4d34ad0` (finding) and `4193c5c22` (attempt 135 in `ATTEMPTS.json`)
 | Not scored - page count did not match | **5** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 23:23 | **reverted** | 0/None | carrier-line hypothesis built and REFUTED: w:sz=2 on the paragraph mark of every degenerate exact-line paragraph (eq-matrix-05, 55 top-level and 147 all) rendered through Drive gives 2 pages -> 2 page |
-| 23:23 | **reverted** | 0/None | measured dose for itr-computation-with-slab-table: emitted bytes shaved from the largest top-level w:before first, published as a release asset and rendered through Drive - 200 tw 2 pages, 400 tw 2 pa |
-| 23:33 | **reverted** | 0/5 | dropped the 'autoSlackTw >= 0' sign guard on the AUTOSLACK shave so a page already past the sheet can be walked down to the boundary: itr does not reach the payer at all (AUTOPAGE-FINAL spacing=16049 |
+| 00:42 | **reverted** | None/None |  |
+| 00:42 | **reverted** | None/None |  |
+| 00:42 | **reverted** | None/None |  |
+| 00:42 | **reverted** | None/None |  |
+| 00:42 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> This run was STAGE A and it took `[page-count]` rows, as the order requires. It closed none.
+>
+> **Google refused 5 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.** Google clean 13 -> 13.
+>
+> ## The first thing it had to fix was the number it was reading
+>
+> The pod arrived with 186 of 244 rows measured and 58 `.docx` not on disk: `pod-prep` had been killed
+> by the 1607 MiB limit at 18:31, half way through the corpus build. A run that plans against that
+> report is planning against 58 documents it cannot see. This run finished the build
+> (`corpus-slice.py`: 55 converted, 0 failed, stamp `562b4558250de5d3`), and rebuilt it twice more
+> while testing arms, ending with 244 of 244 docxml hashes matching the store on both legs.
+>
+> ## It judged the five by the renderer instead of by the writer
+>
+> Every earlier arm on this class was aimed at a `.docx` and scored by the writer's own model of it.
+> This run rendered each refused document through Google (upload -> `GOOGLEDRIVE_CREATE_FILE` as a
+> Google Doc -> export PDF) and measured the export. That produced three readings no stored record had:
+>
+> - `itr-computation-with-slab-table` is a hairline overrun and its arithmetic is exact: final page
+>   `16049` against `budget 16836` (39 pt of slack), `googleExtraTwSeen 866`, so the judged slack is
+>   **-79 tw**, and Google spills by one table row (page 2: 24 words, last ink 53.6 of 842).
+> - `eq-matrix-05` is over in the renderer and comfortably under in the model: `written 8447`,
+>   `extra 4560`, `budget 16836` - 191 pt of believed slack, and Google's page 1 ends at 801 pt for a
+>   page whose own ink ends at 496.
+> - `041122` and `Fillable` do not stretch, they redistribute: Google's page 5 holds 1812 words ending
+>   at 275 of 842, and the three surplus sheets carry 99 / 143 / 125 words then a sheet with no text.
+>
+> ## Two arms built, measured over the whole corpus, reverted
+>
+> **`p2w.judgedpay`** - pay a NEGATIVE judged slack out of a footer-scale gap. The existing BODYGAP arm
+> only acts inside `judgedSlackTw >= 0`, so a page already over in Google's height is left exactly as
+> written and the squeeze below it never runs either. Built, whole-corpus rebuild, carrier merge
+> included: **33 documents changed, 0 of the five, 0 refusals cleared.** `itr` is in the no-change set
+> because its largest `w:before` is **292 tw against a 1610-tw dose** - it has no footer-scale gap at
+> all, which is also why nine attempts on that row have not moved it.
+>
+> **`ctx.rowBoxArm`** - the row-box arm at :10209 outside `autoPage`. The arithmetic was right (~0.024
+> em per row over 41 rows is ~10 pt, exactly the spill), and the arm changed **0 bytes on all five**,
+> because its inner scopes do not hold on those rows. A control document
+> (`01_stamp_rotated_15deg_upright`) reproduced HEAD's `docxml` hash exactly, so the "SAME" verdicts
+> are a faithful measurement rather than a broken harness.
+>
+> ## The one thing that clears a refusal, measured on both renderers, not landed
+>
+> `-Dp2w.lineRule=auto`, one Drive render per document:
+>
+>     eq-matrix-05    google 2 -> 1, LibreOffice 1 of 1     CLEARED
+>     the other four  12/12/12/2 -> unchanged
+>
+> It is not in the tree because it rewrites the line rule of every flow line - 1039 `w:line` elements
+> on `041122` alone - and every document it touches needs a Google render and a LibreOffice score
+> before it can be a default. That is a 244-document measurement (2-3 h), not one slot. **It is the
+> next run's first arm**, and it is the only arm this run found that moves a refusal without moving
+> LibreOffice.
+>
+> ## The trap that invalidated this run's first three tests
+>
+> `ConvertAll` output is not the pipeline's document. `corpus-convert.py` runs `_merge_carriers()`
+> after every conversion, and that merge folds 179 carriers on `041122` (~148 pt), 368 on `Prakashan`,
+> 32 on `eq-matrix`. Three arms this run measured outside that merge (`cantSplit` suppressed,
+> `autoEm=1.18`, and a first pass at the judged-height arm) were up to 148 pt taller than the document
+> the pipeline ships, so their page counts described a document nobody has. They were discarded, not
+> reported as refutations. Any arm measured outside `corpus-convert.py` is measuring a different
+> document, and the control document above is how to prove the harness before trusting a verdict.
 
 ### The run before this one said
 
+>
+>
 > # Why this run's number did not move, and what it moved instead
 >
 > This run was STAGE A and it took a `[page-count]` row, as the order requires. It closed none.
@@ -338,6 +344,8 @@ Committed `4a4d34ad0` (finding) and `4193c5c22` (attempt 135 in `ATTEMPTS.json`)
 >
 > Accounts share 22% of their significant words - a different account (the cut is 50%).
 
+Accounts share 22% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -351,21 +359,18 @@ Committed `4a4d34ad0` (finding) and `4193c5c22` (attempt 135 in `ATTEMPTS.json`)
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Refusal analysis: census and arm reach of the 5 live Google ` |  | - | - | not recorded |
-| `AUTOPAGE guard audit: which condition blocks the engine's ow` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 23:00 → 23:31 · 31 min |
+| Slot window | 23:59 → running · 44 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 66 |
-| Longest silence | **8.5 min** — from 23:11:11, after `corpus rebuilt 244/244 on 562b4558; Stage A: 5 google refusals, readin` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **15 min of 23 = 67%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 82 |
+| Longest silence | **11.0 min** — from 00:12:29, after `measured google renders of all 5 refused docs; testing cantSplit as th` |
+| Silences over 2 min | 6 |
+| Time with no tool call | **31 min of 43 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -373,16 +378,9 @@ Committed `4a4d34ad0` (finding) and `4193c5c22` (attempt 135 in `ATTEMPTS.json`)
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **4 min** | `###` |
-| build - compiling the engine | **4 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **21 min** | `###############` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `measuring the overrun scope: 60/244 documents flow-scanned, dose sweep shows itr clears at 600 tw`
-- `fixer released (forced)`
-- `00_page_count -> reverted`
+| setup - claim, housekeeping, reading the gate | **9 min** | `#####` |
+| build - compiling the engine | **21 min** | `###########` |
+| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `######` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -401,3 +399,5 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
+
+  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
