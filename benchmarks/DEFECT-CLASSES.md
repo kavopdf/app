@@ -56,7 +56,7 @@ from LOSS rather than distance - ink absent, nothing moved.
 | 19 | `38_faux_bold_italic_synthesised` | content-missing-partly-replaced | 25.18 | 9.12 | 1 | OPEN | - |
 | 20 | `600_reviewed_invoice_with_annotations` | content-missing-partly-replaced | 8.22 | 6.72 | 1 | OPEN | - |
 | 21 | `boq-tender-bill-of-quantities` | content-partly-lost-and-displaced | 2.01 | 12.96 | 1 | FIXED | no defect |
-| 22 | `itr-computation-with-slab-table` | content-missing-partly-replaced | 80.12 | 37.92 | 1 | OPEN | - |
+| 22 | `itr-computation-with-slab-table` | content-missing-partly-replaced | 77.77 | 77.76 | 1 | OPEN | - |
 | 23 | `balance-sheet-and-profit-loss` | content-partly-lost-and-displaced | 2.79 | 6.24 | 2 | FIXED | no defect |
 | 24 | `bank-statement-5-pages` | content-present-wholly-displaced | 0.73 | 10.08 | 2 | FIXED | no defect |
 | 25 | `332_bom_on_drawing` | content-present-wholly-displaced | 10.67 | 7.68 | 1 | OPEN | - |

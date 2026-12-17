@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 137,
+  "attempts": 138,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 12:15",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the body-line Google charge is not landed"
-    },
-    "completed": 24,
-    "moved": 2,
-    "outcome": "reverted",
-    "reason": "ATTEMPT 119 (the body-line Google charge). READ: Ctx.googleExtraTw is documented as the sum of googleLineExcessTw over the page's FLOW LINES (DocxWriter.java:1907) and is summed at two sites only - the tabbed-field paragraph (6010) and the ticked-checkbox paragraph (6974); fitPage (1675), which every ordinary body line goes through, charged nothing. BUILT (behind -Dp2w.linecharge, default off) and MEASURED THROUGH DRIVE, before and after, on the bytes in out/. ATTEMPT A: -Dp2w.abandon=0 on eq-matrix-05 - still 2 pages and WORSE (p1 ink 801.0 -> 826.0, p2 205.5 -> 386.0). The abandon rule was right; refuted. ATTEMPT B: charge unscoped - script-devanagari-heavy-08 2 -> 1 CLEARED, 041122 12 -> 14, Prakashan 12 -> 19. Refuted. ATTEMPT C: charge scoped to docSourcePages == 1 - 24 of 244 word/document.xml change, all 24 uploaded to Drive and exported on the arm's bytes: 24 of 24 render at their source page count, eq-matrix-05 2 -> 1 and script-devanagari-heavy-08 2 -> 1 CLEARED, Google refused 7 -> 5 of 243, LibreOffice 0. AND THE GATE REFUSED IT: regress.py --check 'docx: 3 document(s) fail MORE of Google's 42 checks - 76_devanagari_table 3 -> 4, script-mixed-indian-07 5 -> 6, script-telugu-03 6 -> 7'. ATTEMPT D: the two obvious narrowings - excess against the DECLARED line instead of the hairline, and the charge moved after fitPage's inColumn early return - produce identical extra on all five (6916/11220/7372/5434/9364), so neither is the discriminator. WHY IT CANNOT BE TUNED: the two families read the same test. written+extra against budget 16836: deva 18225 (Google spills, cleared), eq-matrix 17811 (spills, cleared), 76_devanagari_table 19363 (does NOT spill), script-mixed-indian-07 21224 (does NOT), script-telugu-03 17164 (does NOT). No dose and no scope separates them from inside fitPage. NOT LANDED: engine reverted to HEAD cc26032089ec6e51, corpus reconverted (0 of 244 differ), the 24 gverify/gverify-lo records restored from git, regress.py --check PASS. THE SHAPE OF THE NEXT ATTEMPT is in FINDINGS/17DEC-THE-LINE-CHARGE-CLEARS-TWO-REFUSALS-AND-COSTS-THREE-DOCUMENTS-ONE-CHECK-fixer.md: charge the FACE's box from the relay's measured per-face table (NotoSerifDevanagari 1.555 em against the engine's one constant 1.18), and make the trigger read ctx.pageInkBottomPt, which the writer already measures at 3558 and never uses here.",
-    "total": 7
-   },
    {
     "at": "2026-12-17 13:50",
     "changed": {
@@ -260,6 +248,26 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.au",
     "total": null
+   },
+   {
+    "at": "2026-12-18 02:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "docx: the trailing gap pays, and its subject was a cell gap - Google refusals 6 -> 5"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=9",
+    "total": null
+   },
+   {
+    "at": "18 Dec 03:43",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
@@ -377,12 +385,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(1f);'. 041122 page 9's 63 text-bearing paragraphs are 62 anchored boxes + 1 flowed line: one line hit the zero-gap anchor rule (flowFromBox:7067, err 20.24pt >= ZERO_GAP_FLOOR_PT 6.0) which sets ctx.positioned and routes the rest of the page through the uncharged anchorShape path. BUILT (engine 92c26f647ab553a9, corpus 244 in 1.6 min). MEASURED: page 9's ledger extra 79 -> 4977 = 63 x 79 exactly, and the page is finally seen at google=17369 against a 16841 budget - but 4898 tw of it is in absolutely positioned boxes the flow cannot move, so it stays 528 tw over. GOOGLE, five Drive renders this run: 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2 - UNCHANGED from HEAD (12/12/12/2/2). LibreOffice: 9/9/10/1/1 - unchanged, so unlike arms 1+2+3 and 2b this one is LO-safe and is refuted on Google alone. Engine reverted to 562b4558250de5d3, corpus rebuilt, regress.py --check PASS.",
+  "reason": "ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=99 5/3476/19842 AUTOPAGE/9. N=2 returns 2 of 62 boxes and the page stays 4384 tw UNDER budget, so the fit test still cannot see it - the flowed line's own positioner error is 20.22 pt, the same miss Annexure-2 had, so the next row re-trips the rule. N=99 moves page 9's 18 labels by median -117.20 pt (worst -192.65), drops the ink floor 839.1 -> 415.1 of 841.9, and makes 8 colliding pairs. Corpus (244, converted): only 15 documents have any zero-gap anchor, N=2 changes 7/244 docxml, N=99 11/244, no page count moves - but N=99 adds a LibreOffice page to Prakashan (10->11) and N=2 makes 311_fir_police_form LOSE its last line (14 words). Refuted: the escalation cannot be narrowed usefully. Engine left at 562b4558250de5d3, regress.py --check PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -491,7 +500,8 @@
    "measured dose for itr-computation-with-slab-table: emitted bytes shaved from the largest top-level w:before first, published as a release asset and rendered through Drive - 200 tw 2 pages, 400 tw 2 pages, 600 tw 1 page with last ink 838.1 of 842. Clears, but costs 30 pt of the document's white space (two gaps zeroed) and leaves 3.9 pt of headroom, and the LibreOffice leg was not measurable in this slot, so nothing landed. The engine's shaveGapThatCanPay cannot reach it: largest single top-level gap is 292 tw and it refuses a partial payment. overTw on that page is 183, so the arm's GOOGLE_UNDERCOUNT_TW=1531 want of 1468 overstates the need by 2.4x.",
    "dropped the 'autoSlackTw >= 0' sign guard on the AUTOSLACK shave so a page already past the sheet can be walked down to the boundary: itr does not reach the payer at all (AUTOPAGE-FINAL spacing=16049 of 16836 -> slack +787, want 744, shaveGapThatCanPay returns 0 - no top-level gap >= 1500 outside a table), and the arm's true footprint on the full corpus is 2 documents, admit-card and property-tax-receipt, neither refused",
    "ATTEMPT 137 (the uncharged-carrier and closed-gate arms - the three general changes named by FINDINGS/17DEC-THE-UNCHARGED-TAIL and never built). Four variants, each built (corpus rebuilt, 244 in 1.7 min) and measured on BOTH renderers this run. Google via gpage-local (platform upload -> GOOGLEDRIVE_UPLOAD_FILE -> copy as Google Doc -> export PDF -> page count); LibreOffice via soffice on the same emitted .docx. (1) charge the shape carrier in flushShapes, +79 tw: Google 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2 - unchanged; LO 9/9/10/1/1 unchanged. (2) + drop written+extra<=budget from the cellPinned shave gate: Google unchanged 12/12/12/2/2, LO unchanged. (3) + drop extra>0 from the autoRewrote gate: LO 10/10/10/1/1 = TWO NEW LibreOffice refusals (source 9), so refuted on the LO leg before any Drive render. (4) 2b, the floor relaxed only for a page already over the sheet: fires (CELLGAP grow=1335 paid=1335, grow=1013 paid=1013, written 15587/15633) and LO 10/10 again - refuted. Why 1+2 cannot move: FOOTER_SHAVE_MIN_TW is 1500 and the two over-sheet pages of 041122 carry 1335 and 1013 tw of pinned growth, and the carrier charge of 79 tw cannot cross a 16841 budget; page 9 extra reads 79 before AND after, which excludes flushShapes as the emitter of its 62 uncharged lines. Engine reverted to 562b4558250de5d3, corpus rebuilt, regress.py --check PASS.",
-   "ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(1f);'. 041122 page 9's 63 text-bearing paragraphs are 62 anchored boxes + 1 flowed line: one line hit the zero-gap anchor rule (flowFromBox:7067, err 20.24pt >= ZERO_GAP_FLOOR_PT 6.0) which sets ctx.positioned and routes the rest of the page through the uncharged anchorShape path. BUILT (engine 92c26f647ab553a9, corpus 244 in 1.6 min). MEASURED: page 9's ledger extra 79 -> 4977 = 63 x 79 exactly, and the page is finally seen at google=17369 against a 16841 budget - but 4898 tw of it is in absolutely positioned boxes the flow cannot move, so it stays 528 tw over. GOOGLE, five Drive renders this run: 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2 - UNCHANGED from HEAD (12/12/12/2/2). LibreOffice: 9/9/10/1/1 - unchanged, so unlike arms 1+2+3 and 2b this one is LO-safe and is refuted on Google alone. Engine reverted to 562b4558250de5d3, corpus rebuilt, regress.py --check PASS."
+   "ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(1f);'. 041122 page 9's 63 text-bearing paragraphs are 62 anchored boxes + 1 flowed line: one line hit the zero-gap anchor rule (flowFromBox:7067, err 20.24pt >= ZERO_GAP_FLOOR_PT 6.0) which sets ctx.positioned and routes the rest of the page through the uncharged anchorShape path. BUILT (engine 92c26f647ab553a9, corpus 244 in 1.6 min). MEASURED: page 9's ledger extra 79 -> 4977 = 63 x 79 exactly, and the page is finally seen at google=17369 against a 16841 budget - but 4898 tw of it is in absolutely positioned boxes the flow cannot move, so it stays 528 tw over. GOOGLE, five Drive renders this run: 041122 12, Fillable 12, Prakashan 12, eq-matrix 2, itr 2 - UNCHANGED from HEAD (12/12/12/2/2). LibreOffice: 9/9/10/1/1 - unchanged, so unlike arms 1+2+3 and 2b this one is LO-safe and is refuted on Google alone. Engine reverted to 562b4558250de5d3, corpus rebuilt, regress.py --check PASS.",
+   "ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=99 5/3476/19842 AUTOPAGE/9. N=2 returns 2 of 62 boxes and the page stays 4384 tw UNDER budget, so the fit test still cannot see it - the flowed line's own positioner error is 20.22 pt, the same miss Annexure-2 had, so the next row re-trips the rule. N=99 moves page 9's 18 labels by median -117.20 pt (worst -192.65), drops the ink floor 839.1 -> 415.1 of 841.9, and makes 8 colliding pairs. Corpus (244, converted): only 15 documents have any zero-gap anchor, N=2 changes 7/244 docxml, N=99 11/244, no page count moves - but N=99 adds a LibreOffice page to Prakashan (10->11) and N=2 makes 311_fir_police_form LOSE its last line (14 words). Refuted: the escalation cannot be narrowed usefully. Engine left at 562b4558250de5d3, regress.py --check PASS."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
