@@ -27530,3 +27530,4 @@
 {"t": 1797544303.5510583, "ist": "03:21:43", "ev": "beat", "d": "p2w.py: scoring 65_two_col_full_width_figure (10 in this pass)"}
 {"t": 1797544355.0282488, "ist": "03:22:35", "ev": "beat", "d": "scoring the corpus on the hairline-reserve engine (gate leg 3)"}
 {"t": 1797544370.5310955, "ist": "03:22:50", "ev": "beat", "d": "score-slice: slice 1 starting, 109 to go"}
+{"t": 1797544383.978829, "ist": "03:23:03", "ev": "beat", "d": "p2w.py: scoring 67_two_col_with_sidebar (2 in this pass)"}
