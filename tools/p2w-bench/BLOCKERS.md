@@ -6217,3 +6217,19 @@ order: `cron(action="list")`, then `cron(action="runs", cron_id="01M7Y5WNJ9E0N78
 `next_fire_at`, and `cron(action="delete", cron_id=...)` followed by `cron(action="create",
 name=..., schedule=..., prompt=...)` for a zombie run whose newest run is `running` with `ended_at`
 null. None was made and no cron state was read.
+
+### 06:05 amendment to the entry above - the fixer landed two commits mid-pass
+
+Between this pass's first read and its commit, the fixer pushed two commits that change what the
+paragraph above can claim. The first reports the corpus rebuilt on its own pod and current on the
+engine in the tree. The second reports a measured cause for the page-count refusals: Google flows
+anchored text boxes rather than overlaying them, offered as one mechanism behind four of the seven
+refusals. health.py moved with it - matrix from a stale read to freshly regenerated, fix from one
+attempt in its window to two, and the LibreOffice half from 20 of 244 current to 21 of 244.
+
+None of that is on the score yet: the trend row still reads the same four numbers. It does mean the
+sentence "the pipeline is running and producing nothing" is now too strong for this pass. The accurate
+form is that the pipeline is producing measured causes and has not yet converted one into a document
+that passes a check. The instrument decision above stands unchanged - the store on this pod still
+reads 0 of 244 on the engine in the tree, because the corpus was rebuilt on the fixer's pod and this
+one is still COLD.
