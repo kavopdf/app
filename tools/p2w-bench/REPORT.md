@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 09:55 → running IST · 22 min**
+**17 Dec 2026 · slot 09:55 → running IST · 23 min**
 
 
 ## Clean count
@@ -80,38 +80,6 @@
 > change. The engine in the tree is the engine that was measured: `cc26032089ec6e51`, corpus rebuilt on
 > this pod, 0 of 244 `word/document.xml` differ from the pre-arm snapshot, `regress.py --check` PASS.
 
-### The run before this one said
-
-> The one arm this run built was aimed at a page the model can see, and the secondary renderer
-> refused the payment.
->
-> `-Dp2w.debugGaps=1` on the tree engine showed that of the four single-sheet Google refusals only
-> `script-devanagari-heavy-08` has a judged slack inside the GOOGLE_UNDERCOUNT_TW band (1328 against
-> 1531) with a shortfall (203 twips) that its own 12 gaps can pay under the one-line cap. The BODYGAP
-> arm computes that 203 and calls `shaveLastBodyGap`, which returns 0 because the page's last block is
-> not a body line. One line - `if (gaveTw == 0) gaveTw = shaveEvenly(pg, wantTw);` - pays it.
->
-> Measured both legs on this pod. Google: the document goes 2 pages -> 1, 27 other changed documents
-> unchanged, 0 worse, Google refused 7 -> 6. LibreOffice, against a HEAD control rebuilt on this pod
-> from the same sources: 9 documents worse, 0 better, including `script-devanagari-heavy-08` itself
-> (45/47 -> 43/47). Every twip an even shave takes out of a top-level w:before is a twip LibreOffice
-> lays the line at, so 0.85 pt a gap still displaces lines (18_displacement) and moves anchors
-> (59_shape_anchor).
->
-> No scope rescues it: the document that gains carries one table and `317_rti_response`, which pays,
-> carries none. A dose small enough for the LO leg is smaller than the 203 twips the page owes.
->
-> The other three are not this defect and no payment arm reaches them: `330_cad_drawing_sheet` and
-> `eq-matrix-05` FIT the model (slack 765 and 3829) and spill in Google, so the model undercounts by
-> more than 1531 twips and there is no debt to aim at; `itr-computation-with-slab-table` reads -1111
-> judged slack, and the payment at `:2784` is a sign test, so it pays nothing.
->
-> The arm is kept as a patch, the attempt is recorded as 112 in ATTEMPTS.json, and the engine is at
-> HEAD. What this run did move is the measurement: the LibreOffice half of the corpus went from 208 of
-> 244 on the tree engine to 244 of 244, and the corpus was rebuilt and verified 244 of 244.
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
-
 ## The txt
 
 | | |
@@ -131,7 +99,7 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 09:55 → running · 22 min |
+| Slot window | 09:55 → running · 23 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 42 |
 | Longest silence | **17.3 min** — from 09:58:29, after `corpus-slice: 228 of 228 converted` |
