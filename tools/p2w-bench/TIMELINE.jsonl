@@ -27170,3 +27170,9 @@
 {"t": 1797528762.732703, "ist": "23:02:42", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
 {"t": 1797528794.7921119, "ist": "23:03:14", "ev": "beat", "d": "corpus-slice: 100 of 228 converted"}
 {"t": 1797528810.445173, "ist": "23:03:30", "ev": "beat", "d": "corpus-slice: 110 of 228 converted"}
+{"t": 1797528932.1873162, "ist": "23:05:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797528935.9592752, "ist": "23:05:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797528939.4491212, "ist": "23:05:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797529260.1359475, "ist": "23:11:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797529263.7524848, "ist": "23:11:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797529271.2278523, "ist": "23:11:11", "ev": "beat", "d": "corpus rebuilt 244/244 on 562b4558; Stage A: 5 google refusals, reading the five censuses"}
