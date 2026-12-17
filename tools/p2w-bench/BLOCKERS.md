@@ -6167,3 +6167,53 @@ the engine in the tree instead of `unreadable`. The `unreadable` state itself ha
 this run did not fix: `corpus-convert.py --status` reports 0 corpus PDFs on this pod, so the built
 `.docx` cannot be compared to the store at all until `corpus-fetch.sh` and `corpus-convert.py
 --ensure` have run.
+
+## 2026-12-17 06:03 watchdog - nothing stopped, the score is flat for a week, and no cron tool
+
+**Stages.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google reads
+`unreadable` at 0.7 h, matrix `done` 244 of 244 at 3.1 h, classify `waiting` at 0.5 h, fix `moving`
+with 1 attempt(s) in 3 h at 0.7 h, txt `moving` 233 clean and 11 failing at 2.7 h. `round.py --phase`
+reads `fix`, round 1 of 3, 144 open classes, 243 of 244 documents scored.
+
+**The pipeline is alive, and this run can prove it without a cron tool.** Commits after the last
+watchdog pass (21:38 UTC): relay report and slot release at 23:52, classify table regenerated at 00:03,
+gverify run report at 00:04, and `claim: fixer takes the slot` at 00:22. `status.py` reads claim 10 min
+old and last beacon 10 min ago - that is a live claim inside `round.py`'s own window, not a dead one.
+No slot was released: `--release-fixer --force` is for a slot held by a dead run, and this slot is
+held by a run that is ten minutes into its turn.
+
+**The trend row has not moved in a week.** 2026-12-17 reads .docx open 157, .txt failing 11, Google
+237 measured and 13 clean - identical to 2026-12-16 on all four columns, and .docx open has read 157
+since 2026-12-11, Google clean 13 since 2026-12-10. The fixer is not idle: `00_page_count` carries 101
+attempts, 443 attempts across 92 classes, and today alone it logged a kept attempt at 00:59, a revert
+at 02:17, two `lead` rows at 02:58 and a revert at 05:11. So the shape is: attempts land, one is kept,
+and the count does not move. That is the signal this brief calls a fact rather than a failure.
+
+**Two attempt rows still cannot be counted either way.** The 02:58 rows read `lead` with
+`moved 0 of None` - a result with no document count says nothing about what was measured. Not edited
+here: `ATTEMPTS.json` is the fixer's record, not the watchdog's.
+
+**STEP 5 decision: unchanged from the 03:08 pass, and not overturned.** `gverify.py --report` still
+reads 244 record(s) in the store, 0 of them measured on the engine in the tree (`cc26032089ec6e51`),
+with google 0 of 244 and libreoffice 20 of 244 current. The instrument is still one engine behind, so
+no class is parked and no approach is replaced - parking a class would be a verdict on the wrong
+document set. **What would overturn it:** one gverify run on the tree's engine reporting more than 0 of
+244 current, or a measure-google row reading `done` or `moving` against the engine in the tree instead
+of `unreadable`.
+
+**The `unreadable` row is a property of this pod, not a fault in the pipeline.** `corpus-convert.py
+--status` reads corpus PDFs 0, .docx cached 0, state COLD, engine cc26032089ec6e51. A watchdog pod
+starts empty and is discarded, so `corpus-fetch.sh` plus `corpus-convert.py --ensure` would have to
+rebuild 244 documents on every watchdog fire to make the row readable once - and the measurement that
+matters is the gverify pod's, not this one's. Recorded so the next pass does not read `unreadable` as
+a stopped stage: it is a corpus that is not built here.
+
+**No cron tool, so this is a missing tool and not a decision.** This watchdog has no `cron` tool - two
+`tool_search` calls for it returned nothing, and the only platform operation available is `upload`. A
+paused or zombie cron cannot be moved by automation. The calls it would have made, in the brief's
+order: `cron(action="list")`, then `cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` and
+`cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")` for the fixer pair, then
+`cron(action="pause", cron_id=...)` followed by `cron(action="resume", cron_id=...)` for a stale
+`next_fire_at`, and `cron(action="delete", cron_id=...)` followed by `cron(action="create",
+name=..., schedule=..., prompt=...)` for a zombie run whose newest run is `running` with `ended_at`
+null. None was made and no cron state was read.
