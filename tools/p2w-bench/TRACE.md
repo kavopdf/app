@@ -6,13 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 15 Dec 13:41 | fixer | build-engine | started |
-| 15 Dec 13:41 | fixer | build-engine | engine unchanged, compile skipped |
-| 15 Dec 13:43 | fixer | attempt | page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |
-| 15 Dec 14:17 | fixer | attempt | page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
-| 15 Dec 14:49 | ? | build-engine | started |
-| 15 Dec 14:49 | ? | build-engine | engine built in 7s |
-| 15 Dec 15:14 | fixer | claim | fixer claimed the slot |
 | 15 Dec 15:22 | fixer | build-engine | started |
 | 15 Dec 15:22 | fixer | build-engine | engine built in 7s |
 | 15 Dec 15:31 | fixer | build-engine | started |
@@ -406,3 +399,10 @@
 | 17 Dec 05:18 | fixer | build-engine | engine built in 7s |
 | 17 Dec 05:53 | fixer | claim | fixer claimed the slot |
 | 17 Dec 06:53 | fixer | claim | fixer claimed the slot |
+| 17 Dec 07:22 | fixer | build-engine | started |
+| 17 Dec 07:22 | fixer | build-engine | engine built in 7s |
+| 17 Dec 07:24 | fixer | build-engine | started |
+| 17 Dec 07:24 | fixer | build-engine | engine built in 7s |
+| 17 Dec 07:26 | fixer | attempt | 00_page_count -> reverted (2/7 moved) |
+| 17 Dec 07:26 | fixer | attempt | 00_page_count -> reverted (0/7 moved) |
+| 17 Dec 07:27 | fixer | attempt | 00_page_count -> reverted (1/7 moved) |

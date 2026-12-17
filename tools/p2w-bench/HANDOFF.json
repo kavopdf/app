@@ -383,10 +383,6 @@
  "notes": [
   {
    "at": "08:58",
-   "text": "agent deployed: Untried page-count arms vs the nine refusals /  - "
-  },
-  {
-   "at": "08:58",
    "text": "agent deployed: Audit of the line-box re-parameterisation /  - "
   },
   {
@@ -620,6 +616,10 @@
   {
    "at": "07:26",
    "text": "attempt 106 on 00_page_count -> reverted (0/7 moved)"
+  },
+  {
+   "at": "07:27",
+   "text": "attempt 107 on 00_page_count -> reverted (1/7 moved)"
   }
  ],
  "plan": "",

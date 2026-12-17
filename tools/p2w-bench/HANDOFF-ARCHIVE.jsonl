@@ -1504,3 +1504,6 @@
 {"_list": "agents", "_entry": {"angle": "clamp-site", "class": "page-count", "deployed": "12:50", "deployed_at": "2026-12-16T12:50", "expected": "13:33", "finding": "", "id": "pageclamp-site-01", "question": "where in the rewrite's own pass a clamp of the one w:before that crosses the sheet bottom belongs, with file:line and the exact Java", "status": "running"}}
 {"_list": "notes", "_entry": {"at": "07:52", "text": "attempt 9 on page-count:price-list-right-aligned-amounts -> reverted (1/1 moved)"}}
 {"_list": "agents", "_entry": {"angle": "lo-leg", "class": "page-count", "deployed": "12:50", "deployed_at": "2026-12-16T12:50", "expected": "13:41", "finding": "", "id": "pagelo-leg-01", "question": "what the proven w:before clamp costs on the LibreOffice leg, measured on the three documents", "status": "running"}}
+{"_list": "notes", "_entry": {"at": "07:53", "text": "agent deployed: pageA-07 /  - "}}
+{"_list": "notes", "_entry": {"at": "07:54", "text": "agent deployed: pageB-04 /  - "}}
+{"_list": "notes", "_entry": {"at": "08:58", "text": "agent deployed: Untried page-count arms vs the nine refusals /  - "}}
