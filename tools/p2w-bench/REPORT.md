@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-17 14:56
+# Fixer report - 2026-12-17 15:18
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 14:56 → running IST · 30 min**
+**17 Dec 2026 · slot 15:18 → running IST · 16 min**
 
 
 ## Clean count
@@ -15,25 +15,26 @@
 
 ## Progress
 
-| Check-instances passing | **9536** of 10315 (92.4%) on 237 documents |
-| Check-instances still failing | **779** |
+| Check-instances passing | **9232** of 9987 (92.4%) on 229 documents |
+| Check-instances still failing | **755** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (42 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (238 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (42 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 8 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **237** re-measured on this engine - **0** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **229** re-measured on this engine - **8** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 8 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
@@ -46,13 +47,53 @@
 | 15:24 | **reverted** | None/None |  |
 | 15:24 | **reverted** | None/None |  |
 | 15:24 | **reverted** | None/None |  |
+| 15:30 | **reverted** | 0/7 | The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its §6 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717- |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Nothing moved because the arm every brief since 16 Dec has pointed at is not a fix at any dose, and
+> this run is the one that measured that instead of tuning it again.
+>
+> The arm is attempt 119's body-line Google charge: it was reported as clearing 2 of the 7 refusals
+> (Google 7 -> 5) at the price of three documents losing one check each, and refused by the gate. Every
+> run since has treated that as "narrow it until the three stop moving". It is not narrowable, because
+> the charge it added was exactly double what the tree already charges. Measured this run, with both
+> `googleExtraTw` sites instrumented and the corpus converted on the engine in the tree:
+>
+>     document                     tree's charge   attempt 119 extra   ratio
+>     script-devanagari-heavy-08        2717 tw            5434 tw      2.00
+>     76_devanagari_table               3458              6916         2.00
+>     script-mixed-indian-07            5610             11220         2.00
+>     script-telugu-03                  3686              7372         2.00
+>     eq-matrix-05                      4560              9364         2.05
+>
+> The arm charged one box per body line in `fitPage` without removing the two sites that already charge
+> one per paragraph, so every paragraph was charged twice. On the engine's own `-Dp2w.debugFlow` lines:
+>
+>     script-devanagari-heavy-08  page 1  writtenTw=12791  budget=16836   +2717 -> 15508 (no)   +5434 -> 18225 (fires)
+>     script-telugu-03            page 1  writtenTw=9793   budget=16836   +3686 -> 13479 (no)   +7372 -> 17165 (fires)
+>
+> So the clearance and the cost are the same overdose. At the dose the code documents - "the sum of
+> googleLineExcessTw over the page's flow lines" - no page test fires on any of the five documents, and
+> the arm is inert. That is why every narrowing failed: the thing being narrowed was not the defect.
+>
+> And the charge cannot be the lever even at the right dose, because the model is short by LINES, not
+> boxes. `script-devanagari-heavy-08` declares pitches of 31-51 pt against a Google box of 17.1 pt on
+> 11 of its 12 paragraphs, so its true line-box excess is 16.5 pt, while the model's page 1 holds
+> 639.6 pt of the 896 pt Google carries. A charge added on top of `written` cannot find a deficit that
+> `written` itself does not contain.
+>
+> What this run did move is the instrument, which is the precondition every one of those attempts was
+> missing: the pod had no corpus at claim (`corpus PDFs: 0`, `0 of 244 measured on the engine in the
+> tree`), so the previous four runs were measuring against a corpus that was not there. It was fetched,
+> built and converted on `cc26032089ec6e51` this run, and `gverify.py --report` now reads 236 of the
+> 244 rows current on Google and 244 of 244 on LibreOffice, with `regress.py --check` PASS. The next
+> attempt starts from a truthful instrument and should count lines, not boxes.
 
 ### The run before this one said
 
+>
+>
 > Because every construct that can clear one of the seven needs a truthful model of Google's line height, and the truthful model is already written, already measured, and already refused by the gate.
 >
 > The chain, measured this run rather than argued:
@@ -112,6 +153,8 @@
 >
 > Accounts share 27% of their significant words - a different account (the cut is 50%).
 
+Accounts share 17% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -131,12 +174,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 14:56 → running · 30 min |
+| Slot window | 15:18 → running · 16 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 27 |
-| Longest silence | **20.4 min** — from 15:03:40, after `pending.py: reading the pending gate` |
+| Longest silence | **5.0 min** — from 15:25:46, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **23 min of 28 = 81%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **9 min of 14 = 67%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -144,9 +187,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
-| build - compiling the engine | **5 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
+| setup - claim, housekeeping, reading the gate | **4 min** | `########` |
+| fix - diagnose and change the engine | **4 min** | `######` |
+| measure or build - a conversion, screen or compile writes no beacon | **4 min** | `#######` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
