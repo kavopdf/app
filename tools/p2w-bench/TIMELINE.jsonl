@@ -27018,3 +27018,4 @@
 {"t": 1797524160.6297526, "ist": "21:46:00", "ev": "beat", "d": "p2w.py: scoring 73_marksheet_subject_marks_g (6 in this pass)"}
 {"t": 1797524335.7237298, "ist": "21:48:55", "ev": "beat", "d": "score-slice: slice 1 starting, 101 to go"}
 {"t": 1797524349.069343, "ist": "21:49:09", "ev": "beat", "d": "p2w.py: scoring 75_merged_header_cell_three_ (2 in this pass)"}
+{"t": 1797524360.91661, "ist": "21:49:20", "ev": "beat", "d": "p2w.py: scoring 77_arabic_rtl_document (4 in this pass)"}
