@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Google page-count refusal diagnosis - 7 docs, per-extra-page",
-  "Why fixer runs die at release - release gate has no ownershi"
- ],
+ "agents": [],
  "attempts": 1,
- "class": "00_page_count",
+ "class": "",
  "docs_improved": 0,
- "ended": "13:54",
- "ended_ts": 1797495874.4933875,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "13:35",
- "started_ts": 1797494716.9330678
+ "started": "14:24",
+ "started_ts": 1797497643.5144298
 }
