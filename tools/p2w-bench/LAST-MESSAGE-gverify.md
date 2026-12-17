@@ -1,44 +1,31 @@
-**gverify 17 Dec 17:23 IST - stage was `classify`, and the tables are committed**
+**gverify - classify stage.** The Google measurement is complete, so this run wrote the capability table and the class table and stopped. No engine code touched.
 
-The evidence on disk said `classify`, so this run regenerated the two tables and stopped there. `stage.py` now reads `fix`.
-
-| | value |
+| | count |
 |---|---:|
-| corpus | 244 documents |
-| measured through Google | 244 |
-| scored | 237 |
-| refused on page count | 7 |
-| pass every check offered | 13 |
-| fail at least one check | 224 |
+| documents with a Google result | 244 |
+| scored (both renders, checks applied) | 238 |
+| refused by Google on page count | 6 |
+| Google passes every check offered | 13 of 238 |
+| LibreOffice passes every check offered | 68 of 238 |
+| documents failing at least one check | 225 |
 
-**Both renderers, same 237 documents**
+Refused is not a pass: the six page-count refusals (041122-Account_Opening_Form, Account_Opening_Form_Fillable_filled, Prakashan_Print_Fidelity_Handbook, eq-matrix-05, itr-computation-with-slab-table, script-devanagari-heavy-08) carry no checks and are counted apart from the 13 clean.
 
-| renderer | pass every check offered |
-|---|---:|
-| LibreOffice | 76 of 237 |
-| Google Docs | 13 of 237 |
+**The checks that cost the most documents** (Google fails / LibreOffice fails):
 
-**The checks that separate them** - Google fails, LibreOffice passes, so the construct is one LibreOffice honours and Google drops:
-
-| check | LibreOffice fails | Google fails |
+| check | Google | LibreOffice |
 |---|---:|---:|
-| `18_displacement` | 133 | 211 |
-| `59_shape_anchor` | 47 | 74 |
-| `23_line_pitch` | 14 | 60 |
-| `04_chars_missing` | 6 | 55 |
-| `60_text_column_right_edge` | 25 | 50 |
-| `17_matched_runs` | 11 | 47 |
-| `13_text_colours` | 1 | 41 |
-| `45_char_accuracy` | 1 | 40 |
-| `47_margins` | 29 | 36 |
-| `44_header_footer` | 9 | 27 |
+| `18\_displacement` | 212 | 134 |
+| `59\_shape\_anchor` | 75 | 47 |
+| `23\_line\_pitch` | 60 | 14 |
+| `04\_chars\_missing` | 56 | 6 |
+| `60\_text\_column\_right\_edge` | 50 | 25 |
+| `17\_matched\_runs` | 47 | 11 |
+| `13\_text\_colours` | 41 | 9 |
+| `45\_char\_accuracy` | 41 | 1 |
+| `47\_margins` | 37 | 29 |
+| `44\_header\_footer` | 27 | 9 |
 
-Four checks Google fails and LibreOffice never does: `28_clipped_at_edge` (8 documents), `51_field_values` (2), `31_pages_lost_their_text` (1), `34b_span_colour_match` (1). Two go the other way, `14_filled_shapes` (4) and `34a_span_size_match` (2).
+Three constructs LibreOffice honours and Google does not: `51\_field\_values` (2), `31\_pages\_lost\_their\_text` (1), `34b\_span\_colour\_match` (1). Two Google honours and LibreOffice does not: `14\_filled\_shapes` (4), `34a\_span\_size\_match` (2).
 
-**Committed** `6746f554d`: `benchmarks/DEFECT-CLASSES-GOOGLE.md` (a row for every failing document), `benchmarks/DOCS-RANKING-GOOGLE.md`, and `benchmarks/GOOGLE-VS-LIBREOFFICE.md` regenerated from `gverify.py --matrix`. The LibreOffice column reads higher than in the last committed copy of that table, so the capability table was stale, not just old.
-
-**Two things the fixer needs to know.** The capability table's own header still prints `MOVED: this table is stale` because the header names the most common engine stamp among the rows (7cef7b3b4a2da27c) while the tree holds cc26032089ec6e51; `--report` says all 244 results are current against the tree engine because their document.xml is the hash this build emits. That banner is a known tool defect, already in `BLOCKERS.md`, and no engine commit landed this run to fix it.
-
-A refused document is not a pass: the 7 page-count refusals are counted separately in both tables, not folded into the pass count.
-
-**Next**: `fix` - one class at a time, starting where the gap is widest, `18_displacement` at 211 documents.
+All 37 class rows in `benchmarks/DEFECT-CLASSES-GOOGLE.md` are OPEN, so no round can close. Next stage is fix: one class at a time, starting where the gap is widest.

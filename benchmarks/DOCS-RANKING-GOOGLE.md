@@ -7,8 +7,8 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
     documents in the store   244
     clean, every check       13
     failing at least one     213
-    not scored (page count)  7
-    on another engine        11   <- their verdict is not this engine's
+    not scored (page count)  6
+    on another engine        12   <- their verdict is not this engine's
     engine                   7cef7b3b4a2da27c
 
 ## Distance to clean
@@ -273,7 +273,6 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | document |
 |---|
 | `041122-Account_Opening_Form` |
-| `330_cad_drawing_sheet` |
 | `Account_Opening_Form_Fillable_filled` |
 | `eq-matrix-05` |
 | `itr-computation-with-slab-table` |
@@ -285,6 +284,7 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | document | engine |
 |---|---|
 | `300_prescription_rx` | `8fbaffd71597ab7a` |
+| `330_cad_drawing_sheet` | `f1677753fed3c331` |
 | `bank-statement-horizontal-rules-only` | `cc26032089ec6e51` |
 | `hand-note-mixed-03` | `19282927258e6ed6` |
 | `hand-note-plain-02` | `19282927258e6ed6` |
