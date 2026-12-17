@@ -27591,3 +27591,4 @@
 {"t": 1797545219.7825952, "ist": "03:36:59", "ev": "beat", "d": "score-slice: scoring, 90 s in"}
 {"t": 1797545364.9851303, "ist": "03:39:24", "ev": "beat", "d": "score-slice: slice 1 starting, 5 to go"}
 {"t": 1797545380.7959812, "ist": "03:39:40", "ev": "beat", "d": "p2w.py: scoring 340_bill_of_lading (2 in this pass)"}
+{"t": 1797545390.059267, "ist": "03:39:50", "ev": "beat", "d": "p2w.py: scoring admission-form-labels-left-b (4 in this pass)"}
