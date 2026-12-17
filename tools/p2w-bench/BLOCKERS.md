@@ -6415,3 +6415,60 @@ check with no counter-evidence required. It should refuse while `_beacon_remote(
 unless the caller passes the beacon's own age and a reason, so a forced release cannot be made on a
 slot that is beating. Not changed in this run: `round.py` is the gate every run's liveness rests on
 and it must be changed with a test, not at the end of a slot.
+
+## 2026-12-17 21:06 IST (15:36Z) - watchdog: nothing stopped, the score row is flat for a week, and one Google refusal cleared today
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints `nothing is stopped`. measure-google
+`unreadable` 1 of 244 at 2.0 h, matrix `done` 244 of 244 at 1.9 h, classify `waiting` at 1.6 h, fix
+`moving` with 2 attempt(s) in 3 h at 0.2 h, txt `moving` 233 clean and 11 failing at 1.5 h. The
+`unreadable` row is this pod, not the pipeline - 243 of 244 verdicts carry a hash whose .docx is not
+built here, `corpus-convert.py --ensure` answers `no corpus PDFs found`, and that is the 18:12
+instrument finding of 16 Dec, unchanged.
+
+**The trend row, and what it does not say.** `progress.py` found today's row already written and
+disagreeing with the live tables (google stored 237 vs live 238), so `progress.py --amend` rewrote
+TODAY's row and named what it used to say; no past row was touched. Against 16 Dec: Google measured
+237 -> 238, Google clean 13 -> 13, .docx open 157 -> 157, .txt failing 11 -> 11. So .docx open is
+unchanged across every row since 11 Dec and .txt failing across every row since 06 Dec, and the
+fixer's count beside that row is **2 attempt(s) in 3 h**.
+
+**STEP 5 - decided, and the class is NOT parked.** The 00:02 entry's parking test was: the next
+completed pass that clears no Google refusal, and whose arms are refuted for reach rather than for
+tuning, is the proof - park then. That test was not met in this window. Commit bdb3ed145 at 13:36Z
+kept attempt 128, the page-ink-room arm, and the Google refusal count fell by one; the relay's later
+pinned-growth nudge at 15:22Z reverted with the page count still short. A pass that clears a refusal
+is the opposite of a class proved unwinnable, and 144 classes stand open beside 157 open .docx, so
+`classpick.py --exhaust` was not run and the phase keeps its remaining documents.
+
+**What the flat row does show is an instrument gap, recorded and not fixed here.** .docx open counts
+the LibreOffice proxy over 243 documents; the movement today was in Google's refusal count, which the
+trend row does not carry. The row can therefore read flat on a day the score moved, and a watchdog
+reading only the row would have called a live day dead. Fixing it means changing `progress.py`, which
+this prompt forbids the watchdog to do, so it is named here for whoever owns that tool: the row needs
+the Google refusal count beside `google measured`, or the flat row will keep hiding the only number
+that moved.
+
+**What would overturn the STEP 5 decision:** a completed pass that clears no Google refusal and whose
+arms are refuted for reach - park then, with that reason in the exhaust string; or .docx open moving
+off 157 without any refusal clearing, which would say the two numbers track different things.
+
+**Slot: live, nothing touched.** `status.py` reads verdict WORKING, why "beacon 4 min ago", claim and
+beacon both inside the window, one attempt in this run, 1.3 attempts per hour. `ROUND.json` carries
+`fixer_started` from the 15:32Z claim and an empty `fixer.agents`, and `round.py --phase` reads `fix`
+on round 1 of 3. `round.py --release-fixer --force` was NOT run: a live beacon is evidence of a live
+process, which is the rule the 18:50-19:10 correction above left, and a forced release on a beating
+slot is exactly what cost two runs one tree. `round.py --reopen` was NOT run: `--phase` prints `fix`,
+not a finished phase with documents still failing.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation; it is absent
+from the tool list. So a paused, stale or zombie cron cannot be moved by automation from this run, no
+cron state was read, nothing was recreated, no cron id changed, the table in HEALTH-BRIEF.md is
+untouched, and no cron was left paused. The calls it would have made, in the brief's order:
+cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons, with the ids read
+from HEALTH-BRIEF's table and never from memory, because the id changed twice; then
+cron(action="pause", cron_id=<id>) followed by cron(action="resume", cron_id=<id>) once per stalled
+stage for a stale next_fire_at; and cron(action="delete", cron_id=<id>) followed by
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zombie run whose newest
+run is running with ended_at null and a free slot. Consequence: whether the :50 fixer and the :10 relay
+are enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim and
+beacon in the repository, which is repository evidence, not platform evidence.

@@ -1,44 +1,78 @@
 # P2W Watchdog - Run Report
 
-**17 Dec 2026 · 18:10 IST**
+**17 Dec 2026 · 21:08 IST**
 
-Nothing is stopped: health.py --stalled exits 0. The score row has not moved for a third day, and the reason is one class. I decided that class on the evidence and recorded it in BLOCKERS.md.
+> **measure-google cannot be read on this pod** - the corpus is not built here, so the store cannot be compared to the engine in the tree. That is not a stop.
 
 ## Stages
 
+
 | stage | state | progress | age |
 |:--|:--|--:|--:|
-| measure-google | unreadable | 8 of 244 | 1.5 h |
-| matrix | done | 244 of 244 (41 on the engine in the tree) | 8.3 h |
-| classify | waiting |  | 0.7 h |
-| fix | moving | 10 attempt(s) in 3 h | 0.7 h |
-| txt | moving | 233 clean, 11 failing | 6.7 h |
+| measure-google | unreadable | 1 of 244 | 2.0 h |
+| matrix | done | 244 of 244 (41 on the engine in the tree) | 1.9 h |
+| classify | waiting |  | 1.6 h |
+| fix | moving | 2 attempt(s) in 3 h | 0.3 h |
+| txt | moving | 233 clean, 11 failing | 1.6 h |
 
 ## Trend
 
 | | 2026-12-16 | 2026-12-17 | |
 |:--|--:|--:|:--|
 | Google clean | 13 | **13** | no change |
-| Google measured | 237 | **237** | no change |
+| Google measured | 237 | **238** | +1 |
 | .docx open | 157 | **157** | no change |
 | .txt failing | 11 | **11** | no change |
 
-Today's row already existed, so nothing was appended. With 10 attempt(s) in 3 h beside a row that did not move, the fixer is spending attempts and converting none into a document that passes a check. .docx open has read 157 on three consecutive rows, and .txt failing has read 11 since 11 Dec.
+## What this pass did
 
-## The decision
+* Read health.py, health.py --stalled, stage.py, progress.py and round.py --phase.
+* **measure-google** cannot be read on this pod - the corpus is not built here, so its store cannot be compared to the engine in the tree. Build it with corpus-convert.py --ensure, or read it on a pod that has one.
 
-STAGE A is page count: Google refuses on page count and LibreOffice refuses none, so by the ownership order page count is the only row that may be taken and nothing else can move until it clears. Two attempts were measured today and both were reverted on their own numbers - an even body-gap shave that bought a page and paid for it in ink, and a charge of each anchored text box's extent into the page estimate, which cleared no Google refusal and made documents worse in LibreOffice.
 
-The cause the fixer measured is a construct difference, not a number: Google flows an anchored text box as a line of text instead of overlaying it at the offset it was given, while LibreOffice honours the offset. A dose of any size changes the number and not the construct, which is why both attempts moved nothing. So the approach that is wrong is dosing a number per element, and the replacement is the page-level scope the fixer's own finding specifies: select a page by the summed extent of the boxes it carries rather than by a constant, and measure the LibreOffice half on the full corpus before the Google half is believed.
+## What moved, and what did not
 
-The class is not parked, because nothing yet shows it is unwinnable with what the engine can emit. What would overturn this: one attempt under that scope that clears a Google page-count refusal without losing a LibreOffice document; or a measurement showing those pages' boxes cannot be summed from what the reader emits, which would make the class unwinnable and hand it to classpick.py --exhaust with that measurement as the reason.
+.docx open sits at 157 and .txt failing at 11, both unchanged from the previous row, and the fixer's
+count beside that row is 2 attempt(s) in 3 h. Google measured went 237 to 238; Google clean stayed
+13. So the score row is flat for a week while the pipeline underneath it is running.
 
-## The instrument
+## The flat row, decided on the evidence
 
-gverify.py --report now reads Google 8 of 8 current and LibreOffice 41 of 244 current against the engine in the tree. Earlier passes read none current against it, and 41 is up from what those passes recorded, so the measurement is catching up and is not the thing that is stuck. The rest of the store carries a document that is not on this pod - a corpus that is not built here, not a stopped stage.
+The 00:02 entry set the parking test: the next completed pass that clears no Google refusal, with its
+arms refuted for reach rather than for tuning, is the proof, and the class is parked then. That test
+was not met in this window. Commit bdb3ed145 at 13:36Z kept the page-ink-room arm, and the Google
+refusal count fell by one. A pass that clears a refusal is the opposite of a class proved unwinnable,
+and the class table still stands open beside 157 open .docx, so nothing was parked and
+classpick.py --exhaust was not run.
 
-## The slot and the crons
+What the flat row does show is an instrument gap, recorded and not fixed here. .docx open counts the
+LibreOffice proxy over the corpus, while the movement today was in Google's refusal count, which the
+trend row does not carry. The row can read flat on a day the score moved. progress.py is the tool
+that would have to change, and the watchdog may not edit it, so it is named in BLOCKERS.md for
+whoever owns it.
 
-The fixer claimed the slot before this pass read it and had not beaten yet. That is inside the grace round.py allows a run after its claim, so the slot was not released and neither fixer cron was deleted or recreated. round.py --reopen was not run: --phase prints fix, not a finished phase.
+What would overturn this: a completed pass that clears no Google refusal and whose arms are refuted
+for reach, or .docx open moving off 157 with no refusal clearing.
 
-This watchdog has no cron tool - it is absent from its tool list - so no cron was listed, paused, resumed, deleted or recreated, and whether the fixer pair is enabled and firing is unverified by this pass. The exact calls it would have made, with the ids from the brief's table, are recorded in BLOCKERS.md.
+## Slot
+
+status.py reads WORKING, the beacon and the claim both a few minutes old, one attempt in this run.
+round.py reads phase fix on round 1 of 3. --release-fixer --force was not run: a live beacon is
+evidence of a live process, which is the rule the 18:50 correction in BLOCKERS.md left. --reopen was
+not run either: the phase is fix, not a finished phase with documents still failing.
+
+## No cron tool
+
+This watchdog has no cron operation, so a paused or zombie cron cannot be moved by automation. No
+cron was created, deleted, paused or recreated, no id changed, and the table in HEALTH-BRIEF.md is
+untouched. The calls it would have made, in the brief's order: cron(action="list"); then
+cron(action="runs", cron_id=<id>) for both fixer crons, ids read from HEALTH-BRIEF's table and never
+from memory; then cron(action="pause", cron_id=<id>) followed by cron(action="resume", cron_id=<id>)
+once per stalled stage for a stale next_fire_at; and cron(action="delete", cron_id=<id>) followed by
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zombie run. Whether the
+fixer cron and the relay cron are firing is unverified by this pass: the claim and the beacon are
+repository evidence, not platform evidence.
+
+## Committed
+
+The amended 17 Dec trend row, the BLOCKERS.md entry above, and this report.
