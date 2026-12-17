@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 128,
+  "attempts": 129,
   "first_seen": null,
   "history": [
    {
@@ -237,10 +237,27 @@
     "outcome": "kept",
     "reason": "ATTEMPT 128 (17DEC fixer), LANDED bdb3ed145: THE PAID RESIDUE, SCOPED BY THE PAGE'S OWN INK ROOM. A rewritten page that owes table growth above the FOOTER_SHAVE_MIN_TW floor with nothing paid (autoUnp",
     "total": 244
+   },
+   {
+    "at": "2026-12-17 20:50",
+    "attempt": 129,
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "8221e6778"
+    },
+    "arm": "the pinned-growth nudge: a page the rewrite did NOT rescue, whose overrun is unpaid table growth >= FOOTER_SHAVE_MIN_TW and a residue in (0,400] twips, pays that residue evenly from its own w:before gaps with shaveEvenly, in full or not at all (!autoRewrote scope)",
+    "docs_reached": 1,
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "MEASURED BOTH LEGS. eq-matrix-05 is 75 twips over its own sheet by the engine's ledger (written 8447 + extra 4560 + pinned 3904 vs 16836) and every arm above it is blind (CELLGAP paid 0, AUTOPAGE ABANDONED 'the rewrite paid nothing', even-shave reads -3829 slack, paid-residue needs a rewrite). The arm paid the residue in full (75 requested, 92 paid) and LibreOffice IMPROVED 23.87 -> 21.48, but Google still renders 2 pages (Drive, release p2w-pinnudge-17dec, suffix r17p, docx_content_sha256 34a2732f...). DOSE PROBE with -Dp2w.pinnedNudgeDose: 400 tw -> LO 28.78, 1200 tw -> LO 45.70 and Google STILL 2 pages (release p2w-nudge1200, suffix r17q). A 60 pt shave does not clear it, and shaveEvenly cannot pay 2400 at all. The page is more than 60 pt over what the model says and the ink cannot pay for it. Blast radius 1 of 244.",
+    "finding": "FINDINGS/17DEC-THE-75-TWIP-RESIDUE-IS-NOT-THE-SPILL-TWO-DOSES-AND-BOTH-STILL-2-PAGES-17DEC-relay.md"
    }
   ],
-  "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
-  "last_attempt": "2026-12-17T07:08Z",
+  "last": "2026-12-17 20:50",
+  "last_attempt": 129,
   "last_engine": "bdb3ed145",
   "last_moved": 1,
   "last_moved_from": "google",

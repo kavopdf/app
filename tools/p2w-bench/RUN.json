@@ -1,22 +1,13 @@
 {
- "agents": [
-  "Spil-01",
-  "Prin-01"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 1,
- "ended": "17:26",
- "ended_ts": 1797508619.7265074,
- "kept": 1,
+ "agents": [],
+ "attempts": 1,
+ "class": "",
+ "docs_improved": 0,
+ "ended": null,
+ "ended_ts": null,
+ "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "16:16",
- "started_ts": 1797504419.3850508,
- "counted": [
-  [
-   "00_page_count",
-   1
-  ]
- ]
+ "started": "20:21",
+ "started_ts": 1797519071.6186512
 }
