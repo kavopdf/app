@@ -189,3 +189,29 @@ full-corpus measurement has to answer.
     one document: LibreOffice render    ~4-8 s
     whole-corpus rebuild for a diff     ~4 min
     a 244-document Google measurement   ~2-3 h   <- the bar for defaulting a construct change
+
+## 9. Independent replication of section 6 — reproduced exactly, with two corrections
+
+A second agent, on its own clone at `a95a4a49c`, built the engine, converted `eq-matrix-05` twice
+(control and `-Dp2w.lineRule=auto`), ran `merge-anchor-carriers.py` on both (32 carriers folded in
+each), rendered both through Google and both through `soffice`, and counted:
+
+    control      / Google Docs : 2
+    treatment    / Google Docs : 1
+    control      / LibreOffice : 1
+    treatment    / LibreOffice : 1
+    source PDF                 : 1
+
+The claim reproduces on all five numbers. Two things it corrected, both of which matter to the next
+run and are now part of the record:
+
+1. **The extra page is not blank.** Control/Google page 2 carries the 3x3 determinant expansion of
+   eq. (5), y 89.4 -> 205.5 pt, ~140 characters, and control page 1's text ends at 801.0 of 842.
+   `eq-matrix-05` is an OVERFLOW, not a carrier-billing case - so `merge-anchor-carriers` is not what
+   decides this document's count, even though the merge is required for the bytes to be the
+   pipeline's.
+2. **`lineRule=auto` wins by shrinking the whole flow, not by one line box.** Treatment's last text
+   bottom is 636.9 against the control's 801.0 - a 164 pt difference - and `ConvertAll`'s own
+   diagnostics move with it (`zeroGap` 6 -> 3, `zeroGapAnchored` 2 -> 1). That is a much larger
+   effect than "1.18 em instead of 1.15 em", and it is the number the next run should explain before
+   it defaults the flag: a 164 pt change on a page is big enough to move other documents' checks.

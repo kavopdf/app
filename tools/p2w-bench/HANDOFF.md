@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| Explpayer-selection signal: what separates the page Google breaks from the page it lays right-01 | Explore | payer-selection signal: what separates the page Google breaks from the page it lays right | FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md - the | 17:24 | 19:40 | running |  |
-| 00_pA-03 | 00_page_count | A | same-baseline fragment merge: the exact <w:p> open site, the guard, th | 18:55 | 18:35 | running |  |
 | 00_pB-01 | 00_page_count | B | the images-only last sheet on 041122/Fillable/Prakashan: the anchor ca | 18:55 | 18:35 | running |  |
 | pageA-01 | page | A | which construct clears a refusal with no pixel cost | 20:17 | 20:02 | landed | FINDINGS/16DEC-PAGE-COUNT-SHORTLIST-NO-PIXEL-COST-agent.md |
 | gateB-01 | gate | B | adversarial audit of this run's three findings | 20:17 | 20:05 | landed | FINDINGS/16DEC-THREE-FINDINGS-ADVERSARIAL-REVIEW.md |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 00_pB-03 | 00_page_count | B | Google-side share5 of the four remaining refused documents, via gpage. | 08:44 | 08:20 | running |  |
 | Spil-01 | Spill discriminator: pageInkBottomPt room (254 vs 2614) separates 330 from 406 |  |  | 17:26 |  | running |  |
 | Prin-01 | Printed-vs-emitted audit: AUTOPAGE auto= is pre-shave; 041122 pages 5-6 emitted 1674/1399 over |  |  | 17:26 |  | running |  |
+| pagegoogle-render-census-01 | page-count | google-render-census | Which documents does Google refuse, and where exactly does the render  | 00:44 | A per-document census with want/got and the extra page's own geometry | running |  |
+| lineindependent-replication-01 | lineRule | independent-replication | Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages  | 00:49 | Four page counts, or a refutation | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:23` attempt 110 on 00_page_count -> reverted (0/244 moved)
-- `08:25` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
 - `08:25` agent deployed: 00_page_count / explore - what does 041122 hold that a renderer bills three extra sheets for: per-page car
 - `08:25` agent landed: 00_pexplore-02 /  -> FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md
 - `08:25` agent landed: 00_pexplore-03 /  -> FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:26` attempt 127 on 00_page_count -> reverted (0/7 moved)
 - `19:07` attempt 128 on 00_page_count -> kept (1/244 moved)
 - `23:23` attempt 133 on 00_page_count -> reverted
+- `00:44` agent deployed: page-count / google-render-census - Which documents does Google refuse, and where exactly does the render break on e
+- `00:49` agent deployed: lineRule / independent-replication - Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages to 1 witho
 
 ## Where the rest of the state lives
 
