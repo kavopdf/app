@@ -6270,3 +6270,47 @@ would have made, in the brief's order: `cron(action="list")`, then
 schedule=..., prompt=...)` for a zombie run. Because of this, whether the :50 fixer and :10 relay are
 still enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim
 commit, which is repository evidence, not platform evidence.
+
+### 15:08 pass - nothing stopped, the score row flat again, the instrument still one engine behind
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google
+reads `unreadable` for the reason recorded below and repeated by the tool itself: this pod has no
+corpus (`corpus-convert.py --status` reads PDFs 0, .docx cached 0, state COLD, engine
+cc26032089ec6e51). classify reads `waiting`, which is not stopped. matrix reads `done` with 41 of 244
+LibreOffice results carrying the engine in the tree. fix reads `moving`, 7 attempt(s) in 3 h. txt reads
+`moving`, 233 clean and 11 failing.
+
+**The trend row did not move, and that is the signal.** progress.py appended nothing because today's
+row already existed: docx open 157 -> 157, txt failing 11 -> 11, Google measured 237 -> 237, Google
+clean 13 -> 13. With 7 attempt(s) in 3 h beside it, the fixer is spending attempts and not converting
+one into a passing document; the day's attempt records read reverted, 0 moved.
+
+**STEP 5 decision: unchanged, and not overturned.** `gverify.py --report` reads 244 record(s) with 0
+measured on the engine in the tree (cc26032089ec6e51), google 0 of 244 current, libreoffice 41 of 244
+current. That is an instrument one engine behind, not a class that is unwinnable and not an approach
+that is wrong - so no class is parked with `classpick.py --exhaust` (parking a class on a document set
+scored against a previous engine would be a verdict on the wrong evidence, and OWNERSHIP.md forbids
+parking one to move a figure) and no approach is replaced. The one number that moved since the earlier
+pass today is LibreOffice currency, 41 of 244 against the tree: the instrument is catching up, the
+score is not. **What would overturn it:** one gverify pass reporting more than 0 of 244 google current
+against the engine in the tree, or a measure-google row reading `done` or `moving` instead of
+`unreadable`.
+
+**The slot was not touched.** A fixer claimed at 14:56, thirteen minutes before this pass, after the
+14:24 run released at 14:41. A claim that young with the pair's relay behind it is not evidence of a
+dead run, so `round.py --release-fixer --force` was not run (OWNERSHIP.md forbids releasing a slot that
+is still beating) and neither fixer cron was deleted or recreated. `round.py --reopen` was not run
+either: `round.py --phase` prints `fix`, not a finished phase with documents still failing, so there is
+nothing to reopen.
+
+**No cron tool - a missing tool, not a decision, restated because it is still true.** This watchdog has
+no `cron` operation: it is absent from the tool list, and `tool_search` for cron list/create/delete/pause
+returns only unrelated platform and integration tools. A paused, stale or zombie cron therefore cannot
+be moved by automation from this run, and no cron state was read. The calls it would have made, in the
+brief's order: `cron(action="list")`, then `cron(action="runs", cron_id=...)` for both fixer crons using
+the ids in HEALTH-BRIEF's table (never from memory - the id changed twice), `cron(action="pause")` then
+`cron(action="resume")` once per stalled stage for a stale `next_fire_at`, and `cron(action="delete")`
+then `cron(action="create", name=..., schedule=..., prompt=...)` only for a zombie run, updating
+HEALTH-BRIEF's table and this prompt in the same commit. Consequence: whether the fixer and its relay
+are enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim
+commit, which is repository evidence, not platform evidence.
