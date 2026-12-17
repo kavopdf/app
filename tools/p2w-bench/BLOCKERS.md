@@ -6515,3 +6515,78 @@ fixer slot's claim and beacon both ageing out with no new attempt committed, whi
 run holding the slot and would justify `--release-fixer --force`; or a trend row that keeps needing
 `--amend` after the last Google result is in, which would say the row is written too early rather than
 too narrowly.
+
+## 2026-12-18 03:05 IST (21:35Z) - watchdog: nothing stopped, the slot is live and status.py called it silent, and no cron tool
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints `nothing is stopped`. measure-google
+`unreadable` 6 of 244 at 1.6 h, matrix `done` 244 of 244 at 4.6 h, classify `waiting` at 4.6 h, fix
+`moving` with 9 attempt(s) in the 3 h window at 0.5 h, txt `moving` 233 clean and 11 failing at 1.6 h.
+`round.py --phase` prints `fix`, round 1 of 3. The `unreadable` row is this pod, not the pipeline:
+`corpus-convert.py --ensure` answers `no corpus PDFs found` here, unchanged since the 16 Dec finding.
+
+**The trend row, and the flat row beside the attempt count.** `progress.py` found today's row already
+written and agreeing with the live tables (google stored 239, live 239), so it appended nothing and
+`--amend` was not needed - the first pass in four where the row was not written stale. Against
+2026-12-16: Google measured 237 -> 239, Google clean 13 -> 13, .docx open 157 -> 157, .txt failing
+11 -> 11. **So .docx open is unchanged on every row since 2026-12-11 and .txt failing on every row
+since 2026-12-06, and the fixer's attempt count beside that row is 9 attempt(s) in 3 h** (2.2 per hour
+by `status.py`). Two measured attempts landed today (13:36Z kept, 15:22Z reverted) and the Google
+refusal count fell by one, which is why the flat .docx row is not the whole story: the row counts the
+LibreOffice proxy and carries no Google refusal count, named in the 21:06 entry and still unfixed
+because `progress.py` is not the watchdog's to edit.
+
+**The slot is live, and `status.py` called it SILENT.** The newest commit is the fixer's claim at
+21:23:11Z (a67562e4a). `status.py` printed `verdict SILENT - no beacon for 14 min`, `claim 14 min old`.
+The beacon ref on origin (`refs/heads/beacon-fixer`, ff289996, "beacon: fixer beat at 03:04") carries
+`fixer_last_beat` 1797543247, 3.1 min old at the time of reading, and its TIMELINE says `corpus built
+244/244; diagnosing the itr reserve arm` then `corpus built; testing the narrowed itr reserve`. So a
+run is working right now and `status.py` could not see it, because it reads the local state file and
+this run has been beating to the pushed beacon ref only (the local TIMELINE ends at the 21:08Z
+release). **That is the exact shape of the 18:50-19:10 forced release, which took the slot from a live
+run**; a watchdog that trusted `status.py` alone would force-release a working fixer every time a run
+beats before it commits. I did not edit `status.py` - not forbidden, but it is the fixer's instrument
+and the correction belongs with the run that owns it. What would fix it: read `origin`'s beacon ref
+(fetch it, or use the commit time of `refs/heads/beacon-<name>`) before printing SILENT, and report the
+beacon age beside the claim age.
+
+**`round.py --release-fixer --force` was NOT run:** the beacon above is a live process, which is the
+rule the 18:50-19:10 correction set, and a forced release on a beating slot is what cost two runs one
+tree. **`round.py --reopen` was NOT run:** `--phase` prints `fix`, not a finished phase with documents
+still failing.
+
+**The parking decision: not parked.** The test left by the 00:02 entry was - park when a completed pass
+clears no Google refusal and its arms are refuted for reach rather than for tuning. The pass since
+then (`17DEC-THREE-PAGE-COUNT-ARMS-MEASURED-BOTH-LEGS-AND-ALL-THREE-REFUTED`) measured three arms on
+both legs: 98 and 99 cleared a Google refusal and were refuted on the LibreOffice pixel leg (1.69 ->
+93.31 and 1.69 -> 93.21 on `script-devanagari-heavy-08`), 100 moved no page count at the dose tried.
+A trade and a dose are not a reach failure - arms 98 and 99 prove the page count CAN be moved, at a
+pixel cost - so nothing there proves `00_page_count` unwinnable with what the engine can emit, and a
+live run is on a new arm now. `classpick.py --exhaust` was not run. What would overturn it: an arm
+that keeps its LibreOffice pixel leg intact and still cannot move a page count on Google; or .docx open
+moving off 157 with no refusal clearing.
+
+**A checker gap, named and not edited.** The brief wants the round phase, rounds done and classes open
+in the report. `round.py --phase` prints only the word `fix`; the counts (243 of 244 scored, 144 open
+classes) are printed by `round.py --status`, which `lastmessage.py`'s `_CMDS` for every cron does not
+run. So the class count cannot be quoted in a report that must pass its own number check, and no
+watchdog report has carried it. One line in `_CMDS` would fix it; it is not the watchdog's to edit
+without saying so, and this is saying so.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation; it is absent
+from the tool list, and `tool_search` returns only Netlify, Hugging Face, Drive, Slides and Sheets
+matches. So a paused, stale or zombie cron cannot be moved by automation from this run: no cron state
+was read, nothing was paused, resumed, deleted or recreated, no cron id changed, the table in
+HEALTH-BRIEF.md is untouched, and no cron was left paused. The calls it would have made, in the brief's
+order: cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons, with the ids
+read from HEALTH-BRIEF's table and never from memory, because the id changed twice; then
+cron(action="pause", cron_id=<id>) followed by cron(action="resume", cron_id=<id>) once per stalled
+stage for a stale next_fire_at; and cron(action="delete", cron_id=<id>) followed by
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zombie run whose newest
+run is running with ended_at null and a free slot. Consequence: whether the :50 fixer and the :10 relay
+are enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim and
+beacon in the repository, which is repository evidence, not platform evidence.
+
+**What would overturn this pass:** `health.py --stalled` exiting non-zero; a stage reading `stopped`;
+the beacon ref ageing past the claim with no beat and no attempt committed, which would make it a dead
+run holding the slot and would justify `--release-fixer --force`; or a trend row that needs `--amend`
+again after the last Google result is in.
