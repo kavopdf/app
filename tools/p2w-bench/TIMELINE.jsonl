@@ -27586,3 +27586,4 @@
 {"t": 1797545096.9739702, "ist": "03:34:56", "ev": "beat", "d": "score-slice: scoring, 209 s in"}
 {"t": 1797545121.7598605, "ist": "03:35:21", "ev": "beat", "d": "score-slice: slice 1 starting, 7 to go"}
 {"t": 1797545135.2848797, "ist": "03:35:35", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (2 in this pass)"}
+{"t": 1797545151.4196675, "ist": "03:35:51", "ev": "beat", "d": "p2w.py: scoring 324_loan_amortisation_schedu (4 in this pass)"}
