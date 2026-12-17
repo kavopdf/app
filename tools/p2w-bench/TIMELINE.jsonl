@@ -27133,3 +27133,4 @@
 {"t": 1797525579.6174853, "ist": "22:09:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797525579.6197906, "ist": "22:09:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797525579.6219263, "ist": "22:09:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797525408.8925033, "ist": "22:06:48", "ev": "beat", "d": "LANDED a0fb1c6ac: Google refusals 6->5; falsification pass"}
