@@ -26262,3 +26262,6 @@
 {"t": 1797495615.9765284, "ist": "13:50:15", "ev": "beat", "d": "classrow.py: refreshing the class file"}
 {"t": 1797495649.7656565, "ist": "13:50:49", "ev": "release", "d": "fixer released (dead claim, not this run's)"}
 {"t": 1797495649.7682216, "ist": "13:50:49", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 16 min"}
+{"t": 1797495727.1983018, "ist": "13:52:07", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: writing the report"}
+{"t": 1797495729.118716, "ist": "13:52:09", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797495766.7152133, "ist": "13:52:46", "ev": "beat", "d": "writing the report"}
