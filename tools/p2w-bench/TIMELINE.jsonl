@@ -26393,3 +26393,14 @@
 {"t": 1797501226.2387953, "ist": "15:23:46", "ev": "beat", "d": "relay: per-face line-box probe built, uploading to Google"}
 {"t": 1797501647.6372244, "ist": "15:30:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797501652.096575, "ist": "15:30:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797501653.515403, "ist": "15:30:53", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797501653.5348732, "ist": "15:30:53", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797501653.555479, "ist": "15:30:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501656.8235066, "ist": "15:30:56", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797501683.693334, "ist": "15:31:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501687.0430067, "ist": "15:31:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501690.3132355, "ist": "15:31:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501735.5651052, "ist": "15:32:15", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501738.8800676, "ist": "15:32:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501744.9179158, "ist": "15:32:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797501748.156537, "ist": "15:32:28", "ev": "beat", "d": "pending.py: reading the pending gate"}

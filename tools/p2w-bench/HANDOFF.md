@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `05:22` agent deployed: 00_page_count / A - why three multi-sheet documents render 12 sheets for 9 in Google and 9 in LibreO
 - `06:13` agent deployed: construct / A - design a per-page switch that writes anchored txbx boxes as flowed paragraphs - 
 - `06:13` agent deployed: review / B - attack that design - verified the code anchors by hand: spacingTw 706 skips txbx
 - `07:26` attempt 105 on 00_page_count -> reverted (2/7 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `14:33` attempt 122 on 00_page_count -> reverted
 - `14:33` attempt 123 on 00_page_count -> reverted
 - `14:33` attempt 124 on 00_page_count -> reverted
+- `15:30` attempt 125 on 00_page_count -> reverted (0/7 moved)
 
 ## Where the rest of the state lives
 
