@@ -27065,3 +27065,4 @@
 {"t": 1797524942.2485044, "ist": "21:59:02", "ev": "beat", "d": "p2w.py: scoring legal-pleading-us-02 (10 in this pass)"}
 {"t": 1797524954.9960604, "ist": "21:59:14", "ev": "beat", "d": "p2w.py: scoring one-page-rotated-180-degrees (12 in this pass)"}
 {"t": 1797525032.1756575, "ist": "22:00:32", "ev": "beat", "d": "p2w.py: scoring landscape-page-inside-portra (2 in this pass)"}
+{"t": 1797525046.293147, "ist": "22:00:46", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (4 in this pass)"}
