@@ -26826,3 +26826,20 @@
 {"t": 1797514644.8459618, "ist": "19:07:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797514644.866217, "ist": "19:07:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797514648.495852, "ist": "19:07:28", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797514732.368815, "ist": "19:08:52", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: landed 330 (Google 7->6); writing the report"}
+{"t": 1797514733.130789, "ist": "19:08:53", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797514736.8936622, "ist": "19:08:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797514740.4840965, "ist": "19:09:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797514873.1202068, "ist": "19:11:13", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: slice 1 starting, 8 to go"}
+{"t": 1797514888.797303, "ist": "19:11:28", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring hand-note-plain-02 (2 in this pass)"}
+{"t": 1797514891.0779428, "ist": "19:11:31", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring hand-note-stamp-04 (4 in this pass)"}
+{"t": 1797514893.6941104, "ist": "19:11:33", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring scan-form-shadow-06 (6 in this pass)"}
+{"t": 1797514896.1615849, "ist": "19:11:36", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring scan-tilted-08 (8 in this pass)"}
+{"t": 1797514917.743407, "ist": "19:11:57", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: scoring, 44 s in"}
+{"t": 1797514989.8746223, "ist": "19:13:09", "ev": "beat", "d": "heartbeat from a run that does not hold unclaimed: corpus-slice: 8 of 8 converted"}
+{"t": 1797515015.315757, "ist": "19:13:35", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: slice 1 starting, 8 to go"}
+{"t": 1797515030.9210951, "ist": "19:13:50", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring hand-note-plain-02 (2 in this pass)"}
+{"t": 1797515033.357809, "ist": "19:13:53", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring hand-note-stamp-04 (4 in this pass)"}
+{"t": 1797515036.06201, "ist": "19:13:56", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring scan-form-shadow-06 (6 in this pass)"}
+{"t": 1797515038.6000218, "ist": "19:13:58", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: p2w.py: scoring scan-tilted-08 (8 in this pass)"}
+{"t": 1797515059.6141338, "ist": "19:14:19", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: score-slice: scoring, 44 s in"}
