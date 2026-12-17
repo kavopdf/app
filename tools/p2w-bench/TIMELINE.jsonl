@@ -26349,3 +26349,4 @@
 {"t": 1797498745.9779127, "ist": "14:42:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797499623.4816108, "ist": "14:57:03", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
 {"t": 1797499643.7715595, "ist": "14:57:23", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
+{"t": 1797499654.40506, "ist": "14:57:34", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
