@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 13:35 |
-| ended | 13:54 |
-| how it ended | forced |
+| started | 14:24 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,10 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `03:53` agent deployed: page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list /  - 
-- `03:59` agent deployed: OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path /  - 
-- `05:11` attempt 101 on 00_page_count -> kept
-- `05:22` agent deployed: 00_page_count / A - why four one-sheet documents render as two pages in Google - built the engine, c
 - `05:22` agent deployed: 00_page_count / A - why three multi-sheet documents render 12 sheets for 9 in Google and 9 in LibreO
 - `06:13` agent deployed: construct / A - design a per-page switch that writes anchored txbx boxes as flowed paragraphs - 
 - `06:13` agent deployed: review / B - attack that design - verified the code anchors by hand: spacingTw 706 skips txbx
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `11:22` attempt 117 on 00_page_count -> reverted
 - `11:26` attempt 118 on 00_page_count -> reverted
 - `13:50` attempt 120 on 00_page_count -> reverted (0/7 moved)
+- `14:27` attempt 121 on 00_page_count -> lead
+- `14:33` attempt 122 on 00_page_count -> reverted
+- `14:33` attempt 123 on 00_page_count -> reverted
+- `14:33` attempt 124 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

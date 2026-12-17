@@ -1524,3 +1524,7 @@
 {"_list": "notes", "_entry": {"at": "13:57", "text": "agent deployed: page-count / B - does any model quantity separate the nine Google refusals from the rest"}}
 {"_list": "notes", "_entry": {"at": "14:29", "text": "attempt 24 on page-count:300_prescription_rx -> reverted"}}
 {"_list": "notes", "_entry": {"at": "14:29", "text": "attempt 25 on page-count:300_prescription_rx -> reverted"}}
+{"_list": "notes", "_entry": {"at": "15:14", "text": "attempt 80 on 00_page_count -> reverted (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "15:22", "text": "agent deployed: page-count / B - render the nine Google-refused documents through Drive and report what content l"}}
+{"_list": "notes", "_entry": {"at": "15:22", "text": "agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload"}}
+{"_list": "notes", "_entry": {"at": "16:19", "text": "attempt 7 on page-count:itr-computation-with-slab-table -> reverted"}}
