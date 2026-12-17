@@ -1,33 +1,33 @@
-# Google Docs vs LibreOffice - the 42 checks, 238 documents
+# Google Docs vs LibreOffice - the 42 checks, 239 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 68 of 238 pass every check offered
-    Google Docs : 13 of 238 pass every check offered
+    LibreOffice : 68 of 239 pass every check offered
+    Google Docs : 13 of 239 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : 7cef7b3b4a2da27c
-    tree now           : f1677753fed3c331  <- MOVED: this table is stale, re-run --matrix
-    Google on the tree engine      : 238 of 238 pairs
-    LibreOffice on the tree engine : 238 of 238 pairs
+    measured on        : the bytes this tree builds - both halves, 239 of 239 pairs
+    tree now           : 562b4558250de5d3
+    Google on the tree engine      : 239 of 239 pairs
+    LibreOffice on the tree engine : 239 of 239 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 134 | 212 | **Google** |
-| `04_chars_missing` | 6 | 56 | **Google** |
-| `23_line_pitch` | 14 | 60 | **Google** |
+| `18_displacement` | 135 | 213 | **Google** |
+| `04_chars_missing` | 6 | 57 | **Google** |
+| `23_line_pitch` | 14 | 61 | **Google** |
 | `45_char_accuracy` | 1 | 41 | **Google** |
-| `17_matched_runs` | 11 | 47 | **Google** |
+| `17_matched_runs` | 11 | 48 | **Google** |
 | `13_text_colours` | 9 | 41 | **Google** |
-| `59_shape_anchor` | 47 | 75 | **Google** |
+| `59_shape_anchor` | 47 | 76 | **Google** |
 | `60_text_column_right_edge` | 25 | 50 | **Google** |
 | `44_header_footer` | 9 | 27 | **Google** |
 | `25_invisible_text` | 4 | 13 | **Google** |
-| `47_margins` | 29 | 37 | **Google** |
-| `10_font_sizes` | 1 | 7 | **Google** |
+| `47_margins` | 30 | 38 | **Google** |
+| `10_font_sizes` | 2 | 8 | **Google** |
 | `43_within_10pt_x` | 17 | 22 | **Google** |
 | `05_chars_extra` | 14 | 16 | **Google** |
 | `38_list_markers` | 1 | 3 | **Google** |

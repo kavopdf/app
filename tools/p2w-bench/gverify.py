@@ -1010,14 +1010,31 @@ def matrix():
     # documents carried a0b1b9d305c45a43 - the tree - while 190 refusals carried 8f71d2d3e9039904 and
     # two older stamps, so the most common stamp over `names` was a refusal's and the header printed
     # "MOVED: this table is stale" above a table whose every row was on the tree engine.
-    _carried = Counter((json.load(open(os.path.join(RES, n + ".json"), encoding="utf-8")).get("engine") or "")
-                       for n in rows)
-    _carried.pop("", None)
-    _on = _carried.most_common(1)[0][0] if _carried else "unknown"
-    print("    measured on        : %s" % _on)
-    print("    tree now           : %s%s"
-          % (now or "unknown",
-             "" if _same_engine(_on, now) else "  <- MOVED: this table is stale, re-run --matrix"))
+    #
+    # THE BANNER ANSWERS THE QUESTION THE TWO COUNTS BELOW IT ANSWER - BYTES, NOT THE ENGINE STRING.
+    # `_record_current` accepts a record whose `word/document.xml` is the hash this build emits, so a
+    # verdict measured on an earlier engine over identical bytes is current and `g_on`/`l_on` say so.
+    # This line alone still read the modal `engine` string: on 17 Dec it printed "measured on
+    # 7cef7b3b4a2da27c ... <- MOVED: this table is stale" directly above "239 of 239 pairs" on both
+    # halves, over a store whose every record carried the tree's docxml hash. A reader cannot tell a
+    # stale table from a fresh one when the banner contradicts the counts under it. When every row of
+    # both halves passes the bytes test there is nothing stale to name, so the line names the bytes
+    # and the engine stamp stops being printed as a currency verdict. When any row is not the tree's
+    # document the old line stands, because then the stamp is the only thing that says which engine
+    # wrote the inherited half.
+    if g_on == both and l_on == both:
+        print("    measured on        : the bytes this tree builds - both halves, %d of %d pairs"
+              % (both, both))
+        print("    tree now           : %s" % (now or "unknown"))
+    else:
+        _carried = Counter((json.load(open(os.path.join(RES, n + ".json"), encoding="utf-8")).get("engine") or "")
+                           for n in rows)
+        _carried.pop("", None)
+        _on = _carried.most_common(1)[0][0] if _carried else "unknown"
+        print("    measured on        : %s" % _on)
+        print("    tree now           : %s%s"
+              % (now or "unknown",
+                 "" if _same_engine(_on, now) else "  <- MOVED: this table is stale, re-run --matrix"))
     print("    Google on the tree engine      : %d of %d pairs" % (g_on, both))
     print("    LibreOffice on the tree engine : %d of %d pairs" % (l_on, both))
     print()

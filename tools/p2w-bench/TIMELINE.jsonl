@@ -27147,3 +27147,4 @@
 {"t": 1797526151.0203943, "ist": "22:19:11", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797526191.9896364, "ist": "22:19:51", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797526197.7978687, "ist": "22:19:57", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797526744.3398595, "ist": "22:29:04", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: classify stage: LibreOffice stale backlog then matrix"}

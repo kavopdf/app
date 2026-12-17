@@ -1285,3 +1285,37 @@ fell back to the stamp alone. In the same minute this generator printed "LibreOf
 measured on the same engine" while `gverify.py --matrix` read 68 of 237 passing over 237 of 237 pairs.
 `_is_current` now takes the file stem and the LO loop passes it; the generator and `--matrix` agree. No
 engine code was touched.
+
+---
+
+# 2026-12-17 22:40 IST - gverify, classify stage: the LibreOffice half was a build behind, and the banner fixed
+
+**1. The LibreOffice column was describing a .docx an older engine wrote.** `--matrix` printed
+`LibreOffice on the tree engine : 199 of 239 pairs` while every Google row was current. `--lo-stale`
+re-measured the documents whose LibreOffice json was not the tree's build - 40 of 40 planned, 40
+measured, 0 failed, 0 still stale - and the table now reads `both halves, 239 of 239 pairs` measured on
+the bytes this tree builds, `libreoffice 244 of 244` against the engine in the tree. No engine code was
+touched.
+
+**2. The matrix banner named a currency verdict the counts under it contradicted - now fixed on bytes.**
+The defect recorded at 02:33 IST today, twice before that, is closed rather than recorded again.
+`--matrix` printed `measured on : 7cef7b3b4a2da27c` and `tree now : 562b4558250de5d3 <- MOVED: this table
+is stale, re-run --matrix` directly above `Google on the tree engine : 239 of 239 pairs` and
+`LibreOffice on the tree engine : 239 of 239 pairs`. Both counts come from `_record_current`, which
+accepts a record whose `word/document.xml` is the hash this build emits; the banner was the only line
+still reading the raw `engine` string, and `--report` says the same thing in one sentence: `google 1 of
+244, libreoffice 41 of 244` carry the stamp itself, the rest are current because their
+`word/document.xml` is the hash this build emits.
+
+The change is narrow: when every row of both halves passes the bytes test, the banner names the bytes
+and stops printing the stamp as a currency verdict; when any row is not the tree's document the old
+engine-string line stands, because then the stamp is the only thing that says which engine wrote the
+inherited half. The table is committed as the tool prints it, unedited. What would overturn this: a
+`--matrix` pass in which a row's docx bytes differ from the tree's build and the banner still reads
+"the bytes this tree builds".
+
+**3. The class table and the document ranking were regenerated, not hand-written.** `classify_google.py`
+rewrote `DEFECT-CLASSES-GOOGLE.md` (37 rows, all OPEN) and `DOCS-RANKING-GOOGLE.md` (213 failing, 13
+clean, 5 refused) from the same store the capability table reads, so `stage.py` no longer reports the
+table as older than the results. `00_page_count` is 5 open, down from 6: the fixer's trailing-gap arm
+cleared one Google refusal at 16:36 UTC.
