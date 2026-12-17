@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797521536.1199257
   },
-  "fixer_doing": "p2w.py: scoring 601_fillable_admission_form (4 in this pass)",
-  "fixer_doing_since": 1797524080.3200686,
+  "fixer_doing": "p2w.py: scoring 61_two_col_abstract_spanning (6 in this pass)",
+  "fixer_doing_since": 1797524092.0054505,
   "fixer_engine_at_claim": "bdb3ed145",
-  "fixer_last_beat": 1797524080.3200688,
+  "fixer_last_beat": 1797524092.005451,
   "fixer_started": 1797521536.1199257,
   "history": [
     {
