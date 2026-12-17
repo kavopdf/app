@@ -26996,3 +26996,4 @@
 {"t": 1797523908.2394457, "ist": "21:41:48", "ev": "beat", "d": "scoring the docx leg for the stamp (100/243), patch already proven on Google 2->1"}
 {"t": 1797523918.4671102, "ist": "21:41:58", "ev": "beat", "d": "score-slice: slice 1 starting, 143 to go"}
 {"t": 1797523931.5556138, "ist": "21:42:11", "ev": "beat", "d": "p2w.py: scoring 405_sheet_music_lyrics (2 in this pass)"}
+{"t": 1797523942.77287, "ist": "21:42:22", "ev": "beat", "d": "p2w.py: scoring 407_id_card_front_back (4 in this pass)"}
