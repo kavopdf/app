@@ -15,7 +15,7 @@ that cannot work.
 | rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 19 | 174.8% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 126 | 2905.9% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 126 | 2905.2% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 

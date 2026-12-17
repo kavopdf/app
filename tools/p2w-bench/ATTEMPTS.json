@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 129,
+  "attempts": 130,
   "first_seen": null,
   "history": [
    {
@@ -254,6 +254,24 @@
     "outcome": "reverted",
     "reason": "MEASURED BOTH LEGS. eq-matrix-05 is 75 twips over its own sheet by the engine's ledger (written 8447 + extra 4560 + pinned 3904 vs 16836) and every arm above it is blind (CELLGAP paid 0, AUTOPAGE ABANDONED 'the rewrite paid nothing', even-shave reads -3829 slack, paid-residue needs a rewrite). The arm paid the residue in full (75 requested, 92 paid) and LibreOffice IMPROVED 23.87 -> 21.48, but Google still renders 2 pages (Drive, release p2w-pinnudge-17dec, suffix r17p, docx_content_sha256 34a2732f...). DOSE PROBE with -Dp2w.pinnedNudgeDose: 400 tw -> LO 28.78, 1200 tw -> LO 45.70 and Google STILL 2 pages (release p2w-nudge1200, suffix r17q). A 60 pt shave does not clear it, and shaveEvenly cannot pay 2400 at all. The page is more than 60 pt over what the model says and the ink cannot pay for it. Blast radius 1 of 244.",
     "finding": "FINDINGS/17DEC-THE-75-TWIP-RESIDUE-IS-NOT-THE-SPILL-TWO-DOSES-AND-BOTH-STILL-2-PAGES-17DEC-relay.md"
+   },
+   {
+    "at": "17 Dec 21:05",
+    "attempt": 130,
+    "arm": "the trailing-gap payment: when shaveLastBodyGap returns 0 (its subject is the raw size-2 w:before, which on a page ending in a paragraph after a table is a CELL gap it then refuses), the page's own trailing top-level gap pays the whole dose from GOOGLE_UNDERCOUNT_TW - judgedSlackTw, in full or not at all, capped at TRAILING_PAY_MAX_TW = 400",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "HEAD f1677753fed3c331"
+    },
+    "docs_reached": 1,
+    "completed": 1,
+    "moved": 1,
+    "total": 244,
+    "outcome": "kept",
+    "reason": "LANDED. MEASURED BOTH LEGS. script-devanagari-heavy-08 was 2 sheets in Google with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842) and no arm could fire: BODYGAP computed the correct dose (slack 1328, want 203) and shaveLastBodyGap returned 0 because its subject, index size-2 of 33 w:before, is the last CELL gap (260 tw, tableDepth 1) while the page's own trailing gap sits at index size-1 (358 tw, tableDepth 0) and 203 < 358. Drive render of the arm: 1 page, last ink 838.42 of 842. UNCAPPED blast radius was 4 of 244 and it BROKE checkbox-blank-05 (LO 42/42 -> 40/42, new 18_displacement and 26_text_overlap) while buying nothing on the other two; the three unhelped documents need 561, 837 and 1358 tw, the helped one needs 203, so TRAILING_PAY_MAX_TW=400 separates them by measurement. CAPPED blast radius: 1 of 244. Google: refused -> scored 40/47. LO cost, stated: 45/47 -> 44/47, 18_displacement newly fails with 3 runs at 9.4 pt (2.98 pt over tolerance) - the trailing sentence moves up 10.15 pt. That cost is forced: the minimum shave that fits the sheet is 6.65 pt, so no dose clears this Google refusal inside the 6.42 pt displacement tolerance. Google is primary; a refusal is the page the user opens being the wrong number of pages.",
+    "finding": "FINDINGS/17DEC-THE-TRAILING-GAP-PAYS-AND-ITS-SUBJECT-WAS-A-CELL-GAP-17DEC-fixer.md"
    }
   ],
   "last": "2026-12-17 20:50",

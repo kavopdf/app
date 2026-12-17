@@ -1414,6 +1414,43 @@ public final class DocxWriter {
     }
 
     /**
+     * Give up {@code wantTw} of the page's own TRAILING gap - the {@code w:before} on the last
+     * body paragraph - and refuse anything less than the whole of it.
+     *
+     * <p>WHY THIS IS NOT {@link #shaveLastBodyGap}. That function addresses its subject by raw
+     * attribute index ({@code size - 2}), and the index says nothing about whether the attribute
+     * is a body gap or a CELL gap. Measured 17 Dec on {@code script-devanagari-heavy-08}: the page
+     * ends with a trailing sentence after a 7-row table, so of its 33 {@code w:before} the last
+     * (358 tw) is the sentence's own gap at depth 0 and the one before it (260 tw) is the last
+     * cell gap at depth 1. {@code shaveLastBodyGap} therefore took a CELL gap, refused it on
+     * {@code tableDepthAt > 0}, and returned 0 - while the arm's dose (203 tw, from
+     * {@code GOOGLE_UNDERCOUNT_TW - judgedSlackTw}) and the gap that can pay it were both already
+     * correct and 203 &lt; 358. The page went to Google exactly as written and came back as two
+     * sheets with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842).
+     *
+     * <p>Measured through Drive on that document, one render per dose: the gap at 205 tw gives one
+     * page with the last ink at 840.9 pt of 841.9, and at 241 tw it is still two pages. So the
+     * payment this function makes - 358 - 203 = 155 tw, ink landing ~7 pt higher than the 205-tw
+     * render - is inside the window the render itself measured.
+     *
+     * <p>REFUSES A PARTIAL PAYMENT, like every other arm in this family: a gap that cannot hold
+     * the whole of {@code wantTw} returns 0 and the page is left exactly as it was written.
+     *
+     * @return the twips actually given up, or 0 if the trailing gap could not pay in full.
+     */
+    private static int shaveLastGapFull(StringBuilder pg, int wantTw) {
+        if (wantTw <= 0) return 0;
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("w:before=\"(\\d+)\"").matcher(pg);
+        int at = -1, val = 0;
+        while (m.find()) { at = m.start(1); val = Integer.parseInt(m.group(1)); }
+        if (at < 0 || val < wantTw) return 0;
+        if (tableDepthAt(pg, at) > 0) return 0;
+        pg.replace(at, at + Integer.toString(val).length(), Integer.toString(val - wantTw));
+        return wantTw;
+    }
+
+    /**
      * Pay a table page's Google growth out of ITS OWN cell gaps, proportionally, or not at all.
      *
      * <p>WHY NOT {@link #shaveGapThatCanPay}. That function refuses every gap with
@@ -1651,6 +1688,23 @@ public final class DocxWriter {
      * between them, and it is a measured boundary, not a round number chosen for comfort.
      */
     private static final int FOOTER_SHAVE_MIN_TW = 1500;
+    /**
+     * The largest trailing-gap payment this engine will make to close a page, in twips (20 pt).
+     *
+     * <p>Measured 17 Dec over the whole corpus: uncapped, the trailing-gap payment fires on four
+     * documents - {@code script-devanagari-heavy-08} (203 tw, Google 2 sheets -> 1, the refusal it
+     * was written for), {@code checkbox-blank-05} (561), {@code gst-invoice-multipage-item-table}
+     * (837) and {@code form16-part-b} (1358). It clears the one refusal and it BREAKS
+     * {@code checkbox-blank-05}, which passed all 42 LibreOffice checks before and fails
+     * {@code 18_displacement} and {@code 26_text_overlap} after. The three it does not help are
+     * also the three whose dose is above 20 pt, so the cap is the quantity that separates the
+     * document the arm was measured on from the three it was not.
+     *
+     * <p>It is also the honest reading of the defect. What this arm corrects is the Google line-box
+     * undercharge on a substituted face - measured at 4.1 pt a line on NotoSerifDevanagari - so a
+     * page needing more than 20 pt of it is not that undercharge and is not this arm's to move.
+     */
+    private static final int TRAILING_PAY_MAX_TW = 400;
 
     /**
      * The largest overrun, in twips, that a foot band's own gap is allowed to pay by moving.
@@ -2901,10 +2955,25 @@ public final class DocxWriter {
                 int wantTw = GOOGLE_UNDERCOUNT_TW - judgedSlackTw;
                 if (judgedSlackTw >= 0 && wantTw > 0) {
                     int gaveTw = shaveLastBodyGap(pg, wantTw);
+                    String arm = "BODYGAP";
+                    if (gaveTw == 0) {
+                        // THE SECOND-TO-LAST ATTRIBUTE IS NOT NECESSARILY A BODY GAP. On a page
+                        // that ends with a paragraph after a table it is a CELL gap, and the arm
+                        // then refuses the only gap it looked at while the page's own trailing
+                        // gap sits one attribute further on and can pay in full. Measured 17 Dec
+                        // on script-devanagari-heavy-08 - see shaveLastGapFull().
+                        if ("0".equals(System.getProperty("p2w.trailingPay", "1"))
+                                || wantTw > TRAILING_PAY_MAX_TW) {
+                            gaveTw = 0;
+                        } else {
+                            gaveTw = shaveLastGapFull(pg, wantTw);
+                            arm = "TRAILGAP";
+                        }
+                    }
                     if (gaveTw > 0) {
                         writtenTw -= gaveTw;
                         if (System.getProperty("p2w.debugFlow") != null) {
-                            System.err.println("BODYGAP slack=" + judgedSlackTw + " want=" + wantTw
+                            System.err.println(arm + " slack=" + judgedSlackTw + " want=" + wantTw
                                     + " gave=" + gaveTw);
                         }
                     }

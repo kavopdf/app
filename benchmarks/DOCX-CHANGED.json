@@ -1,11 +1,9 @@
 {
- "changed": 3,
+ "changed": 1,
  "of": 244,
  "todo": [
-  "300_prescription_rx",
-  "330_cad_drawing_sheet",
-  "price-list-right-aligned-amounts"
+  "script-devanagari-heavy-08"
  ],
- "engine": "b7c0aa5cdc44e916",
- "at": "2026-12-16T19:26:16"
+ "engine": "562b4558250de5d3",
+ "at": "2026-12-17T15:53:20"
 }
