@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 08:15 → running IST · 28 min**
+**17 Dec 2026 · slot 08:15 → running IST · 29 min**
 
 
 ## Clean count
@@ -50,6 +50,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved, 17 Dec fixer
@@ -146,19 +148,19 @@
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `00_pA-07` | why the shave on 330_cad_drawing_sheet stops 267 tw  | 08:43 | - | - |
-| `00_pB-03` | Google-side share5 of the four remaining refused doc | 08:43 | - | - |
+| `00_pA-07` | why the shave on 330_cad_drawing_sheet stops 267 tw  | 08:44 | - | - |
+| `00_pB-03` | Google-side share5 of the four remaining refused doc | 08:44 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:15 → running · 28 min |
+| Slot window | 08:15 → running · 29 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
+| Tool beats | 21 |
 | Longest silence | **19.5 min** — from 08:23:35, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **19 min of 20 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **19 min of 21 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -167,7 +169,7 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **18 min** | `#####################` |
+| fix - diagnose and change the engine | **18 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 

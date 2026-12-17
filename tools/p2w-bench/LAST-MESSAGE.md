@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 08:15 → running IST · 27 min**
+**17 Dec 2026 · slot 08:15 → running IST · 28 min**
 
 
 ## Clean count
@@ -20,7 +20,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (35 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (232 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -47,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 >
 >
 > # Why nothing moved, 17 Dec fixer
@@ -223,19 +225,19 @@ does.
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `00_pA-07` | why the shave on 330_cad_drawing_sheet stops 267 tw  | 08:43 | - | - |
-| `00_pB-03` | Google-side share5 of the four remaining refused doc | 08:43 | - | - |
+| `00_pA-07` | why the shave on 330_cad_drawing_sheet stops 267 tw  | 08:44 | - | - |
+| `00_pB-03` | Google-side share5 of the four remaining refused doc | 08:44 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:15 → running · 27 min |
+| Slot window | 08:15 → running · 28 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 17 |
+| Tool beats | 21 |
 | Longest silence | **19.5 min** — from 08:23:35, after `classrow.py: refreshing the class file` |
 | Silences over 2 min | 1 |
-| Time with no tool call | **19 min of 20 = 96%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **19 min of 21 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -244,7 +246,7 @@ does.
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **18 min** | `#####################` |
+| fix - diagnose and change the engine | **18 min** | `####################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 

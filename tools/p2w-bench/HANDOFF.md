@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageB-06 | page-count | B | the delegated Drive loop is blocked: a sub-agent cannot call the platf | 15:22 | 15:01 | running |  |
-| 00_pA-01 | 00_page_count | A | read DocxWriter page-height, margins, line-height and the cell box; pr | 16:22 | 16:08 | running |  |
 | 00_pA-02 | 00_page_count | A | audited the nine refusals element by element against Google's extra_pa | 16:22 | 16:10 | running |  |
 | Resepage-count arms: which mechanisms are untried against the 9 Google refusals-01 | Research | page-count arms: which mechanisms are untried against the 9 Google refusals | FINDINGS/PAGECOUNT-UNTRIED-ARMS-16DEC-agent.md - 5 ranked candidates w | 17:24 | 18:30 | running |  |
 | Explpayer-selection signal: what separates the page Google breaks from the page it lays right-01 | Explore | payer-selection signal: what separates the page Google breaks from the page it lays right | FINDINGS/PAYER-SIGNAL-SPEC-THE-CROSSING-PARAGRAPH-16DEC-agent.md - the | 17:24 | 19:40 | running |  |
@@ -60,14 +58,14 @@ unfinished work, not as a result.
 | 00_pexplore-01 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:18 | 08:10 | running |  |
 | 00_pexplore-02 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:25 | 08:10 | landed | FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md |
 | 00_pexplore-03 | 00_page_count | explore | what does 041122 hold that a renderer bills three extra sheets for: pe | 08:25 | 08:24 | landed | FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md |
+| 00_pA-07 | 00_page_count | A | why the shave on 330_cad_drawing_sheet stops 267 tw short, and one gen | 08:44 | 08:20 | running |  |
+| 00_pB-03 | 00_page_count | B | Google-side share5 of the four remaining refused documents, via gpage. | 08:44 | 08:20 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `23:37` attempt 90 on 00_page_count -> reverted (0/9 moved)
-- `23:50` attempt 91 on 00_page_count -> reverted (0/1 moved)
 - `23:50` attempt 92 on 00_page_count -> reverted (0/1 moved)
 - `00:34` agent deployed: page-count / Explore - read FIXER-BRIEF and the 16DEC arm findings and return which page-count arms rem
 - `00:37` agent deployed: page-count / Explore - explain 041122's 665-image sheet and the early break on page 3 from the engine s
@@ -91,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:25` agent deployed: 00_page_count / explore - what does 041122 hold that a renderer bills three extra sheets for: per-page car
 - `08:25` agent landed: 00_pexplore-02 /  -> FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md
 - `08:25` agent landed: 00_pexplore-03 /  -> FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md
+- `08:44` agent deployed: 00_page_count / A - why the shave on 330_cad_drawing_sheet stops 267 tw short, and one general rule 
+- `08:44` agent deployed: 00_page_count / B - Google-side share5 of the four remaining refused documents, via gpage.py
 
 ## Where the rest of the state lives
 
