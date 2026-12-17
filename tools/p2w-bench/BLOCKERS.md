@@ -6472,3 +6472,45 @@ cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zo
 run is running with ended_at null and a free slot. Consequence: whether the :50 fixer and the :10 relay
 are enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim and
 beacon in the repository, which is repository evidence, not platform evidence.
+
+## 2026-12-18 00:03 IST (18:33Z) - watchdog: nothing stopped, the trend row was stale and was amended, and no cron tool
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints `nothing is stopped`. measure-google
+reads `unreadable` 1 of 244 at 2.0 h for the reason already recorded three times above: this pod has no
+corpus, so the verdicts' `word/document.xml` hashes cannot be compared to the engine in the tree. matrix
+`done` 244 of 244 at 1.5 h, classify `waiting` at 1.5 h, fix `moving` with 6 attempts in the 3 h window
+at 0.5 h, txt `moving` 233 clean / 11 failing at 1.5 h. `round.py --phase` prints `fix`, round 1 of 3.
+
+**The instrument was one number behind and the tool said so.** `progress.py` printed a warning that
+today's row disagreed with the live tables (stored google 238 against a live 239) and named its own
+remedy. I ran `progress.py --amend`, which rewrote TODAY'S row only, 2026-12-17 google 238 -> 239. No
+past row was edited; the row's note records the amend. This is the third day running that the row was
+written stale before the last Google result landed, which is the same gap named below: the row counts
+.docx open over the LibreOffice proxy and carries no Google refusal count, so a day when Google moved
+reads flat. `progress.py` still needs the Google refusal count beside `google measured`. This prompt
+forbids the watchdog editing `progress.py`, so it stays named for the tool's owner.
+
+**What I did not touch, and why.** `round.py --reopen` not run: it refuses unless the phase is finished
+with documents still failing, and the phase prints `fix`. `round.py --release-fixer --force` not run: the
+slot carries a fresh claim and a live beacon, which is evidence of a live process - the rule the
+18:50-19:10 correction above set, and a forced release on a beating slot is what cost two runs one tree.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation; it is absent
+from the tool list, and `tool_search` returns only Netlify, Hugging Face, Drive and Slides matches. So a
+paused, stale or zombie cron cannot be moved by automation from this run: no cron state was read,
+nothing was paused, resumed, deleted or recreated, no cron id changed, the table in HEALTH-BRIEF.md is
+untouched, and no cron was left paused. The calls it would have made, in the brief's order:
+cron(action="list"); then cron(action="runs", cron_id=<id>) for both fixer crons, with the ids read from
+HEALTH-BRIEF's table and never from memory, because the id changed twice; then cron(action="pause",
+cron_id=<id>) followed by cron(action="resume", cron_id=<id>) once per stalled stage for a stale
+next_fire_at; and cron(action="delete", cron_id=<id>) followed by
+cron(action="create", name=<same>, schedule=<same>, prompt=<same>) only for a zombie run whose newest
+run is running with ended_at null and a free slot. Consequence: whether the :50 fixer and the :10 relay
+are enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim and
+beacon in the repository, which is repository evidence, not platform evidence.
+
+**What would overturn this pass:** `health.py --stalled` exiting non-zero; a stage reading `stopped`; the
+fixer slot's claim and beacon both ageing out with no new attempt committed, which would make it a dead
+run holding the slot and would justify `--release-fixer --force`; or a trend row that keeps needing
+`--amend` after the last Google result is in, which would say the row is written too early rather than
+too narrowly.
