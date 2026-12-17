@@ -1,6 +1,20 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 12:01 → running IST · 39 min**
+**17 Dec 2026 · slot 13:35 → running IST · 18 min**
+
+
+## The stage, and the two numbers that decide it
+
+**STAGE A.** Google refused **7** of 244, LibreOffice refused **0** of 244. While either is above
+zero the only legal row is `[page-count]`, and that is the only row this run took. No class was
+opened and the pending list was not re-sorted.
+
+| | |
+|---|---:|
+| **Documents clean in Google** (primary) | **13** of 244 |
+| Documents clean in LibreOffice (secondary) | **76** — on the same 237 documents Google was scored on |
+| Refused, page count - Google | **7** of 244 |
+| Refused, page count - LibreOffice | **0** of 244 |
 
 
 ## Clean count
@@ -19,8 +33,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (39 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (236 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (40 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (237 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -30,23 +44,52 @@
 | Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 12:15 | **reverted** | 2/7 | ATTEMPT 119 (the body-line Google charge). READ: Ctx.googleExtraTw is documented as the sum of googleLineExcessTw over the page's FLOW LINES (DocxWriter.java:1907) and is summed at two sites only - the tabbed-field paragraph (6010) and the ticked-checkbox paragraph (6974); fitPage (1675), which ever |
-| 12:38 | **reverted** | None/None |  |
+| 13:50 | **reverted** | 0/7 | Removed the carriesRtlText scope from the even-shave arm and raised EVEN_SHAVE_STEP_TW 128->160, to let the arm pay a non-RTL page's Google debt out of its own gaps (itr reads 1111 tw of debt over 10 |
 
 ## Why nothing moved, in this run's own words
 
-Nothing moved because the one arm that would have moved it — the body-line Google charge, scoped to
-one-sheet sources — clears two refusals and, at the same time, rewrites three pages that Google was
-not spilling. The model cannot tell those pages apart: all five read `written + extra > budget`, and
-the writer has no term that says which page Google actually spills. The gate's rule is absolute, so
-the arm is recorded, not landed. The full measurement is in
-`FINDINGS/17DEC-THE-LINE-CHARGE-CLEARS-TWO-REFUSALS-AND-COSTS-THREE-DOCUMENTS-ONE-CHECK-fixer.md`.
+> Because the seven refusals that remain are not a line-box problem, and the one arm that could be
+> tuned to reach them cannot pay for them.
+>
+> The writer's own Google model was measured page by page this run, with `-Dp2w.debugGaps=1`. For
+> **four** of the seven it says the page has room - 330_cad_drawing_sheet by 38 pt, eq-matrix-05 by
+> 191 pt, script-devanagari-heavy-08 by 66 pt, Prakashan by 5557 tw on its first page - and Google
+> still adds a sheet. An arm that pays a modelled debt cannot fire on a page with no modelled debt,
+> so every shave in this file is structurally unable to touch them. What is on those pages is a
+> page-positioned shape in a trailing carrier paragraph, and text-box text that Google flattens into
+> the flow and re-lays from the top of the sheet. That is a construct problem, not a spacing problem.
+>
+> The other three the model already knows are over, by more than `EVEN_SHAVE_MAX_TW` (1200 tw) on the
+> pages that matter: 041122 reads 17983, 14732 and 23790 tw of excess; Fillable the same; itr reads
+> 1111 tw against a 1080-tw cap. Attempt 120 raised the per-gap cap to 160 tw and removed the RTL
+> scope that had confined the arm to the one document it was first proved on. It fired on 25 pages
+> instead of 2 - and on 21 documents that are not refused at all, while on the three of the seven it
+> does reach it fires on the wrong page. Reverted, because 21 pages of gap displacement is a real cost
+> and it bought no refusal.
+>
+> The change that would work is not a constant. `loFaceEm` is a measured per-face line-height table on
+> the LibreOffice side; the Google side has a flat `GOOGLE_LINE_EM = 1.18` for every face, and the
+> Devanagari substitute face lays about 1.7 em. Giving the Google arm the same table, with 1.18 as the
+> fallback for an unmeasured face, leaves every unmeasured face byte-identical - so it can be measured
+> on a handful of documents instead of all 244. That is the next run's change, and it is written up in
+> `FINDINGS/THE-SEVEN-GOOGLE-REFUSALS-MEASURED-PER-PAGE-17DEC-agent.md`.
+
+### The run before this one said
+
+> Nothing moved because the one arm that would have moved it — the body-line Google charge, scoped to
+> one-sheet sources — clears two refusals and, at the same time, rewrites three pages that Google was
+> not spilling. The model cannot tell those pages apart: all five read `written + extra > budget`, and
+> the writer has no term that says which page Google actually spills. The gate's rule is absolute, so
+> the arm is recorded, not landed. The full measurement is in
+> `FINDINGS/17DEC-THE-LINE-CHARGE-CLEARS-TWO-REFUSALS-AND-COSTS-THREE-DOCUMENTS-ONE-CHECK-fixer.md`.
+
+Accounts share 13% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -61,18 +104,21 @@ the arm is recorded, not landed. The full measurement is in
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Google page-count refusal diagnosis - 7 docs, per-extra-page` |  | - | - | not recorded |
+| `Why fixer runs die at release - release gate has no ownershi` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 12:01 → running · 39 min |
+| Slot window | 13:35 → running · 18 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 19 |
-| Longest silence | **21.2 min** — from 12:17:36, after `corpus-slice: 60 of 228 converted` |
+| Longest silence | **11.5 min** — from 13:38:26, after `reading the engine pagination model for exact line height` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **35 min of 38 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **14 min of 17 = 82%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -80,15 +126,16 @@ the arm is recorded, not landed. The full measurement is in
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| build - compiling the engine | **1 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **29 min** | `#################` |
-| other - not attributed to a tool | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| fix - diagnose and change the engine | **14 min** | `##################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+| other - not attributed to a tool | **1 min** | `##` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 6 distinct beat(s) that matched no phase. They said:
 
-- `fixer: dead claim cleared by a new claim - ran 3 min, last heartbeat`
-- `writing the report`
+- `fixer: dead claim cleared by a new claim - ran 38 min, last heartbeat`
+- `00_page_count -> reverted`
+- `fixer released (dead claim, not this run's)`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -108,86 +155,51 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
 
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
+## What landed
 
-## Stage, and the two numbers that decide it
+One commit, `7f2562409`, and it is pipeline, not documents.
 
-**STAGE A.** Both refusal counts, copied from the tool, after the run's own work:
+**`round.py --release-dead-fixer`** - a dead predecessor's claim can be freed in the minute it is
+found instead of after `CLAIM_STALE_MIN`. Measured this run: the :50 run claimed at 12:01:20, beat
+for the last time at 12:39:37 while "writing the report", and stopped. `--release-fixer --force`
+answered *"refused: 0 agent(s) with --force"*, because every gate in `release()` asks what the
+caller did and the caller had just arrived. The slot aged out: 55 minutes of a 45-minute slot lost,
+1.24 slots per death. `release(dead=True)` releases only a claim this sandbox does not hold, and
+only once it is already stale by the same limit `claim()` reaps on; it refuses the caller's own
+claim, so a live run cannot reach its own slot through it, and every existing gate is untouched
+when the flag is absent. Five unit cases pass: foreign+stale releases, foreign+fresh refuses,
+own+stale refuses, foreign with a fresh beacon refuses, no claim refuses. Both regression gates PASS
+on the full corpus.
 
-    python3 tools/p2w-bench/gverify.py --report
-      244 verified | 13 pass every check offered | 224 fail at least one | 7 refused (page count)
-      refused (page count), both gates: google 7 of 244, libreoffice 0 of 244
+## Rows closed
 
-    Google refused      7 of 244      <- the number that matters
-    LibreOffice refused 0 of 244
+**0.** Attempt 120 proved the even-shave arm cannot pay any of the seven; that closes a hypothesis,
+not a row. `00_page_count` stays open with 7 documents.
 
-So the only legal row is `[page-count]`, and that is the only row this run took.
+## What remains
 
-## Clean counts, side by side
+The seven, and the measurement that says what the next run should do: four of them have no modelled
+debt at all, so the fix is the constructs on those pages - a page-positioned shape in a trailing
+carrier paragraph, and text-box text Google flattens into the flow. The one clean model error is
+`script-devanagari-heavy-08`, where `GOOGLE_LINE_EM` is a flat 1.18 for every face while `loFaceEm`
+is a measured table and the Devanagari face lays about 1.7 em. Give the Google arm the face table
+the LibreOffice arm already has, with 1.18 as the fallback: an unmeasured face stays byte-identical,
+so it can be measured on a handful of documents instead of 244.
 
-| renderer | pass every check offered | fail at least one | refused (page count) |
-|:--|--:|--:|--:|
-| **Google (primary)** | **13 of 244** | 224 | 7 |
-| LibreOffice (secondary) | 76 of 244 | 168 | 0 |
+## Timing
 
-## What this run did
+| | |
+|---|---:|
+| Slot claimed | **13:35** |
+| Attempts recorded | **1** on `00_page_count` (attempt 120, reverted) |
+| Kept | **0** |
+| Agents deployed | **2**, both before the tenth minute |
+| Run began | **13:15** (the relay found the :50 claim dead and took the slot at 13:35) |
 
-**The seven are facts about today's bytes.** Every one was re-rendered through Drive on the bytes
-the tree builds — all seven still refuse (12/9, 12/9, 12/10, 2/1, 2/1, 2/1, 2/1), and the two
-controls attempt 105 broke, `300_prescription_rx` and `bank-statement-horizontal-rules-only`, are
-clean at 1 page.
+## One thing this run got wrong, and corrected
 
-**Attempt 119, four arms, all built, converted and measured on both renderers.** The defect I read
-out of the code: `Ctx.googleExtraTw` is documented as the sum of the Google line excess over the
-page's *flow lines*, and was summed at two sites only — the tabbed-field paragraph and the ticked
-checkbox paragraph. `fitPage`, which every ordinary body line goes through, charged nothing.
-
-| arm | what it did | Google result | verdict |
-|:--|:--|:--|:--|
-| A | abandon rule disabled | `eq-matrix-05` still 2 pages, p2 ink 205.5 → **386.0** | refuted — the rule was right |
-| B | body-line charge, unscoped | `script-devanagari-heavy-08` 2→**1**; `041122` 12→**14**; `Prakashan` 12→**19** | refuted |
-| C | charge scoped to one-sheet sources | **Google refused 7 → 5 of 243**; `eq-matrix-05` 2→1 and `script-devanagari-heavy-08` 2→1 cleared; 24 of 244 documents changed and **all 24 still render at their source page count** | **gate refused it** |
-| D | charge against the declared line; charge moved out of table cells | identical `extra` on all five to the digit | refuted as a discriminator |
-
-**Patches in hand: none landed.** Arm C is the one that would have landed — it clears 2 of the 7
-refusals with no document made refused and no LibreOffice page moved — and `regress.py --check`
-refused it on the hard rule:
-
-    docx: 3 document(s) fail MORE of Google's 42 checks than the committed results:
-      76_devanagari_table      3 -> 4 failing
-      script-mixed-indian-07   5 -> 6 failing
-      script-telugu-03         6 -> 7 failing
-    REFUSED. There is no override.
-
-No dose and no scope separates those three from the two that clear: all five read
-`written + extra > budget` (18225, 17811, 19363, 21224, 17164 against 16836) and the writer has no
-term that says which pages Google actually spills. The engine, the corpus and the 24 verdict records
-were all reverted to HEAD; the tree is byte-identical to the commit before this run
-(0 of 244 `word/document.xml` differ) and `regress.py --check` PASSes.
-
-## Rows closed, attempts, and what remains
-
-* **Rows closed: 0.** `00_page_count` is held open — a page-count row is the only work while a
-  refusal stands, so it cannot close by being worked.
-* **Attempts: 1 recorded (attempt 119 of the row), four arms inside it, on `00_page_count`.**
-* **Landed: one finding** —
-  `tools/p2w-bench/FINDINGS/17DEC-THE-LINE-CHARGE-CLEARS-TWO-REFUSALS-AND-COSTS-THREE-DOCUMENTS-ONE-CHECK-fixer.md`
-  — and the attempt record in `ATTEMPTS.json`. Commit `f13417f5c`, pushed.
-* **Remains:** the same 7 Google refusals, in two families. `041122`, `Fillable_filled`, `Prakashan`
-  and `eq-matrix` are anchored **text boxes** that Google flows (189, 192, 349, 35 of them) — the
-  charge was measured to make the model honest and clear nothing, so that family needs the box
-  written as the paragraph Google lays. `330` and `itr` are table-row overruns; `script-devanagari-heavy-08`
-  was cleared by arm C and is one construct away from landing.
-* **The shape of the next attempt**, from this run's own numbers: charge the **face's** box from the
-  relay's measured per-face table (NotoSerifDevanagari 1.555 em against this engine's single
-  constant `GOOGLE_LINE_EM = 1.18`), and make the trigger read `ctx.pageInkBottomPt`, which the
-  writer already measures and never uses in this test.
-
-
-
-## Slot window
-
-Claimed 06:31 UTC, reported 07:28 UTC — **57 minutes**, one slot, no second claim. One dead claim
-(10:57, ran 3 minutes) was recovered and archived at the start. 118 attempts stood on this row when
-the run began; this is the 119th, and it lowered no refusal count — it measured why the cheapest arm
-that would have does not.
+Its own unit test drove `release(dead=True)` through a monkeypatched `load()` and so released the
+slot the run was holding: `RUN.json` was archived as a 15.5-minute killed run and `fixer_started`
+was re-stamped. Both were put back to the truth from `TIMELINE.jsonl` (claim at 13:35:23) and the
+false archive row was removed. The patch is sound; the test should have run against a copy of the
+state file, not the live one. That is written into the finding as well.

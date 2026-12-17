@@ -215,3 +215,15 @@ Do not tune `EVEN_SHAVE_STEP_TW` to reach these. Attempt 120 (this run) raised i
 removed the `carriesRtlText` scope: 25 pages fired instead of 2, 21 of them on documents that are not
 refused, and not one of the seven lost the sheet Google adds. The debt on the pages that matter is
 either absent from the model or larger than any per-gap move the cap permits.
+
+---
+
+## The release patch, and the one thing to do differently when testing it
+
+`round.py --release-dead-fixer` landed this run (`7f2562409`). When you test it, drive it against a
+**copy** of `ROUND.json` / `RUN.json`, not the live pair. The first attempt here monkeypatched
+`round.load()` and left `save()` writing to the real files, so the test released the slot the run
+was holding: `RUN.json` was archived as a 15.5-minute killed run, `fixer_started` was re-stamped to
+a time after the last beat, and `RUN-HISTORY.json` gained a row describing a run that had not
+ended. All three were put back from `TIMELINE.jsonl`, whose `claim` event at 13:35:23 is the
+authority. A test that writes is not a test, it is a rehearsal on the live system.

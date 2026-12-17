@@ -3,7 +3,7 @@
   "Google page-count refusal diagnosis - 7 docs, per-extra-page",
   "Why fixer runs die at release - release gate has no ownershi"
  ],
- "attempts": 2,
+ "attempts": 1,
  "class": "00_page_count",
  "docs_improved": 0,
  "ended": null,
