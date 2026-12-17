@@ -26974,3 +26974,4 @@
 {"t": 1797523617.7082424, "ist": "21:36:57", "ev": "beat", "d": "score-slice: slice 1 starting, 185 to go"}
 {"t": 1797523641.5783563, "ist": "21:37:21", "ev": "beat", "d": "p2w.py: scoring 33_sans_nondefault_body (2 in this pass)"}
 {"t": 1797523654.7635508, "ist": "21:37:34", "ev": "beat", "d": "p2w.py: scoring 341_shipping_manifest (4 in this pass)"}
+{"t": 1797523665.562559, "ist": "21:37:45", "ev": "beat", "d": "p2w.py: scoring 343_air_waybill (6 in this pass)"}
