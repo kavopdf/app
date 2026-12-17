@@ -26347,3 +26347,4 @@
 {"t": 1797498712.9078007, "ist": "14:41:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797498740.46032, "ist": "14:42:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797498745.9779127, "ist": "14:42:25", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797499623.4816108, "ist": "14:57:03", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}

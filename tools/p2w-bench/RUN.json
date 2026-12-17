@@ -1,16 +1,11 @@
 {
- "agents": [
-  "Per-face charge arm map - which arms read googleExtraTw and ",
-  "Face census of the 7 Google refusals - which faces they emit"
- ],
- "attempts": 4,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "14:41",
- "ended_ts": 1797498716.4755158,
+ "started_ts": 1797499562.5881386,
+ "started": "14:56",
+ "window_for_claim": 1797499562.5881386,
+ "ended_ts": null,
+ "ended": null,
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
- "obstacles_cleared": 0,
- "started": "14:24",
- "started_ts": 1797497643.5144298
+ "agents": [],
+ "docs_improved": 0
 }
