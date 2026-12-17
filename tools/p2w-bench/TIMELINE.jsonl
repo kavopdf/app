@@ -27045,3 +27045,4 @@
 {"t": 1797524685.7673397, "ist": "21:54:45", "ev": "beat", "d": "p2w.py: scoring price-list-2col-dense-right- (12 in this pass)"}
 {"t": 1797524696.0409365, "ist": "21:54:56", "ev": "beat", "d": "p2w.py: scoring product-catalogue-code-left- (2 in this pass)"}
 {"t": 1797524706.4258394, "ist": "21:55:06", "ev": "beat", "d": "p2w.py: scoring purchase-order (4 in this pass)"}
+{"t": 1797524716.6217434, "ist": "21:55:16", "ev": "beat", "d": "p2w.py: scoring report-2col-table-spanning-b (6 in this pass)"}
