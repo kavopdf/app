@@ -1319,3 +1319,17 @@ rewrote `DEFECT-CLASSES-GOOGLE.md` (37 rows, all OPEN) and `DOCS-RANKING-GOOGLE.
 clean, 5 refused) from the same store the capability table reads, so `stage.py` no longer reports the
 table as older than the results. `00_page_count` is 5 open, down from 6: the fixer's trailing-gap arm
 cleared one Google refusal at 16:36 UTC.
+
+## 2026-12-17 23:20 IST - relay: forced release of a beat-less claim (22 min, no beat since claim)
+
+The :50 run committed `claim: fixer takes the slot` at 17:30:16Z and never beat again.
+Origin ROUND.json: `fixer_started` 1797528616.7 (22.1 min before this reading),
+`fixer_last_beat` 1797525408.9 (75.6 min before it - i.e. the beat belongs to the PREVIOUS run,
+not to this claim). No commit after the claim. That is a claim with no beat since it was written,
+past CLAIM_NO_BEAT_GRACE_MIN (15). Reaped by --release-fixer --force.
+
+WHY IT READ AS ALIVE: this relay's own pre-claim startup heartbeat pushed `refs/heads/beacon-fixer`
+at 17:49:41Z with no claim held, and claim()'s beacon test accepts any beacon at or after the claim
+stamp - so a relay's startup beat certifies a dead run's slot for up to CLAIM_STALE_MIN. Recorded
+here as a pipeline defect and fixed in this run (heartbeat no longer pushes the slot beacon from a
+sandbox that holds no claim; it writes an unclaimed ref that claim() ignores).
