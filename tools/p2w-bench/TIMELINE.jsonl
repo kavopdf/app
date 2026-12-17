@@ -27470,3 +27470,4 @@
 {"t": 1797543589.4005756, "ist": "03:09:49", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (6 in this pass)"}
 {"t": 1797543598.8680496, "ist": "03:09:58", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (8 in this pass)"}
 {"t": 1797543608.3650365, "ist": "03:10:08", "ev": "beat", "d": "p2w.py: scoring 23_timetable_grid_txtpos (10 in this pass)"}
+{"t": 1797543617.777298, "ist": "03:10:17", "ev": "beat", "d": "p2w.py: scoring 25_signature_block_underscor (12 in this pass)"}
