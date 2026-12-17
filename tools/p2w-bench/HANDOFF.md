@@ -19,7 +19,7 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 23:00 |
+| started | 23:59 |
 | ended | still running |
 | how it ended | - |
 | plan | - |
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:18` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
 - `08:23` attempt 110 on 00_page_count -> reverted (0/244 moved)
 - `08:25` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
 - `08:25` agent deployed: 00_page_count / explore - what does 041122 hold that a renderer bills three extra sheets for: per-page car
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `17:26` agent deployed: Printed-vs-emitted audit: AUTOPAGE auto= is pre-shave; 041122 pages 5-6 emitted 1674/1399 over /  - 
 - `17:26` attempt 127 on 00_page_count -> reverted (0/7 moved)
 - `19:07` attempt 128 on 00_page_count -> kept (1/244 moved)
+- `23:23` attempt 133 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

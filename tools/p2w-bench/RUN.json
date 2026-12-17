@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Refusal analysis: census and arm reach of the 5 live Google ",
-  "AUTOPAGE guard audit: which condition blocks the engine's ow"
- ],
- "attempts": 2,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "23:31",
- "ended_ts": 1797530499.210815,
+ "started_ts": 1797532156.330998,
+ "started": "23:59",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "needs_human": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "23:00",
- "started_ts": 1797528616.706823
+ "needs_human": 0
 }
