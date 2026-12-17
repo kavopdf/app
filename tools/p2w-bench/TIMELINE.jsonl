@@ -27543,3 +27543,4 @@
 {"t": 1797544478.0974047, "ist": "03:24:38", "ev": "beat", "d": "p2w.py: scoring boq-tender-bill-of-quantitie (10 in this pass)"}
 {"t": 1797544487.6842546, "ist": "03:24:47", "ev": "beat", "d": "p2w.py: scoring bus-timetable-station-left-t (12 in this pass)"}
 {"t": 1797544497.167302, "ist": "03:24:57", "ev": "beat", "d": "p2w.py: scoring checkbox-blank-05 (2 in this pass)"}
+{"t": 1797544506.6791353, "ist": "03:25:06", "ev": "beat", "d": "p2w.py: scoring checkbox-ticked-06 (4 in this pass)"}
