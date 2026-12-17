@@ -27068,3 +27068,4 @@
 {"t": 1797525046.293147, "ist": "22:00:46", "ev": "beat", "d": "p2w.py: scoring very-long-single-column-tabl (4 in this pass)"}
 {"t": 1797525061.816699, "ist": "22:01:01", "ev": "beat", "d": "p2w.py: scoring 412_page_labels_roman (6 in this pass)"}
 {"t": 1797525099.3878691, "ist": "22:01:39", "ev": "beat", "d": "score-slice: scoring, 238 s in"}
+{"t": 1797525139.6605363, "ist": "22:02:19", "ev": "beat", "d": "score-slice: slice 1 starting, 4 to go"}
