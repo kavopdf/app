@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "Prior art on extra pages",
+  "Box isolation probe"
+ ],
  "attempts": 1,
  "class": "00_page_count",
  "counted": [

@@ -33,17 +33,17 @@ page count, no LO refusal added. Full corpus, not a sample: 244 converted on the
 `RANKING.csv` rescored 243/243 in LibreOffice and stamped, and `regress.py --check` reads
 `PASS - nothing got worse in both formats, and the table matches this engine.`
 
-**What remains: four Google refusals, and none of them is a reserve problem.** `eq-matrix-05`'s own
-ledger, read this run: page 1 `flow=8425 budget=16836` — the model calls the page 8411 twips (420 pt)
-under the sheet, and even with Google's extra (4560) it reads 13007 of 16836. Its surplus sheet is not
-a flow overrun, so no shave or reserve dose can be justified on it, which is why every such arm since
-15 Dec has plateaued there. The four refusals all carry text-bearing anchored `wps:txbx` shapes
-(041122 189, Fillable 192, Prakashan 349, eq-matrix 35) and 192 of the 240 non-refused documents carry
-none — but the obvious arithmetic (flow + the boxes' own heights) is **refuted on a document that
-passes**: `05_round_company_seal_curved_text` reads 1320.0 pt against an 842.0 pt page under that rule
-and Google renders it in one page. `FINDINGS/18DEC-THE-TEXT-BOX-FLOW-RULE-IS-REFUTED-ON-A-DOCUMENT-
-THAT-PASSES-18DEC-fixer.md` carries the six-document table; the next arm is a probe that isolates ONE
-text-bearing box, because nothing in this repo has done that yet.
+**What remains: four Google refusals.** `eq-matrix-05`'s own ledger reads `flow=8425 budget=16836` —
+the model charges 421 pt to a page the renderer fills past 842 pt, a 2.5× under-count, so no shave or
+reserve dose is justified on it. This run then ran the isolation probe the 18 Dec files had been
+leaning towards: **eleven variants of that document, measured in Google** (0, 1, 5, all 35 text-bearing
+boxes removed; all 36 anchored shapes removed; 35 boxes duplicated) — **every one still 2 pages**, and
+the same eleven are 1 page in LibreOffice. The anchored `wps:txbx` construct is therefore neither
+necessary nor sufficient for this surplus sheet, and the boxes are excluded by measurement rather than
+by argument. Tables are excluded too (2 tables, 65 pt of row heights). What is left is the line model:
+60 flowed paragraphs, all `lineRule="exact"`, with declared `w:line` of 1, 11 and 13 twips on 23 of
+them — the next arm, written up in `FINDINGS/18DEC-THE-BOXES-ARE-NOT-EQ-MATRIXS-SURPLUS-SHEET-ELEVEN-
+ARMS-MEASURED-18DEC-fixer.md`, which carries the whole table.
 
 ## Clean count
 
