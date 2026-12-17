@@ -27459,3 +27459,4 @@
 {"t": 1797543244.6481988, "ist": "03:04:04", "ev": "beat", "d": "corpus built 244/244; diagnosing the itr reserve arm"}
 {"t": 1797543247.4348636, "ist": "03:04:07", "ev": "beat", "d": "corpus built; testing the narrowed itr reserve"}
 {"t": 1797543483.0129747, "ist": "03:08:03", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
+{"t": 1797543504.1870232, "ist": "03:08:24", "ev": "beat", "d": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)"}
