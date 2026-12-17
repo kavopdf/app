@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797542591.4538953
   },
-  "fixer_doing": "scoring the corpus on the hairline-reserve engine (gate leg 3)",
-  "fixer_doing_since": 1797544355.0285492,
+  "fixer_doing": "score-slice: slice 1 starting, 109 to go",
+  "fixer_doing_since": 1797544370.5311582,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797544355.0285497,
+  "fixer_last_beat": 1797544370.5311587,
   "fixer_started": 1797542591.4538953,
   "history": [
     {
