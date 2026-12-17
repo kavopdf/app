@@ -5,13 +5,13 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797499562.5881386
+    "agents_for_claim": 1797500890.1462379
   },
-  "fixer_doing": "corpus-slice: 88 of 88 converted",
-  "fixer_doing_since": 1797499991.342117,
+  "fixer_doing": "relay: claimed dead slot (beat 85min stale), reading live numbers",
+  "fixer_doing_since": 1797500897.696742,
   "fixer_engine_at_claim": "63db4f796",
-  "fixer_last_beat": 1797499991.3421173,
-  "fixer_started": 1797499562.5881386,
+  "fixer_last_beat": 1797500897.6967428,
+  "fixer_started": 1797500890.1462379,
   "history": [
     {
       "at": "2026-12-04 22:08",

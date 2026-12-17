@@ -1,4 +1,3 @@
-| 14 Dec 09:45 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 14 Dec 10:47 | classifier | slot claimed - classifier running |
 | 14 Dec 10:59 | fixer | slot claimed - fixer running |
 | 14 Dec 11:42 | fixer | attempt page-count:363_warranty_card -> reverted (2/244 moved) |
@@ -198,3 +197,5 @@
 | 17 Dec 14:33 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 14:33 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 14:33 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 17 Dec 15:18 | fixer | slot FORCED released - no reason given |
+| 17 Dec 15:18 | fixer | slot claimed - fixer running |
