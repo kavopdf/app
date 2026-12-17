@@ -229,3 +229,48 @@ clean, attempt recorded (`00_page_count: attempt 103/5`).
 flowed `txbx` needs the box written as a *normal paragraph at its anchor position* — i.e. the construct
 Google itself lays — and that must be scoped to the page, measured on the full corpus in LibreOffice,
 and accepted as a trade only if the count of documents made worse is smaller than the refusals cleared.
+
+---
+
+## Where the construct actually lives — verified line by line
+
+Two sub-agents were set on this. Their code findings were re-checked by hand against HEAD; one of them
+cited three `FINDINGS/` files that **do not exist** in this repository, and nothing from those citations
+is repeated here. What is below was read out of the file.
+
+**The skip is deliberate and it is the whole defect.** `spacingTw` (`DocxWriter.java:694`) counts the
+page's height by walking its XML, and at 706 it does this:
+
+    } else if (startsWith(xml, "<w:txbxContent>", i)) {
+        // A text box is placed at a y, not flowed, so its paragraphs are not the page's
+        // height. Counting them is how a one-page document measures at 1277 pt on an
+        // 842 pt page (D-21) - the stamp's own boxes are most of that number.
+        depth++;
+        i += 15;
+
+So `writtenTw` (`= spacingTw(pg)`, 2414) never sees a text box's height, by design, because the writer
+believes the box is an overlay. **Google does not overlay it.** The comment is right about LibreOffice
+and wrong about Google, and the code has no way to say the difference.
+
+**There is exactly one writer of `<wps:txbx>`** — `anchorShape` at 8246, emitting it at 8358:
+
+    .append("<wps:txbx><w:txbxContent>").append(inner).append("</w:txbxContent></wps:txbx>")
+
+It is **not** reached only through `anchorBox` (5021): `anchorShape` is also called by the stamp path and
+by the rotated-line path, so any counter placed in `anchorBox` misses every stamp and every rotated box.
+
+**`ctx.positioned = true` is set at six sites, not three** — 5811, 5835, 5917, 6795, 6829, 6929 — and
+only 5917 and 6929 are gated by `PAGE_POSITION_ON_ANCHOR` (518). Gating the flag alone does not stop the
+box: at 6795 the flag is set and 6796 calls `anchorBox` unconditionally and returns.
+
+**`lineParagraph` (6041) cannot carry a flowed box as it stands**: it hardcodes `w:before="0"` (6048) and
+`w:ind w:left="0"` (6051) with the comment "The anchor already put this line at its x; an indent here
+would move it off", and it never charges `googleExtraTw` (only 6010 and 6974 do).
+
+**And there is prior work here that this run did not re-derive:**
+`FINDINGS/TXBX-CAN-BE-REPLACED-BY-FLOW-TEXT-ROOTED-25NOV.md` already roots this construct, and
+`FINDINGS/STAMPS-ARE-TEXTBOXES-SO-GOOGLE-RASTERISES-THEM-27NOV-agent.md` and
+`FINDINGS/04-chars-missing-CHECK-IS-BLIND-TO-TEXTBOXES-2110-agentB.md` are the same mechanism from two
+other angles. The next run must read those three before writing a line, and must not re-invent the
+hoist from scratch: the writer of the box is one function, and the accounting that hides it is one
+`else if` at 706.
