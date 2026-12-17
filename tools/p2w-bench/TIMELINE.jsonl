@@ -27275,3 +27275,4 @@
 {"t": 1797532705.0299845, "ist": "00:08:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797532708.6541514, "ist": "00:08:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797532734.535977, "ist": "00:08:54", "ev": "beat", "d": "corpus built (244/244 on tree engine); STAGE A: google 5 refused, LO 0; reading page-count arms"}
+{"t": 1797532949.6246212, "ist": "00:12:29", "ev": "beat", "d": "measured google renders of all 5 refused docs; testing cantSplit as the page-count cause"}
