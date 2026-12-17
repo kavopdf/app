@@ -41,7 +41,7 @@
   "325_demat_holdings_statement": 0.55,
   "326_itr_computation": 4.37,
   "32_serif_nondefault_body": 1.06,
-  "330_cad_drawing_sheet": 7.08,
+  "330_cad_drawing_sheet": 13.18,
   "332_bom_on_drawing": 10.67,
   "333_datasheet_spec_tables": 0.08,
   "334_patent_document": 43.13,
@@ -166,5 +166,5 @@
   "text-held-twice-shadow-text": 56.12
  },
  "renderer": "lo-7.4.7.2-c2cb43f9c758a342",
- "taken_at": "2026-12-16 19:25"
+ "taken_at": "2026-12-17 13:37"
 }

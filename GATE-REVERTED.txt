@@ -1,25 +1,25 @@
 POST-COMMIT GATE: this commit was undone because a document got worse.
-commit: 65c8c20e3 beacon: fixer beat at 19:44
-date:   2026-12-16T14:14Z
+commit: 89890e868 attempt: 00_page_count -> kept (1 of 244), Google refusals 7 -> 6
+date:   2026-12-17T13:37Z
 
-  engine fingerprint : 14ca411d828a1be0
+  engine fingerprint : c30295016e4c2cac
   scope of the change: docx, txt   (scope.py: both)
-  ENGINE CHANGED (docx): table measured on 19282927258e6ed6, the tree is c2ba8e6e24dad005
-             An unmeasured change is not a pass. Re-measure, then --stamp.
-  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine 19282927258e6ed6, the tree is c2ba8e6e24dad005 - a list from another build names a different set of documents)
+  docx bytes : no usable changed-list (DOCX-CHANGED.json describes engine b7c0aa5cdc44e916, the tree is f1677753fed3c331 - a list from another build names a different set of documents)
                a rise is judged as a regression, as before
-  google-leg : 132 of 244 results carry the engine in the tree, 112 do not
-  lo-leg     : 124 of 244 results carry the engine in the tree, 120 do not
+  google-leg : all 244 results carry the engine in the tree
+  lo-leg     : 203 of 244 results carry the engine in the tree, 41 do not
   docx: no document got worse, and no new one joined the debt
-  docx: 161 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
+  docx: 162 document(s) are frozen in tools/p2w-bench/DEBT-SNAPSHOT.json as worse than the 15 Nov
         baseline - frozen, not forgiven: the table may pay that debt down,
         never up, and the freeze does not move when the table does
   txt : no document worse than baseline
-  debt ratchet: 161 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
-  debt: JUSTIFIED  041122-Account_Opening_Form        98.65 -> 99.02   JOINED   (page-count class: Google renders 12 pages for 9 - judged the)
-  debt: JUSTIFIED  300_prescription_rx                0.35 -> 4.76   DEEPENED   (page-count class: Google renders 2 pages for 1 - judged ther)
+  debt ratchet: 162 document(s) frozen in tools/p2w-bench/DEBT-SNAPSHOT.json
   debt: JUSTIFIED  Account_Opening_Form_Fillable_fill 98.65 -> 99.02   DEEPENED   (page-count class: Google renders 12 pages for 9 - judged the)
-  debt ratchet: 3 movement(s), every one justified in this commit - allowed
+  debt ratchet: 1 document(s) move the debt and are NOT justified in this commit
+    330_cad_drawing_sheet                    DEEPENED 7.08 -> 13.18
+               A stamp may record a new engine. It may not record a new debt: a
+               document joins the debt only when tools/p2w-bench/DEBT-JUSTIFIED.json names it in THIS
+               commit with the reason, and the level is frozen with --freeze-debt.
 
   google-safe : no construct Google ignores has spread
   REFUSED. This commit would land a regression or an unmeasured engine.

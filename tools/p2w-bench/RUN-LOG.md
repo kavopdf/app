@@ -1,5 +1,3 @@
-| 14 Dec 12:25 | fixer | attempt page-count:300_prescription_rx -> reverted (0/? moved) |
-| 14 Dec 12:37 | fixer | attempt page-count:401_trifold_brochure -> reverted (0/? moved) |
 | 14 Dec 12:52 | fixer | slot claimed - fixer running |
 | 14 Dec 13:49 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 14 Dec 13:55 | fixer | slot claimed - fixer running |
@@ -199,3 +197,4 @@
 | 17 Dec 17:01 | fixer | attempt 00_page_count -> reverted (1/7 moved) |
 | 17 Dec 17:26 | fixer | attempt 00_page_count -> reverted (0/7 moved) |
 | 17 Dec 17:26 | fixer | slot FORCED released - no reason given |
+| 17 Dec 19:07 | fixer | attempt 00_page_count -> kept (1/244 moved) |

@@ -26821,3 +26821,8 @@
 {"t": 1797514438.2361114, "ist": "19:03:58", "ev": "beat", "d": "score-slice: scoring, 72 s in"}
 {"t": 1797514567.7319043, "ist": "19:06:07", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797514572.7202456, "ist": "19:06:12", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797514638.8628478, "ist": "19:07:18", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797514644.825743, "ist": "19:07:24", "ev": "attempt", "d": "00_page_count -> kept"}
+{"t": 1797514644.8459618, "ist": "19:07:24", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797514644.866217, "ist": "19:07:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797514648.495852, "ist": "19:07:28", "ev": "beat", "d": "classrow.py: refreshing the class file"}
