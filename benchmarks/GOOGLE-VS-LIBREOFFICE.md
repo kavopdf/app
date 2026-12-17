@@ -1,22 +1,22 @@
-# Google Docs vs LibreOffice - the 42 checks, 239 documents
+# Google Docs vs LibreOffice - the 42 checks, 240 documents
 
 Same source PDF, same instrument. Only the renderer differs.
 
-    LibreOffice : 68 of 239 pass every check offered
-    Google Docs : 13 of 239 pass every check offered
+    LibreOffice : 68 of 240 pass every check offered
+    Google Docs : 13 of 240 pass every check offered
 
 ## Which engine each half was measured on
 
-    measured on        : the bytes this tree builds - both halves, 239 of 239 pairs
-    tree now           : 562b4558250de5d3
-    Google on the tree engine      : 239 of 239 pairs
-    LibreOffice on the tree engine : 239 of 239 pairs
+    measured on        : the bytes this tree builds - both halves, 240 of 240 pairs
+    tree now           : d68eac4fcd2fedff
+    Google on the tree engine      : 240 of 240 pairs
+    LibreOffice on the tree engine : 240 of 240 pairs
 
 ## Where they disagree
 
 | check | LibreOffice fails | Google fails | who is stricter |
 |---|---:|---:|---|
-| `18_displacement` | 135 | 213 | **Google** |
+| `18_displacement` | 136 | 214 | **Google** |
 | `04_chars_missing` | 6 | 57 | **Google** |
 | `23_line_pitch` | 14 | 61 | **Google** |
 | `45_char_accuracy` | 1 | 41 | **Google** |
@@ -41,9 +41,10 @@ Same source PDF, same instrument. Only the renderer differs.
 | `28_clipped_at_edge` | 8 | 8 | same |
 | `37_super_subscript` | 6 | 6 | same |
 | `66_table_cell_width` | 6 | 6 | same |
+| `63_table_rows` | 5 | 5 | same |
 | `53_embedded_faces` | 4 | 4 | same |
-| `63_table_rows` | 4 | 4 | same |
 | `62_table_columns` | 3 | 3 | same |
+| `32_stroke_lines` | 1 | 1 | same |
 | `40_link_targets` | 1 | 1 | same |
 | `50_annotation_text` | 1 | 1 | same |
 | `52_outline` | 1 | 1 | same |
