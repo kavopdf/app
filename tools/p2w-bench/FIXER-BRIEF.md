@@ -27,6 +27,43 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **17 DEC (fixer) — THE GOOGLE LEG CAN BE MEASURED ON ALL 244 IN ONE RUN. `gcheck.py`. AND THE AUTO
+> ARM IS 7 -> 6 WITH A REGRESSION, SO IT IS NOT LANDED.**
+>
+> `FINDINGS/17DEC-THE-GOOGLE-LEG-IN-ONE-RUN-AND-THE-AUTO-ARM-IS-SEVEN-TO-SIX-17DEC-fixer.md`.
+>
+> * **The sentence that has blocked every page-count arm since 13 Dec — "the google leg needs 244 Drive
+>   exports, a platform `upload` call per file, 244 tool calls this run cannot make" — IS NOT TRUE.** The
+>   Drive operations are importable and awaitable; `gpage.py` has used them since 16 Dec. `gpage.py`
+>   counts PAGES only, so the 42 checks still had no driver. **`tools/p2w-bench/gcheck.py` is that
+>   driver**: publish the build's 244 `.docx` as release assets, then
+>   `gcheck.py --tag <tag> --suffix <label> --stems-from <chunk> --jobs 4`, four Drive calls a
+>   document, ~6 s each at jobs 4, handing the exported PDF to `gverify.collect()` so it writes the
+>   record `--report` reads. It parses each asset before uploading (`gpage.docx_defect`): a lost escape
+>   in a `w:spacing` string emitted `w:before=163"` and Drive answered "Failed to finalize Drive file",
+>   which reads as an outage and is a defect in the document.
+> * **Attempt 125, the auto construct in four forms, all measured in Google on the toolchain build.**
+>   A: `lineRule` default `auto` + `autoScope` default `single` -> 7 -> 5 refusals **and six documents
+>   gain one `w:before-any`**. B: + the gated `footPart` expression -> the six marks go, one row left
+>   (`bank-statement-horizontal-rules-only` 57 vs 56) **and that document is newly REFUSED, 2 pages for
+>   1**. C: + `footPart`'s 4 %-`before` gate replaced by the measured flow bottom -> footer part moves,
+>   page does not (58 words of body above the foot line are the overflow). D: + a floored paragraph
+>   returns the exact construct -> **worse**: bank-statement 172 words over and `eq-matrix-05` back to 2.
+> * **The two clears are real**: `eq-matrix-05` 2 -> 1 and `script-devanagari-heavy-08` 2 -> 1, both
+>   scored afterwards (deva 40/47). The cost is one document refused that was clean. 7 -> 6 with a
+>   regression is not a fix; engine reverted, corpus reconverted, store re-measured to 7 of 244,
+>   `regress.py --check` PASS.
+> * **Do not build a fifth `w:spacing` form on this class.** `bank-statement-horizontal-rules-only` is a
+>   sheet of horizontal rules whose body is floored fragments, the one document where the construct's
+>   licence has no solution on the page. What is left is the 16 Dec list: the empty-surplus-sheet /
+>   table-band arms for `330` and `itr`, and the multi-sheet reflow for the three forms.
+> * **AND A REFUSAL CAN LEAVE THE COUNT WITHOUT BEING CLEARED — measured this run.** After the revert
+>   `--report` printed **5 refused of 242** where the truth was **7 of 244**: `330` and `itr` dropped out
+>   of the denominator because their `word/document.xml` does not reproduce byte-identically across two
+>   builds of the SAME engine, so every rebuild retires their verdict. Both were re-measured and the
+>   count restored. **Read the denominator, not just the numerator, and re-measure the "queued for
+>   re-measure" list before quoting a count.**
+
 > **17 DEC (relay) — THE BODY-LINE CHARGE FAMILY (ATTEMPT 119) IS DOUBLE-COUNTED. DO NOT REBUILD IT, AND DO
 > NOT TUNE ITS DOSE OR ITS SCOPE: AT THE DOSE THE CODE DOCUMENTS IT CLEARS NOTHING.**
 >

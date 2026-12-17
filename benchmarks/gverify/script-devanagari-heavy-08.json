@@ -3,7 +3,7 @@
  "status": "page_count_refused",
  "pages": 2,
  "want": 1,
- "at": "2026-12-16T18:56:59",
+ "at": "2026-12-17T11:02:25",
  "extra_pages": [
   {
    "page": 2,
@@ -14,7 +14,146 @@
   }
  ],
  "export": "script-devanagari-heavy-08.refused.pdf",
+ "superseded": {
+  "name": "script-devanagari-heavy-08",
+  "status": "ok",
+  "rc": 1,
+  "at": "2026-12-17T10:58:16",
+  "passed": 40,
+  "total": 47,
+  "failed": [
+   "04_chars_missing",
+   "10_font_sizes",
+   "17_matched_runs",
+   "18_displacement",
+   "25_invisible_text",
+   "47_margins",
+   "59_shape_anchor"
+  ],
+  "displacement": {
+   "med_dy": 12.6,
+   "worst_dy": 62.1,
+   "med_dx": 0.3,
+   "bad_pages": [
+    0
+   ],
+   "runs_matched": 31,
+   "pages": [
+    {
+     "page": 1,
+     "runs": 31,
+     "n_out": 16,
+     "budget": 2,
+     "every_run_out": false,
+     "worst_pt": 62.1,
+     "worst_over_tolerance": 19.71
+    }
+   ],
+   "n_out": 16,
+   "out_runs": [
+    {
+     "abs_pt": 62.1,
+     "dy": 62.1,
+     "size": 9.0,
+     "text": ": "
+    },
+    {
+     "abs_pt": 61.05,
+     "dy": 61.05,
+     "size": 11.0,
+     "text": "\u0909\u0926\u094d\u0918\u093e\u091f\u0928"
+    },
+    {
+     "abs_pt": 61.05,
+     "dy": 61.05,
+     "size": 11.0,
+     "text": "\u0906\u0930\u0902\u092d"
+    },
+    {
+     "abs_pt": 60.05,
+     "dy": 60.05,
+     "size": 11.0,
+     "text": "\u092a\u094d\u0930\u0936\u094d\u0928"
+    },
+    {
+     "abs_pt": 60.05,
+     "dy": 60.05,
+     "size": 11.0,
+     "text": "\u0938\u0935\u093e\u0932"
+    },
+    {
+     "abs_pt": 59.05,
+     "dy": 59.05,
+     "size": 11.0,
+     "text": "\u0935\u093f\u0926\u094d\u092f\u093e\u0930\u094d\u0925\u0940"
+    },
+    {
+     "abs_pt": 59.05,
+     "dy": 59.05,
+     "size": 11.0,
+     "text": "\u091b\u093e\u0924\u094d\u0930"
+    },
+    {
+     "abs_pt": 58.05,
+     "dy": 58.05,
+     "size": 11.0,
+     "text": "\u0926\u0942\u0938\u0930\u093e"
+    },
+    {
+     "abs_pt": 57.05,
+     "dy": 57.05,
+     "size": 11.0,
+     "text": "\u0936\u094d\u0930\u0943\u0902\u0916\u0932\u093e"
+    },
+    {
+     "abs_pt": 57.05,
+     "dy": 57.05,
+     "size": 11.0,
+     "text": "\u0938\u093f\u0932\u0938\u093f\u0932\u093e"
+    },
+    {
+     "abs_pt": 56.05,
+     "dy": 56.05,
+     "size": 11.0,
+     "text": "\u0915\u0943\u0937\u094d\u0923"
+    },
+    {
+     "abs_pt": 56.05,
+     "dy": 56.05,
+     "size": 11.0,
+     "text": "\u0915\u093e\u0928\u094d\u0939\u093e"
+    },
+    {
+     "abs_pt": 55.05,
+     "dy": 55.05,
+     "size": 11.0,
+     "text": "\u0936\u092c\u094d\u0926"
+    },
+    {
+     "abs_pt": 55.05,
+     "dy": 55.05,
+     "size": 11.0,
+     "text": "\u0905\u0930\u094d\u0925"
+    },
+    {
+     "abs_pt": 39.67,
+     "dy": 39.67,
+     "size": 11.0,
+     "text": "\u0932\u093f\u0916\u093f\u090f\u0964"
+    },
+    {
+     "abs_pt": 12.63,
+     "dy": 12.63,
+     "size": 11.5,
+     "text": ", "
+    }
+   ]
+  },
+  "docxml": "97894ece43863cc8656a7bf60ff99e5a658f2efcb152b730e514ee5e06dd9b88",
+  "engine": "71cc5dd90d8460f5",
+  "checks": "410325-1797503338"
+ },
  "docxml": "9534e27718de2e9a6f64f4b3dfe65842c786a969cdaf60434f15a7b3358cd278",
- "engine": "19282927258e6ed6",
- "checks": "410325-1797446830"
+ "engine": "cc26032089ec6e51",
+ "checks": "410325-1797503338"
 }
