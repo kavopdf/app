@@ -1,30 +1,13 @@
 {
- "agents": [
-  {
-   "id": "4SW6A0M1AQ9MBRN3YF2F3CYCH3",
-   "agent": "Explore",
-   "title": "Page-count prior attempts",
-   "status": "completed",
-   "seconds": 261,
-   "returned": "distilled every prior page-count attempt for the six refused documents and the approaches proven dead"
-  },
-  {
-   "id": "4CTNC318968HC8QW4V8Q3G1GQW",
-   "agent": "Explore",
-   "title": "Audit the landed patch",
-   "status": "completed",
-   "seconds": 257,
-   "returned": "adversarial read of a0fb1c6ac: found the Google displacement (200.38 pt) missing from the commit message and the finding, and the subject-selection defect - both now recorded"
-  }
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 1,
- "ended": "22:19",
- "ended_ts": 1797526154.6954803,
- "kept": 1,
- "needs_human": 0,
+ "started_ts": 1797528616.706823,
+ "started": "23:00",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
+ "kept": 0,
+ "docs_improved": 0,
+ "agents": [],
  "obstacles_cleared": 0,
- "started": "21:02",
- "started_ts": 1797521536.1199257
+ "needs_human": 0
 }
