@@ -36,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageB-02 | page-count | B | does any model quantity separate the nine Google refusals from the res | 13:57 | 13:52 | running |  |
-| pageB-05 | page-count | B | render the nine Google-refused documents through Drive and report what | 15:22 | 15:00 | running |  |
 | pageB-06 | page-count | B | the delegated Drive loop is blocked: a sub-agent cannot call the platf | 15:22 | 15:01 | running |  |
 | 00_pA-01 | 00_page_count | A | read DocxWriter page-height, margins, line-height and the cell box; pr | 16:22 | 16:08 | running |  |
 | 00_pA-02 | 00_page_count | A | audited the nine refusals element by element against Google's extra_pa | 16:22 | 16:10 | running |  |
@@ -60,16 +58,14 @@ unfinished work, not as a result.
 | consA-01 | construct | A | design a per-page switch that writes anchored txbx boxes as flowed par | 06:13 | 06:35 | running |  |
 | reviB-01 | review | B | attack that design - verified the code anchors by hand: spacingTw 706  | 06:13 | 06:37 | running |  |
 | 00_pexplore-01 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:18 | 08:10 | running |  |
+| 00_pexplore-02 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:25 | 08:10 | landed | FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md |
+| 00_pexplore-03 | 00_page_count | explore | what does 041122 hold that a renderer bills three extra sheets for: pe | 08:25 | 08:24 | landed | FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:31` agent deployed: 00_page_count / B - where the surplus height of the six single-sheet refusals comes from, per bucket
-- `22:45` attempt 86 on 00_page_count -> reverted (4/9 moved)
-- `22:46` attempt 88 on 00_page_count -> reverted (4/9 moved)
-- `22:52` attempt 89 on 00_page_count -> reverted (0/2 moved)
 - `23:37` attempt 90 on 00_page_count -> reverted (0/9 moved)
 - `23:50` attempt 91 on 00_page_count -> reverted (0/1 moved)
 - `23:50` attempt 92 on 00_page_count -> reverted (0/1 moved)
@@ -91,6 +87,10 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:27` attempt 107 on 00_page_count -> reverted (1/7 moved)
 - `08:18` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
 - `08:23` attempt 110 on 00_page_count -> reverted (0/244 moved)
+- `08:25` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
+- `08:25` agent deployed: 00_page_count / explore - what does 041122 hold that a renderer bills three extra sheets for: per-page car
+- `08:25` agent landed: 00_pexplore-02 /  -> FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md
+- `08:25` agent landed: 00_pexplore-03 /  -> FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md
 
 ## Where the rest of the state lives
 
