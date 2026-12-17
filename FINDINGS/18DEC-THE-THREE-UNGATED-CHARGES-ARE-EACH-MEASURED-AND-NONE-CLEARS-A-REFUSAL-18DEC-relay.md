@@ -102,3 +102,34 @@ on both renderers.
     python3 tools/p2w-bench/corpus-convert.py --ensure -j 6
     # apply the three edits in section "The measurements" above, rebuild, re-convert,
     # then per document: platform upload -> gpage-local.py --keys
+
+## The fifth build: the emitter the 17 Dec file could not name, named and measured
+
+A read-only sub-agent deployed this run closed the open link. `FINDINGS/18DEC-THE-PAGE-9-EMITTER-IS-
+ANCHORSHAPE-62-ANCHORED-BOXES-ONE-FLOWED-LINE-agent.md`: page 9's 63 text-bearing paragraphs are
+**62 anchored text boxes and 1 flowed line**. One line (`Annexure-2`) misses its own y by 20.24 pt,
+trips the zero-gap anchor rule (`flowFromBox:7067`, `ZERO_GAP_FLOOR_PT` 6.0) and sets `ctx.positioned`,
+which routes every remaining paragraph on the page through `anchorShape`
+(`DocxWriter.java:8389`, paragraph emitted at 8462) — an emitter that adds nothing to `flowTw` and
+nothing to `googleExtraTw`. `flowFromBox` charged the one flowed line, hence `extra=79` for 63 lines.
+
+Built as arm A, one statement:
+
+    if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(1f);   // anchorShape
+
+| build | 041122 | Fillable | Prakashan | eq-matrix | itr | LibreOffice | page 9's `extra` |
+|:--|--:|--:|--:|--:|--:|:--|--:|
+| HEAD control | 12 | 12 | 12 | 2 | 2 | 9/9/10/1/1 | 79 |
+| A — charge `anchorShape` | **12** | **12** | **12** | **2** | **2** | **9/9/10/1/1** | **4977 = 63 x 79** |
+
+The charge is right and the page is finally *seen* (`google=17369` against a `16841` budget), and the
+page count does not move: 4898 of those twips sit in absolutely positioned boxes the flow cannot move,
+so the page is still 528 tw over after any re-lay. This is the arm to keep — it is LibreOffice-neutral
+where arms 1+2+3 and 2b were not — and it is refuted on Google by five Drive renders, not by reasoning.
+
+What it refutes is the *sufficiency* of the charge, not its correctness: charging an emitter that
+writes absolutely positioned boxes buys no page, because the box's offset is the page's height whether
+or not the paragraph is billed. The lever that remains is `PAGE_POSITION_ON_ANCHOR` itself — whether a
+page that has ONE line missing its y must route all 63 through the anchored path — and that is a
+question about 21 overlaps and a 105.7 pt median |dy| the flag was introduced to fix, not about a
+charge.

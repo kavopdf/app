@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 01:15 → running IST · 27 min**
+**18 Dec 2026 · slot 01:15 → running IST · 43 min**
 
 
 ## Clean count
@@ -18,21 +18,20 @@
 
 ## Progress
 
-| Check-instances passing | **9314** of 10081 (92.4%) on 231 documents |
-| Check-instances still failing | **767** |
+| Check-instances passing | **9618** of 10409 (92.4%) on 239 documents |
+| Check-instances still failing | **791** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 8 row(s) that are not this tree's document vs 236 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (52 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (52 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (249 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.72%** — mean 6.71 → 13.95 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **231** re-measured on this engine - **8** of the 239 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
-| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 8 outstanding. Until then "fixed" means fixed on an engine that is not this one |
+| **Fixed - Google, every applicable check** | **13** of the **239** re-measured on this engine - **0** of the 239 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **5** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
@@ -45,6 +44,7 @@
 |--:|:--|--:|:--|
 | 01:31 | **reverted** | None/None | p2w.autoreserve 400 -> 1200 on the rewritten-page reserve: MEASURED through Drive, itr Google 2 pages -> 1 (source 1), last text y 828.1 of 842. But the same flag changes 47 of 244 documents' word/doc |
 | 01:42 | **reverted** | 0/None | ATTEMPT 137 (the uncharged-carrier and closed-gate arms - the three general changes named by FINDINGS/17DEC-THE-UNCHARGED-TAIL and never built). Four variants, each built (corpus rebuilt, 244 in 1.7 m |
+| 01:58 | **reverted** | 0/None | ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.au |
 
 ## Why nothing moved, in this run's own words
 
@@ -120,24 +120,20 @@
 > The tree is reverted to `562b4558250de5d3`, the corpus rebuilt on it, and `regress.py --check` reads
 > **PASS**: "txt : no document worse than baseline", "google-safe : no construct Google ignores has
 > spread". Attempt 136 in `ATTEMPTS.json`.
-
-### The run before this one said
-
-> Stage A is the only work while Google refuses anything, and all five refusals are page-count rows.
 >
-> Two of them (`itr-computation-with-slab-table`, `eq-matrix-05`) are single-sheet hairline overruns.
-> For `itr` the arm is proven and measured: `-Dp2w.autoreserve=1200` renders it **1 page in Google**
-> where HEAD renders 2. It did not land because the same flag changes **47 of 244** documents and only
-> 5 of those are refusals - the arm's own code comment says no passing document can be moved, and the
-> measurement says 42 of them can. Landing it needs 47 Google measurements, not a re-derivation.
+> ## The fifth build, and it is the one to keep
 >
-> The other three (`041122`, `Account_Opening_Form_Fillable_filled`, `Prakashan`) are not a reserve
-> problem. Their docx writes **2653 anchored `wps:txbx` text boxes**; LibreOffice honours the anchor and
-> renders 9 pages, Google lays them in flow and renders 12, with 665 images on one page and a final page
-> carrying **no words at all**. That is a construct arm, not a gap arm, and it is the one the next run
-> should take.
-
-Accounts share 10% of their significant words - a different account (the cut is 50%).
+> A read-only sub-agent closed the link the 17 Dec file left open: page 9's 63 text-bearing paragraphs
+> are **62 anchored text boxes and 1 flowed line**. One line trips the zero-gap anchor rule
+> (`flowFromBox:7067`), which sets `ctx.positioned` and routes the rest of the page through
+> `anchorShape` - an emitter that charged nothing. Charging it (`if (!ctx.autoPage) ctx.googleExtraTw +=
+> googleLineExcessTw(1f);`) moves page 9's ledger from `extra=79` to **4977 = 63 x 79** and finally
+> makes the page visible at `google=17369` against a `16841` budget. Five Drive renders: **12 / 12 / 12
+> / 2 / 2, unchanged**, and LibreOffice 9/9/10/1/1 unchanged. The charge is right and it is not
+> sufficient: 4898 of those twips sit in absolutely positioned boxes the flow cannot move, so the page
+> stays 528 tw over after any re-lay. That refutes the charge as a page-count lever and points at
+> `PAGE_POSITION_ON_ANCHOR` itself - a question about the 21 overlaps it was introduced to fix, not
+> about a charge.
 
 ## The txt
 
@@ -158,12 +154,12 @@ Accounts share 10% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 01:15 → running · 27 min |
+| Slot window | 01:15 → running · 43 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 16 |
-| Longest silence | **7.1 min** — from 01:34:08, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **7 min of 11 = 64%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 21 |
+| Longest silence | **16.3 min** — from 01:42:18, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **23 min of 27 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -171,9 +167,11 @@ Accounts share 10% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `################` |
-| other - not attributed to a tool | **0 min** | `##` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **16 min** | `##############` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
+| other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
