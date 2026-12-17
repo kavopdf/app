@@ -6,12 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 16 Dec 04:25 | fixer | build-engine | engine unchanged, compile skipped |
-| 16 Dec 04:26 | fixer | attempt | page-count:300_prescription_rx -> reverted (0/? moved) |
-| 16 Dec 04:40 | fixer | attempt | page-count:330_cad_drawing_sheet -> reverted (0/? moved) |
-| 16 Dec 04:40 | fixer | build-engine | started |
-| 16 Dec 04:40 | fixer | build-engine | engine unchanged, compile skipped |
-| 16 Dec 04:58 | fixer | claim | fixer claimed the slot |
 | 16 Dec 05:06 | fixer | build-engine | started |
 | 16 Dec 05:06 | fixer | build-engine | engine built in 7s |
 | 16 Dec 05:07 | fixer | build-engine | started |
@@ -406,3 +400,9 @@
 | 17 Dec 14:33 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
 | 17 Dec 14:33 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
 | 17 Dec 14:33 | fixer | attempt | 00_page_count -> reverted (0/? moved) |
+| 17 Dec 15:15 | fixer | build-engine | started |
+| 17 Dec 15:15 | fixer | build-engine | engine built in 8s |
+| 17 Dec 15:19 | fixer | build-engine | started |
+| 17 Dec 15:19 | fixer | build-engine | engine built in 8s |
+| 17 Dec 15:22 | fixer | build-engine | started |
+| 17 Dec 15:22 | fixer | build-engine | engine built in 7s |

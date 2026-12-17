@@ -1243,6 +1243,21 @@ def report():
         pass
     print("  refused (page count), both gates: google %d of %d, libreoffice %d of %d"
           % (len(refused), len(done), len(_lo_refused), _lo_all))
+    # GOOGLE IS PRIMARY AND ITS REFUSED DOCUMENTS WERE NEVER NAMED.
+    #
+    # The LO loop at the bottom of this block prints every LO refusal by name; the Google one
+    # printed a count and nothing else. Recorded 15 Dec by the relay run, which found four of its
+    # nine Google refusals in no pending.py row at all - a run reading this report and pending.py
+    # could not see the primary renderer's refused documents, only how many there were. Naming
+    # them costs one line per refusal and cannot be wrong in a way the count is not already wrong
+    # in: it reads the same records the count reads.
+    for _n in refused:
+        try:
+            _d = json.load(open(os.path.join(RES, _n + ".json"), encoding="utf-8"))
+            print("    Google refused: %-40s renders %s, source %s"
+                  % (_n, _d.get("pages"), _d.get("want")))
+        except Exception:
+            print("    Google refused: %s" % _n)
     if refused or _lo_refused:
         print("    STAGE A: both must read 0 before any other row may be taken. Google is primary;"
               " a change that clears LO and adds Google is not a fix.")

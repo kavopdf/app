@@ -2078,7 +2078,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2118,10 +2118,15 @@
     "outcome": "reverted",
     "reason": "FULL-PAGE-EXTENT ANCHORS ARE NOT THE CHARGE. 041122 carries 2653 wp:anchor drawings, all behindDoc, all relativeFrom=page, all inside one sheet (max page-relative y 835.7 pt of 841.9); 17 of them declare wp:extent 7559993x10692003 EMU - the whole A4 page - for a custGeom that draws a line or a box. Clamping those 17 extents (and their a:ext) to 1 EMU: Google 12 -> 12 (gpage-local.py, tag extent16dec, this run), LibreOffice 9 -> 9. Refuted - the page-sized declaration is not what makes Google lay 12 sheets for 9.",
     "total": null
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-11T21:53Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -2134,8 +2139,9 @@
    "box-dependent line charge (PATCHES/13DEC-BOX-DEPENDENT...patch) measured in GOOGLE for the first time: 30 documents, HEAD vs variant, gpage.py unique names. Google refusals 16 -> 28 of 30. 041122 12->14, Fillable 12->14, Prakashan 13->19, legal-indian-court-03 2->4, 12_stamp_across_page_break 2->4, legal-pleading-us-02 2->4; 10 documents clean at HEAD became refused. It clears LO refusals 7->3 and improves 85 documents on the LO ink leg, but Google is primary and it destroys it. REFUTED on the primary renderer."
   ],
   "skipped_at": "13 Dec 12:32",
-  "state": "skipped",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "state": "open",
+  "unskipped_at": "2026-12-17T09:54Z",
+  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:07_stamp_over_table": {
   "attempts": 6,
@@ -2511,7 +2517,7 @@
   "why": "reached 5 attempts without closing"
  },
  "page-count:330_cad_drawing_sheet": {
-  "attempts": 7,
+  "attempts": 8,
   "first_seen": null,
   "history": [
    {
@@ -2590,10 +2596,15 @@
     "outcome": "reverted",
     "reason": "line-raise rule (w:line -> 1.15*sz, w:before cut by the same) applied to 276 paragraphs over 10 documents: LibreOffice-neutral on 4 of 10, moves 6 of 10 (eq-matrix 207.60 pt, script-dev 9.60, itr 4.70",
     "total": null
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T08:00Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -2617,9 +2628,10 @@
   ],
   "requeues": 0,
   "skipped_at": "15 Dec 15:33",
-  "state": "skipped",
+  "state": "open",
   "status": "OPEN",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "unskipped_at": "2026-12-17T09:54Z",
+  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:341_shipping_manifest": {
   "attempts": 2,
@@ -3156,7 +3168,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3196,10 +3208,15 @@
     "at": "2026-12-14 22:30",
     "outcome": "reverted",
     "reason": "arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13"
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T17:00Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3213,11 +3230,12 @@
    "byte-level probe, both 9-page forms with all w:drawings stripped (2653 and 2656), rendered through gpage.py unique names: Google 12 -> 11 on BOTH. So the anchored-shape emission is worth exactly one of the three extra pages on each form, and the other two are the over-budget rows the debugBudget ledger prints (pages 5 and 6 at 18510 and 18240 against 16836). Removing drawings is not a fix - the rules are the form - so the change is to emit one shape per drawn path instead of one per fragment. Not built: needs a 244-doc convert and regress.",
    "cell box on a rewritten page: Google 12 -> 11 pages for a 9-page source (one sheet back, still refused), 22/47."
   ],
-  "state": "skipped",
-  "why": "reached 5 attempts without closing"
+  "state": "open",
+  "unskipped_at": "2026-12-17T09:54Z",
+  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 5,
+  "attempts": 6,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3257,10 +3275,15 @@
     "at": "2026-12-14 22:30",
     "outcome": "reverted",
     "reason": "arm 1 - cellWrapLines wired into the row model (both branches): 0 of 244 bytes changed at the HEAD gate; open, 33 of 244 change and this document's page count is still wrong (render 12 for want 9 / 13"
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T17:00Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "9414a54dd",
   "outcomes": [
    "lead",
@@ -3271,8 +3294,9 @@
    "cell box on a rewritten page: Google 13 -> 11 pages for a 10-page source (two sheets back, still refused), 27/47.",
    "PINFITS stale read: pageFits(:5641) skips a pinned paragraph but p.pinned is set by pinShortParas, whose only call site (:3056) is inside pageBody, AFTER pageFits(:2059) - so the skip never skipped and ctx.spendGaps was decided on the unpinned page. Arm: call pinShortParas(page) before pageFits. Measured against a clean --force HEAD build: 2 of 244 bodies change (Prakashan +5670, table-inside-two-column-page +4569). Google: Prakashan 13 -> 13 (source 10), table-inside 1 -> 1, with a HEAD control rendered in the same batch. LibreOffice: 10 -> 10 and 1 -> 1. INERT on page count, not landed. PATCHES/14DEC-PINFITS-READS-THE-PIN-BEFORE-IT-IS-SET-MEASURED-INERT.patch"
   ],
-  "state": "skipped",
-  "why": "reached 5 attempts without closing"
+  "state": "open",
+  "unskipped_at": "2026-12-17T09:54Z",
+  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing"
  },
  "page-count:bus-timetable-station-left-times-right": {
   "attempts": 5,
@@ -3334,7 +3358,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3384,11 +3408,16 @@
     "outcome": "lead",
     "reason": "Not attempted on the renderer this run. eq-matrix-05 has auto=0 (no lineRule=auto paragraph at all) and uses CM10/F34/F36 - so the auto-line arm cannot apply and the face is unmeasured. Its overflow i",
     "total": null
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "kept": false,
   "last": null,
-  "last_attempt": "2026-12-15T17:14Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3408,7 +3437,7 @@
   "why": "re-opened 2026-12-15T17:14Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 8,
+  "attempts": 9,
   "first_seen": null,
   "history": [
    {
@@ -3492,10 +3521,15 @@
     "outcome": "reverted",
     "reason": "second arm, different construct: an empty 1pt <w:r> in each of the 38 empty-cell paragraphs - Google 2 pages, surplus ink 205.5 pt, identical to HEAD and to the pPr arm. Google charges an empty paragr",
     "total": null
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-14T17:00Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "ac625193c",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3519,9 +3553,10 @@
   ],
   "requeues": 0,
   "skipped_at": "15 Dec 05:03",
-  "state": "skipped",
+  "state": "open",
   "status": "OPEN",
-  "why": "reached 5 attempts without closing (skip.py limit)"
+  "unskipped_at": "2026-12-17T09:54Z",
+  "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:newsletter-3col-header-footer": {
   "attempts": 5,
@@ -3971,7 +4006,7 @@
   "why": "re-opened 2026-12-16T03:09Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:script-devanagari-heavy-08": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-13 06:22",
@@ -4030,10 +4065,15 @@
     "at": "2026-12-16 08:40",
     "outcome": "reverted",
     "reason": "pitchinline=1: Google 2 -> 1 MEASURED via gpage-local.py (tag pi16dec_script-devanagari-heavy-08). LO page count 1 -> 1. Not landed for the same unmeasured LO pixel cost."
+   },
+   {
+    "at": "2026-12-17 15:24",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-16T03:10Z",
+  "last_attempt": "2026-12-17T09:54Z",
   "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "proxy",
