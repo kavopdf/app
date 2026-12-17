@@ -6233,3 +6233,40 @@ form is that the pipeline is producing measured causes and has not yet converted
 that passes a check. The instrument decision above stands unchanged - the store on this pod still
 reads 0 of 244 on the engine in the tree, because the corpus was rebuilt on the fixer's pod and this
 one is still COLD.
+
+### 12:06 pass - nothing stopped, the score row flat for another day, and no cron tool
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google
+reads `unreadable` for the reason already recorded above: this pod has no corpus, `corpus-convert.py
+--status` reads PDFs 0, .docx 0, state COLD, engine cc26032089ec6e51. classify reads `waiting`, which is
+not stopped. fix reads `moving`, 9 attempt(s) in 3 h, and the fixer took the slot at 06:31:20 on this
+pod's clock (commit cb518f684, `round.py --phase` = fix, round 1 of 3, 144 open classes, 243 of 244
+scored). The slot is live, so nothing was released and `round.py --release-fixer --force` was not run.
+
+**The trend row did not move, and that is the signal.** progress.py appended nothing because today's row
+already existed: .docx open 157 -> 157, .txt failing 11 -> 11, Google measured 237 -> 237, Google clean
+13 -> 13. With the fixer's 9 attempt(s) in 3 h beside it, the honest reading is that the fixer is
+spending attempts and not converting one into a passing document. The one number that did move is
+measurement currency: `gverify.py --report` now reads libreoffice 41 of 244 current against the engine
+in the tree, where the 06:05 pass read 21 - the instrument is catching up, the score is not.
+
+**STEP 5 decision: unchanged, and not overturned.** The 03:08 finding stands - the store reads 244
+record(s) with 0 measured on the engine in the tree (cc26032089ec6e51), google 0 of 244 current, and
+that is an instrument one engine behind, not a class that is unwinnable. So no class is parked with
+`classpick.py --exhaust` and no approach is replaced: parking a class on a document set measured against
+the wrong engine would be a verdict on the wrong evidence. **What would overturn it:** one gverify run on
+the tree's engine reporting more than 0 of 244 google current, or a measure-google row reading `done` or
+`moving` against the engine in the tree instead of `unreadable`.
+
+**No cron tool - this is a missing tool, not a decision, and it is restated here because it is still
+true.** This watchdog has no `cron` operation: it is absent from the tool list, and `tool_search` for
+cron list/create/delete returns only unrelated platform and integration tools. A paused, stale or zombie
+cron therefore cannot be moved by automation from this run, and no cron state was read. The calls it
+would have made, in the brief's order: `cron(action="list")`, then
+`cron(action="runs", cron_id="01M7Y5WNJ9E0N78KRHX2TRJGQ6")` and
+`cron(action="runs", cron_id="01M7Y6DSBB2KBYAREFVMHYAB4D")` for the fixer pair,
+`cron(action="pause", cron_id=...)` then `cron(action="resume", cron_id=...)` for a stale
+`next_fire_at`, and `cron(action="delete", cron_id=...)` then `cron(action="create", name=...,
+schedule=..., prompt=...)` for a zombie run. Because of this, whether the :50 fixer and :10 relay are
+still enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim
+commit, which is repository evidence, not platform evidence.
