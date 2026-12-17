@@ -1,15 +1,13 @@
 {
- "agents": [
-  "Page-count arm census",
-  "Writer repair audit"
- ],
- "attempts": 3,
- "class": "00_page_count",
- "docs_improved": 0,
- "ended": "10:22",
- "ended_ts": 1797483137.761626,
+ "started_ts": 1797485257.059148,
+ "started": "10:57",
+ "ended_ts": null,
+ "ended": null,
+ "class": "",
+ "attempts": 0,
  "kept": 0,
- "started": "09:55",
- "started_ts": 1797481516.6378102,
- "window_for_claim": 1797481516.6378102
+ "docs_improved": 0,
+ "agents": [],
+ "obstacles_cleared": 0,
+ "needs_human": 0
 }
