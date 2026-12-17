@@ -26256,3 +26256,9 @@
 {"t": 1797495597.8549793, "ist": "13:49:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797495597.8988338, "ist": "13:49:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797495601.406404, "ist": "13:50:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797495612.3631694, "ist": "13:50:12", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797495612.3876717, "ist": "13:50:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797495612.409311, "ist": "13:50:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797495615.9765284, "ist": "13:50:15", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797495649.7656565, "ist": "13:50:49", "ev": "release", "d": "fixer released (dead claim, not this run's)"}
+{"t": 1797495649.7682216, "ist": "13:50:49", "ev": "killed", "d": "fixer: dead claim released by a later run - ran 16 min"}

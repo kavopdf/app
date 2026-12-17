@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 117,
+  "attempts": 119,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 02:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "instrument: the even-shave census, and the page-count arm it refutes"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago'",
-    "total": null
-   },
    {
     "at": "2026-12-17 05:11",
     "changed": {
@@ -206,10 +194,39 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998",
     "total": null
+   },
+   {
+    "at": "2026-12-17 11:26",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 118 (auto scoped + the foot band taken from the flow's real text bottom instead of the declared box, so the footPart move survives the construct). Built (engine 1a770b6f9aac3d8c), converted al",
+    "total": null
+   },
+   {
+    "at": "2026-12-17 12:38",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-17 12:15",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the body-line Google charge is not landed"
+    },
+    "completed": 24,
+    "moved": 2,
+    "total": 7,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 119 (the body-line Google charge). READ: Ctx.googleExtraTw is documented as the sum of googleLineExcessTw over the page's FLOW LINES (DocxWriter.java:1907) and is summed at two sites only - the tabbed-field paragraph (6010) and the ticked-checkbox paragraph (6974); fitPage (1675), which every ordinary body line goes through, charged nothing. BUILT (behind -Dp2w.linecharge, default off) and MEASURED THROUGH DRIVE, before and after, on the bytes in out/. ATTEMPT A: -Dp2w.abandon=0 on eq-matrix-05 - still 2 pages and WORSE (p1 ink 801.0 -> 826.0, p2 205.5 -> 386.0). The abandon rule was right; refuted. ATTEMPT B: charge unscoped - script-devanagari-heavy-08 2 -> 1 CLEARED, 041122 12 -> 14, Prakashan 12 -> 19. Refuted. ATTEMPT C: charge scoped to docSourcePages == 1 - 24 of 244 word/document.xml change, all 24 uploaded to Drive and exported on the arm's bytes: 24 of 24 render at their source page count, eq-matrix-05 2 -> 1 and script-devanagari-heavy-08 2 -> 1 CLEARED, Google refused 7 -> 5 of 243, LibreOffice 0. AND THE GATE REFUSED IT: regress.py --check 'docx: 3 document(s) fail MORE of Google's 42 checks - 76_devanagari_table 3 -> 4, script-mixed-indian-07 5 -> 6, script-telugu-03 6 -> 7'. ATTEMPT D: the two obvious narrowings - excess against the DECLARED line instead of the hairline, and the charge moved after fitPage's inColumn early return - produce identical extra on all five (6916/11220/7372/5434/9364), so neither is the discriminator. WHY IT CANNOT BE TUNED: the two families read the same test. written+extra against budget 16836: deva 18225 (Google spills, cleared), eq-matrix 17811 (spills, cleared), 76_devanagari_table 19363 (does NOT spill), script-mixed-indian-07 21224 (does NOT), script-telugu-03 17164 (does NOT). No dose and no scope separates them from inside fitPage. NOT LANDED: engine reverted to HEAD cc26032089ec6e51, corpus reconverted (0 of 244 differ), the 24 gverify/gverify-lo records restored from git, regress.py --check PASS. THE SHAPE OF THE NEXT ATTEMPT is in FINDINGS/17DEC-THE-LINE-CHARGE-CLEARS-TWO-REFUSALS-AND-COSTS-THREE-DOCUMENTS-ONE-CHECK-fixer.md: charge the FACE's box from the relay's measured per-face table (NotoSerifDevanagari 1.555 em against the engine's one constant 1.18), and make the trigger read ctx.pageInkBottomPt, which the writer already measures at 3558 and never uses here."
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
-  "last_attempt": "2026-12-17T04:08Z",
+  "last_attempt": "2026-12-17T07:08Z",
   "last_engine": "63db4f796",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -308,12 +325,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google.",
+  "reason": "ATTEMPT 118 (auto scoped + the foot band taken from the flow's real text bottom instead of the declared box, so the footPart move survives the construct). Built (engine 1a770b6f9aac3d8c), converted all 244, rendered the nine deciding documents through Drive. REFUTED and worse than 116/117: eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 clear as before, but SIX documents are refused (07_stamp_over_table, 300_prescription_rx, 301_lab_report_panel, 330_cad, 341_shipping_manifest, 360_restaurant_menu, bank-statement 1->2 each) - 301_lab_report_panel joins the list, so taking the foot band from flowBottomTw moves a line into a footer on a page that had room and costs it a page too. Net 7 -> 11. The auto construct is refuted on its whole blast radius, not on the 7 refusals: three independent scoping/footPart variants each clear 2 and add 5 or 6.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -407,7 +425,8 @@
    "SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, converted the whole corpus (244) and compared word/document.xml against the HEAD build: the patch is INERT on its named target itr-computation-with-slab-table (document.xml byte-identical - the page carries no top-level w:before of 1776 twips to pay, its 6619 twips of growth is inside cells and shaveGapThatCanPay refuses a gap inside a table) and moves exactly two documents no refusal names: property-tax-receipt, admit-card. Clears no refusal and changes two clean documents, so it is dropped unmeasured in Google.",
    "NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank paper under it, and one declared row of 4630 twips (231 pt) is the only row taller than that space - so a cantSplit row that does not fit is what pushes the page. Measured on Google through Drive: cantSplit removed = 14 pages, HEAD control 12 pages on the same instrument in the same run. REFUTED and in the wrong direction: letting the renderer split those rows costs two more sheets, so the tag is protective on this document, not the blocker.",
    "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents through Drive. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1, and it ADDS five Google refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10. Controlled: the HEAD-construct build of bank-statement, uploaded by the same route in the same run, renders 1 page; the arm renders 2. Cause: under auto the foot paragraph's gap is unshaved, so footPart refuses the move and the line that was a section footer becomes body ink at the foot of the sheet, which Google answers with a page break.",
-   "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google."
+   "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google.",
+   "ATTEMPT 118 (auto scoped + the foot band taken from the flow's real text bottom instead of the declared box, so the footPart move survives the construct). Built (engine 1a770b6f9aac3d8c), converted all 244, rendered the nine deciding documents through Drive. REFUTED and worse than 116/117: eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 clear as before, but SIX documents are refused (07_stamp_over_table, 300_prescription_rx, 301_lab_report_panel, 330_cad, 341_shipping_manifest, 360_restaurant_menu, bank-statement 1->2 each) - 301_lab_report_panel joins the list, so taking the foot band from flowBottomTw moves a line into a footer on a page that had room and costs it a page too. Net 7 -> 11. The auto construct is refuted on its whole blast radius, not on the 7 refusals: three independent scoping/footPart variants each clear 2 and add 5 or 6."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

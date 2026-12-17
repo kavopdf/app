@@ -769,6 +769,22 @@ def _write_own_claim(name, stamp, first=None):
         pass
 
 
+def _claim_is_mine(name, started):
+    """True when the claim in the record carries a stamp THIS sandbox wrote.
+
+    The same witness the autopsy in release() already trusts (_own_claim_stamp /
+    _own_claim_first), asked as a question about ownership rather than about a record.
+    A sandbox that has never claimed answers False, which is the answer that keeps it
+    away from somebody else's slot.
+    """
+    if not started:
+        return False
+    for _ts in (_own_claim_stamp(name), _own_claim_first(name)):
+        if _ts and abs(float(_ts) - float(started)) < 1.0:
+            return True
+    return False
+
+
 SLOT_NAMES = ("fixer", "baseline", "classifier", "gverify")
 
 
@@ -1453,7 +1469,7 @@ def _argval(argv, flag):
         return ""
 
 
-def release(name, force=False, reason=""):
+def release(name, force=False, reason="", dead=False):
     """Release a slot, and for the fixer, refuse to waste it.
 
     THE COMMIT GATE COMES FIRST, AND IT IS NOT BYPASSED BY --force. No commit may land, for the
@@ -1487,6 +1503,58 @@ def release(name, force=False, reason=""):
     """
     s = load()
     started = s.get("%s_started" % name) or 0
+    # A CLAIM THAT IS NOT YOURS, HELD BY A RUN THAT IS DEAD, HAS NO WAY OUT OF THIS FUNCTION.
+    #
+    # Measured 17 Dec: the :50 run claimed at 12:01:20, beat for the last time at 12:39:37
+    # ("writing the report") and stopped without releasing. Every gate below asks what THIS
+    # run did - attempts, agents, pending rows, the engine it changed - and reads a record
+    # that describes the run that died. So `--release-fixer --force` answered
+    # "refused: 0 agent(s) with --force, and no unresolved blocker from today" (line 1586)
+    # and the slot could only come back by ageing out at CLAIM_STALE_MIN. Nothing in this
+    # function ever asked whether the claim was the caller's.
+    #
+    # This branch does NOT relax a single gate on the caller's own release: it refuses
+    # outright when the claim is this sandbox's own, and it refuses unless the claim is
+    # already stale by the same limit claim() reaps on. Everything it skips below is a
+    # question about work the caller did not do.
+    _foreign_dead = False
+    if dead:
+        if not started:
+            print("refused: there is no claim on %s to release." % name)
+            return 1
+        if _claim_is_mine(name, started):
+            print("refused: the %s claim is this sandbox's own (claimed %s)." % (name, ist_at(started)))
+            print("That is a normal release and it must pass every gate below: --release-%s." % name)
+            return 1
+        _newest = max(float(started),
+                      float(s.get("%s_last_beat" % name) or 0),
+                      float(s.get("%s_doing_since" % name) or 0))
+        _b = _beacon_remote(name)
+        if _b:
+            _newest = max(_newest, float(_b))
+        _age = claim_age_min(_newest)
+        _limit = CLAIM_STALE_MIN.get(name, 60)
+        if _age is None or _age < _limit:
+            print("refused: the %s claim is %d min old and still beating (stale after %d min)."
+                  % (name, _age or 0, _limit))
+            print("A slot that is beating is not yours to release - OWNERSHIP.md §5.")
+            return 1
+        _foreign_dead = True
+        print("%s: releasing a DEAD claim this sandbox does not hold - claimed %s, last activity"
+              % (name, ist_at(started)))
+        print("  %d min ago. The gates below are skipped because they ask what THIS run did, and"
+              % _age)
+        print("  this run never held this claim. They are unchanged for this run's own release.")
+        try:
+            _e_now = (sh("git log -1 --format=%h -- app/src/main/java/com/kavopdf/app/engine/",
+                         timeout=60)[1] or "").strip()
+        except Exception:
+            _e_now = ""
+        _e_claim = (s.get("%s_engine_at_claim" % name) or "").strip()
+        if _e_now and _e_claim and _e_now != _e_claim:
+            print("  WARNING: the engine moved under the dead run (%s -> %s). This release does NOT"
+                  % (_e_claim, _e_now))
+            print("           revert it: measure the corpus before anything is landed.")
     # A finished round is not a wasted slot. When no class is still OPEN the run's work is done
     # and it must be able to release and close - otherwise this check would block the only exit
     # from the fix phase, which is a worse bug than the one it fixes.
@@ -1514,7 +1582,7 @@ def release(name, force=False, reason=""):
     # because the engine and verify_txt.py both move during `fix`. A brief is a promise; this is the
     # check that makes it one. --force still works, and it writes to RUN-LOG.md, so an honest skip
     # is visible rather than silent.
-    if name == "baseline" and started and not force:
+    if name == "baseline" and started and not force and not _foreign_dead:
         try:
             _hs = json.loads(__import__("subprocess").run(
                 [sys.executable, os.path.join(HERE, "health.py"), "--json"],
@@ -1537,7 +1605,7 @@ def release(name, force=False, reason=""):
             print("         refresh BASELINE-BRIEF.md section 0 asks for. Refresh it and commit only",
                   " the .txt files, or release with --force and say why.")
             return 1
-    if name == "fixer" and started and s.get("phase") == "fix" and any_open:
+    if name == "fixer" and started and s.get("phase") == "fix" and any_open and not _foreign_dead:
         age = claim_age_min(started) or 0.0
         done = _attempts_this_run()
         # NO CLOCK. ONE ATTEMPT, THEN THE WORK DECIDES.
@@ -1763,7 +1831,8 @@ def release(name, force=False, reason=""):
             # with the engine commit hash from BEFORE the commit that contains the change, so it can
             # never equal the post-commit hash. Same defect as the `done < 1` branch above, found by
             # the same audit and fixed the same way.
-            if _start and _now and _start != _now and not _kept and not force:
+            if (_start and _now and _start != _now and not _kept and not force
+                    and not _foreign_dead):
                 # REVERT IT, DO NOT REFUSE IT.
                 #
                 # Refusing kept the quality guarantee and cost the throughput: a refused release leaves
@@ -1843,7 +1912,8 @@ def release(name, force=False, reason=""):
         # A run may hand the slot on once the frozen backlog is clear, even with deferred rows
         # outstanding - those were added after the freeze and are not what this slot owes.
         _owed = _snapshot_open()
-        if left > 0 and not force and not (_owed == 0) and not (_stage_a and _stage_a > 0):
+        if (left > 0 and not force and not (_owed == 0) and not (_stage_a and _stage_a > 0)
+                and not _foreign_dead):
             print("refused: %d item(s) still pending. The slot is not spent while work is left." % left)
             print("A run that stops here hands back a slot the scheduler will not fill for up to an")
             print("hour, and the next run pays its setup again before touching the work. Keep going:")
@@ -1901,9 +1971,11 @@ def release(name, force=False, reason=""):
               "git push -q origin main" % name, timeout=120)
     if _rel[0] != 0:
         sh("git pull -q --rebase origin main", timeout=120)
-    _timeline("release", "%s released%s" % (name, " (forced)" if force else ""))
+    _timeline("release", "%s released%s%s" % (name, " (forced)" if force else "",
+                                              " (dead claim, not this run's)" if _foreign_dead else ""))
     if name == "fixer":
-        _handoff("--run-end", "forced" if force else "released")
+        if not _foreign_dead:
+            _handoff("--run-end", "forced" if force else "released")
         # A FORCED RELEASE OF A DEAD CLAIM IS AN AUTOPSY, NOT A NORMAL END.
         #
         # The run that held this slot is not the one releasing it - a stale claim means the run
@@ -1911,7 +1983,7 @@ def release(name, force=False, reason=""):
         # attached, or the next run's _run_record("start") overwrites it and the dead run's
         # attempts vanish. Closing it with a normal "ended" would say it finished, which is the
         # one thing it did not do.
-        if force:
+        if force or _foreign_dead:
             try:
                 import json as _j
                 _rp = os.path.join(HERE, "RUN.json")
@@ -1944,7 +2016,9 @@ def release(name, force=False, reason=""):
                     # stamped the label and never ended_ts, so every record cleared this way had
                     # an unmeasurable duration - the same 0-of-60 defect the claim branch already
                     # fixed for the other archive path. The last beat is the honest end.
-                    _close_dead_record(_prev, "killed - slot cleared by a force release",
+                    _how = ("released by a later run" if _foreign_dead
+                            else "cleared by a force release")
+                    _close_dead_record(_prev, "killed - " + _how,
                                        s.get("%s_last_beat" % name))
                     _hp = os.path.join(HERE, "RUN-HISTORY.json")
                     try:
@@ -1957,8 +2031,8 @@ def release(name, force=False, reason=""):
                     # the next reader opens, and leaving the dead run's end as `now` there would
                     # keep the lie the archive has just corrected.
                     _j.dump(_prev, open(_rp, "w", encoding="utf-8"), indent=1)
-                    _timeline("killed", "%s: dead claim cleared by a force release - ran %.0f min"
-                              % (name, float(_prev.get("duration_min") or 0)))
+                    _timeline("killed", "%s: dead claim %s - ran %.0f min"
+                              % (name, _how, float(_prev.get("duration_min") or 0)))
             except Exception:
                 pass
         _run_record("end")
@@ -2249,6 +2323,11 @@ def main(argv):
 
     if "--agent" in argv:
         return record_agent(argv)
+
+    if "--release-dead-fixer" in argv:
+        # A DEAD PREDECESSOR'S CLAIM IS NOT THE CALLER'S TO PASS THROUGH ITS OWN GATES.
+        return release("fixer", force="--force" in argv, reason=_argval(argv, "--reason"),
+                       dead=True)
 
     if "--release-fixer" in argv:
         return release("fixer", force="--force" in argv, reason=_argval(argv, "--reason"))

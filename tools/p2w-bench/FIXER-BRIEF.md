@@ -2952,7 +2952,13 @@ isko khud hee khud ko dekhna hoga ki wo kaam kar raha hai ya nhi"*
 **Read what they say about the run before yours.** If a run shows a gap longer than the slot, or a run
 that claimed and then recorded nothing, **that is a finding, and it is yours to act on**:
 
-* a **stale claim** - `round.py --release-fixer --force`, then say in the report that you cleared it
+* a **stale claim** - `round.py --release-dead-fixer`, then say in the report that you cleared it.
+  That command releases a claim THIS sandbox does not hold and refuses one that is still beating, so
+  it cannot take a live run's slot; it also refuses when the claim is your own, which is the case
+  `--release-fixer` is for. Measured 17 Dec: `--release-fixer --force` answered "refused: 0 agent(s)
+  with --force" on a dead predecessor's claim, because every gate in `release()` asks what the
+  CALLER did - and the caller had done nothing, it had just arrived. The slot then had to age out at
+  CLAIM_STALE_MIN, 45 minutes of a 45-minute slot.
 * a **run with no beacon at all** - it never got past the clone. Write it into `BLOCKERS.md`; the next
   run needs to know the failure is above the repository
 * **a fire that never happened** - `TIMELINE.jsonl` has a hole wider than the schedule. That is a missed
