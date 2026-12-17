@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 23:59 → running IST · 1h 33m**
+**18 Dec 2026 · slot 23:59 → 01:34 IST · 1h 34m**
 
 
 ## Clean count
@@ -85,11 +85,12 @@ renders 9 pages, Google lays them in flow and renders 12, with 665 images on one
 carrying **no words at all**. That is a construct arm, not a gap arm, and it is the one the next run
 should take.
 
+
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-17 22:29** |
+| Measured | **2026-12-18 01:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -107,12 +108,12 @@ should take.
 
 | | |
 |:--|:--|
-| Slot window | 23:59 → running · 1h 33m |
+| Slot window | 23:59 → 01:34 · 1h 34m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 84 |
+| Tool beats | 90 |
 | Longest silence | **49.0 min** — from 00:42:18, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 7 |
-| Time with no tool call | **80 min of 92 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **80 min of 94 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -123,6 +124,12 @@ should take.
 | setup - claim, housekeeping, reading the gate | **9 min** | `##` |
 | build - compiling the engine | **21 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `###############` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `heartbeat from a run that does not hold fixer: gverify: stage classify - regenerating capability table`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

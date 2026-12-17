@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 23:59 → running IST · 1h 34m**
+**18 Dec 2026 · slot 23:59 → 01:34 IST · 1h 34m**
 
 
 ## Clean count
@@ -55,309 +55,25 @@
 
 ### The run before this one said
 
-> This run was STAGE A and it took `[page-count]` rows, as the order requires. It closed none.
->
-> **Google refused 5 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.** Google clean 13 -> 13.
->
-> ## The first thing it had to fix was the number it was reading
->
-> The pod arrived with 186 of 244 rows measured and 58 `.docx` not on disk: `pod-prep` had been killed
-> by the 1607 MiB limit at 18:31, half way through the corpus build. A run that plans against that
-> report is planning against 58 documents it cannot see. This run finished the build
-> (`corpus-slice.py`: 55 converted, 0 failed, stamp `562b4558250de5d3`), and rebuilt it twice more
-> while testing arms, ending with 244 of 244 docxml hashes matching the store on both legs.
->
-> ## It judged the five by the renderer instead of by the writer
->
-> Every earlier arm on this class was aimed at a `.docx` and scored by the writer's own model of it.
-> This run rendered each refused document through Google (upload -> `GOOGLEDRIVE_CREATE_FILE` as a
-> Google Doc -> export PDF) and measured the export. That produced three readings no stored record had:
->
-> - `itr-computation-with-slab-table` is a hairline overrun and its arithmetic is exact: final page
-> `16049` against `budget 16836` (39 pt of slack), `googleExtraTwSeen 866`, so the judged slack is
-> **-79 tw**, and Google spills by one table row (page 2: 24 words, last ink 53.6 of 842).
-> - `eq-matrix-05` is over in the renderer and comfortably under in the model: `written 8447`,
-> `extra 4560`, `budget 16836` - 191 pt of believed slack, and Google's page 1 ends at 801 pt for a
-> page whose own ink ends at 496.
-> - `041122` and `Fillable` do not stretch, they redistribute: Google's page 5 holds 1812 words ending
-> at 275 of 842, and the three surplus sheets carry 99 / 143 / 125 words then a sheet with no text.
->
-> ## Two arms built, measured over the whole corpus, reverted
->
-> **`p2w.judgedpay`** - pay a NEGATIVE judged slack out of a footer-scale gap. The existing BODYGAP arm
-> only acts inside `judgedSlackTw >= 0`, so a page already over in Google's height is left exactly as
-> written and the squeeze below it never runs either. Built, whole-corpus rebuild, carrier merge
-> included: **33 documents changed, 0 of the five, 0 refusals cleared.** `itr` is in the no-change set
-> because its largest `w:before` is **292 tw against a 1610-tw dose** - it has no footer-scale gap at
-> all, which is also why nine attempts on that row have not moved it.
->
-> **`ctx.rowBoxArm`** - the row-box arm at :10209 outside `autoPage`. The arithmetic was right (~0.024
-> em per row over 41 rows is ~10 pt, exactly the spill), and the arm changed **0 bytes on all five**,
-> because its inner scopes do not hold on those rows. A control document
-> (`01_stamp_rotated_15deg_upright`) reproduced HEAD's `docxml` hash exactly, so the "SAME" verdicts
-> are a faithful measurement rather than a broken harness.
->
-> ## The one thing that clears a refusal, measured on both renderers, not landed
->
-> `-Dp2w.lineRule=auto`, one Drive render per document:
->
-> eq-matrix-05    google 2 -> 1, LibreOffice 1 of 1     CLEARED
-> the other four  12/12/12/2 -> unchanged
->
-> It is not in the tree because it rewrites the line rule of every flow line - 1039 `w:line` elements
-> on `041122` alone - and every document it touches needs a Google render and a LibreOffice score
-> before it can be a default. That is a 244-document measurement (2-3 h), not one slot. **It is the
-> next run's first arm**, and it is the only arm this run found that moves a refusal without moving
-> LibreOffice.
->
-> ## The trap that invalidated this run's first three tests
->
-> `ConvertAll` output is not the pipeline's document. `corpus-convert.py` runs `_merge_carriers()`
-> after every conversion, and that merge folds 179 carriers on `041122` (~148 pt), 368 on `Prakashan`,
-> 32 on `eq-matrix`. Three arms this run measured outside that merge (`cantSplit` suppressed,
-> `autoEm=1.18`, and a first pass at the judged-height arm) were up to 148 pt taller than the document
-> the pipeline ships, so their page counts described a document nobody has. They were discarded, not
-> reported as refutations. Any arm measured outside `corpus-convert.py` is measuring a different
-> document, and the control document above is how to prove the harness before trusting a verdict.
->
->
->
->
-> # Why this run's number did not move, and what it moved instead
->
-> This run was STAGE A and it took a `[page-count]` row, as the order requires. It closed none.
->
-> **Google refused 5 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.**
->
-> ## The first thing it had to fix was the number it was reading
->
-> On the cold pod `gverify.py --report` printed `2 refused (page count)` while `classpick.py` printed
-> 5 on the same pod. Building the corpus (`corpus-convert.py --ensure`, 244 in 0.6 min) turned the same
-> store into `5 refused of 244`. A run that plans against the first number works a corpus of two
-> refusals that does not exist. That is now written down rather than remembered.
->
-> ## The mechanism I found, and then refuted instead of shipping
->
-> `eq-matrix-05` positions its text as 55 absolute-positioned fragments: one paragraph each, `w:before`
-> for the y, `w:line="1"`/`"13"` `lineRule="exact"` so the line adds no height. The writer's sum is
-> 274.65 pt; Google's page 1 carries 641 pt of flow after a 72 pt top margin, and the paragraph-by-
-> paragraph deltas in the render run +16.5, +12.0, +14.4, +9.4 pt against the docx's own `w:before`.
-> A +12.5 pt gain per fragment across 55 fragments is exactly the missing 690 pt. It explained the
-> document completely.
->
-> Then I tested it against the corpus instead of building on it:
->
-> carrier deficit, top-level exact lines below their natural height (1.17 em model)
-> 317_rti_response                   283.4 pt   status ok
-> script-mixed-indian-07             277.8 pt   status ok
-> 602_bookmarked_annual_report       266.7 pt   status ok
-> eq-inline-01                       262.1 pt   status ok
-> eq-matrix-05                       253.0 pt   status page_count_refused
->
-> Five documents that are not refused carry a larger version of the same construct. **It is not the
-> cause.** The arm would have been a page-count change justified by one document and refuted by the
-> next run - which is the exact failure this repository keeps repeating.
->
-> I also built the repair the hypothesis implies, because a refutation of a diagnosis is weaker than a
-> refutation of the patch: `w:sz w:val="2"` on the paragraph mark of every degenerate exact-line
-> paragraph, 55 top-level and then all 147, rendered through Drive. 2 pages -> 2 pages both times. The
-> character split moves (396/140 -> 323/249) and the page count does not, so the line box is set by the
-> RUN's size, and the run is readable text. That route is closed, not untried.
->
-> ## The attempt that did clear a refusal, and why it is not in the tree
->
-> `itr-computation-with-slab-table` renders 2 pages for 1, and page 2 carries two table rows. I shaved
-> the emitted `word/document.xml` from the largest top-level `w:before` first and rendered each dose:
->
-> 200 tw  2 pages
-> 400 tw  2 pages
-> 600 tw  1 page, last ink 838.1 of 842
->
-> So it clears, and the number is new - the repo has never carried a dose for any of these five. Three
-> things stop it being a fix:
->
-> 1. 600 tw is not a shave. The largest top-level gap on that page is 292 tw, so paying 600 means
-> zeroing the two largest gaps and part of a third. The tables move up and touch.
-> 2. The page lands 3.9 pt from the edge of an 842 pt sheet. One font-metric change flips it back, and
-> a document that becomes scorable and then refused again is worse than a document left alone.
-> 3. I could not measure the LibreOffice leg for it inside this slot, and the user's order is that a
-> change which clears Google and breaks LO is not a fix.
->
-> `overTw` on that page is 183, so paying the writer's own overrun would not have been enough either,
-> and `GOOGLE_UNDERCOUNT_TW` (1531) overstates the need by about 2.4x - a rule that insists on the 1531
-> boundary refuses a page that clears at 600. That is a real constraint on any future arm, and it is
-> measured now.
->
-> ## What is actually new
->
-> - The census of all five refusals, re-rendered on the engine in the tree. The stored census was on
-> `19282927258e6ed6`, four engines back.
-> - Character accounting: four of the five carry FEWER characters on MORE pages, so they are reflow.
-> `Prakashan` is the exception - 11644 characters where the source has 23221, over two more pages.
-> That one is losing half its text before page count is even the question.
-> - The page-count scope, as a tool: `overrun-census.py` says 3 pages in 240 documents are over budget,
-> and 4 of the 5 refusals have `overTw <= 0` on every page - so the writer believes those pages fit
-> and Google does not. The remaining work lives in the gap between the two sums.
-> - Two refutations, with the measurements that make them stick.
->
->
-> # Why this run's number moved, and what it did not move
->
-> This run was STAGE A and it took a `[page-count]` row, as the order requires. It cleared one.
->
-> **Google refused 6 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.**
->
-> ## The document that moved
->
-> `script-devanagari-heavy-08`: Google rendered 2 sheets for a 1-sheet source. It is now 1 sheet and
-> the document is SCORED for the first time - 40 of 47 checks on Google, where before it carried no
-> score at all because a page-count mismatch is never compared line by line.
->
-> The defect was not the layout. It was one line of the engine addressing its subject by position
-> instead of by meaning: `shaveLastBodyGap` takes `w:before` at index `size - 2`, and on a page that
-> ends with a paragraph after a table that attribute is a CELL gap, which the function then refuses on
-> `tableDepthAt > 0` - while the page's own trailing gap sits at `size - 1` and could pay the whole
-> dose. The dose the BODYGAP block had already computed (203 twips) was correct the entire time.
->
-> ## What did not move, and why
->
-> `eq-matrix-05`, `itr-computation-with-slab-table`, `041122-Account_Opening_Form`,
-> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` are still refused.
->
-> All five share one cause and it is not a shave rule: **the engine's height model believes these pages
-> are shorter than Google lays them, by more than any gap on the page can pay.**
->
-> eq-matrix-05         model says 3829 tw (191 pt) of SLACK; Google answers with 2 sheets.
-> A 1200-twip dose (60 pt) was measured through Drive on 17 Dec and Google
-> still rendered 2. The equation's CM faces were never measured for their
-> line box, so the model error is unexplained rather than bounded.
-> itr-computation      the page IS over (17081 written against a 16836 budget) but by 1111 twips
-> with the Google excess, and shaveEvenly's own cap on this page is 920.
-> cap < over by 191. The arm that fits cannot pay.
-> 041122 / Fillable    9-sheet sources, 12 out, model 3835 pt short, s8 never rewritten and
-> / Prakashan          holding 4499 tw of modelled room. Every arm measured dead over 129 attempts.
->
-> I did not take any of those, because a second attempt on a page whose model is 191 pt wrong would
-> have been a shave rule aimed at a number that is not the defect. That is the finding, and it is
-> written up as such rather than claimed as a fix.
->
-> ## The cost I accepted, in numbers
->
-> The trailing sentence of `script-devanagari-heavy-08` moves up 10.15 pt. Three of its runs land
-> 9.4 pt from where the source drew them, 2.98 pt over the 18_displacement tolerance, so that check
-> goes pass -> fail on the LibreOffice leg (45/47 -> 44/47).
->
-> **It is not avoidable.** The page is 5.8 pt over its 842 pt sheet, so the minimum shave that fits is
-> 6.65 pt; the displacement tolerance is 6.42 pt. No dose clears this Google refusal inside that
-> tolerance. The choice was two sheets in Google - a refusal, the page the user opens being the wrong
-> length - or one sheet with three runs 3 pt over a displacement tolerance. Google is primary, so it
-> is one sheet, and the cost is recorded rather than hidden.
->
-> The published score does not move: `share@5` stays 1.69, because only three runs of one small
-> paragraph shifted.
->
->
-> # Why this run's number moved, and what it did not move
->
-> This run was STAGE A and it took a `[page-count]` row, as the order requires. It cleared one.
->
-> **Google refused 6 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.**
->
-> ## The document that moved
->
-> `script-devanagari-heavy-08`: Google rendered 2 sheets for a 1-sheet source. It is now 1 sheet and
-> the document is SCORED for the first time - 40 of 47 checks on Google, where before it carried no
-> score at all because a page-count mismatch is never compared line by line.
->
-> The defect was not the layout. It was one line of the engine addressing its subject by position
-> instead of by meaning: `shaveLastBodyGap` takes `w:before` at index `size - 2`, and on a page that
-> ends with a paragraph after a table that attribute is a CELL gap, which the function then refuses on
-> `tableDepthAt > 0` - while the page's own trailing gap sits at `size - 1` and could pay the whole
-> dose. The dose the BODYGAP block had already computed (203 twips) was correct the entire time.
->
-> ## What did not move, and why
->
-> `eq-matrix-05`, `itr-computation-with-slab-table`, `041122-Account_Opening_Form`,
-> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` are still refused.
->
-> All five share one cause and it is not a shave rule: **the engine's height model believes these pages
-> are shorter than Google lays them, by more than any gap on the page can pay.**
->
-> eq-matrix-05         model says 3829 tw (191 pt) of SLACK; Google answers with 2 sheets.
-> A 1200-twip dose (60 pt) was measured through Drive on 17 Dec and Google
-> still rendered 2. The equation's CM faces were never measured for their
-> line box, so the model error is unexplained rather than bounded.
-> itr-computation      the page IS over (17081 written against a 16836 budget) but by 1111 twips
-> with the Google excess, and shaveEvenly's own cap on this page is 920.
-> cap < over by 191. The arm that fits cannot pay.
-> 041122 / Fillable    9-sheet sources, 12 out, model 3835 pt short, s8 never rewritten and
-> / Prakashan          holding 4499 tw of modelled room. Every arm measured dead over 129 attempts.
->
-> I did not take any of those, because a second attempt on a page whose model is 191 pt wrong would
-> have been a shave rule aimed at a number that is not the defect. That is the finding, and it is
-> written up as such rather than claimed as a fix.
->
-> ## The cost I accepted, in numbers
->
-> The trailing sentence of `script-devanagari-heavy-08` moves up 10.15 pt. Three of its runs land
-> 9.4 pt from where the source drew them, 2.98 pt over the 18_displacement tolerance, so that check
-> goes pass -> fail on the LibreOffice leg (45/47 -> 44/47).
->
-> **It is not avoidable.** The page is 5.8 pt over its 842 pt sheet, so the minimum shave that fits is
-> 6.65 pt; the displacement tolerance is 6.42 pt. No dose clears this Google refusal inside that
-> tolerance. The choice was two sheets in Google - a refusal, the page the user opens being the wrong
-> length - or one sheet with three runs 3 pt over a displacement tolerance. Google is primary, so it
-> is one sheet, and the cost is recorded rather than hidden.
->
-> The published score does not move: `share@5` stays 1.69, because only three runs of one small
-> paragraph shifted.
->
->
-> The single sharpest case in the corpus is `eq-matrix-05`: the engine's own ledger puts the page 75
-> twips (3.75 pt) over its sheet, and every arm the engine already owns is blind to it - CELLGAP pays 0
-> of its 3 904 twips of table growth, AUTOPAGE rewrites and is then ABANDONED because the rewrite paid
-> nothing, the even-shave arm reads 3 829 twips of slack because the overrun is not the Google line
-> excess, and the paid-residue arm requires a rewrite that did not happen.
->
-> So the run built exactly the arm that residue names: pay it from the page's own gaps, in full or not
-> at all, scoped to pages the rewrite did not rescue. It reached one document of 244. LibreOffice
-> improved (23.87 -> 21.48). Google still renders two pages.
->
-> That answer was not enough, so the run stopped reasoning and bracketed the real overrun by
-> measurement: a 1 200-twip (60 pt) shave, three times the debt the model names, still renders two
-> pages in Google and costs LibreOffice 23.87 -> 45.70, and `shaveEvenly` cannot pay 2 400 at all. The
-> page is more than 60 pt over what the model says, and the ink cannot pay for it. That is the same
-> conclusion arms 98, 99 and 100 reached from three other directions, now measured a fourth way, and it
-> is the reason nothing landed: the payment family is exhausted on this document, not merely unattempted.
->
-> The two other single-page refusals are worse for a payer. `script-devanagari-heavy-08` reads 1 328
-> twips of SLACK and Google still spills it - no arm can pay a debt the ledger does not record, so the
-> defect there is the charge model, not the page. `itr-computation-with-slab-table` is 183 twips over
-> after its rewrite and falls inside the same dose evidence.
->
-> The three multi-page documents were not touched and could not have been: their over-sheet pages are
-> 1 336, 1 053 and 544 twips over, and the arm was scoped to a 400-twip nudge precisely so it could not
-> reach them. Their last sheet carries 0 characters, which is the uncharged-tail mechanism the 17 Dec
-> agent finding names - the only arm on paper for that family, and it is a change to what the page is
-> TESTED against, not to the page, so it is the next run's first move.
->
->
->
-> Accounts share 5% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 18% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 66% of their significant words - **the same blocker, named twice** (the cut is 50%).
->
-> Accounts share 22% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 22% of their significant words - a different account (the cut is 50%).
+> Stage A is the only work while Google refuses anything, and all five refusals are page-count rows.
+>
+> Two of them (`itr-computation-with-slab-table`, `eq-matrix-05`) are single-sheet hairline overruns.
+> For `itr` the arm is proven and measured: `-Dp2w.autoreserve=1200` renders it **1 page in Google**
+> where HEAD renders 2. It did not land because the same flag changes **47 of 244** documents and only
+> 5 of those are refusals - the arm's own code comment says no passing document can be moved, and the
+> measurement says 42 of them can. Landing it needs 47 Google measurements, not a re-derivation.
+>
+> The other three (`041122`, `Account_Opening_Form_Fillable_filled`, `Prakashan`) are not a reserve
+> problem. Their docx writes **2653 anchored `wps:txbx` text boxes**; LibreOffice honours the anchor and
+> renders 9 pages, Google lays them in flow and renders 12, with 665 images on one page and a final page
+> carrying **no words at all**. That is a construct arm, not a gap arm, and it is the one the next run
+> should take.
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-17 22:29** |
+| Measured | **2026-12-18 01:32** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -375,12 +91,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 23:59 → running · 1h 34m |
+| Slot window | 23:59 → 01:34 · 1h 34m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 84 |
+| Tool beats | 90 |
 | Longest silence | **49.0 min** — from 00:42:18, after `pending.py: reading the pending gate` |
 | Silences over 2 min | 7 |
-| Time with no tool call | **80 min of 92 = 87%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **80 min of 94 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -391,6 +107,12 @@
 | setup - claim, housekeeping, reading the gate | **9 min** | `##` |
 | build - compiling the engine | **21 min** | `#####` |
 | measure or build - a conversion, screen or compile writes no beacon | **1h 00m** | `###############` |
+| other - not attributed to a tool | **0 min** | `#` |
+
+The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+
+- `heartbeat from a run that does not hold fixer: gverify: stage classify - regenerating capability table`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
