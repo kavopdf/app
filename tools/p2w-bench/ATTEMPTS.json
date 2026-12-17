@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 105,
+  "attempts": 106,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-16 18:40",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "THE FLOOR WRITES A TWIP COUNT INTO A 240THS FIELD (behind -Dp2w.floorUnit=1, min-bounded by the twip reading). lineOut=round(240*pitchTw/natTw), natTw=AUTO_LINE_EM*size*20. MEASURED LibreOffice on 300",
-    "total": 244
-   },
    {
     "at": "2026-12-16 18:56",
     "changed": {
@@ -222,13 +210,25 @@
     "outcome": "reverted",
     "reason": "AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive:",
     "total": 7
+   },
+   {
+    "at": "2026-12-17 07:26",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 a",
+    "total": 7
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
   "last_attempt": "2026-12-17T00:46Z",
   "last_engine": "63db4f796",
-  "last_moved": 2,
-  "last_moved_from": "google",
+  "last_moved": 0,
+  "last_moved_from": "proxy",
   "last_total": 7,
   "outcomes": [
    "kept",
@@ -314,12 +314,13 @@
    "lead",
    "lead",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive: eq-matrix-05 2->1 CLEARED, script-devanagari-heavy-08 2->1 CLEARED, 041122 12->12, Fillable 12->12, Prakashan 12->12 (multi-sheet, byte-identical to exact), 330 2->2, itr 2->2. 7 refusals -> 5. LOSS CHECK: the 1-page eq-matrix render carries 441 chars / 158 tokens, identical to its 2-page render; deva 1058/185 identical. NOT LANDED: regress.py --check refuses because the table is measured on cc26032089ec6e51 and the tree would be 58a77cb752ce3d25 - the google leg needs 244 Drive exports and the lo leg 171 renders, neither of which fits this run, and 6 documents raise the w:before-any mark by 1 (325_demat, 326_itr, 333_datasheet, 381_incident, 403_crossword, bank-statement-horizontal-rules-only). The exact patch is preserved in the finding.",
+  "reason": "FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 argues 300 twips is measured (bank-statement-5-pages) while the default is 96; on Google's renderer 300 is a regression on 3 of 7 because shaveToFit takes the LARGEST w:before, which on these forms is the top gap, and shaving it translates every line down. NOTE: this arm was converted by a direct 'java ConvertAll' on a shard without corpus-convert's OCR-sidecar step, so its 041122 and 330 bytes are not the corpus bytes; the direction is recorded, the exact counts are not comparable to the baseline.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -403,7 +404,8 @@
    "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OWNERSHIP 4.1 makes mandatory while 7 Google refusals stood (row at 94 attempts, SKIPPED). The mandatory branch below already refused to park a page-count row; the entry guard ran first and made it unreachable. After: attempt 95 recorded, exit 0, held open.",
    "INSTRUMENT (not a page-count arm): report.py - the txt 'Measured' row is an absolute stamp, not a relative age. Before: lastmessage.py exit 3, '1 number does not match report.py - Measured 27 min ago', twice, on a report that had copied the table correctly; a value that changes every minute can never match the checker's own run. After: exit 0, '8 Progress row(s) match report.py'. Stale warning unchanged.",
    "BODYGAP CANNOT PAY OUT OF A TABLE GAP, AND THAT IS NOT A REASON TO GIVE UP. shaveLastBodyGap takes only the second-to-last w:before and returned 0 when it sits inside a table, so on a page whose last body content IS a table the whole debt went unpaid. It now falls back to an even shave over the page's BODY gaps (every top-level w:before except the foot paragraph's), each giving up at most EVEN_SHAVE_STEP_TW. Arm scope unchanged (judgedSlack >= 0, wantTw > 0, i.e. inside the 1531 boundary). MEASURED GOOGLE 17 Dec: script-devanagari-heavy-08 2 pages -> 1, last ink 838.7 of 842.0; Google refused 7 -> 6 of 244; LibreOffice refused 0 -> 0. 15 of 244 docx moved; the other 14 measured in Google and all 14 still render at their source page count. p2w.py 243/243 measured on this engine. regress.py --check PASS, txt gate PASS. commit 5bfb63724",
-   "AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive: eq-matrix-05 2->1 CLEARED, script-devanagari-heavy-08 2->1 CLEARED, 041122 12->12, Fillable 12->12, Prakashan 12->12 (multi-sheet, byte-identical to exact), 330 2->2, itr 2->2. 7 refusals -> 5. LOSS CHECK: the 1-page eq-matrix render carries 441 chars / 158 tokens, identical to its 2-page render; deva 1058/185 identical. NOT LANDED: regress.py --check refuses because the table is measured on cc26032089ec6e51 and the tree would be 58a77cb752ce3d25 - the google leg needs 244 Drive exports and the lo leg 171 renders, neither of which fits this run, and 6 documents raise the w:before-any mark by 1 (325_demat, 326_itr, 333_datasheet, 381_incident, 403_crossword, bank-statement-horizontal-rules-only). The exact patch is preserved in the finding."
+   "AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive: eq-matrix-05 2->1 CLEARED, script-devanagari-heavy-08 2->1 CLEARED, 041122 12->12, Fillable 12->12, Prakashan 12->12 (multi-sheet, byte-identical to exact), 330 2->2, itr 2->2. 7 refusals -> 5. LOSS CHECK: the 1-page eq-matrix render carries 441 chars / 158 tokens, identical to its 2-page render; deva 1058/185 identical. NOT LANDED: regress.py --check refuses because the table is measured on cc26032089ec6e51 and the tree would be 58a77cb752ce3d25 - the google leg needs 244 Drive exports and the lo leg 171 renders, neither of which fits this run, and 6 documents raise the w:before-any mark by 1 (325_demat, 326_itr, 333_datasheet, 381_incident, 403_crossword, bank-statement-horizontal-rules-only). The exact patch is preserved in the finding.",
+   "FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 argues 300 twips is measured (bank-statement-5-pages) while the default is 96; on Google's renderer 300 is a regression on 3 of 7 because shaveToFit takes the LARGEST w:before, which on these forms is the top gap, and shaving it translates every line down. NOTE: this arm was converted by a direct 'java ConvertAll' on a shard without corpus-convert's OCR-sidecar step, so its 041122 and 330 bytes are not the corpus bytes; the direction is recorded, the exact counts are not comparable to the baseline."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
