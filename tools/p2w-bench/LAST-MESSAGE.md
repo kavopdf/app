@@ -34,13 +34,15 @@ stands, by `skip.py`'s own rule).
 
 ## Attempts
 
-Two attempts, both on `00_page_count`:
+Three attempts, all on `00_page_count`:
 
     python3 tools/p2w-bench/skip.py --attempt 00_page_count
       admitted: '00_page_count' is a page-count row and 7 Google + 0 LibreOffice = 7 refused - HARD RULE 0 orders it.
       00_page_count: attempt 102/5 - held open
-   ... and again after attempt 2:
-      00_page_count: attempt 103/5 - held open: a page-count row is the only work while a refusal stands
+   ... again after attempt 2:
+      00_page_count: attempt 103/5 - held open
+   ... again after attempt 3:
+      00_page_count: attempt 104/5 - held open: a page-count row is the only work while a refusal stands
 
 What it measured, and why it is an attempt and not a read of the code:
 
@@ -126,6 +128,27 @@ Both were set on the construct, and both returned before this run ended.
   and `ctx.positioned = true` is set at six sites (5811, 5835, 5917, 6795, 6829, 6929), not three, only
   two of them gated. A counter placed in `anchorBox` would miss every stamp and every rotated box.
 
+### Attempt 3 — built and measured: the page-position cascade is not the boxes
+
+`PAGE_POSITION_ON_ANCHOR` (`DocxWriter.java:518`, `-Dp2w.pagepos=0`) is the rule that turns a page
+absolute once the flow misses a line — the obvious suspect for "why does this page have 35 boxes". Engine
+unchanged, only the property moved, the seven converted and scored:
+
+| document | share5 default | share5 `pagepos=0` | delta |
+|:--|--:|--:|--:|
+| `Prakashan_Print_Fidelity_Handbook` | 68.53 | **100.00** | **+31.47 worse** |
+| `eq-matrix-05` | 23.67 | **53.68** | **+30.01 worse** |
+| `041122-Account_Opening_Form` | 99.02 | 99.02 | 0.00 |
+| `Account_Opening_Form_Fillable_filled` | 99.02 | 99.02 | 0.00 |
+| `itr-computation-with-slab-table` | 80.12 | 80.12 | 0.00 |
+| `script-devanagari-heavy-08` | 1.69 | 1.69 | 0.00 |
+| `330_cad_drawing_sheet` | 10.83 | 10.83 | 0.00 |
+
+It is not the lever — `Prakashan` goes to a perfect-worst 100.00 — and **five of the seven are
+byte-identical under it**, so their boxes come from the other doors (`pinnedBoxes` 5746, the row paths
+5812/5836/5913, `flowFromBox` 6796/6830/6924). A fix aimed at `ctx.positioned` alone would move two
+documents, both the wrong way, and miss five. Runtime-only; the tree was never touched.
+
 ## What remains
 
 `7 → 0` Google page-count refusals. The one candidate lever is now specific: charge the flowed height
@@ -145,7 +168,7 @@ finding, and it is written up as one:
 
 ## Run duration
 
-Slot claimed **05:52**, released **06:07 IST** — 15 minutes. Two commits pushed
+Slot claimed **05:52**, released **06:16 IST** — 15 minutes. Two commits pushed
 (`af8494f3a`, `53791b8d2`); the commit gate passed on both:
 `PASS - nothing got worse in both formats, and the table matches this engine.`
 
@@ -164,19 +187,19 @@ Slot claimed **05:52**, released **06:07 IST** — 15 minutes. Two commits pushe
 
 | | |
 |:--|:--|
-| Slot window | 05:52 -> running · 21 min |
-| Tool beats | 25 |
+| Slot window | 05:52 → 06:16 · 23 min |
+| Tool beats | 31 |
 | Longest silence | **6.7 min** — from 06:02:57, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **18 min of 20 = 86%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 5 |
+| Time with no tool call | **20 min of 23 = 85%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `##############` |
-| build - compiling the engine | **4 min** | `########` |
+| setup - claim, housekeeping, reading the gate | **8 min** | `###############` |
+| build - compiling the engine | **4 min** | `#######` |
 
 ## Why nothing moved
 
