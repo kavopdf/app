@@ -1,9 +1,9 @@
-# Fixer report - 2026-12-17 14:24
+# Fixer report - 2026-12-17 14:56
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 14:24 → 14:41 IST · 17 min**
+**17 Dec 2026 · slot 14:56 → running IST · 30 min**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (41 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (238 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (42 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (238 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 7 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -33,18 +33,25 @@
 | Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 14:26 | **lead** | 0/None | arm: the page's anchored shapes are written into the page's LAST paragraph instead of a carrier paragraph of their own, so a full page can no longer manufacture a blank sheet. Pre-registered before th |
-| 14:32 | **reverted** | 0/None | REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying |
-| 14:33 | **reverted** | 0/None | REFUTED, measured: the 16 Dec line-box reparameterisation with a MEASURED per-face em (probe: Google lays NotoSerifDevanagari at 1.555 em, 2 paragraphs at sz=40, baseline pitch 31.10 pt / 20 pt) clear |
-| 14:33 | **reverted** | 0/None | PROVEN AND NOT LANDED: clamping the trailing w:before from 358 tw clears script-devanagari-heavy-08 2->1 in a real Google render at 205 tw (ink bottom 840.9 of 841.9) and does NOT clear it at the 241 |
+| 15:24 | **reverted** | None/None |  |
+| 15:24 | **reverted** | None/None |  |
+| 15:24 | **reverted** | None/None |  |
+| 15:24 | **reverted** | None/None |  |
+| 15:24 | **reverted** | None/None |  |
+| 15:24 | **reverted** | None/None |  |
+| 15:24 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
+
+*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+
+### The run before this one said
 
 > Because every construct that can clear one of the seven needs a truthful model of Google's line height, and the truthful model is already written, already measured, and already refused by the gate.
 >
@@ -61,9 +68,8 @@
 > 5. The one construct that does work - clamping the trailing `w:before` to the room actually left - needs the room, and the writer cannot compute it: for this document the model says 135.9 pt of room where Google has 29.18. The 16 Dec diagnosis printed 241 tw for that clamp; I measured it on Google twice and 241 tw does NOT clear the document. 205 tw does, at 840.9 of 841.89 pt, twice from two separate uploads. A clamp that works to 1 pt of margin is not a fix.
 >
 > Nothing was landed because every candidate either mislays the page or costs a document that Google renders correctly today. The honest next step is the per-arm split the sub-agent mapped: one new accumulator, two increments, one hoist, and one arm - EVENSHAVE at `DocxWriter.java:2874` - reading the per-face number, with every other reader keeping the 1.18 dose it was measured at.
-
-### The run before this one said
-
+>
+>
 >
 >
 >
@@ -103,8 +109,8 @@
 > `FINDINGS/17DEC-THE-LINE-CHARGE-CLEARS-TWO-REFUSALS-AND-COSTS-THREE-DOCUMENTS-ONE-CHECK-fixer.md`.
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
-
-Accounts share 27% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 27% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -119,21 +125,18 @@ Accounts share 27% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `Per-face charge arm map - which arms read googleExtraTw and ` |  | - | - | not recorded |
-| `Face census of the 7 Google refusals - which faces they emit` |  | - | - | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:24 → 14:41 · 17 min |
+| Slot window | 14:56 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 35 |
-| Longest silence | **5.8 min** — from 14:27:10, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 4 |
-| Time with no tool call | **16 min of 17 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 27 |
+| Longest silence | **20.4 min** — from 15:03:40, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **23 min of 28 = 81%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -141,9 +144,9 @@ Accounts share 27% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
-| fix - diagnose and change the engine | **8 min** | `###################` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **3 min** | `##` |
+| build - compiling the engine | **5 min** | `####` |
+| measure or build - a conversion, screen or compile writes no beacon | **20 min** | `###############` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
