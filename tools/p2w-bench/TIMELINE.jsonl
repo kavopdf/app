@@ -25997,3 +25997,4 @@
 {"t": 1797473543.188708, "ist": "07:42:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
 {"t": 1797473544.9724152, "ist": "07:42:24", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
 {"t": 1797473550.4280963, "ist": "07:42:30", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797475997.2409372, "ist": "08:23:17", "ev": "beat", "d": "relay: recording attempt, writing report"}
