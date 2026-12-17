@@ -27493,3 +27493,4 @@
 {"t": 1797543873.6849272, "ist": "03:14:33", "ev": "beat", "d": "p2w.py: scoring 341_shipping_manifest (8 in this pass)"}
 {"t": 1797543883.3469207, "ist": "03:14:43", "ev": "beat", "d": "p2w.py: scoring 343_air_waybill (10 in this pass)"}
 {"t": 1797543893.015356, "ist": "03:14:53", "ev": "beat", "d": "p2w.py: scoring 34_monospace_document (12 in this pass)"}
+{"t": 1797543908.8121052, "ist": "03:15:08", "ev": "beat", "d": "p2w.py: scoring 351_omr_answer_sheet (2 in this pass)"}
