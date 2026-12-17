@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 08:15 → running IST · 8 min**
+**17 Dec 2026 · slot 08:15 → running IST · 27 min**
 
 
 ## Clean count
@@ -19,8 +19,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (35 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (231 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **6 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (35 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (232 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -39,6 +39,7 @@
 | 08:16 | **reverted** | None/None | AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES (attempt 105 repeated with BOTH legs measured this run through Drive, controlled HEAD-vs-AUTO on the same three documents): eq-matrix-05 2->1 CLEARED, script |
 | 08:21 | **reverted** | None/None | CARRIER-PARAGRAPH JOIN PROBE (pure .docx edit on HEAD bytes, no engine change): the last top-level paragraph of the document - the shape carrier flushShapes appends after the page's last block - had i |
 | 08:23 | **reverted** | 0/244 | ATTEMPT (17DEC relay): re-price the line box - carry a paragraph's pitch in w:line instead of w:before, so a reader that ignores lineRule is charged the pitch the page drew. Five variants by surgery o |
+| 08:43 | **reverted** | 0/244 | ATTEMPT (17DEC relay, from a sub-agent's patch, verified by this run): SHAVE DOSE = THE LARGER OF THE TWO DEBTS. DocxWriter.java:2783 - wantTw = max(autoSlackBoundaryTw() - autoSlackTw, cellGrowTw - g |
 
 ## Why nothing moved, in this run's own words
 
@@ -46,6 +47,8 @@
 
 ### The run before this one said
 
+>
+>
 > # Why nothing moved, 17 Dec fixer
 >
 > Nothing moved because the one arm that clears refusals on this engine was measured on BOTH legs this
@@ -130,39 +133,54 @@
 **A refusal is never scored. It is only counted.** `gverify` records `status: page_count_refused`,
 `pages: 2`, `want: 1` and stops, so the 47 checks never run on a refused document and `share@5px` -
 the number that decides "clean" - is computed on the **LibreOffice** render. Nothing in this pipeline
-says how wrong a refused document is in the renderer the user opens.
+said how wrong a refused document is in the renderer the user opens. Measured all seven, on the Google
+export itself, with `p2w.position()` (control: re-running the same document reproduces 93.86 exactly):
 
-Measured it on the Google export itself, with `p2w.position()` (control: the same function on the
-LibreOffice render reproduces the table exactly, 1.69):
+| document | pages src to Google | share@5px LibreOffice (the table) | share@5px Google | worst page, Google |
+|:--|--:|--:|--:|--:|
+| `script-devanagari-heavy-08` | 1 to 2 | **1.69** | **93.86** | 93.86 |
+| `eq-matrix-05` | 1 to 2 | 23.67 | **76.98** | 76.98 |
+| `itr-computation-with-slab-table` | 1 to 2 | 80.12 | **58.74** | 58.74 |
+| `330_cad_drawing_sheet` | 1 to 2 | 10.83 | **5.76** | 5.76 |
+| `041122-Account_Opening_Form` | 9 to 12 | 99.02 | **36.88** | **96.72** (p6) |
+| `Account_Opening_Form_Fillable_filled` | 9 to 12 | 99.02 | **36.53** | **96.72** (p6) |
+| `Prakashan_Print_Fidelity_Handbook` | 10 to 12 | 68.53 | **54.38** | **99.97** (p9) |
 
-| document | pages src to Google | share@5px LibreOffice (the table) | share@5px Google (measured now) |
-|:--|--:|--:|--:|
-| `script-devanagari-heavy-08` | 1 to 2 | **1.69** - rank 147 of 244, "clean" | **93.86** |
-| `eq-matrix-05` | 1 to 2 | **23.67** | **76.98** |
-| `330_cad_drawing_sheet` | 1 to 2 | **10.83** | **5.76** |
+The instrument's order is not the renderer's. `script-devanagari-heavy-08` is the best document in the
+table on the number that decides "clean" (1.69) and the worst in Google (93.86); `330_cad_drawing_sheet`
+is the reverse (10.83 against 5.76). And on a single page the three multi-sheet forms are the worst of
+all - 96.72, 96.72 and 99.97. That is why runs keep chasing page counts: the size of the defect is
+invisible to the only instrument that sizes anything.
 
-The table's order is the reverse of the renderer the user opens: the document the pipeline calls
-nearly perfect is 94 percent displaced in Google, and the one it calls one of the worst is the best
-of the three. That is why runs keep chasing page counts - the instrument cannot see the difference.
+## The two arms measured, both refused
 
-**The re-price arm, five variants, both legs.** Carry each paragraph's pitch in `w:line` instead of
-`w:before`, so a reader that ignores `lineRule` is charged the pitch the page drew. Surgery on the
-committed `.docx`, no engine edit. LibreOffice: 1.69 to 50.55 / 50.26 / 85.77 / 78.51 / 74.22 - all
-five refused. Google, on the first variant through Drive (`p2w-reprice-sd-17dec-relay`): **2 pages to
-1, CLEARED**, last ink 792.6 pt, **and Google's own share5 93.86 to 79.48** - a Google gain, not a
-Google regression. Not landed: the keep rule is the LibreOffice render.
+**Re-price the line box** (five variants, surgery on the committed `.docx`, no engine edit): carry each
+paragraph's pitch in `w:line` instead of `w:before`. LibreOffice 1.69 to 50.55 / 50.26 / 85.77 / 78.51 /
+74.22 - all five refused. On Google the first variant goes **2 pages to 1, CLEARED**, and Google's own
+share5 **93.86 to 79.48** - a Google gain, not a Google regression. Not landed: the keep rule is the
+LibreOffice render.
 
-**Why it cannot be made ink-neutral.** LibreOffice advances by `before + line`; Google by
+Why it cannot be made ink-neutral: LibreOffice advances by `before + line`, Google by
 `before + max(its own face box, line)`. At 11 pt that is 247 tw = 12.35 pt on every line, and
-`w:before` is the only quantity both honour identically, so it cannot absorb a difference that lives
-in the box. Raising `w:line` to 260 forces `before` down by 247 to keep the pitch, and `before` is
-also where LibreOffice puts the text. The family is closed as an identity, not as a list of values.
+`w:before` is the only quantity both honour identically, so it cannot absorb a difference that lives in
+the box. The family is closed as an identity, not as a list of values.
 
-**The trap.** The 16 Dec relay's `w:before` clamp (358 to 180) really does give 1 page on this
-document. Landing it would clear the refusal while the Google render stays at 93.86 - LibreOffice
-moves 1.69 to about 5, `regress.py` is asked for a 3-point deepening, the report says "a refusal
-cleared", and the document the user opens is exactly as broken as today. On this document the refusal
-is the only signal that the Google render is unusable.
+**Shave dose = the larger of the two debts** (a sub-agent's patch, re-measured here): dose the shave by
+what the page owes (cell growth 1640 tw) instead of by the distance to the constant `1531` (1373 tw).
+`330_cad_drawing_sheet` Google **2 pages to 1, CLEARED** and Google share5 **5.76 to 4.51**. Refused
+anyway, and the reason is the finding: `406_passport_mrz_page`, which was not refused and renders
+correctly today, goes share5 **8.30 to 21.35** and **text_recall 100.00 to 98.21** - the deeper dose
+shaves cell growth that carries characters. A document loses text so another gains a page.
+
+The sub-agent reported both of those movements as "(better)" and concluded "no document got worse".
+`share@5px` up is worse; 10.83 to 11.58 and 8.30 to 21.35 are regressions and the recall loss is the
+serious one. The numbers were right and the sign was wrong - which is why every number handed to a run
+was re-measured inside it.
+
+**The trap, stated once.** The 16 Dec relay's `w:before` clamp (358 to 180) really does give 1 page on
+`script-devanagari-heavy-08`. Landing it would clear the refusal while the Google render stays at
+93.86, and LibreOffice would move 1.69 to about 5. On that document the refusal is the only signal that
+the Google render is unusable; trading it for the symptom is silencing a detector.
 
 ## Landed this run
 
@@ -171,15 +189,24 @@ corpus actually takes) and from `convert_one()`. The sidecar step lived only in 
 the corpus never calls, so on a cold pod nothing wrote one and the eight image-only scans converted to
 an image-only `.docx` in silence - seven of them carry one shared body hash `2578c1fe0dd6`. The
 swallowed `except: pass` is now a named, non-fatal message. `.py` only, so no engine re-measure is
-owed; `py_compile` clean, `--ensure` WARM, `regress.py --check` PASS, corpus byte-identical 244 of 244.
+owed; `py_compile` clean, `--ensure` WARM, corpus byte-identical 244 of 244, `regress.py --check` PASS.
 
 Finding: `FINDINGS/17DEC-THE-SCORE-IS-A-LIBREOFFICE-NUMBER-AND-A-REFUSAL-IS-NEVER-SCORED-17DEC-relay.md`.
 
-Two further defects, recorded not fixed: the previous report cited
+Two defects recorded, not fixed: the previous report cited
 `FINDINGS/17DEC-THE-AUTO-CONSTRUCT-SCOPED-TO-ONE-SHEET-CLEARS-TWO-REFUSALS-GATE-BLOCKS-LANDING.md`,
-**which does not exist in the tree**; and the slot had two runs on it - the `:50` claim was 77.5 min
-old with zero beats since its claim and was recovered at 08:15, and a second run pushed its own
-report at 02:48-02:51 UTC, two minutes after that claim.
+**which does not exist in the tree**; and the slot carried two runs - the `:50` claim was 77.5 min old
+with zero beats since its claim and was recovered at 08:15, and a second run pushed its own report at
+02:48-02:51 UTC, two minutes after that claim.
+
+## Next run
+
+`330_cad_drawing_sheet` is one defended `DEBT-JUSTIFIED` entry (10.83 to 11.58, +0.75) away from being
+Google page-count clean at 4.51 share5 - **if** the dose can be narrowed to leave
+`406_passport_mrz_page` alone. That is the smallest and most honest win on the board and it is now
+fully measured. The 406 content loss is the blocker, not the pixel movement. And before any of that:
+record a Google-side share5 with every refusal, so the next run ranks the class the way the renderer
+does.
 
 ## The txt
 
@@ -194,19 +221,31 @@ report at 02:48-02:51 UTC, two minutes after that claim.
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pA-07` | why the shave on 330_cad_drawing_sheet stops 267 tw  | 08:43 | - | - |
+| `00_pB-03` | Google-side share5 of the four remaining refused doc | 08:43 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 08:15 → running · 8 min |
+| Slot window | 08:15 → running · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 6 |
-| Silences over 2 min | 0 |
-| Time with no tool call | **0 min of 0 = 0%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 17 |
+| Longest silence | **19.5 min** — from 08:23:35, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 1 |
+| Time with no tool call | **19 min of 20 = 96%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
+| fix - diagnose and change the engine | **18 min** | `#####################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

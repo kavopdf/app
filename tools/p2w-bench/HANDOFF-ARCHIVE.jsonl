@@ -1508,3 +1508,8 @@
 {"_list": "notes", "_entry": {"at": "07:54", "text": "agent deployed: pageB-04 /  - "}}
 {"_list": "notes", "_entry": {"at": "08:58", "text": "agent deployed: Untried page-count arms vs the nine refusals /  - "}}
 {"_list": "notes", "_entry": {"at": "09:29", "text": "attempt 78 on 00_page_count -> reverted (0/9 moved)"}}
+{"_list": "notes", "_entry": {"at": "10:39", "text": "attempt 19 on page-count:300_prescription_rx -> lead (0/244 moved)"}}
+{"_list": "notes", "_entry": {"at": "11:45", "text": "attempt 21 on page-count:300_prescription_rx -> reverted"}}
+{"_list": "agents", "_entry": {"angle": "B", "class": "page-count", "deployed": "13:57", "deployed_at": "2026-12-16T13:57", "expected": "13:52", "finding": "", "id": "pageB-02", "question": "does any model quantity separate the nine Google refusals from the rest", "status": "running"}}
+{"_list": "notes", "_entry": {"at": "12:01", "text": "agent deployed: reader-side merge sites (Explore): named every empty-paragraph emitter in DocxWriter.java with file:line, the table-adjacency hazard that makes some of them mandatory, and the smallest change (Ctx.pendingBeforeTw) - FINDINGS/16DEC-READER-SIDE-MERGE-SITES-agent.md /  - "}}
+{"_list": "agents", "_entry": {"angle": "B", "class": "page-count", "deployed": "15:22", "deployed_at": "2026-12-16T15:22", "expected": "15:00", "finding": "", "id": "pageB-05", "question": "render the nine Google-refused documents through Drive and report what content lands on Google's page 2", "status": "running"}}

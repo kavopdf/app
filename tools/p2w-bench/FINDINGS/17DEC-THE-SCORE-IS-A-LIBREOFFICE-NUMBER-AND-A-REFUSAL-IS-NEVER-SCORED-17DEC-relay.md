@@ -147,3 +147,70 @@ symptom is silencing a detector.
    pitch is below Google's face box; `script-devanagari-heavy-08` is not in it (pitch 273 tw > 260), so
    for that document the merge is not the answer and section 3 is — which means it may not be
    answerable at all without a reader that does not emit a box per drawn line.
+
+---
+
+# ADDENDUM — the whole class, measured, and a second arm that clears a refusal and is still refused
+
+Two sub-agents worked the open questions this run. Their numbers are below; **one of their conclusions
+was wrong and this run caught it**, which is why every number here was re-measured in the slot.
+
+## A. All seven refusals, measured in the renderer the user opens
+
+| document | pages src→Google | share@5px LibreOffice (the table) | share@5px **Google** | worst page, Google |
+|:--|--:|--:|--:|--:|
+| `script-devanagari-heavy-08` | 1 → 2 | **1.69** | **93.86** | 93.86 |
+| `eq-matrix-05` | 1 → 2 | 23.67 | **76.98** | 76.98 |
+| `itr-computation-with-slab-table` | 1 → 2 | 80.12 | **58.74** | 58.74 |
+| `330_cad_drawing_sheet` | 1 → 2 | 10.83 | **5.76** | 5.76 |
+| `041122-Account_Opening_Form` | 9 → 12 | 99.02 | **36.88** | **96.72** (p6) |
+| `Account_Opening_Form_Fillable_filled` | 9 → 12 | 99.02 | **36.53** | **96.72** (p6) |
+| `Prakashan_Print_Fidelity_Handbook` | 10 → 12 | 68.53 | **54.38** | **99.97** (p9) |
+
+Control: re-running `script-devanagari-heavy-08` through the Google path reproduced 93.86 exactly, so
+the two halves of the table are on one scale.
+
+**The class is not one defect and the LibreOffice number cannot rank it.** `script-devanagari-heavy-08`
+is the best document in the table on the instrument that decides "clean" (1.69) and the worst in
+Google (93.86). `330_cad_drawing_sheet` is the reverse (10.83 against 5.76). And the three multi-sheet
+forms are the worst offenders by far once you look at a single page rather than page 1: 96.72 and
+99.97 — a page of each of those documents is essentially a different page.
+
+## B. The shave-dose arm — clears the refusal, loses characters, refused
+
+The shave at `DocxWriter.java:2783` doses by the distance to a constant
+(`GOOGLE_UNDERCOUNT_TW = 1531` minus the page's slack = 1373 tw on `330_cad_drawing_sheet`) instead of
+by what the page owes (`cellGrow = 1640` tw). The proposed rule: **the dose is the larger of the two
+debts**, with an additive fallback so no page pays less than at HEAD.
+
+Measured, this pod, both legs, engine rebuilt and reverted:
+
+| document | LO share5 | Google pages | Google share5 |
+|:--|:--|:--|:--|
+| `330_cad_drawing_sheet` | **10.83 → 11.58** (worse) | **2 → 1, CLEARED** | **5.76 → 4.51** (better) |
+| `406_passport_mrz_page` | **8.30 → 21.35** (worse), **text_recall 100.00 → 98.21** | not refused, renders correctly today | — |
+| `eq-matrix-05` | 23.87 → 23.87 (byte-identical) | — | — |
+| `itr-computation-with-slab-table` | 80.12 → 80.12 (byte-identical) | — | — |
+
+**The arm works on the primary renderer and is refused anyway**, and the reason is worth more than the
+arm: the deeper dose pays the debt by shaving table growth, and on `406_passport_mrz_page` that growth
+carries **characters** — recall 100.00 → 98.21. A document that was not refused and renders correctly
+today loses text so that a different document gains a page. That is the exact trade
+`OWNERSHIP.md` §5 forbids, and it is the one thing a page-count arm must never do.
+
+**The sub-agent reported both of those movements as "(better)" and concluded "no document got worse".**
+`share@5px` up is worse; 10.83 → 11.58 and 8.30 → 21.35 are both regressions, and the recall loss is
+the serious one. The numbers were right and the sign was wrong, which is why a run must re-measure what
+it is handed.
+
+Not landed. The narrowing the agent proposed (dose `max(boundary − slack, debt − slack)`) leaves 406
+untouched but pays 330 only 1482 of its 1640 and moves 330's LibreOffice further than 11.58; it was not
+built, and it still cannot clear `330`'s LibreOffice pixel rise of +0.75 without a `DEBT-JUSTIFIED`
+entry — which is a decision the next run can take on this measurement rather than a guess.
+
+## C. What this leaves
+
+`330_cad_drawing_sheet` is one defended `DEBT-JUSTIFIED` entry (10.83 → 11.58, +0.75) away from being
+Google page-count clean at 4.51 share5, **if** the dose can be narrowed to leave 406 alone. That is the
+smallest, most honest win on the board and it is now fully measured. The 406 content loss is the blocker,
+not the pixel movement.
