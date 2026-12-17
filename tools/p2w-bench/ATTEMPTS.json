@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 110,
+  "attempts": 111,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-16 22:46",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "gverify/regress/corpus-changed: a verdict is current when the bytes it measured are"
-    },
-    "completed": 0,
-    "moved": 4,
-    "outcome": "reverted",
-    "reason": "THE ADVANCE-BOX ARM, MEASURED ON ALL 244 IN GOOGLE, IS A TRADE AND NOT A FIX. Built the 15 Dec arm (P2W_PROPS=-Dp2w.lineRule=auto -Dp2w.autoBox=advance -Dp2w.autoFirst=0 -Dp2w.autoScope=single) on the",
-    "total": 9
-   },
    {
     "at": "2026-12-16 22:51",
     "changed": {
@@ -206,6 +194,18 @@
     "outcome": "reverted",
     "reason": "ATTEMPT (17DEC relay): re-price the line box - carry a paragraph's pitch in w:line instead of w:before, so a reader that ignores lineRule is charged the pitch the page drew. Five variants by surgery o",
     "total": 244
+   },
+   {
+    "at": "2026-12-17 08:43",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "ATTEMPT (17DEC relay, from a sub-agent's patch, verified by this run): SHAVE DOSE = THE LARGER OF THE TWO DEBTS. DocxWriter.java:2783 - wantTw = max(autoSlackBoundaryTw() - autoSlackTw, cellGrowTw - g",
+    "total": 244
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -301,12 +301,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT (17DEC relay): re-price the line box - carry a paragraph's pitch in w:line instead of w:before, so a reader that ignores lineRule is charged the pitch the page drew. Five variants by surgery on the committed script-devanagari-heavy-08.docx (33 spacing elements, 32 rewritten), no engine edit. LibreOffice leg, p2w.position, control reproduces RANKING.csv 1.69 exactly: before=0/line=before+13 exact 1.69->50.55; box-at-gap (before=line, line=before) 50.26; auto218 85.77; auto240 78.51; auto245 74.22. All five refused on the LO leg. GOOGLE leg of the reprice variant, gpage-local, unique tag p2w-reprice-sd-17dec-relay: 2 pages -> 1 page CLEARED (last ink 792.6 pt; HEAD 2 pages, surplus last ink 83.6 pt) AND Google's own export scores BETTER, share5 93.86 -> 79.48. So the page count is clearable by re-pricing and the cost is LibreOffice displacement, not a Google regression. Not landed: the keep rule is the LO render. Why it cannot be ink-neutral: LO advances before+line, Google advances before+max(face box, line); at 11 pt that is 247 tw = 12.35 pt per line and w:before is shared, so no (before,line,lineRule) triple closes it - the family is closed as an identity, not as a list of values. FINDINGS/17DEC-THE-SCORE-IS-A-LIBREOFFICE-NUMBER-AND-A-REFUSAL-IS-NEVER-SCORED-17DEC-relay.md",
+  "reason": "ATTEMPT (17DEC relay, from a sub-agent's patch, verified by this run): SHAVE DOSE = THE LARGER OF THE TWO DEBTS. DocxWriter.java:2783 - wantTw = max(autoSlackBoundaryTw() - autoSlackTw, cellGrowTw - gaveTw), with an additive fallback so no page pays less than at HEAD. Mechanism: the shave was dosed by the distance to the constant GOOGLE_UNDERCOUNT_TW=1531 (1531-158=1373 on 330_cad_drawing_sheet) instead of by what the page owes (cellGrow 1640 tw). Measured, this pod, both legs. LO (measure1.py): 330_cad_drawing_sheet 10.83 -> 11.58 (WORSE, +0.75); 406_passport_mrz_page 8.30 -> 21.35 (WORSE, +13.05) with text_recall 100.00 -> 98.21 - the deeper dose shaves cell growth that carries characters, and 406 was NOT refused and renders correctly today; eq-matrix-05 and itr-slab byte-identical. GOOGLE (gpage-local, tag p2w-330-shavedebt-17dec-relay): 330_cad_drawing_sheet 2 pages -> 1 page CLEARED, and Google's own share5 5.76 -> 4.51. So the arm works on the primary renderer and is REFUSED on the pixel leg for a content loss on a document it was not aimed at. NOT LANDED. The narrowing the agent proposed (max(boundary-slack, debt-slack)) leaves 406 untouched but pays 330 only 1482 of its 1640 and moves 330's LO further than 11.58; not built. Engine reverted, corpus warm and byte-identical on 244 of 244, regress.py --check PASS.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -393,7 +394,8 @@
    "AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive: eq-matrix-05 2->1 CLEARED, script-devanagari-heavy-08 2->1 CLEARED, 041122 12->12, Fillable 12->12, Prakashan 12->12 (multi-sheet, byte-identical to exact), 330 2->2, itr 2->2. 7 refusals -> 5. LOSS CHECK: the 1-page eq-matrix render carries 441 chars / 158 tokens, identical to its 2-page render; deva 1058/185 identical. NOT LANDED: regress.py --check refuses because the table is measured on cc26032089ec6e51 and the tree would be 58a77cb752ce3d25 - the google leg needs 244 Drive exports and the lo leg 171 renders, neither of which fits this run, and 6 documents raise the w:before-any mark by 1 (325_demat, 326_itr, 333_datasheet, 381_incident, 403_crossword, bank-statement-horizontal-rules-only). The exact patch is preserved in the finding.",
    "FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 argues 300 twips is measured (bank-statement-5-pages) while the default is 96; on Google's renderer 300 is a regression on 3 of 7 because shaveToFit takes the LARGEST w:before, which on these forms is the top gap, and shaving it translates every line down. NOTE: this arm was converted by a direct 'java ConvertAll' on a shard without corpus-convert's OCR-sidecar step, so its 041122 and 330 bytes are not the corpus bytes; the direction is recorded, the exact counts are not comparable to the baseline.",
    "LINE CONSTRUCT SWEEP, 4 arms on the 7 (lineRule=auto; auto+autoScope=single; pitchinline=1; auto+autoBox=advance+autoFirst=0): every arm clears script-devanagari-heavy-08 2->1 and every arm leaves eq-matrix/itr/330 at 2; the three multi-sheet forms go 12->14/19 under plain auto and pitchinline takes them to 19/20. autoScope=single is byte-identical to exact for the multi-sheet sources (041122 document.xml identical, verified) but the two clears under that arm come only with the corpus toolchain (see attempt 105). Same caveat: these four were converted outside corpus-convert, so their counts on 041122/330 are not corpus-comparable.",
-   "ATTEMPT (17DEC relay): re-price the line box - carry a paragraph's pitch in w:line instead of w:before, so a reader that ignores lineRule is charged the pitch the page drew. Five variants by surgery on the committed script-devanagari-heavy-08.docx (33 spacing elements, 32 rewritten), no engine edit. LibreOffice leg, p2w.position, control reproduces RANKING.csv 1.69 exactly: before=0/line=before+13 exact 1.69->50.55; box-at-gap (before=line, line=before) 50.26; auto218 85.77; auto240 78.51; auto245 74.22. All five refused on the LO leg. GOOGLE leg of the reprice variant, gpage-local, unique tag p2w-reprice-sd-17dec-relay: 2 pages -> 1 page CLEARED (last ink 792.6 pt; HEAD 2 pages, surplus last ink 83.6 pt) AND Google's own export scores BETTER, share5 93.86 -> 79.48. So the page count is clearable by re-pricing and the cost is LibreOffice displacement, not a Google regression. Not landed: the keep rule is the LO render. Why it cannot be ink-neutral: LO advances before+line, Google advances before+max(face box, line); at 11 pt that is 247 tw = 12.35 pt per line and w:before is shared, so no (before,line,lineRule) triple closes it - the family is closed as an identity, not as a list of values. FINDINGS/17DEC-THE-SCORE-IS-A-LIBREOFFICE-NUMBER-AND-A-REFUSAL-IS-NEVER-SCORED-17DEC-relay.md"
+   "ATTEMPT (17DEC relay): re-price the line box - carry a paragraph's pitch in w:line instead of w:before, so a reader that ignores lineRule is charged the pitch the page drew. Five variants by surgery on the committed script-devanagari-heavy-08.docx (33 spacing elements, 32 rewritten), no engine edit. LibreOffice leg, p2w.position, control reproduces RANKING.csv 1.69 exactly: before=0/line=before+13 exact 1.69->50.55; box-at-gap (before=line, line=before) 50.26; auto218 85.77; auto240 78.51; auto245 74.22. All five refused on the LO leg. GOOGLE leg of the reprice variant, gpage-local, unique tag p2w-reprice-sd-17dec-relay: 2 pages -> 1 page CLEARED (last ink 792.6 pt; HEAD 2 pages, surplus last ink 83.6 pt) AND Google's own export scores BETTER, share5 93.86 -> 79.48. So the page count is clearable by re-pricing and the cost is LibreOffice displacement, not a Google regression. Not landed: the keep rule is the LO render. Why it cannot be ink-neutral: LO advances before+line, Google advances before+max(face box, line); at 11 pt that is 247 tw = 12.35 pt per line and w:before is shared, so no (before,line,lineRule) triple closes it - the family is closed as an identity, not as a list of values. FINDINGS/17DEC-THE-SCORE-IS-A-LIBREOFFICE-NUMBER-AND-A-REFUSAL-IS-NEVER-SCORED-17DEC-relay.md",
+   "ATTEMPT (17DEC relay, from a sub-agent's patch, verified by this run): SHAVE DOSE = THE LARGER OF THE TWO DEBTS. DocxWriter.java:2783 - wantTw = max(autoSlackBoundaryTw() - autoSlackTw, cellGrowTw - gaveTw), with an additive fallback so no page pays less than at HEAD. Mechanism: the shave was dosed by the distance to the constant GOOGLE_UNDERCOUNT_TW=1531 (1531-158=1373 on 330_cad_drawing_sheet) instead of by what the page owes (cellGrow 1640 tw). Measured, this pod, both legs. LO (measure1.py): 330_cad_drawing_sheet 10.83 -> 11.58 (WORSE, +0.75); 406_passport_mrz_page 8.30 -> 21.35 (WORSE, +13.05) with text_recall 100.00 -> 98.21 - the deeper dose shaves cell growth that carries characters, and 406 was NOT refused and renders correctly today; eq-matrix-05 and itr-slab byte-identical. GOOGLE (gpage-local, tag p2w-330-shavedebt-17dec-relay): 330_cad_drawing_sheet 2 pages -> 1 page CLEARED, and Google's own share5 5.76 -> 4.51. So the arm works on the primary renderer and is REFUSED on the pixel leg for a content loss on a document it was not aimed at. NOT LANDED. The narrowing the agent proposed (max(boundary-slack, debt-slack)) leaves 406 untouched but pays 330 only 1482 of its 1640 and moves 330's LO further than 11.58; not built. Engine reverted, corpus warm and byte-identical on 244 of 244, regress.py --check PASS."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
