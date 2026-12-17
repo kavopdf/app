@@ -6314,3 +6314,67 @@ then `cron(action="create", name=..., schedule=..., prompt=...)` only for a zomb
 HEALTH-BRIEF's table and this prompt in the same commit. Consequence: whether the fixer and its relay
 are enabled and firing is unverified by this pass - the only evidence of a live fixer is the claim
 commit, which is repository evidence, not platform evidence.
+
+### 18:10 pass - nothing stopped, the score row flat a third day, and the stall is STAGE A page count
+
+**Nothing is stopped.** `health.py --stalled` exits 0 and prints "nothing is stopped". measure-google
+reads `unreadable` (corpus not built here), matrix `done` 244 of 244, classify `waiting`, fix `moving`
+with 10 attempt(s) in 3 h, txt `moving` 233 clean and 11 failing. `round.py --phase` prints `fix`, round
+1 of 3, 243 of 244 scored, 144 open classes.
+
+**The trend row did not move, and that is the signal.** progress.py appended nothing because today's row
+already existed: docx open 157 -> 157, txt failing 11 -> 11, Google measured 237 -> 237, Google clean
+13 -> 13. Beside 10 attempt(s) in 3 h, the fixer is spending attempts and converting none into a
+document that passes a check. docx open has read 157 on three consecutive rows (15, 16, 17 Dec) and
+txt failing has read 11 since 11 Dec.
+
+**The instrument moved, and the previous decision does not survive it.** `gverify.py --report` now
+prints google 8 of 8 current and libreoffice 41 of 244 current against the engine in the tree
+(cc26032089ec6e51). The 03:08 and 15:08 entries recorded 0 of 244 google current and 20-21 of 244
+libreoffice current, and both named "more than 0 of 244 google current against the engine in the tree"
+as the condition that would overturn the "instrument one engine behind" decision. That condition is
+met, so the instrument is no longer one engine behind and that decision is retired here rather than
+restated. What is left of the `unreadable` row is a property of this pod: 236 of 244 verdicts carry a
+`word/document.xml` hash whose .docx is not here, `corpus-convert.py --status` reads PDFs 0, .docx 0,
+state COLD, and the store itself prints those 236 as queued for re-measure ("ok 236"). A watchdog pod
+starts empty and is discarded, so rebuilding 244 documents on every fire would make one row readable
+once; the measurement that matters is the gverify pod's, and that one is catching up.
+
+**STEP 5 decision - the stall is older than 24 h, and the approach is what is wrong, not the class.**
+STAGE A is page count: Google refuses on page count and LibreOffice refuses none, so by OWNERSHIP order
+1 page count is the only row that may be taken, and nothing else in the pipeline can move until it
+clears. ATTEMPTS.json records 127 attempts against `00_page_count`. The two measured today were both
+reverted on their own numbers: the even body-gap shave at 08:43 ("buys a page and pays for it in ink"),
+and the per-`txbx` extent charge, which made `eq-matrix-05` and `Prakashan_Print_Fidelity_Handbook`
+worse in LibreOffice and cleared no Google refusal. The cause the fixer measured is a construct
+difference, not a number: Google flows an anchored text box as a line of text instead of overlaying it
+at the offset it was given, while LibreOffice honours the offset. A dose of any size changes the
+number and not the construct, which is why both attempts moved nothing. **So the approach that is
+wrong is dosing a number per element, and the replacement is the page-level scope the 17 Dec finding
+itself specifies: select a page by the summed extent of the boxes it carries rather than by a constant,
+and measure the LibreOffice half on the full corpus before the Google half is believed.** The class is
+not parked - nothing yet shows it is unwinnable with what the engine can emit, and parking it would be
+a verdict on the wrong evidence. **What would overturn this:** one attempt under that scope that clears
+a Google page-count refusal without losing a LibreOffice document; or a measurement showing those
+pages' boxes cannot be summed from what the reader emits, which would make the class unwinnable with
+what the engine can emit and hand it to `classpick.py --exhaust` with that measurement as the reason.
+
+**The slot was not touched.** The fixer claimed the slot in commit e6054c424 at 12:27:45 UTC, 12
+minutes before this pass read it, with no beat since; that is inside the grace `round.py` allows a run
+after its claim (measured start-up plus briefs, past which `claim()` reaps the slot on its own and the
+next fixer fire takes it). A claim that young is not evidence of a dead run, so
+`round.py --release-fixer --force` was not run, and no cron was deleted or recreated.
+`round.py --reopen` was not run either: `--phase` prints `fix`, not a finished phase with documents
+still failing, so there is nothing to reopen.
+
+**No cron tool - a missing tool, not a decision.** This watchdog has no `cron` operation: it is absent
+from the tool list. A paused, stale or zombie cron therefore cannot be moved by automation from this
+run, and no cron state was read. The calls it would have made, in the brief's order:
+`cron(action="list")`, then `cron(action="runs", cron_id=...)` for both fixer crons using the ids in
+HEALTH-BRIEF's table (never from memory - the id changed twice), then `cron(action="pause",
+cron_id=...)` followed by `cron(action="resume", cron_id=...)` once per stalled stage for a stale
+`next_fire_at`, and `cron(action="delete", cron_id=...)` followed by `cron(action="create",
+name=..., schedule=..., prompt=...)` only for a zombie run, updating HEALTH-BRIEF's table and this
+prompt in the same commit. Consequence: whether the :50 fixer and the :10 relay are enabled and firing
+is unverified by this pass - the only evidence of a live fixer is the claim commit, which is
+repository evidence, not platform evidence.
