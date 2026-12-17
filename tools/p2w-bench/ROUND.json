@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797521536.1199257
   },
-  "fixer_doing": "patch verified: Google deva 2->1, 40/47 scored, blast radius 1/244; running the docx-leg measurement the stamp needs",
-  "fixer_doing_since": 1797522834.5229013,
+  "fixer_doing": "p2w.py: scoring 02_stamp_rotated_15deg_uplef (2 in this pass)",
+  "fixer_doing_since": 1797522874.053031,
   "fixer_engine_at_claim": "bdb3ed145",
-  "fixer_last_beat": 1797522834.5229018,
+  "fixer_last_beat": 1797522874.0530312,
   "fixer_started": 1797521536.1199257,
   "history": [
     {
