@@ -27330,3 +27330,12 @@
 {"t": 1797534730.8775885, "ist": "00:42:10", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797534734.5232491, "ist": "00:42:14", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797534738.1436512, "ist": "00:42:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797537720.5715086, "ist": "01:32:00", "ev": "beat", "d": "heartbeat from a run that does not hold fixer: gverify: stage classify - regenerating capability table"}
+{"t": 1797537757.2441797, "ist": "01:32:37", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537759.6338916, "ist": "01:32:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537760.893189, "ist": "01:32:40", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537761.2877493, "ist": "01:32:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537761.9185383, "ist": "01:32:41", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537764.2678046, "ist": "01:32:44", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537765.553454, "ist": "01:32:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797537765.94627, "ist": "01:32:45", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
