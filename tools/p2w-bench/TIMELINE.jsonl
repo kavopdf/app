@@ -27515,3 +27515,4 @@
 {"t": 1797544142.0883155, "ist": "03:19:02", "ev": "beat", "d": "p2w.py: scoring 407_id_card_front_back (4 in this pass)"}
 {"t": 1797544151.3358166, "ist": "03:19:11", "ev": "beat", "d": "p2w.py: scoring 410_form_xobject_reused (6 in this pass)"}
 {"t": 1797544160.7593093, "ist": "03:19:20", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (8 in this pass)"}
+{"t": 1797544169.955002, "ist": "03:19:29", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (10 in this pass)"}
