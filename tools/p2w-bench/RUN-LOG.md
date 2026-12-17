@@ -1,4 +1,3 @@
-| 14 Dec 06:38 | fixer | attempt page-count:59_landscape_mixed_portrait -> reverted (0/16 moved) |
 | 14 Dec 06:59 | fixer | slot claimed - fixer running |
 | 14 Dec 07:07 | fixer | attempt 00_page_count -> lead (0/? moved) |
 | 14 Dec 07:11 | fixer | attempt 00_page_count -> lead (0/? moved) |
