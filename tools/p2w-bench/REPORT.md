@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 02:53 → running IST · 52 min**
+**18 Dec 2026 · slot 02:53 → running IST · 53 min**
 
 > **itr-computation-with-slab-table** improved — 80.12 → 77.77. Corpus ratchet clean across 244 documents.
 
@@ -51,6 +51,8 @@
 
 ### The run before this one said
 
+>
+>
 > This run was STAGE A and took `[page-count]` rows, as the order requires. It closed none.
 >
 > **Google refused 5 -> 5. LibreOffice refused 0 -> 0. Google clean 13 -> 13.**
@@ -188,7 +190,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 02:53 → running · 52 min |
+| Slot window | 02:53 → running · 53 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 193 |
 | Longest silence | **4.2 min** — from 02:59:50, after `corpus-slice: 63 of 63 converted` |

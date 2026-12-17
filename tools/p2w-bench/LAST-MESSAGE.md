@@ -34,11 +34,16 @@ page count, no LO refusal added. Full corpus, not a sample: 244 converted on the
 `PASS - nothing got worse in both formats, and the table matches this engine.`
 
 **What remains: four Google refusals, and none of them is a reserve problem.** `eq-matrix-05`'s own
-ledger, read this run: page 1 `flow=8425 budget=16836` — the model calls the page 8411 twips under the
-sheet, and even with Google's extra (4560) it reads 13007 of 16836. Its surplus sheet is not a flow
-overrun; the page carries 36 anchored `wps:txbx` shapes and Google lays them in flow. Same construct as
-the three forms (041122 2653 of them, Fillable 2656, Prakashan 502), which is why every reserve and shave
-arm since 15 Dec has plateaued there. The next arm is the construct, not the dose.
+ledger, read this run: page 1 `flow=8425 budget=16836` — the model calls the page 8411 twips (420 pt)
+under the sheet, and even with Google's extra (4560) it reads 13007 of 16836. Its surplus sheet is not
+a flow overrun, so no shave or reserve dose can be justified on it, which is why every such arm since
+15 Dec has plateaued there. The four refusals all carry text-bearing anchored `wps:txbx` shapes
+(041122 189, Fillable 192, Prakashan 349, eq-matrix 35) and 192 of the 240 non-refused documents carry
+none — but the obvious arithmetic (flow + the boxes' own heights) is **refuted on a document that
+passes**: `05_round_company_seal_curved_text` reads 1320.0 pt against an 842.0 pt page under that rule
+and Google renders it in one page. `FINDINGS/18DEC-THE-TEXT-BOX-FLOW-RULE-IS-REFUTED-ON-A-DOCUMENT-
+THAT-PASSES-18DEC-fixer.md` carries the six-document table; the next arm is a probe that isolates ONE
+text-bearing box, because nothing in this repo has done that yet.
 
 ## Clean count
 
