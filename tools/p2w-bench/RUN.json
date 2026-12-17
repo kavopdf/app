@@ -1,16 +1,13 @@
 {
- "agents": [
-  "Surplus page anatomy",
-  "Carrier paragraph charge"
- ],
- "attempts": 8,
+ "agents": [],
+ "attempts": 2,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": "15:41",
- "ended_ts": 1797502299.7951496,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "15:18",
- "started_ts": 1797500890.1462379
+ "started": "16:16",
+ "started_ts": 1797504419.3850508
 }

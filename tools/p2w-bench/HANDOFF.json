@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "16:22",
-   "text": "agent deployed: 00_page_count / A - read DocxWriter page-height, margins, line-height and the cell box; proposed a b"
-  },
-  {
-   "at": "16:22",
    "text": "agent deployed: 00_page_count / A - audited the nine refusals element by element against Google's extra_pages census"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "15:30",
    "text": "attempt 125 on 00_page_count -> reverted (0/7 moved)"
+  },
+  {
+   "at": "17:01",
+   "text": "attempt 126 on 00_page_count -> reverted (1/7 moved)"
   }
  ],
  "plan": "",
