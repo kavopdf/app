@@ -27439,3 +27439,5 @@
 {"t": 1797542667.9068313, "ist": "02:54:27", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
 {"t": 1797542678.2532787, "ist": "02:54:38", "ev": "beat", "d": "corpus-slice: 30 of 228 converted"}
 {"t": 1797542688.3906093, "ist": "02:54:48", "ev": "beat", "d": "corpus-slice: 40 of 228 converted"}
+{"t": 1797542701.1697495, "ist": "02:55:01", "ev": "beat", "d": "corpus-slice: 10 of 160 converted"}
+{"t": 1797542701.9293005, "ist": "02:55:01", "ev": "beat", "d": "corpus-slice: 50 of 228 converted"}
