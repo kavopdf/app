@@ -133,3 +133,35 @@ or not the paragraph is billed. The lever that remains is `PAGE_POSITION_ON_ANCH
 page that has ONE line missing its y must route all 63 through the anchored path — and that is a
 question about 21 overlaps and a 105.7 pt median |dy| the flag was introduced to fix, not about a
 charge.
+
+## CORRECTION — an adversarial audit refuted one of the two arm-A figures
+
+`FINDINGS/18DEC-ADVERSARIAL-AUDIT-OF-THE-FIVE-BUILDS.md` (sub-agent, same run, read-only) reproduced
+every number here except one, and the exception matters:
+
+* **CONFIRMED**: `FOOTER_SHAVE_MIN_TW` = 1500 (`:1690`); 041122 page 7 `pinned=1335`, page 8
+  `pinned=1013`, page 9 `extra=79`; closing the scope gate prints **0** `CELLGAP` lines and leaves
+  `word/document.xml` **byte-identical** to HEAD — inert, not merely ineffective; the relaxed floor
+  pays in full (`grow=1335 paid=1335`, `grow=1013 paid=1013`).
+* **CONFIRMED, and worse than reported**: `soffice` renders 041122 and `Fillable` at **10** for 2b
+  *and* at **10** for change 3 alone — dropping only `googleExtraTwSeen > 0`, with the floor and the
+  scope untouched. Two independent edits each cost the LibreOffice page, not one.
+* **REFUTED as a description of the shipped document**: arm A's `extra=4977` / `google=17369` / 528 tw
+  over is real ledger arithmetic (4977 / 79 = 63) but it describes a document the pipeline does not
+  ship. `corpus-convert.py` runs `_merge_carriers()` after the write: raw HEAD carries **191**
+  anchored-carrier paragraphs and the merged document carries **12**, and the merged hash is exactly
+  the store's `docxml` for that row. So the 63 line boxes arm A charges do not exist in the bytes
+  Google rendered, and arm A's Google count of 12 is a number about a different document than the one
+  the ledger described. It is the same trap the 17 Dec run recorded for three other arms, and this run
+  walked into it.
+* **CONFIRMED**: `gverify.py --report` after a 244-document build still reads `236 verified | 13 pass |
+  5 refused`, `google 5 of 236, libreoffice 0 of 244`, the same five at 12/9, 12/9, 12/10, 2/1, 2/1.
+
+Also from the audit, and it is a defect in the record rather than in the arms: `attempt.py` truncates
+the `reason` to 200 characters, so the attempt entries this run wrote do not carry the numbers above;
+`PATCHES/` holds no patch for any of the five builds, so no arm here can be rebuilt from the repo; and
+the `--matrix` 68-of-239 figure is from a table the tool itself flags `MOVED: stale`.
+
+What survives, and is what a later run should use: the emitter named in arm A, the two inert-or-costly
+gates, and the fact that every one of the five Google counts was measured through Drive in this slot.
+What does not: any statement that arm A's charge is *about* the shipped page 9.

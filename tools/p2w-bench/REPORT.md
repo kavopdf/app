@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 01:15 → running IST · 43 min**
+**18 Dec 2026 · slot 01:15 → running IST · 1h 00m**
 
 
 ## Clean count
@@ -25,7 +25,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (52 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (249 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (53 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (249 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.72%** — mean 6.71 → 13.95 |
@@ -134,6 +134,24 @@
 > stays 528 tw over after any re-lay. That refutes the charge as a page-count lever and points at
 > `PAGE_POSITION_ON_ANCHOR` itself - a question about the 21 overlaps it was introduced to fix, not
 > about a charge.
+>
+> ## Correction the audit forced, on this run's own arm
+>
+> An adversarial sub-agent reproduced every number here except one. `FOOTER_SHAVE_MIN_TW` = 1500, the
+> pinned growth of 1335 and 1013, the inert scope gate, the relaxed floor paying in full, and the store's
+> `236 verified | 13 pass | 5 refused` all reproduced. Two things did not survive as written:
+>
+> * Dropping **only** `googleExtraTwSeen > 0` — floor and scope untouched — also makes LibreOffice render
+>   `041122` and `Fillable` at 10 for 9. Two independent edits each cost the page; the table above shows
+>   one.
+> * Arm A's `extra=4977` is real ledger arithmetic and describes a document the pipeline does not ship:
+>   `corpus-convert.py` merges the anchored carriers after the write (191 raw, 12 merged), so the 63 line
+>   boxes arm A charges are not in the bytes Google rendered. The emitter is still the finding; the
+>   number is not a description of the shipped page.
+>
+> The audit also records two defects in the record rather than in the arms: `attempt.py` truncates a
+> reason to 200 characters, so these attempts do not carry their numbers; and `PATCHES/` holds no patch
+> for any of the five builds, so none of them can be rebuilt from the repo.
 
 ## The txt
 
@@ -154,7 +172,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 01:15 → running · 43 min |
+| Slot window | 01:15 → running · 1h 00m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 21 |
 | Longest silence | **16.3 min** — from 01:42:18, after `classrow.py: refreshing the class file` |
