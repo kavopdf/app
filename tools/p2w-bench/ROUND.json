@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797500890.1462379
   },
-  "fixer_doing": "relay: corpus fetched 244, engine built, converting corpus on cc26032089ec6e51",
-  "fixer_doing_since": 1797500956.8895073,
+  "fixer_doing": "relay: per-face line-box probe built, uploading to Google",
+  "fixer_doing_since": 1797501226.2389045,
   "fixer_engine_at_claim": "63db4f796",
-  "fixer_last_beat": 1797500956.8895075,
+  "fixer_last_beat": 1797501226.2389052,
   "fixer_started": 1797500890.1462379,
   "history": [
     {
