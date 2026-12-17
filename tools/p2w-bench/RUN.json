@@ -5,13 +5,14 @@
   "00_pA-07",
   "00_pB-03"
  ],
- "attempts": 4,
+ "attempts": 3,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": "08:45",
- "ended_ts": 1797477329.4914823,
+ "duration_min": 41.0,
+ "ended": "09:41",
+ "ended_ts": 1797480660.0,
  "kept": 0,
- "started": "08:15",
- "started_ts": 1797475549.2216322,
- "window_for_claim": 1797475549.2216322
+ "started": "09:00",
+ "started_ts": 1797478200.0,
+ "window_for_claim": 1797478200.0
 }
