@@ -27481,3 +27481,4 @@
 {"t": 1797543714.7730217, "ist": "03:11:54", "ev": "beat", "d": "p2w.py: scoring 313_power_of_attorney (4 in this pass)"}
 {"t": 1797543724.4069686, "ist": "03:12:04", "ev": "beat", "d": "p2w.py: scoring 315_gazette_notification (6 in this pass)"}
 {"t": 1797543774.267433, "ist": "03:12:54", "ev": "beat", "d": "score-slice: slice 1 starting, 201 to go"}
+{"t": 1797543785.7713661, "ist": "03:13:05", "ev": "beat", "d": "p2w.py: scoring 317_rti_response (2 in this pass)"}
