@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 14:24 → running IST · 17 min**
+**17 Dec 2026 · slot 14:24 → 14:41 IST · 17 min**
 
 
 ## The stage, and the two numbers that decide it
@@ -83,10 +83,26 @@ Two write-ups, both committed, both measured rather than argued:
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> Because every construct that can clear one of the seven needs a truthful model of Google's line height, and the truthful model is already written, already measured, and already refused by the gate.
+>
+> The chain, measured this run rather than argued:
+>
+> 1. `script-devanagari-heavy-08` is 5.8 pt over its sheet. The writer's model reads it as 135.9 pt of room, so no arm fires and the page is emitted as written. The model is not wrong about the layout; it is wrong about Google's line box, which is 1.555 em on NotoSerifDevanagari against the writer's flat 1.18. My own two-paragraph probe, uploaded once, read 31.10 pt of advance at 20 pt = 1.555 em, and that matches the probe an earlier run today took independently.
+>
+> 2. Charging the real em per face was built and measured earlier today and reverted: 3 of 244 documents moved, no refusal cleared, and `76_devanagari_table` - a document Google renders correctly - lost 49 pt of ink because a second arm, calibrated to 1.18, fires 766 tw earlier on the larger charge. One number is read by six arms and three of them were tuned against the old value.
+>
+> 3. Charging the Google excess on every flow line is attempt 119: it clears two refusals and costs three documents one check each, and `regress.py --check` refuses it. That is the only construct that makes the model see these pages, and it is blocked on three documents, not on a missing idea.
+>
+> 4. So every remaining arm is a compensation written against a model that is optimistic. I measured three of them on Google itself this run and all three fail for that reason: `lineRule="atLeast"` clears the page count and mislays the page by 142 pt; the line-box re-parameterisation with the measured em removes 70 percent of the drift and not all of it; folding the carrier into the table above it does not move `330_cad_drawing_sheet` at all, because its page 1 ink already reaches 595.5 of a 595.3 pt sheet.
+>
+> 5. The one construct that does work - clamping the trailing `w:before` to the room actually left - needs the room, and the writer cannot compute it: for this document the model says 135.9 pt of room where Google has 29.18. The 16 Dec diagnosis printed 241 tw for that clamp; I measured it on Google twice and 241 tw does NOT clear the document. 205 tw does, at 840.9 of 841.89 pt, twice from two separate uploads. A clamp that works to 1 pt of margin is not a fix.
+>
+> Nothing was landed because every candidate either mislays the page or costs a document that Google renders correctly today. The honest next step is the per-arm split the sub-agent mapped: one new accumulator, two increments, one hoist, and one arm - EVENSHAVE at `DocxWriter.java:2874` - reading the per-face number, with every other reader keeping the 1.18 dose it was measured at.
 
 ### The run before this one said
 
+>
+>
 >
 >
 > Because the seven refusals that remain are not a line-box problem, and the one arm that could be
@@ -125,6 +141,8 @@ Two write-ups, both committed, both measured rather than argued:
 >
 > Accounts share 13% of their significant words - a different account (the cut is 50%).
 
+Accounts share 27% of their significant words - a different account (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -147,12 +165,12 @@ Two write-ups, both committed, both measured rather than argued:
 
 | | |
 |:--|:--|
-| Slot window | 14:24 → running · 17 min |
+| Slot window | 14:24 → 14:41 · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 30 |
+| Tool beats | 35 |
 | Longest silence | **5.8 min** — from 14:27:10, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **11 min of 12 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **16 min of 17 = 93%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -160,8 +178,8 @@ Two write-ups, both committed, both measured rather than argued:
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **0 min** | `#` |
-| fix - diagnose and change the engine | **8 min** | `####################` |
+| setup - claim, housekeeping, reading the gate | **0 min** | `##` |
+| fix - diagnose and change the engine | **8 min** | `###################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
