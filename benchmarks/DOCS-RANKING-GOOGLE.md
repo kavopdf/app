@@ -6,9 +6,9 @@ Every number here is read out of the store at generation time. `docs-rank.py --v
 
     documents in the store   244
     clean, every check       13
-    failing at least one     214
+    failing at least one     213
     not scored (page count)  7
-    on another engine        10   <- their verdict is not this engine's
+    on another engine        11   <- their verdict is not this engine's
     engine                   7cef7b3b4a2da27c
 
 ## Distance to clean
@@ -19,7 +19,7 @@ A document with one check left is finished outright by one class fix. This is th
 |---:|---:|
 | 1 | 47 |
 | 2 | 47 |
-| 3 | 41 |
+| 3 | 40 |
 | 4 | 19 |
 | 5 | 21 |
 | 6 | 8 |
@@ -156,7 +156,6 @@ A document with one check left is finished outright by one class fix. This is th
 | `67_two_col_with_sidebar` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
 | `76_devanagari_table` | **3** | `17_matched_runs`, `18_displacement`, `23_line_pitch` |
 | `admission-form-labels-left-boxes-right` | **3** | `18_displacement`, `23_line_pitch`, `59_shape_anchor` |
-| `bank-statement-horizontal-rules-only` | **3** | `18_displacement`, `23_line_pitch`, `45_char_accuracy` |
 | `boq-horizontal-rules-only` | **3** | `18_displacement`, `23_line_pitch`, `45_char_accuracy` |
 | `brochure-3col-with-sidebar-box` | **3** | `18_displacement`, `26_text_overlap`, `59_shape_anchor` |
 | `checkbox-blank-05` | **3** | `18_displacement`, `23_line_pitch`, `47_margins` |
@@ -286,6 +285,7 @@ A refusal is a defect, not a pass. These could not be compared line by line.
 | document | engine |
 |---|---|
 | `300_prescription_rx` | `8fbaffd71597ab7a` |
+| `bank-statement-horizontal-rules-only` | `cc26032089ec6e51` |
 | `hand-note-mixed-03` | `19282927258e6ed6` |
 | `hand-note-plain-02` | `19282927258e6ed6` |
 | `hand-note-ruled-01` | `19282927258e6ed6` |
