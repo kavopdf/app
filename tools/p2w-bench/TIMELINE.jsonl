@@ -27445,3 +27445,16 @@
 {"t": 1797542711.6387002, "ist": "02:55:11", "ev": "beat", "d": "corpus-slice: 20 of 160 converted"}
 {"t": 1797542713.2385526, "ist": "02:55:13", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
 {"t": 1797542723.4675157, "ist": "02:55:23", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1797542733.698647, "ist": "02:55:33", "ev": "beat", "d": "corpus-slice: 90 of 228 converted"}
+{"t": 1797542907.7485552, "ist": "02:58:27", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797542911.5683627, "ist": "02:58:31", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797542915.1805384, "ist": "02:58:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797542989.7581847, "ist": "02:59:49", "ev": "beat", "d": "corpus-slice: 10 of 63 converted"}
+{"t": 1797542989.8687701, "ist": "02:59:49", "ev": "beat", "d": "corpus-slice: 20 of 63 converted"}
+{"t": 1797542989.9321299, "ist": "02:59:49", "ev": "beat", "d": "corpus-slice: 30 of 63 converted"}
+{"t": 1797542989.9972663, "ist": "02:59:49", "ev": "beat", "d": "corpus-slice: 40 of 63 converted"}
+{"t": 1797542990.0610514, "ist": "02:59:50", "ev": "beat", "d": "corpus-slice: 50 of 63 converted"}
+{"t": 1797542990.1249633, "ist": "02:59:50", "ev": "beat", "d": "corpus-slice: 60 of 63 converted"}
+{"t": 1797542990.1891088, "ist": "02:59:50", "ev": "beat", "d": "corpus-slice: 63 of 63 converted"}
+{"t": 1797543244.6481988, "ist": "03:04:04", "ev": "beat", "d": "corpus built 244/244; diagnosing the itr reserve arm"}
+{"t": 1797543247.4348636, "ist": "03:04:07", "ev": "beat", "d": "corpus built; testing the narrowed itr reserve"}

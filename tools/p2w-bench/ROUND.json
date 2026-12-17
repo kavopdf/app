@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797542591.4538953
   },
-  "fixer_doing": "corpus-slice: 80 of 228 converted",
-  "fixer_doing_since": 1797542723.4675715,
+  "fixer_doing": "corpus built; testing the narrowed itr reserve",
+  "fixer_doing_since": 1797543247.434909,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797542723.4675717,
+  "fixer_last_beat": 1797543247.4349096,
   "fixer_started": 1797542591.4538953,
   "history": [
     {
