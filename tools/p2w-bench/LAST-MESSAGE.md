@@ -1,7 +1,8 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 20:21 → running IST · 31 min**
+**17 Dec 2026 · slot 21:02 → running IST · 1h 07m**
 
+> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -15,33 +16,90 @@
 
 ## Progress
 
-| Check-instances passing | **9578** of 10362 (92.4%) on 238 documents |
-| Check-instances still failing | **784** |
+| Check-instances passing | **9618** of 10409 (92.4%) on 239 documents |
+| Check-instances still failing | **791** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (47 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (244 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 2 engines over the 41 row(s) that are not this tree's document: f1677753fed3c331=40, 562b4558250de5d3=1 vs those rows are a sum across builds; 203 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (245 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.72%** — mean 6.71 → 13.95 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **238** re-measured on this engine - **0** of the 238 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **239** re-measured on this engine - **0** of the 239 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
-| Not scored - page count did not match | **6** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Not scored - page count did not match | **5** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `-` by hand instead |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 20:50 | **reverted** | 0/None | MEASURED BOTH LEGS. eq-matrix-05 is 75 twips over its own sheet by the engine's ledger (written 8447 + extra 4560 + pinned 3904 vs 16836) and every arm above it is blind (CELLGAP paid 0, AUTOPAGE ABANDONED 'the rewrite paid nothing', even-shave reads -3829 slack, paid-residue needs a rewrite). The a |
+| 21:05 | **kept** | 1/244 | LANDED. MEASURED BOTH LEGS. script-devanagari-heavy-08 was 2 sheets in Google with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842) and no arm could fire: BODYGAP computed the correct dose (slack 1328, want 203) and shaveLastBodyGap returned 0 because its subject, index size-2  |
 
 ## Why nothing moved, in this run's own words
+
+> # Why this run's number moved, and what it did not move
+>
+> This run was STAGE A and it took a `[page-count]` row, as the order requires. It cleared one.
+>
+> **Google refused 6 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.**
+>
+> ## The document that moved
+>
+> `script-devanagari-heavy-08`: Google rendered 2 sheets for a 1-sheet source. It is now 1 sheet and
+> the document is SCORED for the first time - 40 of 47 checks on Google, where before it carried no
+> score at all because a page-count mismatch is never compared line by line.
+>
+> The defect was not the layout. It was one line of the engine addressing its subject by position
+> instead of by meaning: `shaveLastBodyGap` takes `w:before` at index `size - 2`, and on a page that
+> ends with a paragraph after a table that attribute is a CELL gap, which the function then refuses on
+> `tableDepthAt > 0` - while the page's own trailing gap sits at `size - 1` and could pay the whole
+> dose. The dose the BODYGAP block had already computed (203 twips) was correct the entire time.
+>
+> ## What did not move, and why
+>
+> `eq-matrix-05`, `itr-computation-with-slab-table`, `041122-Account_Opening_Form`,
+> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` are still refused.
+>
+> All five share one cause and it is not a shave rule: **the engine's height model believes these pages
+> are shorter than Google lays them, by more than any gap on the page can pay.**
+>
+>     eq-matrix-05         model says 3829 tw (191 pt) of SLACK; Google answers with 2 sheets.
+>                          A 1200-twip dose (60 pt) was measured through Drive on 17 Dec and Google
+>                          still rendered 2. The equation's CM faces were never measured for their
+>                          line box, so the model error is unexplained rather than bounded.
+>     itr-computation      the page IS over (17081 written against a 16836 budget) but by 1111 twips
+>                          with the Google excess, and shaveEvenly's own cap on this page is 920.
+>                          cap < over by 191. The arm that fits cannot pay.
+>     041122 / Fillable    9-sheet sources, 12 out, model 3835 pt short, s8 never rewritten and
+>     / Prakashan          holding 4499 tw of modelled room. Every arm measured dead over 129 attempts.
+>
+> I did not take any of those, because a second attempt on a page whose model is 191 pt wrong would
+> have been a shave rule aimed at a number that is not the defect. That is the finding, and it is
+> written up as such rather than claimed as a fix.
+>
+> ## The cost I accepted, in numbers
+>
+> The trailing sentence of `script-devanagari-heavy-08` moves up 10.15 pt. Three of its runs land
+> 9.4 pt from where the source drew them, 2.98 pt over the 18_displacement tolerance, so that check
+> goes pass -> fail on the LibreOffice leg (45/47 -> 44/47).
+>
+> **It is not avoidable.** The page is 5.8 pt over its 842 pt sheet, so the minimum shave that fits is
+> 6.65 pt; the displacement tolerance is 6.42 pt. No dose clears this Google refusal inside that
+> tolerance. The choice was two sheets in Google - a refusal, the page the user opens being the wrong
+> length - or one sheet with three runs 3 pt over a displacement tolerance. Google is primary, so it
+> is one sheet, and the cost is recorded rather than hidden.
+>
+> The published score does not move: `share@5` stays 1.69, because only three runs of one small
+> paragraph shifted.
+
+### The run before this one said
 
 > The single sharpest case in the corpus is `eq-matrix-05`: the engine's own ledger puts the page 75
 > twips (3.75 pt) over its sheet, and every arm the engine already owns is blind to it - CELLGAP pays 0
@@ -70,11 +128,12 @@
 > reach them. Their last sheet carries 0 characters, which is the uncharged-tail mechanism the 17 Dec
 > agent finding names - the only arm on paper for that family, and it is a change to what the page is
 > TESTED against, not to the page, so it is the next run's first move.
+>
+>
+>
+> Accounts share 5% of their significant words - a different account (the cut is 50%).
 
-### The run before this one said
-
-
-Accounts share 5% of their significant words - a different account (the cut is 50%).
+Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -95,12 +154,12 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 20:21 → running · 31 min |
+| Slot window | 21:02 → running · 1h 07m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 7 |
-| Longest silence | **30.5 min** — from 20:21:35, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **30 min of 30 = 99%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 144 |
+| Longest silence | **6.7 min** — from 21:17:10, after `arm capped to 400tw: blast radius 1 of 244 (deva); measuring the docx ` |
+| Silences over 2 min | 7 |
+| Time with no tool call | **29 min of 64 = 46%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -108,7 +167,15 @@ Accounts share 5% of their significant words - a different account (the cut is 5
 
 | Phase | Time | |
 |:--|--:|:--|
-| measure or build - a conversion, screen or compile writes no beacon | **30 min** | `######################` |
+| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **56 min** | `###################` |
+| other - not attributed to a tool | **2 min** | `#` |
+
+The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+
+- `fixer: dead claim cleared by a new claim - ran 41 min, found dead, no beat`
+- `Stage A: read prior page-count attempts, armmap and refutations; locating the engine arms`
+- `arm capped to 400tw: blast radius 1 of 244 (deva); measuring the docx share@5 leg for the gate`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

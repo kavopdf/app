@@ -133,3 +133,51 @@ other row may be taken until they read 0.
 
 The next run's honest order: `itr` is the closest - it is 191 tw short of its own arm's cap and the
 page is genuinely over the paper, not under it - then the CM-face probe for `eq-matrix-05`.
+
+## CORRECTION, 22:2x IST - the GOOGLE displacement was missing from this write-up
+
+An adversarial audit of the landed commit (a second sub-agent, same run) found that this finding
+quoted the LibreOffice displacement and called the pair "measured, both legs". That is the one thing
+OWNERSHIP §4 forbids: never quote the LibreOffice number alone. The Google leg this commit lands is:
+
+    benchmarks/gverify/script-devanagari-heavy-08.json
+      status ok, passed 40 of 47
+      displacement: med_dy 189.6 pt, worst_dy 200.38 pt
+      runs_matched 23, n_out 23, budget 2, every_run_out TRUE, worst_over_tolerance 60.98 pt
+
+So the document is **scored, not clean**. Every matched run on page 1 sits about 190-200 pt from where
+the source drew it, in the renderer the user actually opens.
+
+**It is not attributable to this arm, and it cannot be proved either way from a like-for-like pair.**
+This arm moves one paragraph by 10.15 pt; the displacement is 200.38 pt over all 23 runs, which is the
+NotoSerifDevanagari substitution laid at 1.555 em against the 1.18 em the engine charges - the same
+under-charge this finding's own arithmetic uses. HEAD was `page_count_refused`, so no comparison
+existed at HEAD and there is no same-engine before-state. The last one-page measurement in the record
+is two engines back (`71cc5dd90d8460f5`) and reads 40/47 with 62.1 pt; the 138 pt between that and
+200.4 pt is not this arm's 10.15 pt and is not explained here. **Stated, not resolved.**
+
+## What an adversarial read found against this change, recorded so the next run is not misled
+
+1. **It makes the mistake it diagnoses, one index out.** The thesis is "an attribute index says
+   nothing about whether that attribute is a body gap or a cell gap". `shaveLastGapFull` then takes
+   the last `w:before` anywhere on the page and tests only `tableDepthAt > 0`. `shaveLastGap`'s own
+   javadoc says the last `w:before` on a page is often "a footer, a signature block, 'Authorised
+   Signatory'", and the BODYGAP comment says a footer's gap is INERT - which is *why* its sibling
+   takes `size - 2`. On this one document the last gap happens to be a genuine 17.9 pt body gap. That
+   is the shape of a rule that works on one document, and it is the strongest objection to this commit.
+2. **The 358-twip gap is 4.19x under `FOOTER_SHAVE_MIN_TW` (1500).** The floor's own measurement says
+   below it a gap is ordinary inter-line spacing and moving a mid-page line by the overrun costs the
+   LibreOffice match without changing a page count. That is exactly the cost this arm paid. The
+   defence is that here the page count DID change and Google is primary - but the floor question is
+   answered by that, not by the subject-identification argument the commit makes.
+3. **`TRAILING_PAY_MAX_TW = 400` is a four-point fit** (203 against 561 / 837 / 1358) and the
+   "4.1 pt a line" figure is not recorded anywhere else in the repo. The cap also gates only the
+   fallback: `shaveLastBodyGap` receives the same uncapped `wantTw`.
+4. **`writtenTw -= gaveTw`** should be `writtenTw = spacingTw(pg)`, as the arm one above it does. It
+   could not be made to fire, so this is a latent hazard, not a proven regression.
+5. **`shaveLastGapFull`'s subject overlaps `footPart`'s**, which reads the same paragraph's `before`
+   at 0.04 and 0.90 of the sheet as its preconditions. A shave of up to 400 tw can flip either test.
+
+None of these is a measured regression on the full corpus, and the gate passes. They are the reasons
+this commit should be re-read rather than trusted, and the first is the one to fix next: walk back to
+the last gap that is outside a table, instead of taking the last one and hoping.

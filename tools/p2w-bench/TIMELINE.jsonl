@@ -27134,3 +27134,14 @@
 {"t": 1797525579.6197906, "ist": "22:09:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797525579.6219263, "ist": "22:09:39", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797525408.8925033, "ist": "22:06:48", "ev": "beat", "d": "LANDED a0fb1c6ac: Google refusals 6->5; falsification pass"}
+{"t": 1797525560.1526415, "ist": "22:09:20", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797525566.0808275, "ist": "22:09:26", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797525579.1750677, "ist": "22:09:39", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797525585.0131352, "ist": "22:09:45", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797525590.8295481, "ist": "22:09:50", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797525596.665359, "ist": "22:09:56", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797526132.8429523, "ist": "22:18:52", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797526136.7791371, "ist": "22:18:56", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797526150.979101, "ist": "22:19:10", "ev": "release", "d": "fixer released"}
+{"t": 1797526151.0000582, "ist": "22:19:11", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797526151.0203943, "ist": "22:19:11", "ev": "beat", "d": "pending.py: reading the pending gate"}

@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 130,
+  "attempts": 132,
   "first_seen": null,
   "history": [
    {
@@ -256,7 +256,7 @@
     "finding": "FINDINGS/17DEC-THE-75-TWIP-RESIDUE-IS-NOT-THE-SPILL-TWO-DOSES-AND-BOTH-STILL-2-PAGES-17DEC-relay.md"
    },
    {
-    "at": "17 Dec 21:05",
+    "at": "2026-12-17 21:05",
     "attempt": 130,
     "arm": "the trailing-gap payment: when shaveLastBodyGap returns 0 (its subject is the raw size-2 w:before, which on a page ending in a paragraph after a table is a CELL gap it then refuses), the page's own trailing top-level gap pays the whole dose from GOOGLE_UNDERCOUNT_TW - judgedSlackTw, in full or not at all, capped at TRAILING_PAY_MAX_TW = 400",
     "changed": {
@@ -270,8 +270,43 @@
     "moved": 1,
     "total": 244,
     "outcome": "kept",
-    "reason": "LANDED. MEASURED BOTH LEGS. script-devanagari-heavy-08 was 2 sheets in Google with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842) and no arm could fire: BODYGAP computed the correct dose (slack 1328, want 203) and shaveLastBodyGap returned 0 because its subject, index size-2 of 33 w:before, is the last CELL gap (260 tw, tableDepth 1) while the page's own trailing gap sits at index size-1 (358 tw, tableDepth 0) and 203 < 358. Drive render of the arm: 1 page, last ink 838.42 of 842. UNCAPPED blast radius was 4 of 244 and it BROKE checkbox-blank-05 (LO 42/42 -> 40/42, new 18_displacement and 26_text_overlap) while buying nothing on the other two; the three unhelped documents need 561, 837 and 1358 tw, the helped one needs 203, so TRAILING_PAY_MAX_TW=400 separates them by measurement. CAPPED blast radius: 1 of 244. Google: refused -> scored 40/47. LO cost, stated: 45/47 -> 44/47, 18_displacement newly fails with 3 runs at 9.4 pt (2.98 pt over tolerance) - the trailing sentence moves up 10.15 pt. That cost is forced: the minimum shave that fits the sheet is 6.65 pt, so no dose clears this Google refusal inside the 6.42 pt displacement tolerance. Google is primary; a refusal is the page the user opens being the wrong number of pages.",
-    "finding": "FINDINGS/17DEC-THE-TRAILING-GAP-PAYS-AND-ITS-SUBJECT-WAS-A-CELL-GAP-17DEC-fixer.md"
+    "reason": "LANDED. MEASURED BOTH LEGS. script-devanagari-heavy-08 was 2 sheets in Google with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842) and no arm could fire: BODYGAP computed the correct dose (slack 1328, want 203) and shaveLastBodyGap returned 0 because its subject, index size-2 of 33 w:before, is the last CELL gap (260 tw, tableDepth 1) while the page's own trailing gap sits at index size-1 (358 tw, tableDepth 0) and 203 < 358. Drive render of the arm: 1 page, last ink 838.42 of 842. UNCAPPED blast radius was 4 of 244 and it BROKE checkbox-blank-05 (LO 42/42 -> 40/42, new 18_displacement and 26_text_overlap) while buying nothing on the other two; the three unhelped documents need 561, 837 and 1358 tw, the helped one needs 203, so TRAILING_PAY_MAX_TW=400 separates them by measurement. CAPPED blast radius: 1 of 244. Google: refused -> scored 40/47. LO cost, stated: 45/47 -> 44/47, 18_displacement newly fails with 3 runs at 9.4 pt (2.98 pt over tolerance) - the trailing sentence moves up 10.15 pt. That cost is forced: the minimum shave that fits the sheet is 6.65 pt, so no dose clears this Google refusal inside the 6.42 pt displacement tolerance. Google is primary; a refusal is the page the user opens being the wrong number of pages. CORRECTED same run: the GOOGLE leg of this commit reads 40 of 47 SCORED, not clean - displacement med_dy 189.6 pt, worst 200.38 pt, 23 of 23 runs out, budget 2. That is the NotoSerifDevanagari substitution laid at 1.555 em against the 1.18 em charged, not this 10.15 pt shave, but HEAD was page_count_refused so no like-for-like before-state exists and it is stated rather than resolved. An adversarial audit also holds that the arm makes the mistake it diagnoses: it takes the LAST w:before and tests only tableDepthAt, where shaveLastGap own javadoc says the last gap is often a footer band - which is why its sibling takes size-2. The next arm on this page should walk back to the last gap OUTSIDE a table instead. TRAILING_PAY_MAX_TW=400 is a four-point fit and gates only the fallback.",
+    "finding": "FINDINGS/17DEC-THE-TRAILING-GAP-PAYS-AND-ITS-SUBJECT-WAS-A-CELL-GAP-17DEC-fixer.md",
+    "google_leg": "40 of 47 scored; displacement worst 200.38 pt, 23 of 23 runs out"
+   },
+   {
+    "at": "2026-12-17 21:40",
+    "attempt": 131,
+    "arm": "the trailing-gap payment WITHOUT the cap, over all four documents it reaches",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "HEAD f1677753fed3c331"
+    },
+    "docs_reached": 4,
+    "completed": 0,
+    "moved": 0,
+    "total": 244,
+    "outcome": "reverted",
+    "reason": "MEASURED AND REFUTED AS A LANDABLE ARM. Uncapped, the trailing-gap payment changes 4 of 244 documents. It clears script-devanagari-heavy-08 (203 tw) and it BREAKS checkbox-blank-05, which passed all 42 LibreOffice checks and fails 18_displacement and 26_text_overlap under the arm (561 tw). gst-invoice-multipage-item-table (837 tw) and form16-part-b (1358 tw) are unchanged on both legs. A fix that breaks a clean document to clear one refusal is a trade nobody authorised. Superseded by attempt 132, the same arm capped at 400 tw, which reaches 1 of 244."
+   },
+   {
+    "at": "2026-12-17 22:05",
+    "attempt": 132,
+    "arm": "the walk-back subject: shaveLastGapFull walks from the end of the page and takes the FIRST w:before that is outside a table and can hold the whole dose, instead of taking the last one and refusing if it is in a table",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "HEAD f1677753fed3c331"
+    },
+    "docs_reached": 2,
+    "completed": 0,
+    "moved": 0,
+    "total": 244,
+    "outcome": "reverted",
+    "reason": "MEASURED: it does what an adversarial read said the landed arm fails to do, and it buys nothing. Blast radius 2 of 244 (was 1): script-devanagari-heavy-08 unchanged, plus salary-slip-factory-wages, which ends INSIDE its table and is now reachable where shaveLastGap had no subject - exactly the class the audit named. Measured on the LibreOffice leg: salary-slip-factory-wages 46/47 before and 46/47 after, same failure (18_displacement), so no regression - but it clears NO refusal, because salary-slip is not refused and the five refused documents are untouched. It would add a second touched document and a second 43-minute re-stamp to the same commit for zero page-count gain. Reverted, engine restored to 562b4558250de5d3, corpus re-converted and 1 of 244 changed again. Recorded so the next run does not have to rediscover that the walk-back is safe but not worth it: the arm to build on it is one whose dose the page can actually pay, not this one."
    }
   ],
   "last": "2026-12-17 20:50",
