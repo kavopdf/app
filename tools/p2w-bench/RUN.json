@@ -1,16 +1,13 @@
 {
- "agents": [
-  "pagegoogle-render-census-01",
-  "lineindependent-replication-01"
- ],
- "attempts": 6,
+ "agents": [],
+ "attempts": 2,
  "class": "",
  "docs_improved": 0,
- "ended": "01:34",
- "ended_ts": 1797537852.4274461,
+ "ended": null,
+ "ended_ts": null,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,
- "started": "23:59",
- "started_ts": 1797532156.330998
+ "started": "01:15",
+ "started_ts": 1797536721.8809571
 }
