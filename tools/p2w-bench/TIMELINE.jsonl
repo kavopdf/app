@@ -27176,3 +27176,4 @@
 {"t": 1797529260.1359475, "ist": "23:11:00", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797529263.7524848, "ist": "23:11:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797529271.2278523, "ist": "23:11:11", "ev": "beat", "d": "corpus rebuilt 244/244 on 562b4558; Stage A: 5 google refusals, reading the five censuses"}
+{"t": 1797529780.926014, "ist": "23:19:40", "ev": "beat", "d": "measuring the overrun scope: 60/244 documents flow-scanned, dose sweep shows itr clears at 600 tw"}
