@@ -4,14 +4,27 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "15:41",
+        "claim": 1797500890.1462379,
+        "result": "041122/Prakashan surplus is a tall cantSplit row plus uncharged anchored-shape carrier paragraphs; spacer arms recover none of it",
+        "role": "Explore",
+        "title": "Surplus page anatomy"
+      },
+      {
+        "at": "15:41",
+        "claim": 1797500890.1462379,
+        "result": "carriers cost Google 4 pt each not 1.18; batch arm specified at anchorShape 8318/8369 and anchoredPicture 4822; corpus-convert folds carriers after conversion",
+        "role": "general-purpose",
+        "title": "Carrier paragraph charge"
+      }
+    ],
     "agents_for_claim": 1797500890.1462379
   },
-  "fixer_doing": "relay: per-face line-box probe built, uploading to Google",
-  "fixer_doing_since": 1797501226.2389045,
   "fixer_engine_at_claim": "63db4f796",
   "fixer_last_beat": 1797501226.2389052,
-  "fixer_started": 1797501653.5154712,
+  "fixer_started": 0,
   "history": [
     {
       "at": "2026-12-04 22:08",
