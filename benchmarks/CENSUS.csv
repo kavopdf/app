@@ -1,7 +1,7 @@
 document,problem,share5,max_pt,worst_page,pages,src_chars,docx_chars,src_images,docx_images,src_drawings,docx_tables,docx_cells,src_annots,src_images_any,signal,dx_pt,dy_pt,explains,moved_gt20
 Account_Opening_Form_Fillable_filled,content-missing-nothing-in-its-place,99.02,929.76,8,9,48936,48815,1,1,2534,28,699,0,1,none-identified,0.1,-7.3,0.0,62.0
 041122-Account_Opening_Form,content-missing-nothing-in-its-place,99.02,929.76,8,9,48837,48573,1,1,2534,26,659,0,1,none-identified,0.1,-7.3,0.0,62.0
-itr-computation-with-slab-table,content-missing-partly-replaced,80.12,37.92,1,1,2041,1881,0,0,61,4,130,0,0,none-identified,0.0,-23.5,10.0,1.0
+itr-computation-with-slab-table,content-missing-partly-replaced,77.77,77.76,1,1,2041,1881,0,0,61,4,130,0,0,none-identified,0.0,-43.2,7.0,13.0
 77_arabic_rtl_document,content-missing-partly-replaced,73.12,42.72,1,1,681,647,0,0,16,1,25,0,0,none-identified,0.5,32.2,20.0,1.0
 legal-indian-court-03,content-partly-lost-and-displaced,71.5,32.64,1,2,2492,2410,0,0,6,0,0,0,0,none-identified,0.0,-29.8,13.0,3.0
 script-tamil-01,content-missing-partly-replaced,71.03,53.28,1,1,944,892,0,0,21,1,20,0,0,none-identified,0.0,-28.8,4.0,18.0
@@ -48,15 +48,15 @@ electricity-bill,content-present-wholly-displaced,28.83,15.36,1,1,1803,1618,0,0,
 gst-invoice-multipage-item-table,content-present-wholly-displaced,28.55,11.52,4,4,5063,4726,0,0,104,4,336,0,0,none-identified,,,,
 340_bill_of_lading,content-partly-lost-and-displaced,27.66,18.72,1,1,1210,1190,0,0,56,1,15,0,0,none-identified,,,,
 55_sidebar_box_beside_body,content-present-wholly-displaced,27.54,6.72,1,1,1656,1566,0,0,3,1,6,0,0,none-identified,,,,
+admission-form-labels-left-boxes-right,content-missing-partly-replaced,26.99,81.6,1,1,1174,1146,0,0,26,0,0,0,0,rules-not-tables,,,,
 38_faux_bold_italic_synthesised,content-missing-partly-replaced,25.18,9.12,1,1,1163,1021,0,0,10,1,30,0,0,none-identified,,,,
-394_map_with_legend,content-partly-lost-and-displaced,25.06,49.44,1,1,262,247,0,0,25,0,0,0,0,rules-not-tables,,,,
+394_map_with_legend,content-partly-lost-and-displaced,25.06,89.76,1,1,262,247,0,0,25,0,0,0,0,rules-not-tables,,,,
 67_two_col_with_sidebar,content-partly-lost-and-displaced,24.75,24.96,1,1,1600,1527,0,0,3,1,4,0,0,none-identified,,,,
 marksheet-subject-left-marks-right,content-present-wholly-displaced,24.33,8.64,1,1,1294,1117,0,0,24,3,80,0,0,none-identified,,,,
 eq-matrix-05,content-missing-partly-replaced,23.67,39.84,1,1,629,369,0,0,1,2,95,0,0,text-missing,,,,
 03_stamp_vertical_90deg,content-present-wholly-displaced,22.64,6.72,1,1,1611,1364,0,0,23,2,108,0,0,text-missing,,,,
 61_two_col_abstract_spanning,content-present-wholly-displaced,22.18,15.36,1,1,2532,2432,0,0,4,1,2,0,0,none-identified,,,,
 brochure-3col-with-sidebar-box,content-present-wholly-displaced,21.73,21.12,1,1,2929,2838,0,0,16,1,6,0,0,none-identified,,,,
-admission-form-labels-left-boxes-right,content-partly-lost-and-displaced,20.96,65.28,1,1,1174,1146,0,0,26,0,0,0,0,rules-not-tables,,,,
 scan-receipt-07,content-partly-lost-and-displaced,20.0,10.08,1,1,0,336,1,1,0,0,0,0,1,none-identified,,,,
 41_coloured_headings_white_bg,content-present-wholly-displaced,19.72,6.24,1,1,1031,922,0,0,2,3,24,0,0,none-identified,,,,
 mutual-fund-statement,content-present-wholly-displaced,19.5,5.76,1,2,3995,3779,0,0,89,4,217,0,0,none-identified,,,,

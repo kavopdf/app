@@ -1,20 +1,279 @@
 {
  "name": "itr-computation-with-slab-table",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-17T19:57:58",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 24,
-   "chars": 118,
-   "drawings": 7,
-   "images": 0
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-17T22:12:52",
+ "passed": 44,
+ "total": 47,
+ "failed": [
+  "18_displacement",
+  "32_stroke_lines",
+  "63_table_rows"
  ],
- "export": "itr-computation-with-slab-table.refused.pdf",
- "docxml": "6f9988f6e860a3f4690a280f314a3df0ab311a9af5fd1a21da642700c7d31fa9",
- "engine": "562b4558250de5d3",
- "checks": "410325-1797535653"
+ "displacement": {
+  "med_dy": -32.7,
+  "worst_dy": 132.8,
+  "med_dx": 0.0,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 114,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 114,
+    "n_out": 114,
+    "budget": 6,
+    "every_run_out": true,
+    "worst_pt": 132.82,
+    "worst_over_tolerance": 52.71
+   }
+  ],
+  "n_out": 114,
+  "out_runs": [
+   {
+    "abs_pt": 132.82,
+    "dy": -132.82,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 132.82,
+    "dy": -132.82,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 96.02,
+    "dy": -96.02,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 96.02,
+    "dy": -96.02,
+    "size": 7.2,
+    "text": "\u2014"
+   },
+   {
+    "abs_pt": 88.95,
+    "dy": -88.95,
+    "size": 7.2,
+    "text": "    Income from house property"
+   },
+   {
+    "abs_pt": 45.14,
+    "dy": -45.14,
+    "size": 7.0,
+    "text": "Table 1. Slab rates applicable for AY 20"
+   },
+   {
+    "abs_pt": 42.73,
+    "dy": -42.73,
+    "size": 11.0,
+    "text": "R. SUBRAMANIAN & CO."
+   },
+   {
+    "abs_pt": 42.73,
+    "dy": -42.73,
+    "size": 9.5,
+    "text": "COMPUTATION OF TOTAL INCOME"
+   },
+   {
+    "abs_pt": 41.92,
+    "dy": -41.92,
+    "size": 7.0,
+    "text": "Table 2. Computation of total income"
+   },
+   {
+    "abs_pt": 41.32,
+    "dy": -41.32,
+    "size": 7.2,
+    "text": "6"
+   },
+   {
+    "abs_pt": 41.32,
+    "dy": -41.32,
+    "size": 7.2,
+    "text": "Above 20,00,000"
+   },
+   {
+    "abs_pt": 41.32,
+    "dy": -41.32,
+    "size": 7.2,
+    "text": "30%"
+   },
+   {
+    "abs_pt": 41.32,
+    "dy": -41.32,
+    "size": 7.2,
+    "text": "90,000.00"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "3"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "8,00,001 to 12,00,000"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "10%"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "40,000.00"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "4"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "12,00,001 to 16,00,000"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "15%"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "60,000.00"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "5"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "16,00,001 to 20,00,000"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "20%"
+   },
+   {
+    "abs_pt": 41.07,
+    "dy": -41.07,
+    "size": 7.2,
+    "text": "80,000.00"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "1"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "Up to 4,00,000"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "Nil"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "0.00"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "2"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "4,00,001 to 8,00,000"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "5%"
+   },
+   {
+    "abs_pt": 40.82,
+    "dy": -40.82,
+    "size": 7.2,
+    "text": "20,000.00"
+   },
+   {
+    "abs_pt": 40.57,
+    "dy": -40.57,
+    "size": 7.2,
+    "text": "Slab"
+   },
+   {
+    "abs_pt": 40.57,
+    "dy": -40.57,
+    "size": 7.2,
+    "text": "Total income range"
+   },
+   {
+    "abs_pt": 40.57,
+    "dy": -40.57,
+    "size": 7.2,
+    "text": "Rate"
+   },
+   {
+    "abs_pt": 40.57,
+    "dy": -40.57,
+    "size": 7.2,
+    "text": "Tax on slab"
+   },
+   {
+    "abs_pt": 40.57,
+    "dy": -40.57,
+    "size": 7.2,
+    "text": "Surcharge"
+   },
+   {
+    "abs_pt": 40.57,
+    "dy": -40.57,
+    "size": 7.2,
+    "text": "Cess"
+   },
+   {
+    "abs_pt": 37.35,
+    "dy": -37.35,
+    "size": 6.8,
+    "text": "Chartered Accountants  \u00b7  ICAI Reg. no. "
+   }
+  ]
+ },
+ "docxml": "3fa6349db2dcc150237bba53e9346531d3344a329fa970c301bec87077733ce0",
+ "engine": "d68eac4fcd2fedff",
+ "checks": "410325-1797542583"
 }

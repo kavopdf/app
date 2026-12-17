@@ -3142,6 +3142,31 @@ public final class DocxWriter {
                 // Google, so no document that passes today can be moved by it.
                 fitReserveTw = Integer.parseInt(
                         System.getProperty("p2w.autoreserve", "400"));
+                // THE HAIRLINE TIER: A RESERVE IS ONLY WORTH SPENDING WHERE IT CAN CLOSE THE PAGE.
+                //
+                // 400 twips is a plateau measured on 353_admit_card and five more of the 40
+                // documents whose rewrite overruns - a page that is thousands of twips over the
+                // paper is not closed by 400 or by 800, and paying more there buys no page, it
+                // only moves layout that a document passing today depends on. Measured 18 Dec:
+                // raising the reserve to 1200 clears itr-computation-with-slab-table in Google
+                // (2 pages -> 1, last text y 828.1 of 842) but changes word/document.xml on 47 of
+                // 244 documents, 42 of them NOT refused (PAGE-COUNT-THE-RESERVE-CLEARS-ITR-AND-
+                // TOUCHES-FORTY-SEVEN-18DEC-fixer.md).
+                //
+                // So the larger reserve is spent only on a page that is HAIRLINE over: one whose
+                // own overrun is no more than the reserve already in use (p2w.autoreserve). Such
+                // a page would have closed if the model's line box were right, so the residue is
+                // Google's unmeasured line excess and nothing else - which is the quantity this
+                // tier exists to pay. A page over by more than the reserve has a model that is
+                // materially wrong about it, and it keeps the measured 400: it is going to break
+                // whatever is paid, and its layout is not this arm's subject. This is a scope, not
+                // a new dose: p2w.autoreserve is still the dose and its default is unchanged.
+                int hairReserveTw = Integer.parseInt(
+                        System.getProperty("p2w.hairreserve", "1200"));
+                if (hairReserveTw > fitReserveTw
+                        && autoRewriteTw - pageBudgetTw <= fitReserveTw) {
+                    fitReserveTw = hairReserveTw;
+                }
             }
             // THE SCOPED AUTO LINE BOX IS PAID BY THE LAST GAP, AND BY NOTHING ELSE.
             //

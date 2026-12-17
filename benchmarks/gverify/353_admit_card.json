@@ -2,7 +2,7 @@
  "name": "353_admit_card",
  "status": "ok",
  "rc": 1,
- "at": "2026-12-15T16:09:13",
+ "at": "2026-12-17T22:12:50",
  "passed": 42,
  "total": 47,
  "failed": [
@@ -154,6 +154,12 @@
     "text": "Venue code"
    },
    {
+    "abs_pt": 25.25,
+    "dy": -25.25,
+    "size": 7.0,
+    "text": "AE2024447182"
+   },
+   {
     "abs_pt": 16.03,
     "dy": 16.03,
     "size": 7.0,
@@ -170,12 +176,6 @@
     "dy": 15.8,
     "size": 7.0,
     "text": "GENDER"
-   },
-   {
-    "abs_pt": 14.75,
-    "dy": 14.75,
-    "size": 7.0,
-    "text": "AE2024447182"
    },
    {
     "abs_pt": 14.45,
@@ -275,7 +275,7 @@
    }
   ]
  },
- "engine": "7cef7b3b4a2da27c",
- "checks": "410325-1797350139",
- "docxml": "ddabb7fd7b1dae8d70a750cf77829ef6be017f67c5333a25c1cdb6f3d4ba594e"
+ "docxml": "0855c485f91175df936090bd4c9874487567cf67d7bd60d8020048a0e3149b7e",
+ "engine": "d68eac4fcd2fedff",
+ "checks": "410325-1797542583"
 }

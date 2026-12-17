@@ -12,10 +12,10 @@ that cannot work.
 | signal | documents | total share@5 | worst document |
 |---|---|---|---|
 | images-mostly-missing | 1 | 68.5% | Prakashan_Print_Fidelity_Handbook 68.5%@5 p9 |
-| rules-not-tables | 10 | 216.9% | boq-horizontal-rules-only 49.7%@5 p1 |
+| rules-not-tables | 10 | 222.9% | boq-horizontal-rules-only 49.7%@5 p1 |
 | text-missing | 19 | 174.8% | academic-paper-ieee-2col-abstract 47.6%@5 p2 |
 | annotations-present | 1 | 8.2% | 600_reviewed_invoice_with_annotati 8.2%@5 p1 |
-| none-identified | 126 | 2905.2% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
+| none-identified | 126 | 2902.8% | Account_Opening_Form_Fillable_fill 99.0%@5 p8 |
 
 ## Where the ink went, in points
 
@@ -27,7 +27,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|
 | Account_Opening_Form_Fillable_fill | 99.02 | 0.1 | -7.3 | 0.0 | 62.0% |
 | 041122-Account_Opening_Form | 99.02 | 0.1 | -7.3 | 0.0 | 62.0% |
-| itr-computation-with-slab-table | 80.12 | 0.0 | -23.5 | 10.0 | 1.0% |
+| itr-computation-with-slab-table | 77.77 | 0.0 | -43.2 | 7.0 | 13.0% |
 | 77_arabic_rtl_document | 73.12 | 0.5 | 32.2 | 20.0 | 1.0% |
 | legal-indian-court-03 | 71.5 | 0.0 | -29.8 | 13.0 | 3.0% |
 | script-tamil-01 | 71.03 | 0.0 | -28.8 | 4.0 | 18.0% |
@@ -70,8 +70,8 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 | boq-horizontal-rules-only | 49.69 | 1 | 0 | 0 | 2289 | 2326 | 33 | 0 |
 | bank-statement-horizontal-rules-on | 47.74 | 1 | 0 | 0 | 2903 | 2918 | 39 | 0 |
 | checkbox-ticked-06 | 34.88 | 1 | 0 | 0 | 632 | 625 | 30 | 0 |
+| admission-form-labels-left-boxes-r | 26.99 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 394_map_with_legend | 25.06 | 1 | 0 | 0 | 262 | 247 | 25 | 0 |
-| admission-form-labels-left-boxes-r | 20.96 | 1 | 0 | 0 | 1174 | 1146 | 26 | 0 |
 | 391_survey_questionnaire_grid | 17.98 | 1 | 0 | 0 | 556 | 562 | 81 | 0 |
 | 382_architecture_diagram | 9.88 | 1 | 0 | 0 | 382 | 365 | 34 | 0 |
 | 46_chart_coloured_labels_body_text | 7.3 | 1 | 0 | 0 | 895 | 807 | 24 | 0 |
@@ -114,7 +114,7 @@ layout bug. `moved_gt20` is the share of ink that moved more than 20 pt.
 |---|---|---|---|---|---|---|---|---|
 | Account_Opening_Form_Fillable_fill | 99.02 | 8 | 1 | 1 | 48936 | 48815 | 2534 | 699 |
 | 041122-Account_Opening_Form | 99.02 | 8 | 1 | 1 | 48837 | 48573 | 2534 | 659 |
-| itr-computation-with-slab-table | 80.12 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
+| itr-computation-with-slab-table | 77.77 | 1 | 0 | 0 | 2041 | 1881 | 61 | 130 |
 | 77_arabic_rtl_document | 73.12 | 1 | 0 | 0 | 681 | 647 | 16 | 25 |
 | legal-indian-court-03 | 71.5 | 1 | 0 | 0 | 2492 | 2410 | 6 | 0 |
 | script-tamil-01 | 71.03 | 1 | 0 | 0 | 944 | 892 | 21 | 20 |

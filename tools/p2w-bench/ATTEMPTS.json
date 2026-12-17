@@ -260,6 +260,14 @@
     "outcome": "reverted",
     "reason": "ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=9",
     "total": null
+   },
+   {
+    "at": "18 Dec 03:43",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": "2026-12-17 20:50",
