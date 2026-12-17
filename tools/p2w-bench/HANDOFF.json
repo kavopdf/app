@@ -384,10 +384,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "15:22",
-   "text": "agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload"
-  },
-  {
    "at": "16:19",
    "text": "attempt 7 on page-count:itr-computation-with-slab-table -> reverted"
   },
@@ -622,6 +618,10 @@
   {
    "at": "14:33",
    "text": "attempt 122 on 00_page_count -> reverted"
+  },
+  {
+   "at": "14:33",
+   "text": "attempt 123 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
