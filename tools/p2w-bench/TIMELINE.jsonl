@@ -26077,3 +26077,10 @@
 {"t": 1797482747.56456, "ist": "10:15:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797482747.6190932, "ist": "10:15:47", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797482751.8882868, "ist": "10:15:51", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797482757.713464, "ist": "10:15:57", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797482757.7390265, "ist": "10:15:57", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797482757.7607663, "ist": "10:15:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797482761.3748496, "ist": "10:16:01", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797482763.5753796, "ist": "10:16:03", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797482763.6177952, "ist": "10:16:03", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797482767.145216, "ist": "10:16:07", "ev": "beat", "d": "pending.py: reading the pending gate"}
