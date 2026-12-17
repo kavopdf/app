@@ -1,11 +1,10 @@
-# Fixer report - 2026-12-17 04:18
+# Fixer report - 2026-12-17 05:52
 
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 04:18 → running IST · 1h 03m**
+**17 Dec 2026 · slot 05:52 → running IST · 10 min**
 
-> **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
 ## Clean count
 
@@ -16,31 +15,32 @@
 
 ## Progress
 
-| Check-instances passing | **9536** of 10315 (92.4%) on 237 documents |
-| Check-instances still failing | **779** |
+| Check-instances passing | **9504** of 10273 (92.5%) on 236 documents |
+| Check-instances still failing | **769** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
 | **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - kept change: 2 code commit(s) in this window, first: revert: the even body-gap shave buys a page and  vs ATTEMPTS.json has no kept record in the window - the next run will read the class as parked and never find this change; gverify-lo engines: 1 engine over the 20 row(s) that are not this tree's document vs 224 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (32 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 2 engines over the 21 row(s) that are not this tree's document: cc26032089ec6e51=20, 7cef7b3b4a2da27c=1 vs those rows are a sum across builds; 223 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (33 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **237** re-measured on this engine - **0** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| **Fixed - Google, every applicable check** | **13** of the **236** re-measured on this engine - **1** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Who re-measures them | the **:20 gverify** cron, up to 60 documents a run - about **1** run(s) for the 1 outstanding. Until then "fixed" means fixed on an engine that is not this one |
 | Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
 | Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 05:11 | **reverted** | 1/None | REVERTED THE SAME RUN, ON ITS OWN MEASUREMENT. The arm was built, the corpus converted, and Google measured: script-devanagari-heavy-08 2 pages -> 1 page, last ink 838.7 of 842.0, and its Google score went from refused to 40/47. Then the OTHER instrument was read: gverify.py --lo on the same bytes p |
+| 06:03 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
 
@@ -65,12 +65,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 04:18 → running · 1h 03m |
+| Slot window | 05:52 → running · 10 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 188 |
-| Longest silence | **16.8 min** — from 04:19:03, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 6 |
-| Time with no tool call | **32 min of 61 = 52%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 18 |
+| Longest silence | **4.6 min** — from 05:58:21, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 2 |
+| Time with no tool call | **7 min of 9 = 73%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -78,16 +78,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **7 min** | `###` |
-| fix - diagnose and change the engine | **2 min** | `#` |
-| measure or build - a conversion, screen or compile writes no beacon | **48 min** | `#################` |
-| other - not attributed to a tool | **3 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `stage A: shaveLastBodyGap returns 0 on devanagari because the 2nd-last gap is a table gap; writing the even fa`
-- `stage A: patch built, devanagari 1 page in Google; re-measuring the corpus for the gate`
-- `00_page_count -> kept`
+| setup - claim, housekeeping, reading the gate | **6 min** | `#############` |
+| build - compiling the engine | **4 min** | `#########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

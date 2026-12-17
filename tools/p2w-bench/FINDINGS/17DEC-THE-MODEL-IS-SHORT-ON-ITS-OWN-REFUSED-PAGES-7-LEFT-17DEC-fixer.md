@@ -88,6 +88,68 @@ rewrite that would have saved the page was abandoned as "paid nothing".
 3. **The 10 Dec `keepauto` + 400-twip `autoreserve` patch is already in the tree** — `fitreserve` 96 and
    `autoreserve` 400 at `DocxWriter.java:2989-3001`. That lever is spent, not pending.
 
+## The cause, measured: Google FLOWS each anchored text box, it does not overlay it
+
+This is the number the three ruled-out explanations could not produce. The source PDF and the Google
+render of `eq-matrix-05` page 1, line by line, same document:
+
+    source PDF                          Google render, page 1
+    y=131.6  'a11'                      y=184.1  'a'
+    y=132.3  'a12'                      y=195.1  '11'
+    y=139.1  'A ='                      y=207.4  'a'
+    y=145.9  'a21'                      y=218.4  '12'
+    y=145.9  'a22'                      y=233.7  'A ='
+                                        y=254.8  'a'
+                                        y=265.8  '21'
+
+In the source the two matrix columns sit on **two** baselines (131.6 and 145.9), 14 pt apart, side by
+side. In Google they are **six** lines, 11–13 pt apart, stacked in document order — and `A =`, which the
+source draws at y=139.1 *between* them, comes out **after** all six.
+
+Every one of those entries is its own anchored text box in the `.docx`:
+
+    <w:p><w:pPr>…<w:spacing w:before="0" w:after="0" w:line="1" w:lineRule="exact"/>…
+      <w:rPr><w:sz w:val="2"/></w:rPr></w:pPr>
+      <w:r><w:drawing><wp:anchor … behindDoc="1" …>
+        <wp:positionV relativeFrom="page"><wp:posOffset>2805693</wp:posOffset></wp:positionV>
+        <wp:extent cx="3021143" cy="159327"/><wp:wrapNone/>
+        <wps:wsp><wps:cNvSpPr txBox="1"/>…<wps:txbx><w:txbxContent>…
+
+`positionV relativeFrom="page"` + `wrapNone` is a floating overlay pinned to a page coordinate. LibreOffice
+honours it, which is why LO renders this document at its source page count and scores it. **Google does not:**
+it lays each `txbx` as a flowing block at the anchor's place in the text, one per line.
+
+That is the 296 pt. 35 boxes stacked at ~12 pt each is ~420 pt of flow where the writer's model charges
+zero — the writer charges only `googleLineExcessTw(size)` for the *inner* line of the box, one line per box,
+and nothing for the box being lifted out of the overlay into the flow.
+
+**And it closes the arithmetic on the forms.** Counted from the built `.docx` (`<wps:cNvSpPr txBox="1"/>`):
+
+| document | `txbx` anchors | extra pages Google adds | boxes × 12 pt |
+|:--|--:|--:|--:|
+| `041122-Account_Opening_Form` | 189 | 3 | 2268 pt ≈ 2.7 pages |
+| `Account_Opening_Form_Fillable_filled` | 192 | 3 | 2304 pt ≈ 2.7 pages |
+| `Prakashan_Print_Fidelity_Handbook` | 349 | 2 | 4188 pt (boxes multi-line; over, not short) |
+| `eq-matrix-05` | 35 | 1 | 420 pt against a measured 296 pt short |
+| `itr-computation-with-slab-table` | **0** | 1 | — different cause |
+| `script-devanagari-heavy-08` | **0** | 1 | — different cause |
+| `330_cad_drawing_sheet` | 2 (of 115 anchors) | 1 | — different cause, pictures |
+
+Four of the seven are this one mechanism and the box count lands on the missing height. Three are not,
+and they are not the same defect as each other either.
+
+**`330_cad_drawing_sheet` is the control.** Its 113 shapes are anchored *pictures* (`behindDoc="1"`, no
+`txbx`), and the 05-30 finding already measured what Google does with those — it rasterises them at their
+page coordinates and charges 0.83 pt for the carrier paragraph. Its page 1 is 5.2 pt short, not 296 pt
+short, exactly as that mechanism predicts.
+
+So the two families are different defects and must not be fixed by one number:
+
+| family | what Google does | measured cost | documents here |
+|:--|:--|--:|:--|
+| anchored **picture** | rasterises in place | 0.83 pt per carrier paragraph | 330 |
+| anchored **text box** (`txbx`) | **flows it, one line per box** | ~12 pt per box; 189 boxes on `041122` = the 3 extra pages | `041122`, `Fillable_filled`, Prakashan, eq-matrix |
+
 ## What this leaves, and the shape of the next attempt
 
 Every one of the seven is the same defect with a different size: **the page's Google estimate is short,
@@ -102,16 +164,20 @@ The arms that exist are all gated on the estimate crossing the budget:
     rewrite arm    needs written + extra > budget. On 330 and eq-matrix it does not cross.
     fitreserve    96 tw. Two orders of magnitude below the measured error.
 
-So the next attempt is not another shave and not another scope on a shave. It is one of exactly two
-things, and it must be measured per document rather than guessed as a constant:
+So the next attempt is not another shave and not another scope on a shave. Four of the seven are one
+mechanism — an anchored `txbx` that Google flows and the writer charges nothing for — and the charge is
+computable at write time from the XML the writer has already produced: sum the `wp:extent/@cy` of every
+`wps:txbx` anchor on the page, in document order, and charge the total into `ctx.googleExtraTw`.
 
-* **charge the real per-line Google box per FACE instead of the constant `GOOGLE_LINE_EM = 1.18`.**
-  `carriesRtlText` exists because "no constant in this file knows" that Noto Naskh lays at 1.73 em; the
-  same argument applies to whichever face makes 582 paragraphs need 1133 pt where the model says 837.
-  The metric is in the font, not in a constant.
-* **give the page its measured excess**: the estimate is a model; the export is a measurement. A page
-  whose render overflows by 71 pt is a page that needs 71 pt, and the number is available from
-  `gverify`'s stored `extra_pages` census once the census records *where* the first page ended.
+Two things must be true before that lands, and neither was provable in this run's window:
+
+1. **It must not fire on a page Google renders correctly today.** The charge is large (~456 pt on
+   `eq-matrix-05`), so it will push many pages over the budget and rewrite them. That is the exact trade
+   that cost 183 of 233 documents on 08 Dec, and it has to be measured on the full corpus in LO, not argued.
+2. **The rewrite must be able to change the construct**, or the charge only makes the model honest and
+   clears nothing. Flowing a text box means writing it as a normal paragraph at its anchor — which is what
+   Google does anyway, and which is a different score in LibreOffice. That is the real decision, and it is
+   a construct decision, not a number.
 
 Neither is a patch this run could build, measure on both renderers and land inside its window. That is
 recorded as an attempt, not as a success.
