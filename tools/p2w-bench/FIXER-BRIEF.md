@@ -27,6 +27,34 @@ document towards 99% is wasted time however tidy it looks.
 
 ## READ THIS FIRST: THE PAGE-COUNT CLASS IS NOT A RENDERER LIMIT. IT WAS CLOSED AND IT IS NOW OPEN.
 
+> **17 DEC (relay) — THE BODY-LINE CHARGE FAMILY (ATTEMPT 119) IS DOUBLE-COUNTED. DO NOT REBUILD IT, AND DO
+> NOT TUNE ITS DOSE OR ITS SCOPE: AT THE DOSE THE CODE DOCUMENTS IT CLEARS NOTHING.**
+>
+> `FINDINGS/17DEC-THE-CHARGE-ARM-IS-DOUBLE-COUNTED-AND-THE-INTENDED-DOSE-CLEARS-NOTHING-17DEC-relay.md`.
+> Attempt 119 charged one line box per body line in `fitPage` **without removing the two sites that already
+> charge one per paragraph** (`:6010`, `:6975`), so every paragraph was charged twice. Measured with both
+> sites instrumented and the corpus converted: `script-devanagari-heavy-08` sums **2717 tw** at HEAD and the
+> arm's `extra` was **5434**; `script-telugu-03` **3686** against **7372**; `76_devanagari_table` **3458**
+> against **6916**; `script-mixed-indian-07` **5610** against **11220**. Four of five exactly 2×.
+>
+> The consequence is the whole of that arm: on the engine's own `-Dp2w.debugFlow` numbers, deva page 1 is
+> `writtenTw=12791` of a 16836 budget, so **+2717 does not cross and +5434 does**; telugu page 1 is 9793, so
+> **+3686 does not cross and +7372 does (17165)**. The `7 → 5` and the `3 documents one check each` are both
+> the overdose. At the intended dose nothing fires and nothing moves.
+>
+> **And no dose of it can clear these pages.** deva declares pitches of 31–51 pt against a Google box of
+> 17.1 pt on 11 of its 12 paragraphs — its true line-box excess is **16.5 pt** — yet Google carries 896 pt of
+> content on a sheet the model calls 639.6 pt. **257 pt is missing from the model and it is LINES, not boxes.**
+> The next attempt counts lines: compare `-Dp2w.debugFlow`'s fitted line count per paragraph against a Google
+> render's line count on deva and telugu. Do not spend another run on `GOOGLE_LINE_EM`, a per-face table or a
+> scope — a charge added on top of `written` cannot find a deficit that `written` does not contain.
+>
+> Instrumented this run and worth reusing: Google's per-face line box at 20 pt, measured in one Drive round
+> trip — NotoSerifDevanagari **1.5550**, NotoSansTelugu 1.3520, NotoSans 1.3620, NotoSansDevanagari 1.3040,
+> NotoSansTamil 1.2400, Arial 1.1500 — and **Google SUBSTITUTES `NotoSerif` → ArialMT (1.200) and `CMR10` →
+> OldStandardTT (1.236)**, so a per-face table keyed on the written name is wrong for the two faces it is
+> easiest to forget (`eq-matrix-05` is CM faces throughout).
+
 > **16 DEC (fixer, second run) — THE ADVANCE-BOX ARM IS CLOSED. MEASURED ON ALL 244 IN GOOGLE IT CLEARS FOUR
 > AND BREAKS FOUR. DO NOT REBUILD IT, AND DO NOT LAND IT AS A DEFAULT.**
 >

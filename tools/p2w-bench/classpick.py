@@ -68,7 +68,17 @@ def refusals():
         tree = None
 
     def _count(path):
-        """(refused, records, on-the-engine-in-the-tree, refused on that engine)."""
+        """(refused, records, CURRENT on the engine in the tree, refused among those).
+
+        "CURRENT" IS NOT "CARRIES THE ENGINE STAMP", AND THIS TOOL PRINTED THE STAMP COUNT.
+        Measured 17 Dec: `gverify.py --report` read `google 236 of 236, libreoffice 244 of 244`
+        current, while this line read "0 of the 244 rows are on the engine in the tree" - because
+        a record is also current when its `word/document.xml` hash is the one this build emits,
+        and for 236 of the Google rows that is the reason. The 15:08 watchdog read this same 0 and
+        concluded "the instrument is one engine behind", which is a run spent on the wrong
+        question. The test below is gverify's own `_record_current`, so the two tools cannot
+        disagree about what current means.
+        """
         n = m = t = nt = 0
         try:
             for f in os.listdir(path):
@@ -84,7 +94,11 @@ def refusals():
                 ref = j.get("status") == "page_count_refused"
                 if ref:
                     n += 1
-                if tree and (j.get("engine") or "")[:16] == tree[:16]:
+                try:
+                    cur = _gv._record_current(f[:-5], j)
+                except Exception:
+                    cur = bool(tree and (j.get("engine") or "")[:16] == tree[:16])
+                if cur:
                     t += 1
                     if ref:
                         nt += 1
@@ -767,8 +781,8 @@ def decide():
     _r = refusals()
     if _r["google"] or _r["lo"]:
         return "00_page_count", (
-            "STAGE A: google %d refused (%d of the %d rows are on the engine in the tree, %d of those "
-            "refused), libreoffice %d refused of %d rows (%d on the tree engine). While either is above "
+            "STAGE A: google %d refused (%d of the %d rows are CURRENT on the engine in the tree, %d of those "
+            "refused), libreoffice %d refused of %d rows (%d current on the tree engine). While either is above "
             "zero the only legal row is 00_page_count [page-count] - the pending list and every new "
             "class wait for it (OWNERSHIP.md §4, the user's order of 10 Dec). Google is primary: a "
             "change that clears LibreOffice and adds a Google refusal is not a fix."
@@ -864,7 +878,7 @@ def main(argv):
         # and the run went to 18_displacement anyway because it had read --leverage instead.
         _r = refusals()
         if _r["google"] or _r["lo"]:
-            print("refused: STAGE A: google %d refused (%d of %d rows on the tree engine), "
+            print("refused: STAGE A: google %d refused (%d of %d rows CURRENT on the tree engine), "
                   "libreoffice %d refused of %d rows - the only legal row is 00_page_count "
                   "[page-count]. Pending rows and new classes wait for it."
                   % (_r["google"], _r["google_tree"], _r["google_rows"], _r["lo"], _r["lo_rows"]))
