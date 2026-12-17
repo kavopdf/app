@@ -2125,7 +2125,7 @@
   "state": "open"
  },
  "page-count:041122-Account_Opening_Form": {
-  "attempts": 7,
+  "attempts": 8,
   "history": [
    {
     "at": "2026-12-11 18:45",
@@ -2170,10 +2170,15 @@
     "at": "2026-12-17 15:24",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 00:42",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T09:54Z",
+  "last_attempt": "2026-12-17T19:12Z",
   "last_engine": "cb833d054",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3215,7 +3220,7 @@
   "state": "open"
  },
  "page-count:Account_Opening_Form_Fillable_filled": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3260,10 +3265,15 @@
     "at": "2026-12-17 15:24",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 00:42",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T09:54Z",
+  "last_attempt": "2026-12-17T19:12Z",
   "last_engine": "9414a54dd",
   "last_moved": 0,
   "last_moved_from": "google",
@@ -3282,7 +3292,7 @@
   "why": "skip lifted 2026-12-17T09:54Z: a page-count row is the only work while a refusal stands (OWNERSHIP 4.1). It had been skipped because: reached 5 attempts without closing"
  },
  "page-count:Prakashan_Print_Fidelity_Handbook": {
-  "attempts": 6,
+  "attempts": 7,
   "history": [
    {
     "at": "2026-12-11 22:28",
@@ -3327,10 +3337,15 @@
     "at": "2026-12-17 15:24",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 00:42",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T09:54Z",
+  "last_attempt": "2026-12-17T19:12Z",
   "last_engine": "9414a54dd",
   "outcomes": [
    "lead",
@@ -3405,7 +3420,7 @@
   "why": "reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:eq-matrix-05": {
-  "attempts": 8,
+  "attempts": 9,
   "history": [
    {
     "at": "2026-12-12 02:09",
@@ -3460,11 +3475,16 @@
     "at": "2026-12-17 15:24",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 00:42",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "kept": false,
   "last": null,
-  "last_attempt": "2026-12-17T09:54Z",
+  "last_attempt": "2026-12-17T19:12Z",
   "last_engine": "88337c44c",
   "last_moved": 0,
   "last_moved_from": "proxy",
@@ -3484,7 +3504,7 @@
   "why": "re-opened 2026-12-15T17:14Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 9,
+  "attempts": 10,
   "first_seen": null,
   "history": [
    {
@@ -3573,10 +3593,15 @@
     "at": "2026-12-17 15:24",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 00:42",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T09:54Z",
+  "last_attempt": "2026-12-17T19:12Z",
   "last_engine": "ac625193c",
   "last_moved": 0,
   "last_moved_from": "google",
