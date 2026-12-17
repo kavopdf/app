@@ -3504,7 +3504,7 @@
   "why": "re-opened 2026-12-15T17:14Z; the skip state was lifted, the attempt tally was NOT cleared. It had been skipped because: reached 5 attempts without closing (skip.py limit)"
  },
  "page-count:itr-computation-with-slab-table": {
-  "attempts": 10,
+  "attempts": 11,
   "first_seen": null,
   "history": [
    {
@@ -3598,10 +3598,15 @@
     "at": "2026-12-18 00:42",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-18 01:31",
+    "outcome": "reverted",
+    "reason": "p2w.autoreserve 400 -> 1200 on the rewritten-page reserve: MEASURED through Drive, itr Google 2 pages -> 1 (source 1), last text y 828.1 of 842. But the same flag changes 47 of 244 documents' word/doc"
    }
   ],
   "last": null,
-  "last_attempt": "2026-12-17T19:12Z",
+  "last_attempt": "2026-12-17T20:01Z",
   "last_engine": "ac625193c",
   "last_moved": 0,
   "last_moved_from": "google",
