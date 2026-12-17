@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 09:55 → running IST · 26 min**
+**17 Dec 2026 · slot 09:55 → 10:22 IST · 27 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (37 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (37 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -44,6 +44,59 @@
 | 10:20 | **reverted** | 0/None | NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank pa |
 
 ## Why nothing moved, in this run's own words
+
+> All three arms were aimed at a page the model already describes, and every one died on a measurement
+> rather than on an opinion.
+>
+> The first one was aimed at a defect the code really has. `DocxWriter.java:2715` abandons an auto
+> rewrite only when it came out SHORTER and paid nothing; nothing stops a rewrite that comes out LONGER
+> than the sheet on a page the exact model had inside it. The census over all 244 found that on 36
+> pages of 28 documents, and on 041122-Account_Opening_Form page 1 the rewrite takes a page that fits
+> (16742 of 16836) to 28894 - 12,058 twips over the sheet. That document and its filled variant are two
+> of the seven live Google refusals, so the arithmetic looked like the whole answer.
+>
+> It is not. Built and measured on Google through Drive, against a HEAD control rebuilt on this pod and
+> measured on the same instrument in the same run: HEAD gives 12 pages, the arm gives 19. The rewrite is
+> load-bearing. The `w:line="240" w:lineRule="auto"` it writes is what makes Google lay the page at the
+> pitch the writer believes; take it away and Google lays the exact page far taller than the model's
+> `google=` figure ever predicted. So `AUTOPAGE google=` is not a prediction of the exact page, and any
+> arm built on reading it as one is building on a number that has now been measured wrong.
+>
+> What the control export did give is the real shape of 041122: its pages 1 and 2 break at y=661 and
+> y=662 on an 842 pt sheet. Google is breaking a page with 180 pt of blank paper under it, and the page
+> carries more characters than the source page did. That is a keep-together decision, not a height, and
+> it is where the next arm on those two documents has to look.
+>
+> The second arm was the one repair out of six in the 17DEC charge finding that survived a source audit:
+> `autoSlackTw >= 0` to `wantTw > 0` at line 2784, so a page the rewrite landed OVER the sheet still
+> owes and gets paid. On itr-computation-with-slab-table the arithmetic is real - `autoSlackTw = -245`,
+> `wantTw = 1776` - and the guard was the only thing between the page and a payment. It is still inert:
+> the whole corpus was converted under it and itr's `word/document.xml` is byte-identical, because 6619
+> of that page's 6639 twips of growth sit inside table cells and `shaveGapThatCanPay` refuses a gap
+> inside a table. It changes exactly two documents, property-tax-receipt and admit-card, and no refusal
+> names either. Dropped without a Drive measurement, because there is no page-count question left to ask
+> of it.
+>
+> Both arms are in the tree as reverted, both recorded in ATTEMPTS.json, neither committed as an engine
+> change. The engine in the tree is the engine that was measured: `cc26032089ec6e51`, corpus rebuilt on
+> this pod, 0 of 244 `word/document.xml` differ from the pre-arm snapshot, `regress.py --check` PASS.
+>
+> The third arm was built on the one hard fact the control export gave: 041122 declares 88 table rows
+> and exactly one of them is taller than the 180 pt of blank paper its page 1 breaks over - 4630 twips -
+> and every row carries `w:cantSplit`, the tag that stops a row breaking across a page. Remove the tag
+> and the renderer should be able to split that row and fill the page.
+>
+> Measured through Drive on the same instrument in the same run: 14 pages against HEAD's 12. Removing
+> `w:cantSplit` costs two sheets. The tag is not the blocker, it is protective - Google lays that row
+> taller than the 231 pt declared, and a split row re-wraps each half taller still.
+>
+> So all three arms died the same death, and it is a useful death: on every one of them the writer's own
+> model of the page was the thing that was wrong, and every structural change made Google lay the page
+> taller, not shorter. The next arm on 041122 should stop asking who breaks the page and ask why a row
+> declared 4630 twips is laid at more - the same undercharge that lets eq-matrix-05 fit its model by 8390
+> twips and still spill.
+
+### The run before this one said
 
 > Both arms were aimed at a page the model already describes, and both died on a measurement rather
 > than on an opinion.
@@ -96,6 +149,8 @@
 > declared 4630 twips is laid at more - the same undercharge that lets eq-matrix-05 fit its model by 8390
 > twips and still spill.
 
+Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
+
 ## The txt
 
 | | |
@@ -109,18 +164,21 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Page-count arm census` | Explore | 10:22 | - | not recorded |
+| `Writer repair audit` | general-purpose | 10:22 | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:55 → running · 26 min |
+| Slot window | 09:55 → 10:22 · 27 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 49 |
+| Tool beats | 54 |
 | Longest silence | **17.3 min** — from 09:58:29, after `corpus-slice: 228 of 228 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 25 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **21 min of 26 = 80%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -134,10 +192,11 @@
 | record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 2 distinct beat(s) that matched no phase. They said:
+The unattributed row is 3 distinct beat(s) that matched no phase. They said:
 
 - `00_page_count -> reverted`
 - `heartbeat from a run that does not hold fixer: report: two arms refuted, writing LAST-MESSAGE`
+- `fixer released`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |

@@ -1813,6 +1813,32 @@ def subagents():
                     "q": (a.get("question") or a.get("class") or "")[:52],
                     "dep": dep_s, "land": land_s, "took": took,
                     "status": a.get("status")})
+    # A RUN THAT RECORDED ITS AGENTS IS NOT A RUN THAT DEPLOYED NONE.
+    #
+    # round.py --agent is the only writer of the ledger the release gate reads (ROUND.json's
+    # fixer.agents), and it also appends the title to RUN.json's agents. This function read only
+    # HANDOFF.json, which a run is not required to write, so a run that satisfied the gate and
+    # recorded both agents still printed "No subagent was recorded this run" - a claim about reality
+    # made from a file that was simply not the one the run wrote to. Measured 17 Dec: RUN.json held
+    # ['Page-count arm census', 'Writer repair audit'] and ROUND.json held both records with their
+    # roles and results, while the report said none.
+    #
+    # The fallback lists what was recorded and says plainly what it cannot measure - the landing time
+    # and the duration, which only a handoff row carries. It never invents either.
+    if not out:
+        _round = (_json(ROUND, {}).get("fixer") or {})
+        _rec = {r.get("title"): r for r in (_round.get("agents") or []) if isinstance(r, dict)}
+        for _a in (run.get("agents") or []):
+            _t = _a.get("id") if isinstance(_a, dict) else _a
+            if not _t:
+                continue
+            _r = _rec.get(_t) or {}
+            out.append({"id": _t,
+                        "q": (_r.get("role") or "")[:52],
+                        "dep": _r.get("at") or "-",
+                        "land": "-",
+                        "took": "not recorded",
+                        "status": "recorded"})
     return out
 
 

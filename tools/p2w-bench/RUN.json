@@ -1,10 +1,13 @@
 {
- "agents": [],
+ "agents": [
+  "Page-count arm census",
+  "Writer repair audit"
+ ],
  "attempts": 3,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "10:22",
+ "ended_ts": 1797483137.761626,
  "kept": 0,
  "started": "09:55",
  "started_ts": 1797481516.6378102,
