@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797542591.4538953
   },
-  "fixer_doing": "p2w.py: scoring landscape-page-inside-portra (10 in this pass)",
-  "fixer_doing_since": 1797545002.7329352,
+  "fixer_doing": "p2w.py: scoring very-long-single-column-tabl (12 in this pass)",
+  "fixer_doing_since": 1797545015.4971213,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797545002.7329357,
+  "fixer_last_beat": 1797545015.4971218,
   "fixer_started": 1797542591.4538953,
   "history": [
     {
