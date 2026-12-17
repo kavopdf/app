@@ -384,10 +384,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "15:14",
-   "text": "attempt 80 on 00_page_count -> reverted (0/244 moved)"
-  },
-  {
    "at": "15:22",
    "text": "agent deployed: page-count / B - render the nine Google-refused documents through Drive and report what content l"
   },
@@ -622,6 +618,10 @@
   {
    "at": "13:50",
    "text": "attempt 120 on 00_page_count -> reverted (0/7 moved)"
+  },
+  {
+   "at": "14:27",
+   "text": "attempt 121 on 00_page_count -> lead"
   }
  ],
  "plan": "",

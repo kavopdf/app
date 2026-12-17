@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 121,
+  "attempts": 122,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 07:26",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
-    },
-    "completed": 0,
-    "moved": 2,
-    "outcome": "reverted",
-    "reason": "AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive:",
-    "total": 7
-   },
    {
     "at": "2026-12-17 07:26",
     "changed": {
@@ -220,6 +208,18 @@
     "outcome": "lead",
     "reason": "arm: the page's anchored shapes are written into the page's LAST paragraph instead of a carrier paragraph of their own, so a full page can no longer manufacture a blank sheet. Pre-registered before th",
     "total": null
+   },
+   {
+    "at": "2026-12-17 14:32",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying",
+    "total": null
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -325,12 +325,13 @@
    "reverted",
    "reverted",
    "reverted",
-   "lead"
+   "lead",
+   "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "arm: the page's anchored shapes are written into the page's LAST paragraph instead of a carrier paragraph of their own, so a full page can no longer manufacture a blank sheet. Pre-registered before the measurement; outcome re-recorded after the Google render.",
+  "reason": "REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying the page, not by laying it. Not landed.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -427,7 +428,8 @@
    "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google.",
    "ATTEMPT 118 (auto scoped + the foot band taken from the flow's real text bottom instead of the declared box, so the footPart move survives the construct). Built (engine 1a770b6f9aac3d8c), converted all 244, rendered the nine deciding documents through Drive. REFUTED and worse than 116/117: eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 clear as before, but SIX documents are refused (07_stamp_over_table, 300_prescription_rx, 301_lab_report_panel, 330_cad, 341_shipping_manifest, 360_restaurant_menu, bank-statement 1->2 each) - 301_lab_report_panel joins the list, so taking the foot band from flowBottomTw moves a line into a footer on a page that had room and costs it a page too. Net 7 -> 11. The auto construct is refuted on its whole blast radius, not on the 7 refusals: three independent scoping/footPart variants each clear 2 and add 5 or 6.",
    "Removed the carriesRtlText scope from the even-shave arm and raised EVEN_SHAVE_STEP_TW 128->160, to let the arm pay a non-RTL page's Google debt out of its own gaps (itr reads 1111 tw of debt over 10 gaps). BUILT, MEASURED BEFORE AND AFTER on the full 244: firings 2 -> 25 pages, of which 21 are documents that are NOT page-count refused. Of the seven refusals it fires on 041122 (page 8, over 40 paid 38 = 1.9 pt), Fillable (same page, same 1.9 pt) and Prakashan (page 5 over 86 paid 80 = 4 pt; page 8 over 1000 paid 995 = 49.75 pt). Not one of those is the page Google adds the sheet on - 041122/Fillable add sheets 10-12 and Prakashan 11-12 - so the predicted best case is Prakashan 12 -> 11, still refused. itr is not reachable at all: its 1111-tw debt against a 1080-tw cap needs a 20 pt per-gap move that the cap exists to forbid, and 400 tw of step is the per-document tuning OWNERSHIP forbids. Reverted: 21 pages of gap displacement for zero refusals cleared. The construct is not the line box; it is the shapes and flattened text boxes Google re-flows.",
-   "arm: the page's anchored shapes are written into the page's LAST paragraph instead of a carrier paragraph of their own, so a full page can no longer manufacture a blank sheet. Pre-registered before the measurement; outcome re-recorded after the Google render."
+   "arm: the page's anchored shapes are written into the page's LAST paragraph instead of a carrier paragraph of their own, so a full page can no longer manufacture a blank sheet. Pre-registered before the measurement; outcome re-recorded after the Google render.",
+   "REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying the page, not by laying it. Not landed."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
