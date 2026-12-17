@@ -26253,3 +26253,6 @@
 {"t": 1797494724.072302, "ist": "13:35:24", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797494901.210126, "ist": "13:38:21", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797494906.2886806, "ist": "13:38:26", "ev": "beat", "d": "reading the engine pagination model for exact line height"}
+{"t": 1797495597.8549793, "ist": "13:49:57", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797495597.8988338, "ist": "13:49:57", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797495601.406404, "ist": "13:50:01", "ev": "beat", "d": "pending.py: reading the pending gate"}
