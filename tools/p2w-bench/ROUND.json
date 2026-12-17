@@ -5,13 +5,11 @@
   "classifier_started": 0,
   "fixer": {
     "agents": [],
-    "agents_for_claim": 1797528616.706823
+    "agents_for_claim": 1797529978.8332427
   },
-  "fixer_doing": "measuring the overrun scope: 60/244 documents flow-scanned, dose sweep shows itr clears at 600 tw",
-  "fixer_doing_since": 1797529780.9263568,
-  "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797529780.9263573,
-  "fixer_started": 1797530032.9443514,
+  "fixer_engine_at_claim": "bdb3ed145",
+  "fixer_last_beat": 1797525408.8926163,
+  "fixer_started": 1797529978.8332427,
   "history": [
     {
       "at": "2026-12-04 22:08",
