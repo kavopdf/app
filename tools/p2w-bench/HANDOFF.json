@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "13:57",
-   "text": "agent deployed: page-count / A - which path emits one extra w:before when a page is shortened"
-  },
-  {
-   "at": "13:57",
    "text": "agent deployed: page-count / B - does any model quantity separate the nine Google refusals from the rest"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "10:20",
    "text": "attempt 115 on 00_page_count -> reverted"
+  },
+  {
+   "at": "11:21",
+   "text": "attempt 116 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

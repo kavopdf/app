@@ -1,20 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 116,
+  "attempts": 117,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 02:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "instrument: the even-shave census, and the page-count arm it refutes"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OW",
-    "total": null
-   },
    {
     "at": "2026-12-17 02:58",
     "changed": {
@@ -206,6 +194,18 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents ",
     "total": null
+   },
+   {
+    "at": "2026-12-17 11:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998",
+    "total": null
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -307,12 +307,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents through Drive. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1, and it ADDS five Google refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10. Controlled: the HEAD-construct build of bank-statement, uploaded by the same route in the same run, renders 1 page; the arm renders 2. Cause: under auto the foot paragraph's gap is unshaved, so footPart refuses the move and the line that was a section footer becomes body ink at the foot of the sheet, which Google answers with a page break.",
+  "reason": "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -405,7 +406,8 @@
    "REWRITE-OVERRUN ABANDON RULE (attempt 113). A rewrite that lands a page OVER the budget on a page the exact model had inside it is abandoned. Built and measured on 041122-Account_Opening_Form: Google 12 -> 19 pages (same instrument, same day, HEAD control re-measured 12, last-page ink 11.2pt). The rewrite is load-bearing on that document: reverting it costs 7 pages. Corpus-wide the rule fires on 36 pages of 28 documents, so the refutation on the primary renderer is enough.",
    "SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, converted the whole corpus (244) and compared word/document.xml against the HEAD build: the patch is INERT on its named target itr-computation-with-slab-table (document.xml byte-identical - the page carries no top-level w:before of 1776 twips to pay, its 6619 twips of growth is inside cells and shaveGapThatCanPay refuses a gap inside a table) and moves exactly two documents no refusal names: property-tax-receipt, admit-card. Clears no refusal and changes two clean documents, so it is dropped unmeasured in Google.",
    "NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank paper under it, and one declared row of 4630 twips (231 pt) is the only row taller than that space - so a cantSplit row that does not fit is what pushes the page. Measured on Google through Drive: cantSplit removed = 14 pages, HEAD control 12 pages on the same instrument in the same run. REFUTED and in the wrong direction: letting the renderer split those rows costs two more sheets, so the tag is protective on this document, not the blocker.",
-   "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents through Drive. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1, and it ADDS five Google refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10. Controlled: the HEAD-construct build of bank-statement, uploaded by the same route in the same run, renders 1 page; the arm renders 2. Cause: under auto the foot paragraph's gap is unshaved, so footPart refuses the move and the line that was a section footer becomes body ink at the foot of the sheet, which Google answers with a page break."
+   "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents through Drive. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1, and it ADDS five Google refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10. Controlled: the HEAD-construct build of bank-statement, uploaded by the same route in the same run, renders 1 page; the arm renders 2. Cause: under auto the foot paragraph's gap is unshaved, so footPart refuses the move and the line that was a section footer becomes body ink at the foot of the sheet, which Google answers with a page break.",
+   "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
