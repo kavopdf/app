@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (36 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (36 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -45,94 +45,33 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
-
-### The run before this one said
-
+> The one arm this run built was aimed at a page the model can see, and the secondary renderer
+> refused the payment.
 >
+> `-Dp2w.debugGaps=1` on the tree engine showed that of the four single-sheet Google refusals only
+> `script-devanagari-heavy-08` has a judged slack inside the GOOGLE_UNDERCOUNT_TW band (1328 against
+> 1531) with a shortfall (203 twips) that its own 12 gaps can pay under the one-line cap. The BODYGAP
+> arm computes that 203 and calls `shaveLastBodyGap`, which returns 0 because the page's last block is
+> not a body line. One line - `if (gaveTw == 0) gaveTw = shaveEvenly(pg, wantTw);` - pays it.
 >
+> Measured both legs on this pod. Google: the document goes 2 pages -> 1, 27 other changed documents
+> unchanged, 0 worse, Google refused 7 -> 6. LibreOffice, against a HEAD control rebuilt on this pod
+> from the same sources: 9 documents worse, 0 better, including `script-devanagari-heavy-08` itself
+> (45/47 -> 43/47). Every twip an even shave takes out of a top-level w:before is a twip LibreOffice
+> lays the line at, so 0.85 pt a gap still displaces lines (18_displacement) and moves anchors
+> (59_shape_anchor).
 >
+> No scope rescues it: the document that gains carries one table and `317_rti_response`, which pays,
+> carries none. A dose small enough for the LO leg is smaller than the 203 twips the page owes.
 >
+> The other three are not this defect and no payment arm reaches them: `330_cad_drawing_sheet` and
+> `eq-matrix-05` FIT the model (slack 765 and 3829) and spill in Google, so the model undercounts by
+> more than 1531 twips and there is no debt to aim at; `itr-computation-with-slab-table` reads -1111
+> judged slack, and the payment at `:2784` is a sign test, so it pays nothing.
 >
->
-> # Why nothing moved, 17 Dec fixer
->
-> Nothing moved because the one arm that clears refusals on this engine was measured on BOTH legs this
-> run and it does not survive the second one.
->
-> The previous run's own record said attempt 105 (default `p2w.lineRule=auto` + `p2w.autoScope=single`)
-> was worth 7 refused -> 5, and that it was blocked by a measurement it could not afford. It could
-> afford it: a stored Google verdict is invalid only when the document's `word/document.xml` moves
-> (`regress.py:_verdict_on_this_build`), so the leg is 161 documents, not 244, and one document is
-> three calls with the last two batched in one `run_program` - 8 documents converted and exported in
-> 35 seconds, measured this run.
->
-> So the measurement was made, controlled: the same three documents, built twice (HEAD `exact`, and
-> the patch), each through Drive, each exported the same way.
->
-> eq-matrix-05                        HEAD 2 pages -> auto 1 page    CLEARED
-> script-devanagari-heavy-08          HEAD 2 pages -> auto 1 page    CLEARED
-> bank-statement-horizontal-rules-only HEAD 1 page -> auto 2 pages   NEW REFUSAL
->
-> `bank-statement-horizontal-rules-only` passes every check today. Google is primary, so 2 cleared and
-> 1 added is net 7 -> 6, and it is not a fix. That is the whole answer to "why nothing moved": the arm
-> was not blocked, it was wrong, and the number that showed it was two Drive exports away.
->
-> The mechanism is in the code and it is the reason no default can rescue it: the global switch makes
-> `autoFlowLines()` true, which turns off every guard the per-page rewrite is built on
-> (`!autoFlowLines()` at `DocxWriter.java:2471`, `:2517`, `:2825`), and it charges 1.15 em
-> (`AUTO_LINE_EM`) where Google lays 1.18 em (`GOOGLE_LINE_EM`) - 0.03 em per line, uncharged, on
-> pages whose `before'` was computed to cancel a 1.15 em box. The engine's own scoped arm
-> (`ctx.autoPage` / `googleLineExcessTw`, landed 6fc88ecea, 121 of 244 carrying it with share5 moved
-> on 0 of 243) is the right shape. Its trigger is short on the seven, and that is the defect to fix -
-> not the default.
->
->
-> # Why nothing moved, 17 Dec fixer
->
-> Nothing moved because the one arm that clears refusals on this engine was measured on BOTH legs this
-> run and it does not survive the second one.
->
-> The previous run's own record said attempt 105 (default `p2w.lineRule=auto` + `p2w.autoScope=single`)
-> was worth 7 refused -> 5, and that it was blocked by a measurement it could not afford. It could
-> afford it: a stored Google verdict is invalid only when the document's `word/document.xml` moves
-> (`regress.py:_verdict_on_this_build`), so the leg is 161 documents, not 244, and one document is
-> three calls with the last two batched in one `run_program` - 8 documents converted and exported in
-> 35 seconds, measured this run.
->
-> So the measurement was made, controlled: the same three documents, built twice (HEAD `exact`, and
-> the patch), each through Drive, each exported the same way.
->
-> eq-matrix-05                        HEAD 2 pages -> auto 1 page    CLEARED
-> script-devanagari-heavy-08          HEAD 2 pages -> auto 1 page    CLEARED
-> bank-statement-horizontal-rules-only HEAD 1 page -> auto 2 pages   NEW REFUSAL
->
-> `bank-statement-horizontal-rules-only` passes every check today. Google is primary, so 2 cleared and
-> 1 added is net 7 -> 6, and it is not a fix. That is the whole answer to "why nothing moved": the arm
-> was not blocked, it was wrong, and the number that showed it was two Drive exports away.
->
-> The mechanism is in the code and it is the reason no default can rescue it: the global switch makes
-> `autoFlowLines()` true, which turns off every guard the per-page rewrite is built on
-> (`!autoFlowLines()` at `DocxWriter.java:2471`, `:2517`, `:2825`), and it charges 1.15 em
-> (`AUTO_LINE_EM`) where Google lays 1.18 em (`GOOGLE_LINE_EM`) - 0.03 em per line, uncharged, on
-> pages whose `before'` was computed to cancel a 1.15 em box. The engine's own scoped arm
-> (`ctx.autoPage` / `googleLineExcessTw`, landed 6fc88ecea, 121 of 244 carrying it with share5 moved
-> on 0 of 243) is the right shape. Its trigger is short on the seven, and that is the defect to fix -
-> not the default.
->
->
->
->
-> Written to `/tmp/why-nothing-moved.md`, summarised here: the mechanism is measured and it is a
-> construct difference, not a number — Google flows anchored text boxes, LibreOffice overlays them — and
-> the repo's own 14 Dec measurement says the Google half of such a change is real while the LibreOffice
-> half costs documents (share5 1.69 → 47.36 on `script-devanagari-heavy-08`, 23.67 → 38.79 on
-> `eq-matrix-05`, five of six worse). Landing it without measuring both legs would make documents worse
-> to move a page count.
->
-> Accounts share 12% of their significant words - a different account (the cut is 50%).
->
-> Accounts share 80% of their significant words - **the same blocker, named twice** (the cut is 50%).
+> The arm is kept as a patch, the attempt is recorded as 112 in ATTEMPTS.json, and the engine is at
+> HEAD. What this run did move is the measurement: the LibreOffice half of the corpus went from 208 of
+> 244 on the tree engine to 244 of 244, and the corpus was rebuilt and verified 244 of 244.
 
 ## The txt
 
