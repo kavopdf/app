@@ -48,8 +48,6 @@ about 300 twips** while its model reads 1 926 of slack (paying 300/600/900/1 200
 
 ## Progress
 
-## Progress
-
 | Check-instances passing | **9536** of 10315 (92.4%) on 237 documents |
 | Check-instances still failing | **779** |
 | Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
@@ -104,8 +102,9 @@ about 300 twips** while its model reads 1 926 of slack (paying 300/600/900/1 200
 
 ## Rows closed, attempts, what remains
 
-Rows closed **0**. Attempts **2** on `00_page_count`, both reverted, 1 of 7 moved; **2 sub-agents**
-deployed, both with findings committed. **8 Drive measurements** carried the evidence: 2 anchor-strip
+Rows closed **0**. This run recorded **2 attempts** on `00_page_count`, both reverted, 1 of 7 moved - the
+table's 3 counts the earlier fixer run's record as well. **2 sub-agents** deployed, both with findings
+committed. **8 Drive measurements** carried the evidence: 2 anchor-strip
 arms, a 4-point payment sweep, 2 arm renders, 1 HEAD control, and the two arm renders of attempt 127.
 
 Remaining: Google **7** refused, LibreOffice **0**; pending **153**; **13 of 244** clean on Google
