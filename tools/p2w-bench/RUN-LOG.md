@@ -1,4 +1,3 @@
-| 14 Dec 03:08 | fixer | slot claimed - fixer running |
 | 14 Dec 03:10 | fixer | slot FORCED released - see INCIDENTS.md for why |
 | 14 Dec 01:54 | fixer | slot claimed - fixer running |
 | 14 Dec 03:14 | fixer | attempt page-count:59_landscape_mixed_portrait -> reverted (24/? moved) |
@@ -199,3 +198,4 @@
 | 17 Dec 04:18 | fixer | slot claimed - fixer running |
 | 17 Dec 05:11 | fixer | attempt 00_page_count -> kept (1/? moved) |
 | 17 Dec 05:23 | fixer | slot FORCED released - no reason given |
+| 17 Dec 05:53 | fixer | slot claimed - fixer running |
