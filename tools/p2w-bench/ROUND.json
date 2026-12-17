@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797521536.1199257
   },
-  "fixer_doing": "p2w.py: scoring 73_marksheet_subject_marks_g (6 in this pass)",
-  "fixer_doing_since": 1797524160.6299748,
+  "fixer_doing": "score-slice: slice 1 starting, 101 to go",
+  "fixer_doing_since": 1797524335.724049,
   "fixer_engine_at_claim": "bdb3ed145",
-  "fixer_last_beat": 1797524160.6299753,
+  "fixer_last_beat": 1797524335.7240493,
   "fixer_started": 1797521536.1199257,
   "history": [
     {
