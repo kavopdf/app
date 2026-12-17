@@ -27001,3 +27001,4 @@
 {"t": 1797523964.7741325, "ist": "21:42:44", "ev": "beat", "d": "p2w.py: scoring 413_tagged_pdf_actualtext (8 in this pass)"}
 {"t": 1797523976.0636685, "ist": "21:42:56", "ev": "beat", "d": "p2w.py: scoring 415_inline_images (10 in this pass)"}
 {"t": 1797523987.5975447, "ist": "21:43:07", "ev": "beat", "d": "p2w.py: scoring 42_table_coloured_header_alt (12 in this pass)"}
+{"t": 1797523999.5239027, "ist": "21:43:19", "ev": "beat", "d": "p2w.py: scoring 44_coloured_underlined_hyper (2 in this pass)"}
