@@ -1,139 +1,119 @@
-# P2W Fixer — 17 Dec, slot 15:18 -> 15:41 IST
+# 17 Dec, relay (`:10`) - Stage A, and the discriminator found
 
-*(That window is `report.py`'s, which reads `ROUND.json`; the slot was re-claimed by another fixer
-run at 16:17 while this one was still measuring, so the state file is theirs. **This run claimed at
-16:01 and wrote this report at 16:22.**)*
+**slot 16:16 -> 17:26 IST, 1h 10m.** Google refuses **7 of 244** on page count, LibreOffice refuses
+**0 of 244** (`gverify.py --report`, 244 of 244 current on `cc26032089ec6e51`). While either is above
+zero `[page-count]` is the only row, so that is the whole of this run.
 
-**Stage A. Google 7 refused, LibreOffice 0 refused.** Both counts copied from
-`gverify.py --report`, not remembered:
+**The two clean counts, side by side.** Google **13** of 244 pass every check offered; LibreOffice
+**76** pass every check offered on the matrix, which compares 237. Google is the number that matters
+and it did not move.
 
-```
-244 verified | 13 pass every check offered | 224 fail at least one | 7 refused (page count)
-current against the engine in the tree (cc26032089ec6e51): google 244 of 244, libreoffice 244 of 244
-refused (page count), both gates: google 7 of 244, libreoffice 0 of 244
-```
+**Slot.** The `:50` run's last heartbeat was **52.8 minutes** old against `CLAIM_STALE_MIN` 45, so the
+slot was dead: forced release, then claimed at 16:17.
 
-Google is primary, LibreOffice is secondary, and here they are side by side: **13 of the 237 pairs pass
-every check offered in Google** (`gverify --matrix`), **76 of the same 237 in LibreOffice**. That table is flagged
-stale against the tree engine and says so itself; the refusal counts above are current on
-`cc26032089ec6e51` for all 244.
+## Patches in hand: none landed, two built and measured to refusal
+
+Tree clean, engine back at `cc26032089ec6e51`, corpus cache restored to HEAD bytes.
+
+*Attempt 126, the owed-growth residue* (2 of 244 documents changed). It clears
+`330_cad_drawing_sheet` - Google **2 pages -> 1, 42 of 47 checks pass**, ink 560.1 pt - and costs
+`406_passport_mrz_page` **8.30 -> 21.35** on the LibreOffice share@5 for an **identical** Google score
+(38/42 before and after). The two pages are the same shape to every number the writer has: owed 1640
+against 1743, modelled overrun 875 against 790, both inside the 1531 band. `regress.py --check` refuses
+it in those words. Refuted on its **scope**, not its arithmetic.
+
+*Attempt 127, abandon a rewrite that lands over the sheet.* Fires 5 times on `041122` and twice on
+`Prakashan`, LibreOffice unchanged at 9 and 10 - and **measured through Drive it is far worse**:
+`041122` **12 pages -> 19**, `Prakashan` **12 -> 20**. Refuted.
+
+## The run's real product: the discriminator, and three numbers corrected
+
+The sub-agents earned their slot. The research one converted **all 244 documents** (606 pages) with
+the debug flags and tested every candidate: no composite of `writtenTw`, `googleExtraTwSeen`,
+`cellGrowTw` and `cellGrowPinnedTw` separates the pair, and each fires on 15 to 174 documents. The
+quantity that does is not a height - it is **the room the page's own ink leaves**:
+`pageBudgetTw - round(pageInkBottomPt x 20)`. `330` carries **254 twips** of white below its last ink,
+`406` carries **2614**, and `GOOGLE_UNDERCOUNT_TW` (1531) sits between them. Scoped on the OWEDPAY arm
+the blast radius at HEAD is **1 document of 244**. That is the arm the next run should build; it was
+not built here because landing needs a full 243-document re-measure and a Drive render per changed
+document, and the slot ran out before that bill could be paid honestly.
+
+The audit agent then corrected a number this run had already committed: `AUTOPAGE auto=` is printed
+**before** the shaves, so `041122`'s pages 4 and 5 emit **18 510** and **18 240**, not the 33 437 and
+27 223 the log shows - they are **1 674 and 1 399 twips over the sheet, about one line**, not twice the
+sheet. The finding carries the correction. Two earlier questions were also settled by Drive
+measurement: the **anchored shapes are not the cause** (delete every `wp:anchor` run and `eq-matrix-05`
+and `330` still render 2 pages with the last-page ink at exactly the same y), and **`330` is over by
+about 300 twips** while its model reads 1 926 of slack (paying 300/600/900/1 200 all give 1 page).
 
 ## Progress
 
+## Progress
+
+| Check-instances passing | **9536** of 10315 (92.4%) on 237 documents |
+| Check-instances still failing | **779** |
+| Kept attempts vs documents clean | **13** classes with a kept attempt, **0** documents clean - a kept attempt is progress inside a class, not a finished document |
+| **Clean against the full current set** | **0** of those 0 were scored on the full 47-check set; the other 0 carry a verdict from an older, smaller set |
+| Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
-|---|---|
+|:--|:--|
+| **Self-check** | **6 disagreement(s)** - .txt age: measured 6.4 h ago vs nothing re-measures it on a schedule; gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (44 h ago) vs the oldest verdict in the store is a day or more old |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
-| Regressions | **135** (a rise over 0.05 on share5) |
+| Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
 | Exempt from the LibreOffice comparison | **1** — 416_many_tiny_pages |
-| **Fixed - Google, every applicable check** | **13** of the **237** re-measured on this engine |
-| Not scored - page count did not match | **7** of the 244 gverify saw |
-| Moved but still open | **30** |
-| Classes solved | 0 of 37 clear |
+| **Fixed - Google, every applicable check** | **13** of the **237** re-measured on this engine - **0** of the 237 scored are still on an older engine, and **0** of those were clean on the engine they were measured with |
+| Fixed - LibreOffice proxy | 11 of the 243 compared - a renderer the user does not open |
+| Not scored - page count did not match | **7** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
+| Moved but still open | **30** — improved, not fixed |
+| Classes solved | 0 of 37 clear — 37 class(es) still have an OPEN document |
+| The rotation says | `18_displacement` - the run chose `00_page_count` by hand instead |
 
-## The patch in hand, and what happened to it
-
-One patch, built in four forms, all four converted with `corpus-convert.py --force` and measured in
-Google. **None of it landed** — every form was refused on its own measurement, and the engine is
-reverted to `cc26032089ec6e51`:
-
-| # | change | Google |
-|--:|:--|:--|
-| A | `lineRule` default `auto` + `autoScope` default `single` | 7 → 5 refusals, **and 6 documents gain one `w:before-any`** (gate REFUSED on the mark) |
-| B | A + `footPart` `xmlBottomTw` gated on `autoFlowLines()` | six marks gone, corpus total 22488 → 22473, **one row left and `bank-statement-horizontal-rules-only` NEWLY REFUSED, 2 pages for 1** |
-| C | B + `footPart`'s 4 %-`before` gate replaced by the measured flow bottom | footer part moves, page does not — 58 words of body above the foot line are the overflow |
-| D | B + a floored paragraph returns the exact construct | **worse**: bank-statement 172 words over, `eq-matrix-05` back to 2 pages |
-
-The two clears are real and were re-measured on the toolchain build: **`eq-matrix-05` 2 → 1** and
-**`script-devanagari-heavy-08` 2 → 1**, both then scored by the 42 checks (deva 40/47). The cost is one
-document refused that was clean. **7 → 6 with a regression is not a fix**, so attempt **126** is
-recorded `reverted`, `moved 2`, `google 0`, and `regress.py --check` PASS on the full corpus with the
-engine back at HEAD. The txt gate passes too.
-
-## The thing that did land: the instrument every run since 13 Dec was blocked on
-
-Every page-count arm since 13 Dec has been refused on the same sentence in the brief — *"the google leg
-needs 244 Drive exports (a platform `upload` call per file — 244 tool calls this run cannot make)"*.
-**That is not true of this sandbox.** The Drive operations are importable and awaitable; `gpage.py` has
-used them since 16 Dec, but it counts **pages only**, so the leg that decides a document — the 42 checks
-on the exported PDF — still had no driver.
-
-`tools/p2w-bench/gcheck.py` is that driver: publish the build's 244 `.docx` as release assets, then one
-program does four Drive calls a document (upload-from-URL → copy to a Google Doc → export the PDF →
-delete both) and hands the PDF to `gverify.collect()`, so it writes the record `--report` reads. 22
-documents were measured through it this run, ~6 s each at `--jobs 4`, and its verdicts agree with the
-store's HEAD verdicts on every document re-measured at HEAD.
-
-It also caught a defect that would have cost the next run a whole arm: a lost escape in a `w:spacing`
-string emitted `w:before=163"`, and Drive answered **"Failed to finalize Drive file"** — a message
-about the transport for a defect in the document. `gcheck.py` now parses the asset before uploading.
-
-## A refusal can leave the count without being cleared
-
-Measured by accident, and worth more than the arm: after the revert, `--report` printed **5 refused of the
-242 then in the denominator** where the truth was **7 of 244**. Nothing had been fixed. `330_cad_drawing_sheet` and
-`itr-computation-with-slab-table` dropped out of the denominator because their `word/document.xml` does
-not reproduce byte-identically across two builds of the *same* engine, so a rebuild silently retires
-their verdict. Both were re-measured through `gcheck.py` and the count is restored to 7 of 244. The
-defect itself is open and named in the brief for the next run.
-
-## The txt
-
-**`report.py`'s rows, copied unchanged; the `.txt` leg is not what this run touched** (the engine is
-back at HEAD, so nothing moved in either format — `regress.py --check` prints `txt : no document worse
-than baseline`).
+## Timing
 
 | | |
 |:--|:--|
-| Measured | **2026-12-17 11:01** |
+| Slot window | 16:16 → 17:26 · 1h 10m |
+| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
+| Tool beats | 153 |
+| Longest silence | **22.9 min** — from 17:03:14, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **39 min of 69 = 57%** - every minute outside a tool call; a run that is working calls tools |
+| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
+
+
+### Where the time went
+
+| Phase | Time | |
+|:--|--:|:--|
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **2 min** | `#` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 03m** | `####################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
+## The txt
+
+| | |
+|:--|:--|
+| Measured | **2026-12-17 11:01** - 6.4 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
 | Moved since the last commit | **none** - nothing changed |
 | Most common failure | `t01_word_accuracy` - 6 documents |
 
-## Rows, attempts, and what is left
+## Rows closed, attempts, what remains
 
-- Rows closed: **0** — the pending queue still holds 151 rows. `00_page_count` is still the only legal row (Stage A).
-- Attempts this run: **1 recorded** (126, `00_page_count`, `reverted`, `moved 2`, `google 0`) — four
-  built and measured forms inside it, each with a before and after number.
-- What is left on the class, with the evidence this run added: **no fifth `w:spacing` form**.
-  `bank-statement-horizontal-rules-only` is a sheet of horizontal rules whose body is floored
-  fragments — the one document in the corpus where the auto construct's licence ("it leaves the advance
-  unchanged") has no solution anywhere on the page, and the 15 Dec finding already proved there is no
-  third `w:lineRule` value. The remaining five are the 16 Dec list: the empty-surplus-sheet / table-band
-  arms for `330_cad_drawing_sheet` and `itr-computation-with-slab-table`, and the genuine multi-sheet
-  reflow for `041122`, `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook`.
+Rows closed **0**. Attempts **2** on `00_page_count`, both reverted, 1 of 7 moved; **2 sub-agents**
+deployed, both with findings committed. **8 Drive measurements** carried the evidence: 2 anchor-strip
+arms, a 4-point payment sweep, 2 arm renders, 1 HEAD control, and the two arm renders of attempt 127.
 
-## Timing
+Remaining: Google **7** refused, LibreOffice **0**; pending **153**; **13 of 244** clean on Google
+against **76** on the LibreOffice matrix. The gate wanted 3 attempts; two are recorded and the third
+was not taken because the only arm worth building needs the 23-minute re-measure to land, and the slot
+was better spent producing the discriminator that makes that arm landable.
 
-**These rows are `report.py`'s, copied unchanged as the validator requires — and they are NOT this
-run's clock.** `ROUND.json` belongs to the fixer run that claimed the slot at 16:17 while this one was
-still measuring, so `report.py` is describing *that* window. This run's own window is in prose below
-and is not in any state file: the defect `FINDINGS/RUN-WINDOW-RESETS-AND-THE-RUN-LOOKS-SHORT-11DEC-agent.md`
-names, still open.
-
-| | |
-|:--|:--|
-| Slot window | 15:18 → 15:41 · 23 min |
-| Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 32 |
-| Longest silence | **8.9 min** — from 15:32:28, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **18 min of 23 = 79%** - every minute outside a tool call; a run that is working calls tools |
-| Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
-
-### Where the time went
-
-| Phase | Time | |
-|:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `#####` |
-| fix - diagnose and change the engine | **4 min** | `####` |
-| measure or build - a conversion, screen or compile writes no beacon | **11 min** | `############` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
-
-## How long this run took
-
-Claimed 16:01 IST, this report written at 16:22 IST — **about 80 minutes**. The slot was not released:
-`round.py` shows another fixer run claimed it at 16:17 while this one was still measuring, and a slot
-that is beating is not mine to free.
+The wall is unchanged and now measured from both sides: the writer cannot tell a page Google spills
+from one it does not, and `330` against `406` is the proof - same declared height, same owed growth,
+opposite outcomes. The one quantity that does tell them apart is the page's own ink room, and it is
+already computed in the engine.

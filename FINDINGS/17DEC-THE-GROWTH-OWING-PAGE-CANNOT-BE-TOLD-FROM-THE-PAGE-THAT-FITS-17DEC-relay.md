@@ -110,8 +110,18 @@ hit from the other side, and it is now measured on the LibreOffice leg as well a
 ## 4. Open question 3, settled: an over-sheet rewrite is load-bearing
 
 §"Open questions" 3 asked whether a rewrite that lands over the sheet should be kept at all.
-`041122-Account_Opening_Form` keeps rewrites that read 28 894, 26 760, 27 223 and 33 437 against an
-16 836 budget, and `Prakashan_Print_Fidelity_Handbook` keeps 20 739 and 18 173.
+`041122-Account_Opening_Form` keeps rewrites that the `AUTOPAGE` line prints as 28 894, 26 760, 27 223
+and 33 437 against an 16 836 budget, and `Prakashan_Print_Fidelity_Handbook` keeps 20 739 and 18 173.
+
+**CORRECTION, 17 Dec 12:05, from the printed-vs-emitted audit this run commissioned** (see
+`FINDINGS/17DEC-PRINTED-NUMBERS-THAT-DO-NOT-DESCRIBE-THE-BYTES-audit.md`): **those figures are not the
+height of the page that is written.** `AUTOPAGE auto=` is printed at `DocxWriter.java:2677` *before*
+the shaves below it run; the emitted `word/document.xml` for `041122` page 4 sums to **18 510**, not
+33 437, and page 5 to **18 240**, not 27 223. The page that is written is over the sheet by 1 674 and
+1 399 twips — about one line — not by 16 600. So the sentence "the rewrite's own sum is twice the
+sheet" was a number read off the wrong site, and it is exactly the defect this repository keeps
+meeting: a printed number that does not describe the bytes. The **arm** below is unaffected: it was
+built on the printed comparison and it measured what it measured.
 
 Built as "abandon a rewrite whose own sum is over the sheet and taller than the exact page it
 replaced" (no constant, cannot fire on a page that fits) — it fires 5 times on `041122` and 2 on
@@ -122,10 +132,15 @@ replaced" (no constant, cannot fire on a page that fits) — it fires 5 times on
 | `041122-Account_Opening_Form` | 12 pages (source 9) | **19 pages** |
 | `Prakashan_Print_Fidelity_Handbook` | 12 pages (source 10) | **20 pages** |
 
-LibreOffice is unchanged by it (9 and 10, the source counts). So the declared height of those rewrites
-is not what Google lays: the rewrite's own sum being twice the sheet is not evidence that Google draws
-it twice the sheet, and abandoning it hands Google the exact page it overflows far worse. **Do not
-revisit this.** An over-sheet rewrite must be kept.
+LibreOffice is unchanged by it (9 and 10, the source counts). Abandoning a rewrite hands Google the
+exact page it overflows far worse, whatever the printed height says. **Do not revisit this.** An
+over-sheet rewrite must be kept.
+
+**What the correction points at instead.** The audit's rank-1 finding is that `041122`'s pages 5 and 6
+are emitted **1 674 and 1 399 twips over the sheet** — one line each — with the rewrite kept and no arm
+firing, because the page never entered the `writtenTw > pageBudgetTw - fitReserveTw` test at a height
+the shave could see. That is a real over-sheet page, unlike the printed figure, and it is a better
+target than the abandon rule.
 
 ---
 
@@ -143,3 +158,27 @@ revisit this.** An over-sheet rewrite must be kept.
 
 Google 7, LibreOffice 0, unchanged by this run. Two open questions are now closed and one arm is
 refuted with its numbers, so the next run does not spend a slot re-deriving them.
+
+---
+
+## 6. The next arm, specified: the room the page's own ink leaves
+
+The discriminator this run could not find by arithmetic was found by the research sub-agent, over all
+606 emitted pages of the corpus (`FINDINGS/17DEC-THE-DISCRIMINATOR-QUESTION-audit.md`):
+
+```
+pageRoomTw = pageBudgetTw - round(ctx.pageInkBottomPt * TWIPS_PER_PT)
+```
+
+`330` carries **254 twips** of white below its last ink (12.7 pt — a CAD sheet drawn edge to edge);
+`406` carries **2614** (130.7 pt below the MRZ). `GOOGLE_UNDERCOUNT_TW` = 1531 sits inside that window,
+1 277 above `330` and 1 083 below `406`. It is the only per-page quantity the writer holds that
+measures the *paper* rather than the flow, and the engine already computes it (`slackTw`, `:8807`).
+
+Scoped as `pageRoomTw < GOOGLE_UNDERCOUNT_TW` on the OWEDPAY arm, the blast radius at HEAD is
+**1 document of 244** — the six pages the narrow AUTOSLACK scope fires on carry 254, 365, 482, 762,
+789 and 1 164 twips of room, and `406` (2 614) is the one page the conjunct keeps out. That is the arm
+the next run should build and measure: it should clear `330` (Google 2 → 1, 42 of 47) and leave `406`
+untouched. It was **not** built this run — landing anything requires a full 243-document re-measure
+(23 min of `p2w.py`) plus a Drive render per changed document, and this run ran out of slot before it
+could pay that bill honestly.

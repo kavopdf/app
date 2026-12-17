@@ -1,13 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 125,
+  "attempts": 126,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-17 08:21",
-    "outcome": "reverted",
-    "reason": "CARRIER-PARAGRAPH JOIN PROBE (pure .docx edit on HEAD bytes, no engine change): the last top-level paragraph of the document - the shape carrier flushShapes appends after the page's last block - had i"
-   },
    {
     "at": "2026-12-17 08:23",
     "changed": {
@@ -227,6 +222,18 @@
     "outcome": "reverted",
     "reason": "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717-",
     "total": 7
+   },
+   {
+    "at": "2026-12-17 16:37",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": 2,
+    "outcome": "reverted",
+    "reason": "17DEC-fixer attempt: p2w.lineRule default auto + p2w.autoScope default single + footPart xmlBottomTw gated on autoFlowLines() + footPart's 4%-before gate replaced by the measured flow bottom (auto onl",
+    "total": null
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -336,12 +343,13 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall.",
+  "reason": "17DEC-fixer attempt: p2w.lineRule default auto + p2w.autoScope default single + footPart xmlBottomTw gated on autoFlowLines() + footPart's 4%-before gate replaced by the measured flow bottom (auto only) + floored paragraph returns the exact construct. Measured in Google on the corpus-convert toolchain build via a new full-corpus driver tools/p2w-bench/gcheck.py. eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 CLEARED (deva 40/47 after), but bank-statement-horizontal-rules-only 1->2 NEWLY REFUSED (58 words over; 172 with the floor fallback). 7 refused -> 6 with a regression, so not a fix; the floor fallback alone cost eq-matrix too. Engine reverted, corpus reconverted at cc26032089ec6e51, store re-measured to 7 refused of 244, regress.py --check PASS. See FINDINGS/17DEC-THE-GOOGLE-LEG-IN-ONE-RUN-AND-THE-AUTO-ARM-IS-SEVEN-TO-SIX-17DEC-fixer.md",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -442,7 +450,8 @@
    "REFUTED, measured: lineRule=atLeast (before=0, line=pitch) clears script-devanagari-heavy-08 2->1 in Google but the render drifts +142 pt from the source by the last table row, so it fits by mislaying the page, not by laying it. Not landed.",
    "REFUTED, measured: the 16 Dec line-box reparameterisation with a MEASURED per-face em (probe: Google lays NotoSerifDevanagari at 1.555 em, 2 paragraphs at sz=40, baseline pitch 31.10 pt / 20 pt) clears script-devanagari-heavy-08 2->1 in Google but the drift per paragraph does not go to zero at em 1.50/1.555/1.68 (+4.6 pt per paragraph), so the construct is not layout-neutral and cannot be landed on the 16 Dec rationale.",
    "PROVEN AND NOT LANDED: clamping the trailing w:before from 358 tw clears script-devanagari-heavy-08 2->1 in a real Google render at 205 tw (ink bottom 840.9 of 841.9) and does NOT clear it at the 241 tw the 16 Dec diagnosis proposed. The rule needs the page BAND (height - top - bottom) as the budget to compute room, which is a corpus-wide pagination change; not landed this run.",
-   "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall."
+   "The one-sheet body-line charge (attempt 119 arm C) is DOUBLE-COUNTED: its \u00a76 'extra' column is exactly 2x what the tree's own two charge sites already sum, measured on 4 of the 5 documents (deva 2717->5434, 76_devanagari_table 3458->6916, script-mixed-indian-07 5610->11220, script-telugu-03 3686->7372). At the correct 1x dose no page test fires on any of the five: deva 12791+2717=15508 of a 16836 budget (2x 18225 fires and clears), script-telugu-03 9793+3686=13479 (2x 17165 fires and costs a check). So 7->5 was produced by 2x the intended dose and the intended dose clears nothing. The wall is the model's written height, not the charge: deva's model says 12791 tw (639 pt) on page 1 where Google carries 896 pt, and its declared pitches (31-51 pt) already exceed its measured Google box (17.1 pt) on 11 of 12 paragraphs, so no line-box charge can account for the 257 pt shortfall.",
+   "17DEC-fixer attempt: p2w.lineRule default auto + p2w.autoScope default single + footPart xmlBottomTw gated on autoFlowLines() + footPart's 4%-before gate replaced by the measured flow bottom (auto only) + floored paragraph returns the exact construct. Measured in Google on the corpus-convert toolchain build via a new full-corpus driver tools/p2w-bench/gcheck.py. eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 CLEARED (deva 40/47 after), but bank-statement-horizontal-rules-only 1->2 NEWLY REFUSED (58 words over; 172 with the floor fallback). 7 refused -> 6 with a regression, so not a fix; the floor fallback alone cost eq-matrix too. Engine reverted, corpus reconverted at cc26032089ec6e51, store re-measured to 7 refused of 244, regress.py --check PASS. See FINDINGS/17DEC-THE-GOOGLE-LEG-IN-ONE-RUN-AND-THE-AUTO-ARM-IS-SEVEN-TO-SIX-17DEC-fixer.md"
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",
