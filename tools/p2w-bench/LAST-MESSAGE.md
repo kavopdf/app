@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 06:53 → running IST · 1h 25m**
+**17 Dec 2026 · slot 06:53 → running IST · 1h 28m**
 
 
 ## Clean count
@@ -60,9 +60,9 @@ footprint is 161 of 244 documents, also measured, by hashing `word/document.xml`
 
 ## Rows closed
 
-**0 closed; 1 attempt recorded.** `00_page_count` reads attempt 108/5 and stays open — a page-count
+**0 closed; 2 attempts recorded (108, 109).** `00_page_count` reads attempt 109/5 and stays open — a page-count
 row is held open while a refusal stands. The attempt carries its measured number: 2 cleared, 1 added,
-footprint 161 of 244.
+footprint 161 of 244; and 109 is the carrier-join probe (Prakashan 12 -> 11, the other two unchanged).
 
 ## What remains
 
@@ -78,6 +78,14 @@ footprint 161 of 244.
    (`flushShapes`, `DocxWriter.java:3593`, def `:5174`). 76 documents end with such a paragraph, so
    the rule must be scoped to the page that has no room, not applied corpus-wide.
 4. `330_cad_drawing_sheet` and `itr-computation-with-slab-table` — 2 pages under every arm tried.
+5. **Attempt 109 (probe, measured):** joining the trailing shape-carrier paragraph into the
+   paragraph before it is lossless (same 22,629 / 50,368 / 50,454 characters, same anchors, one
+   paragraph fewer) and takes `Prakashan_Print_Fidelity_Handbook` **12 -> 11** sheets — one sheet is
+   the carrier. It does **not** move `041122` or `Fillable` (12 -> 12), whose surplus pages carry 143
+   and 125 words of real content: **the three multi-sheet forms are not one mechanism.** 76 of 244
+   documents end with such a carrier paragraph, so the engine rule must be scoped to the page with no
+   room, and on `Prakashan` the page has none while the model says it has.
+
 
 
 ## Progress
@@ -90,7 +98,7 @@ footprint 161 of 244.
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (35 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (231 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -110,6 +118,7 @@ footprint 161 of 244.
 | 07:26 | **reverted** | 0/7 | FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 a |
 | 07:27 | **reverted** | 1/7 | LINE CONSTRUCT SWEEP, 4 arms on the 7 (lineRule=auto; auto+autoScope=single; pitchinline=1; auto+autoBox=advance+autoFirst=0): every arm clears script-devanagari-heavy-08 2->1 and every arm leaves eq- |
 | 08:16 | **reverted** | None/None | AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES (attempt 105 repeated with BOTH legs measured this run through Drive, controlled HEAD-vs-AUTO on the same three documents): eq-matrix-05 2->1 CLEARED, script |
+| 08:21 | **reverted** | None/None | CARRIER-PARAGRAPH JOIN PROBE (pure .docx edit on HEAD bytes, no engine change): the last top-level paragraph of the document - the shape carrier flushShapes appends after the page's last block - had i |
 
 ## Why nothing moved, in this run's own words
 
@@ -147,6 +156,39 @@ footprint 161 of 244.
 
 ### The run before this one said
 
+> # Why nothing moved, 17 Dec fixer
+>
+> Nothing moved because the one arm that clears refusals on this engine was measured on BOTH legs this
+> run and it does not survive the second one.
+>
+> The previous run's own record said attempt 105 (default `p2w.lineRule=auto` + `p2w.autoScope=single`)
+> was worth 7 refused -> 5, and that it was blocked by a measurement it could not afford. It could
+> afford it: a stored Google verdict is invalid only when the document's `word/document.xml` moves
+> (`regress.py:_verdict_on_this_build`), so the leg is 161 documents, not 244, and one document is
+> three calls with the last two batched in one `run_program` - 8 documents converted and exported in
+> 35 seconds, measured this run.
+>
+> So the measurement was made, controlled: the same three documents, built twice (HEAD `exact`, and
+> the patch), each through Drive, each exported the same way.
+>
+> eq-matrix-05                        HEAD 2 pages -> auto 1 page    CLEARED
+> script-devanagari-heavy-08          HEAD 2 pages -> auto 1 page    CLEARED
+> bank-statement-horizontal-rules-only HEAD 1 page -> auto 2 pages   NEW REFUSAL
+>
+> `bank-statement-horizontal-rules-only` passes every check today. Google is primary, so 2 cleared and
+> 1 added is net 7 -> 6, and it is not a fix. That is the whole answer to "why nothing moved": the arm
+> was not blocked, it was wrong, and the number that showed it was two Drive exports away.
+>
+> The mechanism is in the code and it is the reason no default can rescue it: the global switch makes
+> `autoFlowLines()` true, which turns off every guard the per-page rewrite is built on
+> (`!autoFlowLines()` at `DocxWriter.java:2471`, `:2517`, `:2825`), and it charges 1.15 em
+> (`AUTO_LINE_EM`) where Google lays 1.18 em (`GOOGLE_LINE_EM`) - 0.03 em per line, uncharged, on
+> pages whose `before'` was computed to cancel a 1.15 em box. The engine's own scoped arm
+> (`ctx.autoPage` / `googleLineExcessTw`, landed 6fc88ecea, 121 of 244 carrying it with share5 moved
+> on 0 of 243) is the right shape. Its trigger is short on the seven, and that is the defect to fix -
+> not the default.
+>
+>
 >
 >
 > Written to `/tmp/why-nothing-moved.md`, summarised here: the mechanism is measured and it is a
@@ -155,8 +197,10 @@ footprint 161 of 244.
 > half costs documents (share5 1.69 → 47.36 on `script-devanagari-heavy-08`, 23.67 → 38.79 on
 > `eq-matrix-05`, five of six worse). Landing it without measuring both legs would make documents worse
 > to move a page count.
+>
+> Accounts share 12% of their significant words - a different account (the cut is 50%).
 
-Accounts share 12% of their significant words - a different account (the cut is 50%).
+Accounts share 80% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -179,12 +223,12 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | | |
 |:--|:--|
-| Slot window | 06:53 → running · 1h 25m |
+| Slot window | 06:53 → running · 1h 28m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 37 |
+| Tool beats | 38 |
 | Longest silence | **50.6 min** — from 07:27:44, after `heartbeat from a run that does not hold fixer: writing the report: att` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **82 min of 85 = 97%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **85 min of 87 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -192,7 +236,7 @@ Accounts share 12% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `####` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `####` |
 | fix - diagnose and change the engine | **27 min** | `#################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
