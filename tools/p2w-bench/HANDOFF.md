@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `00:37` agent deployed: page-count / Explore - explain 041122's 665-image sheet and the early break on page 3 from the engine s
 - `01:45` agent deployed: 4PWS22YKE79NGRCCGSDFSVWWAH arm map for the 7 page-count refusals: which shave arm could reach each, and the guard that blocks it (Explore, completed) /  - 
 - `01:45` agent deployed: 463MMP6ZW49PJVCRPFZZM86NYX per-segment payment plan for the three multi-sheet refusals: 5 of 7 segments payable, pages 5 and 6 hold 13,195 tw of debt with no w:before at all (Explore, completed) /  - 
 - `02:58` attempt 96 on 00_page_count -> lead
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `08:44` agent deployed: 00_page_count / B - Google-side share5 of the four remaining refused documents, via gpage.py
 - `10:15` attempt 113 on 00_page_count -> reverted
 - `10:16` attempt 114 on 00_page_count -> reverted
+- `10:20` attempt 115 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

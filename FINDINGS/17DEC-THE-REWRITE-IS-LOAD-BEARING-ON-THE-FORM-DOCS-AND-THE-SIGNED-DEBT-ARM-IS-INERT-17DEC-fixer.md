@@ -1,7 +1,7 @@
 # THE REWRITE IS LOAD-BEARING ON THE TWO FORM DOCUMENTS, AND THE SIGNED-DEBT ARM IS INERT
 
 17 Dec 2026, fixer slot 09:54-. Stage A: Google 7 refused of 244, LibreOffice 0 refused of 244.
-Two attempts, both refuted, both measured. Engine unchanged (`cc26032089ec6e51`), corpus rebuilt at
+Three attempts, every one refuted on a measurement. Engine unchanged (`cc26032089ec6e51`), corpus rebuilt at
 HEAD, 0 of 244 `word/document.xml` differ from the pre-arm snapshot.
 
 ---
@@ -108,6 +108,29 @@ instrument it would unlock has nothing to unlock it with.
 **Verdict: dropped unmeasured in Google.** It clears no refusal and changes two documents no refusal
 names, so there is no page-count question left to ask of it. The audit's own falsifier ("build it and
 run itr - `AUTOSLACK gave=0` means no top-level gap holds 1776") is what answered it.
+
+## 3b. ATTEMPT 115 - "THE ROW THAT WILL NOT SPLIT" - REFUTED, AND THE TAG IS PROTECTIVE
+
+The control export's page-break at y=661 of an 842 pt sheet names a mechanism worth testing: a row
+that does not fit the remaining 180 pt, pushed whole. `041122` declares 88 rows, and **exactly one is
+taller than 180 pt - 4630 twips (231 pt)**. Every row carries `w:cantSplit`.
+
+So the tag went behind a property (`-Dp2w.cantSplit`, default 1 = every document unchanged), and the
+tag was removed for one conversion and measured through Drive:
+
+| | Google pages |
+|---|---:|
+| HEAD control, same instrument, same run | **12** |
+| `-Dp2w.cantSplit=0` | **14** |
+
+**Refuted, in the wrong direction.** Letting the renderer split those rows costs two more sheets, not
+fewer. The row is not being pushed for want of a split: it is being pushed because Google lays it
+TALLER than the 231 pt declared, and a split row then re-wraps each half taller still. `w:cantSplit`
+is protective on this document. Do not rebuild this arm.
+
+What this leaves is a narrower question than "who breaks the page": the row is declared 4630 twips and
+Google lays it at more. That is the same undercharge §4 finds on `eq-matrix-05` and
+`script-devanagari-heavy-08` - a page that fits its own model by thousands of twips and still spills.
 
 ## 4. WHAT IS LEFT ON THE SEVEN
 

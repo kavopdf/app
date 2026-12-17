@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 09:55 → running IST · 23 min**
+**17 Dec 2026 · slot 09:55 → running IST · 26 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (37 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,6 +41,7 @@
 |--:|:--|--:|:--|
 | 10:15 | **reverted** | 0/None | REWRITE-OVERRUN ABANDON RULE (attempt 113). A rewrite that lands a page OVER the budget on a page the exact model had inside it is abandoned. Built and measured on 041122-Account_Opening_Form: Google |
 | 10:16 | **reverted** | 0/None | SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, |
+| 10:20 | **reverted** | 0/None | NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank pa |
 
 ## Why nothing moved, in this run's own words
 
@@ -79,6 +80,21 @@
 > Both arms are in the tree as reverted, both recorded in ATTEMPTS.json, neither committed as an engine
 > change. The engine in the tree is the engine that was measured: `cc26032089ec6e51`, corpus rebuilt on
 > this pod, 0 of 244 `word/document.xml` differ from the pre-arm snapshot, `regress.py --check` PASS.
+>
+> The third arm was built on the one hard fact the control export gave: 041122 declares 88 table rows
+> and exactly one of them is taller than the 180 pt of blank paper its page 1 breaks over - 4630 twips -
+> and every row carries `w:cantSplit`, the tag that stops a row breaking across a page. Remove the tag
+> and the renderer should be able to split that row and fill the page.
+>
+> Measured through Drive on the same instrument in the same run: 14 pages against HEAD's 12. Removing
+> `w:cantSplit` costs two sheets. The tag is not the blocker, it is protective - Google lays that row
+> taller than the 231 pt declared, and a split row re-wraps each half taller still.
+>
+> So all three arms died the same death, and it is a useful death: on every one of them the writer's own
+> model of the page was the thing that was wrong, and every structural change made Google lay the page
+> taller, not shorter. The next arm on 041122 should stop asking who breaks the page and ask why a row
+> declared 4630 twips is laid at more - the same undercharge that lets eq-matrix-05 fit its model by 8390
+> twips and still spill.
 
 ## The txt
 
@@ -99,12 +115,12 @@
 
 | | |
 |:--|:--|
-| Slot window | 09:55 → running · 23 min |
+| Slot window | 09:55 → running · 26 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 42 |
+| Tool beats | 49 |
 | Longest silence | **17.3 min** — from 09:58:29, after `corpus-slice: 228 of 228 converted` |
-| Silences over 2 min | 1 |
-| Time with no tool call | **17 min of 21 = 82%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 2 |
+| Time with no tool call | **21 min of 25 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -112,9 +128,10 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **1 min** | `##` |
-| build - compiling the engine | **1 min** | `##` |
-| fix - diagnose and change the engine | **17 min** | `##################` |
+| setup - claim, housekeeping, reading the gate | **2 min** | `##` |
+| build - compiling the engine | **1 min** | `#` |
+| fix - diagnose and change the engine | **19 min** | `#################` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 2 distinct beat(s) that matched no phase. They said:

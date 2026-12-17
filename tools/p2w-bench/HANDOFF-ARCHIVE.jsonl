@@ -1519,3 +1519,4 @@
 {"_list": "agents", "_entry": {"angle": "A", "class": "00_page_count", "deployed": "16:22", "deployed_at": "2026-12-16T16:22", "expected": "16:08", "finding": "", "id": "00_pA-01", "question": "read DocxWriter page-height, margins, line-height and the cell box; proposed a bottom reserve that measured 1 of 9 and was not landed", "status": "running"}}
 {"_list": "notes", "_entry": {"at": "12:50", "text": "agent deployed: page-count / clamp-site - where in the rewrite's own pass a clamp of the one w:before that crosses the she"}}
 {"_list": "notes", "_entry": {"at": "12:50", "text": "agent deployed: page-count / lo-leg - what the proven w:before clamp costs on the LibreOffice leg, measured on the thr"}}
+{"_list": "notes", "_entry": {"at": "13:36", "text": "attempt 23 on page-count:300_prescription_rx -> reverted"}}
