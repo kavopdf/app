@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 103,
+  "attempts": 104,
   "first_seen": null,
   "history": [
    {
@@ -253,10 +253,15 @@
     "at": "2026-12-17 06:09",
     "outcome": "reverted",
     "reason": ""
+   },
+   {
+    "at": "2026-12-17 06:16",
+    "outcome": "reverted",
+    "reason": ""
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
-  "last_attempt": "2026-12-17T00:39Z",
+  "last_attempt": "2026-12-17T00:46Z",
   "last_engine": "5bfb63724",
   "last_moved": 3,
   "last_moved_from": "google",

@@ -274,3 +274,31 @@ would move it off", and it never charges `googleExtraTw` (only 6010 and 6974 do)
 other angles. The next run must read those three before writing a line, and must not re-invent the
 hoist from scratch: the writer of the box is one function, and the accounting that hides it is one
 `else if` at 706.
+
+---
+
+## Attempt 3, built and measured: the page-position cascade is not the boxes
+
+The cascade rule (`PAGE_POSITION_ON_ANCHOR`, `DocxWriter.java:518`, `-Dp2w.pagepos=0`) is what turns a
+page absolute after the flow misses a line. It is the obvious suspect for "why does this page have 35
+boxes", so it was measured on the seven, engine unchanged, only the property moved:
+
+| document | share5 default | share5 `pagepos=0` | delta |
+|:--|--:|--:|--:|
+| `Prakashan_Print_Fidelity_Handbook` | 68.53 | **100.00** | **+31.47 worse** |
+| `eq-matrix-05` | 23.67 | **53.68** | **+30.01 worse** |
+| `041122-Account_Opening_Form` | 99.02 | 99.02 | 0.00 |
+| `Account_Opening_Form_Fillable_filled` | 99.02 | 99.02 | 0.00 |
+| `itr-computation-with-slab-table` | 80.12 | 80.12 | 0.00 |
+| `script-devanagari-heavy-08` | 1.69 | 1.69 | 0.00 |
+| `330_cad_drawing_sheet` | 10.83 | 10.83 | 0.00 |
+
+Two answers, both useful:
+
+1. **It is not the lever.** `Prakashan` goes to a perfect-worst 100.00 and `eq-matrix` doubles.
+2. **The cascade is not where five of the seven get their boxes.** Five documents are byte-identical
+   under it, so their boxes come from the other doors - `pinnedBoxes` (5746), the row paths (5812,
+   5836, 5913) and `flowFromBox`'s gap rule (6796, 6830, 6924). A fix aimed at `ctx.positioned` alone
+   would move two documents, both the wrong way, and miss five.
+
+Reverted (nothing to revert - the property is runtime only; the tree was never touched for this one).
