@@ -1,0 +1,10 @@
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-17 04:20:37.888543870 +0000
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java	2026-12-17 04:20:37.891896942 +0000
+@@ -2827,6 +2827,7 @@
+                 int wantTw = GOOGLE_UNDERCOUNT_TW - judgedSlackTw;
+                 if (judgedSlackTw >= 0 && wantTw > 0) {
+                     int gaveTw = shaveLastBodyGap(pg, wantTw);
++                    if (gaveTw == 0) gaveTw = shaveEvenly(pg, wantTw);   // 17DEC REFUTED: see the patch name
+                     if (gaveTw > 0) {
+                         writtenTw -= gaveTw;
+                         if (System.getProperty("p2w.debugFlow") != null) {

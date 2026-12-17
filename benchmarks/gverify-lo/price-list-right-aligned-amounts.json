@@ -1,6 +1,6 @@
 {
   "source": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render": "/scratch/tmp/lo-one-39a04mv6/price-list-right-aligned-amounts.pdf",
+  "render": "/scratch/tmp/lo-one-5g_ve_x_/price-list-right-aligned-amounts.pdf",
   "passed": 40,
   "total": 42,
   "failed": [
@@ -318,5 +318,5 @@
   },
   "document": "price-list-right-aligned-amounts",
   "source_file": "/scratch/work/p2w/corpus/price-list-right-aligned-amounts.pdf",
-  "render_file": "/scratch/tmp/lo-one-39a04mv6/price-list-right-aligned-amounts.pdf"
+  "render_file": "/scratch/tmp/lo-one-5g_ve_x_/price-list-right-aligned-amounts.pdf"
 }
