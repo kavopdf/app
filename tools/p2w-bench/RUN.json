@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "consA-01",
+  "reviB-01"
+ ],
  "attempts": 2,
  "class": "",
  "docs_improved": 0,

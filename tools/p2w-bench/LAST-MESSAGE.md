@@ -111,6 +111,21 @@ boxes, so Google still flows them onto page 2. Reverted (`git checkout`), engine
 attempt must write the box as a normal paragraph at its anchor, scoped to the page and measured on the
 full corpus.
 
+
+### Two sub-agents, and what they changed
+
+Both were set on the construct, and both returned before this run ended.
+
+* **Design** — proposed a per-page `flowBoxes` switch hanging off the same rewrite body as the
+  pinned-growth arm. Useful, but it cited three `FINDINGS/` files that **do not exist** in this
+  repository; nothing from those citations was kept.
+* **Review** — attacked that design and was right on the code. Re-checked by hand against HEAD:
+  `spacingTw` skips `<w:txbxContent>` at `DocxWriter.java:706` **by design** ("A text box is placed at
+  a y, not flowed, so its paragraphs are not the page's height") — that `else if` is the whole defect;
+  `<wps:txbx>` has exactly one writer, `anchorShape` at 8246 (emitted at 8358), **not** `anchorBox`;
+  and `ctx.positioned = true` is set at six sites (5811, 5835, 5917, 6795, 6829, 6929), not three, only
+  two of them gated. A counter placed in `anchorBox` would miss every stamp and every rotated box.
+
 ## What remains
 
 `7 → 0` Google page-count refusals. The one candidate lever is now specific: charge the flowed height
@@ -149,11 +164,11 @@ Slot claimed **05:52**, released **06:07 IST** — 15 minutes. Two commits pushe
 
 | | |
 |:--|:--|
-| Slot window | 05:52 -> running · 11 min |
-| Tool beats | 19 |
+| Slot window | 05:52 -> running · 21 min |
+| Tool beats | 25 |
 | Longest silence | **6.7 min** — from 06:02:57, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 3 |
-| Time with no tool call | **13 min of 16 = 84%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 4 |
+| Time with no tool call | **18 min of 20 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went

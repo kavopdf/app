@@ -8,8 +8,6 @@ different idea. What is not worth repeating is the attempt listed below.
 
 | # | what it is | what was tried | what would re-open it | when |
 |---|---|---|---|---|
-| - | **anchored text boxes are the page-count cause, and a charge does not fix it** | Google flows every `wps:txbx` anchor as a line in the text flow instead of overlaying it at its page-relative offset; LibreOffice honours the offset. Counted 17 Dec: 189 boxes on `041122-Account_Opening_Form` = its 3 surplus pages, 35 on `eq-matrix-05` = the 296 pt its page 1 is short. Charging the box extent into `ctx.googleExtraTw` was built and measured and REFUTED - `eq-matrix-05` 23.67 -> 30.52, `Prakashan` 68.53 -> 68.95, and no page count moved. | write the box as a normal paragraph at its anchor (the construct Google lays), scoped to the page, and measure the full corpus in LibreOffice before believing the Google half | 17 Dec |
-
 | 0 | engine fingerprint moved under this run | b8447c4a (another run's TxtWriter commit) landed on main during this r | the release guard compares the run's start fingerprint to the tree, so | 23:42 |
 
 Written by handoff.py on every claim, every attempt, every agent and every release.
@@ -38,8 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageclamp-site-01 | page-count | clamp-site | where in the rewrite's own pass a clamp of the one w:before that cross | 12:50 | 13:33 | running |  |
-| pagelo-leg-01 | page-count | lo-leg | what the proven w:before clamp costs on the LibreOffice leg, measured  | 12:50 | 13:41 | running |  |
 | pageA-08 | page-count | A | which path emits one extra w:before when a page is shortened | 13:57 | 13:52 | running |  |
 | pageB-02 | page-count | B | does any model quantity separate the nine Google refusals from the res | 13:57 | 13:52 | running |  |
 | pageB-05 | page-count | B | render the nine Google-refused documents through Drive and report what | 15:22 | 15:00 | running |  |
@@ -62,14 +58,14 @@ unfinished work, not as a result.
 | OCR -01 | OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path |  |  | 03:59 |  | running |  |
 | 00_pA-05 | 00_page_count | A | why four one-sheet documents render as two pages in Google - built the | 05:22 | 23:05 | running |  |
 | 00_pA-06 | 00_page_count | A | why three multi-sheet documents render 12 sheets for 9 in Google and 9 | 05:22 | 23:15 | running |  |
+| consA-01 | construct | A | design a per-page switch that writes anchored txbx boxes as flowed par | 06:13 | 06:35 | running |  |
+| reviB-01 | review | B | attack that design - verified the code anchors by hand: spacingTw 706  | 06:13 | 06:37 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `20:05` attempt 84 on 00_page_count -> reverted (0/244 moved)
-- `20:17` agent deployed: page / A - which construct clears a refusal with no pixel cost
 - `20:17` agent deployed: gate / B - adversarial audit of this run's three findings
 - `20:17` agent landed: page / A -> FINDINGS/16DEC-PAGE-COUNT-SHORTLIST-NO-PIXEL-COST-agent.md
 - `20:18` agent landed: gate / B -> FINDINGS/16DEC-THREE-FINDINGS-ADVERSARIAL-REVIEW.md
@@ -93,6 +89,8 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `05:11` attempt 101 on 00_page_count -> kept
 - `05:22` agent deployed: 00_page_count / A - why four one-sheet documents render as two pages in Google - built the engine, c
 - `05:22` agent deployed: 00_page_count / A - why three multi-sheet documents render 12 sheets for 9 in Google and 9 in LibreO
+- `06:13` agent deployed: construct / A - design a per-page switch that writes anchored txbx boxes as flowed paragraphs - 
+- `06:13` agent deployed: review / B - attack that design - verified the code anchors by hand: spacingTw 706 skips txbx
 
 ## Where the rest of the state lives
 
