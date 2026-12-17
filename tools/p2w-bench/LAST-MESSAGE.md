@@ -24,8 +24,8 @@ number is quoted without the other.
 
 ## Patches in hand
 
-**None. Nothing landed.** No engine change was committed this run — see *What remains* for why the
-one candidate could not be built, measured on both renderers and landed inside the window.
+**None. Nothing landed.** One engine change was written, built, converted and measured this run, and
+**reverted on its own numbers** — see *Attempts*, attempt 2.
 
 ## Rows closed
 
@@ -34,11 +34,13 @@ stands, by `skip.py`'s own rule).
 
 ## Attempts
 
-One attempt, on `00_page_count`:
+Two attempts, both on `00_page_count`:
 
     python3 tools/p2w-bench/skip.py --attempt 00_page_count
       admitted: '00_page_count' is a page-count row and 7 Google + 0 LibreOffice = 7 refused - HARD RULE 0 orders it.
       00_page_count: attempt 102/5 - held open
+   ... and again after attempt 2:
+      00_page_count: attempt 103/5 - held open: a page-count row is the only work while a refusal stands
 
 What it measured, and why it is an attempt and not a read of the code:
 
@@ -84,11 +86,36 @@ carrier paragraphs (2 of 582 on `041122` — consolidation works), table row hei
 `eq-matrix`, the gap is 296 pt), and the 10 Dec `keepauto`/400-twip `autoreserve` patch (already in the
 tree at `DocxWriter.java:2989-3001` — that lever is spent).
 
+### Attempt 2 — built, measured, refuted
+
+The charge the finding proposes was written into the engine and run, not argued: `txbxFlowTw(pg)` sums
+the `wp:extent/@cy` of every `txBox="1"` anchor on the page and adds it to `ctx.googleExtraTw`. Engine
+rebuilt, the seven converted, `probe-lo.py` before and after on the same pod:
+
+| document | share5 before | share5 after | delta |
+|:--|--:|--:|--:|
+| `eq-matrix-05` | 23.67 | **30.52** | **+6.85 worse** |
+| `Prakashan_Print_Fidelity_Handbook` | 68.53 | **68.95** | **+0.42 worse** |
+| `041122-Account_Opening_Form` | 99.02 | 99.02 | 0.00 |
+| `Account_Opening_Form_Fillable_filled` | 99.02 | 99.02 | 0.00 |
+| `itr-computation-with-slab-table` | 80.12 | 80.12 | 0.00 |
+| `script-devanagari-heavy-08` | 1.69 | 1.69 | 0.00 |
+| `330_cad_drawing_sheet` | 10.83 | 10.83 | 0.00 |
+
+And the model became honest without clearing anything: on `eq-matrix-05` `extra` 4560 → **12960** twips,
+`AUTOPAGE exact=8447 google=21407 auto=8324` — the rewrite fires and is kept — **and the page count does
+not move**, because the rewrite changes the layout, not the construct: the boxes are still anchored text
+boxes, so Google still flows them onto page 2. Reverted (`git checkout`), engine rebuilt clean.
+
+**What attempt 2 proved wrong:** a charge cannot clear a refusal whose cause is the construct. The next
+attempt must write the box as a normal paragraph at its anchor, scoped to the page and measured on the
+full corpus.
+
 ## What remains
 
 `7 → 0` Google page-count refusals. The one candidate lever is now specific: charge the flowed height
 of each anchored `txbx` into `ctx.googleExtraTw` so the page test can see what Google actually lays.
-It was not landed because two things are unproven and neither could be settled inside this window:
+It was not landed because attempt 2 measured both of the conditions below and both failed:
 
 1. the charge is large (~420 pt on `eq-matrix-05`, ~2268 pt on `041122`), so it will push many pages
    over the budget and rewrite them — the exact trade that moved 183 documents the wrong way on 08 Dec, and it
@@ -123,10 +150,10 @@ Slot claimed **05:52**, released **06:07 IST** — 15 minutes. Two commits pushe
 | | |
 |:--|:--|
 | Slot window | 05:52 -> running · 11 min |
-| Tool beats | 18 |
-| Longest silence | **4.6 min** — from 05:58:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **7 min of 9 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **6.7 min** — from 06:02:57, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **13 min of 16 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 ### Where the time went

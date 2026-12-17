@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 05:52 → running IST · 12 min**
+**17 Dec 2026 · slot 05:52 → running IST · 17 min**
 
 
 ## Clean count
@@ -23,7 +23,7 @@
 | | |
 |:--|:--|
 | **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (33 h ago) vs the oldest verdict in the store is a day or more old |
-| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| Document-moves this run | **0** — 2 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -41,6 +41,7 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 06:03 | **reverted** | None/None |  |
+| 06:09 | **reverted** | None/None |  |
 
 ## Why nothing moved, in this run's own words
 
@@ -70,8 +71,14 @@
 
 ### The run before this one said
 
+> Written to `/tmp/why-nothing-moved.md`, summarised here: the mechanism is measured and it is a
+> construct difference, not a number — Google flows anchored text boxes, LibreOffice overlays them — and
+> the repo's own 14 Dec measurement says the Google half of such a change is real while the LibreOffice
+> half costs documents (share5 1.69 → 47.36 on `script-devanagari-heavy-08`, 23.67 → 38.79 on
+> `eq-matrix-05`, five of six worse). Landing it without measuring both legs would make documents worse
+> to move a page count.
 
-Accounts share 3% of their significant words - a different account (the cut is 50%).
+Accounts share 27% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -92,12 +99,12 @@ Accounts share 3% of their significant words - a different account (the cut is 5
 
 | | |
 |:--|:--|
-| Slot window | 05:52 → running · 12 min |
+| Slot window | 05:52 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 18 |
-| Longest silence | **4.6 min** — from 05:58:21, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **7 min of 9 = 73%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 19 |
+| Longest silence | **6.7 min** — from 06:02:57, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **13 min of 16 = 84%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 

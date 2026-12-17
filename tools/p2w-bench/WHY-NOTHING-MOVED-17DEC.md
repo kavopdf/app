@@ -21,3 +21,11 @@ What would re-open it, concretely: a page-level scope that selects a page by the
 (a page with anchored `txbx` whose summed extent crosses the budget) rather than by a constant, measured
 on the full corpus in LibreOffice before the Google half is believed. That is a build, a full-corpus
 convert and a 20-minute score - two legs, not one - and it did not fit this window.
+
+## Addendum, after attempt 2
+
+Attempt 2 was built and measured: charging each anchored `txbx`'s extent into the page's Google
+estimate. It made `eq-matrix-05` 23.67 -> 30.52 and `Prakashan_Print_Fidelity_Handbook` 68.53 -> 68.95
+in LibreOffice, left the other five unchanged, and cleared no page count — the rewrite fired
+(`extra` 4560 -> 12960, `AUTOPAGE auto=8324` kept) and the document still renders two pages in Google,
+because a rewrite changes the layout and the cause is the construct. Reverted on its own numbers.
