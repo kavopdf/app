@@ -8,6 +8,8 @@ different idea. What is not worth repeating is the attempt listed below.
 
 | # | what it is | what was tried | what would re-open it | when |
 |---|---|---|---|---|
+| - | **anchored text boxes are the page-count cause, and a charge does not fix it** | Google flows every `wps:txbx` anchor as a line in the text flow instead of overlaying it at its page-relative offset; LibreOffice honours the offset. Counted 17 Dec: 189 boxes on `041122-Account_Opening_Form` = its 3 surplus pages, 35 on `eq-matrix-05` = the 296 pt its page 1 is short. Charging the box extent into `ctx.googleExtraTw` was built and measured and REFUTED - `eq-matrix-05` 23.67 -> 30.52, `Prakashan` 68.53 -> 68.95, and no page count moved. | write the box as a normal paragraph at its anchor (the construct Google lays), scoped to the page, and measure the full corpus in LibreOffice before believing the Google half | 17 Dec |
+
 | 0 | engine fingerprint moved under this run | b8447c4a (another run's TxtWriter commit) landed on main during this r | the release guard compares the run's start fingerprint to the tree, so | 23:42 |
 
 Written by handoff.py on every claim, every attempt, every agent and every release.
