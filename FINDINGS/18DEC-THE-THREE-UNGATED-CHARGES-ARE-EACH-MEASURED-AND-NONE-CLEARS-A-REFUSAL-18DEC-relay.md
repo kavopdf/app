@@ -1,0 +1,104 @@
+# 18 Dec — the three uncharged-route gates, built and measured on BOTH renderers: none clears a Google refusal, and two of them ADD a LibreOffice one
+
+**18 Dec 2026, relay slot (`:10`).** Claim recovered: a run claimed the fixer slot at 19:30Z, wrote no
+heartbeat and no commit for 14.85 min, and the 15-minute no-beat grace expired at 19:45:08Z — the
+claim was reaped by `--claim-fixer` and this run took the slot at 19:46Z.
+
+Stage A. Read live, on this pod, after the corpus was built:
+
+    gverify.py --report   google 5 refused of 236 verified, 13 pass every check offered
+                          libreoffice 0 refused of 244
+    gverify.py --matrix   LibreOffice 68 of 239 pass every check offered, Google 13 of 239
+
+The five Google refusals: `041122-Account_Opening_Form` 12/9, `Account_Opening_Form_Fillable_filled`
+12/9, `Prakashan_Print_Fidelity_Handbook` 12/10, `eq-matrix-05` 2/1, `itr-computation-with-slab-table`
+2/1.
+
+## What this run took, and why
+
+`FINDINGS/17DEC-THE-UNCHARGED-TAIL-THREE-MULTI-PAGE-OVERFLOWS-agent.md` (read-only investigation, 17
+Dec) named three general changes and predicted `041122`/`Fillable` 12 -> 10 from change 1 alone and
+-> 9 from 1+2+3, `Prakashan` 12 -> 11 -> 10. It was never built. This run built it, in four
+combinations, and measured every one on Google **and** LibreOffice.
+
+The three changes, exactly as specified there:
+
+1. **Charge the carrier.** `flushShapes` (the one paragraph per page that carries the page's floating
+   shapes, `SHAPE_PARA_PPR`: `w:line="1" w:lineRule="exact"`, `sz=2`) added nothing to
+   `ctx.googleExtraTw`. Now `if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(1f);`.
+2. **Close the shave gate.** `writtenTw + googleExtraTwSeen <= pageBudgetTw` dropped from the
+   `cellPinnedTw` arm, so a page already over the sheet can pay its table growth.
+3. **Close the rewrite gate.** `googleExtraTwSeen > 0` dropped from the `autoRewrote` arm.
+
+## The measurements
+
+Every Google number is a Drive render taken this run (`gpage-local.py`: platform `upload` ->
+`GOOGLEDRIVE_UPLOAD_FILE` -> `GOOGLEDRIVE_COPY_FILE_ADVANCED` as a Google Doc ->
+`GOOGLEDRIVE_EXPORT_GOOGLE_WORKSPACE_FILE` -> page count). Every LibreOffice number is `soffice
+--headless --convert-to pdf` on the same `.docx` this engine emitted, read with pymupdf.
+
+| build | engine | 041122 | Fillable | Prakashan | eq-matrix | itr | LO refusals added |
+|:--|:--|--:|--:|--:|--:|--:|:--|
+| HEAD control (store) | `562b4558` | 12 | 12 | 12 | 2 | 2 | 0 (LO 9/9/10/1/1) |
+| 1 — carrier charge | `3492bf2a` | 12 | 12 | 12 | 2 | 2 | **0** (LO 9/9/10/1/1) |
+| 1+2 — carrier + shave gate | `7c0ccde1` | 12 | 12 | 12 | 2 | 2 | **0** (LO 9/9/10/1/1) |
+| 1+2+3 — all three | `30e23224` | (not rendered) | | | | | **2** (LO 10/10/10/1/1) |
+| 2b — floor relaxed for a page already over | `e348a885` | (not rendered) | | | | | **2** (LO 10/10/10/1/1) |
+
+Arm 1+2+3 was stopped at the LibreOffice leg: it turns `041122` and `Fillable` into **LibreOffice
+refusals** (source 9, LO renders 10), and Stage A requires both counts at zero. There was no reason to
+spend five Drive renders on a build that is already disqualified, and the report says so rather than
+implying a Google number it does not have.
+
+## Why change 1 changes nothing, in the engine's own ledger
+
+`-Dp2w.debugBudget=1 -Dp2w.debugFlow=1` on `041122`, arm 1+2:
+
+    page 7  written=16922 flow=17041 extra=0    pinned=1335 cellGrow=4108 budget=16841
+    page 8  written=16646 flow=16841 extra=237  pinned=1013 cellGrow=3950 budget=16841
+    page 9  written=12392 flow=12433 extra=79   pinned=16   cellGrow=474  budget=16841
+
+* The carrier charge is **79 tw (3.95 pt)** — one line box at `googleLineExcessTw(1f)`. A page that is
+  1335 tw over does not become visible to a test at 79 tw, and page 9's `extra` reads **79 both before
+  and after**, so the carrier is not what wrote the 62 uncharged lines the 17 Dec finding could not
+  attribute (§4.3). That link is still open, and it is now known not to be `flushShapes`.
+* `FOOTER_SHAVE_MIN_TW` is **1500** (`DocxWriter.java:1690`) and the two over-sheet pages on `041122`
+  carry **1335** and **1013**. Change 2 cannot fire on either: the growth is under the floor, not over
+  the scope.
+* Arm 2b relaxed the floor for a page already over the sheet — the principled form of change 2, since
+  the floor was measured on documents that PASS. It fires (`CELLGAP grow=1335 paid=1335`,
+  `grow=1013 paid=1013`, written 15587 and 15633) and **LibreOffice renders 10 pages for 9**. Paying
+  the pinned growth out of the cell gaps changes how the tables break, and the extra sheet appears in
+  the renderer that was correct before. Refuted on the leg that was at zero.
+
+## What this leaves
+
+The 17 Dec prediction was that the surplus sheet is the count of pages the writer leaves over the
+sheet. That count is still right, and this run shows the two ways to act on it are both closed: the
+charge is too small to see (79 tw), and the shave that is big enough to see costs LibreOffice a page.
+
+The one measurement the 17 Dec file asks for and does not have — *which emitter wrote 62 text-bearing
+hairline paragraphs on `041122` page 9 while charging one line* — is the next arm, and `flushShapes` is
+now excluded from the answer by measurement rather than by reading.
+
+## The tree
+
+Engine reverted (`git checkout -- app/src/main/java/com/kavopdf/app/engine/DocxWriter.java`), rebuilt
+(`562b4558250de5d3`), corpus rebuilt on it (244 in 1.6 min), and
+
+    regress.py --check
+    txt : no document worse than baseline
+    debt: JUSTIFIED  Account_Opening_Form_Fillable_fill 98.65 -> 99.02  (page-count class)
+    google-safe : no construct Google ignores has spread
+    PASS - nothing got worse in both formats, and the table matches this engine.
+
+Attempt 136 in `ATTEMPTS.json`. Nothing was committed to the engine, because nothing measured better
+on both renderers.
+
+## Reproduce
+
+    git clone https://github.com/kavopdf/app && cd app
+    bash tools/p2w-bench/corpus-fetch.sh && bash tools/p2w-bench/build-engine.sh
+    python3 tools/p2w-bench/corpus-convert.py --ensure -j 6
+    # apply the three edits in section "The measurements" above, rebuild, re-convert,
+    # then per document: platform upload -> gpage-local.py --keys

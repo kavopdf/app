@@ -19,9 +19,9 @@ unfinished work, not as a result.
 
 | | |
 |---|---|
-| started | 23:59 |
-| ended | 01:34 |
-| how it ended | released |
+| started | 01:41 |
+| ended | still running |
+| how it ended | - |
 | plan | - |
 
 ## The picture, in the words of the run that left it
@@ -66,7 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `08:25` agent deployed: 00_page_count / explore - what does 041122 hold that a renderer bills three extra sheets for: per-page car
 - `08:25` agent landed: 00_pexplore-02 /  -> FINDINGS/17DEC-THE-CARRIER-PARAGRAPH-COSTS-ONE-SHEET-AND-THE-THREE-FORMS-ARE-NOT-ONE-MECHANISM-agent.md
 - `08:25` agent landed: 00_pexplore-03 /  -> FINDINGS/17DEC-041122-HOLDS-TWELVE-CARRIER-PARAGRAPHS-AND-THE-MODEL-IS-3835PT-SHORT-agent.md
 - `08:44` agent deployed: 00_page_count / A - why the shave on 330_cad_drawing_sheet stops 267 tw short, and one general rule 
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `23:23` attempt 133 on 00_page_count -> reverted
 - `00:44` agent deployed: page-count / google-render-census - Which documents does Google refuse, and where exactly does the render break on e
 - `00:49` agent deployed: lineRule / independent-replication - Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages to 1 witho
+- `01:42` attempt 136 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

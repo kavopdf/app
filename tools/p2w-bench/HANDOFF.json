@@ -384,10 +384,6 @@
  "next_class": "",
  "notes": [
   {
-   "at": "18:55",
-   "text": "agent deployed: 00_page_count / B - the images-only last sheet on 041122/Fillable/Prakashan: the anchor carries the "
-  },
-  {
    "at": "18:56",
    "text": "attempt 83 on 00_page_count -> lead (0/244 moved)"
   },
@@ -622,6 +618,10 @@
   {
    "at": "00:49",
    "text": "agent deployed: lineRule / independent-replication - Does -Dp2w.lineRule=auto really take eq-matrix-05 from 2 Google pages to 1 witho"
+  },
+  {
+   "at": "01:42",
+   "text": "attempt 136 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
