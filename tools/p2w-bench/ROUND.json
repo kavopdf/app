@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797542591.4538953
   },
-  "fixer_doing": "p2w.py: scoring invoice-line-items-qty-rate- (6 in this pass)",
-  "fixer_doing_since": 1797544662.9337182,
+  "fixer_doing": "p2w.py: scoring journal-2col-with-footnotes (8 in this pass)",
+  "fixer_doing_since": 1797544672.097901,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797544662.9337187,
+  "fixer_last_beat": 1797544672.0979016,
   "fixer_started": 1797542591.4538953,
   "history": [
     {
