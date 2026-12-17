@@ -2,7 +2,7 @@
 
 health.py --stalled exits 0 and prints "nothing is stopped". The five rows:
 
-- measure-google: unreadable, 1 of 244, age 2.0 h. all but one of the 244 verdicts carry a word/document.xml hash whose .docx is not on this pod. That is this pod having no corpus, not a stage that stopped; it is the same reading recorded on earlier passes.
+- measure-google: unreadable, 1 of 244, age 2.0 h. All but one of the 244 verdicts carry a word/document.xml hash whose .docx is not on this pod. That is this pod having no corpus, not a stage that stopped; it is the same reading recorded on earlier passes.
 - matrix: done, 244 of 244, age 1.5 h.
 - classify: waiting, age 1.5 h.
 - fix: moving, 6 attempts in the 3 h window, age 0.5 h.
