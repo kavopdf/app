@@ -4,27 +4,12 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [
-      {
-        "at": "03:51",
-        "claim": 1797542591.4538953,
-        "result": "Digest of 767 findings: which page-count arms were tried and refuted, with commit hashes; named the 5 refusals and the unlanded autoreserve arm.",
-        "role": "Explore",
-        "title": "Prior art on extra pages"
-      },
-      {
-        "at": "03:51",
-        "claim": 1797542591.4538953,
-        "result": "Built 11 variants of eq-matrix-05 (0/1/5/35 boxes removed, all 36 anchors removed, 35 duplicated); LO 1 page for all eleven. This run measured the Google column: all eleven 2 pages - the boxes are not the surplus sheet.",
-        "role": "general-purpose",
-        "title": "Box isolation probe"
-      }
-    ],
-    "agents_for_claim": 1797542591.4538953
+    "agents": [],
+    "agents_for_claim": 1797546469.0171058
   },
   "fixer_engine_at_claim": "a0fb1c6ac",
   "fixer_last_beat": 1797545503.3722386,
-  "fixer_started": 0,
+  "fixer_started": 1797546469.0171058,
   "history": [
     {
       "at": "2026-12-04 22:08",
