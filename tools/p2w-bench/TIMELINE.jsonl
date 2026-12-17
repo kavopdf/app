@@ -25961,3 +25961,8 @@
 {"t": 1797470612.4715462, "ist": "06:53:32", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797470615.9336338, "ist": "06:53:35", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797470894.5307584, "ist": "06:58:14", "ev": "beat", "d": "STAGE A: 7 Google page-count refusals; reading 17DEC armmap findings"}
+{"t": 1797470923.4541373, "ist": "06:58:43", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797472576.5673742, "ist": "07:26:16", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797472580.184577, "ist": "07:26:20", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797472580.2257152, "ist": "07:26:20", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797472583.7559857, "ist": "07:26:23", "ev": "beat", "d": "pending.py: reading the pending gate"}
