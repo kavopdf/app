@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "14:40",
+        "claim": 1797497643.5144298,
+        "result": "Only arm G (EVENSHAVE, RTL, DocxWriter:2874-2875) should take a per-face charge; 76_devanagari_table is Devanagari and carriesRtlText never matches it, so the document that cost 0.72 cannot be reached. Split = 1 new Ctx field, 5 resets, 2 increments, 1 hoist, 1 arm.",
+        "role": "Explore",
+        "title": "Per-face charge arm map - which arms read googleExtraTw and the minimal split"
+      },
+      {
+        "at": "14:40",
+        "claim": 1797497643.5144298,
+        "result": "Sub-agent sandbox had no corpus; it returned analyze_faces.py and the method instead, plus one measured hazard: Calibri reaches 125 runs from docDefaults with no run-level rFonts. Ran its script on this pod against the 7 - see the report.",
+        "role": "Explore",
+        "title": "Face census of the 7 Google refusals - which faces they emit and which are unmeasured"
+      }
+    ],
     "agents_for_claim": 1797497643.5144298
   },
   "fixer_engine_at_claim": "63db4f796",

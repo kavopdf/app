@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "Per-face charge arm map - which arms read googleExtraTw and ",
+  "Face census of the 7 Google refusals - which faces they emit"
+ ],
  "attempts": 4,
  "class": "00_page_count",
  "docs_improved": 0,

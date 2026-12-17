@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 14:24 → running IST · 11 min**
+**17 Dec 2026 · slot 14:24 → running IST · 17 min**
 
 
 ## The stage, and the two numbers that decide it
@@ -25,6 +25,23 @@ The seven still refused: `041122-Account_Opening_Form` 9→12, `Account_Opening_
 9→12, `Prakashan_Print_Fidelity_Handbook` 10→12, `330_cad_drawing_sheet` 1→2, `eq-matrix-05` 1→2,
 `itr-computation-with-slab-table` 1→2, `script-devanagari-heavy-08` 1→2.
 
+## What this run added besides the four attempts
+
+Two write-ups, both committed, both measured rather than argued:
+
+* `FINDINGS/17DEC-THE-BEFORE-CLAMP-CLEARS-DEVANAGARI-AT-205-NOT-241-…-17DEC-agent.md` — the clamp
+  the 16 Dec diagnosis named as "the first thing the next run should do", measured on Google: **205
+  tw clears `script-devanagari-heavy-08`, and the 241 tw that diagnosis printed does not**; and the
+  writer cannot compute the room the rule needs, which is why every arm is a compensation against an
+  optimistic model.
+* `FINDINGS/17DEC-THE-FACE-TABLE-MISSES-HALF-THE-CORPUS-ON-ITS-OWN-KEYS-17DEC-agent.md` — a parse of
+  all seven refused `.docx`. The engine writes **`Noto-Serif`, `Noto-Sans`, `Noto-Serif-Devanagari`**
+  (hyphenated) while every face table switches on `NotoSerif`/`NotoSans`, so the per-face table cannot
+  see the largest refused document at all; `Effra` (3564 of 4069 runs in `041122`) and the CM faces
+  (all 220 runs of `eq-matrix-05`) are unmeasured, so three of the seven are out of reach; and the
+  minimal landable split of the charge is one field, five resets, two increments and **one arm**,
+  scoped to `carriesRtlText` so the document that broke the last attempt cannot be reached.
+
 
 ## Clean count
 
@@ -42,7 +59,7 @@ The seven still refused: `041122-Account_Opening_Form` 9→12, `Account_Opening_
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (41 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (237 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (41 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (238 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -70,6 +87,8 @@ The seven still refused: `041122-Account_Opening_Form` 9→12, `Account_Opening_
 
 ### The run before this one said
 
+>
+>
 > Because the seven refusals that remain are not a line-box problem, and the one arm that could be
 > tuned to reach them cannot pay for them.
 >
@@ -119,18 +138,21 @@ The seven still refused: `041122-Account_Opening_Form` 9→12, `Account_Opening_
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `Per-face charge arm map - which arms read googleExtraTw and ` |  | - | - | not recorded |
+| `Face census of the 7 Google refusals - which faces they emit` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 14:24 → running · 11 min |
+| Slot window | 14:24 → running · 17 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 28 |
+| Tool beats | 30 |
 | Longest silence | **5.8 min** — from 14:27:10, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **8 min of 9 = 89%** - every minute outside a tool call; a run that is working calls tools |
+| Silences over 2 min | 3 |
+| Time with no tool call | **11 min of 12 = 92%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
