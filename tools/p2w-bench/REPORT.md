@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 06:53 → running IST · 49 min**
+**17 Dec 2026 · slot 06:53 → running IST · 1h 25m**
 
 
 ## Clean count
@@ -22,8 +22,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (34 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (231 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (35 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (231 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 4 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -42,10 +42,41 @@
 | 07:26 | **reverted** | 2/7 | AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES, FULL TOOLCHAIN: -Dp2w.lineRule=auto -Dp2w.autoScope=single converted by corpus-convert --force (OCR sidecars included) and measured on Google through Drive: |
 | 07:26 | **reverted** | 0/7 | FITRESERVE 96 -> 300 on the 7 Google refusals: 041122 12->14, Fillable 12->14, Prakashan 12->19 WORSE, eq-matrix 2->2 with MORE on page 2, 330/itr/deva unchanged. The javadoc at DocxWriter.java:2983 a |
 | 07:27 | **reverted** | 1/7 | LINE CONSTRUCT SWEEP, 4 arms on the 7 (lineRule=auto; auto+autoScope=single; pitchinline=1; auto+autoBox=advance+autoFirst=0): every arm clears script-devanagari-heavy-08 2->1 and every arm leaves eq- |
+| 08:16 | **reverted** | None/None | AUTO CONSTRUCT SCOPED TO ONE-SHEET SOURCES (attempt 105 repeated with BOTH legs measured this run through Drive, controlled HEAD-vs-AUTO on the same three documents): eq-matrix-05 2->1 CLEARED, script |
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved, 17 Dec fixer
+>
+> Nothing moved because the one arm that clears refusals on this engine was measured on BOTH legs this
+> run and it does not survive the second one.
+>
+> The previous run's own record said attempt 105 (default `p2w.lineRule=auto` + `p2w.autoScope=single`)
+> was worth 7 refused -> 5, and that it was blocked by a measurement it could not afford. It could
+> afford it: a stored Google verdict is invalid only when the document's `word/document.xml` moves
+> (`regress.py:_verdict_on_this_build`), so the leg is 161 documents, not 244, and one document is
+> three calls with the last two batched in one `run_program` - 8 documents converted and exported in
+> 35 seconds, measured this run.
+>
+> So the measurement was made, controlled: the same three documents, built twice (HEAD `exact`, and
+> the patch), each through Drive, each exported the same way.
+>
+>     eq-matrix-05                        HEAD 2 pages -> auto 1 page    CLEARED
+>     script-devanagari-heavy-08          HEAD 2 pages -> auto 1 page    CLEARED
+>     bank-statement-horizontal-rules-only HEAD 1 page -> auto 2 pages   NEW REFUSAL
+>
+> `bank-statement-horizontal-rules-only` passes every check today. Google is primary, so 2 cleared and
+> 1 added is net 7 -> 6, and it is not a fix. That is the whole answer to "why nothing moved": the arm
+> was not blocked, it was wrong, and the number that showed it was two Drive exports away.
+>
+> The mechanism is in the code and it is the reason no default can rescue it: the global switch makes
+> `autoFlowLines()` true, which turns off every guard the per-page rewrite is built on
+> (`!autoFlowLines()` at `DocxWriter.java:2471`, `:2517`, `:2825`), and it charges 1.15 em
+> (`AUTO_LINE_EM`) where Google lays 1.18 em (`GOOGLE_LINE_EM`) - 0.03 em per line, uncharged, on
+> pages whose `before'` was computed to cancel a 1.15 em box. The engine's own scoped arm
+> (`ctx.autoPage` / `googleLineExcessTw`, landed 6fc88ecea, 121 of 244 carrying it with share5 moved
+> on 0 of 243) is the right shape. Its trigger is short on the seven, and that is the defect to fix -
+> not the default.
 
 ### The run before this one said
 
@@ -57,6 +88,8 @@
 > half costs documents (share5 1.69 → 47.36 on `script-devanagari-heavy-08`, 23.67 → 38.79 on
 > `eq-matrix-05`, five of six worse). Landing it without measuring both legs would make documents worse
 > to move a page count.
+
+Accounts share 12% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -71,18 +104,20 @@
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `00_pexplore-01` | which code path appends a shape-carrier paragraph af | 08:18 | - | - |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 06:53 → running · 49 min |
+| Slot window | 06:53 → running · 1h 25m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 33 |
-| Longest silence | **27.6 min** — from 06:58:43, after `attempt.py: recording an attempt` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **32 min of 34 = 93%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 37 |
+| Longest silence | **50.6 min** — from 07:27:44, after `heartbeat from a run that does not hold fixer: writing the report: att` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **82 min of 85 = 97%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -91,7 +126,7 @@
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **6 min** | `####` |
-| fix - diagnose and change the engine | **27 min** | `##################` |
+| fix - diagnose and change the engine | **27 min** | `#################` |
 | record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 

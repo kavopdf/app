@@ -36,7 +36,6 @@ unfinished work, not as a result.
 
 | id | class | angle | question | deployed | expected | status | finding |
 |---|---|---|---|---|---|---|---|
-| pageA-08 | page-count | A | which path emits one extra w:before when a page is shortened | 13:57 | 13:52 | running |  |
 | pageB-02 | page-count | B | does any model quantity separate the nine Google refusals from the res | 13:57 | 13:52 | running |  |
 | pageB-05 | page-count | B | render the nine Google-refused documents through Drive and report what | 15:22 | 15:00 | running |  |
 | pageB-06 | page-count | B | the delegated Drive loop is blocked: a sub-agent cannot call the platf | 15:22 | 15:01 | running |  |
@@ -60,13 +59,13 @@ unfinished work, not as a result.
 | 00_pA-06 | 00_page_count | A | why three multi-sheet documents render 12 sheets for 9 in Google and 9 | 05:22 | 23:15 | running |  |
 | consA-01 | construct | A | design a per-page switch that writes anchored txbx boxes as flowed par | 06:13 | 06:35 | running |  |
 | reviB-01 | review | B | attack that design - verified the code anchors by hand: spacingTw 706  | 06:13 | 06:37 | running |  |
+| 00_pexplore-01 | 00_page_count | explore | which code path appends a shape-carrier paragraph after a page's last  | 08:18 | 08:10 | running |  |
 
 A finding lands as a file in tools/p2w-bench/FINDINGS/. Read it even if the agent
 that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `21:24` attempt 86 on 00_page_count -> reverted (0/15 moved)
 - `21:31` agent deployed: 00_page_count / A - where the surplus height of the 12-for-9 refusals comes from, per bucket in poin
 - `21:31` agent deployed: 00_page_count / B - where the surplus height of the six single-sheet refusals comes from, per bucket
 - `22:45` attempt 86 on 00_page_count -> reverted (4/9 moved)
@@ -91,6 +90,7 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `07:26` attempt 105 on 00_page_count -> reverted (2/7 moved)
 - `07:26` attempt 106 on 00_page_count -> reverted (0/7 moved)
 - `07:27` attempt 107 on 00_page_count -> reverted (1/7 moved)
+- `08:18` agent deployed: 00_page_count / explore - which code path appends a shape-carrier paragraph after a page's last block, and
 
 ## Where the rest of the state lives
 
