@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797521536.1199257
   },
-  "fixer_doing": "arm capped to 400tw: blast radius 1 of 244 (deva); measuring the docx share@5 leg for the gate",
-  "fixer_doing_since": 1797522430.6752388,
+  "fixer_doing": "patch verified: Google deva 2->1, 40/47 scored, blast radius 1/244; running the docx-leg measurement the stamp needs",
+  "fixer_doing_since": 1797522834.5229013,
   "fixer_engine_at_claim": "bdb3ed145",
-  "fixer_last_beat": 1797522430.6752393,
+  "fixer_last_beat": 1797522834.5229018,
   "fixer_started": 1797521536.1199257,
   "history": [
     {
