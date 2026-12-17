@@ -1,6 +1,6 @@
 {
  "00_page_count": {
-  "attempts": 111,
+  "attempts": 112,
   "first_seen": null,
   "history": [
    {
@@ -206,10 +206,43 @@
     "outcome": "reverted",
     "reason": "ATTEMPT (17DEC relay, from a sub-agent's patch, verified by this run): SHAVE DOSE = THE LARGER OF THE TWO DEBTS. DocxWriter.java:2783 - wantTw = max(autoSlackBoundaryTw() - autoSlackTw, cellGrowTw - g",
     "total": 244
+   },
+   {
+    "at": "2026-12-17 09:38",
+    "outcome": "reverted",
+    "reason": ""
+   },
+   {
+    "at": "2026-12-17 09:14",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "87347fb1b"
+    },
+    "completed": 0,
+    "moved": 0,
+    "outcome": "reverted",
+    "total": 244,
+    "reason": "MERGE PAGE RULES - the arm FINDINGS/16DEC-THE-IMAGES-ONLY-SHEET-SPEC-agent.md specified and nobody had built. Built as written: page-level pass, one anchor per (lineRgb,lineWidth) group for the page's text-less stroke-only shapes, -Dp2w.mergeRules behind a property, geom()'s single <a:path> template. MEASURED: 041122 word/document.xml wp:anchor 2653 -> 1393 (1265 folded into 5 groups), every a:moveTo and a:close preserved; LibreOffice page count 9 -> 9 on 041122 and Fillable, 10 -> 10 on Prakashan, 0 of 49 changed documents moved a page in LO. GOOGLE, through Drive, HEAD vs arm on the same bytes: 041122 12 -> 12, Fillable 12 -> 12, 330 2 -> 2. Page 12 of 041122 still holds 15 images at identical rects (y 637..840) in both arms, and the xref dump shows 0 shared with page 11's 665 - so the surplus sheet is the page's LOWEST BAND overflowing, and folding the STROKE-ONLY shapes does not touch it: on the arm, p11 still carries 665 images and the merge fired on pages 1-5 (p1 647->169, p2 559->26, p4 232->16) where nothing was overflowing. REFUTED by the spec's own test 1 (a merged build still opening a 0-word last sheet) and test 5 (Prakashan carries 0 mergeable shapes, so the rule pays one family only). Patch kept at PATCHES/17DEC-merge-page-rules-REFUTED-ON-GOOGLE.patch. Next if this family is ever revisited: the payer is the FILLED shapes on source page 9, which the spec excluded by design, and one <a:path> cannot carry two fills."
+   },
+   {
+    "at": "2026-12-17 09:33",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "87347fb1b"
+    },
+    "completed": 2,
+    "moved": 0,
+    "outcome": "reverted",
+    "total": 244,
+    "reason": "ATTEMPT 105 FINISHED, AND IT IS NET ZERO. FINDINGS/17DEC-THE-AUTO-CONSTRUCT-SCOPED-TO-ONE-SHEET-CLEARS-TWO-REFUSALS-GATE-BLOCKS-LANDING.md left two defaults unlanded (p2w.lineRule=auto, p2w.autoScope=single) plus a named candidate: gate footPart()'s xmlBottomTw on the mode so the foot paragraph moves under auto too. Both applied, engine 238d6238e4dad3f1, corpus converted 244/244 through corpus-convert.py --force. GOOGLE, measured this run through Drive on the exported PDF: eq-matrix-05 2 -> 1 CLEARED, script-devanagari-heavy-08 2 -> 1 CLEARED, 330 2 -> 2, itr 2 -> 2, AND TWO DOCUMENTS THAT WERE CLEAN BECOME REFUSED: 300_prescription_rx 1 -> 2 and bank-statement-horizontal-rules-only 1 -> 2. Both are one-sheet sources, both were status ok in benchmarks/gverify, so HEAD renders them at the source's own 1 page. ISOLATED: the same two documents converted again with the footPart gate REMOVED and the auto defaults kept produce word/document.xml 0170703e78e7 and 467b69f59f2a - byte-identical to the gated build - so the two new refusals are the AUTO CONSTRUCT ITSELF and not the gate. 7 refused -> 5 of the original seven, +2 new = 7. No net movement, so attempt 105 must not land and its '2 of 7 cleared' was a half-measurement: it was measured on the seven refusals only and never on a document that was already clean. regress.py --check PASSES this change ('no document got worse', google-safe 'nothing has spread') because the google leg is stale - it is the 244-export re-measurement, not the gate, that would have caught it. Patch kept at PATCHES/17DEC-auto-scoped-plus-gated-footpart-NET-ZERO.patch. Engine reverted, corpus reconverted to cc26032089ec6e51, regress.py --check PASS."
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
-  "last_attempt": "2026-12-17T02:51Z",
+  "last_attempt": "2026-12-17T04:08Z",
   "last_engine": "63db4f796",
   "last_moved": 0,
   "last_moved_from": "google",

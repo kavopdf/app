@@ -1,0 +1,276 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 68a982bb7..6b51f4c0a 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -363,6 +363,34 @@ public final class DocxWriter {
+ 
+     public static int anchorClampedHits() { return anchorClamped; }
+ 
++    /**
++     * Whether a page's text-less stroke-only rules are drawn as ONE object per stroke.
++     *
++     * <p>{@code -Dp2w.mergeRules=1} turns it on. DEFAULT OFF, and off means the writer takes no
++     * branch it did not take before: {@link #planMergeRules} is not called, no shape is marked,
++     * and the emitted bytes are the bytes HEAD emits. That is the whole reason it is a property
++     * and not a commit - see FINDINGS/16DEC-THE-IMAGES-ONLY-SHEET-SPEC-agent.md 4.1.4.
++     *
++     * <p>WHY THE CONSTRUCT. The page's shape population is one {@code wp:anchor} per drawn path
++     * and nothing coalesces it ({@code shapeRun}, {@code anchorShape}, {@code flushShapes}), and
++     * Google exports every anchored shape as a raster image at the shape's own geometry
++     * ({@code verify_google.py:3413-3416}). On 041122-Account_Opening_Form that is 680 anchors on
++     * one source sheet and a surplus sheet reading {@code words 0 / chars 0 / 15 images}. Both
++     * renderers already honour a single {@code a:custGeom} carrying many sub-paths - that is what
++     * a stamp's frame is ({@code mergedFrame}, D-25) - so this is not a construct Google ignores.
++     */
++    private static final boolean MERGE_RULES =
++            "1".equals(System.getProperty("p2w.mergeRules", "0"));
++
++    /** How many shapes the merge pass offered, and how many it actually folded. Debug only. */
++    private static int mergeRuleCandidates, mergeRuleFolded, mergeRuleGroups;
++
++    public static int mergeRuleCandidateHits() { return mergeRuleCandidates; }
++
++    public static int mergeRuleFoldedHits() { return mergeRuleFolded; }
++
++    public static int mergeRuleGroupHits() { return mergeRuleGroups; }
++
+     /**
+      * How far a shape's fill may sit from the page it is painted on and still BE the page.
+      *
+@@ -1846,6 +1874,12 @@ public final class DocxWriter {
+         /** One flag per entry in {@link #ticks}: the tick has been written on its row. */
+         boolean[] tickUsed = new boolean[0];
+         int shapeSeq = 1;
++        /**
++         * The groups {@link #planMergeRules} decided on for the page being written, each a set of
++         * text-less stroke-only shapes that share one stroke. Emptied by {@link #mergePageRules}
++         * once it has drawn them, and cleared at the top of every page write.
++         */
++        java.util.List<java.util.List<Shape>> mergeGroups = new java.util.ArrayList<>();
+         int anchorCount;
+         int flowCount;
+         /** Baseline of the last flowing line, in PDF points from the page top. -1 = none yet. */
+@@ -3521,6 +3555,10 @@ public final class DocxWriter {
+         // so must not charge the flow. Decided from the page's own geometry before anything is
+         // written, so both of the budget guard's passes see the same answer (see pinShortParas).
+         pinShortParas(page);
++        // WHICH OF THIS PAGE'S RULES ARE DRAWN AS ONE OBJECT (only under -Dp2w.mergeRules=1).
++        // Planned before the block loop so that loop can skip a shape the merge will draw, and
++        // emitted after it by mergePageRules - the page is never left half-decided.
++        if (MERGE_RULES) planMergeRules(page, ctx);
+         // WHERE A PAGE-POSITIONED SHAPE IS WRITTEN.
+         //
+         // It used to get a paragraph of its own, and Google Docs bills every such paragraph the
+@@ -3552,6 +3590,8 @@ public final class DocxWriter {
+                     continue;
+                 }
+                 if (sh.consumed) continue;
++                // Folded into the page's merged rule object; mergePageRules draws it there.
++                if (sh.ruleMerged) continue;
+                 pendingShapeRuns.setLength(0);
+                 shapeRun(pendingShapeRuns, sh, ctx);
+                 if (shapeInsertPt >= 0) {
+@@ -3590,6 +3630,7 @@ public final class DocxWriter {
+             sb.append("<w:p><w:pPr>").append(SHAPE_PARA_PPR).append("</w:pPr>")
+                     .append(orphanShapeRuns).append("</w:p>");
+         }
++        if (MERGE_RULES) mergePageRules(sb, ctx);
+         flushShapes(sb, ctx);
+         cenEmit(ctx, page);
+     }
+@@ -4936,6 +4977,14 @@ public final class DocxWriter {
+         public Shape mergedShape;
+         /** Set once this pass has written {@link #mergedShape}, so it is written once. */
+         public boolean stampDrawn;
++        /**
++         * True when {@code -Dp2w.mergeRules=1} has folded this shape into the page's merged rule
++         * object, so it must not be drawn on its own.
++         *
++         * <p>Set and cleared once per page write by {@link #planMergeRules}, so the budget
++         * guard's second pass sees the same answer the first did.
++         */
++        public boolean ruleMerged;
+ 
+         public Shape(float xPt, float topPt, float wPt, float hPt) {
+             this.xPt = xPt;
+@@ -4967,6 +5016,7 @@ public final class DocxWriter {
+             q.consumed = consumed;
+             q.stampFrame = stampFrame;
+             q.stampDrawn = stampDrawn;
++            q.ruleMerged = ruleMerged;
+             q.mergedHost = mergedHost;
+             q.mergedShape = mergedShape;
+             if (map != null) map.put(this, q);
+@@ -5178,6 +5228,172 @@ public final class DocxWriter {
+         ctx.shapeCarrier.setLength(0);
+     }
+ 
++    /**
++     * The page's text-less stroke-only shapes, grouped by the stroke that draws them.
++     *
++     * <p>This is the selection half of {@code -Dp2w.mergeRules=1}; {@link #mergePageRules} is the
++     * emit half. It runs BEFORE the page's block loop so that loop can skip every shape the merge
++     * will draw, and it runs on {@code ctx.curShapes} - the page's own {@link Shape} objects, the
++     * same list {@link #groupStamps} marks - so the flag it sets is the flag the loop reads.
++     *
++     * <p>WHAT IT SELECTS, and nothing else: a shape the page only STROKED ({@code fillRgb < 0},
++     * {@code lineRgb >= 0}), that carries no text, that no earlier pass has already folded
++     * ({@code consumed}, {@code stampFrame}), and whose geometry is a box or a path. An
++     * {@code ellipse} is left alone - its sub-path is not its bounding box, so folding it into a
++     * rectangle would draw the wrong thing. A filled shape is left alone for the reason the spec
++     * gives: a fill cannot share an outline with a different fill.
++     *
++     * <p>Grouped on {@code (lineRgb, round(lineWidthPt * 4) / 4)} - the page's own colour and its
++     * own weight, to a quarter of a point. A group of ONE is not merged: one shape is already one
++     * object, and rewriting it would move bytes for no drawing.
++     */
++    private static void planMergeRules(PdfToWord.Page page, Ctx ctx) {
++        ctx.mergeGroups.clear();
++        if (ctx.curShapes == null) return;
++        java.util.Map<String, java.util.List<Shape>> by = new java.util.LinkedHashMap<>();
++        int candidates = 0;
++        for (Shape s : ctx.curShapes) {
++            s.ruleMerged = false;
++            if (s.consumed || s.stampFrame || s.mergedShape != null) continue;
++            if (s.fillRgb >= 0 || s.lineRgb < 0) continue;
++            if (s.kind == 1) continue;
++            if (s.kind == 2 && (s.freeform == null || s.freeform.isEmpty())) continue;
++            if (s.wPt <= 0f || s.hPt <= 0f) continue;
++            String key = Integer.toHexString(s.lineRgb) + "|" + Math.round(s.lineWidthPt * 4f);
++            java.util.List<Shape> g = by.get(key);
++            if (g == null) {
++                g = new java.util.ArrayList<>();
++                by.put(key, g);
++            }
++            g.add(s);
++            candidates++;
++        }
++        int folded = 0;
++        for (java.util.List<Shape> g : by.values()) {
++            if (g.size() < 2) continue;
++            for (Shape s : g) s.ruleMerged = true;
++            ctx.mergeGroups.add(g);
++            folded += g.size();
++        }
++        mergeRuleCandidates += candidates;
++        mergeRuleFolded += folded;
++        mergeRuleGroups += ctx.mergeGroups.size();
++        if (System.getProperty("p2w.debugMerge") != null) {
++            // One line per page write. The budget guard writes a page twice when it rewrites it,
++            // so a caller that wants the document's total keeps the LAST line for a page number.
++            System.err.println("MERGERULES page=" + page.number + " candidates=" + candidates
++                    + " folded=" + folded + " groups=" + ctx.mergeGroups.size());
++        }
++    }
++
++    /**
++     * Draws each group {@link #planMergeRules} found as ONE anchored object.
++     *
++     * <p>Called from {@link #pageBody} after the block loop and before {@link #flushShapes}, so it
++     * sees one page's buffer and can never cross a page boundary.
++     *
++     * <p>The extent is the union of the members' boxes, and the geometry is a single
++     * {@code a:custGeom} whose one {@code a:path} carries every member's sub-paths translated into
++     * that frame - the construct {@link #geom} writes for one shape, and the one
++     * {@link #mergedFrame} already writes for a stamp's two rules. The emitter is
++     * {@link #anchorShape}, so the element order and the page-relative anchoring are the ones the
++     * rest of the writer already uses and both renderers already honour.
++     */
++    private static void mergePageRules(StringBuilder pg, Ctx ctx) {
++        if (ctx.mergeGroups.isEmpty()) return;
++        for (java.util.List<Shape> g : ctx.mergeGroups) {
++            float minX = Float.MAX_VALUE, minY = Float.MAX_VALUE;
++            float maxX = -Float.MAX_VALUE, maxY = -Float.MAX_VALUE;
++            for (Shape s : g) {
++                minX = Math.min(minX, s.xPt);
++                minY = Math.min(minY, s.topPt);
++                maxX = Math.max(maxX, s.xPt + s.wPt);
++                maxY = Math.max(maxY, s.topPt + s.hPt);
++            }
++            float wPt = Math.max(0.1f, maxX - minX), hPt = Math.max(0.1f, maxY - minY);
++            Shape host = g.get(0);
++            long cx = Math.max(1, Math.round(wPt * EMU_PER_PT));
++            long cy = Math.max(1, Math.round(hPt * EMU_PER_PT));
++            long lw = Math.max(0, Math.round(host.lineWidthPt * EMU_PER_PT));
++            String lnXml = "<a:ln w=\"" + lw + "\"><a:solidFill><a:srgbClr val=\""
++                    + hex(host.lineRgb) + "\">" + alphaXml(host.lineAlpha)
++                    + "</a:srgbClr></a:solidFill></a:ln>";
++            // An empty text frame: the object draws its stroke and nothing else. The paragraph is
++            // the shape's own, and costs the same one line box a shape's own paragraph always has.
++            anchorShape(pg, ctx, minX, minY, 0f, 0f, wPt, hPt, 0f,
++                    geomMerged(g, minX, minY, cx, cy), lnXml, "<w:p/>", 0f, 0f);
++        }
++        ctx.mergeGroups.clear();
++    }
++
++    /**
++     * One {@code a:custGeom} holding every member's sub-paths, in the union frame's own EMU.
++     *
++     * <p>{@link #geom}'s element order and {@link #pt}'s conversion, applied to each member in
++     * turn against the GROUP's origin rather than its own: a member's points are already in the
++     * page's top-down frame ({@code PdfToWord.attachShapes} mirrors them there once), so moving
++     * them into the union frame is a subtraction. A member the page drew as a preset box
++     * contributes its four corners; a freeform contributes its own commands, close commands
++     * included, so a path that was several sub-paths is still several sub-paths.
++     */
++    private static String geomMerged(java.util.List<Shape> g, float ox, float oy,
++                                     long cx, long cy) {
++        StringBuilder x = new StringBuilder(64 + g.size() * 96);
++        x.append("<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/>")
++                .append("<a:rect l=\"0\" t=\"0\" r=\"0\" b=\"0\"/><a:pathLst>")
++                .append("<a:path w=\"").append(cx).append("\" h=\"").append(cy).append("\">");
++        for (Shape s : g) {
++            if (s.kind == 2) {
++                for (float[] c : s.freeform) {
++                    int type = (int) c[0];
++                    if (type == 3) {
++                        x.append("<a:close/>");
++                    } else if (type == 2) {
++                        x.append("<a:cubicBezTo>");
++                        for (int i = 1; i + 1 < c.length; i += 2) {
++                            mergedPt(x, ox, oy, cx, cy, c[i], c[i + 1]);
++                        }
++                        x.append("</a:cubicBezTo>");
++                    } else {
++                        x.append(type == 0 ? "<a:moveTo>" : "<a:lnTo>");
++                        mergedPt(x, ox, oy, cx, cy, c[1], c[2]);
++                        x.append(type == 0 ? "</a:moveTo>" : "</a:lnTo>");
++                    }
++                }
++                if (s.freeformClosed) x.append("<a:close/>");
++            } else {
++                // A preset box: the four corners the rectangle is, closed, so it is one sub-path
++                // of the shared path exactly as a freeform rectangle would be.
++                x.append("<a:moveTo>");
++                mergedPt(x, ox, oy, cx, cy, s.xPt, s.topPt);
++                x.append("</a:moveTo>");
++                x.append("<a:lnTo>");
++                mergedPt(x, ox, oy, cx, cy, s.xPt + s.wPt, s.topPt);
++                x.append("</a:lnTo>");
++                x.append("<a:lnTo>");
++                mergedPt(x, ox, oy, cx, cy, s.xPt + s.wPt, s.topPt + s.hPt);
++                x.append("</a:lnTo>");
++                x.append("<a:lnTo>");
++                mergedPt(x, ox, oy, cx, cy, s.xPt, s.topPt + s.hPt);
++                x.append("</a:lnTo>");
++                x.append("<a:close/>");
++            }
++        }
++        return x.append("</a:path></a:pathLst></a:custGeom>").toString();
++    }
++
++    /** One point of a merged path, in the union frame's EMU and clamped to its extent. */
++    private static void mergedPt(StringBuilder g, float ox, float oy, long cx, long cy,
++                                 float x, float y) {
++        long px = Math.round((x - ox) * EMU_PER_PT);
++        long py = Math.round((y - oy) * EMU_PER_PT);
++        if (px < 0) px = 0;
++        if (py < 0) py = 0;
++        if (px > cx) px = cx;
++        if (py > cy) py = cy;
++        g.append("<a:pt x=\"").append(px).append("\" y=\"").append(py).append("\"/>");
++    }
++
+     /**
+      * The shape as a bare run - no paragraph around it.
+      *
