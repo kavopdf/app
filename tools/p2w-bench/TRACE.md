@@ -6,7 +6,6 @@
 | 30 Nov 02:39 | baseline | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:43 | fixer | attempt | 18_displacement -> lead (0/? moved) |
 | 30 Nov 02:11 | baseline | claim | baseline claimed the slot |
-| 16 Dec 00:43 | fixer | attempt | page-count:price-list-right-aligned-amounts -> lead (0/? moved) |
 | 16 Dec 00:43 | fixer | attempt | page-count:script-devanagari-heavy-08 -> lead (0/? moved) |
 | 16 Dec 00:54 | fixer | claim | fixer claimed the slot |
 | 16 Dec 01:12 | fixer | attempt | page-count:300_prescription_rx -> lead (0/? moved) |
@@ -406,3 +405,4 @@
 | 17 Dec 11:24 | fixer | build-engine | started |
 | 17 Dec 11:24 | fixer | build-engine | engine built in 7s |
 | 17 Dec 11:26 | fixer | attempt | 00_page_count -> reverted |
+| 17 Dec 12:01 | fixer | claim | fixer claimed the slot |
