@@ -1,6 +1,6 @@
 # Relay, 17 Dec - slot 16:16 -> 17:26 IST is the window `RUN.json` holds, and it is not this relay's
 
-The window above is the record on origin; this relay held the slot from 18:50 to 19:55 and its claim
+The window above is the record on origin; this relay held the slot from 18:50 until 19:07, when its claim
 was superseded at 19:07 by the run that landed the fix below.
 
 **Stage A.** Refusals live from `gverify.py --report` on the engine in the tree: **Google 6 refused
