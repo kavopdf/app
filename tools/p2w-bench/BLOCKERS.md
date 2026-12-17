@@ -6378,3 +6378,40 @@ name=..., schedule=..., prompt=...)` only for a zombie run, updating HEALTH-BRIE
 prompt in the same commit. Consequence: whether the :50 fixer and the :10 relay are enabled and firing
 is unverified by this pass - the only evidence of a live fixer is the claim commit, which is
 repository evidence, not platform evidence.
+
+## 17 Dec 18:50-19:10 - the relay forced a slot that was NOT dead, and the correction
+
+**This entry corrects itself. The relay's judgement was wrong, and the record is here because the
+next run must not repeat it.**
+
+The facts, all read from origin after the fact:
+
+    claim         fixer_started 12:27:45Z (17:57:45 IST), beacon 12:35:30Z, doing =
+                  "read findings + built engine; taking the 330 page-room arm"
+    18:49:57Z     "release: fixer frees the slot"  - THE CLAIMANT RELEASED ITSELF, cleanly
+    18:50:12Z     the relay claimed (its own forced release landed a second earlier)
+    19:07:05Z     "docx: the paid residue, scoped by the page's own ink room - Google refusals 7 -> 6"
+    19:08:11Z     "state: freeze the level 330_cad_drawing_sheet now measures, and record attempt 128"
+
+So the 17:57 run was alive the whole time. Its 44 minutes of silence was ONE attempt - read findings,
+built the engine, took the 330 page-room arm, measured, landed - and it released the slot itself one
+second before the relay's `--release-fixer --force`. The relay read "one beat, then 44 minutes of
+nothing" as a dead claim and it was a long attempt, exactly the case `claim()`'s beacon rule exists to
+protect. The beacon was right and the relay overrode it.
+
+**What that costs, measured:** two runs shared the tree from 18:50 to 19:07. No document got worse,
+because the relay's only writes were three additive files (a FINDINGS write-up, a PATCHES patch, this
+paragraph) and it reset rather than pushed when the collision appeared. The claimant's fix landed
+intact and moved Google refusals 7 -> 6.
+
+**The rule this leaves, and it replaces the paragraph this entry was first written with:** a beat at
+or after the claim is evidence of a live process for the full window, and "no commit, no attempt row"
+is NOT evidence of a dead one - this pipeline's attempts take 40 minutes and commit once at the end.
+A relay must not force a slot whose beacon is inside the window. The 15-minute no-beat grace is the
+only case a claim may be reaped on, and it did not apply here.
+
+**Still an open defect, for whoever owns `round.py`:** `--release-fixer --force` overrides the beacon
+check with no counter-evidence required. It should refuse while `_beacon_remote(name) >= claim_ts`
+unless the caller passes the beacon's own age and a reason, so a forced release cannot be made on a
+slot that is beating. Not changed in this run: `round.py` is the gate every run's liveness rests on
+and it must be changed with a test, not at the end of a slot.

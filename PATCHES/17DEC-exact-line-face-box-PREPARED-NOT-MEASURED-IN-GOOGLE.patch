@@ -1,0 +1,131 @@
+diff --git a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+index 68a982b..7f0c148 100644
+--- a/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
++++ b/app/src/main/java/com/kavopdf/app/engine/DocxWriter.java
+@@ -190,6 +190,81 @@ public final class DocxWriter {
+      * would otherwise be refused for its page count - it is never written into the XML.
+      */
+     private static final float GOOGLE_LINE_EM = 1.18f;
++    /**
++     * THE RUN'S OWN GLYPH LINE BOX, PER FACE, as a multiple of the font size.
++     *
++     * <p>{@link #GOOGLE_LINE_EM} is one measurement of one face - a 13 pt Latin run laid 15.3 pt,
++     * 1.18 em - and the page-fill model has charged every line at that flat constant ever since.
++     * But a line box is a property of the FACE, not of the reader: a reader cannot lay a line
++     * shorter than the box the face declares, and a Devanagari, Tamil, Bengali or Arabic face
++     * declares an ascender/descender/lineGap that no 1.18 em box holds. The LibreOffice arm has
++     * carried a face table ({@link #loFaceEm}) since the day it was written; the Google arm never
++     * had one. That asymmetry is the whole of the defect this table closes: the model charged a
++     * Devanagari line 1.18 em when the face it names lays 1.555 em.
++     *
++     * <p>Each figure is the face's OWN declared line box,
++     * {@code (hhea.ascender - hhea.descender + hhea.lineGap) / head.unitsPerEm}, read on this pod
++     * from the font file the name resolves to (NotoSerifDevanagari-Regular.ttf 1.5550,
++     * NotoNaskhArabic-Bold.ttf 1.7030, NotoSansArabic-Regular.ttf 2.1120, ...). It is not a fit to
++     * a render and it is not tuned per document: it is the number in the font.
++     *
++     * <p>ONLY FACES TALLER THAN {@link #GOOGLE_LINE_EM} ARE LISTED, because the model charges
++     * {@code max(GOOGLE_LINE_EM, faceEm)}. Every face at or under 1.18 em - which is every Latin
++     * face the corpus sets (LiberationSans 1.1499, LiberationSerif 1.1499, DejaVuSans 1.1641) -
++     * is charged exactly what it was charged before, so no page carrying one can move. A face the
++     * table does not carry falls back to {@link #GOOGLE_LINE_EM}: an unmeasured face is the
++     * status quo, never a guess.
++     */
++    private static float googleFaceEm(String face) {
++        if (face == null || face.isEmpty()) return GOOGLE_LINE_EM;
++        if ("0".equals(System.getProperty("p2w.googleface"))) return GOOGLE_LINE_EM;
++        switch (face) {
++            case "NotoSerifDevanagari": return 1.5550f;
++            case "NotoSansDevanagari":  return 1.3040f;
++            case "NotoSerifTamil":      return 1.5610f;
++            case "NotoSansTamil":       return 1.2400f;
++            case "NotoSerifBengali":    return 1.5940f;
++            case "NotoSansBengali":     return 1.3250f;
++            case "NotoSerifKannada":    return 1.6200f;
++            case "NotoSansKannada":     return 1.3490f;
++            case "NotoSerifGujarati":   return 1.4470f;
++            case "NotoSansGujarati":    return 1.3040f;
++            case "NotoSerifGurmukhi":   return 1.4340f;
++            case "NotoSansGurmukhi":    return 1.3040f;
++            case "NotoSerifTelugu":     return 1.3520f;
++            case "NotoSansTelugu":      return 1.3520f;
++            case "NotoSerifMalayalam":  return 1.2470f;
++            case "NotoSansMalayalam":   return 1.2470f;
++            case "NotoSansOriya":       return 1.3620f;
++            case "NotoNaskhArabic":     return 1.7030f;
++            case "NotoSansArabic":      return 2.1120f;
++            case "NotoNastaliqUrdu":    return 2.5000f;
++            case "NotoSans":            return 1.3620f;
++            case "NotoSerif":           return 1.3620f;
++            default:                    return GOOGLE_LINE_EM;
++        }
++    }
++
++    /**
++     * The face a box is set in, as the name the document writes into {@code w:rFonts}.
++     *
++     * <p>Read through {@link #faceName} for the same reason the LibreOffice arm reads
++     * {@code w:ascii} off the written XML: the PDF's own name carries a subset tag and a style
++     * suffix, and the face that lays the line is the one the reader resolves, not the one the PDF
++     * printed.
++     */
++    private static String boxFace(PdfToWord.Box b) {
++        String best = "";
++        float bestSz = -1f;
++        for (PdfToWord.Run r : b.runs) {
++            if (r.font == null || r.font.isEmpty()) continue;
++            if (r.sizePt > bestSz) {
++                bestSz = r.sizePt;
++                best = faceName(r.font);
++            }
++        }
++        return best;
++    }
+     /**
+      * The line box a flow line is written with, as a multiple of its font size: a HAIRLINE.
+      *
+@@ -6007,7 +6082,7 @@ public final class DocxWriter {
+             tabs.append("<w:tab w:val=\"left\" w:pos=\"").append(posTw).append("\"/>");
+         }
+ 
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size);
++        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(size, boxFace(first));
+         sb.append("<w:p><w:pPr>")
+                 // w:tabs comes first, before w:snapToGrid. CT_PPr defines a sequence and tabs
+                 // precedes snapToGrid in it; written last - which it was - every one of these
+@@ -6316,7 +6391,25 @@ public final class DocxWriter {
+      * "36 pt of room" overruns by 434 pt on forty lines.
+      */
+     private static int googleLineExcessTw(float size) {
+-        float real = Math.max(4f, size * GOOGLE_LINE_EM);
++        return googleLineExcessTw(size, "");
++    }
++
++    /**
++     * Twips Google will lay on one flow line BEYOND the height this writer charged for it, for a
++     * line set in {@code face}.
++     *
++     * <p>The writer charges {@code before + hairline}; the reader lays {@code before + the run's
++     * own glyph line box}. The model therefore charges
++     * {@code max(declared w:line, glyph box)} - the declared hairline is what it already charged,
++     * and this term is the difference up to the box. The box is
++     * {@code max(GOOGLE_LINE_EM, googleFaceEm(face))} em, so a face at or under the measured Latin
++     * 1.18 em charges exactly what it charged before, and only a face that lays taller than 1.18 em
++     * moves. This is a rule about the construct - an exact line box smaller than the run it holds -
++     * and about the face the run names; it is keyed to nothing else.
++     */
++    private static int googleLineExcessTw(float size, String face) {
++        float em = Math.max(GOOGLE_LINE_EM, googleFaceEm(face));
++        float real = Math.max(4f, size * em);
+         return (int) Math.max(0L, Math.round((real - hairlinePt(size)) * TWIPS_PER_PT));
+     }
+ 
+@@ -6971,7 +7064,7 @@ public final class DocxWriter {
+             sb.append("<w:tabs><w:tab w:val=\"left\" w:pos=\"")
+                     .append(pIndentTw + tickStopTw).append("\"/></w:tabs>");
+         }
+-        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size);
++        if (!ctx.autoPage) ctx.googleExtraTw += googleLineExcessTw(b.size, boxFace(b));
+         sb.append("<w:snapToGrid w:val=\"0\"/>")
+                 .append(spacing(beforeTw, lineTw, b.size, autoFlowLines() || ctx.autoPage, ctx.newPage))
+                 .append("<w:ind w:left=\"").append(pIndentTw)
