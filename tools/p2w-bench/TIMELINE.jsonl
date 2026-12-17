@@ -27271,3 +27271,7 @@
 {"t": 1797532667.732628, "ist": "00:07:47", "ev": "beat", "d": "corpus-slice: 1 of 1 converted"}
 {"t": 1797532675.7994652, "ist": "00:07:55", "ev": "beat", "d": "corpus-slice: 50 of 55 converted"}
 {"t": 1797532685.711541, "ist": "00:08:05", "ev": "beat", "d": "corpus-slice: 55 of 55 converted"}
+{"t": 1797532701.10296, "ist": "00:08:21", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797532705.0299845, "ist": "00:08:25", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797532708.6541514, "ist": "00:08:28", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797532734.535977, "ist": "00:08:54", "ev": "beat", "d": "corpus built (244/244 on tree engine); STAGE A: google 5 refused, LO 0; reading page-count arms"}
