@@ -27253,3 +27253,4 @@
 {"t": 1797532158.4403183, "ist": "23:59:18", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797532165.5207057, "ist": "23:59:25", "ev": "claim", "d": "fixer claimed the slot"}
 {"t": 1797532219.7823186, "ist": "00:00:19", "ev": "beat", "d": "corpus-slice: 10 of 228 converted"}
+{"t": 1797532238.7437317, "ist": "00:00:38", "ev": "beat", "d": "corpus-slice: 20 of 228 converted"}
