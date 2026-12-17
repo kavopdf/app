@@ -27262,3 +27262,5 @@
 {"t": 1797532288.347662, "ist": "00:01:28", "ev": "beat", "d": "corpus-slice: 60 of 228 converted"}
 {"t": 1797532298.4077914, "ist": "00:01:38", "ev": "beat", "d": "corpus-slice: 70 of 228 converted"}
 {"t": 1797532308.8629549, "ist": "00:01:48", "ev": "beat", "d": "corpus-slice: 80 of 228 converted"}
+{"t": 1797532333.0507016, "ist": "00:02:13", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797532635.737175, "ist": "00:07:15", "ev": "beat", "d": "corpus-slice: 10 of 55 converted"}
