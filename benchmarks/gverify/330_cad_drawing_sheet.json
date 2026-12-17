@@ -1,20 +1,263 @@
 {
  "name": "330_cad_drawing_sheet",
- "status": "page_count_refused",
- "pages": 2,
- "want": 1,
- "at": "2026-12-17T11:05:28",
- "extra_pages": [
-  {
-   "page": 2,
-   "words": 0,
-   "chars": 0,
-   "drawings": 1,
-   "images": 1
-  }
+ "status": "ok",
+ "rc": 1,
+ "at": "2026-12-17T13:34:53",
+ "passed": 42,
+ "total": 47,
+ "failed": [
+  "04_chars_missing",
+  "18_displacement",
+  "45_char_accuracy",
+  "47_margins",
+  "59_shape_anchor"
  ],
- "export": "330_cad_drawing_sheet.refused.pdf",
- "docxml": "b16da2fd4d5478be9691858d2aa836cac93c21d1a332af2c24f0d200eb779d06",
- "engine": "cc26032089ec6e51",
- "checks": "410325-1797503338"
+ "displacement": {
+  "med_dy": -26.4,
+  "worst_dy": 79.7,
+  "med_dx": 0.8,
+  "bad_pages": [
+   0
+  ],
+  "runs_matched": 38,
+  "pages": [
+   {
+    "page": 1,
+    "runs": 38,
+    "n_out": 37,
+    "budget": 2,
+    "every_run_out": false,
+    "worst_pt": 79.67,
+    "worst_over_tolerance": 41.39
+   }
+  ],
+  "n_out": 37,
+  "out_runs": [
+   {
+    "abs_pt": 79.67,
+    "dy": -79.67,
+    "size": 5.5,
+    "text": "SB"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "Rev"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "Date"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "Description"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "By"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "A"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "02-01-24"
+   },
+   {
+    "abs_pt": 67.67,
+    "dy": -67.67,
+    "size": 5.5,
+    "text": "Issued for review"
+   },
+   {
+    "abs_pt": 67.17,
+    "dy": -67.17,
+    "size": 5.5,
+    "text": "B"
+   },
+   {
+    "abs_pt": 67.17,
+    "dy": -67.17,
+    "size": 5.5,
+    "text": "14-02-24"
+   },
+   {
+    "abs_pt": 67.17,
+    "dy": -67.17,
+    "size": 5.5,
+    "text": "Column grid revised"
+   },
+   {
+    "abs_pt": 66.17,
+    "dy": -66.17,
+    "size": 5.5,
+    "text": "C"
+   },
+   {
+    "abs_pt": 66.17,
+    "dy": -66.17,
+    "size": 5.5,
+    "text": "18-03-24"
+   },
+   {
+    "abs_pt": 66.17,
+    "dy": -66.17,
+    "size": 5.5,
+    "text": "Racking layout updated"
+   },
+   {
+    "abs_pt": 66.17,
+    "dy": -66.17,
+    "size": 5.5,
+    "text": "RI"
+   },
+   {
+    "abs_pt": 55.17,
+    "dy": -55.17,
+    "size": 5.5,
+    "text": "SB"
+   },
+   {
+    "abs_pt": 30.78,
+    "dy": -30.78,
+    "size": 6.0,
+    "text": "30000"
+   },
+   {
+    "abs_pt": 26.68,
+    "dy": -26.68,
+    "size": 5.5,
+    "text": "PROJECT"
+   },
+   {
+    "abs_pt": 26.57,
+    "dy": -26.57,
+    "size": 6.5,
+    "text": "CHAKAN WAREHOUSE - PHASE II"
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "DRAWING TITLE"
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "DRAWING NO."
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "REVISION"
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "SCALE"
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "DATE"
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "DRAWN BY"
+   },
+   {
+    "abs_pt": 26.18,
+    "dy": -26.18,
+    "size": 5.5,
+    "text": "CHECKED BY"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "GROUND FLOOR PLAN"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "WH/PUN/2024/011"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "C"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "1:200"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "18-03-2024"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "S. BOSE"
+   },
+   {
+    "abs_pt": 26.07,
+    "dy": -26.07,
+    "size": 6.5,
+    "text": "R. IYER"
+   },
+   {
+    "abs_pt": 12.41,
+    "dy": 12.41,
+    "size": 7.0,
+    "text": "N"
+   },
+   {
+    "abs_pt": 10.63,
+    "dy": 10.63,
+    "size": 6.0,
+    "text": "19000"
+   },
+   {
+    "abs_pt": 10.63,
+    "dy": 10.63,
+    "size": 6.0,
+    "text": "19000"
+   },
+   {
+    "abs_pt": 5.51,
+    "dy": 5.51,
+    "size": 6.5,
+    "text": "Meridian Consulting Pvt Ltd | Structural"
+   }
+  ]
+ },
+ "docxml": "3da36adf3cb0d642e14fff08ab014fd2ada8d7e744cfd09240ecc59eed0728da",
+ "engine": "f1677753fed3c331",
+ "checks": "410325-1797510313"
 }

@@ -234,6 +234,14 @@
     "outcome": "reverted",
     "reason": "ATTEMPT 127 (17DEC relay): ABANDON A REWRITE THAT LANDS OVER THE SHEET. The existing abandon rule tests the SIGN of the rewrite's own sum and only inside pinnedOnlyRewrite; this one tests it against t",
     "total": 7
+   },
+   {
+    "at": "17 Dec 19:06",
+    "moved": null,
+    "outcome": "lead",
+    "pending_moved": 1,
+    "reason": "measured on a dirty tree - not credited; commit and re-record",
+    "total": 244
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",

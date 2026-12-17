@@ -1555,6 +1555,25 @@ public final class DocxWriter {
     private static final int GOOGLE_UNDERCOUNT_TW = 1531;
 
     /**
+     * The room a page's own ink leaves on its sheet, in twips, below which the page is treated as
+     * one Google can spill - the discriminator the paid-residue arm below is scoped by.
+     *
+     * <p>THE PAIR IT SEPARATES. 330_cad_drawing_sheet (Google renders 2, source 1) and
+     * 406_passport_mrz_page (Google renders 1, correct) are indistinguishable to every height the
+     * writer computes: both sums sit inside their own sheet, both owe about 1.7 k of uncharged cell
+     * growth, and adding that growth puts both over. Measured 17 Dec off the emitted bytes, the one
+     * quantity that separates them is the white below the page's lowest ink - {@code pageBudgetTw -
+     * round(pageInkBottomPt * 20)} - which reads 254 twips on 330 (a CAD sheet drawn edge to edge)
+     * and 2614 on 406 (130.7 pt below the MRZ).
+     *
+     * <p>WHY THIS CONSTANT AND NOT {@link #GOOGLE_UNDERCOUNT_TW}. The two happen to agree at 1531
+     * today and they measure different things - a judged height and a drawn one - so they are kept
+     * apart on purpose: a probe that moves one must not move the other (the same rule stated for the
+     * spacer hairline at the emitTable guard).
+     */
+    private static final int PAGE_ROOM_MIN_TW = 1531;
+
+    /**
      * The boundary the {@code autoSlack} shave walks a rewritten page's slack down to, as a probe.
      *
      * <p>{@code -Dp2w.autoSlackTw=N} overrides {@link #GOOGLE_UNDERCOUNT_TW}. Absent, this returns
@@ -2487,6 +2506,9 @@ public final class DocxWriter {
             // block, read by the autoSlack scope below it. See "the one case the scope above
             // misses" at the autoSlack arm.
             boolean autoUnpaidCellGrowth = false;
+            // The twips of table growth the rewrite left unpaid (cellGrowTw - gaveTw), carried out
+            // of the rewrite block so the paid-residue arm below can name the page's residue.
+            int autoOwedCellTw = 0;
             int autoRewriteTw = 0;
             // What this page's own sum is still short of Google's, in twips - charged below to
             // the guard and to nothing else. 0 on every page that is not rewritten.
@@ -2648,6 +2670,7 @@ public final class DocxWriter {
                 // because Google overruns it, and the growth is still unpaid. A page that fits is
                 // not touched by a byte.
                 int owedTw = Math.max(0, cellGrowTw - gaveTw);
+                autoOwedCellTw = owedTw;
                 if (owedTw > 0) {
                     int overTw = autoTw + owedTw - pageBudgetTw;
                     // AND THE PAGE'S OWN FOOT MUST HAVE PAID SOMETHING. A page whose last gap
@@ -2807,6 +2830,57 @@ public final class DocxWriter {
                             System.err.println("AUTOSLACK slack=" + autoSlackTw + " want=" + wantTw
                                     + " gave=" + gaveTw);
                         }
+                    }
+                }
+            }
+
+            // THE RESIDUE THE PAGE'S OWN ARITHMETIC NAMES IS PAID - BUT ONLY ON A PAGE WHOSE INK
+            // LEAVES NO ROOM ON ITS SHEET.
+            //
+            // Measured 17 Dec through Drive, on 330_cad_drawing_sheet (1 source page, Google renders
+            // 2): the rewrite fires, FOOTERGAP pays 0 of its 1 640 twips of cell growth, AUTOSLACK
+            // walks its 158 twips of slack down to the boundary and the page lands at 9 978 of an
+            // 11 904 budget - 1 926 twips of slack by the writer's own model, and Google answers with
+            // a second sheet carrying one line (last-page ink 31.0 pt). A payment sweep on the
+            // emitted bytes, one Drive round trip each, off the page's 1 981-twip top gap, returns
+            // 2 pages -> 1 at 300, 600, 900 and 1 200 twips: the page is over by about 300 and the
+            // model says it is 1 926 under. The missing term is the uncharged cell growth it still
+            // owes, and adding it back brackets the measured dose: 9 978 + 766 + 1 640 = 12 384
+            // against 11 904 is 480 over.
+            //
+            // THE SCOPE IS THE ONE QUANTITY THAT SEPARATES THIS PAGE FROM A PAGE THAT FITS. The
+            // same residue on 406_passport_mrz_page (owed 1 743, over 790) buys nothing in Google -
+            // it renders 1 page before and 1 after - and costs it 13 points of LibreOffice position
+            // (share@5 8.30 -> 21.35) by moving the MRZ off the y the page drew it at. No height the
+            // writer computes separates the two; the room their own ink leaves does: 254 twips on
+            // 330 against 2 614 on 406, with PAGE_ROOM_MIN_TW (1 531) inside that window.
+            //
+            // Blast radius at HEAD, measured over the whole corpus: the residue condition with the
+            // unpaid-growth term reaches exactly those two documents, and the room test removes 406.
+            int owedResidueTw = writtenTw + googleExtraTwSeen + autoOwedCellTw - pageBudgetTw;
+            int pageRoomTw = pageBudgetTw - Math.round(ctx.pageInkBottomPt * (float) TWIPS_PER_PT);
+            // THE SCOPE IS `autoUnpaidCellGrowth`, WHICH IS THE ONLY ARITHMETIC THAT SEPARATES THE
+            // PAGE GOOGLE SPILLS FROM THE PAGES IT FITS.
+            //
+            // The residue alone (`autoOwedCellTw > 0`) fires on four documents, and three of them are
+            // pages Google already renders at their source count: measured 17 Dec, arm vs control on
+            // the same build, 374_org_chart LO share@5 5.49 -> 15.17, marksheet-university-consolidated
+            // max displacement 10.08 -> 79.2 pt, table-across-page-break-repeated-header unchanged on
+            // the score but moved. The flag this file already computes for the autoSlack scope above -
+            // growth above the FOOTER_SHAVE_MIN_TW floor whose foot gap paid NOTHING - is true on 330
+            // (cellGrow 1 640, gave 0) and false on all three (374 grows 422, under the floor;
+            // marksheet's foot paid 2 051 of 3 360; table-across's paid 3 171 of 3 171). So the arm
+            // reaches exactly the page whose growth is real, above the floor, and unpaid.
+            if (autoRewrote && autoUnpaidCellGrowth && owedResidueTw > 0
+                    && owedResidueTw <= GOOGLE_UNDERCOUNT_TW && pageRoomTw < PAGE_ROOM_MIN_TW
+                    && !"0".equals(System.getProperty("p2w.owedPay", "1"))) {
+                int paidTw = shaveGapThatCanPay(pg, owedResidueTw);
+                if (paidTw > 0) {
+                    writtenTw = spacingTw(pg);
+                    ctx.flowTw -= paidTw;
+                    if (System.getProperty("p2w.debugFlow") != null) {
+                        System.err.println("OWEDRESIDUE owed=" + autoOwedCellTw + " over="
+                                + owedResidueTw + " room=" + pageRoomTw + " paid=" + paidTw);
                     }
                 }
             }
