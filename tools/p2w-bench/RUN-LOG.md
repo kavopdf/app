@@ -1,4 +1,3 @@
-| 14 Dec 18:08 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 14 Dec 18:59 | fixer | slot claimed - fixer running |
 | 14 Dec 19:16 | fixer | attempt page-count:bus-timetable-station-left-times-right -> reverted (0/? moved) |
 | 14 Dec 19:16 | fixer | attempt page-count:price-list-2col-dense-right-aligned -> reverted (0/? moved) |
@@ -199,3 +198,4 @@
 | 18 Dec 02:53 | fixer | slot claimed - fixer running |
 | 18 Dec 03:44 | fixer | attempt 00_page_count -> kept (1/244 moved) |
 | 18 Dec 03:51 | fixer | slot FORCED released - no reason given |
+| 18 Dec 04:07 | baseline | slot claimed - baseline running |
