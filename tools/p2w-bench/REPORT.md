@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 21:02 → running IST · 1h 07m**
+**17 Dec 2026 · slot 21:02 → 22:19 IST · 1h 16m**
 
 > **1 document(s)** improved this run, but the run did not commit benchmarks/RANKING.csv, so the report cannot name them.
 
@@ -26,8 +26,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 2 engines over the 41 row(s) that are not this tree's document: f1677753fed3c331=40, 562b4558250de5d3=1 vs those rows are a sum across builds; 203 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (245 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **1** — 1 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 3 engines over the 41 row(s) that are not this tree's document: f1677753fed3c331=39, 29cdfea6e66c6cbd=1, 562b4558250de5d3=1 vs those rows are a sum across builds; 203 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (49 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (245 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **1** — 3 attempt(s), 1 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.72%** — mean 6.71 → 13.95 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -44,6 +44,8 @@
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
 | 21:05 | **kept** | 1/244 | LANDED. MEASURED BOTH LEGS. script-devanagari-heavy-08 was 2 sheets in Google with the trailing sentence alone on sheet 2 (last-page ink 83.61 pt of 842) and no arm could fire: BODYGAP computed the correct dose (slack 1328, want 203) and shaveLastBodyGap returned 0 because its subject, index size-2  |
+| 21:40 | **reverted** | 0/244 | MEASURED AND REFUTED AS A LANDABLE ARM. Uncapped, the trailing-gap payment changes 4 of 244 documents. It clears script-devanagari-heavy-08 (203 tw) and it BREAKS checkbox-blank-05, which passed all 42 LibreOffice checks and fails 18_displacement and 26_text_overlap under the arm (561 tw). gst-invoi |
+| 22:05 | **reverted** | 0/244 | MEASURED: it does what an adversarial read said the landed arm fails to do, and it buys nothing. Blast radius 2 of 244 (was 1): script-devanagari-heavy-08 unchanged, plus salary-slip-factory-wages, which ends INSIDE its table and is now reachable where shaveLastGap had no subject - exactly the class |
 
 ## Why nothing moved, in this run's own words
 
@@ -104,6 +106,62 @@
 
 ### The run before this one said
 
+> # Why this run's number moved, and what it did not move
+>
+> This run was STAGE A and it took a `[page-count]` row, as the order requires. It cleared one.
+>
+> **Google refused 6 of 244 -> 5 of 244. LibreOffice refused 0 -> 0.**
+>
+> ## The document that moved
+>
+> `script-devanagari-heavy-08`: Google rendered 2 sheets for a 1-sheet source. It is now 1 sheet and
+> the document is SCORED for the first time - 40 of 47 checks on Google, where before it carried no
+> score at all because a page-count mismatch is never compared line by line.
+>
+> The defect was not the layout. It was one line of the engine addressing its subject by position
+> instead of by meaning: `shaveLastBodyGap` takes `w:before` at index `size - 2`, and on a page that
+> ends with a paragraph after a table that attribute is a CELL gap, which the function then refuses on
+> `tableDepthAt > 0` - while the page's own trailing gap sits at `size - 1` and could pay the whole
+> dose. The dose the BODYGAP block had already computed (203 twips) was correct the entire time.
+>
+> ## What did not move, and why
+>
+> `eq-matrix-05`, `itr-computation-with-slab-table`, `041122-Account_Opening_Form`,
+> `Account_Opening_Form_Fillable_filled` and `Prakashan_Print_Fidelity_Handbook` are still refused.
+>
+> All five share one cause and it is not a shave rule: **the engine's height model believes these pages
+> are shorter than Google lays them, by more than any gap on the page can pay.**
+>
+> eq-matrix-05         model says 3829 tw (191 pt) of SLACK; Google answers with 2 sheets.
+> A 1200-twip dose (60 pt) was measured through Drive on 17 Dec and Google
+> still rendered 2. The equation's CM faces were never measured for their
+> line box, so the model error is unexplained rather than bounded.
+> itr-computation      the page IS over (17081 written against a 16836 budget) but by 1111 twips
+> with the Google excess, and shaveEvenly's own cap on this page is 920.
+> cap < over by 191. The arm that fits cannot pay.
+> 041122 / Fillable    9-sheet sources, 12 out, model 3835 pt short, s8 never rewritten and
+> / Prakashan          holding 4499 tw of modelled room. Every arm measured dead over 129 attempts.
+>
+> I did not take any of those, because a second attempt on a page whose model is 191 pt wrong would
+> have been a shave rule aimed at a number that is not the defect. That is the finding, and it is
+> written up as such rather than claimed as a fix.
+>
+> ## The cost I accepted, in numbers
+>
+> The trailing sentence of `script-devanagari-heavy-08` moves up 10.15 pt. Three of its runs land
+> 9.4 pt from where the source drew them, 2.98 pt over the 18_displacement tolerance, so that check
+> goes pass -> fail on the LibreOffice leg (45/47 -> 44/47).
+>
+> **It is not avoidable.** The page is 5.8 pt over its 842 pt sheet, so the minimum shave that fits is
+> 6.65 pt; the displacement tolerance is 6.42 pt. No dose clears this Google refusal inside that
+> tolerance. The choice was two sheets in Google - a refusal, the page the user opens being the wrong
+> length - or one sheet with three runs 3 pt over a displacement tolerance. Google is primary, so it
+> is one sheet, and the cost is recorded rather than hidden.
+>
+> The published score does not move: `share@5` stays 1.69, because only three runs of one small
+> paragraph shifted.
+>
+>
 > The single sharpest case in the corpus is `eq-matrix-05`: the engine's own ledger puts the page 75
 > twips (3.75 pt) over its sheet, and every arm the engine already owns is blind to it - CELLGAP pays 0
 > of its 3 904 twips of table growth, AUTOPAGE rewrites and is then ABANDONED because the rewrite paid
@@ -135,8 +193,10 @@
 >
 >
 > Accounts share 5% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+Accounts share 66% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
 ## The txt
 
@@ -151,18 +211,21 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
+| Agent | Sent to find | Deployed | Landed | Took |
+|:--|:--|--:|--:|--:|
+| `4SW6A0M1AQ9MBRN3YF2F3CYCH3` |  | - | - | not recorded |
+| `4CTNC318968HC8QW4V8Q3G1GQW` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 21:02 → running · 1h 07m |
+| Slot window | 21:02 → 22:19 · 1h 16m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 144 |
-| Longest silence | **6.7 min** — from 21:17:10, after `arm capped to 400tw: blast radius 1 of 244 (deva); measuring the docx ` |
-| Silences over 2 min | 7 |
-| Time with no tool call | **29 min of 64 = 46%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 174 |
+| Longest silence | **9.5 min** — from 22:09:21, after `heartbeat from a run that does not hold unclaimed: corpus-slice: 16 of` |
+| Silences over 2 min | 8 |
+| Time with no tool call | **38 min of 76 = 51%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -170,11 +233,11 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **5 min** | `##` |
-| measure or build - a conversion, screen or compile writes no beacon | **56 min** | `###################` |
-| other - not attributed to a tool | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##` |
+| measure or build - a conversion, screen or compile writes no beacon | **1h 05m** | `###################` |
+| other - not attributed to a tool | **3 min** | `#` |
 
-The unattributed row is 11 distinct beat(s) that matched no phase. They said:
+The unattributed row is 12 distinct beat(s) that matched no phase. They said:
 
 - `fixer: dead claim cleared by a new claim - ran 41 min, found dead, no beat`
 - `Stage A: read prior page-count attempts, armmap and refutations; locating the engine arms`
