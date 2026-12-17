@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "23:31",
+        "claim": 1797529978.8332427,
+        "result": "Extra pages are reflow not content: 041122 p10-p12 and Prakashan p11-p12, itr p2 carries two table rows. No arm can pay itr: largest top-level gap 292 tw, shaveGapThatCanPay refuses a partial payment.",
+        "role": "Explore",
+        "title": "Refusal analysis: census and arm reach of the 5 live Google page-count refusals"
+      },
+      {
+        "at": "23:31",
+        "claim": 1797529978.8332427,
+        "result": "pinnedOnlyRewrite at DocxWriter.java:2592 is writtenTw + googleExtraTwSeen <= pageBudgetTw; false on 041122 page 1 (16742+5925 > 16836), so writtenTw = autoTw installs 28894 tw and every downstream dose goes negative. Four nearby scopes already refuted with blast radii recorded.",
+        "role": "Explore",
+        "title": "AUTOPAGE guard audit: which condition blocks the engine's own Google-height model"
+      }
+    ],
     "agents_for_claim": 1797529978.8332427
   },
   "fixer_engine_at_claim": "bdb3ed145",
