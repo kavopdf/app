@@ -27458,3 +27458,4 @@
 {"t": 1797542990.1891088, "ist": "02:59:50", "ev": "beat", "d": "corpus-slice: 63 of 63 converted"}
 {"t": 1797543244.6481988, "ist": "03:04:04", "ev": "beat", "d": "corpus built 244/244; diagnosing the itr reserve arm"}
 {"t": 1797543247.4348636, "ist": "03:04:07", "ev": "beat", "d": "corpus built; testing the narrowed itr reserve"}
+{"t": 1797543483.0129747, "ist": "03:08:03", "ev": "beat", "d": "score-slice: slice 1 starting, 243 to go"}
