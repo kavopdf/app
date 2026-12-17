@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797532156.330998
   },
-  "fixer_doing": "measured google renders of all 5 refused docs; testing cantSplit as the page-count cause",
-  "fixer_doing_since": 1797532949.6249473,
+  "fixer_doing": "corpus-slice: 10 of 238 converted",
+  "fixer_doing_since": 1797533607.9707708,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797532949.6249478,
+  "fixer_last_beat": 1797533607.9707718,
   "fixer_started": 1797532156.330998,
   "history": [
     {
