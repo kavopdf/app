@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "15:22",
-   "text": "agent deployed: page-count / B - render the nine Google-refused documents through Drive and report what content l"
-  },
-  {
-   "at": "15:22",
    "text": "agent deployed: page-count / B - the delegated Drive loop is blocked: a sub-agent cannot call the platform upload"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "14:27",
    "text": "attempt 121 on 00_page_count -> lead"
+  },
+  {
+   "at": "14:33",
+   "text": "attempt 122 on 00_page_count -> reverted"
   }
  ],
  "plan": "",
