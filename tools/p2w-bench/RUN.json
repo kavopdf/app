@@ -1,10 +1,38 @@
 {
- "agents": [],
+ "agents": [
+  {
+   "agent": "Explore",
+   "finding": "FINDINGS/18DEC-THE-ZERO-GAP-ESCALATION-CANNOT-BE-NARROWED-agent.md",
+   "id": "3RMTTC543J84H9298SHR50MVMC",
+   "note": "ran inside the turn (the platform does not background a delegation on an unattended slot) - recorded here because the deployment counter does not see that path",
+   "seconds": 1271,
+   "status": "completed",
+   "title": "Narrow the anchor escalation"
+  },
+  {
+   "agent": "general-purpose",
+   "finding": "FINDINGS/18DEC-ADVERSARIAL-AUDIT-OF-THE-FIVE-BUILDS.md",
+   "id": "5K9N1F20NX9AP80TDE3TNKPNCF",
+   "note": "ran inside the turn - same path",
+   "seconds": 945,
+   "status": "completed",
+   "title": "Audit the five builds"
+  },
+  {
+   "agent": "Explore",
+   "finding": "FINDINGS/18DEC-THE-PAGE-9-EMITTER-IS-ANCHORSHAPE-62-ANCHORED-BOXES-ONE-FLOWED-LINE-agent.md",
+   "id": "2E6YKEA2Y38SMB6P28HR44ZXJS",
+   "note": "ran inside the turn - same path",
+   "seconds": 538,
+   "status": "completed",
+   "title": "Uncharged emitter on 041122"
+  }
+ ],
  "attempts": 4,
  "class": "00_page_count",
  "docs_improved": 0,
- "ended": null,
- "ended_ts": null,
+ "ended": "02:38",
+ "ended_ts": 1797541714.5764306,
  "kept": 0,
  "needs_human": 0,
  "obstacles_cleared": 0,

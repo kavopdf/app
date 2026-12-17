@@ -165,3 +165,32 @@ the `--matrix` 68-of-239 figure is from a table the tool itself flags `MOVED: st
 What survives, and is what a later run should use: the emitter named in arm A, the two inert-or-costly
 gates, and the fact that every one of the five Google counts was measured through Drive in this slot.
 What does not: any statement that arm A's charge is *about* the shipped page 9.
+
+## The sixth build: the escalation itself, and it cannot be narrowed
+
+`FINDINGS/18DEC-THE-ZERO-GAP-ESCALATION-CANNOT-BE-NARROWED-agent.md` (sub-agent, same run) took the
+question the correction above leaves open — whether ONE line missing its y must route the whole page
+through the anchored path — and answered it with four arms of one gated build on `041122`:
+
+| arm (zero-gap hits before `ctx.positioned` is set) | page 9 boxes | page 9 `extra` | sum vs 16841 | LibreOffice |
+|:--|--:|--:|--:|:--|
+| N=1 (shipped) | 62 | 79 | 12487 | 9 |
+| N=2 | 60 | 158 | **12457 — still 4384 UNDER budget** | 9 |
+| N=3 | 39 | 1580 | 14297 | 9 |
+| N=99 | 5 | 3476 | 19842 → AUTOPAGE | 9 |
+
+N=2 returns 2 of 62 boxes and the page stays 4384 tw under budget, so the fit test still cannot see
+it: the flowed line's own positioner error is 20.22 pt, the same miss `Annexure-2` had, so the next
+row re-trips the rule. At N=99 the renderer itself objects — page 9's 18 unique labels move by a
+median −117.20 pt (worst −192.65), the page's ink floor drops from 839.1 to 415.1 of 841.9, and 8
+pairs collide.
+
+Blast radius, 244 documents converted: only **15** carry any zero-gap anchor; N=2 changes 7 of 244
+`word/document.xml`, N=99 changes 11; no page count moves — but N=99 adds a LibreOffice page to
+`Prakashan` (10 -> 11) and N=2 makes `311_fir_police_form` **lose its last line** (14 words). Both are
+refusals of the arm, not trades.
+
+So the escalation is not the defect and narrowing it is not the fix. What the two sub-agents leave the
+next run is a narrower question than the one this run started with: the page is 4384 tw under budget
+in its own model and still renders 12 sheets in Google, and the difference is in what the anchored
+boxes cost the renderer, not in how many of them there are.

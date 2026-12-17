@@ -1,4 +1,3 @@
-| 14 Dec 18:11 | fixer | attempt 00_page_count -> reverted (3/? moved) |
 | 14 Dec 16:29 | classifier | slot claimed - classifier running |
 | 14 Dec 17:54 | fixer | slot claimed - fixer running |
 | 14 Dec 18:08 | fixer | attempt 00_page_count -> reverted (0/? moved) |
@@ -198,3 +197,4 @@
 | 18 Dec 01:41 | fixer | slot claimed - fixer running |
 | 18 Dec 01:42 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 18 Dec 01:58 | fixer | attempt 00_page_count -> reverted (0/? moved) |
+| 18 Dec 02:37 | fixer | attempt 00_page_count -> reverted (0/? moved) |

@@ -1,6 +1,6 @@
 # P2W Fixer - Run Report
 
-**18 Dec 2026 · slot 01:15 → running IST · 1h 00m**
+**18 Dec 2026 · slot 01:15 → running IST · 1h 22m**
 
 
 ## Which stage, and the two numbers that decide it
@@ -36,8 +36,8 @@ needs both at zero before any other row may be taken.
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (53 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (249 h ago) vs the gate is answering with a snapshot older than two days |
-| Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (53 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (250 h ago) vs the gate is answering with a snapshot older than two days |
+| Document-moves this run | **0** — 5 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.72%** — mean 6.71 → 13.95 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -56,6 +56,7 @@ needs both at zero before any other row may be taken.
 | 01:31 | **reverted** | None/None | p2w.autoreserve 400 -> 1200 on the rewritten-page reserve: MEASURED through Drive, itr Google 2 pages -> 1 (source 1), last text y 828.1 of 842. But the same flag changes 47 of 244 documents' word/doc |
 | 01:42 | **reverted** | 0/None | ATTEMPT 137 (the uncharged-carrier and closed-gate arms - the three general changes named by FINDINGS/17DEC-THE-UNCHARGED-TAIL and never built). Four variants, each built (corpus rebuilt, 244 in 1.7 m |
 | 01:58 | **reverted** | 0/None | ATTEMPT 136b / ARM A (the anchorShape charge - the emitter a read-only sub-agent named this run). CHANGE: in anchorShape (DocxWriter.java:8389, the hairline paragraph emitted at 8462) add 'if (!ctx.au |
+| 02:37 | **reverted** | 0/None | ARM B (narrowing PAGE_POSITION_ON_ANCHOR, four arms, one gated build). page 9 boxes / extra / sum vs 16841 budget / LibreOffice: N=1 shipped 62/79/12487/9; N=2 60/158/12457/9; N=3 39/1580/14297/9; N=9 |
 
 ## Why nothing moved, in this run's own words
 
@@ -163,6 +164,19 @@ needs both at zero before any other row may be taken.
 > The audit also records two defects in the record rather than in the arms: `attempt.py` truncates a
 > reason to 200 characters, so these attempts do not carry their numbers; and `PATCHES/` holds no patch
 > for any of the five builds, so none of them can be rebuilt from the repo.
+>
+> ## And the sixth build says the escalation is not the defect either
+>
+> Narrowing `PAGE_POSITION_ON_ANCHOR` was the obvious next lever, so a second sub-agent took it. N=2
+> returns 2 of page 9's 62 boxes and leaves the page **4384 tw under** budget — the flowed line's own
+> positioner error is 20.22 pt, the same miss `Annexure-2` had, so the next row re-trips the rule. N=99
+> moves the page's labels by a median −117.20 pt and collides 8 pairs. Corpus: 15 documents carry any
+> zero-gap anchor, N=2 changes 7 of 244 and makes `311_fir_police_form` lose its last line; N=99 adds a
+> LibreOffice page to `Prakashan`. Both are refusals, not trades.
+>
+> So the next run's question is narrower than this run's: `041122` page 9 is 4384 tw under its own budget
+> and still renders 12 sheets, and the gap is in what the anchored boxes cost Google, not in how many
+> there are.
 
 ## The txt
 
@@ -183,12 +197,12 @@ needs both at zero before any other row may be taken.
 
 | | |
 |:--|:--|
-| Slot window | 01:15 → running · 1h 00m |
+| Slot window | 01:15 → running · 1h 22m |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 21 |
-| Longest silence | **16.3 min** — from 01:42:18, after `classrow.py: refreshing the class file` |
-| Silences over 2 min | 2 |
-| Time with no tool call | **23 min of 27 = 85%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 26 |
+| Longest silence | **38.7 min** — from 01:58:46, after `classrow.py: refreshing the class file` |
+| Silences over 2 min | 3 |
+| Time with no tool call | **62 min of 66 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -197,9 +211,9 @@ needs both at zero before any other row may be taken.
 | Phase | Time | |
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **1 min** | `#` |
-| fix - diagnose and change the engine | **16 min** | `##############` |
-| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `#####` |
-| record - attempt, handoff, class rows | **0 min** | `#` |
+| fix - diagnose and change the engine | **37 min** | `##################` |
+| measure or build - a conversion, screen or compile writes no beacon | **6 min** | `###` |
+| record - attempt, handoff, class rows | **1 min** | `#` |
 | other - not attributed to a tool | **0 min** | `#` |
 
 The unattributed row is 3 distinct beat(s) that matched no phase. They said:
