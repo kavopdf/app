@@ -217,3 +217,66 @@ change it; it is why `330_cad_drawing_sheet`'s structural numbers move when the 
     # upload each of the 7 to Drive, copy to a Google Doc, export the PDF, count pages:
     #   measure7.py --keys keys.json    (kept in this finding's text; 4 Drive calls per document)
     python3 tools/p2w-bench/regress.py --check
+
+---
+
+## CORRECTION, same run, after trying to prove attempt 105 wrong
+
+The section above says the gate blocked a good patch on measurement grounds. A second sub-agent was
+set on the six `w:before-any` rows, and **the mark is right and the patch is wrong.** This is the
+correction; read it before touching the patch.
+
+Measured on a control build (`lineRule=exact`, engine `cc26032089ec6e51`) and a test build
+(`lineRule=auto` + `autoScope=single`, `5fcb316a549fca47`), 244 documents converted in each, both
+through `corpus-convert.py --force`:
+
+* the mark rises on **seven** documents, not six — `314_tender_rfp_boq` was missing from the gate's
+  list because that list came from the patched-source engine, and it rises there too;
+* in all seven the **paragraph count of `word/document.xml` rises by exactly 1** and the mark rises
+  with it. `w:spacing … w:before=` matches exactly one element per `<w:p>` in both builds, 22497 and
+  22488 respectively, so this can only be a new paragraph and never an attribute added to an old one;
+* the new paragraph is the **foot-band line**, and under `exact` it is not in the body at all — it is
+  `word/footer1.xml`, with the section carrying `<w:footerReference>` and `w:footer` = 998–1598 tw.
+  Under `auto` it stays in the body carrying its full gap: 314 5922 tw, 325 8691, 326 5969, 333 5711,
+  381 7301, 403 5548, and `bank-statement-horizontal-rules-only` 0 (that one is a floored
+  `w:line="9" auto` paragraph and is the only genuine over-count).
+
+Mechanism, from the code: the whole Google-overrun rewrite block is gated at `DocxWriter.java:2517`
+on `!autoFlowLines()`, and the foot-gap shave lives inside it (`FOOTERGAP grow=1920 gave=1920` on
+325 under exact; **neither line prints** under auto). `footPart()` (3219) then refuses the move
+because its test at 3283 includes the foot paragraph's own `before`:
+
+    int xmlBottomTw = spacingTw(xml.substring(0, paras.get(pick)[0])) + before + 240;
+    if (flowBottomTw > 0 && xmlBottomTw > flowBottomTw - footLineTw) return xml;
+
+`spacingTw(prefix)` is identical in both modes (6440 on 325), so the whole difference is the unshaved
+gap. The construct that survives is the one `footPart()`'s own javadoc says it exists to remove: "a
+space-before larger than the room left on the sheet is laid by LibreOffice (it overflows the sheet)
+and answered by Google with a page break".
+
+So attempt 105 as measured ships six one-sheet documents with a 277–365 pt body gap where a section
+footer used to be. **The two clears are real and the cost is real**, and the cost is the defect the
+gate exists to catch — not a measurement formality.
+
+**The next change, measured in a copy of the clone and not applied to the tree:** gate that test on
+the mode, because the move deletes the gap it is measuring:
+
+    int xmlBottomTw = spacingTw(xml.substring(0, paras.get(pick)[0]))
+            + (autoFlowLines() ? 0 : before + 240);
+
+Measured with the ungated form of that expression: under auto the six rises disappear (314 82→81,
+325 81→80, 326 70→69, 333 140→139, 381 63→62, 403 28→27), the corpus total falls 22488 → 22473, and
+`footPart` moves the foot paragraph on 15 more documents (100 → 115 carry a footer part); one row
+remains over the mark, `bank-statement-horizontal-rules-only 57` against 56. Under `exact` the
+ungated form moves 8 documents — which is why the expression must be gated: gated, the exact branch
+is today's expression verbatim. The gated form was **not** converted and diffed, so it is a candidate
+and not a measurement.
+
+`bank-statement-horizontal-rules-only` must be handled on its own evidence — fix the floored
+`w:before="0" w:line="9" auto` paragraph so the line falls back in the foot band, or re-mark that one
+document through `google_safe.py --mark --reason` with the export that shows the line where the
+source drew it. What is not admissible is widening the pattern to skip `w:before="0"` in the same
+change that needs the number to move.
+
+Attempt 105's row in `ATTEMPTS.json` stands as recorded (2 of 7 cleared, not landed); this
+correction is why it must not be landed alone.
