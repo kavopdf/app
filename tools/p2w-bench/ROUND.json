@@ -4,14 +4,29 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "11:27",
+        "claim": 1797485257.059148,
+        "result": "",
+        "role": "",
+        "title": "page-count attempt history: Explore agent, read ATTEMPTS.json (91 recorded reasons) + FINDINGS + PAGE-COUNT-REFUSALS.json, returned a REFUTED/LIVE split and the engine's pagination call sites"
+      },
+      {
+        "at": "11:27",
+        "claim": 1797485257.059148,
+        "result": "",
+        "role": "",
+        "title": "pagination hypotheses: general-purpose agent, ranked H1-H8 from the engine source with a discriminating test each; H1 (cell row box, 11.8 pt/row uncharged) is the one this run did not get to test"
+      }
+    ],
     "agents_for_claim": 1797485257.059148
   },
   "fixer_doing": "corpus-slice: 228 of 228 converted",
   "fixer_doing_since": 1797485454.3322403,
   "fixer_engine_at_claim": "63db4f796",
   "fixer_last_beat": 1797485454.3322406,
-  "fixer_started": 1797486730.785618,
+  "fixer_started": 1797486999.5592499,
   "history": [
     {
       "at": "2026-12-04 22:08",

@@ -1,7 +1,3 @@
-| 14 Dec 05:32 | fixer | attempt 00_page_count -> reverted (0/16 moved) |
-| 14 Dec 06:22 | fixer | slot claimed - fixer running |
-| 14 Dec 06:23 | fixer | slot claimed - fixer running |
-| 14 Dec 06:31 | fixer | attempt page-count:59_landscape_mixed_portrait -> reverted (0/16 moved) |
 | 14 Dec 06:38 | fixer | attempt page-count:59_landscape_mixed_portrait -> reverted (0/16 moved) |
 | 14 Dec 06:59 | fixer | slot claimed - fixer running |
 | 14 Dec 07:07 | fixer | attempt 00_page_count -> lead (0/? moved) |
@@ -199,3 +195,6 @@
 | 17 Dec 10:16 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 10:20 | fixer | attempt 00_page_count -> reverted (0/? moved) |
 | 17 Dec 10:57 | fixer | slot claimed - fixer running |
+| 17 Dec 11:21 | fixer | attempt 00_page_count -> reverted |
+| 17 Dec 11:22 | fixer | attempt 00_page_count -> reverted |
+| 17 Dec 11:26 | fixer | attempt 00_page_count -> reverted |

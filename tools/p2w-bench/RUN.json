@@ -1,5 +1,8 @@
 {
- "agents": [],
+ "agents": [
+  "page-count attempt history: Explore agent, read ATTEMPTS.jso",
+  "pagination hypotheses: general-purpose agent, ranked H1-H8 f"
+ ],
  "attempts": 3,
  "class": "00_page_count",
  "docs_improved": 0,

@@ -385,10 +385,6 @@
  "notes": [
   {
    "at": "14:29",
-   "text": "attempt 24 on page-count:300_prescription_rx -> reverted"
-  },
-  {
-   "at": "14:29",
    "text": "attempt 25 on page-count:300_prescription_rx -> reverted"
   },
   {
@@ -622,6 +618,10 @@
   {
    "at": "11:22",
    "text": "attempt 117 on 00_page_count -> reverted"
+  },
+  {
+   "at": "11:26",
+   "text": "attempt 118 on 00_page_count -> reverted"
   }
  ],
  "plan": "",

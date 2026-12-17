@@ -1,39 +1,8 @@
 {
  "00_page_count": {
-  "attempts": 114,
+  "attempts": 117,
   "first_seen": null,
   "history": [
-   {
-    "at": "2026-12-16 20:07",
-    "changed": {
-     "files": [
-      "app/src/main/java/com/kavopdf/app/engine/DocxWriter.java"
-     ],
-     "last_engine_commit": "googleLineExcessTw(size, face): a measured per-face Google line box (NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561; 1.18 default)"
-    },
-    "completed": 3,
-    "moved": 0,
-    "outcome": "reverted",
-    "reason": "page-count row, STAGE A (Google 7 refused of 244, LO 0). The charge Google's line box is ONE constant 1.18 em for every face; measured this run through Drive on a per-face probe (11 pt, w:before=600 w:line=13 exact, box = advance - 30 pt): Times 1.150, Liberation Serif/Sans 1.200 (Arial), DejaVuSans 1.215 (Verdana), NotoSans 1.362, NotoSansDevanagari 1.304, NotoSerifDevanagari 1.555, NotoSerifTamil 1.561 - confirmed on script-devanagari-heavy-08 (47.16 pt advance on 601 tw = 1.556 em). Built, 244 converted, 3 of 244 word/document.xml moved (76_devanagari_table, 77_arabic_rtl_document, script-mixed-indian-07). No refusal cleared: script-devanagari-heavy-08 lands at 16411 of 16836 (21 pt of slack) and still spills, and a measured 400 tw (20 pt) shave of w:before takes it to 1 page with last ink at 834.5 of 842. LibreOffice leg, head vs arm: 76_devanagari_table 12.25 -> 12.97 WORSE, 77_arabic_rtl_document 73.12 -> 71.81, script-mixed-indian-07 6.39 -> 2.80. One document worse is a refusal: reverted, tree back to b7c0aa5cdc44e916, 0 of 244 document.xml differ from HEAD. The cost is the pinned-growth arm (DocxWriter.java:2476) firing 766 tw earlier on 76. Next: re-base ONE arm on the per-face charge and measure the same three documents, or measure the CM faces (CMR10/CMMI10/CMEX10/CMSY10) that carry eq-matrix-05's 151 pt model error. Patch at PATCHES/17DEC-per-face-google-line-box-REVERTED.patch; finding FINDINGS/THE-GOOGLE-LINE-BOX-IS-PER-FACE-AND-EVERY-ARM-IS-CALIBRATED-TO-ONE-CONSTANT-17DEC-relay.md.",
-    "total": 1
-   },
-   {
-    "at": "2026-12-17 02:17",
-    "outcome": "reverted",
-    "reason": "U1 even-shave scope swap (carriesRtlText -> !ctx.autoPage) at DocxWriter:2874: BUILT + 8 docs converted + document.xml hashed + LO pages counted. 4 docs changed bytes, 0 page counts moved on either le"
-   },
-   {
-    "at": "2026-12-17 02:58",
-    "changed": {
-     "files": [],
-     "last_engine_commit": "instrument: the even-shave census, and the page-count arm it refutes"
-    },
-    "completed": 0,
-    "moved": 0,
-    "outcome": "lead",
-    "reason": "INSTRUMENT (not a page-count arm): skip.py - a mandatory row's skip is LIFTED instead of obeyed. Before: skip.py --attempt 00_page_count printed 'Reset it first' and returned 1 for the one row kind OW",
-    "total": null
-   },
    {
     "at": "2026-12-17 02:58",
     "changed": {
@@ -199,6 +168,44 @@
     "outcome": "reverted",
     "reason": "SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built,",
     "total": null
+   },
+   {
+    "at": "2026-12-17 10:20",
+    "changed": {
+     "files": [
+      "DocxWriter.java"
+     ],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": 0,
+    "outcome": "reverted",
+    "reason": "NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank pa",
+    "total": null
+   },
+   {
+    "at": "2026-12-17 11:21",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents ",
+    "total": null
+   },
+   {
+    "at": "2026-12-17 11:22",
+    "changed": {
+     "files": [],
+     "last_engine_commit": "revert: the even body-gap shave buys a page and pays for it in ink"
+    },
+    "completed": null,
+    "moved": null,
+    "outcome": "reverted",
+    "reason": "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998",
+    "total": null
    }
   ],
   "last": "page-count row, STAGE A. THE LINE BOX IS A PAIR. A reader lays a proportional line as descent(line above) + ascent(this line); the writer charged one 1.15 em constant, so a mixed Latin/Devanagari line (measured 1.477 em: Devanagari over Lat",
@@ -298,12 +305,15 @@
    "reverted",
    "reverted",
    "reverted",
+   "reverted",
+   "reverted",
+   "reverted",
    "reverted"
   ],
   "park_reason": "no progress in the last 12 attempts (reverted, reverted, reverted, reverted, reverted, reverted, reverted, lead, reverted, reverted, reverted, lead)",
   "parked_at": "14 Dec 07:11",
   "pending_moved": 1,
-  "reason": "SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, converted the whole corpus (244) and compared word/document.xml against the HEAD build: the patch is INERT on its named target itr-computation-with-slab-table (document.xml byte-identical - the page carries no top-level w:before of 1776 twips to pay, its 6619 twips of growth is inside cells and shaveGapThatCanPay refuses a gap inside a table) and moves exactly two documents no refusal names: property-tax-receipt, admit-card. Clears no refusal and changes two clean documents, so it is dropped unmeasured in Google.",
+  "reason": "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google.",
   "reasons": [
    "engine-level: reverted 6fc88ecea's auto-page construct (08 Dec). It was rewritten for a Google-side page-count overrun but the test fired on pages that never turned, laying every flow line at LINE_FACTOR and shifting whole pages. Full corpus re-measured (244 converted/243 scored): 92 documents worse than the published table, 34 worse than the 15 Nov baseline; after the revert 1 worse (Prakashan, not this diff, justified) and 2 better. regress.py --check PASS. Landed 7fe79a039.",
    "the refusal is the footer paragraph's w:before=7027 (351.35pt) sitting in body flow, not the line box. Seven Google arms on 10_stamp_as_image: shave the before by 5/15/30/100pt and it is still 2 pages; remove the footer paragraph and it is 1 page. autoflow leaves Google at 2 pages and takes LO 5.90->15.76; pitchinline moves LO baselines -70.3pt. No engine change built: the fix is a w:footer part or a framed paragraph and neither fits the window with a full-corpus gate.",
@@ -394,7 +404,10 @@
    "ATTEMPT (17DEC relay, from a sub-agent's patch, verified by this run): SHAVE DOSE = THE LARGER OF THE TWO DEBTS. DocxWriter.java:2783 - wantTw = max(autoSlackBoundaryTw() - autoSlackTw, cellGrowTw - gaveTw), with an additive fallback so no page pays less than at HEAD. Mechanism: the shave was dosed by the distance to the constant GOOGLE_UNDERCOUNT_TW=1531 (1531-158=1373 on 330_cad_drawing_sheet) instead of by what the page owes (cellGrow 1640 tw). Measured, this pod, both legs. LO (measure1.py): 330_cad_drawing_sheet 10.83 -> 11.58 (WORSE, +0.75); 406_passport_mrz_page 8.30 -> 21.35 (WORSE, +13.05) with text_recall 100.00 -> 98.21 - the deeper dose shaves cell growth that carries characters, and 406 was NOT refused and renders correctly today; eq-matrix-05 and itr-slab byte-identical. GOOGLE (gpage-local, tag p2w-330-shavedebt-17dec-relay): 330_cad_drawing_sheet 2 pages -> 1 page CLEARED, and Google's own share5 5.76 -> 4.51. So the arm works on the primary renderer and is REFUSED on the pixel leg for a content loss on a document it was not aimed at. NOT LANDED. The narrowing the agent proposed (max(boundary-slack, debt-slack)) leaves 406 untouched but pays 330 only 1482 of its 1640 and moves 330's LO further than 11.58; not built. Engine reverted, corpus warm and byte-identical on 244 of 244, regress.py --check PASS.",
    "ATTEMPT (17DEC relay, this run, both legs measured on this pod): THE EVEN SHAVE AS THE FALLBACK WHEN THE LAST BODY GAP CANNOT PAY THE JUDGED-SLACK SHORTFALL. DocxWriter.java:2829 - in the BODYGAP arm, after `int gaveTw = shaveLastBodyGap(pg, wantTw);`, added `if (gaveTw == 0) gaveTw = shaveEvenly(pg, wantTw);`. Mechanism: the arm computes the distance from the page's judged slack to GOOGLE_UNDERCOUNT_TW (1531) and tries to pay it out of the gap above the last body line; on a page whose last block is not a body line that gap does not exist and the arm returns 0 while the page still spills in Google. Measured with -Dp2w.debugGaps=1 on the tree engine: script-devanagari-heavy-08 reads written=12791 extra=2717 budget=16836, judged slack 1328, shortfall 203 tw, 12 top-level gaps carrying 8430 tw with a 1536-tw cap - i.e. the even shave can pay it in full at 17 tw a gap. RESULT, Google (gpage.py, release p2w-arm2-17dec, all 28 changed documents rendered, unique suffix): script-devanagari-heavy-08 2 -> 1 pages, 27 of the changed documents unchanged, 0 worse; Google refused 7 -> 6. RESULT, LibreOffice (gverify.py --lo-stale on the arm, then on a HEAD control rebuilt on this pod, same 28 documents): 9 documents WORSE, 0 better - 317_rti_response 42/42->40/42 (18_displacement, 23_line_pitch), 370_offer_letter 47/47->45/47 (same two), 373_leave_application_form 47/47->44/47 (+59_shape_anchor), 50_invoice_coloured_total_row 40/42->38/42 (18_displacement, 25_invisible_text), 52_one_cm_margin_wide_body 42/42->39/42, checkbox-blank-05 42/42->39/42, 73_marksheet_subject_marks_grade 42/42->41/42, salary-slip-factory-wages 46/47->45/47 (59_shape_anchor), and script-devanagari-heavy-08 itself 45/47->43/47 (18_displacement, 59_shape_anchor). WHY IT FAILED: every twip an even shave takes out of a top-level w:before is a twip LibreOffice lays the line at - LO honours the gap the model treats as slack, so 0.85 pt a gap still displaces lines and moves anchored shapes on 9 documents to buy one page count on one. This is the same wall R72/R83 hit from the other side, and it is not a scoping problem: script-devanagari has one table and 317_rti_response has none, so no structural scope separates the document that gains from the documents that pay. NOT LANDED, engine reverted to HEAD cc26032089ec6e51, corpus rebuilt 244/244 at HEAD, LibreOffice store re-measured to 244 of 244 on the tree engine. Patch kept at PATCHES/17DEC-EVEN-SHAVE-FALLBACK-CLEARS-ONE-GOOGLE-REFUSAL-COSTS-NINE-LO-REFUTED.patch.",
    "REWRITE-OVERRUN ABANDON RULE (attempt 113). A rewrite that lands a page OVER the budget on a page the exact model had inside it is abandoned. Built and measured on 041122-Account_Opening_Form: Google 12 -> 19 pages (same instrument, same day, HEAD control re-measured 12, last-page ink 11.2pt). The rewrite is load-bearing on that document: reverting it costs 7 pages. Corpus-wide the rule fires on 36 pages of 28 documents, so the refutation on the primary renderer is enough.",
-   "SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, converted the whole corpus (244) and compared word/document.xml against the HEAD build: the patch is INERT on its named target itr-computation-with-slab-table (document.xml byte-identical - the page carries no top-level w:before of 1776 twips to pay, its 6619 twips of growth is inside cells and shaveGapThatCanPay refuses a gap inside a table) and moves exactly two documents no refusal names: property-tax-receipt, admit-card. Clears no refusal and changes two clean documents, so it is dropped unmeasured in Google."
+   "SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, converted the whole corpus (244) and compared word/document.xml against the HEAD build: the patch is INERT on its named target itr-computation-with-slab-table (document.xml byte-identical - the page carries no top-level w:before of 1776 twips to pay, its 6619 twips of growth is inside cells and shaveGapThatCanPay refuses a gap inside a table) and moves exactly two documents no refusal names: property-tax-receipt, admit-card. Clears no refusal and changes two clean documents, so it is dropped unmeasured in Google.",
+   "NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank paper under it, and one declared row of 4630 twips (231 pt) is the only row taller than that space - so a cantSplit row that does not fit is what pushes the page. Measured on Google through Drive: cantSplit removed = 14 pages, HEAD control 12 pages on the same instrument in the same run. REFUTED and in the wrong direction: letting the renderer split those rows costs two more sheets, so the tag is protective on this document, not the blocker.",
+   "ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents through Drive. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1, and it ADDS five Google refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10. Controlled: the HEAD-construct build of bank-statement, uploaded by the same route in the same run, renders 1 page; the arm renders 2. Cause: under auto the foot paragraph's gap is unshaved, so footPart refuses the move and the line that was a section footer becomes body ink at the foot of the sheet, which Google answers with a page break.",
+   "ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998721c106b55bd), converted all 244, and rendered the nine documents that decide it through Drive on the same instrument in the same run. It clears eq-matrix-05 2->1 and script-devanagari-heavy-08 2->1 and ADDS five refusals: 07_stamp_over_table 1->2, 300_prescription_rx 1->2, 341_shipping_manifest 1->2, 360_restaurant_menu 1->2, bank-statement-horizontal-rules-only 1->2. Net 7 -> 10, so the earlier claim that this arm is worth two refusals was never measured on the 161 documents it changes - it was measured on the 7 refusals only. REFUTED: the auto construct disables the footPart transform on any page whose foot gap it cannot shave, and every such document gains a page in Google."
   ],
   "requeues": 0,
   "reset_at": "2026-12-15T05:07Z",

@@ -66,9 +66,6 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 
 ## What happened, most recent last
 
-- `01:45` agent deployed: 4PWS22YKE79NGRCCGSDFSVWWAH arm map for the 7 page-count refusals: which shave arm could reach each, and the guard that blocks it (Explore, completed) /  - 
-- `01:45` agent deployed: 463MMP6ZW49PJVCRPFZZM86NYX per-segment payment plan for the three multi-sheet refusals: 5 of 7 segments payable, pages 5 and 6 hold 13,195 tw of debt with no w:before at all (Explore, completed) /  - 
-- `02:58` attempt 96 on 00_page_count -> lead
 - `02:58` attempt 97 on 00_page_count -> lead
 - `03:53` agent deployed: page-count refusal diagnosis (Explore sub-agent, read-only): produced /scratch/output/page-count-diagnosis.md, 28 KB, refused stems with measured cause and the refuted-arm list /  - 
 - `03:59` agent deployed: OCR and gate audit (Explore sub-agent, read-only): refuted this run's own BLOCKERS claim that tesserocr cannot be installed - measured pip install tesserocr 2.13.0 / leptonica-1.87.0 working, which closed the 8-document OCR gap; also proved regress.py:engine_fingerprint() hashes raw .java bytes so a byte-neutral engine edit still moves the stamp, and named engine_fingerprint()+_measured_on_this_tree() as the two functions to change to create a byte-proof path /  - 
@@ -91,6 +88,9 @@ that wrote it is long gone - that is why it writes a file instead of replying.
 - `10:15` attempt 113 on 00_page_count -> reverted
 - `10:16` attempt 114 on 00_page_count -> reverted
 - `10:20` attempt 115 on 00_page_count -> reverted
+- `11:21` attempt 116 on 00_page_count -> reverted
+- `11:22` attempt 117 on 00_page_count -> reverted
+- `11:26` attempt 118 on 00_page_count -> reverted
 
 ## Where the rest of the state lives
 

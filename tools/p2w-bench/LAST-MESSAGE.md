@@ -1,6 +1,39 @@
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 09:55 → 10:22 IST · 27 min**
+**17 Dec 2026 · slot 10:57 → running IST · 30 min**
+
+## Stage
+
+**STAGE A.** The two counts that decide it, read from the tool at the end of the run:
+
+    refused (page count), both gates: google 7 of 244, libreoffice 0 of 244
+
+Nothing else may be taken while Google is above zero, so the whole run went to `00_page_count`.
+The pod was cold at claim time (no corpus, no engine, no `.docx`); `pod-prep.sh` plus
+`corpus-convert.py --ensure` built 244 of 244 on `cc26032089ec6e51`, which is what makes the store
+current: `current against the engine in the tree (cc26032089ec6e51): google 244 of 244,
+libreoffice 244 of 244`. Before that build the same line read `google 0 of 244` - an unmeasured tree.
+
+## Patches in hand, and which one landed
+
+Three, all built and all converted 244/244 through `corpus-convert.py`, all rendered through Google
+Docs on this pod. **None landed: each was refuted by measurement.** The engine is back at
+`cc26032089ec6e51`, the corpus rebuilt on it, `regress.py --check` PASS.
+
+| arm | change | engine | Google refused |
+|:--|:--|:--|--:|
+| HEAD | — | `cc26032089ec6e51` | **7** |
+| 116 | `lineRule=auto` + `autoScope=single` defaults + `footPart`'s box test gated on the mode | `7b2e638e2bc16a48` | **10** |
+| 117 | the two defaults alone (the arm the 17 Dec run called "worth 2 of the 7") | `b998721c106b55bd` | **10** |
+| 118 | the two defaults + the foot band taken from the flow's real text bottom | `1a770b6f9aac3d8c` | **11** |
+
+Every arm clears `eq-matrix-05` 2 -> 1 and `script-devanagari-heavy-08` 2 -> 1, and every arm adds five
+or six refusals (`07_stamp_over_table`, `300_prescription_rx`, `341_shipping_manifest`,
+`360_restaurant_menu`, `bank-statement-horizontal-rules-only` 1 -> 2 under all three, plus
+`301_lab_report_panel` under 118). Controlled on the same instrument in the same run: the
+HEAD-construct build of `bank-statement-horizontal-rules-only`, uploaded by the same route, rendered
+**1 page** where the arm's build rendered **2**.
+
 
 
 ## Clean count
@@ -19,7 +52,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (37 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (233 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **5 disagreement(s)** - gverify-lo engines: 1 engine over the 41 row(s) that are not this tree's document vs 203 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (38 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (234 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -36,11 +69,57 @@
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 10:15 | **reverted** | 0/None | REWRITE-OVERRUN ABANDON RULE (attempt 113). A rewrite that lands a page OVER the budget on a page the exact model had inside it is abandoned. Built and measured on 041122-Account_Opening_Form: Google |
-| 10:16 | **reverted** | 0/None | SIGNED-DEBT ARM (attempt 114). autoSlackTw>=0 -> wantTw>0 at DocxWriter.java:2784, the only repair of the three the 17DEC-THE-CHARGE-IS-THE-DEFECT finding proposed that survived a source audit. Built, |
-| 10:20 | **reverted** | 0/None | NO-CANTSPLIT ARM (attempt 115). w:cantSplit behind -Dp2w.cantSplit (default 1 = unchanged). Hypothesis from the control export: 041122 page 1 breaks at y=661 of an 842 pt sheet with 180 pt of blank pa |
+| 11:21 | **reverted** | None/None | ATTEMPT 116 (auto scoped to one-sheet PLUS a footPart test gated on the mode). Built (engine 7b2e638e2bc16a48), converted all 244 through corpus-convert, and rendered 115 of the 161 changed documents |
+| 11:22 | **reverted** | None/None | ATTEMPT 117 (the two defaults alone: p2w.lineRule=auto, p2w.autoScope=single - the arm a 17 Dec run called 'worth 2 of the 7 refusals' and did not land because the gate blocked it). Built (engine b998 |
+| 11:26 | **reverted** | None/None | ATTEMPT 118 (auto scoped + the foot band taken from the flow's real text bottom instead of the declared box, so the footPart move survives the construct). Built (engine 1a770b6f9aac3d8c), converted al |
 
 ## Why nothing moved, in this run's own words
+
+> Three arms, one construct, and the number that decides them was never the one the previous run read.
+>
+> All three arms this run were variants of the same thing: the `auto` line construct, scoped to a
+> one-sheet source. The arm exists because Google does not implement `lineRule="exact"` and charges a
+> full line height on top of `w:before`, which is the defect behind most page-count refusals. Measured
+> 15 Dec, scoped to nothing it cleared 7 of 13 refusals and made the three multi-sheet forms worse, so
+> `autoScope=single` was written to keep it away from them.
+>
+> Arm 116 applied the two defaults and gated `footPart`'s box test on the mode. Arm 117 was the two
+> defaults alone. Arm 118 took the foot band from the flow's real text bottom. Each was built with
+> `corpus-convert.py --ensure` (the full toolchain, OCR sidecars included), converted 244/244, and
+> rendered through Google Docs by uploading the built `.docx` from a pinned public branch and exporting
+> Google's own PDF.
+>
+> They all clear the same two documents: `eq-matrix-05` 2 -> 1 and `script-devanagari-heavy-08` 2 -> 1.
+> They all add five or six refusals: `07_stamp_over_table`, `300_prescription_rx`,
+> `341_shipping_manifest`, `360_restaurant_menu`, `bank-statement-horizontal-rules-only` 1 -> 2 under all
+> three, and `301_lab_report_panel` 1 -> 2 under 118 as well. Net: 7 refusals become 10, or 11.
+>
+> The control that makes this a measurement and not a claim: the HEAD-construct build of
+> `bank-statement-horizontal-rules-only`, uploaded by the same route in the same run, rendered 1 page.
+> So the route is not the cause and the construct is.
+>
+> The mechanism is in `footPart()` and it is not a dose. That transform moves a page's last body line
+> into a section footer because Google answers a space-before larger than the room left on the sheet
+> with a page break. Under `exact` the overrun rewrite block (gated on `!autoFlowLines()`) shaves the
+> foot paragraph's gap before the test runs, so the test sees a box that fits and the move happens.
+> Under `auto` that block never runs, the gap keeps its full source value, the foot-band test refuses the
+> move, and the line stays in the body at the foot of the sheet - where Google breaks the page under it.
+> Taking the band from the flow's real text bottom (arm 118) does not rescue it either: it moves a line
+> into a footer on a page that had room, and costs `301_lab_report_panel` a page as well.
+>
+> The lesson is about how the arm was judged, and it is the reason this run exists. The previous run
+> measured this construct on the seven refusals and on the six `w:before-any` mark rows, and on that
+> evidence called it worth two refusals. The construct rewrites 161 documents. It was never rendered on
+> the other 155, and it is there that it loses more than it wins. A change whose blast radius is 161
+> bodies is not judged on the 7 documents that motivated it.
+>
+> What the next arm should take from this: `footPart` is load-bearing on at least five documents, so a
+> lost `FOOTERGAP` line is a refusal and not a layout detail; and the cell row box is the mechanism this
+> run did not reach - `googleExtraTw` is incremented at two flow-line sites only, so on a page whose
+> height is `w:trHeight` no payment arm can fire, and the arithmetic closes on the page that splits
+> (041122 page 7: 16,649 tw of `w:trHeight`, `extra = 0`, 3,358 tw short of the sheet).
+
+### The run before this one said
 
 > All three arms were aimed at a page the model already describes, and every one died on a measurement
 > rather than on an opinion.
@@ -92,9 +171,8 @@
 > taller, not shorter. The next arm on 041122 should stop asking who breaks the page and ask why a row
 > declared 4630 twips is laid at more - the same undercharge that lets eq-matrix-05 fit its model by 8390
 > twips and still spill.
-
-### The run before this one said
-
+>
+>
 > Both arms were aimed at a page the model already describes, and both died on a measurement rather
 > than on an opinion.
 >
@@ -145,14 +223,16 @@
 > taller, not shorter. The next arm on 041122 should stop asking who breaks the page and ask why a row
 > declared 4630 twips is laid at more - the same undercharge that lets eq-matrix-05 fit its model by 8390
 > twips and still spill.
+>
+> Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
 
-Accounts share 100% of their significant words - **the same blocker, named twice** (the cut is 50%).
+Accounts share 16% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-17 06:19** |
+| Measured | **2026-12-17 11:01** |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -163,19 +243,19 @@ Accounts share 100% of their significant words - **the same blocker, named twice
 
 | Agent | Sent to find | Deployed | Landed | Took |
 |:--|:--|--:|--:|--:|
-| `Page-count arm census` | Explore | 10:22 | - | not recorded |
-| `Writer repair audit` | general-purpose | 10:22 | - | not recorded |
+| `page-count attempt history: Explore agent, read ATTEMPTS.jso` |  | - | - | not recorded |
+| `pagination hypotheses: general-purpose agent, ranked H1-H8 f` |  | - | - | not recorded |
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 09:55 → 10:22 · 27 min |
+| Slot window | 10:57 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 54 |
-| Longest silence | **17.3 min** — from 09:58:29, after `corpus-slice: 228 of 228 converted` |
+| Tool beats | 51 |
+| Longest silence | **20.9 min** — from 11:00:54, after `corpus-slice: 228 of 228 converted` |
 | Silences over 2 min | 2 |
-| Time with no tool call | **21 min of 26 = 80%** - every minute outside a tool call; a run that is working calls tools |
+| Time with no tool call | **25 min of 29 = 86%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -185,15 +265,8 @@ Accounts share 100% of their significant words - **the same blocker, named twice
 |:--|--:|:--|
 | setup - claim, housekeeping, reading the gate | **2 min** | `##` |
 | build - compiling the engine | **1 min** | `#` |
-| fix - diagnose and change the engine | **19 min** | `#################` |
-| record - attempt, handoff, class rows | **1 min** | `#` |
-| other - not attributed to a tool | **0 min** | `#` |
-
-The unattributed row is 3 distinct beat(s) that matched no phase. They said:
-
-- `00_page_count -> reverted`
-- `heartbeat from a run that does not hold fixer: report: two arms refuted, writing LAST-MESSAGE`
-- `fixer released`
+| fix - diagnose and change the engine | **25 min** | `###################` |
+| record - attempt, handoff, class rows | **0 min** | `#` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -212,57 +285,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-## Which stage, and the two numbers that decide it
-
-**Stage A - refusals.** The live line from `gverify.py --report` is "refused (page count), both gates:
-google 7 of 244, libreoffice 0 of 244", so Google refusals are above zero and no row other than
-`00_page_count` may be taken. LibreOffice has no refusal at all: every one of the seven is a Google-only
-refusal, which is the case the order of 10 Dec names as the one that matters.
-
-The seven are `041122-Account_Opening_Form` (9 to 12), `Account_Opening_Form_Fillable_filled` (9 to 12),
-`Prakashan_Print_Fidelity_Handbook` (10 to 12), `330_cad_drawing_sheet` (1 to 2), `eq-matrix-05` (1 to 2),
-`itr-computation-with-slab-table` (1 to 2) and `script-devanagari-heavy-08` (1 to 2).
-
-Clean, side by side, as the two renderers report it: Google clean 13 of 244 (the row above, from
-`gverify.py --report`), and on `gverify.py --matrix` LibreOffice 76 pairs pass every check offered against
-Google's 13 on the same table. They are not the same measurement - the matrix compares the pairs both
-renderers could score, which is fewer than the corpus - and the LibreOffice figure is the proxy, not the
-answer.
-
-## Patches in hand, rows closed, attempts
-
-No patch is in hand: all three attempts were refuted by measurement and reverted, so nothing landed and no
-row closed. The three were attempt 113 (abandon a rewrite that overruns a page that fit - Google 12 to 19),
-attempt 114 (the signed-debt arm at `DocxWriter.java:2784` - inert on its target, moves two clean
-documents) and attempt 115 (`w:cantSplit` removed - Google 12 to 14). Every one is recorded in
-`ATTEMPTS.json` with its measured numbers, and every one was measured against a HEAD control built and
-measured on this pod in the same run. The engine in the tree is unchanged at `cc26032089ec6e51`; the
-corpus was rebuilt on this pod, 0 of 244 `word/document.xml` differ from the pre-arm snapshot, and
-`regress.py --check` reads PASS.
-
-One pipeline defect was found and fixed in the report tool itself: `report.py`'s Subagents section read
-only `HANDOFF.json`, so a run that recorded both agents through `round.py --agent` - the ledger the
-release gate reads - still printed "No subagent was recorded this run". It now falls back to the run's own
-agent records and says plainly that the landing time and duration are not recorded rather than inventing
-them; the table above is that fix, reading the two agents this run deployed.
-
-## What remains
-
-Seven Google page-count refusals, and the measurements this run leaves narrow all of them to one
-question. `041122` and its filled variant break their pages with 180 pt of blank paper under them, and the
-row that breaks there is declared 4630 twips and laid taller; `eq-matrix-05` and
-`script-devanagari-heavy-08` fit their own model by 8390 and 3940 twips and still spill;
-`330_cad_drawing_sheet` already pays 1373 twips of a 1531 band and still spills;
-`itr-computation-with-slab-table` has no top-level gap to pay with. In every case the writer's model of
-the page is low, and three separate structural changes each made Google lay the page taller, not shorter.
-
-## How long the run took
-
-The clock at the top of this report is the one that owns the duration: claimed 09:55 IST, and every minute
-in it is counted from `RUN.json`'s `started_ts`. Inside it the run did: pod prep and a full corpus build on
-a cold pod, two read-only sub-agent audits (a census of every arm ever tried against these seven, and a
-source audit of the 17DEC charge finding), four engine builds, two whole-corpus conversions, three Google
-measurements through Drive with a same-day HEAD control, two regression checks, and this report.

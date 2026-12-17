@@ -26158,3 +26158,11 @@
 {"t": 1797486990.0210617, "ist": "11:26:30", "ev": "beat", "d": "attempt.py: recording an attempt"}
 {"t": 1797486990.0695436, "ist": "11:26:30", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797486993.734377, "ist": "11:26:33", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797486999.559165, "ist": "11:26:39", "ev": "attempt", "d": "00_page_count -> reverted"}
+{"t": 1797486999.5878932, "ist": "11:26:39", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797486999.6104918, "ist": "11:26:39", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797487003.0857735, "ist": "11:26:43", "ev": "beat", "d": "classrow.py: refreshing the class file"}
+{"t": 1797487038.1760447, "ist": "11:27:18", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797487043.8880136, "ist": "11:27:23", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
+{"t": 1797487066.94715, "ist": "11:27:46", "ev": "beat", "d": "lastmessage.py: running report.py for the numbers"}
+{"t": 1797487072.5132103, "ist": "11:27:52", "ev": "beat", "d": "lastmessage.py: checking a tool's output"}
