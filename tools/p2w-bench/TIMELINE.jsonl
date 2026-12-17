@@ -26938,3 +26938,4 @@
 {"t": 1797521560.9075027, "ist": "21:02:40", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797521568.2776356, "ist": "21:02:48", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797521882.9407995, "ist": "21:08:02", "ev": "beat", "d": "Stage A: read prior page-count attempts, armmap and refutations; locating the engine arms"}
+{"t": 1797522261.5640285, "ist": "21:14:21", "ev": "beat", "d": "arm measured: TRAILGAP clears deva 2->1 in Google; blast radius 4 of 244; measuring the 4 on both legs"}
