@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797500890.1462379
   },
-  "fixer_doing": "relay: claimed dead slot (beat 85min stale), reading live numbers",
-  "fixer_doing_since": 1797500897.696742,
+  "fixer_doing": "relay: corpus fetched 244, engine built, converting corpus on cc26032089ec6e51",
+  "fixer_doing_since": 1797500956.8895073,
   "fixer_engine_at_claim": "63db4f796",
-  "fixer_last_beat": 1797500897.6967428,
+  "fixer_last_beat": 1797500956.8895075,
   "fixer_started": 1797500890.1462379,
   "history": [
     {

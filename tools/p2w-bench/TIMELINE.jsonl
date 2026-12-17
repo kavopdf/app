@@ -26389,3 +26389,4 @@
 {"t": 1797500892.2537766, "ist": "15:18:12", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
 {"t": 1797500892.2790782, "ist": "15:18:12", "ev": "beat", "d": "pending.py: reading the pending gate"}
 {"t": 1797500897.6966684, "ist": "15:18:17", "ev": "beat", "d": "relay: claimed dead slot (beat 85min stale), reading live numbers"}
+{"t": 1797500956.889367, "ist": "15:19:16", "ev": "beat", "d": "relay: corpus fetched 244, engine built, converting corpus on cc26032089ec6e51"}
