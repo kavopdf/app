@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 05:52 → running IST · 10 min**
+**17 Dec 2026 · slot 05:52 → running IST · 12 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 2 engines over the 21 row(s) that are not this tree's document: cc26032089ec6e51=20, 7cef7b3b4a2da27c=1 vs those rows are a sum across builds; 223 row(s) are the tree's document; oldest Google stamp: 2026-12-15T16:01:44 (33 h ago) vs the oldest verdict in the store is a day or more old |
+| **Self-check** | **5 disagreement(s)** - gverify engines: 1 engine over the 1 row(s) that are not this tree's document vs 243 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (33 h ago) vs the oldest verdict in the store is a day or more old |
 | Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -44,7 +44,34 @@
 
 ## Why nothing moved, in this run's own words
 
-*(not written. This run did not put its reasoning in `/tmp/why-nothing-moved.md`, so the only answer to "why did nothing move" is the table above - and a table of attempts is not a diagnosis. That absence is itself the finding.)*
+> # Why nothing moved
+>
+> No document became clean and no refusal was cleared, so this is the honest account of the attempt.
+>
+> The row was `00_page_count`, the only legal row in STAGE A (Google 7 refused, LibreOffice 0).
+>
+> The measurement is in FINDINGS/17DEC-THE-MODEL-IS-SHORT-ON-ITS-OWN-REFUSED-PAGES-7-LEFT-17DEC-fixer.md.
+> In one line: **Google flows every anchored text box as a line of text instead of overlaying it at the
+> page offset it was given, and the writer charges nothing for that.** 189 boxes on
+> 041122-Account_Opening_Form account for its 3 surplus pages; 35 on eq-matrix-05 account for the 296 pt
+> its page 1 is short by. LibreOffice honours the offset, which is why the same bytes render at the source
+> page count there and why the model - which is written against LO's behaviour - says the page fits.
+>
+> That is a construct difference, not a number, and it is the same shape of trade the 14 Dec atLeast arm
+> already measured on the full corpus: the Google half is real, the LibreOffice half costs documents. The
+> repo has the number: a dosed w:before shave clears 6 of the 9 refusals in Google and takes share5 from
+> 1.69 to 47.36 on script-devanagari-heavy-08 and 23.67 to 38.79 on eq-matrix-05 - five of six worse.
+> Landing a charge of the same size without measuring its LibreOffice half would repeat that.
+>
+> What would re-open it, concretely: a page-level scope that selects a page by the boxes it carries
+> (a page with anchored `txbx` whose summed extent crosses the budget) rather than by a constant, measured
+> on the full corpus in LibreOffice before the Google half is believed. That is a build, a full-corpus
+> convert and a 20-minute score - two legs, not one - and it did not fit this window.
+
+### The run before this one said
+
+
+Accounts share 3% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
@@ -65,7 +92,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 05:52 → running · 10 min |
+| Slot window | 05:52 → running · 12 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 18 |
 | Longest silence | **4.6 min** — from 05:58:21, after `pending.py: reading the pending gate` |
@@ -78,8 +105,8 @@
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **6 min** | `#############` |
-| build - compiling the engine | **4 min** | `#########` |
+| setup - claim, housekeeping, reading the gate | **7 min** | `##############` |
+| build - compiling the engine | **4 min** | `########` |
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
