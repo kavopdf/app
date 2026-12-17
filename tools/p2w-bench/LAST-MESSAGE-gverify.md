@@ -27,4 +27,4 @@ Page-count refusals, both gates: Google 7 of 244, LibreOffice 0 of 244. Against 
 
 ## Next
 
-classify 224 failing documents - the table is older than the results. After that the stage is fix, which belongs to the fixer cron; this run stops here.
+The commit moved the stage. It read classify when this run started and reads fix now - fix one class at a time; 224 documents still fail a check. Fixing belongs to the fixer cron, so this run stops here.
