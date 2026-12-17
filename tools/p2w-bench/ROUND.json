@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797542591.4538953
   },
-  "fixer_doing": "p2w.py: scoring 382_architecture_diagram (10 in this pass)",
-  "fixer_doing_since": 1797544016.2995298,
+  "fixer_doing": "score-slice: slice 1 starting, 155 to go",
+  "fixer_doing_since": 1797544065.5240915,
   "fixer_engine_at_claim": "a0fb1c6ac",
-  "fixer_last_beat": 1797544016.2995303,
+  "fixer_last_beat": 1797544065.524092,
   "fixer_started": 1797542591.4538953,
   "history": [
     {
