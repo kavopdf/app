@@ -4,13 +4,28 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "13:38",
+        "claim": 1797494716.9330678,
+        "result": "All 7 re-measured on cc26032089ec6e51; LO renders all 7 at the source count so this is Google-specific. Dominant rule: exact line height (w:lineRule=exact) far below the font line box; plus trailing w:line=1 carrier paragraphs whose page-anchored shapes Google pushes to a fresh blank page.",
+        "role": "Research",
+        "title": "Google page-count refusal diagnosis - 7 docs, per-extra-page census and ranked engine rules"
+      },
+      {
+        "at": "13:38",
+        "claim": 1797494716.9330678,
+        "result": "Found: lastmessage.py exited 0 at 12:40 (LAST-MESSAGE.md at HEAD proves it); the run died at --release-fixer because RUN.json had agents=[] and the force path demands a today-dated blocker. release() never asks whose claim it is, so a dead predecessor's slot cannot be freed except by the 45-min stale window. Proposed --release-dead-fixer path, gated on the claim not being the caller's and being stale.",
+        "role": "Research",
+        "title": "Why fixer runs die at release - release gate has no ownership test"
+      }
+    ],
     "agents_for_claim": 1797494716.9330678
   },
-  "fixer_doing": "writing the report",
-  "fixer_doing_since": 1797491377.5899231,
+  "fixer_doing": "reading the engine pagination model for exact line height",
+  "fixer_doing_since": 1797494906.288724,
   "fixer_engine_at_claim": "63db4f796",
-  "fixer_last_beat": 1797491377.5899236,
+  "fixer_last_beat": 1797494906.2887242,
   "fixer_started": 1797494716.9330678,
   "history": [
     {
