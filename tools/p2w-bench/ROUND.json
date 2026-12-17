@@ -7,10 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797521536.1199257
   },
-  "fixer_doing": "p2w.py: scoring 19_hanging_indent_txtpos (4 in this pass)",
-  "fixer_doing_since": 1797523349.6507275,
+  "fixer_doing": "p2w.py: scoring 21_form_labels_x60_values_x3 (6 in this pass)",
+  "fixer_doing_since": 1797523360.310952,
   "fixer_engine_at_claim": "bdb3ed145",
-  "fixer_last_beat": 1797523349.6507277,
+  "fixer_last_beat": 1797523360.3109524,
   "fixer_started": 1797521536.1199257,
   "history": [
     {

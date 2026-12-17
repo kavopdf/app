@@ -26951,3 +26951,4 @@
 {"t": 1797523325.2120502, "ist": "21:32:05", "ev": "beat", "d": "score-slice: slice 1 starting, 229 to go"}
 {"t": 1797523338.9074945, "ist": "21:32:18", "ev": "beat", "d": "p2w.py: scoring 17_three_column_widths_txtpo (2 in this pass)"}
 {"t": 1797523349.6506796, "ist": "21:32:29", "ev": "beat", "d": "p2w.py: scoring 19_hanging_indent_txtpos (4 in this pass)"}
+{"t": 1797523360.310686, "ist": "21:32:40", "ev": "beat", "d": "p2w.py: scoring 21_form_labels_x60_values_x3 (6 in this pass)"}
