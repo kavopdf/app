@@ -190,3 +190,42 @@ recorded as an attempt, not as a success.
     python3 -c "import pymupdf as f; d=f.open('render.pdf'); \
       [print(i+1, [(round(b[1],1), round(b[3],1), b[4][:30]) for b in p.get_text('blocks')]) \
        for i,p in enumerate(d)]"
+
+---
+
+## Attempt 2, built and measured: charging the boxes is REFUTED
+
+The charge the section above proposes was written and run on this pod, not argued:
+
+    if (!ctx.autoPage) ctx.googleExtraTw += txbxFlowTw(pg);      // DocxWriter.java, page loop
+
+`txbxFlowTw` scans the page XML for `<wp:anchor …>` chunks holding `txBox="1"` and sums the anchor's
+`wp:extent/@cy` (EMU ÷ 635 = twips). Engine rebuilt, the seven refused documents converted, and
+`probe-lo.py` run before and after on the same pod:
+
+| document | share5 before | share5 after | delta |
+|:--|--:|--:|--:|
+| `eq-matrix-05` | 23.67 | **30.52** | **+6.85 worse** |
+| `Prakashan_Print_Fidelity_Handbook` | 68.53 | **68.95** | **+0.42 worse** |
+| `041122-Account_Opening_Form` | 99.02 | 99.02 | 0.00 |
+| `Account_Opening_Form_Fillable_filled` | 99.02 | 99.02 | 0.00 |
+| `itr-computation-with-slab-table` | 80.12 | 80.12 | 0.00 |
+| `script-devanagari-heavy-08` | 1.69 | 1.69 | 0.00 |
+| `330_cad_drawing_sheet` | 10.83 | 10.83 | 0.00 |
+
+And on `eq-matrix-05` the model now says what it should — `extra` 4560 → **12960** twips,
+`AUTOPAGE exact=8447 google=21407 auto=8324`, the rewrite fires and is kept — **and the page count does
+not move**, because the rewrite changes the *layout*, not the *construct*: the boxes are still anchored
+text boxes, so Google still flows them onto page 2.
+
+That is the second thing the section above said must be true before the charge could land, answered by
+measurement: **a charge cannot clear a refusal whose cause is the construct.** The charge only makes the
+model honest, and it is paid for by two documents getting worse in LibreOffice.
+
+Reverted. `git checkout -- app/src/main/java/com/kavopdf/app/engine/DocxWriter.java`, engine rebuilt
+clean, attempt recorded (`00_page_count: attempt 103/5`).
+
+**What the next attempt must therefore be:** not a charge and not a shave. A page whose overflow is a
+flowed `txbx` needs the box written as a *normal paragraph at its anchor position* — i.e. the construct
+Google itself lays — and that must be scoped to the page, measured on the full corpus in LibreOffice,
+and accepted as a trade only if the count of documents made worse is smaller than the refusals cleared.
