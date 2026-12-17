@@ -26391,3 +26391,5 @@
 {"t": 1797500897.6966684, "ist": "15:18:17", "ev": "beat", "d": "relay: claimed dead slot (beat 85min stale), reading live numbers"}
 {"t": 1797500956.889367, "ist": "15:19:16", "ev": "beat", "d": "relay: corpus fetched 244, engine built, converting corpus on cc26032089ec6e51"}
 {"t": 1797501226.2387953, "ist": "15:23:46", "ev": "beat", "d": "relay: per-face line-box probe built, uploading to Google"}
+{"t": 1797501647.6372244, "ist": "15:30:47", "ev": "beat", "d": "attempt.py: recording an attempt"}
+{"t": 1797501652.096575, "ist": "15:30:52", "ev": "beat", "d": "attempt.py: recording an attempt"}
