@@ -7,8 +7,10 @@
     "agents": [],
     "agents_for_claim": 1797470594.8634112
   },
+  "fixer_doing": "STAGE A: 7 Google page-count refusals; reading 17DEC armmap findings",
+  "fixer_doing_since": 1797470894.5308492,
   "fixer_engine_at_claim": "63db4f796",
-  "fixer_last_beat": 1797467140.8735468,
+  "fixer_last_beat": 1797470894.5308495,
   "fixer_started": 1797470594.8634112,
   "history": [
     {
