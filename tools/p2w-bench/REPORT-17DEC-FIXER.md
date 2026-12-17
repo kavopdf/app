@@ -1,4 +1,4 @@
-# P2W Fixer — 17 Dec 2026 · slot 06:53 → running IST · 35 min
+# P2W Fixer — 17 Dec 2026 · slot 06:53 → running IST · 49 min
 
 **STAGE A. Google refused 7, LibreOffice refused 0. Two of the seven were measured clear this run (eq-matrix-05 2→1, script-devanagari-heavy-08 2→1, both losing no text); the commit gate refuses the patch until the corpus is re-measured on the new engine, so the store still reads 7.**
 
@@ -40,7 +40,7 @@ Making the measured-good configuration the default (`lineRule` default `auto`, `
 | 330_cad_drawing_sheet | 2 | 2 | unchanged |
 | itr-computation-with-slab-table | 2 | 2 | unchanged |
 
-**7 refused → 5.** It did not land: `regress.py --check` refuses with *"table measured on cc26032089ec6e51, the tree is 58a77cb752ce3d25 — an unmeasured change is not a pass"*, the google leg needs 244 Drive exports and the lo leg 171 renders (neither fits this run), and six documents raise the `w:before-any` construct mark by exactly 1, which is a detector and not a number to loosen. The engine was reverted, the corpus reconverted, and the gate prints `PASS` again. The two-line patch and the full measurement are committed in `FINDINGS/17DEC-THE-AUTO-CONSTRUCT-SCOPED-TO-ONE-SHEET-CLEARS-TWO-REFUSALS-GATE-BLOCKS-LANDING.md`.
+**7 refused → 5.** It did not land, and the second agent I set on the six `w:before-any` rows proved the gate right: under `auto` the foot-band paragraph stays in the body carrying a 277–365 pt gap (314 5922 tw, 325 8691, 326 5969, 333 5711, 381 7301, 403 5548) where `exact` puts it in `word/footer1.xml`. `footPart()`'s test at `DocxWriter.java:3283` measures the very gap the move deletes, and the shave that would have closed it is gated off at 2517. So the patch clears 2 refusals and ships 7 documents with the construct that causes page breaks — a real cost, not a formality. The fix measured in a clone is to gate that test on the mode; it was not converted, so it is a candidate, not a measurement. It also did not land for the reason I first wrote: `regress.py --check` refuses with *"table measured on cc26032089ec6e51, the tree is 58a77cb752ce3d25 — an unmeasured change is not a pass"*, the google leg needs 244 Drive exports and the lo leg 171 renders (neither fits this run), and six documents raise the `w:before-any` construct mark by exactly 1, which is a detector and not a number to loosen. The engine was reverted, the corpus reconverted, and the gate prints `PASS` again. The two-line patch and the full measurement are committed in `FINDINGS/17DEC-THE-AUTO-CONSTRUCT-SCOPED-TO-ONE-SHEET-CLEARS-TWO-REFUSALS-GATE-BLOCKS-LANDING.md`.
 
 ## Attempts, all on `00_page_count`, all recorded in ATTEMPTS.json
 
@@ -58,7 +58,7 @@ Rebuilding all 244 with the toolchain reproduces 233 of the committed `word/docu
 
 ## What remains
 
-* Land attempt 105 — re-measure both legs on the new engine, and explain the six `w:before-any` +1 marks first. Worth 2 of the 7.
+* Finish the foot-band fix before landing attempt 105: gate `footPart()`'s test on `autoFlowLines()` (the gap it measures is the gap the move removes), then convert and diff it. Worth 2 of the 7, and it must not ship the 7 foot-band regressions the mark caught.
 * `041122`, `Fillable`, `Prakashan` — one mechanism, and it is not a shave: their surplus page holds 0 words and 15–22 page-anchored images, and page 11 of `041122` ends at 791.6 pt of 841.9 with a 2.2 pt block on page 12. That is a trailing anchored-shape carrier paragraph on a page that is already full.
 * `330_cad_drawing_sheet` (113 page-anchored pictures reaching 585.8 pt of a 595.3 pt landscape sheet) and `itr-computation-with-slab-table` (3 pt from full in the model, 35 pt over in Google) survive every arm tried.
 

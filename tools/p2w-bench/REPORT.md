@@ -3,7 +3,7 @@
 ```
 # P2W Fixer - Run Report
 
-**17 Dec 2026 · slot 06:53 → running IST · 35 min**
+**17 Dec 2026 · slot 06:53 → running IST · 49 min**
 
 
 ## Clean count
@@ -22,7 +22,7 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (34 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (230 h ago) vs the gate is answering with a snapshot older than two days |
+| **Self-check** | **4 disagreement(s)** - gverify-lo engines: 1 engine over the 21 row(s) that are not this tree's document vs 223 row(s) are the tree's document and were measured for it; oldest Google stamp: 2026-12-15T16:01:44 (34 h ago) vs the oldest verdict in the store is a day or more old; gate snapshot: taken 2026-12-07 17:06 (231 h ago) vs the gate is answering with a snapshot older than two days |
 | Document-moves this run | **0** — 3 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.57%** — mean 6.71 → 13.94 |
@@ -49,6 +49,8 @@
 
 ### The run before this one said
 
+>
+>
 > Written to `/tmp/why-nothing-moved.md`, summarised here: the mechanism is measured and it is a
 > construct difference, not a number — Google flows anchored text boxes, LibreOffice overlays them — and
 > the repo's own 14 Dec measurement says the Google half of such a change is real while the LibreOffice
@@ -75,7 +77,7 @@
 
 | | |
 |:--|:--|
-| Slot window | 06:53 → running · 35 min |
+| Slot window | 06:53 → running · 49 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
 | Tool beats | 33 |
 | Longest silence | **27.6 min** — from 06:58:43, after `attempt.py: recording an attempt` |
