@@ -1,7 +1,111 @@
 # P2W Fixer - Run Report
 
-**19 Dec 2026 · slot 00:55 → 01:50 IST · 55 min**
+**19 Dec 2026 · slot 02:00 → running IST · 30 min**
 
+
+
+## Stage
+
+**STAGE A — refusals are not zero.** Google refused **3** of 244, LibreOffice refused **0** of 244.
+While either is above zero the only legal row is `[page-count]`, and that is the only row this run
+worked. `classpick.py` printed the same, for the same reason. Pending sits at **202** and was not
+touched — it waits for Stage A.
+
+The three refusals, re-measured this run on the bytes this tree emits, on fresh Drive names
+(release `ctrl-19dec-0200`, suffix `ctrl0200`):
+
+    041122-Account_Opening_Form             renders 12, source 9
+    Account_Opening_Form_Fillable_filled    renders 12, source 9
+    Prakashan_Print_Fidelity_Handbook       renders 11, source 10
+
+## Patches in hand
+
+**One landed. No document became clean.** The patch is a measurement tool, not an engine change.
+
+`cache-vs-build.py` compared the tree's build against a document the corpus never produces. It built
+with `ConvertOne`; the corpus is built by `ConvertAll` + `ReadingOrder` + the two merges, and those
+fold 179 paragraphs out of `041122` (1452 -> 1273) and 368 out of `Prakashan` (1271 -> 900) — exactly
+the cache's counts and exactly the `docxml` the store recorded. So it reported a control failure that
+was its own defect, and the 00:55 run spent its arms on that conclusion ("no arm on this class can be
+judged").
+
+    before   0 of 3 rebuild to the cache                       exit 1
+    after    3 of 3 rebuild to the DOCUMENT                     exit 0
+    after   20 of 20 on a wider sample                          exit 0
+    negative control: one w:sz changed in a cache copy -> MOVED, 0 of 1, exit 1
+
+`regress.py --check` on the full corpus: **PASS**, both formats, no document worse.
+Committed and pushed (`9eb44eddb`, finding `0dd9ac3cf`).
+
+## Attempts
+
+**1 recorded** on `page-count:041122-Account_Opening_Form` (23/5, held open), plus **4 Google
+measurements**, each on its own Drive name so no two arms can be confused:
+
+| Arm | Google pages | What it measured |
+|:--|--:|:--|
+| control, HEAD bytes | **12** | the store's 12 is true of this tree's bytes |
+| every `w:sz` 2 -> 12 (6 pt) | **15** | font size is not the lever; enlarging it is worse |
+| `TableText` style 10 pt -> 1 pt | **12** | the style size is inert |
+| L: every `w:trHeight` -> 1, every `w:before` -> 0 | **9** | clears the refusal — and must not land |
+
+Rows closed: **0**. No refusal count moved. Google 3, LibreOffice 0, before and after.
+
+## Why arm L is not a fix
+
+Arm L takes all three refusals to exactly the source counts — **9 / 9 / 10**, Google refusals 3 -> 0.
+It is a false fix and it is not landed.
+
+`hRule="atLeast" val="1"` does not shave the row floor, it deletes the table geometry: Google lays
+all 88 rows at its own 0.75 pt lattice point and the tables collapse to a sliver. The page count
+matches because the flow stops filling twelve sheets, not because the content was laid out.
+`041122`, scored against its source for the first time (it has always been refused), reads **26/47**
+with 21 named fails, most of them table geometry: `62_table_columns`, `65_table_span_down`,
+`66_table_cell_width`, `59_shape_anchor`, `18_displacement`, `23_line_pitch`, `45_char_accuracy`.
+
+And against the corpus it would be the worst document in it: **241 scored documents, median 40
+passes, mean 40.2, and zero at or below 26.** What is needed is the opposite arm — one that stops
+Google's per-row 0.75 pt lattice step while the rows still carry their source heights.
+
+## What this run found that the next run must not re-learn
+
+**The two Account forms render 46,880 of their 50,206 characters at 1 pt.** The source draws them at
+6.0-6.5 pt. 1445 of 1445 `w:sz` values in `041122` are `w:val="2"`; 1443 of 1466 in `Fillable`. It is
+specific to these two (12 random corpus documents read 0.0-3.2 %, `Prakashan` 2.5 %).
+
+The cause is in the page's own operators:
+
+    /TT0 1 Tf
+    6 0 0 6 71.3276 493.7383 Tm
+    (\(Father Name is mandatory, if PAN is not provided\))Tj
+
+The drawn size is 1 x 6 = 6 pt. `PdfToWord:2227` takes the size from `TextPosition.getFontSize()`,
+the **unscaled** text-space size, and its comment states the belief that this equals
+`getFontSizeInPt()` "without the rounding" — true only when the text matrix does not scale.
+
+A patch to the second, hand-written content-stream walker compiled clean and moved nothing (rebuilt
+`041122`: `w:sz="2"` 1445 times, 1273 paragraphs, unchanged), because the table model does not read
+that walker. It was reverted. **The live site is `PdfToWord:2227` and is unchanged.** This is a
+content defect bigger than the refusal that hides it: these two documents cannot be "one page-count
+fix from clean".
+
+**One store row was stale and nothing noticed.** `Prakashan`'s row holds `docxml e26d74a2...` (903 p)
+while the tree emits `447288bd...` (900 p); `merge-baseline-paragraphs.py` landed 56 minutes after
+the row was measured. `engine_now()` hashes `app/.../engine/*.java` only, so it covers neither
+`ConvertAll.java` nor `merge-*.py`, and the row stayed CURRENT through a change to the document it
+names. `gverify.py --report` still reads `244 of 244` current. `grestamp.py --stamp` is the mechanism
+for this and is still not in the fixer's loop.
+
+## What remains
+
+* **Stage A, 3 Google refusals.** The mechanism is localised to the table row height and the cell
+  `w:before`; ruled out by measurement, not reasoning: text size (15 pages at 6 pt), the style size
+  (inert), 97 % of the 2653 anchored shapes (inert, prior run), `hRule="exact"` (clips, then refuses),
+  `cantSplit` (inert), cell margins (already 0).
+* **Stage B, 202 pending rows.** Untouched, correctly — they wait for Stage A.
+* **Stage C, 231 documents from clean in Google.** Not reached.
+* The 1 pt text on the two forms, which is a corpus-wide-blast-radius fix and must be measured on the
+  full corpus in Google and LibreOffice, not on a sample.
 
 ## Clean count
 
@@ -22,8 +126,8 @@
 | Visual match, Google render | **4** at 99%+ SSIM, **10** at 95%+, median 84.1% over 213 scored |
 | | |
 |:--|:--|
-| **Self-check** | **6 disagreement(s)** - .txt age: measured 10.8 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
-| Document-moves this run | **0** — 11 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
+| **Self-check** | **5 disagreement(s)** - .txt age: measured 11.1 h ago vs nothing re-measures it on a schedule; gverify engines: 1 engine over the 24 row(s) that are not this tree's document vs 220 row(s) are the tree's document and were measured for it; gverify-lo engines: 1 engine over the 233 row(s) that are not this tree's document vs 11 row(s) are the tree's document and were measured for it |
+| Document-moves this run | **0** — 1 attempt(s), 0 kept (a sum: a document moved twice counts twice) |
 | Documents improved, round total | **41** of the 243 compared (corpus 244) |
 | Corpus improvement vs 15 Nov | **-107.56%** — mean 6.71 → 13.94 |
 | Regressions | **135** (a rise over 0.05 on share5) — legal-indian-court-03, product-catalogue-code-left-price-right, script-tamil-01 |
@@ -33,25 +137,37 @@
 | Not scored - page count did not match | **3** of the 244 gverify saw - a document that drew the wrong number of pages cannot be compared line by line, and it is a defect, not a pass |
 | Moved but still open | **30** — improved, not fixed |
 | Classes solved | 0 of 38 clear — 38 class(es) still have an OPEN document |
-| The rotation says | `18_displacement` - the run chose `page-count:041122-Account_Opening_Form` by hand instead |
+| The rotation says | `18_displacement` - the run chose `-` by hand instead |
 
 ## What was tried
 
 | At | Outcome | Moved | What it measured |
 |--:|:--|--:|:--|
-| 01:33 | **reverted** | None/None | arm A: HEAD baseline re-measured through the documented Drive route - Google 12, LO 9, source 9 (control reproduces the store) |
-| 01:34 | **reverted** | None/None | arm B: remove 2581 of 2653 anchored shapes (97%) - Google 12 -> 12. Google does not charge per anchored shape |
-| 01:34 | **reverted** | None/None | arm C: every trHeight hRule atLeast -> exact (88 rows) - Google 12 -> 12. Google ignores hRule=exact and grows the row to its content |
-| 01:34 | **reverted** | None/None | arm D: remove all 88 cantSplit - Google 12 -> 12. An unsplittable row is not what displaces the page |
-| 01:34 | **reverted** | None/None | arm E: -Dp2w.pitchinline=1 through the full post-merge path - Google 12 -> 17. Refuted, and worse |
-| 01:34 | **reverted** | None/None | arm F: delete all 26 tables - Google 12 -> 9. The three surplus pages are the tables, nothing else in the document |
-| 01:34 | **reverted** | None/None | arm G: zero w:before on all 485 cell paragraphs - Google 12 -> 11. One of the three surplus pages is cell before |
-| 01:37 | **reverted** | None/None | arm H: cell before=0 AND 88 trHeight hRule=exact together - Google 12 -> 11, identical to arm G, so exact adds nothing. Cell margins are 0 on all 26 tables, so padding is not the rest |
-| 01:48 | **reverted** | None/None | arm I: every trHeight v -> 15*floor(v/15)-8 (the Google 0.75pt row staircase, laidTw(d)=(round(d/15)+1)*15) - declared 1961.3 -> 1902.0 pt, Google 12 -> 10. FIRST ARM IN FOUR RUNS TO CLEAR MORE THAN O |
-| 01:48 | **reverted** | None/None | arm J: one bucket lower, v -> 15*floor(v/15)-15 - Google 12 -> 10, identical to arm I. The row-height gain saturates at 10 |
-| 01:48 | **reverted** | None/None | arm K: arm I + arm G (cell before zeroed) - Google 12 -> 10, identical to arm I alone. The last page is neither the row height nor the cell before |
+| 02:11 | **reverted** | 0/None | w:noWrap on table cells whose recorded text size is below 2.5 pt (92 cells corpus-wide, all in the two Account forms). The FORM NO.60 row growth is real (rows 17-21 declared 29.1/41.0/41.0/40.8 pt, la |
 
 ## Why nothing moved, in this run's own words
+
+> Nothing became clean, and the refusal count did not move: Google 3 of 244, LibreOffice 0 of 244,
+> before and after. What did move is the instrument, and the class.
+>
+> Four runs had been stuck on a control failure — "a clean build of the same engine hash emits
+> different bytes, 1452 paragraphs against 1273" — and had concluded that no arm on this class could
+> be judged. That was the tool. `cache-vs-build.py` built with `ConvertOne`, which is not how the
+> corpus is built, so it compared the tree against a document the corpus never produces. Fixed and
+> measured: 0 of 3 -> 3 of 3, 20 of 20 on a wider sample, and an altered document is still caught.
+>
+> Then the measurements. Font size is not the page-count lever: 6 pt emits 15 pages, the style size
+> is inert. And the one arm that reaches the source counts — collapse the row floor, zero the cell
+> `w:before` — reaches them by deleting the table geometry, and scores 26/47, which would be the
+> worst document in a corpus whose median is 40. So the class is now bounded from both sides, by
+> measurement, and the next run does not have to rediscover either bound.
+>
+> And the thing the refusal has been hiding: these two forms render 46,880 characters at 1 pt
+> against a source drawn at 6. Their size is in the text matrix (`/TT0 1 Tf`, `6 0 0 6 Tm`) and
+> `PdfToWord:2227` reads the `Tf` operand. That is a content defect, not a page-count defect, and it
+> is why these documents are not one page-count fix from clean.
+
+### The run before this one said
 
 > The three page-count refusals are not three defects. They are one: the engine writes text into a
 > table cell at a size and a measure the page never used, and Google lays the extra lines while the
@@ -75,9 +191,8 @@
 > 187 of 244 cached .docx rebuilding to the cache and 57 not. Until the pipeline names which binary the
 > cache is, every page-count arm is judged against a document nobody can rebuild - which is the
 > mechanical reason this class has survived four runs.
-
-### The run before this one said
-
+>
+>
 > Nothing became clean, but the document moved, and it moved further than in any of the four
 > runs before this one.
 >
@@ -194,14 +309,14 @@
 > Accounts share 16% of their significant words - a different account (the cut is 50%).
 >
 > Accounts share 27% of their significant words - a different account (the cut is 50%).
-
-Accounts share 18% of their significant words - a different account (the cut is 50%).
+>
+> Accounts share 18% of their significant words - a different account (the cut is 50%).
 
 ## The txt
 
 | | |
 |:--|:--|
-| Measured | **2026-12-18 15:22** - 10.8 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
+| Measured | **2026-12-18 15:22** - 11.1 h old; nothing re-measures this on a schedule; run `txt_gate.py --score 60` |
 | Scored | **244** of 244 |
 | Clean - every applicable check passes | **233** (95.5%) |
 | Failing at least one check | **11** |
@@ -210,21 +325,18 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 ## Subagents
 
-| Agent | Sent to find | Deployed | Landed | Took |
-|:--|:--|--:|--:|--:|
-| `pagestructure-census-01` | What in the 041122 docx produces the 3 surplus Googl | 01:49 | 01:49 | not recorded |
-| `pagerow-height-code-01` | Why does Google lay each table row 0.4pt taller than | 01:49 | 01:49 | not recorded |
+*No subagent was recorded this run.* If one worked, it was not recorded with handoff.py --agent-add, so the next run cannot see it and this row cannot count it.
 
 ## Timing
 
 | | |
 |:--|:--|
-| Slot window | 00:55 → 01:50 · 55 min |
+| Slot window | 02:00 → running · 30 min |
 | Before the claim | not recorded - no session_start in ROUND.json to measure the gap from; round.py --heartbeat does write a beat before the claim |
-| Tool beats | 47 |
-| Longest silence | **21.9 min** — from 00:55:45, after `pending.py: reading the pending gate` |
-| Silences over 2 min | 5 |
-| Time with no tool call | **50 min of 55 = 92%** - every minute outside a tool call; a run that is working calls tools |
+| Tool beats | 28 |
+| Longest silence | **10.8 min** — from 02:00:41, after `pending.py: reading the pending gate` |
+| Silences over 2 min | 4 |
+| Time with no tool call | **27 min of 29 = 94%** - every minute outside a tool call; a run that is working calls tools |
 | Obstacles | 0 cleared · 0 parked, with the evidence to re-open them |
 
 
@@ -232,16 +344,16 @@ Accounts share 18% of their significant words - a different account (the cut is 
 
 | Phase | Time | |
 |:--|--:|:--|
-| setup - claim, housekeeping, reading the gate | **2 min** | `#` |
-| fix - diagnose and change the engine | **8 min** | `###` |
-| measure or build - a conversion, screen or compile writes no beacon | **39 min** | `################` |
-| other - not attributed to a tool | **2 min** | `#` |
+| setup - claim, housekeeping, reading the gate | **1 min** | `#` |
+| fix - diagnose and change the engine | **10 min** | `#########` |
+| measure or build - a conversion, screen or compile writes no beacon | **12 min** | `###########` |
+| other - not attributed to a tool | **0 min** | `#` |
 
-The unattributed row is 4 distinct beat(s) that matched no phase. They said:
+The unattributed row is 5 distinct beat(s) that matched no phase. They said:
 
-- `found corpus cache built by stale classes, not the tree engine - force rebuilding`
-- `probing whether Google charges per anchored shape (2653 shapes ~ 2.6 sheets)`
-- `writing the finding: the 3 surplus pages are the tables, not the line boxes`
+- `page-count:041122-Account_Opening_Form -> reverted`
+- `hypothesis: Google ignores w:line=1 exact and lays one box per paragraph at the TableText style size; testing`
+- `landing the cache-vs-build control fix: 0/3 -> 3/3, negative control catches an altered doc`
 ## Best results this round
 
 | Document | Before | After | Change | Google, every applicable check |
@@ -260,25 +372,3 @@ READ FIRST: FINDINGS/DOCS-ROOT-CAUSES-24NOV.md and FINDINGS/TXT-ROOT-CAUSES-18-A
 
 ---
 *Every number read from ROUND.json, RUN.json, ATTEMPTS.json, HANDOFF.json, BLOCKERS.md, TIMELINE.jsonl, benchmarks/RANKING.csv and benchmarks/RANKING-BASELINE.csv. Never remembered, never estimated.*
-
-  written to tools/p2w-bench/REPORT.md - commit it, so the report survives the run
-
-## This run (relay 19 Dec, 01:15 -> 01:45 IST)
-
-**Stage A, and it stayed Stage A. Nothing on the corpus moved; one thing in the pipeline did.**
-
-* **Landed** (`d25b0dd18`): `build-engine.sh` judged staleness by mtime, and a fresh clone stamps every
-  source with its checkout time - so on a warm pod the previous run's arm classes read newer than
-  HEAD's sources, the compile was skipped, and the corpus was converted by the arm's binary under this
-  tree's stamp. It now fingerprints the engine sources by content (`out/.engine-src.fp`);
-  `corpus-convert.ensure_engine_built()` asks it instead of keeping a second mtime copy of the question.
-  Verified: first call compiles, second skips, a content edit compiles, the revert compiles, a bare
-  `touch` correctly skips.
-* **Refuted and reverted**: `w:noWrap` on the 92 table cells set below 2.5 pt (all of them in the two
-  Account forms). The FORM NO.60 rows grow in Google for the reason the diagnosis says, but the
-  construct moves no page - 14 / 14 / 19 before and after, `gpage.py` suffix `anw1`. Engine at HEAD.
-* **The control is in doubt**: the store's numbers reproduce from the cache (12 / 12 / 11 on this
-  build's own released bytes), while a clean build of the same source renders 14 / 14 / 19 in Google.
-  `cache-vs-build.py --all`: 187 of 244 rebuild to the cache, 57 do not. Written up in
-  `FINDINGS/19DEC-THE-CACHE-IS-CONVERTED-BY-A-CLASS-FILES-WE-CANNOT-NAME-19DEC-relay.md`, with what is
-  NOT established: which of the two the app ships, and therefore whether the clean count describes the tree.
