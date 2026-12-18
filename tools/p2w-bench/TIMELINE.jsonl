@@ -28170,3 +28170,4 @@
 {"t": 1797567293.1645896, "ist": "09:44:53", "ev": "beat", "d": "p2w.py: scoring 68_journal_wide_table_spanni (6 in this pass)"}
 {"t": 1797567298.1488733, "ist": "09:44:58", "ev": "beat", "d": "p2w.py: scoring 71_invoice_space_aligned_no_ (8 in this pass)"}
 {"t": 1797567302.1484535, "ist": "09:45:02", "ev": "beat", "d": "p2w.py: scoring 73_marksheet_subject_marks_g (10 in this pass)"}
+{"t": 1797567306.3382852, "ist": "09:45:06", "ev": "beat", "d": "p2w.py: scoring 75_merged_header_cell_three_ (12 in this pass)"}
