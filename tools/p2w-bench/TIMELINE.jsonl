@@ -28185,3 +28185,4 @@
 {"t": 1797567352.8088808, "ist": "09:45:52", "ev": "beat", "d": "p2w.py: scoring legal-lineno-table-04 (12 in this pass)"}
 {"t": 1797567367.5066922, "ist": "09:46:07", "ev": "beat", "d": "p2w.py: scoring marksheet-subject-left-marks (2 in this pass)"}
 {"t": 1797567371.4125082, "ist": "09:46:11", "ev": "beat", "d": "p2w.py: scoring mobile-bill (4 in this pass)"}
+{"t": 1797567375.525344, "ist": "09:46:15", "ev": "beat", "d": "p2w.py: scoring payslip-label-left-amount-ri (6 in this pass)"}
