@@ -28752,3 +28752,10 @@
 {"t": 1797577227.4983292, "ist": "12:30:27", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797577228.7763932, "ist": "12:30:28", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
 {"t": 1797577229.2071016, "ist": "12:30:29", "ev": "beat", "d": "lastmessage.py: running a tool for its numbers"}
+{"t": 1797576742.5167394, "ist": "12:22:22", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797576742.5373015, "ist": "12:22:22", "ev": "killed", "d": "fixer: dead claim cleared by a new claim - ran 30 min, last heartbeat"}
+{"t": 1797576742.5645158, "ist": "12:22:22", "ev": "beat", "d": "handoff.py: reading or writing the handoff"}
+{"t": 1797576742.586919, "ist": "12:22:22", "ev": "beat", "d": "pending.py: reading the pending gate"}
+{"t": 1797576751.5249436, "ist": "12:22:31", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797576757.0907357, "ist": "12:22:37", "ev": "claim", "d": "fixer claimed the slot"}
+{"t": 1797576759.9752178, "ist": "12:22:39", "ev": "beat", "d": "relay 12:22: slot claimed, reading handoff for Stage A"}
