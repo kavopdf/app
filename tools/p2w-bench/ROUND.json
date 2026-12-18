@@ -4,7 +4,22 @@
   "classifier_last_beat": 1797307421.9840126,
   "classifier_started": 0,
   "fixer": {
-    "agents": [],
+    "agents": [
+      {
+        "at": "09:43",
+        "claim": 1797565430.1101854,
+        "result": "",
+        "role": "",
+        "title": "Explore: Google-leg trace - which tool produces Google verdicts, the store, and the two Drive routes (found gcheck.py uses the refuted UPLOAD_FROM_URL route)"
+      },
+      {
+        "at": "09:43",
+        "claim": 1797565430.1101854,
+        "result": "",
+        "role": "",
+        "title": "Explore: empty-page mechanism - breakPage is dead code on HEAD, the 8 carriers come from the page loop, and pgcensus.py written and tested for the per-page census"
+      }
+    ],
     "agents_for_claim": 1797565430.1101854
   },
   "fixer_doing": "corpus-slice: 228 of 228 converted",
