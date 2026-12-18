@@ -3536,9 +3536,26 @@ longer exist and `p2w.py` refuses rather than measuring nothing.**
 1. apply the patch
 2. corpus-slice.py                    # convert, writes the stamp
 3. corpus-changed.py --record         # <-- THIS LINE. Records which .docx the patch moved.
+3b. grestamp.py --stamp               # <-- AND THIS ONE. Carries the Google/LO verdicts that
+                                      #     the byte proof still covers, BEFORE any re-measurement.
 4. score-slice.py                     # now scores only those, not all 213
 5. rank.py, regress.py --check, commit, push
 ```
+
+**STEP 3b IS NOT OPTIONAL AND IT WAS NEVER WIRED. Measured 18 Dec: `grestamp.py` is named in not one of
+the eight cron prompts and not once in this file - only in `BLOCKERS.md`. `corpus-changed.py` has been
+running (its changed list was fresh at 17 Dec 22:13) but `grestamp.py` has not, so every engine commit
+left the whole store blind even though the changed list said only 5 of 244 documents had moved.**
+
+**What that costs, measured: the 13 Dec arm moved 5 of 244. Re-rendering the other 239 in Google is
+about 1000 Drive calls and several runs, spent re-learning what was already known. That is the mechanical
+reason the Google half of the corpus is permanently behind: the carry-forward exists and nobody runs it.**
+
+**`grestamp.py --stamp` changes no verdict - not `status`, not `passed`, not `failed`. It refuses any
+document whose `.docx` is not proven byte-identical and names it. It refuses when the row already carries
+the tree's engine (nothing to do). It will refuse with "the proof describes X, the tree is Y - re-prove"
+when the stored proof predates this build; that refusal is correct, and the answer is `--prove OLD NEW`
+against the two output directories, never a guess.**
 
 **What it is worth, measured 1 Dec: the guarded row-pitch patch changes `w:trHeight` on 2 documents of 214.
 Without step 3, step 4 scores 213 and costs ~43 minutes. With it, step 4 scores 2 and costs about thirty

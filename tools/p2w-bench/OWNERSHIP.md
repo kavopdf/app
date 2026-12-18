@@ -83,6 +83,20 @@ the only work.** Do not change the engine again, do not open a new class, do not
 count as current. A run that lands a sixth engine change on an unmeasured tree has made the numbers
 wronger, not the documents better.
 
+**AND CARRY THE VERDICTS FORWARD BEFORE YOU RE-MEASURE. `grestamp.py --stamp` carries a Google or
+LibreOffice verdict onto the engine in the tree on a byte proof: if this engine produces the same
+`.docx` - every zip entry, by content, not by zip metadata - then the render that was measured is the
+render this engine makes, and the verdict is true of this engine. It changes no verdict and refuses
+any document whose bytes moved.**
+
+Measured 18 Dec: `grestamp.py` was named in **not one of the eight cron prompts and not once in
+`FIXER-BRIEF.md`** - only in `BLOCKERS.md`. `corpus-changed.py` was running (its changed list was
+fresh at 17 Dec 22:13) but `grestamp.py` was not, so every engine commit left the whole store blind
+even when the changed list said only **5 of 244** documents had moved. Re-rendering the other 239 in
+Google is about a thousand Drive calls and several runs, spent re-learning what was already known.
+**That is the mechanical reason the Google half is permanently behind: the carry-forward exists and
+nobody runs it.** Order: `corpus-changed.py --record`, then `grestamp.py --stamp`, then measure.
+
 The same rule one step down: **a change you land must be recorded in `ATTEMPTS.json` in the same
 run.** A kept commit with no kept record is a change the next run cannot see - it will read the
 class as parked and never find the work. That is work destroyed, not work done.
