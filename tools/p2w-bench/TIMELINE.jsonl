@@ -28166,3 +28166,4 @@
 {"t": 1797567226.766168, "ist": "09:43:46", "ev": "beat", "d": "p2w.py: scoring 56_table_indented_from_margi (12 in this pass)"}
 {"t": 1797567271.8097188, "ist": "09:44:31", "ev": "beat", "d": "score-slice: slice 1 starting, 79 to go"}
 {"t": 1797567281.1295166, "ist": "09:44:41", "ev": "beat", "d": "p2w.py: scoring 601_fillable_admission_form (2 in this pass)"}
+{"t": 1797567287.153632, "ist": "09:44:47", "ev": "beat", "d": "p2w.py: scoring 65_two_col_full_width_figure (4 in this pass)"}
